@@ -151,6 +151,7 @@
     "styles/system/atlas-surface.css",
     "styles/system/games-table-unification.css",
     "styles/system/games-hintaro-table.css",
+    "styles/system/games-sabacc-table.css",
     "styles/system/games-library-launcher.css",
     "styles/system/games-pazaak-cards.css",
     "styles/system/games-pazaak-arcade.css",
