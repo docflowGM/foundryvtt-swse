@@ -79,7 +79,9 @@
             </div>
           {{/if}}
 
-          {{#if mount.operatorAmbiguous}}
+          {{#if mount.operatorForbidden}}
+            <div class="swse-vehicle-weapon-operator-warning">{{mount.operatorReason}} Choose the allowed station or clear the mapping.</div>
+          {{else if mount.operatorAmbiguous}}
             <div class="swse-vehicle-weapon-operator-warning">Ambiguous operator: multiple gunner stations exist. Select which one operates this weapon.</div>
           {{else if mount.operatorBroken}}
             <div class="swse-vehicle-weapon-operator-warning">Mapped operator station no longer exists on this vehicle. Select a new one.</div>

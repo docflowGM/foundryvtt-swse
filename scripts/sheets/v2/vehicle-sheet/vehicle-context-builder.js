@@ -18,7 +18,8 @@ import { buildVehiclePublicationViewModel, buildPublishedCrewSummary, describeSh
 import { getStationSkillActions } from "/systems/foundryvtt-swse/scripts/sheets/v2/vehicle-sheet/crew-skill-router.js";
 import { resolveVehicleCrewStations } from "/systems/foundryvtt-swse/scripts/actors/vehicle/crew-resolver.js";
 import { countGunnerRoleWeapons } from "/systems/foundryvtt-swse/scripts/actors/vehicle/gunner-positions.js";
-import { resolveWeaponOperatorStation } from "/systems/foundryvtt-swse/scripts/actors/vehicle/weapon-station-mapping.js";
+import { resolveWeaponOperatorStation, stationCanOperateMount } from "/systems/foundryvtt-swse/scripts/actors/vehicle/weapon-station-mapping.js";
+import { sealedOperatorRoleForWeapon } from "/systems/foundryvtt-swse/scripts/actors/vehicle/sealed-operator-role.js";
 
 
 
@@ -647,6 +648,7 @@ export function buildVehicleWeaponMountPanel(actor) {
       crewRole: vehicleMount.crewRole || 'gunner',
       operatorStation: vehicleMount.operatorStation || null
     }, mounts.length, 'item'));
+    mounts[mounts.length - 1].certifiedOperatorRole = sealedOperatorRoleForWeapon(actor, weapon);
   }
 
   if (Array.isArray(system.weapons)) {
@@ -674,8 +676,10 @@ export function buildVehicleWeaponMountPanel(actor) {
     const resolution = resolveWeaponOperatorStation({
       stations,
       role: mount.crewRole || 'gunner',
-      explicitStationKey: mount.explicitOperatorStation || null
+      explicitStationKey: mount.explicitOperatorStation || null,
+      certifiedOperatorRole: mount.certifiedOperatorRole
     });
+    mount.operatorForbidden = resolution.source === 'forbidden';
     mount.operatorStationKey = resolution.stationKey;
     mount.operatorSource = resolution.source;
     mount.operatorReason = resolution.reason || null;
@@ -690,19 +694,20 @@ export function buildVehicleWeaponMountPanel(actor) {
     const stationLabel = stations.find((st) => st.storageKey === resolution.stationKey)?.label ?? null;
     mount.operatorStationLabel = stationLabel;
     mount.operatorOccupantName = occupantName || null;
-    mount.operatorStatus = mount.operatorBroken ? 'broken' : mount.operatorAmbiguous ? 'ambiguous' : mount.operatorUnmapped ? 'unmapped'
+    mount.operatorStatus = mount.operatorForbidden ? 'forbidden' : mount.operatorBroken ? 'broken' : mount.operatorAmbiguous ? 'ambiguous' : mount.operatorUnmapped ? 'unmapped'
       : occupantName ? 'assigned' : 'abstract-crew';
     mount.gunner = occupantName || (stationLabel ? `${stationLabel} (abstract crew)` : null);
     // UI-06: read-only readiness from facts ALREADY resolved above. It never claims the weapon can fire: ammunition, certification,
     // range and target checks run in the attack preflight when Fire is pressed (that authority is unchanged).
-    mount.readiness = mount.operatorBroken ? { state: 'blocked', label: 'Crew reference invalid', reason: 'The mapped station no longer exists. Pick a station for this weapon.' }
+    mount.readiness = mount.operatorForbidden ? { state: 'blocked', label: 'Station not allowed', reason: resolution.reason }
+      : mount.operatorBroken ? { state: 'blocked', label: 'Crew reference invalid', reason: 'The mapped station no longer exists. Pick a station for this weapon.' }
       : (mount.operatorAmbiguous || mount.operatorUnmapped) ? { state: 'needs-station', label: 'Needs a station', reason: 'Choose which station operates this weapon.' }
       : occupantName ? { state: 'staffed', label: `Operator: ${occupantName}`, reason: 'Ammunition, range and target are checked when you fire.' }
       : { state: 'abstract', label: 'Abstract crew', reason: 'Crew Quality fires this weapon until a crew actor is assigned.' };
     // Precompute `selected` per option rather than relying on a template
     // `eq` helper (only conditionally registered elsewhere in this
     // codebase) to mark the current explicit mapping.
-    mount.stationOptions = stationOptions.map((option) => ({
+    mount.stationOptions = stationOptions.filter((option) => stationCanOperateMount(option, mount.certifiedOperatorRole)).map((option) => ({
       ...option,
       selected: option.key === mount.explicitOperatorStation
     }));
