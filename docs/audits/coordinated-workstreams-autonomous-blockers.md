@@ -28,3 +28,6 @@ Everything marked OFFLINE_TESTED. Layout/CSS tasks additionally need computed-st
 
 ## Blocked by another task
 (appended as encountered)
+
+## VC-12 — source-accurate dogfight entry point
+- Blocked on: verified printed dogfight rules (Core p.171 as quoted in the vehicle-crew audit) and a design for an actor-aware (assigned pilot) entry; not on a rules ruling yet, but the details (adjacency, scale eligibility, restriction list, disengagement) must be source-verified before code. The legacy non-Core path is isolated and deprecated, not removed (macro/global compatibility policy undecided).

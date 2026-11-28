@@ -383,6 +383,7 @@ export class CombatEngine {
   /**
    * Initiate a dogfight between two vehicles.
    * Delegates to VehicleDogfighting subsystem.
+   * @deprecated VC-12: legacy, non-Core dogfight path with no UI caller; see VehicleDogfighting.initiateDogfight.
    *
    * @param {Actor} attacker - Initiating vehicle
    * @param {Actor} target - Target vehicle

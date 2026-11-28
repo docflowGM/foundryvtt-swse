@@ -33,6 +33,12 @@ export class VehicleDogfighting {
    * Initiate a dogfight between two vehicles.
    * Both must be within 6 squares and vehicle type.
    *
+   * @deprecated VC-12: NOT a certified Core dogfight. It is reachable only through the CombatEngine pass-through (no crew
+   * panel, sheet, catalog or macro-registered caller exists in this repository), works on vehicle Actors instead of the assigned
+   * pilot, uses a 6-square range rather than an adjacent starship-scale square, and applies a "tailing" effect in place of the
+   * printed dogfight restrictions. Do not wire it to UI. A source-accurate actor-aware replacement is tracked in the
+   * rules-decision register; this path is kept only until the macro/global compatibility policy for it is decided.
+   *
    * @param {Actor} attacker - Initiating vehicle
    * @param {Actor} target - Target vehicle
    * @returns {Promise<Object>} Dogfight result or null if invalid
