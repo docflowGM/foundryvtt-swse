@@ -59,3 +59,19 @@ export async function chargeCrewAction(entry, actor, spend, metadata = {}) {
   if (handle && (handle.allowed === false || handle.permitted === false)) return { charged: false, refused: true, reason: 'insufficient-action-budget', handle };
   return { charged: Boolean(handle?.committed), refused: false, reason: handle?.committed ? 'charged' : (handle?.reason ?? 'no-op'), handle };
 }
+
+/**
+ * UI-05: the crew ACTOR's own remaining actions (never the vehicle's), from their combat turn state. Display only. Returns null outside combat
+ * or when no turn state exists, so the UI shows nothing rather than a made-up budget.
+ */
+export function describeActionBudget(turnState) {
+  if (!turnState || typeof turnState !== 'object') return null;
+  const swiftMax = Number(turnState.maxSwiftActions);
+  const swiftUsed = Number(turnState.swiftActionsUsed);
+  return {
+    standard: turnState.hasStandardAction ? 'available' : 'used',
+    move: turnState.hasMoveAction ? 'available' : 'used',
+    swiftLeft: Number.isFinite(swiftMax) && Number.isFinite(swiftUsed) ? Math.max(0, swiftMax - swiftUsed) : null,
+    label: `Standard ${turnState.hasStandardAction ? '1' : '0'} · Move ${turnState.hasMoveAction ? '1' : '0'}${Number.isFinite(swiftMax) && Number.isFinite(swiftUsed) ? ` · Swift ${Math.max(0, swiftMax - swiftUsed)}` : ''}`
+  };
+}

@@ -6,7 +6,8 @@
  * Templates receive pre-shaped objects rather than raw actor/system data.
  */
 
-import { describeCrewAction } from "/systems/foundryvtt-swse/scripts/engine/crew/vehicle-crew-action-catalog.js";
+import { ActionEconomyPersistence } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js";
+import { describeCrewAction, describeActionBudget } from "/systems/foundryvtt-swse/scripts/engine/crew/vehicle-crew-action-catalog.js";
 import { PanelContextBuilder } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PanelContextBuilder.js";
 import { getEffectiveVehicleDerived } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-published-derived.js";
 import { getVehicleRuntimeProjection, classifyVehicleActorRuntime } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-runtime-contract.js";
@@ -692,6 +693,12 @@ export function buildVehicleWeaponMountPanel(actor) {
     mount.operatorStatus = mount.operatorBroken ? 'broken' : mount.operatorAmbiguous ? 'ambiguous' : mount.operatorUnmapped ? 'unmapped'
       : occupantName ? 'assigned' : 'abstract-crew';
     mount.gunner = occupantName || (stationLabel ? `${stationLabel} (abstract crew)` : null);
+    // UI-06: read-only readiness from facts ALREADY resolved above. It never claims the weapon can fire: ammunition, certification,
+    // range and target checks run in the attack preflight when Fire is pressed (that authority is unchanged).
+    mount.readiness = mount.operatorBroken ? { state: 'blocked', label: 'Crew reference invalid', reason: 'The mapped station no longer exists. Pick a station for this weapon.' }
+      : (mount.operatorAmbiguous || mount.operatorUnmapped) ? { state: 'needs-station', label: 'Needs a station', reason: 'Choose which station operates this weapon.' }
+      : occupantName ? { state: 'staffed', label: `Operator: ${occupantName}`, reason: 'Ammunition, range and target are checked when you fire.' }
+      : { state: 'abstract', label: 'Abstract crew', reason: 'Crew Quality fires this weapon until a crew actor is assigned.' };
     // Precompute `selected` per option rather than relying on a template
     // `eq` helper (only conditionally registered elsewhere in this
     // codebase) to mark the current explicit mapping.
@@ -757,6 +764,20 @@ export function buildVehicleCrewSummaryPanel(actor) {
  * @param {Actor} actor
  * @returns {Object}
  */
+/** The assigned crew actor's own turn state during combat (display only); null when out of combat or unresolvable. */
+function crewActionBudget(crewRef) {
+  try {
+    const combat = globalThis.game?.combat;
+    const id = crewRef?.id ?? (typeof crewRef?.uuid === 'string' && crewRef.uuid.startsWith('Actor.') ? crewRef.uuid.slice(6) : null);
+    const crewActor = id ? globalThis.game?.actors?.get?.(id) : null;
+    if (!combat || !crewActor) return null;
+    // Only for actors actually in this combat: otherwise getTurnState would report a fresh, meaningless budget.
+    const inCombat = Array.from(combat.combatants ?? []).some((c) => c?.actorId === crewActor.id || c?.actor?.id === crewActor.id);
+    if (!inCombat) return null;
+    return describeActionBudget(ActionEconomyPersistence.getTurnState(crewActor, combat.id));
+  } catch (_err) { return null; }
+}
+
 export function buildVehicleCrewAssignmentPanel(actor) {
   const system = actor?.system ?? {};
   const weaponCount = countGunnerRoleWeapons(actor);
@@ -810,6 +831,7 @@ export function buildVehicleCrewAssignmentPanel(actor) {
       dropzone: editable,
       occupantName: occupied ? safeString(crew?.name ?? crew?.uuid ?? crew?.id, 'Assigned Crew') : 'Unassigned',
       occupantId: crew?.id ?? null,
+      actionBudget: occupied ? crewActionBudget(crew) : null,
       occupantUuid: crew?.uuid ?? null,
       notes: occupied ? 'Assigned crew actor controls this station.' : 'Fallback crew quality applies until a crew actor is assigned.',
       actions

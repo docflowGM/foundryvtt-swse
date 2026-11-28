@@ -24,7 +24,7 @@ Everything marked OFFLINE_TESTED. Layout/CSS tasks additionally need computed-st
 - Games launcher (GC-LIB-10): app-responsive-games.css applies `.is-shell-compact` overrides with many `!important`; whether they defeat the new launcher grid in a real Foundry shell window could not be tested offline.
 
 ## Missing assets / external input
-(appended as encountered)
+- **Pazaak card art: RESOLVED.** The owner clarified the SVG is the artwork and supplied reference screenshots; faces are now generated SVGs (`tools/build-pazaak-card-faces.mjs`). Not implemented: the owned-copies count shown bottom-right in the reference (no card inventory exists; ties to PZ-08).
 
 ## Blocked by another task
 (appended as encountered)

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { VEHICLE_CREW_ACTIONS, catalogEntryFor, describeCrewAction, chargeCrewAction } from '../scripts/engine/crew/vehicle-crew-action-catalog.js';
+import { VEHICLE_CREW_ACTIONS, catalogEntryFor, describeCrewAction, chargeCrewAction, describeActionBudget } from '../scripts/engine/crew/vehicle-crew-action-catalog.js';
 
 // Every button the router offers is classified; nothing is left to be guessed by the template
 const router = readFileSync('scripts/sheets/v2/vehicle-sheet/crew-skill-router.js', 'utf8');
@@ -52,4 +52,12 @@ assert.match(router, /if \(!recordedCrewQuality\(vehicle\)\)/); assert.doesNotMa
 // wiring
 assert.match(router, /chargeCrewAction\(catalogEntry, actor/); assert.match(readFileSync('scripts/sheets/v2/vehicle-sheet/vehicle-crew-assignment-controls.js', 'utf8'), /actionUse: button\.dataset\.use/);
 assert.match(readFileSync('templates/actors/vehicle/v2/partials/vehicle-crew-assignment-panel.hbs', 'utf8'), /action\.categoryLabel/);
+// UI-05: the crew actor's own remaining actions; nothing is invented outside combat
+assert.equal(describeActionBudget(null), null); assert.equal(describeActionBudget(undefined), null);
+const b1 = describeActionBudget({ hasStandardAction: true, hasMoveAction: false, swiftActionsUsed: 1, maxSwiftActions: 1 });
+assert.equal(b1.standard, 'available'); assert.equal(b1.move, 'used'); assert.equal(b1.swiftLeft, 0); assert.equal(b1.label, 'Standard 1 · Move 0 · Swift 0');
+assert.equal(describeActionBudget({ hasStandardAction: false, hasMoveAction: true }).swiftLeft, null, 'unknown swift count is not guessed');
+const bld = readFileSync('scripts/sheets/v2/vehicle-sheet/vehicle-context-builder.js', 'utf8');
+assert.match(bld, /ActionEconomyPersistence\.getTurnState\(crewActor, combat\.id\)/); assert.match(bld, /if \(!inCombat\) return null;/);
+assert.match(readFileSync('templates/actors/vehicle/v2/partials/vehicle-crew-assignment-panel.hbs', 'utf8'), /station\.actionBudget\.label/);
 console.log('vehicle crew action catalog: ok');

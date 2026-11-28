@@ -29,4 +29,12 @@ assert.doesNotMatch(hbs, /\{\{#if resource\.bar\}\}/);
 assert.match(hbs, /data-action="import-vehicle" disabled aria-disabled="true" title="[^"]+"/);
 // UI-07: header copy no longer asserts that no mount anywhere is certified
 assert.doesNotMatch(src, /no installed mounts are certified/);
+// UI-06: read-only readiness from resolved facts; never a promise that the weapon can fire
+panel = buildVehicleWeaponMountPanel(veh({ gunner: { name: 'Lead', uuid: 'Actor.l1' }, 'gunner-2': { name: 'Wing', uuid: 'Actor.w1' } }));
+assert.deepEqual(panel.mounts.map((m) => m.readiness.state), ['staffed', 'staffed']);
+assert.match(panel.mounts[0].readiness.label, /Operator: Lead/);
+panel = buildVehicleWeaponMountPanel(veh({ gunner: null, 'gunner-2': null }));
+assert(panel.mounts.every((m) => m.readiness.state === 'abstract'));
+assert(amb.mounts.every((m) => m.readiness.state === 'needs-station'));
+assert(panel.mounts.every((m) => !/can fire|ready to fire/i.test(m.readiness.label + m.readiness.reason)), 'never promises the weapon can fire');
 console.log('vehicle sheet presentation: ok');

@@ -153,6 +153,11 @@
             <span class="swse-pazaak-slot {{#if this.hasCard}}is-filled{{/if}}"><span class="swse-pazaak-slot__idx">{{this.indexLabel}}</span>{{#if this.hasCard}}<span class="swse-pazaak-played-card swse-pazaak-template-card tone-{{this.card.visualTone}}">{{#if this.card.hasTemplateImage}}<img src="{{this.card.image}}" alt="{{this.card.label}}">{{/if}}<span class="swse-pazaak-template-card__wash"></span><b>{{this.card.visualLabel}}</b><small>{{this.card.valueLabel}}</small></span>{{/if}}</span>
             {{/each}}
           </div>
+          {{#if vm.activeTable.pazaak.opponentSeat.handCount}}
+          <div class="swse-pazaak-hand-backs" role="img" aria-label="{{vm.activeTable.pazaak.opponentSeat.displayName}} holds {{vm.activeTable.pazaak.opponentSeat.handCount}} side cards">
+            {{#each vm.activeTable.pazaak.opponentSeat.hiddenHand}}<span class="swse-pazaak-card-back"></span>{{/each}}
+          </div>
+          {{/if}}
         </article>
         {{/if}}
 

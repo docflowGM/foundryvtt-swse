@@ -30,9 +30,37 @@ function effectiveScore(player = {}) {
   return player.lockedScore != null ? Number(player.lockedScore) : scorePazaakPlayer(player);
 }
 
+/**
+ * Face kind drives the card colours (styles/system/games-pazaak-cards.css): plus = blue, minus = red, plusMinus = blue with a red/blue split,
+ * special (+/- 1 or 2, flip, double, tiebreaker) = gold, main deck = green.
+ */
+export function pazaakFaceKind(card = {}) {
+  switch (card.type) {
+    case 'plus': return 'plus';
+    case 'minus': return 'minus';
+    case 'plusMinus': return 'split';
+    case 'plusMinusRange': case 'flip': case 'double': case 'tiebreaker': return 'special';
+    default: return 'main';
+  }
+}
+
+/** The short text written on the card face (never the long name, which stays available to screen readers). */
+export function pazaakFaceLabel(card = {}, fallback = '') {
+  switch (card.type) {
+    case 'flip': {
+      const m = /(\d+)\s*[\/&]\s*(\d+)/.exec(String(card.shortLabel || card.label || ''));
+      return m ? `${m[1]}&${m[2]}` : String(fallback || card.shortLabel || card.label || '');
+    }
+    case 'double': return 'D';
+    case 'tiebreaker': return '±1T';
+    case 'plusMinusRange': return '1±2';
+    case 'plus': case 'minus': case 'plusMinus': return String(card.shortLabel || card.label || fallback);
+    default: return String(fallback || card.shortLabel || card.label || scoreLabel(card.value));
+  }
+}
+
 function cardVisual(card = {}, label = '') {
-  const tone = cardTone(card);
-  return { image: PAZAAK_CARD_FRONT_IMAGE, backImage: PAZAAK_CARD_BACK_IMAGE, hasTemplateImage: true, visualLabel: label || card.shortLabel || card.label || scoreLabel(card.value), visualTone: tone === 'main' ? 'neutral' : tone };
+  return { image: PAZAAK_CARD_FRONT_IMAGE, backImage: PAZAAK_CARD_BACK_IMAGE, hasTemplateImage: true, visualLabel: pazaakFaceLabel(card, label), visualTone: pazaakFaceKind(card), visualKind: pazaakFaceKind(card) };
 }
 
 function mapTableCard(card = {}) {
@@ -175,6 +203,8 @@ function mapSeat(session = {}, state = {}, seat = {}, currentSeatId = null) {
     hasTableCards: tableCards.length > 0,
     hand: isViewer ? hand.map(card => ({ ...mapHandCard(card, player, canChooseAction), sessionId: session.id, seatId: seat.seatId })) : [],
     handCount: hand.length,
+    // Face-down cards for the opponent's hand row: one per card held, never any card data (the viewer's own hand is mapped separately).
+    hiddenHand: isViewer ? [] : hand.map((_, i) => ({ index: i + 1 })),
     hasHand: isViewer && hand.length > 0,
     showHand: isViewer,
     canAct: canChooseAction,

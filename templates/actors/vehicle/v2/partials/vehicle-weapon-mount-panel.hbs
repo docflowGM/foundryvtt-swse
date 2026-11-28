@@ -22,6 +22,9 @@
                 {{mount.gunner}}
               </span>
             {{/if}}
+            {{#if mount.readiness}}
+              <span class="swse-vehicle-weapon-chip swse-vehicle-weapon-readiness swse-vehicle-weapon-readiness--{{mount.readiness.state}}" title="{{mount.readiness.reason}}">{{mount.readiness.label}}</span>
+            {{/if}}
             {{#if mount.fireControl}}
               <span class="swse-vehicle-weapon-chip">
                 <span class="swse-vehicle-weapon-stat-label">{{localize "SWSE.ActorUI.FireControl"}}</span>
