@@ -205,6 +205,8 @@ function mapSeat(session = {}, state = {}, seat = {}, currentSeatId = null) {
     handCount: hand.length,
     // Face-down cards for the opponent's hand row: one per card held, never any card data (the viewer's own hand is mapped separately).
     hiddenHand: isViewer ? [] : hand.map((_, i) => ({ index: i + 1 })),
+    // Empty hand positions (spent or not yet dealt) so the hand always shows PAZAAK_HAND_SIZE places.
+    handVoids: Array.from({ length: Math.max(0, PAZAAK_HAND_SIZE - hand.length) }, (_, i) => ({ index: hand.length + i + 1 })),
     hasHand: isViewer && hand.length > 0,
     showHand: isViewer,
     canAct: canChooseAction,

@@ -107,161 +107,139 @@
     </div>
     {{/if}}
 
-    <div class="swse-pazaak-board-shell">
-      <aside class="swse-pazaak-rail swse-pazaak-rail--left">
-        {{#if vm.activeTable.pazaak.opponentSeat}}
-        <div class="swse-pazaak-opponent-card">
-          <div class="swse-pazaak-avatar swse-pazaak-avatar--large">
-            {{#if vm.activeTable.pazaak.opponentSeat.hasAvatar}}<img src="{{vm.activeTable.pazaak.opponentSeat.avatar}}" alt="{{vm.activeTable.pazaak.opponentSeat.displayName}}">{{else}}<span>{{vm.activeTable.pazaak.opponentSeat.initial}}</span>{{/if}}
-          </div>
-          <b>{{vm.activeTable.pazaak.opponentSeat.displayName}}</b>
-          <span>{{vm.activeTable.pazaak.opponentSeat.statusLabel}} · {{vm.activeTable.pazaak.opponentSeat.handCount}} hidden side cards</span>
-          {{#if vm.activeTable.pazaak.opponentSeat.isAi}}
-          <small>{{vm.activeTable.pazaak.opponentSeat.aiDifficultyLabel}} AI · {{vm.activeTable.pazaak.opponentSeat.aiFairnessLabel}} · {{vm.activeTable.pazaak.opponentSeat.aiPersonalityLabel}}{{#if vm.activeTable.pazaak.opponentSeat.aiForceSensitive}} · Force-sensitive{{/if}}</small>
-          {{#if vm.activeTable.pazaak.opponentSeat.profession}}<small>{{vm.activeTable.pazaak.opponentSeat.profession}}</small>{{/if}}
-          {{#if vm.activeTable.pazaak.opponentSeat.tableFact}}<small class="swse-pazaak-table-fact">{{vm.activeTable.pazaak.opponentSeat.tableFact}}</small>{{/if}}
-          {{/if}}
-        </div>
-        {{/if}}
-
-        {{#if vm.activeTable.pazaak.hasTableChatter}}
-        <div class="swse-games-chatter swse-pazaak-chatter" aria-label="{{localize 'SWSE.ShellUI.PazaakTableChatter'}}">
-          <span class="swse-games-kicker">{{localize "SWSE.ShellUI.TABLECHATTER"}}</span>
-          {{#each vm.activeTable.pazaak.tableChatter}}
-          <p class="tone-{{this.tone}}"><b>{{#if this.seatLabel}}{{this.seatLabel}}{{else}}{{this.type}}{{/if}}</b> <span>{{this.message}}</span></p>
-          {{/each}}
-        </div>
-        {{/if}}
-      </aside>
-
-      <div class="swse-pazaak-board">
-        {{#if vm.activeTable.pazaak.opponentSeat}}
-        <article class="swse-pazaak-seat-row swse-pazaak-seat-row--opponent {{#if vm.activeTable.pazaak.opponentSeat.isCurrent}}is-current{{/if}} {{#if vm.activeTable.pazaak.opponentSeat.bust}}is-bust{{/if}} {{vm.activeTable.pazaak.opponentSeat.scoreStateClass}}">
-          <header class="swse-pazaak-seat-head">
-            <div class="swse-pazaak-avatar">
-              {{#if vm.activeTable.pazaak.opponentSeat.hasAvatar}}<img src="{{vm.activeTable.pazaak.opponentSeat.avatar}}" alt="{{vm.activeTable.pazaak.opponentSeat.displayName}}">{{else}}<span>{{vm.activeTable.pazaak.opponentSeat.initial}}</span>{{/if}}
-            </div>
-            <div>
-              <b>{{vm.activeTable.pazaak.opponentSeat.displayName}}</b>
-              <span>{{vm.activeTable.pazaak.opponentSeat.statusLabel}} · opponent</span>
-              <span class="swse-pazaak-set-pips">{{#each vm.activeTable.pazaak.opponentSeat.setPips}}<i class="{{#if this.on}}on{{/if}}"></i>{{/each}}</span>
-            </div>
-            <strong>{{vm.activeTable.pazaak.opponentSeat.totalLabel}}<small>{{localize "SWSE.ShellUI.Score"}}</small></strong>
-          </header>
-          <div class="swse-pazaak-slot-row">
-            {{#each vm.activeTable.pazaak.opponentSeat.tableCardSlots}}
-            <span class="swse-pazaak-slot {{#if this.hasCard}}is-filled{{/if}}"><span class="swse-pazaak-slot__idx">{{this.indexLabel}}</span>{{#if this.hasCard}}<span class="swse-pazaak-played-card swse-pazaak-template-card tone-{{this.card.visualTone}}">{{#if this.card.hasTemplateImage}}<img src="{{this.card.image}}" alt="{{this.card.label}}">{{/if}}<span class="swse-pazaak-template-card__wash"></span><b>{{this.card.visualLabel}}</b><small>{{this.card.valueLabel}}</small></span>{{/if}}</span>
-            {{/each}}
-          </div>
-          {{#if vm.activeTable.pazaak.opponentSeat.handCount}}
-          <div class="swse-pazaak-hand-backs" role="img" aria-label="{{vm.activeTable.pazaak.opponentSeat.displayName}} holds {{vm.activeTable.pazaak.opponentSeat.handCount}} side cards">
-            {{#each vm.activeTable.pazaak.opponentSeat.hiddenHand}}<span class="swse-pazaak-card-back"></span>{{/each}}
-          </div>
-          {{/if}}
-        </article>
-        {{/if}}
-
-        <div class="swse-pazaak-midline"><span>Set {{vm.activeTable.pazaak.setNumber}}</span><b>{{localize "SWSE.ShellUI.VS"}}</b><span>Target {{vm.activeTable.pazaak.target}}</span></div>
-
+    <div class="swse-pazaak-arcade">
+      <header class="swse-pazaak-arcade__top">
         {{#if vm.activeTable.pazaak.viewerSeat}}
-        <article class="swse-pazaak-seat-row swse-pazaak-seat-row--viewer {{#if vm.activeTable.pazaak.viewerSeat.isCurrent}}is-current{{/if}} {{#if vm.activeTable.pazaak.viewerSeat.bust}}is-bust{{/if}} {{vm.activeTable.pazaak.viewerSeat.scoreStateClass}}">
-          <header class="swse-pazaak-seat-head">
-            <div class="swse-pazaak-avatar">
-              {{#if vm.activeTable.pazaak.viewerSeat.hasAvatar}}<img src="{{vm.activeTable.pazaak.viewerSeat.avatar}}" alt="{{vm.activeTable.pazaak.viewerSeat.displayName}}">{{else}}<span>{{vm.activeTable.pazaak.viewerSeat.initial}}</span>{{/if}}
-            </div>
-            <div>
-              <b>{{vm.activeTable.pazaak.viewerSeat.displayName}}</b>
-              <span>{{vm.activeTable.pazaak.viewerSeat.statusLabel}} · you</span>
-              <span class="swse-pazaak-set-pips">{{#each vm.activeTable.pazaak.viewerSeat.setPips}}<i class="{{#if this.on}}on{{/if}}"></i>{{/each}}</span>
-            </div>
-            <strong>{{vm.activeTable.pazaak.viewerSeat.totalLabel}}<small>{{localize "SWSE.ShellUI.Score"}}</small></strong>
-          </header>
-          <div class="swse-pazaak-slot-row swse-pazaak-slot-row--viewer">
-            {{#each vm.activeTable.pazaak.viewerSeat.tableCardSlots}}
-            <span class="swse-pazaak-slot {{#if this.hasCard}}is-filled{{/if}}"><span class="swse-pazaak-slot__idx">{{this.indexLabel}}</span>{{#if this.hasCard}}<span class="swse-pazaak-played-card swse-pazaak-template-card tone-{{this.card.visualTone}}">{{#if this.card.hasTemplateImage}}<img src="{{this.card.image}}" alt="{{this.card.label}}">{{/if}}<span class="swse-pazaak-template-card__wash"></span><b>{{this.card.visualLabel}}</b><small>{{this.card.valueLabel}}</small></span>{{/if}}</span>
-            {{/each}}
-          </div>
-        </article>
-        {{/if}}
-      </div>
-
-      <aside class="swse-pazaak-rail swse-pazaak-rail--right">
-        <div class="swse-pazaak-scoreboard swse-pazaak-table-stats">
-          <span>Set {{vm.activeTable.pazaak.setNumber}}</span>
-          <span>Limit {{vm.activeTable.pazaak.tableLimit}}</span>
-          <span>{{vm.activeTable.pazaak.rulesLabel}}</span>
+        <div class="swse-pazaak-arcade__player {{#if vm.activeTable.pazaak.viewerSeat.isCurrent}}is-current{{/if}}"><span class="swse-pazaak-arcade__disc" aria-hidden="true"></span><b>{{vm.activeTable.pazaak.viewerSeat.displayName}}</b></div>
+        {{else}}<div class="swse-pazaak-arcade__player"></div>{{/if}}
+        <div class="swse-pazaak-arcade__scores" aria-label="Scores">
+          {{#if vm.activeTable.pazaak.viewerSeat}}<span class="swse-pazaak-arcade__score {{vm.activeTable.pazaak.viewerSeat.scoreStateClass}}" title="Your total">{{vm.activeTable.pazaak.viewerSeat.totalLabel}}</span>{{/if}}
+          {{#if vm.activeTable.pazaak.opponentSeat}}<span class="swse-pazaak-arcade__score {{vm.activeTable.pazaak.opponentSeat.scoreStateClass}}" title="Opponent total">{{vm.activeTable.pazaak.opponentSeat.totalLabel}}</span>{{/if}}
         </div>
-        {{#if vm.activeTable.pazaak.hasEventLog}}
-        <section class="swse-pazaak-history swse-pazaak-log swse-pazaak-log-rail">
-          <span class="swse-games-kicker">{{localize "SWSE.ShellUI.TABLELOG"}}</span>
-          {{#each vm.activeTable.pazaak.eventLog}}
-          <div class="tone-{{this.tone}}"><b>{{#if this.seatLabel}}{{this.seatLabel}}{{else}}{{this.type}}{{/if}}</b><span>{{this.message}}{{#if this.timeLabel}} · {{this.timeLabel}}{{/if}}</span></div>
-          {{/each}}
+        {{#if vm.activeTable.pazaak.opponentSeat}}
+        <div class="swse-pazaak-arcade__player swse-pazaak-arcade__player--right {{#if vm.activeTable.pazaak.opponentSeat.isCurrent}}is-current{{/if}}"><b>{{vm.activeTable.pazaak.opponentSeat.displayName}}</b><span class="swse-pazaak-arcade__disc" aria-hidden="true"></span></div>
+        {{else}}<div class="swse-pazaak-arcade__player swse-pazaak-arcade__player--right"></div>{{/if}}
+      </header>
+
+      <div class="swse-pazaak-arcade__boards">
+        <section class="swse-pazaak-half swse-pazaak-half--viewer" aria-label="Your table cards">
+          {{#if vm.activeTable.pazaak.viewerSeat}}
+          <div class="swse-pazaak-set-lights" role="img" aria-label="Sets you have won">{{#each vm.activeTable.pazaak.viewerSeat.setPips}}<i class="{{#if this.on}}on{{/if}}"></i>{{/each}}</div>
+          <div class="swse-pazaak-grid">
+              {{#each vm.activeTable.pazaak.viewerSeat.tableCardSlots}}
+              <span class="swse-pazaak-slot {{#if this.hasCard}}is-filled{{/if}}"><span class="swse-pazaak-slot__idx">{{this.indexLabel}}</span>{{#if this.hasCard}}<span class="swse-pazaak-played-card swse-pazaak-template-card tone-{{this.card.visualTone}}">{{#if this.card.hasTemplateImage}}<img src="{{this.card.image}}" alt="{{this.card.label}}">{{/if}}<span class="swse-pazaak-template-card__wash"></span><b>{{this.card.visualLabel}}</b><small>{{this.card.valueLabel}}</small></span>{{/if}}</span>
+              {{/each}}
+          </div>
+          {{/if}}
         </section>
-        {{/if}}
-      </aside>
-    </div>
-
-    {{#if vm.activeTable.pazaak.viewerSeat}}
-    <section class="swse-pazaak-hand-panel swse-pazaak-hand-dock {{#unless vm.activeTable.pazaak.viewerSeat.canAct}}is-waiting{{/unless}}">
-      <div class="swse-pazaak-builder-head swse-pazaak-hand-head">
-        <div>
-          <span class="swse-games-kicker">{{localize "SWSE.ShellUI.YOURSIDEHAND"}}</span>
-          {{#if vm.activeTable.pazaak.viewerSeat.canAct}}<strong>{{localize "SWSE.ShellUI.PlayOneSideCardStandOrEndYour"}}</strong>{{else}}<strong>Waiting for {{vm.activeTable.pazaak.activeSeatLabel}}.</strong>{{/if}}
-        </div>
-        <div class="swse-pazaak-turn-actions">
-          <form data-games-action="pazaak-stand">
-            <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
-            <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
-            <button type="submit" class="swse-games-primary" {{#unless vm.activeTable.pazaak.viewerSeat.canAct}}disabled{{/unless}}>{{localize "SWSE.ShellUI.Stand"}}</button>
-          </form>
-          <form data-games-action="pazaak-end-turn">
-            <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
-            <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
-            <button type="submit" class="swse-games-ghost" {{#unless vm.activeTable.pazaak.viewerSeat.canAct}}disabled{{/unless}}>{{localize "SWSE.ShellUI.EndTurn"}}</button>
-          </form>
-        </div>
-      </div>
-
-      {{#unless vm.activeTable.pazaak.viewerSeat.hasHand}}<p class="swse-pazaak-preview">No side cards left in your hand. You can still stand or end your turn.</p>{{/unless}}
-      <div class="swse-pazaak-hand-grid swse-pazaak-hand-row">
-        {{#each vm.activeTable.pazaak.viewerSeat.hand}}
-        <article class="swse-pazaak-hand-card tone-{{this.tone}} {{#if this.canPlay}}is-playable{{/if}}">
-          <div class="swse-pazaak-card-face swse-pazaak-template-card tone-{{this.visualTone}}">
-            {{#if this.hasTemplateImage}}<img src="{{this.image}}" alt="{{this.label}}">{{/if}}
-            <span class="swse-pazaak-template-card__wash"></span>
-            <b>{{this.visualLabel}}</b>
-            <small>{{this.label}}</small>
+        <section class="swse-pazaak-half swse-pazaak-half--opponent" aria-label="Opponent table cards">
+          {{#if vm.activeTable.pazaak.opponentSeat}}
+          <div class="swse-pazaak-grid">
+              {{#each vm.activeTable.pazaak.opponentSeat.tableCardSlots}}
+              <span class="swse-pazaak-slot {{#if this.hasCard}}is-filled{{/if}}"><span class="swse-pazaak-slot__idx">{{this.indexLabel}}</span>{{#if this.hasCard}}<span class="swse-pazaak-played-card swse-pazaak-template-card tone-{{this.card.visualTone}}">{{#if this.card.hasTemplateImage}}<img src="{{this.card.image}}" alt="{{this.card.label}}">{{/if}}<span class="swse-pazaak-template-card__wash"></span><b>{{this.card.visualLabel}}</b><small>{{this.card.valueLabel}}</small></span>{{/if}}</span>
+              {{/each}}
           </div>
-          {{#if this.previewLabel}}<p class="swse-pazaak-preview">{{this.previewLabel}}</p>{{/if}}
-          <form data-games-action="pazaak-play-side-card">
-            <input type="hidden" name="sessionId" value="{{this.sessionId}}">
-            <input type="hidden" name="seatId" value="{{this.seatId}}">
-            <input type="hidden" name="cardInstanceId" value="{{this.id}}">
-            {{#if this.signOnly}}
-            <button type="submit" class="swse-games-primary swse-pazaak-choice-button" name="sign" value="plus" data-pazaak-choice-value="1" {{#unless this.canPlay}}disabled{{/unless}}>{{localize "SWSE.ShellUI.Play"}}</button>
-            <button type="submit" class="swse-games-ghost swse-pazaak-choice-button" name="sign" value="minus" data-pazaak-choice-value="1" {{#unless this.canPlay}}disabled{{/unless}}>{{localize "SWSE.ShellUI.Play2"}}</button>
-            {{else}}
-              {{#if this.signAndValue}}
-              <button type="submit" class="swse-games-primary swse-pazaak-choice-button" name="sign" value="plus" data-pazaak-choice-value="1" {{#unless this.canPlay}}disabled{{/unless}}>+1</button>
-              <button type="submit" class="swse-games-primary swse-pazaak-choice-button" name="sign" value="plus" data-pazaak-choice-value="2" {{#unless this.canPlay}}disabled{{/unless}}>+2</button>
-              <button type="submit" class="swse-games-ghost swse-pazaak-choice-button" name="sign" value="minus" data-pazaak-choice-value="1" {{#unless this.canPlay}}disabled{{/unless}}>−1</button>
-              <button type="submit" class="swse-games-ghost swse-pazaak-choice-button" name="sign" value="minus" data-pazaak-choice-value="2" {{#unless this.canPlay}}disabled{{/unless}}>−2</button>
-              {{else}}
-              <button type="submit" class="swse-games-primary" {{#unless this.canPlay}}disabled{{/unless}}>{{localize "SWSE.ShellUI.Play3"}}</button>
-              {{/if}}
-            {{/if}}
-          </form>
-        </article>
-        {{/each}}
+          <div class="swse-pazaak-set-lights" role="img" aria-label="Sets the opponent has won">{{#each vm.activeTable.pazaak.opponentSeat.setPips}}<i class="{{#if this.on}}on{{/if}}"></i>{{/each}}</div>
+          {{/if}}
+        </section>
       </div>
-    </section>
-    {{else}}
-    <div class="swse-games-empty">
-      <b>Waiting for {{vm.activeTable.pazaak.activeSeatLabel}}.</b>
-      <span>{{localize "SWSE.ShellUI.YourHandAppearsHereOnceYourSideDeck"}}</span>
+
+      <div class="swse-pazaak-arcade__hands">
+        <section class="swse-pazaak-handbox swse-pazaak-handbox--viewer {{#unless vm.activeTable.pazaak.viewerSeat.canAct}}is-waiting{{/unless}}">
+          <div class="swse-pazaak-hand-titlebar" role="heading" aria-level="3">Player Hand</div>
+          {{#if vm.activeTable.pazaak.viewerSeat}}
+          <div class="swse-pazaak-hand-slots" data-pazaak-hand role="radiogroup" aria-label="Your dealt side cards">
+            {{#each vm.activeTable.pazaak.viewerSeat.hand}}
+            <button type="button" role="radio" aria-checked="false" class="swse-pazaak-hand-card tone-{{this.tone}} {{#if this.canPlay}}is-playable{{/if}}" data-pazaak-hand-card draggable="{{#if this.canPlay}}true{{else}}false{{/if}}" data-card-id="{{this.id}}" data-card-label="{{this.label}}" data-can-play="{{this.canPlay}}" data-sign-only="{{this.signOnly}}" data-sign-and-value="{{this.signAndValue}}" data-preview="{{this.previewLabel}}" data-disabled-reason="{{this.disabledReason}}" title="{{#if this.canPlay}}{{this.label}}{{else}}{{this.disabledReason}}{{/if}}">
+              <span class="swse-pazaak-card-face swse-pazaak-template-card tone-{{this.visualTone}}">
+                {{#if this.hasTemplateImage}}<img src="{{this.image}}" alt="{{this.label}}">{{/if}}
+                <span class="swse-pazaak-template-card__wash"></span>
+                <b>{{this.visualLabel}}</b>
+                <small>{{this.label}}</small>
+              </span>
+            </button>
+            {{/each}}
+            {{#each vm.activeTable.pazaak.viewerSeat.handVoids}}<span class="swse-pazaak-hand-void" aria-hidden="true"></span>{{/each}}
+          </div>
+          {{#unless vm.activeTable.pazaak.viewerSeat.hasHand}}<p class="swse-pazaak-preview">No side cards left in your hand. You can still stand or end your turn.</p>{{/unless}}
+          <form class="swse-pazaak-play-selected" data-games-action="pazaak-play-side-card" data-pazaak-play-selected>
+            <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
+            <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
+            <input type="hidden" name="cardInstanceId" value="">
+            <p class="swse-pazaak-selected-label" data-pazaak-selected-label aria-live="polite">{{#if vm.activeTable.pazaak.viewerSeat.canAct}}Select a card from your hand, or Stand / End Turn.{{else}}Waiting for {{vm.activeTable.pazaak.activeSeatLabel}}.{{/if}}</p>
+            <p class="swse-pazaak-preview" data-pazaak-selected-preview></p>
+            <div class="swse-pazaak-choices" data-pazaak-choices="plain" hidden><button type="submit" class="swse-pazaak-arcade__btn" disabled>Play selected card</button></div>
+            <div class="swse-pazaak-choices" data-pazaak-choices="sign" hidden>
+              <button type="submit" class="swse-pazaak-arcade__btn" name="sign" value="plus" data-pazaak-choice-value="1" disabled>Play as +</button>
+              <button type="submit" class="swse-pazaak-arcade__btn" name="sign" value="minus" data-pazaak-choice-value="1" disabled>Play as −</button>
+            </div>
+            <div class="swse-pazaak-choices" data-pazaak-choices="range" hidden>
+              <button type="submit" class="swse-pazaak-arcade__btn" name="sign" value="plus" data-pazaak-choice-value="1" disabled>+1</button>
+              <button type="submit" class="swse-pazaak-arcade__btn" name="sign" value="plus" data-pazaak-choice-value="2" disabled>+2</button>
+              <button type="submit" class="swse-pazaak-arcade__btn" name="sign" value="minus" data-pazaak-choice-value="1" disabled>−1</button>
+              <button type="submit" class="swse-pazaak-arcade__btn" name="sign" value="minus" data-pazaak-choice-value="2" disabled>−2</button>
+            </div>
+          </form>
+          {{else}}
+          <p class="swse-pazaak-preview">Waiting for {{vm.activeTable.pazaak.activeSeatLabel}}. {{localize "SWSE.ShellUI.YourHandAppearsHereOnceYourSideDeck"}}</p>
+          {{/if}}
+        </section>
+
+        <section class="swse-pazaak-handbox swse-pazaak-handbox--opponent">
+          <div class="swse-pazaak-hand-titlebar" role="heading" aria-level="3">Opponent Hand</div>
+          {{#if vm.activeTable.pazaak.opponentSeat}}
+          <div class="swse-pazaak-hand-slots swse-pazaak-hand-backs" role="img" aria-label="{{vm.activeTable.pazaak.opponentSeat.displayName}} holds {{vm.activeTable.pazaak.opponentSeat.handCount}} side cards">
+            {{#each vm.activeTable.pazaak.opponentSeat.hiddenHand}}<span class="swse-pazaak-card-back"></span>{{/each}}
+            {{#each vm.activeTable.pazaak.opponentSeat.handVoids}}<span class="swse-pazaak-hand-void" aria-hidden="true"></span>{{/each}}
+          </div>
+          {{/if}}
+          {{#if vm.activeTable.pazaak.viewerSeat}}
+          <div class="swse-pazaak-arcade__actions">
+            <form data-games-action="pazaak-end-turn">
+              <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
+              <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
+              <button type="submit" class="swse-pazaak-arcade__btn" {{#unless vm.activeTable.pazaak.viewerSeat.canAct}}disabled{{/unless}}>{{localize "SWSE.ShellUI.EndTurn"}}</button>
+            </form>
+            <form data-games-action="pazaak-stand">
+              <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
+              <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
+              <button type="submit" class="swse-pazaak-arcade__btn" {{#unless vm.activeTable.pazaak.viewerSeat.canAct}}disabled{{/unless}}>{{localize "SWSE.ShellUI.Stand"}}</button>
+            </form>
+            {{#if vm.activeTable.pazaak.canForfeit}}
+            <form data-games-action="pazaak-forfeit" class="swse-pazaak-arcade__forfeit">
+              <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
+              <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
+              <button type="submit" class="swse-pazaak-arcade__btn swse-pazaak-arcade__btn--forfeit">Forfeit Game</button>
+            </form>
+            {{/if}}
+          </div>
+          {{/if}}
+        </section>
+      </div>
+
+      <details class="swse-pazaak-arcade__info">
+        <summary>Table info &amp; log</summary>
+        <div class="swse-pazaak-arcade__info-body">
+          <p><b>Set {{vm.activeTable.pazaak.setNumber}}</b> · Target {{vm.activeTable.pazaak.target}} · Limit {{vm.activeTable.pazaak.tableLimit}} · {{vm.activeTable.pazaak.rulesLabel}}</p>
+          {{#if vm.activeTable.pazaak.opponentSeat}}
+          <p>{{vm.activeTable.pazaak.opponentSeat.displayName}}: {{vm.activeTable.pazaak.opponentSeat.statusLabel}} · sets {{vm.activeTable.pazaak.opponentSeat.setsWon}}{{#if vm.activeTable.pazaak.opponentSeat.isAi}} · {{vm.activeTable.pazaak.opponentSeat.aiDifficultyLabel}} AI · {{vm.activeTable.pazaak.opponentSeat.aiPersonalityLabel}}{{/if}}</p>
+          {{#if vm.activeTable.pazaak.opponentSeat.tableFact}}<p class="swse-pazaak-table-fact">{{vm.activeTable.pazaak.opponentSeat.tableFact}}</p>{{/if}}
+          {{/if}}
+          {{#if vm.activeTable.pazaak.hasTableChatter}}
+          <div class="swse-games-chatter swse-pazaak-chatter" aria-label="{{localize 'SWSE.ShellUI.PazaakTableChatter'}}">
+            {{#each vm.activeTable.pazaak.tableChatter}}<p class="tone-{{this.tone}}"><b>{{#if this.seatLabel}}{{this.seatLabel}}{{else}}{{this.type}}{{/if}}</b> <span>{{this.message}}</span></p>{{/each}}
+          </div>
+          {{/if}}
+          {{#if vm.activeTable.pazaak.hasEventLog}}
+          <section class="swse-pazaak-history swse-pazaak-log swse-pazaak-log-rail">
+            {{#each vm.activeTable.pazaak.eventLog}}
+            <div class="tone-{{this.tone}}"><b>{{#if this.seatLabel}}{{this.seatLabel}}{{else}}{{this.type}}{{/if}}</b><span>{{this.message}}{{#if this.timeLabel}} · {{this.timeLabel}}{{/if}}</span></div>
+            {{/each}}
+          </section>
+          {{/if}}
+        </div>
+      </details>
     </div>
-    {{/if}}
   </section>
   {{/if}}
 

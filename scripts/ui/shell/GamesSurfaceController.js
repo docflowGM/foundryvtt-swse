@@ -6,6 +6,7 @@
  */
 
 import { GameHolonetBridge } from '/systems/foundryvtt-swse/scripts/games/game-holonet-bridge.js';
+import { selectionState, nextHandCardId, canDragCard, performDrop, PAZAAK_DRAG_MIME } from '/systems/foundryvtt-swse/scripts/games/games/pazaak/pazaak-hand-selection.js';
 import { PazaakEngine } from '/systems/foundryvtt-swse/scripts/games/games/pazaak/pazaak-engine.js';
 import { SabaccEngine } from '/systems/foundryvtt-swse/scripts/games/games/sabacc/sabacc-engine.js';
 import { DejarikEngine } from '/systems/foundryvtt-swse/scripts/games/games/dejarik/dejarik-engine.js';
@@ -219,6 +220,8 @@ export class GamesSurfaceController {
         } else this._noteResult(false);
       }, { signal });
     });
+
+    this._bindPazaakHandSelection(surface, signal);
 
     surface.querySelectorAll('form[data-games-action="lock-pazaak-side-deck"]').forEach(form => {
       const checkboxes = Array.from(form.querySelectorAll('[data-pazaak-side-card]'));
@@ -551,6 +554,85 @@ export class GamesSurfaceController {
     } catch (_err) {
       // Presentation cue hooks are best-effort and must never block gameplay.
     }
+  }
+
+  // Player Hand: select a dealt card, then play it from one panel. Selection is UI-only; the play action still goes through the
+  // existing pazaak-play-side-card submit handler and the engine validates it.
+  _bindPazaakHandSelection(surface, signal) {
+    surface.querySelectorAll('[data-pazaak-hand]').forEach(hand => {
+      const root = hand.closest('.swse-pazaak-handbox') ?? surface;
+      const form = root.querySelector('[data-pazaak-play-selected]');
+      if (!form) return;
+      const buttons = Array.from(hand.querySelectorAll('[data-pazaak-hand-card]'));
+      const labelEl = form.querySelector('[data-pazaak-selected-label]');
+      const previewEl = form.querySelector('[data-pazaak-selected-preview]');
+      const idInput = form.querySelector('input[name="cardInstanceId"]');
+      const groups = Object.fromEntries(Array.from(form.querySelectorAll('[data-pazaak-choices]')).map(el => [el.dataset.pazaakChoices, el]));
+      const idleLabel = labelEl?.textContent ?? '';
+      const readCard = b => ({ id: b.dataset.cardId, label: b.dataset.cardLabel, canPlay: b.dataset.canPlay === 'true', signOnly: b.dataset.signOnly === 'true', signAndValue: b.dataset.signAndValue === 'true', preview: b.dataset.preview || '', disabledReason: b.dataset.disabledReason || '' });
+      const cards = () => buttons.map(readCard);
+      let selected = null;
+      const apply = id => {
+        const state = selectionState(cards(), id);
+        selected = state.selectedId;
+        buttons.forEach((b, i) => {
+          const on = b.dataset.cardId === selected;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-checked', String(on));
+          b.tabIndex = on || (!selected && i === 0) ? 0 : -1;
+        });
+        if (idInput) idInput.value = selected ?? '';
+        if (labelEl) labelEl.textContent = selected ? state.label : idleLabel;
+        if (previewEl) previewEl.textContent = selected ? (state.canPlay ? state.preview : state.reason) : '';
+        for (const [mode, el] of Object.entries(groups)) {
+          el.hidden = mode !== state.mode;
+          el.querySelectorAll('button').forEach(btn => { btn.disabled = !state.canPlay; });
+        }
+      };
+      buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.cardId === selected ? null : b.dataset.cardId), { signal }));
+      hand.addEventListener('keydown', ev => {
+        const next = nextHandCardId(cards(), document.activeElement?.dataset?.cardId ?? selected, ev.key);
+        if (!next) return;
+        ev.preventDefault();
+        apply(next);
+        buttons.find(b => b.dataset.cardId === next)?.focus();
+      }, { signal });
+      // Drag and drop: drag a playable card onto your table. Dropping selects it, then plays it (no choice needed) or opens the
+      // sign choice. Nothing is applied until the engine accepts the play; click/keyboard selection remains the touch-friendly path.
+      const half = root.closest('.swse-pazaak-arcade')?.querySelector('.swse-pazaak-half--viewer');
+      let submitting = false;
+      const clearDnd = () => { buttons.forEach(b => b.classList.remove('is-dragging')); half?.classList.remove('is-drop-ready', 'is-over'); };
+      buttons.forEach(b => {
+        b.addEventListener('dragstart', ev => {
+          const card = readCard(b);
+          if (!canDragCard(card) || !ev.dataTransfer) { ev.preventDefault(); return; }
+          ev.dataTransfer.setData(PAZAAK_DRAG_MIME, card.id);
+          ev.dataTransfer.effectAllowed = 'move';
+          apply(card.id);
+          b.classList.add('is-dragging');
+          half?.classList.add('is-drop-ready');
+        }, { signal });
+        b.addEventListener('dragend', clearDnd, { signal });
+      });
+      if (half) {
+        const hasCard = ev => Array.from(ev.dataTransfer?.types ?? []).includes(PAZAAK_DRAG_MIME);
+        half.addEventListener('dragover', ev => { if (!hasCard(ev)) return; ev.preventDefault(); ev.dataTransfer.dropEffect = 'move'; half.classList.add('is-over'); }, { signal });
+        half.addEventListener('dragleave', ev => { if (!half.contains(ev.relatedTarget)) half.classList.remove('is-over'); }, { signal });
+        half.addEventListener('drop', ev => {
+          if (!hasCard(ev)) return;
+          ev.preventDefault();
+          const id = ev.dataTransfer.getData(PAZAAK_DRAG_MIME);
+          clearDnd();
+          performDrop({
+            cards: cards(), id, busy: () => submitting, select: apply,
+            warn: msg => ui?.notifications?.warn?.(msg),
+            focusChoices: mode => groups[mode]?.querySelector('button:not([disabled])')?.focus(),
+            submitPlain: () => { submitting = true; form.requestSubmit(groups.plain?.querySelector('button') ?? undefined); }
+          });
+        }, { signal });
+      }
+      apply(null);
+    });
   }
 
   // Selection order (click order) for the ten-slot tray; presentation only, the engine validates the locked ids.

@@ -60,8 +60,8 @@ const backSvg = readFileSync('assets/cards/pazaak/card-back-opponent.svg', 'utf8
 assert.match(backSvg, /viewBox='0 0 100 140'/); assert.match(backSvg, /<polygon points='50,12 34,27 66,27'/, 'embossed diamond top');
 const vmSrc = readFileSync('scripts/games/games/pazaak/pazaak-view-model.js', 'utf8');
 assert.match(vmSrc, /hiddenHand: isViewer \? \[\] : hand\.map\(\(_, i\) => \(\{ index: i \+ 1 \}\)\)/, 'only an index per card: no card data reaches the opponent row');
-const iOpp = hbs.indexOf('swse-pazaak-seat-row--opponent'), iBacks = hbs.indexOf('swse-pazaak-hand-backs'), iMid = hbs.indexOf('swse-pazaak-midline');
-assert(iOpp < iBacks && iBacks < iMid, 'backs are in the opponent seat row');
+const iOppBox = hbs.indexOf('swse-pazaak-handbox--opponent'), iBacks = hbs.indexOf('swse-pazaak-hand-backs'), iInfo = hbs.indexOf('swse-pazaak-arcade__info');
+assert(iOppBox > 0 && iOppBox < iBacks && iBacks < iInfo, 'backs are in the Opponent Hand box');
 assert.match(hbs, /holds \{\{vm\.activeTable\.pazaak\.opponentSeat\.handCount\}\} side cards/, 'accessible name states the count');
 assert.match(css, /\.swse-pazaak-card-back \{[\s\S]*?card-back-opponent\.svg/);
 // Empty play spaces are dark recessed voids

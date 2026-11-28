@@ -37,3 +37,35 @@ export function nextHandCardId(cards = [], currentId = null, key = '') {
     default: return null;
   }
 }
+
+/** Drag payload type for a hand card. */
+export const PAZAAK_DRAG_MIME = 'application/x-swse-pazaak-card';
+
+/** Only a card the view model marks playable may be dragged (the engine still validates the play). */
+export function canDragCard(card = {}) { return card.canPlay === true; }
+
+/**
+ * What dropping `card` on the player's table means. A card that needs no choice is played; a +/- card is selected so the player picks
+ * the sign; an unplayable card is refused with its reason. Pure: the caller performs the effect.
+ */
+export function dropAction(card) {
+  if (!card) return { action: 'ignore' };
+  if (card.canPlay !== true) return { action: 'refuse', reason: card.disabledReason || 'That card cannot be played right now.' };
+  return { action: choiceModeFor(card) === 'plain' ? 'play' : 'choose', mode: choiceModeFor(card) };
+}
+
+/**
+ * Drop handler logic with injected effects (testable without a DOM). Select first, then play or ask for a choice.
+ * `busy()` guards against a second drop while a play is being submitted. Returns 'played' | 'choose' | 'refused' | 'ignored'.
+ */
+export function performDrop({ cards = [], id = null, select, submitPlain, focusChoices, warn, busy = () => false } = {}) {
+  if (busy()) return 'ignored';
+  const card = (Array.isArray(cards) ? cards : []).find((c) => c && String(c.id) === String(id));
+  const decision = dropAction(card);
+  if (decision.action === 'ignore') return 'ignored';
+  select?.(String(card.id));
+  if (decision.action === 'refuse') { warn?.(decision.reason); return 'refused'; }
+  if (decision.action === 'choose') { focusChoices?.(decision.mode); return 'choose'; }
+  submitPlain?.();
+  return 'played';
+}
