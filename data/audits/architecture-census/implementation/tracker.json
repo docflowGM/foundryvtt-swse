@@ -2470,7 +2470,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2478,9 +2478,11 @@
     "F-MEN-002"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/suggestion-state-flag-scope-bridge.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified: the 'swse' scope is a bridged alias on actors (SWSEActorBase getFlag/setFlag/unsetFlag map it to 'foundryvtt-swse'; reads are canonical-first with a legacy fallback), and SuggestionStateService only writes through ActorEngine.updateActorFlags -> actor.setFlag, so its state is stored under the canonical namespace. No storage defect; changing the constant would add no behavior and risk orphaning pre-bridge data. Cosmetic rename across the ~dozen modules using NS='swse' is left to the broader flag-namespace cleanup. Offline source-contract test only."
   },
   {
    "id": "F-MEN-004",
