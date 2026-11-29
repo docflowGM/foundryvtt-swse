@@ -440,6 +440,20 @@ function applyAutomatedTurnChoice(session, state, seat, player, profile, choice)
   return applySeatEndTurn(session, state, seat, player, profile, choice);
 }
 
+// AI-10 guard: what must still be true after the thinking delay for the automated action to be committed.
+function automatedTurnMarker(state, session) {
+  return { sessionId: session?.id ?? null, phase: state.phase, setNumber: state.setNumber, activeSeatId: state.activeSeatId, eventCount: (state.eventLog ?? []).length, status: session?.status ?? null };
+}
+function isStaleAutomatedTurn(session, marker) {
+  if (!marker.sessionId) return false;
+  const stored = GameSessionStore.getSession(marker.sessionId);
+  if (!stored) return true;
+  const st = stored.gameState;
+  if (!st || st.engine !== 'pazaak') return true;
+  if (stored.status === 'cancelled' || stored.status === 'complete') return true;
+  return st.phase !== marker.phase || st.setNumber !== marker.setNumber || st.activeSeatId !== marker.activeSeatId || (st.eventLog ?? []).length !== marker.eventCount;
+}
+
 async function processAutomatedTurns(session, state) {
   let workingSession = session;
   let guard = 0;
@@ -457,10 +471,22 @@ async function processAutomatedTurns(session, state) {
     const thinkingSession = await persistPazaakSession(workingSession, state, 'active', sessionLogEntry('pazaak-ai-thinking', seat.recipientId || seat.seatId, { seatId: seat.seatId, delayMs: thinking.delayMs }));
     workingSession = thinkingSession || workingSession;
     GameNotificationService.emitSessionUpdated(workingSession, { pazaakPhase: state.phase, action: 'pazaak-ai-thinking' });
+    const marker = automatedTurnMarker(state, workingSession);
     await sleep(Math.max(0, Math.min(Number(thinking.delayMs || 0), 5000)));
+    // AI-10: the table can change while the AI "thinks" (host cancels, a forfeit, a duplicate trigger). Re-read the stored session and
+    // drop the delayed action unless it is still this seat's turn in the same set and nothing else was committed meanwhile.
+    if (isStaleAutomatedTurn(workingSession, marker)) { clearAiThinkingState(state); return { session: workingSession, state, stale: true }; }
     clearAiThinkingState(state);
     const choice = PazaakAi.chooseTurn(player, profile, { nextMainCard: Array.isArray(state.mainDeck) ? state.mainDeck[0] : null, state, session: workingSession });
-    applyAutomatedTurnChoice(workingSession, state, seat, player, profile, choice);
+    const applied = applyAutomatedTurnChoice(workingSession, state, seat, player, profile, choice);
+    // A rejected automated action (for example a second side card) must never spin the loop or consume anything: fall back to End Turn.
+    if (applied && applied.ok === false) {
+      const fallbackPlayer = state.players[seat.seatId];
+      if (fallbackPlayer && !fallbackPlayer.stood && !fallbackPlayer.bust && !fallbackPlayer.filledTable && state.activeSeatId === seat.seatId) {
+        pushPazaakEvent(workingSession, state, 'ai-fallback', seat.seatId, `Automated action rejected (${applied.error || 'illegal'}); ended the turn instead.`, { gmOnly: true, tone: 'warn' });
+        applySeatEndTurn(workingSession, state, seat, fallbackPlayer, profile, {});
+      }
+    }
   }
   clearAiThinkingState(state);
   return { session: workingSession, state };
@@ -493,13 +519,10 @@ function applySeatSideCard(session, state, seat, player, cardInstanceId, choice 
   pushPazaakEvent(session, state, 'play-side-card', seat.seatId, next.lastAction, { cardLabel: label, tone: result.playedCard?.tone || 'card' });
   const status = finalizeTurnStatus(session, state, seat.seatId, { allowRepair: false });
   if (!['bust', 'twenty', 'filled'].includes(status)) {
-    if (!profile) {
-      // Human seat: playing a side card does NOT end the turn. The seat keeps the turn (phase "action-spent": no second side card)
-      // and must explicitly Stand or End Turn. Forced results (bust / 20 / full board) still resolve and advance below.
-      return { ok: true };
-    }
-    next.lastAction = 'Played a side card and ended the turn.';
-    pushPazaakEvent(session, state, 'end-turn', seat.seatId, next.lastAction, { tone: 'turn' });
+    // Turn parity (Pazaak AI spec Phase B): playing a side card does NOT end the turn for ANY seat, human or automated. The seat keeps the
+    // turn (phase "action-spent": no second side card) and must explicitly Stand or End Turn. Forced results (bust / 20 / full board)
+    // still resolve and advance below.
+    return { ok: true };
   }
   advanceTurn(session, state, seat.seatId);
   return { ok: true };
@@ -610,6 +633,7 @@ export class PazaakEngine {
     if (allDecksLocked(session, state)) {
       startNextSet(session, state, state.firstSeatId);
       const processed = await processAutomatedTurns(session, state);
+      if (processed.stale) return { ok: true, stale: true, session: GameSessionStore.getSession(session.id) ?? session };
       workingSession = processed.session || session;
     }
     const updated = await GameSessionStore.upsertSession({ ...workingSession, status: 'active', gameState: state, log: [...(workingSession.log ?? []), sessionLogEntry('pazaak-side-deck-locked', seat.recipientId || seat.seatId, { seatId: seat.seatId })] });
@@ -644,6 +668,8 @@ export class PazaakEngine {
       else return { ok: false, error: 'Unknown Pazaak action.' };
       if (!actionResult.ok) return actionResult;
       const processedAutomated = await processAutomatedTurns(session, state);
+      // A delayed AI action that went stale (cancel, forfeit, another action) is dropped: persist nothing over the newer stored session.
+      if (processedAutomated.stale) return { ok: true, stale: true, session: GameSessionStore.getSession(session.id) ?? session };
       const workingSession = processedAutomated.session || session;
       const updatedStatus = state.phase === 'complete' ? 'complete' : 'active';
       let updated = await persistPazaakSession(workingSession, state, updatedStatus, sessionLogEntry(`pazaak-${normalizedAction}`, seat.recipientId || seat.seatId, { seatId: seat.seatId }));

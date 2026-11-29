@@ -111,12 +111,13 @@ export class PazaakAi {
       return { type: 'end-turn', forcedBust: true };
     }
     if (score === PAZAAK_TARGET) return { type: 'stand', exactTwenty: true };
-    if (player.sideCardPlayedThisTurn) return { type: 'end-turn', actionSpent: true };
 
     const standMod = getPazaakPersonalityModifier(profile.personality, 'standThreshold', 0);
     const riskMod = getPazaakPersonalityModifier(profile.personality, 'riskTolerance', 0);
     let standAt = (fairness.houseEdge ? Math.max(18, difficulty.standAt) : difficulty.standAt) + standMod;
     standAt = Math.max(14, Math.min(PAZAAK_TARGET, standAt));
+    // After its one side card the AI chooses Stand or End Turn like a human does (turn parity). Same threshold rule as before; no new strategy.
+    if (player.sideCardPlayedThisTurn) return score >= standAt && score <= PAZAAK_TARGET ? { type: 'stand', afterSideCard: true } : { type: 'end-turn', actionSpent: true };
 
     const nextMainCard = context?.nextMainCard || null;
     if (profile.forceSensitive && nextMainCard && Math.random() < Math.max(0, Math.min(1, profile.forceSensitivityChance))) {
