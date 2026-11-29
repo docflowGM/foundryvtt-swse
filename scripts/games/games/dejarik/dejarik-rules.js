@@ -42,6 +42,17 @@ export function legalAttackTargets(state = {}, attacker = {}) {
   return alivePieces(state).filter(defender => canAttackPiece(attacker, defender, state).ok);
 }
 
+function isSkirmishState(state = {}) {
+  return normalizeDejarikRulesMode(state?.rulesMode || state?.metadata?.dejarikRulesMode) !== DEJARIK_RULES_MODES.CLASSIC;
+}
+
+// DJ-RD-010 (owner-approved): in Skirmish a ranged attack (distance > 1) needs a valid unobstructed straight line: the same ray or the same ring.
+// A target reachable only along a bent shortest path (different ring AND different ray) cannot be attacked from range.
+export function isStraightAttackLine(fromId, toId) {
+  const from = parseSpaceId(fromId); const to = parseSpaceId(toId);
+  return Boolean(from && to && (from.ray === to.ray || from.ring === to.ring));
+}
+
 export function canMovePiece(state = {}, piece = {}, toSpaceId = '') {
   const destination = String(toSpaceId || '');
   if (!piece || piece.defeated) return { ok: false, error: 'Piece is defeated.' };
@@ -50,7 +61,8 @@ export function canMovePiece(state = {}, piece = {}, toSpaceId = '') {
   if (occupiedSpaces(state, piece.id).has(destination)) return { ok: false, error: 'Destination is occupied.' };
   const reachable = reachableSpaces(piece.spaceId, piece.mov, occupiedSpaces(state, piece.id));
   if (!reachable.includes(destination)) return { ok: false, error: 'Destination is out of movement range.' };
-  if (piece.previousSpaceId && destination === piece.previousSpaceId && piece.ability !== 'skitter') return { ok: false, error: 'A piece cannot immediately retreat to the space it just left.' };
+  // DJ-RD-010 (owner-approved): the no-immediate-backtrack restriction covers the same piece's next movement only and is a Skirmish house rule; Classic has no such restriction.
+  if (isSkirmishState(state) && piece.previousSpaceId && destination === piece.previousSpaceId && piece.ability !== 'skitter') return { ok: false, error: 'A piece cannot immediately retreat to the space it just left.' };
   return { ok: true };
 }
 
@@ -104,6 +116,9 @@ export function canAttackPiece(attacker = {}, defender = {}, state = null) {
   const distance = boardDistance(attacker.spaceId, defender.spaceId);
   if (!Number.isFinite(distance)) return { ok: false, error: 'Target is not reachable on this board.' };
   if (distance > attackRangeForPiece(attacker)) return { ok: false, error: 'Target is out of range.' };
+  if (state && isSkirmishState(state) && distance > 1 && !isStraightAttackLine(attacker.spaceId, defender.spaceId)) {
+    return { ok: false, error: 'Ranged attacks need a straight line (the same ray or ring).', distance };
+  }
   if (state) {
     const line = hasAttackLineOfSight(state, attacker, defender);
     if (!line.ok) return { ok: false, error: 'Line of sight is blocked.', blockedBy: line.blockedBy, distance, path: line.path };
