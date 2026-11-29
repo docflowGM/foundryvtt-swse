@@ -12,6 +12,7 @@ import { HolonetPreferences } from '../holonet-preferences.js';
 import { DroidSource } from '../sources/droid-source.js';
 import { HolonetAudience } from '../contracts/holonet-audience.js';
 import { SOURCE_FAMILY } from '../contracts/enums.js';
+import { hasAnyChangedPath } from './changed-path.js';
 
 export class DroidEmitter {
   static #initialized = false;
@@ -32,14 +33,14 @@ export class DroidEmitter {
 
   static async onUpdateActor(actor, changes, options, userId) {
     // Only process droids
-    if (!actor.system?.isDroid) return;
+    if (actor.type !== 'droid' && !actor.system?.isDroid) return;
 
     // Skip if owned by NPC (only notify players of their own droids)
     const ownerUser = game.users?.find(u => u.character?.id === actor.system?.ownedBy);
     if (!ownerUser) return;
 
     // Skip if no HP data changed
-    if (!changes['system.hp']?.value && !changes['system.hp']?.max) return;
+    if (!hasAnyChangedPath(changes, ['system.hp.value', 'system.hp.max'])) return;
 
     const previousHp = this.#previousHpState.get(actor.id) ?? actor.system?.hp?.value ?? 0;
     const currentHp = actor.system?.hp?.value ?? 0;

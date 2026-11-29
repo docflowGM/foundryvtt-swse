@@ -5683,15 +5683,17 @@
    "auditStatus": "confirmed",
    "wave": 6,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/holonet-emitter-change-diff.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Fixed: the droid/ship/follower emitters read flattened keys (changes['system.hp']) from Foundry's EXPANDED updateActor diff and never detected a change; they now read either shape through scripts/holonet/emitters/changed-path.js (a drop to 0 HP also counts now; droid actors are recognised by type as the calculators do). NOT fixed: the owner guards use fields nothing else writes (droid `system.ownedBy`, ship `system.attachedTo`; the real owner fields are system.ownedByActorId/ownedByActorName), so those two emitters can still return early at the owner check. Choosing the canonical owner relationship (and the HP schema for ships: system.hp vs system.hull, see HULL-HP) needs a decision/census; not guessed. Offline test only; Foundry acceptance not run."
   },
   {
    "id": "F-SPC-002",
