@@ -10,7 +10,7 @@
  *    game rule.
  *  - Rules, dice, ranking, pot/carry/split, ante and wager policy are untouched: legal actions are derived from the engine's own limits.
  */
-import { evaluateHintaroRoll, getHintaroDieFaces, getHintaroRegularDieFaces } from './hintaro-rules.js';
+import { HINTARO_RULES_VERSION, evaluateHintaroRoll, getHintaroDieFaces, getHintaroRegularDieFaces } from './hintaro-rules.js';
 
 export const HINTARO_AI_VERSION = 1;
 
@@ -61,6 +61,8 @@ export function buildHintaroObservation(session, state, seatId) {
   return deepFreeze({
     version: HINTARO_AI_VERSION,
     phase: state?.phase ?? '',
+    // The round's stamped rules version (HIN-RD-008): a saved pre-ruling round is estimated with the dice it was actually dealt under.
+    rulesVersion: Number(state?.rulesVersion) >= 2 ? Number(state.rulesVersion) : 1,
     round: num(state?.round),
     ante: num(state?.ante, 10),
     pot: num(state?.pot),
@@ -89,28 +91,27 @@ export function legalHintaroBettingActions(obs) {
   return actions;
 }
 
-const FACES = () => ({ regular: getHintaroRegularDieFaces(), special: getHintaroDieFaces() });
 
 /** Expected rank of a symbol set over every equally likely special-die face (Easy's view: its own roll only). */
-export function expectedOwnRank(symbols) {
-  const special = getHintaroDieFaces();
-  return special.reduce((total, face) => total + evaluateHintaroRoll(symbols, face).rank, 0) / special.length;
+export function expectedOwnRank(symbols, version = HINTARO_RULES_VERSION) {
+  const special = getHintaroDieFaces(version);
+  return special.reduce((total, face) => total + evaluateHintaroRoll(symbols, face, version).rank, 0) / special.length;
 }
 
-function bestRerollIndex(dice) {
-  const { regular } = FACES();
-  const current = expectedOwnRank(dice.flat());
+function bestRerollIndex(dice, version = HINTARO_RULES_VERSION) {
+  const regular = getHintaroRegularDieFaces(version);
+  const current = expectedOwnRank(dice.flat(), version);
   let best = { index: -1, score: current };
   dice.forEach((_die, index) => {
-    const score = regular.reduce((sum, face) => { const copy = dice.map(d => [...d]); copy[index] = face; return sum + expectedOwnRank(copy.flat()); }, 0) / regular.length;
+    const score = regular.reduce((sum, face) => { const copy = dice.map(d => [...d]); copy[index] = face; return sum + expectedOwnRank(copy.flat(), version); }, 0) / regular.length;
     if (score > best.score + 0.1) best = { index, score };
   });
   return best.index;
 }
 
-function variantsFor(dice, index) {
+function variantsFor(dice, index, version = HINTARO_RULES_VERSION) {
   if (index < 0) return [dice];
-  return getHintaroRegularDieFaces().map(face => { const copy = dice.map(d => [...d]); copy[index] = face; return copy; });
+  return getHintaroRegularDieFaces(version).map(face => { const copy = dice.map(d => [...d]); copy[index] = face; return copy; });
 }
 
 /**
@@ -120,17 +121,18 @@ function variantsFor(dice, index) {
  * count is within `budget`, otherwise sampled with the supplied random source.
  */
 export function evaluateHintaroPosition(obs, { rerollIndex = -1, opponents = 'keep', rng = Math.random, budget = 4000 } = {}) {
-  const special = getHintaroDieFaces();
-  const selfVariants = variantsFor(obs.self.dice, rerollIndex);
+  const version = obs.rulesVersion ?? HINTARO_RULES_VERSION;
+  const special = getHintaroDieFaces(version);
+  const selfVariants = variantsFor(obs.self.dice, rerollIndex, version);
   const oppVariants = obs.opponents.map(opp => {
     if (opponents !== 'best-reroll' || opp.rerolled || opp.kept) return [opp.dice];
-    return variantsFor(opp.dice, bestRerollIndex(opp.dice));
+    return variantsFor(opp.dice, bestRerollIndex(opp.dice, version), version);
   });
   const total = selfVariants.length * oppVariants.reduce((n, v) => n * v.length, 1) * special.length;
   let win = 0, tie = 0, loss = 0, carry = 0, share = 0, count = 0;
   const score = (selfDice, oppDice, face) => {
-    const mine = evaluateHintaroRoll(selfDice.flat(), face).rank;
-    const ranks = oppDice.map(d => evaluateHintaroRoll(d.flat(), face).rank);
+    const mine = evaluateHintaroRoll(selfDice.flat(), face, version).rank;
+    const ranks = oppDice.map(d => evaluateHintaroRoll(d.flat(), face, version).rank);
     const top = Math.max(mine, ...ranks, 0);
     count += 1;
     if (top === 0) { carry += 1; return; }
@@ -170,7 +172,7 @@ export function chooseHintaroReroll(obs, profile, rng = Math.random) {
   const mistake = () => { const pick = options[Math.min(options.length - 1, Math.floor(num(rng(), 0) * options.length))]; return pick.index < 0 ? { type: 'keep-roll', reason: 'mistake' } : { type: 'reroll-die', dieIndex: pick.index, reason: 'mistake' }; };
   if (tier.model === 'rank') { // Easy: its own expected rank only
     if (mistakeRate > 0 && num(rng(), 1) < mistakeRate) return mistake();
-    const index = bestRerollIndex(dice);
+    const index = bestRerollIndex(dice, obs.rulesVersion ?? HINTARO_RULES_VERSION);
     return index < 0 ? { type: 'keep-roll', reason: 'rank' } : { type: 'reroll-die', dieIndex: index, reason: 'rank' };
   }
   let best = { index: -1, value: -Infinity, est: null };
@@ -195,7 +197,7 @@ export function chooseHintaroBetting(obs, profile, rng = Math.random) {
   const fallback = () => (toCall > 0 ? (has('drop') ?? has('call-bet')) : has('check'));
 
   if (tier.model === 'rank') { // Easy: simple roll-strength heuristics (no pot odds, no raises)
-    const rank = evaluateHintaroRoll(obs.self.dice.flat(), null).rank;
+    const rank = evaluateHintaroRoll(obs.self.dice.flat(), null, obs.rulesVersion ?? HINTARO_RULES_VERSION).rank;
     const bold = BOLD_EASY.has(profile?.personality); const cautious = CAUTIOUS_EASY.has(profile?.personality);
     const easyMistake = mistakeRateOf(profile, tier);
     if (easyMistake > 0 && num(rng(), 1) < easyMistake) {

@@ -4549,4 +4549,4 @@ The owner confirmed the committed ORSL matrix matches the PDF and supplied recom
 | SAB-RD-015 | Page 2 "ORSL Rules" is the exclusive gameplay authority for `corellian-spike-orsl-v1.1`; the other three variants stay separate. | |
 | SAB-RD-016 | No all-in or side pots; a player unable to call must fold; reserve credits for the printed fold penalty; no negative balances; keep the approved safe-abort when the deck cannot complete a required operation. | |
 
-Also recorded as a standing technical issue (no ruling needed): the Hintaro AI still estimates a saved version-1 round with current-rules dice; it should use the round's stamped version.
+Also recorded as a standing technical issue (no ruling needed): the Hintaro AI estimated a saved version-1 round with current-rules dice. Resolved in the commit that adds `tests/hintaro-ai-stamped-version.test.mjs`: the observation carries the round's stamped rules version and every AI estimate uses that version's faces and ranking.

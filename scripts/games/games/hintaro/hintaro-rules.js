@@ -101,13 +101,15 @@ const LEGACY_V1_HINTARO_FACES = Object.freeze([
 ]);
 
 /** The six equally likely regular-die faces (copies; each is an array of 0-2 symbols). For the AI's expectation and for tests. */
-export function getHintaroRegularDieFaces() {
+export function getHintaroRegularDieFaces(version = HINTARO_RULES_VERSION) {
+  // Version 1 (saved in-flight hands): a die was two single-symbol cubes, so four equally likely two-symbol outcomes.
+  if (version < 2) return [[HINTARO_SYMBOLS.TUKAR, HINTARO_SYMBOLS.TUKAR], [HINTARO_SYMBOLS.TUKAR, HINTARO_SYMBOLS.KULRO], [HINTARO_SYMBOLS.KULRO, HINTARO_SYMBOLS.TUKAR], [HINTARO_SYMBOLS.KULRO, HINTARO_SYMBOLS.KULRO]];
   return REGULAR_FACES.map(face => [...face]);
 }
 
 /** The six equally likely special-die faces (copies). */
-export function getHintaroDieFaces() {
-  return HINTARO_FACES.map(face => ({ ...face, symbols: [...face.symbols] }));
+export function getHintaroDieFaces(version = HINTARO_RULES_VERSION) {
+  return (version < 2 ? LEGACY_V1_HINTARO_FACES : HINTARO_FACES).map(face => ({ ...face, symbols: [...face.symbols] }));
 }
 
 function randomIndex(length) {
