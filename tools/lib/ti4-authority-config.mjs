@@ -124,7 +124,7 @@ export const FAMILIES = Object.freeze({
     ],
     authorityFiles: [
       '^scripts/engine/crew/ally-assignment-service\\.js$',
-      '^scripts/apps/progression-framework/adapters/follower-mutation-transaction\\.js$',
+      '^scripts/engine/followers/follower-mutation-transaction\\.js$',
       '^scripts/apps/follower-creator\\.js$',
       '^scripts/engine/crew/follower-slot-service\\.js$'
     ]

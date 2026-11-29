@@ -22,7 +22,7 @@ const { projectInitialInstallation, stableInstanceId } = await import('../script
 const { auditAppendageMirror, listLedgerInstances, isValidInstanceId } = await import('../scripts/domain/droids/droid-appendage-instance.js');
 const schema = await import('../scripts/data/droid-part-schema.js');
 const { collectInstalledComponentEvidence, listConfirmedHostInstances, resolveDroidPartQuoteDetailed } = schema;
-const { runFollowerMutationTransaction } = await import('../scripts/apps/progression-framework/adapters/follower-mutation-transaction.js');
+const { runFollowerMutationTransaction } = await import('../scripts/engine/followers/follower-mutation-transaction.js');
 
 let n = 0;
 const ok = m => console.log(`  [${++n}] ${m} OK`);

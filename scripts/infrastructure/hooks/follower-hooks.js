@@ -2,7 +2,7 @@ import { getFollowerTalentConfig } from "/systems/foundryvtt-swse/scripts/engine
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FollowerManager } from "/systems/foundryvtt-swse/scripts/apps/follower-manager.js";
 import { MinionManager } from "/systems/foundryvtt-swse/scripts/apps/minion-manager.js";
-import { runFollowerMutationTransaction } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js";
+import { runFollowerMutationTransaction } from "/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js";
 import { RECRUITING_TALENTS, followerCapLimit, canAddRecruitingSlot, evaluateFollowerCap, FOLLOWER_MAX_SETTING } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-house-rules.js";
 import { withFollowerSlotLock } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-lock.js";
 import { isFollowerSlotOccupied, resolveFollowerSlotActorId } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-occupancy.js";

@@ -24,7 +24,7 @@ const setPath = (o, p, v) => { const parts = p.split('.'); let t = o; for (let i
 
 // ------------------------------------------------------------------------------------------------ 3.1 TX-11: the follower runner honors failure VALUES
 {
-  const { runFollowerMutationTransaction } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js');
+  const { runFollowerMutationTransaction } = await import('/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js');
   const log = [];
   const step = (name, commitResult, rollbackResult = undefined) => ({ name, commit: async () => { log.push(`commit:${name}`); return commitResult; }, rollback: async () => { log.push(`rollback:${name}`); return rollbackResult; } });
   // a commit that RETURNS { ok:false } / { success:false } / false is a failed step; earlier steps are rolled back, later ones never run

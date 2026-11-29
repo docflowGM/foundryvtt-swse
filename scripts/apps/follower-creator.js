@@ -35,7 +35,7 @@ import {
     buildFollowerUnlinkOwnerUpdate,
     buildFollowerSlotUpdate,
     clearFollowerSlotByActorId
-} from "/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js";
+} from "/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js";
 import {
     choiceArray,
     uniqueList,

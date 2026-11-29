@@ -9,7 +9,7 @@ import {
   buildFollowerSlotUpdate,
   clearFollowerSlotByActorId,
   buildFlagRestorationPatch
-} from '../scripts/apps/progression-framework/adapters/follower-mutation-transaction.js';
+} from '../scripts/engine/followers/follower-mutation-transaction.js';
 import { ActorEngine as FakeActorEngine, resetFakeActorEngine, fakeActorEngineCallLog } from './helpers/foundry-shim/fakes/actor-engine.fake.mjs';
 
 // MUTATION-GOVERNANCE ADDENDUM (Phase 6 follow-up).
