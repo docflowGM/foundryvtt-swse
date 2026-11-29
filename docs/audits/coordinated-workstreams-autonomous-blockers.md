@@ -31,3 +31,12 @@ Everything marked OFFLINE_TESTED. Layout/CSS tasks additionally need computed-st
 
 ## VC-12 — source-accurate dogfight entry point
 - Blocked on: verified printed dogfight rules (Core p.171 as quoted in the vehicle-crew audit) and a design for an actor-aware (assigned pilot) entry; not on a rules ruling yet, but the details (adjacency, scale eligibility, restriction list, disengagement) must be source-verified before code. The legacy non-Core path is isolated and deprecated, not removed (macro/global compatibility policy undecided).
+
+## VC-08 — published operator groups into the station model
+- Blocked on a design decision, not code: certified mounts seal to `operatorRole` (e.g. `gunner`), the attack preflight forces that exact station, and `tests/vehicle-universal-phase4e-p4c-crew.test.mjs` pins "no dynamic gunner stations from published attack groups" across 429 imported identities. Projecting multi-gunner batteries would require certified mounts to be able to seal to `gunner-N` (and a source-verified station count), which is a model change plus source verification. Not guessed.
+
+## UI-11-18-SPEC — vehicle sheet UI-11/12/14/15/16/18
+- The original audit entries (IA/disclosure, responsive, modularity, performance, naming) are not present in the repository, in `docs/audits`, or in the readable session transcript, so their acceptance criteria cannot be reconstructed without inventing them. Needs the original vehicle-sheet audit text.
+
+## HOLOCOM-UX — player and GM Holocom redesign
+- Discovery: tracked files contain no player-facing inbox/conversation surface (only the GM datapad `messages-panel.hbs`, the Allies surface, and `HolonetMessengerService`/related services). The directive's list (inbox/conversations, empty-inbox, recipient discovery, party channels, job board, personas, attachments, transfers, secret comms, drafts/unread/refresh) is a new surface and flows on top of the preserved messenger authority. Needs owner design direction and the originally assigned designs; not started.
