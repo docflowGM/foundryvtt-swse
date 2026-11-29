@@ -9,6 +9,7 @@ import {
   buildOpeningHand,
   buildPazaakMainDeck,
   drawMainCard,
+  PazaakDeckExhaustedError,
   PAZAAK_HAND_SIZE,
   PAZAAK_SETS_TO_WIN,
   PAZAAK_SIDE_DECK_SIZE,
@@ -148,10 +149,17 @@ function updateScores(state) {
 
 function drawPazaakMainCardForState(state) {
   state.mainDeck = Array.isArray(state.mainDeck) ? state.mainDeck.filter(Boolean) : [];
-  if (!state.mainDeck.length) state.mainDeck = buildPazaakMainDeck();
-  const drawn = drawMainCard(state.mainDeck);
+  // PZ-RD-009: no silent replacement deck. drawMainCard throws PazaakDeckExhaustedError on an empty deck; add the match context for diagnosis.
+  let drawn;
+  try { drawn = drawMainCard(state.mainDeck); } catch (err) {
+    if (err instanceof PazaakDeckExhaustedError) {
+      err.context = { setNumber: state.setNumber, activeSeatId: state.activeSeatId, tableCounts: Object.fromEntries(Object.entries(state.players ?? {}).map(([id, p]) => [id, (p.tableCards ?? []).length])), discardCount: (state.discard ?? []).length };
+      err.message = `The Pazaak main deck is empty in set ${state.setNumber}; with at most nine table cards per player this cannot happen in a valid two-player match.`;
+    }
+    throw err;
+  }
   state.mainDeck = Array.isArray(drawn.mainDeck) ? drawn.mainDeck.filter(Boolean) : [];
-  if (!drawn.card) throw new Error('Pazaak main deck could not provide a card.');
+  if (!drawn.card) throw new PazaakDeckExhaustedError();
   return drawn.card;
 }
 
@@ -458,6 +466,14 @@ async function processAutomatedTurns(session, state) {
   return { session: workingSession, state };
 }
 
+// PZ-RD-009: an exhausted main deck is reported explicitly. The stored session is left exactly as it was (the working state is a clone and
+// is never persisted), nothing is regenerated or discarded, and the failure is logged for investigation.
+function deckExhaustedResult(session, err) {
+  console.error('[SWSE Pazaak] Main deck exhausted (invalid state):', err.context ?? {}, err);
+  globalThis.ui?.notifications?.error?.(err.message);
+  return { ok: false, code: 'PAZAAK_DECK_EXHAUSTED', error: err.message, context: err.context ?? {}, session };
+}
+
 function sessionLogEntry(type, by, extra = {}) { return { id: randomId('log'), at: now(), type, by, ...extra }; }
 function otherPlayableSeat(session, seatId) { return playableSeats(session.seats).find(seat => seat.seatId !== seatId && seat.status !== 'forfeited') ?? null; }
 async function persistPazaakSession(session, state, status, logEntry) { return GameSessionStore.upsertSession({ ...session, status, gameState: state, log: [...(session.log ?? []), logEntry].filter(Boolean) }); }
@@ -620,19 +636,24 @@ export class PazaakEngine {
     if (state.activeSeatId !== seat.seatId) return { ok: false, error: 'It is not this seat\'s turn.' };
     if (player.stood || player.bust || player.filledTable) return { ok: false, error: 'This seat has already finished the set.' };
     if (!player.turnDrawn) return { ok: false, error: 'Mandatory draw has not resolved for this turn.' };
-    let actionResult = { ok: true };
-    if (normalizedAction === 'play-side-card') actionResult = applySeatSideCard(session, state, seat, player, String(payload.cardInstanceId || payload.cardId || ''), payload.choice || {});
-    else if (normalizedAction === 'stand') actionResult = applySeatStand(session, state, seat, player, null, payload);
-    else if (normalizedAction === 'end-turn') actionResult = applySeatEndTurn(session, state, seat, player, null, payload);
-    else return { ok: false, error: 'Unknown Pazaak action.' };
-    if (!actionResult.ok) return actionResult;
-    const processedAutomated = await processAutomatedTurns(session, state);
-    const workingSession = processedAutomated.session || session;
-    const updatedStatus = state.phase === 'complete' ? 'complete' : 'active';
-    let updated = await persistPazaakSession(workingSession, state, updatedStatus, sessionLogEntry(`pazaak-${normalizedAction}`, seat.recipientId || seat.seatId, { seatId: seat.seatId }));
-    if (updatedStatus === 'complete' && GameCreditEscrowService.isCreditWager(updated)) updated = (await GameCreditEscrowService.settleSession(updated, { winnerSeatId: state.winnerSeatId, reason: `${seatLabel(updated, state.winnerSeatId)} wins ${updated.title || 'Pazaak'}` })).session || updated;
-    GameNotificationService.emitSessionUpdated(updated, { pazaakPhase: updated.gameState?.phase, action: `pazaak-${normalizedAction}` });
-    return { ok: true, session: updated };
+    try {
+      let actionResult = { ok: true };
+      if (normalizedAction === 'play-side-card') actionResult = applySeatSideCard(session, state, seat, player, String(payload.cardInstanceId || payload.cardId || ''), payload.choice || {});
+      else if (normalizedAction === 'stand') actionResult = applySeatStand(session, state, seat, player, null, payload);
+      else if (normalizedAction === 'end-turn') actionResult = applySeatEndTurn(session, state, seat, player, null, payload);
+      else return { ok: false, error: 'Unknown Pazaak action.' };
+      if (!actionResult.ok) return actionResult;
+      const processedAutomated = await processAutomatedTurns(session, state);
+      const workingSession = processedAutomated.session || session;
+      const updatedStatus = state.phase === 'complete' ? 'complete' : 'active';
+      let updated = await persistPazaakSession(workingSession, state, updatedStatus, sessionLogEntry(`pazaak-${normalizedAction}`, seat.recipientId || seat.seatId, { seatId: seat.seatId }));
+      if (updatedStatus === 'complete' && GameCreditEscrowService.isCreditWager(updated)) updated = (await GameCreditEscrowService.settleSession(updated, { winnerSeatId: state.winnerSeatId, reason: `${seatLabel(updated, state.winnerSeatId)} wins ${updated.title || 'Pazaak'}` })).session || updated;
+      GameNotificationService.emitSessionUpdated(updated, { pazaakPhase: updated.gameState?.phase, action: `pazaak-${normalizedAction}` });
+      return { ok: true, session: updated };
+    } catch (err) {
+      if (err instanceof PazaakDeckExhaustedError) return deckExhaustedResult(session, err);
+      throw err;
+    }
   }
 
   static async #cancelSession(session, state, payload = {}, requesterId = null) {
