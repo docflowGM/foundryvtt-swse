@@ -5,7 +5,7 @@ import { GameCreditEscrowService } from '../../wagers/game-credit-escrow-service
 import { GameOpponentProfileService } from '../../game-opponent-profile-service.js';
 import { HolonetSocketService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-socket-service.js';
 import { buildGameAiProfile } from '../../ai/game-ai-profile-service.js';
-import { compareHintaroEvaluations, evaluateHintaroRoll, normalizeHintaronMode, rollHintaroDie, rollHintaroPlayerDice, rollHintaroRegularDieSymbols } from './hintaro-rules.js';
+import { compareHintaroEvaluations, evaluateHintaroRoll, getHintaroDieFaces, getHintaroRegularDieFaces, normalizeHintaronMode, rollHintaroDie, rollHintaroPlayerDice, rollHintaroRegularDieSymbols } from './hintaro-rules.js';
 
 function clone(value) {
   if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value);
@@ -373,19 +373,24 @@ function applyBettingAction(session, state, seat, action, payload = {}) {
   }
   return { ok: false, error: 'Unknown Hintaro betting action.' };
 }
+// Expected rank of a symbol set over every equally likely special-die face, resolved through the one rules evaluator (no private ranking).
+function expectedRankOverHintaroDie(symbols) {
+  const faces = getHintaroDieFaces();
+  return faces.reduce((total, face) => total + evaluateHintaroRoll(symbols, face).rank, 0) / faces.length;
+}
+// Expected rank if cube `index` is rerolled: all six equally likely regular faces x all six special-die faces.
 function expectedRankForDie(player, index) {
-  const faces = [['tukar', 'tukar'], ['tukar', 'kulro'], ['kulro', 'tukar'], ['kulro', 'kulro']];
+  const faces = getHintaroRegularDieFaces();
   let total = 0;
   for (const face of faces) {
     const dice = Array.isArray(player.dice) && player.dice.length ? player.dice.map(die => [...die]) : [player.symbols?.slice(0, 2) || [], player.symbols?.slice(2, 4) || []];
     dice[index] = face;
-    const symbols = dice.flat();
-    total += evaluateHintaroRoll(symbols, null).rank;
+    total += expectedRankOverHintaroDie(dice.flat());
   }
   return total / faces.length;
 }
 function chooseAiReroll(player) {
-  const current = evaluateHintaroRoll(player.symbols || [], null).rank;
+  const current = expectedRankOverHintaroDie(player.symbols || []);
   let best = { index: -1, score: current };
   const diceCount = Array.isArray(player.dice) && player.dice.length ? player.dice.length : 2;
   for (let i = 0; i < diceCount; i += 1) {

@@ -49,7 +49,7 @@
               {{#each this.dice}}
               <span class="swse-hintaro-cube {{this.cssClass}}" data-hintaro-roll-id="t:{{this.rollId}}" data-hintaro-roll-key="{{this.rollKey}}">
                 <b>Die {{this.displayIndex}}</b>
-                <small>{{#each this.symbols}}<i class="{{this.cssClass}}">{{this.glyph}}</i>{{/each}}</small>
+                <small>{{#each this.symbols}}<i class="{{this.cssClass}}">{{this.glyph}}</i>{{/each}}{{#if this.isBlank}}<i class="tone-blank">Blank</i>{{/if}}</small>
               </span>
               {{/each}}
             {{else}}
@@ -119,11 +119,11 @@
           <article class="swse-hintaro-private-cube {{this.cssClass}}">
             <span class="swse-hintaro-cube {{this.cssClass}}" data-hintaro-roll-id="p:{{this.rollId}}" data-hintaro-roll-key="{{this.rollKey}}">
               <b>Die {{this.displayIndex}}</b>
-              <small>{{#each this.symbols}}<i class="{{this.cssClass}}">{{this.glyph}}</i>{{/each}}</small>
+              <small>{{#each this.symbols}}<i class="{{this.cssClass}}">{{this.glyph}}</i>{{/each}}{{#if this.isBlank}}<i class="tone-blank">Blank</i>{{/if}}</small>
             </span>
             <div>
               <b>{{#if this.cancelled}}Cancelled{{else}}Live{{/if}}</b>
-              <small>{{#each this.symbols}}{{this.label}} {{/each}}</small>
+              <small>{{#each this.symbols}}{{this.label}} {{/each}}{{#if this.isBlank}}Blank{{/if}}</small>
             </div>
             {{#if ../vm.activeTable.hintaro.viewerSeat.canRerollAct}}
             <form data-games-action="hintaro-reroll-die">

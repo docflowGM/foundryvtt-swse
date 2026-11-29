@@ -62,42 +62,53 @@ export function getHintaroLifecycleSteps() {
   return HINTARO_LIFECYCLE_STEPS.map(step => ({ ...step }));
 }
 
+// Owner rulings HIN-RD-001/002 (2026-11-29): the printed Fantasy Flight "Fly Casual" (pp. 87-88) faces.
+// Regular (player) die: two blanks, Tukar, Tukar+Kulro, Kulro, Kulro+Kulro (0-2 symbols per die, each face equally likely).
 const REGULAR_FACES = Object.freeze([
-  HINTARO_SYMBOLS.TUKAR,
-  HINTARO_SYMBOLS.TUKAR,
-  HINTARO_SYMBOLS.TUKAR,
-  HINTARO_SYMBOLS.KULRO,
-  HINTARO_SYMBOLS.KULRO,
-  HINTARO_SYMBOLS.KULRO
+  Object.freeze([]),
+  Object.freeze([]),
+  Object.freeze([HINTARO_SYMBOLS.TUKAR]),
+  Object.freeze([HINTARO_SYMBOLS.TUKAR, HINTARO_SYMBOLS.KULRO]),
+  Object.freeze([HINTARO_SYMBOLS.KULRO]),
+  Object.freeze([HINTARO_SYMBOLS.KULRO, HINTARO_SYMBOLS.KULRO])
 ]);
 
+// Special Hintaro die: two blanks, two Hin, two Taro; there is NO combined Hin/Taro face.
 const HINTARO_FACES = Object.freeze([
+  { label: 'Blank', hin: 0, taro: 0, symbols: [] },
   { label: 'Blank', hin: 0, taro: 0, symbols: [] },
   { label: 'Hin', hin: 1, taro: 0, symbols: [HINTARO_SYMBOLS.HIN] },
   { label: 'Hin', hin: 1, taro: 0, symbols: [HINTARO_SYMBOLS.HIN] },
   { label: 'Taro', hin: 0, taro: 1, symbols: [HINTARO_SYMBOLS.TARO] },
-  { label: 'Taro', hin: 0, taro: 1, symbols: [HINTARO_SYMBOLS.TARO] },
-  { label: 'Hin/Taro', hin: 1, taro: 1, symbols: [HINTARO_SYMBOLS.HIN, HINTARO_SYMBOLS.TARO] }
+  { label: 'Taro', hin: 0, taro: 1, symbols: [HINTARO_SYMBOLS.TARO] }
 ]);
+
+/** The six equally likely regular-die faces (copies; each is an array of 0-2 symbols). For the AI's expectation and for tests. */
+export function getHintaroRegularDieFaces() {
+  return REGULAR_FACES.map(face => [...face]);
+}
+
+/** The six equally likely special-die faces (copies). */
+export function getHintaroDieFaces() {
+  return HINTARO_FACES.map(face => ({ ...face, symbols: [...face.symbols] }));
+}
 
 function randomIndex(length) {
   return Math.floor(Math.random() * Math.max(1, length));
 }
 
+/** One regular die: ONE equally likely face (an array of 0-2 symbols). A blank is an ordinary result and is never re-rolled automatically. */
 export function rollHintaroRegularDie() {
-  return REGULAR_FACES[randomIndex(REGULAR_FACES.length)];
+  return [...REGULAR_FACES[randomIndex(REGULAR_FACES.length)]];
 }
 
-export function rollHintaroRegularDice(count = 4) {
-  return Array.from({ length: Math.max(1, Number(count) || 4) }, () => rollHintaroRegularDie());
-}
-
+/** Alias kept for the reroll path: one whole die is rerolled and its result accepted. */
 export function rollHintaroRegularDieSymbols() {
-  return [rollHintaroRegularDie(), rollHintaroRegularDie()];
+  return rollHintaroRegularDie();
 }
 
 export function rollHintaroPlayerDice() {
-  const dice = [rollHintaroRegularDieSymbols(), rollHintaroRegularDieSymbols()];
+  const dice = [rollHintaroRegularDie(), rollHintaroRegularDie()];
   return { dice, symbols: dice.flat() };
 }
 
@@ -126,10 +137,12 @@ export function evaluateHintaroRoll(symbols = [], hintaro = null) {
   const kulro = Math.max(0, base.kulro - taro);
   let rank = HINTARO_RANKS.NONE;
 
+  // HIN-RD-003: exact final multisets only. A result that is not one of the four listed patterns cannot win
+  // (so T,T,K / T,K,K / T,T,T / K,K,K / T,T,T,T rank as No Rank).
   if (tukar === 2 && kulro === 2) rank = HINTARO_RANKS.TUKAR_TO_KULRO;
-  else if (kulro === 4) rank = HINTARO_RANKS.QUAD_KULRO;
-  else if (tukar >= 2) rank = HINTARO_RANKS.TUKAR_TUKAR;
-  else if (kulro >= 2) rank = HINTARO_RANKS.KULRO_KULRO;
+  else if (tukar === 0 && kulro === 4) rank = HINTARO_RANKS.QUAD_KULRO;
+  else if (tukar === 2 && kulro === 0) rank = HINTARO_RANKS.TUKAR_TUKAR;
+  else if (tukar === 0 && kulro === 2) rank = HINTARO_RANKS.KULRO_KULRO;
 
   return {
     rank,

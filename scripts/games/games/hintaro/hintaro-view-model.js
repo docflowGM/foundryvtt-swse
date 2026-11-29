@@ -66,7 +66,7 @@ function dieVm(symbols = [], dieIndex = 0, evaluation = {}, sessionId = '', seat
   const tukar = dieSymbols.filter(symbol => symbol === 'tukar').length;
   const kulro = dieSymbols.filter(symbol => symbol === 'kulro').length;
   const cancelled = symbolVms.every(symbol => symbol.cancelled) && symbolVms.length > 0;
-  const tone = cancelled ? 'cancelled' : (tukar >= kulro ? 'tukar' : 'kulro');
+  const tone = cancelled ? 'cancelled' : (!dieSymbols.length ? 'blank' : (tukar >= kulro ? 'tukar' : 'kulro'));
   return {
     index: dieIndex,
     displayIndex: dieIndex + 1,
@@ -78,6 +78,7 @@ function dieVm(symbols = [], dieIndex = 0, evaluation = {}, sessionId = '', seat
     cancelled,
     sessionId,
     seatId,
+    isBlank: dieSymbols.length === 0,
     cssClass: `tone-${tone}${cancelled ? ' is-cancelled' : ''}`
   };
 }
@@ -205,7 +206,7 @@ function buildSeatVm({ seat, player, evaluation, aiProfile, isViewer, sessionId,
     lastAction: player.lastAction || 'Waiting.',
     symbols: symbolsVm(player.symbols, evaluation, sessionId, seat.seatId),
     dice: diceVm(player, evaluation, sessionId, seat.seatId),
-    hasSymbols: safeArray(player.symbols).length > 0,
+    hasSymbols: safeArray(player.symbols).length > 0 || safeArray(player.dice).length > 0,
     rankLabel: rank,
     totalClass: evaluation.canWin ? 'special' : 'bomb',
     modifiedLabel: `${evaluation.modified?.tukar ?? 0} Tukar / ${evaluation.modified?.kulro ?? 0} Kulro`,
@@ -253,11 +254,11 @@ export class HintaroViewModel {
     const viewerSeatVm = seatVms.find(seat => seat.isViewer) || seatVms[0] || null;
     const viewerEvaluation = viewerPlayer.evaluation || evaluateHintaroRoll(viewerPlayer.symbols || [], state.hintaroDie);
     const rankOrder = [
-      { label: 'Tukar to Kulro', description: 'Two Tukar and two Kulro after cancellations.', active: viewerEvaluation.rankLabel === 'Tukar to Kulro' },
-      { label: 'Quad Kulro', description: 'Four Kulro after cancellations.', active: viewerEvaluation.rankLabel === 'Quad Kulro' },
-      { label: 'Tukar Tukar', description: 'At least one Tukar pair.', active: viewerEvaluation.rankLabel === 'Tukar Tukar' },
-      { label: 'Kulro Kulro', description: 'At least one Kulro pair.', active: viewerEvaluation.rankLabel === 'Kulro Kulro' },
-      { label: 'No Rank', description: 'No scoring pattern remains after the Hintaro die cancels symbols.', active: viewerEvaluation.rankLabel === 'No Rank' }
+      { label: 'Tukar to Kulro', description: 'Exactly two Tukar and two Kulro after cancellations.', active: viewerEvaluation.rankLabel === 'Tukar to Kulro' },
+      { label: 'Quad Kulro', description: 'Exactly four Kulro (and no Tukar) after cancellations.', active: viewerEvaluation.rankLabel === 'Quad Kulro' },
+      { label: 'Tukar Tukar', description: 'Exactly two Tukar (and no Kulro) after cancellations.', active: viewerEvaluation.rankLabel === 'Tukar Tukar' },
+      { label: 'Kulro Kulro', description: 'Exactly two Kulro (and no Tukar) after cancellations.', active: viewerEvaluation.rankLabel === 'Kulro Kulro' },
+      { label: 'No Rank', description: 'Any other result cannot win, including extra symbols that match no pattern.', active: viewerEvaluation.rankLabel === 'No Rank' }
     ];
     const latestRound = safeArray(state.roundHistory)[0] || null;
     const hasShowdown = ['round-complete', 'complete'].includes(phase) && (Boolean(latestRound) || winnerSeatIds.length > 0);
@@ -309,7 +310,7 @@ export class HintaroViewModel {
         canRerollAct: canAct && phase === 'reroll',
         symbols: symbolsVm(viewerPlayer.symbols, viewerEvaluation, session.id, currentSeatId),
         dice: diceVm(viewerPlayer, viewerEvaluation, session.id, currentSeatId),
-        hasSymbols: safeArray(viewerPlayer.symbols).length > 0,
+        hasSymbols: safeArray(viewerPlayer.symbols).length > 0 || safeArray(viewerPlayer.dice).length > 0,
         rankLabel: viewerEvaluation.rankLabel || 'No Rank',
         modifiedLabel: `${viewerEvaluation.modified?.tukar ?? 0} Tukar / ${viewerEvaluation.modified?.kulro ?? 0} Kulro`,
         cancelledLabel: `${viewerEvaluation.cancelled?.tukar ?? 0} Tukar, ${viewerEvaluation.cancelled?.kulro ?? 0} Kulro cancelled`
