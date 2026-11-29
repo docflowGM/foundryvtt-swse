@@ -1,6 +1,7 @@
 import { boardDistance } from './dejarik-board.js';
 import { alivePieces, canAttackPiece, canMovePiece, resolveDejarikAttack, winnerSeatId, dejarikOutcome } from './dejarik-rules.js';
 import { buildGameAiProfile, labelForGameAiDifficulty } from '../../ai/game-ai-profile-service.js';
+import { getDejarikPiece } from './dejarik-pieces.js';
 
 function clone(value) {
   if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value);
@@ -332,4 +333,39 @@ export class DejarikAi {
   static labelForDifficulty(value = 'medium') {
     return labelForGameAiDifficulty(value);
   }
+}
+
+/**
+ * DJ-RD-007 (owner-approved): a solo Skirmish AI picks a strategically appropriate, LEGAL opposing team instead of a random one. Pure.
+ * Candidates are the allowed creatures the player has not taken; every four-creature team is scored on strength, role diversity (ranged, durable,
+ * mobile) and a simple counter to the player's visible team, then chosen with difficulty-dependent noise so matches stay varied. Easy picks at random.
+ * No hidden information is used: the player's team is public once deployed.
+ */
+export function chooseDejarikAiTeam({ allowed = [], avoid = [], opponentTeam = [], difficulty = 'medium', rng = Math.random } = {}) {
+  const avoidSet = new Set((avoid || []).map(String));
+  let pool = [...new Set((allowed || []).map(String))].filter(id => getDejarikPiece(id));
+  const preferred = pool.filter(id => !avoidSet.has(id));
+  if (preferred.length >= 4) pool = preferred;
+  if (pool.length < 4) return [];
+  const noise = { easy: Infinity, medium: 5, hard: 2, pro: 1, grandmaster: 0.5 }[String(difficulty).toLowerCase()] ?? 5;
+  if (noise === Infinity) { const shuffled = [...pool]; for (let i = shuffled.length - 1; i > 0; i -= 1) { const j = Math.floor(rng() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; } return shuffled.slice(0, 4); }
+  const defs = pool.map(id => getDejarikPiece(id));
+  const theirs = (opponentTeam || []).map(id => getDejarikPiece(id)).filter(Boolean);
+  const theirRanged = theirs.filter(p => p.rng >= 2).length;
+  const score = (team) => {
+    let total = team.reduce((sum, p) => sum + p.atk * 2 + p.hp + p.rng * 1.5 + p.mov * 0.8, 0);
+    if (team.some(p => p.rng >= 2)) total += 4;
+    if (team.some(p => p.hp >= 7)) total += 3;
+    if (team.some(p => p.mov >= 3)) total += 3;
+    if (theirRanged >= 2) total += team.filter(p => p.mov >= 3).length * 2; // fast closers answer a ranged team
+    return total + (rng() - 0.5) * 2 * noise;
+  };
+  const balanced = (team) => team.some(p => p.rng >= 2) && team.some(p => p.hp >= 7) && team.some(p => p.mov >= 3);
+  const teams = [];
+  for (let a = 0; a < defs.length; a += 1) for (let b = a + 1; b < defs.length; b += 1) for (let c = b + 1; c < defs.length; c += 1) for (let d = c + 1; d < defs.length; d += 1) teams.push([defs[a], defs[b], defs[c], defs[d]]);
+  // Hard and above insist on a balanced team (a ranged, a durable and a fast creature) whenever one can be built from the legal pool.
+  const candidates = noise <= 2 && teams.some(balanced) ? teams.filter(balanced) : teams;
+  let best = null;
+  for (const team of candidates) { const value = score(team); if (!best || value > best.value) best = { value, ids: team.map(p => p.id) }; }
+  return best.ids;
 }

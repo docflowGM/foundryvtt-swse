@@ -6,7 +6,8 @@ import { HolonetSocketService } from '/systems/foundryvtt-swse/scripts/holonet/s
 import { buildDejarikBoard, defaultStartingSpaces } from './dejarik-board.js';
 import { DEJARIK_PIECES, defaultDejarikTeam, getDejarikPiece } from './dejarik-pieces.js';
 import { canAttackPiece, canMovePiece, dejarikRulesModeLabel, legalAttackTargets, legalMoveSpaceIds, normalizeDejarikRulesMode, resolveDejarikAttack, winnerSeatId, dejarikOutcome } from './dejarik-rules.js';
-import { DejarikAi } from './dejarik-ai.js';
+import { DejarikAi, chooseDejarikAiTeam } from './dejarik-ai.js';
+import { buildGameAiProfile } from '../../ai/game-ai-profile-service.js';
 
 function clone(value) { if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value); return JSON.parse(JSON.stringify(value ?? null)); }
 function randomId(prefix = 'dej') { return `${prefix}_${globalThis.foundry?.utils?.randomID?.(8) || Math.random().toString(36).slice(2, 10)}`; }
@@ -97,7 +98,12 @@ function deployDraftTeam(session = {}, state = {}, seat = {}, selectedMonsterIds
   const playerSeatId = seat.seatId;
   const aiSeatId = order.find(id => id !== playerSeatId) || state.draft?.aiSeatId || null;
   if (!aiSeatId) return { ok: false, error: 'No opposing Dejarik seat is available.' };
-  const aiTeam = randomDejarikTeam(allowed, selected);
+  const aiSeat = findSeat(session, aiSeatId);
+  // Solo Skirmish: an automated opponent builds a plausible, legal team against the player's visible one (DJ-RD-007). A human second seat is
+  // unchanged here (the PvP draft is a separate change), as is Classic.
+  const aiTeam = isAutomatedSeat(aiSeat) && state.rulesMode !== 'classic-holochess'
+    ? chooseDejarikAiTeam({ allowed, avoid: selected, opponentTeam: selected, difficulty: buildGameAiProfile(aiSeat.aiProfile || aiSeat.aiDifficulty || 'medium', { personality: 'methodical' }).difficulty })
+    : randomDejarikTeam(allowed, selected);
   if (aiTeam.length !== 4) return { ok: false, error: 'The Dejarik AI could not assemble a four-monster team.' };
   const pieces = {};
   const playerSpaces = defaultStartingSpaces('alpha');
