@@ -150,7 +150,7 @@
           {{#if vm.activeTable.pazaak.viewerSeat}}
           <div class="swse-pazaak-hand-slots" data-pazaak-hand role="radiogroup" aria-label="Your dealt side cards">
             {{#each vm.activeTable.pazaak.viewerSeat.hand}}
-            <button type="button" role="radio" aria-checked="false" class="swse-pazaak-hand-card tone-{{this.tone}} {{#if this.canPlay}}is-playable{{/if}}" data-pazaak-hand-card draggable="{{#if this.canPlay}}true{{else}}false{{/if}}" data-card-id="{{this.id}}" data-card-label="{{this.label}}" data-can-play="{{this.canPlay}}" data-sign-only="{{this.signOnly}}" data-sign-and-value="{{this.signAndValue}}" data-preview="{{this.previewLabel}}" data-disabled-reason="{{this.disabledReason}}" title="{{#if this.canPlay}}{{this.label}}{{else}}{{this.disabledReason}}{{/if}}">
+            <button type="button" role="radio" aria-checked="false" class="swse-pazaak-hand-card tone-{{this.tone}} {{#if this.canPlay}}is-playable{{/if}}" data-pazaak-hand-card draggable="{{#if this.canPlay}}true{{else}}false{{/if}}" data-card-id="{{this.id}}" data-card-label="{{this.label}}" data-can-play="{{this.canPlay}}" data-sign-only="{{this.signOnly}}" data-sign-and-value="{{this.signAndValue}}" data-preview="{{this.previewLabel}}" data-disabled-reason="{{this.disabledReason}}" data-play-warning="{{this.playWarning}}" title="{{#if this.canPlay}}{{this.label}}{{#if this.playWarning}} — {{this.playWarning}}{{/if}}{{else}}{{this.disabledReason}}{{/if}}">
               <span class="swse-pazaak-card-face swse-pazaak-template-card tone-{{this.visualTone}}">
                 {{#if this.hasTemplateImage}}<img src="{{this.image}}" alt="{{this.label}}">{{/if}}
                 <span class="swse-pazaak-template-card__wash"></span>

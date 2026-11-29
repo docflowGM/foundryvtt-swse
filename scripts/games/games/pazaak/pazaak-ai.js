@@ -1,9 +1,7 @@
 import { scorePazaakPlayer, applyPazaakSideCard } from './pazaak-rules.js';
 import { PAZAAK_TARGET } from './pazaak-deck.js';
 import {
-  forceFeelingForNextCard,
   getPazaakPersonalityModifier,
-  randomForceFeelingLine,
   randomPazaakDialogue,
   resolvePazaakAiPersonality
 } from './pazaak-ai-personalities.js';
@@ -119,14 +117,7 @@ export class PazaakAi {
     // After its one side card the AI chooses Stand or End Turn like a human does (turn parity). Same threshold rule as before; no new strategy.
     if (player.sideCardPlayedThisTurn) return score >= standAt && score <= PAZAAK_TARGET ? { type: 'stand', afterSideCard: true } : { type: 'end-turn', actionSpent: true };
 
-    const nextMainCard = context?.nextMainCard || null;
-    if (profile.forceSensitive && nextMainCard && Math.random() < Math.max(0, Math.min(1, profile.forceSensitivityChance))) {
-      const feeling = forceFeelingForNextCard(score, nextMainCard.value);
-      const line = randomPazaakDialogue(profile.personality, 'forceSensitivityNudge', randomForceFeelingLine(feeling));
-      if (feeling === 'dangerous' && score >= Math.max(14, standAt - 2) && score <= PAZAAK_TARGET) return { type: 'stand', forceIntuition: { feeling, line } };
-      if (feeling === 'excellent' && score < PAZAAK_TARGET) return { type: 'end-turn', forceIntuition: { feeling, line } };
-    }
-
+    // PZ-RD-008 (owner-approved): the AI never reads the next main-deck card; the former Force-sensitive peek is removed.
     if (shouldMakeMistake(profile)) {
       if (score >= 15 && score <= PAZAAK_TARGET) return { type: Math.random() < 0.5 ? 'stand' : 'end-turn', mistake: true };
       return { type: 'end-turn', mistake: true };

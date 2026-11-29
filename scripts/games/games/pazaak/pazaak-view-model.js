@@ -133,7 +133,7 @@ function mapHandCard(card = {}, player = {}, canAct = false) {
   const status = playableSideCardStatus(player, card, forms.requiresChoice ? { sign: isBustRisk ? 'minus' : 'plus', value: 1 } : {});
   const label = card.shortLabel || card.label || card.id;
   const actionSpent = Boolean(player.sideCardPlayedThisTurn);
-  return { ...card, id: card.instanceId, catalogId: card.catalogId || card.id, label: card.label || card.shortLabel || card.id, visualLabel: label, tone: cardTone(card), canPlay: Boolean(canAct && !actionSpent && (forms.requiresChoice || status.playable)), disabledReason: actionSpent ? 'You already used your one action this turn.' : status.reason, previewLabel: previewForSideCard(card, player), ...cardVisual(card, label), ...forms };
+  return { ...card, id: card.instanceId, catalogId: card.catalogId || card.id, label: card.label || card.shortLabel || card.id, visualLabel: label, tone: cardTone(card), canPlay: Boolean(canAct && !actionSpent && (forms.requiresChoice || status.playable)), disabledReason: actionSpent ? 'You already used your one action this turn.' : status.reason, playWarning: status.warning || '', previewLabel: previewForSideCard(card, player), ...cardVisual(card, label), ...forms };
 }
 
 function formatDelay(ms) {

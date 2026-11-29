@@ -477,7 +477,7 @@ async function processAutomatedTurns(session, state) {
     // drop the delayed action unless it is still this seat's turn in the same set and nothing else was committed meanwhile.
     if (isStaleAutomatedTurn(workingSession, marker)) { clearAiThinkingState(state); return { session: workingSession, state, stale: true }; }
     clearAiThinkingState(state);
-    const choice = PazaakAi.chooseTurn(player, profile, { nextMainCard: Array.isArray(state.mainDeck) ? state.mainDeck[0] : null, state, session: workingSession });
+    const choice = PazaakAi.chooseTurn(player, profile, { state, session: workingSession });
     const applied = applyAutomatedTurnChoice(workingSession, state, seat, player, profile, choice);
     // A rejected automated action (for example a second side card) must never spin the loop or consume anything: fall back to End Turn.
     if (applied && applied.ok === false) {
@@ -538,8 +538,7 @@ function applySeatStand(session, state, seat, player, profile = null, choice = {
     player.stood = true;
     player.turnPhase = 'stood';
     player.score = scorePazaakPlayer(player);
-    player.lastAction = choice.forceIntuition?.line || (profile ? randomPazaakDialogue(profile.personality, 'stand', 'Stood.') : aiDialogueFor(session, seat.seatId, 'stand', 'Stood.'));
-    if (choice.forceIntuition) pushPazaakEvent(session, state, 'force-nudge', seat.seatId, choice.forceIntuition.line, { feeling: choice.forceIntuition.feeling, tone: 'force' });
+    player.lastAction = (profile ? randomPazaakDialogue(profile.personality, 'stand', 'Stood.') : aiDialogueFor(session, seat.seatId, 'stand', 'Stood.'));
     pushPazaakEvent(session, state, 'stand', seat.seatId, player.lastAction, { tone: 'stand' });
   }
   advanceTurn(session, state, seat.seatId);
@@ -550,8 +549,7 @@ function applySeatEndTurn(session, state, seat, player, profile = null, choice =
   const status = finalizeTurnStatus(session, state, seat.seatId, { allowRepair: false });
   if (status === 'safe') {
     player.turnPhase = 'waiting';
-    player.lastAction = choice.forceIntuition?.line || (profile ? randomPazaakDialogue(profile.personality, 'drawsCard', 'Ended turn.') : aiDialogueFor(session, seat.seatId, 'stay', 'Ended turn.'));
-    if (choice.forceIntuition) pushPazaakEvent(session, state, 'force-nudge', seat.seatId, choice.forceIntuition.line, { feeling: choice.forceIntuition.feeling, tone: 'force' });
+    player.lastAction = (profile ? randomPazaakDialogue(profile.personality, 'drawsCard', 'Ended turn.') : aiDialogueFor(session, seat.seatId, 'stay', 'Ended turn.'));
     pushPazaakEvent(session, state, 'end-turn', seat.seatId, player.lastAction, { tone: 'turn' });
   }
   advanceTurn(session, state, seat.seatId);
