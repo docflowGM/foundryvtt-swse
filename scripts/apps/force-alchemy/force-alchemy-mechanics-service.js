@@ -438,7 +438,7 @@ async function applyResourceCosts(actor, detail) {
       throw new Error(`${actor?.name ?? 'Actor'} does not have enough credits/materials for ${rite.name}.`);
     }
     const updates = {};
-    if (dspCost > 0) updates['system.darkSide.value'] = now.darkSideScore + dspCost;
+    if (dspCost > 0) updates['system.darkSide.value'] = DSPEngine.getNextValue(actor, dspCost);
     if (creditCost > 0) updates[creditUpdatePath(actor)] = now.credits - creditCost;
     try {
       await ActorEngine.updateActor(actor, updates, { source: 'force-alchemy:resource-costs' });

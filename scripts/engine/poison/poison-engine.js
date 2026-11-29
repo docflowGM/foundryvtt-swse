@@ -574,7 +574,7 @@ export class PoisonEngine {
     const recurrenceOnly = poison.special?.recurrenceEffect === 'darkSideScoreIncrease';
     if (darkSideIncrease && (!recurrenceOnly || instance?.initialResolved === true)) {
       await ActorEngine.updateActor(targetActor, {
-        'system.darkSide.value': DSPEngine.getValue(targetActor) + darkSideIncrease
+        'system.darkSide.value': DSPEngine.getNextValue(targetActor, darkSideIncrease)
       });
       effects.push('darkSideScore');
     }

@@ -54,7 +54,8 @@ assert.match(dspEngine, /Math\.ceil\(wisdom \* multiplier\)/);
 // 3. Poison engine and NPC-sheet allowlist no longer target the
 //    schema-invalid system.darkSideScore.value object path.
 assert.doesNotMatch(poisonEngine, /darkSideScore\.value/);
-assert.match(poisonEngine, /DSPEngine\.getValue\(targetActor\)/);
+// F-FRC-004: the increase now goes through DSPEngine.getNextValue (the documented single before+delta authority)
+assert.match(poisonEngine, /DSPEngine\.getNextValue\(targetActor, darkSideIncrease\)/);
 assert.doesNotMatch(npcSheetHelpers, /darkSideScore\.value/);
 assert.match(npcSheetHelpers, /'system\.darkSide\.value'/);
 
@@ -132,10 +133,13 @@ assert.match(forceEngine, /import \{ DSPEngine \}/);
 assert.match(forceEngine, /DSPEngine\.getNextValue\(actor, 1\)/);
 assert.doesNotMatch(forceEngine, /const currentValue = DSPEngine\.getValue\(actor\);/, 'the unused currentValue local must stay removed');
 assert.match(sithTalentActions, /import \{ DSPEngine \}/);
-assert.match(sithTalentActions, /DSPEngine\.getNextValue\(actor, delta\)/);
+// F-TAL-012: the before+delta write moved into the shared writer, which keeps using DSPEngine.getNextValue
+const darkSideScoreWriter = await readFile(new URL('../scripts/engine/darkside/dark-side-score-writer.js', import.meta.url), 'utf8');
+assert.match(darkSideScoreWriter, /DSPEngine\.getNextValue\(actor, delta\)/);
+assert.match(sithTalentActions, /increaseDarkSideScore\(actor, 1,/);
 assert.doesNotMatch(sithTalentActions, /actor\?\.system\?\.darkSide\?\.value \?\? actor\?\.system\?\.darkSideScore/);
 assert.match(forceAdeptTalentActions, /import \{ DSPEngine \}/);
-assert.match(forceAdeptTalentActions, /DSPEngine\.getNextValue\(actor, delta\)/);
+assert.match(forceAdeptTalentActions, /increaseDarkSideScore\(actor, amount,/);
 assert.doesNotMatch(forceAdeptTalentActions, /actor\?\.system\?\.darkSide\?\.value \?\? actor\?\.system\?\.darkSideScore/);
 // force-alchemy-mechanics-service.js already called DSPEngine.getValue()
 // first on inspection — confirm that remains true, unchanged.

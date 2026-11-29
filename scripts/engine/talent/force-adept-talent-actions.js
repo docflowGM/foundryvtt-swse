@@ -10,6 +10,7 @@ import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-
 
 import { countForceTalents } from "/systems/foundryvtt-swse/scripts/engine/progression/talents/tree-authority.js";
 import { getTalentAbilityMod as abilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
+import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
 
 const NS = 'swse';
 
@@ -259,20 +260,6 @@ async function grantBonusForcePoint(actor, source) {
   return { granted: 1, total: value };
 }
 
-async function increaseDarkSideScore(actor, amount, reason) {
-  const delta = Math.max(0, Number(amount) || 0);
-  if (!actor || delta <= 0) return null;
-  const before = DSPEngine.getValue(actor);
-  const after = DSPEngine.getNextValue(actor, delta);
-  const log = Array.isArray(actor?.system?.dspLog) ? [...actor.system.dspLog] : [];
-  log.push({ reason, delta, before, after, round: game?.combat?.round || 0, timestamp: Date.now() });
-  await ActorEngine.updateActor(actor, {
-    'system.darkSide.value': after,
-    'system.dspLog': log
-  }, { meta: { guardKey: 'force-adept-dark-side-score' } });
-  return { before, after, delta };
-}
-
 async function markPowerReady(power) {
   if (!power) return null;
   const updates = {};
@@ -425,7 +412,7 @@ export class ForceAdeptTalentActions {
       return postCard(actor, 'Instrument of the Force', `<p>${esc(actor.name)} gains 1 temporary Force Point from a successful Search Your Feelings use.</p><p>The point must be spent before the end of the encounter. Current bonus Force Points: <strong>${granted.total ?? '?'}</strong>.</p>`, { bonusForcePointGranted: true });
     }
     const amount = choice.mode === 'darkside' ? 2 : 1;
-    const dss = await increaseDarkSideScore(actor, amount, 'Instrument of the Force bonus Force Point consequence');
+    const dss = await increaseDarkSideScore(actor, amount, 'Instrument of the Force bonus Force Point consequence', { guardKey: 'force-adept-dark-side-score' });
     return postCard(actor, 'Instrument of the Force', `<p>Recorded the Dark Side consequence for spending the Instrument of the Force bonus Force Point.</p><p>Dark Side Score ${dss?.before ?? '?'} → <strong>${dss?.after ?? '?'}</strong>.</p>`, { darkSideIncrease: amount });
   }
 
