@@ -2337,15 +2337,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ba9769a37"
+   ],
+   "tests": [
+    "tests/actor-engine-move-embedded-atomic.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Confirmed: moveEmbeddedDocuments deleted from the source before creating on the target, so a failed create permanently lost the item. Now creates first, then deletes; if the source delete fails the created copies are rolled back (no duplication); a failed rollback is reported explicitly (a duplicate may exist). Callers (drop-service) unchanged. Offline test with failing-before evidence (order assertion); Foundry acceptance not run."
   },
   {
    "id": "F-CMB-001",
