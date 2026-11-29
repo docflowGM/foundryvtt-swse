@@ -38,9 +38,11 @@ async function fresh(tableValues, hand, { drawn = true } = {}) {
     seat, state: () => session.gameState, me: () => session.gameState.players[seat.seatId],
     act: (action, payload = {}) => PazaakEngine.submitAction({ sessionId: session.id, seatId: seat.seatId, action, payload }),
     sets: () => session.gameState.setHistory || [],
+    // the set under test: later sets can also resolve inside one call (e.g. a mandatory draw landing on 20), so never read the history tail
+    n: null, thisSet() { return (session.gameState.setHistory || []).find((x) => x.setNumber === this.n); },
     myScore: (entry) => entry.scores.find((x) => x.seatId === seat.seatId)
   };
-  assert.equal(g.state().phase, 'playing'); assert.equal(g.state().activeSeatId, seat.seatId, 'human acts first');
+  assert.equal(g.state().phase, 'playing'); assert.equal(g.state().activeSeatId, seat.seatId, 'human acts first'); g.n = g.state().setNumber;
   g.me().tableCards = tableValues.map((value) => ({ value, source: 'main' }));
   g.me().hand = hand.map((c, i) => ({ ...c, instanceId: `t${i}` }));
   g.me().sideCardPlayedThisTurn = false; g.me().stood = false; g.me().bust = false; g.me().filledTable = false; g.me().turnDrawn = drawn;
@@ -54,8 +56,8 @@ async function fresh(tableValues, hand, { drawn = true } = {}) {
   const r = await g.act('play-side-card', { cardInstanceId: 't0', choice: { sign: 'plus', value: 2 } });
   assert.equal(r.ok, true, r.error);
   assert(g.sets().length > before, 'the set resolved');
-  assert.equal(g.myScore(g.sets().at(-1)).score, 20, 'reaching 20 locked the score at 20 automatically');
-  assert.equal(g.myScore(g.sets().at(-1)).bust, false);
+  assert.equal(g.myScore(g.thisSet()).score, 20, 'reaching 20 locked the score at 20 automatically');
+  assert.equal(g.myScore(g.thisSet()).bust, false);
 }
 // PZ-T14: past 20 with a side card and no repair -> bust, the set resolves against the player
 {
@@ -64,8 +66,8 @@ async function fresh(tableValues, hand, { drawn = true } = {}) {
   const r = await g.act('play-side-card', { cardInstanceId: 't0', choice: { sign: 'plus', value: 2 } });
   assert.equal(r.ok, true, r.error);
   assert(g.sets().length > before, 'the set resolved');
-  assert.equal(g.myScore(g.sets().at(-1)).bust, true, 'over 20 with no repair busts');
-  assert.notEqual(g.sets().at(-1).winnerSeatId, g.seat.seatId, 'a busted player cannot win the set');
+  assert.equal(g.myScore(g.thisSet()).bust, true, 'over 20 with no repair busts');
+  assert.notEqual(g.thisSet().winnerSeatId, g.seat.seatId, 'a busted player cannot win the set');
 }
 // PZ-T07/T09/T10: a safe side card keeps the turn; a second one is refused and consumes nothing; Stand locks the score
 {
@@ -78,7 +80,7 @@ async function fresh(tableValues, hand, { drawn = true } = {}) {
   r = await g.act('stand');
   assert.equal(r.ok, true, r.error);
   // the solo AI answers within the same call, so the set may already have resolved: the locked score is 3 + 1 = 4 either way
-  assert(g.me().stood || (g.sets().length > before && g.myScore(g.sets().at(-1)).score === 4), 'Stand locked the score at 4');
+  assert(g.me().stood || (g.sets().length > before && g.myScore(g.thisSet()).score === 4), 'Stand locked the score at 4');
 }
 // full nine-card board that has not busted is resolved by the engine
 {

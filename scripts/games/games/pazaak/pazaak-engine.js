@@ -298,6 +298,18 @@ function finalizeTurnStatus(session, state, seatId, { allowRepair = true } = {})
   }
 
   player.bustRisk = false;
+  // Nine cards on the board without busting wins the set (the printed full-board rule). It is checked BEFORE the exact-20 auto-stand: a ninth
+  // card that lands on 20 fills the board too, and the board total is recorded as it really is (never invented as 20).
+  if (hasFilledPazaakTable(player)) {
+    player.filledTable = true;
+    player.stood = true;
+    player.lockedScore = rawScore;
+    player.score = rawScore;
+    player.turnPhase = 'stood';
+    player.lastAction = `Filled nine cards without busting (total ${rawScore}).`;
+    pushPazaakEvent(session, state, 'filled-table', seatId, player.lastAction, { tone: 'success' });
+    return 'filled';
+  }
   if (rawScore === PAZAAK_TARGET) {
     player.stood = true;
     player.lockedScore = PAZAAK_TARGET;
@@ -306,16 +318,6 @@ function finalizeTurnStatus(session, state, seatId, { allowRepair = true } = {})
     player.lastAction = aiDialogueFor(session, seatId, 'hits20', 'Reached 20 and stood automatically.');
     pushPazaakEvent(session, state, 'hit-twenty', seatId, player.lastAction, { tone: 'success' });
     return 'twenty';
-  }
-  if (hasFilledPazaakTable(player)) {
-    player.filledTable = true;
-    player.stood = true;
-    player.lockedScore = PAZAAK_TARGET;
-    player.score = PAZAAK_TARGET;
-    player.turnPhase = 'stood';
-    player.lastAction = 'Filled nine cards without busting and locked to 20.';
-    pushPazaakEvent(session, state, 'filled-table', seatId, player.lastAction, { tone: 'success' });
-    return 'filled';
   }
   player.score = rawScore;
   player.turnPhase = 'post-draw';
@@ -344,8 +346,13 @@ function maybeResolveSet(session, state) {
   updateScores(state);
   const players = getPlayerOrder(session).map(seatId => state.players[seatId]).filter(Boolean);
   const immediateFill = players.find(player => player.filledTable && !player.bust);
-  if (!immediateFill && !allPlayersDone(session, state)) return false;
-  const result = immediateFill ? { winnerSeatId: immediateFill.seatId, tied: false, reason: 'Filled nine cards and locked to 20.' } : comparePazaakSet(players);
+  // A finalized bust loses the set at once (printed rule): when exactly one player is left un-busted they win without taking further turns.
+  const unbusted = players.filter(player => !player.bust);
+  const immediateBust = !immediateFill && players.some(player => player.bust) && unbusted.length === 1 ? unbusted[0] : null;
+  if (!immediateFill && !immediateBust && !allPlayersDone(session, state)) return false;
+  const result = immediateFill ? { winnerSeatId: immediateFill.seatId, tied: false, reason: 'Filled nine cards without busting.' }
+    : immediateBust ? { winnerSeatId: immediateBust.seatId, tied: false, reason: 'Opponent busted.' }
+    : comparePazaakSet(players);
   state.setHistory.push({ id: randomId('set'), setNumber: state.setNumber, winnerSeatId: result.winnerSeatId, winnerLabel: result.winnerSeatId ? seatLabel(session, result.winnerSeatId) : null, tied: Boolean(result.tied), reason: result.reason, scores: players.map(player => ({ seatId: player.seatId, score: effectiveScore(player), bust: Boolean(player.bust), filledTable: Boolean(player.filledTable) })), at: now() });
   pushPazaakEvent(session, state, result.winnerSeatId ? 'set-won' : 'set-tied', result.winnerSeatId, result.winnerSeatId ? `${seatLabel(session, result.winnerSeatId)} wins set ${state.setNumber}: ${result.reason}` : `Set ${state.setNumber} tied: ${result.reason}`, { setNumber: state.setNumber, tone: result.winnerSeatId ? 'success' : 'neutral' });
   if (result.winnerSeatId && state.players[result.winnerSeatId]) state.players[result.winnerSeatId].setsWon = Number(state.players[result.winnerSeatId].setsWon || 0) + 1;
@@ -594,6 +601,10 @@ export class PazaakEngine {
     const seat = seatId ? findSeat(session, seatId) : this.findSeatForActor(session, actor, participantId);
     if (!seat) return { ok: false, error: 'No matching seat found for this actor.' };
     if (isAutomatedSeat(seat)) return { ok: false, error: 'Automated seats choose their own side deck.' };
+    // The side deck is chosen once, before play: a second lock (or any lock after the match began) must not reshape the deck or restart a set.
+    const existingState = session.gameState;
+    if (existingState?.phase && existingState.phase !== 'setup') return { ok: false, error: 'The match has already started; side decks are locked.' };
+    if (existingState?.players?.[seat.seatId]?.sideDeckLocked) return { ok: false, error: 'This side deck is already locked.' };
     const validation = validateSideDeck(cardIds);
     if (!validation.valid) return { ok: false, error: validation.errors.join(' ') };
     if (GameCreditEscrowService.isCreditWager(session) && session.escrow?.credits?.status !== 'escrowed') return { ok: false, error: session.escrow?.credits?.error || 'Credit buy-in escrow must complete before side decks can lock.' };

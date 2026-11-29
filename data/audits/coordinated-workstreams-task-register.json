@@ -80,7 +80,7 @@
    "evidence": "unique-card rule left unchanged",
    "source": "-",
    "inMain": "n/a",
-   "remaining": "Owner must approve variant/duplicate policy",
+   "remaining": "Owner must approve variant/duplicate policy | registered as PZ-RD-004 with the related Pazaak profile/starter/opening-deal questions PZ-RD-001..008 in docs/audits/swse-rules-decisions-pending.md (owner ruling still required)",
    "dependencies": "",
    "ownerDecisions": "Pazaak variant + duplicate-card rule",
    "foundryRuntimeRequired": true,
@@ -94,7 +94,7 @@
    "files": [
     "tests/pazaak-side-card-turn-lifecycle.test.mjs"
    ],
-   "evidence": "tests/pazaak-side-card-turn-lifecycle + pazaak-turn-loop-outcomes (20, bust, one side card, stand, draw gate)",
+   "evidence": "tests/pazaak-side-card-turn-lifecycle + pazaak-turn-loop-outcomes (20, bust, one side card, stand, draw gate) | set-resolution corrections (immediate bust, nine-card order and real total, locked-deck freeze): tests/pazaak-set-resolution-rules.test.mjs",
    "source": "refactor/coordinated-backlog-completion",
    "inMain": "no",
    "remaining": "Bust repair with a legal negative card, full nine-card board result, tiebreaker, AI side card, double-submit",
