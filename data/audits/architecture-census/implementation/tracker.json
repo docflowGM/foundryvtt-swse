@@ -2664,7 +2664,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Census (no code change): LedgerService.buildCreditDelta plans are built and then applied through ActorEngine.applyMutationPlan / merged mutation plans at: store/mutation-settlement.js (merged with the item plan and a transaction audit), upgrades/UpgradeService.js (unreachable unowned-Item branch only), crafting/lightsaber-construction-engine.js, crafting/modification-intent-builder.js, customization/structural-change-engine.js (x2), customization/install-remove-engine.js (x2). Each combines the credit change with item/actor changes in one plan, so routing them through TransactionEngine.executeCreditAdjustment means choosing, per site, between a two-step flow with compensation (the F-STO-001 rollback semantics this finding depends on) and extending the engine to accept a combined plan. Not changed: a blind reroute would split currently-atomic plans. Needs the F-STO-001 decision and per-site runtime validation."
   },
   {
    "id": "F-STO-003",
