@@ -5,7 +5,8 @@ import { GameCreditEscrowService } from '../../wagers/game-credit-escrow-service
 import { GameOpponentProfileService } from '../../game-opponent-profile-service.js';
 import { HolonetSocketService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-socket-service.js';
 import { buildGameAiProfile } from '../../ai/game-ai-profile-service.js';
-import { compareHintaroEvaluations, evaluateHintaroRoll, getHintaroDieFaces, getHintaroRegularDieFaces, normalizeHintaronMode, rollHintaroDie, rollHintaroPlayerDice, rollHintaroRegularDieSymbols } from './hintaro-rules.js';
+import { compareHintaroEvaluations, evaluateHintaroRoll, normalizeHintaronMode, rollHintaroDie, rollHintaroPlayerDice, rollHintaroRegularDieSymbols } from './hintaro-rules.js';
+import { buildHintaroObservation, chooseHintaroBetting, chooseHintaroReroll, legalHintaroBettingActions } from './hintaro-ai.js';
 
 function clone(value) {
   if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value);
@@ -373,32 +374,6 @@ function applyBettingAction(session, state, seat, action, payload = {}) {
   }
   return { ok: false, error: 'Unknown Hintaro betting action.' };
 }
-// Expected rank of a symbol set over every equally likely special-die face, resolved through the one rules evaluator (no private ranking).
-function expectedRankOverHintaroDie(symbols) {
-  const faces = getHintaroDieFaces();
-  return faces.reduce((total, face) => total + evaluateHintaroRoll(symbols, face).rank, 0) / faces.length;
-}
-// Expected rank if cube `index` is rerolled: all six equally likely regular faces x all six special-die faces.
-function expectedRankForDie(player, index) {
-  const faces = getHintaroRegularDieFaces();
-  let total = 0;
-  for (const face of faces) {
-    const dice = Array.isArray(player.dice) && player.dice.length ? player.dice.map(die => [...die]) : [player.symbols?.slice(0, 2) || [], player.symbols?.slice(2, 4) || []];
-    dice[index] = face;
-    total += expectedRankOverHintaroDie(dice.flat());
-  }
-  return total / faces.length;
-}
-function chooseAiReroll(player) {
-  const current = expectedRankOverHintaroDie(player.symbols || []);
-  let best = { index: -1, score: current };
-  const diceCount = Array.isArray(player.dice) && player.dice.length ? player.dice.length : 2;
-  for (let i = 0; i < diceCount; i += 1) {
-    const score = expectedRankForDie(player, i);
-    if (score > best.score + 0.1) best = { index: i, score };
-  }
-  return best.index;
-}
 function advanceReroll(session, state, fromSeatId) {
   const next = nextSeatId(session, state, fromSeatId, (_id, player) => !player.dropped && !player.rerolled && !player.kept);
   if (next) {
@@ -479,34 +454,36 @@ function resolveRound(session, state) {
   state.statusLabel = 'ROUND COMPLETE';
   state.activeSeatId = null;
 }
+// The AI is a pure consumer (hintaro-ai.js): it sees a frozen observation and returns an INTENT. The engine validates and applies it;
+// if an intent is rejected the seat falls back to the always-legal Drop (or Check when nothing is owed) instead of stalling the table.
+// A GM-controlled seat is never acted for here, in ANY phase.
 async function processAi(session, state) {
   let guard = 0;
   while (guard < 20) {
     guard += 1;
     const seat = findSeat(session, state.activeSeatId);
     if (!seat || !isAutomatedSeat(seat)) break;
+    const profile = aiProfileForSeat(seat);
+    if (profile.gmControlled) break;
+    const obs = buildHintaroObservation(session, state, seat.seatId);
     if (state.phase === 'betting') {
-      const player = state.players?.[seat.seatId];
-      const profile = aiProfileForSeat(seat);
-      const rank = evaluateHintaroRoll(player?.symbols || [], null).rank;
-      const currentBet = safeAmount(state.betting?.currentBet, 0);
-      const paid = safeAmount(state.betting?.contributions?.[seat.seatId], 0);
-      const toCall = Math.max(0, currentBet - paid);
-      const bold = ['aggressive', 'reckless', 'showboat', 'desperate'].includes(profile.personality);
-      const cautious = ['cautious', 'grinder', 'methodical'].includes(profile.personality);
-      let action = toCall > 0 ? (rank <= 0 && toCall > state.ante && !bold ? 'drop' : 'call-bet') : 'check';
-      if (toCall <= 0 && rank >= (cautious ? 4 : 3) && currentBet <= 0) action = 'bet';
-      if (toCall > 0 && rank <= 0 && cautious && toCall >= Math.max(state.ante, player.tableCredits / 4)) action = 'drop';
-      const result = applyBettingAction(session, state, seat, action, { amount: state.betting?.minBet || state.ante, ai: { difficulty: profile.difficulty, fairness: profile.fairness, personality: profile.personality, rank } });
+      const decision = chooseHintaroBetting(obs, profile, Math.random);
+      if (decision.type === 'yield-to-gm' || decision.type === 'none') break;
+      const meta = { difficulty: profile.difficulty, fairness: profile.fairness, personality: profile.personality, reason: decision.reason };
+      let result = applyBettingAction(session, state, seat, decision.type, { amount: decision.amount, ai: meta });
+      if (!result.ok) {
+        const legal = legalHintaroBettingActions(obs).map(a => a.type);
+        const fallback = legal.includes('drop') ? 'drop' : 'check';
+        pushEvent(session, state, 'ai-fallback', seat.seatId, `Automated ${decision.type} rejected (${result.error || 'illegal'}); ${fallback} instead.`, { gmOnly: true, tone: 'warn' });
+        result = applyBettingAction(session, state, seat, fallback, { ai: meta });
+      }
       if (!result.ok) break;
       continue;
     }
     if (state.phase === 'reroll') {
-      const player = state.players?.[seat.seatId];
-      const profile = aiProfileForSeat(seat);
-      const index = chooseAiReroll(player);
-      if (profile.gmControlled) break;
-      const result = index >= 0 ? applyRerollAction(session, state, seat, 'reroll-die', { dieIndex: index }) : applyRerollAction(session, state, seat, 'keep-roll');
+      const decision = chooseHintaroReroll(obs, profile, Math.random);
+      if (decision.type === 'yield-to-gm') break;
+      const result = decision.type === 'reroll-die' ? applyRerollAction(session, state, seat, 'reroll-die', { dieIndex: decision.dieIndex }) : applyRerollAction(session, state, seat, 'keep-roll');
       if (!result.ok) break;
       continue;
     }

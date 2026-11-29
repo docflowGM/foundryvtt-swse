@@ -39,7 +39,9 @@ const dist = {}; for (const a of regular) for (const b of regular) for (const h 
 assert.deepEqual(dist, { 'No Rank': 170, 'Kulro Kulro': 32, 'Tukar Tukar': 8, 'Quad Kulro': 4, 'Tukar to Kulro': 2 }, JSON.stringify(dist));
 // consumers: the AI enumerates the printed faces through the one evaluator; the view model/UI show blanks and exact rank text
 const eng = readFileSync('scripts/games/games/hintaro/hintaro-engine.js', 'utf8'); const vm = readFileSync('scripts/games/games/hintaro/hintaro-view-model.js', 'utf8'); const hbs = readFileSync('templates/shell/partials/games/surface-games-hintaro-table.hbs', 'utf8');
-assert.match(eng, /getHintaroRegularDieFaces\(\)/); assert.match(eng, /getHintaroDieFaces\(\)/); assert.doesNotMatch(eng, /\[\['tukar', 'tukar'\], \['tukar', 'kulro'\]/, 'the invented four-face list is gone');
+const aiSrc = readFileSync('scripts/games/games/hintaro/hintaro-ai.js', 'utf8');
+assert.match(aiSrc, /getHintaroRegularDieFaces\(\)/); assert.match(aiSrc, /getHintaroDieFaces\(\)/); assert.doesNotMatch(eng + aiSrc, /\[\['tukar', 'tukar'\], \['tukar', 'kulro'\]/, 'the invented four-face list is gone');
+assert.match(eng, /hintaro-ai\.js/, 'the engine consumes the AI module');
 assert.match(vm, /safeArray\(player\.dice\)\.length > 0/, 'blank dice still count as rolled'); assert.doesNotMatch(vm, /At least one (Tukar|Kulro) pair/);
 assert.equal((hbs.match(/isBlank/g) || []).length, 3, 'blank cubes are labelled in every cube display');
 console.log('hintaro rules primary source: ok');
