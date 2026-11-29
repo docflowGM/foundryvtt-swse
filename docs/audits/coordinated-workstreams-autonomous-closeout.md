@@ -17,15 +17,21 @@ Branch `refactor/coordinated-backlog-completion` from `main` 25052d6c5. **This i
 | Vehicle sheet | Tab semantics + keyboard navigation (UI-10); a11y fixes (UI-13 partial); systems-browser failures visible (UI-17); stations staffed vs crew complement (UI-03) | tests/vehicle-tab-navigation, vehicle-sheet-accessibility, vehicle-systems-browser-error-visibility, vehicle-crew-summary-concepts |
 | CI | Fixed a flaky Pazaak test (scenarios shared one match) that failed CI on 03a308d78 | cb6b527ad |
 | Tracker | F-ACT-006 set OFFLINE_TESTED with its original commit | tracker.json |
+| Games | Pazaak game space rebuilt to the owner's references: arcade layout, reference card faces (translucent bands, solid border), opponent face-down hand, dark-void empty slots, selectable Player Hand, drag-and-drop to play (PZ-10) | tests/pazaak-arcade-layout, pazaak-card-faces, pazaak-side-card-turn-lifecycle |
+| Games | Sabacc table layout: scoped stylesheet, in-flow player dock, scrolling felt, bounded avatars, visible log strip (S-01/02/05/06/07) | tests/sabacc-layout-contract.test.mjs |
+| Vehicle | VC-10 one role-and-weapon predicate shared by resolver, sheet selector and mapping service | tests/vehicle-weapon-operator-predicate.test.mjs |
+| Vehicle | VC-11 dead crew helpers and an unsourced level-5 multi-position rule removed | tests/vehicle-crew-legacy-cleanup.test.mjs |
+| Vehicle | VC-12 legacy non-Core dogfight isolated and deprecated (not replaced); VC-13 optional rules proven inert when off and labelled | tests/vehicle-dogfight-legacy-isolation, vehicle-optional-rules-isolation |
+| Tracker | F-GAM-003 player-pool cashouts cannot exceed the escrowed pot (failing-first); F-HOL-004 emitters read Foundry's expanded diff (partial: owner fields blocked); F-MEN-003 verified no storage defect; F-DAT-001 reviewed, not changed | tests/game-escrow-cashout-conservation, holonet-emitter-change-diff, suggestion-state-flag-scope-bridge |
 
 ## Key finding
 Force V2 per-definition runtime logic is missing for 56/58 techniques, 15/15 secrets, 11/11 overlays, 24/24 lightsaber forms and 27/27 starship maneuvers (28 powers have handler references, 28 only the generic check resolver, 7 maintenance contracts). A first pass of the matrix over-counted until display-only name lists were excluded.
 
 ## Blocked / deferred (details: coordinated-workstreams-autonomous-blockers.md)
-VC-05 System Operator model; Recharge/Reroute multi-turn swift tracking; DJ-ART (board art geometry 12x3 vs engine 8x4); SAB-SMOKE (retired 76-card deck); FV2-DMG and FP-RD-016; HULL-HP; PZ-08; the realignment owner-decision set.
+VC-05 System Operator model; VC-08 (needs a station-model decision); UI-11/12/14/15/16/18 (original audit text unavailable); VC-12 source-accurate dogfight (needs source verification); Holocom UX (no player inbox surface exists; needs owner direction); F-TAL-003 (needs live V13 hook order); F-HOL-004 owner fields; F-DAT-001 (needs one BAB authority); Recharge/Reroute multi-turn swift tracking; DJ-ART (board art geometry 12x3 vs engine 8x4); SAB-SMOKE (retired 76-card deck); FV2-DMG and FP-RD-016; HULL-HP; PZ-08; the realignment owner-decision set.
 
 ## Not started
-Sabacc/Hintaro/Pazaak visual redesigns beyond the items above, dice animation and drag-and-drop; UI-05/06 (action budget display, weapon readiness), UI-11/12/14/15/16/18; Holocom UX; chargen/Galactic Profile follow-ups; store/droid/ship/NPC/skills follow-ups; the 173 OPEN tracker findings (mostly dead-module and doc items needing per-item evidence); held-PR reconciliation (#1184 needs census regeneration).
+Sabacc results presentation (S-09), Hintaro dice animation and reroll-cube UX; Holocom UX; chargen/Galactic Profile follow-ups; store/droid/ship/NPC/skills follow-ups; the 173 OPEN tracker findings (mostly dead-module and doc items needing per-item evidence); held-PR reconciliation (#1184 needs census regeneration).
 
 ## Foundry acceptance
 Pending for everything above. Layout work (Hintaro, launcher) additionally needs computed-style measurement in a live window; Foundry's `.is-shell-compact` `!important` overrides could defeat the launcher grid and were not testable offline.

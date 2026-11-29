@@ -3964,7 +3964,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Reviewed (no code change): getBaseAttackBonus takes the MAXIMUM over about a dozen mirror fields (system.bab.total/value, derived.*, combat.*) and over calculateBabFromClassState, and getTotalLevel trusts system.level. A stale or inflated mirror can therefore over-state BAB and let a prerequisite pass, which is the fail-closed concern. A fix needs one BAB authority (BABCalculator over the progression class-level ledger) and a decision on draft/mock-actor contexts, which the progression UIs rely on; changing it blind would alter prerequisite results during chargen/level-up. Left for the progression-contract work; historical-evaluation BAB (3N-PRG D2) is already authority-based."
   },
   {
    "id": "F-DRD-001",
