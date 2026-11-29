@@ -271,7 +271,15 @@ async function processAi(session, state) {
     if (!isAutomatedSeat(seat)) break;
     const choice = DejarikAi.chooseAction({ session, state, seat, aiProfile: seat.aiProfile || seat.aiDifficulty || 'medium' });
     if (choice?.gmControlled) break;
-    applyAction(session, state, seat, choice.type, choice);
+    const result = applyAction(session, state, seat, choice.type, choice);
+    if (!result?.ok) {
+      // A rejected action mutates nothing, so resubmitting it would only burn the guard and stall the table. Use the AI's own
+      // existing no-action response (end-turn) once, record a GM-only diagnostic, and stop if even that is refused.
+      pushEvent(session, state, 'ai-fallback', seat.seatId, `Automated ${choice?.type || 'action'} rejected (${result?.error || 'illegal'}); ending the turn instead.`, { gmOnly: true, tone: 'warn' });
+      if (choice?.type === 'end-turn') break;
+      const fallback = applyAction(session, state, seat, 'end-turn', {});
+      if (!fallback?.ok) break;
+    }
   }
   return { session, state };
 }

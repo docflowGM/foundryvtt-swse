@@ -4464,3 +4464,22 @@ Unchanged (the audit and the register entries say "keep current"): HIN-RD-004 ca
 | SAB-RD-008 | Sabacc / finite deck exhaustion and spike conservation | What happens when the deck or spike-die supply runs out | Needs printed rule or ruling (SAB-CODE-003) | Draw and spike paths; not changed. |
 
 **Established and implemented without a rules decision** (engine defects, ruleset-independent; commit `94e6b6e16`): SAB-CODE-001 a stand no longer closes the card round before every live seat has acted; SAB-CODE-002 action order starts at the seat after the dealer and the dealer rotates each hand; SAB-CODE-004 the combined ante is all-or-nothing. Evidence: `tests/sabacc-turn-order.test.mjs` (failing against the previous engine).
+
+
+## Dejarik — rules decisions (opened 2026-11-29 from the owner-supplied Gameplay/AI/UX handoff)
+No published source gives one complete Dejarik ruleset; the repository's two modes are a house adaptation (`holopad-skirmish`) and a classic-inspired partial adaptation (`classic-holochess`). Nothing below is implemented or changed. Recommended ruling: none. Decision authority: Project owner. Status of each: `DEFERRED_RULES_REVIEW`. Resolution: (blank). Code observations marked "seen" were verified in `dejarik-engine.js`/`dejarik-rules.js` in this session; the rest are from the handoff and are not yet re-verified.
+
+| Decision ID | Question | Confirmed behaviour today | Implementation impact if ruled |
+| --- | --- | --- | --- |
+| DJ-RD-001 | Keep the 32-cell (4 rings x 8 rays, no centre) Skirmish board? | Board is 32 cells (handoff) | None if kept. |
+| DJ-RD-002 | Which published source/version, if any, does Classic follow, or is it labelled "Classic-Inspired Holopad Adaptation"? | Label `classic-holochess`; no certified source | Labels, help text. |
+| DJ-RD-003 | Classic board topology (e.g. 25-cell with centre) | Same 32-cell board as Skirmish (handoff) | Separate topology and renderer. |
+| DJ-RD-004 | Classic action economy (label says two-action) | Seen: `move` and `attack` both call `endTurn()` immediately in both modes | Turn state machine, AI search. |
+| DJ-RD-005 | Classic opposed-roll thresholds, equal-roll meaning, push/counter-push, blocked push | Margin-based lethal/push/counter (handoff) | Combat resolver, AI chance model. |
+| DJ-RD-006 | Classic stats/abilities attribution and mode isolation | Partly shared catalogue (handoff) | Piece catalogue. |
+| DJ-RD-007 | Draft: PvP second seat and solo-AI fairness | Seen: only the drafting seat may select; opponent team assigned by the engine (see also `DJ-PVP-DRAFT`) | Draft/deploy flow. |
+| DJ-RD-008 | Mutual elimination outcome (draw?) | Seen: `winnerSeatId` returns null with zero living pieces, `endTurn` then simply passes the turn, so no terminal state is reached | Outcome resolver. |
+| DJ-RD-009 | Stalemate/repetition/turn-limit/surrender | None defined | Terminal-state policy. |
+| DJ-RD-010 | LOS geometry and the no-immediate-retreat duration | Range uses shortest-path distance and a single chosen path (handoff) | Rules, AI, highlights. |
+
+**Engineering fix applied without a rules decision** (Dejarik AI loop, handoff T37): `processAi` ignored `applyAction`'s result. A rejected automated action is now not resubmitted; the AI falls back once to its own existing no-action response (`end-turn`), a GM-only `ai-fallback` event is recorded, and the loop stops if even that is refused. Evidence: `tests/dejarik-ai-rejected-action.test.mjs` (fails against the previous engine). Not changed: turn economy, combat, board, draft, drawn-match handling, AI search model, SVG/UX.
