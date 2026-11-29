@@ -4446,3 +4446,21 @@ Implementation notes (engineering): the AI reroll expectation enumerates the six
 Interpretation to confirm (the approval did not address it explicitly): HIN-RD-008, in-flight saved sessions. I applied the audit's minimal constraint above and did NOT add a version-gated legacy-ranking path. A round that was mid-play at upgrade time is therefore evaluated by the corrected exact ranking over its stored dice. If you prefer to finish old sessions under the old permissive ranking, say so and I will add a version gate.
 
 Unchanged (the audit and the register entries say "keep current"): HIN-RD-004 casino dealer representation, HIN-RD-005 wager policy details, HIN-RD-006 no talent/Force Point effect on Hintaro dice, HIN-RD-007 single faithful ruleset (no variants). Their status stays `DEFERRED_RULES_REVIEW` only in the sense that no change was requested. Not addressed: the audit's HIN-RULE-05 (AI betting strategy), HIN-RULE-13 (GM-controlled AI at the betting step), HIN-RULE-16 (socket seat-ownership proof).
+
+
+## Sabacc — two-ruleset task (opened 2026-11-29)
+
+**Source-access blocker.** The ORSL v1.1 and WEG 1989 PDFs could not be fetched from this environment (HTTP 000, proxy). The owner-supplied audit paraphrases them, but a paraphrase is not a printed-page citation. Per CLAUDE.md, nothing below is implemented from memory, general lore, or another edition. Status of every item: `DEFERRED_RULES_REVIEW` (or source-blocked) until the owner supplies the page text or a ruling. Recommended ruling: none. Decision authority: Project owner. Resolution: (blank).
+
+| Decision ID | Domain | Unresolved question | Source-supported options | Implementation impact |
+| --- | --- | --- | --- | --- |
+| SAB-RD-001 | Sabacc / variant | Which profile ids and labels are canonical, and is the existing `corellian-spike-holopad-wagered` profile frozen as a legacy house profile? | Keep legacy as-is and add `corellian-spike-orsl-v1.1` and `traditional-weg-1989` (task statement) | Ruleset registry; the legacy id is preserved untouched. |
+| SAB-RD-002 | Sabacc / ORSL hand hierarchy and tiebreakers | Exact ORSL v1.1 hand chart, tiebreak order, jackpot eligibility — need printed pages | Not available without the PDF text | Corellian hand evaluator and showdown. |
+| SAB-RD-003 | Sabacc / WEG 76-card deck | Special cards (Idiot/Queen of Air and Darkness/Endurance/Balance/Demise/Moderation/Evil One/Star, etc.), shift timing, hand calls, sudden demise, jackpot | Not available without the PDF text | Whole `traditional-weg-1989` profile. |
+| SAB-RD-004 | Sabacc / discard pile vs Holopad market | Whether the legacy market house rule may coexist with a discard pile in the ORSL profile | Source-supported only | Corellian draw/discard flow. |
+| SAB-RD-005 | Sabacc / hand-size cap | Legacy cap of 5 (house rule) versus printed rules | Needs printed rule | Hand limits per profile. |
+| SAB-RD-006 | Sabacc / fold penalty and tie procedure | Printed procedure for folds and tied pots | Needs printed rule | Showdown and pot resolution. |
+| SAB-RD-007 | Sabacc / Gambler integration | Whether talents/Gambler features modify Sabacc | Needs owner ruling | None (no integration exists). |
+| SAB-RD-008 | Sabacc / finite deck exhaustion and spike conservation | What happens when the deck or spike-die supply runs out | Needs printed rule or ruling (SAB-CODE-003) | Draw and spike paths; not changed. |
+
+**Established and implemented without a rules decision** (engine defects, ruleset-independent; commit `94e6b6e16`): SAB-CODE-001 a stand no longer closes the card round before every live seat has acted; SAB-CODE-002 action order starts at the seat after the dealer and the dealer rotates each hand; SAB-CODE-004 the combined ante is all-or-nothing. Evidence: `tests/sabacc-turn-order.test.mjs` (failing against the previous engine).
