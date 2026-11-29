@@ -247,10 +247,15 @@ function startCardRound(session, state, round = 1) {
   return state;
 }
 
+// SAB-CODE-001: a card round is complete only when EVERY seat still in the hand has taken its action this round. The previous check used the
+// shrinking list of seats still eligible to act, so a Stand by the first player left the second with nothing to do and betting opened early.
 function hasCardRoundClosed(session, state) {
-  const active = activeCardSeatIds(session, state);
-  if (active.length <= 1) return true;
-  return active.every(seatId => safeAmount(state.players?.[seatId]?.cardActionRound, 0) >= safeAmount(state.cardRound, 1));
+  const live = getOrder(session).filter(seatId => {
+    const player = state.players?.[seatId];
+    return player && !player.folded && !player.bombedOut;
+  });
+  if (!live.length) return true;
+  return live.every(seatId => safeAmount(state.players?.[seatId]?.cardActionRound, 0) >= safeAmount(state.cardRound, 1));
 }
 
 function completeCardAction(session, state, seatId) {
@@ -388,9 +393,18 @@ function awardTableCredits(state, seatId, amount) {
   player.tableCredits = safeAmount(player.tableCredits, 0) + value;
 }
 
+// SAB-CODE-002: action starts with the first seat still in the hand to the dealer's left (the next seat in seat order), not the first
+// non-dealer seat in the array.
 function firstActionSeatId(session, state) {
   const order = getOrder(session);
-  return order.find(id => id !== state.dealerSeatId && !state.players?.[id]?.folded && !state.players?.[id]?.bombedOut) || order.find(id => !state.players?.[id]?.folded && !state.players?.[id]?.bombedOut) || null;
+  if (!order.length) return null;
+  const live = id => !state.players?.[id]?.folded && !state.players?.[id]?.bombedOut;
+  const dealerIndex = order.indexOf(state.dealerSeatId);
+  for (let i = 1; i <= order.length; i += 1) {
+    const candidate = order[((dealerIndex < 0 ? -1 : dealerIndex) + i) % order.length];
+    if (live(candidate)) return candidate;
+  }
+  return order.find(live) || null;
 }
 
 function openBettingRound(session, state, reason = 'Opening betting round.') {
@@ -472,6 +486,11 @@ function beginHand(session, state) {
   state.phase = 'dealing';
   state.statusLabel = 'DEALING';
   state.round = safeAmount(state.round, 0) + 1;
+  if (state.round > 1) { // the dealer moves one seat to the left each hand
+    const seatOrder = getOrder(session);
+    const at = seatOrder.indexOf(state.dealerSeatId);
+    if (seatOrder.length) state.dealerSeatId = seatOrder[(at < 0 ? 0 : at + 1) % seatOrder.length];
+  }
   state.deck = buildSabaccDeck();
   state.discard = [];
   state.market = [];
@@ -497,6 +516,15 @@ function beginHand(session, state) {
     player.cardActionRound = 0;
     player.lastAiDecision = null;
     state.players[seat.seatId] = player;
+    // SAB-CODE-004: the two antes are one obligation. Check the combined amount first so a seat that cannot cover both is folded
+    // WITHOUT a partial deduction (previously the hand ante was taken and the seat then folded).
+    ensureTableCredits(session, state);
+    if (safeAmount(player.tableCredits, 0) < ante + sabaccAnte) {
+      player.folded = true;
+      player.lastAction = 'Could not cover the Sabacc ante and folded.';
+      pushEvent(session, state, 'ante-failed', seat.seatId, player.lastAction, { tone: 'danger' });
+      continue;
+    }
     const handAnte = moveCreditsToPot(session, state, seat.seatId, ante, 'handPot');
     const sabaccStake = moveCreditsToPot(session, state, seat.seatId, sabaccAnte, 'sabaccPot');
     if (!handAnte.ok || !sabaccStake.ok) {
