@@ -130,7 +130,7 @@
    "evidence": "tests/hintaro-layout-contract.test.mjs (static contract)",
    "source": "refactor/coordinated-backlog-completion",
    "inMain": "no",
-   "remaining": "Computed-style measurement in Foundry; dice animation; reroll cube selection UX; affordance-aware bet limits (HIN-12)",
+   "remaining": "Computed-style measurement in Foundry; dice animation; reroll cube selection UX; affordance-aware bet limits (HIN-12) | HIN-RD-001..008 (dice faces, exact ranking, casino dealer, wager policy, talents, variants, session migration) registered for owner rulings; verified numerically; no Hintaro rules code changed",
    "dependencies": "",
    "ownerDecisions": "",
    "foundryRuntimeRequired": true,
