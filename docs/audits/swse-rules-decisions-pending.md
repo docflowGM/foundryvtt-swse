@@ -4412,3 +4412,21 @@ Verified numerically (independent enumeration, 2026-11-29, no code changed): the
 Also recorded, not rules decisions: the audit's HIN-RULE-13 (a GM-controlled AI seat is checked at the reroll but not at the betting step) is the Hintaro counterpart of the Pazaak `gmControlled` question and waits on the same owner answer; HIN-RULE-16 (socket-request seat ownership proof) is an authorization review that needs the Holonet relay inspected.
 
 For every entry: Recommended ruling: **none**. Status: `DEFERRED_RULES_REVIEW`. Decision authority: project owner. Resolution: (blank).
+
+
+## CT-RD-001 — Numeric penalty at the Helpless step of the condition track (appended 2026-11-29; found while reviewing F-CMB-006)
+
+| Field | Value |
+| --- | --- |
+| Decision ID | CT-RD-001 |
+| Rules domain | Condition track |
+| Feature | The numeric penalty reported for condition step 5 (Helpless) |
+| Source | The shared table `scripts/utils/condition-track-penalty.js` (header comment: Normal 0, -1, -2, -5, -10; the bottom step is the Helpless/unconscious STATE with no numeric penalty, its action-state effects handled separately) and `base-actor.js` ("Official SWSE: Normal(0), -1(1), -2(2), -5(3), -10(4), Helpless(5)"). |
+| Confirmed behavior | Seven modules (defense calculator, base actor, combat utils, follower sheet parity, calc-conditions, schema adapters and, as of this change, the combat stats tooltip) read the shared table: step 5 = 0. |
+| Unresolved question | `ConditionEngine.#getConditionPenalty` keeps its own table where step 5 = -999 ("effectively infinite"). That value is returned as `penalty` by `ConditionEngine.calculateConditionStep` and surfaced by `HouseRuleConditionTrack.getTrackPenalties` as the attack / AC / ability penalty. `scripts/core/constants.js` also holds a `CONDITION_PENALTIES` map with `helpless: -10` (no consumer found). Which value is intended for Helpless in the condition-engine / house-rule path? |
+| Options | (a) 0 at Helpless everywhere (action state handled separately), matching the shared table; (b) keep -999 in the condition-engine path as a deliberate "cannot act" sentinel; (c) -10 as in the unused constants map. None is verified from a published source in the audit. |
+| Recommended ruling | None. |
+| Implementation impact | `ConditionEngine.#getConditionPenalty` and its `HouseRuleConditionTrack.getTrackPenalties` consumer. Not changed. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | (blank) |

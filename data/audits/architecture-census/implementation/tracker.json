@@ -2951,15 +2951,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "9a12c15b5"
+   ],
+   "tests": [
+    "tests/combat-tooltip-condition-penalty.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The shared leaf table scripts/utils/condition-track-penalty.js already existed and is used by seven modules; the combat stats tooltip's local copy now uses it too (identical values at every step, tested). NOT changed: ConditionEngine keeps its own table whose Helpless step is -999 (the shared table says 0), surfaced through HouseRuleConditionTrack.getTrackPenalties; unifying them changes behavior at the Helpless step, which is a condition-track rules question registered as CT-RD-001. scripts/core/constants.js CONDITION_PENALTIES (helpless -10) has no consumer found."
   },
   {
    "id": "F-CMB-009",
