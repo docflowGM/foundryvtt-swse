@@ -923,6 +923,20 @@ export class GameCreditEscrowService {
     const normalizedBalances = Object.fromEntries(Object.entries(balances || {})
       .map(([seatId, amount]) => [seatId, safeAmount(amount)])
       .filter(([_seatId, amount]) => amount > 0));
+    // F-GAM-003 conservation (player-pool sessions): table credits only ever come from the escrowed pot (buy-ins + house stake), so a
+    // cashout can never pay more than that. AI/GM-house sessions keep their own GM-approval policy path (a GM may approve more).
+    // Checked before any policy or payout so nothing moves; recorded as payout-failed, which stays refundable.
+    const escrowedPot = safeAmount(escrow.credits.pot);
+    const requestedTotal = sumBalanceMap(normalizedBalances);
+    if (GameEconomyPolicyService.classifySession(session) === 'player-pool' && requestedTotal > escrowedPot) {
+      const message = `Table-credit cashout of ${requestedTotal.toLocaleString()} credits would exceed the escrowed pot of ${escrowedPot.toLocaleString()}; no credits were paid.`;
+      const updated = await GameSessionStore.upsertSession({
+        ...session,
+        escrow: { ...escrow, credits: { ...escrow.credits, status: 'payout-failed', payoutMode: 'table-credit-balances', payoutBalances: normalizedBalances, settlementMessage: message } },
+        log: [...(session.log ?? []), { id: randomId('log'), at: now(), type: 'credit-table-balances-pot-exceeded', by: game.user?.id ?? null, payoutBalances: normalizedBalances, pot: escrowedPot, error: message }]
+      });
+      return { ok: false, session: updated, error: message };
+    }
     const missingActorSeats = playableSeats(session).filter(seat => !isAutomatedSeat(seat) && normalizedBalances[seat.seatId] > 0 && !actorForSeat(seat));
     if (missingActorSeats.length) {
       const message = missingActorSeats.map(seat => `${seatLabel(seat)} has no actor-backed wallet for table-credit cashout.`).join(' ');

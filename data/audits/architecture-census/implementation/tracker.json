@@ -5721,18 +5721,20 @@
    "severity": "medium",
    "category": "unimplemented",
    "title": "No sum-to-pot conservation check for player-pool cashouts",
-   "auditStatus": "suspected",
+   "auditStatus": "confirmed",
    "wave": 6,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/game-escrow-cashout-conservation.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Confirmed: player-pool policy auto-approved any requested amount and settleTableCreditBalances never compared the total with the escrowed pot. Fix: player-pool cashouts whose total exceeds escrow.credits.pot are refused before any policy/payout (status payout-failed, refundable, nothing paid). Upper bound only (no equality rule invented); AI/GM-house sessions keep their GM-approval path. Offline L1 test with failing-before evidence; Foundry acceptance not run."
   },
   {
    "id": "F-MIG-003",
