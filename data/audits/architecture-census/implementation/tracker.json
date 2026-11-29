@@ -4827,17 +4827,24 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3H",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-PRG follower adapters"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bc655bf14"
+   ],
+   "tests": [
+    "tests/follower-mutation-transaction.test.mjs",
+    "tools/check-follower-mutation-authority.mjs",
+    "tools/check-follower-slot-occupancy-authority.mjs",
+    "tests/ti4a-authority-inventory.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The follower mutation transaction (a self-contained module with no imports) lived under apps/progression-framework/adapters although engine, domain and governance code import it. Moved to scripts/engine/followers/follower-mutation-transaction.js (git mv, history kept); all importers, the two follower authority tools and the ti4 authority-config path pin were updated; no compatibility wrapper left. Historical audit documents still cite the old path. Offline only; Foundry acceptance not run."
   },
   {
    "id": "F-PAT-003",
