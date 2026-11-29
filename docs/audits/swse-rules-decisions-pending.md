@@ -4483,3 +4483,45 @@ No published source gives one complete Dejarik ruleset; the repository's two mod
 | DJ-RD-010 | LOS geometry and the no-immediate-retreat duration | Range uses shortest-path distance and a single chosen path (handoff) | Rules, AI, highlights. |
 
 **Engineering fix applied without a rules decision** (Dejarik AI loop, handoff T37): `processAi` ignored `applyAction`'s result. A rejected automated action is now not resubmitted; the AI falls back once to its own existing no-action response (`end-turn`), a GM-only `ai-fallback` event is recorded, and the loop stops if even that is refused. Evidence: `tests/dejarik-ai-rejected-action.test.mjs` (fails against the previous engine). Not changed: turn economy, combat, board, draft, drawn-match handling, AI search model, SVG/UX.
+
+
+## Holopad games — owner-supplied proposed decision package (received 2026-11-29; NOT YET APPROVED)
+The owner supplied a package of recommended rulings and wrote that they are "recommendations for your approval, not rulings issued on your behalf." No approval statement has been received, so every row below stays `DEFERRED_RULES_REVIEW`; nothing in it has been implemented. The original questions above are unchanged. Source claims in the package (ORSL v1.1 pp. 2 and 5; a later WEG-1989 reconstruction; Mike Kelly's Holochess rules) have not been read by this session (the hosts are blocked by the environment proxy), so they are SOURCE-unverified here; the package itself says the WEG reconstruction is not the 1989 original.
+
+| ID | Proposed ruling (as supplied) | Notes for the decision |
+| --- | --- | --- |
+| DJ-RD-008 | Mutual elimination ends the match in a draw; AI stops; Rematch enabled; no winner-dependent payout. | Listed as ready for approval. |
+| SAB-RD-001 | Approve `corellian-spike-orsl-v1.1` and `traditional-weg-1989`; freeze `corellian-spike-holopad-wagered` as legacy. | Ready for approval. |
+| SAB-RD-002 | Adopt ORSL p.2 rules and the p.5 hierarchy; printed tie procedure; zero-total Sabacc pot. | Needs the page text transcribed and certified before implementation. |
+| SAB-RD-003 | WEG 1989 as the Traditional target, developed from the later reconstruction; no certification until the original is checked. | Provisional only. |
+| SAB-RD-004 | No Holopad Market in the ORSL profile; keep it in the legacy profile. | |
+| SAB-RD-005 | Follow each printed ruleset's hand limits; Traditional must not inherit the 5-card cap. | The "Corellian reaches at most five cards" claim is unverified here. |
+| SAB-RD-006 | ORSL 10-credit fold penalty to the hand pot (table-configurable); Traditional uses its own fold/bomb-out penalties; printed tie resolution. | |
+| SAB-RD-007 | No Gambler/talent/Force Point effect on Sabacc. | |
+| SAB-RD-008 | Card conservation mandatory; no replacement deck; if no legal draw exists and no printed recycle rule applies, stop the hand safely and report; dice unlimited. | |
+| SAB-AI-010 | Remove biased simulated draws from `houseEdge`; keep `cheating` disabled until a GM-authorized mechanic is defined. | Ready for approval. |
+| Sabacc AI bluffing | Bluffing allowed in every fairness mode. | |
+| PZ-RD-004 | Duplicates via real side-card instances, limited by the player's collection; Practice may use a defined virtual collection. | |
+| PZ-RD-005 | Two Tie Breakers with equal totals: the set is a draw. | Package marks this a house interpretation, not verified canon. |
+| PZ-RD-006 | A Flip with no eligible card is legal, consumes the card and occupies a slot, with a warning first. | House interpretation. |
+| PZ-RD-007 | Double targets the most recently dealt main-deck card, stored explicitly. | |
+| PZ-RD-008 | Remove the Force-sensitive AI's next-card peek. | Ready for approval. |
+| Pazaak AI C-F | Approve direction; review each checkpoint before authorizing. GM-controlled = fully manual. Droids allowed, not Force-sensitive by default. Thinking delay optional, 300-700 ms, presentation-only. | |
+| HIN-RD-004 | Rotating participating hintaron by default; non-competing house dealer only as a labelled casino option. | |
+| HIN-RD-005 | Keep current minimum wager and remainder policy; all-in only where side pots settle correctly, otherwise disallow partial calls. | Requires side-pot work if all-in is kept. |
+| HIN-RD-006 | No talent/Force Point modifies Hintaro dice. | |
+| HIN-RD-007 | One ruleset only for now. | |
+| HIN-RD-008 | Version-gate: in-flight hands finish under the rules they started with; new sessions use the corrected rules; never re-roll saved results. | This replaces my earlier "no version gate" reading and needs explicit approval. |
+| DJ-RD-001 | Keep the 32-cell Skirmish board. | |
+| DJ-RD-002 | Classic = "Classic Holochess — Mike Kelly Adaptation", not marketed as canon. | |
+| DJ-RD-003 | Separate Classic board of 25 spaces (12 outer, 12 middle, 1 centre); new SVG authorized. | |
+| DJ-RD-004 | Classic: two consecutive actions of any mix, same or different pieces; Skirmish one action. | |
+| DJ-RD-005 | Classic margin rules: >= +7 kills, +1..+6 pushes, 0..-6 counter-push, <= -7 counter-kill. | The earlier Dejarik audit stated community versions disagree (5 vs 7); the owner should confirm this source's numbers. |
+| DJ-RD-006 | Classic uses the eight original creature ratings; Skirmish keeps its own profile; extra creatures Skirmish-only. | |
+| DJ-RD-007 | Skirmish PvP: each human drafts; Classic: random 4/4 split of the eight creatures; solo Skirmish AI picks a strategic legal team. | Replaces the earlier `DJ-PVP-DRAFT` question for Skirmish. |
+| DJ-RD-009 | Surrender; threefold repetition; no-progress draw after 20 full turns without damage/elimination; 100-turn hard limit (house rules). | |
+| DJ-RD-010 | Classic: published adjacency movement/attacks. Skirmish ranged attacks need a valid unobstructed line (no bent shortest path); no-immediate-backtrack for the same piece's next move only, Skirmish only. | |
+| Dejarik To-the-Death | Proposed addition: with one piece per side, both go to the centre and fight repeated contests until one survives. | New proposal, not previously registered. |
+| CT-RD-001 | Defer to a dedicated SWSE sourcebook review; do not block the games. | |
+
+Implementation policy proposed with the package: source-cited mechanics stay separate from explicit Holopad adaptations; every adopted ruling gets a deterministic regression test; offline test passes are not Foundry runtime certification.
