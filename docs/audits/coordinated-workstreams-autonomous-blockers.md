@@ -40,3 +40,7 @@ Everything marked OFFLINE_TESTED. Layout/CSS tasks additionally need computed-st
 
 ## HOLOCOM-UX — player and GM Holocom redesign
 - Discovery: tracked files contain no player-facing inbox/conversation surface (only the GM datapad `messages-panel.hbs`, the Allies surface, and `HolonetMessengerService`/related services). The directive's list (inbox/conversations, empty-inbox, recipient discovery, party channels, job board, personas, attachments, transfers, secret comms, drafts/unread/refresh) is a new surface and flows on top of the preserved messenger authority. Needs owner design direction and the originally assigned designs; not started.
+
+## DJ-PVP-DRAFT — Dejarik PvP team selection
+- Observed (code + tests/dejarik-pvp-gm-relay-draft.test.mjs): `buildDraftState` makes the FIRST human seat the only drafting seat. In a two-human match the second human is refused ("Only the drafting seat can choose Dejarik holomonsters") and, when the first deploys, is dealt a randomly assembled four-monster team (`randomDejarikTeam`). The AI-opponent flow is the design this was built for.
+- Blocked on a design/rules decision, not code: whether each PvP player drafts their own team, whether drafting is simultaneous or alternating, and how a random team should be used (if at all) in PvP. Not changed; the test pins today's behavior as a characterization, not a ruling.

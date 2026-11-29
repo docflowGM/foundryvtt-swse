@@ -27,10 +27,10 @@
    "files": [
     "scripts/games/games/dejarik/dejarik-engine.js"
    ],
-   "evidence": "drafting-seat check only; no PvP draft test",
+   "evidence": "drafting-seat check only; no PvP draft test | GM-relay and PvP draft tests: tests/dejarik-pvp-gm-relay-draft.test.mjs (PvP draft behaviour pinned as characterization; design question DJ-PVP-DRAFT)",
    "source": "7d643bd96",
    "inMain": "partial",
-   "remaining": "PvP/GM-relay draft tests; layout/CSS (DJ-04,05)",
+   "remaining": "DJ-04/05 layout/CSS; DJ-PVP-DRAFT design decision",
    "dependencies": "",
    "ownerDecisions": "",
    "foundryRuntimeRequired": true,
