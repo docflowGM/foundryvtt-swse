@@ -4567,3 +4567,6 @@ The original questions and the proposal tables above are preserved unchanged. Th
 | SAB-RD-016 | No all-in or partial calls; the mandatory fold penalty is reserved before a bet that could leave a player unable to pay it is allowed; never a negative balance; an optional draw is rejected before any mutation if the deck cannot supply it; if a mandatory Spike redeal cannot be completed, the hand is voided and that hand's contributions are refunded while a Sabacc Pot carried from earlier completed hands is preserved. | Implementation policies, not PDF rules. |
 
 Implementing commits and tests are recorded below as they land.
+
+Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registry, tests) plus the follow-up commit that adds the composer selector and ORSL action buttons. New engineering readings that need owner confirmation, SAB-RD-017..021, are listed in `docs/games/sabacc-orsl-v1.1-rules-matrix.md` (empty-discard purchase refused; Dual Power Coupling X/Y; fixed-size named hands; Spike Dice composition; composer default). Status of those five: `DEFERRED_RULES_REVIEW` (the implementation is conservative: nothing was invented for 017).
+

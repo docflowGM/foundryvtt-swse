@@ -31,5 +31,21 @@ General ranking printed under the chart: 1 Sabacc (zero); 2 Sabacc with most car
 | SAB-RD-015 | The ORSL page-2 rules are one of four rule sets in the PDF (BSO p.1, ORSL p.2, Three-En's p.3 with the same chart, Yarith Bespin p.4 with a Spike Card and an Option Phase). Confirm only the ORSL page-2 set is the profile. |
 | SAB-RD-016 | Deck exhaustion and bankroll limits follow the approved SAB-RD-008 (stop the affected hand safely); how an all-in or short-stack call is handled is not stated beyond "if you are unable to call the bet, you must junk your hand". |
 
+## Implementation notes and engineering readings (2026-11-29)
+Owner rulings SAB-RD-009..016 are approved (register: "Resolution record - SAB-RD-009..016"). The profile is `corellian-spike-orsl-v1.1`, implemented in `sabacc-orsl-rules.js` (pure evaluator and settlement), `sabacc-rulesets.js` (registry) and the ORSL branches of `sabacc-engine.js`. Readings made while implementing that the owner has NOT ruled on; each is flagged for confirmation:
+
+| ID | Reading used | Why it needed one |
+| --- | --- | --- |
+| SAB-RD-017 | `Buy from the Discard` with an empty discard pile is refused (the action is simply unavailable). | The print says "if the discard pile is empty, discard the top card from the deck", which is ambiguous (likely "draw"). Nothing is invented; the refusal mutates nothing. |
+| SAB-RD-018 | Dual Power Coupling "lowest X, then lowest Y": X is the smaller (inner) pair magnitude, Y the larger. | The chart labels the outer cards Y and the inner X without stating which is larger. |
+| SAB-RD-019 | Hands drawn on the chart without "..." (Fleet, Full Sabacc, Prime Sabacc, Idiots' Array, Straight Rhoon/Khyron/Staves/Trill, Gee Whiz) must be exactly the printed cards; hands drawn with "..." (Yee-Haa, Squadron, Rule of Two, Sabacc) may hold extra cards. | The print shows the extra-card dots only on some hands. |
+| SAB-RD-020 | Spike Dice are two six-sided dice and doubles trigger the redeal (unchanged from the legacy profile). | The ORSL pages do not give the dice composition (p.4 shows a spike symbol only for the Yarith Bespin rules). |
+| SAB-RD-021 | The composer defaults to the legacy Holopad profile; ORSL is an explicit choice. | Changing the default would silently change what existing flows create. |
+| Known limitation | The Sabacc AI is not ORSL-aware (its legacy actions are rejected by the engine, so an AI seat stands and checks/calls/junks via the engine fallback). A proper ORSL AI is a separate task. | Phase 2 of the AI handoff. |
+
 ## Certification state
-SOURCE_VERIFIED: pp.1-5 as transcribed above (by this session's reading of the page images). DATA_RECONCILED / MECHANIC_SPECIFIED / IMPLEMENTED: none for the ORSL profile yet. The legacy profile `corellian-spike-holopad-wagered` is unchanged and frozen.
+- SOURCE_VERIFIED: pp.1-5 as transcribed above.
+- MECHANIC_SPECIFIED: owner rulings SAB-RD-009..016 plus the readings above (017-021 unconfirmed).
+- IMPLEMENTED and OFFLINE_TESTED: `tests/sabacc-orsl-rules.test.mjs` (every named hand, printed order, tiebreaks, general ranking incl. the house rule, blind draw, settlement, Sabacc Pot eligibility) and `tests/sabacc-orsl-engine.test.mjs` (antes, discard/junk piles, buy/trade actions, junk penalty, no all-in, doubles redeal, void-and-refund, credit and card conservation).
+- FOUNDRY_TESTED: no. The composer selector, action buttons and discard/junk display are untested in a browser.
+- The legacy profile `corellian-spike-holopad-wagered` is unchanged and frozen. `traditional-weg-1989` is registered as not implemented and is refused at table creation.

@@ -1,6 +1,7 @@
 import { SabaccEngine } from './sabacc-engine.js';
 import { SABACC_HAND_HIERARCHY_HELP, evaluateSabaccHand } from './sabacc-rules.js';
 import { SabaccAi, buildSabaccAiProfile } from './sabacc-ai.js';
+import { ORSL_RULESET_ID, getSabaccRuleset } from './sabacc-rulesets.js';
 
 function formatTime(value) {
   if (!value) return '';
@@ -192,6 +193,12 @@ export class SabaccViewModel {
       rulesVariant: state.rulesVariant || 'corellian-spike-holopad-wagered',
       rulesVariantLabel: state.rulesVariantLabel || 'Corellian Spike — Holopad Wagered Variant',
       marketRuleLabel: state.marketRuleLabel || 'Holopad Casino Market — House Rule',
+      isOrsl: state.rulesVariant === ORSL_RULESET_ID,
+      orsl: state.rulesVariant === ORSL_RULESET_ID ? (() => {
+        const prof = getSabaccRuleset(ORSL_RULESET_ID); const discard = Array.isArray(state.discard) ? state.discard : []; const credits = Number(viewerPlayer?.tableCredits || 0);
+        return { buyDeckCost: prof.buyDeckCost, buyDiscardCost: prof.buyDiscardCost, junkPenalty: prof.junkPenalty, deckCount: (state.deck || []).length, discardCount: discard.length, junkCount: (state.junkPile || []).length,
+          discardTop: discard.length ? cardVm(discard[discard.length - 1], true) : null, canBuyDeck: credits >= prof.buyDeckCost && (state.deck || []).length > 0, canBuyDiscard: credits >= prof.buyDiscardCost && discard.length > 0, canTradeDeck: (state.deck || []).length > 0, canTradeDiscard: discard.length > 0 };
+      })() : null,
       jackpotRuleLabel: state.jackpotRuleLabel || "Sabacc pot pays only on Idiot's Array or Pure Sabacc.",
       phasePlan: state.phasePlan || 'Three action rounds per hand: card action → betting → spike dice.',
       statusLabel: state.statusLabel || state.phase,
@@ -265,7 +272,7 @@ export class SabaccViewModel {
           ...cardVm(card, true),
           sessionId: session.id,
           seatId: viewerSeatId,
-          canShift: Boolean(canAct && state.phase === 'drawing'),
+          canShift: Boolean(canAct && state.phase === 'drawing' && state.rulesVariant !== ORSL_RULESET_ID),
           canDiscard: false,
           market: (state.marketEnabled && Array.isArray(state.market) ? state.market : []).map(marketSlotVm)
         })),

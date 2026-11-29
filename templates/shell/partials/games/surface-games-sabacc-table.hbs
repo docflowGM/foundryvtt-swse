@@ -165,11 +165,22 @@
       {{else if vm.activeTable.sabacc.viewerSeat.canCardAct}}
       <span class="swse-games-kicker">{{localize "SWSE.ShellUI.YourSabaccTurn"}}</span>
       <strong>{{vm.activeTable.sabacc.viewerSeat.totalLabel}} · {{vm.activeTable.sabacc.viewerSeat.statusLabel}}</strong>
+      {{#if vm.activeTable.sabacc.isOrsl}}
+      <div class="swse-sabacc-action-row" data-sabacc-orsl-actions>
+        <small>Discard pile: {{#if vm.activeTable.sabacc.orsl.discardTop}}{{vm.activeTable.sabacc.orsl.discardTop.label}}{{else}}empty{{/if}} · Deck {{vm.activeTable.sabacc.orsl.deckCount}} · Junk pile {{vm.activeTable.sabacc.orsl.junkCount}}</small>
+        <form data-games-action="sabacc-buy-deck"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><button type="submit" class="swse-games-primary" {{#unless vm.activeTable.sabacc.orsl.canBuyDeck}}disabled{{/unless}}>Buy from deck ({{vm.activeTable.sabacc.orsl.buyDeckCost}})</button></form>
+        <form data-games-action="sabacc-buy-discard"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><button type="submit" class="swse-games-primary" {{#unless vm.activeTable.sabacc.orsl.canBuyDiscard}}disabled{{/unless}}>Buy from discard ({{vm.activeTable.sabacc.orsl.buyDiscardCost}})</button></form>
+        <form data-games-action="sabacc-trade-deck" class="swse-games-inline-amount"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><select name="cardId" aria-label="Card to trade">{{#each vm.activeTable.sabacc.viewerSeat.hand}}<option value="{{this.id}}">{{this.label}}</option>{{/each}}</select><button type="submit" class="swse-games-ghost" {{#unless vm.activeTable.sabacc.orsl.canTradeDeck}}disabled{{/unless}}>Trade with deck</button></form>
+        <form data-games-action="sabacc-trade-discard" class="swse-games-inline-amount"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><select name="cardId" aria-label="Card to trade">{{#each vm.activeTable.sabacc.viewerSeat.hand}}<option value="{{this.id}}">{{this.label}}</option>{{/each}}</select><button type="submit" class="swse-games-ghost" {{#unless vm.activeTable.sabacc.orsl.canTradeDiscard}}disabled{{/unless}}>Trade with discard</button></form>
+        <form data-games-action="sabacc-call-hand"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><button type="submit" class="swse-games-ghost" {{#unless vm.activeTable.sabacc.viewerSeat.canStand}}disabled{{/unless}}>Stand</button></form>
+      </div>
+      {{else}}
       <div class="swse-sabacc-action-row">
         <form data-games-action="sabacc-draw-card"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><button type="submit" class="swse-games-primary">{{localize "SWSE.ShellUI.DrawCard"}}</button></form>
         <form data-games-action="sabacc-call-hand"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><button type="submit" class="swse-games-ghost" {{#unless vm.activeTable.sabacc.viewerSeat.canStand}}disabled{{/unless}}>{{localize "SWSE.ShellUI.StandPass"}}</button></form>
         <form data-games-action="sabacc-fold"><input type="hidden" name="sessionId" value="{{vm.activeTable.sabacc.id}}"><input type="hidden" name="seatId" value="{{vm.activeTable.sabacc.currentSeatId}}"><button type="submit" class="swse-games-ghost swse-games-ghost--danger">{{localize "SWSE.ShellUI.Fold"}}</button></form>
       </div>
+      {{/if}}
       {{else if vm.activeTable.sabacc.canStartHand}}
       <span class="swse-games-kicker">{{localize "SWSE.ShellUI.TableReady"}}</span>
       <strong>{{#if vm.activeTable.sabacc.handLimitReached}}Hand limit reached. Cash out to close the table.{{else}}Start the next hand or cash out.{{/if}}</strong>

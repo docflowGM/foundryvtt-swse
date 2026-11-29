@@ -4,8 +4,8 @@
 | Profile id | Status |
 | --- | --- |
 | `corellian-spike-holopad-wagered` | Existing, preserved legacy house profile (62 cards, zero target, two pots, market house rule, hand cap 5). Characterised by `tools/sabacc-dejarik-rules-smoke-test.mjs`. |
-| `corellian-spike-orsl-v1.1` | NOT implemented. Blocked: ORSL v1.1 source text not obtainable (SAB-RD-002/004/005/006/008). |
-| `traditional-weg-1989` | NOT implemented. Blocked: WEG 1989 source text not obtainable (SAB-RD-003). |
+| `corellian-spike-orsl-v1.1` | Implemented (2026-11-29) from the owner-supplied PDF under rulings SAB-RD-009..016; offline-tested, not Foundry-tested. See `docs/games/sabacc-orsl-v1.1-rules-matrix.md`. |
+| `traditional-weg-1989` | NOT implemented; registered as unavailable and refused at table creation. The WEG original is unverified (SAB-RD-003). |
 
 ## Fixed (applies to every profile)
 - SAB-CODE-001: card round closes only when every live (not folded, not bombed-out) seat has acted.

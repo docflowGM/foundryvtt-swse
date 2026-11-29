@@ -58,6 +58,7 @@
       <label><span>{{localize "SWSE.ShellUI.TableName"}}</span><input type="text" name="title" maxlength="80" placeholder="{{localize 'SWSE.ShellUI.OptionalCustomTableName'}}"></label>
       {{#if vm.showCreditWagerControls}}<label><span>{{localize "SWSE.ShellUI.CreditBuyIn"}}</span><input type="number" name="creditBuyIn" min="1" max="{{vm.maxCreditWager}}" step="1" value="{{vm.selectedCreditBuyIn}}"></label>{{/if}}
       <label><span>{{localize "SWSE.ShellUI.HandLimit"}}</span><input type="number" name="handLimit" min="0" max="99" step="1" value="0"><small>{{localize "SWSE.ShellUI.Text0OpenEndedCasinoTable"}}</small></label>
+      <label><span>Ruleset</span><select name="sabaccVariant"><option value="corellian-spike-holopad-wagered" selected>Corellian Spike — Holopad house rules</option><option value="corellian-spike-orsl-v1.1">Corellian Spike — Outer Rim Sabacc League v1.1</option></select><small>The ORSL ruleset uses the printed antes, a discard pile and no Holopad market. A table keeps its ruleset for its whole life.</small></label>
       <label class="swse-games-checkline"><input type="checkbox" name="marketEnabled" checked> <span>{{localize "SWSE.ShellUI.EnableHolopadCasinoMarketHouseRule"}}</span></label>
       <div class="swse-games-start-row"><button type="submit" class="swse-games-primary">{{vm.selectedGame.actionLabel}}</button><span class="swse-games-start-note">{{vm.selectedGame.startNote}}</span></div>
     </form>

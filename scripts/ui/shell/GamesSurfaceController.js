@@ -165,7 +165,8 @@ export class GamesSurfaceController {
           rulesMode: String(data.get('rulesMode') || 'republic-senate').trim(),
           creditBuyIn: Number(data.get('creditBuyIn') || 0) || 0,
           handLimit: Number(data.get('handLimit') || 0) || 0,
-          marketEnabled: data.get('marketEnabled') === 'on' || data.get('marketEnabled') === 'true'
+          marketEnabled: data.get('marketEnabled') === 'on' || data.get('marketEnabled') === 'true',
+          sabaccVariant: String(data.get('sabaccVariant') || '').trim()
         });
         if (result?.pending) {
           await this._host.closeOverlay?.();
