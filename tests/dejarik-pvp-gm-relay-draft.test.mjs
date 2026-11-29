@@ -37,18 +37,20 @@ const act = (action, payload = {}, seatId = 'p1') => DejarikEngine.submitAction(
   assert.deepEqual(session.gameState.draft.selectedMonsterIds, [ids[0]]);
 }
 
-// 2. DJ-03/08 PvP draft — CHARACTERIZES CURRENT BEHAVIOUR (not a ruling): only the first human seat is the drafting seat; the second human cannot
-// draft and is dealt a random team on deploy. Whether PvP players should each draft is an open design question (blocker DJ-PVP-DRAFT).
+// 2. DJ-RD-007 (owner-approved 2026-11-29): in Skirmish PvP each human drafts and deploys their OWN team; nobody is handed a random team.
 {
   session = pvp(); await act('clear-draft');
-  assert.equal(session.gameState.draft.playerSeatId, 'p1', 'the first human seat is the drafting seat');
-  const refused = await act('select-monster', { monsterId: ids[0] }, 'p2');
-  assert.equal(refused.ok, false); assert.match(refused.error, /drafting seat/i, 'the second human cannot draft');
-  for (const id of ids.slice(0, 4)) assert.equal((await act('select-monster', { monsterId: id }, 'p1')).ok, true);
-  const dep = await act('deploy-team', {}, 'p1'); assert.equal(dep.ok, true, dep.error);
-  const owners = Object.values(session.gameState.pieces).reduce((m, p) => (m[p.ownerSeatId] = (m[p.ownerSeatId] || 0) + 1, m), {});
-  assert.deepEqual(owners, { p1: 4, p2: 4 }, 'both seats get four pieces');
-  assert.deepEqual(session.gameState.draft.deployedMonsterIds, ids.slice(0, 4)); assert.equal(session.gameState.draft.aiMonsterIds.length, 4, 'the second seat\'s team is the randomly assembled one');
+  const mine = ids.slice(0, 4), theirs = ids.slice(4, 8);
+  for (const id of mine) assert.equal((await act('select-monster', { monsterId: id }, 'p1')).ok, true);
+  for (const id of theirs) assert.equal((await act('select-monster', { monsterId: id }, 'p2')).ok, true);
+  assert.deepEqual(session.gameState.draft.selectionsBySeat, { p1: mine, p2: theirs }, 'each seat has its own selection');
+  const first = await act('deploy-team', {}, 'p1'); assert.equal(first.ok, true, first.error);
+  assert.equal(session.gameState.phase, 'draft', 'play waits until both players have locked in');
+  assert.equal((await act('select-monster', { monsterId: ids[9] }, 'p1')).ok, false, 'a locked team cannot be edited');
+  assert.equal((await act('deploy-team', {}, 'p1')).ok, true, 'a duplicate deploy is idempotent'); assert.equal(session.gameState.phase, 'draft');
+  const second = await act('deploy-team', {}, 'p2'); assert.equal(second.ok, true, second.error);
+  const byOwner = (seat) => Object.values(session.gameState.pieces).filter((p) => p.ownerSeatId === seat).map((p) => p.creatureId).sort();
+  assert.deepEqual(byOwner('p1'), [...mine].sort(), 'p1 fields exactly the team p1 chose'); assert.deepEqual(byOwner('p2'), [...theirs].sort(), 'p2 fields exactly the team p2 chose');
   assert.equal(session.gameState.phase, 'playing'); assert.equal(session.gameState.activeSeatId, 'p1');
 }
 console.log('dejarik pvp / gm relay draft: ok');

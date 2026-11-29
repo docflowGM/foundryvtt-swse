@@ -19,8 +19,8 @@ const ids = DEJARIK_PIECES.map((p) => p.id);
 async function match() {
   session = { id: `d${Math.random()}`, gameId: 'dejarik', seats: [{ seatId: 'p', type: 'player', displayName: 'P', recipientId: 'u1' }, { seatId: 'q', type: 'player', displayName: 'Q', recipientId: 'u2' }], log: [] };
   const act = (action, payload = {}, seatId = 'p') => DejarikEngine.submitAction({ sessionId: session.id, seatId, action, payload });
-  for (const id of ids.slice(0, 4)) await act('select-monster', { monsterId: id });
-  assert.equal((await act('deploy-team')).ok, true); assert.equal(session.gameState.phase, 'playing');
+  for (const seatId of ['p', 'q']) { for (const id of ids.slice(0, 4)) await act('select-monster', { monsterId: id }, seatId); assert.equal((await act('deploy-team', {}, seatId)).ok, true); }
+  assert.equal(session.gameState.phase, 'playing');
   return act;
 }
 // Surrender: allowed for either player at any time (even off-turn); the other player wins; recorded once; nothing further is accepted.

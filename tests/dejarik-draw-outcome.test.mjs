@@ -19,8 +19,7 @@ let session = { id: 'd1', gameId: 'dejarik', seats: [
 GameSessionStore.getSession = () => session; GameSessionStore.upsertSession = async (s) => { session = s; return s; };
 const act = (action, payload = {}, seatId = 'p') => DejarikEngine.submitAction({ sessionId: 'd1', seatId, action, payload });
 const ids = DEJARIK_PIECES.map((p) => p.id);
-for (const id of ids.slice(0, 4)) assert.equal((await act('select-monster', { monsterId: id })).ok, true);
-assert.equal((await act('deploy-team')).ok, true);
+for (const seatId of ['p', 'q']) { for (const id of ids.slice(0, 4)) assert.equal((await act('select-monster', { monsterId: id }, seatId)).ok, true); assert.equal((await act('deploy-team', {}, seatId)).ok, true); } // PvP: each human deploys their own team
 let st = session.gameState; assert.equal(st.phase, 'playing');
 assert.equal(dejarikOutcome(st).status, 'ongoing');
 const active = st.activeSeatId;

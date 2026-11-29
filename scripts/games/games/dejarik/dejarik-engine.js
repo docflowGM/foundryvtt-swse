@@ -88,6 +88,38 @@ function buildDraftState(session = {}, rulesMode = requestedDejarikRulesMode(ses
   };
 }
 
+// DJ-RD-007 (owner-approved 2026-11-29): in Skirmish PvP each human drafts and deploys their OWN team; nobody is handed a randomly built one.
+// Classic (random 4/4 split) and solo-vs-AI keep their own flows.
+function isSkirmishPvp(session = {}, state = {}) {
+  if (normalizeDejarikRulesMode(state.rulesMode) === 'classic-holochess') return false;
+  const seats = playableSeats(session.seats).slice(0, 2);
+  return seats.length === 2 && seats.every(seat => !isAutomatedSeat(seat));
+}
+function pvpSelection(state, seatId) { return Array.isArray(state.draft?.selectionsBySeat?.[seatId]) ? state.draft.selectionsBySeat[seatId] : []; }
+
+function deployPvpTeam(session, state, seat, selected) {
+  const order = getOrder(session).slice(0, 2);
+  state.draft.readySeatIds = Array.isArray(state.draft.readySeatIds) ? state.draft.readySeatIds : [];
+  if (state.draft.readySeatIds.includes(seat.seatId)) return { ok: true }; // a duplicate deploy is idempotent
+  state.draft.readySeatIds.push(seat.seatId);
+  if (!order.every(id => state.draft.readySeatIds.includes(id))) {
+    state.message = `${seatLabel(session, seat.seatId)} has locked in a team. Waiting for ${seatLabel(session, order.find(id => id !== seat.seatId))}.`;
+    pushEvent(session, state, 'draft-ready', seat.seatId, state.message, { tone: 'setup' });
+    return { ok: true };
+  }
+  const pieces = {};
+  order.forEach((seatId, side) => {
+    const spaces = defaultStartingSpaces(side === 0 ? 'alpha' : 'beta');
+    pvpSelection(state, seatId).forEach((pieceId, index) => { const piece = buildPiece(pieceId, seatId, spaces[index]); pieces[piece.id] = piece; });
+  });
+  state.pieces = pieces;
+  state.draft = { ...state.draft, deployedMonsterIdsBySeat: Object.fromEntries(order.map(id => [id, pvpSelection(state, id)])), deployedAt: now() };
+  state.phase = 'playing'; state.statusLabel = 'PLAYING'; state.activeSeatId = order[0]; state.initiativeSeatId = order[0];
+  state.message = `Both players have deployed their own teams. ${seatLabel(session, order[0])} activates first.`;
+  pushEvent(session, state, 'draft-deployed', order[0], state.message, { tone: 'setup' });
+  return { ok: true };
+}
+
 function deployDraftTeam(session = {}, state = {}, seat = {}, selectedMonsterIds = []) {
   if (state.phase !== 'draft') return { ok: false, error: 'This Dejarik board is not in the draft phase.' };
   const order = getOrder(session).slice(0, 2);
@@ -95,6 +127,7 @@ function deployDraftTeam(session = {}, state = {}, seat = {}, selectedMonsterIds
   const allowed = allowedDejarikMonsterIds(session, state);
   const selected = normalizeMonsterSelection(selectedMonsterIds, allowed);
   if (selected.length !== 4) return { ok: false, error: 'Select exactly four Dejarik holomonsters before deploying.' };
+  if (isSkirmishPvp(session, state)) return deployPvpTeam(session, state, seat, selected);
   const playerSeatId = seat.seatId;
   const aiSeatId = order.find(id => id !== playerSeatId) || state.draft?.aiSeatId || null;
   if (!aiSeatId) return { ok: false, error: 'No opposing Dejarik seat is available.' };
@@ -245,11 +278,15 @@ function applyDraftAction(session, state, seat, action, payload = {}) {
   if (state.phase !== 'draft') {
     return { ok: false, error: state.phase === 'playing' ? 'The Dejarik draft is closed; the match is in play.' : 'This Dejarik match is not in the draft phase.' };
   }
-  if (state.draft?.playerSeatId && state.draft.playerSeatId !== seat.seatId) return { ok: false, error: 'Only the drafting seat can choose Dejarik holomonsters.' };
+  const pvp = isSkirmishPvp(session, state);
+  if (pvp && !getOrder(session).slice(0, 2).includes(seat.seatId)) return { ok: false, error: 'Only a board participant can draft Dejarik holomonsters.' };
+  if (!pvp && state.draft?.playerSeatId && state.draft.playerSeatId !== seat.seatId) return { ok: false, error: 'Only the drafting seat can choose Dejarik holomonsters.' };
+  if (pvp && (state.draft?.readySeatIds || []).includes(seat.seatId) && action !== 'deploy-team') return { ok: false, error: 'Your team is already locked in.' };
   const allowed = allowedDejarikMonsterIds(session, state);
-  const current = normalizeMonsterSelection(state.draft?.selectedMonsterIds || [], allowed);
+  const current = normalizeMonsterSelection(pvp ? pvpSelection(state, seat.seatId) : (state.draft?.selectedMonsterIds || []), allowed);
+  const store = (ids) => { if (pvp) { state.draft.selectionsBySeat = { ...(state.draft.selectionsBySeat || {}), [seat.seatId]: ids }; } state.draft.selectedMonsterIds = ids; };
   if (action === 'clear-draft') {
-    state.draft.selectedMonsterIds = [];
+    store([]);
     state.message = 'Draft cleared. Choose four holomonsters to deploy to the Dejarik board.';
     return { ok: true };
   }
@@ -257,12 +294,12 @@ function applyDraftAction(session, state, seat, action, payload = {}) {
     const monsterId = String(payload.monsterId || '').trim();
     if (!allowed.includes(monsterId)) return { ok: false, error: 'That holomonster is not available for this table.' };
     if (current.includes(monsterId)) {
-      state.draft.selectedMonsterIds = current.filter(id => id !== monsterId);
+      store(current.filter(id => id !== monsterId));
     } else {
       if (current.length >= (state.draft?.requiredCount || 4)) return { ok: false, error: 'Four holomonsters are already selected; remove one first.' };
-      state.draft.selectedMonsterIds = [...current, monsterId];
+      store([...current, monsterId]);
     }
-    const n = state.draft.selectedMonsterIds.length;
+    const n = (pvp ? pvpSelection(state, seat.seatId) : state.draft.selectedMonsterIds).length;
     state.message = n >= 4 ? 'Ready to deploy.' : `${n}/4 holomonsters selected.`;
     return { ok: true };
   }

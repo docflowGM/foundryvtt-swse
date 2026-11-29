@@ -28,6 +28,7 @@
         <input type="hidden" name="sessionId" value="{{vm.activeTable.dejarik.id}}">
         <input type="hidden" name="seatId" value="{{vm.activeTable.dejarik.currentSeatId}}">
         <button type="submit" class="swse-games-primary" {{#unless vm.activeTable.dejarik.draft.canDeploy}}disabled{{/unless}}>{{localize "SWSE.ShellUI.DeployToBoard"}}</button>
+        {{#if vm.activeTable.dejarik.draft.waitingForOpponent}}<small>Your team is locked in. Waiting for your opponent to deploy.</small>{{/if}}
       </form>
     </aside>
 
