@@ -4062,15 +4062,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3B",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "592428248"
+   ],
+   "tests": [
+    "tests/dark-side-score-writer.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Partial: the two talent-module copies now share scripts/engine/darkside/dark-side-score-writer.js, and the poison engine and Force Alchemy resource-cost path now compute before+delta through DSPEngine.getNextValue (identical results, documented single authority). Remaining writers still build their own update because the DSP change is merged with other updates in one write: sith-lord-temptation-service (event steps), temptation-of-the-dark-side, force-suite, utils/force-points (two sites), the DSP click handler (sheet edit), the DSP migration, and the alchemy resource-cost update (combined with credits). Folding those into one writer needs per-site decisions about the combined updates and log entries, so the finding is not closed."
   },
   {
    "id": "F-GAM-001",
@@ -4165,17 +4169,22 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-FRC-004"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "592428248"
+   ],
+   "tests": [
+    "tests/dark-side-score-writer.test.mjs",
+    "tests/dsp-engine-consolidation.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The force-adept and sith talent modules each carried a private increaseDarkSideScore (identical arithmetic, slightly different dspLog entries and no-op returns). Replaced by one shared governed writer, scripts/engine/darkside/dark-side-score-writer.js (DSPEngine.getValue/getNextValue for the arithmetic, ActorEngine.updateActor for the write, per-module guardKey kept). The sith log entries gain before/after/delta fields (additive). Offline test; Foundry acceptance not run."
   },
   {
    "id": "F-UIS-005",
