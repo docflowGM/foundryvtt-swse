@@ -4525,3 +4525,11 @@ The owner supplied a package of recommended rulings and wrote that they are "rec
 | CT-RD-001 | Defer to a dedicated SWSE sourcebook review; do not block the games. | |
 
 Implementation policy proposed with the package: source-cited mechanics stay separate from explicit Holopad adaptations; every adopted ruling gets a deterministic regression test; offline test passes are not Foundry runtime certification.
+
+
+## Resolution record — owner approval received 2026-11-29 ("Approved")
+The owner approved the proposed package above as a whole (the package itself excepted WEG source certification). The original questions and the proposal table are preserved unchanged. Status per item as of this entry:
+- **Implemented** (commits `3ccd419f4`, `31957e8a1`, `8eca93bfd`; offline tests `tests/pazaak-approved-rulings.test.mjs`, `tests/sabacc-ai-correctness.test.mjs`, `tests/dejarik-draw-outcome.test.mjs`): PZ-RD-005, PZ-RD-006, PZ-RD-007, PZ-RD-008; SAB-AI-010 and Sabacc bluffing in every fairness mode; DJ-RD-008.
+- **Approved, no change needed** (matches current behaviour): HIN-RD-006, HIN-RD-007, DJ-RD-001, CT-RD-001 (deferred as proposed).
+- **Approved, implementation pending:** SAB-RD-001/002/004/005/006/007/008 (blocked only by SAB-RD-009..016 below), SAB-RD-003 (provisional, WEG original not verified), PZ-RD-004, Pazaak AI phases C-F (each checkpoint to be reviewed before it is authorized), HIN-RD-004/005/008, DJ-RD-002..007 and DJ-RD-009/010 plus the To-the-Death rule.
+- **New open points from the ORSL PDF**, now readable: SAB-RD-009..016 in `docs/games/sabacc-orsl-v1.1-rules-matrix.md`. SAB-RD-002's "adopt the p.5 hierarchy" is approved, but its reading (descending printed order, tie details) is not settled by the print; those mechanics stay `DEFERRED_RULES_REVIEW`.
