@@ -3,7 +3,7 @@ import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
 registerFoundryPathLoader(); installFoundryShimGlobals();
-const { SabaccAi, handQualityScore, legalSabaccActions, buildSabaccAiProfile } = await import('../scripts/games/games/sabacc/sabacc-ai.js');
+const { SabaccAi, handQualityScore, legalSabaccActions } = await import('../scripts/games/games/sabacc/sabacc-ai.js');
 const { buildSabaccDeck } = await import('../scripts/games/games/sabacc/sabacc-deck.js');
 const { evaluateSabaccHand, compareSabaccEvaluations } = await import('../scripts/games/games/sabacc/sabacc-rules.js');
 
@@ -35,25 +35,14 @@ const hand = (...vals) => { const used = new Set(); return vals.map((v) => { con
   }
 }
 
-// T06/T07/T08: tie attribution. Estimator is exercised through the public class with a fully known table (hidden info on, so the opponents' hands are fixed).
-function table({ own, opps }) {
-  const players = { me: { seatId: 'me', hand: own, folded: false } };
-  opps.forEach((h, i) => { players[`o${i}`] = { seatId: `o${i}`, hand: h, folded: false }; });
-  return { state: { players, market: [], discard: [], handPot: 100, sabaccPot: 0 }, player: players.me };
-}
-const prof = buildSabaccAiProfile({ fairness: 'cheating', difficulty: 'hard' }); // hidden info on: opponents' real hands are used, so outcomes are exact
-{
-  const lose = table({ own: hand(5, -3), opps: [hand(6, -6), hand(6, -6)] }); // opponents both exact zero (tie for first) and the AI is +2
-  assert.equal(SabaccAi.estimateCallWinRate({ hand: lose.player.hand, state: lose.state, player: lose.player, profile: prof, samples: 4 }), 0, 'opponent-only tie pays the AI nothing');
-  const three = table({ own: hand(6, -6), opps: [hand(6, -6), hand(6, -6)] });
-  const t3 = SabaccAi.estimateCallWinRate({ hand: three.player.hand, state: three.state, player: three.player, profile: prof, samples: 4 });
-  assert.ok(Math.abs(t3 - 1 / 3) < 1e-9, `three-way tie pays 1/3, got ${t3}`);
-  const two = table({ own: hand(6, -6), opps: [hand(6, -6), hand(5, -3)] });
-  const t2 = SabaccAi.estimateCallWinRate({ hand: two.player.hand, state: two.state, player: two.player, profile: prof, samples: 4 });
-  assert.ok(Math.abs(t2 - 1 / 2) < 1e-9, `two-way tie pays 1/2, got ${t2}`);
-  const sole = table({ own: hand(8, -8), opps: [hand(5, -3), hand(4, -1)] });
-  assert.equal(SabaccAi.estimateCallWinRate({ hand: sole.player.hand, state: sole.state, player: sole.player, profile: prof, samples: 4 }), 1);
-}
+// T06/T07/T08: tie attribution through the real comparator (a fully known final table, so outcomes are exact).
+const { compareSabaccHands } = await import('../scripts/games/games/sabacc/sabacc-rules.js');
+const { sabaccPayoutShare } = await import('../scripts/games/games/sabacc/sabacc-ai.js');
+const share = (own, ...opps) => sabaccPayoutShare(compareSabaccHands([{ seatId: 'me', cards: own }, ...opps.map((h, i) => ({ seatId: `o${i}`, cards: h }))]), 'me');
+assert.equal(share(hand(5, -3), hand(6, -6), hand(6, -6)), 0, 'opponent-only tie pays the AI nothing');
+assert.ok(Math.abs(share(hand(6, -6), hand(6, -6), hand(6, -6)) - 1 / 3) < 1e-9, 'three-way tie pays 1/3');
+assert.ok(Math.abs(share(hand(6, -6), hand(6, -6), hand(5, -3)) - 1 / 2) < 1e-9, 'two-way tie pays 1/2');
+assert.equal(share(hand(8, -8), hand(5, -3), hand(4, -1)), 1, 'sole win pays 1');
 
 // T10/T11/T12: sampled worlds are card-conserving and exclude the public market. Fair mode: opponents' real hands are never read.
 {
@@ -93,5 +82,18 @@ const prof = buildSabaccAiProfile({ fairness: 'cheating', difficulty: 'hard' });
 {
   const run = (force) => { Math.random = seeded(5); return SabaccAi.chooseAction({ player: { seatId: 'me', hand: hand(5, 3), tableCredits: 100 }, state: { players: { me: { seatId: 'me' }, o: { seatId: 'o', hand: hand(1, 1), folded: false } }, market: [], handPot: 30, sabaccPot: 0 }, aiProfile: { fairness: 'fair', difficulty: 'hard', personality: 'methodical', forceSensitive: force } }).type; };
   const real = Math.random; try { assert.equal(run(true), run(false)); } finally { Math.random = real; }
+}
+// SAB-AI-010: no fairness label reads hidden information or biases draws; every mode gives the same fair decision for one seed.
+{
+  const own = hand(3, -2);
+  const mk = (oppHand, deckOrder) => ({ players: { me: { seatId: 'me', hand: own }, a: { seatId: 'a', hand: oppHand, folded: false } }, market: [], discard: [], deck: deckOrder, handPot: 40, sabaccPot: 0 });
+  const real = Math.random;
+  try {
+    const est = (fairness, s) => { Math.random = seeded(21); return SabaccAi.estimateCallWinRate({ hand: own, state: s, player: s.players.me, profile: { fairness, difficulty: 'grandmaster', houseEdge: fairness === 'houseEdge' || fairness === 'cheating', canUseHiddenInfo: fairness === 'cheating', canPeekRandomness: fairness === 'cheating', cheating: fairness === 'cheating' }, samples: 80 }); };
+    const base = est('fair', mk(hand(1, 1), [...deck]));
+    for (const f of ['cinematic', 'houseEdge', 'cheating']) {
+      assert.equal(est(f, mk(hand(-10, 9), [...deck].reverse())), base, `${f} estimate equals the fair estimate regardless of hidden hands or deck order`);
+    }
+  } finally { Math.random = real; }
 }
 console.log('sabacc-ai-correctness OK');

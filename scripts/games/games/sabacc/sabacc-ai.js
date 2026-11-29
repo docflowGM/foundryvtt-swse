@@ -74,9 +74,6 @@ function publicMarketCards(state = {}) {
 // SAB-AI-004: the face-up market is public information and is removed from the unknown pool.
 function visibleKnownCards(state = {}, player = {}, profile = {}) {
   const known = [...cloneHand(player.hand), ...cloneHand(state.discard), ...cloneHand(publicMarketCards(state))];
-  if (profile.canUseHiddenInfo || profile.cheating) {
-    for (const opponent of activeOpponents(state, player.seatId)) known.push(...cloneHand(opponent.hand));
-  }
   return known;
 }
 
@@ -94,7 +91,6 @@ function removeKnownCards(deck = [], knownCards = []) {
 }
 
 function fairDrawPool(state = {}, player = {}, profile = {}) {
-  if ((profile.canPeekRandomness || profile.cheating) && Array.isArray(state.deck) && state.deck.length) return cloneHand(state.deck);
   return removeKnownCards(buildSabaccDeck(), visibleKnownCards(state, player, profile));
 }
 
@@ -104,12 +100,6 @@ function scoreCardForTarget(card = {}, baseHand = []) {
 
 function drawSampleCard(pool = [], profile = {}, baseHand = []) {
   const source = Array.isArray(pool) && pool.length ? pool : buildSabaccDeck();
-  if ((profile.canPeekRandomness || profile.cheating) && source[0]) return cloneCard(source[0]);
-  if (profile.houseEdge) {
-    const sampleCount = profile.difficulty === 'grandmaster' ? 5 : profile.difficulty === 'pro' ? 4 : 3;
-    const samples = Array.from({ length: Math.min(sampleCount, source.length) }, () => randomChoice(source)).filter(Boolean);
-    return cloneCard(samples.sort((a, b) => scoreCardForTarget(b, baseHand) - scoreCardForTarget(a, baseHand))[0] || randomChoice(source));
-  }
   return cloneCard(randomChoice(source) || buildSabaccDeck()[0]);
 }
 
@@ -190,9 +180,15 @@ function applySimulatedSabaccAction(player = {}, state = {}, action = {}, profil
 // Consumes `pool` (the world's remaining unknown cards) when it has to sample a hidden hand.
 function evaluateOpponentHand(opponent = {}, state = {}, player = {}, profile = {}, pool = []) {
   if (opponent.bombedOut) return opponent.evaluation || evaluateSabaccHand(opponent.hand || []);
-  if (profile.canUseHiddenInfo || profile.cheating) return opponent.evaluation || evaluateSabaccHand(opponent.hand || []);
   const handSize = Math.max(0, Array.isArray(opponent.hand) ? opponent.hand.length : 0);
-  return evaluateSabaccHand(drawFromPool(pool, handSize, { ...profile, houseEdge: false, canPeekRandomness: false, cheating: false }, []));
+  return evaluateSabaccHand(drawFromPool(pool, handSize, profile, []));
+}
+
+// The AI's own eligible share of a resolved comparison: 1 for a sole win, 1/n inside an n-way tie, otherwise 0.
+export function sabaccPayoutShare(result = {}, seatId = null) {
+  if (result.winnerSeatId && result.winnerSeatId === seatId) return 1;
+  if (result.tied && Array.isArray(result.tiedSeatIds) && result.tiedSeatIds.includes(seatId)) return 1 / result.tiedSeatIds.length;
+  return 0;
 }
 
 function estimateCallWinRate({ hand = [], state = {}, player = {}, profile = {}, samples = 8, pool = null } = {}) {
@@ -214,12 +210,14 @@ function estimateCallWinRate({ hand = [], state = {}, player = {}, profile = {},
     const result = compareSabaccHands(entries);
     // SAB-AI-002: only the AI's own eligible share counts. Opponents tying for first, or no qualifier, pay the AI nothing;
     // an n-way tie that includes the AI pays 1/n (the engine splits tied hand pots evenly).
-    if (result.winnerSeatId === player.seatId) share += 1;
-    else if (result.tied && Array.isArray(result.tiedSeatIds) && result.tiedSeatIds.includes(player.seatId)) share += 1 / result.tiedSeatIds.length;
+    share += sabaccPayoutShare(result, player.seatId);
   }
   return clamp(share / iterations, 0, 1);
 }
 
+// SAB-AI-010 / owner ruling (2026-11-29): no fairness setting may bias the simulated draws or read hidden information. Every Sabacc
+// AI, whatever its fairness label, samples only from the public unknown pool; 'cheating' stays disabled until a GM-authorized
+// mechanic is defined, and 'houseEdge' no longer alters probabilities or utility.
 // SAB-AI-001: one bounded scale that agrees with the comparator's tier order (special/zero hands above ordinary hands;
 // within ordinary hands nearer-to-zero first, positive before negative at equal distance). The raw serialized `rank`
 // (~7e8 for an exact zero, ~5e8 for any ordinary hand) is never used as a utility term for ordinary hands.
@@ -252,7 +250,6 @@ function scoreSabaccOutcome({ player = {}, state = {}, action = {}, simulated = 
     samples: pressureSamplesFor(profile),
     pool: simulated.drawPool
   });
-  const houseEdge = profile.houseEdge ? 300 : 0;
 
   if (simulated.folded) {
     if (!originalEval.canWin) return 7600 + potPressure;
@@ -262,7 +259,7 @@ function scoreSabaccOutcome({ player = {}, state = {}, action = {}, simulated = 
     return -5200 - potPressure - currentWinRate * 1500;
   }
 
-  let score = handQualityScore(evaluation) + (winRate - 0.5) * 9000 + houseEdge;
+  let score = handQualityScore(evaluation) + (winRate - 0.5) * 9000;
 
   if (action.type === 'stand') {
     const callThreshold = 0.56 - callBias - (pot > 300 ? 0.04 : 0);

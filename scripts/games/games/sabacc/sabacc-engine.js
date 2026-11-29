@@ -673,7 +673,8 @@ function chooseAiBettingAction(session, state, seat) {
   const reckless = ['reckless', 'aggressive', 'showboat', 'desperate'].includes(profile.personality);
   const deceptive = ['deceptive', 'opportunist', 'showboat'].includes(profile.personality);
   const pressureBet = Math.min(tableCredits, Math.max(minRaise, Math.floor(tableCredits * 0.18)));
-  const bluffWindow = deceptive && !weak && !strong && ['cinematic', 'houseEdge', 'cheating'].includes(profile.fairness) && Math.random() < (profile.difficulty === 'grandmaster' ? 0.22 : 0.12);
+  // Owner ruling 2026-11-29: bluffing is ordinary play and is allowed in every fairness mode.
+  const bluffWindow = deceptive && !weak && !strong && Math.random() < (profile.difficulty === 'grandmaster' ? 0.22 : 0.12);
   if (currentBet <= 0) {
     if ((strong || reckless || bluffWindow) && tableCredits >= minRaise) return { type: 'bet', amount: bluffWindow ? pressureBet : minRaise, ai: { action: 'bet', reason: bluffWindow ? 'Applies personality-driven bluff pressure.' : 'Opens the betting round from a playable hand.', samples: 0, fairness: profile.fairness, personality: profile.personality } };
     return { type: 'check', ai: { action: 'check', reason: 'Checks behind with no live bet.', samples: 0, fairness: profile.fairness, personality: profile.personality } };
