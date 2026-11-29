@@ -67,8 +67,13 @@ function potValue(state = {}) {
   return safeNumber(state.handPot, 0) + safeNumber(state.sabaccPot, 0);
 }
 
+function publicMarketCards(state = {}) {
+  return (Array.isArray(state.market) ? state.market : []).map(slot => slot?.card).filter(Boolean);
+}
+
+// SAB-AI-004: the face-up market is public information and is removed from the unknown pool.
 function visibleKnownCards(state = {}, player = {}, profile = {}) {
-  const known = [...cloneHand(player.hand), ...cloneHand(state.discard)];
+  const known = [...cloneHand(player.hand), ...cloneHand(state.discard), ...cloneHand(publicMarketCards(state))];
   if (profile.canUseHiddenInfo || profile.cheating) {
     for (const opponent of activeOpponents(state, player.seatId)) known.push(...cloneHand(opponent.hand));
   }
@@ -94,10 +99,7 @@ function fairDrawPool(state = {}, player = {}, profile = {}) {
 }
 
 function scoreCardForTarget(card = {}, baseHand = []) {
-  const next = [...cloneHand(baseHand), cloneCard(card)];
-  const evaluation = evaluateSabaccHand(next);
-  if (evaluation.specialWinner) return 90000 + safeNumber(evaluation.rank, 0) * 0.01;
-  return safeNumber(evaluation.rank, 0) - safeNumber(evaluation.distance, 0) * 1400 + (evaluation.total > 0 ? 120 : 0);
+  return handQualityScore(evaluateSabaccHand([...cloneHand(baseHand), cloneCard(card)]));
 }
 
 function drawSampleCard(pool = [], profile = {}, baseHand = []) {
@@ -111,19 +113,20 @@ function drawSampleCard(pool = [], profile = {}, baseHand = []) {
   return cloneCard(randomChoice(source) || buildSabaccDeck()[0]);
 }
 
-function drawMultiple(pool = [], count = 0, profile = {}, baseHand = []) {
+// SAB-AI-003: draws WITHOUT replacement and consumes the passed pool in place, so every hypothetical hand in one
+// sampled world comes from the same physical cards.
+function drawFromPool(pool = [], count = 0, profile = {}, baseHand = []) {
   const drawn = [];
-  const remaining = cloneHand(pool);
-  for (let i = 0; i < count; i += 1) {
-    const card = drawSampleCard(remaining, profile, baseHand);
+  for (let i = 0; i < count && pool.length; i += 1) {
+    const card = drawSampleCard(pool, profile, baseHand);
     drawn.push(card);
-    const index = remaining.findIndex(candidate => cardKey(candidate) === cardKey(card));
-    if (index >= 0) remaining.splice(index, 1);
+    const index = pool.findIndex(candidate => cardKey(candidate) === cardKey(card));
+    if (index >= 0) pool.splice(index, 1);
   }
   return drawn;
 }
 
-function legalSabaccActions(player = {}, state = {}, profile = {}) {
+export function legalSabaccActions(player = {}, state = {}, profile = {}) {
   const hand = Array.isArray(player.hand) ? player.hand : [];
   const evaluation = currentEvaluation(player);
   const actions = [];
@@ -131,11 +134,17 @@ function legalSabaccActions(player = {}, state = {}, profile = {}) {
   if (evaluation.canWin) actions.push({ type: 'stand' });
   if (hand.length) actions.push(...hand.map(card => ({ type: 'shift-card', cardId: card.id })));
   if (hand.length < SABACC_MAX_HAND_SIZE) actions.push({ type: 'draw-card' });
-  if (hand.length < SABACC_MAX_HAND_SIZE && Array.isArray(state.market)) {
-    actions.push(...state.market.filter(slot => slot?.card).map(slot => ({ type: 'buy-market-card', slotId: slot.id })));
+  // SAB-AI-005: mirror the engine's own gates (house market enabled, seat can afford the slot cost) so the AI never proposes
+  // an action the engine will reject. The engine still validates every proposal.
+  const credits = safeNumber(player.tableCredits, 0);
+  const marketSlots = state.marketEnabled && Array.isArray(state.market)
+    ? state.market.filter(slot => slot?.card && safeNumber(slot.cost, 0) <= credits)
+    : [];
+  if (hand.length < SABACC_MAX_HAND_SIZE) {
+    actions.push(...marketSlots.map(slot => ({ type: 'buy-market-card', slotId: slot.id })));
   }
-  if (hand.length && Array.isArray(state.market)) {
-    for (const slot of state.market.filter(entry => entry?.card)) {
+  if (hand.length) {
+    for (const slot of marketSlots) {
       actions.push(...hand.map(card => ({ type: 'trade-market-card', cardId: card.id, slotId: slot.id })));
     }
   }
@@ -169,7 +178,8 @@ function applySimulatedSabaccAction(player = {}, state = {}, action = {}, profil
     const index = hand.findIndex(card => card.id === action.cardId);
     if (index >= 0) {
       const replacementBase = hand.filter((_, cardIndex) => cardIndex !== index);
-      const shifted = drawSampleCard(buildSabaccDeck(), profile, replacementBase);
+      // The traded-in card comes from the remaining unknown pool, not a fresh full deck.
+      const shifted = drawSampleCard(drawPool, profile, replacementBase);
       hand[index] = { ...shifted, id: hand[index].id, shiftedFrom: { catalogId: hand[index].catalogId, label: hand[index].label, value: hand[index].value } };
     }
   }
@@ -177,11 +187,12 @@ function applySimulatedSabaccAction(player = {}, state = {}, action = {}, profil
   return { folded: false, hand, evaluation: evaluateSabaccHand(hand), drawPool };
 }
 
+// Consumes `pool` (the world's remaining unknown cards) when it has to sample a hidden hand.
 function evaluateOpponentHand(opponent = {}, state = {}, player = {}, profile = {}, pool = []) {
   if (opponent.bombedOut) return opponent.evaluation || evaluateSabaccHand(opponent.hand || []);
   if (profile.canUseHiddenInfo || profile.cheating) return opponent.evaluation || evaluateSabaccHand(opponent.hand || []);
   const handSize = Math.max(0, Array.isArray(opponent.hand) ? opponent.hand.length : 0);
-  return evaluateSabaccHand(drawMultiple(pool, handSize, { ...profile, houseEdge: false, canPeekRandomness: false, cheating: false }, []));
+  return evaluateSabaccHand(drawFromPool(pool, handSize, { ...profile, houseEdge: false, canPeekRandomness: false, cheating: false }, []));
 }
 
 function estimateCallWinRate({ hand = [], state = {}, player = {}, profile = {}, samples = 8, pool = null } = {}) {
@@ -190,31 +201,32 @@ function estimateCallWinRate({ hand = [], state = {}, player = {}, profile = {},
   const ownEvaluation = evaluateSabaccHand(hand);
   if (!ownEvaluation.canWin) return 0;
   const iterations = Math.max(1, Math.floor(samples));
-  let wins = 0;
-  let ties = 0;
+  let share = 0;
   const sourcePool = pool || fairDrawPool(state, player, profile);
 
   for (let i = 0; i < iterations; i += 1) {
     const entries = [{ seatId: player.seatId, cards: hand, evaluation: ownEvaluation }];
-    let mutablePool = cloneHand(sourcePool);
+    const mutablePool = cloneHand(sourcePool);
     for (const opponent of opponents) {
       const evaluation = evaluateOpponentHand(opponent, state, player, profile, mutablePool);
-      if (!(profile.canUseHiddenInfo || profile.cheating)) {
-        const handSize = Math.max(0, Array.isArray(opponent.hand) ? opponent.hand.length : 0);
-        mutablePool = mutablePool.slice(handSize);
-      }
       entries.push({ seatId: opponent.seatId, cards: opponent.hand || [], evaluation });
     }
     const result = compareSabaccHands(entries);
-    if (result.winnerSeatId === player.seatId) wins += 1;
-    else if (!result.winnerSeatId) ties += 1;
+    // SAB-AI-002: only the AI's own eligible share counts. Opponents tying for first, or no qualifier, pay the AI nothing;
+    // an n-way tie that includes the AI pays 1/n (the engine splits tied hand pots evenly).
+    if (result.winnerSeatId === player.seatId) share += 1;
+    else if (result.tied && Array.isArray(result.tiedSeatIds) && result.tiedSeatIds.includes(player.seatId)) share += 1 / result.tiedSeatIds.length;
   }
-  return clamp((wins + ties * 0.5) / iterations, 0, 1);
+  return clamp(share / iterations, 0, 1);
 }
 
-function handQualityScore(evaluation = {}) {
-  if (evaluation.specialWinner) return 125000 + safeNumber(evaluation.rank, 0) * 0.01;
-  return safeNumber(evaluation.rank, 0) - safeNumber(evaluation.distance, 0) * 1600 + (evaluation.total > 0 ? 220 : 0);
+// SAB-AI-001: one bounded scale that agrees with the comparator's tier order (special/zero hands above ordinary hands;
+// within ordinary hands nearer-to-zero first, positive before negative at equal distance). The raw serialized `rank`
+// (~7e8 for an exact zero, ~5e8 for any ordinary hand) is never used as a utility term for ordinary hands.
+export function handQualityScore(evaluation = {}) {
+  if (!evaluation.canWin) return -200000;
+  if (evaluation.specialWinner) return 125000 + safeNumber(evaluation.rank, 0) * 1e-6;
+  return -safeNumber(evaluation.distance, 0) * 1600 + (evaluation.total > 0 ? 220 : 0);
 }
 
 function pressureSamplesFor(profile = {}) {
@@ -278,7 +290,7 @@ function scoreSabaccOutcome({ player = {}, state = {}, action = {}, simulated = 
     if (evaluation.distance > originalEval.distance) score -= 760;
   }
 
-  if (profile.forceSensitive && Math.random() < safeNumber(profile.forceSensitivityChance, 0.05)) score += 180;
+  // SAB-AI-011: the former random Force-sensitive utility bonus is removed (no rules-defined Force gambling ability).
   return score;
 }
 

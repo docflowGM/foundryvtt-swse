@@ -661,6 +661,8 @@ function chooseAiBettingAction(session, state, seat) {
   const player = state.players?.[seat.seatId];
   const evaluation = player?.evaluation || evaluateSabaccHand(player?.hand || []);
   const profile = buildSabaccAiProfile(seat.aiProfile || seat.aiDifficulty || 'medium');
+  // SAB-AI-006: a GM-controlled seat never bets autonomously (same boundary as the card phase).
+  if (profile.gmControlled) return { type: 'check', gmControlled: true };
   const currentBet = safeAmount(state.betting?.currentBet, 0);
   const paid = bettingContribution(state, seat.seatId);
   const toCall = Math.max(0, currentBet - paid);
@@ -696,7 +698,19 @@ async function processAi(session, state) {
       : SabaccAi.chooseAction({ player, state, aiProfile: seat.aiProfile || seat.aiDifficulty || 'medium' });
     if (choice?.gmControlled) break;
     maybeAuditAiDecision(session, state, seat, choice);
-    applyActionToState(session, state, seat, choice.type, choice);
+    let result = applyActionToState(session, state, seat, choice.type, choice);
+    if (!result?.ok) {
+      // SAB-AI-005: a rejected proposal is never resubmitted. Try one deterministic engine-legal fallback; if that is also
+      // rejected, stop this automated turn rather than spin the guard (no state was mutated by a rejected action).
+      const fallbackType = state.phase === 'betting'
+        ? (choice.type === 'fold' ? null : 'fold')
+        : (choice.type === 'stand' ? 'fold' : (safeAmount(player?.hand?.length, 0) >= SABACC_MIN_HAND_SIZE ? 'stand' : 'draw-card'));
+      result = fallbackType ? applyActionToState(session, state, seat, fallbackType, { ai: { action: fallbackType, reason: 'Fallback after the first choice was rejected.', samples: 0 } }) : result;
+      if (!result?.ok) {
+        console.warn?.('SWSE Sabacc AI | automated action rejected, stopping this turn', { seatId: seat.seatId, phase: state.phase, action: choice.type, error: result?.error });
+        break;
+      }
+    }
   }
   return { session, state };
 }
