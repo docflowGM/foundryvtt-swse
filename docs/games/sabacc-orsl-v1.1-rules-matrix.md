@@ -41,7 +41,7 @@ Owner rulings SAB-RD-009..016 are approved (register: "Resolution record - SAB-R
 | SAB-RD-019 | Hands drawn on the chart without "..." (Fleet, Full Sabacc, Prime Sabacc, Idiots' Array, Straight Rhoon/Khyron/Staves/Trill, Gee Whiz) must be exactly the printed cards; hands drawn with "..." (Yee-Haa, Squadron, Rule of Two, Sabacc) may hold extra cards. | The print shows the extra-card dots only on some hands. |
 | SAB-RD-020 | Spike Dice are two six-sided dice and doubles trigger the redeal (unchanged from the legacy profile). | The ORSL pages do not give the dice composition (p.4 shows a spike symbol only for the Yarith Bespin rules). |
 | SAB-RD-021 | The composer defaults to the legacy Holopad profile; ORSL is an explicit choice. | Changing the default would silently change what existing flows create. |
-| Known limitation | The Sabacc AI is not ORSL-aware (its legacy actions are rejected by the engine, so an AI seat stands and checks/calls/junks via the engine fallback). A proper ORSL AI is a separate task. | Phase 2 of the AI handoff. |
+| Computer player | `sabacc-orsl-ai.js`: samples hidden opponent hands without replacement from the unknown pool (never the live deck order or opponents' hands), evaluates with the ORSL comparator, uses the PUBLIC discard card, respects costs, the junk-penalty reserve and no all-in, may bluff in every fairness mode, and yields when GM-controlled. It is myopic (it does not plan the later rounds or Spike redeals) and is covered by `tests/sabacc-orsl-ai.test.mjs`. |
 
 ## Certification state
 - SOURCE_VERIFIED: pp.1-5 as transcribed above.

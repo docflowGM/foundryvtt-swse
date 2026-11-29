@@ -9,6 +9,7 @@ import { compareSabaccHands, evaluateSabaccHand } from './sabacc-rules.js';
 import { SabaccAi, buildSabaccAiProfile } from './sabacc-ai.js';
 import { ORSL_RULESET_ID, getSabaccRuleset, validateNewSabaccRuleset, SABACC_LEGACY_RULESET_ID } from './sabacc-rulesets.js';
 import { evaluateOrslHand, settleOrslShowdown } from './sabacc-orsl-rules.js';
+import { buildOrslObservation, chooseOrslBetting, chooseOrslCardAction } from './sabacc-orsl-ai.js';
 
 const isOrsl = (state = {}) => state?.rulesVariant === ORSL_RULESET_ID;
 const orslProfile = () => getSabaccRuleset(ORSL_RULESET_ID);
@@ -864,9 +865,12 @@ async function processAi(session, state) {
     const seat = findSeat(session, state.activeSeatId);
     if (!isAutomatedSeat(seat)) break;
     const player = state.players[seat.seatId];
-    const choice = state.phase === 'betting'
-      ? chooseAiBettingAction(session, state, seat)
-      : SabaccAi.chooseAction({ player, state, aiProfile: seat.aiProfile || seat.aiDifficulty || 'medium' });
+    const aiProfile = seat.aiProfile || seat.aiDifficulty || 'medium';
+    const choice = isOrsl(state)
+      ? (() => { const obs = buildOrslObservation(session, state, seat.seatId); const profile = buildSabaccAiProfile(aiProfile); return state.phase === 'betting' ? chooseOrslBetting(obs, profile) : chooseOrslCardAction(obs, profile); })()
+      : (state.phase === 'betting'
+        ? chooseAiBettingAction(session, state, seat)
+        : SabaccAi.chooseAction({ player, state, aiProfile }));
     if (choice?.gmControlled) break;
     maybeAuditAiDecision(session, state, seat, choice);
     let result = applyActionToState(session, state, seat, choice.type, choice);
