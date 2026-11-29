@@ -4350,3 +4350,24 @@ The following engine corrections follow directly from the printed rules the refe
 3. A full board records its real total instead of an invented 20.
 4. A locked side deck cannot be re-locked, and no lock is accepted after the match leaves setup.
 Evidence: `tests/pazaak-set-resolution-rules.test.mjs` (fails against the previous engine, 6/6; passes 60/60 after).
+
+### PZ-RD-002 — note (2026-11-28, second owner-supplied analysis)
+A second owner-supplied analysis re-stated the recommendation to remove the opening pre-deal (each player drawing once when their own first turn begins). It confirms the main-deck draw distribution (values 1-10, four copies each, finite shuffled 40-card deck, no negative or special cards in the main deck) is correct and should be kept. It is a recommendation, not a ruling; the decision stays `DEFERRED_RULES_REVIEW` until the owner states which option applies. UI wording check: the Pazaak table already offers only End Turn and Stand (no "Hit" button), so no relabelling is needed.
+
+## PZ-RD-009 — Main-deck exhaustion behaviour (appended 2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Decision ID | PZ-RD-009 |
+| Rules domain | Pazaak main deck |
+| Feature | What happens when the 40-card draw pile is empty |
+| Source | The Pazaak reference's own ledger: composition is verified, exhaustion/reshuffle timing is not (community reverse-engineering only). |
+| Confirmed behavior | A fresh shuffled 40-card deck is built at the start of every set (`buildPazaakMainDeck`). A draw removes the top card, so odds shift as cards are used. |
+| Current engine behaviour (verified) | `drawMainCard` on an EMPTY pile builds a brand-new shuffled 40-card deck, takes its top card and discards the other 39, so after exhaustion every draw is from a full deck (10% per value) rather than from a reshuffled remainder. Practically unreachable (two players, at most nine table cards each, per set). |
+| Unresolved question | The intended exhaustion policy. |
+| Options | (a) reshuffle the discard into a new draw pile; (b) build a fresh 40-card deck and keep it (rather than one card at a time); (c) keep the current behaviour. The reference supports none as verified. |
+| Recommended ruling | None. |
+| Implementation impact | `drawMainCard` in `pazaak-deck.js`. Not changed. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | (blank) |
