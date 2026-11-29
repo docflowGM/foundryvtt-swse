@@ -80,7 +80,7 @@
    "evidence": "unique-card rule left unchanged",
    "source": "-",
    "inMain": "n/a",
-   "remaining": "Owner must approve variant/duplicate policy | registered as PZ-RD-004 with the related Pazaak profile/starter/opening-deal questions PZ-RD-001..008 in docs/audits/swse-rules-decisions-pending.md (owner ruling still required) | PZ-RD-001/002/003/009 RULED 2026-11-29 and implemented (918ab8d7c, bfe1bd4af); PZ-RD-004..008 still open",
+   "remaining": "Owner must approve variant/duplicate policy | registered as PZ-RD-004 with the related Pazaak profile/starter/opening-deal questions PZ-RD-001..008 in docs/audits/swse-rules-decisions-pending.md (owner ruling still required) | PZ-RD-001/002/003/009 RULED 2026-11-29 and implemented (918ab8d7c, bfe1bd4af); PZ-RD-004..008 still open | Pazaak AI spec: Phase B (turn parity, stale-action guard) implemented a51577baf; Phases C-F and the gmControlled/Force/droid/delay questions await owner direction",
    "dependencies": "",
    "ownerDecisions": "Pazaak variant + duplicate-card rule",
    "foundryRuntimeRequired": true,
