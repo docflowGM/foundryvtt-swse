@@ -4430,3 +4430,19 @@ For every entry: Recommended ruling: **none**. Status: `DEFERRED_RULES_REVIEW`. 
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | (blank) |
+
+
+## Resolutions — Hintaro (project-owner approval recorded 2026-11-29)
+The original HIN-RD questions above are preserved unchanged; their status is superseded by this record. The owner approved "the Hintaro changes" proposed by the owner-supplied audit; this was applied to the three rules corrections the audit recommends. Decision authority: project owner.
+
+| Decision ID | Ruling applied | Implemented in | Evidence |
+| --- | --- | --- | --- |
+| HIN-RD-001 — Regular die faces | Adopt the printed six-face table: two blank, Tukar, Tukar+Kulro, Kulro, Kulro+Kulro (0-2 symbols per die); each die is ONE face, two dice per player. | `4e0dfac8f` | `tests/hintaro-rules-primary-source.test.mjs` |
+| HIN-RD-002 — Special die faces | Adopt the printed table: two blank, two Hin, two Taro; the combined Hin/Taro face is removed. | `4e0dfac8f` | same test |
+| HIN-RD-003 — Exact ranking | Rank by exact final multisets only (T,T,K,K / K,K,K,K / T,T / K,K); anything else is No Rank. | `4e0dfac8f` | same test, including the audit's 216-case oracle (no rank 170, Kulro Kulro 32, Tukar Tukar 8, Quad Kulro 4, Tukar to Kulro 2) |
+
+Implementation notes (engineering): the AI reroll expectation enumerates the six printed regular faces against the six special-die faces through the one rules evaluator (the invented four-face list is gone); blank dice display as "Blank" and still count as rolled; the player-facing rank help text now states exact patterns; the audit's "never silently re-roll saved hands" constraint holds (existing stored dice are never re-rolled and the evaluator reads any stored symbol set; only NEW rolls use the new faces and the corrected ranking applies when a round is evaluated).
+
+Interpretation to confirm (the approval did not address it explicitly): HIN-RD-008, in-flight saved sessions. I applied the audit's minimal constraint above and did NOT add a version-gated legacy-ranking path. A round that was mid-play at upgrade time is therefore evaluated by the corrected exact ranking over its stored dice. If you prefer to finish old sessions under the old permissive ranking, say so and I will add a version gate.
+
+Unchanged (the audit and the register entries say "keep current"): HIN-RD-004 casino dealer representation, HIN-RD-005 wager policy details, HIN-RD-006 no talent/Force Point effect on Hintaro dice, HIN-RD-007 single faithful ruleset (no variants). Their status stays `DEFERRED_RULES_REVIEW` only in the sense that no change was requested. Not addressed: the audit's HIN-RULE-05 (AI betting strategy), HIN-RULE-13 (GM-controlled AI at the betting step), HIN-RULE-16 (socket seat-ownership proof).

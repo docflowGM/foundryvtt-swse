@@ -127,7 +127,7 @@
     "styles/system/games-hintaro-table.css",
     "templates/shell/partials/games/surface-games-hintaro-table.hbs"
    ],
-   "evidence": "tests/hintaro-layout-contract.test.mjs (static contract)",
+   "evidence": "tests/hintaro-layout-contract.test.mjs (static contract) | HIN-RD-001/002/003 RULED and implemented (4e0dfac8f): printed dice faces + exact ranking, tests/hintaro-rules-primary-source.test.mjs",
    "source": "refactor/coordinated-backlog-completion",
    "inMain": "no",
    "remaining": "Computed-style measurement in Foundry; dice animation; reroll cube selection UX; affordance-aware bet limits (HIN-12) | HIN-RD-001..008 (dice faces, exact ranking, casino dealer, wager policy, talents, variants, session migration) registered for owner rulings; verified numerically; no Hintaro rules code changed",
