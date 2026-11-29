@@ -89,3 +89,8 @@ Resume rule: read this file, take the first `QUEUED` row in the queue below, do 
 
 ## Dispositions recorded (VC-08, UI-11/12/14/15/16/18, HOLOCOM-UX)
 - See blockers VC-08, UI-11-18-SPEC, HOLOCOM-UX. No code changed; the register now carries the evidence for Sabacc layout, Pazaak drag-and-drop, VC-12/13.
+
+## Pazaak rulings, F-ACT-002, S-09 (2026-11-29)
+- Pazaak: owner rulings PZ-RD-001/002/003/009 implemented (918ab8d7c, bfe1bd4af) and recorded in the rules register with resolutions; earlier set-resolution corrections in d560bed32. PZ-RD-004..008 remain open.
+- F-ACT-002 (ba9769a37): ActorEngine.moveEmbeddedDocuments now creates on the target before deleting from the source, with rollback; tests/actor-engine-move-embedded-atomic.test.mjs. F-STO-002 census recorded (no code change).
+- S-09: Sabacc results banner shows winner, pots paid, each remaining hand's final standing and folded seats (offline test only).

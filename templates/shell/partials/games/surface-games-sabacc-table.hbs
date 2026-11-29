@@ -4,6 +4,15 @@
   <div class="swse-sabacc-banner {{#if vm.activeTable.sabacc.showdown.winnerLabel}}win{{/if}}">
     {{#if vm.activeTable.sabacc.showdown.winnerLabel}}{{vm.activeTable.sabacc.showdown.winnerLabel}}{{else}}{{vm.activeTable.sabacc.showdown.tiedLabels}}{{/if}}
     <small>{{vm.activeTable.sabacc.showdown.reason}}{{#if vm.activeTable.sabacc.showdown.timeLabel}} · {{vm.activeTable.sabacc.showdown.timeLabel}}{{/if}}</small>
+    {{#if vm.activeTable.sabacc.showdown.hasPayout}}<small class="swse-sabacc-banner__payout">{{vm.activeTable.sabacc.showdown.payoutLabel}}</small>{{/if}}
+    {{#if vm.activeTable.sabacc.showdown.standings.length}}
+    <ul class="swse-sabacc-banner__standings" aria-label="Final hands">
+      {{#each vm.activeTable.sabacc.showdown.standings}}
+      <li class="{{#if this.isWinner}}is-winner{{/if}} {{#if this.isTied}}is-tied{{/if}}"><b>{{this.displayName}}{{#if this.isViewer}} (you){{/if}}</b><span>{{this.totalLabel}}</span></li>
+      {{/each}}
+    </ul>
+    {{/if}}
+    {{#if vm.activeTable.sabacc.showdown.foldedLabels}}<small class="swse-sabacc-banner__folded">Folded: {{vm.activeTable.sabacc.showdown.foldedLabels}}</small>{{/if}}
   </div>
   {{/if}}
 

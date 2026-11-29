@@ -138,6 +138,34 @@ function seatVm(session, state, seat, viewerSeatId) {
   };
 }
 
+// S-09: the results banner reports who won, with what, what was paid, and every remaining hand's final standing (hands are revealed at showdown).
+export function buildShowdownVm(session, state, seats = []) {
+  const showdown = state.showdown;
+  const label = (id) => playableSeats(session).find(seat => seat.seatId === id)?.displayName || id || 'Unknown Seat';
+  const tiedIds = showdown.tiedSeatIds || [];
+  const hand = (state.handHistory || [])[0];
+  const paid = hand && Number(hand.round) === Number(state.round) ? hand : null;
+  const handPaid = Number(paid?.potWon || 0);
+  const sabaccPaid = Number(paid?.sabaccPotWon || 0);
+  const payoutParts = [handPaid > 0 ? `Hand pot ${handPaid} cr` : '', sabaccPaid > 0 ? `Sabacc pot ${sabaccPaid} cr` : ''].filter(Boolean);
+  return {
+    ...showdown,
+    timeLabel: formatTime(showdown.at),
+    winnerLabel: showdown.winnerSeatId ? label(showdown.winnerSeatId) : '',
+    tiedLabels: tiedIds.map(label).join(', '),
+    payoutLabel: payoutParts.length ? `Paid: ${payoutParts.join(' · ')}` : '',
+    hasPayout: payoutParts.length > 0,
+    standings: seats.filter(seat => seat.statusLabel !== 'Folded').map(seat => ({
+      displayName: seat.displayName,
+      totalLabel: seat.totalLabel,
+      isWinner: seat.seatId === showdown.winnerSeatId,
+      isTied: tiedIds.includes(seat.seatId),
+      isViewer: seat.isViewer
+    })),
+    foldedLabels: seats.filter(seat => seat.statusLabel === 'Folded').map(seat => seat.displayName).join(', ')
+  };
+}
+
 export class SabaccViewModel {
   static build({ session, actor, participantId } = {}) {
     const state = SabaccEngine.getState(session);
@@ -148,13 +176,8 @@ export class SabaccViewModel {
     const rawEvents = Array.isArray(state.eventLog) ? state.eventLog : [];
     const publicEvents = rawEvents.filter(event => !event.gmOnly || game?.user?.isGM);
     const gmAudit = game?.user?.isGM ? rawEvents.filter(event => event.gmOnly || event.type === 'ai-fairness-audit').map(event => ({ ...event, timeLabel: formatTime(event.at) })) : [];
-    const showdown = state.showdown ? {
-      ...state.showdown,
-      timeLabel: formatTime(state.showdown.at),
-      winnerLabel: state.showdown.winnerSeatId ? (playableSeats(session).find(seat => seat.seatId === state.showdown.winnerSeatId)?.displayName || 'Unknown Seat') : '',
-      tiedLabels: (state.showdown.tiedSeatIds || []).map(id => playableSeats(session).find(seat => seat.seatId === id)?.displayName || id).join(', ')
-    } : null;
     const seats = playableSeats(session).map(seat => seatVm(session, state, seat, viewerSeatId));
+    const showdown = state.showdown ? buildShowdownVm(session, state, seats) : null;
     const tableSeats = seats.filter(seat => !seat.isViewer).map((seat, index, arr) => ({
       ...seat,
       seatNumber: index + 1,

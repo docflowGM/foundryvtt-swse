@@ -73,3 +73,11 @@
   .swse-games-table-playmat--sabacc .swse-sabacc-market-dock,
   .swse-games-table-playmat--sabacc .swse-sabacc-table-message { position: static; width: auto; max-width: none; }
 }
+
+/* S-09 results banner: payout line and final standings. */
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__payout,
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__folded { display: block; opacity: 0.85; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings li { display: inline-flex; gap: 6px; align-items: baseline; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings li.is-winner b::before { content: "\2605 "; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings li.is-tied b::before { content: "= "; }
