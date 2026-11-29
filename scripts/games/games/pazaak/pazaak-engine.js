@@ -18,7 +18,6 @@ import {
 } from './pazaak-deck.js';
 import {
   applyPazaakSideCard,
-  comparePazaakInitiativeDraws,
   comparePazaakSet,
   hasFilledPazaakTable,
   resetPazaakPlayerForSet,
@@ -97,7 +96,6 @@ function buildSetupState(session = {}) {
     players,
     setHistory: [],
     eventLog: [],
-    openingDrawHistory: [],
     openingFirstSeatResolved: false,
     turnSequence: 0,
     debug: { rngLabel: randomId('pazaak_rng'), lastDeckState: null },
@@ -114,7 +112,6 @@ function ensurePazaakState(session = {}) {
   existing.players ??= {};
   existing.setHistory = Array.isArray(existing.setHistory) ? existing.setHistory : [];
   existing.eventLog = Array.isArray(existing.eventLog) ? existing.eventLog : [];
-  existing.openingDrawHistory = Array.isArray(existing.openingDrawHistory) ? existing.openingDrawHistory : [];
   existing.openingFirstSeatResolved = Boolean(existing.openingFirstSeatResolved);
   existing.turnSequence = Number(existing.turnSequence || 0) || 0;
   existing.debug = existing.debug && typeof existing.debug === 'object' ? existing.debug : { rngLabel: randomId('pazaak_rng'), lastDeckState: null };
@@ -240,44 +237,26 @@ function resetPlayersForSet(session, state) {
   }
 }
 
-function determineOpeningFirstSeat(session, state) {
+// Owner rulings PZ-RD-001/PZ-RD-002 (2026-11-29): there is no opening high-card contest and no opening pre-deal.
+// Set 1: the human starts a solo PvE game; a PvP match picks the starting seat at random with equal probability.
+// Every later set alternates the starting seat (see chooseNextFirstSeat). Each player's first main-deck card is dealt by beginTurn.
+function determineFirstSetStarter(session, state) {
   const order = getPlayerOrder(session);
   if (!order.length) return null;
   if (state.openingFirstSeatResolved && state.firstSeatId && order.includes(state.firstSeatId)) return state.firstSeatId;
-  let contenders = order.slice();
-  let deck = buildPazaakMainDeck();
-  const drawHistory = [];
-  for (let attempt = 1; attempt <= 12 && contenders.length > 1; attempt += 1) {
-    const draws = contenders.map(seatId => {
-      if (!deck.length) deck = buildPazaakMainDeck();
-      const drawn = drawMainCard(deck);
-      deck = Array.isArray(drawn.mainDeck) ? drawn.mainDeck : [];
-      return { seatId, value: Number(drawn.card?.value || 0), label: drawn.card?.label || String(drawn.card?.value || '') };
-    });
-    const result = comparePazaakInitiativeDraws(draws);
-    drawHistory.push({ attempt, draws: result.draws, highValue: result.highValue, tiedSeatIds: result.tiedSeatIds });
-    contenders = result.winnerSeatId ? [result.winnerSeatId] : (result.tiedSeatIds.length ? result.tiedSeatIds : contenders);
+  const humans = order.filter(seatId => !isAutomatedSeat(findSeat(session, seatId)));
+  let firstSeatId; let basis;
+  if (humans.length === order.length) {
+    firstSeatId = order[Math.min(order.length - 1, Math.floor(Math.random() * order.length))];
+    basis = 'chosen at random';
+  } else {
+    firstSeatId = humans[0] ?? order[0];
+    basis = humans.length ? 'the human player starts a solo game' : 'no human seat';
   }
-  const firstSeatId = contenders[0] || order[0];
   state.firstSeatId = firstSeatId;
   state.openingFirstSeatResolved = true;
-  state.openingDrawHistory = drawHistory;
-  const summary = drawHistory[0]?.draws?.map(entry => `${seatLabel(session, entry.seatId)} ${entry.label}`).join(' · ') || 'Opening high-card draw completed.';
-  pushPazaakEvent(session, state, 'opening-high-card', firstSeatId, `${seatLabel(session, firstSeatId)} wins the opening high-card draw. ${summary}`, { tone: 'setup', drawHistory });
+  pushPazaakEvent(session, state, 'starter-chosen', firstSeatId, `${seatLabel(session, firstSeatId)} starts set 1 (${basis}).`, { tone: 'setup' });
   return firstSeatId;
-}
-
-function dealOpeningMainCardsForSet(session, state) {
-  for (const seatId of getPlayerOrder(session)) {
-    const player = state.players?.[seatId];
-    if (!player) continue;
-    const card = drawPazaakMainCardForState(state);
-    player.tableCards.push(card);
-    player.score = scorePazaakPlayer(player);
-    player.lastAction = `Opening draw: ${card?.label || card?.value || 'card'}.`;
-    pushPazaakEvent(session, state, 'opening-main-card', seatId, `${seatLabel(session, seatId)} draws an opening ${card?.label || card?.value || 'card'}.`, { cardLabel: card?.label || String(card?.value || ''), tone: 'draw' });
-  }
-  updateScores(state);
 }
 
 function finalizeTurnStatus(session, state, seatId, { allowRepair = true } = {}) {
@@ -331,15 +310,12 @@ function allPlayersDone(session, state) {
   });
 }
 
-function chooseNextFirstSeat(session, state, winnerSeatId, tied) {
+// PZ-RD-001: the starting seat alternates every set regardless of who won; a tied set still counts.
+function chooseNextFirstSeat(session, state) {
   const order = getPlayerOrder(session);
   if (!order.length) return null;
-  if (winnerSeatId && order.includes(winnerSeatId)) return winnerSeatId;
-  if (tied && state.firstSeatId && order.length > 1) {
-    const index = order.indexOf(state.firstSeatId);
-    return order[(index + 1) % order.length];
-  }
-  return state.firstSeatId || order[0];
+  const index = order.indexOf(state.firstSeatId);
+  return index < 0 ? order[0] : order[(index + 1) % order.length];
 }
 
 function maybeResolveSet(session, state) {
@@ -366,8 +342,8 @@ function maybeResolveSet(session, state) {
     pushPazaakEvent(session, state, 'match-won', matchWinner.seatId, state.message, { tone: 'success' });
     return true;
   }
-  const nextFirst = chooseNextFirstSeat(session, state, result.winnerSeatId, result.tied);
-  state.message = result.winnerSeatId ? `${seatLabel(session, result.winnerSeatId)} wins set ${state.setNumber} (${result.reason}) and starts the next set.` : `Set ${state.setNumber} tied. ${seatLabel(session, nextFirst)} starts the next set.`;
+  const nextFirst = chooseNextFirstSeat(session, state);
+  state.message = result.winnerSeatId ? `${seatLabel(session, result.winnerSeatId)} wins set ${state.setNumber} (${result.reason}). ${seatLabel(session, nextFirst)} starts the next set.` : `Set ${state.setNumber} tied. ${seatLabel(session, nextFirst)} starts the next set.`;
   startNextSet(session, state, nextFirst);
   return true;
 }
@@ -430,11 +406,10 @@ function startNextSet(session, state, firstSeatId = null) {
   state.debug.lastDeckState = { setNumber: state.setNumber, mainDeckCount: state.mainDeck.length, discardCount: 0, at: now() };
   resetPlayersForSet(session, state);
   const order = getPlayerOrder(session);
-  const chosenFirst = state.setNumber === 1 && !state.openingFirstSeatResolved ? determineOpeningFirstSeat(session, state) : (firstSeatId && order.includes(firstSeatId) ? firstSeatId : (state.firstSeatId && order.includes(state.firstSeatId) ? state.firstSeatId : order[0]));
+  const chosenFirst = state.setNumber === 1 && !state.openingFirstSeatResolved ? determineFirstSetStarter(session, state) : (firstSeatId && order.includes(firstSeatId) ? firstSeatId : (state.firstSeatId && order.includes(state.firstSeatId) ? state.firstSeatId : order[0]));
   state.firstSeatId = chosenFirst;
   state.activeSeatId = chosenFirst;
-  dealOpeningMainCardsForSet(session, state);
-  state.message = `Set ${state.setNumber}: ${seatLabel(session, chosenFirst)} acts first after opening cards are dealt.`;
+  state.message = `Set ${state.setNumber}: ${seatLabel(session, chosenFirst)} acts first.`;
   pushPazaakEvent(session, state, 'set-started', chosenFirst, state.message, { setNumber: state.setNumber, tone: 'setup', rngLabel: state.debug?.rngLabel, mainDeckCount: state.mainDeck.length, gmOnly: true });
   pushPazaakEvent(session, state, 'set-public-started', chosenFirst, state.message, { setNumber: state.setNumber, tone: 'setup' });
   beginTurn(session, state, chosenFirst);
