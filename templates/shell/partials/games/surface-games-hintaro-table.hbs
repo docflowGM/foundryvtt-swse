@@ -47,7 +47,7 @@
           <div class="swse-hintaro-seat-dice">
             {{#if this.hasSymbols}}
               {{#each this.dice}}
-              <span class="swse-hintaro-cube {{this.cssClass}}">
+              <span class="swse-hintaro-cube {{this.cssClass}}" data-hintaro-roll-id="t:{{this.rollId}}" data-hintaro-roll-key="{{this.rollKey}}">
                 <b>Die {{this.displayIndex}}</b>
                 <small>{{#each this.symbols}}<i class="{{this.cssClass}}">{{this.glyph}}</i>{{/each}}</small>
               </span>
@@ -117,7 +117,7 @@
         {{#if vm.activeTable.hintaro.viewerSeat.hasSymbols}}
           {{#each vm.activeTable.hintaro.viewerSeat.dice}}
           <article class="swse-hintaro-private-cube {{this.cssClass}}">
-            <span class="swse-hintaro-cube {{this.cssClass}}">
+            <span class="swse-hintaro-cube {{this.cssClass}}" data-hintaro-roll-id="p:{{this.rollId}}" data-hintaro-roll-key="{{this.rollKey}}">
               <b>Die {{this.displayIndex}}</b>
               <small>{{#each this.symbols}}<i class="{{this.cssClass}}">{{this.glyph}}</i>{{/each}}</small>
             </span>

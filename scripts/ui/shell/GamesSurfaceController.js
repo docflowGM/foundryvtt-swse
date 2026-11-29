@@ -12,6 +12,7 @@ import { SabaccEngine } from '/systems/foundryvtt-swse/scripts/games/games/sabac
 import { DejarikEngine } from '/systems/foundryvtt-swse/scripts/games/games/dejarik/dejarik-engine.js';
 import { HintaroEngine } from '/systems/foundryvtt-swse/scripts/games/games/hintaro/hintaro-engine.js';
 import { requestShellRender } from '/systems/foundryvtt-swse/scripts/ui/shell/request-shell-render.js';
+import { diffRollKeys } from '/systems/foundryvtt-swse/scripts/games/games/hintaro/hintaro-roll-animation.js';
 
 export class GamesSurfaceController {
   constructor(host, actor) {
@@ -222,6 +223,7 @@ export class GamesSurfaceController {
     });
 
     this._bindPazaakHandSelection(surface, signal);
+    this._paintHintaroRolls(surface);
 
     surface.querySelectorAll('form[data-games-action="lock-pazaak-side-deck"]').forEach(form => {
       const checkboxes = Array.from(form.querySelectorAll('[data-pazaak-side-card]'));
@@ -558,6 +560,22 @@ export class GamesSurfaceController {
 
   // Player Hand: select a dealt card, then play it from one panel. Selection is UI-only; the play action still goes through the
   // existing pazaak-play-side-card submit handler and the engine validates it.
+  // Hintaro: animate only the cubes whose rolled content changed since this table's previous render (presentation only).
+  _paintHintaroRolls(surface) {
+    const cubes = Array.from(surface.querySelectorAll('[data-hintaro-roll-id]'));
+    const sessionId = surface.querySelector('[data-hintaro-session-id]')?.getAttribute('data-hintaro-session-id') ?? '';
+    this._hintaroRollKeys ??= new Map();
+    if (!cubes.length || !sessionId) return;
+    const { animate, next } = diffRollKeys(this._hintaroRollKeys.get(sessionId) ?? null, cubes.map(el => ({ id: el.getAttribute('data-hintaro-roll-id'), key: el.getAttribute('data-hintaro-roll-key') })));
+    this._hintaroRollKeys.set(sessionId, next);
+    const fresh = new Set(animate);
+    for (const el of cubes) {
+      if (!fresh.has(el.getAttribute('data-hintaro-roll-id'))) continue;
+      el.classList.add('is-rolling');
+      el.addEventListener('animationend', () => el.classList.remove('is-rolling'), { once: true });
+    }
+  }
+
   _bindPazaakHandSelection(surface, signal) {
     surface.querySelectorAll('[data-pazaak-hand]').forEach(hand => {
       const root = hand.closest('.swse-pazaak-handbox') ?? surface;

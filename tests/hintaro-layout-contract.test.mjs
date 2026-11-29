@@ -9,7 +9,7 @@ const styles = sys.styles;
 assert(styles.includes('styles/system/games-hintaro-table.css'));
 assert(styles.indexOf('styles/system/games-hintaro-table.css') > styles.indexOf('styles/system/games-table-unification.css'));
 // scoping: every selector is Hintaro-specific, so other games are unaffected
-for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, '').split('{').map((p) => p.split('}').pop().trim()).filter((p) => p && !p.startsWith('@media'))) {
+for (const sel of css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '').split('{').map((p) => p.split('}').pop().trim()).filter((p) => p && !p.startsWith('@media'))) {
   for (const one of sel.split(',')) assert.match(one.trim(), /hintaro/, `selector must be Hintaro-scoped: ${one.trim()}`);
 }
 // HIN-04: avatar image carries a constrained class and the CSS fixes its size

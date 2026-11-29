@@ -97,3 +97,14 @@
   .swse-games-table-playmat--hintaro .swse-hintaro-help,
   .swse-games-table-playmat--hintaro .swse-hintaro-table-message { position: static; width: auto; max-width: none; }
 }
+
+/* Fresh-roll animation: applied by the client only to cubes whose rolled content just changed. */
+@keyframes swse-hintaro-cube-roll {
+  0%   { transform: translateY(-10px) rotate(-18deg) scale(0.9); opacity: 0.4; }
+  55%  { transform: translateY(2px) rotate(8deg) scale(1.06); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.swse-games-table-playmat--hintaro .swse-hintaro-cube.is-rolling { animation: swse-hintaro-cube-roll 420ms ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  .swse-games-table-playmat--hintaro .swse-hintaro-cube.is-rolling { animation: none; }
+}

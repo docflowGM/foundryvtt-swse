@@ -70,6 +70,9 @@ function dieVm(symbols = [], dieIndex = 0, evaluation = {}, sessionId = '', seat
   return {
     index: dieIndex,
     displayIndex: dieIndex + 1,
+    // presentation key: changes only when this cube shows a different roll (used by the client to animate fresh rolls, never read by rules)
+    rollId: `${seatId}:${dieIndex}`,
+    rollKey: dieSymbols.join('-'),
     symbols: symbolVms,
     tone,
     cancelled,
