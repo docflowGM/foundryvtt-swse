@@ -24,11 +24,27 @@ Branch `refactor/coordinated-backlog-completion` from `main` 25052d6c5. **This i
 | Vehicle | VC-12 legacy non-Core dogfight isolated and deprecated (not replaced); VC-13 optional rules proven inert when off and labelled | tests/vehicle-dogfight-legacy-isolation, vehicle-optional-rules-isolation |
 | Tracker | F-GAM-003 player-pool cashouts cannot exceed the escrowed pot (failing-first); F-HOL-004 emitters read Foundry's expanded diff (partial: owner fields blocked); F-MEN-003 verified no storage defect; F-DAT-001 reviewed, not changed | tests/game-escrow-cashout-conservation, holonet-emitter-change-diff, suggestion-state-flag-scope-bridge |
 
+| Games | Pazaak set resolution: a finalized bust ends the set, nine cards win before the exact-20 stand and keep the real total, a locked side deck is frozen | tests/pazaak-set-resolution-rules.test.mjs (fails against the previous engine) |
+| Games | Pazaak opening sequence per owner rulings PZ-RD-001/002/003: no pre-deal or high-card contest; solo human starts, PvP starter random; starters alternate every set including ties | tests/pazaak-opening-sequence.test.mjs |
+| Games | Pazaak deck exhaustion per PZ-RD-009: explicit `PazaakDeckExhaustedError`, no silent replacement deck, stored session untouched | tests/pazaak-deck-exhaustion.test.mjs |
+| Games | Pazaak AI Phase B (owner approved): AI keeps the turn after its side card and chooses Stand/End Turn; rejected automated action falls back to End Turn; stale delayed AI action is dropped | tests/pazaak-ai-turn-parity.test.mjs |
+| Games | Sabacc results banner (S-09): winner, pots paid, final standings, folded seats | tests/sabacc-results-presentation.test.mjs |
+| Games | Hintaro fresh-roll cube animation (only changed cubes; reduced-motion safe) | tests/hintaro-roll-animation.test.mjs |
+| Games | Dejarik GM-relay and PvP draft tests (DJ-03/08) | tests/dejarik-pvp-gm-relay-draft.test.mjs |
+| Transactions | F-ACT-002: actor-to-actor item move creates before it deletes and rolls back (ratchet-neutral: one shared delete helper) | tests/actor-engine-move-embedded-atomic.test.mjs |
+| Tracker | F-GAM-003 cashout cannot exceed the pot; F-HOL-004 emitters read the expanded diff (partial); F-NPC-004 follower authority moved under engine/; F-TAL-012 shared Dark Side writer (F-FRC-004 partial); F-MEN-003 verified; F-DAT-001 and F-STO-002 reviewed | see the tracker notes for each |
+
+## Verification record (read this before relying on "CI is green")
+- A completed, passing Rolling System Validation run exists for `3432bdf44` and `8dedd24be`, which together cover everything on the branch up to the Hintaro change. Most intermediate heads did NOT get a completed rolling run: each push cancelled the previous run, and an earlier "no failing suites" notice was wrongly read as success. Only completed runs with conclusion `success` are counted here.
+- A real regression was caught by the local architecture ratchet (not by CI): an extra direct delete site in `ActorEngine.moveEmbeddedDocuments` (172 against a limit of 171). It was fixed before the final passing runs.
+- A tracker bookkeeping failure (an OFFLINE_TESTED status without its commit) failed one rolling run and was fixed; tracker updates now carry their commit in the same change.
+- Nothing is FOUNDRY_TESTED.
+
 ## Key finding
 Force V2 per-definition runtime logic is missing for 56/58 techniques, 15/15 secrets, 11/11 overlays, 24/24 lightsaber forms and 27/27 starship maneuvers (28 powers have handler references, 28 only the generic check resolver, 7 maintenance contracts). A first pass of the matrix over-counted until display-only name lists were excluded.
 
 ## Blocked / deferred (details: coordinated-workstreams-autonomous-blockers.md)
-VC-05 System Operator model; VC-08 (needs a station-model decision); UI-11/12/14/15/16/18 (original audit text unavailable); VC-12 source-accurate dogfight (needs source verification); Holocom UX (no player inbox surface exists; needs owner direction); F-TAL-003 (needs live V13 hook order); F-HOL-004 owner fields; F-DAT-001 (needs one BAB authority); Recharge/Reroute multi-turn swift tracking; DJ-ART (board art geometry 12x3 vs engine 8x4); SAB-SMOKE (retired 76-card deck); FV2-DMG and FP-RD-016; HULL-HP; PZ-08; the realignment owner-decision set.
+VC-05 System Operator model; DJ-PVP-DRAFT (Dejarik PvP team selection design); Pazaak PZ-RD-004..008 (owner rulings); Pazaak AI Phases C-F and the gmControlled / Force insight / droid / thinking-delay questions; VC-08 (needs a station-model decision); UI-11/12/14/15/16/18 (original audit text unavailable); VC-12 source-accurate dogfight (needs source verification); Holocom UX (no player inbox surface exists; needs owner direction); F-TAL-003 (needs live V13 hook order); F-HOL-004 owner fields; F-DAT-001 (needs one BAB authority); Recharge/Reroute multi-turn swift tracking; DJ-ART (board art geometry 12x3 vs engine 8x4); SAB-SMOKE (retired 76-card deck); FV2-DMG and FP-RD-016; HULL-HP; PZ-08; the realignment owner-decision set.
 
 ## Not started
 Sabacc results presentation (S-09), Hintaro dice animation and reroll-cube UX; Holocom UX; chargen/Galactic Profile follow-ups; store/droid/ship/NPC/skills follow-ups; the 173 OPEN tracker findings (mostly dead-module and doc items needing per-item evidence); held-PR reconciliation (#1184 needs census regeneration).
