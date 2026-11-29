@@ -5,7 +5,7 @@ import { GameCreditEscrowService } from '../../wagers/game-credit-escrow-service
 import { GameOpponentProfileService } from '../../game-opponent-profile-service.js';
 import { HolonetSocketService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-socket-service.js';
 import { buildGameAiProfile } from '../../ai/game-ai-profile-service.js';
-import { compareHintaroEvaluations, evaluateHintaroRoll, normalizeHintaronMode, rollHintaroDie, rollHintaroPlayerDice, rollHintaroRegularDieSymbols } from './hintaro-rules.js';
+import { HINTARO_RULES_VERSION, compareHintaroEvaluations, evaluateHintaroRoll, normalizeHintaronMode, rollHintaroDie, rollHintaroPlayerDice, rollHintaroRegularDieSymbols } from './hintaro-rules.js';
 import { buildHintaroObservation, chooseHintaroBetting, chooseHintaroReroll, legalHintaroBettingActions } from './hintaro-ai.js';
 
 function clone(value) {
@@ -138,10 +138,12 @@ async function emitHintaroReceipts(session, receipts = []) {
 function aiProfileForSeat(seat = {}) {
   return buildGameAiProfile(seat.aiProfile || seat.aiDifficulty || 'medium', { personality: 'methodical' });
 }
+// HIN-RD-008: a saved round with no stamp predates the printed-faces ruling and finishes under version 1; beginRound stamps new rounds.
+function roundRulesVersion(state = {}) { return Number(state.rulesVersion) >= 2 ? Number(state.rulesVersion) : 1; }
 function updateEvaluations(state) {
   for (const player of Object.values(state.players ?? {})) {
     if ((!Array.isArray(player.symbols) || !player.symbols.length) && Array.isArray(player.dice)) player.symbols = player.dice.flat();
-    player.evaluation = evaluateHintaroRoll(player.symbols || [], state.hintaroDie);
+    player.evaluation = evaluateHintaroRoll(player.symbols || [], state.hintaroDie, roundRulesVersion(state));
   }
 }
 function nextSeatId(session, state, afterSeatId, predicate = null) {
@@ -258,6 +260,7 @@ function advanceBetting(session, state, fromSeatId) {
 function beginRound(session, state) {
   ensureTableCredits(session, state);
   state.round += 1;
+  state.rulesVersion = HINTARO_RULES_VERSION;
   state.hintaronMode = normalizeHintaronMode(state.hintaronMode || session.metadata?.hintaronMode || (session.rulesMode === 'casino' ? 'casino' : 'rotating'));
   state.hintaronSeatId = state.round === 1 ? (state.hintaronSeatId || getOrder(session)[0] || null) : rotateHintaron(session, state);
   state.hintaroDie = null;
@@ -267,14 +270,14 @@ function beginRound(session, state) {
   const anteOrder = orderedSeatIdsLeftOfHintaron(session, state);
   for (const seatId of anteOrder) {
     const player = state.players[seatId] ??= buildPlayerState(findSeat(session, seatId));
-    const rolled = rollHintaroPlayerDice();
+    const rolled = rollHintaroPlayerDice(roundRulesVersion(state));
     player.dice = rolled.dice;
     player.symbols = rolled.symbols;
     player.dropped = false;
     player.rerolled = false;
     player.kept = false;
     player.roundContribution = 0;
-    player.evaluation = evaluateHintaroRoll(player.symbols, null);
+    player.evaluation = evaluateHintaroRoll(player.symbols, null, roundRulesVersion(state));
     player.lastAction = 'Rolls two chance cubes.';
     const ante = moveCreditsToPot(session, state, seatId, state.ante);
     if (!ante.ok) {
@@ -390,12 +393,12 @@ function applyRerollAction(session, state, seat, action, payload = {}) {
   if (action === 'reroll-die') {
     const dice = Array.isArray(player.dice) && player.dice.length ? player.dice : [player.symbols?.slice(0, 2) || [], player.symbols?.slice(2, 4) || []];
     const index = Math.max(0, Math.min(dice.length - 1, Math.floor(Number(payload.dieIndex ?? 0))));
-    dice[index] = rollHintaroRegularDieSymbols();
+    dice[index] = rollHintaroRegularDieSymbols(roundRulesVersion(state));
     player.dice = dice;
     player.symbols = dice.flat();
     player.rerolled = true;
     player.lastAction = `Rerolls chance cube ${index + 1}.`;
-    player.evaluation = evaluateHintaroRoll(player.symbols, null);
+    player.evaluation = evaluateHintaroRoll(player.symbols, null, roundRulesVersion(state));
     pushEvent(session, state, 'reroll', seat.seatId, `${seat.displayName} rerolls one cube.`, { tone: 'roll' });
     advanceReroll(session, state, seat.seatId);
     return { ok: true };
@@ -410,7 +413,7 @@ function applyRerollAction(session, state, seat, action, payload = {}) {
   return { ok: false, error: 'Unknown Hintaro reroll action.' };
 }
 function resolveRound(session, state) {
-  state.hintaroDie = rollHintaroDie();
+  state.hintaroDie = rollHintaroDie(roundRulesVersion(state));
   updateEvaluations(state);
   const candidates = activeSeatIds(session, state)
     .map(seatId => ({ seatId, evaluation: state.players?.[seatId]?.evaluation }))
