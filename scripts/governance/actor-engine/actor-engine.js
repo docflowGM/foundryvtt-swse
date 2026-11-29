@@ -802,11 +802,22 @@ export const ActorEngine = {
       // Single mutation context for the entire operation
       MutationInterceptor.setContext(`ActorEngine.moveEmbeddedDocuments[${embeddedName}]`);
       try {
-        // Delete from source
-        await sourceActor.deleteEmbeddedDocuments(embeddedName, ids, options);
-
-        // Create on target
+        // F-ACT-002: all-or-nothing. Create on the target FIRST: if that fails nothing has changed and nothing is lost.
         const created = await targetActor.createEmbeddedDocuments(embeddedName, itemsToMove, options);
+
+        // Then delete from the source. If that fails, roll the created copies back so the item is not duplicated.
+        try {
+          await sourceActor.deleteEmbeddedDocuments(embeddedName, ids, options);
+        } catch (deleteErr) {
+          const createdIds = (Array.isArray(created) ? created : []).map(doc => doc?.id ?? doc?._id).filter(Boolean);
+          try {
+            if (createdIds.length) await targetActor.deleteEmbeddedDocuments(embeddedName, createdIds, options);
+          } catch (rollbackErr) {
+            SWSELogger.error('ActorEngine.moveEmbeddedDocuments: rollback of the target copies failed; a duplicate may exist', { error: rollbackErr, createdIds });
+            throw new Error(`Move failed (${deleteErr.message}) and the rollback failed (${rollbackErr.message}); a duplicate may exist on ${targetActor.name} and needs a GM to reconcile.`);
+          }
+          throw deleteErr;
+        }
 
         // Recalculate both actors
         await this.recalcAll(sourceActor);
