@@ -4550,3 +4550,20 @@ The owner confirmed the committed ORSL matrix matches the PDF and supplied recom
 | SAB-RD-016 | No all-in or side pots; a player unable to call must fold; reserve credits for the printed fold penalty; no negative balances; keep the approved safe-abort when the deck cannot complete a required operation. | |
 
 Also recorded as a standing technical issue (no ruling needed): the Hintaro AI estimated a saved version-1 round with current-rules dice. Resolved in the commit that adds `tests/hintaro-ai-stamped-version.test.mjs`: the observation carries the round's stamped rules version and every AI estimate uses that version's faces and ranking.
+
+
+## Resolution record — SAB-RD-009..016 approved by the project owner (2026-11-29: "I approve SAB-RD-009 through SAB-RD-016 using the latest recommendations")
+The original questions and the proposal tables above are preserved unchanged. The approved rulings (latest recommendations, including the revised SAB-RD-011 definitions and the revised SAB-RD-016 policy). Source ambiguities are recorded as OWNER-APPROVED INTERPRETATIONS or HOUSE RULES, not printed mechanics.
+
+| ID | Approved ruling | Nature |
+| --- | --- | --- |
+| SAB-RD-009 | The 16 named hands rank highest to lowest in printed order (left column top to bottom, then right column top to bottom); named-hand rank precedes the general ranking. | Owner-approved interpretation (the print does not state a direction). |
+| SAB-RD-010 | Apply the hand's printed tiebreak first; where none is printed, apply the general ranking criteria; if still tied, the blind draw. | Owner-approved procedure. |
+| SAB-RD-011 | "highest + sum" = greatest sum of positive-valued cards; "highest + card" = highest single positive-valued card; "positive sum" = a positive signed total beats a negative total at equal distance from zero; "highest + num." = greatest NUMBER of positive-valued cards. | Interpretations; "highest + num." is an explicit HOUSE RULE (not source-certified) and carries its own tests. |
+| SAB-RD-012 | Each tied player draws one unseen card from the remaining deck, revealed simultaneously; highest signed value wins; repeat while cards remain; if no resolution is possible, split the relevant pot equally, odd credits in dealer-relative turn order. | Owner-approved procedure. |
+| SAB-RD-013 | Ordinary trades use the public discard pile; folded hands and Spike-doubles replacements go to a separate non-purchasable Junk pile; no recycling into the deck during the hand. | Owner-approved interpretation. |
+| SAB-RD-014 | The Sabacc Pot is awarded only when the winning hand totals exactly zero; Idiots' Array is ineligible; a win because everyone else folded pays the ordinary Pot and the Sabacc Pot carries forward. | Owner-approved interpretation. |
+| SAB-RD-015 | Page 2, "ORSL Rules", is the exclusive gameplay authority for `corellian-spike-orsl-v1.1`; the other three variants in the PDF remain separate. | Owner-approved identity. |
+| SAB-RD-016 | No all-in or partial calls; the mandatory fold penalty is reserved before a bet that could leave a player unable to pay it is allowed; never a negative balance; an optional draw is rejected before any mutation if the deck cannot supply it; if a mandatory Spike redeal cannot be completed, the hand is voided and that hand's contributions are refunded while a Sabacc Pot carried from earlier completed hands is preserved. | Implementation policies, not PDF rules. |
+
+Implementing commits and tests are recorded below as they land.
