@@ -4371,3 +4371,22 @@ A second owner-supplied analysis re-stated the recommendation to remove the open
 | Status | `DEFERRED_RULES_REVIEW` |
 | Decision authority | Project owner |
 | Resolution | (blank) |
+
+
+## Resolutions — Pazaak (project-owner rulings recorded 2026-11-29)
+The original questions above are preserved unchanged; their status is superseded by the rulings below. Decision authority: project owner (explicit written approval in session, 2026-11-29).
+
+| Decision ID | Ruling (owner) | Implemented in | Evidence |
+| --- | --- | --- | --- |
+| PZ-RD-002 — Opening deal | Remove the opening pre-deal for all matches. Each player receives their first main-deck card when their own turn begins. | `918ab8d7c` | `tests/pazaak-opening-sequence.test.mjs` (fails against the previous engine) |
+| PZ-RD-001 — Starting player | Alternate the starting player between sets regardless of the previous winner; a tied set counts when determining the next starter. | `918ab8d7c` | same test: set 1 won by the starter, set 2 started by the opponent; set 2 won by the opponent, set 3 started by the human; tie advances the starter |
+| Set 1 starter (added by the owner) | Solo PvE: the human starts. PvP: the starting seat is chosen at random with equal probability. No high-card contest. | `918ab8d7c` | same test: stubbed `Math.random` selects each seat; 600 real starts land near 50/50 |
+| PZ-RD-003 — Rules profiles | One KOTOR II-inspired ruleset for now; no separate profiles. | no code (nothing introduced) | — |
+| PZ-RD-009 — Deck exhaustion | An empty main deck is an invalid state under normal two-player rules. Do not silently generate a replacement deck or discard cards. Handle as an explicit error and investigate the inconsistency. Implemented separately. | `bfe1bd4af` | `tests/pazaak-deck-exhaustion.test.mjs` |
+
+Implementation notes (engineering, no new rules):
+- Removed `dealOpeningMainCardsForSet`, `determineOpeningFirstSeat` (the high-card contest), the `opening-main-card` / `opening-high-card` events, `comparePazaakInitiativeDraws` and the `openingDrawHistory` state. Set 1 emits a `starter-chosen` event stating the basis. `openingFirstSeatResolved` is kept as the "starter decided" flag.
+- PZ-RD-009: `drawMainCard` throws `PazaakDeckExhaustedError` (code `PAZAAK_DECK_EXHAUSTED`) on an empty pile; `drawPazaakMainCardForState` adds match context (set, active seat, table counts, discard count). `submitAction` returns `{ ok: false, code, error, context }`, logs to the console and shows an error notification. The working state is a clone that is never persisted on this path, so the stored session is exactly as it was.
+- Investigation of how the state could arise: a set rebuilds a full 40-card deck, each player holds at most nine table cards, so at most 18 draws occur per set and a valid match cannot reach 40. `tests/pazaak-deck-exhaustion.test.mjs` also asserts, through real play, that (cards left in the deck) + (main-deck cards on both tables) = 40 within every set. Reaching an empty deck therefore requires a corrupted or hand-edited session; no code path in the engine produces one. The error reports the context needed to trace such a session.
+
+Still `DEFERRED_RULES_REVIEW` (unchanged by these rulings): PZ-RD-004 (duplicate cards / ownership, PZ-08), PZ-RD-005 (two Tie Breakers), PZ-RD-006 (Flip with no target), PZ-RD-007 (Double target identity), PZ-RD-008 (Force-sensitive AI next-card peek).
