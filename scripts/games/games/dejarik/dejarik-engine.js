@@ -5,7 +5,7 @@ import { GameOpponentProfileService } from '../../game-opponent-profile-service.
 import { HolonetSocketService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-socket-service.js';
 import { buildDejarikBoard, defaultStartingSpaces } from './dejarik-board.js';
 import { DEJARIK_PIECES, defaultDejarikTeam, getDejarikPiece } from './dejarik-pieces.js';
-import { canAttackPiece, canMovePiece, dejarikRulesModeLabel, legalAttackTargets, legalMoveSpaceIds, normalizeDejarikRulesMode, resolveDejarikAttack, winnerSeatId } from './dejarik-rules.js';
+import { canAttackPiece, canMovePiece, dejarikRulesModeLabel, legalAttackTargets, legalMoveSpaceIds, normalizeDejarikRulesMode, resolveDejarikAttack, winnerSeatId, dejarikOutcome } from './dejarik-rules.js';
 import { DejarikAi } from './dejarik-ai.js';
 
 function clone(value) { if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value); return JSON.parse(JSON.stringify(value ?? null)); }
@@ -170,11 +170,23 @@ function nextSeatId(session, state, fromSeatId) {
 }
 
 function endTurn(session, state, fromSeatId) {
+  const outcome = dejarikOutcome(state);
+  if (outcome.status === 'draw') {
+    state.phase = 'complete';
+    state.statusLabel = 'GAME COMPLETE';
+    state.winnerSeatId = null;
+    state.outcome = { status: 'draw', winnerSeatId: null, reason: outcome.reason };
+    state.activeSeatId = null;
+    state.message = 'Dejarik ends in a draw: both teams were eliminated.';
+    pushEvent(session, state, 'match-drawn', null, state.message, { tone: 'warn' });
+    return state;
+  }
   const winner = winnerSeatId(state);
   if (winner) {
     state.phase = 'complete';
     state.statusLabel = 'GAME COMPLETE';
     state.winnerSeatId = winner;
+    state.outcome = { status: 'win', winnerSeatId: winner, reason: outcome.reason };
     state.activeSeatId = null;
     state.message = `${seatLabel(session, winner)} wins Dejarik.`;
     pushEvent(session, state, 'match-won', winner, state.message, { tone: 'success' });

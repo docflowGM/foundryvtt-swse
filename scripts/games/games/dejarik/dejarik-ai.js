@@ -1,5 +1,5 @@
 import { boardDistance } from './dejarik-board.js';
-import { alivePieces, canAttackPiece, canMovePiece, resolveDejarikAttack, winnerSeatId } from './dejarik-rules.js';
+import { alivePieces, canAttackPiece, canMovePiece, resolveDejarikAttack, winnerSeatId, dejarikOutcome } from './dejarik-rules.js';
 import { buildGameAiProfile, labelForGameAiDifficulty } from '../../ai/game-ai-profile-service.js';
 
 function clone(value) {
@@ -100,6 +100,7 @@ function threatProfile(state = {}, seatId = null) {
 }
 
 function evaluateState(state = {}, perspectiveSeatId = null) {
+  if (dejarikOutcome(state).status === 'draw') return 0;
   const winner = winnerSeatId(state);
   if (winner) return winner === perspectiveSeatId ? 1000000 : -1000000;
 
@@ -210,7 +211,11 @@ function applyActionForSearch(session = {}, state = {}, seatId = null, action = 
   }
 
   const winner = winnerSeatId(next);
-  if (winner) {
+  if (dejarikOutcome(next).status === 'draw') {
+    next.phase = 'complete';
+    next.winnerSeatId = null;
+    next.activeSeatId = null;
+  } else if (winner) {
     next.phase = 'complete';
     next.winnerSeatId = winner;
     next.activeSeatId = null;

@@ -140,7 +140,7 @@
       <div class="swse-dejarik-board-help">
         <span>{{vm.activeTable.dejarik.message}}</span>
         {{#if vm.activeTable.dejarik.showPlaying}}<b>Active turn: {{vm.activeTable.dejarik.activeSeatLabel}}</b>{{/if}}
-        {{#if vm.activeTable.dejarik.showComplete}}<b>Winner: {{vm.activeTable.dejarik.winnerLabel}}</b>{{/if}}
+        {{#if vm.activeTable.dejarik.showComplete}}{{#if vm.activeTable.dejarik.isDraw}}<b>Draw — both teams eliminated</b>{{else}}<b>Winner: {{vm.activeTable.dejarik.winnerLabel}}</b>{{/if}}{{/if}}
       </div>
     </section>
 

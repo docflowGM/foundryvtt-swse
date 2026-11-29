@@ -240,6 +240,14 @@ export function resolveDejarikAttack(state = {}, attacker = {}, defender = {}, c
   return resolveDejarikSkirmishAttack(state, attacker, defender, check);
 }
 
+// DJ-RD-008 (owner-approved 2026-11-29): if every piece on the board is defeated by one resolved action, the match is a draw.
+export function dejarikOutcome(state = {}) {
+  const pieces = Object.values(state.pieces || {});
+  if (pieces.length && !alivePieces(state).length) return { status: 'draw', winnerSeatId: null, reason: 'Both teams were eliminated.' };
+  const winner = winnerSeatId(state);
+  return winner ? { status: 'win', winnerSeatId: winner, reason: 'Last team standing.' } : { status: 'ongoing', winnerSeatId: null, reason: '' };
+}
+
 export function winnerSeatId(state = {}) {
   const owners = Array.from(new Set(alivePieces(state).map(piece => piece.ownerSeatId).filter(Boolean)));
   return owners.length === 1 ? owners[0] : null;

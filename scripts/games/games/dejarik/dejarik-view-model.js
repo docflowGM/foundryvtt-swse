@@ -197,6 +197,7 @@ export class DejarikViewModel {
       currentSeatId: viewerSeatId,
       activeSeatLabel: state.activeSeatId ? seatName(session, state.activeSeatId) : '',
       winnerLabel: state.winnerSeatId ? seatName(session, state.winnerSeatId) : '',
+      isDraw: state.outcome?.status === 'draw',
       canCancel: Boolean(currentSeat && !['complete', 'cancelled'].includes(state.phase)),
       showDraft: state.phase === 'draft',
       showSetup: state.phase === 'draft',
