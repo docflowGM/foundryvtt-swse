@@ -4533,3 +4533,20 @@ The owner approved the proposed package above as a whole (the package itself exc
 - **Approved, no change needed** (matches current behaviour): HIN-RD-006, HIN-RD-007, DJ-RD-001, CT-RD-001 (deferred as proposed).
 - **Approved, implementation pending:** SAB-RD-001/002/004/005/006/007/008 (blocked only by SAB-RD-009..016 below), SAB-RD-003 (provisional, WEG original not verified), PZ-RD-004, Pazaak AI phases C-F (each checkpoint to be reviewed before it is authorized), HIN-RD-004/005, DJ-RD-002..007 and DJ-RD-009/010 plus the To-the-Death rule.
 - **New open points from the ORSL PDF**, now readable: SAB-RD-009..016 in `docs/games/sabacc-orsl-v1.1-rules-matrix.md`. SAB-RD-002's "adopt the p.5 hierarchy" is approved, but its reading (descending printed order, tie details) is not settled by the print; those mechanics stay `DEFERRED_RULES_REVIEW`.
+
+
+## Sabacc ORSL open points SAB-RD-009..016 — owner-supplied proposed rulings (received 2026-11-29; NOT YET APPROVED)
+The owner confirmed the committed ORSL matrix matches the PDF and supplied recommended rulings, stating they are "recommendations for your approval, not decisions I've recorded or authorized for implementation." No approval statement has been received, so all eight stay `DEFERRED_RULES_REVIEW` and the ORSL evaluator is not implemented.
+
+| ID | Proposed ruling (as supplied) | Notes |
+| --- | --- | --- |
+| SAB-RD-009 | The 16 named hands rank highest to lowest in printed order (left column top to bottom, then right); named-hand rank takes precedence over the general ranking. | The print does not state this is descending; the proposal says it is a reasonable interpretation, not source-certified. |
+| SAB-RD-010 | Use the hand's printed tiebreak first; where none is printed, apply the general ranking criteria; if still tied, the blind draw. | |
+| SAB-RD-011 | "highest + sum" = sum of positive-valued cards; "highest + card" = highest single positive card; "positive sum" = a positive signed total beats a negative one at equal distance from zero; "highest + num." provisionally = the greater number of positive cards. | The last item is an explicit house ruling, not established by the text; document as project-authorized and give it specific tests. Flagged by the owner as the ruling most likely to produce subtle wrong outcomes. |
+| SAB-RD-012 | Each tied player draws one unseen card from the remaining deck, revealed simultaneously; highest signed value wins; repeat while cards remain; if unresolved, split the pot equally, odd credit by dealer-relative turn order. | |
+| SAB-RD-013 | Ordinary trades use the public discard pile; folded hands and Spike-doubles replacements go to a separate non-purchasable Junk pile; no recycling into the deck during the hand. | |
+| SAB-RD-014 | Sabacc Pot only for a winning hand totalling exactly zero; Idiots' Array ineligible; a win by everyone else folding pays the ordinary Pot and the Sabacc Pot carries forward. | |
+| SAB-RD-015 | Page 2 "ORSL Rules" is the exclusive gameplay authority for `corellian-spike-orsl-v1.1`; the other three variants stay separate. | |
+| SAB-RD-016 | No all-in or side pots; a player unable to call must fold; reserve credits for the printed fold penalty; no negative balances; keep the approved safe-abort when the deck cannot complete a required operation. | |
+
+Also recorded as a standing technical issue (no ruling needed): the Hintaro AI still estimates a saved version-1 round with current-rules dice; it should use the round's stamped version.
