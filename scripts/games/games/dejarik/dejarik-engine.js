@@ -169,18 +169,49 @@ function nextSeatId(session, state, fromSeatId) {
   return order[(index + 1) % order.length] || order[0];
 }
 
+// DJ-RD-009 (owner-approved house rules, 2026-11-29): threefold repetition, a draw after 20 consecutive turns without damage or elimination, and a
+// 100-turn hard safety limit. A "turn" is one player's turn (every move, attack or end-turn passes the turn once).
+export const DEJARIK_NO_PROGRESS_LIMIT = 20;
+export const DEJARIK_TURN_LIMIT = 100;
+export const DEJARIK_REPETITION_LIMIT = 3;
+
+function finishDrawn(session, state, reason) {
+  state.phase = 'complete';
+  state.statusLabel = 'GAME COMPLETE';
+  state.winnerSeatId = null;
+  state.outcome = { status: 'draw', winnerSeatId: null, reason };
+  state.activeSeatId = null;
+  state.message = `Dejarik ends in a draw: ${reason}`;
+  pushEvent(session, state, 'match-drawn', null, state.message, { tone: 'warn' });
+  return state;
+}
+
+function positionKey(state, nextSeatId) {
+  const pieces = Object.values(state.pieces || {}).map(piece => `${piece.id}:${piece.spaceId}:${piece.defeated ? 'x' : Number(piece.hp || 0)}`).sort().join('|');
+  return `${nextSeatId}#${pieces}`;
+}
+
+// Returns a draw reason when a house-rule limit is reached after the turn that just ended, otherwise null. Mutates only the progress counters.
+function trackTurnProgress(state, nextSeatId) {
+  const hpTotal = Object.values(state.pieces || {}).reduce((sum, piece) => sum + (piece.defeated ? 0 : Math.max(0, Number(piece.hp || 0))), 0);
+  const alive = Object.values(state.pieces || {}).filter(piece => !piece.defeated && Number(piece.hp || 0) > 0).length;
+  const progressed = state.lastHpTotal !== undefined && (hpTotal !== state.lastHpTotal || alive !== state.lastAliveCount);
+  state.lastHpTotal = hpTotal; state.lastAliveCount = alive;
+  state.turnCount = Number(state.turnCount || 0) + 1;
+  state.noProgressTurns = progressed ? 0 : Number(state.noProgressTurns || 0) + 1;
+  state.positionCounts ??= {};
+  const key = positionKey(state, nextSeatId);
+  state.positionCounts[key] = Number(state.positionCounts[key] || 0) + 1;
+  if (progressed) state.positionCounts = { [key]: 1 }; // positions before a capture/damage can never recur, so the table restarts
+  if (state.positionCounts[key] >= DEJARIK_REPETITION_LIMIT) return 'the same position occurred three times.';
+  if (state.noProgressTurns >= DEJARIK_NO_PROGRESS_LIMIT) return `${DEJARIK_NO_PROGRESS_LIMIT} turns passed without damage or an elimination.`;
+  if (state.turnCount >= DEJARIK_TURN_LIMIT) return `the ${DEJARIK_TURN_LIMIT}-turn limit was reached.`;
+  return null;
+}
+
 function endTurn(session, state, fromSeatId) {
   const outcome = dejarikOutcome(state);
-  if (outcome.status === 'draw') {
-    state.phase = 'complete';
-    state.statusLabel = 'GAME COMPLETE';
-    state.winnerSeatId = null;
-    state.outcome = { status: 'draw', winnerSeatId: null, reason: outcome.reason };
-    state.activeSeatId = null;
-    state.message = 'Dejarik ends in a draw: both teams were eliminated.';
-    pushEvent(session, state, 'match-drawn', null, state.message, { tone: 'warn' });
-    return state;
-  }
+  if (outcome.status === 'draw') return finishDrawn(session, state, 'both teams were eliminated.');
   const winner = winnerSeatId(state);
   if (winner) {
     state.phase = 'complete';
@@ -192,7 +223,10 @@ function endTurn(session, state, fromSeatId) {
     pushEvent(session, state, 'match-won', winner, state.message, { tone: 'success' });
     return state;
   }
-  state.activeSeatId = nextSeatId(session, state, fromSeatId);
+  const nextSeat = nextSeatId(session, state, fromSeatId);
+  const limitReached = trackTurnProgress(state, nextSeat);
+  if (limitReached) return finishDrawn(session, state, limitReached);
+  state.activeSeatId = nextSeat;
   state.message = `${seatLabel(session, state.activeSeatId)} activates a holomonster.`;
   return state;
 }
@@ -231,6 +265,14 @@ function applyDraftAction(session, state, seat, action, payload = {}) {
 
 function applyAction(session, state, seat, action, payload = {}) {
   if (state.phase !== 'playing') return { ok: false, error: 'This Dejarik match is not in play.' };
+  if (action === 'surrender') { // DJ-RD-009: either player may surrender at any time during play; the other player wins
+    const winner = getOrder(session).find(seatId => seatId !== seat.seatId) || null;
+    state.phase = 'complete'; state.statusLabel = 'GAME COMPLETE'; state.winnerSeatId = winner; state.activeSeatId = null;
+    state.outcome = { status: 'win', winnerSeatId: winner, reason: 'Surrender' };
+    state.message = `${seatLabel(session, seat.seatId)} surrenders. ${winner ? seatLabel(session, winner) : 'The opponent'} wins Dejarik.`;
+    pushEvent(session, state, 'match-surrendered', seat.seatId, state.message, { tone: 'warn' });
+    return { ok: true };
+  }
   if (state.activeSeatId !== seat.seatId) return { ok: false, error: 'It is not this seat\'s Dejarik turn.' };
   if (action === 'end-turn') { endTurn(session, state, seat.seatId); return { ok: true }; }
   const piece = state.pieces?.[String(payload.pieceId || '')];

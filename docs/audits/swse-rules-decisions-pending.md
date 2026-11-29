@@ -4570,3 +4570,8 @@ Implementing commits and tests are recorded below as they land.
 
 Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registry, tests) plus the follow-up commit that adds the composer selector and ORSL action buttons. New engineering readings that need owner confirmation, SAB-RD-017..021, are listed in `docs/games/sabacc-orsl-v1.1-rules-matrix.md` (empty-discard purchase refused; Dual Power Coupling X/Y; fixed-size named hands; Spike Dice composition; composer default). Status of those five: `DEFERRED_RULES_REVIEW` (the implementation is conservative: nothing was invented for 017).
 
+
+
+## Implementation record — DJ-RD-009 and HIN-RD-005 (owner-approved package, 2026-11-29)
+- **DJ-RD-009 implemented** (surrender; threefold repetition; draw after 20 consecutive turns without damage or an elimination; 100-turn hard limit), tests `tests/dejarik-house-limits.test.mjs`, in `dejarik-engine.js`/view-model/template. Engineering readings that need owner confirmation (`DJ-RD-022`, `DEFERRED_RULES_REVIEW`): a "turn" is one player's turn (not a full round of both players); the 100-turn limit ends the match as a draw (the package names no outcome); a position is counted as identical when the same pieces occupy the same spaces with the same hit points and the same player is to move, and the repetition table restarts after any damage or elimination; surrender is available to either player at any time, not only on their own turn.
+- **HIN-RD-005 verified, no code change:** the Hintaro engine already refuses a call the player cannot cover (nothing is charged), so no all-in or side pot exists; the player may still drop and balances never go negative. Evidence: `tests/hintaro-no-partial-call.test.mjs`.
