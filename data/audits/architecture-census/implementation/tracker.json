@@ -3446,15 +3446,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "18ef0b97f"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the deprecated install() alias of gmInstantInstall; grep of scripts/tests/tools/templates/macros found no caller and no global exposure. Vehicle tests still pass. Not Foundry-tested."
   },
   {
    "id": "F-CUS-005",
