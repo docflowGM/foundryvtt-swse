@@ -78,16 +78,8 @@ function rawExportActor({ dexBase = 10 } = {}) {
   const mods = extractAbilityModifiers(actor);
   assert.equal(mods.dex, 5, 'extractAbilityModifiers must derive +5 from the real Dex 20');
 
-  // NOTE: findHighestAbility() has an independent, pre-existing bug (its
-  // Array#reduce has no initial value, so `max` is an [key, val] entry pair
-  // rather than a bare key on every iteration, and `scores[max]` is always
-  // undefined) that makes it always return the first Object.entries() key
-  // ('str') regardless of actual scores. This is a reduce-logic defect, not
-  // an ability-schema-authority defect (it would misbehave identically even
-  // with correct schema data), so it is out of scope for this migration and
-  // intentionally left unfixed here. Flagged as a follow-up item.
-  const highest = findHighestAbility(actor);
-  assert.equal(highest, 'str', 'findHighestAbility has a pre-existing unrelated reduce bug that always returns the first key (documented above, not fixed in this migration)');
+  // findHighestAbility() formerly always returned 'str' (reduce without an initial value); fixed under F-MEN-005 follow-up.
+  assert.equal(findHighestAbility(actor), 'dex', 'the real Dex 20 is the highest score');
 }
 
 // ---------------------------------------------------------------------------

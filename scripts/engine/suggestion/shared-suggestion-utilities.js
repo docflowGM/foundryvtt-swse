@@ -87,7 +87,8 @@ export function extractAbilityModifiers(actor) {
 export function findHighestAbility(actor) {
   const scores = extractAbilityScores(actor);
   const entries = Object.entries(scores);
-  return entries.reduce((max, [key, val]) => val > scores[max] ? key : max)[0];
+  // Ties keep the first-listed ability. (The previous reduce had no initial value, so it compared against an entry pair and always returned 'str'.)
+  return entries.reduce((best, [key, val]) => (val > best[1] ? [key, val] : best))[0];
 }
 
 /**

@@ -4148,10 +4148,11 @@
     "2195d7591"
    ],
    "tests": [
-    "tests/suggestion-ability-mod-canonical-reader.test.mjs"
+    "tests/suggestion-ability-mod-canonical-reader.test.mjs",
+    "tests/suggestion-ability-ranking-stability.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Done: SuggestionReasonEngine (local score reader + formula removed) and shared-suggestion-utilities.extractAbilityModifiers (now delegates to SchemaAdapters.getAbilityMod, so derived modifiers win). Not done: force-rule-adapter, equipment/{equipment-use-evaluator,armor-scoring-engine,gear-suggestions,scoring/armor-benefit-simulator}, attribute-planner, AttributeIncreaseSuggestionEngine/Scorer, tag-signal-engine still read paths or project hypothetical scores locally; the projection sites (an increased score -> modifier) legitimately need the formula, the actor-reading sites should be moved one module at a time because advisory rankings can shift where fallbacks differed. Full local suite 948/948. Not Foundry-tested."
+   "notes": "Done: SuggestionReasonEngine (local score reader + formula removed) and shared-suggestion-utilities.extractAbilityModifiers (now delegates to SchemaAdapters.getAbilityMod, so derived modifiers win). Not done: force-rule-adapter, equipment/{equipment-use-evaluator,armor-scoring-engine,gear-suggestions,scoring/armor-benefit-simulator}, attribute-planner, AttributeIncreaseSuggestionEngine/Scorer, tag-signal-engine still read paths or project hypothetical scores locally; the projection sites (an increased score -> modifier) legitimately need the formula, the actor-reading sites should be moved one module at a time because advisory rankings can shift where fallbacks differed. Full local suite 948/948. Not Foundry-tested. Follow-up (2026-11-30): ranking-stability tests for temporary bonuses, enhancements, partial/NaN derived data and legacy-only actors; found and fixed findHighestAbility, which always returned 'str' (reduce without initial value; no production callers). Hypothetical-score projection sites deliberately left unconsolidated. Offline only."
   },
   {
    "id": "F-PRG-008",
