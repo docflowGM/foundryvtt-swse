@@ -1669,15 +1669,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d3e91209f"
+   ],
+   "tests": [
+    "tests/mentor-survey-canonical-authority.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: SV-28 cross-check now reads the live runtime MENTORS table (engine/mentor/mentor-dialogues.data.js) instead of the unreachable mentor-personalities.js. That module is now referenced only by the unreachable mentor-suggestion-engine.js (cluster decision F-MEN-009)."
   },
   {
    "id": "F-MEN-012",
@@ -2092,11 +2096,12 @@
    ],
    "commits": [
     "3ad63f612",
-    "de30a7940"
+    "de30a7940",
+    "d3e91209f"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). 47 callers still use the document-api-v13 createChatMessage wrapper (the probe's blind spot); migrating them is a mechanical but wide follow-up. | Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). createChatMessage-wrapper callers 47 -> 20: the remaining ones pass rolls/user/flavor/sound (not expressible through postHTML) or a prebuilt message object (roll-manager, houserule-healing). Chat-roll cards should move to SWSEChat.postRoll in a follow-up with roll-card parity tests."
+   "notes": "Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). 47 callers still use the document-api-v13 createChatMessage wrapper (the probe's blind spot); migrating them is a mechanical but wide follow-up. | Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). createChatMessage-wrapper callers 47 -> 20: the remaining ones pass rolls/user/flavor/sound (not expressible through postHTML) or a prebuilt message object (roll-manager, houserule-healing). Chat-roll cards should move to SWSEChat.postRoll in a follow-up with roll-card parity tests. || 2026-11-30: the last raw ChatMessage.create outside SWSEChat (vehicle-ammunition whisper) now uses SWSEChat.postHTML; raw sites: 0 (comments aside). Remaining: ~20 createChatMessage() wrapper callers (rolls/user/flavor/sound/prebuilt message objects) and the P-A05 probe extension to count the wrapper."
   },
   {
    "id": "F-FRC-005",
@@ -2804,7 +2809,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3M",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2812,11 +2817,14 @@
     "B-CHT chat"
    ],
    "commits": [
-    "3ad63f612"
+    "3ad63f612",
+    "d3e91209f"
    ],
-   "tests": [],
+   "tests": [
+    "tests/swse-chat-posthtml-rolls.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Sheet chat posts routed except the droid-part use card (carries rolls:[roll], which postHTML does not accept)."
+   "notes": "Sheet chat posts routed except the droid-part use card (carries rolls:[roll], which postHTML does not accept). || 2026-11-30: the droid-part use card (the last item) now posts via SWSEChat.postHTML with rolls; no raw ChatMessage.create remains in sheet/shell code."
   },
   {
    "id": "F-VEH-010",
