@@ -4,13 +4,13 @@
  "seededFromCommit": "b6b7923ad76ffc8eb079f69254eff20f55aaff95",
  "aggregate": {
   "staticImportCycles": 1,
-  "filesInStaticCycles": 17,
+  "filesInStaticCycles": 13,
   "unreachableRuntimeModules": 293,
   "testOnlyRuntimeModules": 179,
   "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,
   "chatMessageCreateOutsideSwseChat": 2,
-  "runtimeDirectDocumentWriteSites": 165
+  "runtimeDirectDocumentWriteSites": 161
  },
  "perKey": {
   "P-A02": {
@@ -19,7 +19,6 @@
    "scripts/utils/lightsaber-light-sync.js": 5,
    "scripts/core/document-api-v13.js": 4,
    "scripts/sheets/v2/character-like-sheet.js": 4,
-   "scripts/utils/hardening.js": 4,
    "scripts/engine/combat/SWSEInitiative.js": 3,
    "scripts/engine/import/npc-template-importer-engine.js": 3,
    "scripts/engine/inventory/ammo-system.js": 3,
