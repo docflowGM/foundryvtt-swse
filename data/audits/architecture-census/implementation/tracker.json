@@ -2152,7 +2152,9 @@
    "dependencies": [
     "compat-patches domain"
    ],
-   "commits": [],
+   "commits": [
+    "e0dc9f38d"
+   ],
    "tests": [
     "tests/follower-slot-lock.test.mjs",
     "tests/follower-slot-manual-writes-serialized.test.mjs"
