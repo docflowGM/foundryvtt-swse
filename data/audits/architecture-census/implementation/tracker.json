@@ -2154,10 +2154,11 @@
    ],
    "commits": [],
    "tests": [
-    "tests/follower-slot-lock.test.mjs"
+    "tests/follower-slot-lock.test.mjs",
+    "tests/follower-slot-manual-writes-serialized.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "followerSlots direct setFlag writers were rerouted through ActorEngine in 3D; this change adds a per-owner in-process FIFO lock (domain/followers/follower-slot-lock.js) around the createItem/deleteItem/progression reconcile, repeatable-entitlement repair and orphan-transfer read-modify-writes. Not yet locked: FollowerSlotService manual GM grant/revoke/transfer writes, minion-creator (user-driven, low concurrency). No cross-client guarantee claimed. Not Foundry-tested."
+   "notes": "followerSlots direct setFlag writers were rerouted through ActorEngine in 3D; this change adds a per-owner in-process FIFO lock (domain/followers/follower-slot-lock.js) around the createItem/deleteItem/progression reconcile, repeatable-entitlement repair and orphan-transfer read-modify-writes. Not yet locked: FollowerSlotService manual GM grant/revoke/transfer writes, minion-creator (user-driven, low concurrency). No cross-client guarantee claimed. Not Foundry-tested. || 2026-11-30: FollowerSlotService manual GM grant and revoke now run under the same per-owner FIFO lock (failing-before/passing-after: a concurrent grant+revoke over a slow write lost one update without the lock). STILL UNLOCKED, still partial: AlliesSurfaceService flag writes (reopen/assign/release/beast-slot, 5 sites), ally-assignment-service finalizedSlots write, FollowerSlotService reserve/release (own reread-and-verify protocol), minion-creator. Wrapping those means restructuring multi-step async flows around a non-reentrant lock (deadlock risk), so each needs its own pass."
   },
   {
    "id": "F-PAT-002",
@@ -3026,7 +3027,7 @@
     "tests/combat-tooltip-condition-penalty.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "The shared leaf table scripts/utils/condition-track-penalty.js already existed and is used by seven modules; the combat stats tooltip's local copy now uses it too (identical values at every step, tested). NOT changed: ConditionEngine keeps its own table whose Helpless step is -999 (the shared table says 0), surfaced through HouseRuleConditionTrack.getTrackPenalties; unifying them changes behavior at the Helpless step, which is a condition-track rules question registered as CT-RD-001. scripts/core/constants.js CONDITION_PENALTIES (helpless -10) has no consumer found."
+   "notes": "The shared leaf table scripts/utils/condition-track-penalty.js already existed and is used by seven modules; the combat stats tooltip's local copy now uses it too (identical values at every step, tested). NOT changed: ConditionEngine keeps its own table whose Helpless step is -999 (the shared table says 0), surfaced through HouseRuleConditionTrack.getTrackPenalties; unifying them changes behavior at the Helpless step, which is a condition-track rules question registered as CT-RD-001. scripts/core/constants.js CONDITION_PENALTIES (helpless -10) has no consumer found. || 2026-11-30 re-check: remaining work is exactly CT-RD-001 (Helpless step value) plus retiring scripts/core/constants.js CONDITION_PENALTIES. That constant has no in-repo consumer BUT is exposed to macros as SWSE.constants.CONDITION_PENALTIES (core/config.js), a class-E global compatibility surface, so it was NOT deleted; it also states Helpless -10, which disagrees with every live table, so its removal/value is part of the CT-RD-001 ruling. Genuine external blocker: owner rules decision."
   },
   {
    "id": "F-CMB-009",
