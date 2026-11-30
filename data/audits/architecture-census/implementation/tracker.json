@@ -5491,15 +5491,19 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "0eb20cb2b"
+   ],
+   "tests": [
+    "tests/suggestion-build-intent-cache-bound.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "SuggestionEngineCoordinator._buildIntentCache is now an LRU capped at BUILD_INTENT_CACHE_LIMIT (64); a hit refreshes recency; clearBuildIntentCache(actorId) unchanged. Not Foundry-tested (the coordinator itself is separately flagged as never initialized, F-MEN-002)."
   },
   {
    "id": "F-ROL-005",
