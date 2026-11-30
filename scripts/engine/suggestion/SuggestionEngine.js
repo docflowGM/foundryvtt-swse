@@ -68,20 +68,9 @@ import {
     getSlotEfficiencyDelta,
     isAlreadyEntitled
 } from "/systems/foundryvtt-swse/scripts/engine/suggestion/progression-choice-context.js";
+import { normalizeTextTokens } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildThemes.js";
 
 
-function normalizeTextTokens(value) {
-    if (value == null) return [];
-    if (Array.isArray(value)) return value.flatMap(entry => normalizeTextTokens(entry));
-    if (value instanceof Set) return Array.from(value).flatMap(entry => normalizeTextTokens(entry));
-    if (typeof value === 'object') {
-        const preferred = value.name ?? value.label ?? value.title ?? value.id ?? value.key ?? value.slug ?? value.value;
-        if (preferred != null) return normalizeTextTokens(preferred);
-        return Object.values(value).flatMap(entry => normalizeTextTokens(entry));
-    }
-    const text = String(value).trim();
-    return text ? [text] : [];
-}
 
 function normalizeLowerTextTokens(value) {
     return normalizeTextTokens(value).map(token => token.toLowerCase().trim()).filter(Boolean);
