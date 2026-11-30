@@ -65,14 +65,15 @@ export function calculateAbilityModifier(score) {
  * @returns {Object} { str, dex, con, int, wis, cha } - Modifiers
  */
 export function extractAbilityModifiers(actor) {
-  const scores = extractAbilityScores(actor);
+  // F-MEN-005: delegate to the canonical reader, which honours derived modifiers; recomputing floor((score - 10) / 2) here ignored them.
+  if (!actor?.system) return { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
   return {
-    str: calculateAbilityModifier(scores.str),
-    dex: calculateAbilityModifier(scores.dex),
-    con: calculateAbilityModifier(scores.con),
-    int: calculateAbilityModifier(scores.int),
-    wis: calculateAbilityModifier(scores.wis),
-    cha: calculateAbilityModifier(scores.cha)
+    str: SchemaAdapters.getAbilityMod(actor, 'str'),
+    dex: SchemaAdapters.getAbilityMod(actor, 'dex'),
+    con: SchemaAdapters.getAbilityMod(actor, 'con'),
+    int: SchemaAdapters.getAbilityMod(actor, 'int'),
+    wis: SchemaAdapters.getAbilityMod(actor, 'wis'),
+    cha: SchemaAdapters.getAbilityMod(actor, 'cha')
   };
 }
 
