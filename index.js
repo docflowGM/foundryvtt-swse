@@ -31,6 +31,7 @@ import { primeManifest as primeMentorSurveyManifest } from "./scripts/mentor/men
 import { UIManager } from "./scripts/ui/ui-manager.js";
 import { registerInitHooks } from "./scripts/infrastructure/hooks/init-hooks.js";
 import { initializeSceneControls } from "./scripts/scene-controls/init.js";
+import { resolveOptionCardAction } from "./scripts/apps/progression-framework/shell/option-card-action.js";
 import { initializeDiscoverySystem, onDiscoveryReady } from "./scripts/ui/discovery/index.js";
 import { initializeSentinelGovernance } from "./scripts/governance/sentinel/sentinel-init.js";
 import { MutationInterceptor } from "./scripts/governance/mutation/MutationInterceptor.js";
@@ -324,6 +325,13 @@ Hooks.once("ready", async () => {
 // ============================================
 function registerLegacyHandlebarsHelpers() {
   const helpers = {
+    // Option-card button label and accessible name. The progression work-surface partial option-card-action.hbs calls these; they used to be
+    // registered only in scripts/core/init.js, which nothing imports, so they were missing in production. Both route through the one resolver.
+    optionCardLabel: options => resolveOptionCardAction(options?.hash ?? {}).label,
+    optionCardAria: options => resolveOptionCardAction(options?.hash ?? {}).ariaLabel,
+    // Confidence bar helpers used by templates/partials/suggestion-card.hbs (also previously only in the dead init.js).
+    mul: (a, b) => a * b,
+    roundPercent: num => Math.round((num || 0) * 100),
     toUpperCase: str => typeof str === "string" ? str.toUpperCase() : "",
     array: function () { return Array.prototype.slice.call(arguments, 0, -1); },
     keys: obj => obj ? Object.keys(obj) : [],

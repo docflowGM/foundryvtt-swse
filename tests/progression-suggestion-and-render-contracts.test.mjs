@@ -612,13 +612,12 @@ const actor = () => ({
   assert.ok(!/\{\{~#if \(eq state "/.test(markup),
     'the partial computes its own label vocabulary again, which is how it diverged from the aria-label');
 
-  // Both helpers exist and route through the one resolver.
-  const init = read('scripts/core/init.js');
-  assert.match(init, /registerHelper\("optionCardLabel"/);
-  assert.match(init, /registerHelper\("optionCardAria"/);
-  const helpers = init.slice(init.indexOf('optionCardLabel'), init.indexOf('Pluralization helper'));
-  assert.equal((helpers.match(/resolveOptionCardAction\(/g) || []).length, 2,
-    'the label and aria helpers do not both go through resolveOptionCardAction');
+  // Both helpers exist in the LIVE helper table (index.js) and route through the one resolver. They used to live only in scripts/core/init.js,
+  // which nothing imports, so the progression work surfaces hit "Missing helper" in production.
+  const live = read('index.js');
+  assert.match(live, /optionCardLabel:\s*options\s*=>\s*resolveOptionCardAction\(/);
+  assert.match(live, /optionCardAria:\s*options\s*=>\s*resolveOptionCardAction\(/);
+  assert.match(live, /import \{ resolveOptionCardAction \} from "\.\/scripts\/apps\/progression-framework\/shell\/option-card-action\.js"/);
 }
 
 console.log('progression-suggestion-and-render-contracts: all assertions passed');
