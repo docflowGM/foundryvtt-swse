@@ -5345,15 +5345,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3M",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "3392e2a33"
+   ],
+   "tests": [
+    "tests/sheet-render-context-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified the six functions (toActionStateLabel, buildActionPips, buildSheetActionEconomyContext, duplicateDataForContext, documentToTemplateData, sanitizeSheetRenderContext) were byte-identical in both sheets and referenced no module-level symbol, then moved them to scripts/sheets/v2/shared/sheet-render-context.js; both sheets import the two they use. ~428 duplicated lines removed. Full local suite 947/947. Not Foundry-tested: open a vehicle sheet and a character/droid/NPC sheet and confirm they render and the action-economy strip shows."
   },
   {
    "id": "F-VEH-005",
@@ -5385,17 +5389,21 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-UIS-002"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "3392e2a33"
+   ],
+   "tests": [
+    "tests/sheet-render-context-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified the six functions (toActionStateLabel, buildActionPips, buildSheetActionEconomyContext, duplicateDataForContext, documentToTemplateData, sanitizeSheetRenderContext) were byte-identical in both sheets and referenced no module-level symbol, then moved them to scripts/sheets/v2/shared/sheet-render-context.js; both sheets import the two they use. ~428 duplicated lines removed. Full local suite 947/947. Not Foundry-tested: open a vehicle sheet and a character/droid/NPC sheet and confirm they render and the action-economy strip shows."
   },
   {
    "id": "F-CMB-011",
