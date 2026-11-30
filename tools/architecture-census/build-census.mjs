@@ -132,6 +132,8 @@ function parse(code) {
 
 function receiverClass(t) {
   if (/ActorEngine/.test(t)) return 'ActorEngine';
+  // F-PAT-006: a *Factory receiver (e.g. ReasonFactory.create) builds plain objects; the word "Factory" contains "actor" and was misclassified as actor-like.
+  if (/^[A-Za-z]*Factory$/.test(t)) return 'in-memory';
   if (/^ChatMessage$/.test(t)) return 'ChatMessage';
   if (/game\.settings/.test(t)) return 'game.settings';
   if (/^(Actor|CONFIG\.Actor\.documentClass)$/.test(t)) return 'Actor(class)';

@@ -10,7 +10,7 @@
   "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,
   "chatMessageCreateOutsideSwseChat": 2,
-  "runtimeDirectDocumentWriteSites": 161
+  "runtimeDirectDocumentWriteSites": 153
  },
  "perKey": {
   "P-A02": {
@@ -22,8 +22,6 @@
    "scripts/engine/combat/SWSEInitiative.js": 3,
    "scripts/engine/import/npc-template-importer-engine.js": 3,
    "scripts/engine/inventory/ammo-system.js": 3,
-   "scripts/engine/suggestion/SuggestionExplainer.js": 3,
-   "scripts/engine/suggestion/SuggestionReasonEngine.js": 3,
    "scripts/engine/talent/force-adept-talent-actions.js": 3,
    "scripts/engine/upgrades/UpgradeService.js": 3,
    "scripts/registries/feat-pack-seeder.js": 3,
@@ -56,9 +54,7 @@
    "scripts/engine/progression/utils/enforcer-resources-transaction-guard.js": 1,
    "scripts/engine/skills/skill-attempt-registry.js": 1,
    "scripts/engine/store/store-droid-construction.js": 1,
-   "scripts/engine/suggestion/ClassDomainReasonEngine.js": 1,
    "scripts/engine/suggestion/SuggestionService.js": 1,
-   "scripts/engine/suggestion/attribute-planner.js": 1,
    "scripts/houserules/houserule-status-effects.js": 1,
    "scripts/infrastructure/hooks/actor-sidebar-controls.js": 1,
    "scripts/patches/progression-ledger-reconciliation-hotfix.js": 1,
