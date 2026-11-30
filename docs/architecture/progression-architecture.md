@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-11-30, F-PRG-022):** the statements about runtime patching and `squad-actions-init` below are stale; see [B-PRG-progression](v2-contracts/B-PRG-progression.md) for the current ownership and the open patch-folding work (F-PRG-001). Certifications and owner decisions in this file are preserved.
+
 # Progression Architecture (post Phase 4)
 
 This document describes the progression finalization architecture after the Phase 4

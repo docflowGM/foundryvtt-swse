@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-11-30, F-CMB-012):** historical. Parts of the engine table and entry-point map below are superseded; the current contract is [B-CMB-combat](../../../docs/architecture/v2-contracts/B-CMB-combat.md). Kept for design history.
+
 # Combat Engine Architecture
 
 **Status:** Phase 3 Locked | Last Updated: Phase 3 Hardening

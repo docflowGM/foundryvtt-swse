@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-11-30, F-HRL-005):** section 3 documents a `HouseRuleService` API that does not exist. The real API is `HouseRuleService.getBoolean/get/...` as described in [B-HRL-houserules](v2-contracts/B-HRL-houserules.md); treat the section 3 method list as historical.
+
 > **2026-11-28 notice:** the verified end state of the V2 realignment is `docs/architecture/V2-REALIGNMENT-END-STATE.md`. Where this document disagrees with it for the listed authorities, that map describes the code.
 
 # Engine Architecture (Governance Doctrine)
