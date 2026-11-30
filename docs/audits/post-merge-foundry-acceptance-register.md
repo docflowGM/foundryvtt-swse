@@ -17,3 +17,4 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-ACT-001 | 475c3b8cf | Rage start/tick/end, skill state writes and missing-prereq tracking still work (ActorEngine now resolved late) |
 | F-PRG-013 | (batch 2) | Datapad registration prompt: "No" is remembered per user and per actor; an earlier "No" still counts |
 | F-TAL-001 | 61dbd8534 | Force Adept Attune Weapon / Empower Weapon on an owned weapon: attack +1 / extra die applies; a newly owned talent receives talentMeta |
+| F-FRC-004 | b89ca8959 | Using a dark-side Force power and failing a Force power use each raise the Dark Side Score by 1 and append one log entry |

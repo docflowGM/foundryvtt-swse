@@ -4165,19 +4165,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3B",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "592428248"
+    "592428248",
+    "b89ca8959"
    ],
    "tests": [
-    "tests/dark-side-score-writer.test.mjs"
+    "tests/dark-side-score-writer.test.mjs",
+    "tests/force-engine-dark-side-writer.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Partial: the two talent-module copies now share scripts/engine/darkside/dark-side-score-writer.js, and the poison engine and Force Alchemy resource-cost path now compute before+delta through DSPEngine.getNextValue (identical results, documented single authority). Remaining writers still build their own update because the DSP change is merged with other updates in one write: sith-lord-temptation-service (event steps), temptation-of-the-dark-side, force-suite, utils/force-points (two sites), the DSP click handler (sheet edit), the DSP migration, and the alchemy resource-cost update (combined with credits). Folding those into one writer needs per-site decisions about the combined updates and log entries, so the finding is not closed."
+   "notes": "Partial: the two talent-module copies now share scripts/engine/darkside/dark-side-score-writer.js, and the poison engine and Force Alchemy resource-cost path now compute before+delta through DSPEngine.getNextValue (identical results, documented single authority). Remaining writers still build their own update because the DSP change is merged with other updates in one write: sith-lord-temptation-service (event steps), temptation-of-the-dark-side, force-suite, utils/force-points (two sites), the DSP click handler (sheet edit), the DSP migration, and the alchemy resource-cost update (combined with credits). Folding those into one writer needs per-site decisions about the combined updates and log entries, so the finding is not closed. || 2026-11-30: ForceEngine.gainDarkSidePoint (two live callers in ForceExecutor) now delegates to increaseDarkSideScore; the old inline copy also pushed onto the live system.dspLog array in place (fixed). Disposition of the remaining writers, each with a reason: sith-lord-temptation-service and the alchemy resource-cost path change the Dark Side Score in the SAME atomic write as other state (event resolution; credits) and compute before+delta through DSPEngine.getNextValue, so splitting them would break atomicity; the sheet click handler is an absolute owner/GM edit clamped by DSPEngine.getMax (different intent: set, not increase); dark-side-points-migration is one-time normalization; force-suite.js and utils/force-points.js are unreachable (F-FRC-010 owner cluster). Single arithmetic authority = DSPEngine; single increase writer = dark-side-score-writer."
   },
   {
    "id": "F-GAM-001",
