@@ -4,6 +4,8 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
 registerFoundryPathLoader(); installFoundryShimGlobals();
 // F-TAL-001: owned-item state (Force Adept weapon attune/empower, readiness) goes through ActorEngine.updateOwnedItems; an unowned item is updated directly.
+globalThis.foundry.utils = globalThis.foundry.utils ?? {};
+globalThis.foundry.utils.setProperty ??= (o, k, v) => { const parts = k.split('.'); let c = o; for (const p of parts.slice(0, -1)) c = (c[p] ??= {}); c[parts.at(-1)] = v; return true; };
 const { fakeActorEngineCallLog } = await import('./helpers/foundry-shim/fakes/actor-engine.fake.mjs');
 const { updateOwnedItemState } = await import('/systems/foundryvtt-swse/scripts/engine/talent/owned-item-state.js');
 const embedded = [];
@@ -15,5 +17,5 @@ assert.deepEqual(embedded, [['Item', [{ _id: 'W1', 'flags.foundryvtt-swse.forceI
 assert.equal(fakeActorEngineCallLog.at(-1).method, 'updateOwnedItems');
 let direct = null;
 await updateOwnedItemState({ id: 'W2', update: async (u) => { direct = u; } }, { 'system.discarded': false });
-assert.deepEqual(direct, { 'system.discarded': false }, 'unowned item: direct update');
+assert.deepEqual(direct, { system: { discarded: false } }, 'unowned item: direct (nested) update via the shared document wrapper');
 console.log('talent-owned-item-state-governed OK');

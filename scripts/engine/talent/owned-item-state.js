@@ -1,3 +1,4 @@
+import { patchDocument } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
 /**
@@ -9,5 +10,6 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 export async function updateOwnedItemState(item, updates) {
   const owner = item?.actor ?? item?.parent ?? null;
   if (owner?.items && item.id) return ActorEngine.updateOwnedItems(owner, [{ _id: item.id, ...updates }]);
-  return item.update(updates); // @mutation-exception: unowned item (no owning actor to govern)
+  // unowned item (no actor to govern): the shared document wrapper performs the direct update
+  return patchDocument(item, updates);
 }
