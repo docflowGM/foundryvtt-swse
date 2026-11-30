@@ -1368,15 +1368,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "9f326f63b"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted scripts/core/init.js (nothing imported it; its live duties moved to index.js earlier, and its two Handlebars helpers were relocated in afdc213f3) and the three sidebar diagnostics modules only it imported. hook-investigator.js is now referenced by nothing (still counted unreachable). Ratchet unreachable limit lowered. Not Foundry-tested."
   },
   {
    "id": "F-CMB-010",
