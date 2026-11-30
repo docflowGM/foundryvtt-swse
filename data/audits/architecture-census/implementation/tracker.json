@@ -5276,15 +5276,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "3aba394ca"
+   ],
+   "tests": [
+    "tests/holonet-storage-ui-port.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "holonet-storage.js now calls withShellDocumentMutationPort (scripts/utils/ui-ports.js, the existing A-07 port that ShellMutationGuard registers into) instead of importing the guard; with no guard registered the write simply runs. The A-07 ratchet limit was lowered. Full local suite 946/946. Not Foundry-tested (the guard only silences a dev warning)."
   },
   {
    "id": "F-MEN-007",
