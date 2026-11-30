@@ -5,11 +5,11 @@
  "aggregate": {
   "staticImportCycles": 1,
   "filesInStaticCycles": 17,
-  "unreachableRuntimeModules": 294,
+  "unreachableRuntimeModules": 293,
   "testOnlyRuntimeModules": 180,
   "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,
-  "chatMessageCreateOutsideSwseChat": 3,
+  "chatMessageCreateOutsideSwseChat": 2,
   "runtimeDirectDocumentWriteSites": 165
  },
  "perKey": {
@@ -86,8 +86,7 @@
    "scripts/ui/shell/gm/controllers/GMWorkspaceSurfaceController.js": 1
   },
   "P-A05": {
-   "scripts/core/document-api-v13.js": 3,
-   "scripts/sheets/v2/droid-actor-sheet.js": 1
+   "scripts/core/document-api-v13.js": 3
   },
   "P-A06": {
    "scripts/engine/combat/ConditionEngine.js": 2,

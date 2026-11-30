@@ -4,7 +4,7 @@
 // NOT replace actorIsProficientForAttack (consumer migration is a later phase).
 // Future integrations (Implant / Spacehound) are explicit inputs: context.proficiencyIntegrations.
 import { WeaponRuntimeError, ERROR_CODES } from './errors.js';
-import { canonicalFeatSlug } from './ability-selector.js';
+import { canonicalFeatSlug } from '../../utils/canonical-ability-identity.js';
 import { ownedTalentIdentities, talentIdentityOfReference } from './talent-identity.js';
 
 const norm = (v) => String(v ?? '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '');

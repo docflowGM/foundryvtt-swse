@@ -5,7 +5,7 @@
 //   owned-item side -> canonical identity: a stamp (flags.swse.canonicalTalent.identityKey) when the talent pipeline has written one,
 //                      otherwise the item's exact name ONLY where that name is unique in the corpus (the table rows are checked for that).
 // A weapon relation therefore matches by identity, never by comparing weapon-registry text with an item title.
-import { canonicalFeatSlug } from './ability-selector.js';
+import { canonicalFeatSlug } from '../../utils/canonical-ability-identity.js';
 
 const clean = (v) => String(v ?? '').trim().replace(/\s+/g, ' ');
 const fold = (v) => clean(v).toLowerCase();
