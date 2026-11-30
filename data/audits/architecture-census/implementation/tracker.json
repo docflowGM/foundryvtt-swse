@@ -1167,7 +1167,7 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -1176,11 +1176,12 @@
    ],
    "commits": [
     "pending",
-    "b4c9fc9e6"
+    "b4c9fc9e6",
+    "0e4437564"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (needs a decision on whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable limit set to 471 with this cascade. progression-event-processor.js is now test-only (see F-STO-004 note). | see commit b4c9fc9e6 | Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (decide whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable/testOnly limits set to 471/180 for this cascade. progression-event-processor.js is now test-only (see F-STO-004)."
+   "notes": "Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (needs a decision on whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable limit set to 471 with this cascade. progression-event-processor.js is now test-only (see F-STO-004 note). | see commit b4c9fc9e6 | Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (decide whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable/testOnly limits set to 471/180 for this cascade. progression-event-processor.js is now test-only (see F-STO-004). || 2026-11-30: feature-dispatcher.js deleted. The blocking test only grepped the dispatcher's source text for the share_talent_choice mapping (it exercised no behaviour); the live entitlement path (manifest + finalization audit) stays asserted. Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) remain as possibly-unwired mechanics: an owner wire-or-retire decision (F-PRG-018 cluster), not a structural defect."
   },
   {
    "id": "F-PRG-018",
@@ -1845,17 +1846,18 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "7756c7d33"
+    "7756c7d33",
+    "0e4437564"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 1 statically-proven dead file(s); 2 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 1 statically-proven dead file(s); 2 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: scripts/config/skills.js and engine/progression/skills/skill-resolver.js deleted (no importer, no exported-symbol consumer, no global/hook registration; grep over scripts, tests, templates, index.js). The other listed files were already gone."
   },
   {
    "id": "F-SPC-003",
@@ -3456,15 +3458,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "0e4437564"
+   ],
+   "tests": [
+    "tests/skill-challenge-review-card-swse-chat.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: the GM review card posts through SWSEChat.postHTML (whisper to GMs, flags and speaker preserved)."
   },
   {
    "id": "F-SPC-004",
