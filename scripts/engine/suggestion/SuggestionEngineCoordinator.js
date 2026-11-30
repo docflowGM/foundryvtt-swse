@@ -35,7 +35,7 @@ import { ForceSecretSuggestionEngine } from "/systems/foundryvtt-swse/scripts/en
 import { ForceTechniqueSuggestionEngine } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/force-technique-suggestion-engine.js";
 import { DroidSuggestionEngine } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/droid-suggestion-engine.js";  // PHASE D
 import { BuildIntent } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildIntent.js";
-import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/prestige/identity-engine.js";
+import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/identity-engine.js";
 import { ProgressionAdvisor } from "/systems/foundryvtt-swse/scripts/engine/suggestion/ProgressionAdvisor.js";
 import { getSynergyForItem, findActiveSynergies } from "/systems/foundryvtt-swse/scripts/engine/suggestion/CommunityMetaSynergies.js";
 import { PathPreview } from "/systems/foundryvtt-swse/scripts/engine/suggestion/PathPreview.js";

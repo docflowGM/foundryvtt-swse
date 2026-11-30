@@ -10,7 +10,7 @@ const { registerFoundryPathLoader } = await import(u('tests/helpers/foundry-shim
 const { installFoundryShimGlobals } = await import(u('tests/helpers/foundry-shim/globals.mjs'));
 registerFoundryPathLoader(); installFoundryShimGlobals({ game: { items: [] } });
 globalThis.fetch = async (url) => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(ROOT, String(url).replace('/systems/foundryvtt-swse/', '')), 'utf8')) });
-const { IdentityEngine } = await import(u('scripts/engine/prestige/identity-engine.js'));
+const { IdentityEngine } = await import(u('scripts/engine/suggestion/identity/identity-engine.js'));
 await IdentityEngine.initialize();
 
 const feat = (name, rules, over = {}) => ({ id: `id-${name}`, type: 'feat', name, system: { rules, ...(over.system || {}) }, flags: over.flags || {} });

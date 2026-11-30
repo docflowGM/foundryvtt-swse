@@ -12,7 +12,7 @@
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
-import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/prestige/prestige-layer-registry.js";
+import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/prestige-layer-registry.js";
 import { normalizeTextTokens } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildThemes.js";
 
 

@@ -15,7 +15,7 @@ registerFoundryPathLoader(); installFoundryShimGlobals({ game: { items: [] } });
 const u = (r) => pathToFileURL(path.join(ROOT, r)).href;
 const I = await import(u('scripts/mentor/mentor-survey-v2/survey-influence.js'));
 const L = await import(u('scripts/mentor/mentor-survey-v2/intent-ledger.js'));
-const { IdentityEngine } = await import(u('scripts/engine/prestige/identity-engine.js'));
+const { IdentityEngine } = await import(u('scripts/engine/suggestion/identity/identity-engine.js'));
 const T = await import(u('scripts/engine/suggestion/tag-signal-engine.js'));
 const cfg = I.SURVEY_INFLUENCE_CONFIG;
 const f = (x, d = 3) => Number(x).toFixed(d);

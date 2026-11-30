@@ -131,17 +131,17 @@ test('MC-12 the real accessor degrades safely: without initialized primitive reg
   const { registerFoundryPathLoader } = await import(u('tests/helpers/foundry-shim/register.mjs'));
   const { installFoundryShimGlobals } = await import(u('tests/helpers/foundry-shim/globals.mjs'));
   registerFoundryPathLoader(); installFoundryShimGlobals({ game: { items: [] } });
-  const { IdentityEngine } = await import(u('scripts/engine/prestige/identity-engine.js'));
+  const { IdentityEngine } = await import(u('scripts/engine/suggestion/identity/identity-engine.js'));
   const out = IdentityEngine.computeObservedBehaviorBias(actorFixture);
   assert.deepEqual(Object.keys(out).sort(), ['attributeBias', 'mechanicalBias', 'roleBias']);
   assert.deepEqual(Q2.topObservedKeys(out.mechanicalBias, canon), []);
 });
 
 test('MC-12 the provenance accessor is a read-only sibling of the observed accessor: same engine, no new scorer, empty without registries', async () => {
-  const { IdentityEngine } = await import(u('scripts/engine/prestige/identity-engine.js'));
+  const { IdentityEngine } = await import(u('scripts/engine/suggestion/identity/identity-engine.js'));
   assert.equal(typeof IdentityEngine.computeObservedBehaviorBiasProvenance, 'function');
   const e = IdentityEngine.computeObservedBehaviorBiasProvenance(actorFixture); assert.deepEqual([e.items, e.skills, e.attributes], [{}, {}, {}]);
-  const src = fs.readFileSync(path.join(ROOT, 'scripts/engine/prestige/identity-engine.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'scripts/engine/suggestion/identity/identity-engine.js'), 'utf8');
   const body = src.slice(src.indexOf('static computeObservedBehaviorBiasProvenance'), src.indexOf('static #getAbilityScore'));
   assert.ok(!/\* 0\.|weight|Math\.(pow|exp)/.test(body), 'no new arithmetic');
 });

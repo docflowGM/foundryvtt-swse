@@ -551,7 +551,7 @@ Source: `scripts/mentor/mentor-survey/engine.js`.
 
 ### 8A.2 How identity uses those scores
 
-Source: `scripts/engine/prestige/identity-engine.js`.
+Source: `scripts/engine/suggestion/identity/identity-engine.js`.
 
 - `IdentityEngine.injectSurveyBias()` **replaces** the existing `system.swse.surveyBias`, avoiding accumulation when editing/re-finalizing the same survey. Survey signal is then combined additively with class chassis, observed feats/talents/attributes/skills, equipment, base archetype, specialist, prestige, and reinforcement layers in `computeTotalBias()`.
 - `computeSurveyBias()` adds the L1 survey and completed base-class survey biases, then scales the combined survey layer by `max(0.175, 1 - baseClassLevel / 20)`; at base-class level 1 the multiplier is `0.95`. This is **progression-time decay**, not punishment for agreeing with yourself across questions.

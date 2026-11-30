@@ -14,8 +14,8 @@ import { registerSchemaValidation } from "/systems/foundryvtt-swse/scripts/core/
 import { registerVersionAdapter, validateSystemCompatibility } from "/systems/foundryvtt-swse/scripts/core/version-adapter.js";
 import { log } from "/systems/foundryvtt-swse/scripts/core/foundry-env.js";
 import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
-import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/prestige/prestige-layer-registry.js";
-import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/prestige/identity-engine.js";
+import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/prestige-layer-registry.js";
+import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/identity-engine.js";
 import { SuggestionEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/SuggestionEngine.js";
 import { initializePrestigeSignals } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildIntent.js";
 import { ChainRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/chain-registry.js";

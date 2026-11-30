@@ -897,8 +897,8 @@
    "title": "Prestige identity weighting lives in the classes domain",
    "requiredCorrection": "Relocate scripts/engine/prestige to scripts/engine/suggestion/identity (no behavior change).",
    "evidence": [
-    "scripts/engine/prestige/identity-engine.js:29",
-    "scripts/engine/prestige/prestige-layer-registry.js:16"
+    "scripts/engine/suggestion/identity/identity-engine.js:29",
+    "scripts/engine/suggestion/identity/prestige-layer-registry.js:16"
    ],
    "dependencies": [],
    "ownerDecisionRequired": false,

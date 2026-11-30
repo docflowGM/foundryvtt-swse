@@ -19,7 +19,7 @@
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
-import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/prestige/prestige-layer-registry.js";
+import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/prestige-layer-registry.js";
 import { computeSurveyInfluence } from "/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/survey-influence.js";
 import { readLedger } from "/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/intent-ledger.js";
 import { projectActorEvidence, canonicalIdOf } from "/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/actor-evidence.js";

@@ -28,7 +28,7 @@ import { PRESTIGE_PREREQUISITES } from "/systems/foundryvtt-swse/scripts/data/pr
 import { actorIsDroidLike, getActorSpeciesNames, namesMatchLoosely, resolveCanonicalSpeciesName } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js";
 import { TalentTreeDB } from "/systems/foundryvtt-swse/scripts/data/talent-tree-db.js";
 import { normalizeTalentTreeId } from "/systems/foundryvtt-swse/scripts/data/talent-tree-normalizer.js";
-import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/prestige/identity-engine.js";
+import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/identity-engine.js";
 import { calculatePrestigeDelay } from "/systems/foundryvtt-swse/scripts/engine/suggestion/prestige-delay-calculator.js";
 import { ClassRouteProfileEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/class-route-profile-engine.js";
 import { buildRouteConfidenceProfile, scoreCandidateRouteFit, summarizeRouteConfidenceProfile } from "/systems/foundryvtt-swse/scripts/engine/suggestion/build-route-confidence-profile.js";

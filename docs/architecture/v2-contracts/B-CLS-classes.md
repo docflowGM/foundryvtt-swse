@@ -8,7 +8,7 @@ Classes owns **class content and its lookup**: the `foundryvtt-swse.classes` com
 
 Classes must **not** own: evaluating prerequisites (AbilityEngine / PrerequisiteChecker, prerequisites domain), BAB/defense/HP *totals* (actor-core derived calculators, `A-03`), level-up entitlement cadence (progression reconciler; RECON-001…005), mentor/suggestion identity weighting, actor mutation (`A-02`).
 
-Census scope: 10 runtime modules / ~3.1k SLOC (`scripts/data/classes-db.js`, `scripts/engine/registries/classes-registry.js`, `scripts/data/class-normalizer.js`, `scripts/data/prestige-prerequisites.js`, `scripts/data/class-tag-metadata.js`, `scripts/data/class-relationship-registry.js`, `scripts/engine/prestige/**`). Class lookup helpers that physically live in progression (`scripts/engine/progression/utils/class-data-loader.js`, `class-resolution.js`, `class-normalizer.js`, `nonheroic-class-model.js`) are reconciled here because they act as class authorities.
+Census scope: 10 runtime modules / ~3.1k SLOC (`scripts/data/classes-db.js`, `scripts/engine/registries/classes-registry.js`, `scripts/data/class-normalizer.js`, `scripts/data/prestige-prerequisites.js`, `scripts/data/class-tag-metadata.js`, `scripts/data/class-relationship-registry.js`, `scripts/engine/suggestion/identity/**`). Class lookup helpers that physically live in progression (`scripts/engine/progression/utils/class-data-loader.js`, `class-resolution.js`, `class-normalizer.js`, `nonheroic-class-model.js`) are reconciled here because they act as class authorities.
 
 ## 2. Responsibility ownership
 
@@ -22,7 +22,7 @@ Census scope: 10 runtime modules / ~3.1k SLOC (`scripts/data/classes-db.js`, `sc
 | R-CLS-06 | Nonheroic synthetic class model | `scripts/engine/progression/utils/nonheroic-class-model.js` · `NONHEROIC_CLASS_MODEL` | OBSERVED · CONFLICT (divergent copy in class-data-loader) | behavior-code-verified | `scripts/engine/progression/utils/nonheroic-class-model.js:161`; `scripts/engine/progression/utils/class-data-loader.js:26` |
 | R-CLS-07 | Prestige-class prerequisite data | `scripts/data/prestige-prerequisites.js` · `PRESTIGE_PREREQUISITES` | OBSERVED (only source; pack has no prerequisite field) | source-inspected | `scripts/data/prestige-prerequisites.js:34` |
 | R-CLS-08 | Class tag/relationship metadata | `scripts/data/class-tag-metadata.js`, `scripts/data/class-relationship-registry.js` | OBSERVED | source-inspected | `scripts/data/class-tag-metadata.js:1` |
-| R-CLS-09 | Prestige identity weighting for suggestions | `scripts/engine/prestige/identity-engine.js` · `IdentityEngine` (+ `prestige-layer-registry.js`, `bias-tag-projection.js`) | OBSERVED · misplaced (mentor-suggestion responsibility) | dependency-traced | `scripts/engine/prestige/identity-engine.js:29` |
+| R-CLS-09 | Prestige identity weighting for suggestions | `scripts/engine/suggestion/identity/identity-engine.js` · `IdentityEngine` (+ `prestige-layer-registry.js`, `bias-tag-projection.js`) | OBSERVED · misplaced (mentor-suggestion responsibility) | dependency-traced | `scripts/engine/suggestion/identity/identity-engine.js:29` |
 
 ## 3. Authorities
 
@@ -40,11 +40,11 @@ Census scope: 10 runtime modules / ~3.1k SLOC (`scripts/data/classes-db.js`, `sc
 | `normalizeClass` / `normalizeClassId` | `scripts/data/class-normalizer.js:153` / `:75` | 15 | raw record → model |
 | `getClassData` / `loadClassData` / `invalidateClassDataCache` | `scripts/engine/progression/utils/class-data-loader.js:235` | 8 | legacy-shaped model with `_raw.level_progression` |
 | `PRESTIGE_PREREQUISITES` / `getPrerequisites` | `scripts/data/prestige-prerequisites.js:34` / `:640` | 9 | prestige prerequisite records |
-| `IdentityEngine` | `scripts/engine/prestige/identity-engine.js:29` | 10 | pure bias computation for mentor/suggestion |
+| `IdentityEngine` | `scripts/engine/suggestion/identity/identity-engine.js:29` | 10 | pure bias computation for mentor/suggestion |
 
 ## 5. Dependencies
 
-Allowed (PROPOSED): infrastructure, data-registries (talent tree DB link). Prohibited: UI, ActorEngine writes. Observed: classes ← progression (28 edges), mentor-suggestion (13); classes → mentor-suggestion (6, from `scripts/engine/prestige/**` importing archetype/suggestion modules, `scripts/engine/prestige/identity-engine.js:21`) — an upward edge caused by R-CLS-09 living here.
+Allowed (PROPOSED): infrastructure, data-registries (talent tree DB link). Prohibited: UI, ActorEngine writes. Observed: classes ← progression (28 edges), mentor-suggestion (13); classes → mentor-suggestion (6, from `scripts/engine/suggestion/identity/**` importing archetype/suggestion modules, `scripts/engine/suggestion/identity/identity-engine.js:21`) — an upward edge caused by R-CLS-09 living here.
 
 ## 6. Integration points and lifecycle
 
