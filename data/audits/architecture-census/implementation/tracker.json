@@ -305,15 +305,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-ABL-007",
@@ -400,15 +402,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-DAT-004",
@@ -514,15 +518,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-MEN-013",
@@ -552,15 +558,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-PRG-016",
