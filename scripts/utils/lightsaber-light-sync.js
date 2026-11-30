@@ -183,13 +183,16 @@ export class LightsaberLightSync {
    */
   static registerAutoSyncHooks() {
     // Hook: Item updated (activation, weapon posture/occupancy, flags, blade color). This is a visual CONSUMER of item state, never a posture writer.
-    Hooks.on("preUpdateItem", (item, changes) => {
-      if (!item.isEmbedded) return;
+    // F-CUS-005: only the client that MADE the change writes the token light (updateItem fires on every client, but that client alone is known to hold the
+    // permission and to be the single writer), and the sync is bound to the actual update instead of a one-shot "next updateItem" listener that could
+    // fire for an unrelated item or never fire at all when the update was cancelled.
+    Hooks.on("updateItem", (item, changes, _options, userId) => {
+      if (userId !== game.user?.id) return;
+      if (!item?.isEmbedded) return;
 
       const actor = item.actor;
       if (!actor) return;
 
-      // Check if relevant fields changed
       const relevantFields = [
         "system.activated",
         "system.active",
@@ -201,20 +204,9 @@ export class LightsaberLightSync {
         "flags.foundryvtt-swse.bladeColor"
       ];
 
-      let needsSync = false;
-      for (const field of relevantFields) {
-        const nestedValue = this.#getNestedValue(changes, field);
-        if (nestedValue !== undefined) {
-          needsSync = true;
-          break;
-        }
-      }
-
+      const needsSync = relevantFields.some(field => this.#getNestedValue(changes, field) !== undefined);
       if (needsSync && WeaponVisualProfileResolver.isLightsaber(item)) {
-        // Schedule sync after update completes
-        Hooks.once("updateItem", () => {
-          this.syncActorTokenLight(actor, item);
-        });
+        this.syncActorTokenLight(actor, item);
       }
     });
 
