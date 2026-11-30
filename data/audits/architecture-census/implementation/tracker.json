@@ -2903,17 +2903,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "force domain contract"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bb8ef7584"
+   ],
+   "tests": [
+    "tests/actor-regain-force-points-ledger.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "regainForcePoints now calls ActorEngine.gainForcePoints(this, regained) (typed ledger via ForcePointsService.calcGain) and only when something is regained; return shape unchanged. The test fails against the previous raw-path update. Not Foundry-tested."
   },
   {
    "id": "F-CLS-003",
