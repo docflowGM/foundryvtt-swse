@@ -6,7 +6,7 @@
   "staticImportCycles": 1,
   "filesInStaticCycles": 17,
   "unreachableRuntimeModules": 293,
-  "testOnlyRuntimeModules": 180,
+  "testOnlyRuntimeModules": 179,
   "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,
   "chatMessageCreateOutsideSwseChat": 2,
