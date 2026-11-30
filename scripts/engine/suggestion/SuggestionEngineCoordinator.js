@@ -159,6 +159,12 @@ export class SuggestionEngineCoordinator {
   static _buildIntentCache = new Map();
 
   /**
+   * F-MEN-011: the cache key carries an actor revision hash, so every pending-selection change adds an entry. Bound it (least recently used goes
+   * first; a Map iterates in insertion order and a hit is re-inserted) so a long session cannot grow it without limit.
+   */
+  static BUILD_INTENT_CACHE_LIMIT = 64;
+
+  /**
    * Generate a compact hash for pending data to use in cache keys
    * @private
    */
@@ -308,13 +314,17 @@ export class SuggestionEngineCoordinator {
       // Return cached result if available
       if (this._buildIntentCache.has(cacheKey)) {
         logSuggestionTrace({}, `[SUGGESTION-COORDINATOR] analyzeBuildIntent() - Returning CACHED build intent for actor ${actor.id}`);
-        return this._buildIntentCache.get(cacheKey);
+        const hit = this._buildIntentCache.get(cacheKey);
+        this._buildIntentCache.delete(cacheKey);
+        this._buildIntentCache.set(cacheKey, hit); // most recently used
+        return hit;
       }
 
       // Compute and cache
       logSuggestionTrace({}, `[SUGGESTION-COORDINATOR] analyzeBuildIntent() - Computing NEW build intent for actor ${actor.id}`);
       const buildIntent = await BuildIntent.analyze(actor, pendingData);
       this._buildIntentCache.set(cacheKey, buildIntent);
+      while (this._buildIntentCache.size > this.BUILD_INTENT_CACHE_LIMIT) this._buildIntentCache.delete(this._buildIntentCache.keys().next().value);
       logSuggestionTrace({}, `[SUGGESTION-COORDINATOR] analyzeBuildIntent() COMPLETE - BuildIntent analysis finished`);
 
       return buildIntent;
