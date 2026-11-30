@@ -22,7 +22,7 @@ import { checkPublicationSelection } from '/systems/foundryvtt-swse/scripts/spec
 import { buildPendingSpeciesContext } from '/systems/foundryvtt-swse/scripts/engine/progression/helpers/build-pending-species-context.js';
 import { buildPendingBackgroundContext } from '/systems/foundryvtt-swse/scripts/engine/progression/backgrounds/background-pending-context-builder.js';
 import { SkillRegistry } from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-registry.js';
-import { FeatRegistry } from '/systems/foundryvtt-swse/scripts/engine/registries/feat-registry.js';
+import { FeatRegistry } from '/systems/foundryvtt-swse/scripts/registries/feat-registry.js';
 import { AbilityEngine } from '/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js';
 import { buildClassGrantLedger, mergeLedgerIntoPending } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/class-grant-ledger-builder.js';
 import { resolveCanonicalSkillKey } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js';

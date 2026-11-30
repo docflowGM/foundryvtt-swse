@@ -210,14 +210,9 @@ export class SpeciesRerollHandler {
       : [];
     if (!usedTraits.includes(traitId)) {
       usedTraits.push(traitId);
-      if (ActorEngine?.updateActorFlags) {
-        await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'usedSpeciesTraits', usedTraits, {
-          meta: { guardKey: 'species-reroll-used' }
-        });
-      } else {
-        // mutation-exception fallback-only: ActorEngine should exist in normal runtime.
-        await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'usedSpeciesTraits', usedTraits, { recalc: false });
-      }
+      await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'usedSpeciesTraits', usedTraits, {
+        meta: { guardKey: 'species-reroll-used' }
+      });
     }
   }
 
@@ -227,14 +222,9 @@ export class SpeciesRerollHandler {
    */
   static async resetEncounterTraits(actor) {
     if (!actor) return;
-    if (ActorEngine?.unsetActorFlag) {
-      await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', {
-        meta: { guardKey: 'species-reroll-reset' }
-      });
-      return;
-    }
-    // mutation-exception fallback-only: ActorEngine should exist in normal runtime.
-    await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', { recalc: false });
+    await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', {
+      meta: { guardKey: 'species-reroll-reset' }
+    });
   }
 
   /**

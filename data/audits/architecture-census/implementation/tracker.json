@@ -3073,7 +3073,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -3081,7 +3081,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Rerouted galactic-profile-service to scripts/registries/feat-registry.js and deleted the 3-line alias scripts/engine/registries/feat-registry.js. Not done: feat-registry-ui.js (legacy C, owner confirmation) and documenting the progression facade as a view. Full suite 952/952."
   },
   {
    "id": "F-FEA-013",
@@ -3410,7 +3410,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -3418,7 +3418,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Removed the dead ActorEngine-absent branches (both already called ActorEngine, so they could only throw). No dedicated test; full suite 952/952. Not Foundry-tested."
   },
   {
    "id": "F-STO-006",
