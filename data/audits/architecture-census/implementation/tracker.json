@@ -1038,17 +1038,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-001"
    ],
-   "commits": [],
+   "commits": [
+    "9dafae2af"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: hardening.js ensureNpcStatblockSnapshot/rollbackNpcToStatblockSnapshot and the ActorEngine import deleted (ratchet: filesInStaticCycles 17 -> 13, runtimeDirectDocumentWriteSites 165 -> 161). Remaining: core/mutation-safety.js write helpers (lock/snapshot/restore/safeMutate/audit) are reachable only through the orphan hardening-init.js (registerMutationSafety); they go with the F-INF-001 owner cluster decision."
   },
   {
    "id": "F-INF-005",
@@ -4737,7 +4739,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: one loop closer removed (hardening.js no longer imports ActorEngine); cycle 17 -> 13 files."
   },
   {
    "id": "F-ACT-013",
