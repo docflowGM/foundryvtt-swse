@@ -1,5 +1,6 @@
 import { beginContractedForcePoint, latestOwnAttackEvent, latestMeleeHitAgainst } from "/systems/foundryvtt-swse/scripts/engine/force/contracted-force-point.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { updateOwnedItemState } from "/systems/foundryvtt-swse/scripts/engine/talent/owned-item-state.js";
 import { readBonusPool, bonusPoolUpdate } from "/systems/foundryvtt-swse/scripts/engine/force/bonus-force-point-pool.js";
 import { DialogPort, openForceAlchemyWorkbenchPort as openForceAlchemyWorkbench } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
@@ -265,7 +266,7 @@ async function markPowerReady(power) {
   const updates = {};
   if (power.system?.discarded === true) updates['system.discarded'] = false;
   if (power.system?.discarded === true) updates['system.discarded'] = false;
-  if (Object.keys(updates).length) await power.update(updates);
+  if (Object.keys(updates).length) await updateOwnedItemState(power, updates);
   return power;
 }
 
@@ -492,7 +493,7 @@ export class ForceAdeptTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
       const state = forceItemState(weapon);
-      await weapon.setFlag?.(NS, 'forceItem', { ...state, attuned: { actorId: actor.id, actorName: actor.name, attackBonus: 1, createdAt: Date.now() } });
+      await updateOwnedItemState(weapon, { [`flags.${NS}.forceItem`]: { ...state, attuned: { actorId: actor.id, actorName: actor.name, attackBonus: 1, createdAt: Date.now() } } });
       return postCard(actor, 'Attune Weapon', `<p>${esc(actor.name)} attunes <strong>${esc(weapon.name)}</strong>.</p><p>When wielded by this actor, that weapon gains a +1 Force bonus on attack rolls. This has been stored on the weapon and is read by the attack roller.</p>`, { weaponId: weapon.id, attackBonus: 1 });
     });
   }
@@ -510,7 +511,7 @@ export class ForceAdeptTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
       const state = forceItemState(weapon);
-      await weapon.setFlag?.(NS, 'forceItem', { ...state, empowered: { actorId: actor.id, actorName: actor.name, extraDamageDie: true, createdAt: Date.now() } });
+      await updateOwnedItemState(weapon, { [`flags.${NS}.forceItem`]: { ...state, empowered: { actorId: actor.id, actorName: actor.name, extraDamageDie: true, createdAt: Date.now() } } });
       return postCard(actor, 'Empower Weapon', `<p>${esc(actor.name)} empowers <strong>${esc(weapon.name)}</strong>.</p><p>When wielded by this actor, the weapon adds one extra die matching its base weapon damage. This has been stored on the weapon and is read by the damage roller.</p>`, { weaponId: weapon.id, extraDamageDie: true });
     });
   }

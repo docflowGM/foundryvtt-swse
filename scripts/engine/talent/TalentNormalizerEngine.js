@@ -167,6 +167,8 @@ export class TalentNormalizerEngine {
       }
 
       if (options.apply && changed) {
+        // @mutation-exception: manual maintenance utility run over world/compendium talent items (heuristic metadata only, no derived value, no owning actor);
+        // owned talents are normalized through ActorEngine by talent-effects-hooks.
         await item.setFlag("foundryvtt-swse", "talentMeta", meta);
       }
     };
