@@ -351,7 +351,9 @@ export class SWSEActorBase extends Actor {
       // PHASE 5: ActorEngine is REQUIRED. No fallback to direct update.
       // Failure here indicates a critical module loading issue that must be fixed.
       const ActorEngine = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js").then(m => m.ActorEngine);
-      await ActorEngine.updateActor(this, { 'system.forcePoints.value': newValue });
+      // F-ACT-010: the typed Force Point ledger (ActorEngine.gainForcePoints -> ForcePointsService.calcGain) owns gains; this no longer writes the
+      // untyped system.forcePoints.value path itself. `regained` is already clamped to the pool, so max > 0 here.
+      await ActorEngine.gainForcePoints(this, regained);
     }
 
     return {
