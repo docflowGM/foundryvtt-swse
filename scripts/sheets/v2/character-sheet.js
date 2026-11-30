@@ -22,7 +22,7 @@ import { SWSEV2CharacterLikeSheet } from "/systems/foundryvtt-swse/scripts/sheet
  * `id`-prefix selector. See repaintForceSheet() in scripts/engine/force/force-suite-runtime-repairs.js,
  * scripts/patches/combat-ui-behavior-hotfix.js,
  * scripts/engine/force/force-suite-runtime-repairs.js,
- * scripts/engine/combat/features/combat-feature-panel-renderer.js,
+ * scripts/sheets/v2/character-sheet/combat-feature-panel-renderer.js,
  * scripts/apps/force-tradition/force-tradition-picker.js,
  * scripts/patches/follower-npc-sheet-parity-hotfix.js,
  * scripts/sheets/v2/character-sheet-diagnostics.js,

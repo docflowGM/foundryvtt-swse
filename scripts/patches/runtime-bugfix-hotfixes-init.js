@@ -12,7 +12,7 @@ import { registerFollowerProgressionLiveStateHotfix } from '/systems/foundryvtt-
 import { registerFollowerOrphanTransferHotfix } from '/systems/foundryvtt-swse/scripts/patches/follower-orphan-transfer-hotfix.js';
 import { registerFollowerRepeatableEntitlementHotfix } from '/systems/foundryvtt-swse/scripts/patches/follower-repeatable-entitlement-hotfix.js';
 import { registerCanonicalAbilityPrerequisiteHotfix } from '/systems/foundryvtt-swse/scripts/patches/canonical-ability-prerequisite-hotfix.js';
-import { registerCombatFeaturesPanelRenderer } from '/systems/foundryvtt-swse/scripts/engine/combat/features/combat-feature-panel-renderer.js';
+import { registerCombatFeaturesPanelRenderer } from '/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-feature-panel-renderer.js';
 import { registerCombatFeatureActionRouter } from '/systems/foundryvtt-swse/scripts/engine/combat/features/combat-feature-action-router.js';
 import { registerCombatFeatureLegacyActionBridge } from '/systems/foundryvtt-swse/scripts/engine/combat/features/combat-feature-legacy-action-bridge.js';
 
