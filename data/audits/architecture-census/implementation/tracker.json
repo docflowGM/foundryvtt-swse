@@ -3522,15 +3522,19 @@
    "auditStatus": "suspected",
    "wave": 3,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "852b1d0f2"
+   ],
+   "tests": [
+    "tests/game-settlement-idempotency.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Stored escrow status (not the caller snapshot) decides whether settleSession/settleTableCreditBalances/approvePendingSettlement may run; one settlement per session at a time. Fails 4/4 against the previous service. Not Foundry-tested."
   },
   {
    "id": "F-DRD-005",
