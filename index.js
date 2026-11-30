@@ -206,7 +206,6 @@ Hooks.once("init", async () => {
   registerLegacyHandlebarsHelpers();
   registerSystemHandlebarsHelpers();
 
-  registerSettings();
   registerForceTraditionHouseRuleSettings();
   registerCustomContentApprovalSettings();
   registerMentorSurveyPreviewSetting();
@@ -354,52 +353,3 @@ function registerLegacyHandlebarsHelpers() {
   }
 }
 
-// ============================================
-// LEGACY SETTINGS
-// ============================================
-function registerSettings() {
-  const register = (key, data) => {
-    const fullKey = `swse.${key}`;
-    if (!game.settings.settings.has(fullKey)) game.settings.register("swse", key, data);
-  };
-
-  register("forcePointBonus", {
-    name: "Force Point Bonus",
-    hint: "Extra modifier applied when spending a Force Point on a power.",
-    scope: "world",
-    config: true,
-    type: Number,
-    default: 2
-  });
-
-  register("storeSettings", {
-    name: "Store Price Settings",
-    scope: "world",
-    config: false,
-    type: Object,
-    default: { buyMultiplier: 1.0, sellMultiplier: 0.5 }
-  });
-
-  register("storeMarkup", {
-    name: "Store Markup %",
-    scope: "world",
-    config: false,
-    type: Number,
-    default: 0
-  });
-
-  register("storeDiscount", {
-    name: "Store Discount %",
-    scope: "world",
-    config: false,
-    type: Number,
-    default: 0
-  });
-
-  register("dataLoaded", {
-    scope: "world",
-    config: false,
-    type: Boolean,
-    default: false
-  });
-}

@@ -12,7 +12,9 @@ const manifest = JSON.parse(await readFile(new URL('../system.json', import.meta
 assert.match(indexSource, /Hooks\.once\(["']init["']/);
 assert.match(indexSource, /Hooks\.once\(["']ready["']/);
 assert.match(indexSource, /function registerLegacyHandlebarsHelpers\s*\(/);
-assert.match(indexSource, /function registerSettings\s*\(/);
+// F-INF-004: the five legacy `swse`-namespace settings (forcePointBonus, storeSettings, storeMarkup, storeDiscount, dataLoaded) were never read;
+// every real setting is registered under foundryvtt-swse by registerSystemSettings, so registerSettings() is gone.
+assert.doesNotMatch(indexSource, /function registerSettings\s*\(/);
 assert.match(indexSource, /await registerSystemSettings\(\)/);
 assert.match(indexSource, /SystemInitHooks\.registerHooks\(\)/);
 assert.match(indexSource, /await preloadHandlebarsTemplates\(\)/);
