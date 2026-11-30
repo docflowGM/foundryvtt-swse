@@ -369,7 +369,7 @@ const abs = (rel) => `/systems/foundryvtt-swse/${rel}`;
   const { makeSeededRng } = await import(abs('scripts/generation/lib/weighted-random.js'));
   const {
     createProceduralPlanetDraft,
-    rerollPlanetName,
+    rerollPlanetDraftName,
     rerollPlanetSystem,
     rerollPlanetGravity,
     rerollPlanetAtmosphere
@@ -414,7 +414,7 @@ const abs = (rel) => `/systems/foundryvtt-swse/${rel}`;
   const independentRate = independentCount / M;
   assert.ok(independentRate > 0.03 && independentRate < 0.25, `independent-style system names must be reachable but relatively uncommon (got rate ${independentRate})`);
 
-  // rerollPlanetName: preserves unrelated fields, re-derives a DERIVED system name from the new planet name, and leaves an INDEPENDENT system name untouched.
+  // rerollPlanetDraftName: preserves unrelated fields, re-derives a DERIVED system name from the new planet name, and leaves an INDEPENDENT system name untouched.
   const derivedBase = (() => {
     for (let seed = 0; seed < 200; seed++) {
       const d = createProceduralPlanetDraft({ rng: makeSeededRng(seed) });
@@ -422,11 +422,11 @@ const abs = (rel) => `/systems/foundryvtt-swse/${rel}`;
     }
     throw new Error('could not find a derived-system-name draft in 200 seeds');
   })();
-  const renamed = rerollPlanetName(derivedBase, { rng: makeSeededRng(1) });
-  assert.notEqual(renamed.name, derivedBase.name, 'rerollPlanetName must actually change the name');
-  assert.equal(renamed.worldClass, derivedBase.worldClass, 'rerollPlanetName must preserve worldClass');
-  assert.equal(renamed.government, derivedBase.government, 'rerollPlanetName must preserve government');
-  assert.equal(renamed.system, `${renamed.name} system`, 'rerollPlanetName must re-derive a DERIVED system name from the new planet name');
+  const renamed = rerollPlanetDraftName(derivedBase, { rng: makeSeededRng(1) });
+  assert.notEqual(renamed.name, derivedBase.name, 'rerollPlanetDraftName must actually change the name');
+  assert.equal(renamed.worldClass, derivedBase.worldClass, 'rerollPlanetDraftName must preserve worldClass');
+  assert.equal(renamed.government, derivedBase.government, 'rerollPlanetDraftName must preserve government');
+  assert.equal(renamed.system, `${renamed.name} system`, 'rerollPlanetDraftName must re-derive a DERIVED system name from the new planet name');
 
   const independentBase = (() => {
     for (let seed = 0; seed < 200; seed++) {
@@ -435,8 +435,8 @@ const abs = (rel) => `/systems/foundryvtt-swse/${rel}`;
     }
     throw new Error('could not find an independent-system-name draft in 200 seeds');
   })();
-  const renamedIndependent = rerollPlanetName(independentBase, { rng: makeSeededRng(1) });
-  assert.equal(renamedIndependent.system, independentBase.system, 'rerollPlanetName must leave an INDEPENDENT system name untouched');
+  const renamedIndependent = rerollPlanetDraftName(independentBase, { rng: makeSeededRng(1) });
+  assert.equal(renamedIndependent.system, independentBase.system, 'rerollPlanetDraftName must leave an INDEPENDENT system name untouched');
 
   // rerollPlanetSystem: independent forces a style; omitted re-rolls the chance.
   const forcedIndependent = rerollPlanetSystem(derivedBase, { rng: makeSeededRng(5), independent: true });

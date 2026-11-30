@@ -1996,7 +1996,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Not deleted: data/audits/weapon-v2-3gate-field-consumers.json cites tests/_scratch2.mjs as behavior-test evidence for 60+ ledger rows (tests/weapon-3gate-ledger.test.mjs fails if it moves). Deleting needs the ledger's evidence re-pointed to real suites first (separate item)."
   },
   {
    "id": "F-MEN-015",
@@ -4425,15 +4425,18 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/gm-generation-phase8d3a-production.test.mjs",
+    "tests/gm-generation-phase8d2-foundation.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The draft-level wrapper is now rerollPlanetDraftName; the name generator keeps rerollPlanetName. No production caller of either existed beyond tests. Offline only."
   },
   {
    "id": "F-INF-003",
@@ -4489,15 +4492,17 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/shield-recharge-skill-dispatch-authority.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Engine class renamed SkillUseFeatEligibility (file path unchanged); the live registry stays scripts/utils/extra-skill-use-registry.js. game.swse.skills.ExtraSkillUseRegistry kept as a deprecated alias for macros. Offline only."
   },
   {
    "id": "F-HRL-003",
