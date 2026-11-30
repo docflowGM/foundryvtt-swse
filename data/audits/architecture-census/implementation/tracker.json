@@ -1595,15 +1595,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "f672967ae"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the four-file scripts/holonet/scripts tree (no importer anywhere, not in system.json, init.js imported a module that does not resolve). Ratchet unreachableRuntimeModules limit lowered 319 -> 315. Not Foundry-tested (nothing loaded these files)."
   },
   {
    "id": "F-HOL-007",
