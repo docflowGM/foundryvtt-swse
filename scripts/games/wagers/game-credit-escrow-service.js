@@ -491,6 +491,22 @@ async function approveTableCreditBalanceSettlement(session = {}, escrow = {}, { 
   return { ok: status === 'settled', session: updated, payouts, error: status === 'payout-failed' ? message : null };
 }
 
+// F-GAM-004: settlement idempotency must not depend on the caller's session snapshot. The STORED escrow status decides whether a settlement may run
+// (a stale "escrowed" snapshot cannot pay out twice), and one settlement per session runs at a time. The caller's snapshot is still what gets
+// persisted, so unsaved table state is not lost.
+const settlementsInFlight = new Set();
+async function withSettlementGuard(session, expectedStatus, notReadyMessage, run) {
+  const id = String(session?.id || '');
+  if (!id) return run();
+  const stored = GameSessionStore.getSession(id);
+  const storedStatus = stored?.escrow?.credits?.status;
+  if (storedStatus === 'settled') return { ok: true, skipped: true, session: stored };
+  if (stored && storedStatus && storedStatus !== expectedStatus) return { ok: false, error: notReadyMessage, session: stored };
+  if (settlementsInFlight.has(id)) return { ok: false, error: 'A settlement for this game session is already in progress.', session: stored || session };
+  settlementsInFlight.add(id);
+  try { return await run(); } finally { settlementsInFlight.delete(id); }
+}
+
 async function refundSessionAuthoritative(sessionId, reason) {
   const first = GameSessionStore.getSession(sessionId);
   const escrow0 = ensureEscrow(first);
@@ -841,7 +857,11 @@ export class GameCreditEscrowService {
     return { ok: true, session: updated, pot, entries };
   }
 
-  static async settleSession(session = {}, { winnerSeatId = null, reason = '' } = {}) {
+  static async settleSession(session = {}, options = {}) {
+    return withSettlementGuard(session, 'escrowed', 'Credit escrow is not ready to settle.', () => this._settleSessionImpl(session, options));
+  }
+
+  static async _settleSessionImpl(session = {}, { winnerSeatId = null, reason = '' } = {}) {
     const profile = getCreditProfile(session);
     if (!profile.enabled) return { ok: true, skipped: true, session };
     const escrow = ensureEscrow(session);
@@ -913,7 +933,11 @@ export class GameCreditEscrowService {
   }
 
 
-  static async settleTableCreditBalances(session = {}, { balances = {}, reason = '' } = {}) {
+  static async settleTableCreditBalances(session = {}, options = {}) {
+    return withSettlementGuard(session, 'escrowed', 'Credit escrow is not ready to settle.', () => this._settleTableCreditBalancesImpl(session, options));
+  }
+
+  static async _settleTableCreditBalancesImpl(session = {}, { balances = {}, reason = '' } = {}) {
     const profile = getCreditProfile(session);
     if (!profile.enabled) return { ok: true, skipped: true, session };
     const escrow = ensureEscrow(session);
@@ -1057,7 +1081,11 @@ export class GameCreditEscrowService {
   }
 
 
-  static async approvePendingSettlement(session = {}, { payoutAmount = 0, decision = 'custom', reason = '', by = null } = {}) {
+  static async approvePendingSettlement(session = {}, options = {}) {
+    return withSettlementGuard(session, 'pending-gm-settlement', 'This session is not waiting for GM settlement approval.', () => this._approvePendingSettlementImpl(session, options));
+  }
+
+  static async _approvePendingSettlementImpl(session = {}, { payoutAmount = 0, decision = 'custom', reason = '', by = null } = {}) {
     const profile = getCreditProfile(session);
     if (!profile.enabled) return { ok: false, error: 'This session does not have a credit wager.', session };
     const escrow = ensureEscrow(session);
