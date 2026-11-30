@@ -3,6 +3,7 @@ import { SkillChallengeRules } from './SkillChallengeRules.js';
 import { SkillChallengeState } from './SkillChallengeState.js';
 import { SkillChallengeFeatHooks } from './SkillChallengeFeatHooks.js';
 import { SkillChallengeStore } from './SkillChallengeStore.js';
+import { SWSEChat } from '/systems/foundryvtt-swse/scripts/chat/swse-chat.js';
 
 function cleanString(value, fallback = '') {
   const text = String(value ?? '').trim();
@@ -101,12 +102,8 @@ async function renderReviewCard(data = {}) {
 
 async function createReviewMessage({ content, actor = null, rollContext = {}, challengeOptions = [] } = {}) {
   const whisper = gmUserIds();
-  const messageData = {
-    user: globalThis.game?.user?.id,
-    speaker: globalThis.ChatMessage?.getSpeaker?.({ actor }) ?? {},
-    content,
-    whisper,
-    flags: {
+  // F-SKL-005: posted through SWSEChat (the single chat authority); speaker comes from the actor, whispered to the GMs
+  const flags = {
       swse: {
         skillChallengeReviewCard: true,
         skillChallengeRollContext: {
@@ -121,10 +118,9 @@ async function createReviewMessage({ content, actor = null, rollContext = {}, ch
         },
         skillChallengeIds: challengeOptions.map(challenge => challenge.id)
       }
-    }
-  };
+    };
 
-  return globalThis.ChatMessage?.create?.(messageData);
+  return SWSEChat.postHTML({ content, actor, whisper, flags });
 }
 
 /**

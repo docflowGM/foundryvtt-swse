@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+registerFoundryPathLoader(); installFoundryShimGlobals();
+globalThis.foundry.applications = globalThis.foundry.applications ?? {};
+globalThis.foundry.applications.api = globalThis.foundry.applications.api ?? { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} };
+globalThis.foundry.applications.handlebars = { renderTemplate: async () => '<div>review</div>' };
+globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
+globalThis.CONST = globalThis.CONST ?? {}; globalThis.CONST.CHAT_MESSAGE_STYLES = globalThis.CONST.CHAT_MESSAGE_STYLES ?? { OTHER: 0 };
+globalThis.game = { user: { id: 'u1', isGM: false }, users: [{ id: 'gm1', isGM: true }, { id: 'p1', isGM: false }] };
+// F-SKL-005: the GM review card is posted through SWSEChat (whispered to GMs, flags preserved), not a raw ChatMessage.create call.
+const created = [];
+globalThis.ChatMessage = { create: async (d) => { created.push(d); return d; }, getSpeaker: () => ({ alias: 'Actor' }) };
+const { SkillChallengeRollAdapter } = await import('../scripts/engine/skill-challenges/SkillChallengeRollAdapter.js');
+const { SkillChallengeStore } = await import('../scripts/engine/skill-challenges/SkillChallengeStore.js');
+SkillChallengeStore.getActiveChallenges = async () => [{ id: 'c1', name: 'Chase', primarySkills: [], secondarySkills: [], successes: 0, failures: 0 }];
+const msg = await SkillChallengeRollAdapter.postRollReviewCardFromSkillRoll({ skillSlug: 'acrobatics', skillLabel: 'Acrobatics', total: 17, actorId: 'A1', actorName: 'Runner' });
+assert.ok(msg, 'a card is posted');
+assert.equal(created.length, 1);
+assert.deepEqual(created[0].whisper, ['gm1'], 'whispered to GMs only');
+assert.equal(created[0].flags.swse.skillChallengeReviewCard, true);
+assert.deepEqual(created[0].flags.swse.skillChallengeIds, ['c1']);
+assert.equal(created[0].content, '<div>review</div>');
+console.log('skill-challenge-review-card-swse-chat OK');
