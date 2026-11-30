@@ -19,7 +19,6 @@ const found = walk(join(root, 'scripts')).filter((f) => PATTERNS.some((re) => re
 // (The legacy Dark/Light Side talent planners were retired; see class-force-v2-legacy-talent-retirement.test.mjs.)
 const CLASSIFIED = {
   'scripts/governance/actor-engine/point-ledgers.js': 'V2_INTERNAL', // 3N-AE.4: Force/Destiny ledger operations extracted from ActorEngine (persist only via engine.updateActor)
-  'scripts/actors/base/swse-actor-base.js': 'REGAIN_OR_RESET',
   'scripts/ui/shell/gm/controllers/GMWorkspaceSurfaceController.js': 'REGAIN_OR_RESET',
   'scripts/domain/followers/follower-species-materialization.js': 'REGAIN_OR_RESET',
   'scripts/sheets/v2/actor-sheet-base.js': 'REGAIN_OR_RESET',
@@ -47,9 +46,9 @@ let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 }
 {
   // The cut-over sites must stay clean: none of them may reappear in the scan.
-  for (const f of ['scripts/engine/combat/combat-executor.js', 'scripts/engine/combat/weapons-engine.js', 'scripts/engine/abilities/active/active-adapter.js', 'scripts/engine/combat/threshold-engine.js']) assert.ok(!found.includes(f), `${f} must not write the Force Point balance directly`);
+  for (const f of ['scripts/actors/base/swse-actor-base.js', 'scripts/engine/combat/combat-executor.js', 'scripts/engine/combat/weapons-engine.js', 'scripts/engine/abilities/active/active-adapter.js', 'scripts/engine/combat/threshold-engine.js']) assert.ok(!found.includes(f), `${f} must not write the Force Point balance directly`);
   const alchemy = readFileSync(join(root, 'scripts/apps/force-alchemy/force-alchemy-mechanics-service.js'), 'utf8');
   assert.doesNotMatch(alchemy, /updates\['system\.forcePoints\.value'\]/);
-  ok('Decision A cut-over sites (executor, attunement, ActiveAdapter, threshold, Force Alchemy FP part) stay free of direct balance writes');
+  ok('Decision A cut-over sites (actor-base regain (F-ACT-010), executor, attunement, ActiveAdapter, threshold, Force Alchemy FP part) stay free of direct balance writes');
 }
 console.log(`class-force-v2-direct-fp-writer-classification: ${n} checks passed`);
