@@ -4736,7 +4736,7 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4744,10 +4744,14 @@
     "B-ABL F-ABL-002",
     "combat domain contract"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "823b68d03"
+   ],
+   "tests": [
+    "tests/late-bound-actor-engine-writers.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": " || 2026-11-30: one loop closer removed (hardening.js no longer imports ActorEngine); cycle 17 -> 13 files."
+   "notes": " || 2026-11-30: one loop closer removed (hardening.js no longer imports ActorEngine); cycle 17 -> 13 files. || 2026-11-30: the static import cycle is gone (census: staticImportCycles 0, filesInStaticCycles 0; ratchet limits lowered). Cutters: hardening.js lost its ActorEngine import (earlier), RageEngine/skill-state/MissingPrereqsTracker resolve ActorEngine late (dynamic import inside their async writers), and WeaponsEngine's two pass-through breakdown getters moved to ui/weapon-tooltip.js (their only consumer). Remaining graph facts: dynamic-import edges still form cycles in the all-edges graph (e.g. holonet/games/store, combat rolls); those are not static cycles and are tracked under F-X-002. Suite 956/956."
   },
   {
    "id": "F-ACT-013",
