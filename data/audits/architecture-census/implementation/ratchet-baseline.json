@@ -5,9 +5,9 @@
  "aggregate": {
   "staticImportCycles": 1,
   "filesInStaticCycles": 17,
-  "unreachableRuntimeModules": 312,
+  "unreachableRuntimeModules": 307,
   "testOnlyRuntimeModules": 180,
-  "exactFunctionCloneGroupsRuntime": 20,
+  "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,
   "chatMessageCreateOutsideSwseChat": 3,
   "runtimeDirectDocumentWriteSites": 171

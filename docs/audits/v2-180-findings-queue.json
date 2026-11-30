@@ -1,0 +1,3544 @@
+{
+ "baselineCounts": {
+  "OPEN": 141,
+  "PARTIALLY_COMPLETE_BLOCKED": 28,
+  "OWNER_DECISION_REQUIRED": 11
+ },
+ "queue": [
+  {
+   "id": "F-ACT-001",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "18-file static import cycle between derived calculators, combat-roll-math/combat-stat-rules, ModifierEngine and ActorEngine",
+   "requiredCorrection": "Split read helpers from writers at the four pivots: move warnIfMixedTracks out of utils/hardening.js (or make hardening import ActorEngine lazily only in its restore helper); split RageEngine predicates (read) from rage start/end (write); split SkillState reads from its ActorEngine writes; have missing-prereqs-tracker receive ActorEngine by injection. Separately break ModifierEngine -> WeaponsEngine by having WeaponsEngine register weapon modifiers as a ModifierEngine source (inversion) rather than ModifierEngine importing it (global CR-05).",
+   "evidence": [
+    "scripts/actors/derived/level-split.js:1",
+    "scripts/utils/hardening.js:16",
+    "scripts/governance/actor-engine/actor-engine.js:9",
+    "scripts/engine/effects/modifiers/ModifierEngine.js:19",
+    "scripts/engine/combat/weapons-engine.js:16",
+    "scripts/engine/combat/combat-roll-math.js:36",
+    "scripts/engine/combat/combat-roll-math.js:37",
+    "scripts/engine/species/rage-engine.js:12",
+    "scripts/engine/progression/skills/skill-state.js:9",
+    "scripts/governance/integrity/missing-prereqs-tracker.js:26",
+    "scripts/governance/actor-engine/actor-engine.js:14"
+   ],
+   "dependencies": [
+    "B-ABL F-ABL-002",
+    "combat domain contract"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Add a census check asserting the derived-calculator subgraph has no path to actor-engine.js; existing derived golden tests must stay green."
+  },
+  {
+   "id": "F-ACT-003",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "Five parallel plan-application entry points with different plan shapes",
+   "requiredCorrection": "Declare applyMutationPlan canonical (C-ACT-3). Delete applyDelta (legacy C, no caller) after owner confirmation; express apply() adoption plans and applyProgression packets as builders that emit applyMutationPlan plans, keeping their validation.",
+   "evidence": [
+    "scripts/governance/actor-engine/actor-engine.js:1103",
+    "scripts/governance/actor-engine/actor-engine.js:1277",
+    "scripts/governance/actor-engine/actor-engine.js:2871",
+    "scripts/governance/actor-engine/actor-engine.js:3123",
+    "scripts/governance/actor-engine/actor-engine.js:3259"
+   ],
+   "dependencies": [
+    "progression domain contract (finalize-integration.js)"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Parity tests for adoption (character-like-sheet.js:3282) and progression packet before/after rerouting."
+  },
+  {
+   "id": "F-ACT-004",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "A-03 probe hits are sanctioned in-memory derived writers (path conflict only)",
+   "requiredCorrection": "Move computeXpDerived to scripts/actors/derived/xp-derived.js (pure) and keep applyXP in progression; amend A-03 to name ActorEngine._applyDerivedUpdates as the sanctioned fold. Owner decides the A-03 wording.",
+   "evidence": [
+    "scripts/engine/progression/xp-engine.js:106",
+    "scripts/engine/progression/xp-engine.js:123",
+    "scripts/governance/actor-engine/actor-engine.js:157",
+    "scripts/governance/actor-engine/actor-engine.js:165",
+    "scripts/actors/v2/base-actor.js:111"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Existing XP display tests; add a test that computeXpDerived has no ActorEngine import."
+  },
+  {
+   "id": "F-ACT-005",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "A-02/A-10 probe hits in actor-core: legitimate, false positive, or owner exception (character reset credits)",
+   "requiredCorrection": "No code change for actor-utils/swse-actor-base/sidebar sites; add probe allow-list entries. Character reset: owner decides whether a blank-slate reset is an A-10 exception; if yes, move the reset payload into an ActorEngine/progression reset service and comment it.",
+   "evidence": [
+    "scripts/utils/actor-utils.js:281",
+    "scripts/utils/actor-utils.js:319",
+    "scripts/utils/actor-utils.js:397",
+    "scripts/actors/base/swse-actor-base.js:145",
+    "scripts/infrastructure/hooks/actor-sidebar-controls.js:125",
+    "scripts/sheets/v2/actor-sheet-base.js:1958"
+   ],
+   "dependencies": [
+    "B-store-economy"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-ACT-009",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "Dual flag scope: setFlag(\"swse\") is remapped to \"foundryvtt-swse\" while most reads use flags.swse",
+   "requiredCorrection": "Inventory keys written through each path (census of setFlag scope + flags.swse writes) and pick one namespace; until then, require ActorEngine flag helpers and getFlag for reads. Owner decision on the canonical scope.",
+   "evidence": [
+    "scripts/actors/base/swse-actor-base.js:446",
+    "scripts/actors/base/swse-actor-base.js:463",
+    "scripts/governance/actor-engine/actor-engine.js:4133",
+    "scripts/governance/actor-engine/actor-engine.js:77"
+   ],
+   "dependencies": [
+    "B-MIG (data migration of flags)"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Per-key round-trip tests write via each path and read via each accessor."
+  },
+  {
+   "id": "F-ACT-011",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "Passive ability re-registration runs 2-3 times per mutation",
+   "requiredCorrection": "Instrument with ActorPerfDiagnostics counters; if confirmed, remove the three hook registrations (keep prepare-phase registration).",
+   "evidence": [
+    "scripts/actors/v2/base-actor.js:79",
+    "scripts/infrastructure/hooks/actor-hooks.js:70",
+    "scripts/infrastructure/hooks/actor-hooks.js:122",
+    "scripts/infrastructure/hooks/actor-hooks.js:146"
+   ],
+   "dependencies": [
+    "B-ABL"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Counter-based test: one registration per update."
+  },
+  {
+   "id": "F-ACT-012",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "Unreachable actor-core modules",
+   "requiredCorrection": "Delete the four orphans (legacy C). hp-recompute-hooks: owner decides wire vs delete (U-ACT-01).",
+   "evidence": [
+    "scripts/actors/vehicle/swse-vehicle-handler.js:1",
+    "scripts/engine/core/HydrationGuarantee.js:1",
+    "scripts/apps/actor-creation-entry-dialog.js:1",
+    "scripts/utils/hp-utils.js:1",
+    "scripts/governance/actor-engine/hp-recompute-hooks.js:3"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI after removal."
+  },
+  {
+   "id": "F-ACT-013",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "actor-engine.js (4,890 lines) mixes the mutation gate, resource ledgers, canonical-shape normalizers and plan engines",
+   "requiredCorrection": "Extract internal seams (not new authorities): ledger module (FP/Destiny), plan executor (applyMutationPlan + rollback), shape normalizer (moves to governance/mutation/mutation-normalization-service.js which already exists). Keep the ActorEngine public API unchanged.",
+   "evidence": [
+    "scripts/governance/actor-engine/actor-engine.js:41",
+    "scripts/governance/actor-engine/actor-engine.js:2116",
+    "scripts/governance/actor-engine/actor-engine.js:2466",
+    "scripts/governance/actor-engine/actor-engine.js:3259",
+    "scripts/governance/actor-engine/actor-engine.js:4374",
+    "scripts/governance/actor-engine/actor-engine.js:4623"
+   ],
+   "dependencies": [
+    "docs/audits/actor-engine-extraction-plan.md"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing 353 CI tests that import ActorEngine."
+  },
+  {
+   "id": "F-ACT-014",
+   "status": "OPEN",
+   "domain": "actor-core",
+   "priority": 1,
+   "title": "Documentation consolidation candidates for actor-core",
+   "requiredCorrection": "Link the audits from this contract; correct ARCHITECTURE.md path (CR-ACT-01). Do not delete; extraction-plan contains unfinished tasks.",
+   "evidence": [
+    "docs/architecture/ARCHITECTURE.md:113",
+    "docs/architecture/ENGINE-ARCHITECTURE.md:21"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-GOV-002",
+   "status": "OPEN",
+   "domain": "governance",
+   "priority": 1,
+   "title": "55 unreachable governance modules",
+   "requiredCorrection": "Delete enforcement-core, v2-comprehensive-audit, mutation-path-guard, sovereignty-enforcement, transaction-verification, integrity-wiring/import-graph/mutation-path validators (legacy C; superseded by the census). Investigate as UNIMPLEMENTED: sentinel layers (U-GOV-02), governance/ui integrity dashboard/banner, actor-repair-engine, world-integrity-sweep, audit-trail, export-marking. Owner decides wire vs delete per cluster.",
+   "evidence": [
+    "scripts/governance/sentinel/enforcement-core.js:1",
+    "scripts/governance/sentinel/v2-comprehensive-audit.js:1",
+    "scripts/governance/sentinel/appv2-auditor.js:1",
+    "scripts/governance/sentinel/migration-auditor.js:1",
+    "scripts/governance/sentinel/tab-diagnostics.js:1",
+    "scripts/governance/sentinel/sentinel-layout-contract.js:1",
+    "scripts/governance/sentinel/sentinel-layout-debugger.js:1",
+    "scripts/governance/sentinel/sentinel-layout-evaluator.js:1",
+    "scripts/governance/mutation-adapter.js:1",
+    "scripts/governance/sentinel/appv2-interaction-auditor.js:1",
+    "scripts/governance/ui/slot-resolution-flow.js:1",
+    "scripts/governance/sentinel/layers/combat-layer.js:1",
+    "scripts/governance/ui/rebuild-orchestrator.js:1",
+    "scripts/governance/mutation/batch-1-validation.js:1",
+    "scripts/governance/sentinel/sovereignty-enforcement.js:1",
+    "scripts/governance/sentinel/sentry.js:1",
+    "scripts/validation/archetype-validator.js:1",
+    "scripts/contracts/diagnostic-mode.js:1",
+    "scripts/governance/sentinel/enforcement/integrity-wiring-validator.js:1",
+    "scripts/governance/ui/integrity-dashboard.js:1",
+    "scripts/governance/sentinel/sentinel-reporter.js:1",
+    "scripts/governance/sentinel/css-auditor.js:1",
+    "scripts/engine/repair/actor-repair-engine.js:1",
+    "scripts/governance/audit/audit-trail.js:1",
+    "scripts/governance/governance-integration.js:1",
+    "scripts/governance/sentinel/investigator.js:1",
+    "scripts/governance/sentinel/sentinel-template-integrity.js:1",
+    "scripts/engine/integrity/world-integrity-sweep.js:1",
+    "scripts/governance/sentinel/sentinel-css-contract.js:1",
+    "scripts/governance/integrity/prerequisite-integrity-tests.js:1"
+   ],
+   "dependencies": [
+    "B-INF"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI after each deletion batch."
+  },
+  {
+   "id": "F-GOV-004",
+   "status": "OPEN",
+   "domain": "governance",
+   "priority": 1,
+   "title": "Prerequisite integrity evaluation runs on every recalcAll",
+   "requiredCorrection": "Instrument with ActorPerfDiagnostics; then run only when items changed or when Sentinel is enabled.",
+   "evidence": [
+    "scripts/governance/actor-engine/actor-engine.js:324",
+    "scripts/governance/actor-engine/actor-engine.js:417"
+   ],
+   "dependencies": [
+    "B-ACT"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Counter test: flag-only update does not run integrity evaluation."
+  },
+  {
+   "id": "F-GOV-005",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "governance",
+   "priority": 1,
+   "title": "Unbounded SentinelSourceMapper cache; duplicated CSS auditor",
+   "requiredCorrection": "Bound the cache (LRU, e.g. 500 entries). Delete both css-auditor copies or keep one under tools/.",
+   "evidence": [
+    "scripts/governance/sentinel/sentinel-source-mapper.js:16",
+    "scripts/governance/sentinel/sentinel-source-mapper.js:83",
+    "scripts/core/css-auditor.js:115",
+    "scripts/governance/sentinel/css-auditor.js:116"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-GOV-007",
+   "status": "OPEN",
+   "domain": "governance",
+   "priority": 1,
+   "title": "Documentation candidates",
+   "requiredCorrection": "Rewrite ARCHITECTURE \u00a7V to reference this contract once U-GOV-01 is decided; keep the governance/ docs as UI standards (they belong to ui-shell).",
+   "evidence": [
+    "docs/architecture/ARCHITECTURE.md:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-GAM-001",
+   "status": "OPEN",
+   "domain": "games",
+   "priority": 2,
+   "title": "Holonet invites use wagerProfile.mode 'credit-buy-in', which escrow does not recognize, so PvP wagers are never escrowed",
+   "requiredCorrection": "Owner confirms PvP credit wagers are wanted. Then have Holonet call a games-owned createInviteSession() that builds the wager profile via GameCreditEscrowService.buildCreditWagerProfile and applies the settings, and call prepareEscrow at acceptance.",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js:2557",
+    "scripts/games/wagers/game-credit-escrow-service.js:78",
+    "scripts/games/wagers/game-credit-escrow-service.js:665"
+   ],
+   "dependencies": [
+    "F-GAM-002"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Unit test: an invite with a buy-in produces isCreditWager === true and escrow at accept."
+  },
+  {
+   "id": "F-GAM-002",
+   "status": "OPEN",
+   "domain": "games",
+   "priority": 2,
+   "title": "Wager atomicity is a compensating saga, not one transaction",
+   "requiredCorrection": "Owner decides whether compensating sagas satisfy 'atomic where possible'. If not, add a TransactionEngine multi-actor adjustment (all deltas validated, applied and verified as one operation), shared with Holonet payouts (F-HOL-002). At minimum, persist an 'escrowing' state with the escrowId before the first debit.",
+   "evidence": [
+    "scripts/games/wagers/game-credit-escrow-service.js:100",
+    "scripts/games/wagers/game-credit-escrow-service.js:379",
+    "scripts/games/wagers/game-credit-escrow-service.js:765",
+    "scripts/games/wagers/game-credit-escrow-service.js:820"
+   ],
+   "dependencies": [
+    "F-HOL-002"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "tests/ti4c0-g22-wager-refund-replay.test.mjs, plus an interrupted-escrow test."
+  },
+  {
+   "id": "F-GAM-005",
+   "status": "OPEN",
+   "domain": "games",
+   "priority": 2,
+   "title": "Mutual games<->holonet dependency; Holonet is a second session creator",
+   "requiredCorrection": "Expose one games-owned invite API (see F-GAM-001) and have games emit hooks that Holonet listens to instead of importing it.",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js:2543",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:2665"
+   ],
+   "dependencies": [
+    "F-GAM-001"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Census dependency recount."
+  },
+  {
+   "id": "F-GAM-006",
+   "status": "OPEN",
+   "domain": "games",
+   "priority": 2,
+   "title": "All game sessions in one world-setting array rewritten on every move",
+   "requiredCorrection": "Hypothesis: measure payload size. Add a write queue (as HolonetStorage does) and prune finished sessions.",
+   "evidence": [
+    "scripts/games/game-session-store.js:90",
+    "scripts/games/game-session-store.js:103"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "none"
+  },
+  {
+   "id": "F-HOL-001",
+   "status": "OPEN",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "holonet-messenger-service.js mixes seven responsibilities in 7,055 SLOC",
+   "requiredCorrection": "Extract S6 first (pure, lowest risk), then S3 and S2, then S4/S5 after F-HOL-002 is decided. Keep HolonetMessengerService as a thin facade so the 19 consumers are unchanged.",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js:1450",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:4421",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:1930",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:6421"
+   ],
+   "dependencies": [
+    "F-HOL-002",
+    "F-HOL-003"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing ti4c0-g16/g26 and gm-holonet-* tests plus per-seam unit tests."
+  },
+  {
+   "id": "F-HOL-002",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "Trade/payout rollback is a parallel atomicity engine using whole-actor overwrite and item delete-and-recreate",
+   "requiredCorrection": "Owner decision. (a) Move multi-actor trade/payout settlement into a TransactionEngine operation (e.g. extend executeMutationTransaction to multi-actor plans) that uses targeted inverse operations and exact verification. (b) Minimum fix: restore only the fields and items the operation touched, use keepId:true, and verify the result.",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js:6191",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:6240",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:6257",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:6267",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:6300",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:1586"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test: forced failure mid-trade; assert item ids unchanged and unrelated actor fields untouched after rollback."
+  },
+  {
+   "id": "F-HOL-003",
+   "status": "OPEN",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "Party Fund is a credit pool and ledger outside TransactionEngine",
+   "requiredCorrection": "Owner decides whether the Party Fund becomes a TransactionEngine-managed account (one ledger, atomic with actor deltas) or is a documented A-10 exception. Until then, no new Party Fund writers.",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js:213",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:219",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:1445",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:5229",
+    "docs/audits/swse-rules-decisions-pending.md:2099"
+   ],
+   "dependencies": [
+    "F-HOL-002"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "tests/ti4c0-g26-party-fund-integrity.test.mjs"
+  },
+  {
+   "id": "F-HOL-004",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "Droid/ship/follower HP emitters test flattened keys and never fire",
+   "requiredCorrection": "Technical defect fix: use foundry.utils.hasProperty(changes, 'system.hp.value'), gate to a single client (the active GM), and verify the droid and owner predicates against the V2 schema.",
+   "evidence": [
+    "scripts/holonet/emitters/droid-emitter.js:42",
+    "scripts/holonet/emitters/ship-emitter.js:42",
+    "scripts/holonet/emitters/follower-emitter.js:160"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Unit test calling onUpdateActor with an expanded diff."
+  },
+  {
+   "id": "F-HOL-005",
+   "status": "OPEN",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "Direct actor flag writes for intel locker and presence",
+   "requiredCorrection": "Same owner decision as F-MEN-001 / F-GAL-003 (metadata flag exception class vs ActorEngine flag path without recalc).",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-intel-service.js:1010",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:1675"
+   ],
+   "dependencies": [
+    "F-MEN-001"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Source guard."
+  },
+  {
+   "id": "F-HOL-007",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "Unreachable badge service/renderer, delivery-state and barrels",
+   "requiredCorrection": "Investigate the badge service against the shell unread badge; if superseded, delete it (C). Delete the barrels.",
+   "evidence": [
+    "scripts/holonet/services/holonet-badge-service.js:1",
+    "scripts/holonet/index.js:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Full suite."
+  },
+  {
+   "id": "F-HOL-008",
+   "status": "OPEN",
+   "domain": "holonet",
+   "priority": 2,
+   "title": "All records and threads stored as two world-setting arrays rewritten per message",
+   "requiredCorrection": "Hypothesis: instrument the setting payload size and write latency in a long campaign. If material, shard by thread or move to JournalEntry documents.",
+   "evidence": [
+    "scripts/holonet/subsystems/holonet-storage.js:60",
+    "scripts/holonet/subsystems/holonet-storage.js:163",
+    "scripts/holonet/subsystems/holonet-storage.js:208"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "none"
+  },
+  {
+   "id": "F-STO-002",
+   "status": "OPEN",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "LedgerService credit-delta plans applied outside TransactionEngine",
+   "requiredCorrection": "Route lightsaber construction through TE.executeMutationTransaction(context owned-customization, verify=saber present). Delete or reroute the dormant writers when CUS cleanup happens (see F-CUS findings).",
+   "evidence": [
+    "scripts/engine/crafting/lightsaber-construction-engine.js:617",
+    "scripts/engine/crafting/lightsaber-construction-engine.js:634",
+    "scripts/engine/customization/install-remove-engine.js:133",
+    "scripts/engine/customization/install-remove-engine.js:240",
+    "scripts/engine/customization/structural-change-engine.js:88",
+    "scripts/engine/customization/structural-change-engine.js:192",
+    "scripts/engine/crafting/modification-intent-builder.js:231",
+    "scripts/engine/upgrades/UpgradeService.js:707"
+   ],
+   "dependencies": [
+    "F-STO-001 (create/add rollback semantics)"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Static guard: buildCreditDelta only imported by TE (ti4a-authority-inventory ratchet); lightsaber construction ledger record test."
+  },
+  {
+   "id": "F-STO-003",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "Force Alchemy charges credits through ActorEngine with its own compensation",
+   "requiredCorrection": "Owner decision whether crafting costs are TE scope; if yes, add an allowed TE context and charge through executeCreditAdjustment/executeMutationTransaction, keeping DSP/FP handling in Force.",
+   "evidence": [
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:77",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:441",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:443"
+   ],
+   "dependencies": [
+    "force domain contract"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Existing class-force-v2-alchemy-atomicity must stay green."
+  },
+  {
+   "id": "F-STO-004",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "Progression credit grants outside TE; GRANT_CREDITS writes credits before its idempotency record",
+   "requiredCorrection": "Minimum: write credits and progressionHistory in one ActorEngine.updateActor call (idempotency). Then owner decides whether grants go through TE.executeCreditAdjustment with a progression context.",
+   "evidence": [
+    "scripts/engine/abilities/progression/progression-event-processor.js:374",
+    "scripts/engine/abilities/progression/progression-event-processor.js:383",
+    "scripts/engine/abilities/progression/progression-event-processor.js:409",
+    "scripts/engine/progression/engine/equipment-engine.js:68",
+    "scripts/engine/progression/engine/equipment-engine.js:231",
+    "scripts/apps/progression-framework/steps/summary-step.js:1786"
+   ],
+   "dependencies": [
+    "progression domain contract"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Inject failure on history write; assert no double grant on retry."
+  },
+  {
+   "id": "F-STO-005",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "Sheet credit add/subtract and raw system.credits form fields bypass the TE ledger",
+   "requiredCorrection": "Owner decision: (a) route the add-credits button through TE.executeCreditAdjustment (ledger + lock), (b) keep direct field editing as a documented GM/owner override.",
+   "evidence": [
+    "scripts/sheets/v2/character-like-sheet.js:6083",
+    "scripts/sheets/v2/character-like-sheet.js:6087",
+    "scripts/sheets/v2/character-like-sheet.js:656",
+    "scripts/sheets/v2/character-sheet/form.js:111",
+    "templates/actors/character/v2/partials/inventory-panel.hbs:11"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Ledger record present after sheet adjustment."
+  },
+  {
+   "id": "F-STO-006",
+   "status": "OPEN",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "Store cart and saved-for-later persisted by direct actor.setFlag from UI (A-08 hit is a false positive)",
+   "requiredCorrection": "Use ActorEngine.updateActor (or a StoreEngine.persistCart helper) and clone the flag array before modifying.",
+   "evidence": [
+    "scripts/apps/store/store-main.js:1040",
+    "scripts/apps/store/store-main.js:1427",
+    "scripts/apps/store/store-main.js:1437"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Saved-for-later persists after reopen."
+  },
+  {
+   "id": "F-STO-008",
+   "status": "OPEN",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "Store view switches re-render the whole app; Holopad caches live SWSEStore instances",
+   "requiredCorrection": "Instrument render count/time per view switch; if significant, extract a StoreSessionModel (cart, filters, view) used by both window and Holopad, render partials.",
+   "evidence": [
+    "scripts/apps/store/store-main.js:1448",
+    "scripts/apps/store/store-main.js:1493",
+    "scripts/ui/shell/StoreSurfaceService.js:44",
+    "scripts/ui/shell/StoreSurfaceService.js:597"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "n/a"
+  },
+  {
+   "id": "F-STO-009",
+   "status": "OPEN",
+   "domain": "store-economy",
+   "priority": 2,
+   "title": "Transaction-integrity evidence partly stale",
+   "requiredCorrection": "Keep docs; add a status note pointing to B-STO; do not delete.",
+   "evidence": [
+    "docs/audits/transaction-integrity/authority-and-call-path-map.md:45",
+    "docs/audits/transaction-integrity/tx-remediation-ledger.md:145",
+    "docs/audits/transaction-integrity/ti4-c0-closure-report.md:41"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "n/a"
+  },
+  {
+   "id": "F-ABL-002",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "abilities-effects",
+   "priority": 3,
+   "title": "Lineage credit awards bypass TransactionEngine and SWSEChat",
+   "requiredCorrection": "Replace _applyCreditsUpdate with TransactionEngine.executeCreditAdjustment (grant, source = ability) and _notifyCreditsGranted with SWSEChat (or the store receipt hook swseCreditGrantComplete which already renders a card, scripts/chat/store-receipt-chat.js:414). Amount and trigger unchanged.",
+   "evidence": [
+    "scripts/engine/abilities/progression/progression-event-processor.js:325",
+    "scripts/engine/abilities/progression/progression-event-processor.js:374",
+    "scripts/engine/abilities/progression/progression-event-processor.js:405",
+    "scripts/engine/abilities/progression/progression-event-processor.js:409",
+    "scripts/engine/abilities/progression/progression-event-processor.js:422"
+   ],
+   "dependencies": [
+    "B-store-economy",
+    "B-CHT"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Test: lineage grant creates one TransactionEngine adjustment and no direct updateActor credit write."
+  },
+  {
+   "id": "F-ABL-004",
+   "status": "OPEN",
+   "domain": "abilities-effects",
+   "priority": 3,
+   "title": "Dead legacy rule framework including a D&D critical-confirmation rule",
+   "requiredCorrection": "Delete scripts/engine/rules/** (legacy C). Delete rollCriticalConfirmation/getCriticalConfirmBonus (ROL F-ROL-002). Retiring the CRITICAL_CONFIRM_BONUS rule type requires confirming no item data uses it (packs grep found none).",
+   "evidence": [
+    "scripts/engine/rules/modules/core/critical-confirm-bonus-rule.js:26",
+    "scripts/engine/execution/rules/rule-enum.js:78",
+    "scripts/combat/utils/combat-utils.js:104",
+    "scripts/rolls/roll-config.js:2185"
+   ],
+   "dependencies": [
+    "B-ROL F-ROL-002"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI; pack scan for CRITICAL_CONFIRM_BONUS."
+  },
+  {
+   "id": "F-ABL-005",
+   "status": "OPEN",
+   "domain": "abilities-effects",
+   "priority": 3,
+   "title": "DerivedOverrideEngine computes HALF_LEVEL and ability mod independently of actor-core helpers",
+   "requiredCorrection": "Delegate _getAbilityMod to derived attributes only and leave HALF_LEVEL unimplemented (throw/deny) until a feature needs it; which level (heroic vs character) a generic HALF_LEVEL means is a rules question to raise at that time.",
+   "evidence": [
+    "scripts/engine/abilities/passive/derived-override-engine.js:149",
+    "scripts/engine/abilities/passive/derived-override-engine.js:177",
+    "scripts/actors/derived/level-split.js:68"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Unit test for ABILITY_MOD override."
+  },
+  {
+   "id": "F-ABL-006",
+   "status": "OPEN",
+   "domain": "abilities-effects",
+   "priority": 3,
+   "title": "Unreachable abilities-effects modules",
+   "requiredCorrection": "Delete orphans with static proof (legacy C). Investigate effect-sanitizer (preCreate/preUpdate hooks were intended sanitation) and destiny-effects (Destiny effects UI) as UNIMPLEMENTED integrations before deleting; owner decides.",
+   "evidence": [
+    "scripts/engine/effects/modifiers/ModifierEngine.js:383",
+    "scripts/core/effect-sanitizer.js:81",
+    "scripts/governance/sentinel/v2-comprehensive-audit.js:1"
+   ],
+   "dependencies": [
+    "B-INF"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI."
+  },
+  {
+   "id": "F-ABL-008",
+   "status": "OPEN",
+   "domain": "abilities-effects",
+   "priority": 3,
+   "title": "ModifierEngine (2,085 lines) holds source collectors for every domain",
+   "requiredCorrection": "Introduce a source-registration seam (ModifierSourceRegistry) and move each collector next to its domain; ModifierEngine iterates registered sources. Keep output order and stacking identical.",
+   "evidence": [
+    "scripts/engine/effects/modifiers/ModifierEngine.js:14",
+    "scripts/engine/effects/modifiers/ModifierEngine.js:342",
+    "scripts/engine/effects/modifiers/ModifierEngine.js:1170",
+    "scripts/engine/effects/modifiers/ModifierEngine.js:1640"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-001"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "modifier-total-breakdown-parity and signature-reuse tests unchanged."
+  },
+  {
+   "id": "F-ABL-009",
+   "status": "OPEN",
+   "domain": "abilities-effects",
+   "priority": 3,
+   "title": "Documentation consolidation candidates",
+   "requiredCorrection": "Link; correct ACTIVE-GUIDE reference. Do not delete.",
+   "evidence": [
+    "scripts/engine/abilities/active/ACTIVE-GUIDE.md:137"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-ROL-001",
+   "status": "OPEN",
+   "domain": "rolls",
+   "priority": 3,
+   "title": "Local skill-total formulas in the rolls domain",
+   "requiredCorrection": "Delete calculateSkillModifier (dead). Make the UTF dialog base read the derived UTF total plus an explicit breakdown (the comment says duplicate passive effects were the reason; fix duplication in the derived pipeline instead - see F-ACT-015). Custom skills: compute in the derived pipeline; the half-level source is a deferred rules question (deferredRules).",
+   "evidence": [
+    "scripts/rolls/roll-config.js:732",
+    "scripts/rolls/roll-config.js:749",
+    "scripts/rolls/roll-config.js:753",
+    "scripts/rolls/custom-skill-roller.js:27",
+    "scripts/rolls/custom-skill-roller.js:35",
+    "scripts/rolls/skills.js:423"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-015"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Parity tests: dialog base == derived total for every skill incl. UTF; custom skill fixtures."
+  },
+  {
+   "id": "F-ROL-003",
+   "status": "OPEN",
+   "domain": "rolls",
+   "priority": 3,
+   "title": "Unreachable roll modules",
+   "requiredCorrection": "Delete V1 helpers (legacy C). Keep test-only expression modules only if they are planned (UNIMPLEMENTED) - owner decides; otherwise delete with their tests.",
+   "evidence": [
+    "scripts/rolls/dice.js:2",
+    "scripts/rolls/defenses.js:9",
+    "scripts/rolls/force-powers.js:8"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI."
+  },
+  {
+   "id": "F-ROL-004",
+   "status": "OPEN",
+   "domain": "rolls",
+   "priority": 3,
+   "title": "roll-config.js mixes dialog UI, rule fallbacks, history, hooks and dead mechanics",
+   "requiredCorrection": "Seams: roll-dialog-model (presentation), roll-history, roll-hooks; base totals delegate to actor-core/combat; delete dead mechanics.",
+   "evidence": [
+    "scripts/rolls/roll-config.js:67",
+    "scripts/rolls/roll-config.js:672",
+    "scripts/rolls/roll-config.js:746",
+    "scripts/rolls/roll-config.js:2090",
+    "scripts/rolls/roll-config.js:2168"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing roll tests."
+  },
+  {
+   "id": "F-ROL-005",
+   "status": "OPEN",
+   "domain": "rolls",
+   "priority": 3,
+   "title": "Global hooks invalidate TalentBonusCache on every actor/item change",
+   "requiredCorrection": "Key TalentBonusCache by the derived generation/signature and drop the hooks; instrument hit rate first.",
+   "evidence": [
+    "scripts/rolls/roll-config.js:2090",
+    "scripts/rolls/roll-config.js:2099"
+   ],
+   "dependencies": [
+    "B-ACT"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Cache hit-rate counter test."
+  },
+  {
+   "id": "F-DAT-001",
+   "status": "OPEN",
+   "domain": "data-registries",
+   "priority": 4,
+   "title": "PrerequisiteChecker computes total level and BAB locally",
+   "requiredCorrection": "Read BAB from system.derived.bab (single path) for committed actors and from the pending/draft projection for drafts; read level via level-split getTotalLevel. Keep the draft fallback behaviour behind an explicit \"draft\" input.",
+   "evidence": [
+    "scripts/data/prerequisite-checker.js:3060",
+    "scripts/data/prerequisite-checker.js:3072",
+    "scripts/data/prerequisite-checker.js:3076",
+    "scripts/data/prerequisite-checker.js:3094",
+    "scripts/data/prerequisite-checker.js:3110"
+   ],
+   "dependencies": [
+    "B-ACT",
+    "progression contract"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Prereq tests with stale system.bab > derived.bab must fail the check; draft actor tests unchanged."
+  },
+  {
+   "id": "F-DAT-002",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "data-registries",
+   "priority": 4,
+   "title": "Unreachable data-registries modules",
+   "requiredCorrection": "Delete (legacy C); keep prerequisite-checker-regression-guard as a test if it encodes a regression (move to tests/).",
+   "evidence": [
+    "scripts/data/uuid-map.js:1",
+    "scripts/data/contracts/DisplayContract.js:1",
+    "scripts/data/models/ClassModel.js:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Full CI."
+  },
+  {
+   "id": "F-DAT-003",
+   "status": "OPEN",
+   "domain": "data-registries",
+   "priority": 4,
+   "title": "prerequisite-checker.js is 4,029 lines and is live-patched by two modules",
+   "requiredCorrection": "Fold the two patches into the checker (with their tests), then split by prerequisite kind behind the existing PrerequisiteChecker facade.",
+   "evidence": [
+    "scripts/data/prerequisite-checker.js:263",
+    "scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js:382",
+    "scripts/patches/canonical-ability-prerequisite-hotfix.js:140"
+   ],
+   "dependencies": [
+    "B-PAT F-PAT-001"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing prerequisite tests; add patch-parity tests before folding."
+  },
+  {
+   "id": "F-CLS-001",
+   "status": "OPEN",
+   "domain": "classes",
+   "priority": 5,
+   "title": "Nonheroic class defined twice with divergent class skills",
+   "requiredCorrection": "class-data-loader returns adaptClassForLoaderCompatibility(createNonheroicClassModel()) instead of its own literal. The content of the skill list stays as is pending SWSE-NPC-RD-002.",
+   "evidence": [
+    "scripts/engine/progression/utils/class-data-loader.js:26",
+    "scripts/engine/progression/utils/class-data-loader.js:48",
+    "scripts/engine/progression/utils/class-data-loader.js:206",
+    "scripts/engine/progression/utils/nonheroic-class-model.js:11",
+    "scripts/engine/progression/utils/nonheroic-class-model.js:161"
+   ],
+   "dependencies": [
+    "SWSE-NPC-RD-002"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Test that getClassData(\"nonheroic\") and ClassesRegistry Nonheroic agree on hitDie, BAB, classSkills, feat cadence"
+  },
+  {
+   "id": "F-CLS-002",
+   "status": "OPEN",
+   "domain": "classes",
+   "priority": 5,
+   "title": "Parallel class loader and cache bypassing ClassesDB",
+   "requiredCorrection": "Make getClassData await ClassesRegistry.initialize() and adapt; delete the pack-index fallback and the separate cache once boot ordering guarantees registry readiness before first prepare.",
+   "evidence": [
+    "scripts/engine/progression/utils/class-data-loader.js:124",
+    "scripts/engine/progression/utils/class-data-loader.js:177",
+    "scripts/engine/progression/utils/class-data-loader.js:185",
+    "scripts/engine/progression/utils/class-data-loader.js:255",
+    "scripts/actors/derived/defense-calculator.js:21"
+   ],
+   "dependencies": [
+    "actor-core boot order"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "tests/class-hit-die-defense-source.test.mjs plus loader/registry equivalence test"
+  },
+  {
+   "id": "F-CLS-003",
+   "status": "OPEN",
+   "domain": "classes",
+   "priority": 5,
+   "title": "Two class normalizers plus a compatibility wrapper",
+   "requiredCorrection": "Reroute chargen-shared and system-init-hooks to normalizeClass, delete scripts/engine/progression/utils/class-normalizer.js and the wrapper; rename the step normalizer to toClassStepView.",
+   "evidence": [
+    "scripts/data/class-normalizer.js:153",
+    "scripts/engine/progression/utils/class-normalizer.js:15",
+    "scripts/engine/progression/engine/class-normalizer.js:11",
+    "scripts/engine/progression/hooks/system-init-hooks.js:293",
+    "scripts/apps/progression-framework/steps/step-normalizers.js:74"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Normalization snapshot over all 37 class records"
+  },
+  {
+   "id": "F-CLS-004",
+   "status": "OPEN",
+   "domain": "classes",
+   "priority": 5,
+   "title": "Prestige identity weighting lives in the classes domain",
+   "requiredCorrection": "Relocate scripts/engine/prestige to scripts/engine/suggestion/identity (no behavior change).",
+   "evidence": [
+    "scripts/engine/prestige/identity-engine.js:29",
+    "scripts/engine/prestige/prestige-layer-registry.js:16"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "mentor tests"
+  },
+  {
+   "id": "F-PRG-001",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Runtime prototype/static monkey-patches of progression steps and prerequisite authorities",
+   "requiredCorrection": "Fold each wrapper into its target as an explicit call to a named provider: HouseRuleGrantProvider consulted by PrerequisiteChecker/AbilityEngine/FeatStep/TalentStep; CustomTalentTreeProvider consulted by TalentStep tree lookup; Telekinetic correction moved to talent data (after rules review F-PRG-009). Then delete the patch files and add a CI guard rejecting `.prototype.X =` / `Class.method =` assignments on progression/prerequisite classes.",
+   "evidence": [
+    "scripts/engine/progression/engine/telekinetic-prodigy-runtime-patches.js:102",
+    "scripts/engine/progression/engine/telekinetic-prodigy-runtime-patches.js:150",
+    "scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js:260",
+    "scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js:335",
+    "scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js:382",
+    "scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js:431",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:301",
+    "index.js:242",
+    "index.js:252",
+    "scripts/engine/feats/register-feat-runtime.js:97"
+   ],
+   "dependencies": [
+    "F-PRG-009",
+    "talents domain (custom trees)",
+    "houserules domain"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing feat/talent step tests plus new tests constructing TalentStep/FeatStep without registering patches and asserting house-rule grants and custom trees still appear."
+  },
+  {
+   "id": "F-PRG-004",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Draft persistence via raw setFlag in two parallel stores, including UI step position",
+   "requiredCorrection": "Merge ChargenPersistence into SessionStorage (it already carries recovery data); write through ActorEngine.updateActorFlags with a guardKey or annotate as documented exception; exclude currentStepId/timestamps from the dedupe key so navigation does not write.",
+   "evidence": [
+    "scripts/apps/progression-framework/shell/session-storage.js:285",
+    "scripts/apps/progression-framework/shell/session-storage.js:329",
+    "scripts/apps/progression-framework/shell/session-storage.js:516",
+    "scripts/apps/progression-framework/shell/session-storage.js:518",
+    "scripts/apps/progression-framework/shell/chargen-persistence.js:118",
+    "scripts/apps/progression-framework/shell/chargen-persistence.js:195",
+    "scripts/apps/progression-framework/shell/progression-shell.js:1700",
+    "scripts/apps/progression-framework/shell/progression-shell.js:3982",
+    "scripts/apps/progression-framework/shell/progression-shell.js:302"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "tests/progression-session-persistence-writebehind.test.mjs extended: navigation-only change produces no write; resume works from single store."
+  },
+  {
+   "id": "F-PRG-005",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Legacy static ProgressionEngine stack is loaded by unused imports and never invoked",
+   "requiredCorrection": "Legacy class B -> C: remove the five unused imports, then delete the closure. feature-dispatcher.js is referenced by tests/class-phase-6d-officer-improviser-unlocks.test.mjs and scripts/engine/progression/feats/feat-dispatcher.js (orphan): confirm whether the test exercises live behavior before deleting it.",
+   "evidence": [
+    "scripts/infrastructure/hooks/actor-hooks.js:1",
+    "scripts/infrastructure/hooks/combat-hooks.js:2",
+    "scripts/engine/mentor/mentor-dialogues.js:1",
+    "scripts/drag-drop/drop-handler.js:1",
+    "scripts/utils/force-points.js:1",
+    "scripts/engine/progression/engine/progression-engine.js:63",
+    "scripts/engine/progression/engine/progression-engine-instance.js:304",
+    "scripts/engine/progression/utils/level-diff-inspector.js:202"
+   ],
+   "dependencies": [
+    "F-PRG-006"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Boot-graph test asserting none of the closure files is reachable from index.js; full suite."
+  },
+  {
+   "id": "F-PRG-007",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "ProgressionFinalizer computes each wired domain inline and then replaces it with builder output",
+   "requiredCorrection": "Per domain, delete the inline base branch once a plan-equivalence test (inline vs builder) exists; extract FinalizationCertification and PostApplySync seams. Not a file-count merge.",
+   "evidence": [
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:1356",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:1535",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:2218",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:2702",
+    "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js:261",
+    "scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js:13"
+   ],
+   "dependencies": [
+    "F-PRG-002"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Golden mutation-plan snapshots per domain before/after removal."
+  },
+  {
+   "id": "F-PRG-009",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Telekinetic Savant/Prodigy text and slot rule hard-coded in a runtime patch, diverging from canonical reference text",
+   "requiredCorrection": "Record a register entry (DEFERRED_RULES_REVIEW) with both texts; after a ruling, move text into data and the slot rule into the entitlement resolver; delete the patch.",
+   "evidence": [
+    "scripts/engine/progression/engine/telekinetic-prodigy-runtime-patches.js:16",
+    "scripts/engine/progression/engine/telekinetic-prodigy-runtime-patches.js:153",
+    "docs/audits/talent-canonical-production-reference.md:13573"
+   ],
+   "dependencies": [
+    "F-PRG-001",
+    "RECON-006"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Force Training with/without Move Object, with Prodigy, at chargen and on later WIS increase."
+  },
+  {
+   "id": "F-PRG-010",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Finalization is one transactional plan plus non-atomic post-commit writes",
+   "requiredCorrection": "Amend A-15/progression-architecture wording to \"one transactional plan + idempotent post-commit evidence writes\"; optionally fold maneuver sync into the plan.",
+   "evidence": [
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:3801",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:3991",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:519",
+    "scripts/engine/progression/utils/progression-evidence.js:357"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PRG-013",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Per-user onboarding-prompt preference stored on the actor",
+   "requiredCorrection": "Store in game.user flags; no actor update.",
+   "evidence": [
+    "scripts/sheets/v2/character-sheet/chargen-onboarding.js:92",
+    "scripts/sheets/v2/character-sheet/chargen-onboarding.js:275"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PRG-015",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Direct game.settings.get in engine registries (A-06); ProgressionEngineV2 hits are false positives",
+   "requiredCorrection": "Read athleticsConsolidation through HouseRuleService/SkillRules.",
+   "evidence": [
+    "scripts/engine/progression/prerequisites/legacy-prereq-registry.js:89",
+    "scripts/engine/progression/skills/skill-registry.js:85",
+    "scripts/engine/progression/ProgressionEngineV2.js:14"
+   ],
+   "dependencies": [
+    "B-SKL"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PRG-018",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Unreachable module clusters (75 census-unreachable modules, ~12k SLOC)",
+   "requiredCorrection": "Delete C clusters in one PR per directory after a boot-graph check; owner triage of content/ and forecast/ (wire vs delete); mark rail-resizer reachable in the census (template dynamic import).",
+   "evidence": [
+    "scripts/apps/progression-framework/chargen-shell.js:462",
+    "templates/apps/progression-framework/progression-shell.hbs:159",
+    "scripts/apps/progression-framework/registries/progression-node-registry.js:23",
+    "scripts/engine/progression/talents/TalentTreeGraph.js:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full suite + boot-graph reachability"
+  },
+  {
+   "id": "F-PRG-019",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Hard-coded fallback starting credits by class",
+   "requiredCorrection": "DEFERRED_RULES_REVIEW entry; prefer failing visibly when class data lacks starting credits.",
+   "evidence": [
+    "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js:252"
+   ],
+   "dependencies": [
+    "B-CLS"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PRG-020",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "SWSELanguageModule hooks are dormant (init never called)",
+   "requiredCorrection": "Delete init() and listeners; keep helpers or move them to the language engine.",
+   "evidence": [
+    "scripts/engine/progression/modules/language-module.js:12",
+    "scripts/engine/progression/modules/language-module.js:35",
+    "scripts/engine/progression/engine/attribute-increase-handler.js:104"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PRG-021",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Engine-layer progression modules import progression UI (15 edges)",
+   "requiredCorrection": "After F-PRG-001, move the shared pure helpers (session shape, reconciler invalidation, step normalizers) to engine/progression.",
+   "evidence": [
+    "scripts/engine/progression/engine/telekinetic-prodigy-runtime-patches.js:10",
+    "scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js:12"
+   ],
+   "dependencies": [
+    "F-PRG-001"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "P-A07 probe ratchet"
+  },
+  {
+   "id": "F-PRG-022",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "progression-architecture.md is stale on patching and squad-actions-init",
+   "requiredCorrection": "Correct the two sentences and link B-PRG; do not delete audit docs (certifications/owner decisions).",
+   "evidence": [
+    "docs/architecture/progression-architecture.md:40",
+    "docs/architecture/progression-architecture.md:96"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PRG-023",
+   "status": "OPEN",
+   "domain": "progression",
+   "priority": 5,
+   "title": "Retired chargen/level-up app directories still host live helpers",
+   "requiredCorrection": "Move helpers into engine/progression/utils (BAB per F-PRG-008); keep SWSENpcLevelUpEntry as a progression-framework entry dialog or route to launchProgression.",
+   "evidence": [
+    "scripts/apps/progression-framework/steps/summary-step.js:22",
+    "scripts/apps/progression-framework/steps/summary-step.js:1748",
+    "scripts/apps/progression-framework/progression-entry.js:286",
+    "scripts/sheets/v2/npc-actor-sheet.js:290"
+   ],
+   "dependencies": [
+    "F-PRG-008"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-CMB-004",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "combat",
+   "priority": 6,
+   "title": "Live Combat Action Browser executes SWSECombat.runCombatAction, which does not exist",
+   "requiredCorrection": "Owner decision: retire the browser (remove init + Token HUD button; legacy B) or route execution to the combat-feature action router.",
+   "evidence": [
+    "scripts/apps/combat-action-browser.js:298",
+    "scripts/infrastructure/hooks/init-hooks.js:116",
+    "scripts/combat/systems/enhanced-combat-system.js:25",
+    "scripts/engine/combat/aid-another-action-adapter.js:271"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test that every init-registered UI action resolves to a defined handler."
+  },
+  {
+   "id": "F-CMB-005",
+   "status": "OPEN",
+   "domain": "combat",
+   "priority": 6,
+   "title": "SWSERoll.rollAutofire / rollFullAttack keep independent defense, crit-range and crit-multiplier math; no in-repo caller",
+   "requiredCorrection": "Delete the two methods and uncalled locals, or make them delegate to rollAttack / FullAttackExecutor (legacy B pending macro check).",
+   "evidence": [
+    "scripts/combat/rolls/enhanced-rolls.js:742",
+    "scripts/combat/rolls/enhanced-rolls.js:743",
+    "scripts/combat/rolls/enhanced-rolls.js:753",
+    "scripts/combat/rolls/enhanced-rolls.js:1029",
+    "scripts/combat/rolls/enhanced-rolls.js:1093",
+    "scripts/combat/rolls/enhanced-rolls.js:1094",
+    "scripts/combat/rolls/enhanced-rolls.js:104",
+    "scripts/combat/rolls/enhanced-rolls.js:116",
+    "scripts/combat/rolls/enhanced-rolls.js:55",
+    "scripts/combat/utils/combat-utils.js:88",
+    "scripts/combat/rolls/attacks.js:688",
+    "scripts/combat/rolls/attacks.js:1160",
+    "scripts/patches/attack-dialog-combat-corrections-hotfix.js:349"
+   ],
+   "dependencies": [
+    "owner confirmation on macro use"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Guard: no second getCriticalMultiplier/defense reader in roll entry points."
+  },
+  {
+   "id": "F-CMB-006",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "combat",
+   "priority": 6,
+   "title": "Condition penalty table duplicated 6x; ConditionEngine diverges at step 5",
+   "requiredCorrection": "Export one table from ConditionTrackRules; make readers use derived penalty; drop ConditionEngine table.",
+   "evidence": [
+    "scripts/combat/utils/combat-utils.js:29",
+    "scripts/engine/combat/ConditionEngine.js:399",
+    "scripts/actors/v2/base-actor.js:331",
+    "scripts/actors/derived/defense-calculator.js:760",
+    "scripts/utils/schema-adapters.js:526",
+    "scripts/houserules/houserule-condition-track.js:43"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Unit test: all readers agree for steps 0-5."
+  },
+  {
+   "id": "F-CMB-009",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "combat",
+   "priority": 6,
+   "title": "Direct ChatMessage.create in 7 combat engines (11 sites)",
+   "requiredCorrection": "Route through SWSEChat helpers.",
+   "evidence": [
+    "scripts/engine/combat/reactions/reaction-registry.js:1024",
+    "scripts/engine/combat/starship/subsystem-engine.js:208",
+    "scripts/engine/combat/starship/vehicle-turn-controller.js:150",
+    "scripts/engine/poison/poison-engine.js:783",
+    "scripts/engine/combat/CombatEngine.js:358",
+    "scripts/engine/combat/full-attack-executor.js:197",
+    "scripts/engine/combat/recurring-damage-engine.js:307"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "P-A05 ratchet."
+  },
+  {
+   "id": "F-CMB-010",
+   "status": "OPEN",
+   "domain": "combat",
+   "priority": 6,
+   "title": "21 unreachable combat modules",
+   "requiredCorrection": "Delete class-C set; owner decides wire-or-retire for the three adapters; investigate name-mentioned set.",
+   "evidence": [
+    "scripts/engine/combat/CombatMechanicsEngine.js:1",
+    "scripts/components/combat-action-bar.js:251",
+    "scripts/engine/combat/aid-another-action-adapter.js:271",
+    "scripts/engine/combat/damage-engine-test.js:1",
+    "scripts/combat/combat-integration.js:1"
+   ],
+   "dependencies": [
+    "CR-CMB-01 doc update"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "architecture-combat-authority reachability."
+  },
+  {
+   "id": "F-CMB-011",
+   "status": "OPEN",
+   "domain": "combat",
+   "priority": 6,
+   "title": "Hotfix DOM repair runs on every renderApplicationV2",
+   "requiredCorrection": "Instrument count/time; scope to sheet class or delete with F-CMB-007.",
+   "evidence": [
+    "scripts/patches/combat-ui-behavior-hotfix.js:674",
+    "scripts/patches/combat-ui-behavior-hotfix.js:675",
+    "scripts/patches/combat-ui-behavior-hotfix.js:400"
+   ],
+   "dependencies": [
+    "F-CMB-007"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "n/a"
+  },
+  {
+   "id": "F-CMB-012",
+   "status": "OPEN",
+   "domain": "combat",
+   "priority": 6,
+   "title": "Combat architecture docs partly superseded",
+   "requiredCorrection": "Mark scripts/engine/combat/ARCHITECTURE.md historical; fix the engine table and map entry list. Do not delete.",
+   "evidence": [
+    "docs/architecture/ENGINE-ARCHITECTURE.md:15",
+    "scripts/engine/combat/ARCHITECTURE.md:104",
+    "docs/architecture/combat-authority-map.md:35"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "architecture-combat-authority"
+  },
+  {
+   "id": "F-FEA-002",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "Live runtime monkey-patch chain on combat, grapple, modifier and progression resolvers",
+   "requiredCorrection": "Add contributor registries (CombatOptionResolver.registerAttackContributor, SWSEGrappling feat-rule seam, ModifierEngine feat-modifier provider) and migrate wrappers one family at a time, deleting each patch after parity tests pass.",
+   "evidence": [
+    "scripts/engine/feats/core-attack-option-runtime-patches.js:181",
+    "scripts/engine/feats/sniper-runtime-patches.js:127",
+    "scripts/engine/feats/riflemaster-runtime-patches.js:128",
+    "scripts/engine/feats/pistoleer-runtime-patches.js:139",
+    "scripts/engine/feats/dual-wield-runtime-patches.js:12",
+    "scripts/engine/feats/droid-combat-runtime-patches.js:485",
+    "scripts/engine/feats/combat-feat-damage-runtime-patches.js:41",
+    "scripts/engine/feats/grapple-runtime-patches.js:106",
+    "scripts/engine/feats/grapple-runtime-patches.js:308",
+    "scripts/engine/feats/defense-feat-runtime-patches.js:64",
+    "scripts/engine/feats/force-training-entitlement-runtime-patches.js:134",
+    "scripts/engine/feats/grapple-expanded-runtime-patches.js:123"
+   ],
+   "dependencies": [
+    "combat domain contract (seam owner)"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "tests/combat-feat-attack-modifier-regression.test.mjs extended to snapshot collectAttackModifiers output for each family before/after migration."
+  },
+  {
+   "id": "F-FEA-003",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "Normalization hooks hard-code a second copy of feat rules diverging from canonical abilityMeta",
+   "requiredCorrection": "Per family, move the rule objects into the canonical record (owner-approved data change through tools/build-feat-production.mjs) and delete the hook table; until then add a CI check that flags feats whose canonical abilityMeta rule types are not consumed.",
+   "evidence": [
+    "scripts/engine/feats/force-point-feat-normalization-hooks.js:26",
+    "scripts/engine/feats/force-point-feat-normalization-hooks.js:79",
+    "data/canonical/feats.json:10331",
+    "scripts/engine/feats/force-point-feat-actions.js:210"
+   ],
+   "dependencies": [
+    "F-FEA-001"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Census-style test: every abilityMeta rule type in canonical feats has a runtime consumer, and no rulesForFeat table exists for a migrated family."
+  },
+  {
+   "id": "F-FEA-004",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "49 orphan feat modules (~9.8k SLOC), many documented as implemented",
+   "requiredCorrection": "Owner triage per cluster: wire (after F-FEA-001 dispatcher exists, with a test per family) or delete. Mark addenda statuses as NOT_REGISTERED until wired.",
+   "evidence": [
+    "scripts/engine/feats/register-feat-runtime.js:76",
+    "docs/audits/combat-feat-runtime-architecture.md:7",
+    "scripts/engine/feats/team-feat-runtime-patches.js:172",
+    "scripts/engine/feats/skill-feat-runtime-patches.js:361"
+   ],
+   "dependencies": [
+    "F-FEA-001",
+    "F-FEA-003"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "CI check: every scripts/engine/feats/*.js is reachable from index.js or listed in an explicit archive allow-list."
+  },
+  {
+   "id": "F-FEA-007",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "Skill-feat daily uses keyed on real-world UTC date",
+   "requiredCorrection": "Owner decides the day definition; then use a single campaign clock helper in both feats and force.",
+   "evidence": [
+    "scripts/engine/feats/skill-feat-runtime-patches.js:92",
+    "scripts/engine/feats/skill-feat-runtime-patches.js:116"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Clock helper unit test."
+  },
+  {
+   "id": "F-FEA-008",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "Confident Success: second published cap not enforced; counter write not atomic",
+   "requiredCorrection": "DEFERRED_RULES_REVIEW: record whether the second cap equals the FP max; do not implement an interpretation. Separately make the counter write part of the gain update.",
+   "evidence": [
+    "scripts/engine/feats/force-point-feat-actions.js:221",
+    "scripts/engine/feats/force-point-feat-actions.js:225",
+    "scripts/engine/feats/force-point-feat-actions.js:227",
+    "data/canonical/feats.json:10331"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "After ruling."
+  },
+  {
+   "id": "F-FEA-009",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "selectedChoiceFromItem cloned in 7 files, all orphan",
+   "requiredCorrection": "Resolve with F-FEA-004: if wired, use FeatChoiceResolver; if deleted, the clone disappears.",
+   "evidence": [
+    "scripts/engine/feats/remaining-weapon-armor-feat-normalization-hooks.js:30",
+    "scripts/engine/feats/return-fire-feat-normalization-hooks.js:33",
+    "scripts/engine/feats/weapon-foundation-feat-normalization-hooks.js:29"
+   ],
+   "dependencies": [
+    "F-FEA-004"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-FEA-010",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "MetaResourceFeatResolver mixes 8 responsibilities including Force power recovery",
+   "requiredCorrection": "Extract reroll/supersession into its own module (keep the CI guard path updated) and move recoverForcefulRecoveryPower behind the Force recovery service; keep static getters as a thin rule reader.",
+   "evidence": [
+    "scripts/engine/feats/meta-resource-feat-resolver.js:125",
+    "scripts/engine/feats/meta-resource-feat-resolver.js:189",
+    "scripts/engine/feats/meta-resource-feat-resolver.js:493",
+    "scripts/engine/feats/meta-resource-feat-resolver.js:981",
+    "scripts/engine/feats/meta-resource-feat-resolver.js:1054"
+   ],
+   "dependencies": [
+    "tools/check-reroll-supersession-guard.mjs path update"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing reroll guards."
+  },
+  {
+   "id": "F-FEA-012",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "Runtime compendium seeding and icon repair fallback (legacy F)",
+   "requiredCorrection": "Keep as F (runtime-risk) until Foundry acceptance proves packs load; then convert to diagnostic-only.",
+   "evidence": [
+    "scripts/registries/feat-registry.js:158",
+    "scripts/registries/feat-registry.js:168",
+    "scripts/registries/feat-pack-seeder.js:193",
+    "scripts/registries/feat-pack-seeder.js:316"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-FEA-014",
+   "status": "OPEN",
+   "domain": "feats",
+   "priority": 6,
+   "title": "Feat documentation consolidation candidates",
+   "requiredCorrection": "Candidates only: link historical addenda from B-FEA; annotate (not delete) addenda whose runtime homes are unregistered. Preserve owner adjudication records (feat-tags-pass2-owner-adjudication).",
+   "evidence": [
+    "docs/audits/combat-feat-runtime-architecture.md:7",
+    "docs/audits/feat-pack-registration-audit.md:149"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-FRC-002",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "force",
+   "priority": 6,
+   "title": "Force Point maximum computed by two formulas; dailyForcePoints house rule never applied",
+   "requiredCorrection": "Make calculateMaxForcePointsForBuildPlan delegate to a ForcePointsService build-plan entry point (same inputs) and delete the duplicate; owner confirms whether daily FP mode should drive the stored max.",
+   "evidence": [
+    "scripts/data/force-points.js:87",
+    "scripts/data/force-points.js:90",
+    "scripts/engine/force/force-points-service.js:67",
+    "scripts/engine/force/force-points-service.js:82",
+    "scripts/engine/force/force-points-service.js:84",
+    "scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js:320",
+    "scripts/core/settings.js:240"
+   ],
+   "dependencies": [
+    "B-PRG finalizer"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Unit test: both entry points equal for the same build plan, with the house rule on and off."
+  },
+  {
+   "id": "F-FRC-004",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "force",
+   "priority": 6,
+   "title": "Dark Side Score mutation has no owner (7 live writer modules)",
+   "requiredCorrection": "Add the API and migrate the 7 writers; keep DSPEngine pure.",
+   "evidence": [
+    "scripts/engine/force/force-engine.js:47",
+    "scripts/engine/force/force-engine.js:57",
+    "scripts/engine/force/temptation-of-the-dark-side.js:136",
+    "scripts/engine/combat/sith-lord-temptation-service.js:200",
+    "scripts/engine/poison/poison-engine.js:576",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:440",
+    "scripts/engine/talent/force-adept-talent-actions.js:265",
+    "scripts/engine/talent/sith-talent-actions.js:198"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Guard listing allowed system.darkSide.value writers; dsp-engine-behavior extension."
+  },
+  {
+   "id": "F-FRC-005",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "force",
+   "priority": 6,
+   "title": "Force Alchemy debits credits outside TransactionEngine (A-10)",
+   "requiredCorrection": "Use TransactionEngine.executeMutationTransaction for credits + DSS (it is the documented path when credits and actor mutation must succeed together); keep the FP V2 receipt leg; delete creditUpdatePath in favour of the TransactionEngine credit path.",
+   "evidence": [
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:78",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:86",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:441",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:443",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:462",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:476",
+    "scripts/engine/store/transaction-engine.js:557",
+    "scripts/engine/store/transaction-engine.js:308"
+   ],
+   "dependencies": [
+    "B-STO contract"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "class-force-v2-alchemy-atomicity extended for TransactionEngine routing."
+  },
+  {
+   "id": "F-FRC-007",
+   "status": "OPEN",
+   "domain": "force",
+   "priority": 6,
+   "title": "ForceExecutor mixes power execution with ~15 Force talent actions",
+   "requiredCorrection": "Extract talent actions into a force-talent-actions module using the same V2 spend contracts; keep the executor focused.",
+   "evidence": [
+    "scripts/engine/force/force-executor.js:195",
+    "scripts/engine/force/force-executor.js:608",
+    "scripts/engine/force/force-executor.js:714",
+    "scripts/engine/force/force-executor.js:791",
+    "scripts/engine/force/force-executor.js:903",
+    "scripts/engine/force/force-executor.js:1030",
+    "scripts/engine/force/force-executor.js:1093",
+    "scripts/engine/force/force-executor.js:1113"
+   ],
+   "dependencies": [
+    "F-FRC-008"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "force-v2-03b-talent-contracts unchanged."
+  },
+  {
+   "id": "F-FRC-008",
+   "status": "OPEN",
+   "domain": "force",
+   "priority": 6,
+   "title": "force-suite-runtime-repairs: runtime patches of executor and DerivedCalculator, DOM repairs on every AppV2 render",
+   "requiredCorrection": "Fold each repair into its owner with a test, then delete the module and the render-guard hotfix; meanwhile drop the duplicate renderApplicationV2 bindings.",
+   "evidence": [
+    "scripts/engine/force/force-suite-runtime-repairs.js:110",
+    "scripts/engine/force/force-suite-runtime-repairs.js:135",
+    "scripts/engine/force/force-suite-runtime-repairs.js:176",
+    "scripts/engine/force/force-suite-runtime-repairs.js:271",
+    "scripts/engine/force/force-suite-runtime-repairs.js:616",
+    "scripts/engine/force/force-suite-runtime-repairs.js:618",
+    "scripts/patches/force-suite-render-guard-hotfix.js:8",
+    "index.js:102"
+   ],
+   "dependencies": [
+    "skills domain (Skill Focus)",
+    "ui-shell"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Per-repair parity tests."
+  },
+  {
+   "id": "F-FRC-009",
+   "status": "OPEN",
+   "domain": "force",
+   "priority": 6,
+   "title": "scripts/data/force-points.js: write-in-calculation functions with no callers; stale header",
+   "requiredCorrection": "Delete the uncalled functions (legacy C); owner decides whether persistence of base 6/7 is still intended and, if so, where the marker is written (progression finalizer).",
+   "evidence": [
+    "scripts/data/force-points.js:53",
+    "scripts/data/force-points.js:204",
+    "scripts/data/force-points.js:232",
+    "scripts/data/force-points.js:243",
+    "scripts/data/force-points.js:291",
+    "scripts/data/force-points.js:300",
+    "scripts/data/force-points.js:315"
+   ],
+   "dependencies": [
+    "F-FRC-002"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Build-plan max tests."
+  },
+  {
+   "id": "F-FRC-010",
+   "status": "OPEN",
+   "domain": "force",
+   "priority": 6,
+   "title": "Unreachable Force cluster",
+   "requiredCorrection": "Delete force-suite.js, utils/force-points.js, force-enhancement-* (legacy C, owner confirm); keep resolution schema as UNIMPLEMENTED; wire or delete forceful-recovery-picker with the feat second-wind family.",
+   "evidence": [
+    "scripts/components/force-suite.js:18",
+    "scripts/utils/force-points.js:12"
+   ],
+   "dependencies": [
+    "F-FEA-004"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-FRC-011",
+   "status": "OPEN",
+   "domain": "force",
+   "priority": 6,
+   "title": "Force Alchemy: direct ChatMessage.create and state setFlag from apps/ services",
+   "requiredCorrection": "Use SWSEChat.postHTML and ActorEngine.updateActor; move the mechanics/state services under scripts/engine/force/.",
+   "evidence": [
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:1201",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:1418",
+    "scripts/apps/force-alchemy/force-alchemy-state-service.js:209"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "alchemy suites"
+  },
+  {
+   "id": "F-FRC-012",
+   "status": "OPEN",
+   "domain": "force",
+   "priority": 6,
+   "title": "Force documentation consolidation candidates",
+   "requiredCorrection": "Candidates only: append (do not rewrite) a post-merge status note; link from B-FRC. Never delete acceptance or certification records.",
+   "evidence": [
+    "docs/audits/class-force-v2-integration-matrix-2026-11-22.md:14",
+    "docs/audits/class-force-v2-foundry-v13-acceptance-matrix.md:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-TAL-001",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "talents",
+   "priority": 6,
+   "title": "72 direct actor/owned-item writes across 11 live talent files (all violations)",
+   "requiredCorrection": "Introduce a talent-state helper over ActorEngine.updateActor (flags.foundryvtt-swse.talentState.<key>) and migrate file by file starting with sith/consular; fold the paired cost and state into one ActorEngine update; replace power.update/weapon.setFlag/item.update with ActorEngine.updateOwnedItems.",
+   "evidence": [
+    "scripts/engine/talent/sith-talent-actions.js:270",
+    "scripts/engine/talent/sith-talent-actions.js:520",
+    "scripts/engine/talent/sith-talent-actions.js:723",
+    "scripts/engine/talent/sith-talent-actions.js:855",
+    "scripts/engine/talent/consular-talent-actions.js:590",
+    "scripts/engine/talent/consular-talent-actions.js:1020",
+    "scripts/engine/talent/force-adept-talent-actions.js:284",
+    "scripts/engine/talent/force-adept-talent-actions.js:511",
+    "scripts/engine/talent/lightsaber-talent-actions.js:282",
+    "scripts/engine/talent/sentinel-talent-actions.js:505",
+    "scripts/engine/talent/guardian-spirit-actions.js:91",
+    "scripts/engine/talent/lightsaber-form-engine.js:194",
+    "scripts/engine/talent/jedi-prestige-talent-actions.js:371",
+    "scripts/engine/talent/armor-talent-actions.js:121",
+    "scripts/apps/talent-tree-workbench/custom-content-approval-service.js:305"
+   ],
+   "dependencies": [
+    "F-TAL-002 (cross-actor writes need a relay first)"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Static guard: no setFlag/unsetFlag/update on actor or owned items in scripts/engine/talent/** except via ActorEngine; extend force-v2-03b-talent-contracts to assert one ActorEngine call per action."
+  },
+  {
+   "id": "F-TAL-002",
+   "status": "OPEN",
+   "domain": "talents",
+   "priority": 6,
+   "title": "Cross-actor flag writes from the acting client without a GM relay",
+   "requiredCorrection": "Route cross-actor effects through a GM relay (existing project socket/GM-operation service if present, else a new ActorEngine.requestGmMutation) and store effects as ActiveEffects or target-owned records written by the GM.",
+   "evidence": [
+    "scripts/engine/talent/sith-talent-actions.js:478",
+    "scripts/engine/talent/sith-talent-actions.js:575",
+    "scripts/engine/talent/sith-talent-actions.js:676",
+    "scripts/engine/talent/sith-talent-actions.js:747",
+    "scripts/engine/talent/sith-talent-actions.js:760",
+    "scripts/engine/talent/sith-talent-actions.js:783",
+    "scripts/engine/talent/consular-talent-actions.js:351",
+    "scripts/engine/talent/consular-talent-actions.js:449",
+    "scripts/engine/talent/consular-talent-actions.js:547",
+    "scripts/engine/talent/force-adept-talent-actions.js:630",
+    "scripts/engine/talent/jedi-prestige-talent-actions.js:468"
+   ],
+   "dependencies": [
+    "governance (relay)"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Shim test with a non-owner user asserting the relay is used."
+  },
+  {
+   "id": "F-TAL-003",
+   "status": "OPEN",
+   "domain": "talents",
+   "priority": 6,
+   "title": "combatTurn arguments read three different ways; Master Advisor reads a field the hook does not carry",
+   "requiredCorrection": "Subscribe talent lifecycle to a normalized swse turn event (or the existing updateCombat + isResponsibleGm pattern used by scripts/infrastructure/hooks/force-power-hooks.js:135) and use combat.previous / combat.combatant explicitly.",
+   "evidence": [
+    "scripts/engine/talent/sith-talent-actions.js:795",
+    "scripts/engine/talent/sith-talent-actions.js:797",
+    "scripts/engine/talent/jedi-prestige-talent-actions.js:459",
+    "scripts/engine/talent/jedi-prestige-talent-actions.js:461",
+    "scripts/engine/talent/lightsaber-talent-actions.js:736",
+    "scripts/engine/talent/lightsaber-talent-actions.js:738",
+    "scripts/infrastructure/hooks/combat-hooks.js:267"
+   ],
+   "dependencies": [
+    "combat domain turn event"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Shim test driving a turn change asserting prior/current resolution for all three listeners."
+  },
+  {
+   "id": "F-TAL-006",
+   "status": "OPEN",
+   "domain": "talents",
+   "priority": 6,
+   "title": "Runtime monkey-patches of progression and GM-shell classes from the workbench",
+   "requiredCorrection": "Add the three extension points in their owning domains and convert each wrapper to a registration; delete the patches.",
+   "evidence": [
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:301",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:308",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:317",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:325",
+    "scripts/apps/talent-tree-workbench/custom-talent-effect-wizard-integration.js:199",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:31",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:64",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:100"
+   ],
+   "dependencies": [
+    "progression contract (B-PRG)",
+    "ui-shell contract"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Workbench overlay test asserting custom trees appear via the provider API."
+  },
+  {
+   "id": "F-TAL-009",
+   "status": "OPEN",
+   "domain": "talents",
+   "priority": 6,
+   "title": "Tree membership is an additive 3-source union owned by a progression-path module",
+   "requiredCorrection": "Declare owner in this contract, add a drift report test listing members contributed by only one source.",
+   "evidence": [
+    "scripts/engine/progression/talents/talent-tree-membership-authority.js:1",
+    "scripts/engine/progression/talents/talent-tree-membership-authority.js:395",
+    "scripts/data/talent-tree-db.js:304"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Drift report test."
+  },
+  {
+   "id": "F-TAL-011",
+   "status": "OPEN",
+   "domain": "talents",
+   "priority": 6,
+   "title": "Unreachable legacy talent-effects cluster",
+   "requiredCorrection": "Owner confirms; delete the cluster and the sovereignty list entry.",
+   "evidence": [
+    "scripts/infrastructure/hooks/talent-effects-hooks.js:12",
+    "scripts/validate-mutation-sovereignty.js:18"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-TAL-013",
+   "status": "OPEN",
+   "domain": "talents",
+   "priority": 6,
+   "title": "Talent documentation consolidation candidates",
+   "requiredCorrection": "Link from B-TAL; annotate workbench doc with the A-09 status.",
+   "evidence": [
+    "docs/audits/talent-phase-3f-identity-contract.md:22"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-CUS-001",
+   "status": "OPEN",
+   "domain": "customization",
+   "priority": 7,
+   "title": "Old per-item SWSEUpgradeApp revived as item-sheet fallback (legacy B)",
+   "requiredCorrection": "Owner decision: open the workbench in a read/GM mode for unowned items and drop the fallback; then delete upgrade-app.js and the CommandBus APPLY_ITEM_UPGRADE UI entry points (ShellHost/actor-sheet-base) once rerouted.",
+   "evidence": [
+    "scripts/items/swse-item-sheet.js:2189",
+    "scripts/items/swse-item-sheet.js:2208",
+    "scripts/items/swse-item-sheet.js:2213",
+    "scripts/apps/upgrade-app.js:131",
+    "scripts/engine/upgrades/UpgradeService.js:703"
+   ],
+   "dependencies": [
+    "F-CUS-002"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Item sheet upgrade button never constructs SWSEUpgradeApp."
+  },
+  {
+   "id": "F-CUS-002",
+   "status": "OPEN",
+   "domain": "customization",
+   "priority": 7,
+   "title": "Two live installed-upgrade representations; inconsistent removal refunds",
+   "requiredCorrection": "Owner: choose SSOT (customization flag model) and route UpgradeService through the workbench plan builder; separately rule on removal refunds.",
+   "evidence": [
+    "scripts/engine/upgrades/UpgradeService.js:685",
+    "scripts/engine/upgrades/UpgradeService.js:757",
+    "scripts/apps/customization/item-customization-workbench.js:3700",
+    "scripts/engine/core/CommandBus.js:106"
+   ],
+   "dependencies": [
+    "TX-14 gate"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Install via either path visible to both readers."
+  },
+  {
+   "id": "F-CUS-003",
+   "status": "OPEN",
+   "domain": "customization",
+   "priority": 7,
+   "title": "CustomizationWorkflow write engines dormant",
+   "requiredCorrection": "Delete write methods (or reroute through TE) and update weapon-phase-5d test to call previews only.",
+   "evidence": [
+    "scripts/engine/customization/customization-workflow.js:140",
+    "scripts/engine/customization/customization-workflow.js:203",
+    "scripts/engine/customization/install-remove-engine.js:154",
+    "scripts/engine/customization/install-remove-engine.js:246",
+    "scripts/engine/customization/structural-change-engine.js:91"
+   ],
+   "dependencies": [
+    "TX-14"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "weapon-phase-5d-i-d-b3-upgrades adapted."
+  },
+  {
+   "id": "F-CUS-004",
+   "status": "OPEN",
+   "domain": "customization",
+   "priority": 7,
+   "title": "Lightsaber prompt/construction flags written with raw setFlag/unsetFlag",
+   "requiredCorrection": "Use ActorEngine.updateActorFlags; fold construction flag cleanup into the construction plan.",
+   "evidence": [
+    "scripts/applications/lightsaber/lightsaber-router.js:75",
+    "scripts/applications/lightsaber/lightsaber-router.js:76",
+    "scripts/applications/lightsaber/lightsaber-router.js:84",
+    "scripts/applications/lightsaber/lightsaber-router.js:85",
+    "scripts/engine/crafting/lightsaber-construction-engine.js:652",
+    "scripts/engine/crafting/lightsaber-construction-engine.js:654"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Prompt later/now persists flags."
+  },
+  {
+   "id": "F-CUS-006",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "customization",
+   "priority": 7,
+   "title": "13 unreachable customization modules",
+   "requiredCorrection": "Delete C set after macro/pack grep; keep modification-legality with its gate.",
+   "evidence": [
+    "scripts/apps/customization/unified-customization-workbench.js:2",
+    "scripts/engine/crafting/blaster-customization-engine.js:2",
+    "scripts/engine/crafting/modification-intent-builder.js:226"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "n/a"
+  },
+  {
+   "id": "F-CUS-007",
+   "status": "OPEN",
+   "domain": "customization",
+   "priority": 7,
+   "title": "ItemCustomizationWorkbench is a 3.8k-line class",
+   "requiredCorrection": "Seams: draft/preview model (pure), lightsaber workbench controller, store-stage adapter; commit stays one TE call.",
+   "evidence": [
+    "scripts/apps/customization/item-customization-workbench.js:606",
+    "scripts/apps/customization/item-customization-workbench.js:1136",
+    "scripts/apps/customization/item-customization-workbench.js:3590",
+    "scripts/apps/customization/item-customization-workbench.js:3719"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "modification-v2-convergence."
+  },
+  {
+   "id": "F-CUS-008",
+   "status": "OPEN",
+   "domain": "customization",
+   "priority": 7,
+   "title": "Tech Specialist service posts chat directly",
+   "requiredCorrection": "Use SWSEChat.",
+   "evidence": [
+    "scripts/engine/customization/tech-specialist-modification-service.js:427"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "P-A05 ratchet"
+  },
+  {
+   "id": "F-DRD-001",
+   "status": "OPEN",
+   "domain": "droids",
+   "priority": 7,
+   "title": "Two droid readiness validators disagree on armor",
+   "requiredCorrection": "Defer the rule (armor/appendage requirement) to the owner with source citation; then make one validator (pure, in scripts/domain/droids/) consumed by all three paths. Until ruled, the sheet should not claim 'not ready' for a missing armor component.",
+   "evidence": [
+    "scripts/engine/droid-validation-engine.js:9",
+    "scripts/engine/droid-validation-engine.js:24",
+    "scripts/sheets/v2/droid-sheet/context-builder.js:438",
+    "scripts/sheets/v2/droid-sheet/context-builder.js:751",
+    "scripts/apps/progression-framework/steps/droid-builder-step.js:623",
+    "scripts/apps/progression-framework/shell/reconciliation/domain-adapters.js:143"
+   ],
+   "dependencies": [
+    "B-PRG progression",
+    "B-STO store-economy"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Parity test: same droidSystems give the same verdict from builder and sheet."
+  },
+  {
+   "id": "F-DRD-002",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "droids",
+   "priority": 7,
+   "title": "Second droid part overlay with hand-synced aliases and a divergent dead self-destruct export",
+   "requiredCorrection": "Delete the unused exports (getSelfDestructDamage, getDroidPartDefinition, DROID_PART_CATEGORIES) from the domain overlay now (class C); then reimplement resolveDroidSystemIdentity on the canonical normalizeDroidPartId + alias table and retire the overlay.",
+   "evidence": [
+    "scripts/domain/droids/droid-part-schema.js:1",
+    "scripts/domain/droids/droid-part-schema.js:795",
+    "scripts/domain/droids/droid-part-schema.js:799",
+    "scripts/data/droid-part-schema.js:37",
+    "scripts/data/droid-part-schema.js:843",
+    "scripts/data/prerequisite-checker.js:77",
+    "docs/audits/droid-authority-consolidation-phase-1.md:62"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Prerequisite tests for 'requires Heuristic Processor' etc. pass against canonical ids; test that no module imports getSelfDestructDamage from the domain file."
+  },
+  {
+   "id": "F-DRD-003",
+   "status": "OPEN",
+   "domain": "droids",
+   "priority": 7,
+   "title": "Droid part use card via raw ChatMessage.create",
+   "requiredCorrection": "Route through SWSEChat.",
+   "evidence": [
+    "scripts/sheets/v2/droid-actor-sheet.js:127"
+   ],
+   "dependencies": [
+    "B-CHT chat"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "P-A05 zero hits in droids."
+  },
+  {
+   "id": "F-DRD-004",
+   "status": "OPEN",
+   "domain": "droids",
+   "priority": 7,
+   "title": "Orphan stock-droid import cluster and legacy droid utilities",
+   "requiredCorrection": "Class C: delete the orphan UI/utility files; owner decides whether the stock-droid import wizard is an intended UI (then wire, UNIMPLEMENTED) or retired. Keep reconciler if diagnostics are to be wired (class E).",
+   "evidence": [
+    "scripts/engine/import/droid-template-importer-engine.js:11",
+    "scripts/apps/galactic-records-browser.js:11",
+    "scripts/debug/droid-authority-diagnostics.js:45"
+   ],
+   "dependencies": [
+    "B-GAL galactic-profiles (galactic-records-browser)"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Census --check; existing stock import tests."
+  },
+  {
+   "id": "F-EQP-001",
+   "status": "OPEN",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "Item sheet writes ActiveEffects and effect-wizard draft flags directly on items",
+   "requiredCorrection": "Add ActorEngine owned-item ActiveEffect helpers (or route via updateEmbeddedDocuments on the owning actor) and branch like the existing item.update sites; keep wizard drafts in sheet memory/sessionStorage.",
+   "evidence": [
+    "scripts/items/swse-item-sheet.js:226",
+    "scripts/items/swse-item-sheet.js:233",
+    "scripts/items/swse-item-sheet.js:1135",
+    "scripts/items/swse-item-sheet.js:1144",
+    "scripts/items/swse-item-sheet.js:1228",
+    "scripts/items/swse-item-sheet.js:1689",
+    "scripts/items/swse-item-sheet.js:1956",
+    "scripts/items/swse-item-sheet.js:2133",
+    "scripts/items/swse-item-sheet.js:2456",
+    "scripts/items/swse-item-sheet.js:2477",
+    "scripts/items/swse-item-sheet.js:2492",
+    "scripts/items/swse-item-sheet.js:2582",
+    "scripts/items/swse-item-sheet.js:2809",
+    "scripts/governance/actor-engine/actor-engine.js:4203"
+   ],
+   "dependencies": [
+    "ActorEngine API"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Effect create/edit/delete on owned and world items."
+  },
+  {
+   "id": "F-EQP-002",
+   "status": "OPEN",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "weapon-runtime 5-file static import cycle via canonicalFeatSlug re-export",
+   "requiredCorrection": "Import canonicalFeatSlug from scripts/utils/canonical-ability-identity.js in proficiency-resolver and talent-identity; cycle disappears without moving code.",
+   "evidence": [
+    "scripts/items/weapon-runtime/ability-selector.js:9",
+    "scripts/items/weapon-runtime/ability-selector.js:18",
+    "scripts/items/weapon-runtime/attack-consumer.js:10",
+    "scripts/items/weapon-runtime/attack-consumer.js:11",
+    "scripts/items/weapon-runtime/attack-consumer.js:14",
+    "scripts/items/weapon-runtime/proficiency-resolver.js:7",
+    "scripts/items/weapon-runtime/talent-identity.js:8",
+    "scripts/items/weapon-runtime/weapon-runtime-resolver.js:10"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "build-census cycle check / existing weapon-runtime tests."
+  },
+  {
+   "id": "F-EQP-003",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "Orphan equipment modules",
+   "requiredCorrection": "Delete after owner confirms no macro use (legacy C).",
+   "evidence": [
+    "scripts/apps/custom-item-dialog.js:30",
+    "scripts/sheets/v2/character-sheet/inventory-ui.js:1",
+    "scripts/utils/item-filters.js:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "n/a"
+  },
+  {
+   "id": "F-EQP-004",
+   "status": "OPEN",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "GearTemplatesEngine write methods unused; engine located in scripts/apps",
+   "requiredCorrection": "Remove the write methods; move the read-only rules to scripts/engine/customization.",
+   "evidence": [
+    "scripts/apps/gear-templates-engine.js:116",
+    "scripts/apps/gear-templates-engine.js:137",
+    "scripts/apps/gear-templates-engine.js:156",
+    "scripts/apps/customization/item-customization-workbench.js:611"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "workbench template tests."
+  },
+  {
+   "id": "F-EQP-005",
+   "status": "OPEN",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "Lightsaber activation written outside the coordinator",
+   "requiredCorrection": "Confirm with owner whether standalone ignite belongs to the coordinator; if yes route through an ignite intent.",
+   "evidence": [
+    "scripts/items/swse-item-sheet.js:2474",
+    "scripts/items/swse-item-sheet.js:2482",
+    "scripts/actors/base/swse-actor-base.js:209",
+    "scripts/engine/equipment/equipment-state-coordinator.js:45",
+    "scripts/engine/equipment/equipment-state-coordinator.js:478"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Ignite while stowed is refused (if that is the policy)."
+  },
+  {
+   "id": "F-EQP-006",
+   "status": "OPEN",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "Encumbrance computed twice per actor prepare",
+   "requiredCorrection": "Instrument; if measurable, compute once per prepare and pass the state to ModifierEngine (cache keyed on prepare cycle).",
+   "evidence": [
+    "scripts/actors/v2/character-actor.js:968",
+    "scripts/engine/effects/modifiers/ModifierEngine.js:1174"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "n/a"
+  },
+  {
+   "id": "F-EQP-007",
+   "status": "OPEN",
+   "domain": "equipment",
+   "priority": 7,
+   "title": "swse-item-sheet.js mixes effect wizard, activation, token lighting and form handling; prototype-patched",
+   "requiredCorrection": "Seams: (1) item effect editor controller, (2) item activation service (shield/lightsaber, token light) in engine/equipment, (3) sheet extension hook instead of prototype patch.",
+   "evidence": [
+    "scripts/items/swse-item-sheet.js:1689",
+    "scripts/items/swse-item-sheet.js:2464",
+    "scripts/items/swse-item-sheet.js:2582",
+    "scripts/apps/talent-tree-workbench/custom-talent-effect-wizard-integration.js:199"
+   ],
+   "dependencies": [
+    "F-EQP-001"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Item sheet render/activation tests."
+  },
+  {
+   "id": "F-NPC-001",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "npc-followers",
+   "priority": 7,
+   "title": "Six writers of followerSlots; two hotfixes write via direct setFlag; createItem reactions unordered",
+   "requiredCorrection": "Route every followerSlots write through FollowerSlotService (add the operations the hotfixes need: repair entitlements, transfer orphan); fold the repeatable-entitlement repair into follower-hooks reconciliation; then retire the two hotfixes. Extend tools/check-follower-mutation-authority.mjs to all writers and add it to CI.",
+   "evidence": [
+    "scripts/engine/crew/follower-slot-service.js:4",
+    "scripts/infrastructure/hooks/follower-hooks.js:51",
+    "scripts/infrastructure/hooks/follower-hooks.js:307",
+    "scripts/apps/follower-creator.js:1040",
+    "scripts/apps/minion-creator.js:419",
+    "scripts/patches/follower-repeatable-entitlement-hotfix.js:170",
+    "scripts/patches/follower-repeatable-entitlement-hotfix.js:239",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:99",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:225"
+   ],
+   "dependencies": [
+    "compat-patches domain"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Concurrency test: two talents created back-to-back yield two slots; checker in CI."
+  },
+  {
+   "id": "F-NPC-002",
+   "status": "OPEN",
+   "domain": "npc-followers",
+   "priority": 7,
+   "title": "Minion modules write owner/minion flags directly from a createItem hook; minion talent flags are write-only uncited rule text",
+   "requiredCorrection": "Move MinionManager to scripts/domain/followers/ and route writes through ActorEngine (batched per actor). Owner decides whether the unconsumed flags are needed; if not, delete them (redundant-state). Do not use MINION_TALENTS descriptions mechanically until source-verified.",
+   "evidence": [
+    "scripts/apps/minion-manager.js:12",
+    "scripts/apps/minion-manager.js:86",
+    "scripts/apps/minion-manager.js:96",
+    "scripts/apps/minion-manager.js:100",
+    "scripts/apps/minion-manager.js:116",
+    "scripts/apps/minion-manager.js:120",
+    "scripts/apps/minion-manager.js:123",
+    "scripts/apps/minion-manager.js:131",
+    "scripts/apps/minion-manager.js:142",
+    "scripts/apps/minion-creator.js:408",
+    "scripts/infrastructure/hooks/follower-hooks.js:318"
+   ],
+   "dependencies": [
+    "B-TAL talents"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test that adding a minion talent performs one ActorEngine write per actor."
+  },
+  {
+   "id": "F-NPC-008",
+   "status": "OPEN",
+   "domain": "npc-followers",
+   "priority": 7,
+   "title": "Orphan NPC panel modules and nonheroic units browser",
+   "requiredCorrection": "Class C: delete the four NPC panel modules; owner decides whether a nonheroic units browser is wanted (wire) or retired.",
+   "evidence": [
+    "scripts/sheets/v2/npc-actor-sheet.js:9"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Census --check."
+  },
+  {
+   "id": "F-SPC-002",
+   "status": "OPEN",
+   "domain": "species",
+   "priority": 7,
+   "title": "Atomic species replacement transaction is not wired to any live entry point",
+   "requiredCorrection": "Owner decision: wire species replacement through progression (preferred, one path) or through the V2 sheet drop handler; then delete the other.",
+   "evidence": [
+    "scripts/drag-drop/drop-handler.js:19",
+    "scripts/drag-drop/drop-handler.js:233"
+   ],
+   "dependencies": [
+    "ui-shell (sheet drop)",
+    "progression"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "tests/species-drop-atomicity.test.mjs against the wired entry point"
+  },
+  {
+   "id": "F-SPC-003",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "species",
+   "priority": 7,
+   "title": "Dead SpeciesTraitEngine (715 SLOC) and species index module",
+   "requiredCorrection": "Delete both.",
+   "evidence": [
+    "scripts/engine/systems/species/species-trait-engine.js:1",
+    "scripts/species/index.js:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Boot-graph check"
+  },
+  {
+   "id": "F-SPC-005",
+   "status": "OPEN",
+   "domain": "species",
+   "priority": 7,
+   "title": "Conditional-grant listeners schedule reconciliation on item and actor changes",
+   "requiredCorrection": "Instrument pass count per finalize; coalesce per actor per tick if >1.",
+   "evidence": [
+    "scripts/engine/species/SpeciesConditionalGrantResolver.js:103",
+    "scripts/infrastructure/hooks/actor-hooks.js:85"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Count reconcile passes when 10 feats are created in one createEmbeddedDocuments call"
+  },
+  {
+   "id": "F-VEH-001",
+   "status": "OPEN",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Vehicle import wizard and engine exist but are unwired; sheet button disabled with a false 'no implementation' claim",
+   "requiredCorrection": "Owner decides: wire import-vehicle to VehicleImportWizard.create({actor}) (wizard already fail-closed via engine) or retire wizard (class C) and keep engine for debug. Update the stale sheet comment either way.",
+   "evidence": [
+    "scripts/apps/vehicle-import-wizard.js:23",
+    "scripts/apps/vehicle-import-wizard.js:295",
+    "scripts/engine/import/vehicle-import-engine.js:90",
+    "scripts/sheets/v2/vehicle-actor-sheet.js:700",
+    "scripts/sheets/v2/vehicle-actor-sheet.js:704",
+    "templates/actors/vehicle/v2/partials/vehicle-sheet-content.hbs:40",
+    "scripts/dev/sheet-action-registry.mjs:46"
+   ],
+   "dependencies": [
+    "FOUNDRY_ACCEPTANCE vehicle import"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test that the import-vehicle action resolves to the wizard and that the engine refuses non-canonical documents (existing tests/vehicle-universal-phase4c-import-source.test.mjs)."
+  },
+  {
+   "id": "F-VEH-002",
+   "status": "OPEN",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "createItem hook grants Starship Tactics maneuvers outside the progression shell; recursion guard key never set",
+   "requiredCorrection": "Restrict the hook to non-progression creations (skip when ActorEngine.isActorMutationInFlight or a progression source option is present) or remove it and launch the progression starship-maneuver step on out-of-progression grants. Pass the guard key from grantManeuvers.",
+   "evidence": [
+    "scripts/infrastructure/hooks/starship-maneuver-hooks.js:17",
+    "scripts/infrastructure/hooks/starship-maneuver-hooks.js:22",
+    "scripts/infrastructure/hooks/starship-maneuver-hooks.js:36",
+    "scripts/infrastructure/hooks/actor-hooks.js:174",
+    "scripts/utils/starship-maneuver-manager.js:97",
+    "scripts/utils/starship-maneuver-manager.js:113",
+    "scripts/utils/starship-maneuver-manager.js:123",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js:1838"
+   ],
+   "dependencies": [
+    "B-PRG owner of starship-maneuver-step"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test: finalizing chargen with Starship Tactics creates maneuvers exactly once and opens no dialog; adding the feat via sheet drop takes the approved path."
+  },
+  {
+   "id": "F-VEH-003",
+   "status": "OPEN",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Two spend paths for starship maneuvers with different semantics",
+   "requiredCorrection": "Route vehicle-sheet use through StarshipManeuverSuite.activateManeuver(pilot,itemId); keep StarshipManeuversEngine as list builder only. If a manual 'mark spent' GM tool is wanted, owner must say so.",
+   "evidence": [
+    "scripts/engine/StarshipManeuversEngine.js:143",
+    "scripts/engine/StarshipManeuversEngine.js:154",
+    "scripts/engine/StarshipManeuversEngine.js:171",
+    "scripts/engine/force/starship-maneuver-suite.js:59",
+    "scripts/engine/force/starship-maneuver-suite.js:75",
+    "scripts/sheets/v2/vehicle-actor-sheet.js:686",
+    "scripts/sheets/v2/character-like-sheet.js:5208"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test that vehicle-sheet use invokes the suite and produces a Pilot activation roll."
+  },
+  {
+   "id": "F-VEH-004",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Engine to UI: crew assignment service opens a dialog; pure modules misplaced under UI directories",
+   "requiredCorrection": "Move the picker (content + prompt) to scripts/sheets/v2/vehicle-sheet/vehicle-crew-assignment-controls.js; relocate crew-resolver and weapon-station-mapping to scripts/domain/vehicles/, effect-intent-engine to scripts/engine/effects/ (path moves, imports rerouted).",
+   "evidence": [
+    "scripts/engine/crew/vehicle-crew-assignment-service.js:2",
+    "scripts/engine/crew/vehicle-crew-assignment-service.js:4",
+    "scripts/engine/crew/vehicle-crew-assignment-service.js:456",
+    "scripts/engine/crew/vehicle-weapon-station-service.js:11",
+    "scripts/engine/vehicles/vehicle-interdiction-service.js:14"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Existing tests/phase6-vehicle-crew-assignment.test.mjs plus a dependency test asserting no scripts/engine/** import of scripts/apps|sheets|dialogs for these files."
+  },
+  {
+   "id": "F-VEH-006",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Party Fund ammunition debit outside TransactionEngine (owner workflow vs A-10); notification via raw ChatMessage",
+   "requiredCorrection": "Owner decides whether Party Fund is in A-10 scope. If yes: add a TransactionEngine party-fund transaction (debit + ledger + delivery callback) and route this settlement through it. Route the whisper through SWSEChat.",
+   "evidence": [
+    "scripts/engine/vehicles/vehicle-ammunition-purchase-service.js:43",
+    "scripts/engine/vehicles/vehicle-ammunition-purchase-service.js:257",
+    "scripts/engine/vehicles/vehicle-ammunition-purchase-service.js:258",
+    "scripts/engine/vehicles/vehicle-ammunition-purchase-service.js:265",
+    "scripts/holonet/subsystems/holonet-messenger-service.js:1445",
+    "docs/audits/swse-rules-decisions-pending.md:2099"
+   ],
+   "dependencies": [
+    "B-STO store-economy",
+    "holonet domain"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Existing p51/p52/p53 tests plus a test that settlement calls TransactionEngine."
+  },
+  {
+   "id": "F-VEH-007",
+   "status": "OPEN",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Undeclared tracked vehicle pack artefacts and a stale branch-pinned workflow",
+   "requiredCorrection": "Legacy class B (referenced by tools/tests): reroute tools/vehicles/build-canonical-ships.mjs, inspect-packs.js and validate-content-completeness to the canonical source, retire canonical-ship-pack.yml, then delete the undeclared artefacts (class C). Owner decides whether the 9 retired declared-name .db files stay as historical input.",
+   "evidence": [
+    ".github/workflows/canonical-ship-pack.yml:4",
+    ".github/workflows/canonical-ship-pack.yml:58",
+    ".gitignore:30",
+    ".gitignore:31",
+    "tests/vehicle-universal-phase4c-runtime-consumers.test.mjs:12",
+    "scripts/maintenance/inspect-packs.js:167",
+    "docs/audits/vehicles/universal-vehicle-phase4c-runtime-cutover-checkpoint.md:13"
+   ],
+   "dependencies": [
+    "CR-12 owner decision"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "tests/vehicle-universal-phase4c-runtime-consumers.test.mjs keeps legacy names undeclared."
+  },
+  {
+   "id": "F-VEH-008",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Orphan vehicle modules",
+   "requiredCorrection": "Class C deletion candidates after rewriting the text-reading pins (tests/phase2c_cp8_vehicle_import_source_fields.test.mjs, tests/phase2c-vehicle-live-roll-guard.test.mjs, tests/phase2c-vehicle-source-integrity-guards.test.mjs) to assert absence.",
+   "evidence": [
+    "scripts/engine/import/vehicle-weapon-import-normalizer.js:524",
+    "scripts/domain/vehicles/vehicle-modification-factory.js:14",
+    "scripts/engine/crew/crew-interaction-engine.js:8",
+    "tests/vehicle-universal-phase4c-import-source.test.mjs:17"
+   ],
+   "dependencies": [
+    "F-VEH-001 decision (wizard)"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Updated pins assert the files are gone and no runtime path calls them."
+  },
+  {
+   "id": "F-VEH-012",
+   "status": "OPEN",
+   "domain": "vehicles",
+   "priority": 7,
+   "title": "Probe hits classified as legitimate exceptions or false positives",
+   "requiredCorrection": "Add the A-02 exception comment at scratch-import:75; owner decides whether SWSE.debug.vehicles stays shipped (class E).",
+   "evidence": [
+    "scripts/domain/vehicles/vehicle-phase4d-scratch-import.js:51",
+    "scripts/domain/vehicles/vehicle-phase4d-scratch-import.js:54",
+    "scripts/domain/vehicles/vehicle-phase4d-scratch-import.js:75",
+    "scripts/domain/vehicles/vehicle-modification-rules.js:121",
+    "scripts/engine/vehicles/vehicle-logistics-service.js:9",
+    "scripts/engine/vehicles/vehicle-logistics-service.js:120",
+    "scripts/engine/vehicles/vehicle-scene-state.js:23",
+    "scripts/domain/vehicles/vehicle-cp23c4-gm-observation-ledger.js:168"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "none"
+  },
+  {
+   "id": "F-GAL-001",
+   "status": "OPEN",
+   "domain": "galactic-profiles",
+   "priority": 8,
+   "title": "150 test-only generator modules are an intended-but-unimplemented integration, not dead code",
+   "requiredCorrection": "Do not delete. Owner decides whether 8D-4 (UI + CampaignMutationCoordinator) is still planned. If yes, keep it as an offline library and label it so in the census (classification 'intended-unwired'). If no, archive the directory as a whole (legacy C).",
+   "evidence": [
+    "docs/audits/gm-datapad-ecosystem-redesign.md:4948",
+    "docs/audits/gm-datapad-ecosystem-redesign.md:8985",
+    "docs/audits/gm-datapad-ecosystem-redesign.md:9551",
+    "tests/gm-generation-phase8d1-foundation.test.mjs:775"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Keep tests/gm-generation-*.test.mjs; add census reachability label."
+  },
+  {
+   "id": "F-GAL-002",
+   "status": "OPEN",
+   "domain": "galactic-profiles",
+   "priority": 8,
+   "title": "Census and phase-0 report mislabel the generator as Galactic Profiles",
+   "requiredCorrection": "Change the census path rule and domain name at the next census run. Annotate the phase-0 report rather than rewrite it.",
+   "evidence": [
+    "docs/audits/architecture-census/phase-0-census-report.md:115",
+    "data/galactic-profiles/v3/README.md:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Census --check."
+  },
+  {
+   "id": "F-GAL-003",
+   "status": "OPEN",
+   "domain": "galactic-profiles",
+   "priority": 8,
+   "title": "Atlas actor-state flags written directly without exception comment",
+   "requiredCorrection": "Use the same owner decision as F-MEN-001 (advisory/UI metadata flag exception vs. an ActorEngine flag path without recalc). Then annotate or reroute all five sites.",
+   "evidence": [
+    "scripts/locations/location-registry-service.js:805",
+    "scripts/locations/location-registry-service.js:826",
+    "scripts/locations/location-registry-service.js:840",
+    "scripts/locations/location-registry-service.js:880",
+    "scripts/locations/location-registry-service.js:917",
+    "scripts/ui/shell/AtlasSurfaceController.js:77",
+    "scripts/ui/shell/gm/controllers/GMLocationsSurfaceController.js:586"
+   ],
+   "dependencies": [
+    "F-MEN-001"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Source guard for un-annotated setFlag in scripts/locations."
+  },
+  {
+   "id": "F-GAL-006",
+   "status": "OPEN",
+   "domain": "galactic-profiles",
+   "priority": 8,
+   "title": "5.2k-SLOC JS seed catalog loaded at init through settings registration",
+   "requiredCorrection": "Hypothesis. Measure module parse time. If material, move the registration function to a small module, or dynamic-import the seeds in the library-import path.",
+   "evidence": [
+    "scripts/core/settings.js:14",
+    "scripts/core/settings.js:504",
+    "scripts/locations/location-registry-service.js:11"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "tests/gm-locations-library-catalog-contract.test.mjs"
+  },
+  {
+   "id": "F-GAL-007",
+   "status": "OPEN",
+   "domain": "galactic-profiles",
+   "priority": 8,
+   "title": "Location registry is a whole-array read-modify-write of one world setting",
+   "requiredCorrection": "Route every mutating method through the existing #importQueue pattern. Owner decides whether multi-GM editing is a supported scenario.",
+   "evidence": [
+    "scripts/locations/location-registry-service.js:214",
+    "scripts/locations/location-registry-service.js:472",
+    "scripts/locations/location-registry-service.js:1050"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Concurrent upsert unit test."
+  },
+  {
+   "id": "F-GAL-009",
+   "status": "OPEN",
+   "domain": "galactic-profiles",
+   "priority": 8,
+   "title": "A 9,854-line rolling redesign log is the only generator contract",
+   "requiredCorrection": "Candidate only: extract the current boundary and deferral list into a short doc that links to log sections. Never delete the log, because it holds review verdicts and deferred tasks.",
+   "evidence": [
+    "docs/audits/gm-datapad-ecosystem-redesign.md:4948",
+    "docs/audits/gm-datapad-ecosystem-redesign.md:9174"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "none"
+  },
+  {
+   "id": "F-MEN-001",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "Advisory analytics and Mentor memory written directly to actor flags",
+   "requiredCorrection": "Owner decides whether advisory metadata flags are a documented A-02 exception class. If yes: record it in A-02 / repo-structure.md and route all MEN flag writes through one SuggestionStateService. If no: add an ActorEngine flag path that skips recalcAll for declared non-derived metadata keys and route through it.",
+   "evidence": [
+    "scripts/engine/suggestion/SuggestionStateService.js:56",
+    "scripts/engine/mentor/mentor-memory.js:107",
+    "scripts/engine/suggestion/AnchorRepository.js:136",
+    "scripts/engine/suggestion/WishlistEngine.js:44",
+    "scripts/engine/suggestion/SelectionRecorder.js:40",
+    "scripts/engine/suggestion/SuggestionService.js:621",
+    "scripts/governance/actor-engine/actor-engine.js:4114"
+   ],
+   "dependencies": [
+    "F-MEN-002",
+    "F-MEN-003"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Source test: no actor.setFlag/unsetFlag in scripts/engine/suggestion or scripts/engine/mentor outside the chosen service."
+  },
+  {
+   "id": "F-MEN-002",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "SuggestionEngineCoordinator.initialize() is never called",
+   "requiredCorrection": "Owner chooses: (a) wire initialize() once at ready (after fixing F-MEN-003/F-MEN-004-style multi-client guards) or (b) declare the anchor/pivot/hook pipeline retired, remove SuggestionEngineHooks/PivotStateManager/AnchorRepository writers and the game.swse.suggestions debug path.",
+   "evidence": [
+    "scripts/engine/suggestion/SuggestionEngineCoordinator.js:68",
+    "scripts/engine/suggestion/SuggestionEngineCoordinator.js:90",
+    "scripts/engine/suggestion/SuggestionEngineCoordinator.js:142",
+    "scripts/engine/suggestion/SuggestionEngineHooks.js:31",
+    "scripts/utils/reason-inspector.js:30"
+   ],
+   "dependencies": [
+    "F-MEN-001",
+    "F-MEN-003"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test that asserts initialize() is reachable from the ready hook, or a source guard that the retired modules are gone."
+  },
+  {
+   "id": "F-MEN-005",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "Ability modifier and skill reading reimplemented across suggestion modules",
+   "requiredCorrection": "Replace every local reader with SchemaAdapters.getAbilityMod/getAbilityScore; make extractAbilityModifiers delegate.",
+   "evidence": [
+    "scripts/engine/suggestion/SuggestionReasonEngine.js:43",
+    "scripts/engine/suggestion/force-rule-adapter.js:40",
+    "scripts/engine/suggestion/equipment/equipment-use-evaluator.js:123",
+    "scripts/engine/suggestion/equipment/armor-scoring-engine.js:280",
+    "scripts/engine/suggestion/shared-suggestion-utilities.js:67",
+    "scripts/utils/schema-adapters.js:337"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Extend tests/consumer-batch-ability-authority.test.mjs with a source guard forbidding '(score - 10) / 2' in scripts/engine/suggestion."
+  },
+  {
+   "id": "F-MEN-009",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "69 unreachable modules (~10.7k SLOC) in seven clusters",
+   "requiredCorrection": "Delete clusters 1,3,4,5,6 after a final grep of packs/macros; owner decides cluster 2; delete 7 together with F-MEN-011 fix.",
+   "evidence": [
+    "scripts/engine/suggestion/ArchetypeAffinityEngine.js:599",
+    "scripts/mentor/mentor-suggestion-engine.js:15",
+    "scripts/infrastructure/hooks/suggestion-hooks.js:22",
+    "scripts/engine/suggestion/gm/init.js:1"
+   ],
+   "dependencies": [
+    "F-MEN-010",
+    "F-MEN-011"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full test suite; census reachability recount."
+  },
+  {
+   "id": "F-MEN-010",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "Survey routing test locks against an unreachable module",
+   "requiredCorrection": "Reroute the test to MENTORS and data/dialogue/mentor_registry.json, then mentor-personalities.js becomes class C.",
+   "evidence": [
+    "tests/mentor-survey-canonical-authority.test.mjs:15",
+    "scripts/mentor/mentor-suggestion-engine.js:15"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "The rerouted test itself."
+  },
+  {
+   "id": "F-MEN-012",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "Dead mutators inside live mentor-dialogues.js",
+   "requiredCorrection": "Owner: is a manual Mentor override a wanted feature? If not, delete the three setters and the override read; if yes, route through the chosen flag service (F-MEN-001).",
+   "evidence": [
+    "scripts/engine/mentor/mentor-dialogues.js:368",
+    "scripts/engine/mentor/mentor-dialogues.js:394",
+    "scripts/engine/mentor/mentor-dialogues.js:448"
+   ],
+   "dependencies": [
+    "F-MEN-001"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "tests/progression-mentor-portrait-fit.test.mjs"
+  },
+  {
+   "id": "F-MEN-014",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "Stale suggestion governance docs",
+   "requiredCorrection": "Candidate only: mark PHASE-5A as historical evidence; have ENGINE-ARCH \u00a710 link to B-MEN. Do not delete.",
+   "evidence": [
+    "scripts/governance/PHASE-5A-SUGGESTION-MENTOR-AUDIT.md:85",
+    "docs/architecture/ENGINE-ARCHITECTURE.md:429"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "none"
+  },
+  {
+   "id": "F-MEN-015",
+   "status": "OPEN",
+   "domain": "mentor-suggestion",
+   "priority": 8,
+   "title": "Legacy-named stylesheet l1-survey-step.css still loaded",
+   "requiredCorrection": "Investigate selector usage; rename/merge into mentor-survey-step styles or delete (legacy B or C).",
+   "evidence": [
+    "system.json:103"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "none"
+  },
+  {
+   "id": "F-SKL-001",
+   "status": "OPEN",
+   "domain": "skills",
+   "priority": 8,
+   "title": "Dead skill-uses.js (2,617 SLOC) is still cited as the implementation and guarded by tests",
+   "requiredCorrection": "Retarget the two tests at the live dispatch (skill-use-filter / extra-skill-use-registry) first, then delete skill-uses.js; append correction notes to the three audit docs (do not rewrite history). Before deleting, diff mechanics present only in skill-uses.js (e.g. Jump/Swim/Treat Injury special uses) against the pack-backed registry; anything missing is an UNIMPLEMENTED list for the owner, not silently dropped.",
+   "evidence": [
+    "scripts/skills/skill-uses.js:24",
+    "scripts/skills/skill-uses.js:461",
+    "scripts/skills/skill-uses.js:3435",
+    "tests/skill-uses-ability-authority.test.mjs:28",
+    "tests/class-phase-6f8-master-saboteur-reroll.test.mjs:83",
+    "scripts/utils/skill-use-filter.js:350"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Behavioral tests on SkillUseFilter for Quick Sabotage and Master Saboteur reroll"
+  },
+  {
+   "id": "F-SKL-002",
+   "status": "OPEN",
+   "domain": "skills",
+   "priority": 8,
+   "title": "About fourteen independent skill-key normalizers",
+   "requiredCorrection": "Add an alias-table equivalence test over all normalizers, then make them delegate to canonicalizeSkillKey (keeping per-domain extras as data passed in).",
+   "evidence": [
+    "scripts/utils/skill-normalization.js:111",
+    "scripts/engine/skills/SkillRules.js:121",
+    "scripts/engine/skills/skill-feat-resolver.js:17",
+    "scripts/engine/skills/skill-feat-resolver.js:197",
+    "scripts/apps/progression-framework/utils/skill-display.js:97",
+    "scripts/apps/chargen/chargen-property-accessor.js:110",
+    "scripts/engine/equipment/equipment-skill-hook-resolver.js:57",
+    "scripts/locations/location-registry-service.js:233",
+    "scripts/species/species-grant-ledger-builder.js:1886",
+    "scripts/utils/extra-skill-use-registry.js:577",
+    "scripts/engine/feats/skill-feat-runtime-patches.js:27",
+    "scripts/apps/progression-framework/shell/active-step-computer.js:488"
+   ],
+   "dependencies": [
+    "feats",
+    "species",
+    "equipment",
+    "progression"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Table test: every skill name/alias in packs resolves identically through each normalizer"
+  },
+  {
+   "id": "F-SKL-005",
+   "status": "OPEN",
+   "domain": "skills",
+   "priority": 8,
+   "title": "Skill challenge roll card created outside swse-chat",
+   "requiredCorrection": "Route through swse-chat.",
+   "evidence": [
+    "scripts/engine/skill-challenges/SkillChallengeRollAdapter.js:106",
+    "scripts/engine/skill-challenges/SkillChallengeRollAdapter.js:127"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-SKL-006",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "skills",
+   "priority": 8,
+   "title": "Other unreachable skill modules",
+   "requiredCorrection": "Delete.",
+   "evidence": [
+    "scripts/config/skills.js:42"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Boot-graph check"
+  },
+  {
+   "id": "F-CHT-001",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "chat",
+   "priority": 9,
+   "title": "A-05 bypassed at 74 live sites; probe misses the createChatMessage wrapper route",
+   "requiredCorrection": "Extend P-A05 to count createChatMessage outside swse-chat. Reroute per owner domain to SWSEChat.postHTML/postRoll/cards, starting with the 12-site species engine and combat. Add a lint/census ratchet.",
+   "evidence": [
+    "scripts/engine/species/species-activated-ability-engine.js:93",
+    "scripts/sheets/v2/character-like-sheet.js:7055",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:1201",
+    "scripts/engine/combat/reactions/reaction-registry.js:1024",
+    "scripts/engine/combat/starship/subsystem-engine.js:208",
+    "scripts/engine/poison/poison-engine.js:783",
+    "scripts/engine/combat/CombatEngine.js:358",
+    "scripts/combat/rolls/enhanced-rolls.js:503",
+    "scripts/combat/systems/grappling-system.js:940",
+    "scripts/engine/combat/ui/CombatUIAdapter.js:94",
+    "scripts/engine/feats/meta-resource-feat-resolver.js:614",
+    "scripts/species/species-reroll-handler.js:262"
+   ],
+   "dependencies": [
+    "species/combat/feats/ui-shell contracts"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Census ratchet; per-module tests with a fake SWSEChat."
+  },
+  {
+   "id": "F-CHT-003",
+   "status": "OPEN",
+   "domain": "chat",
+   "priority": 9,
+   "title": "chat-commands.js orphan",
+   "requiredCorrection": "Owner decides (U-CHT-01); delete if not wanted.",
+   "evidence": [
+    "scripts/chat/chat-commands.js:10"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-UIS-001",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Sheet credit edits bypass TransactionEngine",
+   "requiredCorrection": "Route the button and form credit field through TransactionEngine.executeCreditAdjustment (source 'sheet-manual-adjustment'); make the field read-only or intercept it in the form coercion path. Owner decides who may adjust (GM-only vs owner).",
+   "evidence": [
+    "scripts/sheets/v2/character-like-sheet.js:6074",
+    "scripts/sheets/v2/character-like-sheet.js:6087",
+    "scripts/sheets/v2/character-sheet/form.js:111",
+    "templates/actors/character/v2-concept/partials/tabs/summary-tab.hbs:70",
+    "templates/actors/character/v2-concept/partials/tabs/summary-tab.hbs:76",
+    "templates/actors/character/v2-concept/partials/tabs/gear-tab.hbs:22",
+    "scripts/engine/store/transaction-engine.js:557"
+   ],
+   "dependencies": [
+    "B-STO store-economy"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test that sheet adjustments create a TransactionEngine ledger record and that form submit of system.credits is refused or rerouted."
+  },
+  {
+   "id": "F-UIS-003",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "UI preferences persisted as actor flags by direct setFlag from two writers",
+   "requiredCorrection": "Owner decides storage: client setting/user flag (preferred, no actor rerender) or keep per-actor flag via one ActorEngine.updateActorFlags helper used by both writers.",
+   "evidence": [
+    "scripts/sheets/v2/character-like-sheet.js:2825",
+    "scripts/sheets/v2/character-like-sheet.js:2845",
+    "scripts/ui/shell/SettingsSurfaceController.js:92",
+    "scripts/ui/shell/SettingsSurfaceController.js:141",
+    "scripts/ui/shell/SettingsSurfaceController.js:238",
+    "scripts/ui/shell/SettingsSurfaceController.js:239",
+    "scripts/sheets/v2/HelpModeManager.js:75"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Test: changing theme does not call actor.update and re-applies on next render."
+  },
+  {
+   "id": "F-UIS-004",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Gameplay chat cards via raw ChatMessage.create in sheet/shell",
+   "requiredCorrection": "Replace with SWSEChat.postMessage (or equivalent) preserving speaker/whisper.",
+   "evidence": [
+    "scripts/sheets/v2/character-like-sheet.js:7055",
+    "scripts/sheets/v2/character-like-sheet.js:7093",
+    "scripts/sheets/v2/character-like-sheet.js:7832",
+    "scripts/ui/shell/AlliesSurfaceService.js:2096",
+    "scripts/ui/shell/AtlasSurfaceController.js:167"
+   ],
+   "dependencies": [
+    "B-CHT chat"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Probe P-A05 shows 0 hits in ui-shell."
+  },
+  {
+   "id": "F-UIS-005",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Presentation recomputes Second Wind and defense values",
+   "requiredCorrection": "Expose SecondWindRules.calculateHealingAmount/calculateMaxUses results in derived data (or call them from the builder); tooltip shows derived total and breakdown terms only, with 'unavailable' when absent.",
+   "evidence": [
+    "scripts/sheets/v2/context/PanelContextBuilder.js:881",
+    "scripts/sheets/v2/context/PanelContextBuilder.js:906",
+    "scripts/sheets/v2/context/PanelContextBuilder.js:910",
+    "scripts/engine/combat/SecondWindRules.js:98",
+    "scripts/engine/combat/SecondWindRules.js:116",
+    "scripts/ui/defense-tooltip.js:226",
+    "scripts/ui/defense-tooltip.js:256",
+    "scripts/ui/defense-tooltip.js:261"
+   ],
+   "dependencies": [
+    "B-CMB combat",
+    "B-ACT actor-core"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Test with secondWindWebEnhancement house rule: panel shows engine values."
+  },
+  {
+   "id": "F-UIS-006",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Second prerequisite evaluator in the item dialog",
+   "requiredCorrection": "Have the dialog call the progression evaluator (adapter for its clause shape); keep normalizePrereqClauses as the editor normalizer only.",
+   "evidence": [
+    "scripts/dialogs/entity-dialog/prereq-engine.js:244",
+    "scripts/dialogs/entity-dialog/context-builder.js:17",
+    "scripts/items/item-defaults.js:11"
+   ],
+   "dependencies": [
+    "B-PRG progression"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Parity test: same clauses/actor give the same met/unmet in both."
+  },
+  {
+   "id": "F-UIS-007",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Legacy floating apps beside Holopad/GM Datapad",
+   "requiredCorrection": "Reroute the settings menu to open GMDatapad on the store surface, then retire gm-store-dashboard (+css/hbs, update ti4c0-g21/g24 tests). Owner decides whether the Token HUD combat browser stays; if retired, point HUD to the sheet combat tab. Delete Action Palette remnants.",
+   "evidence": [
+    "scripts/core/settings.js:487",
+    "scripts/apps/gm-store-dashboard.js:86",
+    "scripts/ui/shell/gm/GMApprovalOperationsService.js:184",
+    "scripts/apps/gm-datapad.js:76",
+    "scripts/infrastructure/hooks/init-hooks.js:116",
+    "scripts/apps/combat-action-browser.js:99",
+    "styles/system/scene-controls.css:34",
+    "scripts/governance/sentinel/v2-comprehensive-audit.js:242"
+   ],
+   "dependencies": [
+    "B-STO store-economy",
+    "B-CMB combat"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Tests asserting no registerMenu for GMStoreDashboard and no renderTokenHUD browser button after retirement."
+  },
+  {
+   "id": "F-UIS-008",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "character-like-sheet.js mixes ~123 listeners, context assembly and rule dispatch",
+   "requiredCorrection": "Extract seams already implied by data-action groups: force-suite actions, starship-suite actions, credits/resources, item add/create, reconciliation; each a controller module with bind(sheet, root, signal). No behavior change; move with tests per seam.",
+   "evidence": [
+    "scripts/sheets/v2/character-like-sheet.js:1",
+    "scripts/sheets/v2/character-like-sheet.js:786",
+    "scripts/sheets/v2/character-like-sheet.js:5208",
+    "scripts/sheets/v2/character-like-sheet.js:6074"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Listener inventory test (dev/sheet-action-registry.mjs) unchanged before/after each extraction."
+  },
+  {
+   "id": "F-UIS-009",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Unreferenced templates and stylesheets; two live apps' CSS never loaded",
+   "requiredCorrection": "Class F batch: verify dynamically composed partial names (grep `{{> (concat` / template string builders) then delete unreferenced files with their CSS; decide per F-UIS-007 whether the two app CSS files are added to system.json or deleted with the apps.",
+   "evidence": [
+    "templates/components/accordion.hbs:1",
+    "templates/shell/partials/master-bezel-chrome.hbs:1",
+    "templates/actors/character/v2/partials/summary/hp-shield-wrapper.hbs:1",
+    "templates/apps/gm-debug-panel.hbs:1",
+    "styles/apps/combat-action-browser.css:1",
+    "styles/apps/gm-store-dashboard.css:1",
+    "system.json:61"
+   ],
+   "dependencies": [
+    "F-UIS-007"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "A template-reference test that fails on new unreferenced .hbs."
+  },
+  {
+   "id": "F-UIS-010",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Global render listeners: V1 hook names on V2 apps and post-render DOM repair",
+   "requiredCorrection": "Instrument: count hook invocations per render in a live world. Replace V1 hook names with renderApplicationV2 or direct calls from SWSEV2ActorSheetBase._onRender; fold repair logic into the owning sheet render (B-CPT compat-patches owns hotfix retirement).",
+   "evidence": [
+    "scripts/ui/discovery/index.js:39",
+    "scripts/ui/discovery/index.js:40",
+    "scripts/ui/shell/shell-responsive-observer.js:335",
+    "scripts/ui/shell/shell-responsive-observer.js:339",
+    "scripts/engine/force/force-suite-runtime-repairs.js:618",
+    "scripts/engine/force/force-suite-runtime-repairs.js:619",
+    "scripts/patches/combat-ui-behavior-hotfix.js:674",
+    "scripts/patches/combat-ui-behavior-hotfix.js:675",
+    "scripts/patches/force-suite-render-guard-hotfix.js:37",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:427",
+    "scripts/patches/follower-repeatable-entitlement-hotfix.js:260",
+    "scripts/patches/follower-progression-live-state-hotfix.js:344",
+    "scripts/apps/force-tradition/force-tradition-picker.js:400"
+   ],
+   "dependencies": [
+    "compat-patches domain",
+    "B-FRC force"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Hook-name contract test listing allowed global render hooks."
+  },
+  {
+   "id": "F-UIS-011",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Unreachable UI modules",
+   "requiredCorrection": "Delete class C clusters in one change per cluster; move any wanted diagnostics into tools/ or tests/.",
+   "evidence": [
+    "scripts/ui/framework/BaseAppV2.js:9",
+    "scripts/sheets/v2/acceptance-verification.js:382",
+    "scripts/sheets/v2/contract-enforcer.js:465"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Census --check shows the files absent and no new orphans."
+  },
+  {
+   "id": "F-UIS-013",
+   "status": "OPEN",
+   "domain": "ui-shell",
+   "priority": 9,
+   "title": "Explicit full render after actor mutations (double render hypothesis)",
+   "requiredCorrection": "Instrument render counts per click; replace with mutateAndRepaint or drop the explicit render.",
+   "evidence": [
+    "scripts/sheets/v2/character-like-sheet.js:4756",
+    "scripts/sheets/v2/character-like-sheet.js:4854",
+    "scripts/sheets/v2/character-like-sheet.js:5269",
+    "scripts/sheets/v2/vehicle-actor-sheet.js:687"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Render-count test with a stub actor."
+  },
+  {
+   "id": "F-HRL-001",
+   "status": "OPEN",
+   "domain": "houserules",
+   "priority": 10,
+   "title": "14 unreachable house-rule modules: superseded V1 initializer, menus, presets and app",
+   "requiredCorrection": "Build a per-setting table (setting key -> live reader module) from the manifest; delete the orphan cluster (legacy C) for settings with a live reader; list settings with no live reader as UNIMPLEMENTED for the owner (do not silently drop or invent behaviour).",
+   "evidence": [
+    "scripts/houserules/houserule-mechanics.js:38",
+    "scripts/houserules/houserule-mechanics.js:48",
+    "scripts/houserules/houserule-mechanics.js:56",
+    "scripts/houserules/houserule-feat-grants.js:33",
+    "scripts/houserules/houserule-status-effects.js:129"
+   ],
+   "dependencies": [
+    "combat/skills/force contracts"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Census test: every manifest key has >=1 live reader outside houserules/ and ui."
+  },
+  {
+   "id": "F-HRL-003",
+   "status": "OPEN",
+   "domain": "houserules",
+   "priority": 10,
+   "title": "House-rule defaults declared in three places",
+   "requiredCorrection": "Generate registration + defaults from the manifest (or add a parity test first).",
+   "evidence": [
+    "scripts/utils/settings-defaults.js:115",
+    "scripts/houserules/houserule-settings.js:494",
+    "scripts/houserules/houserules-manifest.js:358"
+   ],
+   "dependencies": [
+    "B-INF F-INF-003"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Parity test over all keys."
+  },
+  {
+   "id": "F-HRL-005",
+   "status": "OPEN",
+   "domain": "houserules",
+   "priority": 10,
+   "title": "ENGINE-ARCHITECTURE \u00a73 documents a non-existent HouseRuleService API",
+   "requiredCorrection": "Correct the doc to the real API or reference this contract.",
+   "evidence": [
+    "docs/architecture/ENGINE-ARCHITECTURE.md:53"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-INF-001",
+   "status": "OPEN",
+   "domain": "infrastructure",
+   "priority": 10,
+   "title": "55 unreachable infrastructure modules plus the stale scripts/holonet/scripts/core duplicate",
+   "requiredCorrection": "Delete (legacy C): cluster (b), (c), scripts/holonet/scripts/core/*, scripts/rules/rules-engine.js, engine/_architecture-guard.js. Investigate as UNIMPLEMENTED before deleting: (d) PDF export, first-run-experience, keybindings, feature-flags, directory-hooks/destiny-hooks. Owner decides (a): keep a single opt-in diagnostics entry or delete.",
+   "evidence": [
+    "scripts/core/error-handler.js:1",
+    "scripts/core/tooltip-discovery.js:1",
+    "scripts/core/hardening-init.js:1",
+    "scripts/core/compendium-diagnostics.js:1",
+    "scripts/core/forensic-sheet-diagnostic.js:1",
+    "scripts/export/pdf-field-map.js:1",
+    "scripts/core/schema-validator.js:1",
+    "scripts/core/lazy-loader.js:1",
+    "scripts/core/compendium-pack-registration-repair.js:1",
+    "scripts/core/sidebar-icon-comparison.js:1",
+    "scripts/core/first-run-experience.js:1",
+    "scripts/core/feature-flags.js:1",
+    "scripts/core/css-auditor.js:1",
+    "scripts/core/runtime-safety.js:1",
+    "scripts/core/sidebar-sentinel-trace.js:1",
+    "scripts/utils/typing-animation.js:1",
+    "scripts/core/sidebar-icon-instrumentation.js:1",
+    "scripts/export/swse-export-model.js:1",
+    "scripts/utils/reason-inspector.js:1",
+    "scripts/utils/hook-performance.js:1",
+    "scripts/core/devmode-validation.js:1",
+    "scripts/core/v1-api-scanner.js:1",
+    "scripts/services/drop-service.js:1",
+    "scripts/core/migration-integrity-adapter.js:1",
+    "scripts/core/version-adapter.js:1",
+    "scripts/core/init.js:1",
+    "scripts/utils/movement-normalizer.js:1",
+    "scripts/core/correlation-id.js:1",
+    "scripts/core/phase5-init.js:1",
+    "scripts/core/swse-api.js:1",
+    "scripts/utils/data-utils.js:1",
+    "scripts/export/pdf-exporter.js:1",
+    "scripts/engine/_architecture-guard.js:1",
+    "scripts/core/hooks-emitter.js:1",
+    "scripts/helpers/swse-dialog-helper.js:1",
+    "scripts/core/keybindings.js:1",
+    "scripts/utils/wishlist-helpers.js:1",
+    "scripts/infrastructure/hooks/directory-hooks.js:1",
+    "scripts/utils/string-utils.js:1",
+    "scripts/theme-loader.js:1"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-002 (drop-service)"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI after each batch."
+  },
+  {
+   "id": "F-INF-002",
+   "status": "OPEN",
+   "domain": "infrastructure",
+   "priority": 10,
+   "title": "Dead actor writers in live utility modules; hardening.js imports ActorEngine only for them",
+   "requiredCorrection": "Delete the two hardening.js functions and the ActorEngine import; delete mutation-safety write helpers (keep assertEmbeddedDocOwnership/validateItemForCreation). If NPC statblock snapshot/rollback is a wanted feature, re-home it in npc-followers via ActorEngine.",
+   "evidence": [
+    "scripts/utils/hardening.js:113",
+    "scripts/utils/hardening.js:131",
+    "scripts/utils/hardening.js:141",
+    "scripts/utils/hardening.js:147",
+    "scripts/core/mutation-safety.js:26",
+    "scripts/core/mutation-safety.js:93"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-001"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Census: hardening.js has no import of actor-engine.js; cycle shrinks."
+  },
+  {
+   "id": "F-INF-003",
+   "status": "OPEN",
+   "domain": "infrastructure",
+   "priority": 10,
+   "title": "Settings defined twice with divergent definitions",
+   "requiredCorrection": "Delete the duplicates in settings.js for house-rule keys (keep HRL as owner) or vice versa per owner; keep one themePromptShown. Add a test that every key is registered exactly once.",
+   "evidence": [
+    "scripts/core/settings.js:77",
+    "scripts/houserules/houserule-settings.js:764",
+    "scripts/core/settings.js:541",
+    "scripts/houserules/houserule-settings.js:819",
+    "scripts/core/settings.js:465",
+    "scripts/houserules/houserule-settings.js:166",
+    "scripts/core/settings.js:475",
+    "scripts/houserules/houserule-settings.js:281",
+    "scripts/core/settings.js:663",
+    "scripts/ui/ui-manager.js:21"
+   ],
+   "dependencies": [
+    "B-HRL",
+    "B-SET"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Unit test registering all settings into a fake registry asserting no duplicate keys."
+  },
+  {
+   "id": "F-INF-005",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "infrastructure",
+   "priority": 10,
+   "title": "Global Document.prototype flag-scope patch",
+   "requiredCorrection": "See F-PAT-005 / F-ACT-009.",
+   "evidence": [
+    "scripts/utils/flags/swse-flags.js:28",
+    "scripts/utils/flags/swse-flags.js:48",
+    "index.js:101"
+   ],
+   "dependencies": [
+    "B-PAT F-PAT-005"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": ""
+  },
+  {
+   "id": "F-INF-006",
+   "status": "OPEN",
+   "domain": "infrastructure",
+   "priority": 10,
+   "title": "Generic utilities compute game rules",
+   "requiredCorrection": "Trace math-utils consumers; delete unused functions; make SchemaAdapters fall back to null/unknown (A-12 \"unknown is not false\") instead of recomputing, or to the actor-core helper.",
+   "evidence": [
+    "scripts/utils/math-utils.js:20",
+    "scripts/utils/math-utils.js:37",
+    "scripts/utils/math-utils.js:48",
+    "scripts/utils/schema-adapters.js:337",
+    "scripts/utils/schema-adapters.js:453",
+    "scripts/utils/schema-adapters.js:526"
+   ],
+   "dependencies": [
+    "B-ACT"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "schema-adapters-ability-authority test extended to fallbacks."
+  },
+  {
+   "id": "F-INF-008",
+   "status": "OPEN",
+   "domain": "infrastructure",
+   "priority": 10,
+   "title": "Composition outside the root and two hook-registration mechanisms",
+   "requiredCorrection": "Replace side-effect imports with explicit calls in index.js; adopt HooksRegistry for new hooks and add a census listing of raw Hooks.on sites per domain (no mass rewrite).",
+   "evidence": [
+    "index.js:91",
+    "scripts/talents/squad-actions-init.js:6",
+    "scripts/infrastructure/hooks/hooks-registry.js:48",
+    "scripts/infrastructure/hooks/actor-hooks.js:70"
+   ],
+   "dependencies": [
+    "B-PAT F-PAT-003"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Static test: no side-effect-only imports outside index.js."
+  },
+  {
+   "id": "F-MIG-001",
+   "status": "OPEN",
+   "domain": "migration",
+   "priority": 10,
+   "title": "Unreachable runtime migrations",
+   "requiredCorrection": "Owner decides per migration whether legacy worlds still need it (class E/F); if not, delete (class C). Do not delete without confirming the earliest supported world version.",
+   "evidence": [
+    "scripts/migration/armor-system-migration-v4.js:128",
+    "scripts/migrations/json-backed-ids-migration.js:1",
+    "scripts/migration/dark-side-points-migration.js:17"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI."
+  },
+  {
+   "id": "F-MIG-003",
+   "status": "OPEN",
+   "domain": "migration",
+   "priority": 10,
+   "title": "No migration registry; flag-namespace migration has no home",
+   "requiredCorrection": "Introduce a small registry (id, version, run) executed by the active GM in order.",
+   "evidence": [
+    "index.js:309",
+    "index.js:314"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-009"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Runner unit tests."
+  },
+  {
+   "id": "F-MIG-004",
+   "status": "OPEN",
+   "domain": "migration",
+   "priority": 10,
+   "title": "docs/migrations/readme.md describes non-existent migrations",
+   "requiredCorrection": "Mark the readme historical and link this contract; do not delete.",
+   "evidence": [
+    "docs/migrations/readme.md:28",
+    "docs/migrations/readme.md:125"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PAT-001",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "109 live runtime monkey-patch sites in live modules across 8 owner domains",
+   "requiredCorrection": "Per owner domain, fold each wrapper body into the target method (or a declared extension registry, e.g. a CombatOptionResolver modifier-source registry) and delete the patch. Order: (1) patches on core authorities (DerivedCalculator.computeAll, ModifierEngine._getFeatModifiers, SWSEChat.postRoll, DamageSystem.applyPacketToActor, ActorEngine), (2) progression step patches, (3) combat option chains, (4) UI patches. Add a CI ratchet that fails on new reassignment sites.",
+   "evidence": [
+    "scripts/apps/progression-framework/shell/choice-resolution-finalization-patch.js:90",
+    "scripts/apps/progression-framework/shell/choice-resolution-finalization-patch.js:100",
+    "scripts/apps/progression-framework/shell/choice-resolution-finalization-patch.js:125",
+    "scripts/apps/progression-framework/shell/choice-resolution-finalization-patch.js:133",
+    "scripts/apps/progression-framework/shell/progression-finalizer-force-knowledge-patch.js:101",
+    "scripts/apps/progression-framework/shell/progression-finalizer-force-knowledge-patch.js:112",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:31",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:57",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:64",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:76",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:88",
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:100",
+    "scripts/apps/talent-tree-workbench/custom-talent-effect-wizard-integration.js:199",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:301",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:308",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:317",
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:325",
+    "scripts/engine/combat/droid-combat-action-adapter.js:320",
+    "scripts/engine/combat/droid-combat-action-adapter.js:327",
+    "scripts/engine/feats/action-speed-runtime-patches.js:152",
+    "scripts/engine/feats/action-speed-runtime-patches.js:160",
+    "scripts/engine/feats/combat-feat-damage-runtime-patches.js:41",
+    "scripts/engine/feats/core-attack-option-runtime-patches.js:175",
+    "scripts/engine/feats/core-attack-option-runtime-patches.js:181",
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:191",
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:198",
+    "scripts/engine/feats/defense-feat-runtime-patches.js:64",
+    "scripts/engine/feats/droid-combat-runtime-patches.js:485",
+    "scripts/engine/feats/dual-wield-runtime-patches.js:12",
+    "scripts/engine/feats/force-training-entitlement-runtime-patches.js:134",
+    "scripts/engine/feats/force-training-entitlement-runtime-patches.js:141",
+    "scripts/engine/feats/grapple-expanded-runtime-patches.js:123",
+    "scripts/engine/feats/grapple-runtime-patches.js:106",
+    "scripts/engine/feats/grapple-runtime-patches.js:112",
+    "scripts/engine/feats/grapple-runtime-patches.js:161",
+    "scripts/engine/feats/grapple-runtime-patches.js:199",
+    "scripts/engine/feats/grapple-runtime-patches.js:233",
+    "scripts/engine/feats/grapple-runtime-patches.js:256",
+    "scripts/engine/feats/grapple-runtime-patches.js:288",
+    "scripts/engine/feats/grapple-runtime-patches.js:308"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-015",
+    "feats/combat/progression/force/talents contracts"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "For each fold: behaviour parity test that previously ran with the patch installed; census ratchet."
+  },
+  {
+   "id": "F-PAT-002",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "Follower hotfixes write owner-actor flags directly and non-atomically",
+   "requiredCorrection": "Replace with one ActorEngine.updateActor(owner, {\"flags.foundryvtt-swse.followerSlots\":..., \"flags.foundryvtt-swse.followers\":...}) call; then fold the logic into npc-followers.",
+   "evidence": [
+    "scripts/patches/follower-orphan-transfer-hotfix.js:99",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:100",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:225",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:226",
+    "scripts/patches/follower-repeatable-entitlement-hotfix.js:170"
+   ],
+   "dependencies": [
+    "npc-followers contract"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Fake-ActorEngine test: transfer produces one update with both keys."
+  },
+  {
+   "id": "F-PAT-003",
+   "status": "OPEN",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "Hotfix layer composed by a hidden side-effect import chain",
+   "requiredCorrection": "Until patches are folded: move the imports into index.js as explicit calls inside init with a comment listing order dependencies; remove side-effect imports from squad-actions-init.js.",
+   "evidence": [
+    "index.js:91",
+    "scripts/talents/squad-actions-init.js:6",
+    "scripts/patches/runtime-bugfix-hotfixes-init.js:21"
+   ],
+   "dependencies": [
+    "B-INF"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Test that squad-actions-init has no side-effect imports."
+  },
+  {
+   "id": "F-PAT-004",
+   "status": "OPEN",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "Wrapper chains on combat and Force execution entry points",
+   "requiredCorrection": "Introduce explicit contributor registries (attack-modifier contributors; force-power post-execution steps) in combat/force and migrate each wrapper into a contributor with an explicit priority equal to its current effective order.",
+   "evidence": [
+    "scripts/engine/feats/combat-feat-damage-runtime-patches.js:41",
+    "scripts/engine/feats/core-attack-option-runtime-patches.js:181",
+    "scripts/engine/feats/droid-combat-runtime-patches.js:485",
+    "scripts/engine/feats/dual-wield-runtime-patches.js:12",
+    "scripts/engine/feats/pistoleer-runtime-patches.js:139",
+    "scripts/engine/feats/riflemaster-runtime-patches.js:128",
+    "scripts/engine/feats/sniper-runtime-patches.js:127",
+    "scripts/patches/attack-dialog-combat-corrections-hotfix.js:128",
+    "scripts/engine/force/force-power-final-integration.js:250",
+    "scripts/engine/force/force-suite-runtime-repairs.js:176",
+    "scripts/engine/force/phase5-force-healing-mitigation.js:30",
+    "scripts/engine/force/phase6-force-direct-damage.js:170"
+   ],
+   "dependencies": [
+    "combat contract",
+    "force contract"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "Snapshot test of collectAttackModifiers output for a fixture actor with all relevant feats, before/after."
+  },
+  {
+   "id": "F-PAT-005",
+   "status": "OWNER_DECISION_REQUIRED",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "Document.prototype flag-scope patch affects every document type",
+   "requiredCorrection": "Owner decides canonical namespace; migrate persisted flags.swse into it (B-MIG), reroute flags.swse literal reads, then remove both shims.",
+   "evidence": [
+    "scripts/utils/flags/swse-flags.js:48",
+    "scripts/utils/flags/swse-flags.js:61",
+    "index.js:101",
+    "scripts/actors/base/swse-actor-base.js:463"
+   ],
+   "dependencies": [
+    "B-ACT F-ACT-009",
+    "B-MIG"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Round-trip flag tests per document type."
+  },
+  {
+   "id": "F-PAT-006",
+   "status": "OPEN",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "Probe false positives and an exact clone",
+   "requiredCorrection": "Allow-list the Set.delete sites; replace the clone with an import of the combat-feature-handlers export.",
+   "evidence": [
+    "scripts/patches/follower-orphan-transfer-hotfix.js:159",
+    "scripts/patches/follower-orphan-transfer-hotfix.js:334",
+    "scripts/patches/progression-ledger-reconciliation-hotfix.js:212",
+    "scripts/patches/combat-ui-behavior-hotfix.js:493",
+    "scripts/engine/combat/features/combat-feature-handlers.js:182"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": ""
+  },
+  {
+   "id": "F-PAT-007",
+   "status": "OPEN",
+   "domain": "compat-patches",
+   "priority": 10,
+   "title": "50 unreachable monkey-patch sites in unreachable modules",
+   "requiredCorrection": "Delete (legacy C) after owner confirms none is a pending integration; some feat riders (e.g. relentless-attack, sport-hunter) may be UNIMPLEMENTED features - list them to the feats owner first.",
+   "evidence": [
+    "scripts/debug/swse-debugger.js:171",
+    "scripts/debug/swse-debugger.js:193",
+    "scripts/engine/combat/aid-another-action-adapter.js:256",
+    "scripts/engine/combat/aid-another-action-adapter.js:263",
+    "scripts/engine/combat/aid-another-action-adapter.js:271",
+    "scripts/engine/combat/damage-engine-test.js:313",
+    "scripts/engine/combat/damage-engine-test.js:325",
+    "scripts/engine/combat/galaxy-intrigue-combat-action-adapter.js:93",
+    "scripts/engine/combat/galaxy-intrigue-combat-action-adapter.js:100",
+    "scripts/engine/combat/unknown-regions-combat-action-adapter.js:85",
+    "scripts/engine/combat/unknown-regions-combat-action-adapter.js:89",
+    "scripts/engine/feats/attack-negation-runtime-patches.js:101",
+    "scripts/engine/feats/combat-feat-runtime-support.js:198",
+    "scripts/engine/feats/combat-feat-runtime-support.js:204",
+    "scripts/engine/feats/combat-mobility-power-runtime-patches.js:157",
+    "scripts/engine/feats/combat-mobility-power-runtime-patches.js:165",
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:201",
+    "scripts/engine/feats/force-point-service-runtime-patches.js:19",
+    "scripts/engine/feats/force-point-service-runtime-patches.js:23",
+    "scripts/engine/feats/force-point-service-runtime-patches.js:27",
+    "scripts/engine/feats/force-point-service-runtime-patches.js:31",
+    "scripts/engine/feats/force-scoundrel-combat-runtime-patches.js:232",
+    "scripts/engine/feats/galaxy-intrigue-combat-runtime-patches.js:318",
+    "scripts/engine/feats/legacy-clone-combat-runtime-patches.js:198",
+    "scripts/engine/feats/mobility-positioning-runtime-patches.js:349",
+    "scripts/engine/feats/rebellion-combat-runtime-patches.js:270",
+    "scripts/engine/feats/relentless-attack-runtime-patches.js:105",
+    "scripts/engine/feats/second-wind-rider-runtime-patches.js:278",
+    "scripts/engine/feats/second-wind-rider-runtime-patches.js:292",
+    "scripts/engine/feats/second-wind-rider-runtime-patches.js:303"
+   ],
+   "dependencies": [
+    "feats contract"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full CI."
+  },
+  {
+   "id": "F-X-002",
+   "status": "OPEN",
+   "domain": "cross-cutting",
+   "priority": 10,
+   "title": "All 31 code-bearing domains form one dependency cycle; no domain can be tested or reasoned about in isolation",
+   "requiredCorrection": "First remove the cheap cycle-closers identified in domain findings (unused imports, re-exports, dead writers). Then adopt A-P1 layers and track upward edges in dependency-matrix.md as a ratchet. Do not restructure beyond that until waves 2-4 have reduced the graph.",
+   "evidence": [
+    "data/audits/architecture-census/import-graph.json:1"
+   ],
+   "dependencies": [
+    "F-X-001"
+   ],
+   "ownerDecisionRequired": true,
+   "acceptance": "Full rolling suite; import-graph diff showing removed edges."
+  },
+  {
+   "id": "F-X-003",
+   "status": "OPEN",
+   "domain": "cross-cutting",
+   "priority": 10,
+   "title": "Constitutional architecture documents are stale or contradict each other (CR-01..CR-09)",
+   "requiredCorrection": "Owner rules on CR-03/CR-04 (rules-authority and ActorEngine role). Then correct the documents to reference Level A IDs instead of restating rules, and mark corrected sections with the decision date.",
+   "evidence": [
+    "docs/architecture/ARCHITECTURE.md:1",
+    "docs/architecture/ENGINE-ARCHITECTURE.md:1",
+    "docs/architecture/progression-architecture.md:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": true,
+   "acceptance": "Link check; contract reference check (assemble-contracts.mjs --check)."
+  },
+  {
+   "id": "F-X-006",
+   "status": "OPEN",
+   "domain": "cross-cutting",
+   "priority": 10,
+   "title": "Committed scratch scripts under tests/",
+   "requiredCorrection": "Delete after the owner confirms they hold nothing needed.",
+   "evidence": [
+    "tests/_scratch-manifest.mjs:1",
+    "tests/_scratch2.mjs:1",
+    "tests/_scratch3.mjs:1"
+   ],
+   "dependencies": [],
+   "ownerDecisionRequired": false,
+   "acceptance": "Rolling suite unaffected."
+  },
+  {
+   "id": "F-X-007",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "domain": "cross-cutting",
+   "priority": 10,
+   "title": "1.98 MB of unreferenced assets, 43 unreferenced templates and 67 unreferenced stylesheets",
+   "requiredCorrection": "Apply the OSI asset checklist per file (exact path, filename, CSS url, HBS src, JS construction, packs, system.json) before deleting; delete in one batch per directory.",
+   "evidence": [
+    "data/audits/architecture-census/reachability.json:1"
+   ],
+   "dependencies": [
+    "F-X-001"
+   ],
+   "ownerDecisionRequired": false,
+   "acceptance": "validate-partials; template preload check; visual smoke."
+  }
+ ]
+}

@@ -1425,7 +1425,8 @@ export class SWSEStore extends BaseSWSEAppV2 {
       btn.addEventListener('click', async () => {
         const item = this.itemsById.get(this.selectedProductId);
         if (!item || !this.actor) return;
-        const current = this.actor.getFlag('foundryvtt-swse', 'storeSavedForLater') || [];
+        // clone: never mutate the live flag array in place (Foundry diffing could then see no change)
+        const current = [...asArray(this.actor.getFlag('foundryvtt-swse', 'storeSavedForLater'))];
         const exists = current.some(entry => entry?.id === item.id);
         if (!exists) {
           current.push({
