@@ -1764,15 +1764,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: dormant init(), its listeners and the chargen/level-up/actor-update language writers removed; static helpers kept (AttributeIncreaseHandler). Suite 954/954."
   },
   {
    "id": "F-PRG-023",
@@ -2939,15 +2941,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: wrapper engine/class-normalizer.js deleted; the system-init pass that cloned and discarded each class doc removed (no effect). Remaining: scripts/engine/progression/utils/class-normalizer.js (normalizeClassData) still serves apps/chargen/chargen-shared.js (retired-chargen helper, see F-PRG-023) and returns a doc-shaped clone, not the canonical ClassModel, so rerouting it changes consumer shape; handled with F-PRG-023. step-normalizers.normalizeClass rename not done."
   },
   {
    "id": "F-CLS-004",
@@ -2958,15 +2962,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: scripts/engine/prestige moved to scripts/engine/suggestion/identity (git mv, all imports/tests/tools/docs updated; no behavior change). Suite 954/954."
   },
   {
    "id": "F-CMB-006",
@@ -3312,15 +3318,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "c1519d94e"
+   ],
+   "tests": [
+    "tests/chargen-prompt-preference-user-flag.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: preference now stored in the user's flags (actor id map); legacy actor map honoured read-only; nothing written to the actor. POST_MERGE_FOUNDRY_ACCEPTANCE."
   },
   {
    "id": "F-PRG-014",
@@ -3354,17 +3364,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-SKL"
    ],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: both sites already read athleticsConsolidation through HouseRuleService.getBoolean (legacy-prereq-registry.js, skill-registry.js); no direct game.settings.get remains in those engines."
   },
   {
    "id": "F-SKL-004",
