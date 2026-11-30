@@ -1283,17 +1283,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3A",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-X-001"
    ],
-   "commits": [],
+   "commits": [
+    "1c806c808"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Stylesheets: 23 files (161 KB) with zero references by file name or stem across scripts, templates, helpers, index.js, system.json, template.json, tests, tools and workflows were deleted; system.json parses and the ratchet is clean. NOT done: the other stylesheets the census listed are referenced by name (some may be loaded only conditionally and need runtime verification), the 43 unreferenced templates, and the 1.98 MB of assets (each needs the full exact-path/CSS url()/hbs src/dynamic-path check and a decision on dynamically loaded subsets). Not Foundry-tested."
   },
   {
    "id": "F-ABL-006",
