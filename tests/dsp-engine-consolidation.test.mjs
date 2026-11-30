@@ -129,8 +129,8 @@ assert.doesNotMatch(forcePoints, /attributes\?\.wis\?\.total/);
 // Round 2 cleanup: gainDarkSidePoint() no longer computes a separate
 // "before" value at all (it was unused dead code) — only getNextValue()
 // is called, so getValue() is no longer expected to appear here.
-assert.match(forceEngine, /import \{ DSPEngine \}/);
-assert.match(forceEngine, /DSPEngine\.getNextValue\(actor, 1\)/);
+// F-FRC-004: gainDarkSidePoint delegates to the shared governed writer (which keeps using DSPEngine.getNextValue)
+assert.match(forceEngine, /increaseDarkSideScore\(actor, 1, reason\)/);
 assert.doesNotMatch(forceEngine, /const currentValue = DSPEngine\.getValue\(actor\);/, 'the unused currentValue local must stay removed');
 assert.match(sithTalentActions, /import \{ DSPEngine \}/);
 // F-TAL-012: the before+delta write moved into the shared writer, which keeps using DSPEngine.getNextValue
