@@ -1414,17 +1414,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "TX-14"
    ],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: the five CustomizationWorkflow apply* wrappers (no production caller) removed; previews/state reads remain. Remaining: the underlying install-remove/structural/template engine apply* methods are reached only by tests (weapon-phase-5d) and still charge via LedgerService + ActorEngine; deleting them needs those tests rewritten to previews, or TE routing (TI-N8 decision)."
   },
   {
    "id": "F-CUS-006",
@@ -1848,17 +1850,18 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "7756c7d33"
+    "7756c7d33",
+    "ecb5ccacb"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 1 statically-proven dead file(s); 1 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 1 statically-proven dead file(s); 1 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: SpeciesTraitEngine was already gone; the unreferenced scripts/species/index.js barrel deleted."
   },
   {
    "id": "F-STO-007",
@@ -3029,15 +3032,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: lightsaber-router and the construction engine already write these flags through ActorEngine.updateActorFlags/unsetActorFlag (recalc:false); the register description is stale. Folding the cleanup into the construction plan not done (best-effort unset after commit is deliberate: failure there must not fail a completed build)."
   },
   {
    "id": "F-CUS-008",
@@ -3048,15 +3053,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: tech-specialist-modification-service already posts through SWSEChat.postHTML (line 428); no direct ChatMessage.create remains."
   },
   {
    "id": "F-DRD-003",
@@ -3067,17 +3074,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-CHT chat"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
+   "tests": [
+    "tests/swse-chat-posthtml-rolls.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: droid part use card posts via SWSEChat.postHTML (new optional rolls parameter, behaviour unchanged when absent)."
   },
   {
    "id": "F-FEA-011",
@@ -5230,15 +5241,17 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: proficiency-resolver, talent-identity and ability-relations import canonicalFeatSlug from utils/canonical-ability-identity.js; a static+dynamic import reachability scan shows no weapon-runtime file reaches itself any more. Suite 955/955."
   },
   {
    "id": "F-FEA-009",
