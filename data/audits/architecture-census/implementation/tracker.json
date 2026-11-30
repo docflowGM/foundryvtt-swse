@@ -1338,7 +1338,7 @@
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 1 statically-proven dead file(s); 4 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 1 statically-proven dead file(s); 4 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: swse-vehicle-handler, actor-creation-entry-dialog, hp-utils already gone; HydrationGuarantee.js deleted (no reference). ONLY hp-recompute-hooks.js remains: owner decision U-ACT-01 (wire vs delete); commit 5f3486b6c"
   },
   {
    "id": "F-CHT-003",
@@ -1618,17 +1618,18 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "7756c7d33"
+    "7756c7d33",
+    "5f3486b6c"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 3 statically-proven dead file(s); 3 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 3 statically-proven dead file(s); 3 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: all listed files are now gone (badge service/renderer earlier; delivery-state, contracts/index.js and holonet/index.js barrels deleted after proving no importer). Suite 952/952."
   },
   {
    "id": "F-INF-004",
@@ -3437,15 +3438,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "5f3486b6c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: persistence already used ActorEngine.updateActorFlags; the remaining defect (saved-for-later array mutated in place after getFlag) fixed by cloning. Not Foundry-tested."
   },
   {
    "id": "F-TAL-010",
@@ -5285,19 +5288,20 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3D",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "f7cda5ec1"
+    "f7cda5ec1",
+    "5f3486b6c"
    ],
    "tests": [
     "tests/sentinel-source-mapper-bounded-cache.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "SentinelSourceMapper cache bounded. The 'duplicated CSS auditor' half is not addressed."
+   "notes": "SentinelSourceMapper cache bounded. The 'duplicated CSS auditor' half is not addressed. || 2026-11-30: duplicate scripts/core/css-auditor.js deleted (no importer anywhere); the sentinel copy is kept. Cache bound was done earlier."
   },
   {
    "id": "F-HOL-009",
