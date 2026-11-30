@@ -1291,11 +1291,12 @@
     "F-X-001"
    ],
    "commits": [
-    "1c806c808"
+    "1c806c808",
+    "d24f11fe0"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Stylesheets: 23 files (161 KB) with zero references by file name or stem across scripts, templates, helpers, index.js, system.json, template.json, tests, tools and workflows were deleted; system.json parses and the ratchet is clean. NOT done: the other stylesheets the census listed are referenced by name (some may be loaded only conditionally and need runtime verification), the 43 unreferenced templates, and the 1.98 MB of assets (each needs the full exact-path/CSS url()/hbs src/dynamic-path check and a decision on dynamically loaded subsets). Not Foundry-tested."
+   "notes": "Stylesheets: 23 files (161 KB) with zero references by file name or stem across scripts, templates, helpers, index.js, system.json, template.json, tests, tools and workflows were deleted; system.json parses and the ratchet is clean. NOT done: the other stylesheets the census listed are referenced by name (some may be loaded only conditionally and need runtime verification), the 43 unreferenced templates, and the 1.98 MB of assets (each needs the full exact-path/CSS url()/hbs src/dynamic-path check and a decision on dynamically loaded subsets). Not Foundry-tested. Templates: 7 tiny or paired-with-dead-CSS files with no reference by path, name or stem were deleted (d24f11fe0). Still candidates, deliberately NOT deleted because they look like unwired features rather than dead scraps and need owner intent: templates/apps/stock-droid-import-wizard.hbs (32 KB), apps/follower-inline-builder, apps/skill-modifier-breakdown, ui/weapon-damage-tooltip, droid v2 tabs/overview-tab, vehicle-shipyard-systems-panel."
   },
   {
    "id": "F-ABL-006",
