@@ -7,6 +7,7 @@
  * PHASE 7: All mutations routed through ActorEngine for atomic governance
  */
 
+import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { CapabilityRegistry } from "/systems/foundryvtt-swse/scripts/engine/capabilities/capability-registry.js";
@@ -122,8 +123,7 @@ export class StarshipManeuverManager {
    */
   static async handleStartshipTactics(actor) {
     // Starship Tactics grants 1 + WIS modifier maneuvers
-    const wisModifier = actor.system?.derived?.attributes?.wis?.mod
-      ?? Math.floor(((actor.system?.attributes?.wis?.base ?? 10) - 10) / 2);
+    const wisModifier = SchemaAdapters.getAbilityMod(actor, 'wis');
     const maneuverCount = 1 + Math.max(0, wisModifier);
 
     const selectedManeuvers = await this.selectManeuvers(
@@ -207,8 +207,7 @@ export class StarshipManeuverManager {
    * @returns {Number} Max maneuvers in suite
    */
   static calculateManeuverSuiteSize(actor) {
-    const wisModifier = actor.system?.derived?.attributes?.wis?.mod
-      ?? Math.floor(((actor.system?.attributes?.wis?.base ?? 10) - 10) / 2);
+    const wisModifier = SchemaAdapters.getAbilityMod(actor, 'wis');
     const baseFromWis = 1 + Math.max(0, wisModifier);
 
     // Multiply by number of Starship Tactics feats
@@ -239,8 +238,7 @@ export class StarshipManeuverManager {
    * @returns {Number} WIS modifier
    */
   static getManeuverAbilityModifier(actor) {
-    return actor.system?.derived?.attributes?.wis?.mod
-      ?? Math.floor(((actor.system?.attributes?.wis?.base ?? 10) - 10) / 2);
+    return SchemaAdapters.getAbilityMod(actor, 'wis');
   }
 
   /**

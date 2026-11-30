@@ -29,7 +29,6 @@ const CLASSIFIED = {
   'scripts/engine/talent/sith-talent-actions.js': 'TARGET_LOSS_EFFECT', // Drain Force: the TARGET loses a point as the talent's printed effect
   'scripts/engine/talent/consular-talent-actions.js': 'EXEMPT_BY_SOURCE', // WatchCircle Initiate: "does not count as spending a Force Point"
   'scripts/utils/schema-adapters.js': 'HELPER',
-  'scripts/utils/actor-utils.js': 'COMMENT_OR_READ_ONLY',
   'scripts/data/force-points.js': 'COMMENT_OR_READ_ONLY',
   'scripts/actors/derived/derived-calculator.js': 'COMMENT_OR_READ_ONLY',
   'scripts/engine/combat/reactions/reaction-rule-adapter.js': 'COMMENT_OR_READ_ONLY',

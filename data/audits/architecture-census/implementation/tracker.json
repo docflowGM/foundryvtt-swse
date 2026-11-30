@@ -2817,7 +2817,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2825,9 +2825,11 @@
     "B-ACT actor-core ability authority"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/starship-maneuver-wis-canonical-reader.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Reviewed 3J: the three raw-base Wisdom fallbacks are defensive for pre-derived actors; the audit's 'refuse/defer when derived is absent' changes behavior for fresh actors (maneuver grants at feat-add time). Needs a decision on the right fallback (total score vs refuse); not changed."
+   "notes": "Three actor-reading sites now use SchemaAdapters.getAbilityMod(actor,'wis') (derived mod first, then summed components). handleAbilityIncrease still compares the raw base values of the old/new ability SNAPSHOTS it is handed; not changed (snapshot semantics need the hook's payload shape, separate item). Offline only."
   },
   {
    "id": "F-MIG-002",
@@ -2882,7 +2884,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2890,9 +2892,11 @@
     "B-INF"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/class-force-v2-direct-fp-writer-classification.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the unimported deprecated batchActorUpdates/safeActorUpdate from actor-utils. Not done: moving applyActorUpdateAtomic into scripts/governance/actor-engine/ (the one importer is ActorEngine; relocation is a separate mechanical step) and the unreachable runtime-safety.js duplicate (owner-decision cluster). Offline only."
   },
   {
    "id": "F-ACT-010",
@@ -4406,7 +4410,7 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4414,7 +4418,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the caller-less Str x 10 getCarryingCapacity/isOverEncumbered from the progression EquipmentEngine; EncumbranceEngine remains the size-aware authority. Full suite 952/952."
   },
   {
    "id": "F-GAL-008",
