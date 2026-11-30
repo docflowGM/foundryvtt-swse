@@ -2261,7 +2261,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3F",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": "None needed for the actor flag reroute. Remaining item writes: choose the governed owned-item flag helper (ActorEngine.updateOwnedItems vs a flag-specific helper).",
@@ -2269,13 +2269,15 @@
     "F-TAL-002 (cross-actor writes need a relay first)"
    ],
    "commits": [
-    "5f402f077"
+    "5f402f077",
+    "61dbd8534"
    ],
    "tests": [
-    "tests/actor-engine-flag-governance.test.mjs"
+    "tests/actor-engine-flag-governance.test.mjs",
+    "tests/talent-owned-item-state-governed.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "65 actor flag writes in 9 talent files now use ActorEngine.updateActorFlags/unsetActorFlag with recalc:false (old semantics). Remaining: 3 owned-item flag writes (force-adept weapon forceItem x2, TalentNormalizerEngine talentMeta) await the owned-item helper review (3I). F-TAL-002 (cross-actor GM relay) separate. Foundry acceptance NOT run."
+   "notes": "65 actor flag writes in 9 talent files now use ActorEngine.updateActorFlags/unsetActorFlag with recalc:false (old semantics). Remaining: 3 owned-item flag writes (force-adept weapon forceItem x2, TalentNormalizerEngine talentMeta) await the owned-item helper review (3I). F-TAL-002 (cross-actor GM relay) separate. Foundry acceptance NOT run. || 2026-11-30: the three remaining owned-item writes closed: Force Adept attune/empower weapon flags and power readiness go through the new engine/talent/owned-item-state.js (ActorEngine.updateOwnedItems for owned items, direct commented exception for unowned); the ensure-talentMeta createItem hook uses the same governed path for owned talents; TalentNormalizerEngine.apply is a manual maintenance utility over world/compendium items and carries an explicit exception comment. Cross-actor writes remain F-TAL-002 (GM relay design). POST_MERGE_FOUNDRY_ACCEPTANCE: Attune/Empower Weapon on an owned weapon changes the attack/damage roll; new owned talents get talentMeta."
   },
   {
    "id": "F-TAL-005",

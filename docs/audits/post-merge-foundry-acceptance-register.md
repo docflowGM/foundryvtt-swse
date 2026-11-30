@@ -16,3 +16,4 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-EQP-001 | f57882e7c | Create/edit/toggle/delete an ActiveEffect on an OWNED item and on an UNOWNED world item; the owner's derived values update for the owned case |
 | F-ACT-001 | 475c3b8cf | Rage start/tick/end, skill state writes and missing-prereq tracking still work (ActorEngine now resolved late) |
 | F-PRG-013 | (batch 2) | Datapad registration prompt: "No" is remembered per user and per actor; an earlier "No" still counts |
+| F-TAL-001 | 61dbd8534 | Force Adept Attune Weapon / Empower Weapon on an owned weapon: attack +1 / extra die applies; a newly owned talent receives talentMeta |
