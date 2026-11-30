@@ -31,13 +31,16 @@ import { resolveAttackBonus, resolveDamageBonus } from "/systems/foundryvtt-swse
 
 // F-ACT-001: the tooltip reads the canonical resolvers directly (these used to be WeaponsEngine pass-through getters, whose import of combat-roll-math
 // closed a ModifierEngine/WeaponsEngine/combat-roll-math import cycle). Identical math to actual attack and damage rolls.
-const breakdownOf = (resolve, actor, weapon) => {
+const attackBreakdown = (actor, weapon) => {
   if (!actor || !weapon || weapon.type !== 'weapon') return { total: 0, components: {} };
-  const result = resolve(actor, weapon);
+  const result = resolveAttackBonus(actor, weapon);
   return { total: result.total, components: result.components };
 };
-const attackBreakdown = (actor, weapon) => breakdownOf(resolveAttackBonus, actor, weapon);
-const damageBreakdown = (actor, weapon) => breakdownOf(resolveDamageBonus, actor, weapon);
+const damageBreakdown = (actor, weapon) => {
+  if (!actor || !weapon || weapon.type !== 'weapon') return { total: 0, components: {} };
+  const result = resolveDamageBonus(actor, weapon);
+  return { total: result.total, components: result.components };
+};
 import { TooltipRegistry } from "/systems/foundryvtt-swse/scripts/ui/discovery/tooltip-registry.js";
 
 export class WeaponTooltip {
