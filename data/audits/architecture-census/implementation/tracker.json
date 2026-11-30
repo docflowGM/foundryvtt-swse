@@ -3482,15 +3482,19 @@
    "auditStatus": "suspected",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ab5bab546"
+   ],
+   "tests": [
+    "tests/lightsaber-light-sync-hook.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The sync now runs from a single updateItem hook gated on userId === game.user.id (the originating client is the only writer) for relevant lightsaber changes; the old preUpdateItem + Hooks.once(\"updateItem\") pair could fire for an unrelated item or leak when an update was cancelled. Not Foundry-tested: confirm a token light turns on/off when a saber is activated by a player and by the GM."
   },
   {
    "id": "F-EQP-005",
