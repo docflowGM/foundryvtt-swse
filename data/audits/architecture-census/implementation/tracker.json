@@ -2423,17 +2423,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "ActorEngine API"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "f57882e7c"
+   ],
+   "tests": [
+    "tests/actor-engine-owned-item-effects.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Reviewed 3I: item-sheet ActiveEffect writes (create/update/delete/toggle, 6 sites in swse-item-sheet.js) target the item itself, which may be world-level or owned. Owned-item update now has ActorEngine.updateOwnedItemEffects (F-ABL-001); create/delete equivalents are an ActorEngine API addition that belongs with the 3N-AE gateway design, not a one-off now. No change made."
+   "notes": "Reviewed 3I: item-sheet ActiveEffect writes (create/update/delete/toggle, 6 sites in swse-item-sheet.js) target the item itself, which may be world-level or owned. Owned-item update now has ActorEngine.updateOwnedItemEffects (F-ABL-001); create/delete equivalents are an ActorEngine API addition that belongs with the 3N-AE gateway design, not a one-off now. No change made. || 2026-11-30: ActorEngine gained createOwnedItemEffects/deleteOwnedItemEffects (siblings of updateOwnedItemEffects: governed context, normalized data, actor recalculation); swse-item-sheet routes all six ActiveEffect writes through one private #writeItemEffects (owned item -> ActorEngine; unowned world item -> direct, commented exception). Effect-wizard draft flags remain direct item.setFlag/unsetFlag with an explicit exception comment (UI scratch state, no derived value). Item activation/token-light writes (lines ~2456-2600) are the separate F-EQP-005 owner question. Tested against the REAL ActorEngine (loaded by file URL, bypassing the shim fake). POST_MERGE_FOUNDRY_ACCEPTANCE: edit/toggle/delete an effect on an owned and an unowned item."
   },
   {
    "id": "F-FEA-005",

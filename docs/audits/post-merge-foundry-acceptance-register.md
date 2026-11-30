@@ -13,3 +13,6 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | Pazaak AI (phases C–F) | 689108971 | Medium/Hard/Grandmaster seats take turns without client stalls; GM-controlled seat never acted for; reload mid-set |
 | F-VEH-010 | c1b836f3c | Starship Tactics maneuver count uses species/enhancement-adjusted Wisdom |
 | F-STO-006 | (batch 1) | Store "save for later" persists and survives reload |
+| F-EQP-001 | f57882e7c | Create/edit/toggle/delete an ActiveEffect on an OWNED item and on an UNOWNED world item; the owner's derived values update for the owned case |
+| F-ACT-001 | 475c3b8cf | Rage start/tick/end, skill state writes and missing-prereq tracking still work (ActorEngine now resolved late) |
+| F-PRG-013 | (batch 2) | Datapad registration prompt: "No" is remembered per user and per actor; an earlier "No" still counts |
