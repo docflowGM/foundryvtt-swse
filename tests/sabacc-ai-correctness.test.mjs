@@ -80,7 +80,9 @@ assert.equal(share(hand(8, -8), hand(5, -3), hand(4, -1)), 1, 'sole win pays 1')
 
 // T33: no random Force-sensitive utility: the same decision for forceSensitive on/off with the same seed.
 {
-  const run = (force) => { Math.random = seeded(5); return SabaccAi.chooseAction({ player: { seatId: 'me', hand: hand(5, 3), tableCredits: 100 }, state: { players: { me: { seatId: 'me' }, o: { seatId: 'o', hand: hand(1, 1), folded: false } }, market: [], handPot: 30, sabaccPot: 0 }, aiProfile: { fairness: 'fair', difficulty: 'hard', personality: 'methodical', forceSensitive: force } }).type; };
+  const run = (force) => { Math.random = seeded(5); return SabaccAi.chooseAction({ player: { seatId: 'me', hand: hand(5, 3), tableCredits: 100 }, state: { players: { me: { seatId: 'me' }, o: { seatId: 'o', hand: hand(1, 1), folded: false } }, market: [], handPot: 30, sabaccPot: 0 }, // A fixed sample count and an effectively unlimited time budget: the Monte Carlo loop is otherwise bounded by wall-clock time, so a slow CI runner
+    // completes a different number of samples per call and a close decision can flip between two otherwise identical runs.
+    aiProfile: { fairness: 'fair', difficulty: 'hard', personality: 'methodical', forceSensitive: force, monteCarloSamples: 24, monteCarloTimeBudgetMs: 600000 } }).type; };
   const real = Math.random; try { assert.equal(run(true), run(false)); } finally { Math.random = real; }
 }
 // SAB-AI-010: no fairness label reads hidden information or biases draws; every mode gives the same fair decision for one seed.
