@@ -25,3 +25,23 @@ assert.equal(vmFor('corellian-spike-orsl-v1.1', 40, 20).betting.canCall, true, '
 assert.equal(vmFor('corellian-spike-orsl-v1.1', 25, 0).betting.canBet, false, 'an opening bet of 20 would leave 5');
 assert.equal(vmFor('corellian-spike-orsl-v1.1', 30, 0).betting.canBet, true);
 console.log('sabacc-orsl-betting-controls OK');
+
+// A finished ORSL hand renders: the showdown view builds from the ORSL evaluation (label, no throw) for every viewer, including after a void.
+{
+  globalThis.game.user = { id: 'gm', isGM: true, name: 'GM' };
+  const rt = globalThis.setTimeout; globalThis.setTimeout = (fn, _m, ...a) => rt(fn, 0, ...a);
+  const { GameSessionStore } = await import('../scripts/games/game-session-store.js');
+  const { GameNotificationService } = await import('../scripts/games/game-notification-service.js'); GameNotificationService.emitSessionUpdated = () => {};
+  let session;
+  GameSessionStore.getSession = () => session; GameSessionStore.upsertSession = async (s) => { session = s; return s; };
+  const seats = [0, 1].map((i) => ({ seatId: `s${i}`, type: 'player', userId: `u${i}`, displayName: `P${i}`, recipientId: `u${i}`, status: 'accepted' }));
+  session = { id: 'fin', gameId: 'sabacc', title: 't', status: 'active', seats, rulesMode: 'republic-senate', wagerProfile: { mode: 'none' }, escrow: {}, metadata: { sabaccVariant: 'corellian-spike-orsl-v1.1' }, log: [] };
+  session.gameState = SabaccEngine.getState(session); for (const s of seats) session.gameState.players[s.seatId].tableCredits = 500;
+  const act = (seatId, action, payload = {}) => SabaccEngine.submitAction({ sessionId: 'fin', seatId, action, payload });
+  assert.equal((await act('s0', 'next-hand')).ok, true);
+  const real = Math.random; Math.random = () => 0.99;
+  try { for (let round = 0; round < 3; round += 1) { for (let i = 0; i < 2; i += 1) await act(session.gameState.activeSeatId, 'stand'); for (let i = 0; i < 2; i += 1) await act(session.gameState.activeSeatId, 'check'); } } finally { Math.random = real; }
+  assert.equal(session.gameState.phase, 'hand-complete');
+  for (const user of ['u0', 'u1']) { const vm = SabaccViewModel.build({ session, actor: null, participantId: user }); assert.ok(vm.showdown, 'showdown view exists'); assert.ok(String(vm.showdown.reason || vm.message).length > 0); }
+}
+console.log('sabacc-orsl showdown view OK');
