@@ -173,6 +173,8 @@ export class SabaccViewModel {
     const currentSeat = SabaccEngine.findSeatForActor(session, actor, participantId);
     const viewerSeatId = currentSeat?.seatId || null;
     const viewerPlayer = viewerSeatId ? state.players?.[viewerSeatId] : null;
+    // ORSL has no all-in (owner ruling SAB-RD-016): a wager may never leave less than the junk penalty, so the controls offer only what the engine accepts.
+    const betReserve = state.rulesVariant === ORSL_RULESET_ID ? getSabaccRuleset(ORSL_RULESET_ID).junkPenalty : 0;
     const canAct = Boolean(currentSeat && ['betting', 'drawing'].includes(state.phase) && state.activeSeatId === currentSeat.seatId && viewerPlayer && !viewerPlayer.called && !viewerPlayer.folded && !viewerPlayer.bombedOut);
     const rawEvents = Array.isArray(state.eventLog) ? state.eventLog : [];
     const publicEvents = rawEvents.filter(event => !event.gmOnly || game?.user?.isGM);
@@ -242,12 +244,12 @@ export class SabaccViewModel {
         minRaise: Number(state.betting?.minRaise || state.ante || 1),
         toCall: viewerSeatId ? Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) : 0,
         canCheck: Boolean(canAct && state.phase === 'betting' && Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) <= 0),
-        canBet: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) <= 0 && Number(viewerPlayer?.tableCredits || 0) >= Number(state.betting?.minBet || state.ante || 1)),
-        canCall: Boolean(canAct && state.phase === 'betting' && Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) > 0 && Number(viewerPlayer?.tableCredits || 0) >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0))),
-        canRaise: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) > 0 && Number(viewerPlayer?.tableCredits || 0) >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) + Number(state.betting?.minRaise || state.ante || 1)),
-        maxBet: Math.max(0, Number(viewerPlayer?.tableCredits || 0)),
+        canBet: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) <= 0 && Number(viewerPlayer?.tableCredits || 0) - betReserve >= Number(state.betting?.minBet || state.ante || 1)),
+        canCall: Boolean(canAct && state.phase === 'betting' && Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) > 0 && Number(viewerPlayer?.tableCredits || 0) - betReserve >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0))),
+        canRaise: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) > 0 && Number(viewerPlayer?.tableCredits || 0) - betReserve >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) + Number(state.betting?.minRaise || state.ante || 1)),
+        maxBet: Math.max(0, Number(viewerPlayer?.tableCredits || 0) - betReserve),
         // A raise costs toCall + raiseBy (sabacc-engine applyBettingAction), so the largest raise BY is the credits left after calling.
-        maxRaise: Math.max(0, Number(viewerPlayer?.tableCredits || 0) - (viewerSeatId ? Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) : 0)),
+        maxRaise: Math.max(0, Number(viewerPlayer?.tableCredits || 0) - betReserve - (viewerSeatId ? Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) : 0)),
         suggestedBet: Math.max(Number(state.betting?.minBet || state.ante || 1), Math.min(Number(viewerPlayer?.tableCredits || 0), Number(state.betting?.minBet || state.ante || 1) * 2)),
         suggestedRaise: Math.max(Number(state.betting?.minRaise || state.ante || 1), Math.min(Number(viewerPlayer?.tableCredits || 0), Number(state.betting?.minRaise || state.ante || 1) * 2))
       },
