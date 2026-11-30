@@ -5152,15 +5152,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "336ae13e1"
+   ],
+   "tests": [
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Re-verified: the temptation service and the three dynamic dialog imports already go through DialogPort; CombatUIAdapter no longer imports a chat bridge. The remaining engine->UI edge was combat-feature-panel-renderer.js (a presentation module) which now lives in scripts/sheets/v2/character-sheet/ beside combat-feature-sheet-adapter.js; its only importer (patches/runtime-bugfix-hotfixes-init.js), a sheet comment and the features README were updated. grep finds no import of scripts/ui, scripts/apps or scripts/sheets (absolute or relative) under scripts/engine/combat. Ratchet limit lowered; full local suite 946/946. Not Foundry-tested: confirm the Combat Features panel still renders on the character sheet."
   },
   {
    "id": "F-EQP-002",
