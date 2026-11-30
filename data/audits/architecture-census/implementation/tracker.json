@@ -931,17 +931,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": true,
    "rulesQuestion": true,
    "requiredDecision": null,
    "dependencies": [
     "F-FRC-002"
    ],
-   "commits": [],
+   "commits": [
+    "24856e161"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: uncalled calculateMaxForcePoints, getForcePointBase, hasPrestigeForcePointBonus (which setFlag'd while calculating), updateActorForcePoints, initializeActorForcePoints, checksIfClassGrantsPrestigeBonus, debugForcePointCalculation deleted; only the build-plan calculation remains. Whether the base 6/7 persistence marker is still intended remains an owner question (hasPrestigeFPBonus/hasBase7FP flags are still READ by the build-plan calculation and ForcePointsService; nothing writes them now). Suite 954/954."
   },
   {
    "id": "F-GOV-002",
@@ -3128,15 +3130,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3B",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "24856e161"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: verified chat already goes through SWSEChat.postHTML and state through ActorEngine.updateActorFlags; mechanics/state/data services moved from scripts/apps/force-alchemy to scripts/engine/force/alchemy (ratchet key renamed with the same limit, imports/tests/tools updated). Suite 954/954."
   },
   {
    "id": "F-GAL-003",
