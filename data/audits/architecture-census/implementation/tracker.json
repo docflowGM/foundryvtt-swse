@@ -1632,15 +1632,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "b804ccae6"
+   ],
+   "tests": [
+    "tests/startup-bootstrap-regression.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Removed index.js registerSettings() and its call. grep of scripts/templates/tests found no reader of swse.forcePointBonus/storeSettings/storeMarkup/storeDiscount/dataLoaded (live code reads the foundryvtt-swse namespace through SettingsHelper). The startup regression test now asserts the function is gone. Not Foundry-tested; a macro that read the old swse.* keys would no longer find them."
   },
   {
    "id": "F-MEN-010",
