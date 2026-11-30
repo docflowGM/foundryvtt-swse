@@ -10,12 +10,11 @@
   "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,
   "chatMessageCreateOutsideSwseChat": 3,
-  "runtimeDirectDocumentWriteSites": 171
+  "runtimeDirectDocumentWriteSites": 165
  },
  "perKey": {
   "P-A02": {
    "scripts/items/swse-item-sheet.js": 19,
-   "scripts/data/force-points.js": 6,
    "scripts/core/mutation-safety.js": 5,
    "scripts/utils/lightsaber-light-sync.js": 5,
    "scripts/core/document-api-v13.js": 4,
@@ -137,9 +136,9 @@
    "scripts/utils/dom-query-shim.js": 1
   },
   "P-A10": {
-   "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js": 1,
    "scripts/apps/progression-framework/steps/summary-step.js": 1,
    "scripts/domain/vehicles/vehicle-modification-rules.js": 1,
+   "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js": 1,
    "scripts/engine/store/ledger-service.js": 2,
    "scripts/engine/vehicles/vehicle-logistics-service.js": 2,
    "scripts/sheets/v2/actor-sheet-base.js": 1,

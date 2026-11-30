@@ -160,7 +160,7 @@ export const EXCEPTIONS = Object.freeze([
 export const PHASE0_CENSUS = Object.freeze({
   credits: [
     'scripts/talents/DarkSidePowers.js',
-    'scripts/apps/force-alchemy/force-alchemy-mechanics-service.js',
+    'scripts/engine/force/alchemy/force-alchemy-mechanics-service.js',
     'scripts/sheets/v2/character-like-sheet.js',
     'scripts/sheets/v2/actor-sheet-base.js',
     'scripts/sheets/v2/character-sheet/form.js',
@@ -174,7 +174,7 @@ export const PHASE0_CENSUS = Object.freeze({
     'scripts/engine/crafting/lightsaber-construction-engine.js'
   ],
   forcePoints: [
-    'scripts/apps/force-alchemy/force-alchemy-mechanics-service.js',  // Phase 0 P33 (credits + FP + DSP debited in one update)
+    'scripts/engine/force/alchemy/force-alchemy-mechanics-service.js',  // Phase 0 P33 (credits + FP + DSP debited in one update)
     'scripts/utils/force-points.js',
     'scripts/engine/force/force-power-final-integration.js',
     'scripts/engine/force/force-executor.js',

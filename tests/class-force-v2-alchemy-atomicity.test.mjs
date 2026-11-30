@@ -14,8 +14,8 @@ globalThis.ui = globalThis.ui ?? { notifications: { warn() {}, info() {}, error(
 globalThis.foundry.utils.randomID = (() => { let k = 0; return () => `atm-${++k}`; })();
 globalThis.game = Object.assign(globalThis.game ?? {}, { user: { id: 'gm1', isGM: true }, combat: null, time: { worldTime: 0 } });
 
-const { applyForceAlchemySelection, ForceAlchemyUnresolvedError } = await import('/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-mechanics-service.js');
-const { ForceAlchemyStateService } = await import('/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-state-service.js');
+const { applyForceAlchemySelection, ForceAlchemyUnresolvedError } = await import('/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-mechanics-service.js');
+const { ForceAlchemyStateService } = await import('/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-state-service.js');
 const apply = (a, p) => { for (const [k, v] of Object.entries(p)) setPath(a, k, v); return a; };
 const { fake: ActorEngine, restore } = await graftRealForcePointMethods(async (a, u) => apply(a, u));
 

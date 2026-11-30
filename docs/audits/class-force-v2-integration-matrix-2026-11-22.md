@@ -115,7 +115,7 @@ Mutation checks (tests fail when the safeguard is removed): trusting committed r
 | `scripts/engine/combat/threshold-engine.js` | 498, 556 | Last Grasp; engineer Force Point |
 | `scripts/engine/combat/weapons-engine.js` | 391–392 | weapon Force Point spend (also writes `resources.forcePoints`) |
 | `scripts/engine/abilities/active/active-adapter.js` | 181 | ability cost (reads `forcePoints.available`) |
-| `scripts/apps/force-alchemy/force-alchemy-mechanics-service.js` | 404 (cost), 426 (restore) | Force Alchemy |
+| `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js` | 404 (cost), 426 (restore) | Force Alchemy |
 
 Routing these through `ActorEngine.spendForcePoints` would start enforcing V2's restrictions and round caps on them, which is a gameplay change and therefore not made here. (`swse-actor-base.js:354` is a regain, not a spend.) Chain phases 6X (Dark Side talent receipt bypasses) and 6Y–6AA (paid reaction receipts) target some of these paths and must be re-derived on V2 receipts, not merged.
 

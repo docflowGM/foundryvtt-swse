@@ -34,5 +34,5 @@ try {
 const sith = readFileSync('scripts/engine/talent/sith-talent-actions.js', 'utf8'); const adept = readFileSync('scripts/engine/talent/force-adept-talent-actions.js', 'utf8');
 for (const src of [sith, adept]) { assert.match(src, /dark-side-score-writer\.js/); assert.doesNotMatch(src, /async function increaseDarkSideScore/); assert.doesNotMatch(src, /'system\.darkSide\.value':/); }
 assert.match(readFileSync('scripts/engine/poison/poison-engine.js', 'utf8'), /DSPEngine\.getNextValue\(targetActor, darkSideIncrease\)/);
-assert.match(readFileSync('scripts/apps/force-alchemy/force-alchemy-mechanics-service.js', 'utf8'), /DSPEngine\.getNextValue\(actor, dspCost\)/);
+assert.match(readFileSync('scripts/engine/force/alchemy/force-alchemy-mechanics-service.js', 'utf8'), /DSPEngine\.getNextValue\(actor, dspCost\)/);
 console.log('dark side score writer: ok');

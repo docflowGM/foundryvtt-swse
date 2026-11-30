@@ -1,4 +1,4 @@
-// scripts/apps/force-alchemy/force-alchemy-data.js
+// scripts/engine/force/alchemy/force-alchemy-data.js
 // Force Artifact / Sith Alchemy Workbench static rite catalog.
 
 export const FORCE_ALCHEMY_FLAG_SCOPE = 'foundryvtt-swse';

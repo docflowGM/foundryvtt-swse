@@ -32,7 +32,7 @@ const CLASSIFIED = {
   'scripts/data/force-points.js': 'COMMENT_OR_READ_ONLY',
   'scripts/actors/derived/derived-calculator.js': 'COMMENT_OR_READ_ONLY',
   'scripts/engine/combat/reactions/reaction-rule-adapter.js': 'COMMENT_OR_READ_ONLY',
-  'scripts/apps/force-alchemy/force-alchemy-mechanics-service.js': 'COMMENT_OR_READ_ONLY' // FP part is V2-routed; asserted below
+  'scripts/engine/force/alchemy/force-alchemy-mechanics-service.js': 'COMMENT_OR_READ_ONLY' // FP part is V2-routed; asserted below
 };
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 
@@ -46,7 +46,7 @@ let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 {
   // The cut-over sites must stay clean: none of them may reappear in the scan.
   for (const f of ['scripts/actors/base/swse-actor-base.js', 'scripts/engine/combat/combat-executor.js', 'scripts/engine/combat/weapons-engine.js', 'scripts/engine/abilities/active/active-adapter.js', 'scripts/engine/combat/threshold-engine.js']) assert.ok(!found.includes(f), `${f} must not write the Force Point balance directly`);
-  const alchemy = readFileSync(join(root, 'scripts/apps/force-alchemy/force-alchemy-mechanics-service.js'), 'utf8');
+  const alchemy = readFileSync(join(root, 'scripts/engine/force/alchemy/force-alchemy-mechanics-service.js'), 'utf8');
   assert.doesNotMatch(alchemy, /updates\['system\.forcePoints\.value'\]/);
   ok('Decision A cut-over sites (actor-base regain (F-ACT-010), executor, attunement, ActiveAdapter, threshold, Force Alchemy FP part) stay free of direct balance writes');
 }

@@ -1,4 +1,4 @@
-// scripts/apps/force-alchemy/force-alchemy-state-service.js
+// scripts/engine/force/alchemy/force-alchemy-state-service.js
 // Persistent, non-destructive state ledger for the Force Artifact / Sith Alchemy Workbench.
 
 import {
@@ -8,7 +8,7 @@ import {
   FORCE_ALCHEMY_DEFENSES,
   FORCE_ALCHEMY_TEMPLATES,
   FORCE_ALCHEMY_SPECIALIST_TRAITS
-} from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-data.js";
+} from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
 const DEFAULT_STATE = Object.freeze({

@@ -39,7 +39,7 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fir
   const writers = tracked.filter((f) => f.endsWith('.js') && /['"]system\.(equipped|isEquipped|readied|dualWielded|wieldedTwoHanded|equippable\.equipped)['"]|['"]flags\.swse\.equipped['"]/.test(read(f)));
   assert.deepEqual(writers.sort(), [
     'scripts/actors/base/swse-actor-base.js',               // worn-state helper (non-weapon only) + the weapon-state key guard
-    'scripts/apps/force-alchemy/force-alchemy-mechanics-service.js', // Sith armor
+    'scripts/engine/force/alchemy/force-alchemy-mechanics-service.js', // Sith armor
     'scripts/engine/inventory/InventoryEngine.js',          // armor / shield / equipment worn state
     'scripts/items/item-defaults.js',                       // sheet-submit preservation of retired weapon keys + armor/equipment checkboxes
   ]);

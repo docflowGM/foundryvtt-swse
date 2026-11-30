@@ -124,7 +124,7 @@ Level A invariants trace to probes (see `A-global-invariants.md`). Domain requir
 | R-FRC-09 | `force` | `scripts/engine/force/force-executor.js :: ForceExecutor.executeForcePower` | reachable-static | 1 | 4 | 353 |
 | R-FRC-10 ⚠ | `force` | `scripts/infrastructure/hooks/force-power-hooks.js :: (module)` | reachable-static | 0 | 0 | 0 |
 | R-FRC-11 ⚠ | `force` | `scripts/engine/registries/force-registry.js :: ForceRegistry` | reachable-static | 0 | 0 | 364 |
-| R-FRC-12 | `force` | `scripts/apps/force-alchemy/force-alchemy-mechanics-service.js :: applyResourceCosts` | reachable-static | 1 | 2 | 8 |
+| R-FRC-12 | `force` | `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js :: applyResourceCosts` | reachable-static | 1 | 2 | 8 |
 | R-FRC-13 ⚠ | `force` | `scripts/apps/force-tradition/force-tradition-picker.js :: registerForceTraditionPickerHooks` | reachable-static | 0 | 0 | 0 |
 | R-FRC-14 | `force` | `scripts/engine/force/force-power-resolution-schema.js :: getForcePowerResolution` | test-only-import | 1 | 1 | 1 |
 | R-FRC-15 ⚠ | `force` | `scripts/engine/force/force-suite-runtime-repairs.js :: registerForceSuiteRuntimeRepairs` | reachable-static | 0 | 0 | 0 |

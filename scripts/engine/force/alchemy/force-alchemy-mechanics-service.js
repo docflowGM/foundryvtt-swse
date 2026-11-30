@@ -1,4 +1,4 @@
-// scripts/apps/force-alchemy/force-alchemy-mechanics-service.js
+// scripts/engine/force/alchemy/force-alchemy-mechanics-service.js
 // Mechanical application for Force Artifact / Sith Alchemy rites.
 
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
@@ -11,8 +11,8 @@ import {
   FORCE_ALCHEMY_SPECIALIST_TRAITS,
   getForceAlchemyRite,
   normalizeForceAlchemyKey
-} from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-data.js";
-import { ForceAlchemyStateService, readForceAlchemyState } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-state-service.js";
+} from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
+import { ForceAlchemyStateService, readForceAlchemyState } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-state-service.js";
 import { activeEffectChangeType } from "/systems/foundryvtt-swse/scripts/utils/active-effect-change-utils.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 

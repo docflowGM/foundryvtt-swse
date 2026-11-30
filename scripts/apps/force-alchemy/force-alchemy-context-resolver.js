@@ -11,8 +11,8 @@ import {
   FORCE_ALCHEMY_SPECIALIST_TRAITS,
   getForceAlchemyLaunchForTalentName,
   normalizeForceAlchemyKey
-} from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-data.js";
-import { readForceAlchemyState } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-state-service.js";
+} from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
+import { readForceAlchemyState } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-state-service.js";
 import { isMeleeWeapon as canonicalIsMeleeWeapon, resolveWeaponBranchFamily } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 
 const FEATURE_ITEM_TYPES = new Set([

@@ -20,7 +20,7 @@ import { resolveForceCardSummary } from "/systems/foundryvtt-swse/scripts/engine
 import { CANONICAL_SKILL_DEFS, canonicalizeSkillKey, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { isClassFeatureItem } from "/systems/foundryvtt-swse/scripts/utils/item-classification.js";
 import { ProgressionReconciler } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js";
-import { getForceAlchemyLaunchForTalentName, getForceAlchemyRite } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-data.js";
+import { getForceAlchemyLaunchForTalentName, getForceAlchemyRite } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 function toSignedClass(value) {
   const n = Number(value) || 0;

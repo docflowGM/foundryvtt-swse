@@ -499,9 +499,9 @@
    "title": "Force Alchemy charges credits through ActorEngine with its own compensation",
    "requiredCorrection": "Owner decision whether crafting costs are TE scope; if yes, add an allowed TE context and charge through executeCreditAdjustment/executeMutationTransaction, keeping DSP/FP handling in Force.",
    "evidence": [
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:77",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:441",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:443"
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:77",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:441",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:443"
    ],
    "dependencies": [
     "force domain contract"
@@ -1507,7 +1507,7 @@
     "scripts/engine/force/temptation-of-the-dark-side.js:136",
     "scripts/engine/combat/sith-lord-temptation-service.js:200",
     "scripts/engine/poison/poison-engine.js:576",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:440",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:440",
     "scripts/engine/talent/force-adept-talent-actions.js:265",
     "scripts/engine/talent/sith-talent-actions.js:198"
    ],
@@ -1523,12 +1523,12 @@
    "title": "Force Alchemy debits credits outside TransactionEngine (A-10)",
    "requiredCorrection": "Use TransactionEngine.executeMutationTransaction for credits + DSS (it is the documented path when credits and actor mutation must succeed together); keep the FP V2 receipt leg; delete creditUpdatePath in favour of the TransactionEngine credit path.",
    "evidence": [
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:78",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:86",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:441",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:443",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:462",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:476",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:78",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:86",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:441",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:443",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:462",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:476",
     "scripts/engine/store/transaction-engine.js:557",
     "scripts/engine/store/transaction-engine.js:308"
    ],
@@ -1632,9 +1632,9 @@
    "title": "Force Alchemy: direct ChatMessage.create and state setFlag from apps/ services",
    "requiredCorrection": "Use SWSEChat.postHTML and ActorEngine.updateActor; move the mechanics/state services under scripts/engine/force/.",
    "evidence": [
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:1201",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:1418",
-    "scripts/apps/force-alchemy/force-alchemy-state-service.js:209"
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:1201",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:1418",
+    "scripts/engine/force/alchemy/force-alchemy-state-service.js:209"
    ],
    "dependencies": [],
    "ownerDecisionRequired": false,
@@ -2751,7 +2751,7 @@
    "evidence": [
     "scripts/engine/species/species-activated-ability-engine.js:93",
     "scripts/sheets/v2/character-like-sheet.js:7055",
-    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js:1201",
+    "scripts/engine/force/alchemy/force-alchemy-mechanics-service.js:1201",
     "scripts/engine/combat/reactions/reaction-registry.js:1024",
     "scripts/engine/combat/starship/subsystem-engine.js:208",
     "scripts/engine/poison/poison-engine.js:783",
