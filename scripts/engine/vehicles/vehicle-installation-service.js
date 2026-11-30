@@ -98,13 +98,6 @@ export class VehicleInstallationService {
     try { return await work(); } finally { this._busy.delete(id); }
   }
 
-  /**
-   * Instant installation is NOT the default procedure. Retained for callers of the old name: it is the
-   * explicit GM override (gmInstantInstall) and needs a GM and a recorded reason.
-   * @deprecated use startJob (published procedure) or gmInstantInstall
-   */
-  static async install(args) { return this.gmInstantInstall(args); }
-
   static async uninstall(args) {
     return this.#exclusive(args?.vehicle, () => this.#uninstall(args));
   }
