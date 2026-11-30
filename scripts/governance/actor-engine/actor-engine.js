@@ -2350,6 +2350,41 @@ export const ActorEngine = {
   },
 
   /**
+   * Create ActiveEffects embedded on an item owned by `actor` (F-EQP-001). Mirrors updateOwnedItemEffects(): governed context, normalized effect
+   * data, then an actor recalculation (the item's effects are part of the actor's effective modifier set).
+   */
+  async createOwnedItemEffects(actor, item, effectData, options = {}) {
+    if (!actor) {throw new Error('createOwnedItemEffects() called with no actor');}
+    if (!item?.createEmbeddedDocuments) {throw new Error('createOwnedItemEffects() requires an owned item');}
+    if (!Array.isArray(effectData)) {throw new Error('createOwnedItemEffects() requires an effect data array');}
+    MutationInterceptor.setContext({ operation: 'createOwnedItemEffects', source: options.source || 'ActorEngine', suppressRecalc: options.suppressRecalc ?? false });
+    try {
+      const result = await item.createEmbeddedDocuments('ActiveEffect', normalizeActiveEffectDataForRuntime(effectData), options);
+      await this.recalcAll(actor);
+      return result;
+    } finally {
+      MutationInterceptor.clearContext();
+    }
+  },
+
+  /**
+   * Delete ActiveEffects embedded on an item owned by `actor` (F-EQP-001). Same contract as the create/update siblings.
+   */
+  async deleteOwnedItemEffects(actor, item, ids, options = {}) {
+    if (!actor) {throw new Error('deleteOwnedItemEffects() called with no actor');}
+    if (!item?.deleteEmbeddedDocuments) {throw new Error('deleteOwnedItemEffects() requires an owned item');}
+    if (!Array.isArray(ids)) {throw new Error('deleteOwnedItemEffects() requires an id array');}
+    MutationInterceptor.setContext({ operation: 'deleteOwnedItemEffects', source: options.source || 'ActorEngine', suppressRecalc: options.suppressRecalc ?? false });
+    try {
+      const result = await item.deleteEmbeddedDocuments('ActiveEffect', ids, options);
+      await this.recalcAll(actor);
+      return result;
+    } finally {
+      MutationInterceptor.clearContext();
+    }
+  },
+
+  /**
    * Apply VERIFIED changes to system.hp.max. ONLY writer of system.hp.max (besides validated plans).
    *
    * Owner decision: maximum HP is additive history (see engine/HP/hp-accounting.js). This method NEVER

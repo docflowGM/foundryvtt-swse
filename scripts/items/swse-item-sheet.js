@@ -223,6 +223,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       itemName: this.item?.name ?? '',
       draft: this.#normalizeEffectWizardDraftForStorage(state.draft)
     };
+    // @mutation-exception: effect-wizard DRAFT (UI scratch state on the item; feeds no derived value, so no actor recalculation is wanted)
     await this.item.setFlag('foundryvtt-swse', EFFECT_WIZARD_DRAFT_FLAG, payload);
     if (notify) ui.notifications?.info?.('Effect wizard draft saved on this item.');
     return true;
@@ -230,6 +231,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   async #clearEffectWizardDraft({ notify = true } = {}) {
     if (!this.item?.unsetFlag) return false;
+    // @mutation-exception: effect-wizard DRAFT (see saveEffectWizardDraft)
     await this.item.unsetFlag('foundryvtt-swse', EFFECT_WIZARD_DRAFT_FLAG);
     if (notify) ui.notifications?.info?.('Effect wizard draft cleared.');
     return true;
@@ -1132,7 +1134,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
     if (state.type === 'delete-effect') {
       const effectId = state.effectId;
-      if (effectId) await this.item.deleteEmbeddedDocuments('ActiveEffect', [effectId], { source: 'swse-entity-dialog-delete-effect' });
+      if (effectId) await this.#writeItemEffects('delete', [effectId], { source: 'swse-entity-dialog-delete-effect' });
       await this.#renderPreservingEntityView({ force: true });
       return;
     }
@@ -1141,7 +1143,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       const effect = this.#getEffectDocument(effectId);
       const update = effect ? EffectIntentEngine.buildBasicConversionUpdateData(effect.toObject?.() ?? effect) : null;
       if (update?._id) {
-        await this.item.updateEmbeddedDocuments('ActiveEffect', [update], { source: 'swse-entity-dialog-convert-effect-basic' });
+        await this.#writeItemEffects('update', [update], { source: 'swse-entity-dialog-convert-effect-basic' });
         ui.notifications?.info?.(`Converted ${effect.name || 'Advanced effect'} to Basic.`);
       }
       await this.#renderPreservingEntityView({ force: true });
@@ -1225,7 +1227,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           '-=effectLifecycle': null
         };
       }
-      await this.item.updateEmbeddedDocuments('ActiveEffect', [{ _id: editEffectId, ...stampedData }], { source: 'swse-effect-wizard-update' });
+      await this.#writeItemEffects('update', [{ _id: editEffectId, ...stampedData }], { source: 'swse-effect-wizard-update' });
       if (this.#getSavedEffectWizardDraft()) await this.#clearEffectWizardDraft({ notify: false });
       this._entityDialogDirty = false;
       await this.#renderPreservingEntityView({ force: true });
@@ -1676,6 +1678,23 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     return (this.isEditable ?? true) && this.#getEntityDialogMode() !== 'view';
   }
 
+  /**
+   * F-EQP-001: every ActiveEffect write on this item goes through here. An item OWNED by an actor is mutated through the ActorEngine owned-item-effect
+   * helpers (governed context + actor recalculation); an unowned world item has no actor to govern, so it is written directly.
+   */
+  async #writeItemEffects(op, payload, options = {}) {
+    const actor = this.item?.actor ?? null;
+    if (actor) {
+      if (op === 'create') return ActorEngine.createOwnedItemEffects(actor, this.item, payload, options);
+      if (op === 'update') return ActorEngine.updateOwnedItemEffects(actor, this.item, payload, options);
+      return ActorEngine.deleteOwnedItemEffects(actor, this.item, payload, options);
+    }
+    // @mutation-exception: UI-only unowned item (no owning actor to govern)
+    if (op === 'create') return this.item.createEmbeddedDocuments('ActiveEffect', payload, options);
+    if (op === 'update') return this.item.updateEmbeddedDocuments('ActiveEffect', payload, options);
+    return this.item.deleteEmbeddedDocuments('ActiveEffect', payload, options);
+  }
+
   async #createEmbeddedActiveEffect(effectData, { source = 'swse-entity-dialog-effect' } = {}) {
     if (!this.#canMutateEntityEffects()) {
       ui.notifications?.warn?.('Switch to Edit mode before changing Active Effects.');
@@ -1686,7 +1705,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       return false;
     }
     const stampedData = EffectIntentEngine.stampLifecycle(effectData, { actor: this.item?.actor });
-    await this.item.createEmbeddedDocuments('ActiveEffect', [stampedData], { source });
+    await this.#writeItemEffects('create', [stampedData], { source });
     this._entityDialogDirty = false;
     await this.#renderPreservingEntityView({ force: true });
     return true;
@@ -1953,7 +1972,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const effectId = event.currentTarget?.dataset?.entityEffectToggle;
     const effect = this.#getEffectDocument(effectId);
     if (!effect) return;
-    await this.item.updateEmbeddedDocuments('ActiveEffect', [{ _id: effectId, disabled: !(effect.disabled === true) }], { source: 'swse-entity-dialog-toggle-effect' });
+    await this.#writeItemEffects('update', [{ _id: effectId, disabled: !(effect.disabled === true) }], { source: 'swse-entity-dialog-toggle-effect' });
     await this.#renderPreservingEntityView({ force: true });
   }
 
@@ -2130,7 +2149,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const updates = this.#normalizeEffectUpdates(effectUpdates);
     if (!updates.length) return { updated: 0 };
     if (!this.item?.updateEmbeddedDocuments) return { updated: 0 };
-    await this.item.updateEmbeddedDocuments('ActiveEffect', updates, { source: 'swse-entity-dialog-save-effects' });
+    await this.#writeItemEffects('update', updates, { source: 'swse-entity-dialog-save-effects' });
     return { updated: updates.length };
   }
 
