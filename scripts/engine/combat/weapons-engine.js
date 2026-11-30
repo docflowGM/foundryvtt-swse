@@ -13,7 +13,6 @@ import { isVehicleWeapon, getWeaponAttunementAndUpgradeModifiers } from "/system
 import { isMeleeWeapon as canonicalIsMeleeWeapon, isLightWeaponForActor } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 // Breakdown delegates to the canonical roll-math resolvers so tooltips always
 // reflect the exact same math used by actual attack/damage rolls (attacks.js).
-import { resolveAttackBonus, resolveDamageBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 
 export class WeaponsEngine {
 
@@ -320,23 +319,8 @@ export class WeaponsEngine {
      DEBUG BREAKDOWN (STRUCTURED)
   ============================================================ */
 
-  static getAttackBonusBreakdown(actor, weapon) {
-    if (!actor || !weapon || weapon.type !== 'weapon') {
-      return { total: 0, components: {} };
-    }
-    // Delegates to canonical resolver — identical math to actual attack rolls.
-    const result = resolveAttackBonus(actor, weapon);
-    return { total: result.total, components: result.components };
-  }
-
-  static getDamageBonusBreakdown(actor, weapon) {
-    if (!actor || !weapon || weapon.type !== 'weapon') {
-      return { total: 0, components: {} };
-    }
-    // Delegates to canonical resolver — identical math to actual damage rolls.
-    const result = resolveDamageBonus(actor, weapon);
-    return { total: result.total, components: result.components };
-  }
+  // F-ACT-001: getAttackBonusBreakdown/getDamageBonusBreakdown (pass-throughs to combat-roll-math) moved to ui/weapon-tooltip.js, their only consumer;
+  // importing combat-roll-math here closed an import cycle with ModifierEngine.
 
   /* ============================================================
      ATTUNEMENT (LIGHTSABERS)

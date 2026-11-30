@@ -9,7 +9,9 @@
 
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { ConditionTrackRules } from "/systems/foundryvtt-swse/scripts/engine/combat/ConditionTrackRules.js";
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+// F-ACT-001: late-bound ActorEngine. A static import here closes the 13-file derived-calculator/ModifierEngine/ActorEngine import cycle; every use is
+// inside an async method, so the module is resolved on first write instead (ES module cache: one load).
+const getActorEngine = async () => (await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js")).ActorEngine;
 import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 
 const RAGE_FLAG_PATH = "swse";
@@ -242,7 +244,7 @@ export class RageEngine {
     const nextSpent = Math.min(usesPerDay, (ledger.spent ?? 0) + 1);
 
     if (mode === "channelRage" || mode === "channel") {
-      await ActorEngine.updateActor(actor, {
+      await (await getActorEngine()).updateActor(actor, {
         "flags.swse.rageActive": false,
         "flags.swse.rageChannelActive": true,
         "flags.swse.rageChannelStartedAt": Date.now(),
@@ -255,7 +257,7 @@ export class RageEngine {
       return { mode: "channelRage", duration, usesPerDay, usesSpent: nextSpent, action };
     }
 
-    await ActorEngine.updateActor(actor, {
+    await (await getActorEngine()).updateActor(actor, {
       "flags.swse.rageActive": true,
       "flags.swse.rageChannelActive": false,
       "flags.swse.rageRoundsRemaining": duration,
@@ -288,7 +290,7 @@ export class RageEngine {
       updates["flags.swse.rageAftereffectNote"] = "Persistent -1 condition step from Rage; remove after 10 minutes of non-strenuous recuperation.";
     }
 
-    await ActorEngine.updateActor(actor, updates, { source: 'RageEngine.endRage' });
+    await (await getActorEngine()).updateActor(actor, updates, { source: 'RageEngine.endRage' });
     return { ended: true, wasRaging };
   }
 
@@ -300,7 +302,7 @@ export class RageEngine {
       const ended = await this.endRage(actor);
       return { active: false, expired: true, ended };
     }
-    await ActorEngine.updateActor(actor, { "flags.swse.rageRoundsRemaining": next }, { source: 'RageEngine.tickRageRound' });
+    await (await getActorEngine()).updateActor(actor, { "flags.swse.rageRoundsRemaining": next }, { source: 'RageEngine.tickRageRound' });
     return { active: true, roundsRemaining: next };
   }
 
