@@ -5299,7 +5299,7 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -5309,7 +5309,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Re-verified 2026-11-30 against the current tree: SuggestionService no longer imports ShellMutationGuard, BackgroundSuggestionEngine imports buildClassSkillKeySet from scripts/engine/progression/skills/skill-display.js (an engine module), and scripts/engine/mentor/aurebesh-translator.js no longer exists (live importers use scripts/ui/dialogue/aurebesh-translator.js). Nothing under scripts/engine/suggestion imports scripts/ui or scripts/apps."
   },
   {
    "id": "F-PRG-021",
