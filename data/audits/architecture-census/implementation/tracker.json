@@ -4139,15 +4139,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "2195d7591"
+   ],
+   "tests": [
+    "tests/suggestion-ability-mod-canonical-reader.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Done: SuggestionReasonEngine (local score reader + formula removed) and shared-suggestion-utilities.extractAbilityModifiers (now delegates to SchemaAdapters.getAbilityMod, so derived modifiers win). Not done: force-rule-adapter, equipment/{equipment-use-evaluator,armor-scoring-engine,gear-suggestions,scoring/armor-benefit-simulator}, attribute-planner, AttributeIncreaseSuggestionEngine/Scorer, tag-signal-engine still read paths or project hypothetical scores locally; the projection sites (an increased score -> modifier) legitimately need the formula, the actor-reading sites should be moved one module at a time because advisory rankings can shift where fallbacks differed. Full local suite 948/948. Not Foundry-tested."
   },
   {
    "id": "F-PRG-008",
