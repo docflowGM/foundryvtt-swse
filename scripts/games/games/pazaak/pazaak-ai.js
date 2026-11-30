@@ -1,5 +1,7 @@
 import { scorePazaakPlayer, applyPazaakSideCard } from './pazaak-rules.js';
 import { PAZAAK_TARGET } from './pazaak-deck.js';
+import { buildPazaakObservation } from './pazaak-ai-observation.js';
+import { choosePazaakAction, mulberry32 } from './pazaak-ai-policy.js';
 import {
   getPazaakPersonalityModifier,
   randomPazaakDialogue,
@@ -101,6 +103,21 @@ export class PazaakAi {
 
     const difficulty = PAZAAK_AI_DIFFICULTIES[profile.difficulty] || PAZAAK_AI_DIFFICULTIES.medium;
     const fairness = PAZAAK_AI_FAIRNESS[profile.fairness] || PAZAAK_AI_FAIRNESS.fair;
+
+    // Phases C/D: Medium and above decide from a redacted observation (own hand, both PUBLIC boards, set/match standing, public card counts) through the
+    // rules-backed policy. Easy, and any caller that supplies no table state, keeps the legacy threshold heuristic below.
+    if (profile.difficulty !== 'easy' && context?.state && player?.seatId) {
+      const obs = buildPazaakObservation(context.session, context.state, player.seatId);
+      if (obs?.opponent) {
+        const rng = context.rng || mulberry32(Math.floor(Math.random() * 4294967296));
+        const decision = choosePazaakAction(obs, {
+          difficulty: profile.difficulty, conserveCards: difficulty.conserveCards, mistakeRate: difficulty.mistakeRate,
+          conserveMod: getPazaakPersonalityModifier(profile.personality, 'conserveCards', 0), riskMod: getPazaakPersonalityModifier(profile.personality, 'riskTolerance', 0),
+          exactTwentyBias: getPazaakPersonalityModifier(profile.personality, 'exactTwentyBias', 0)
+        }, { rng });
+        if (decision) return { ...decision.action, ai: decision.diagnostics };
+      }
+    }
     const score = scorePazaakPlayer(player);
     const best = bestSidePlay(player, profile);
 
