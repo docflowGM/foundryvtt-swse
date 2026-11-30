@@ -3210,15 +3210,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ea65cc99e"
+   ],
+   "tests": [
+    "tests/suggestion-normalize-text-tokens-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Five byte-equivalent copies (SuggestionEngine, PrestigeAffinityEngine, OpportunityCostAnalyzer, BuildCoherenceAnalyzer, SynergyEvaluator) now import the exported BuildThemes.normalizeTextTokens (a leaf module, no cycle). The sixth variant in data/prerequisite-checker.js also reads treeId/sourceId, so it is a different function and was left alone. Full local suite 945/945."
   },
   {
    "id": "F-NPC-006",
