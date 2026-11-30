@@ -5,7 +5,7 @@
  "aggregate": {
   "staticImportCycles": 1,
   "filesInStaticCycles": 17,
-  "unreachableRuntimeModules": 307,
+  "unreachableRuntimeModules": 294,
   "testOnlyRuntimeModules": 180,
   "exactFunctionCloneGroupsRuntime": 19,
   "compatPatchModules": 19,

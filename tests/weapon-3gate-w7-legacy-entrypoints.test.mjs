@@ -71,7 +71,6 @@ test('W7 tripwire: only the audited legacy/custom adapters build a damage formul
     'scripts/engine/combat/ui/CombatUIAdapter.js',        // legacy branch below the canonical redirect
     'scripts/engine/combat/CombatEngine.js',              // reached only via SWSECombat.rollAttack, which redirects canonical weapons first
     'scripts/combat/rolls/enhanced-rolls.js',             // Burst Fire branch is the `else` of `if (isCanonical)`
-    'scripts/engine/rules/modules/core/damage-rule.js',   // rules-module tree: no importer outside engine/rules/modules (static); not removed without runtime proof
   ]);
   const re = /system\??\.damage\s*\?\?\s*['"]1d6['"]|combat\??\.damage\??\.dice\s*\?\?\s*['"]1d6['"]/;
   const found = [];
