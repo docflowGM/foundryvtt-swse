@@ -746,17 +746,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ROL F-ROL-002"
    ],
-   "commits": [],
+   "commits": [
+    "ee8662235"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: scripts/engine/rules/** (13 files, no importer, no dynamic/global/hook registration found) deleted; rollCriticalConfirmation was already removed under F-ROL-002 (tests/phase2-critical-confirmation-removal.test.mjs). CRITICAL_CONFIRM_BONUS rule-type enum entries in passive/execution rule files remain (retiring the type needs a separate check). Suite 953/953."
   },
   {
    "id": "F-ACT-007",
@@ -4201,17 +4203,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": true,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-015"
    ],
-   "commits": [],
+   "commits": [
+    "ee8662235"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: dead calculateSkillModifier deleted. Remaining: UTF dialog base / custom skills totals (depends on F-ACT-015 duplicate passive effects in the derived pipeline; owner decision flag stays)."
   },
   {
    "id": "F-TAL-012",
@@ -4356,15 +4360,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": true,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ee8662235"
+   ],
+   "tests": [
+    "tests/derived-override-ability-mod-canonical-reader.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: _getAbilityMod now delegates to SchemaAdapters.getAbilityMod. HALF_LEVEL left as is: which level a generic HALF_LEVEL means is a rules question (finding itself says raise when a feature needs it); no data uses it. Offline only."
   },
   {
    "id": "F-ACT-006",

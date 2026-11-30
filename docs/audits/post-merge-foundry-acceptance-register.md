@@ -1,0 +1,15 @@
+# Post-merge Foundry V13 acceptance register (`POST_MERGE_FOUNDRY_ACCEPTANCE`)
+
+Owner policy (2026-11-30, "Structural Completion Directive"): no live Foundry testing happens before PR #1190 is reviewed and merged into `main`. The absence of runtime testing is **not** a development blocker and is not a reason to leave a finding OPEN or PARTIALLY_COMPLETE_BLOCKED. Offline simulations never replace this phase.
+
+This register is append-only. Each tracker finding keeps its `foundryAcceptance` field; findings that are structurally complete and offline-verified are listed here for the eventual live phase.
+
+## How entries are added
+Each batch appends: finding ID, implementing commit, what to exercise in a live world (one line).
+
+## Entries
+| Finding | Commit | Live check |
+|---|---|---|
+| Pazaak AI (phases C–F) | 689108971 | Medium/Hard/Grandmaster seats take turns without client stalls; GM-controlled seat never acted for; reload mid-set |
+| F-VEH-010 | c1b836f3c | Starship Tactics maneuver count uses species/enhancement-adjusted Wisdom |
+| F-STO-006 | (batch 1) | Store "save for later" persists and survives reload |
