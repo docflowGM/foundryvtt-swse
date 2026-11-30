@@ -2824,7 +2824,9 @@
    "dependencies": [
     "B-ACT actor-core ability authority"
    ],
-   "commits": [],
+   "commits": [
+    "c1b836f3c"
+   ],
    "tests": [
     "tests/starship-maneuver-wis-canonical-reader.test.mjs"
    ],
@@ -2891,7 +2893,9 @@
    "dependencies": [
     "B-INF"
    ],
-   "commits": [],
+   "commits": [
+    "c1b836f3c"
+   ],
    "tests": [
     "tests/class-force-v2-direct-fp-writer-classification.test.mjs"
    ],
@@ -3078,7 +3082,9 @@
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "3c46d27f3"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
    "notes": "Rerouted galactic-profile-service to scripts/registries/feat-registry.js and deleted the 3-line alias scripts/engine/registries/feat-registry.js. Not done: feat-registry-ui.js (legacy C, owner confirmation) and documenting the progression facade as a view. Full suite 952/952."
@@ -3415,7 +3421,9 @@
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "3c46d27f3"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
    "notes": "Removed the dead ActorEngine-absent branches (both already called ActorEngine, so they could only throw). No dedicated test; full suite 952/952. Not Foundry-tested."
@@ -4415,7 +4423,9 @@
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1b836f3c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
    "notes": "Deleted the caller-less Str x 10 getCarryingCapacity/isOverEncumbered from the progression EquipmentEngine; EncumbranceEngine remains the size-aware authority. Full suite 952/952."
@@ -4434,7 +4444,9 @@
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "e6da1bbbd"
+   ],
    "tests": [
     "tests/gm-generation-phase8d3a-production.test.mjs",
     "tests/gm-generation-phase8d2-foundation.test.mjs"
@@ -4501,7 +4513,9 @@
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "e6da1bbbd"
+   ],
    "tests": [
     "tests/shield-recharge-skill-dispatch-authority.test.mjs"
    ],

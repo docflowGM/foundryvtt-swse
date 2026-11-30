@@ -142,7 +142,6 @@
    "scripts/domain/vehicles/vehicle-modification-rules.js": 1,
    "scripts/engine/store/ledger-service.js": 2,
    "scripts/engine/vehicles/vehicle-logistics-service.js": 2,
-   "scripts/utils/actor-utils.js": 1,
    "scripts/sheets/v2/actor-sheet-base.js": 1,
    "scripts/sheets/v2/character-like-sheet.js": 1,
    "scripts/sheets/v2/character-sheet/form.js": 1
