@@ -272,10 +272,12 @@
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "28fef648b"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: probe classification fixed for one false-positive family: receivers named *Factory (ReasonFactory.create in five suggestion modules) contain the substring 'actor' and were counted as actor writes; they are now 'in-memory' (runtimeDirectDocumentWriteSites 161 -> 153). This is a measurement correction, NOT a code change. Remaining under this finding: Set.delete allow-list and the exact-clone replacement."
   },
   {
    "id": "F-PRG-010",
