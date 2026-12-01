@@ -3129,20 +3129,9 @@ function getBaseAttackBonus(actor, pending = {}) {
     const historical = actor.system?.progression?.historicalEvaluation ? actor.system.progression.historicalBab : null;
     if (actor.system?.progression?.historicalEvaluation) {return historical?.resolved ? (Number(historical.value) || 0) : 0;}
 
-    const directBab = maxNumeric([
-        actor.system?.bab?.total,
-        actor.system?.bab?.value,
-        actor.system?.bab,
-        actor.system?.baseAttackBonus,
-        actor.system?.derived?.bab?.total,
-        actor.system?.derived?.bab?.value,
-        actor.system?.derived?.bab,
-        actor.system?.derived?.baseAttackBonus,
-        actor.system?.combat?.bab?.total,
-        actor.system?.combat?.bab?.value,
-        actor.system?.combat?.bab,
-        actor.system?.combat?.baseAttackBonus,
-    ]);
+    // F-DAT-001: ONE canonical BAB reader (derived first, then the legacy mirrors, then class-derived estimate) replaces a max() over twelve candidate
+    // paths, where a stale higher mirror could win over the derived value. The class-state projection below still covers draft/mock actors.
+    const directBab = SchemaAdapters.getBAB(actor);
 
     // P0 hardening: progression UIs often evaluate prerequisites against a
     // draft/mock actor before the actor document has been finalized. In that
