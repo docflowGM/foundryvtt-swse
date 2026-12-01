@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** CONSTITUTIONAL DOCUMENT - partly stale. Authoritative contract: docs/architecture/v2-contracts/A-global-invariants.md (Level-A IDs) and DECISIONS.md AD-001..AD-016. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 > **STATUS NOTE (2026-11-30, F-HRL-005):** section 3 documents a `HouseRuleService` API that does not exist. The real API is `HouseRuleService.getBoolean/get/...` as described in [B-HRL-houserules](v2-contracts/B-HRL-houserules.md); treat the section 3 method list as historical.
 
 > **2026-11-28 notice:** the verified end state of the V2 realignment is `docs/architecture/V2-REALIGNMENT-END-STATE.md`. Where this document disagrees with it for the listed authorities, that map describes the code.

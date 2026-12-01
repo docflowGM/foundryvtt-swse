@@ -138,7 +138,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: constitutional documents carry status banners pointing at A-global-invariants.md and DECISIONS.md AD-001..AD-016; full rewrite to Level-A IDs remains."
   },
   {
    "id": "F-X-004",
@@ -239,7 +239,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-MEN-014",
@@ -258,7 +258,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-PAT-006",
@@ -381,7 +381,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-CLS-006",
@@ -478,7 +478,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-FRC-012",
@@ -497,7 +497,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-GOV-007",
@@ -516,7 +516,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-HRL-005",
@@ -677,7 +677,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-ACT-015",

@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** CONSTITUTIONAL DOCUMENT - partly stale. Authoritative contract: B-PRG-progression.md and DECISIONS.md AD-005. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 > **STATUS NOTE (2026-11-30, F-PRG-022):** the statements about runtime patching and `squad-actions-init` below are stale; see [B-PRG-progression](v2-contracts/B-PRG-progression.md) for the current ownership and the open patch-folding work (F-PRG-001). Certifications and owner decisions in this file are preserved.
 
 # Progression Architecture (post Phase 4)

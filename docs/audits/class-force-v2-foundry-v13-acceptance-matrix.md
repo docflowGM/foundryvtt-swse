@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** ACCEPTANCE EVIDENCE (never delete). Authoritative contract: B-FRC-force.md and docs/audits/post-merge-foundry-acceptance-register.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Class/Force V2 — Foundry v13 live acceptance matrix (to be executed; nothing below is certified)
 
 Branch `integration/class-force-v2-20261122`. Every line is **offline-tested only** until a human runs it in Foundry v13 with a **GM client and a separate player client** (player owns the test character; the GM does not). Record result, date, build SHA and tester per row; a row is `FOUNDRY_TESTED` only when it passes live.

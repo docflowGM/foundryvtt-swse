@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** HISTORICAL EVIDENCE. Authoritative contract: B-ACT-actor-core.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # V2 Derived / Panel-Cache Coherency — Root-Cause Fix
 
 **Scope:** surgical cache-coherence correction only. DefenseCalculator's

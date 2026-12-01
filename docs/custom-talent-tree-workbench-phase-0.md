@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** DESIGN NOTE (A-09 status: workbench is a pending integration; see B-TAL). Authoritative contract: B-TAL-talents.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Custom Talent Tree Workbench — Phase 0 Audit
 
 ## Goal

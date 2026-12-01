@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** HISTORICAL EVIDENCE. Authoritative contract: B-FEA-feats.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Feats Compendium Registration Audit
 
 **Scope:** Static + filesystem audit only. No source files, packs, or `system.json` were modified. No packs rebuilt, renamed, or deleted.

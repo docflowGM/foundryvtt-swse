@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** CERTIFICATION EVIDENCE (never delete). Authoritative contract: B-FRC-force.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Class/Force ↔ Force V2 integration — slice status and per-contract matrix
 
 **Branch:** `integration/class-force-v2-20261122` (isolated; base = Force V2 head `046f7389c`, PR #1165, pinned game-night line preserved). **Not for `main`. #1165 untouched, no rebase, no force-push.** Owner direction: PR #1171 comment, 2026-11-21. Nothing here is `FOUNDRY_TESTED`; all results are offline (Node + Foundry shim). No rules were decided.
