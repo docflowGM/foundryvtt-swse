@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-12-01, F-STO-009):** parts of this document predate later transaction work. The current ownership contract is [B-STO-store-economy](../../architecture/v2-contracts/B-STO-store-economy.md) and the live finding states are in `data/audits/architecture-census/implementation/tracker.json`. Certifications and the open items recorded below (G17, L2/L3) are preserved unchanged.
+
 # Transaction Integrity — Authority and Call-Path Map (TI-0)
 
 Source: static import/call search of `main` `4392c90`, with equipment-branch deltas from PR #1056 `961f4bc` noted. **ACTIVE / DORMANT / INACTIVE / TEST-ONLY** as defined in the ledger. This is reachability by code search, not Foundry-runtime proof. Search breadth: `scripts/`, `templates/`, repo-root `index.js`, `system.json`, `tests/`.

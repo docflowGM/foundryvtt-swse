@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-12-01, F-STO-009):** parts of this document predate later transaction work. The current ownership contract is [B-STO-store-economy](../../architecture/v2-contracts/B-STO-store-economy.md) and the live finding states are in `data/audits/architecture-census/implementation/tracker.json`. Certifications and the open items recorded below (G17, L2/L3) are preserved unchanged.
+
 # TI4-C0 — Closure Report
 
 **Status:** proposed closure assessment. Docs only. Awaiting independent review; not self-certified.

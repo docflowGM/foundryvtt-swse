@@ -393,10 +393,11 @@ export function registerCombatUiBehaviorHotfixes() {
   if (registered) return false;
   registered = true;
   installCombatActionDelegate();
-  Hooks.on('renderSWSEV2CharacterSheet', repairCombatTabWeaponDisplay);
+  // F-CMB-011: ApplicationV2 fires render<ClassName> for every class in the instance's chain AND renderApplicationV2, so the class-specific
+  // registrations (renderSWSEV2CharacterSheet, renderSWSEDialogV2) made each repair run twice per render of those apps. One registration each;
+  // both repairs exit on their first guard (no combat-tab root / GM user / no target grid) for every other app.
   Hooks.on('renderApplicationV2', repairCombatTabWeaponDisplay);
   Hooks.on('renderApplicationV2', scrubHiddenDefensesInRollDialog);
-  Hooks.on('renderSWSEDialogV2', scrubHiddenDefensesInRollDialog);
   return true;
 }
 

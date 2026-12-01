@@ -2006,96 +2006,9 @@ class FormDataEntries {
   }
 }
 
-/* ============================================================================
-   TALENT DAMAGE BONUS CACHE
-   ============================================================================ */
-
-/**
- * Cache for talent damage bonuses to avoid recalculation
- * @class
- */
-export class TalentBonusCache {
-  /** @type {Map<string, {bonuses: Object, timestamp: number}>} */
-  static _cache = new Map();
-
-  /** @type {number} Cache TTL in milliseconds (5 seconds) */
-  static CACHE_TTL = 5000;
-
-  /**
-   * Generate cache key for an actor
-   * @param {Actor} actor
-   * @returns {string}
-   */
-  static _getCacheKey(actor) {
-    // Key based on actor ID and item count (items affect bonuses)
-    const itemsHash = actor.items.size;
-    const effectsHash = actor.effects.size;
-    return `${actor.id}-${itemsHash}-${effectsHash}`;
-  }
-
-  /**
-   * Get cached bonuses for an actor
-   * @param {Actor} actor
-   * @returns {Object|null}
-   */
-  static get(actor) {
-    const key = this._getCacheKey(actor);
-    const cached = this._cache.get(key);
-
-    if (!cached) {return null;}
-
-    // Check if cache is still valid
-    if (Date.now() - cached.timestamp > this.CACHE_TTL) {
-      this._cache.delete(key);
-      return null;
-    }
-
-    return cached.bonuses;
-  }
-
-  /**
-   * Set cached bonuses for an actor
-   * @param {Actor} actor
-   * @param {Object} bonuses
-   */
-  static set(actor, bonuses) {
-    const key = this._getCacheKey(actor);
-    this._cache.set(key, {
-      bonuses,
-      timestamp: Date.now()
-    });
-  }
-
-  /**
-   * Invalidate cache for an actor
-   * @param {Actor} actor
-   */
-  static invalidate(actor) {
-    const key = this._getCacheKey(actor);
-    this._cache.delete(key);
-  }
-
-  /**
-   * Clear all cached data
-   */
-  static clear() {
-    this._cache.clear();
-  }
-}
-
-// Invalidate cache when actor items change
-Hooks.on('createItem', (item) => {
-  if (item.parent) {TalentBonusCache.invalidate(item.parent);}
-});
-Hooks.on('deleteItem', (item) => {
-  if (item.parent) {TalentBonusCache.invalidate(item.parent);}
-});
-Hooks.on('updateItem', (item) => {
-  if (item.parent) {TalentBonusCache.invalidate(item.parent);}
-});
-Hooks.on('updateActor', (actor) => {
-  TalentBonusCache.invalidate(actor);
-});
+/* F-ROL-005: the TalentBonusCache class and its four global createItem/deleteItem/updateItem/updateActor invalidation hooks were removed. Nothing ever
+   called get()/set() (the cache was never populated), and its key embedded the item/effect COUNT, so invalidate() could not even find the entry it meant to
+   drop after a create or delete. Dead state plus four hooks firing on every client for every item/actor change. */
 
 /* ============================================================================
    CRITICAL CONFIRMATION (deprecated — see AttackOutcomeResolver)
@@ -2205,7 +2118,6 @@ export default {
   callPreRollHook,
   callPostRollHook,
   RollHistory,
-  TalentBonusCache,
   showRollModifiersDialog,
   buildRollConfigModel,
   getSkillTotal,

@@ -27,7 +27,6 @@ import {
   callPreRollHook,
   callPostRollHook,
   RollHistory,
-  TalentBonusCache,
   showRollModifiersDialog,
   rollConcealmentCheck
 } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";

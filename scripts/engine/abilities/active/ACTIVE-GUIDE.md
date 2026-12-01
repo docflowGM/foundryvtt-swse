@@ -134,7 +134,7 @@ Two subtypes:
    └─> Auto-expire when complete
 
 8. Deduct cost
-   └─> ActorEngine.apply() → decrease Force Points
+   └─> ActorEngine.spendForcePoints(actor, amount, context) → finalizeForcePointSpend (receipt-based; see docs/architecture/v2-contracts/B-ABL-abilities-effects.md)
 
 9. Record activation
    └─> ActivationLimitEngine.recordActivation()
