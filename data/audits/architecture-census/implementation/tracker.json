@@ -5614,15 +5614,19 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "98421a54b"
+   ],
+   "tests": [
+    "tests/game-session-store-writes-serialized.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the finding's real defect was a lost-update race (one world-setting array, every mutation read-change-write). All GameSessionStore writes (upsert, update, delete, setAll; setSeatStatus/appendLog via update) now run on one per-client queue, with the updater executing inside the queue. Failing-before/passing-after: three overlapping upserts lost two sessions without it. NOT done by design: payload-size measurement and pruning finished sessions (a data-retention policy, owner/UX question) and cross-client locking (settings-backed storage cannot provide it). Disposition for the hypothesis part (payload size): needs a populated live world; recorded for post-merge acceptance."
   },
   {
    "id": "F-HOL-008",

@@ -23,3 +23,4 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-TAL-003 | d65021026 | Master Advisor: the aided ally receives the temporary Force Point when their NEXT turn ends; ALSO verify at table which combatant combat.combatant names inside combatTurn for Sith Affliction and Lightsaber Block/Deflect resets |
 | F-INF-003 | d65021026 | World loads with every setting present once (theme picker, dark-side max multiplier, store approval, suite reselection) |
 | F-GAL-007 | ff5e3c296 | Two GMs editing the location registry at once, and a library import during an edit: no record lost on one client (cross-GM still last-write-wins) |
+| F-GAM-006 | 98421a54b | Play two tables at once and move/act on both quickly: neither session loses state; look at world-setting size after a long campaign |
