@@ -592,6 +592,11 @@ export class LocationRegistryService {
   }
 
   static async upsertLocation(data = {}) {
+    // F-GAL-007: the registry is one world-setting array; every read-modify-write runs on the shared per-client queue so concurrent mutators cannot lose each other's update.
+    return this.#serializeRegistryWrite(() => this.#upsertLocationExclusive(data));
+  }
+
+  static async #upsertLocationExclusive(data = {}) {
     const records = this.getRegistry();
     const requestedId = text(data.id || data.locationId);
     const name = text(data.name || data.locationName || 'Unnamed Location');
@@ -685,6 +690,11 @@ export class LocationRegistryService {
   }
 
   static async deleteLocation(locationId = '') {
+    // F-GAL-007: the registry is one world-setting array; every read-modify-write runs on the shared per-client queue so concurrent mutators cannot lose each other's update.
+    return this.#serializeRegistryWrite(() => this.#deleteLocationExclusive(locationId));
+  }
+
+  static async #deleteLocationExclusive(locationId = '') {
     const id = text(locationId);
     if (!id) return false;
     const records = this.getRegistry();
@@ -702,6 +712,11 @@ export class LocationRegistryService {
   }
 
   static async setPartyLocation(locationId = '') {
+    // F-GAL-007: the registry is one world-setting array; every read-modify-write runs on the shared per-client queue so concurrent mutators cannot lose each other's update.
+    return this.#serializeRegistryWrite(() => this.#setPartyLocationExclusive(locationId));
+  }
+
+  static async #setPartyLocationExclusive(locationId = '') {
     const id = text(locationId);
     const records = this.getRegistry().map(record => ({ ...record, activeForParty: record.id === id }));
     await this.saveRegistry(records);
@@ -1028,6 +1043,7 @@ export class LocationRegistryService {
    * reasoning) instead of each seed doing its own registry read/write.
    */
   static async importLibrarySeed(seedId = '', options = {}) {
+    // Delegates to the queued batch import (importLibrarySeeds is already serialized; queueing here too would wait on itself).
     const result = await this.importLibrarySeeds([seedId], options);
     return { imported: result.imported, skipped: result.skipped, seed: result.seeds[0] || null };
   }
@@ -1035,7 +1051,7 @@ export class LocationRegistryService {
   /**
    * Import a batch of built-in Location Library seeds as ONE registry
    * write, serialized against any other library import already running in
-   * this client (see `#importQueue` below). Earlier this called
+   * this client (see `#registryQueue` below). Earlier this called
    * importLibrarySeed() per id, each doing its own
    * getRegistry()/saveRegistry() round trip — N settings writes for an
    * N-seed batch, so a failure partway through left an unreported partial
@@ -1044,7 +1060,7 @@ export class LocationRegistryService {
    * racing a Locations-panel import) could each read the same starting
    * registry and last-write-wins would silently discard whichever batch
    * saved first — a real lost-update race, not merely a cosmetic
-   * double-click concern. `#importQueue` — a private static promise chain,
+   * double-click concern. `#registryQueue` — a private static promise chain,
    * not a generic transaction engine — makes every call to this method run
    * only after the previous one has fully finished (settled, success or
    * failure), so each batch's registry read always reflects every
@@ -1053,18 +1069,17 @@ export class LocationRegistryService {
    * or cross-process locking, which this settings-backed architecture does
    * not provide.
    */
-  static #importQueue = Promise.resolve();
+  static #registryQueue = Promise.resolve();
+
+  /** Run `fn` after every earlier registry write on this client has settled (success or failure). Not cross-tab/GM locking. Do NOT call a queued method from inside `fn`. */
+  static #serializeRegistryWrite(fn) {
+    const scheduled = this.#registryQueue.then(fn, fn);
+    this.#registryQueue = scheduled.then(() => undefined, () => undefined);
+    return scheduled;
+  }
 
   static importLibrarySeeds(seedIds = [], options = {}) {
-    const run = () => this.#importLibrarySeedsExclusive(seedIds, options);
-    // Chain onto the queue regardless of whether the previous entry
-    // resolved or rejected, so one rejected import never permanently
-    // poisons later imports.
-    const scheduled = this.#importQueue.then(run, run);
-    // Keep the queue itself always-resolved, decoupled from this call's
-    // own outcome — callers still see `scheduled`'s real result/rejection.
-    this.#importQueue = scheduled.then(() => undefined, () => undefined);
-    return scheduled;
+    return this.#serializeRegistryWrite(() => this.#importLibrarySeedsExclusive(seedIds, options));
   }
 
   /**

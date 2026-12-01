@@ -1,10 +1,9 @@
 import { ITEM_TEMPLATE_CATALOG, calculateTemplateCost } from "/systems/foundryvtt-swse/scripts/data/gear-templates.js";
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
 /**
  * Gear Templates Engine
  *
- * First-wave implementation for weapon/armor template discovery, validation, and application.
+ * First-wave implementation for weapon/armor template discovery and validation (read-only).
  * Rare is tracked separately from legality; max templates per item is GM-configurable.
  */
 export class GearTemplatesEngine {
@@ -113,48 +112,6 @@ export class GearTemplatesEngine {
     return { valid: true, reason: '' };
   }
 
-  static async applyTemplate(item, templateKey, actor = item?.actor) {
-    const validation = this.canApplyTemplate(item, templateKey);
-    if (!validation.valid) throw new Error(validation.reason);
-
-    const applied = this._getAppliedTemplates(item);
-    const nextApplied = [
-      ...applied,
-      {
-        templateKey,
-        appliedAt: game.time?.worldTime ?? Date.now(),
-        costPaid: this.getTemplateCost(templateKey, item),
-        rarity: !!this._getTemplateByKey(templateKey)?.rarity,
-        effectiveRestriction: this._getTemplateByKey(templateKey)?.restriction ?? 'common'
-      }
-    ];
-
-    const update = { 'flags.swse.appliedTemplates': nextApplied };
-    if (actor && item?.isEmbedded) {
-      await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: item.id, ...update }]);
-    } else {
-      // @mutation-exception: world-item - updating unowned item from world compendium
-      await item.update(update);
-    }
-    return nextApplied;
-  }
-
-  static async removeTemplate(item, templateKey = null, actor = item?.actor) {
-    const applied = this._getAppliedTemplates(item);
-    let nextApplied = [];
-    if (!templateKey) {
-      nextApplied = [];
-    } else {
-      nextApplied = applied.filter(entry => entry?.templateKey !== templateKey);
-    }
-
-    const update = { 'flags.swse.appliedTemplates': nextApplied };
-    if (actor && item?.isEmbedded) {
-      await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: item.id, ...update }]);
-    } else {
-      // @mutation-exception: world-item - updating unowned item from world compendium
-      await item.update(update);
-    }
-    return nextApplied;
-  }
+  // F-EQP-004: applyTemplate/removeTemplate (no caller; they wrote flags without charging) were removed. Templates are committed through the customization
+  // workbench plan / TransactionEngine; this module is the read-only rules (limit, cost, availability, legality).
 }
