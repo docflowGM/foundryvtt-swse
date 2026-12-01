@@ -269,3 +269,45 @@ export function buildCloneActorPlan(actor, modifications = {}, options = {}) {
     };
   }
 }
+
+/**
+ * Adapter: the legacy `ActorEngine.apply()` plan shape -> the canonical `applyMutationPlan` plan shape (PKG-A1, finding F-ACT-003).
+ *
+ *   createEmbedded: [{ type, data }]      -> add.items:    [data, ...]
+ *   updateEmbedded: [{ _id, update:{..} }] -> update.items: [{ _id, ...update }, ...]   (the flat field-path form Foundry expects)
+ *   deleteEmbedded: [{ _id }]              -> delete.items: [_id, ...]
+ *   update: { 'system.x': v }              -> set:          { 'system.x': v }
+ *
+ * Validation matches the legacy messages. Pure; adoption plans (`replaceSystem`) are an identity replacement with no mutation-plan analogue and
+ * never pass through here. Execution order is the canonical strict order (delete -> set -> update -> add), not the legacy create -> update -> delete.
+ */
+export function legacyPlanToMutationPlan(plan = {}) {
+  const out = { set: {}, update: {}, add: {}, delete: {} };
+  if (Array.isArray(plan.createEmbedded) && plan.createEmbedded.length) {
+    out.add.items = plan.createEmbedded.map(entry => {
+      if (!entry?.type || !entry?.data) throw new Error('Invalid createEmbedded item: missing type or data');
+      return entry.data;
+    });
+  }
+  if (Array.isArray(plan.updateEmbedded) && plan.updateEmbedded.length) {
+    out.update.items = plan.updateEmbedded.map(entry => {
+      if (!entry?._id || !entry?.update) throw new Error('Invalid updateEmbedded: missing _id or update');
+      return { _id: entry._id, ...entry.update };
+    });
+  }
+  if (Array.isArray(plan.deleteEmbedded) && plan.deleteEmbedded.length) {
+    out.delete.items = plan.deleteEmbedded.map(entry => {
+      if (!entry?._id) throw new Error('Invalid deleteEmbedded: missing _id');
+      return entry._id;
+    });
+  }
+  if (plan.update && Object.keys(plan.update).length > 0) {
+    for (const path of Object.keys(plan.update)) {
+      if (path.startsWith('system.derived')) {
+        throw new Error(`ARCHITECTURE VIOLATION: mutationPlan attempted to write to ${path}. Derived fields are computed, not mutated.`);
+      }
+    }
+    out.set = { ...plan.update };
+  }
+  return out;
+}
