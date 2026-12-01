@@ -2132,11 +2132,14 @@
    "commits": [
     "3ad63f612",
     "de30a7940",
-    "d3e91209f"
+    "d3e91209f",
+    "287e5b744"
    ],
-   "tests": [],
+   "tests": [
+    "tests/chat-roll-cards-via-swse-chat.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). 47 callers still use the document-api-v13 createChatMessage wrapper (the probe's blind spot); migrating them is a mechanical but wide follow-up. | Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). createChatMessage-wrapper callers 47 -> 20: the remaining ones pass rolls/user/flavor/sound (not expressible through postHTML) or a prebuilt message object (roll-manager, houserule-healing). Chat-roll cards should move to SWSEChat.postRoll in a follow-up with roll-card parity tests. || 2026-11-30: the last raw ChatMessage.create outside SWSEChat (vehicle-ammunition whisper) now uses SWSEChat.postHTML; raw sites: 0 (comments aside). Remaining: ~20 createChatMessage() wrapper callers (rolls/user/flavor/sound/prebuilt message objects) and the P-A05 probe extension to count the wrapper."
+   "notes": "Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). 47 callers still use the document-api-v13 createChatMessage wrapper (the probe's blind spot); migrating them is a mechanical but wide follow-up. | Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). createChatMessage-wrapper callers 47 -> 20: the remaining ones pass rolls/user/flavor/sound (not expressible through postHTML) or a prebuilt message object (roll-manager, houserule-healing). Chat-roll cards should move to SWSEChat.postRoll in a follow-up with roll-card parity tests. || 2026-11-30: the last raw ChatMessage.create outside SWSEChat (vehicle-ammunition whisper) now uses SWSEChat.postHTML; raw sites: 0 (comments aside). Remaining: ~20 createChatMessage() wrapper callers (rolls/user/flavor/sound/prebuilt message objects) and the P-A05 probe extension to count the wrapper. || 2026-12-01: eleven roll-card posts (grappling x2, enhanced-combat-system x2, CombatUIAdapter x3, roll-config, enhanced-rolls x3) plus skill-feat-resolver, species-reroll-handler and grapple-feat-actions now post through SWSEChat.postHTML (which gained an optional `flavor`; `rolls` was added earlier); speaker comes from the actor exactly as before. Remaining wrapper callers: meta-resource-feat-resolver (CI reroll-supersession guard pins that file), houserule-healing-skill-integration (prebuilt message object), the dead skill-uses.js and utils/force-points.js (owner clusters). The P-A05 probe still does not count the wrapper; extending it adds a new ratchet key, left to the reconciliation pass."
   },
   {
    "id": "F-FRC-005",
@@ -3071,17 +3074,20 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3E",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "2232c171f"
+    "2232c171f",
+    "287e5b744"
    ],
-   "tests": [],
+   "tests": [
+    "tests/chat-roll-cards-via-swse-chat.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "10 of 11 combat engine chat sites routed through SWSEChat; damage-log-formatter keeps ChatMessage.create because it spreads caller-supplied message options."
+   "notes": "10 of 11 combat engine chat sites routed through SWSEChat; damage-log-formatter keeps ChatMessage.create because it spreads caller-supplied message options. || 2026-12-01: eleven roll-card posts (grappling x2, enhanced-combat-system x2, CombatUIAdapter x3, roll-config, enhanced-rolls x3) plus skill-feat-resolver, species-reroll-handler and grapple-feat-actions now post through SWSEChat.postHTML (which gained an optional `flavor`; `rolls` was added earlier); speaker comes from the actor exactly as before. Combat-engine raw/wrapper chat posts are now routed; POST_MERGE_FOUNDRY_ACCEPTANCE: grapple, full-attack, damage and skill-reroll cards render with rolls."
   },
   {
    "id": "F-CUS-004",

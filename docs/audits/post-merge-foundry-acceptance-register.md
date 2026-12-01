@@ -27,3 +27,4 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-CMB-011 | ca3c795fb | Combat tab action gating and hidden-defense scrub in roll dialogs still apply (single render hook) |
 | F-FRC-007 | d120ea71c | Illusion, Link, Telepathic Link, Suppress Force, Aversion and Force Flow prompts open and resolve from the sheet and macros |
 | F-DAT-001 | 4ab41465a | BAB-gated feats, talents and prestige classes on an existing character evaluate the same as before for correctly-derived actors |
+| F-CMB-009 | 287e5b744 | Grapple, full-attack, damage and skill/species reroll chat cards show their dice and flavor, spoken by the right actor |

@@ -20,6 +20,7 @@ Order of play: (1) world load with no console errors; (2) character sheets for e
 ## Combat, Force and talents
 
 - [ ] **F-CMB-011** (commit ca3c795fb): Combat tab action gating and hidden-defense scrub in roll dialogs still apply (single render hook)
+- [ ] **F-CMB-009** (commit 287e5b744): Grapple, full-attack, damage and skill/species reroll chat cards show their dice and flavor, spoken by the right actor
 
 ## Vehicles, droids and followers
 
