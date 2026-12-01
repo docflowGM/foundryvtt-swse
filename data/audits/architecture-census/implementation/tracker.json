@@ -1535,15 +1535,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ff5e3c296"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: GearTemplatesEngine's uncalled write methods (applyTemplate/removeTemplate: flag writes without charging) removed and the read-only rules moved from scripts/apps to scripts/engine/customization (workbench import updated); the workbench keeps committing templates through TransactionEngine. Suite green."
   },
   {
    "id": "F-FEA-012",
@@ -2035,15 +2037,17 @@
    "auditStatus": "suspected",
    "wave": 2,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ff5e3c296"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the shared survey stylesheet renamed l1-survey-step.css -> mentor-survey-step.css (system.json and its pinning test updated; manifest check passes). CSS class names (.prog-l1-survey-*) are shared with templates and were NOT renamed."
   },
   {
    "id": "F-ABL-001",
@@ -3611,15 +3615,19 @@
    "auditStatus": "suspected",
    "wave": 3,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ff5e3c296"
+   ],
+   "tests": [
+    "tests/location-registry-writes-serialized.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: every registry read-modify-write (upsertLocation, deleteLocation, setPartyLocation, batch library import) now runs on one shared per-client queue (the former import-only queue generalized; importLibrarySeed delegates to the queued batch import). Failing-before/passing-after: three overlapping upserts lost two records without it. Claims no cross-tab / cross-GM locking (settings-backed storage cannot provide it); whether multi-GM editing is supported remains an owner question, and the storage-shape change (one setting array vs documents) is separate (F-HOL-008/F-GAM-006 family)."
   },
   {
    "id": "F-GAM-004",

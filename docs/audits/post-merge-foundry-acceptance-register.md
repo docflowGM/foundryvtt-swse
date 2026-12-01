@@ -22,3 +22,4 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-UIS-005 | bf533c7de | Defense tooltips show the derived total; an unprepared actor shows "unavailable" |
 | F-TAL-003 | d65021026 | Master Advisor: the aided ally receives the temporary Force Point when their NEXT turn ends; ALSO verify at table which combatant combat.combatant names inside combatTurn for Sith Affliction and Lightsaber Block/Deflect resets |
 | F-INF-003 | d65021026 | World loads with every setting present once (theme picker, dark-side max multiplier, store approval, suite reselection) |
+| F-GAL-007 | ff5e3c296 | Two GMs editing the location registry at once, and a library import during an edit: no record lost on one client (cross-GM still last-write-wins) |
