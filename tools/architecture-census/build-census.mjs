@@ -134,6 +134,9 @@ function receiverClass(t) {
   if (/ActorEngine/.test(t)) return 'ActorEngine';
   // F-PAT-006: a *Factory receiver (e.g. ReasonFactory.create) builds plain objects; the word "Factory" contains "actor" and was misclassified as actor-like.
   if (/^[A-Za-z]*Factory$/.test(t)) return 'in-memory';
+  // F-PAT-006: module-level re-entrancy guards (PROCESSING_OWNERS, TRANSFERRING_FOLLOWERS, syncingActorIds) are Sets/Maps whose names merely contain actor-ish
+  // words. SCREAMING_CASE constants and *Ids/*Set/*Map names are collections, never documents.
+  if (/^[A-Z][A-Z0-9_]*$/.test(t) || /(Ids|IDs|Set|Map)$/.test(t)) return 'in-memory';
   if (/^ChatMessage$/.test(t)) return 'ChatMessage';
   if (/game\.settings/.test(t)) return 'game.settings';
   if (/^(Actor|CONFIG\.Actor\.documentClass)$/.test(t)) return 'Actor(class)';

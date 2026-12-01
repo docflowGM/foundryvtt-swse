@@ -7,10 +7,10 @@
   "filesInStaticCycles": 0,
   "unreachableRuntimeModules": 290,
   "testOnlyRuntimeModules": 179,
-  "exactFunctionCloneGroupsRuntime": 19,
+  "exactFunctionCloneGroupsRuntime": 18,
   "compatPatchModules": 19,
   "chatMessageCreateOutsideSwseChat": 2,
-  "runtimeDirectDocumentWriteSites": 149
+  "runtimeDirectDocumentWriteSites": 144
  },
  "perKey": {
   "P-A02": {
@@ -25,14 +25,12 @@
    "scripts/engine/upgrades/UpgradeService.js": 3,
    "scripts/registries/feat-pack-seeder.js": 3,
    "scripts/allies/faction-registry-service.js": 2,
-   "scripts/apps/gear-templates-engine.js": 2,
    "scripts/apps/progression-framework/shell/progression-actor-persistence.js": 2,
    "scripts/apps/progression-framework/shell/progression-shell.js": 2,
    "scripts/apps/progression-framework/steps/force-power-step.js": 2,
    "scripts/engine/abilities/active/duration-engine.js": 2,
    "scripts/engine/feats/encounter-use-tracker.js": 2,
    "scripts/engine/poison/poison-engine.js": 2,
-   "scripts/patches/follower-orphan-transfer-hotfix.js": 2,
    "scripts/ui/shell/gm/utils/gm-contact-actorizer-service.js": 2,
    "scripts/utils/actor-utils.js": 2,
    "scripts/utils/flags/swse-flags.js": 2,
@@ -56,7 +54,6 @@
    "scripts/engine/suggestion/SuggestionService.js": 1,
    "scripts/houserules/houserule-status-effects.js": 1,
    "scripts/infrastructure/hooks/actor-sidebar-controls.js": 1,
-   "scripts/patches/progression-ledger-reconciliation-hotfix.js": 1,
    "scripts/ui/shell/gm/controllers/GMWorkspaceSurfaceController.js": 1
   },
   "P-A03": {
@@ -65,7 +62,6 @@
   },
   "P-A04": {
    "scripts/sheets/v2/character-like-sheet.js": 4,
-   "scripts/apps/gear-templates-engine.js": 2,
    "scripts/apps/progression-framework/shell/progression-actor-persistence.js": 2,
    "scripts/apps/progression-framework/shell/progression-shell.js": 2,
    "scripts/apps/progression-framework/steps/force-power-step.js": 2,
