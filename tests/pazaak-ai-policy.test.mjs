@@ -54,6 +54,9 @@ const live = table({ me: [10, 9], opp: [10, 8], oppStood: true });
 const viaFacade = PazaakAi.chooseTurn(live.players.ai, { difficulty: 'hard', personality: 'methodical' }, { state: live, session: { id: 's' }, rng: mulberry32(3) });
 assert.equal(viaFacade.type, 'stand'); assert.equal(viaFacade.ai.engine, 'pazaak-policy');
 assert.equal(PazaakAi.chooseTurn(live.players.ai, { difficulty: 'easy', personality: 'methodical' }, { state: live, session: { id: 's' } }).ai, undefined, 'Easy keeps the heuristic');
-assert.equal(PazaakAi.chooseTurn({ tableCards: board(10, 9), hand: [] }, { difficulty: 'hard', personality: 'methodical' }, {}).type, 'stand', 'no table state: heuristic still works');
+// The legacy heuristic rolls Math.random() for its deliberate-mistake chance; pin it so this assertion is deterministic (it flaked ~2.5% of runs in CI).
+{ const realRandom = Math.random; Math.random = () => 0.999;
+  try { assert.equal(PazaakAi.chooseTurn({ tableCards: board(10, 9), hand: [] }, { difficulty: 'hard', personality: 'methodical' }, {}).type, 'stand', 'no table state: heuristic still works'); }
+  finally { Math.random = realRandom; } }
 assert.deepEqual(PazaakAi.chooseTurn(live.players.ai, { difficulty: 'hard', fairness: 'gmControlled' }, { state: live }), { type: 'end-turn', gmControlled: true });
 console.log('pazaak-ai-policy OK');
