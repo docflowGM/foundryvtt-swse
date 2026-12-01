@@ -12,7 +12,7 @@ import { HolonetPreferences } from '../holonet-preferences.js';
 import { DroidSource } from '../sources/droid-source.js';
 import { HolonetAudience } from '../contracts/holonet-audience.js';
 import { SOURCE_FAMILY } from '../contracts/enums.js';
-import { hasAnyChangedPath } from './changed-path.js';
+import { hasAnyChangedPath, ownerActorIdOf } from './changed-path.js';
 
 export class DroidEmitter {
   static #initialized = false;
@@ -36,7 +36,7 @@ export class DroidEmitter {
     if (actor.type !== 'droid' && !actor.system?.isDroid) return;
 
     // Skip if owned by NPC (only notify players of their own droids)
-    const ownerUser = game.users?.find(u => u.character?.id === actor.system?.ownedBy);
+    const ownerUser = game.users?.find(u => u.character?.id === ownerActorIdOf(actor));
     if (!ownerUser) return;
 
     // Skip if no HP data changed
@@ -87,7 +87,7 @@ export class DroidEmitter {
           record = DroidSource.createDroidRepairNotification({
             droidId: actor.id,
             droidName: actor.name,
-            actorId: actor.system?.ownedBy,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousHp,
             newHp: currentHp,
@@ -97,7 +97,7 @@ export class DroidEmitter {
           record = DroidSource.createDroidDisabledNotification({
             droidId: actor.id,
             droidName: actor.name,
-            actorId: actor.system?.ownedBy,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             body
           });
@@ -105,7 +105,7 @@ export class DroidEmitter {
           record = DroidSource.createDroidDamageNotification({
             droidId: actor.id,
             droidName: actor.name,
-            actorId: actor.system?.ownedBy,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousHp,
             newHp: currentHp,

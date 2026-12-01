@@ -25,3 +25,11 @@ export function hasChangedPath(changes, path) {
 export function hasAnyChangedPath(changes, paths = []) {
   return paths.some((path) => hasChangedPath(changes, path));
 }
+
+/**
+ * The owning actor id of a droid / starship asset (F-HOL-004). The canonical owner field is `system.ownedByActorId` (written by AssetGrantService,
+ * the store acquisition and the GM approval grants). There is no legacy-field fallback: V2 is a clean cutover (D-22).
+ */
+export function ownerActorIdOf(actor) {
+  return actor?.system?.ownedByActorId ?? null;
+}

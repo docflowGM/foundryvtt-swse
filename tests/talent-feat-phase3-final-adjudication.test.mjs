@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { toCertifiedLegacyView } from '../tools/lib/certified-talent-pack-view-core.mjs';
 import { FINAL_DEFINITIONS, NEW_TAGS } from '../tools/talent-feat-phase3-final-definitions.mjs';
 import { HARD_IMPLICATIONS, PRODUCTION_FILES } from '../tools/build-talent-feat-phase3-final-authority.mjs';
 
@@ -122,7 +123,9 @@ test('production boundary: packs/talents.db, packs/feats.db and data/feat-catalo
   let main = null; try { main = execFileSync('git', ['rev-parse', 'origin/main'], { stdio: 'pipe' }).toString().trim(); } catch { /* origin/main unavailable: skip comparison */ }
   // Phase 5C regenerated the feat production files from data/canonical/feats.json, so only packs/talents.db is still required to equal main;
   // the feat files are gated by tools/verify-canonical-production.mjs (the frozen pre-cutover hashes stay pinned in the closeout).
-  if (main) for (const f of PRODUCTION_FILES.filter((x) => x === 'packs/talents.db')) assert.equal(execFileSync('git', ['rev-parse', `HEAD:${f}`]).toString().trim(), execFileSync('git', ['rev-parse', `${main}:${f}`]).toString().trim(), f);
+  // D-4 (AD-014) renamed the retired flag scope in the talent packs; the Phase 3 boundary is evaluated on the certified legacy view (the exact inverse rename).
+  const legacyBlob = (rev, f) => { const text = execFileSync('git', ['show', `${rev}:${f}`], { maxBuffer: 1 << 28 }).toString('utf8'); return execFileSync('git', ['hash-object', '--stdin'], { input: toCertifiedLegacyView(text) }).toString().trim(); };
+  if (main) for (const f of PRODUCTION_FILES.filter((x) => x === 'packs/talents.db')) assert.equal(legacyBlob('HEAD', f), execFileSync('git', ['rev-parse', `${main}:${f}`]).toString().trim(), f);
 });
 test('final outputs rebuild byte-identically', () => {
   execFileSync('node', ['tools/build-talent-feat-phase3-final-authority.mjs', '--check'], { stdio: 'pipe' });

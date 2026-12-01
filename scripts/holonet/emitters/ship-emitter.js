@@ -12,7 +12,7 @@ import { HolonetPreferences } from '../holonet-preferences.js';
 import { ShipSource } from '../sources/ship-source.js';
 import { HolonetAudience } from '../contracts/holonet-audience.js';
 import { SOURCE_FAMILY } from '../contracts/enums.js';
-import { hasAnyChangedPath } from './changed-path.js';
+import { hasAnyChangedPath, ownerActorIdOf } from './changed-path.js';
 
 export class ShipEmitter {
   static #initialized = false;
@@ -36,7 +36,7 @@ export class ShipEmitter {
     if (actor.type !== 'vehicle' && !actor.system?.isVehicle) return;
 
     // Skip non-owned ships (only notify players of ships attached to them)
-    const ownerUser = game.users?.find(u => u.character?.id === actor.system?.attachedTo);
+    const ownerUser = game.users?.find(u => u.character?.id === ownerActorIdOf(actor));
     if (!ownerUser) return;
 
     // Skip if no relevant system data changed
@@ -114,7 +114,7 @@ export class ShipEmitter {
           ? ShipSource.createShipRepairNotification({
             shipId: actor.id,
             shipName: actor.name,
-            actorId: actor.system?.attachedTo,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousHp,
             newHp: currentHp,
@@ -123,7 +123,7 @@ export class ShipEmitter {
           : ShipSource.createShipDamageNotification({
             shipId: actor.id,
             shipName: actor.name,
-            actorId: actor.system?.attachedTo,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousHp,
             newHp: currentHp,
@@ -158,7 +158,7 @@ export class ShipEmitter {
           ? ShipSource.createShieldRestorationNotification({
             shipId: actor.id,
             shipName: actor.name,
-            actorId: actor.system?.attachedTo,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousShields,
             newShields: currentShields,
@@ -167,7 +167,7 @@ export class ShipEmitter {
           : ShipSource.createShieldDamageNotification({
             shipId: actor.id,
             shipName: actor.name,
-            actorId: actor.system?.attachedTo,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousShields,
             newShields: currentShields,
@@ -208,7 +208,7 @@ export class ShipEmitter {
           ? ShipSource.createHyperdriveRepairNotification({
             shipId: actor.id,
             shipName: actor.name,
-            actorId: actor.system?.attachedTo,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousClass,
             newClass: currentClass,
@@ -217,7 +217,7 @@ export class ShipEmitter {
           : ShipSource.createHyperdriveDamageNotification({
             shipId: actor.id,
             shipName: actor.name,
-            actorId: actor.system?.attachedTo,
+            actorId: ownerActorIdOf(actor),
             playerUserId: ownerUser.id,
             previousClass,
             newClass: currentClass,
@@ -251,7 +251,7 @@ export class ShipEmitter {
         const record = ShipSource.createConditionChangeNotification({
           shipId: actor.id,
           shipName: actor.name,
-          actorId: actor.system?.attachedTo,
+          actorId: ownerActorIdOf(actor),
           playerUserId: ownerUser.id,
           previousCondition,
           newCondition: currentCondition,
