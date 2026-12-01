@@ -341,7 +341,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-ABL-009",
@@ -400,7 +400,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-CMB-012",
@@ -440,7 +440,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-DRD-006",
@@ -459,7 +459,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-FEA-014",
@@ -523,7 +523,7 @@
    "domain": "houserules",
    "severity": "info",
    "category": "documentation",
-   "title": "ENGINE-ARCHITECTURE §3 documents a non-existent HouseRuleService API",
+   "title": "ENGINE-ARCHITECTURE \u00a73 documents a non-existent HouseRuleService API",
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3D",
@@ -556,7 +556,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-MIG-004",
@@ -596,7 +596,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-SET-002",
@@ -618,7 +618,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-SKL-007",
@@ -637,7 +637,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-STO-009",
@@ -727,7 +727,7 @@
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard stack-inspecting wrapper (4 patch modules deleted). The remaining ~100 sites need per-domain folding with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC. | Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard wrapper, language/search-reset patches, armor worn-preference panel patches (5+ patch modules touched, 4 deleted). Attempted and REVERTED: folding the SpeciesRegistry._normalizeEntry canonicalStats fill — tests/eq-int-1-species-compatibility.test.mjs (baseline main@48d1da1) requires unpatched normalization and the fill changes species-sorcerer-of-rhand; whether the baseline or the production-patched output is authoritative is a data question for the owner. Remaining ~95 sites need per-domain folds with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC."
+   "notes": "Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard stack-inspecting wrapper (4 patch modules deleted). The remaining ~100 sites need per-domain folding with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC. | Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard wrapper, language/search-reset patches, armor worn-preference panel patches (5+ patch modules touched, 4 deleted). Attempted and REVERTED: folding the SpeciesRegistry._normalizeEntry canonicalStats fill \u2014 tests/eq-int-1-species-compatibility.test.mjs (baseline main@48d1da1) requires unpatched normalization and the fill changes species-sorcerer-of-rhand; whether the baseline or the production-patched output is authoritative is a data question for the owner. Remaining ~95 sites need per-domain folds with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC."
   },
   {
    "id": "F-PRG-001",
@@ -1084,19 +1084,23 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3B",
-   "status": "OWNER_DECISION_REQUIRED",
-   "ownerDecisionRequired": true,
+   "status": "OFFLINE_TESTED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
-   "requiredDecision": "Choose the canonical flag namespace (AD-008) after auditing saved-world data, and approve a controlled one-time migration, before retiring the redirect (also covers F-PAT-005).",
+   "requiredDecision": null,
    "dependencies": [
     "B-PAT F-PAT-005"
    ],
    "commits": [
-    "15ea0c7cc"
+    "7bc15e568"
    ],
-   "tests": [],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs",
+    "tests/suggestion-state-flag-scope-bridge.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "3B removed the Force Point pool's dependence on the scope redirect (it now has one stored location); the global Document.prototype redirect itself is untouched"
+   "notes": "Global Document.prototype flag-scope patch removed with its install call in index.js. See F-ACT-009 / F-PAT-005."
   },
   {
    "id": "F-MEN-009",
@@ -1156,20 +1160,24 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3B",
-   "status": "OWNER_DECISION_REQUIRED",
-   "ownerDecisionRequired": true,
+   "status": "OFFLINE_TESTED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
-   "requiredDecision": "See F-INF-005 (AD-008 namespace choice + migration approval).",
+   "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-009",
     "B-MIG"
    ],
    "commits": [
-    "15ea0c7cc"
+    "7bc15e568"
    ],
-   "tests": [],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs",
+    "tests/suggestion-state-flag-scope-bridge.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "same decision as F-INF-005"
+   "notes": "Document.prototype scope bridge (installSwseFlagScopeCompatibility) and the SWSEActorBase getFlag/setFlag/unsetFlag remap deleted; no caller passes the legacy scope (census 0). See F-ACT-009."
   },
   {
    "id": "F-PRG-005",
@@ -2489,7 +2497,7 @@
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Feat/talent actor flag writes route through ActorEngine (recalc:false). Retained direct writes: encounter-use-tracker and meta-resource-feat-resolver (ActorEngine imports them; importing back adds static cycles — internal to the authority) and owned-item flags (force-adept weapon flags, TalentNormalizerEngine item meta)."
+   "notes": "Feat/talent actor flag writes route through ActorEngine (recalc:false). Retained direct writes: encounter-use-tracker and meta-resource-feat-resolver (ActorEngine imports them; importing back adds static cycles \u2014 internal to the authority) and owned-item flags (force-adept weapon flags, TalentNormalizerEngine item meta)."
   },
   {
    "id": "F-FRC-006",
@@ -3696,7 +3704,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-GAL-004",
@@ -3715,7 +3723,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-HRL-004",
@@ -3734,7 +3742,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-INF-007",
@@ -3755,7 +3763,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-NPC-009",
@@ -3774,7 +3782,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-UIS-012",
@@ -3793,7 +3801,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-VEH-012",
@@ -4442,17 +4450,23 @@
    "auditStatus": "suspected",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
-   "ownerDecisionRequired": true,
+   "status": "OFFLINE_TESTED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-MIG (data migration of flags)"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "7bc15e568"
+   ],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs",
+    "tests/suggestion-state-flag-scope-bridge.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Owner ruling D-4 (AD-014): foundryvtt-swse is the only SWSE flag namespace. AST codemod converted all reads/writes/update paths/literals in scripts, tests, tools and templates; packs and data renamed by exact key rename; P-FLAG-legacy ratchet limit 0. Collision found and fixed: the sheet no longer mirrors progression acquisition into flags.foundryvtt-swse.acquisition (Store acquisition reference). Live Foundry verification of flag-backed sheet fields is POST_MERGE_FOUNDRY_ACCEPTANCE."
   },
   {
    "id": "F-INF-006",
@@ -4724,7 +4738,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-FEA-001",
@@ -5229,17 +5243,22 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3A",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-X-001"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ab8e950a1"
+   ],
+   "tests": [
+    "tests/architecture-layer-ratchet.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Owner ruling D-21: the A-P1 layer model is adopted as a CI ratchet (tools/architecture-census/layers.mjs; P-LAYER-up, baseline 624 upward edges in 110 domain pairs, limits only go down). Remaining upward edges are debt to be removed package by package; the finding closes when the ratchet reaches an owner-accepted floor."
   },
   {
    "id": "F-ACT-011",
@@ -5841,7 +5860,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-GOV-001",
@@ -6028,17 +6047,21 @@
    "auditStatus": "confirmed",
    "wave": 6,
    "plannedPhase": "3D",
-   "status": "OPEN",
-   "ownerDecisionRequired": true,
+   "status": "SUPERSEDED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-009"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "7bc15e568"
+   ],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Owner ruling D-22 (clean V2 cutover): no existing worlds, so no flag-namespace migration and no migration registry are needed; packs/data were converted at source (D-4)."
   },
   {
    "id": "F-PRG-019",

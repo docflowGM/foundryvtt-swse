@@ -128,3 +128,12 @@ Resume rule: read this file, take the first `QUEUED` row in the queue below, do 
 - Policy: live Foundry testing is post-merge; per-finding live checks accumulate in `docs/audits/post-merge-foundry-acceptance-register.md`.
 - Local CI mirror: stage new files first (`git add -A`; the census scans tracked files), then run every workflow step (suite, syntax, ratchet, shell-mutation contract, canonical build checks, tracker check).
 - NEXT: remaining non-owner OPEN findings are large extractions (F-ACT-013, F-ABL-008, F-CUS-007, F-DAT-003, F-EQP-007, F-FRC-007, F-HOL-001, F-PRG-007, F-ROL-004, F-UIS-008), patch-folding (F-FEA-002, F-FRC-008, F-TAL-006, F-PAT-003/004, F-PRG-001), perf hypotheses needing production data (F-ACT-011, F-GOV-004, F-HOL-008, F-STO-008, F-SPC-005, F-UIS-010/013), plus smaller items F-CLS-001/002, F-CMB-005, F-DAT-001, F-FEA-009/010, F-GAM-005, F-INF-006/008, F-PRG-021/023, F-X-006. Then the second reconciliation pass over all 274 entries and the three final reports.
+
+
+## Operation Architectural Completion (owner-authorized implementation, 2026-12-01)
+
+- `dbce650c6` planning foundation (22-package plan, generator, validator, module-disposition ledger) — CI green.
+- `ab8e950a1` PKG-H3 layer ratchet (D-21, AD-011..AD-016 recorded) — CI green.
+- `7bc15e568` PKG-E4 flag namespace convergence (D-4): F-ACT-009, F-PAT-005, F-INF-005 OFFLINE_TESTED; F-MIG-003 SUPERSEDED (D-22). Findings F-MEN-001, F-GAL-003, F-HOL-005, F-UIS-003 (nonmechanical-metadata exception classification/writer routing) remain open in PKG-E4.
+- Work is performed in a detached worktree (`/tmp/wt`) and pushed with `git push origin HEAD:refactor/coordinated-backlog-completion`; the 11 preexisting staged files remain staged in the primary checkout (patch saved at `/tmp/staged11.patch`, sha256 9295cc90…) and are in no commit.
+- Next: PKG-A1 (public-API inventory, plan-entry convergence), PKG-C1, PKG-C2, then D1/B1/E-wave per `docs/audits/v2-realignment-execution-proposal.md`.
