@@ -4024,13 +4024,15 @@
     "progression domain contract (finalize-integration.js)"
    ],
    "commits": [
-    "19f130d40"
+    "19f130d40",
+    "ff73674dc"
    ],
    "tests": [
+    "tests/actor-engine-apply-adapter.test.mjs",
     "tests/actor-engine-apply-delta-characterization.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "D-1 (AD-011): ActorEngine.applyDelta retired (zero callers, no documented public contract, parallel to applyMutationPlan); public-API inventory tool + CI guard added (tools/architecture-census/public-api-inventory.mjs; 226 surfaces, 153 undocumented, no new undocumented allowed). REMAINING: apply() (20+ sheet/drop callers, adoption/legacy plan shape) and applyProgression() become builder adapters into applyMutationPlan; needs per-caller equivalence tests (runtime-risky)."
+   "notes": "D-1 (AD-011): ActorEngine.applyDelta retired (zero callers, no documented public contract, parallel to applyMutationPlan); public-API inventory tool + CI guard added (tools/architecture-census/public-api-inventory.mjs; 226 surfaces, 153 undocumented, no new undocumented allowed). REMAINING: apply() (20+ sheet/drop callers, adoption/legacy plan shape) and applyProgression() become builder adapters into applyMutationPlan; needs per-caller equivalence tests (runtime-risky). | ff73674dc: apply() executes non-adoption plans through applyMutationPlan via legacyPlanToMutationPlan (per-shape equivalence tests; fixes dropped updateEmbedded field updates). REMAINING: applyProgression (zero production callers; its swseProgressionLevelUp/Applied Holonet hooks never fire) - INTEGRATE into the finalizer commit or RETIRE; adoption path (replaceSystem) retained as the identity-replacement procedure."
   },
   {
    "id": "F-CLS-001",
@@ -4822,7 +4824,7 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4830,9 +4832,11 @@
     "B-ACT F-ACT-001"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/modifier-engine-source-registry.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-C2 step 1: collector order is now data (ModifierEngine.SOURCE_COLLECTORS, frozen, order pinned by test). Preserved defect candidate: the async vehicle-mods collector is not awaited, so legacy installedSystems modifiers never apply (published/custom hulls use the sealed installation authority) - needs an owner/evidence ruling before any change. REMAINING: move collector bodies beside their domains behind golden modifier snapshots; roll-config skill totals; SchemaAdapters fallbacks."
   },
   {
    "id": "F-ACT-001",

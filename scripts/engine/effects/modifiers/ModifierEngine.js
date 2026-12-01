@@ -35,6 +35,33 @@ import { isPerformanceDiagnosticsEnabled } from "/systems/foundryvtt-swse/script
 
 export class ModifierEngine {
 
+  /**
+   * Ordered modifier-source registry (PKG-C2, F-ABL-008). Collection order is part of the engine's observable behavior (stacking and breakdown
+   * ordering follow it), so it is data here and pinned by tests/modifier-engine-source-registry.test.mjs. Each entry: `id`, optional `when(engine, actor)`
+   * predicate, `collect(engine, actor)`, and `awaited` (whether the collector's result is awaited before use).
+   *
+   * KNOWN DEFECT CANDIDATE (preserved, not changed): `vehicle-mods` is registered with `awaited: false` because the original inline code did not await the async
+   * `_getVehicleModModifiers`, so its Promise is discarded by `_safeArray` and legacy installedSystems modifiers never apply (published and custom hulls use the sealed
+   * installation authority instead). Whether legacy vehicles should contribute is an owner/rules-adjacent question; the behavior is pinned, not silently changed.
+   */
+  static SOURCE_COLLECTORS = Object.freeze([
+    { id: 'feats', collect: (e, a) => e._getFeatModifiers(a) },
+    { id: 'talents', collect: (e, a) => e._getTalentModifiers(a) },
+    { id: 'species', collect: (e, a) => e._getSpeciesModifiers(a) },
+    { id: 'background', collect: (e, a) => e._getBackgroundModifiers(a) },
+    { id: 'encumbrance', collect: (e, a) => e._getEncumbranceModifiers(a) },
+    { id: 'conditions', collect: (e, a) => e._getConditionModifiers(a) },
+    { id: 'items', collect: (e, a) => e._getItemModifiers(a) },
+    { id: 'weapons', collect: (e, a) => e._getWeaponModifiers(a) },
+    // Droid identity is the shared rules profile (droid-rules-profile.js), not the Foundry actor type: a droid follower is an `npc` actor.
+    { id: 'droid-mods', when: (e, a) => e._followsDroidRules(a), awaited: true, collect: (e, a) => e._getDroidModModifiers(a) },
+    { id: 'vehicle-mods', when: (e, a) => a.type === 'vehicle', awaited: false, collect: (e, a) => e._getVehicleModModifiers(a) },
+    { id: 'custom', collect: (e, a) => e._getCustomModifiers(a) },
+    { id: 'passive', collect: (e, a) => e._getPassiveModifiers(a) },
+    { id: 'active-effects', collect: (e, a) => e._getActiveEffectModifiers(a) },
+    { id: 'effect-intents', collect: (e, a) => e._getEffectIntentModifiers(a) }
+  ]);
+
   static _modifierSourceCache = new Map();
   static _aggregateCache = new Map();
   static _breakdownCache = new Map();
@@ -318,53 +345,12 @@ export class ModifierEngine {
     const modifiers = [];
 
     try {
-      // Source 1: Feats
-      modifiers.push(...this._safeArray(this._getFeatModifiers(actor)));
-
-      // Source 2: Talents
-      modifiers.push(...this._safeArray(this._getTalentModifiers(actor)));
-
-      // Source 3: Species
-      modifiers.push(...this._safeArray(this._getSpeciesModifiers(actor)));
-
-      // Source 3b: Background bonuses (Phase 4 - occupations, events, planets)
-      modifiers.push(...this._safeArray(this._getBackgroundModifiers(actor)));
-
-      // Source 4: Encumbrance
-      modifiers.push(...this._safeArray(this._getEncumbranceModifiers(actor)));
-
-      // Source 5: Conditions
-      modifiers.push(...this._safeArray(this._getConditionModifiers(actor)));
-
-      // Source 6: Items (equipment/armor)
-      modifiers.push(...this._safeArray(this._getItemModifiers(actor)));
-
-      // Source 6b: Weapons (centralized through WeaponsEngine)
-      modifiers.push(...this._safeArray(this._getWeaponModifiers(actor)));
-
-      // Source 7: Droid Modifications (Phase A - droids only)
-      // Droid identity is the shared rules profile (droid-rules-profile.js),
-      // not the Foundry actor type: a droid follower is an `npc` actor.
-      if (this._followsDroidRules(actor)) {
-        modifiers.push(...this._safeArray(await this._getDroidModModifiers(actor)));
+      // Sources are collected in the fixed order of SOURCE_COLLECTORS (the registry below).
+      for (const source of this.SOURCE_COLLECTORS) {
+        if (source.when && !source.when(this, actor)) continue;
+        const collected = source.collect(this, actor);
+        modifiers.push(...this._safeArray(source.awaited ? await collected : collected));
       }
-
-      // Source 7b: Vehicle Modifications (Phase 6 - vehicles only)
-      if (actor.type === 'vehicle') {
-        modifiers.push(...this._safeArray(this._getVehicleModModifiers(actor)));
-      }
-
-      // Source 8: Custom modifiers (Phase B - user-defined via UI)
-      modifiers.push(...this._safeArray(this._getCustomModifiers(actor)));
-
-      // Source 8b: PASSIVE modifiers (Phase 1 - execution model infrastructure)
-      modifiers.push(...this._safeArray(this._getPassiveModifiers(actor)));
-
-      // Source 9: Active Effects (Phase D - temporary/duration-based)
-      modifiers.push(...this._safeArray(this._getActiveEffectModifiers(actor)));
-
-      // Source 9b: User-friendly SWSE Active Effect intents from actor/item effects.
-      modifiers.push(...this._safeArray(this._getEffectIntentModifiers(actor)));
 
       swseLogger.debug(`[ModifierEngine] Collected ${modifiers.length} modifiers for ${actor.name}`);
 
