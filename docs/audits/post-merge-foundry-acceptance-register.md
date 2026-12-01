@@ -28,3 +28,8 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-FRC-007 | d120ea71c | Illusion, Link, Telepathic Link, Suppress Force, Aversion and Force Flow prompts open and resolve from the sheet and macros |
 | F-DAT-001 | 4ab41465a | BAB-gated feats, talents and prestige classes on an existing character evaluate the same as before for correctly-derived actors |
 | F-CMB-009 | 287e5b744 | Grapple, full-attack, damage and skill/species reroll chat cards show their dice and flavor, spoken by the right actor |
+| F-ACT-009 | 7bc15e568 | Open a character, droid, vehicle, NPC and follower sheet in a fresh world: biography fields (player, age, biography, campaign log), follower data, force-point bonus pool, species grants, progression history and Store acquisition references all read and save under `flags.foundryvtt-swse`; no console error about an inactive flag scope; the compendium talent/tree/droid/NPC packs open and their imported items keep their flags |
+| F-PAT-005 | 7bc15e568 | `Document.prototype.getFlag/setFlag` are the unpatched Foundry methods (no `__swseFlagScopeCompatibilityInstalled` marker on `foundry.abstract.Document.prototype`) and another module's documents are unaffected |
+| F-X-002 | ab8e950a1 | None (static ratchet). Informational: the upward-layer limit (624 edges / 110 domain pairs) only goes down. |
+| F-ACT-003 | 19f130d40 | `game.swse.ActorEngine.applyDelta` is undefined; `ActorEngine.apply` / `applyMutationPlan` drops, sheet edits and progression still apply |
+| F-HOL-004 | 19f130d40 | An owner player (the user whose assigned character is `system.ownedByActorId` of a droid or ship) receives HP/hull/shield Holonet notifications; a non-owner does not |

@@ -1,0 +1,43 @@
+# Operation Architectural Completion — continuation handoff
+
+Branch `refactor/coordinated-backlog-completion`, PR #1190 (open, **not merged, do not merge**). Latest pushed head at the time of writing: see `git log -1 origin/refactor/coordinated-backlog-completion`.
+
+## Verified CI status (exact commits)
+| Commit | Content | Rolling validation |
+|---|---|---|
+| `dbce650c6` | planning foundation (22-package plan, generator, validator, module ledger) | success |
+| `ab8e950a1` | PKG-H3 layer ratchet (D-21), AD-011..AD-016 | success |
+| `7bc15e568` | PKG-E4 flag namespace convergence (D-4) | cancelled by the next push; covered by `e659217c0` |
+| `e659217c0` | tracker evidence for E4/H3 | success (all four check suites) |
+| `19f130d40`, `0ad8dfa8e`, `24651ec87` | PKG-A1 slice (API inventory guard, `applyDelta` retired), PKG-F3 (emitter owner field), generated-report restore, tracker evidence | pending at time of writing — verify with `gh api repos/docflowGM/foundryvtt-swse/commits/<sha>/check-runs` |
+
+## Working method (so the next session can resume exactly)
+- Primary checkout `/home/user/foundryvtt-swse` keeps the **11 preexisting staged files** (customization wrapper deletions, custom-item-dialog, emitter change, two tests). Patch of the staged state: `/tmp/staged11.patch` (sha256 `9295cc90ff66fef7d9ccd239006b3c6af5e13dbfb3378194b2238572afc5d622`; regenerate with `git diff --cached --binary`). They are in **no** commit. The emitter portion is superseded by `19f130d40` (canonical `ownedByActorId` only + behavior test); the custom-item-dialog/wrapper deletions are still awaiting disposition (see proposal §10: wrappers = RETIRE candidates, dialog = needs a field-parity report against `EntityCreateBrowser`).
+- All implementation is done in a detached worktree (`git worktree add --detach /tmp/wt HEAD`) and pushed with `git push origin HEAD:refactor/coordinated-backlog-completion`. Local CI mirror: `/tmp/ci-wt.sh` (full rolling tests + syntax + the CI step list in `/tmp/ci-steps.txt` + canonical build checks + ratchet + tracker check). **It runs `git add -A`**: never leave `node_modules`/scratch files in the worktree (excluded via `.git/info/exclude`), and restore `docs/audits/generated/*` before committing (the feat inventory audit rewrites it).
+- Codemod tooling used for D-4 lives only in `/tmp/ast` (acorn, not a repo dependency): `codemod.mjs`, `codemod2.mjs`, `codemod3.mjs`, `mergedups.mjs`, `datamod.mjs`. The result is committed; they are not needed again.
+
+## Completed this operation
+- **Planning foundation** committed (`dbce650c6`): generator/validator (`tools/architecture-census/generate-replanned-queue.mjs`, `validate-replanned-queue.mjs`), plan input, module-disposition ledger skeleton (475 modules, all `UNREVIEWED`).
+- **PKG-H3 / D-21** (`ab8e950a1`): A-P1 layers in `tools/architecture-census/layers.mjs`; `P-LAYER-up` baseline 624 upward edges in 110 domain pairs; `--adopt-new` seeds limits for new probes.
+- **PKG-E4 / D-4 / D-22** (`7bc15e568`): `foundryvtt-swse` is the only SWSE flag namespace — 1,400+ code/test/tool/template sites by AST codemod, packs/data by exact key rename, Document.prototype bridge and actor-base remap removed, force-point pool dual-copy merge removed, `P-FLAG-legacy` ratchet at 0, `tests/flag-namespace-canonical.test.mjs`. Collision found and fixed (`flags.foundryvtt-swse.acquisition` is the Store reference; the sheet no longer mirrors progression acquisition there). Talent-pack certification ladder (13 phases) is preserved through `tools/lib/certified-talent-pack-view.mjs` (exact inverse rename, verified by `tools/check-talent-flag-namespace-d4.mjs`); tests that pin historical bytes opt in via `tools/run-rolling-tests.mjs` (`CERTIFIED_PACK_VIEW_TESTS`).
+- **PKG-A1 (partial)**: public-API inventory + CI guard; `ActorEngine.applyDelta` retired.
+- **PKG-F3 (partial)**: droid/ship emitters use `system.ownedByActorId`; behavior test.
+
+## Next packages (dependency order, per `docs/audits/v2-realignment-execution-proposal.md` §5)
+1. PKG-A1 remainder: `apply()` (20+ sheet/drop callers) and `applyProgression()` → adapters into `applyMutationPlan` with per-caller equivalence tests; allow-list `computeXpDerived`/derived fold (F-ACT-004/005).
+2. PKG-C1 (readers; F-CLS-002 needs Foundry boot-order evidence → post-merge acceptance), PKG-C2 (ModifierEngine registry; golden snapshots first).
+3. PKG-D1, then PKG-B1 (TE idempotency key, durable settlement records, GM reconcile; Party Fund wallet **after P-1**), PKG-D2 (two-stage progression credit settlement), PKG-B2.
+4. PKG-E1/E2/E3 (patch folds; follower writer convergence), PKG-E4 remainder (nonmechanical-metadata exception classification for F-MEN-001, F-GAL-003, F-HOL-005, F-UIS-003; F-NPC-002 via E3).
+5. PKG-F1/F2/F4, PKG-G1/A2 (optional per seam), PKG-H1 (disposition review of `module-disposition-ledger.json`), H2, H4, H5.
+
+## Genuine owner blockers (deduplicated; one place)
+| ID | Findings | Question | Recommended | Work that can proceed | Work that cannot |
+|---|---|---|---|---|---|
+| P-1 | F-HOL-003, F-VEH-006 | Party Fund wallet representation | hidden GM-owned Actor of an existing type, flagged `accountRole: 'party-fund'`, `system.credits` = balance, TE audit = ledger | TE idempotency/settlement infrastructure, sheet/GM credit paths, Alchemy/LedgerService routing | the wallet itself and the Party Fund UI port |
+| P-3 | F-GAM-001 | Do Holonet invites support credit wagers? | yes; map `credit-buy-in` to the canonical escrow mode | escrow/settlement infrastructure | the mode fix and any Holonet wager behavior |
+| P-4 | F-SPC-002 | Who may trigger atomic species replacement | GM-approved flow | species ActorEngine plan work | the user-facing workflow |
+| R-1..R-9 | F-CMB-006, F-CUS-002, F-DRD-001, F-FEA-007, F-FEA-008, F-FRC-002, F-PRG-009, F-PRG-019, F-VEH-003 | published-rules rulings (AUD-RQ-06/09/12/13/22/23/31, DEFERRED_RULES_REVIEW) | none (source citations needed) | everything else | each finding only |
+| S-1 | 11 staged files | disposition of custom-item-dialog + customization wrapper deletions | wrappers RETIRE; dialog after field-parity report vs `EntityCreateBrowser` | — | those deletions |
+
+## Validation facts to re-verify on resume
+`node tools/run-rolling-tests.mjs` (978+ tests), `node tools/architecture-census/check-architecture.mjs` (ratchet), `node tools/architecture-census/tracker.mjs check`, `node tools/architecture-census/validate-replanned-queue.mjs`, `node tools/architecture-census/public-api-inventory.mjs --check`, `node tools/check-talent-phase-3c-ci.mjs`. Live Foundry testing remains post-merge (`docs/audits/post-merge-foundry-acceptance-register.md`).
