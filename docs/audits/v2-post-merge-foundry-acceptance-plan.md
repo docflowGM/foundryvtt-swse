@@ -15,6 +15,7 @@ Order of play: (1) world load with no console errors; (2) character sheets for e
 - [ ] **F-UIS-005** (commit bf533c7de): Defense tooltips show the derived total; an unprepared actor shows "unavailable"
 - [ ] **F-TAL-003** (commit d65021026): Master Advisor: the aided ally receives the temporary Force Point when their NEXT turn ends; ALSO verify at table which combatant combat.combatant names inside combatTurn for Sith Affliction and Lightsaber Block/Deflect resets
 - [ ] **F-FRC-007** (commit d120ea71c): Illusion, Link, Telepathic Link, Suppress Force, Aversion and Force Flow prompts open and resolve from the sheet and macros
+- [ ] **F-DAT-001** (commit 4ab41465a): BAB-gated feats, talents and prestige classes on an existing character evaluate the same as before for correctly-derived actors
 
 ## Combat, Force and talents
 
