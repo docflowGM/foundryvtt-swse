@@ -4015,17 +4015,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "SWSE-NPC-RD-002"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d120ea71c"
+   ],
+   "tests": [
+    "tests/nonheroic-class-skills-single-definition.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the loader's two empty Nonheroic classSkills literals now come from the single definition (getNonheroicClassSkills, content unchanged and still pending SWSE-NPC-RD-002). Deliberately NOT done: replacing the loader's fallback model with adaptClassForLoaderCompatibility(createNonheroicClassModel()): that adapter emits a different shape (babProgression 'nonheroic', no per-level bab) and would change BAB derivation for Nonheroic actors, which the finding's own text claimed was identical. No getClassData consumer reads classSkills."
   },
   {
    "id": "F-CLS-002",
@@ -4057,17 +4061,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "owner confirmation on macro use"
    ],
-   "commits": [],
+   "commits": [
+    "d120ea71c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 re-check: SWSERoll.rollAutofire/rollFullAttack are NOT dead: attack-dialog-combat-corrections-hotfix patches them and tests/equipment-e4c1-wp5-c2-attack-integrity.test.mjs exercises them; they are macro-reachable (SWSERoll global). Delete-or-delegate is the class-E macro-compat decision the finding itself names; folding them into rollAttack/FullAttackExecutor belongs with the patch-folding work (F-FEA-002/F-PAT-004)."
   },
   {
    "id": "F-CUS-002",
@@ -4439,17 +4445,19 @@
    "auditStatus": "suspected",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT"
    ],
-   "commits": [],
+   "commits": [
+    "d120ea71c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 traced: math-utils has one live consumer (EncumbranceEngine.calculateCarryingCapacity); everything else is exposed ONLY through the macro-facing global game.swse.utils.math (core/utils-init.js), a class-E compatibility surface, so unused functions were not deleted. The second half (SchemaAdapters falling back to null/unknown instead of recomputing, A-12) changes outputs for every consumer of ability/defense/BAB reads on unprepared actors and needs a policy decision. Both parts are macro-compat / policy, not offline-decidable defects."
   },
   {
    "id": "F-ABL-005",
@@ -4931,17 +4939,21 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3B",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-FRC-008"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d120ea71c"
+   ],
+   "tests": [
+    "tests/force-talent-actions-extraction.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the seven Force-talent action families (Force Flow state/natural-one/reset, Aversion, Illusion, Link, Telepathic Link, Suppress Force, Telepathic Influence; 414 lines) moved verbatim into engine/force/force-talent-actions.js and are installed back onto ForceExecutor as static methods, so every caller and macro is unchanged and `this` inside them is still ForceExecutor (force-executor.js 1728 -> 1324 lines). The new module does not import the executor. Existing eight force tests that exercise/read the executor pass unmodified. POST_MERGE_FOUNDRY_ACCEPTANCE: Illusion/Link/Suppress Force/Force Flow prompts still open and resolve."
   },
   {
    "id": "F-HOL-001",
