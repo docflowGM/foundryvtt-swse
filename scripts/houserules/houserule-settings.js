@@ -176,14 +176,7 @@ export function registerHouseruleSettings() {
     default: 30
   });
 
-  register('store.requireGMApproval', {
-    name: 'Require GM Store Approval',
-    hint: 'Require GM approval for purchases governed by store approval policy.',
-    scope: 'world',
-    config: true,
-    type: Boolean,
-    default: false
-  });
+  // F-INF-003: 'store.requireGMApproval' is registered once, in scripts/core/settings.js (the live definition; this duplicate was skipped by the has() guard).
 
   register('autoAcceptItemSales', {
     name: 'Auto-Accept Store Sell-Backs',
@@ -291,14 +284,7 @@ export function registerHouseruleSettings() {
     default: []
   });
 
-  register('pendingCustomPurchases', {
-    name: 'Pending Custom Purchases',
-    hint: 'Internal queue of custom droid/vehicle/starship purchases awaiting GM review.',
-    scope: 'world',
-    config: false,
-    type: Object,
-    default: []
-  });
+  // F-INF-003: 'pendingCustomPurchases' is registered once, in scripts/core/settings.js (the live definition; this duplicate was skipped by the has() guard).
 
   register('storeInventoryPolicies', {
     name: 'Store Inventory Policies',
@@ -774,14 +760,7 @@ export function registerHouseruleSettings() {
     default: false
   });
 
-  register('darkSideMaxMultiplier', {
-    name: 'Dark Side Max Score Multiplier',
-    hint: 'Maximum Dark Side score = Wisdom × Multiplier.',
-    scope: 'world',
-    config: true,
-    type: Number,
-    default: 1
-  });
+  // F-INF-003: 'darkSideMaxMultiplier' is registered once, in scripts/core/settings.js (the live definition; this duplicate was skipped by the has() guard).
 
   register('darkSidePowerIncreaseScore', {
     name: 'Auto-Increase Dark Side Score',
@@ -829,14 +808,7 @@ export function registerHouseruleSettings() {
     default: 'strict'
   });
 
-  register('allowSuiteReselection', {
-    name: 'Allow Suite Reselection on Level Up',
-    hint: 'When enabled, Force Powers and Starship Maneuvers may be fully reselected during level up. Suites are cleared and rebuilt with current derived capacity. GM-only setting.',
-    scope: 'world',
-    config: true,
-    type: Boolean,
-    default: false
-  });
+  // F-INF-003: 'allowSuiteReselection' is registered once, in scripts/core/settings.js (the live definition; this duplicate was skipped by the has() guard).
 
   /* -------------------------------------------------------------------------- */
   /*                                COMBAT FEATS                                 */

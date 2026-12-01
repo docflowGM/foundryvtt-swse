@@ -10,6 +10,7 @@ import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { getTalentAbilityMod as abilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
+import { previousCombatantActor, turnAdvanced } from "/systems/foundryvtt-swse/scripts/utils/combat-turn-actors.js";
 
 const NS = 'swse';
 
@@ -457,10 +458,13 @@ export class JediPrestigeTalentActions {
     if (globalThis.SWSE?.__jediPrestigeTalentActionsRegistered) return;
     globalThis.SWSE = globalThis.SWSE ?? {};
     globalThis.SWSE.__jediPrestigeTalentActionsRegistered = true;
-    Hooks.on('combatTurn', async (combat, prior) => {
+    // F-TAL-003: updateCombat + combat.previous (the project's turn-end pattern). The old combatTurn listener read prior.combatant / prior.actor from the
+    // hook's updateData argument ({ round, turn } only), so no actor was ever found and the pending Master Advisor Force Point was never delivered.
+    Hooks.on('updateCombat', async (combat, changed) => {
       if (!isResponsibleGM()) return; // fires on every client; the Force Point grant must happen once
+      if (!turnAdvanced(changed)) return;
       try {
-        const priorActor = prior?.combatant?.actor ?? prior?.actor ?? null;
+        const priorActor = previousCombatantActor(combat);
         if (!priorActor) return;
         const pending = priorActor.getFlag?.(NS, 'pendingMasterAdvisorForcePoint') ?? null;
         if (!pending || pending.granted === true) return;
