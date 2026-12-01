@@ -1817,17 +1817,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-PRG-008"
    ],
-   "commits": [],
+   "commits": [
+    "f2920eb2f"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the four live helper modules (chargen-shared, chargen-property-accessor, chargen-talent-tree-graph, levelup-shared) moved from the retired apps/chargen and apps/levelup directories into engine/progression/utils (all importers, tests and tools updated; ratchet OK). scripts/apps/chargen/ is now empty. Remaining: SWSENpcLevelUpEntry (apps/levelup/npc-levelup-entry.js) is a live chooser dialog used by progression-entry and the NPC sheet; moving it vs routing it to launchProgression is a UX decision (it is part of the entry-point dialog set), and the chargen-property-accessor snake_case dialect retires with its two remaining consumers (F-SKL-002 pin)."
   },
   {
    "id": "F-ROL-003",
@@ -4986,17 +4988,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-PAT F-PAT-003"
    ],
-   "commits": [],
+   "commits": [
+    "f2920eb2f"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: half done via F-PAT-003 (the hidden side-effect composition moved to the composition root). Remaining: replacing side-effect imports with explicit init calls needs each module refactored from register-at-evaluation to an exported register function (patches registering at module scope), and the per-domain listing of the ~500 raw Hooks.on sites as a census report. Not a defect fix; tracked as structural debt."
   },
   {
    "id": "F-MEN-006",
@@ -5060,17 +5064,21 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3N",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "f2920eb2f"
+   ],
+   "tests": [
+    "tests/hotfix-layer-composed-in-index.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the hotfix layer (runtime-bugfix-hotfixes-init.js) is now composed in index.js, in the identical evaluation position (immediately before squad-actions-init), instead of as a side-effect import of the unrelated Squad Actions macro-menu module. The hook-level folding of the patches themselves is F-PAT-001/F-FEA-002 work."
   },
   {
    "id": "F-PRG-006",
