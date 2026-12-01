@@ -5576,7 +5576,7 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -5584,7 +5584,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 MEASURED (offline Node microbenchmark, 2000 calls each, shimmed items): EncumbranceEngine.calculateEncumbrance costs 4.2 us (20 items), 3.6 us (100 items), 9.6 us (400 items) per call, so the duplicate call per prepare adds under ~10-20 us even for a 400-item inventory. The finding's own rule was 'instrument; change only if measurable'. Not measurable at this scale, and a per-prepare cache would need an explicit invalidation key (items/equipped/quantity/size/Str) that costs more complexity than the work saved, so no change. Real Foundry item collections are slower than the shim array but the cost stays O(items); revisit only if live profiling shows prepare time dominated by it (post-merge acceptance)."
   },
   {
    "id": "F-GAL-006",
