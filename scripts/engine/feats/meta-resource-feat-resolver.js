@@ -601,7 +601,7 @@ export class MetaResourceFeatResolver {
     button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll used';
     await this._supersedeAttackEvent(actor, message);
 
-    const { createChatMessage } = await import('/systems/foundryvtt-swse/scripts/core/document-api-v13.js');
+    const { SWSEChat } = await import('/systems/foundryvtt-swse/scripts/chat/swse-chat.js');
     const rolls = buildRollJson(newRoll) ? [buildRollJson(newRoll)] : [];
     const outcomeLabel = newOutcome.hit === null
       ? ''
@@ -611,8 +611,7 @@ export class MetaResourceFeatResolver {
           ? 'Hit'
           : 'Miss';
     const revision = (Number(message?.getFlag?.('foundryvtt-swse', 'revision')) || 0) + 1;
-    const newMessage = await createChatMessage({
-      user: game.user?.id,
+    const newMessage = await SWSEChat.postHTML({
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `
         <div class="swse-chat-card swse-attack-reroll-card">
