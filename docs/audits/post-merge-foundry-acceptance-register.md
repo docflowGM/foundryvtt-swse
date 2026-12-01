@@ -20,3 +20,5 @@ Each batch appends: finding ID, implementing commit, what to exercise in a live 
 | F-FRC-004 | b89ca8959 | Using a dark-side Force power and failing a Force power use each raise the Dark Side Score by 1 and append one log entry |
 | F-UIS-006 | bf533c7de | Item dialog prerequisite Met/Unmet matches the progression step for the same actor (ability, class level, BAB, feat, talent, skill) |
 | F-UIS-005 | bf533c7de | Defense tooltips show the derived total; an unprepared actor shows "unavailable" |
+| F-TAL-003 | d65021026 | Master Advisor: the aided ally receives the temporary Force Point when their NEXT turn ends; ALSO verify at table which combatant combat.combatant names inside combatTurn for Sith Affliction and Lightsaber Block/Deflect resets |
+| F-INF-003 | d65021026 | World loads with every setting present once (theme picker, dark-side max multiplier, store approval, suite reselection) |

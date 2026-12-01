@@ -3947,17 +3947,22 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "combat domain turn event"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d65021026"
+   ],
+   "tests": [
+    "tests/master-advisor-turn-end-delivery.test.mjs",
+    "tests/combat-turn-listeners-responsible-gm.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Reviewed 3F: Master Advisor reads prior?.combatant from a combatTurn argument that Foundry's hook (combat, updateData, updateOptions) does not carry, so the grant likely never fires. The fix depends on whether combat.combatant is still the ENDING combatant when the hook fires in V13 (believed yes, unverified here). Needs the Foundry V13 hook order confirmed live before changing which actor is read; gated to the responsible GM already (this session)."
+   "notes": "Reviewed 3F: Master Advisor reads prior?.combatant from a combatTurn argument that Foundry's hook (combat, updateData, updateOptions) does not carry, so the grant likely never fires. The fix depends on whether combat.combatant is still the ENDING combatant when the hook fires in V13 (believed yes, unverified here). Needs the Foundry V13 hook order confirmed live before changing which actor is read; gated to the responsible GM already (this session). || 2026-12-01: the CERTAIN defect is fixed: Master Advisor's pending Force Point is delivered on updateCombat via combat.previous (new utils/combat-turn-actors.js, also adopted by force-power-hooks) after it was shown that the old combatTurn listener read prior.combatant/prior.actor from the { round, turn } argument and could never find an actor; the one-client gate test covers the new listener. STILL OPEN, needs Foundry v13 hook-timing facts that offline tests cannot establish: Sith Affliction and Lightsaber Block/Deflect reset still read combat.combatant (ending vs starting combatant at combatTurn time). These carry no offline-decidable defect; recorded for the post-merge acceptance phase."
   },
   {
    "id": "F-ACT-003",
@@ -4548,7 +4553,7 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4556,10 +4561,14 @@
     "B-HRL",
     "B-SET"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d65021026"
+   ],
+   "tests": [
+    "tests/settings-registered-once.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: dead duplicate registrations removed (darkSideMaxMultiplier, allowSuiteReselection, store.requireGMApproval, pendingCustomPurchases from houserule-settings.js: settings.js registers first and the has() guard skipped them; themePromptShown from ui-manager.js; uiTheme from theme-init.js, whose default is byte-identical to the live one). A static scan test now fails if any setting key is registered by more than one module or twice in one module (269 keys). POST_MERGE_FOUNDRY_ACCEPTANCE: world loads with all settings present; theme picker still runs once."
   },
   {
    "id": "F-SET-001",
@@ -4616,17 +4625,21 @@
    "auditStatus": "suspected",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF F-INF-003"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d65021026"
+   ],
+   "tests": [
+    "tests/houserule-defaults-parity.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: parity guard added: every house-rule default declared in houserule-settings.js registration, SETTINGS_DEFAULTS and the manifest agrees (435 comparisons, 0 differences today). Generating all three from the manifest remains the structural end state; the guard makes drift fail CI until then."
   },
   {
    "id": "F-FRC-001",
