@@ -15,6 +15,8 @@ import { resolveTalentData } from "/systems/foundryvtt-swse/scripts/items/talent
 import { resolveForcePowerData } from "/systems/foundryvtt-swse/scripts/items/force-power-data-resolver.js";
 import { resolveSkillData } from "/systems/foundryvtt-swse/scripts/items/skill-data-resolver.js";
 import { PrereqEngine } from "/systems/foundryvtt-swse/scripts/dialogs/entity-dialog/prereq-engine.js";
+import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { buildActorPrerequisiteSnapshot } from "/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/actor-prerequisite-snapshot.js";
 import { summarizeValidation, validateItemData } from "/systems/foundryvtt-swse/scripts/dialogs/entity-dialog/validation.js";
 import { EffectIntentEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/effect-intent-engine.js";
 
@@ -237,7 +239,14 @@ export function buildEntityDialogContext({ item, system, editable = true, baseEd
   const talent = itemType === 'talent' ? resolveTalentData({ ...(item ?? {}), system }) : null;
   const forcePower = itemType === 'force-power' ? resolveForcePowerData({ ...(item ?? {}), system }) : null;
   const skill = itemType === 'skill' ? resolveSkillData({ ...(item ?? {}), system }) : null;
-  const prereqSubject = actor ? PrereqEngine.subjectFromActor(actor) : null;
+  // F-UIS-006: the dialog's evaluator reads the actor through the same canonical authorities as the progression evaluator (ability reader and
+  // prerequisite snapshot); the snapshot build is fail-soft so a malformed actor falls back to the local readers instead of breaking the dialog.
+  let canonicalReaders = {};
+  if (actor) {
+    try { canonicalReaders = { abilityScore: (key) => SchemaAdapters.getAbilityScore(actor, key), snapshot: buildActorPrerequisiteSnapshot(actor) }; }
+    catch (_err) { canonicalReaders = { abilityScore: (key) => SchemaAdapters.getAbilityScore(actor, key) }; }
+  }
+  const prereqSubject = actor ? PrereqEngine.subjectFromActor(actor, canonicalReaders) : null;
   const prereqEditor = ['feat', 'talent'].includes(itemType) ? buildPrereqEditor({ system, itemType, subject: prereqSubject }) : null;
   const dcEditor = buildDcEditor({ itemType, forcePower, skill });
   const validation = summarizeValidation(validateItemData({ type: itemType, name: item?.name, system }));
