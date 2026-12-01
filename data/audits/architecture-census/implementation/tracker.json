@@ -2656,7 +2656,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2666,10 +2666,14 @@
     "equipment",
     "progression"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bf533c7de"
+   ],
+   "tests": [
+    "tests/skill-key-normalizer-dialects.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: alias-table equivalence test added (tests/skill-key-normalizer-dialects.test.mjs): the canonical space is canonicalizeSkillKey; the prerequisite registry agrees on every alias; the retired chargen accessor (snake_case, F-PRG-023) and the suggestion comparison helper (spaced, comparison-only) are PINNED as deliberate other dialects. Not merged: converging those emitters changes the key space their consumers index with (needs the consumers migrated first; chargen goes with F-PRG-023)."
   },
   {
    "id": "F-SPC-001",
@@ -4316,7 +4320,7 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3M",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4325,13 +4329,15 @@
     "B-ACT actor-core"
    ],
    "commits": [
-    "7d32d5e6f"
+    "7d32d5e6f",
+    "bf533c7de"
    ],
    "tests": [
-    "tests/second-wind-panel-authority.test.mjs"
+    "tests/second-wind-panel-authority.test.mjs",
+    "tests/defense-tooltip-derived-total-only.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Second Wind panel base healing now calls SecondWindRules.calculateHealingAmount. Not done: the defense tooltip still rebuilds a subtotal when derived total is falsy and picks the Fortitude ability by actor type; changing it to 'unavailable' alters visible output and belongs with the 3N-DC derived-defense contribution ledger (single source for tooltips). Healing-mode/multiplier/feat-rule display also depends on exposing SecondWindRules results in derived data (3N-DC)."
+   "notes": "Second Wind panel base healing now calls SecondWindRules.calculateHealingAmount. Not done: the defense tooltip still rebuilds a subtotal when derived total is falsy and picks the Fortitude ability by actor type; changing it to 'unavailable' alters visible output and belongs with the 3N-DC derived-defense contribution ledger (single source for tooltips). Healing-mode/multiplier/feat-rule display also depends on exposing SecondWindRules results in derived data (3N-DC). || 2026-12-01: second half done: the defense tooltip total is the canonical derived total only; absent derived total reports 'unavailable' (breakdown text and structure) instead of presenting a locally rebuilt subtotal. The Second Wind panel half was done earlier. POST_MERGE_FOUNDRY_ACCEPTANCE: hover a defense on a prepared and on an unprepared actor."
   },
   {
    "id": "F-UIS-006",
@@ -4342,17 +4348,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3M",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-PRG progression"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bf533c7de"
+   ],
+   "tests": [
+    "tests/entity-dialog-prereq-canonical-readers.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the entity dialog's evaluator stays pure but is now FED canonical readers by context-builder: SchemaAdapters.getAbilityScore for abilities and the actor prerequisite snapshot (the one the progression evaluator uses) for feats, talents, class levels, total level, BAB and skills; local readers remain only as fail-soft fallback and for proficiencies/descriptors (no canonical equivalent). The test shows the stale-mirror divergence (Dex 8 vs canonical 16) is gone. Clause-level evaluation (met/unmet/GM display) is still the dialog's own, by design: it supports GM-adjudicated clauses the progression evaluator has no shape for. POST_MERGE_FOUNDRY_ACCEPTANCE: open a feat/talent dialog from an actor and compare Met/Unmet with the progression step."
   },
   {
    "id": "F-VEH-003",
