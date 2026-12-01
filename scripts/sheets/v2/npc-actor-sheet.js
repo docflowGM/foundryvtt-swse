@@ -503,7 +503,7 @@ export class SWSEV2NpcSheet extends SWSEV2CharacterLikeSheet {
         companionSource: sourceElement
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           source: kind,
           actorId: this.actor?.id ?? null
         }

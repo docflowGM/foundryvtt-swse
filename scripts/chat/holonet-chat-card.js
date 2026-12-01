@@ -56,7 +56,7 @@ async function postForRecord(recordId) {
     await SWSEChat.postHolonetCard({
       record,
       actor: actorForRecord(record),
-      flags: { swse: { holonetProjection: true } }
+      flags: { 'foundryvtt-swse': { holonetProjection: true } }
     });
   } catch (err) {
     postedRecordIds.delete(recordId);

@@ -75,7 +75,7 @@ export function getConditionStep(actor) {
  */
 export function isPersistentCondition(actor) {
   return actor?.system?.conditionTrack?.persistent === true
-    || actor?.flags?.swse?.rageAftereffectActive === true
+    || actor?.flags?.['foundryvtt-swse']?.rageAftereffectActive === true
     || actor?.system?.derived?.damage?.conditionPersistent === true;
 }
 

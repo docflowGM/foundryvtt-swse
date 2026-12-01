@@ -31,12 +31,12 @@ ActionEconomyConsumption.spend = async (_a, type) => { if (!allow) return { allo
 const h = installCoordinatorHarness(ActorEngine);
 const opts = { deps: h.deps };
 const mkActor = (items, extra = {}) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: {}, ...extra }; for (const i of items) i.actor = a; return a; };
-const weapon = (id, system = {}, extra = {}) => ({ id, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: extra.key ?? 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...system } });
-const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fireState.wielded', 'flags.swse.fireState.v'];
+const weapon = (id, system = {}, extra = {}) => ({ id, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: extra.key ?? 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...system } });
+const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.foundryvtt-swse.fireState.wielded', 'flags.foundryvtt-swse.fireState.v'];
 
 // ------------------------------------------------------------------------------------------------ static convergence guards
 {
-  const writers = tracked.filter((f) => f.endsWith('.js') && /['"]system\.(equipped|isEquipped|readied|dualWielded|wieldedTwoHanded|equippable\.equipped)['"]|['"]flags\.swse\.equipped['"]/.test(read(f)));
+  const writers = tracked.filter((f) => f.endsWith('.js') && /['"]system\.(equipped|isEquipped|readied|dualWielded|wieldedTwoHanded|equippable\.equipped)['"]|['"]flags\.foundryvtt-swse\.equipped['"]/.test(read(f)));
   assert.deepEqual(writers.sort(), [
     'scripts/actors/base/swse-actor-base.js',               // worn-state helper (non-weapon only) + the weapon-state key guard
     'scripts/engine/force/alchemy/force-alchemy-mechanics-service.js', // Sith armor
@@ -106,8 +106,8 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fir
   const r = await InventoryEngine.setWeaponReadied(a, 'w1', false, opts);
   assert.equal(r.ok, true); assert.equal(r.outcome.status, 'COMMITTED'); assert.equal(r.outcome.finalized, true);
   assert.equal(w.system.weaponPosture, 'STOWED'); assert.deepEqual(spent, ['move']);
-  assert.ok(h.log.actorWrites.length >= 3 && h.log.actorWrites.every((x) => Object.keys(x).length === 1 && 'flags.swse.equipmentTxn' in x), 'the journal is written before and after (PREPARED, APPLIED, FINALIZED)');
-  assert.deepEqual(h.log.actorWrites.map((x) => x['flags.swse.equipmentTxn'].entries[0].phase), ['PREPARED', 'APPLIED', 'FINALIZED']);
+  assert.ok(h.log.actorWrites.length >= 3 && h.log.actorWrites.every((x) => Object.keys(x).length === 1 && 'flags.foundryvtt-swse.equipmentTxn' in x), 'the journal is written before and after (PREPARED, APPLIED, FINALIZED)');
+  assert.deepEqual(h.log.actorWrites.map((x) => x['flags.foundryvtt-swse.equipmentTxn'].entries[0].phase), ['PREPARED', 'APPLIED', 'FINALIZED']);
   assert.ok(h.log.itemWrites.flat().every((u) => Object.keys(u).every((k) => k === '_id' || OWNED.includes(k))), 'only coordinator-owned paths are written');
   ok('5: InventoryEngine delegates weapon posture to the coordinator: journaled PREPARED/APPLIED/FINALIZED, field-scoped write, one Move spend, no retired alias');
 }
@@ -141,7 +141,7 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fir
     const r = await call(SWSEActorBase.prototype[m], w, true);
     assert.equal(r?.ok, false, m); assert.equal(r.reason, 'weapon-posture-owned-by-coordinator');
   }
-  for (const changes of [{ 'system.equipped': true }, { 'system.weaponPosture': 'READIED' }, { 'system.weaponOccupancy': { schemaVersion: 1, purpose: 'wield', appendageIds: ['natural-arm-1'] } }, { 'system.equippable.equipped': true }, { 'system.dualWielded': true }, { 'flags.swse.fireState.wielded': 'two-handed' }, { 'flags.swse.equipped': true }]) {
+  for (const changes of [{ 'system.equipped': true }, { 'system.weaponPosture': 'READIED' }, { 'system.weaponOccupancy': { schemaVersion: 1, purpose: 'wield', appendageIds: ['natural-arm-1'] } }, { 'system.equippable.equipped': true }, { 'system.dualWielded': true }, { 'flags.foundryvtt-swse.fireState.wielded': 'two-handed' }, { 'flags.foundryvtt-swse.equipped': true }]) {
     await assert.rejects(call(SWSEActorBase.prototype.updateOwnedItem, w, changes), /coordinator/, JSON.stringify(changes));
   }
   assert.equal(JSON.stringify(w.system), before); assert.equal(h.log.itemWrites.length, 0);
@@ -200,7 +200,7 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fir
   const s = weapon('s', REC('EQUIPPED', 'hold', ['natural-arm-1']), {}); s.system.weaponPosture = 'EQUIPPED';
   const a = mkActor([s]);
   const entry = J.addPreparedEntry([], { requestId: 'pending-1', intentDigest: fingerprintIntent('i'), planDigest: fingerprintIntent('p'), items: [{ id: 's', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'EQUIPPED' } }], spend: { state: 'pending', actionType: 'move' } });
-  a.flags = { swse: { equipmentTxn: J.toStored(entry) } };
+  a.flags = { 'foundryvtt-swse': { equipmentTxn: J.toStored(entry) } };
   spent.length = 0; h.log.itemWrites.length = 0;
   assert.equal(await InventoryEngine.isWeaponDrawn(a, s, opts), false, 'an unfinalized transaction is not verified-held');
   const lit = await InventoryEngine.setActivated(a, 's', true, opts);
@@ -212,7 +212,7 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fir
   assert.deepEqual(spent, []); assert.equal(h.log.itemWrites.length, 0);
   // finalized entries release it
   const done = J.transitionEntry(J.transitionEntry(entry, 'pending-1', 'APPLIED'), 'pending-1', 'FINALIZED');
-  a.flags.swse.equipmentTxn = J.toStored(done);
+  a.flags['foundryvtt-swse'].equipmentTxn = J.toStored(done);
   assert.equal(await InventoryEngine.isWeaponDrawn(a, s, opts), true);
   ok('10: an unresolved transaction withholds usable readiness from the migrated helpers (activation, stow, toggle); FINALIZED releases it');
 }
@@ -262,7 +262,7 @@ const OWNED = ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fir
   const eq = weapon('e', REC('EQUIPPED', 'hold', ['natural-arm-2']));
   const declared = weapon('d', REC('READIED', 'wield', ['natural-arm-2']));   // no grip choice recorded: not verified
   const real = weapon('r', REC('READIED', 'wield', ['natural-arm-1']));
-  real.flags.swse.fireState = { v: 1, wielded: 'one-handed' };
+  real.flags['foundryvtt-swse'].fireState = { v: 1, wielded: 'one-handed' };
   const a = mkActor([eq, real]); spent.length = 0; h.log.itemWrites.length = 0; h.log.actorWrites.length = 0;
   let r = await InventoryEngine.setWeaponReadied(a, 'e', true, opts);
   assert.equal(r.ok, false); assert.equal(r.status, 'DEFERRED_RULES_REVIEW'); assert.notEqual(r.status, 'NO_CHANGE');

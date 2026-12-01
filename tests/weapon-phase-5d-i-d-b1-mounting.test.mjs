@@ -49,26 +49,26 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = (o = {}) => readyAllDirected(makeActorRaw(o));
 const makeActorRaw = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { species: 'Human', bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -103,8 +103,8 @@ const corpus = JSON.parse(fs.readFileSync('data/canonical/weapons.json', 'utf8')
 const rec = (k) => corpus.identities.find((i) => i.identityKey === k);
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 const form = (identityKey, profileId = 'primary', extra = {}) => ({ weaponForm: { identityKey, profileId, ...extra } });
-const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
-const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
+const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
+const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
 const fx = (f) => Number(Function(`return ${String(f).replace(/^\s*1d20/, '0')}`)());
 const formulas = [];
 const origSafe = { RE: RollEngine.safeRoll, S: SWSERoll._safeRoll, W: globalThis.SWSE };
@@ -142,7 +142,7 @@ const noRealAmmo = () => { AmmoSystem.isTrackingEnabled = origs.track; };
 const ammoOf = (w) => w.system.ammunition.current;
 const { mountRuleOf, hostEligibility } = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/host-mount.js');
 // the coordinator-owned grip (`wielded`) comes from the readiness fixture and is not part of the operating state these assertions are about (E4-C1 WP5)
-const readState = (w) => { const f = w.flags?.swse?.fireState; if (!f) return null; const { wielded, ...rest } = f; return Object.keys(rest).every((k) => k === 'v') ? null : rest; };
+const readState = (w) => { const f = w.flags?.['foundryvtt-swse']?.fireState; if (!f) return null; const { wielded, ...rest } = f; return Object.keys(rest).every((k) => k === 'v') ? null : rest; };
 const rolling = (total, calls = []) => async (a, skill, opts) => { calls.push({ skill, opts }); return total === null ? null : { total }; };
 const code = async (fn) => { try { await fn(); return null; } catch (e) { return e.code ?? e.message; } };
 
@@ -206,7 +206,7 @@ try {
   assert.equal(again.ok, true); assert.equal(again.alreadyMounted, true); assert.equal(calls.length, 1);
   // a host that already carries a mounted weapon is not itself a host
   const second = owned('weapon-micro-grenade-launcher'); A.items.push(second); second.actor = A;
-  const rifleFlags = rifle.flags; rifle.flags = { ...rifleFlags, swse: { ...rifleFlags.swse, fireState: { v: 1, mountedHostId: 'other' } } };
+  const rifleFlags = rifle.flags; rifle.flags = { ...rifleFlags, 'foundryvtt-swse': { ...rifleFlags['foundryvtt-swse'], fireState: { v: 1, mountedHostId: 'other' } } };
   assert.equal((await S.mountOnHost(A, second, rifle, { skillRoller: rolling(30) })).reason, 'host-is-itself-mounted');
   rifle.flags = rifleFlags;
   // the mount configuration is entered only through the host flow; leaving it detaches
@@ -261,7 +261,7 @@ try {
   }
   // a recorded host that has become ineligible (forged / stale state: points at a pistol) is refused
   { const [A, micro, , pistol] = mkL(); await FireStateStoreRef.setLoadedPayload(A, micro, 'weapon-frag-grenade');
-    micro.flags = { ...micro.flags, swse: { ...micro.flags.swse, fireState: { v: 1, mountedHostId: pistol.id, configurationId: 'rifle-mounted' } } };
+    micro.flags = { ...micro.flags, 'foundryvtt-swse': { ...micro.flags['foundryvtt-swse'], fireState: { v: 1, mountedHostId: pistol.id, configurationId: 'rifle-mounted' } } };
     reset(); assert.equal(await attack(A, micro, viaOption), null, 'a recorded host that is not a rifle cannot satisfy the mounted form');
     assert.ok(FireStateStoreRef.previewReadiness(A, micro, rt.resolveAttackWeaponRuntime(micro, viaOption), viaOption).blockers.some((b) => b.reason === 'mount-host-ineligible')); }
   ok('mounted attack form: refused with no recorded host / removed host / ineligible host (explicit attack option and owned state), before any cost; standalone and valid mounted use stay legal');
@@ -339,7 +339,7 @@ try {
 // ---- F. Electronet: fired only from a grenade launcher ------------------------------------------------------------------------------
 {
   reinstall();
-  const L = (launcher, k) => rt.resolveCanonicalDamage(launcher, { weaponForm: { identityKey: launcher.flags.swse.canonicalWeapon.identityKey, profileId: 'primary', loadedIdentityKey: k } });
+  const L = (launcher, k) => rt.resolveCanonicalDamage(launcher, { weaponForm: { identityKey: launcher.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary', loadedIdentityKey: k } });
   const gl = owned('weapon-grenade-launcher'), micro = owned('weapon-micro-grenade-launcher'), pistol = owned('weapon-blaster-pistol'), net = owned('weapon-electronet');
   const viaGl = L(gl, 'weapon-electronet');
   assert.equal(viaGl.delegatedFrom.payload, 'weapon-electronet'); assert.ok(viaGl.areaShape);

@@ -23,18 +23,18 @@ const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 const rules = { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 4 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
 const mountFor = key => Svc.normalizeMount({ mountKey: key, arc: 'forward', operatorRole: 'pilot', reason: 'refit' }, { isGM: true, userId: 'gm1', now: 1 }).mount;
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 // Foundry's embedded collection iterates its documents (a plain Map would iterate [key, value] pairs).
 class ItemCollection extends Map { [Symbol.iterator]() { return this.values(); } }
 const token = (x, y) => ({ center: { x, y }, document: { rotation: 0 } });
 
 function armed(id = 'laser-cannon-light') {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === XW));
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === XW));
   const a = Object.assign(d, { id: 'veh1', isOwner: true, items: new ItemCollection(), getActiveTokens: () => [token(0, 0)], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
   const p = L.planVehicleInstallation({ record: rec(a), flags: a.flags, catalogEntry: row(id), installId: 'w1', availableCredits: 1e9, rules, mount: mountFor('nose'), nonstandard: false });
   assert.equal(p.ok, true, (p.reasons ?? []).join());
-  a.flags.swse.vehicleInstallations = p.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger;
   const item = { id: 'item1', ...buildInstalledWeaponItemData(p.entry), actor: a };
   a.items.set(item.id, item);
   return { vehicle: a, weapon: item, entry: p.entry };
@@ -65,10 +65,10 @@ test('tampering with the owned Item cannot change attack or damage (every field 
     arc: w => { w.system.vehicleMount.arc = 'omni'; },
     crewRole: w => { w.system.vehicleMount.crewRole = 'gunner'; },
     name: w => { w.name = 'Turbolaser, Heavy'; },
-    catalogFlag: w => { w.flags.swse.vehicleInstalledWeapon.catalogId = 'laser-cannon-heavy'; },
-    installFlag: w => { w.flags.swse.vehicleInstalledWeapon.installId = 'other'; },
-    sourceFlag: w => { w.flags.swse.vehicleInstalledWeapon.sourceEntryKey = 'someone-else'; },
-    flagRemoved: w => { delete w.flags.swse.vehicleInstalledWeapon; }
+    catalogFlag: w => { w.flags['foundryvtt-swse'].vehicleInstalledWeapon.catalogId = 'laser-cannon-heavy'; },
+    installFlag: w => { w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId = 'other'; },
+    sourceFlag: w => { w.flags['foundryvtt-swse'].vehicleInstalledWeapon.sourceEntryKey = 'someone-else'; },
+    flagRemoved: w => { delete w.flags['foundryvtt-swse'].vehicleInstalledWeapon; }
   };
   for (const [name, tamper] of Object.entries(cases)) {
     const { vehicle, weapon } = armed(); tamper(weapon);
@@ -82,10 +82,10 @@ test('tampering with the owned Item cannot change attack or damage (every field 
 test('the direct damage entry point is bound to the ledger too (deleted, forged and foreign installations)', () => {
   let { vehicle, weapon } = armed();
   assert.equal(dmg(vehicle, weapon), '(3d10) * 2');
-  vehicle.flags.swse.vehicleInstallations = [];                                         // deleted ledger entry
+  vehicle.flags['foundryvtt-swse'].vehicleInstallations = [];                                         // deleted ledger entry
   assert.throws(() => dmg(vehicle, weapon), /INSTALLED_WEAPON_WITHOUT_CERTIFIED_INSTALLATION/);
   ({ vehicle, weapon } = armed());
-  vehicle.flags.swse.vehicleInstallations[0].priceCredits = 1;                          // broken seal
+  vehicle.flags['foundryvtt-swse'].vehicleInstallations[0].priceCredits = 1;                          // broken seal
   assert.throws(() => dmg(vehicle, weapon), /INSTALLED_WEAPON_WITHOUT_CERTIFIED_INSTALLATION/);
   ({ vehicle, weapon } = armed());
   weapon.system.vehicleMount.installId = 'forged';                                       // forged installation id
@@ -114,7 +114,7 @@ test('Item update guard: authority fields of a managed weapon cannot be edited b
   const { vehicle, weapon } = armed();
   const item = { ...weapon, parent: vehicle };
   for (const changes of [{ 'system.damage': '9d10' }, { system: { damage: '9d10' } }, { 'system.vehicleMount.arc': 'omni' }, { system: { vehicleMount: { mountKey: 'x' } } },
-    { name: 'x' }, { 'flags.swse.vehicleInstalledWeapon.catalogId': 'x' }, { flags: { swse: { '-=vehicleInstalledWeapon': null } } }, { system: 5 }, { 'system.vehicleMount': null }])
+    { name: 'x' }, { 'flags.foundryvtt-swse.vehicleInstalledWeapon.catalogId': 'x' }, { flags: { 'foundryvtt-swse': { '-=vehicleInstalledWeapon': null } } }, { system: 5 }, { 'system.vehicleMount': null }])
     assert.equal(guardShipyardWeaponItem(item, changes), false, JSON.stringify(changes));
   for (const changes of [{ 'system.notes': 'hello' }, { sort: 3 }, { 'system.equipped': true }])
     assert.equal(guardShipyardWeaponItem(item, changes), undefined, JSON.stringify(changes));
@@ -175,30 +175,30 @@ test('reconcile creates the missing Item, is idempotent, and never touches unrel
   assert.deepEqual([second.success, second.operational, second.weaponItems.created, second.weaponItems.deleted], [true, true, 0, 0], 'repeat changes nothing');
   assert.equal(calls.create, 1);
   assert.ok(store.has('mine'), 'the user Item is untouched');
-  assert.equal([...store.values()].filter(i => i.flags?.swse?.vehicleInstalledWeapon).length, 1, 'no duplicate');
+  assert.equal([...store.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon).length, 1, 'no duplicate');
   // and the resulting Item is actually fireable
-  const item = [...store.values()].find(i => i.flags?.swse?.vehicleInstalledWeapon);
+  const item = [...store.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon);
   assert.equal(classifyInstalledVehicleWeapon(vehicle, item).kind, 'CERTIFIED_INSTALLATION');
 });
 
 test('reconcile repairs a tampered Item and removes duplicates; no credit or ledger activity', async () => {
   const { vehicle, engine, store } = liveVehicle();
   await Svc.reconcileWeaponItems({ vehicle });
-  const good = [...store.values()].find(i => i.flags?.swse?.vehicleInstalledWeapon);
+  const good = [...store.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon);
   good.system.damage = '99d10x9';                                       // tampered
   store.set('dup', { ...structuredClone({ ...good, actor: undefined }), id: 'dup', actor: vehicle });
   let txCalls = 0; const real = TransactionEngine.executeAssetCustomizationTransaction;
   TransactionEngine.executeAssetCustomizationTransaction = async () => { txCalls++; return { success: true }; };
-  const ledgerBefore = JSON.stringify(vehicle.flags.swse.vehicleInstallations);
+  const ledgerBefore = JSON.stringify(vehicle.flags['foundryvtt-swse'].vehicleInstallations);
   try {
     const r = await Svc.reconcileWeaponItems({ vehicle });
     assert.deepEqual([r.success, r.operational], [true, true]);
   } finally { TransactionEngine.executeAssetCustomizationTransaction = real; }
-  const managed = [...store.values()].filter(i => i.flags?.swse?.vehicleInstalledWeapon);
+  const managed = [...store.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon);
   assert.equal(managed.length, 1);
   assert.equal(managed[0].system.damage, '3d10x2');
   assert.equal(txCalls, 0, 'reconciliation moves no credits');
-  assert.equal(JSON.stringify(vehicle.flags.swse.vehicleInstallations), ledgerBefore, 'ledger untouched');
+  assert.equal(JSON.stringify(vehicle.flags['foundryvtt-swse'].vehicleInstallations), ledgerBefore, 'ledger untouched');
   assert.equal(engine.failCreate, false);
 });
 
@@ -211,7 +211,7 @@ test('refused and partial writes are reported as not operational, with a repair 
   // partial write: the stale Item is deleted, the replacement create then fails
   engine.failCreate = false;
   await Svc.reconcileWeaponItems({ vehicle });
-  [...store.values()].find(i => i.flags?.swse?.vehicleInstalledWeapon).system.damage = '1d1';
+  [...store.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon).system.damage = '1d1';
   engine.failCreate = true;
   r = await Svc.reconcileWeaponItems({ vehicle });
   assert.deepEqual([r.success, r.operational, r.weaponItems.deleted, r.weaponItems.created], [false, false, 1, 0]);
@@ -226,7 +226,7 @@ test('refused and partial writes are reported as not operational, with a repair 
 });
 
 test('a committed installation whose Item sync fails is partial: paid and sealed, not operational; reconcile then completes it', async () => {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === XW));
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === XW));
   const vehicle = Object.assign(d, { id: 'veh1', isOwner: true, items: new ItemCollection(), getActiveTokens: () => [token(0, 0)], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
   const owner = { id: 'o1', type: 'character', system: { credits: 100000 } };
@@ -234,7 +234,7 @@ test('a committed installation whose Item sync fails is partial: paid and sealed
   const realTx = TransactionEngine.executeAssetCustomizationTransaction;
   TransactionEngine.executeAssetCustomizationTransaction = async a => {            // commit the planned mutation like the real transaction
     charged.push(a.cost);
-    for (const [path, value] of Object.entries(a.assetMutationPlan.set)) { const k = path.split('.').slice(2)[0]; vehicle.flags.swse[k] = value; }
+    for (const [path, value] of Object.entries(a.assetMutationPlan.set)) { const k = path.split('.').slice(2)[0]; vehicle.flags['foundryvtt-swse'][k] = value; }
     return { success: true, transactionId: 'tx1' };
   };
   const store = vehicle.items; let n = 0;
@@ -252,8 +252,8 @@ test('a committed installation whose Item sync fails is partial: paid and sealed
     assert.deepEqual(r.reasons, ['WEAPON_ITEMS_NOT_SYNCHRONIZED']);
     assert.equal(r.repair, 'reconcileWeaponItems');
     assert.deepEqual(charged, [1500], 'the committed installation stays paid');
-    assert.equal(vehicle.flags.swse.vehicleInstallations.length, 1, 'ledger sealed');
-    assert.equal(vehicle.flags.swse.vehicleInstallations[0].mount.basis, 'GM_ADJUDICATED');
+    assert.equal(vehicle.flags['foundryvtt-swse'].vehicleInstallations.length, 1, 'ledger sealed');
+    assert.equal(vehicle.flags['foundryvtt-swse'].vehicleInstallations[0].mount.basis, 'GM_ADJUDICATED');
     assert.equal(store.size, 0);
     failCreate = false;                                                             // repair path
     const fixed = await Svc.reconcileWeaponItems({ vehicle });
@@ -281,7 +281,7 @@ test('Shipyard UI: a partial result is warned about, never announced as done; re
   const notify = { info: m => said.push('info:' + m), warn: m => said.push('warn:' + m) };
   const owner = { id: 'o1', type: 'character' };
   const base = { notify, askReason: async () => 'r', game: { user: { isGM: false, character: owner }, actors: { get: () => owner, contents: [owner] } } };
-  const vehicle = { id: 'veh1', isOwner: true, system: { ownerActorId: 'o1' }, flags: { swse: { vehicleOwner: { actorId: 'o1' } } } };
+  const vehicle = { id: 'veh1', isOwner: true, system: { ownerActorId: 'o1' }, flags: { 'foundryvtt-swse': { vehicleOwner: { actorId: 'o1' } } } };
   const partial = { success: true, partial: true, installationCompleted: true, operational: false, reasons: ['WEAPON_ITEMS_NOT_SYNCHRONIZED'] };
   await runShipyardAction({ action: 'record-check', jobId: 'j', vehicle }, { ...base, service: { recordCheck: async () => partial } });
   assert.match(said.at(-1), /^warn:The installation is complete and paid for, but the weapon is not operational/);

@@ -21,10 +21,10 @@ export class TreatInjuryMedicalSecretResolver {
     const medicLevel = this.getMedicClassLevel(actor);
     for (const item of actor?.items?.filter?.((entry) => entry?.type === 'feat') || []) {
       const tags = Array.isArray(item?.system?.tags) ? item.system.tags.map((tag) => String(tag).toLowerCase()) : [];
-      const isMedicalSecret = item?.system?.medicalSecret === true || item?.flags?.swse?.medicalSecret === true || tags.includes('medical_secret');
+      const isMedicalSecret = item?.system?.medicalSecret === true || item?.flags?.['foundryvtt-swse']?.medicalSecret === true || tags.includes('medical_secret');
       if (!isMedicalSecret) continue;
       const name = String(item?.name || '').trim();
-      const hook = item?.system?.treatInjuryHook || item?.flags?.swse?.treatInjuryHook || this.HOOK_ALIASES[name.toLowerCase()] || null;
+      const hook = item?.system?.treatInjuryHook || item?.flags?.['foundryvtt-swse']?.treatInjuryHook || this.HOOK_ALIASES[name.toLowerCase()] || null;
       if (!hook) continue;
       hooks.set(hook, { hook, name, medicLevel, itemId: item.id || null, modifiers: this.getModifiersForHook(hook, medicLevel) });
     }

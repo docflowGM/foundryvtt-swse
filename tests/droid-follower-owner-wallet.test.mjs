@@ -12,10 +12,10 @@ const { resolveAssetOwnerId } = await import('../scripts/domain/droids/droid-ass
 
 // 1. One owner definition covers purchase links and follower links; no owner -> null; no guessing from names.
 assert.equal(resolveAssetOwnerId({ system: { ownedByActorId: 'a' } }), 'a');
-assert.equal(resolveAssetOwnerId({ flags: { swse: { ownedByActorId: 'b' } } }), 'b');
+assert.equal(resolveAssetOwnerId({ flags: { 'foundryvtt-swse': { ownedByActorId: 'b' } } }), 'b');
 assert.equal(resolveAssetOwnerId({ flags: { [SYSTEM_ID]: { ownedByActorId: 'c' } } }), 'c');
 assert.equal(resolveAssetOwnerId({ system: { npcProfile: { owner: { actorId: 'd' } } } }), 'd');
-assert.equal(resolveAssetOwnerId({ flags: { swse: { follower: { ownerId: 'e' } } } }), 'e');
+assert.equal(resolveAssetOwnerId({ flags: { 'foundryvtt-swse': { follower: { ownerId: 'e' } } } }), 'e');
 assert.equal(resolveAssetOwnerId({ system: { ownedByActorId: '  ' } }), null);
 assert.equal(resolveAssetOwnerId({ name: 'Owner: Han' }), null);
 assert.equal(resolveAssetOwnerId(null), null);
@@ -26,7 +26,7 @@ const { computeDroidPartCost } = await import('../scripts/data/droid-part-schema
 const { UpgradeService } = await import('../scripts/engine/upgrades/UpgradeService.js');
 
 const mk = (id, type, system, extra = {}) => {
-  const a = { id, name: id, type, isOwner: true, uuid: `Actor.${id}`, img: '', items: [], effects: [], flags: { [SYSTEM_ID]: {}, swse: {} }, system,
+  const a = { id, name: id, type, isOwner: true, uuid: `Actor.${id}`, img: '', items: [], effects: [], flags: { [SYSTEM_ID]: {}, 'foundryvtt-swse': {} }, system,
     getFlag(s, k) { return this.flags?.[s]?.[k]; },
     toObject() { return JSON.parse(JSON.stringify({ system: a.system, name: a.name, img: a.img, items: a.items, effects: a.effects, flags: a.flags })); }, ...extra };
   a.items.get = () => null;

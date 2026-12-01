@@ -25,8 +25,8 @@ const { installCoordinatorHarness, REC } = await import('./helpers/equipment-coo
 let n = 0;
 const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const h = installCoordinatorHarness(ActorEngine);
-const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', img: 'portrait.webp', items, system: { size: 'Medium' }, flags: { swse: {} } }; for (const i of items) i.actor = a; return a; };
-const saber = (id, name = 'Blade') => ({ id, name, type: 'weapon', img: 'saber.webp', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
+const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', img: 'portrait.webp', items, system: { size: 'Medium' }, flags: { 'foundryvtt-swse': {} } }; for (const i of items) i.actor = a; return a; };
+const saber = (id, name = 'Blade') => ({ id, name, type: 'weapon', img: 'saber.webp', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
 const armor = (id) => ({ id, name: 'Armor', type: 'armor', system: { equipped: true } });
 const spends = [];
 const deps = { ...h.deps, isGm: () => true, ledger: new Map(), resolveActionCost: async () => 'move', isLightsaber: async () => false,

@@ -332,7 +332,7 @@ export class WeaponsEngine {
    * - Verifies not already attuned
    * - Spends ONE Force Point through ActorEngine.spendForcePoints (typed ability-option context; authorization,
    *   round cap and the FP-RD-003 contract / GM-adjudication requirement are decided by ForcePointsService)
-   * - Sets flags.swse.attunedBy, then finalizes the receipt; if the flag was NOT written the exact receipt is rolled back
+   * - Sets flags.foundryvtt-swse.attunedBy, then finalizes the receipt; if the flag was NOT written the exact receipt is rolled back
    *   (never a historical balance snapshot). There is a single canonical resource: system.forcePoints / bonus entries.
    *
    * @param {Actor} actor - Actor attempting attunement
@@ -350,7 +350,7 @@ export class WeaponsEngine {
       return { success: false, reason: 'not_lightsaber' };
     }
 
-    const flags = weapon.flags?.swse ?? {};
+    const flags = weapon.flags?.['foundryvtt-swse'] ?? {};
 
     // Only self-built sabers can be attuned. Attunement is limited to the creator because
     // attuning a lightsaber requires the creator's intimate knowledge of the blade they built.
@@ -387,13 +387,13 @@ export class WeaponsEngine {
       try {
         await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{
           _id: weapon.id,
-          'flags.swse.attunedBy': actor.id
+          'flags.foundryvtt-swse.attunedBy': actor.id
         }]);
       } catch (writeError) {
         // An uncertain write may have applied: re-read the document before deciding. If the attunement exists the point is
         // finalized (never refund an applied effect); if it does not, compensate ONLY this receipt, exactly.
         const current = actor.items?.get?.(weapon.id) ?? weapon;
-        if (current?.flags?.swse?.attunedBy === actor.id) {
+        if (current?.flags?.['foundryvtt-swse']?.attunedBy === actor.id) {
           await ActorEngine.finalizeForcePointSpend(actor, receipt);
           return { success: true, note: 'attunement applied; write acknowledgement failed' };
         }

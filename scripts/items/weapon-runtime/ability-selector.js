@@ -11,7 +11,7 @@ import { normalizeToken } from './attack-shape.js';
 /**
  * Stable ability identity slug, independent of the display name:
  *   feats    -> canonical identityKey (`feat::<book>::p<page>::<slug>`)
- *   talents  -> the registry id the pack stamps (`flags.swse.id` = `swse.talent.<slug_with_underscores>`)
+ *   talents  -> the registry id the pack stamps (`flags.foundryvtt-swse.id` = `swse.talent.<slug_with_underscores>`)
  * null when the item carries neither (a legacy/homebrew item).
  */
 export { canonicalFeatSlug };

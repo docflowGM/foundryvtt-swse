@@ -405,7 +405,7 @@ function getWorkbenchItemDebugShape(item) {
     weaponSubtype: system?.weaponSubtype ?? null,
     armorType: system?.armorType ?? null,
     subtype: system?.subtype ?? null,
-    equipped: system?.equipped ?? system?.isEquipped ?? item?.flags?.swse?.equipped ?? null
+    equipped: system?.equipped ?? system?.isEquipped ?? item?.flags?.['foundryvtt-swse']?.equipped ?? null
   };
 }
 
@@ -504,15 +504,15 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
 
   _getLegacyAppliedUpgradeKeys(item) {
     if (!item) return [];
-    if (item.type === 'blaster') return Array.isArray(item.flags?.swse?.blasterUpgrades) ? item.flags.swse.blasterUpgrades : [];
+    if (item.type === 'blaster') return Array.isArray(item.flags?.['foundryvtt-swse']?.blasterUpgrades) ? item.flags['foundryvtt-swse'].blasterUpgrades : [];
     if (item.type === 'weapon') {
       const subtypeKey = this._getItemSubtypeKey(item);
       const isRangedWeapon = ['blaster', 'pistol', 'rifle', 'carbine', 'heavy', 'grenade'].includes(subtypeKey);
-      if (isRangedWeapon) return Array.isArray(item.flags?.swse?.blasterUpgrades) ? item.flags.swse.blasterUpgrades : [];
-      return Array.isArray(item.flags?.swse?.meleeUpgrades) ? item.flags.swse.meleeUpgrades : [];
+      if (isRangedWeapon) return Array.isArray(item.flags?.['foundryvtt-swse']?.blasterUpgrades) ? item.flags['foundryvtt-swse'].blasterUpgrades : [];
+      return Array.isArray(item.flags?.['foundryvtt-swse']?.meleeUpgrades) ? item.flags['foundryvtt-swse'].meleeUpgrades : [];
     }
-    if (['armor', 'bodysuit'].includes(item.type)) return Array.isArray(item.flags?.swse?.armorUpgrades) ? item.flags.swse.armorUpgrades : [];
-    return Array.isArray(item.flags?.swse?.gearMods) ? item.flags.swse.gearMods : [];
+    if (['armor', 'bodysuit'].includes(item.type)) return Array.isArray(item.flags?.['foundryvtt-swse']?.armorUpgrades) ? item.flags['foundryvtt-swse'].armorUpgrades : [];
+    return Array.isArray(item.flags?.['foundryvtt-swse']?.gearMods) ? item.flags['foundryvtt-swse'].gearMods : [];
   }
 
   _getCanonicalTemplateKeys(item) {
@@ -520,8 +520,8 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const canonical = Array.isArray(state.appliedTemplates)
       ? state.appliedTemplates.map(entry => entry?.templateKey).filter(Boolean)
       : [];
-    const legacy = Array.isArray(item?.flags?.swse?.appliedTemplates)
-      ? item.flags.swse.appliedTemplates.map(entry => entry?.templateKey).filter(Boolean)
+    const legacy = Array.isArray(item?.flags?.['foundryvtt-swse']?.appliedTemplates)
+      ? item.flags['foundryvtt-swse'].appliedTemplates.map(entry => entry?.templateKey).filter(Boolean)
       : [];
     return [...new Set([...canonical, ...legacy])];
   }
@@ -844,7 +844,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
   _getInitialDraft(item) {
     const canonicalState = this._getCustomizationState(item);
     const templateKeys = this._getCanonicalTemplateKeys(item);
-    const structural = item.flags?.swse?.customizationStructural || canonicalState.structural || { sizeIncreaseApplied: false, strippedAreas: [] };
+    const structural = item.flags?.['foundryvtt-swse']?.customizationStructural || canonicalState.structural || { sizeIncreaseApplied: false, strippedAreas: [] };
 
     if (WeaponVisualProfileResolver.isBlaster(item)) {
       const visualProfile = WeaponVisualProfileResolver.resolve(item, { actor: this.actor });
@@ -862,7 +862,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
 
     if (item.type === 'weapon') {
       return {
-        accentColor: item.flags?.swse?.accentColor || DEFAULT_MELEE_ACCENT,
+        accentColor: item.flags?.['foundryvtt-swse']?.accentColor || DEFAULT_MELEE_ACCENT,
         selectedUpgrades: this._getCanonicalInstalledUpgradeKeys(item),
         selectedTemplates: [...templateKeys],
         structural: {
@@ -874,7 +874,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
 
     if (['armor', 'bodysuit'].includes(item.type)) {
       return {
-        tintColor: item.flags?.swse?.tintColor || '#7a3a4a',
+        tintColor: item.flags?.['foundryvtt-swse']?.tintColor || '#7a3a4a',
         selectedUpgrades: this._getCanonicalInstalledUpgradeKeys(item),
         selectedTemplates: [...templateKeys],
         structural: {
@@ -885,8 +885,8 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     }
 
     return {
-      variant: item.flags?.swse?.variant || DEFAULT_GEAR_VARIANT,
-      accentColor: item.flags?.swse?.accentColor || DEFAULT_GEAR_ACCENT,
+      variant: item.flags?.['foundryvtt-swse']?.variant || DEFAULT_GEAR_VARIANT,
+      accentColor: item.flags?.['foundryvtt-swse']?.accentColor || DEFAULT_GEAR_ACCENT,
       selectedUpgrades: this._getCanonicalInstalledUpgradeKeys(item),
       selectedTemplates: [...templateKeys],
       structural: {
@@ -1058,7 +1058,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       areas.push('defensive_material', 'joint_protection');
     }
 
-    const current = new Set(item.flags?.swse?.customizationStructural?.strippedAreas || []);
+    const current = new Set(item.flags?.['foundryvtt-swse']?.customizationStructural?.strippedAreas || []);
     const draftAreas = new Set(draft.structural?.strippedAreas || []);
     return areas.map(key => ({
       key,
@@ -1077,7 +1077,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const stockSlotState = this._slotEngine.getFullSlotState(item);
     const baseSlots = Math.max(1, Number(item.system?.upgradeSlots ?? stockSlotState?.slots?.stockBase ?? this._getLegacyBaseSlots(item)) || 1);
     const currentUpgrades = this._getCanonicalInstalledUpgradeKeys(item);
-    const currentStructural = item.flags?.swse?.customizationStructural || this._getCustomizationState(item).structural || { sizeIncreaseApplied: false, strippedAreas: [] };
+    const currentStructural = item.flags?.['foundryvtt-swse']?.customizationStructural || this._getCustomizationState(item).structural || { sizeIncreaseApplied: false, strippedAreas: [] };
     const currentTemplateCount = this._getCanonicalTemplateKeys(item).length;
     const upgradeCatalog = this._getUpgradeCatalog(item, draft);
     const selectedUpgradeInstances = upgradeCatalog.filter(card => draft.selectedUpgrades.includes(card.key));
@@ -1591,7 +1591,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     let templates = this._getTemplateCards(item, draft);
     const workbenchSuggestionContext = await this._getWorkbenchSuggestionContext();
     ({ upgrades, templates } = this._attachModificationSuggestions({ item, upgrades, templates, storeContext: workbenchSuggestionContext }));
-    const currentStructuralState = item.flags?.swse?.customizationStructural || this._getCustomizationState(item).structural || { sizeIncreaseApplied: false, strippedAreas: [] };
+    const currentStructuralState = item.flags?.['foundryvtt-swse']?.customizationStructural || this._getCustomizationState(item).structural || { sizeIncreaseApplied: false, strippedAreas: [] };
     const structuralActions = {
       sizeIncrease: {
         selected: !!draft.structural?.sizeIncreaseApplied,
@@ -2542,7 +2542,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       if (!ls.selectedAccessoryIds.length && Array.isArray(editState.accessoryIds)) ls.selectedAccessoryIds = [...editState.accessoryIds];
       ls.selectedBladeColor ||= editState.bladeColor || DEFAULT_BLADE_COLOR;
       ls.selectedStyleKey = this._normalizeLightsaberStyleKey(ls.selectedStyleKey || editState.lightsaberStyle || 'auto');
-      ls.selectedFinishKey = this._normalizeLightsaberFinishKey(ls.selectedFinishKey || editState.chassisFinish || editItem.flags?.['foundryvtt-swse']?.chassisFinish || editItem.flags?.swse?.chassisFinish || editItem.system?.visual?.chassisFinish || DEFAULT_LIGHTSABER_CHASSIS_FINISH_KEY);
+      ls.selectedFinishKey = this._normalizeLightsaberFinishKey(ls.selectedFinishKey || editState.chassisFinish || editItem.flags?.['foundryvtt-swse']?.chassisFinish || editItem.flags?.['foundryvtt-swse']?.chassisFinish || editItem.system?.visual?.chassisFinish || DEFAULT_LIGHTSABER_CHASSIS_FINISH_KEY);
       return;
     }
     const standardChassis = this._getStandardLightsaberChassis();
@@ -3231,8 +3231,8 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
         img: item.img,
         subtitle: item.system?.chassisId || 'lightsaber',
         active: getWorkbenchItemId(item) === getWorkbenchItemId(editItem),
-        modCount: (item.flags?.swse?.lightsaberConfig?.accessoryIds || []).length,
-        templateCount: item.flags?.swse?.lightsaberConfig?.crystalId ? 1 : 0,
+        modCount: (item.flags?.['foundryvtt-swse']?.lightsaberConfig?.accessoryIds || []).length,
+        templateCount: item.flags?.['foundryvtt-swse']?.lightsaberConfig?.crystalId ? 1 : 0,
         equipped: !!item.system?.equipped
       })),
       currentItem: {
@@ -3662,15 +3662,15 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const canonicalCustomization = this._getDraftCustomizationState(item, draft, preview);
     const itemUpdate = {
       _id: getWorkbenchItemId(item),
-      'flags.swse.modifiedAt': game.time?.worldTime ?? Date.now(),
-      'flags.swse.modifiedBy': this.actor.id,
-      'flags.swse.appliedTemplates': draft.selectedTemplates.map((templateKey, index) => ({
+      'flags.foundryvtt-swse.modifiedAt': game.time?.worldTime ?? Date.now(),
+      'flags.foundryvtt-swse.modifiedBy': this.actor.id,
+      'flags.foundryvtt-swse.appliedTemplates': draft.selectedTemplates.map((templateKey, index) => ({
         templateKey,
         appliedAt: game.time?.worldTime ?? Date.now(),
         costPaid: GearTemplatesEngine.getTemplateCost(templateKey, item),
         stackOrder: index
       })),
-      'flags.swse.customizationStructural': {
+      'flags.foundryvtt-swse.customizationStructural': {
         sizeIncreaseApplied: !!draft.structural.sizeIncreaseApplied,
         strippedAreas: [...(draft.structural.strippedAreas || [])]
       },
@@ -3681,25 +3681,25 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
       const visualProfile = WeaponVisualProfileResolver.resolve(item, { actor: this.actor, draft });
       itemUpdate['flags.foundryvtt-swse.boltColor'] = visualProfile.boltColor;
       itemUpdate['flags.foundryvtt-swse.fxType'] = visualProfile.fxType;
-      itemUpdate['flags.swse.boltColor'] = visualProfile.boltColor;
-      itemUpdate['flags.swse.fxType'] = visualProfile.fxType;
-      itemUpdate['flags.swse.blasterUpgrades'] = [...draft.selectedUpgrades];
+      itemUpdate['flags.foundryvtt-swse.boltColor'] = visualProfile.boltColor;
+      itemUpdate['flags.foundryvtt-swse.fxType'] = visualProfile.fxType;
+      itemUpdate['flags.foundryvtt-swse.blasterUpgrades'] = [...draft.selectedUpgrades];
     } else if (item.type === 'weapon') {
       const subtypeKey = this._getItemSubtypeKey(item);
       const isRangedWeapon = ['blaster', 'pistol', 'rifle', 'carbine', 'heavy', 'grenade'].includes(subtypeKey);
       if (isRangedWeapon) {
-        itemUpdate['flags.swse.blasterUpgrades'] = [...draft.selectedUpgrades];
+        itemUpdate['flags.foundryvtt-swse.blasterUpgrades'] = [...draft.selectedUpgrades];
       } else {
-        itemUpdate['flags.swse.meleeUpgrades'] = [...draft.selectedUpgrades];
-        itemUpdate['flags.swse.accentColor'] = draft.accentColor;
+        itemUpdate['flags.foundryvtt-swse.meleeUpgrades'] = [...draft.selectedUpgrades];
+        itemUpdate['flags.foundryvtt-swse.accentColor'] = draft.accentColor;
       }
     } else if (['armor', 'bodysuit'].includes(item.type)) {
-      itemUpdate['flags.swse.armorUpgrades'] = [...draft.selectedUpgrades];
-      itemUpdate['flags.swse.tintColor'] = draft.tintColor;
+      itemUpdate['flags.foundryvtt-swse.armorUpgrades'] = [...draft.selectedUpgrades];
+      itemUpdate['flags.foundryvtt-swse.tintColor'] = draft.tintColor;
     } else {
-      itemUpdate['flags.swse.gearMods'] = [...draft.selectedUpgrades];
-      itemUpdate['flags.swse.variant'] = draft.variant;
-      itemUpdate['flags.swse.accentColor'] = draft.accentColor;
+      itemUpdate['flags.foundryvtt-swse.gearMods'] = [...draft.selectedUpgrades];
+      itemUpdate['flags.foundryvtt-swse.variant'] = draft.variant;
+      itemUpdate['flags.foundryvtt-swse.accentColor'] = draft.accentColor;
     }
 
     const operationKey = this._isStoreStageMode() ? 'stage_workbench' : 'apply_workbench';

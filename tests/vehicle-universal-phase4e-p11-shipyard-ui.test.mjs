@@ -22,9 +22,9 @@ const row = (o = {}) => ({ id: 'fx', name: 'Fixture Plating', category: 'Defense
   certification: { status: 'MECHANIC_SPECIFIED', book: 'B', page: 1 }, ...o });
 const withJob = () => {
   const a = structuredClone(actors.find(x => x.system.vehicleSourceEntryKey === XW));
-  const p = J.planJobStart({ record: a.flags.swse.universalVehicleSource.source, flags: a.flags, catalogEntry: row(), jobId: 'job1', installId: 'inst1', ownerActorId: 'o1', availableCredits: 1e9, rules });
+  const p = J.planJobStart({ record: a.flags['foundryvtt-swse'].universalVehicleSource.source, flags: a.flags, catalogEntry: row(), jobId: 'job1', installId: 'inst1', ownerActorId: 'o1', availableCredits: 1e9, rules });
   assert.equal(p.ok, true, p.reasons?.join());
-  a.flags.swse.vehicleInstallationJobs = p.nextJobs;
+  a.flags['foundryvtt-swse'].vehicleInstallationJobs = p.nextJobs;
   return a;
 };
 const wrap = (a, isOwner = true) => ({ ...structuredClone(a), id: 'v1', isOwner, items: [], toObject: () => structuredClone(a) });
@@ -111,11 +111,11 @@ t('panel: partial failure shows the retry offer; total failure shows the loss', 
   const a = withJob();
   const base = J.readJobs(a.flags, XW).jobs[0];
   const partial = J.sealJob({ ...base, status: 'PARTIAL_FAILURE' });
-  a.flags.swse.vehicleInstallationJobs = [partial];
+  a.flags['foundryvtt-swse'].vehicleInstallationJobs = [partial];
   let html = render(buildVehicleSchemaViewModel(wrap(a), { isGM: false }));
   assert.match(html, /Retry: 500 cr and .* days, \+5 on the check/);
   assert.match(html, /data-shipyard-action="retry-job"/);
-  a.flags.swse.vehicleInstallationJobs = [J.sealJob({ ...base, status: 'TOTAL_FAILURE', wasted: { credits: 1000, days: 3 } })];
+  a.flags['foundryvtt-swse'].vehicleInstallationJobs = [J.sealJob({ ...base, status: 'TOTAL_FAILURE', wasted: { credits: 1000, days: 3 } })];
   html = render(buildVehicleSchemaViewModel(wrap(a), { isGM: false }));
   assert.match(html, /Lost 1000 cr and 3 days/);
   assert.match(html, /new, fully charged attempt/);

@@ -4,9 +4,9 @@
  *
  * Report-first. Extracts candidate attack rows ONLY from clean, structured
  * printed-statblock fields already present in actor pack flags:
- *   - packs/nonheroic.db, packs/npc.db: flags.swse.import.raw["Melee Weapons"]
+ *   - packs/nonheroic.db, packs/npc.db: flags.foundryvtt-swse.import.raw["Melee Weapons"]
  *     / ["Ranged Weapons"] (semicolon/comma-joined "Name +N (dice, ...)" rows)
- *   - packs/beasts.db: flags.swse.beastData.melee / .ranged
+ *   - packs/beasts.db: flags.foundryvtt-swse.beastData.melee / .ranged
  *
  * It intentionally does NOT treat embedded actor.items, possessions text, or
  * free-form prose statblocks (e.g. data/nonheroic/nonheroic_units.json's
@@ -401,7 +401,7 @@ function classifyRow(clause, attackKind, weaponIndex, existingMatchers, actorSlu
 function extractFromNonheroicStylePack(sourcePath, sourceKind) {
   const rows = [];
   for (const actor of parseJsonLines(sourcePath)) {
-    const raw = actor?.flags?.swse?.import?.raw;
+    const raw = actor?.flags?.['foundryvtt-swse']?.import?.raw;
     if (!raw || typeof raw !== 'object') continue;
     const actorName = clean(actor.name);
     if (!actorName) continue;
@@ -421,7 +421,7 @@ function extractFromNonheroicStylePack(sourcePath, sourceKind) {
 function extractFromBeastPack(sourcePath, sourceKind) {
   const rows = [];
   for (const actor of parseJsonLines(sourcePath)) {
-    const beastData = actor?.flags?.swse?.beastData;
+    const beastData = actor?.flags?.['foundryvtt-swse']?.beastData;
     if (!beastData || typeof beastData !== 'object') continue;
     const actorName = clean(beastData.name ?? actor.name);
     if (!actorName) continue;
@@ -636,9 +636,9 @@ function renderMarkdown(summary, buckets) {
   lines.push(`Mode: ${summary.mode}`);
   lines.push('');
   lines.push('This report extracts candidate weapon-damage profile rows only from clean,');
-  lines.push('structured printed-statblock fields on actor packs (`flags.swse.import.raw`');
+  lines.push('structured printed-statblock fields on actor packs (`flags.foundryvtt-swse.import.raw`');
   lines.push('`Melee Weapons`/`Ranged Weapons` on nonheroic.db/npc.db, and');
-  lines.push('`flags.swse.beastData.melee`/`.ranged` on beasts.db). It does not use');
+  lines.push('`flags.foundryvtt-swse.beastData.melee`/`.ranged` on beasts.db). It does not use');
   lines.push('embedded actor.items, possessions text, or free-form prose statblocks as');
   lines.push('source authority, unlike the broad PR #903 coverage audit. It never writes');
   lines.push('to canonical profile files, actor packs, compendium packs, or runtime code.');

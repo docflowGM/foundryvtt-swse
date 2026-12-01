@@ -36,7 +36,7 @@ function isProgressionManagedForceMutation(itemOrActor, options = {}) {
   }
 
   const flags = itemOrActor?.flags || {};
-  const progressionFlag = flags?.swse?.progression
+  const progressionFlag = flags?.['foundryvtt-swse']?.progression
     || flags?.['foundryvtt-swse']?.progression
     || itemOrActor?.system?.progressionSource
     || itemOrActor?.system?.source === 'progression';

@@ -20,8 +20,8 @@ const h = installCoordinatorHarness(ActorEngine);
 
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const setPath = (obj, path, value) => { const parts = path.split('.'); let node = obj; for (let i = 0; i < parts.length - 1; i++) node = (node[parts[i]] ??= {}); node[parts.at(-1)] = value; };
-const weapon = (id, extra = {}) => ({ id, name: id, type: 'weapon', system: { weight: 1, activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []), ...extra }, flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } } });
-const mk = (type, system, items, flags = {}) => { system = { size: 'Medium', ...system }; items.get = (id) => items.find((i) => i.id === id); const a = { id: `${type}-x`, type, items, system, flags: { swse: flags } }; for (const i of items) i.actor = a; return a; };
+const weapon = (id, extra = {}) => ({ id, name: id, type: 'weapon', system: { weight: 1, activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []), ...extra }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } } });
+const mk = (type, system, items, flags = {}) => { system = { size: 'Medium', ...system }; items.get = (id) => items.find((i) => i.id === id); const a = { id: `${type}-x`, type, items, system, flags: { 'foundryvtt-swse': flags } }; for (const i of items) i.actor = a; return a; };
 // explicit-capability ledger appendages (the shape the existing installed-component resolver produces)
 const comp = (i, { enabled = true } = {}) => ({ canonicalId: 'hand', definition: { slot: 'appendage', category: 'appendage', appendageType: 'hand', source: { canHold: true, canWield: true, canManipulate: true, features: [] } }, slot: 'appendage', category: 'appendage', installed: true, enabled, active: false, instanceId: `i${i}`, locationId: `l${i}`, primarySource: { kind: 'installedLedger' }, sources: [{ kind: 'installedLedger', installed: true, enabled }] });
 const hands = (count, opts = {}) => ({ components: Array.from({ length: count }, (_, k) => comp(k + 1, opts.disabled?.includes(k + 1) ? { enabled: false } : {})) });
@@ -29,7 +29,7 @@ const ledger = { installedSystems: Object.fromEntries([1, 2].map((i) => [`hand-$
 const spends = [];
 const baseDeps = { ...h.deps, ledger: new Map(), isGm: () => true, resolveActionCost: async (_a, _it, dir) => (dir === 'draw' ? 'move' : 'swift'), isLightsaber: async () => false, spendAction: async (_a, type, meta) => { spends.push({ type, meta }); return { allowed: true, committed: true }; }, spendMarkerPresent: async () => false,
   writeItems: async (a, ups) => { for (const u of ups) { const it = a.items.get(u._id); for (const [k, v] of Object.entries(u)) if (k !== '_id') setPath(it, k, v); } },
-  writeJournal: async (a, stored) => { a.flags.swse.equipmentTxn = JSON.parse(JSON.stringify(stored)); } };
+  writeJournal: async (a, stored) => { a.flags['foundryvtt-swse'].equipmentTxn = JSON.parse(JSON.stringify(stored)); } };
 const noSpecies = async () => ({ status: 'unavailable', profile: null, reason: 'actor-species-not-recorded', evidence: { speciesName: null, variantId: null } });
 const depsFor = (actor, { components, species = 'none' } = {}) => ({ ...baseDeps, ...(species === 'none' ? { loadSpecies: noSpecies } : {}), ...(components ? { reader: { getInstalledComponents: () => components } } : {}) });
 const snap = (a) => JSON.stringify(Array.from(a.items).map(({ actor: _a, ...i }) => i));

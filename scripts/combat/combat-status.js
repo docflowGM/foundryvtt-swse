@@ -71,13 +71,13 @@ export function isSuppressCoverContext(context = {}) {
 }
 
 function hasFightingDefensivelyEffect(actor) {
-  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.swse?.combatAction === 'fighting-defensively');
+  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.['foundryvtt-swse']?.combatAction === 'fighting-defensively');
 }
 
 export const CombatStatusResolver = {
   getStatus(actor) {
     const raw = readFlag(actor, COMBAT_STATUS_FLAG_SCOPE, COMBAT_STATUS_FLAG_KEY)
-      ?? readFlag(actor, 'swse', COMBAT_STATUS_FLAG_KEY)
+      ?? readFlag(actor, 'foundryvtt-swse', COMBAT_STATUS_FLAG_KEY)
       ?? {};
     const defensiveMode = normalizeDefensiveMode(raw.defensiveMode, raw);
     const cover = normalizeCover(raw.cover);

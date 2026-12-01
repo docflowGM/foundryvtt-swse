@@ -169,8 +169,8 @@ function resolveTalentReference(ref) {
       talent?.system?.slug,
       talent?.system?.id,
       talent?.system?.name,
-      talent?.flags?.swse?.id,
-      talent?.flags?.swse?.slug,
+      talent?.flags?.['foundryvtt-swse']?.id,
+      talent?.flags?.['foundryvtt-swse']?.slug,
     ];
     return candidates.some(candidate => normalizeTalentRefKey(candidate) === normalized);
   }) || null;

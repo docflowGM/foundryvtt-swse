@@ -23,15 +23,15 @@
  * - system.profession: string - Occupation category background name
  * - system.planetOfOrigin: string - Planet/Homeworld category background name
  * - system.event: string - Event category background name
- * - flags.swse.backgroundLedger: object - canonical Background Grant Ledger (full authority)
- * - flags.swse.backgroundMode: string - 'single' or 'multi' (house rule mode)
- * - flags.swse.backgroundSelectedIds: array - selected background IDs
- * - flags.swse.backgroundClassSkills: array - class skills from backgrounds
- * - flags.swse.backgroundClassSkillChoices: array - pending skill choices needing resolution
- * - flags.swse.backgroundLanguages: array - languages from backgrounds
- * - flags.swse.backgroundBonuses: object - bonuses {untrained: [], flat: [], conditional: []}
- * - flags.swse.backgroundPassiveEffects: array - passive abilities/features
- * - flags.swse.occupationUntrainedBonuses: array - +2 competence bonuses for Occupation skills
+ * - flags.foundryvtt-swse.backgroundLedger: object - canonical Background Grant Ledger (full authority)
+ * - flags.foundryvtt-swse.backgroundMode: string - 'single' or 'multi' (house rule mode)
+ * - flags.foundryvtt-swse.backgroundSelectedIds: array - selected background IDs
+ * - flags.foundryvtt-swse.backgroundClassSkills: array - class skills from backgrounds
+ * - flags.foundryvtt-swse.backgroundClassSkillChoices: array - pending skill choices needing resolution
+ * - flags.foundryvtt-swse.backgroundLanguages: array - languages from backgrounds
+ * - flags.foundryvtt-swse.backgroundBonuses: object - bonuses {untrained: [], flat: [], conditional: []}
+ * - flags.foundryvtt-swse.backgroundPassiveEffects: array - passive abilities/features
+ * - flags.foundryvtt-swse.occupationUntrainedBonuses: array - +2 competence bonuses for Occupation skills
  *
  * BACKGROUND CLASSIFICATION:
  * - 'event' (Event background): category='event', chooses 1 skill, no language
@@ -109,8 +109,8 @@ export async function applyCanonicalBackgroundsToActor(actor, pendingContext) {
       multiMode: pendingContext.multiMode ?? false,
       actorId: actor.id,
       mutationCount: Object.keys(mutations).length,
-      classSkillsCount: mutations['flags.swse.backgroundClassSkills']?.length ?? 0,
-      languageCount: mutations['flags.swse.backgroundLanguages']?.length ?? 0,
+      classSkillsCount: mutations['flags.foundryvtt-swse.backgroundClassSkills']?.length ?? 0,
+      languageCount: mutations['flags.foundryvtt-swse.backgroundLanguages']?.length ?? 0,
     });
 
     return {
@@ -158,13 +158,13 @@ function _materializeBackgroundIdentity(actor, pendingContext) {
 
   // Store multi-background mode indicator
   if (multiMode) {
-    mutations['flags.swse.backgroundMode'] = 'multi';
+    mutations['flags.foundryvtt-swse.backgroundMode'] = 'multi';
   } else {
-    mutations['flags.swse.backgroundMode'] = 'single';
+    mutations['flags.foundryvtt-swse.backgroundMode'] = 'single';
   }
 
   // Store selected background IDs for audit/tracing
-  mutations['flags.swse.backgroundSelectedIds'] = pendingContext.selectedIds || [];
+  mutations['flags.foundryvtt-swse.backgroundSelectedIds'] = pendingContext.selectedIds || [];
 
   return mutations;
 }
@@ -199,12 +199,12 @@ function _materializeClassSkills(actor, pendingContext) {
   // Store class skills for actor sheet to consume
   // Sheet will merge these with class-granted skills
   if (classSkills.size > 0) {
-    mutations['flags.swse.backgroundClassSkills'] = Array.from(classSkills);
+    mutations['flags.foundryvtt-swse.backgroundClassSkills'] = Array.from(classSkills);
   }
 
   // Store pending skill choices for skills step to consume later
   if (classSkillChoices.length > 0) {
-    mutations['flags.swse.backgroundClassSkillChoices'] = classSkillChoices;
+    mutations['flags.foundryvtt-swse.backgroundClassSkillChoices'] = classSkillChoices;
   }
 
   return mutations;
@@ -224,13 +224,13 @@ function _materializeLanguages(actor, pendingContext) {
 
   // Store fixed languages (Homeworld bonus language)
   if (fixedLanguages.length > 0) {
-    mutations['flags.swse.backgroundLanguages'] = fixedLanguages;
+    mutations['flags.foundryvtt-swse.backgroundLanguages'] = fixedLanguages;
   }
 
   // Store entitlements for later resolution if any
   // (typically handled by Language step)
   if (languageEntitlements.length > 0) {
-    mutations['flags.swse.backgroundLanguageEntitlements'] = languageEntitlements;
+    mutations['flags.foundryvtt-swse.backgroundLanguageEntitlements'] = languageEntitlements;
   }
 
   return mutations;
@@ -262,7 +262,7 @@ function _materializeSkillBonuses(actor, pendingContext) {
 
   // Store Occupation bonuses separately for skill calculators to consume
   if (occupationUntrainedBonuses.length > 0) {
-    mutations['flags.swse.occupationUntrainedBonuses'] = occupationUntrainedBonuses;
+    mutations['flags.foundryvtt-swse.occupationUntrainedBonuses'] = occupationUntrainedBonuses;
   }
 
   // Store generic bonuses structure
@@ -278,7 +278,7 @@ function _materializeSkillBonuses(actor, pendingContext) {
   }
 
   if (Object.keys(bonusesObj).length > 0) {
-    mutations['flags.swse.backgroundBonuses'] = bonusesObj;
+    mutations['flags.foundryvtt-swse.backgroundBonuses'] = bonusesObj;
   }
 
   return mutations;
@@ -295,7 +295,7 @@ function _materializePassiveEffects(actor, pendingContext) {
 
   // Store passive effects for sheet/runtime to consume
   if (passiveEffects.length > 0) {
-    mutations['flags.swse.backgroundPassiveEffects'] = passiveEffects;
+    mutations['flags.foundryvtt-swse.backgroundPassiveEffects'] = passiveEffects;
   }
 
   return mutations;
@@ -313,7 +313,7 @@ function _materializeLedgerStorage(actor, pendingContext) {
 
   // Store full ledger for runtime authority
   if (ledger) {
-    mutations['flags.swse.backgroundLedger'] = ledger;
+    mutations['flags.foundryvtt-swse.backgroundLedger'] = ledger;
   }
 
   return mutations;
@@ -327,9 +327,9 @@ function _materializeLedgerStorage(actor, pendingContext) {
 function _ensureIdempotence(actor, pendingContext, proposedMutations) {
   const results = { mutations: {} };
 
-  const currentMode = actor.flags?.swse?.backgroundMode ?? 'single';
+  const currentMode = actor.flags?.['foundryvtt-swse']?.backgroundMode ?? 'single';
   const newMode = pendingContext.multiMode ? 'multi' : 'single';
-  const currentIds = actor.flags?.swse?.backgroundSelectedIds ?? [];
+  const currentIds = actor.flags?.['foundryvtt-swse']?.backgroundSelectedIds ?? [];
   const newIds = pendingContext.selectedIds || [];
 
   // Check if we're re-applying the same backgrounds
@@ -344,11 +344,11 @@ function _ensureIdempotence(actor, pendingContext, proposedMutations) {
     });
     // Still apply identity updates (in case names changed)
     // but skip class skill/bonus mutations to prevent duplication
-    if (proposedMutations['flags.swse.backgroundClassSkills']) {
-      delete proposedMutations['flags.swse.backgroundClassSkills'];
+    if (proposedMutations['flags.foundryvtt-swse.backgroundClassSkills']) {
+      delete proposedMutations['flags.foundryvtt-swse.backgroundClassSkills'];
     }
-    if (proposedMutations['flags.swse.occupationUntrainedBonuses']) {
-      delete proposedMutations['flags.swse.occupationUntrainedBonuses'];
+    if (proposedMutations['flags.foundryvtt-swse.occupationUntrainedBonuses']) {
+      delete proposedMutations['flags.foundryvtt-swse.occupationUntrainedBonuses'];
     }
   }
 

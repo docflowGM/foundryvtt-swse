@@ -24,7 +24,7 @@ export class GearTemplatesEngine {
   }
 
   static _getAppliedTemplates(item) {
-    const templates = item?.flags?.swse?.appliedTemplates;
+    const templates = item?.flags?.['foundryvtt-swse']?.appliedTemplates;
     return Array.isArray(templates) ? templates : [];
   }
 

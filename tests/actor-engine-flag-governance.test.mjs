@@ -32,33 +32,33 @@ const reset = () => { calls.length = 0; recalcs = 0; };
 try {
   // default behavior is unchanged: one write, one recalculation
   reset();
-  assert.equal(await ActorEngine.updateActorFlags(mkActor(), 'swse', 'k', { a: 1 }), 'set-result');
-  assert.deepEqual(calls, [['set', 'swse', 'k', { a: 1 }]]); assert.equal(recalcs, 1, 'default: recalculates once');
+  assert.equal(await ActorEngine.updateActorFlags(mkActor(), 'foundryvtt-swse', 'k', { a: 1 }), 'set-result');
+  assert.deepEqual(calls, [['set', 'foundryvtt-swse', 'k', { a: 1 }]]); assert.equal(recalcs, 1, 'default: recalculates once');
   reset();
-  assert.equal(await ActorEngine.unsetActorFlag(mkActor(), 'swse', 'k'), 'unset-result');
-  assert.deepEqual(calls, [['unset', 'swse', 'k']]); assert.equal(recalcs, 1, 'default: recalculates once');
+  assert.equal(await ActorEngine.unsetActorFlag(mkActor(), 'foundryvtt-swse', 'k'), 'unset-result');
+  assert.deepEqual(calls, [['unset', 'foundryvtt-swse', 'k']]); assert.equal(recalcs, 1, 'default: recalculates once');
   ok('default behavior (write + one recalculation) is unchanged for existing callers');
 
   // recalc:false: the same governed write, no recalculation
   reset();
-  assert.equal(await ActorEngine.updateActorFlags(mkActor(), 'swse', 'k', 5, { recalc: false }), 'set-result');
-  assert.deepEqual(calls, [['set', 'swse', 'k', 5]]); assert.equal(recalcs, 0, 'recalc:false skips the derived recalculation');
+  assert.equal(await ActorEngine.updateActorFlags(mkActor(), 'foundryvtt-swse', 'k', 5, { recalc: false }), 'set-result');
+  assert.deepEqual(calls, [['set', 'foundryvtt-swse', 'k', 5]]); assert.equal(recalcs, 0, 'recalc:false skips the derived recalculation');
   reset();
-  assert.equal(await ActorEngine.unsetActorFlag(mkActor(), 'swse', 'k', { recalc: false }), 'unset-result');
-  assert.deepEqual(calls, [['unset', 'swse', 'k']]); assert.equal(recalcs, 0);
+  assert.equal(await ActorEngine.unsetActorFlag(mkActor(), 'foundryvtt-swse', 'k', { recalc: false }), 'unset-result');
+  assert.deepEqual(calls, [['unset', 'foundryvtt-swse', 'k']]); assert.equal(recalcs, 0);
   ok('recalc:false performs the governed write without a derived recalculation');
 
   // only an explicit false disables it
   reset();
-  await ActorEngine.updateActorFlags(mkActor(), 'swse', 'k', 1, { recalc: 0 }); await ActorEngine.updateActorFlags(mkActor(), 'swse', 'k', 1, { meta: {} });
+  await ActorEngine.updateActorFlags(mkActor(), 'foundryvtt-swse', 'k', 1, { recalc: 0 }); await ActorEngine.updateActorFlags(mkActor(), 'foundryvtt-swse', 'k', 1, { meta: {} });
   assert.equal(recalcs, 2, 'only recalc === false disables the recalculation');
   ok('only an explicit recalc:false disables the recalculation');
 
   // failures still propagate and never leave a recalculation running
   reset();
   const bad = { id: 'a2', name: 'B', setFlag: async () => { throw new Error('write rejected'); }, unsetFlag: async () => { throw new Error('unset rejected'); } };
-  await assert.rejects(() => ActorEngine.updateActorFlags(bad, 'swse', 'k', 1, { recalc: false }), /write rejected/);
-  await assert.rejects(() => ActorEngine.unsetActorFlag(bad, 'swse', 'k', { recalc: false }), /unset rejected/);
+  await assert.rejects(() => ActorEngine.updateActorFlags(bad, 'foundryvtt-swse', 'k', 1, { recalc: false }), /write rejected/);
+  await assert.rejects(() => ActorEngine.unsetActorFlag(bad, 'foundryvtt-swse', 'k', { recalc: false }), /unset rejected/);
   assert.equal(recalcs, 0);
   ok('write failures propagate with or without recalculation');
 } finally { ActorEngine.recalcAll = savedRecalc; }

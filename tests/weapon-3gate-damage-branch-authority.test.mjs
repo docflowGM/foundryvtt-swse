@@ -19,9 +19,9 @@ const { getDamageAbilityContribution } = await import('/systems/foundryvtt-swse/
 
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (l) => { const a = [...l]; a.get = (id) => a.find((i) => i.id === id); return a; };
-const actor = (str = 3) => ({ id: 'a', name: 'H', type: 'character', flags: { swse: {} }, effects: [], getFlag() {}, getRollData() { return {}; }, items: col([]),
+const actor = (str = 3) => ({ id: 'a', name: 'H', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() {}, getRollData() { return {}; }, items: col([]),
   system: { bab: 5, level: 5, size: 'medium', attributes: { str: ab(str), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } } });
-const item = (k, system = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', ...system } });
+const item = (k, system = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', ...system } });
 const strInDamage = (k, profileId, system, { str = 3 } = {}) => {
   const w = item(k, system); const A = actor(str);
   return resolveDamageComposition(A, w, { weaponForm: { identityKey: k, profileId } }).bonus.components.Ability ?? 0;

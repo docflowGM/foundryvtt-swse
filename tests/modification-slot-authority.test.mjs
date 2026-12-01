@@ -43,7 +43,7 @@ const armor = (system = {}, flags = {}) => ({
 });
 const equipment = (system = {}, flags = {}) => ({ id: 'e1', type: 'equipment', name: 'Test Gear', system: { upgradeSlots: 1, installedUpgrades: [], ...system }, flags });
 const custom = (partial) => ({ 'foundryvtt-swse': { customization: partial } });
-const withSwse = (swse, rest = {}) => ({ swse, ...rest });
+const withSwse = (swse, rest = {}) => ({ 'foundryvtt-swse': swse, ...rest });
 
 const ordinaryCtx = (extra = {}) => ({ canonicalWeaponLookup: canon('ordinary'), ...extra });
 const armorCtx = (stock, extra = {}) => ({ trustedClassification: trusted({ powered: false, ...(stock ? { armorStockClass: stock } : {}) }), ...extra });
@@ -492,7 +492,7 @@ check('15 strips (D16): a recorded strip is unresolved without host evidence; in
 
   // Canonical strip mirrored in legacy fields: still one unresolved adjustment, nothing double counted or certified.
   const mirrored = resolve(
-    weapon({ strippedFeatures: { damage: true } }, { ...custom({ structural: { strippedAreas: ['damage'] } }), swse: { customizationStructural: { strippedAreas: ['damage'] } } }),
+    weapon({ strippedFeatures: { damage: true } }, { 'foundryvtt-swse': { ...custom({ structural: { strippedAreas: ['damage'] } })['foundryvtt-swse'], customizationStructural: { strippedAreas: ['damage'] } } }),
     ctx
   );
   assert.equal(mirrored.adjustments.length, 1);
@@ -612,7 +612,7 @@ check('17b legacy structural evidence: legacy-only strips block, never count', (
   assertNoDefinitiveTotals(viaFlag);
   assert.deepEqual(viaFlag.unresolved.find((entry) => entry.code === 'LEGACY_STRUCTURAL_UNRECONCILED').detail.unrepresentedLegacyAreas, ['range']);
   assert.equal(viaFlag.adjustments.length, 0);
-  assert.ok(viaFlag.legacy.evidence.some((entry) => entry.field === 'flags.swse.customizationStructural' && entry.usedInTotals === false));
+  assert.ok(viaFlag.legacy.evidence.some((entry) => entry.field === 'flags.foundryvtt-swse.customizationStructural' && entry.usedInTotals === false));
 
   for (const bad of ['range', { range: true }, 3]) {
     assertNoDefinitiveTotals(resolve(weapon({}, withSwse({ customizationStructural: { strippedAreas: bad } })), ctx));
@@ -625,7 +625,7 @@ check('17c legacy structural evidence: consistent mirrors are not counted twice'
   const ctx = ordinaryCtx();
   const mirrored = weapon(
     { strippedFeatures: { damage: true, range: false } },
-    { ...custom({ structural: { strippedAreas: ['damage'] } }), swse: { customizationStructural: { strippedAreas: ['damage'] } } }
+    { 'foundryvtt-swse': { ...custom({ structural: { strippedAreas: ['damage'] } })['foundryvtt-swse'], customizationStructural: { strippedAreas: ['damage'] } } }
   );
   const state = resolve(mirrored, ctx);
   // D16: the one canonical strip is unresolved (no host evidence); the mirrors add no second adjustment.
@@ -637,7 +637,7 @@ check('17c legacy structural evidence: consistent mirrors are not counted twice'
   assert.equal(stun.adjustments.length, 1);
   assert.ok(!codes(stun.unresolved).includes('LEGACY_STRUCTURAL_UNRECONCILED'));
   assertNoDefinitiveTotals(stun);
-  const sized = resolve(weapon({}, { ...custom({ structural: { sizeIncreaseApplied: true } }), swse: { customizationStructural: { sizeIncreaseApplied: true } } }), ctx);
+  const sized = resolve(weapon({}, { 'foundryvtt-swse': { ...custom({ structural: { sizeIncreaseApplied: true } })['foundryvtt-swse'], customizationStructural: { sizeIncreaseApplied: true } } }), ctx);
   assertCertified(sized, 2);
 });
 check('17d legacy structural evidence: conflicting legacy and canonical histories block', () => {
@@ -646,7 +646,7 @@ check('17d legacy structural evidence: conflicting legacy and canonical historie
   assertNoDefinitiveTotals(differing);
   assert.deepEqual(differing.unresolved.find((entry) => entry.code === 'LEGACY_STRUCTURAL_UNRECONCILED').detail.unrepresentedLegacyAreas, ['range']);
   assert.equal(differing.adjustments.length, 1);
-  const extra = resolve(weapon({}, { ...custom({ structural: { strippedAreas: ['damage'] } }), swse: { customizationStructural: { strippedAreas: ['damage', 'range'] } } }), ctx);
+  const extra = resolve(weapon({}, { 'foundryvtt-swse': { ...custom({ structural: { strippedAreas: ['damage'] } })['foundryvtt-swse'], customizationStructural: { strippedAreas: ['damage', 'range'] } } }), ctx);
   assertNoDefinitiveTotals(extra);
   assert.deepEqual(extra.unresolved.find((entry) => entry.code === 'LEGACY_STRUCTURAL_UNRECONCILED').detail.unrepresentedLegacyAreas, ['range']);
 });
@@ -689,7 +689,7 @@ check('19 identity: ids merge only on equal instance id; key equality never merg
   assert.equal(mirrored.occupied[0].identity, 'instance-id');
   assertCertified(mirrored, 1, 1);
 
-  const keyAcross = resolve(equipment({}, { ...canonical([{ instanceId: 'a', upgradeKey: 'k' }]), swse: { gearMods: ['k'] } }), lookup);
+  const keyAcross = resolve(equipment({}, { 'foundryvtt-swse': { ...canonical([{ instanceId: 'a', upgradeKey: 'k' }])['foundryvtt-swse'], gearMods: ['k'] } }), lookup);
   assert.ok(codes(keyAcross.conflicts).includes('AMBIGUOUS_IDENTITY'));
   assert.equal(keyAcross.totals.status, 'conflicted');
   assert.equal(keyAcross.occupied.length, 2, 'candidates are listed unmerged');
@@ -718,7 +718,7 @@ check('19 identity: ids merge only on equal instance id; key equality never merg
     { canonicalWeaponLookup: canon('ordinary'), ...lookup }
   );
   assert.equal(legacyOnly.occupied.length, 1);
-  assert.equal(legacyOnly.occupied[0].representations[0].source, 'flags.swse.blasterUpgrades');
+  assert.equal(legacyOnly.occupied[0].representations[0].source, 'flags.foundryvtt-swse.blasterUpgrades');
   assertCertified(legacyOnly, 1, 1);
 });
 check('20 canonical array plus legacy-only upgrades: unproven identity, not certified', () => {
@@ -730,7 +730,7 @@ check('20 canonical array plus legacy-only upgrades: unproven identity, not cert
   assert.equal(sysOnly.occupied.length, 2);
   assert.ok(sysOnly.occupied.some((entry) => entry.identity === 'key-only'));
   const blaster = resolve(
-    weapon({}, { ...custom({ installedUpgrades: [{ instanceId: 'a', upgradeKey: 'k', slotCost: 1 }] }), swse: { blasterUpgrades: ['k'] } }),
+    weapon({}, { 'foundryvtt-swse': { ...custom({ installedUpgrades: [{ instanceId: 'a', upgradeKey: 'k', slotCost: 1 }] })['foundryvtt-swse'], blasterUpgrades: ['k'] } }),
     { canonicalWeaponLookup: canon('ordinary'), ...lookup }
   );
   assert.ok(codes(blaster.conflicts).includes('AMBIGUOUS_IDENTITY'));
@@ -837,7 +837,7 @@ check('3 lookup-confirmed legacy weapon may be classified by trusted input', () 
   assertNoDefinitiveTotals(none);
 });
 check('14 a size increase recorded in several representations counts once', () => {
-  const item = weapon({ sizeIncreaseApplied: true }, { ...custom({ structural: { sizeIncreaseApplied: true } }), swse: { customizationStructural: { sizeIncreaseApplied: true } } });
+  const item = weapon({ sizeIncreaseApplied: true }, { 'foundryvtt-swse': { ...custom({ structural: { sizeIncreaseApplied: true } })['foundryvtt-swse'], customizationStructural: { sizeIncreaseApplied: true } } });
   const state = resolve(item, ordinaryCtx());
   assert.equal(state.adjustments.length, 1);
   assert.equal(state.adjustments[0].slots, 1);
@@ -862,7 +862,7 @@ check('23 determinism: repeated calls deep-equal; shuffled input order gives ide
     { instanceId: 'i2', upgradeKey: 'b', slotCost: 0 }
   ];
   const strips = ['range', 'damage'];
-  const make = (list, areas) => weapon({}, { ...custom({ installedUpgrades: list, structural: { strippedAreas: areas } }), swse: { gearMods: ['x', 'y'] } });
+  const make = (list, areas) => weapon({}, { 'foundryvtt-swse': { ...custom({ installedUpgrades: list, structural: { strippedAreas: areas } })['foundryvtt-swse'], gearMods: ['x', 'y'] } });
   const ctx = { canonicalWeaponLookup: canon('ordinary'), ...lookup };
   const first = resolveSlotState(make(installed, strips), ctx);
   const second = resolveSlotState(make(installed, strips), ctx);

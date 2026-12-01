@@ -2,7 +2,7 @@
 // The weapon registry names the talents a weapon interacts with by display string ("Siang Lance Mastery"). The talent authority is the
 // canonical corpus (data/canonical/talents.json, canonicalIdentity = "<book>|<tree>|<name>"). This module is the one join between the two:
 //   reference side -> canonical identity (WEAPON_TALENT_IDENTITIES; validated against the corpus by tests, one row per referenced talent)
-//   owned-item side -> canonical identity: a stamp (flags.swse.canonicalTalent.identityKey) when the talent pipeline has written one,
+//   owned-item side -> canonical identity: a stamp (flags.foundryvtt-swse.canonicalTalent.identityKey) when the talent pipeline has written one,
 //                      otherwise the item's exact name ONLY where that name is unique in the corpus (the table rows are checked for that).
 // A weapon relation therefore matches by identity, never by comparing weapon-registry text with an item title.
 import { canonicalFeatSlug } from '../../utils/canonical-ability-identity.js';
@@ -28,9 +28,9 @@ export function talentIdentityOfReference(reference) {
 /** Canonical identity of an owned talent item, or null (not a talent / not one the weapon corpus references and not stamped). */
 export function canonicalTalentIdentityOf(item) {
   if (item?.type !== 'talent') return null;
-  const stamp = item?.flags?.swse?.canonicalTalent?.identityKey ?? item?.system?.canonicalTalent?.identityKey ?? null;
+  const stamp = item?.flags?.['foundryvtt-swse']?.canonicalTalent?.identityKey ?? item?.system?.canonicalTalent?.identityKey ?? null;
   if (typeof stamp === 'string' && stamp.includes('|')) return stamp;
-  // a talent carrying another stable id (flags.swse.id) is that talent; only a bare, unstamped item is joined by its (corpus-unique) name
+  // a talent carrying another stable id (flags.foundryvtt-swse.id) is that talent; only a bare, unstamped item is joined by its (corpus-unique) name
   if (canonicalFeatSlug(item) !== null) {
     const slug = canonicalFeatSlug(item);
     for (const [name, id] of BY_FOLDED_NAME) if (fold(name).replace(/[^a-z0-9]+/g, '-') === slug) return id;

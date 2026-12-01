@@ -82,7 +82,7 @@ export class LevelupShell extends ProgressionShell {
     }
 
     // Phase 2.8: Detect Beast profile (highest priority)
-    const isBeastProfile = this.actor.flags?.swse?.beastData ||
+    const isBeastProfile = this.actor.flags?.['foundryvtt-swse']?.beastData ||
                           this.progressionSession?.beastContext?.isBeast === true;
     if (isBeastProfile) {
       return 'beast';

@@ -351,7 +351,7 @@ function actorHasNamedItem(actor, names = []) {
     // Phase 5D-H: canonical ability identity first; display name only for an ability without one
     const canonicalId = canonicalFeatSlug(item);
     if (canonicalId !== null ? wanted.has(normalizeKey(canonicalId)) : wanted.has(normalizeKey(item?.name))) return true;
-    const stable = normalizeKey(item?.system?.slug ?? item?.system?.key ?? item?.flags?.swse?.stableKey ?? '');
+    const stable = normalizeKey(item?.system?.slug ?? item?.system?.key ?? item?.flags?.['foundryvtt-swse']?.stableKey ?? '');
     if (stable && wanted.has(stable)) return true;
   }
   return false;

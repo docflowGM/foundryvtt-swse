@@ -2,7 +2,7 @@
 // so the two do not form a static import cycle. FireStateStore re-exports both names unchanged.
 import { shapeOfWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-consumer.js";
 
-export const readFireState = (weapon) => weapon?.flags?.swse?.fireState ?? weapon?.getFlag?.('swse', 'fireState') ?? null;
+export const readFireState = (weapon) => weapon?.flags?.['foundryvtt-swse']?.fireState ?? weapon?.getFlag?.('foundryvtt-swse', 'fireState') ?? null;
 
 /** The owned configuration selection that decides the weapon's SHAPE (and so its required hands); nothing else, so it cannot recurse into readiness. */
 export function ownedConfigurationSelection(weapon) {

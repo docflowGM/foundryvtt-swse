@@ -4,7 +4,7 @@
 //
 // Every compatibility limitation (a rich canonical fact the legacy shape cannot carry) is recorded in LIMITATIONS and surfaced
 // per record by `projectionNotes()`. Rich structure is never flattened INTO the canonical file to suit the legacy shape; the
-// pack additionally carries flags.swse.canonicalWeapon.identityKey so the runtime resolver recovers the full record.
+// pack additionally carries flags.foundryvtt-swse.canonicalWeapon.identityKey so the runtime resolver recovers the full record.
 import { sha, stable, sortKeys, clone } from './canonical-weapons-shared.mjs';
 
 export const PROJECTION_TABLE = Object.freeze([
@@ -20,7 +20,7 @@ export const PROJECTION_TABLE = Object.freeze([
   { legacy: 'system.autofire / properties[Autofire]', canonical: 'default attack profile rateOfFire includes A', consumers: 'CombatOptionResolver', retire: '5D' },
   { legacy: 'system.attackAttribute / attackBonus / range / rangeProfile / weaponType / traits / properties / combat.* / equippable', canonical: '(carry-over of the captured production value; canonical default when none)', consumers: 'roll-config, range resolver, sheet', retire: '5D' },
   { legacy: 'system.{subtype,chassisId,constructible,baseBuildDc,baseCost,upgradeSlots,installedUpgrades}', canonical: 'production.legacySystemCapture + merged chassis overlay', consumers: 'lightsaber construction workbench', retire: 'lightsaber workbench migration' },
-  { legacy: 'flags.swse.canonicalWeapon', canonical: 'identityKey + record hash', consumers: 'WeaponRuntimeResolver, parity verifiers', retire: 'permanent' },
+  { legacy: 'flags.foundryvtt-swse.canonicalWeapon', canonical: 'identityKey + record hash', consumers: 'WeaponRuntimeResolver, parity verifiers', retire: 'permanent' },
 ]);
 
 export const LIMITATIONS = Object.freeze({
@@ -155,7 +155,7 @@ export function projectDocument(rec, corpusVersion) {
   const { system } = projectSystem(rec);
   const flags = clone(rec.production.flags ?? {});
   for (const m of rec.production.mergedFrom ?? []) for (const [ns, v] of Object.entries(m.flags ?? {})) flags[ns] = { ...(flags[ns] ?? {}), ...v };
-  flags.swse = { ...(flags.swse ?? {}), canonicalWeapon: { identityKey: rec.identityKey, recordSha256: canonicalRecordHash(rec), corpusVersion } };
+  flags['foundryvtt-swse'] = { ...(flags['foundryvtt-swse'] ?? {}), canonicalWeapon: { identityKey: rec.identityKey, recordSha256: canonicalRecordHash(rec), corpusVersion } };
   return {
     _id: rec.production.id, name: rec.canonicalName, type: 'weapon', img: rec.production.img, system,
     effects: clone(rec.production.effects ?? []), folder: rec.production.folder ?? null, sort: rec.production.sort ?? 0,

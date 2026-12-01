@@ -26,7 +26,7 @@ const nat20 = n(payload(20, 5, { targetContext: { actorId: 't1' } })); assert.eq
 const nat1 = n(payload(1, 40, { targetContext: { actorId: 't1' } })); assert.equal(nat1.context.success, false, 'natural 1 misses'); assert.equal(nat1.context.isCritical, false);
 const skill = { roll: roll(10, 20), context: { type: 'skill' }, flags: {} };
 assert.equal(n(skill), skill, 'non-attack payloads pass through untouched');
-assert.equal(hit.flags.swse.workflowContext.damage.hit, true, 'result mirrored into the workflow context');
+assert.equal(hit.flags['foundryvtt-swse'].workflowContext.damage.hit, true, 'result mirrored into the workflow context');
 
 // the monkey-patch is gone and postRoll applies the step itself
 const hotfix = fs.readFileSync('scripts/patches/combat-ui-behavior-hotfix.js', 'utf8');

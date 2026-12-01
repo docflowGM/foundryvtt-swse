@@ -27,8 +27,8 @@ export function normalizeGrappleState(value) {
 }
 
 export function getGrappleFlag(effect) {
-  return effect?.flags?.swse?.[GRAPPLE_FLAG_KEY]
-    ?? (effect?.flags?.swse?.grapple ? { state: effect.flags.swse.grapple, sourceId: effect.flags.swse.source ?? null } : null);
+  return effect?.flags?.['foundryvtt-swse']?.[GRAPPLE_FLAG_KEY]
+    ?? (effect?.flags?.['foundryvtt-swse']?.grapple ? { state: effect.flags['foundryvtt-swse'].grapple, sourceId: effect.flags['foundryvtt-swse'].source ?? null } : null);
 }
 
 function actorId(actor) {
@@ -72,7 +72,7 @@ export function getGrappleStateInfo(actor) {
       best = {
         state,
         effect,
-        sourceId: flag?.sourceId ?? effect?.flags?.swse?.source ?? null,
+        sourceId: flag?.sourceId ?? effect?.flags?.['foundryvtt-swse']?.source ?? null,
         sourceName: flag?.sourceName ?? null,
         targetId: flag?.targetId ?? actorId(actor)
       };
@@ -82,7 +82,7 @@ export function getGrappleStateInfo(actor) {
 }
 
 /**
- * Phase 5D-I-C-B: the weapon CONTROL records carried by an actor's grapple-state effects (`flags.swse.grappleState.control`). The control record is
+ * Phase 5D-I-C-B: the weapon CONTROL records carried by an actor's grapple-state effects (`flags.foundryvtt-swse.grappleState.control`). The control record is
  * not a second state store: it rides on the same ActiveEffect that is the grabbed / grappled / pinned state, so it ends when that state ends.
  * @returns {Array<{effect:object, state:string|null, control:object}>}
  */

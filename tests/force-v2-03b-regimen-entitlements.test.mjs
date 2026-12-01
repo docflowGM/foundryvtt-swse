@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -57,7 +57,7 @@ const grant = async (name, floor, now = 100000) => {
   const built = buildRegimenEntitlement({ regimenName: name, tierFloor: floor, grantId: `${regimenKeyFor(name)}-${now}`, worldTime: now });
   return built ? ActorEngine.grantRegimenEntitlement(defender, built, { now }) : { granted: false };
 };
-const ledger = () => defender.flags.swse.forcePointLedger.receipts;
+const ledger = () => defender.flags['foundryvtt-swse'].forcePointLedger.receipts;
 
 try {
   {
@@ -134,7 +134,7 @@ try {
     assert.deepEqual([ForcePointsService.authorizeSpend(defender, spendCtx(r, 'deflect')).valid], [true]);
     assert.equal(ForcePointsService.authorizeSpend(defender, { useKind: 'roll-bonus', rollDomain: 'skill.acrobatics' }).valid, false, 'the off-turn permission is not general');
     // A stored DC28 Cadence cannot be widened by editing the flag.
-    defender.flags.swse.regimenEntitlement = { ...defender.flags.swse.regimenEntitlement, tierFloor: 28 };
+    defender.flags['foundryvtt-swse'].regimenEntitlement = { ...defender.flags['foundryvtt-swse'].regimenEntitlement, tierFloor: 28 };
     assert.equal(ForcePointsService.authorizeSpend(defender, spendCtx(m, 'block')).valid, false, 'tier is re-checked against the printed contract');
     activeActor = 'defender';
     check("Vo'ren's Third Cadence DC33: off-turn and non-counting for Block/Deflect only; Sparring Practice cannot go off turn; a hand-edited tier is rejected");
@@ -142,7 +142,7 @@ try {
   {
     reset(); setCombat();
     await grant('Sparring Practice', 23);
-    const pool = () => defender.flags.swse.bonusForcePoints;
+    const pool = () => defender.flags['foundryvtt-swse'].bonusForcePoints;
     assert.equal(pool().entries[0].value, 1);
     const e = await mint(); const e2 = await mint('melee', 21); const ranged = await mint('ranged', 33);
     // Unrelated rolls and the wrong talent cannot consume the temporary point.
@@ -186,7 +186,7 @@ try {
     // Rollback keeps exact provenance.
     const back = await ActorEngine.rollbackForcePointSpend(defender, t2);
     assert.equal(back.rolledBack, true);
-    const entry = defender.flags.swse.bonusForcePoints.entries.find(e => e.id === 'sparringpractice-100000-temp');
+    const entry = defender.flags['foundryvtt-swse'].bonusForcePoints.entries.find(e => e.id === 'sparringpractice-100000-temp');
     assert.equal(entry.value, 1); assert.equal(entry.entitlement.grantId, 'sparringpractice-100000');
     // The other regimen's point cannot pay for the other talent.
     const ranged = await mint('ranged', 30);
@@ -201,7 +201,7 @@ try {
     reset();
     await ActorEngine.recordRegimenFailure(defender, regimenKeyFor('Sparring Practice'), 100000);
     const built = buildRegimenEntitlement({ regimenName: 'Sparring Practice', tierFloor: 28, grantId: 'x', worldTime: 100100 });
-    const refused = await ActorEngine.grantRegimenEntitlement(defender, built, { now: 100100, failedAt: defender.flags.swse.regimenFailures.sparringpractice });
+    const refused = await ActorEngine.grantRegimenEntitlement(defender, built, { now: 100100, failedAt: defender.flags['foundryvtt-swse'].regimenFailures.sparringpractice });
     assert.equal(refused.granted, false); assert.match(refused.reason, /failed within/);
     const other = buildRegimenEntitlement({ regimenName: 'Training Remote', tierFloor: 18, grantId: 'y', worldTime: 100100 });
     assert.equal((await ActorEngine.grantRegimenEntitlement(defender, other, { now: 100100 })).granted, true, 'another known regimen can still be attempted');
@@ -246,7 +246,7 @@ try {
       assert.equal(done.success, true);
       assert.equal(done.forcePointEntitlement.granted, true);
       assert.equal(done.forcePointEntitlement.temporaryGranted, 1);
-      assert.equal(defender.flags.swse.regimenEntitlement.expiresWorldTime, 100000 + 86400);
+      assert.equal(defender.flags['foundryvtt-swse'].regimenEntitlement.expiresWorldTime, 100000 + 86400);
       check('ForceRegimenExecutor.useRegimen records the typed entitlement and temporary point at completion');
     } finally { ActorEngine.updateEmbeddedDocuments = savedEmbedded; }
   }

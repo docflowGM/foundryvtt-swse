@@ -54,7 +54,7 @@ function mkOrphan() {
   return { id: 'orphan1', name: 'Orphan', type: 'npc', img: 'o.png',
     system: { isFollower: true, race: 'Human', level: 2, npcProfile: { kind: 'follower', owner: { actorId: null, orphaned: true } },
       progression: { followerTemplate: 'aggressive', followerChoices: { speciesName: 'Human' }, isFollower: true } },
-    flags: { swse: { follower: { isFollower: true, orphaned: true, templateType: 'aggressive', ownerId: null } } }, ownership: {},
+    flags: { 'foundryvtt-swse': { follower: { isFollower: true, orphaned: true, templateType: 'aggressive', ownerId: null } } }, ownership: {},
     getFlag() { return undefined; } };
 }
 const slot = { id: 'slot1', talentName: 'Armored Defense', talentItemId: 'tal1', talentTreeId: 'tree1', dependentKind: 'follower' };
@@ -161,7 +161,7 @@ await check('transfer: successful behaviour is unchanged (link runs once, succes
 
 await check('transfer: a follower with no template/species skips the update and links, as before', async () => {
   const s = install({ updateReturns: true });
-  s.follower.system.progression.followerTemplate = undefined; s.follower.flags.swse.follower.templateType = undefined;
+  s.follower.system.progression.followerTemplate = undefined; s.follower.flags['foundryvtt-swse'].follower.templateType = undefined;
   const r = await attempt(s.follower, s.newOwner);
   assert.equal(s.calls.update, 0);
   assert.equal(s.calls.link, 1);
@@ -176,7 +176,7 @@ function installRepair(outcomes) {
   const calls = { update: [], optionsSeen: [] };
   const followers = outcomes.map((o, i) => ({ id: `rf${i}`, name: `Follower ${i}`, type: 'npc',
     system: { isFollower: true, race: 'Human', level: 2, npcProfile: { kind: 'follower', owner: { actorId: 'o1' } }, progression: { followerTemplate: 'aggressive', followerChoices: {} } },
-    flags: { swse: { follower: { isFollower: true, ownerId: 'o1', templateType: 'aggressive' } } }, getFlag() { return undefined; } }));
+    flags: { 'foundryvtt-swse': { follower: { isFollower: true, ownerId: 'o1', templateType: 'aggressive' } } }, getFlag() { return undefined; } }));
   FollowerCreator.updateFollowerFromMutation = async (follower, mutation, options = {}) => {
     calls.update.push(follower.id); calls.optionsSeen.push(options);
     const o = outcomes[followers.indexOf(follower)];

@@ -9,7 +9,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
  * - Soft commitments to archetypes and target classes
  * - Commitment decay on levelup
  *
- * All state is stored in actor.flags.swse.mentorMemory[mentorId]
+ * All state is stored in actor.flags.foundryvtt-swse.mentorMemory[mentorId]
  */
 
 /**
@@ -88,7 +88,7 @@ export function getMentorMemory(actor, mentorId) {
 
 /**
  * Set mentor memory for a specific mentor and actor
- * Persists to actor.flags.swse.mentorMemories[mentorId]
+ * Persists to actor.flags.foundryvtt-swse.mentorMemories[mentorId]
  *
  * @param {Actor} actor - The actor
  * @param {string} mentorId - The mentor ID

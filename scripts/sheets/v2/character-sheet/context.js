@@ -104,7 +104,7 @@ export function buildAttributesViewModel(actor) {
  */
 export function buildIdentityViewModel(actor) {
   const system = actor.system ?? {};
-  const flags = actor.flags?.swse?.character ?? {};
+  const flags = actor.flags?.['foundryvtt-swse']?.character ?? {};
   const derived = system.derived ?? {};
   const identity = derived.identity ?? {};
 

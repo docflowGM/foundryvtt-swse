@@ -48,7 +48,7 @@ function seededWookiee() {
     await selectSpecies(actor, 'Wookiee');
     actor.items.push(speciesItem('sp-old', 'Wookiee'));
     actor.items.push({ id: 'blaster', type: 'weapon', name: 'Blaster Pistol', flags: {} });
-    actor.flags.swse.userNote = 'keep';
+    actor.flags['foundryvtt-swse'].userNote = 'keep';
     return actor;
   })();
 }
@@ -74,7 +74,7 @@ for (const [failAt, failAfter] of [['delete', false], ['create', false], ['updat
   await applySpeciesPlanWithRollback({ actor, engine: makeEngine(actor), mutations, newSpeciesItemData: dropData('Human'), replaceItemIds: ['sp-old'] });
   assert.deepEqual(actor.items.filter(i => i.type === 'species').map(i => i.name), ['Human']);
   assert.ok(actor.items.some(i => i.id === 'blaster'));
-  assert.equal(actor.flags.swse.userNote, 'keep');
+  assert.equal(actor.flags['foundryvtt-swse'].userNote, 'keep');
   const fresh = makeActor(); await selectSpecies(fresh, 'Human');
   assert.deepEqual(speciesFootprint(actor), speciesFootprint(fresh));
 }

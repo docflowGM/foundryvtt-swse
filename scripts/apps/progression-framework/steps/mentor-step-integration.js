@@ -293,8 +293,8 @@ function _actorPrimaryClassName(actor) {
     || _classNameFrom(actor?.system?.class)
     || _readFlag(actor, 'foundryvtt-swse', 'startingClass')
     || _readFlag(actor, 'foundryvtt-swse', 'level1Class')
-    || _readFlag(actor, 'swse', 'startingClass')
-    || _readFlag(actor, 'swse', 'level1Class')
+    || _readFlag(actor, 'foundryvtt-swse', 'startingClass')
+    || _readFlag(actor, 'foundryvtt-swse', 'level1Class')
     || null;
 }
 

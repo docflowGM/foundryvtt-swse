@@ -3,7 +3,7 @@
  *
  * One pure, read-only display model shared by the Vehicle sheet and the Asset Bay. It reads ONLY:
  *   - getVehicleRuntimeProjection()/classifyVehicleActorRuntime()  (published identity, sealed ledger)
- *   - flags.swse.vehicleConstruction (sealed record, digest-verified)
+ *   - flags.foundryvtt-swse.vehicleConstruction (sealed record, digest-verified)
  *   - system.hp / system.shields (current state)
  *   - the published unused-EP table (data/canonical/vehicles/construction/unused-emplacement-points.json)
  * It never reads system.hull, system.installedSystems or system.weapons as evidence, never writes, and never
@@ -242,7 +242,7 @@ export function buildVehicleSchemaViewModel(actor, options = {}) {
   if (assessment.kind === 'canonical') {
     const p = getVehicleRuntimeProjection(actor);
     const { source, published, installed } = p;
-    const record = flags.swse.universalVehicleSource.source;
+    const record = flags['foundryvtt-swse'].universalVehicleSource.source;
     const supported = hasStarshipScale(published);
     const entries = installed.modifications.map(entryView);
     const shipyard = shipyardView({ record, flags, key: source.sourceEntryKey, catalog: options.catalog ?? null, entries: installed.modifications, supported,
@@ -272,7 +272,7 @@ export function buildVehicleSchemaViewModel(actor, options = {}) {
   }
 
   // custom / scratch vehicle: never presented as a published record.
-  const cons = flags.swse?.vehicleConstruction;
+  const cons = flags['foundryvtt-swse']?.vehicleConstruction;
   const verified = !!cons && verifyConstructionRecord(cons);
   if (verified) {
     const c = cons;
@@ -328,8 +328,8 @@ function shipyardView({ record, flags, key, catalog, entries, supported, canAct 
     ? [...catalog.values()].filter(c => c.certification?.status === 'MECHANIC_SPECIFIED' && !effectInstallability({ catalogEntry: c, record, entries }).length)
       .map(c => ({ id: c.id, name: c.name, category: c.category, ep: c.emplacementPoints, requiresGmMount: EFFECTS[c.id]?.kind === 'weapon' })).sort((a, b) => a.name.localeCompare(b.name))
     : [];
-  // WE-L1: installed ammunition launchers with the state of their ledger (flags.swse.vehicleAmmunition, keyed by installation id)
-  const ammo = flags?.swse?.vehicleAmmunition ?? {};
+  // WE-L1: installed ammunition launchers with the state of their ledger (flags.foundryvtt-swse.vehicleAmmunition, keyed by installation id)
+  const ammo = flags?.['foundryvtt-swse']?.vehicleAmmunition ?? {};
   const launchers = (entries ?? []).filter(e => e?.executable === true && EFFECTS[e.catalogId]?.ammunition).map(e => {
     const a = EFFECTS[e.catalogId].ammunition, l = ammo[e.installId] ?? null;
     const loaded = l?.loaded ?? 0, reserve = l?.reserve ?? 0;

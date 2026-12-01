@@ -40,7 +40,7 @@ function existingKeySet(actor) {
 
 function existingSessionMarkerSet(actor) {
   return new Set((actor?.items || []).map((item) => {
-    const meta = item.flags?.swse?.progression;
+    const meta = item.flags?.['foundryvtt-swse']?.progression;
     if (!meta?.sourceSession || !meta?.selectionKey || !meta?.selectionId) return null;
     return `${meta.sourceSession}::${meta.selectionKey}::${meta.selectionId}::${meta.countIndex || 0}`;
   }).filter(Boolean));
@@ -70,8 +70,8 @@ function getForcePowerMasteryChoice(entry = {}) {
     entry?.system?.forcePowerMastery,
     entry?.system?.choice,
     entry?.system?.selectedChoice,
-    entry?.flags?.swse?.forcePowerMastery,
-    entry?.flags?.swse?.progression?.forcePowerMastery,
+    entry?.flags?.['foundryvtt-swse']?.forcePowerMastery,
+    entry?.flags?.['foundryvtt-swse']?.progression?.forcePowerMastery,
     entry?.flags?.['foundryvtt-swse']?.forcePowerMastery,
   ].filter(Boolean);
   for (const candidate of candidates) {
@@ -104,8 +104,8 @@ function normalizePendingForceEntry(entry = {}, fallback = {}) {
   return {
     id: entry?.id || entry?._id || entry?.uuid || fallback?.id || fallback?._id || fallback?.uuid || null,
     name,
-    selectionId: entry?.selectionId || fallback?.selectionId || entry?.flags?.swse?.progression?.selectionId || null,
-    sourceSession: entry?.sourceSession || fallback?.sourceSession || entry?.flags?.swse?.progression?.sourceSession || null,
+    selectionId: entry?.selectionId || fallback?.selectionId || entry?.flags?.['foundryvtt-swse']?.progression?.selectionId || null,
+    sourceSession: entry?.sourceSession || fallback?.sourceSession || entry?.flags?.['foundryvtt-swse']?.progression?.sourceSession || null,
     source: entry?.source || fallback?.source || 'force-plan-builder',
   };
 }
@@ -153,7 +153,7 @@ function acquisitionMetaFor(rawEntry, domainKey, sessionId, selectionIdentity) {
 
 function progressionFlagsFor(domainKey, rawEntry, sessionId, selectionIdentity, idx) {
   return {
-    swse: {
+    'foundryvtt-swse': {
       progression: {
         sourceSession: sessionId,
         selectionKey: domainKey,
@@ -281,7 +281,7 @@ export class ForcePlanBuilder {
           });
           if (forcePowerMasteryChoice) {
             baseItem.flags = mergeObject(baseItem.flags || {}, {
-              swse: { forcePowerMastery: forcePowerMasteryChoice },
+              'foundryvtt-swse': { forcePowerMastery: forcePowerMasteryChoice },
             }, { inplace: false, recursive: true });
           }
 

@@ -42,7 +42,7 @@ test('no ordinary update may persist a state that makes the runtime projection t
     { system: { shields: { value: 0 } } }, { system: { shields: { value: 15 } } },
     { name: 'Red Five' }, { img: 'x.webp' }, { system: { notes: 'n' } },
     { system: { crewPositions: { pilot: { id: 'a', name: 'Luke' } } } },
-    { flags: { swse: { vehicleInstallations: [] } } }, { 'flags.other.x': 1 }
+    { flags: { 'foundryvtt-swse': { vehicleInstallations: [] } } }, { 'flags.other.x': 1 }
   ];
   for (const changes of ok) { assert.equal(allowed(a, changes), true, JSON.stringify(changes)); assert.ok(persistsValid(a, changes), JSON.stringify(changes)); }
 });
@@ -79,9 +79,9 @@ test('non-vehicles and custom vehicles are untouched by the guard', () => {
 });
 
 test('applyChangesToCopy handles dotted keys, nested objects and deletions without touching the original', () => {
-  const src = { system: { a: { b: 1 }, keep: 1 }, flags: { swse: { x: 1 } } };
-  const out = applyChangesToCopy(src, { 'system.a.b': 2, system: { added: 3 }, flags: { swse: { '-=x': null } } });
-  assert.deepEqual(out, { system: { a: { b: 2 }, keep: 1, added: 3 }, flags: { swse: {} } });
+  const src = { system: { a: { b: 1 }, keep: 1 }, flags: { 'foundryvtt-swse': { x: 1 } } };
+  const out = applyChangesToCopy(src, { 'system.a.b': 2, system: { added: 3 }, flags: { 'foundryvtt-swse': { '-=x': null } } });
+  assert.deepEqual(out, { system: { a: { b: 2 }, keep: 1, added: 3 }, flags: { 'foundryvtt-swse': {} } });
   assert.equal(src.system.a.b, 1);
 });
 
@@ -89,11 +89,11 @@ test('verification is not cached: an in-place mutation of an already verified re
   const a = make();
   assert.ok(getVerifiedPublishedRecord(a));
   assert.ok(getVerifiedPublishedRecord(a), 'second call on the same object also verifies');
-  a.flags.swse.universalVehicleSource.source.durability.hitPoints = 1; // same object, mutated in place
+  a.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints = 1; // same object, mutated in place
   assert.equal(getVerifiedPublishedRecord(a), null);
   assert.throws(() => getVehicleRuntimeProjection(a), /UNIVERSAL_VEHICLE_SOURCE_INVALID/);
   const b = make(); getVerifiedPublishedRecord(b);
-  b.flags.swse.canonicalPublication.sourceEntryKey = 'other'; // identity drift after a verified call
+  b.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey = 'other'; // identity drift after a verified call
   assert.equal(getVerifiedPublishedRecord(b), null);
 });
 

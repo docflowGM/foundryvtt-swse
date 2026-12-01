@@ -49,7 +49,7 @@ const stanceMode = () => { try { return game?.settings?.get?.('foundryvtt-swse',
 
 const EFFECT_BACKED_STATES = Object.freeze({ 'fight-defensively': 'fighting-defensively', 'total-defense': 'total-defense' });
 const effectKeyFor = (id) => EFFECT_BACKED_STATES[id] ?? null;
-const hasStanceEffect = (actor, key) => Array.from(actor?.effects ?? []).some((e) => e?.flags?.swse?.combatAction === key);
+const hasStanceEffect = (actor, key) => Array.from(actor?.effects ?? []).some((e) => e?.flags?.['foundryvtt-swse']?.combatAction === key);
 
 function stateFlagRoot(actor) {
   return actor?.flags?.['foundryvtt-swse']?.combatFeatures?.activeStates ?? {};

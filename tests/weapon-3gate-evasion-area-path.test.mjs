@@ -31,7 +31,7 @@ RollEngine.safeRoll = async (f) => ({ total: 2, formula: f, dice: [{ results: [{
 SWSEChat.postRoll = async (p) => { posted.push(p); return {}; };
 AmmoSystem.spendForWorkflow = async () => ({ success: true, spent: false });
 ActionEconomyConsumption.spend = async () => ({ allowed: true, committed: true, rollback: async () => {} });
-const target = (system = {}) => ({ id: 't', name: 'T', type: 'character', flags: { swse: {} }, effects: [], items: col([]), getFlag() {},
+const target = (system = {}) => ({ id: 't', name: 'T', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() {},
   system: { size: 'medium', hp: { value: 50, max: 50 }, conditionTrack: { current: 0 }, ...system, derived: { defenses: { reflex: { total: 30 }, fortitude: { total: 12 }, will: { total: 10 } }, damageThreshold: 20 } } });
 const attackWorkflow = async (key, name) => {
   const w = F.readiedWeapon('g1', { key, wielded: 'one-handed', appendageIds: ['natural-arm-1'], system: { weaponCategory: 'ranged' } }); w.name = name;

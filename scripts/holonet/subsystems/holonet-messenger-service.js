@@ -2269,7 +2269,7 @@ export class HolonetMessengerService {
         const equipped = item.system?.equipped === true
           || item.system?.isEquipped === true
           || item.system?.equippable?.equipped === true
-          || item.flags?.swse?.equipped === true;
+          || item.flags?.['foundryvtt-swse']?.equipped === true;
         const summaryParts = [
           category,
           quantity > 1 ? `Qty ${quantity}` : 'Qty 1',
@@ -5350,8 +5350,8 @@ export class HolonetMessengerService {
         const data = item.toObject ? item.toObject() : foundry.utils.deepClone(item);
         delete data._id;
         data.flags ??= {};
-        data.flags.swse ??= {};
-        data.flags.swse.holonetGrant = { source, threadId: thread?.id ?? null, uuid, grantedAt: nowIso(), requesterId };
+        data.flags['foundryvtt-swse'] ??= {};
+        data.flags['foundryvtt-swse'].holonetGrant = { source, threadId: thread?.id ?? null, uuid, grantedAt: nowIso(), requesterId };
         createData.push(data);
         createdNames.push(item.name || data.name || 'Item');
       } catch (err) {
@@ -7395,8 +7395,8 @@ export class HolonetMessengerService {
       const data = foundry.utils.deepClone(entry.data || (sourceItem.toObject ? sourceItem.toObject() : sourceItem));
       delete data._id;
       data.flags ??= {};
-      data.flags.swse ??= {};
-      data.flags.swse.holonetTransfer = { source: 'holonet-owned-item-transfer', threadId: thread.id, transferId: transfer.id, fromActorId: sourceActor.id, grantedAt: nowIso(), requesterId };
+      data.flags['foundryvtt-swse'] ??= {};
+      data.flags['foundryvtt-swse'].holonetTransfer = { source: 'holonet-owned-item-transfer', threadId: thread.id, transferId: transfer.id, fromActorId: sourceActor.id, grantedAt: nowIso(), requesterId };
       setItemQuantityOnData(data, requestedQty);
       createData.push(data);
       names.push(`${sourceItem.name} x${requestedQty}`);
@@ -7516,8 +7516,8 @@ export class HolonetMessengerService {
         const data = item.toObject ? item.toObject() : foundry.utils.deepClone(item);
         delete data._id;
         data.flags ??= {};
-        data.flags.swse ??= {};
-        data.flags.swse.holonetGrant = { source, threadId: thread.id, uuid, grantedAt: nowIso(), requesterId };
+        data.flags['foundryvtt-swse'] ??= {};
+        data.flags['foundryvtt-swse'].holonetGrant = { source, threadId: thread.id, uuid, grantedAt: nowIso(), requesterId };
         createData.push(data);
         createdNames.push(item.name || 'Item');
       } catch (err) {

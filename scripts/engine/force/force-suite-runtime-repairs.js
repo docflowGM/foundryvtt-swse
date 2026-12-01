@@ -37,7 +37,7 @@ function encounterId() {
 function readTelepathicIntruderState(actor) {
   return actor?.getFlag?.('foundryvtt-swse', 'telepathicIntruder')
     ?? actor?.flags?.['foundryvtt-swse']?.telepathicIntruder
-    ?? actor?.flags?.swse?.telepathicIntruder
+    ?? actor?.flags?.['foundryvtt-swse']?.telepathicIntruder
     ?? null;
 }
 

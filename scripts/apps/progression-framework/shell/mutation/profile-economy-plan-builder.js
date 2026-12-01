@@ -48,10 +48,10 @@ export async function compileProfileEquipmentItems({ economy, sessionId = 'unkno
     spec.system = { ...(spec.system || {}), quantity: entry.qty };
     spec.flags = {
       ...(spec.flags || {}),
-      swse: {
-        ...((spec.flags || {}).swse || {}),
+      'foundryvtt-swse': {
+        ...((spec.flags || {})['foundryvtt-swse'] || {}),
         progression: {
-          ...(((spec.flags || {}).swse || {}).progression || {}),
+          ...(((spec.flags || {})['foundryvtt-swse'] || {}).progression || {}),
           sourceSession: sessionId,
           selectionKey: 'galactic-profile-equipment',
           selectionId: entry.itemId,

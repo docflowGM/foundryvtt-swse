@@ -341,7 +341,7 @@ function buildVehicleTypeFlags(system = {}) {
 }
 
 function buildVehicleResourceStrip(actor, panels, typeFlags, parsedCargo) {
-  const printed=actor?.flags?.swse?.universalVehicleSource?.source;
+  const printed=actor?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source;
   const canonicalSR = printed?.recordType === 'vehicle-source-entry' ? describeShield(
     getVehicleRuntimeProjection(actor).published, actor?.system?.shields) : null;
   const unknownPublishedSR = canonicalSR ? canonicalSR.max === null && canonicalSR.state !== 'explicit-zero' : false;
@@ -1303,7 +1303,7 @@ export function buildVehicleSheetContext(actor, rawContext, options = {}) {
     sourceKey: source.sourceEntryKey,
     book: source.book,
     page: source.page,
-    printedType: actor?.flags?.swse?.universalVehicleSource?.source?.publication?.printedTypeLine ?? '',
+    printedType: actor?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source?.publication?.printedTypeLine ?? '',
     shieldStatus: shieldFact?.state === 'unknown'
       ? 'SR unknown in published source'
       : shieldFact?.state === 'explicit-zero'

@@ -27,14 +27,14 @@ const GM = { isGM: true, id: 'gm1' };
 class Items extends Map { [Symbol.iterator]() { return this.values(); } get contents() { return [...this.values()]; } filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); } }
 
 function launcherDoc() {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === ARC));
-  const src = d.flags.swse.universalVehicleSource.source;
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === ARC));
+  const src = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = src.armament.firingGroups.find(x => x.label === 'proton torpedoes');
   g.specialNotes = g.specialNotes.replace('"hardwareCount":"SOURCE_SILENT_CONFIRMED"', '"hardwareCount":1');
-  d.flags.swse.universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
+  d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
   return d;
 }
-const doc = launcherDoc(), record = doc.flags.swse.universalVehicleSource.source;
+const doc = launcherDoc(), record = doc.flags['foundryvtt-swse'].universalVehicleSource.source;
 const groups = () => assessStockWeaponGroups(record).groups;
 let seq = 0;
 function vehicle({ credits = 100000 } = {}) {
@@ -69,7 +69,7 @@ test('RULE ON (default): a new stock launcher starts with its published payload 
   const { v, owner } = vehicle();
   const plan = sync(v);                                         // included defaults to true
   createItems(v, plan.create);
-  const l = launcher(v).flags.swse.vehicleAmmo;
+  const l = launcher(v).flags['foundryvtt-swse'].vehicleAmmo;
   assert.deepEqual([l.payload, l.loaded, l.reserve, l.initial], [6, 3, 3, undefined]);
   assert.equal(L.validateLedger(l, groups().find(g => g.label === 'proton torpedoes').ammunition).ok, true);
   assert.equal(owner.system.credits, 100000, 'the initial ammunition costs the player nothing');
@@ -78,7 +78,7 @@ test('RULE ON (default): a new stock launcher starts with its published payload 
 test('RULE OFF: a new stock launcher starts empty; its initial ammunition is bought at the published price; nothing is invented', async () => {
   const { v, owner } = vehicle();
   createItems(v, sync(v, { included: false }).create);
-  const l = launcher(v).flags.swse.vehicleAmmo;
+  const l = launcher(v).flags['foundryvtt-swse'].vehicleAmmo;
   assert.deepEqual([l.payload, l.loaded, l.reserve, l.initial], [0, 0, 0, 'purchased']);
   const fam = groups().find(g => g.label === 'proton torpedoes').ammunition;
   assert.equal(L.validateLedger(l, fam).ok, true);
@@ -88,7 +88,7 @@ test('RULE OFF: a new stock launcher starts empty; its initial ammunition is bou
   assert.deepEqual([offer.canBuy, offer.unitPrice, offer.loaded, offer.reserve], [true, 800, 0, 0]);
   const r = await VehicleInstallationService.purchaseLauncherAmmunition({ ownerActor: owner, vehicle: v, launcherKey: offer.launcherKey, units: 4 });
   assert.equal(r.success, true, JSON.stringify(r));
-  const after = launcher(v).flags.swse.vehicleAmmo;
+  const after = launcher(v).flags['foundryvtt-swse'].vehicleAmmo;
   assert.deepEqual([after.payload, after.bought, after.reserve, after.loaded, owner.system.credits, r.cost], [4, 4, 4, 0, 100000 - 3200, 3200]);
   assert.equal(L.validateLedger(after, fam).ok, true);
 });
@@ -97,14 +97,14 @@ test('NO REFILL: an existing launcher is never changed by resync, replacement, a
   for (const [first, second] of [[true, false], [false, true]]) {
     const { v } = vehicle();
     createItems(v, sync(v, { included: first }).create);
-    const before = structuredClone(launcher(v).flags.swse.vehicleAmmo);
+    const before = structuredClone(launcher(v).flags['foundryvtt-swse'].vehicleAmmo);
     const again = sync(v, { included: second });
     assert.deepEqual([again.create.length, again.deleteIds.length], [0, 0], 'resync with the other rule setting changes nothing');
     // a stale managed Item is replaced: the valid ledger is carried over
     const it = launcher(v); it.name = 'tampered name';
     const repl = sync(v, { included: second });
     assert.equal(repl.create.length, 1);
-    assert.deepEqual(repl.create[0].flags.swse.vehicleAmmo, before, 'replacement carries the existing ledger');
+    assert.deepEqual(repl.create[0].flags['foundryvtt-swse'].vehicleAmmo, before, 'replacement carries the existing ledger');
   }
 });
 
@@ -116,7 +116,7 @@ test('ISSUED MARKER: a launcher whose initial ammunition was issued is never iss
   const issued = new Set(plan.issueKeys);
   v.items.clear();                                              // the Item is gone (deleted by hand): no ledger to carry
   const back = sync(v, { issued });
-  const l = back.create.find(d => d.name === 'proton torpedoes').flags.swse.vehicleAmmo;
+  const l = back.create.find(d => d.name === 'proton torpedoes').flags['foundryvtt-swse'].vehicleAmmo;
   assert.deepEqual([l.payload, l.loaded, l.initial], [0, 0, 'purchased'], 'it comes back EMPTY, not full');
   assert.equal(issuedKeyOf('a.b|single'), 'a%2Eb|single');
 });
@@ -126,7 +126,7 @@ test('GM-CONFIGURED payload is the GM\'s own allocation and does not depend on t
   const gmGroup = { ...g, ammunition: { ...g.ammunition, gmConfigured: true, launchers: 2, initialLoaded: 4, allocation: 'gm-configured' } };
   for (const included of [true, false]) {
     const data = buildStockWeaponItemData(record, gmGroup, 'single', { included });
-    assert.deepEqual([data.flags.swse.vehicleAmmo.loaded, data.flags.swse.vehicleAmmo.launchers, data.flags.swse.vehicleAmmo.allocation], [4, 2, 'gm-configured'], `rule ${included}`);
+    assert.deepEqual([data.flags['foundryvtt-swse'].vehicleAmmo.loaded, data.flags['foundryvtt-swse'].vehicleAmmo.launchers, data.flags['foundryvtt-swse'].vehicleAmmo.allocation], [4, 2, 'gm-configured'], `rule ${included}`);
   }
 });
 
@@ -151,26 +151,26 @@ test('RELOAD PRICING + ROLLBACK: later purchases pay the published price; insuff
   const { v, owner } = vehicle({ credits: 1000 });
   createItems(v, sync(v).create);
   const key = `stock:${launcher(v).id}`;
-  const snapshot = structuredClone(launcher(v).flags.swse.vehicleAmmo);
+  const snapshot = structuredClone(launcher(v).flags['foundryvtt-swse'].vehicleAmmo);
   for (let i = 0; i < 5; i++) { ammunitionOffers(v); await VehicleAmmunitionService.canLaunch(v, launcher(v)); }          // reading / opening the sheet creates nothing
-  assert.deepEqual(launcher(v).flags.swse.vehicleAmmo, snapshot);
+  assert.deepEqual(launcher(v).flags['foundryvtt-swse'].vehicleAmmo, snapshot);
   const poor = await VehicleInstallationService.purchaseLauncherAmmunition({ ownerActor: owner, vehicle: v, launcherKey: key, units: 2 });     // 1600 > 1000
   assert.deepEqual([poor.success, poor.reasons], [false, ['INSUFFICIENT_CREDITS']]);
-  assert.deepEqual([launcher(v).flags.swse.vehicleAmmo, owner.system.credits], [snapshot, 1000]);
+  assert.deepEqual([launcher(v).flags['foundryvtt-swse'].vehicleAmmo, owner.system.credits], [snapshot, 1000]);
   failAsset = true;
   const broken = await VehicleInstallationService.purchaseLauncherAmmunition({ ownerActor: owner, vehicle: v, launcherKey: key, units: 1 });
   failAsset = false;
   assert.equal(broken.success, false);
-  assert.deepEqual([launcher(v).flags.swse.vehicleAmmo, owner.system.credits], [snapshot, 1000], 'credits and ledger rolled back together');
+  assert.deepEqual([launcher(v).flags['foundryvtt-swse'].vehicleAmmo, owner.system.credits], [snapshot, 1000], 'credits and ledger rolled back together');
   const ok = await VehicleInstallationService.purchaseLauncherAmmunition({ ownerActor: owner, vehicle: v, launcherKey: key, units: 1 });
-  assert.deepEqual([ok.success, ok.cost, owner.system.credits, launcher(v).flags.swse.vehicleAmmo.reserve, launcher(v).flags.swse.vehicleAmmo.loaded], [true, 800, 200, snapshot.reserve + 1, snapshot.loaded]);
+  assert.deepEqual([ok.success, ok.cost, owner.system.credits, launcher(v).flags['foundryvtt-swse'].vehicleAmmo.reserve, launcher(v).flags['foundryvtt-swse'].vehicleAmmo.loaded], [true, 800, 200, snapshot.reserve + 1, snapshot.loaded]);
   // a stranger cannot buy for this vehicle; a missing ledger is never initialized by a purchase
   globalThis.game.user.isGM = false;
   assert.deepEqual((await VehicleInstallationService.purchaseLauncherAmmunition({ ownerActor: { id: 'stranger' }, vehicle: v, launcherKey: key, units: 1 })).reasons, ['OWNER_VEHICLE_NOT_ASSOCIATED']);
   globalThis.game.user.isGM = true;
-  delete launcher(v).flags.swse.vehicleAmmo;
+  delete launcher(v).flags['foundryvtt-swse'].vehicleAmmo;
   assert.deepEqual((await VehicleInstallationService.purchaseLauncherAmmunition({ ownerActor: owner, vehicle: v, launcherKey: key, units: 1 })).reasons, ['AMMO_LEDGER_MISSING_OR_ALLOCATION_REQUIRED']);
-  assert.equal(launcher(v).flags?.swse?.vehicleAmmo, undefined, 'the purchase did not create a ledger');
+  assert.equal(launcher(v).flags?.['foundryvtt-swse']?.vehicleAmmo, undefined, 'the purchase did not create a ledger');
 });
 
 test('SHEET (GM): a launcher that started without its published ammunition shows a no-charge grant control; a launcher that started full does not', async () => {

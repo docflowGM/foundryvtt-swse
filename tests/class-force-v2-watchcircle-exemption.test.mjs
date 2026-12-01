@@ -23,16 +23,16 @@ const calls = [];
 const saved = { updateActor: ActorEngine.updateActor, spendForcePoints: ActorEngine.spendForcePoints };
 ActorEngine.updateActor = async (actor, update) => { calls.push(['updateActor', update]); for (const [p, v] of Object.entries(update)) { const k = p.split('.'); let o = actor; for (const x of k.slice(0, -1)) o = o[x]; o[k.at(-1)] = v; } return actor; };
 ActorEngine.spendForcePoints = async () => { calls.push(['spendForcePoints']); throw new Error('must not be called'); };
-const mk = (fp, bonus = 3) => ({ id: 'w', name: 'W', system: { forcePoints: { value: fp, max: 5 } }, flags: { swse: { bonusForcePoints: { value: bonus, entries: [{ id: 'b', value: bonus }] } } } });
+const mk = (fp, bonus = 3) => ({ id: 'w', name: 'W', system: { forcePoints: { value: fp, max: 5 } }, flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus, entries: [{ id: 'b', value: bonus }] } } } });
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 try {
   { const a = mk(3); const r = await Cls._spendNormalForcePoint(a);
     assert.equal(r.spent, 1); assert.equal(a.system.forcePoints.value, 2);
-    assert.equal(a.flags.swse.bonusForcePoints.value, 3, 'temporary/bonus points are never touched');
+    assert.equal(a.flags['foundryvtt-swse'].bonusForcePoints.value, 3, 'temporary/bonus points are never touched');
     assert.ok(!calls.some((c) => c[0] === 'spendForcePoints'), 'no V2 spend (printed: does not count as spending a Force Point)');
-    assert.equal(a.flags.swse.forcePointLedger, undefined, 'no V2 receipt, so no round-cap count and no Temptation trigger');
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger, undefined, 'no V2 receipt, so no round-cap count and no Temptation trigger');
     ok('subtracts exactly one NORMAL point, ignores bonus points, creates no V2 receipt'); }
-  { const a = mk(0, 4); await assert.rejects(() => Cls._spendNormalForcePoint(a), /normal Force Point/); assert.equal(a.flags.swse.bonusForcePoints.value, 4); ok('with no normal point it refuses even when temporary points exist'); }
+  { const a = mk(0, 4); await assert.rejects(() => Cls._spendNormalForcePoint(a), /normal Force Point/); assert.equal(a.flags['foundryvtt-swse'].bonusForcePoints.value, 4); ok('with no normal point it refuses even when temporary points exist'); }
   // transfer reconciliation with injected failures (the ally write can fail before applying, or apply and then throw)
   const mkA = (id, fp) => ({ ...mk(fp), id, name: id });
   const injectOnAlly = (mode) => { ActorEngine.updateActor = async (actor, update) => {

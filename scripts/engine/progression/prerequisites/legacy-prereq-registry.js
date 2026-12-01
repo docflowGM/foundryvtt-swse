@@ -170,8 +170,8 @@ export function getActorSpeciesNames(actor, pending = {}) {
 export function actorIsDroidLike(actor, pending = {}) {
   if (isDroidProgressionActor(actor, pending)) return true;
   if (actor?.system?.isDroid === true) return true;
-  if (actor?.flags?.swse?.isDroid === true || actor?.flags?.foundryvttSwse?.isDroid === true) return true;
-  if (actor?.getFlag?.('foundryvtt-swse', 'isDroid') === true || actor?.getFlag?.('swse', 'isDroid') === true) return true;
+  if (actor?.flags?.['foundryvtt-swse']?.isDroid === true || actor?.flags?.foundryvttSwse?.isDroid === true) return true;
+  if (actor?.getFlag?.('foundryvtt-swse', 'isDroid') === true || actor?.getFlag?.('foundryvtt-swse', 'isDroid') === true) return true;
   if (actor?.system?.type === 'droid' || actor?.type === 'droid') return true;
   if (actor?.system?.noConstitution === true || actor?.system?.droidSystems) return true;
   if (actor?.system?.droidDegree || actor?.system?.degree) return true;

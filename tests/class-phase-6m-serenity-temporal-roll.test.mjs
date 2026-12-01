@@ -6,7 +6,7 @@ import {
   serenityNatural20Eligible,serenityConsumedState
 } from '../scripts/engine/progression/utils/serenity-state.js';
 const combat={id:'enc-1',started:true,round:4};
-const actor = (state=null)=>({id:'master',flags:{swse:{classFeatures:{jediMaster:{serenity:state}}}}});
+const actor = (state=null)=>({id:'master',flags:{'foundryvtt-swse':{classFeatures:{jediMaster:{serenity:state}}}}});
 const read = p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
 test('enter full-round, remain aware in trance, exit swift, first qualifying NEXT round',()=>{
@@ -14,14 +14,14 @@ test('enter full-round, remain aware in trance, exit swift, first qualifying NEX
   const entered=planSerenityTransition(a,combat,'enter');
   assert.equal(entered.allowed,true);
   assert.equal(entered.actionType,'full-round');
-  a.flags.swse.classFeatures.jediMaster.serenity=entered.next;
+  a.flags['foundryvtt-swse'].classFeatures.jediMaster.serenity=entered.next;
   assert.equal(serenityTranceActive(a,combat),true);
   assert.equal(planSerenityTransition(a,combat,'enter').allowed,false);
   const exited=planSerenityTransition(a,combat,'exit');
   assert.equal(exited.allowed,true);
   assert.equal(exited.actionType,'swift');
   assert.equal(exited.next.eligibleRound,5);
-  a.flags.swse.classFeatures.jediMaster.serenity=exited.next;
+  a.flags['foundryvtt-swse'].classFeatures.jediMaster.serenity=exited.next;
   assert.equal(serenityTranceActive(a,combat),false);
   assert.equal(serenityNatural20Eligible(a,combat,'combat.attack','1d20 + 10'),false);
   combat.round=5;
@@ -32,7 +32,7 @@ test('enter full-round, remain aware in trance, exit swift, first qualifying NEX
   assert.equal(serenityNatural20Eligible(a,combat,'combat.damage','2d8 + 11'),false);
   assert.equal(serenityNatural20Eligible(a,combat,'combat.attack','1d20 + 1d4'),false);
   const consumed=serenityConsumedState(readSerenityState(a),combat.round);
-  a.flags.swse.classFeatures.jediMaster.serenity=consumed;
+  a.flags['foundryvtt-swse'].classFeatures.jediMaster.serenity=consumed;
   assert.equal(serenityNatural20Eligible(a,combat,'combat.attack','1d20 + 10'),false);
   combat.round=6;
   assert.equal(planSerenityTransition(a,combat,'enter').allowed,true);

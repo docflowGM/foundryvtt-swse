@@ -10,7 +10,7 @@ const { buildVehicleSheetContext } = await import('../scripts/sheets/v2/vehicle-
 const { signedBonus } = await import('../scripts/sheets/v2/vehicle-sheet/vehicle-publication-view-model.js');
 
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const wrap = (a, over = {}) => { const d = structuredClone(a); Object.assign(d, over);
   return { ...d, id: 'v1', isOwner: true, items: [], toObject: () => structuredClone(d) }; };
 const ctx = (a, opts = {}) => buildVehicleSheetContext(wrap(a, opts.actor), { editable: opts.editable ?? true }, opts.builder ?? {});

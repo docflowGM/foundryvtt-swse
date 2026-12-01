@@ -198,8 +198,8 @@ export class LightsaberLightSync {
         "system.active",
         "system.weaponPosture",
         "system.weaponOccupancy",
-        "flags.swse.emitLight",
-        "flags.swse.bladeColor",
+        "flags.foundryvtt-swse.emitLight",
+        "flags.foundryvtt-swse.bladeColor",
         "flags.foundryvtt-swse.emitLight",
         "flags.foundryvtt-swse.bladeColor"
       ];
@@ -255,7 +255,7 @@ export default LightsaberLightSync;
  * 2. In Item Sheet Emit Light Toggle:
  *
  *    await item.update({
- *      "flags.swse.emitLight": enabled
+ *      "flags.foundryvtt-swse.emitLight": enabled
  *    });
  *
  *    await LightsaberLightSync.syncActorTokenLight(actor, item);

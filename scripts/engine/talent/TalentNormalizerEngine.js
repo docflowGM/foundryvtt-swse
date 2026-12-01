@@ -7,7 +7,7 @@
  * What it does:
  * - Extracts action economy (Passive / Free / Swift / Reaction / Standard / Full-Round / Move)
  * - Extracts common tags (Follower, Force, Dark Side, Mind-Affecting, Fear, etc.)
- * - Writes normalized metadata into flags.swse.talentMeta
+ * - Writes normalized metadata into flags.foundryvtt-swse.talentMeta
  *
  * What it does NOT do:
  * - Automatically apply Active Effects for situational talents

@@ -21,7 +21,7 @@ const overlay = JSON.parse(readFileSync('data/vehicle-modifications/certificatio
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter', TIE = 'core-tie-fighter', ARC = 'core-arc-170-starfighter';
 const rules = { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 40 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const doc = key => {
   const d = structuredClone(actors.find(a => a.system.vehicleSourceEntryKey === key));
   return Object.assign(d, { id: 'v1', type: 'vehicle', items: [], toObject() { const { toObject, ...rest } = this; return structuredClone(rest); } });
@@ -29,9 +29,9 @@ const doc = key => {
 function install(a, id, installId) {
   const p = L.planVehicleInstallation({ record: rec(a), flags: a.flags, catalogEntry: { ...catalog.find(c => c.id === id), certification: overlay[id] }, installId, availableCredits: 1e9, rules, nonstandard: false });
   assert.equal(p.ok, true, id + ': ' + (p.reasons ?? []).join());
-  a.flags.swse.vehicleInstallations = p.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger;
 }
-function remove(a, installId) { a.flags.swse.vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; }
+function remove(a, installId) { a.flags['foundryvtt-swse'].vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; }
 const builder = (() => {
   const code = readFileSync('scripts/actors/v2/vehicle-derived-builder.js', 'utf8')
     .replace(/^import[\s\S]*?;\s*$/gm, '').replace(/^export\s+\{[^}]*\};?/gm, '').replace(/\bexport\s+/g, '');

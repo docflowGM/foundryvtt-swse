@@ -416,7 +416,7 @@ const ledgerOfHands = (...rows) => Object.fromEntries(rows.map(r => [`hand--${r.
   assert.throws(() => svc.resolveFollowerDroidInstallation(tampered, droidConfig), err => err.code === 'DROID_INITIAL_INSTALLATION_UNRESOLVED');
   // stock-statblock protection: an NPC-typed follower is never a stock-imported droid
   const withStockFlag = npcFollower('nf2', { droidCalculationMode: 'stock-statblock' });
-  withStockFlag.flags = { swse: { stockDroidImport: { importMode: 'statblock' } } };
+  withStockFlag.flags = { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } };
   assert.equal(resolveDroidCalculationMode(withStockFlag).reason, 'not-a-droid-actor', 'the resolver treats non-droid actor types as playable-derived (unchanged authority)');
   assert.equal(svc.resolveFollowerDroidInstallation(withStockFlag, droidConfig).installedSystems !== null, true, 'so a follower is seeded');
   // modifier eligibility (clean-break F1): the collector is gated by the shared droid rules profile, and an

@@ -31,7 +31,7 @@ const NON_STACKABLE_TYPES = ["weapon", "armor", "shield", "lightsaber"];
  */
 function equipmentEvidenceFor(actor, itemId) {
   try {
-    const journal = readJournal(actor?.flags?.swse?.equipmentTxn);
+    const journal = readJournal(actor?.flags?.['foundryvtt-swse']?.equipmentTxn);
     if (journal.status === JOURNAL_STATUS.INVALID) return { readable: false, requestIds: [] };
     if (journal.status !== JOURNAL_STATUS.VALID) return { readable: true, requestIds: [] };
     return { readable: true, requestIds: (unresolvedItemIds(journal.entries).get(itemId) ?? []).map((t) => t.requestId) };
@@ -145,7 +145,7 @@ export class InventoryEngine {
     if (item.system?.equippable && typeof item.system.equippable === "object") {
       itemUpdate["system.equippable.equipped"] = newValue;
     }
-    if (item.flags?.swse?.equipped !== undefined) itemUpdate["flags.swse.equipped"] = newValue;
+    if (item.flags?.['foundryvtt-swse']?.equipped !== undefined) itemUpdate["flags.foundryvtt-swse.equipped"] = newValue;
 
     updates.push(itemUpdate);
 

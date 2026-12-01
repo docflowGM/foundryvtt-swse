@@ -55,7 +55,7 @@ export class VehicleFireModeService {
     const spend = priced ? await ActionEconomyConsumption.spend(payer, 'swift', { actionName: mode === 'autofire' ? 'Set to autofire' : 'Set to single fire', source: weapon.name }) : null;
     if (spend?.allowed === false) return refuse(MODE_REASONS.ACTION_UNAVAILABLE);
     try {
-      await ActorEngine.updateActor(vehicle, { [`flags.swse.${FIRE_MODE_FLAG}.${weapon.id}`]: mode === 'autofire' ? 'autofire' : null });
+      await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.${FIRE_MODE_FLAG}.${weapon.id}`]: mode === 'autofire' ? 'autofire' : null });
     } catch (err) { await spend?.rollback?.(); throw err; }
     return { ok: true, mode, paidBy: payer?.id ?? null };
   }

@@ -122,10 +122,10 @@ export function sizeStateOf(ownedState, context = {}) {
   return { mounted, treatAs: typeof treatAs === 'string' ? treatAs : null };
 }
 
-/** sizeStateOf() for an owned weapon Item: reads its owned fire state (flags.swse.fireState) and the attack / classification context. */
+/** sizeStateOf() for an owned weapon Item: reads its owned fire state (flags.foundryvtt-swse.fireState) and the attack / classification context. */
 export function ownedSizeStateOf(weapon, context = {}) {
   let owned = null;
-  try { owned = weapon?.flags?.swse?.fireState ?? weapon?.getFlag?.('swse', 'fireState') ?? null; } catch { owned = null; }
+  try { owned = weapon?.flags?.['foundryvtt-swse']?.fireState ?? weapon?.getFlag?.('foundryvtt-swse', 'fireState') ?? null; } catch { owned = null; }
   return sizeStateOf(owned, context);
 }
 
@@ -155,7 +155,7 @@ export function wornClassOf(operation) {
 export function resolveHeldGroup(actor, weapon, { shapeOf, proficient, equipped } = {}, idsOverride = null) {
   const single = (reason) => ({ ok: false, count: 1, memberIds: [], reason });
   let owned = null;
-  try { owned = weapon?.flags?.swse?.fireState ?? weapon?.getFlag?.('swse', 'fireState') ?? null; } catch { owned = null; }
+  try { owned = weapon?.flags?.['foundryvtt-swse']?.fireState ?? weapon?.getFlag?.('foundryvtt-swse', 'fireState') ?? null; } catch { owned = null; }
   const ids = asArray(idsOverride ?? owned?.heldTogetherIds).map(String).filter(Boolean);
   if (!ids.length) return single(null);
   const shape = shapeOf?.(weapon);
@@ -168,7 +168,7 @@ export function resolveHeldGroup(actor, weapon, { shapeOf, proficient, equipped 
   // held per the caller's predicate (the canonical effective-posture authority), for the primary and every member; no predicate = nothing is held
   const held = (it) => typeof equipped === 'function' && equipped(it, actor) === true;
   if (!held(weapon)) return single('primary-not-equipped');
-  const stateOf = (it) => { try { return it?.flags?.swse?.fireState ?? it?.getFlag?.('swse', 'fireState') ?? null; } catch { return null; } };
+  const stateOf = (it) => { try { return it?.flags?.['foundryvtt-swse']?.fireState ?? it?.getFlag?.('foundryvtt-swse', 'fireState') ?? null; } catch { return null; } };
   for (const id of ids) {
     const it = items.find((i) => i?.id === id);
     if (!it || it.type !== 'weapon') return single('member-missing');

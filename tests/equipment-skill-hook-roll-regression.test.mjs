@@ -135,11 +135,11 @@ ok('no derived-total path reads skillHooks: a hook is counted once, by the roll'
 
 // 6. three-state context for the weapon-scoped hooks: unknown is not false
 {
-  const ryyk = { id: 'r1', name: 'Ryyk Blade', type: 'weapon', system: { quantity: 1 }, flags: { swse: { canonicalWeapon: { identityKey: 'weapon-wookiee-ryyk-blade' } } } };
-  const feat = { id: 'f1', name: 'Exotic Weapon Proficiency (Ryyk Blade)', type: 'feat', system: {}, flags: { swse: { choices: { weaponProficiency: { weaponIdentity: 'weapon-wookiee-ryyk-blade' } } } } };
+  const ryyk = { id: 'r1', name: 'Ryyk Blade', type: 'weapon', system: { quantity: 1 }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-wookiee-ryyk-blade' } } } };
+  const feat = { id: 'f1', name: 'Exotic Weapon Proficiency (Ryyk Blade)', type: 'feat', system: {}, flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { weaponIdentity: 'weapon-wookiee-ryyk-blade' } } } } };
   const actor = mkActor([ryyk, feat]);
   const use = { key: 'basic-survival' };
-  const run = async (extra) => { posted.length = 0; const t = await total(actor, 'survival', use, extra); return { delta: t - BASELINE, notes: posted[0]?.flags?.swse?.equipmentSkillNotes ?? [] }; };
+  const run = async (extra) => { posted.length = 0; const t = await total(actor, 'survival', use, extra); return { delta: t - BASELINE, notes: posted[0]?.flags?.['foundryvtt-swse']?.equipmentSkillNotes ?? [] }; };
   const unknown = await run({}), isFalse = await run({ terrain: 'desert' }), isTrue = await run({ terrain: 'forest' });
   assert.equal(unknown.delta, 0); assert.equal(unknown.notes.length, 1, 'UNKNOWN terrain is reported to the player');
   assert.equal(isFalse.delta, 0); assert.equal(isFalse.notes.length, 0, 'FALSE terrain (stated) needs no note');

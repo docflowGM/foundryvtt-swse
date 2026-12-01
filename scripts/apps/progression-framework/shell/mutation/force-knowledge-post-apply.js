@@ -37,8 +37,8 @@ function normalizePendingEntry(entry = {}, fallback = {}) {
   return {
     id: entry?.id || entry?._id || entry?.uuid || fallback?.id || fallback?._id || fallback?.uuid || null,
     name,
-    selectionId: entry?.selectionId || fallback?.selectionId || entry?.flags?.swse?.progression?.selectionId || null,
-    sourceSession: entry?.sourceSession || fallback?.sourceSession || entry?.flags?.swse?.progression?.sourceSession || null,
+    selectionId: entry?.selectionId || fallback?.selectionId || entry?.flags?.['foundryvtt-swse']?.progression?.selectionId || null,
+    sourceSession: entry?.sourceSession || fallback?.sourceSession || entry?.flags?.['foundryvtt-swse']?.progression?.sourceSession || null,
     source: entry?.source || fallback?.source || SOURCE_ID,
   };
 }

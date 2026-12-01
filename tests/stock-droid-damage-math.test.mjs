@@ -5,7 +5,7 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 // P0-4 — Stock-droid printed-damage contract (correction pass,
 // "fix(droids): correct stock combat and customization validation").
 //
-// flags.swse.stockDroidAttack.publishedDamage was stored by the stock
+// flags.foundryvtt-swse.stockDroidAttack.publishedDamage was stored by the stock
 // importer but never consumed by any damage-rolling authority —
 // resolveDamageBonus() applied the normal half-level/ability/weapon
 // enhancement composition on top of the weapon's base dice for every
@@ -62,7 +62,7 @@ function stockWeapon(overrides = {}) {
   return {
     id: 'w1', name: 'Integrated Blaster',
     system: { damage: '1d3', flatDamageBonus: 4 },
-    flags: { swse: { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'stock-statblock', sourceStatblock: true, ...overrides } } }
+    flags: { 'foundryvtt-swse': { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'stock-statblock', sourceStatblock: true, ...overrides } } }
   };
 }
 

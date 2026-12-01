@@ -19,7 +19,7 @@ const bias = (a) => IdentityEngine.computeObservedBehaviorBias(a).mechanicalBias
 const prov = (a) => IdentityEngine.computeObservedBehaviorBiasProvenance(a);
 
 test('SV-14/MC-19 an always-active, target-specific rule on an owned feat yields exact provenance: item id, type, canonical id, rule type', () => {
-  const a = actor([feat('Weapon Focus', [{ type: 'attackBonus', target: 'melee', value: 1 }], { flags: { swse: { canonicalFeat: { canonicalId: 'feat.wf' } } } })]);
+  const a = actor([feat('Weapon Focus', [{ type: 'attackBonus', target: 'melee', value: 1 }], { flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'feat.wf' } } } })]);
   assert.ok(bias(a).accuracy > 0, 'the existing scorer sees it');
   const p = prov(a);
   assert.deepEqual(p.items.accuracy, [{ itemId: 'id-Weapon Focus', type: 'feat', name: 'Weapon Focus', canonicalId: 'feat.wf', certified: true, ruleType: 'attackBonus', specificity: 'target' }]);

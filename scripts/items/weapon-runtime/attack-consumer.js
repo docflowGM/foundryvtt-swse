@@ -36,8 +36,8 @@ const requestedSelection = (weapon, context) => {
 };
 const sameRequest = (a, b) => !!a && !!b && a.weaponId === b.weaponId && SELECTION_KEYS.every((k) => a[k] === b[k]);
 
-export const hasCanonicalHint = (weapon) => !!(weapon?.flags?.swse?.canonicalWeapon?.identityKey
-  || weapon?._stats?.compendiumSource || weapon?.flags?.core?.sourceId || weapon?.flags?.swse?.sourceId);
+export const hasCanonicalHint = (weapon) => !!(weapon?.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey
+  || weapon?._stats?.compendiumSource || weapon?.flags?.core?.sourceId || weapon?.flags?.['foundryvtt-swse']?.sourceId);
 
 /**
  * Resolve the selected canonical weapon/profile for an attack.
@@ -60,8 +60,8 @@ export function resolveAttackWeaponRuntime(weapon, context = {}) {
       throw new WeaponRuntimeError(ERROR_CODES.REGISTRY_UNAVAILABLE, `canonical weapon registry failed to load (${failure.message}); refusing to treat ${weapon?.name ?? 'weapon'} as legacy`, { cause: failure.code });
     }
     // Never attempted (e.g. headless harness): only an explicit canonical stamp can be recognized, and it cannot be honored.
-    if (weapon?.flags?.swse?.canonicalWeapon?.identityKey) {
-      throw new WeaponRuntimeError(ERROR_CODES.REGISTRY_UNAVAILABLE, 'canonical weapon registry is not loaded', { identityKey: weapon.flags.swse.canonicalWeapon.identityKey });
+    if (weapon?.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey) {
+      throw new WeaponRuntimeError(ERROR_CODES.REGISTRY_UNAVAILABLE, 'canonical weapon registry is not loaded', { identityKey: weapon.flags['foundryvtt-swse'].canonicalWeapon.identityKey });
     }
     return LEGACY;
   }
@@ -327,7 +327,7 @@ function delegateLoadedPayload(runtime, loadedKey, context, form) {
   const hostLauncherPayload = rec?.operation?.requiresGrenadeLauncher === true && !!family && launcherFamilies.includes('weapon-family:grenade-launcher') && !launcherFamilies.includes('weapon-family:micro-grenade-launcher');
   const accepted = !!rec && !!family && ((rec.selectors?.families ?? []).includes(`weapon-family:${family}`) || hostLauncherPayload) && !excluded.includes(loadedKey);
   if (!accepted) throw new WeaponRuntimeError(ERROR_CODES.PAYLOAD_NOT_ACCEPTED, `${runtime.identityKey} cannot fire ${loadedKey}`, { identityKey: runtime.identityKey, loadedIdentityKey: loadedKey, acceptedFamily: family });
-  const payloadItem = { id: `loaded-${loadedKey}`, type: 'weapon', name: loadedKey, flags: { swse: { canonicalWeapon: { identityKey: loadedKey } } }, system: {} };
+  const payloadItem = { id: `loaded-${loadedKey}`, type: 'weapon', name: loadedKey, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: loadedKey } } }, system: {} };
   const inner = resolveCanonicalDamage(payloadItem, { weaponForm: { identityKey: loadedKey, profileId: rec.canonicalStats.attackProfiles[0].id }, damageMode: context.damageMode ?? form?.damageMode ?? null, damageType: context.damageType ?? null });
   const launcherForm = { ...weaponFormRecord(runtime, inner.damageMode), loadedIdentityKey: loadedKey };
   // Phase 5D-I-C-A: the launcher's OWN source-defined adjustment (Micro Grenade Launcher: "two fewer dice on a successful hit"). Only the dice count of the

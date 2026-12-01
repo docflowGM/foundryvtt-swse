@@ -50,7 +50,7 @@ test('apply → plan: exact wallet, class + V2 class-granted feats exactly once,
   assert.ok(names(p, 'feat').includes('Weapon Proficiency (Pistols)') && names(p, 'feat').includes('Weapon Proficiency (Simple Weapons)'), 'V2 class grants present');
   assert.ok(names(p, 'feat').includes('Improved Defenses') && names(p, 'talent').includes('Born Leader'));
   for (const t of ['feat', 'talent', 'class']) assert.deepEqual(dupes(names(p, t)), [], `no duplicate ${t}`);
-  assert.equal(p.add.items.filter(i => i.flags?.swse?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
+  assert.equal(p.add.items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
   // V2 itself leaves the Human's second general feat to the player: the step is OPEN, not silently filled
   assert.deepEqual(getProfileApplication(b.session).open.map(o => o.stepId), ['general-feat']);
 });
@@ -168,7 +168,7 @@ test('nonheroic: the NPC/nonheroic lane applies a profile into a real class item
   assert.equal(cls.system.level, 1, 'V-NH-1: first nonheroic class item is level 1, not the model\'s 0');
   assert.deepEqual(names(p, 'talent'), []);
   assert.equal(p.set['system.credits'], 125);
-  assert.equal(p.add.items.filter(i => i.flags?.swse?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
+  assert.equal(p.add.items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
   const adapted = await session.subtypeAdapter.contributeMutationPlan(p, session, actor);
   assert.equal(adapted.nonheroic?.isNonheroic, true);
   await assert.doesNotReject(session.subtypeAdapter.validateReadiness(session, actor));

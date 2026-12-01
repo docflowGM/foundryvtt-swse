@@ -95,14 +95,14 @@ const FORM_FIELD_SCHEMA = {
   'system.skills.useTheForce.miscMod': 'number',
 
   // Biography metadata flags (player-editable dossier metadata)
-  'flags.swse.character.player': 'string',
-  'flags.swse.character.age': 'string',
-  'flags.swse.character.gender': 'string',
-  'flags.swse.character.height': 'string',
-  'flags.swse.character.weight': 'string',
-  'flags.swse.character.biography': 'string',
-  'flags.swse.character.campaignLog': 'string',
-  'flags.swse.character.profileSummary': 'string',
+  'flags.foundryvtt-swse.character.player': 'string',
+  'flags.foundryvtt-swse.character.age': 'string',
+  'flags.foundryvtt-swse.character.gender': 'string',
+  'flags.foundryvtt-swse.character.height': 'string',
+  'flags.foundryvtt-swse.character.weight': 'string',
+  'flags.foundryvtt-swse.character.biography': 'string',
+  'flags.foundryvtt-swse.character.campaignLog': 'string',
+  'flags.foundryvtt-swse.character.profileSummary': 'string',
 
   // Progression and Resources (PHASE 7: Canonical edit paths)
   'system.level': 'number',
@@ -221,7 +221,7 @@ export function isDirectFieldMutationPath(fieldName) {
   // this allow-list, which let stale display mirrors overwrite unrelated actor
   // domains during repaint.
   if (fieldName === 'name') return true;
-  if (fieldName.startsWith('flags.swse.character.')) return true;
+  if (fieldName.startsWith('flags.foundryvtt-swse.character.')) return true;
   if (!fieldName.startsWith('system.')) return false;
   if (fieldName.startsWith('system.derived.')) return false;
 
@@ -598,7 +598,7 @@ export function sanitizeExpandedFormData(expanded) {
 
       // Strip unsafe flags
       if (path === 'flags') {
-        if (key !== 'swse' && key !== 'foundryvtt-swse') {
+        if (key !== 'foundryvtt-swse' && key !== 'foundryvtt-swse') {
           delete obj[key];
           continue;
         }

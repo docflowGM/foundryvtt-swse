@@ -45,14 +45,14 @@ for (const source of ['progression', 'template', 'drag-drop', 'chargen']) {
   const actor = makeActor();
   await quiet(() => selectSpecies(actor, 'Devaronian', null, { strict: true, abilityChoice: { id: 'female' } }));
   assert.deepEqual(racial(actor), { dex: -2, int: 2, wis: 2 });
-  assert.deepEqual(actor.flags.swse.speciesAbilityChoice, { id: 'female', label: 'Female' });
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesAbilityChoice, { id: 'female', label: 'Female' });
   // Switching replaces (no stacking), and the recorded choice follows.
   await quiet(() => selectSpecies(actor, 'Devaronian', null, { strict: true, abilityChoice: { id: 'male' } }));
   assert.deepEqual(racial(actor), { dex: 2, wis: -2, cha: -2 });
-  assert.equal(actor.flags.swse.speciesAbilityChoice.id, 'male');
+  assert.equal(actor.flags['foundryvtt-swse'].speciesAbilityChoice.id, 'male');
   // Replacing the species clears the recorded choice.
   await quiet(() => selectSpecies(actor, 'Human'));
-  assert.equal(actor.flags.swse.speciesAbilityChoice ?? null, null);
+  assert.equal(actor.flags['foundryvtt-swse'].speciesAbilityChoice ?? null, null);
 }
 // Arkanian Offshoot uses the same authority; a Devaronian option id is not valid for it.
 assert.equal(await ctx(ark, { id: 'male' }), null);

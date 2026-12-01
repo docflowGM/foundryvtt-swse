@@ -57,7 +57,7 @@ const _instrumentedActors = new WeakMap();
 // Force Point trigger outbox support (see finalizeForcePointSpend / dispatchForcePointTriggers).
 
 
-// Destiny Point ledger support: a SEPARATE actor-owned ledger (flags.swse.destinyPointLedger), queue and outbox. Destiny is
+// Destiny Point ledger support: a SEPARATE actor-owned ledger (flags.foundryvtt-swse.destinyPointLedger), queue and outbox. Destiny is
 // never treated as a Force Point and its entries are never written to the Force Point ledger.
 
 
@@ -321,7 +321,7 @@ export const ActorEngine = {
 
       // Species grant ownership: a later write that independently trains a skill (or grants
       // class-skill access) the species also granted must not be revoked on a species switch.
-      const independentSkillClaim = claimIndependentSkills(actor?.flags?.swse?.speciesGrantManifest, updateData);
+      const independentSkillClaim = claimIndependentSkills(actor?.flags?.['foundryvtt-swse']?.speciesGrantManifest, updateData);
       if (independentSkillClaim) {updateData = { ...updateData, ...independentSkillClaim };}
 
       // [MUTATION TRACE] ENGINE — ingress boundary
@@ -1267,21 +1267,21 @@ export const ActorEngine = {
    */
   async recordOutgoingAttackEvent(attacker, event) {
     if (!attacker?.id || !event?.id) throw new Error('recordOutgoingAttackEvent requires an attacker and an event id');
-    const current = attacker.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker.flags?.swse?.outgoingAttackEvents ?? {};
+    const current = attacker.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker.flags?.['foundryvtt-swse']?.outgoingAttackEvents ?? {};
     const events = Array.isArray(current.events) ? current.events : [];
     if (events.some(e => e.id === event.id)) throw new Error('Duplicate attack event');
     const kept = [...events, { ...event, state: 'pending' }].slice(-20);
-    await this.updateActor(attacker, { 'flags.swse.outgoingAttackEvents': { events: kept } });
+    await this.updateActor(attacker, { 'flags.foundryvtt-swse.outgoingAttackEvents': { events: kept } });
     return kept[kept.length - 1];
   },
 
   async setOutgoingAttackEventState(attacker, eventId, state, extra = {}) {
     if (!attacker?.id || !eventId) return { updated: false, reason: 'Attacker and event id required' };
     if (!['superseded', 'cancelled'].includes(state)) throw new Error(`Unsupported attack event state: ${state}`);
-    const current = attacker.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker.flags?.swse?.outgoingAttackEvents ?? {};
+    const current = attacker.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker.flags?.['foundryvtt-swse']?.outgoingAttackEvents ?? {};
     const events = Array.isArray(current.events) ? current.events : [];
     if (!events.some(e => e.id === eventId && e.state === 'pending')) return { updated: false, reason: 'No pending event' };
-    await this.updateActor(attacker, { 'flags.swse.outgoingAttackEvents': {
+    await this.updateActor(attacker, { 'flags.foundryvtt-swse.outgoingAttackEvents': {
       events: events.map(e => e.id === eventId && e.state === 'pending' ? { ...e, ...extra, state } : e)
     } });
     return { updated: true };
@@ -1297,7 +1297,7 @@ export const ActorEngine = {
     if (now == null || !Number.isFinite(Number(now))) return { granted: false, reason: 'World time unavailable' };
     const e = built.entitlement;
     if (failedAt != null && now - Number(failedAt) < 24 * 60 * 60) return { granted: false, reason: 'That regimen failed within the last 24 hours' };
-    const current = actor.getFlag?.('swse', 'regimenEntitlement') ?? actor.flags?.swse?.regimenEntitlement ?? null;
+    const current = actor.getFlag?.('foundryvtt-swse', 'regimenEntitlement') ?? actor.flags?.['foundryvtt-swse']?.regimenEntitlement ?? null;
     if (current && Number.isFinite(Number(current.expiresWorldTime)) && now < Number(current.expiresWorldTime) && current.grantId !== e.grantId) {
       return { granted: false, reason: 'Only one Force regimen can be in effect in a 24-hour period' };
     }
@@ -1305,7 +1305,7 @@ export const ActorEngine = {
     const kept = (Array.isArray(pool.entries) ? pool.entries : []).filter(en => !en?.entitlement || en.entitlement.grantId === e.grantId);
     const entries = [...kept.filter(en => !built.temporaryEntries.some(t => t.id === en.id)), ...built.temporaryEntries];
     const value = entries.reduce((n, en) => n + Number(en.value ?? 0), 0);
-    const update = { 'flags.swse.regimenEntitlement': e };
+    const update = { 'flags.foundryvtt-swse.regimenEntitlement': e };
     if (built.temporaryEntries.length || kept.length !== (pool.entries ?? []).length) {
       Object.assign(update, bonusPoolUpdate(actor, { ...pool, entries, value, max: Math.max(value, entries.reduce((n, en) => n + Number(en.max ?? en.value ?? 0), 0)), sources: [...new Set(entries.map(en => en.source).filter(Boolean))] }));
     }
@@ -1315,8 +1315,8 @@ export const ActorEngine = {
 
   async recordRegimenFailure(actor, regimenKey, now) {
     if (!actor?.id || !regimenKey || now == null || !Number.isFinite(Number(now))) return { recorded: false };
-    const current = actor.getFlag?.('swse', 'regimenFailures') ?? actor.flags?.swse?.regimenFailures ?? {};
-    await this.updateActor(actor, { 'flags.swse.regimenFailures': { ...current, [regimenKey]: Number(now) } });
+    const current = actor.getFlag?.('foundryvtt-swse', 'regimenFailures') ?? actor.flags?.['foundryvtt-swse']?.regimenFailures ?? {};
+    await this.updateActor(actor, { 'flags.foundryvtt-swse.regimenFailures': { ...current, [regimenKey]: Number(now) } });
     return { recorded: true };
   },
 
@@ -1324,10 +1324,10 @@ export const ActorEngine = {
   async releaseAttackEventAsDefender(defender, eventId) {
     if (!defender?.id || !eventId) return { released: false };
     return withForcePointQueue(defender, async () => {
-      const current = defender.getFlag?.('swse', 'consumedAttackEvents') ?? defender.flags?.swse?.consumedAttackEvents ?? {};
+      const current = defender.getFlag?.('foundryvtt-swse', 'consumedAttackEvents') ?? defender.flags?.['foundryvtt-swse']?.consumedAttackEvents ?? {};
       const ids = Array.isArray(current.ids) ? current.ids : [];
       if (!ids.includes(eventId)) return { released: false };
-      await this.updateActor(defender, { 'flags.swse.consumedAttackEvents': { ids: ids.filter(id => id !== eventId) } });
+      await this.updateActor(defender, { 'flags.foundryvtt-swse.consumedAttackEvents': { ids: ids.filter(id => id !== eventId) } });
       return { released: true };
     });
   },
@@ -1335,10 +1335,10 @@ export const ActorEngine = {
   async consumeAttackEventAsDefender(defender, eventId) {
     if (!defender?.id || !eventId) throw new Error('consumeAttackEventAsDefender requires a defender and an event id');
     return withForcePointQueue(defender, async () => {
-      const current = defender.getFlag?.('swse', 'consumedAttackEvents') ?? defender.flags?.swse?.consumedAttackEvents ?? {};
+      const current = defender.getFlag?.('foundryvtt-swse', 'consumedAttackEvents') ?? defender.flags?.['foundryvtt-swse']?.consumedAttackEvents ?? {};
       const ids = Array.isArray(current.ids) ? current.ids : [];
       if (ids.includes(eventId)) return { consumed: false, reason: 'Attack event already consumed' };
-      await this.updateActor(defender, { 'flags.swse.consumedAttackEvents': { ids: [...ids, eventId].slice(-50) } });
+      await this.updateActor(defender, { 'flags.foundryvtt-swse.consumedAttackEvents': { ids: [...ids, eventId].slice(-50) } });
       return { consumed: true };
     });
   },

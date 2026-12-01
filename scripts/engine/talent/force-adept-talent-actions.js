@@ -13,7 +13,7 @@ import { countForceTalents } from "/systems/foundryvtt-swse/scripts/engine/progr
 import { getTalentAbilityMod as abilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -174,7 +174,7 @@ function meleeWeaponItems(actor) {
 }
 
 function forceItemState(weapon) {
-  return weapon?.getFlag?.(NS, 'forceItem') ?? weapon?.flags?.swse?.forceItem ?? {};
+  return weapon?.getFlag?.(NS, 'forceItem') ?? weapon?.flags?.['foundryvtt-swse']?.forceItem ?? {};
 }
 
 function isAttunedToActor(actor, weapon) {
@@ -205,7 +205,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Force Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { forceAdeptTalent: true, talentName: title, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { forceAdeptTalent: true, talentName: title, ...flags } } });
 }
 
 function htmlSelect(name, label, options = []) {

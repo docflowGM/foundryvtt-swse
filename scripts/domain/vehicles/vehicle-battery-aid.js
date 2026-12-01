@@ -58,7 +58,7 @@ export function buildAidRecord({ aidId, assisting, aided, bonus, attackTotal, co
 
 /** The unconsumed aid waiting for this weapon's next attack, or null. */
 export function readPendingAid(vehicle, itemId) {
-  const rec = vehicle?.flags?.swse?.[BATTERY_AID_FLAG]?.[itemId];
+  const rec = vehicle?.flags?.['foundryvtt-swse']?.[BATTERY_AID_FLAG]?.[itemId];
   return rec && typeof rec === 'object' && !rec.consumedAt && Number.isFinite(rec.bonus) && rec.bonus > 0 && rec.aidedItemId === itemId ? rec : null;
 }
 

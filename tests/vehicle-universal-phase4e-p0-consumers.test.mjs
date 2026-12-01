@@ -32,7 +32,7 @@ test('all 429 canonical template copies retain source identity, printed stats, a
     const result = Factory.buildVehicleActorData({ template: actor, condition: 'new' });
     assert.equal(result._id, undefined);
     assert.equal(result.id, undefined);
-    assert.equal(result.flags.swse.universalVehicleSource.source.identity.sourceEntryKey,
+    assert.equal(result.flags['foundryvtt-swse'].universalVehicleSource.source.identity.sourceEntryKey,
       actor.system.vehicleSourceEntryKey);
     assert.equal(result.system.initiative, actor.system.initiative);
     assert.equal(result.system.hp.max, actor.system.hp.max);

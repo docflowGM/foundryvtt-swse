@@ -9,7 +9,7 @@ function weaponMatchesId(weapon, id) {
 }
 
 function rapidAlchemyState(actor) {
-  const state = actor?.getFlag?.('swse', 'rapidAlchemy') ?? null;
+  const state = actor?.getFlag?.('foundryvtt-swse', 'rapidAlchemy') ?? null;
   if (!state || state.encounterId !== currentCombatEncounterId()) return null;
   return state;
 }
@@ -17,7 +17,7 @@ function rapidAlchemyState(actor) {
 async function clearRapidAlchemyDamageBonus(actor, weapon) {
   const state = rapidAlchemyState(actor);
   if (!state?.sacrificePending || !weaponMatchesId(weapon, state.weaponId)) return;
-  await ActorEngine.updateActorFlags(actor, 'swse', 'rapidAlchemy', { ...state, sacrificePending: false, consumedAt: Date.now() }, { recalc: false });
+  await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'rapidAlchemy', { ...state, sacrificePending: false, consumedAt: Date.now() }, { recalc: false });
 }
 
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -79,7 +79,7 @@ export async function rollDamage(actor, weapon, context = {}) {
           roll,
           actor,
           flavor: `${actor.name} — ${weapon.name} Damage`,
-          flags: { swse: { damageRoll: true, weaponId: weapon.id, workflowContext } },
+          flags: { 'foundryvtt-swse': { damageRoll: true, weaponId: weapon.id, workflowContext } },
           context: { type: 'damage', weaponId: weapon.id, weapon, workflowContext, damageType: resolveDamagePacketType({ weapon, workflowContext, options: rollContext }), damageTypes: damageTypesFromContext({ weapon, workflowContext, options: rollContext }).expanded, damageComponents: rollContext.damageComponents ?? workflowContext?.damage?.damageComponents ?? [] }
         });
       }
@@ -153,7 +153,7 @@ export async function rollDamage(actor, weapon, context = {}) {
       roll,
       actor,
       flavor,
-      flags: { swse: { damageRoll: true, weaponId: weapon.id, workflowContext } },
+      flags: { 'foundryvtt-swse': { damageRoll: true, weaponId: weapon.id, workflowContext } },
       context: {
         type: 'damage',
         weaponId: weapon.id,
@@ -220,7 +220,7 @@ async function postDamageRider({ actor, weapon, rider, workflowContext, rollCont
     roll: riderRoll,
     actor,
     flavor: `${weapon.name} — ${rider.componentId} (separate damage, ${types.join(' / ') || 'untyped'})${critMult > 1 ? ' [CRITICAL]' : ''}`,
-    flags: { swse: { damageRoll: true, damageRider: true, riderOf: weapon.id, weaponId: weapon.id, workflowContext: riderWorkflow } },
+    flags: { 'foundryvtt-swse': { damageRoll: true, damageRider: true, riderOf: weapon.id, weaponId: weapon.id, workflowContext: riderWorkflow } },
     context: {
       type: 'damage', weaponId: weapon.id, weapon, isCritical: critMult > 1, critMultiplier: critMult, workflowContext: riderWorkflow,
       target: rollContext.target ?? null, targetContext: rollContext.targetContext ?? null,
@@ -340,7 +340,7 @@ export async function rollAndApplyDamage(actor, weapon, token, context = {}) {
 /** Statblock NPC printed damage formula (an NPC in statblock mode whose weapon carries a flat formula), else null. Shared by rollDamage and the Combat Loadout Preview. */
 export function npcStatblockFlatDamageFormula(actor, weapon) {
   if (!(actor?.type === 'npc' && isNpcStatblockMode(actor))) return null;
-  const npc = weapon?.flags?.swse?.npc;
+  const npc = weapon?.flags?.['foundryvtt-swse']?.npc;
   const flatFormula = npc?.flatDamageFormula;
   return npc?.useFlat === true && typeof flatFormula === 'string' && flatFormula.trim() ? flatFormula : null;
 }

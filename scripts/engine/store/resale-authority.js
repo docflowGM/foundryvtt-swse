@@ -47,9 +47,9 @@ export function customizationMarkers(itemData) {
   const found = [];
   const nonEmpty = v => (Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? Object.keys(v).length > 0 : Boolean(v));
   if (nonEmpty(itemData?.system?.installedUpgrades)) found.push('system.installedUpgrades');
-  const swse = itemData?.flags?.swse ?? {};
+  const swse = itemData?.flags?.['foundryvtt-swse'] ?? {};
   for (const [key, value] of Object.entries(swse)) {
-    if (/upgrade|gearMods|modification|customiz|lightsaberConfig|installed/i.test(key) && nonEmpty(value)) found.push(`flags.swse.${key}`);
+    if (/upgrade|gearMods|modification|customiz|lightsaberConfig|installed/i.test(key) && nonEmpty(value)) found.push(`flags.foundryvtt-swse.${key}`);
   }
   return found;
 }
@@ -203,19 +203,19 @@ export function assessAssetForResale({ asset, owner, designProject = null, acqui
     lines.push(`Acquisition cost unknown (${(acquisition?.reasons ?? ['ACQUISITION_COST_UNKNOWN'])[0]}); no purchase price is assumed`);
   }
   if (kind === 'droid') {
-    const construction = asset.flags?.swse?.storeDroidConstruction;
+    const construction = asset.flags?.['foundryvtt-swse']?.storeDroidConstruction;
     if (construction) { reference.constructionTotal = construction.totalCredits; lines.push(`Custom construction quote ${construction.totalCredits} cr (quote ${construction.quoteHash})`); }
     else if (isStockImportedDroid(asset)) lines.push('Published stock droid (stock statblock import)');
     else lines.push('No construction or stock provenance recorded');
   } else {
-    const economics = asset.flags?.swse?.universalVehicleSource?.source?.economics;
+    const economics = asset.flags?.['foundryvtt-swse']?.universalVehicleSource?.source?.economics;
     const condition = asset.system?.buildMetadata?.condition ?? null;
     if (economics) {
       reference.publishedNew = economics.priceNew?.status === 'priced' ? economics.priceNew.amountCredits : null;
       reference.publishedUsed = economics.priceUsed?.status === 'priced' ? economics.priceUsed.amountCredits : null;
       lines.push(`Published new ${reference.publishedNew ?? 'unpublished'}; published used ${reference.publishedUsed ?? 'unpublished'}; purchased condition ${condition ?? 'unrecorded'}`);
     }
-    const completion = asset.flags?.swse?.vehicleConstructionCompletion;
+    const completion = asset.flags?.['foundryvtt-swse']?.vehicleConstructionCompletion;
     if (completion) {
       const total = designProject?.record?.totalCredits;
       if (Number.isFinite(total)) { reference.constructionTotal = total; lines.push(`Custom ship: sealed construction record ${total} cr (design ${completion.designId}); installed systems after delivery are NOT valued here`); }

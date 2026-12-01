@@ -18,8 +18,8 @@ const { installCoordinatorHarness, REC } = await import('./helpers/equipment-coo
 let n = 0;
 const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const h = installCoordinatorHarness(ActorEngine);
-const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: { swse: {} } }; for (const i of items) i.actor = a; return a; };
-const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
+const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: { 'foundryvtt-swse': {} } }; for (const i of items) i.actor = a; return a; };
+const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
 const ready = (itemId = 's', arm = 'natural-arm-1') => ({ type: 'ready', itemId, appendageIds: [arm], grip: 'one-handed' });
 function world({ spendThrows = false, markerThrows = false } = {}) {
   RI._resetRequestRegistryForTests();
@@ -44,8 +44,8 @@ function world({ spendThrows = false, markerThrows = false } = {}) {
   assert.deepEqual([a.status, b.status].sort(), ['COMMITTED', 'DUPLICATE_REPLAYED']);
   assert.equal(w.spends.length, 1, 'the action is paid once');
   assert.equal(w.spends[0].meta.requestId, a.requestId, 'the id reaches the action-economy record');
-  assert.equal(w.actor.flags.swse.equipmentTxn.entries.length, 1, 'one journaled transaction');
-  assert.equal(w.actor.flags.swse.equipmentTxn.entries[0].requestId, a.requestId, 'the id reaches the journal');
+  assert.equal(w.actor.flags['foundryvtt-swse'].equipmentTxn.entries.length, 1, 'one journaled transaction');
+  assert.equal(w.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].requestId, a.requestId, 'the id reaches the journal');
   ok('1: concurrent identical requests share one id: one execution, one spend, the id is in the journal and the spend metadata');
 }
 {
@@ -56,7 +56,7 @@ function world({ spendThrows = false, markerThrows = false } = {}) {
   const retry = await InventoryEngine.requestWeaponPosture(w.actor, ready(), { deps: w.deps });
   assert.equal(retry.requestId, first.requestId, 'a retry of an unresolved action keeps its id');
   assert.notEqual(retry.status, 'COMMITTED');
-  assert.equal(w.actor.flags.swse.equipmentTxn.entries.length, 1, 'no second transaction starts');
+  assert.equal(w.actor.flags['foundryvtt-swse'].equipmentTxn.entries.length, 1, 'no second transaction starts');
   ok('2: an indeterminate action keeps its id for retries, which never start a second transaction');
 }
 {

@@ -92,7 +92,7 @@ export function getEffectiveVehicleSource(actor) {
   if (record) return { origin: 'published', record, entries: readCertifiedInstallations(raw?.flags, record.identity.sourceEntryKey).entries };
   // A failed publication claim never falls back to a construction record.
   if (claimsPublishedSource(actor)) return null;
-  const custom = resolveConstructionEffectiveSource(raw?.flags?.swse?.vehicleConstruction);
+  const custom = resolveConstructionEffectiveSource(raw?.flags?.['foundryvtt-swse']?.vehicleConstruction);
   return custom ? { origin: 'custom-constructed', record: custom.record, entries: custom.entries, construction: custom.construction } : null;
 }
 
@@ -112,7 +112,7 @@ export function getEffectiveVehicleDerived(actor) {
   if (!base) return null;
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
   // Environment is an explicit GM-set flag only (vehicle-operating-context.js); anything else is 'unknown'.
-  const envState = raw?.flags?.swse?.vehicleEnvironment?.state;
+  const envState = raw?.flags?.['foundryvtt-swse']?.vehicleEnvironment?.state;
   const environment = envState === 'atmosphere' || envState === 'space' ? envState : 'unknown';
   const fx = computeEffectiveStatistics({ record, entries, environment });
   const printedSR = record.defenses?.shieldRating;

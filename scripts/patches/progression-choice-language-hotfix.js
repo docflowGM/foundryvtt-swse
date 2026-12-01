@@ -146,19 +146,19 @@ function registerResolvedSkillFocusGuard() {
     try {
       item.updateSource({
         name: MASKED_SKILL_FOCUS_NAME,
-        [`flags.swse.${SKILL_FOCUS_GUARD_FLAG}`]: guard,
+        [`flags.foundryvtt-swse.${SKILL_FOCUS_GUARD_FLAG}`]: guard,
       });
     } catch (_error) {
       data.name = MASKED_SKILL_FOCUS_NAME;
       data.flags ??= {};
-      data.flags.swse ??= {};
-      data.flags.swse[SKILL_FOCUS_GUARD_FLAG] = guard;
+      data.flags['foundryvtt-swse'] ??= {};
+      data.flags['foundryvtt-swse'][SKILL_FOCUS_GUARD_FLAG] = guard;
     }
   });
 
   Hooks.on('createItem', (item, options, userId) => {
     if (game?.user?.id !== userId) return;
-    const guard = item?.flags?.swse?.[SKILL_FOCUS_GUARD_FLAG];
+    const guard = item?.flags?.['foundryvtt-swse']?.[SKILL_FOCUS_GUARD_FLAG];
     if (!guard || item?.type !== 'feat') return;
 
     globalThis.setTimeout?.(async () => {

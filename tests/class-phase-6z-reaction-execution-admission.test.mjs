@@ -38,7 +38,7 @@ const actor=({owns=true,disabled=false,derived=true,fp=2}={})=>({
  id:'admission-target',uuid:'Actor.admission-target',name:'Admitted',
  isOwner:true,
  system:{forcePoints:{value:fp,max:3},derived:{reactions:owns&&derived?[key]:[]}},
- flags:{swse:{bonusForcePoints:{value:0,max:0,entries:[]}}},
+ flags:{'foundryvtt-swse':{bonusForcePoints:{value:0,max:0,entries:[]}}},
  items:owns&&!derived?[{id:'feat-rxn',type:'feat',name:'Registered Reaction',
   system:{disabled,abilityMeta:{reactionKey:key}}}]:[],
  getFlag(scope,flag){return this.flags?.[scope]?.[flag];}
@@ -142,7 +142,7 @@ try {
    });
    assert.equal(result.success,true);
    assert.equal(b.system.forcePoints.value,1);
-   const ledger=b.flags?.swse?.forcePointLedger?.receipts??[];
+   const ledger=b.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts??[];
    assert.equal(ledger.length,1);
    assert.equal(ledger[0].state,'finalized','finalized after the handler completed');
    assert.equal(called,1);
@@ -173,7 +173,7 @@ try {
   attackContext:{trigger:'ON_ATTACK_DECLARED',attackType:'ranged',damageType:'energy',damageTypes:['energy'],originalDamageTypes:['energy'],sonicCannotBeDeflected:false,cannotBeNegatedBy:[],...context}
  });
  const asGM=async fn=>{const prior=globalThis.game?.user?.isGM;if(globalThis.game?.user)globalThis.game.user.isGM=true;try{return await fn();}finally{if(globalThis.game?.user)globalThis.game.user.isGM=prior;}};
- const ledgerOf=a=>a.flags?.swse?.forcePointLedger?.receipts??[];
+ const ledgerOf=a=>a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts??[];
 
  await test('a forged forcePointPaidBy marker cannot waive payment (no prepaid bypass exists)',async()=>asGM(async()=>{
   clear();register({cost:1,conditions:{validAttackTypes:['ranged'],validDamageTypes:['energy']}});

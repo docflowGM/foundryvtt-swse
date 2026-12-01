@@ -213,7 +213,7 @@ function actorHasUnlock(actor, aliases = []) {
       item?.name,
       item?.system?.slug,
       item?.system?.key,
-      item?.flags?.swse?.slug,
+      item?.flags?.['foundryvtt-swse']?.slug,
       item?.flags?.['foundryvtt-swse']?.slug
     ].map(normalize).filter(Boolean);
     if (candidates.some(candidate => wanted.has(candidate))) return true;

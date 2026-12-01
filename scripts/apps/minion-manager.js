@@ -98,7 +98,7 @@ export class MinionManager {
 
     const minions = options.targetMinion ? [options.targetMinion] : MinionCreator.getMinions(owner);
     for (const minion of minions) {
-      await ActorEngine.updateActorFlags(minion, 'swse', `minionTalentBenefits.${talent.name}`, {
+      await ActorEngine.updateActorFlags(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, {
         ownerId: owner.id,
         talentItemId: talent.id,
         benefit: config.benefit
@@ -121,7 +121,7 @@ export class MinionManager {
     await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTalentRegistry', registry, { recalc: false });
 
     for (const minion of MinionCreator.getMinions(owner)) {
-      await ActorEngine.unsetActorFlag(minion, 'swse', `minionTalentBenefits.${talent.name}`, { recalc: false });
+      await ActorEngine.unsetActorFlag(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, { recalc: false });
     }
   }
 

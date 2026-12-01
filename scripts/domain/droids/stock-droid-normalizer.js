@@ -350,7 +350,7 @@ export class StockDroidNormalizer {
       bab: numberOrDefault(system.bab ?? system.baseAttackBonus, 0),
       attacks,
       skills: normalizeSkills(system.skills),
-      droidSystems: normalizeDroidSystems(system.droidSystems, system.droidSystemText || rawRecord.flags?.swse?.droidSystemText || '', system),
+      droidSystems: normalizeDroidSystems(system.droidSystems, system.droidSystemText || rawRecord.flags?.['foundryvtt-swse']?.droidSystemText || '', system),
       languages: Array.isArray(system.languages) ? system.languages : [],
       darkSideScore: numberOrDefault(system.darkSide?.value ?? system.darkSideScore, 0),
       forcePoints: numberOrDefault(system.forcePoints?.max ?? system.forcePoints?.value ?? system.forcePoints, 0)
@@ -379,7 +379,7 @@ export class StockDroidNormalizer {
       });
     }
 
-    if (!system.droidSystems && !(system.droidSystemText || rawRecord.flags?.swse?.droidSystemText)) {
+    if (!system.droidSystems && !(system.droidSystemText || rawRecord.flags?.['foundryvtt-swse']?.droidSystemText)) {
       warnings.push({
         level: 'info',
         code: 'NO_BUILDER_STATE',

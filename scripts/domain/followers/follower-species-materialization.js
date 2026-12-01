@@ -111,7 +111,7 @@ async function applyMutationItems(actor, mutations = {}) {
   }
 
   const existingKeys = new Set(Array.from(actor.items || []).map(item => {
-    const abilityId = item.flags?.swse?.speciesAbilityId || item.flags?.swse?.sourceTrait || item.name;
+    const abilityId = item.flags?.['foundryvtt-swse']?.speciesAbilityId || item.flags?.['foundryvtt-swse']?.sourceTrait || item.name;
     return `${item.type}:${abilityId}`;
   }));
   const items = (Array.isArray(mutations.itemsToCreate) ? mutations.itemsToCreate : []).filter(item => {
@@ -119,7 +119,7 @@ async function applyMutationItems(actor, mutations = {}) {
     // abilities, but never species bonus feats. Canonical materialization only
     // creates weapons/combat-actions here; this guard keeps that contract explicit.
     if (item?.type === 'feat') return false;
-    const abilityId = item.flags?.swse?.speciesAbilityId || item.flags?.swse?.sourceTrait || item.name;
+    const abilityId = item.flags?.['foundryvtt-swse']?.speciesAbilityId || item.flags?.['foundryvtt-swse']?.sourceTrait || item.name;
     const key = `${item.type}:${abilityId}`;
     if (existingKeys.has(key)) return false;
     existingKeys.add(key);
@@ -185,7 +185,7 @@ export async function materializeFollowerSpecies(follower, mutation = {}) {
 
   // Followers have no Force Points, Destiny Points, Destinies, or species bonus
   // feat entitlement, even though they still receive the species' actual traits.
-  updateData['flags.swse.speciesFeatsRequired'] = 0;
+  updateData['flags.foundryvtt-swse.speciesFeatsRequired'] = 0;
   updateData['system.forcePoints.value'] = 0;
   updateData['system.forcePoints.max'] = 0;
   updateData['system.destinyPoints.value'] = 0;

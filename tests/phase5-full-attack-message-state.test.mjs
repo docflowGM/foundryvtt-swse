@@ -19,17 +19,17 @@ import {
 // source text like most of this project's other rolling-system tests.
 
 function mockMessage(initialFlags) {
-  let flags = { swse: initialFlags };
+  let flags = { 'foundryvtt-swse': initialFlags };
   return {
     get flags() { return flags; },
     getFlag(scope, key) { return flags?.[scope]?.[key]; },
     async update(payload) {
       for (const [path, value] of Object.entries(payload)) {
         if (path === 'content') continue;
-        // 'flags.swse.attacks' -> flags.swse.attacks
+        // 'flags.foundryvtt-swse.attacks' -> flags.foundryvtt-swse.attacks
         const parts = path.split('.');
-        if (parts[0] === 'flags' && parts[1] === 'swse') {
-          flags = { ...flags, swse: { ...flags.swse, [parts[2]]: value } };
+        if (parts[0] === 'flags' && parts[1] === 'foundryvtt-swse') {
+          flags = { ...flags, 'foundryvtt-swse': { ...flags['foundryvtt-swse'], [parts[2]]: value } };
         }
       }
     }
@@ -75,7 +75,7 @@ function baseEntry(overrides = {}) {
 }
 
 // 2. readAttacksArray() returns null for a non-full-attack message, and
-// the array for one that has flags.swse.fullAttack === true.
+// the array for one that has flags.foundryvtt-swse.fullAttack === true.
 {
   const notFullAttack = mockMessage({ attackRoll: true });
   assert.equal(readAttacksArray(notFullAttack), null);

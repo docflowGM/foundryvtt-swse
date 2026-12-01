@@ -72,7 +72,7 @@ function makeActor({ items = [], skills = {} } = {}) {
     id: 'test-actor', name: 'Test Actor', type: 'character',
     items: itemsCollection(items),
     effects: [],
-    flags: { swse: {} },
+    flags: { 'foundryvtt-swse': {} },
     system: {
       bab: 5,
       level: 6,

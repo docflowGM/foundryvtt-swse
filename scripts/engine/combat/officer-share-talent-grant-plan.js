@@ -1,7 +1,7 @@
 /** Foundry-independent talent Item provenance and shared-Item construction. */
 import { isPermanentOfficerTalentItem } from '../progression/utils/officer-owned-talent-identity.js';
 export const asItems=v=>Array.from(v?.contents||v||[]);
-const provenance=item=>item?.flags?.swse?.officerSharedTalent || null;
+const provenance=item=>item?.flags?.['foundryvtt-swse']?.officerSharedTalent || null;
 const dayFromClock=time=>Number.isFinite(Number(time))?Math.floor(Number(time)/86400):null;
 const sourceId=item=>String(item?.flags?.core?.sourceId||item?.system?.sourceId||'');
 /**
@@ -10,7 +10,7 @@ const sourceId=item=>String(item?.flags?.core?.sourceId||item?.system?.sourceId|
  * through the existing prerequisite integrity evaluator unchanged.
  */
 export function isOfficerSharedTalentPrerequisiteWaived(item) {
-  const sys=item?.system,proof=item?.flags?.swse?.officerSharedTalent;
+  const sys=item?.system,proof=item?.flags?.['foundryvtt-swse']?.officerSharedTalent;
   if(item?.type!=='talent' || sys?.sourceType!=='officer-share-talent'
     || sys?.prerequisiteWaivedBy!=='officer.shareTalent'
     || sys?.autoGranted!==true || sys?.temporary!==true
@@ -60,7 +60,7 @@ export function buildOfficerShareTalentGrant({officer,recipient,talent,selection
   };
   return {
     ...raw,
-    flags:{...(raw.flags||{}),swse:{...(raw.flags?.swse||{}),officerSharedTalent:proof}},
+    flags:{...(raw.flags||{}),'foundryvtt-swse':{...(raw.flags?.['foundryvtt-swse']||{}),officerSharedTalent:proof}},
     system:{...(raw.system||{}),autoGranted:true,sourceType:'officer-share-talent',
       talentSourceId:selection.talentId,temporary:true,
       prerequisiteWaivedBy:'officer.shareTalent'},

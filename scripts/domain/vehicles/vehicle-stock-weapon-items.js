@@ -11,8 +11,8 @@ import { STOCK_WEAPON_FLAG } from './vehicle-weapon-damage.js';
 import { assessStockWeaponGroups, stockItemName, stockMountKey } from './vehicle-stock-weapon-groups.js';
 import { LEDGER_FLAG, initialLedger, initialStockLedger, purchasedInitialLedger, validateLedger } from './vehicle-ammunition-ledger.js';
 
-const groupKeyOf = item => item?.flags?.swse?.[STOCK_WEAPON_FLAG]?.groupKey ?? null;
-const modeOf = item => item?.flags?.swse?.[STOCK_WEAPON_FLAG]?.fireMode ?? 'single';
+const groupKeyOf = item => item?.flags?.['foundryvtt-swse']?.[STOCK_WEAPON_FLAG]?.groupKey ?? null;
+const modeOf = item => item?.flags?.['foundryvtt-swse']?.[STOCK_WEAPON_FLAG]?.fireMode ?? 'single';
 /** Item key: a group is one Item per executable MODE ('single' for an ordinary weapon; 'full-battery' / 'independent-weapon' for a printed battery). */
 const itemKey = (groupKey, mode) => `${groupKey}|${mode}`;
 
@@ -32,7 +32,7 @@ export function buildStockWeaponItemData(record, group, mode = 'single', { inclu
         attackAbilityAuthority: 'vehicle-int', importSource: 'published-stock-group', parseConfidence: 'structured'
       }
     },
-    flags: { swse: { [STOCK_WEAPON_FLAG]: { sourceEntryKey: key, groupKey: group.groupKey, ...(mode !== 'single' ? { fireMode: mode } : {}) },
+    flags: { 'foundryvtt-swse': { [STOCK_WEAPON_FLAG]: { sourceEntryKey: key, groupKey: group.groupKey, ...(mode !== 'single' ? { fireMode: mode } : {}) },
       // a complete launcher family starts with its ledger (loaded = min(payload, capacity), the rest in reserve): ammunition is finite from the first shot
       // (owner house rule initialVehicleAmmunitionIncluded: included = the published payload at no charge; otherwise empty, bought separately.
       // A GM-configured payload is the GM's deliberate allocation and does not depend on the rule.)
@@ -43,7 +43,7 @@ export function buildStockWeaponItemData(record, group, mode = 'single', { inclu
 /** Does a managed stock Item still equal the representation the source group calls for? */
 export function managedStockItemMatches(item, expected) {
   const vm = item?.system?.vehicleMount ?? {}, ev = expected.system.vehicleMount;
-  const flag = item?.flags?.swse?.[STOCK_WEAPON_FLAG] ?? {}, ef = expected.flags.swse[STOCK_WEAPON_FLAG];
+  const flag = item?.flags?.['foundryvtt-swse']?.[STOCK_WEAPON_FLAG] ?? {}, ef = expected.flags['foundryvtt-swse'][STOCK_WEAPON_FLAG];
   return item?.name === expected.name && item?.system?.damage === expected.system.damage && item?.system?.arc === expected.system.arc
     && vm.stockGroupKey === ev.stockGroupKey && vm.mountKey === ev.mountKey && vm.arc === ev.arc && vm.crewRole === ev.crewRole && !vm.installId
     && flag.groupKey === ef.groupKey && flag.sourceEntryKey === ef.sourceEntryKey && (flag.fireMode ?? null) === (ef.fireMode ?? null);
@@ -74,16 +74,16 @@ export function planStockWeaponItemSync({ items = [], record, gmAmmo = null, gmB
     if (!expected || kept.has(key) || !managedStockItemMatches(item, expected)) {
       deleteIds.push(item.id ?? item._id);
       // replacing an Item must not refill its launcher: a valid existing ledger is carried over to the replacement
-      const family = groups.get(groupKey)?.ammunition, old = item?.flags?.swse?.[LEDGER_FLAG];
+      const family = groups.get(groupKey)?.ammunition, old = item?.flags?.['foundryvtt-swse']?.[LEDGER_FLAG];
       if (family && old && validateLedger(old, family).ok && !carried.has(key)) carried.set(key, old);
       continue;
     }
     kept.add(key);
   }
   const create = [...wanted.entries()].filter(([k]) => !kept.has(k)).map(([k, d]) => {
-    if (carried.has(k)) d.flags.swse[LEDGER_FLAG] = carried.get(k);
+    if (carried.has(k)) d.flags['foundryvtt-swse'][LEDGER_FLAG] = carried.get(k);
     // a launcher whose initial ammunition was already issued is never issued again (a deleted Item is not a refill): it comes back empty
-    else if (issued?.has?.(issuedKeyOf(k)) && d.flags.swse[LEDGER_FLAG]) d.flags.swse[LEDGER_FLAG] = purchasedInitialLedger(groups.get(d.flags.swse[STOCK_WEAPON_FLAG].groupKey)?.ammunition);
+    else if (issued?.has?.(issuedKeyOf(k)) && d.flags['foundryvtt-swse'][LEDGER_FLAG]) d.flags['foundryvtt-swse'][LEDGER_FLAG] = purchasedInitialLedger(groups.get(d.flags['foundryvtt-swse'][STOCK_WEAPON_FLAG].groupKey)?.ammunition);
     return d;
   });
   // every managed launcher present after this sync has now been issued its initial ammunition (recorded once, by the caller)

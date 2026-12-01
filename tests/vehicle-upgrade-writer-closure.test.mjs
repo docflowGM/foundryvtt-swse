@@ -4,7 +4,7 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
 // SSOT audit N-01 (P0): the Upgrade Workshop must never write raw, unpaid
 // `system.installedSystems` on a Vehicle. Vehicle systems are installed only by
-// VehicleInstallationService (sealed flags.swse.vehicleInstallations).
+// VehicleInstallationService (sealed flags.foundryvtt-swse.vehicleInstallations).
 // Offline only; not Foundry-tested.
 registerFoundryPathLoader();
 installFoundryShimGlobals({ game: { user: { isGM: true, id: 'gm' }, actors: { get: () => null }, users: [] } });

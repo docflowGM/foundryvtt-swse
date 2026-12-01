@@ -25,7 +25,7 @@ const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governanc
 const { DroidCustomizationEngine } = await import('../scripts/engine/customization/droid-customization-engine.js');
 const { computeDroidPartCost } = await import('../scripts/data/droid-part-schema.js');
 
-const droid = (system = {}) => { const a = { id: 'd1', name: 'D', type: 'droid', isOwner: true, uuid: 'Actor.d1', img: '', items: [], effects: [], flags: { [SYSTEM_ID]: {}, swse: {} },
+const droid = (system = {}) => { const a = { id: 'd1', name: 'D', type: 'droid', isOwner: true, uuid: 'Actor.d1', img: '', items: [], effects: [], flags: { [SYSTEM_ID]: {}, 'foundryvtt-swse': {} },
   system: { credits: 10000, droidSystems: { size: 'medium' }, installedSystems: {}, ...system }, getFlag(s, k) { return this.flags?.[s]?.[k]; },
   toObject() { return JSON.parse(JSON.stringify({ system: a.system, name: a.name, img: a.img, items: a.items, effects: a.effects, flags: a.flags })); } }; a.items.get = () => null; return a; };
 const gm = (actor) => installFoundryShimGlobals({ game: { user: { isGM: true, id: 'gm' }, actors: { get: id => (id === actor.id ? actor : null) }, users: [] } });

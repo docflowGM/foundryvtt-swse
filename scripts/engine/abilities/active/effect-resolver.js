@@ -90,7 +90,7 @@ export class EffectResolver {
 
     // Store modifier in custom modifier array on actor (for UI display)
     // The ModifierEngine will pick these up during aggregation
-    const customMods = target.getFlag?.('swse', 'customModifiers') ?? [];
+    const customMods = target.getFlag?.('foundryvtt-swse', 'customModifiers') ?? [];
     const modId = `${sourceAbility.id}-${Date.now()}`;
 
     const newMod = {
@@ -108,7 +108,7 @@ export class EffectResolver {
 
     // Update actor (via ActorEngine for governance)
     await ActorEngine.updateActor(target, {
-      'flags.swse.customModifiers': customMods
+      'flags.foundryvtt-swse.customModifiers': customMods
     });
 
     // Trigger recalculation
@@ -300,7 +300,7 @@ export class EffectResolver {
   static async remove(target, abilityId) {
     try {
       // Remove from custom modifiers
-      const customMods = target.getFlag?.('swse', 'customModifiers') ?? [];
+      const customMods = target.getFlag?.('foundryvtt-swse', 'customModifiers') ?? [];
       const filtered = customMods.filter(mod => mod.sourceAbilityId !== abilityId);
 
       if (filtered.length === customMods.length) {
@@ -309,7 +309,7 @@ export class EffectResolver {
       }
 
       await ActorEngine.updateActor(target, {
-        'flags.swse.customModifiers': filtered
+        'flags.foundryvtt-swse.customModifiers': filtered
       });
 
       // Trigger recalculation

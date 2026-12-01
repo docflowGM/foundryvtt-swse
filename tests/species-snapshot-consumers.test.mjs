@@ -12,7 +12,7 @@ const { mirrorRacialAbilities } = await import('/systems/foundryvtt-swse/scripts
 
 // Predicate: both persisted locations count; plain variants and no variant do not.
 assert.equal(actorUsesResolvedSnapshot({ system: { speciesVariant: { completeSnapshot: true } } }), true);
-assert.equal(actorUsesResolvedSnapshot({ flags: { swse: { speciesVariant: { completeSnapshot: true } } } }), true);
+assert.equal(actorUsesResolvedSnapshot({ flags: { 'foundryvtt-swse': { speciesVariant: { completeSnapshot: true } } } }), true);
 assert.equal(actorUsesResolvedSnapshot({ system: { speciesVariant: { id: 'legacy' } } }), false);
 assert.equal(actorUsesResolvedSnapshot({}), false);
 assert.equal(actorUsesResolvedSnapshot(null), false);
@@ -33,11 +33,11 @@ assert.equal(actorUsesResolvedSnapshot(null), false);
   const original = PassiveAdapter.register;
   PassiveAdapter.register = (_actor, ability) => { registered.push(ability); };
   try {
-    const advozse = { system: { race: 'Advozse' }, flags: { swse: {} } };           // Natural Armor sidecar passive
+    const advozse = { system: { race: 'Advozse' }, flags: { 'foundryvtt-swse': {} } };           // Natural Armor sidecar passive
     SpeciesTraitPassiveAdapter.registerFromActor(advozse, {});
     assert.ok(registered.length > 0, 'control: sidecar passives register for a plain actor');
     registered.length = 0;
-    const snap = { system: { race: 'Advozse', speciesVariant: { completeSnapshot: true } }, flags: { swse: {} } };
+    const snap = { system: { race: 'Advozse', speciesVariant: { completeSnapshot: true } }, flags: { 'foundryvtt-swse': {} } };
     SpeciesTraitPassiveAdapter.registerFromActor(snap, {});
     assert.equal(registered.length, 0, 'snapshot actor must not register base sidecar passives');
   } finally { PassiveAdapter.register = original; }
@@ -46,20 +46,20 @@ assert.equal(actorUsesResolvedSnapshot(null), false);
 // 2. Defense calculator: embedded base species item ignored for snapshot actors; resolved flags still apply.
 {
   const speciesItem = { type: 'species', name: 'X', system: { canonicalTraits: [{ rules: [{ type: 'defenseModifier', defense: 'reflex', value: 1 }] }] } };
-  const plain = { items: [speciesItem], system: {}, flags: { swse: {} } };
+  const plain = { items: [speciesItem], system: {}, flags: { 'foundryvtt-swse': {} } };
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(plain, 'reflex'), 1, 'control');
-  const snap = { items: [speciesItem], system: { speciesVariant: { completeSnapshot: true } }, flags: { swse: {} } };
+  const snap = { items: [speciesItem], system: { speciesVariant: { completeSnapshot: true } }, flags: { 'foundryvtt-swse': {} } };
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(snap, 'reflex'), 0);
   const prose = { type: 'species', name: 'X', system: { description: 'Takes a -2 species penalty to Will Defense' } };
-  assert.equal(DefenseCalculator._collectSpeciesDefenseBonus({ items: [prose], system: { speciesVariant: { completeSnapshot: true } }, flags: { swse: {} } }, 'will'), 0);
-  const withFlags = { items: [speciesItem], system: { speciesVariant: { completeSnapshot: true } }, flags: { swse: { speciesPassiveBonuses: { reflex: [{ value: 2 }] } } } };
+  assert.equal(DefenseCalculator._collectSpeciesDefenseBonus({ items: [prose], system: { speciesVariant: { completeSnapshot: true } }, flags: { 'foundryvtt-swse': {} } }, 'will'), 0);
+  const withFlags = { items: [speciesItem], system: { speciesVariant: { completeSnapshot: true } }, flags: { 'foundryvtt-swse': { speciesPassiveBonuses: { reflex: [{ value: 2 }] } } } };
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(withFlags, 'reflex'), 2);
 }
 
 // 3. Derived racialAbilities: base sidecar list for plain actors, the resolved trait list for snapshot actors.
 {
   const plainSystem = { species: 'Neimoidian', derived: {} };
-  mirrorRacialAbilities(plainSystem, { flags: { swse: {} } });
+  mirrorRacialAbilities(plainSystem, { flags: { 'foundryvtt-swse': {} } });
   const baseNames = plainSystem.derived.racialAbilities.map(a => a.name);
   const actor = makeActor();
   await selectSpecies(actor, 'Neimoidian', 'neimoidian-core-2a-20');

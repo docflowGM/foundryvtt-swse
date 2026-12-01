@@ -77,7 +77,7 @@ async function rollFormula(formula, actor) {
 async function applyProne(target, sourceItem) {
   if (!target) return null;
   const existing = Array.from(target.effects ?? []).find(effect =>
-    effect?.flags?.swse?.condition === 'prone' || effect?.statuses?.has?.('prone')
+    effect?.flags?.['foundryvtt-swse']?.condition === 'prone' || effect?.statuses?.has?.('prone')
   );
   if (existing) return existing.id;
 
@@ -90,8 +90,9 @@ async function applyProne(target, sourceItem) {
     statuses: ['prone'],
     changes: [],
     flags: {
-      swse: { effectType: 'condition', condition: 'prone' },
-      'foundryvtt-swse': { forcePowerCondition: { sourcePower: sourceItem?.name ?? 'Force Slam' } }
+      'foundryvtt-swse': { effectType: 'condition', condition: 'prone',
+forcePowerCondition: { sourcePower: sourceItem?.name ?? 'Force Slam' }
+}
     }
   }], { source: 'force-power-force-slam-prone' });
   return created?.[0]?.id ?? null;

@@ -162,7 +162,7 @@ export class VehicleDogfighting {
       changes: [
         { key: 'system.attackBonus', ...activeEffectChangeType('add'), value: 2 }
       ],
-      flags: { swse: { vehicleDogfight: 'tailing', target: tailed.id } }
+      flags: { 'foundryvtt-swse': { vehicleDogfight: 'tailing', target: tailed.id } }
     };
 
     const aeTailed = {
@@ -170,7 +170,7 @@ export class VehicleDogfighting {
       icon: 'icons/svg/arrow-left.svg',
       origin: tailer.uuid,
       changes: [],
-      flags: { swse: { vehicleDogfight: 'tailed', source: tailer.id } }
+      flags: { 'foundryvtt-swse': { vehicleDogfight: 'tailed', source: tailer.id } }
     };
 
     await ActorEngine.createEmbeddedDocuments(tailer, 'ActiveEffect', [aeTailer]);
@@ -185,7 +185,7 @@ export class VehicleDogfighting {
    * @param {Actor} actor - Vehicle to clear effects from
    */
   static async _clearTailingEffect(actor) {
-    const effects = actor.effects.filter(e => e.flags?.swse?.vehicleDogfight);
+    const effects = actor.effects.filter(e => e.flags?.['foundryvtt-swse']?.vehicleDogfight);
     if (effects.length) {
       await ActorEngine.deleteEmbeddedDocuments(actor, 'ActiveEffect', effects.map(e => e.id));
     }

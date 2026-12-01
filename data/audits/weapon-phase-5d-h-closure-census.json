@@ -1815,7 +1815,7 @@
         ],
         "mechanic": "ATTACK_OPTION",
         "group": "B",
-        "why": "ability record has no canonical identity (no flags.swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one",
+        "why": "ability record has no canonical identity (no flags.foundryvtt-swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one",
         "canonicalWeapons": {
           "before": 1,
           "after": 1,
@@ -2596,7 +2596,7 @@
         ],
         "mechanic": "WEAPON_DAMAGE_BONUS",
         "group": "B",
-        "why": "ability record has no canonical identity (no flags.swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one",
+        "why": "ability record has no canonical identity (no flags.foundryvtt-swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one",
         "canonicalWeapons": {
           "before": 16,
           "after": 16,

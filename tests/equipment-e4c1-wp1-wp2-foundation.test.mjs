@@ -177,7 +177,7 @@ const weaponTpl = tpl.Item.weapon;
 }
 
 // ---------------------------------------------------------------- WP2: reader fixtures (real canonical weapons under deliberately wrong names)
-const item = (id, identityKey, system, extra = {}) => ({ id, type: 'weapon', name: 'Renamed Thing', flags: { swse: { canonicalWeapon: { identityKey }, ...(extra.fireState ? { fireState: extra.fireState } : {}), ...(extra.swse ?? {}) } }, system });
+const item = (id, identityKey, system, extra = {}) => ({ id, type: 'weapon', name: 'Renamed Thing', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey }, ...(extra.fireState ? { fireState: extra.fireState } : {}), ...(extra['foundryvtt-swse'] ?? {}) } }, system });
 const SABER = 'lightsaber-chassis-archaic-lightsaber'; // Medium
 const GREAT = 'lightsaber-chassis-great';               // Large, two-handed for a Medium wielder
 const GARROTE = 'unmapped::Garrote';
@@ -240,7 +240,7 @@ const by = (state, id) => state.weapons.find((w) => w.itemId === id);
 {
   // legacy aliases and invalid / absent records
   const items = [
-    { id: 'old', type: 'weapon', name: 'Old', flags: { swse: { canonicalWeapon: { identityKey: SABER }, equipped: true } }, system: { equipped: true, dualWielded: true, wieldedTwoHanded: true, equippable: { equipped: true }, active: true } },
+    { id: 'old', type: 'weapon', name: 'Old', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: SABER }, equipped: true } }, system: { equipped: true, dualWielded: true, wieldedTwoHanded: true, equippable: { equipped: true }, active: true } },
     item('bad', SABER, REC('STOWED', 'hold', ['natural-arm-1'])),
     item('ok', SABER, { ...REC('STOWED', null, []), equipped: true }),
   ];
@@ -257,7 +257,7 @@ const by = (state, id) => state.weapons.find((w) => w.itemId === id);
   const lit = readActorEquipmentState(actorOf([item('s', SABER, { ...REC('STOWED', null, []), activated: true })]), deps());
   assert.equal(by(lit, 's').effectivePosture, 'STOWED'); assert.equal(by(lit, 's').effective.activation.state, 'activated');
   const nat = readActorEquipmentState(actorOf([
-    item('n1', SABER, REC('READIED', 'wield', ['natural-arm-1']), { swse: { isNaturalWeapon: true, alwaysArmed: true } }),
+    item('n1', SABER, REC('READIED', 'wield', ['natural-arm-1']), { 'foundryvtt-swse': { isNaturalWeapon: true, alwaysArmed: true } }),
     item('n2', SABER, { source: 'species-natural-weapon', ...REC('STOWED', null, []) }),
     item('d1', SABER, { integrated: true, ...REC('STOWED', null, []) }),
   ]), deps());
@@ -265,7 +265,7 @@ const by = (state, id) => state.weapons.find((w) => w.itemId === id);
   assert.equal(by(nat, 'd1').pending.kind, 'integrated-droid-weapon'); assert.equal(by(nat, 'd1').effectivePosture, null); assert.equal(by(nat, 'd1').status, 'indeterminate');
   assert.equal(nat.occupancy.assignments.length, 0, 'natural/integrated weapons never claim ordinary appendages');
   assert.ok(by(nat, 'n1').issues.some((i) => i.code === 'pending-identity-item-has-occupancy-record'));
-  const forged = readActorEquipmentState(actorOf([item('f', SABER, REC('STOWED', null, []), { swse: { isNaturalWeapon: false, alwaysArmed: false } })]), deps());
+  const forged = readActorEquipmentState(actorOf([item('f', SABER, REC('STOWED', null, []), { 'foundryvtt-swse': { isNaturalWeapon: false, alwaysArmed: false } })]), deps());
   assert.equal(by(forged, 'f').effectivePosture, 'STOWED');
   ok('15: activation never changes posture; natural and integrated weapons stay pending (flags can only withhold readiness, never grant it)');
 }

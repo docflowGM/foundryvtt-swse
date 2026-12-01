@@ -424,7 +424,7 @@ export class PanelContextBuilder {
     // All identity displays use the same prepared bundle
     const identityViewModel = buildIdentityViewModel(this.actor);
 
-    const characterFlags = this.actor?.flags?.swse?.character ?? {};
+    const characterFlags = this.actor?.flags?.['foundryvtt-swse']?.character ?? {};
     const identity = {
       ...identityViewModel,
       class: String(identityViewModel.classDisplay || identityViewModel.className || '—'),
@@ -591,10 +591,10 @@ export class PanelContextBuilder {
   }
 
   _progressionManifest() {
-    const explicit = this.actor?.flags?.swse?.progressionBuildManifest;
+    const explicit = this.actor?.flags?.['foundryvtt-swse']?.progressionBuildManifest;
     if (explicit && typeof explicit === 'object') return explicit;
-    const receipt = this.actor?.flags?.swse?.levelUpFinalizationReceipt
-      || this.actor?.flags?.swse?.progressionFinalizationReceipt
+    const receipt = this.actor?.flags?.['foundryvtt-swse']?.levelUpFinalizationReceipt
+      || this.actor?.flags?.['foundryvtt-swse']?.progressionFinalizationReceipt
       || {};
     if (!receipt || typeof receipt !== 'object') return {};
     return receipt.manifest || receipt.progressionBuildManifest || {};
@@ -699,14 +699,14 @@ export class PanelContextBuilder {
     };
 
     add(this.derived?.racialAbilities, 'Derived');
-    add(this.actor?.flags?.swse?.activeSpeciesAbilities, 'Species Ability');
-    add(this.actor?.flags?.swse?.speciesTraits, 'Species Trait');
-    add(this.actor?.flags?.swse?.speciesTraitIds, 'Species Trait');
-    add(this.actor?.flags?.swse?.speciesRerolls, 'Species Reroll');
+    add(this.actor?.flags?.['foundryvtt-swse']?.activeSpeciesAbilities, 'Species Ability');
+    add(this.actor?.flags?.['foundryvtt-swse']?.speciesTraits, 'Species Trait');
+    add(this.actor?.flags?.['foundryvtt-swse']?.speciesTraitIds, 'Species Trait');
+    add(this.actor?.flags?.['foundryvtt-swse']?.speciesRerolls, 'Species Reroll');
 
     for (const item of this._actorItems()) {
-      if (item?.flags?.swse?.speciesGranted || item?.flags?.swse?.isSpeciesAbility || item?.system?.speciesAbility || item?.system?.specialAbility?.sourceType === 'species') {
-        add(item, item.flags?.swse?.sourceSpecies || 'Species Item');
+      if (item?.flags?.['foundryvtt-swse']?.speciesGranted || item?.flags?.['foundryvtt-swse']?.isSpeciesAbility || item?.system?.speciesAbility || item?.system?.specialAbility?.sourceType === 'species') {
+        add(item, item.flags?.['foundryvtt-swse']?.sourceSpecies || 'Species Item');
       }
     }
 
@@ -1270,7 +1270,7 @@ export class PanelContextBuilder {
    */
   buildCombatNotesPanel() {
     const panel = {
-      combatNotes: this.actor.flags?.swse?.sheetNotes?.specialCombatActions || '',
+      combatNotes: this.actor.flags?.['foundryvtt-swse']?.sheetNotes?.specialCombatActions || '',
       canEdit: this.sheet.isEditable
     };
 
@@ -1318,7 +1318,7 @@ export class PanelContextBuilder {
     const panel = {
       relationships,
       hasAvailableFollowerSlots,
-      relationshipNotes: this.actor.flags?.swse?.character?.relationshipNotes || '',
+      relationshipNotes: this.actor.flags?.['foundryvtt-swse']?.character?.relationshipNotes || '',
       canEdit: this.sheet.isEditable
     };
 

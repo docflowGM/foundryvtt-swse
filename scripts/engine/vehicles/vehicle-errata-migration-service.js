@@ -59,8 +59,8 @@ export class VehicleErrataMigrationService {
   static async #recover(actorId, backup) {
     const actor = fresh(actorId);
     if (!actor) return { ok: false, problems: ['ACTOR_NOT_FOUND'] };
-    const update = { 'flags.swse.universalVehicleSource': backup.universalVehicleSource, ...restoreDeletions(backup),
-      'flags.swse.errataMigrations': (actor.flags?.swse?.errataMigrations ?? []).filter(m => m.version !== ERRATA_MIGRATION_VERSION) };
+    const update = { 'flags.foundryvtt-swse.universalVehicleSource': backup.universalVehicleSource, ...restoreDeletions(backup),
+      'flags.foundryvtt-swse.errataMigrations': (actor.flags?.['foundryvtt-swse']?.errataMigrations ?? []).filter(m => m.version !== ERRATA_MIGRATION_VERSION) };
     if (backup.shieldRating !== null) update['system.shieldRating'] = backup.shieldRating;
     if (backup.shields) update['system.shields'] = backup.shields;
     if (backup.sourceAttackGroups) update['system.sourceAttackGroups'] = backup.sourceAttackGroups;
@@ -86,11 +86,11 @@ export class VehicleErrataMigrationService {
         if (!expectedFingerprints[id] || expectedFingerprints[id] !== migrationFingerprint(actor)) { skipped.push({ actorId: id, status: 'STALE_PREVIEW', reasons: ['ACTOR_CHANGED_SINCE_PREVIEW'] }); continue; }
         const plan = planErrataMigration(actor, options[id] ?? {});
         if (plan.status !== 'READY') { skipped.push({ actorId: id, status: plan.status, reasons: plan.reasons }); continue; }
-        const backupPath = `flags.swse.errataMigrationBackups.${ERRATA_MIGRATION_VERSION}`;
+        const backupPath = `flags.foundryvtt-swse.errataMigrationBackups.${ERRATA_MIGRATION_VERSION}`;
         // 1. backup (unprotected flag), verified before anything protected changes
         try { await ActorEngine.updateActor(actor, { [backupPath]: plan.backup }, { source: 'vehicle-errata-migration-backup' }); }
         catch (err) { failed.push({ actorId: id, reasons: ['BACKUP_WRITE_FAILED'], error: err?.message, migrated: false }); continue; }
-        if (JSON.stringify(fresh(id)?.flags?.swse?.errataMigrationBackups?.[ERRATA_MIGRATION_VERSION]) !== JSON.stringify(plan.backup)) {
+        if (JSON.stringify(fresh(id)?.flags?.['foundryvtt-swse']?.errataMigrationBackups?.[ERRATA_MIGRATION_VERSION]) !== JSON.stringify(plan.backup)) {
           failed.push({ actorId: id, reasons: ['BACKUP_NOT_PERSISTED'], migrated: false }); continue;
         }
         // 2. correction + migration record in ONE update, then verify what actually persisted
@@ -98,7 +98,7 @@ export class VehicleErrataMigrationService {
           original: plan.preview.original, corrected: plan.preview.corrected, at: Date.now(), gmUserId: game.user.id, gmUserName: game.user.name };
         let problems = [];
         try {
-          await this.#write(fresh(id), { ...plan.update, 'flags.swse.errataMigrations': [...(fresh(id).flags?.swse?.errataMigrations ?? []), record] });
+          await this.#write(fresh(id), { ...plan.update, 'flags.foundryvtt-swse.errataMigrations': [...(fresh(id).flags?.['foundryvtt-swse']?.errataMigrations ?? []), record] });
           problems = verifyMigratedState(fresh(id), plan).problems;
         } catch (err) { problems = ['UPDATE_FAILED: ' + (err?.message ?? String(err))]; }
         if (!problems.length) { migrated.push(id); continue; }
@@ -135,7 +135,7 @@ export class VehicleErrataMigrationService {
       const audit = { version: ERRATA_MIGRATION_VERSION, errataId: plan.errataId, at: Date.now(), gmUserId: globalThis.game.user.id,
         gameplayChangesKept: plan.gameplayChanges, shields: plan.shields, shieldDecision: plan.shieldDecision };
       try {
-        await this.#write(actor, { ...plan.update, 'flags.swse.errataMigrationRestorations': [...(actor.flags?.swse?.errataMigrationRestorations ?? []), audit] });
+        await this.#write(actor, { ...plan.update, 'flags.foundryvtt-swse.errataMigrationRestorations': [...(actor.flags?.['foundryvtt-swse']?.errataMigrationRestorations ?? []), audit] });
       } catch (err) { return { ok: false, reasons: ['RESTORE_WRITE_FAILED'], error: err?.message ?? String(err) }; }
       const { problems } = verifyManualRestoreState(fresh(actorId), plan, audit);
       return problems.length ? { ok: false, reasons: problems } : { ok: true, gameplayChangesKept: plan.gameplayChanges, shields: plan.shields };

@@ -68,7 +68,7 @@ const removeRequest = id => withQueue(async () => { await deps.queue.write(deps.
 async function mirror(vehicle, request, state, extra = {}) {
   if (!vehicle) return;
   try {
-    await ActorEngine.updateActor(vehicle, { [`flags.swse.${REQUESTS_FLAG}.${request.id}`]: { id: request.id, state, kind: request.approvalKind, launcherKey: request.launcherKey ?? null, resource: request.resource ?? 'ammunition', ammunition: request.ammunitionId ?? null, units: request.units ?? request.days ?? null,
+    await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.${REQUESTS_FLAG}.${request.id}`]: { id: request.id, state, kind: request.approvalKind, launcherKey: request.launcherKey ?? null, resource: request.resource ?? 'ammunition', ammunition: request.ammunitionId ?? null, units: request.units ?? request.days ?? null,
       unitPrice: request.unitPrice, cost: request.costCredits, paymentSource: 'party-fund', requesterActorId: request.ownerActorId, requestedAt: request.requestedAt, decidedAt: Date.now(), ...extra } });
   } catch (_e) { /* the queue record is authoritative while it exists */ }
 }

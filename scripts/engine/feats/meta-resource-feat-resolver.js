@@ -481,7 +481,7 @@ export class MetaResourceFeatResolver {
   /** A reroll invalidates the original attack's reaction event (03B): old Block/Deflect buttons must fail verification. */
   static async _supersedeAttackEvent(actor, message) {
     try {
-      const eventId = message?.getFlag?.('swse', 'eventId') ?? message?.flags?.swse?.eventId ?? null;
+      const eventId = message?.getFlag?.('foundryvtt-swse', 'eventId') ?? message?.flags?.['foundryvtt-swse']?.eventId ?? null;
       if (!eventId) return;
       const { AttackEventAuthority } = await import('/systems/foundryvtt-swse/scripts/engine/combat/reactions/attack-event-authority.js');
       await AttackEventAuthority.supersede(actor, eventId, 'rerolled');
@@ -610,7 +610,7 @@ export class MetaResourceFeatResolver {
         : newOutcome.hit
           ? 'Hit'
           : 'Miss';
-    const revision = (Number(message?.getFlag?.('swse', 'revision')) || 0) + 1;
+    const revision = (Number(message?.getFlag?.('foundryvtt-swse', 'revision')) || 0) + 1;
     const newMessage = await createChatMessage({
       user: game.user?.id,
       speaker: ChatMessage.getSpeaker({ actor }),
@@ -630,7 +630,7 @@ export class MetaResourceFeatResolver {
       `,
       rolls,
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           attackReroll: true,
           sourceName,
           outcome,
@@ -657,10 +657,10 @@ export class MetaResourceFeatResolver {
     if (message?.id && newMessage?.id) {
       try {
         await message.update({
-          'flags.swse.authoritative': false,
-          'flags.swse.superseded': true,
-          'flags.swse.supersededBy': newMessage.id,
-          'flags.swse.supersededReason': 'reroll',
+          'flags.foundryvtt-swse.authoritative': false,
+          'flags.foundryvtt-swse.superseded': true,
+          'flags.foundryvtt-swse.supersededBy': newMessage.id,
+          'flags.foundryvtt-swse.supersededReason': 'reroll',
           content: `${message.content ?? ''}<div class="swse-superseded-banner"><i class="fa-solid fa-rotate"></i> Superseded by a reroll — see the newer message for the current result.</div>`
         });
       } catch (err) {
@@ -859,7 +859,7 @@ export class MetaResourceFeatResolver {
     };
 
     button.disabled = true;
-    await this._supersedeAttackEvent(actor, { flags: { swse: { eventId: button.dataset.swseEventId || null } } });
+    await this._supersedeAttackEvent(actor, { flags: { 'foundryvtt-swse': { eventId: button.dataset.swseEventId || null } } });
 
     let persisted;
     try {
@@ -869,10 +869,10 @@ export class MetaResourceFeatResolver {
         // now-updated stored state (not from any in-memory HTML) so
         // sibling rows are reproduced verbatim and only this row reflects
         // the new revision.
-        const attacksFlag = message.getFlag('swse', 'attacks') ?? [];
+        const attacksFlag = message.getFlag('foundryvtt-swse', 'attacks') ?? [];
         const updatedAttacks = attacksFlag.map(a => (a.attackInstanceId === attackInstanceId ? { ...persisted.entry, sequenceId: button.dataset.sequenceId ?? null, criticalThreshold } : { ...a, sequenceId: button.dataset.sequenceId ?? null }));
-        const packageType = message.getFlag('swse', 'packageType');
-        const breakdown = message.getFlag('swse', 'breakdown') ?? [];
+        const packageType = message.getFlag('foundryvtt-swse', 'packageType');
+        const breakdown = message.getFlag('foundryvtt-swse', 'breakdown') ?? [];
         const target = updatedAttacks[0]?.targetUuid && typeof fromUuidSync === 'function' ? fromUuidSync(updatedAttacks[0].targetUuid) : null;
         const content = renderFullAttackCardContent(actor, target, packageType, updatedAttacks, breakdown);
         await message.update({ content });

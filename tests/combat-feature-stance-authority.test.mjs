@@ -24,7 +24,7 @@ const { SWSEActiveEffectsManager } = await import('/systems/foundryvtt-swse/scri
 const { ActionEconomyConsumption } = await import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js');
 const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
 
-const effect = (key) => ({ id: `e-${key}`, name: key, flags: { swse: { combatAction: key } } });
+const effect = (key) => ({ id: `e-${key}`, name: key, flags: { 'foundryvtt-swse': { combatAction: key } } });
 const actorOf = (effects = []) => ({ id: 'a1', isOwner: true, flags: {}, effects: Object.assign([...effects], { get: (id) => effects.find((e) => e.id === id) }), system: {} });
 
 test('activating Fight Defensively / Total Defense from the Combat Features service applies the combat-action effect (the authority the attack and defenses read)', async () => {

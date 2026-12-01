@@ -39,14 +39,14 @@ const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 function makeActor({ bab = 5, str = 2, dex = 4, cha = 6, species = '', feats = [], type = 'character' } = {}) {
   return {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col(feats.map((f, i) => (typeof f === 'string' ? { id: `f${i}`, type: 'feat', name: f, system: {} } : { id: `f${i}`, type: 'feat', system: {}, ...f }))),
     system: { bab, level: 6, species, attributes: { str: ab(str), dex: ab(dex), con: ab(0), int: ab(0), wis: ab(0), cha: ab(cha) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } },
   };
 }
 // a production-like canonical item: stamped identity, display name irrelevant, PROJECTED attackAttribute present
-const canon = (identityKey, system = {}, flags = {}) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey }, ...flags } }, system });
-const exoticChoice = (identity) => ({ name: 'Weapon Proficiency', flags: { swse: { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: identity } } } } });
+const canon = (identityKey, system = {}, flags = {}) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey }, ...flags } }, system });
+const exoticChoice = (identity) => ({ name: 'Weapon Proficiency', flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: identity } } } } });
 const model = (weapon, extra = {}, actor = makeActor()) => buildRollConfigModel({ actor, rollType: 'attack', weapon, ...extra });
 const selectValues = (html, name) => [...html.matchAll(new RegExp(`<select name="${name}"[^>]*>([\\s\\S]*?)</select>`, 'g'))].flatMap((m) => [...m[1].matchAll(/<option value="([^"]*)"/g)].map((x) => x[1]));
 
@@ -193,21 +193,21 @@ const selectValues = (html, name) => [...html.matchAll(new RegExp(`<select name=
   const home = (system) => ({ id: 'hb', name: 'Zapper', type: 'weapon', system: { weaponCategory: 'melee', proficiency: 'simple', ...system } });
   assert.equal(abil(home({ attackAttribute: 'dex' })), 'dex', 'legacy: stored attackAttribute is explicit (unchanged)');
   assert.equal(abil(home({})), 'str');
-  assert.equal(abil({ ...home({ attackAttribute: 'str' }), flags: { swse: { attackAbilityOverride: 'dex' } } }), 'str', 'legacy path never reads the override');
+  assert.equal(abil({ ...home({ attackAttribute: 'str' }), flags: { 'foundryvtt-swse': { attackAbilityOverride: 'dex' } } }), 'str', 'legacy path never reads the override');
   assert.equal(getWeaponAttackAbility(a, canon('weapon-gungan-electropole', { attackAttribute: 'str' })), 'str', 'no runtime context: legacy rule');
   ok('legacy/homebrew attackAttribute behavior unchanged');
 
   // writers: only a CHANGED player edit stamps the override
-  assert.deepEqual(ov.attackAbilityOverrideFlagsFor('str', 'dex'), { swse: { attackAbilityOverride: 'dex' } });
+  assert.deepEqual(ov.attackAbilityOverrideFlagsFor('str', 'dex'), { 'foundryvtt-swse': { attackAbilityOverride: 'dex' } });
   assert.equal(ov.attackAbilityOverrideFlagsFor('str', 'str'), null);
   assert.equal(ov.attackAbilityOverrideFlagsFor('str', 'garbage'), null);
   const item = { type: 'weapon', name: 'Electropole', system: { attackAttribute: 'str', weaponCategory: 'melee' } };
   const changed = sanitizeItemSheetUpdate(item, { system: { attackAttribute: 'dex' } });
-  assert.equal(changed.flags?.swse?.attackAbilityOverride, 'dex');
+  assert.equal(changed.flags?.['foundryvtt-swse']?.attackAbilityOverride, 'dex');
   const unchanged = sanitizeItemSheetUpdate(item, { system: { attackAttribute: 'str' } });
-  assert.equal(unchanged.flags?.swse?.attackAbilityOverride, undefined, 'resubmitting the projected value is not an override');
+  assert.equal(unchanged.flags?.['foundryvtt-swse']?.attackAbilityOverride, undefined, 'resubmitting the projected value is not an override');
   const merged = sanitizeItemSheetUpdate(item, { system: { attackAttribute: 'cha' }, flags: { other: { x: 1 } } });
-  assert.equal(merged.flags.other.x, 1); assert.equal(merged.flags.swse.attackAbilityOverride, 'cha');
+  assert.equal(merged.flags.other.x, 1); assert.equal(merged.flags['foundryvtt-swse'].attackAbilityOverride, 'cha');
   ok('item-editor write path stamps the override only for a changed attack ability (flags merged, not clobbered)');
 }
 
@@ -237,7 +237,7 @@ const selectValues = (html, name) => [...html.matchAll(new RegExp(`<select name=
   const home = { id: 'hb', name: 'Zapper', type: 'weapon', system: { weaponCategory: 'ranged', proficiency: 'pistols' } };
   assert.equal((await computeFinalAttackComposition(a, home, {})).atkBonus, resolveAttackBonus(a, home).total);
   const npc = makeActor({ type: 'npc' }); npc.system.npcProfile = { mode: 'play' };
-  const fw = canon('weapon-blaster-pistol'); fw.flags.swse.npc = { useFlat: true, flatAttackBonus: 9 };
+  const fw = canon('weapon-blaster-pistol'); fw.flags['foundryvtt-swse'].npc = { useFlat: true, flatAttackBonus: 9 };
   const flat = await computeFinalAttackComposition(npc, fw, { profileId: 'primary' });
   assert.equal(flat.attackBonusResolution.flags.npcFlat, true); assert.equal(flat.atkBonus, 9);
   assert.equal(flat.attackBonusResolution.weaponRuntime.proficiency, null);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {planProphetVisionReview,PROPHET_AWARDS_PATH}
  from '../scripts/engine/progression/utils/force-disciple-prophet-gm-review.js';
-const actor=()=>({flags:{swse:{forceDiscipleProphetAwards:{
+const actor=()=>({flags:{'foundryvtt-swse':{forceDiscipleProphetAwards:{
   '1':{classLevel:1,granted:1,visionRequested:true,pendingGmVision:true},
   '2':{classLevel:2,granted:2,visionRequested:false,pendingGmVision:false}
 }}},system:{destinyPoints:{value:4,max:4}}});
@@ -16,7 +16,7 @@ test('GM vision closes only an actually requested pending vision',()=>{
  assert.equal(ledger['1'].pendingGmVision,false);
  assert.equal(ledger['1'].destinyReview,'GM_ADJUDICATED_SEPARATELY');
  assert.equal(ledger['2'].granted,2);
- assert.equal(a.flags.swse.forceDiscipleProphetAwards['1'].pendingGmVision,true);
+ assert.equal(a.flags['foundryvtt-swse'].forceDiscipleProphetAwards['1'].pendingGmVision,true);
  assert.ok(!Object.keys(plan.updates).some(x=>x.startsWith('system.')));
 });
 test('no false vision award, no duplicate adjudication or blank narrative',()=>{
@@ -25,7 +25,7 @@ test('no false vision award, no duplicate adjudication or blank narrative',()=>{
  assert.equal(planProphetVisionReview(a,1,' ').allowed,false);
  assert.equal(planProphetVisionReview(a,0,'A vision').allowed,false);
  assert.equal(planProphetVisionReview(a,1,'x'.repeat(4001)).allowed,false);
- a.flags.swse.forceDiscipleProphetAwards['1'].pendingGmVision=false;
+ a.flags['foundryvtt-swse'].forceDiscipleProphetAwards['1'].pendingGmVision=false;
  assert.equal(planProphetVisionReview(a,1,'Second attempt').reason,'vision-already-reviewed');
 });
 test('dialog requires GM and mutation authority, never grants a new Destiny',()=>{

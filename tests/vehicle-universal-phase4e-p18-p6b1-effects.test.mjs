@@ -20,13 +20,13 @@ const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter';           // Gargantuan, astromech nav, SR 15, Pilot +7
 const DAV = 'kotor-davaab-type-starfighter';                  // Huge, navicomputer installed
 const rules = { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 40 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
-const actorOf = key => { const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === key)); return Object.assign(d, { id: 'v1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } }); };
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const actorOf = key => { const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key)); return Object.assign(d, { id: 'v1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } }); };
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 function plan(a, id, installId = 'i-' + id) {
   return L.planVehicleInstallation({ record: rec(a), flags: a.flags, catalogEntry: { ...catalog.find(c => c.id === id), certification: cert[id] }, installId, availableCredits: 1e9, rules, nonstandard: false });
 }
-function install(a, id, installId) { const p = plan(a, id, installId); assert.equal(p.ok, true, id + ': ' + (p.reasons ?? []).join()); a.flags.swse.vehicleInstallations = p.nextLedger; return p; }
-const remove = (a, installId) => { a.flags.swse.vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; };
+function install(a, id, installId) { const p = plan(a, id, installId); assert.equal(p.ok, true, id + ': ' + (p.reasons ?? []).join()); a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger; return p; }
+const remove = (a, installId) => { a.flags['foundryvtt-swse'].vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; };
 
 test('certification: the four new rows are MECHANIC_SPECIFIED, installable, and the rest of the deferred set stays closed', () => {
   for (const id of ['regenerating-shields', 'sublight-accelerator', 'navicomputer', 'navicomputer-advanced']) {
@@ -74,8 +74,8 @@ test('SLAM: +5 on Pilot checks to increase speed, +10 for all-out movement; no o
   remove(a, 's1');
   assert.equal(O.vehiclePilotCheck(a, { purpose: 'increase-speed' }).modifier, 7);
   // hull restriction from the printed table is still enforced (Gargantuan or smaller)
-  const big = docs.find(d => d.flags.swse.universalVehicleSource.source.classification.printedSize === 'Colossal (cruiser)');
-  const cruiser = actorOf(big.flags.swse.canonicalPublication.sourceEntryKey);
+  const big = docs.find(d => d.flags['foundryvtt-swse'].universalVehicleSource.source.classification.printedSize === 'Colossal (cruiser)');
+  const cruiser = actorOf(big.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey);
   assert.ok(plan(cruiser, 'sublight-accelerator').reasons.some(r => r.startsWith('SIZE_')));
 });
 

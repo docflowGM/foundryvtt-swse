@@ -74,7 +74,7 @@ export class VehicleInstallationService {
     const assessment = classifyVehicleActorSource(vehicle, undefined, { mode: 'runtime' });
     if (assessment.kind !== 'canonical') return { error: 'VEHICLE_NOT_SOURCE_BACKED:' + assessment.kind };
     const raw = vehicle.toObject();
-    return { record: raw.flags.swse.universalVehicleSource.source, flags: raw.flags };
+    return { record: raw.flags['foundryvtt-swse'].universalVehicleSource.source, flags: raw.flags };
   }
 
   /** The wallet actor must be the vehicle's recorded owner (or the user a GM). */
@@ -160,7 +160,7 @@ export class VehicleInstallationService {
     // Owner house rule `initialVehicleAmmunitionIncluded` (world, default on): decides only what a NEW stock launcher Item is created with. A launcher that
     // was already issued its initial ammunition (the vehicle flag below) never receives it again, and an existing ledger is never touched.
     const included = HouseRuleService.getBoolean('initialVehicleAmmunitionIncluded', true) !== false;
-    const issued = new Set(Object.keys(vehicle?.flags?.swse?.[INITIAL_AMMO_ISSUED_FLAG] ?? {}));
+    const issued = new Set(Object.keys(vehicle?.flags?.['foundryvtt-swse']?.[INITIAL_AMMO_ISSUED_FLAG] ?? {}));
     const plan = () => {
       const items = Array.from(vehicle.items ?? []);
       const a = planInstalledWeaponItemSync({ items, entries }), b = stock ? planStockWeaponItemSync({ items, record: src.record, gmAmmo: readStockAmmoConfigs(vehicle), gmBattery: readStockBatteryConfigs(vehicle), included, issued }) : { create: [], deleteIds: [], issueKeys: [] };
@@ -173,7 +173,7 @@ export class VehicleInstallationService {
       if (first.create.length) { await ActorEngine.createEmbeddedDocuments(vehicle, 'Item', first.create); created = first.create.length; }
       // remember (once) which launchers have now been issued their initial ammunition, so a deleted Item is never a refill
       const fresh = first.issueKeys.filter(k => !issued.has(k));
-      if (fresh.length) await ActorEngine.updateActor(vehicle, { [`flags.swse.${INITIAL_AMMO_ISSUED_FLAG}`]: { ...(vehicle?.flags?.swse?.[INITIAL_AMMO_ISSUED_FLAG] ?? {}), ...Object.fromEntries(fresh.map(k => [k, { policy: included ? 'included' : 'purchased', at: Date.now() }])) } });
+      if (fresh.length) await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.${INITIAL_AMMO_ISSUED_FLAG}`]: { ...(vehicle?.flags?.['foundryvtt-swse']?.[INITIAL_AMMO_ISSUED_FLAG] ?? {}), ...Object.fromEntries(fresh.map(k => [k, { policy: included ? 'included' : 'purchased', at: Date.now() }])) } });
     } catch (err) {
       return { success: false, synced: false, created, deleted, reasons: ['WEAPON_ITEM_SYNC_FAILED'], error: err?.message ?? String(err) };
     }
@@ -259,7 +259,7 @@ export class VehicleInstallationService {
     if (!entry) return { success: false, reasons: ['INSTALL_NOT_FOUND'] };
     const family = entry.executable === true ? aftermarketFamily(EFFECTS[entry.catalogId], entry) : null;
     if (!family) return { success: false, reasons: ['INSTALLATION_IS_NOT_AN_AMMUNITION_LAUNCHER'] };
-    const map = p.src.flags?.swse?.[AFTERMARKET_AMMO_FLAG] ?? {};
+    const map = p.src.flags?.['foundryvtt-swse']?.[AFTERMARKET_AMMO_FLAG] ?? {};
     const plan = planPurchase(map[installId] ?? emptyAftermarketLedger(family), family, { units, by: globalThis.game?.user?.id ?? null });
     if (!plan.ok) return { success: false, reasons: [plan.reason] };
     const next = { ...map, [installId]: plan.ledger };
@@ -268,8 +268,8 @@ export class VehicleInstallationService {
     try {
       tx = await TransactionEngine.executeAssetCustomizationTransaction({
         actor: ownerActor, assetActor: vehicle, cost: plan.cost, resaleCredit: 0,
-        assetMutationPlan: { set: { [`flags.swse.${AFTERMARKET_AMMO_FLAG}`]: next } },
-        verifyAsset: verifyStoredPaths({ [`flags.swse.${AFTERMARKET_AMMO_FLAG}`]: next }),
+        assetMutationPlan: { set: { [`flags.foundryvtt-swse.${AFTERMARKET_AMMO_FLAG}`]: next } },
+        verifyAsset: verifyStoredPaths({ [`flags.foundryvtt-swse.${AFTERMARKET_AMMO_FLAG}`]: next }),
         reason: `Buy ${plan.units} x ${family.ammunition} for ${entry.name}`,
         audit: { kind: 'vehicle-ammunition-purchase', installId, catalogId: entry.catalogId, ammunition: family.ammunition, units: plan.units, unitPrice: family.unitPrice, payerAuthorization: payerAuditRecord(vehicle, ownerActor) }
       });
@@ -304,15 +304,15 @@ export class VehicleInstallationService {
     const price = family ? stockUnitPrice(family) : null;
     if (!item || !family || family.origin === 'aftermarket') return { success: false, reasons: ['LAUNCHER_NOT_A_FINITE_AMMUNITION_WEAPON'] };
     // read the ledger as it IS: a missing ledger is never initialized (and so never filled) by a purchase
-    const ledger = item.flags?.swse?.[LEDGER_FLAG] ?? item.getFlag?.('swse', LEDGER_FLAG) ?? null;
+    const ledger = item.flags?.['foundryvtt-swse']?.[LEDGER_FLAG] ?? item.getFlag?.('foundryvtt-swse', LEDGER_FLAG) ?? null;
     if (!ledger) return { success: false, reasons: ['AMMO_LEDGER_MISSING_OR_ALLOCATION_REQUIRED'] };
     const plan = planStockPurchase(ledger, family, { units, unitPrice: price, by: globalThis.game?.user?.id ?? null });
     if (!plan.ok) return { success: false, reasons: [plan.reason] };
     let tx;
     tx = await TransactionEngine.executeAssetCustomizationTransaction({
       actor: ownerActor, assetActor: vehicle, cost: plan.cost, resaleCredit: 0,
-      assetMutationPlan: { update: { items: [{ _id: item.id, [`flags.swse.==${LEDGER_FLAG}`]: plan.ledger }] } },
-      verifyAsset: verifyEmbeddedItemFlag(item.id, 'swse', LEDGER_FLAG, plan.ledger),
+      assetMutationPlan: { update: { items: [{ _id: item.id, [`flags.foundryvtt-swse.==${LEDGER_FLAG}`]: plan.ledger }] } },
+      verifyAsset: verifyEmbeddedItemFlag(item.id, 'foundryvtt-swse', LEDGER_FLAG, plan.ledger),
       reason: `Buy ${plan.units} x ${family.ammunition} for ${item.name}`,
       audit: { kind: 'vehicle-ammunition-purchase', origin: 'stock', itemId: item.id, launcherId: family.launcherId, ammunition: family.ammunition, units: plan.units, unitPrice: price, payerAuthorization: payerAuditRecord(vehicle, ownerActor) }
     });
@@ -326,7 +326,7 @@ export class VehicleInstallationService {
    */
   static async reloadLauncher({ vehicle, installId, amount = Infinity }) {
     if (!this.#isGM()) return { success: false, reasons: ['GM_REQUIRED'] };
-    const item = Array.from(vehicle?.items ?? []).find(i => i?.flags?.swse?.vehicleInstalledWeapon?.installId === installId);
+    const item = Array.from(vehicle?.items ?? []).find(i => i?.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon?.installId === installId);
     if (!item) return { success: false, reasons: ['WEAPON_ITEM_MISSING'] };
     const r = await VehicleAmmunitionService.gmReload(vehicle, item, { amount });
     return r.ok ? { success: true, moved: r.moved, ledger: r.ledger } : { success: false, reasons: [r.reason] };

@@ -21,7 +21,7 @@ export { SpeciesRegistry };
 export function makeActor() {
   const skills = Object.fromEntries(['acrobatics', 'climb', 'deception', 'perception', 'stealth', 'survival', 'useTheForce'].map(k => [k, { trained: false, classSkill: false }]));
   const attrs = Object.fromEntries(['str', 'dex', 'con', 'int', 'wis', 'cha'].map(k => [k, { base: 10, racial: 0 }]));
-  return { id: 'actor1', type: 'character', system: { attributes: attrs, skills, size: 'medium', speed: 6 }, flags: { swse: {} }, items: [], _next: 1 };
+  return { id: 'actor1', type: 'character', system: { attributes: attrs, skills, size: 'medium', speed: 6 }, flags: { 'foundryvtt-swse': {} }, items: [], _next: 1 };
 }
 
 const isPlainObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -61,17 +61,17 @@ export async function selectSpecies(actor, name, variantId = null, { strict = fa
   if (!entry) throw new Error(`no species ${name}`);
   const identity = (variantId || abilityChoice) ? { ...entry, ...(variantId ? { selectedVariantId: variantId, variantId } : {}), ...(abilityChoice ? { selectedAbilityChoice: abilityChoice } : {}) } : entry.id; // mirrors species-step.js
   // Non-strict = an existing actor that already records this species/variant; the builder derives that from the actor.
-  const saved = { species: actor.system.species, variant: actor.system.speciesVariant, flagVariant: actor.flags?.swse?.speciesVariant };
+  const saved = { species: actor.system.species, variant: actor.system.speciesVariant, flagVariant: actor.flags?.['foundryvtt-swse']?.speciesVariant };
   if (!strict) {
     actor.system.species = { name: entry.name };
     actor.system.speciesVariant = variantId ? { id: variantId } : null;
-    if (actor.flags?.swse) actor.flags.swse.speciesVariant = variantId ? { id: variantId } : null;
+    if (actor.flags?.['foundryvtt-swse']) actor.flags['foundryvtt-swse'].speciesVariant = variantId ? { id: variantId } : null;
   }
   let ctx;
   try {
     ctx = await buildPendingSpeciesContext(actor, identity, { source: 'test' });
   } finally {
-    if (!strict) { actor.system.species = saved.species; actor.system.speciesVariant = saved.variant; if (actor.flags?.swse) actor.flags.swse.speciesVariant = saved.flagVariant; }
+    if (!strict) { actor.system.species = saved.species; actor.system.speciesVariant = saved.variant; if (actor.flags?.['foundryvtt-swse']) actor.flags['foundryvtt-swse'].speciesVariant = saved.flagVariant; }
   }
   if (!ctx) throw new Error(`no context for ${name}/${variantId}`);
   const res = await applyCanonicalSpeciesToActor(actor, ctx);
@@ -82,7 +82,7 @@ export async function selectSpecies(actor, name, variantId = null, { strict = fa
 
 /** Everything the species grant owns, in a comparable shape. */
 export function speciesFootprint(actor) {
-  const f = actor.flags.swse;
+  const f = actor.flags['foundryvtt-swse'];
   const pick = {};
   for (const [k, v] of Object.entries(f)) if (/^(species|activeSpecies|primitive|suppressed|droidBuilder|hasRage|rageUnlocked)/.test(k) && k !== 'speciesGrantManifest' && v !== false && v !== null) pick[k] = v; // absent == false/null
   return {
@@ -90,7 +90,7 @@ export function speciesFootprint(actor) {
     racial: Object.fromEntries(Object.entries(actor.system.attributes).map(([k, v]) => [k, v.racial])),
     trained: Object.entries(actor.system.skills).filter(([, v]) => v.trained).map(([k]) => k),
     classSkills: Object.entries(actor.system.skills).filter(([, v]) => v.classSkill).map(([k]) => k),
-    items: actor.items.filter(i => i.flags?.swse?.speciesGranted).map(i => `${i.type}:${i.name}`).sort(),
+    items: actor.items.filter(i => i.flags?.['foundryvtt-swse']?.speciesGranted).map(i => `${i.type}:${i.name}`).sort(),
     speciesMovement: actor.system.speciesMovement,
     species: actor.system.species,
     variant: actor.system.speciesVariant ?? null,

@@ -21,7 +21,7 @@ const { buildVehicleAssetSummary } = await import('../scripts/sheets/v2/vehicle-
 const canonical = readFileSync('data/canonical/vehicles/vehicles.json', 'utf8').trim().split('\n').map(JSON.parse);
 const preview = new Map(buildPhase3AcceptedSourcePreview().records.map(r => [r.identity.sourceEntryKey, r]));
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const doc = key => structuredClone(docs.find(d => d.flags.swse.canonicalPublication.sourceEntryKey === key));
+const doc = key => structuredClone(docs.find(d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key));
 const AFFECTED = ['sotg-immobilizer-418-interdictor-class-heavy-cruiser', 'sotg-koensayr-btl-a4-lp-longprobe', 'sotg-koensayr-btl-s3-courier', 'sotg-koensayr-btl-s3-y-wing'];
 const YW = 'sotg-koensayr-btl-s3-y-wing', IC = 'sotg-immobilizer-418-interdictor-class-heavy-cruiser';
 
@@ -45,8 +45,8 @@ test('exactly four canonical publication records change; all other 425 are ident
 test('Y-wing SR 25 reaches pack Actors, mirrors, digests, runtime projection and derived shield pool; other Y-wings untouched', () => {
   for (const key of AFFECTED.slice(1)) {
     const d = doc(key);
-    assert.equal(d.flags.swse.universalVehicleSource.source.defenses.shieldRating, 25);
-    assert.equal(d.flags.swse.universalVehicleSource.recordDigest, digestUniversalVehicleSource(d.flags.swse.universalVehicleSource.source));
+    assert.equal(d.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.shieldRating, 25);
+    assert.equal(d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest, digestUniversalVehicleSource(d.flags['foundryvtt-swse'].universalVehicleSource.source));
     assert.deepEqual([d.system.shieldRating, d.system.shields.value, d.system.shields.max], [25, 25, 25]);
     const a = { ...d, toObject: () => structuredClone(d) };
     assert.equal(classifyVehicleActorSource(a).kind, 'canonical');
@@ -63,9 +63,9 @@ test('Y-wing SR 25 reaches pack Actors, mirrors, digests, runtime projection and
 
 test('Interdictor: corrected 3x3 reference area; printed groups stay reference-only; generic component unchanged', () => {
   const d = doc(IC);
-  const groups = d.flags.swse.universalVehicleSource.source.armament.firingGroups;
+  const groups = d.flags['foundryvtt-swse'].universalVehicleSource.source.armament.firingGroups;
   assert.match(groups[1].specialNotes, /3x3 starship squares \(Errata 1\.0; printed 4x4\)/);
-  assert.match(d.flags.swse.universalVehicleSource.source.exceptions.specialRules[0].summary, /"statblockAreaSquares":"3x3"/);
+  assert.match(d.flags['foundryvtt-swse'].universalVehicleSource.source.exceptions.specialRules[0].summary, /"statblockAreaSquares":"3x3"/);
   assert.deepEqual(d.system.sourceAttackGroups, groups);
   assert.ok(groups.every(g => g.mountKeys.length === 0));
   assert.deepEqual(d.system.weapons, []);
@@ -80,7 +80,7 @@ test('Interdictor: corrected 3x3 reference area; printed groups stay reference-o
 function oldActor(key, { shieldsValue } = {}) {
   const d = doc(key), old = preview.get(key);
   d._id = 'a-' + key.slice(-6);
-  d.flags.swse.universalVehicleSource = { ...d.flags.swse.universalVehicleSource, source: structuredClone(old), recordDigest: digestUniversalVehicleSource(old) };
+  d.flags['foundryvtt-swse'].universalVehicleSource = { ...d.flags['foundryvtt-swse'].universalVehicleSource, source: structuredClone(old), recordDigest: digestUniversalVehicleSource(old) };
   if (old.defenses.shieldRating !== d.system.shieldRating) { d.system.shieldRating = old.defenses.shieldRating; d.system.shields = { value: shieldsValue ?? old.defenses.shieldRating, max: old.defenses.shieldRating }; }
   d.system.sourceAttackGroups = structuredClone(old.armament.firingGroups);
   const actor = { ...d, id: d._id, toObject() { const { toObject, ...rest } = this; return structuredClone(rest); } };
@@ -101,7 +101,7 @@ test('plan: preview, preserved current shields by default, GM confirmation for i
   assert.equal(classifyVehicleActorSource(migrated, undefined, { mode: 'runtime' }).kind, 'canonical');
   assert.equal(M.planErrataMigration(migrated).status, 'ALREADY_MIGRATED');
   // tampered provenance and unrelated vehicles
-  const bad = oldActor(YW); bad.flags.swse.universalVehicleSource.source.defenses.reflex += 1;
+  const bad = oldActor(YW); bad.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.reflex += 1;
   assert.equal(M.planErrataMigration(bad).status, 'REJECTED');
   assert.ok(M.planErrataMigration(bad).reasons.includes('INVALID_SOURCE_PROVENANCE'));
   assert.equal(M.planErrataMigration(oldActor('cw-koensayr-btl-s1-y-wing')).status, 'NOT_AFFECTED');
@@ -127,7 +127,7 @@ function world(actors, { gm = true, onWrite = null } = {}) {
   return writes;
 }
 const fp = a => ({ [a.id]: M.migrationFingerprint(a) });
-const isMigrationWrite = u => u['flags.swse.errataMigrations']?.length > 0;
+const isMigrationWrite = u => u['flags.foundryvtt-swse.errataMigrations']?.length > 0;
 
 test('service: GM only; backup then authorized migration; record; idempotent; unauthorized writes still denied', async () => {
   const a = oldActor(YW, { shieldsValue: 4 });
@@ -141,14 +141,14 @@ test('service: GM only; backup then authorized migration; record; idempotent; un
   const r = await S.apply({ actorIds: [a.id, a.id], expectedFingerprints: { [a.id]: pv.plans[0].fingerprint } });
   assert.deepEqual(r.migrated, [a.id], 'duplicate ids collapsed');
   assert.deepEqual([a.system.shieldRating, a.system.shields.value, a.system.shields.max], [25, 4, 25]);
-  assert.equal(a.flags.swse.universalVehicleSource.source.defenses.shieldRating, 25);
-  const rec = a.flags.swse.errataMigrations[0];
+  assert.equal(a.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.shieldRating, 25);
+  const rec = a.flags['foundryvtt-swse'].errataMigrations[0];
   assert.deepEqual([rec.version, rec.errataId, rec.gmUserId, rec.original.shieldsMax, rec.corrected.shieldsMax], [M.ERRATA_MIGRATION_VERSION, 'SOTG-E1-Y-WING-SHIELDS', 'gm1', 10, 25]);
-  assert.equal(a.flags.swse.errataMigrationBackups[M.ERRATA_MIGRATION_VERSION].shields.max, 10);
-  assert.ok(writes[0].keys[0].startsWith('flags.swse.errataMigrationBackups'), 'backup written first');
+  assert.equal(a.flags['foundryvtt-swse'].errataMigrationBackups[M.ERRATA_MIGRATION_VERSION].shields.max, 10);
+  assert.ok(writes[0].keys[0].startsWith('flags.foundryvtt-swse.errataMigrationBackups'), 'backup written first');
   const again = await S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) });
   assert.deepEqual(again.skipped.map(x => x.status), ['ALREADY_MIGRATED']);
-  assert.equal(guardVehicleProvenance(a, { 'flags.swse.universalVehicleSource.source.defenses.shieldRating': 10 }), false);
+  assert.equal(guardVehicleProvenance(a, { 'flags.foundryvtt-swse.universalVehicleSource.source.defenses.shieldRating': 10 }), false);
   builder(a, a.system);
   assert.deepEqual([a.system.derived.shield.current, a.system.derived.shield.max], [4, 25], 'mitigation and recharge use the corrected maximum');
 });
@@ -163,7 +163,7 @@ test('integrity: stale preview, concurrent request, missing fingerprint', async 
   const [r1, r2] = await Promise.all([S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) }), S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) })]);
   assert.equal(r1.migrated.length + r2.migrated.length, 1);
   assert.ok([...r1.skipped, ...r2.skipped].some(x => x.status === 'IN_PROGRESS'));
-  assert.equal(a.flags.swse.errataMigrations.length, 1, 'one migration record');
+  assert.equal(a.flags['foundryvtt-swse'].errataMigrations.length, 1, 'one migration record');
 });
 
 test('integrity: refused write, altered persisted state, unpersisted backup and failed recovery are all reported', async () => {
@@ -181,10 +181,10 @@ test('integrity: refused write, altered persisted state, unpersisted backup and 
   assert.ok(r.failed[0].reasons.includes('CURRENT_SHIELDS_CHANGED'));
   assert.equal(r.failed[0].recovered, true);
   assert.equal(a.system.shields.value, 5);
-  assert.equal((a.flags.swse.errataMigrations ?? []).length, 0, 'no migration record survives a failed correction');
+  assert.equal((a.flags['foundryvtt-swse'].errataMigrations ?? []).length, 0, 'no migration record survives a failed correction');
   // 3. backup not persisted -> no migration attempted
   a = oldActor(YW, { shieldsValue: 5 });
-  const w = world([a], { onWrite: (_x, u) => (Object.keys(u)[0].startsWith('flags.swse.errataMigrationBackups') ? 'ignore' : null) });
+  const w = world([a], { onWrite: (_x, u) => (Object.keys(u)[0].startsWith('flags.foundryvtt-swse.errataMigrationBackups') ? 'ignore' : null) });
   r = await S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) });
   assert.deepEqual(r.failed[0].reasons, ['BACKUP_NOT_PERSISTED']);
   assert.equal(w.filter(x => !x.ignored).length, 0);
@@ -209,8 +209,8 @@ test('manual restoration keeps post-migration gameplay, needs a GM decision for 
   const r = await S.restore(a.id, { gmConfirmed: true, expectedFingerprint: pv.fingerprint });
   assert.equal(r.ok, true);
   assert.deepEqual([a.system.shields.value, a.system.shields.max, a.system.shieldRating], [2, 10, 10], 'current shields preserved, maximum restored');
-  assert.equal(a.flags.swse.universalVehicleSource.source.defenses.shieldRating, 10);
-  assert.equal(a.flags.swse.errataMigrationRestorations[0].gameplayChangesKept[0].now, 2);
+  assert.equal(a.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.shieldRating, 10);
+  assert.equal(a.flags['foundryvtt-swse'].errataMigrationRestorations[0].gameplayChangesKept[0].now, 2);
   assert.equal(classifyVehicleActorSource(a.toObject(), undefined, { mode: 'runtime' }).kind, 'canonical');
   assert.deepEqual(S.previewRestore(a.id).reasons, ['NO_ACTIVE_MIGRATION'], 'repeated restoration refused');
 });
@@ -229,7 +229,7 @@ test('manual restoration: recharge above the old maximum needs an explicit clamp
   const r = await S.restore(a.id, { gmConfirmed: true, expectedFingerprint: pv2.fingerprint, shieldDecision: 'clamp-to-restored-max' });
   assert.equal(r.ok, true);
   assert.deepEqual([a.system.shields.value, a.system.shields.max], [10, 10]);
-  assert.equal(a.flags.swse.errataMigrationRestorations[0].shieldDecision, 'clamp-to-restored-max');
+  assert.equal(a.flags['foundryvtt-swse'].errataMigrationRestorations[0].shieldDecision, 'clamp-to-restored-max');
 });
 
 test('Interdictor migrates and restores its reference text; custom-built ships and unrelated vehicles are never touched', async () => {
@@ -243,7 +243,7 @@ test('Interdictor migrates and restores its reference text; custom-built ships a
   assert.equal((await S.restore(ic.id, { gmConfirmed: true, expectedFingerprint: pv.fingerprint })).ok, true);
   assert.match(JSON.stringify(ic.system.sourceAttackGroups), /4x4 starship squares/);
   // custom-built ship (construction record, no publication claim)
-  const custom = { _id: 'c1', id: 'c1', type: 'vehicle', name: 'Custom', system: { hp: { value: 30, max: 30 }, shields: { value: 10, max: 10 } }, flags: { swse: { vehicleConstruction: { schema: 'x' } } } };
+  const custom = { _id: 'c1', id: 'c1', type: 'vehicle', name: 'Custom', system: { hp: { value: 30, max: 30 }, shields: { value: 10, max: 10 } }, flags: { 'foundryvtt-swse': { vehicleConstruction: { schema: 'x' } } } };
   custom.toObject = function () { const { toObject, ...rest } = this; return structuredClone(rest); };
   assert.equal(M.planErrataMigration(custom).status, 'NOT_AFFECTED');
   world([custom, ic]);
@@ -269,12 +269,12 @@ const builder = (() => {
 
 test('provenance write-authorization never mutates the caller update (regression: restore deletion key leaked into the backup)', async () => {
   const I = await import('../scripts/domain/vehicles/vehicle-source-identity.js');
-  const update = { 'flags.swse.universalVehicleSource': { source: { publication: { book: 'B' } } }, 'flags.swse.universalVehicleSource.source.publication.-=errataApplied': null };
+  const update = { 'flags.foundryvtt-swse.universalVehicleSource': { source: { publication: { book: 'B' } } }, 'flags.foundryvtt-swse.universalVehicleSource.source.publication.-=errataApplied': null };
   const before = JSON.stringify(update);
   I.authorizeProvenanceMigration('x', update);
   I.clearProvenanceMigration('x');
   assert.equal(JSON.stringify(update), before);
-  assert.deepEqual(M.restoreDeletions({ universalVehicleSource: { source: { publication: {} } } }), { 'flags.swse.universalVehicleSource.source.publication.-=errataApplied': null });
+  assert.deepEqual(M.restoreDeletions({ universalVehicleSource: { source: { publication: {} } } }), { 'flags.foundryvtt-swse.universalVehicleSource.source.publication.-=errataApplied': null });
 });
 
 test('P6B-0: a partially persisted or silently refused manual restoration never reports success', async () => {
@@ -282,7 +282,7 @@ test('P6B-0: a partially persisted or silently refused manual restoration never 
   let a = oldActor(YW, { shieldsValue: 4 });
   world([a]);
   await S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) });
-  world([a], { onWrite: (_x, u) => ('flags.swse.errataMigrationRestorations' in u ? 'ignore' : null) });
+  world([a], { onWrite: (_x, u) => ('flags.foundryvtt-swse.errataMigrationRestorations' in u ? 'ignore' : null) });
   let pv = S.previewRestore(a.id);
   let r = await S.restore(a.id, { gmConfirmed: true, expectedFingerprint: pv.fingerprint });
   assert.equal(r.ok, false);
@@ -291,7 +291,7 @@ test('P6B-0: a partially persisted or silently refused manual restoration never 
   a = oldActor(YW, { shieldsValue: 4 });
   world([a]);
   await S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) });
-  world([a], { onWrite: (_x, u) => ('flags.swse.errataMigrationRestorations' in u ? actor => { actor.system.shields.max = 25; delete actor.flags.swse.errataMigrationRestorations; } : null) });
+  world([a], { onWrite: (_x, u) => ('flags.foundryvtt-swse.errataMigrationRestorations' in u ? actor => { actor.system.shields.max = 25; delete actor.flags['foundryvtt-swse'].errataMigrationRestorations; } : null) });
   pv = S.previewRestore(a.id);
   r = await S.restore(a.id, { gmConfirmed: true, expectedFingerprint: pv.fingerprint });
   assert.equal(r.ok, false);
@@ -302,7 +302,7 @@ test('P6B-0: a partially persisted or silently refused manual restoration never 
   world([a]);
   await S.apply({ actorIds: [a.id], expectedFingerprints: fp(a) });
   Object.assign(a, applyChangesToCopy(a.toObject(), { 'system.shields.value': 20 }));
-  world([a], { onWrite: (_x, u) => ('flags.swse.errataMigrationRestorations' in u ? actor => { actor.system.shields.value = 20; } : null) });
+  world([a], { onWrite: (_x, u) => ('flags.foundryvtt-swse.errataMigrationRestorations' in u ? actor => { actor.system.shields.value = 20; } : null) });
   pv = S.previewRestore(a.id, { shieldDecision: 'clamp-to-restored-max' });
   r = await S.restore(a.id, { gmConfirmed: true, expectedFingerprint: pv.fingerprint, shieldDecision: 'clamp-to-restored-max' });
   assert.equal(r.ok, false);

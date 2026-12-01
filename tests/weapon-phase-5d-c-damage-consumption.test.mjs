@@ -38,13 +38,13 @@ const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 function makeActor({ str = 3, dex = 4, level = 6, type = 'character', feats = [] } = {}) {
   return {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col(feats.map((f, i) => ({ id: `f${i}`, type: 'feat', name: f, system: {} }))),
     system: { bab: 5, level, attributes: { str: ab(str), dex: ab(dex), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } },
   };
 }
 // canonical item with a WRONG Item-level projection on purpose
-const canon = (k, system = {}, flags = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k }, ...flags } }, system: { damage: '9d9', damageType: 'sonic', ...system } });
+const canon = (k, system = {}, flags = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k }, ...flags } }, system: { damage: '9d9', damageType: 'sonic', ...system } });
 const legacy = (system = {}) => ({ id: 'hb', name: 'Homebrew', type: 'weapon', system: { weaponCategory: 'melee', damage: '2d6', damageType: 'energy', ...system } });
 // production items carry realistic classification fields; only damage/damageType are deliberately wrong
 const PISTOL = () => canon('weapon-blaster-pistol', { weaponCategory: 'ranged', proficiency: 'pistols' });
@@ -138,7 +138,7 @@ const A = makeActor();
   assert.deepEqual(comp(strong, BATON(), withOpt).bonus, comp(strong, legacy({ damage: '1d6', weaponCategory: 'melee', proficiency: 'simple' }), withOpt).bonus);
   // stock droid published formula keeps precedence over canonical
   const droid = makeActor({ type: 'droid' });
-  const stockWeapon = { ...canon('weapon-blaster-pistol'), flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
+  const stockWeapon = { ...canon('weapon-blaster-pistol'), flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
   const stock = comp(droid, stockWeapon);
   if (stock.flags?.stockDamageFormula) assert.equal(stock.dice.base, stock.flags.stockDamageFormula);
   else assert.equal(stock.canonicalDamage.source, 'canonical'); // not in stock-statblock mode here: documented below
@@ -172,7 +172,7 @@ const A = makeActor();
   try {
     // NPC statblock flat formula still short-circuits canonical resolution
     const npc = makeActor({ type: 'npc' }); npc.system.npcProfile = { mode: 'play' };
-    const flatW = canon('weapon-blaster-pistol'); flatW.flags.swse.npc = { useFlat: true, flatDamageFormula: '2d6+3' };
+    const flatW = canon('weapon-blaster-pistol'); flatW.flags['foundryvtt-swse'].npc = { useFlat: true, flatDamageFormula: '2d6+3' };
     await rollDamage(npc, flatW, { suppressChat: true });
     assert.equal(calls.at(-1), '2d6+3', 'NPC flat damage formula unchanged (published total, not rebuilt from canonical dice)');
 

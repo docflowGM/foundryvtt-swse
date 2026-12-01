@@ -22,11 +22,11 @@ const row = id => ({ ...catalog.find(c => c.id === id), certification: overlay[i
 const TIE = 'core-tie-fighter', XW = 'core-incom-t-65b-x-wing-starfighter', ARC = 'core-arc-170-starfighter';
 
 function install(actor, id, installId = 'i' + Math.random().toString(36).slice(2, 6)) {
-  const plan = L.planVehicleInstallation({ record: actor.flags.swse.universalVehicleSource.source, flags: actor.flags, catalogEntry: row(id), installId, availableCredits: 1e9, rules, nonstandard: false });
-  if (plan.ok) actor.flags.swse.vehicleInstallations = plan.nextLedger;
+  const plan = L.planVehicleInstallation({ record: actor.flags['foundryvtt-swse'].universalVehicleSource.source, flags: actor.flags, catalogEntry: row(id), installId, availableCredits: 1e9, rules, nonstandard: false });
+  if (plan.ok) actor.flags['foundryvtt-swse'].vehicleInstallations = plan.nextLedger;
   return plan;
 }
-const effective = actor => E.computeEffectiveStatistics({ record: actor.flags.swse.universalVehicleSource.source, entries: L.readCertifiedInstallations(actor.flags, actor.flags.swse.universalVehicleSource.source.identity.sourceEntryKey).entries });
+const effective = actor => E.computeEffectiveStatistics({ record: actor.flags['foundryvtt-swse'].universalVehicleSource.source, entries: L.readCertifiedInstallations(actor.flags, actor.flags['foundryvtt-swse'].universalVehicleSource.source.identity.sourceEntryKey).entries });
 const wrap = a => ({ ...structuredClone(a), id: 'v1', isOwner: true, items: [], toObject: () => structuredClone(a) });
 
 test('registry and certification agree exactly: MECHANIC_SPECIFIED <=> implemented effect', () => {
@@ -46,27 +46,27 @@ test('registry and certification agree exactly: MECHANIC_SPECIFIED <=> implement
 
 test('armor adds its equipment bonus to Reflex; the baseline is untouched; removal restores it', () => {
   const a = byKey(XW);
-  const base = a.flags.swse.universalVehicleSource.source.defenses.reflex;
-  const baseline = JSON.stringify(a.flags.swse.universalVehicleSource);
+  const base = a.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.reflex;
+  const baseline = JSON.stringify(a.flags['foundryvtt-swse'].universalVehicleSource);
   assert.equal(install(a, 'armor-1', 'a1').ok, true);
   assert.equal(effective(a).reflex.effective, base + 1);
   assert.equal(effective(a).reflex.base, base);
-  assert.equal(JSON.stringify(a.flags.swse.universalVehicleSource), baseline);
-  const removal = L.planVehicleUninstall({ record: a.flags.swse.universalVehicleSource.source, flags: a.flags, installId: 'a1' });
-  a.flags.swse.vehicleInstallations = removal.nextLedger;
+  assert.equal(JSON.stringify(a.flags['foundryvtt-swse'].universalVehicleSource), baseline);
+  const removal = L.planVehicleUninstall({ record: a.flags['foundryvtt-swse'].universalVehicleSource.source, flags: a.flags, installId: 'a1' });
+  a.flags['foundryvtt-swse'].vehicleInstallations = removal.nextLedger;
   assert.equal(effective(a).reflex.effective, base, 'original effective statistics restored');
 });
 
 test('a second system of the same kind is refused (stacking unruled), not guessed', () => {
   const a = byKey(XW);
-  const big = actors.find(x => x.flags.swse.universalVehicleSource.source.classification.printedSize === 'Colossal (cruiser)');
+  const big = actors.find(x => x.flags['foundryvtt-swse'].universalVehicleSource.source.classification.printedSize === 'Colossal (cruiser)');
   const c = byKey(big.system.vehicleSourceEntryKey);
   assert.equal(install(c, 'armor-1', 'a1').ok, true);
   assert.ok(install(c, 'armor-2', 'a2').reasons.includes('EFFECT_STACKING_UNRULED'));
 });
 
 test('maneuvering jets change the Dexterity modifier: Reflex and Initiative move by the modifier delta only', () => {
-  const a = byKey(XW); const r = a.flags.swse.universalVehicleSource.source;
+  const a = byKey(XW); const r = a.flags['foundryvtt-swse'].universalVehicleSource.source;
   assert.equal(r.abilities.dex, 22);
   assert.equal(install(a, 'maneuvering-jets-2', 'j1').ok, true); // 22 -> 24: +1 modifier
   const fx = effective(a);
@@ -78,7 +78,7 @@ test('maneuvering jets change the Dexterity modifier: Reflex and Initiative move
 
 test('shields apply only to a hull printed with SR 0; a shielded or unknown hull is refused', () => {
   const tie = byKey(TIE);
-  assert.equal(tie.flags.swse.universalVehicleSource.source.defenses.shieldRating, 0);
+  assert.equal(tie.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.shieldRating, 0);
   const ok = install(tie, 'shields-10', 's1');
   assert.equal(ok.ok, true, ok.reasons.join());
   assert.equal(effective(tie).shield.effective, 10);
@@ -97,7 +97,7 @@ test('a hyperdrive applies only to a hull printed without one', () => {
 });
 
 test('atmospheric thrusters raise fly speed and max velocity, rounded down, only for character-scale flight', () => {
-  const a = byKey(ARC); const modes = a.flags.swse.universalVehicleSource.source.movement.speedModes;
+  const a = byKey(ARC); const modes = a.flags['foundryvtt-swse'].universalVehicleSource.source.movement.speedModes;
   const fly = modes.find(m => m.scale === 'character');
   const ok = install(a, 'atmospheric-thrusters', 't1');
   assert.equal(ok.ok, true, ok.reasons.join());
@@ -107,8 +107,8 @@ test('atmospheric thrusters raise fly speed and max velocity, rounded down, only
   assert.equal(m.baseSquares, fly.squaresPerMove);
   assert.equal(effective(a).movement.length, 1, 'starship-scale movement is untouched');
   // hull without a character-scale fly mode
-  const ground = actors.find(x => !(x.flags.swse.universalVehicleSource.source.movement.speedModes ?? []).some(s => FLY(s)));
-  assert.ok(E.effectInstallability({ catalogEntry: row('atmospheric-thrusters'), record: ground.flags.swse.universalVehicleSource.source }).includes('NO_ATMOSPHERIC_FLIGHT_MODE'));
+  const ground = actors.find(x => !(x.flags['foundryvtt-swse'].universalVehicleSource.source.movement.speedModes ?? []).some(s => FLY(s)));
+  assert.ok(E.effectInstallability({ catalogEntry: row('atmospheric-thrusters'), record: ground.flags['foundryvtt-swse'].universalVehicleSource.source }).includes('NO_ATMOSPHERIC_FLIGHT_MODE'));
 });
 const FLY = s => s.scale === 'character' && ['fly', 'flying'].includes(s.mode);
 
@@ -120,7 +120,7 @@ test('deferred rows stay denied through the planner with the precise reason', ()
 });
 
 test('ledger entries without a registered effect contribute nothing and are reported', () => {
-  const fx = E.computeEffectiveStatistics({ record: byKey(XW).flags.swse.universalVehicleSource.source, entries: [{ installId: 'z', catalogId: 'fx-unknown', name: 'Fixture' }] });
+  const fx = E.computeEffectiveStatistics({ record: byKey(XW).flags['foundryvtt-swse'].universalVehicleSource.source, entries: [{ installId: 'z', catalogId: 'fx-unknown', name: 'Fixture' }] });
   assert.equal(fx.reflex.delta, 0);
   assert.deepEqual(fx.unimplemented, [{ installId: 'z', name: 'Fixture' }]);
 });
@@ -129,7 +129,7 @@ test('V2 schema view shows base, modification, effective separately', () => {
   const a = byKey(XW); install(a, 'armor-1', 'a1');
   const m = buildVehicleSchemaViewModel(wrap(a), { epTable: null });
   const r = m.effective.find(x => x.label === 'Reflex Defense');
-  const base = a.flags.swse.universalVehicleSource.source.defenses.reflex;
+  const base = a.flags['foundryvtt-swse'].universalVehicleSource.source.defenses.reflex;
   assert.equal(r.baseLabel, String(base));
   assert.match(r.modification, /^\+1 \(Starship Armor, \+1\)$/);
   assert.equal(r.effectiveLabel, String(base + 1));

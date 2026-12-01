@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -43,7 +43,7 @@ globalThis.ui = { notifications: { warn() {}, info() {}, error() {} } };
 
 const talent = (name) => ({ id: `t-${name}`, type: 'talent', name, system: {} });
 const mk = (id, items = []) => { const a = makeActor({ normal: 6, max: 6 }); a.id = id; a.name = id; a.isOwner = true; a.items = items; a.setFlag = async (s, k, v) => { setPath(a, `flags.${s}.${k}`, v); return a; }; a.unsetFlag = async (s, k) => { delete a.flags?.[s]?.[k]; return a; }; return a; };
-const receipts = (a) => a.flags.swse.forcePointLedger?.receipts ?? [];
+const receipts = (a) => a.flags['foundryvtt-swse'].forcePointLedger?.receipts ?? [];
 let actorsById = {};
 globalThis.game.actors = { get: (id) => actorsById[id] };
 globalThis.game.user = { id: 'u', isGM: false };
@@ -171,7 +171,7 @@ try {
     const out = await SithTalentActions.promptChannelAnger(a);
     assert.ok(out, 'card posted');
     assert.equal(a.system.forcePoints.value, 5);
-    assert.equal(a.flags.swse.channelAnger.active, true, 'rage state applied');
+    assert.equal(a.flags['foundryvtt-swse'].channelAnger.active, true, 'rage state applied');
     assert.equal(receipts(a).at(-1).state, 'finalized');
     assert.equal(receipts(a).at(-1).abilitySourceRef, 'sith:Channel Anger');
     // Aversion: executor talent, settle signalled by the caller

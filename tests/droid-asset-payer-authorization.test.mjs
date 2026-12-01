@@ -44,7 +44,7 @@ assert.equal(own.authorizePayer(contradictory, { id: 'a' }, { isGM: true }).ok, 
 assert.equal(own.authorizePayer({ id: 'u', system: {}, flags: {} }, { id: 'someones-character' }).ok, false, 'unowned asset: a user character is NOT a default payer');
 
 // ---- engine + workshop ---------------------------------------------------------------------------------------
-const mk = (id, type, system) => { const a = { id, name: id, type, isOwner: true, uuid: `Actor.${id}`, img: '', items: [], effects: [], flags: { [SYSTEM_ID]: {}, swse: {} }, system,
+const mk = (id, type, system) => { const a = { id, name: id, type, isOwner: true, uuid: `Actor.${id}`, img: '', items: [], effects: [], flags: { [SYSTEM_ID]: {}, 'foundryvtt-swse': {} }, system,
   getFlag(s, k) { return this.flags?.[s]?.[k]; }, toObject() { return JSON.parse(JSON.stringify({ system: a.system, name: a.name, img: a.img, items: a.items, effects: a.effects, flags: a.flags })); } }; a.items.get = () => null; return a; };
 const world = new Map();
 const setup = ({ isGM, droidSystem = {}, ownerCredits = 5000 }) => {

@@ -21,7 +21,7 @@ export function actorHasSkillFocusForSkill(actor, skillKey) {
     if (normalizeName(item?.name) !== 'skill focus') continue;
     const choices = [
       item?.system?.selectedChoice,
-      item?.flags?.swse?.selectedChoice,
+      item?.flags?.['foundryvtt-swse']?.selectedChoice,
       item?.flags?.['foundryvtt-swse']?.selectedChoice,
       item?.system?.choice,
       item?.system?.focusedSkill,

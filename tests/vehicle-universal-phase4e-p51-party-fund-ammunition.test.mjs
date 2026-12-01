@@ -28,14 +28,14 @@ const GM = { isGM: true, id: 'gm1' };
 class Items extends Map { [Symbol.iterator]() { return this.values(); } get contents() { return [...this.values()]; } filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); } }
 
 function launcherDoc() {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === ARC));
-  const src = d.flags.swse.universalVehicleSource.source;
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === ARC));
+  const src = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = src.armament.firingGroups.find(x => x.label === 'proton torpedoes');
   g.specialNotes = g.specialNotes.replace('"hardwareCount":"SOURCE_SILENT_CONFIRMED"', '"hardwareCount":1');
-  d.flags.swse.universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
+  d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
   return d;
 }
-const doc = launcherDoc(), record = doc.flags.swse.universalVehicleSource.source;
+const doc = launcherDoc(), record = doc.flags['foundryvtt-swse'].universalVehicleSource.source;
 const groups = () => assessStockWeaponGroups(record).groups;
 let seq = 0;
 function vehicle({ credits = 100000 } = {}) {
@@ -85,7 +85,7 @@ function setup(included = true) {
   return { v, owner, w, key: `stock:${w.id}` };
 }
 const setUser = (isGM, id = isGM ? 'gm1' : 'p1') => { Object.assign(globalThis.game.user, { isGM, id }); return globalThis.game.user; };
-const ledgerOf = w => w.flags.swse.vehicleAmmo;
+const ledgerOf = w => w.flags['foundryvtt-swse'].vehicleAmmo;
 
 test('OPTIONS: the Party Fund appears only when the existing world setting is on; the balance only for someone allowed to spend for the vehicle', async () => {
   const { v, owner } = reset(); setUser(false);
@@ -110,7 +110,7 @@ test('REQUEST: enters the GM queue with identity, vehicle, launcher, ammunition,
   assert.deepEqual([q[0].approvalKind, q[0].state, q[0].paymentSource, q[0].ownerActorId, q[0].vehicleId, q[0].launcherKey, q[0].ammunitionId, q[0].units, q[0].unitPrice, q[0].costCredits],
     [AMMO_REQUEST_KIND, 'pending', 'party-fund', 'owner1', 'veh1', key, 'proton torpedo', 4, 800, 3200]);
   assert.deepEqual([fundState.balance, owner.system.credits, ledgerOf(w)], [10000, 100000, before], 'nothing moved');
-  assert.equal(v.flags.swse.ammunitionPurchaseRequests[q[0].id].state, 'pending', 'persistent record on the vehicle');
+  assert.equal(v.flags['foundryvtt-swse'].ammunitionPurchaseRequests[q[0].id].state, 'pending', 'persistent record on the vehicle');
   // service-layer rejections, whatever the client submitted
   assert.equal((await P.requestPartyFund({ vehicle: v, requesterActor: { id: 'stranger' }, launcherKey: key, units: 1 })).reason, REQUEST_REASONS.NOT_AUTHORIZED);
   assert.equal((await P.requestPartyFund({ vehicle: v, requesterActor: owner, launcherKey: key, units: 0 })).reason, REQUEST_REASONS.QUANTITY_INVALID);
@@ -135,7 +135,7 @@ test('APPROVAL: only a GM; the fund is debited with a ledger entry and the RESER
   assert.equal(L.validateLedger(after, groups().find(g => g.label === 'proton torpedoes').ammunition).ok, true);
   assert.deepEqual([fundState.ledger.length, fundState.ledger[0].type, fundState.ledger[0].amount, fundState.ledger[0].requestId], [1, 'vehicle-ammunition', -3200, requestId]);
   assert.equal(owner.system.credits, 100000, 'the player\'s own credits are untouched');
-  assert.deepEqual([P.pendingRequests().length, v.flags.swse.ammunitionPurchaseRequests[requestId].state], [0, 'approved']);
+  assert.deepEqual([P.pendingRequests().length, v.flags['foundryvtt-swse'].ammunitionPurchaseRequests[requestId].state], [0, 'approved']);
   assert.ok(notes.some(n => /approved/i.test(n.message)), 'the requester was told');
   // duplicate approval: nothing moves again
   assert.equal((await P.approve({ requestId, user: globalThis.game.user })).reason, REQUEST_REASONS.NOT_FOUND);
@@ -167,7 +167,7 @@ test('REJECTION: nothing is deducted or delivered; the requester is told; the st
   const r = await P.reject({ requestId, reason: 'not now', user: globalThis.game.user });
   assert.deepEqual([r.success, r.state], [true, 'rejected']);
   assert.deepEqual([fundState.balance, fundState.ledger.length, ledgerOf(w), P.pendingRequests().length], [10000, 0, before, 0]);
-  assert.equal(v.flags.swse.ammunitionPurchaseRequests[requestId].state, 'rejected');
+  assert.equal(v.flags['foundryvtt-swse'].ammunitionPurchaseRequests[requestId].state, 'rejected');
   assert.ok(notes.some(n => /rejected/i.test(n.message) && /No credits were deducted/.test(n.message)));
   assert.equal((await P.reject({ requestId, user: globalThis.game.user })).reason, REQUEST_REASONS.NOT_FOUND, 'cannot be decided twice');
 });
@@ -213,7 +213,7 @@ test('FAILED DELIVERY after the debit restores the fund (proven); an unprovable 
   const failed = await P.approve({ requestId: req.requestId });
   assert.deepEqual([failed.success, failed.state, failed.reason], [false, 'failed', REQUEST_REASONS.DELIVERY_FAILED]);
   assert.deepEqual([fundState.balance, fundState.ledger.length, ledgerOf(s.w).reserve], [10000, 0, 3], 'the debit and its ledger entry were restored');
-  assert.equal(s.v.flags.swse.ammunitionPurchaseRequests[req.requestId].state, 'failed');
+  assert.equal(s.v.flags['foundryvtt-swse'].ammunitionPurchaseRequests[req.requestId].state, 'failed');
   // restore cannot be proven
   s = reset(); setUser(false);
   req = await P.requestPartyFund({ vehicle: s.v, requesterActor: s.owner, launcherKey: s.key, units: 2 });

@@ -17,7 +17,7 @@
  *      — no other file may write it directly.
  *   2. (same check as 1 — writing the field IS the "direct change".)
  *   3. Only scripts/engine/combat/combat-roll-math.js's resolveAttackBonus()
- *      may special-case flags.swse.stockDroidAttack.publishedAttackTotal as
+ *      may special-case flags.foundryvtt-swse.stockDroidAttack.publishedAttackTotal as
  *      a complete attack total; every other reference must be read-only
  *      (display/inspection/import), not a second attack-math path. The same
  *      allowlist applies to publishedDamage — combat-roll-math.js's
@@ -38,7 +38,7 @@
  *      call actor.update()/item.update() directly — only through
  *      ActorEngine/SnapshotManager.
  *   7. No file outside scripts/actors/droid/droid-mode-adapter.js may check
- *      flags.swse.stockDroidImport.importMode or
+ *      flags.foundryvtt-swse.stockDroidImport.importMode or
  *      system.droidCalculationMode against a literal mode string directly
  *      — everything must go through resolveDroidCalculationMode()/
  *      isDroidStatblockMode() so there is exactly one place that knows the

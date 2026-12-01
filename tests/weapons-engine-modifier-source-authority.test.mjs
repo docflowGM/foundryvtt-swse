@@ -90,7 +90,7 @@ function equippedWeapon(overrides = {}) {
   const flags = overrides.flags ?? {};
   return {
     ...base,
-    flags: { ...flags, swse: { ...base.flags.swse, ...(flags.swse ?? {}) } },
+    flags: { ...flags, 'foundryvtt-swse': { ...base.flags['foundryvtt-swse'], ...(flags['foundryvtt-swse'] ?? {}) } },
     system: { ...base.system, combat: overrides.combat ?? {}, subtype: overrides.subtype, modifiers: overrides.modifiers ?? [] }
   };
 }
@@ -112,7 +112,7 @@ console.log('  [1/6] ordinary equipped weapon: produces a valid modifier with ca
 {
   const weapon = equippedWeapon({
     name: 'Attuned Saber', subtype: 'lightsaber',
-    flags: { swse: { builtBy: 'test-actor', attunedBy: 'test-actor' } }
+    flags: { 'foundryvtt-swse': { builtBy: 'test-actor', attunedBy: 'test-actor' } }
   });
   const modifiers = WeaponsEngine.getWeaponModifiers(actorWith([weapon]));
   const attuned = modifiers.find(m => m.sourceName === 'Attuned Saber (Attuned)');
@@ -136,7 +136,7 @@ console.log('  [2/6] attuned lightsaber: the +1 bonus is created with ModifierSo
   const weapon = equippedWeapon({
     name: 'Plain Saber', subtype: 'lightsaber',
     modifiers: [{ type: 'ATTACK_BONUS', value: 1, target: 'attack' }],
-    flags: { swse: { builtBy: 'test-actor', attunedBy: 'test-actor', lightsaberConfig: { crystalId: 'crystal-ilum' } } }
+    flags: { 'foundryvtt-swse': { builtBy: 'test-actor', attunedBy: 'test-actor', lightsaberConfig: { crystalId: 'crystal-ilum' } } }
   });
   const crystalItem = { id: 'crystal-ilum', name: 'Ilum Crystal', type: 'weaponUpgrade' };
   const modifiers = WeaponsEngine.getWeaponModifiers(actorWith([weapon, crystalItem]));
@@ -166,7 +166,7 @@ console.log('  [3/6] lightsaber with a real ATTACK_BONUS crystal record: produce
   const weapon = equippedWeapon({
     name: 'Unattuned Saber', subtype: 'lightsaber',
     modifiers: [{ type: 'ATTACK_BONUS', value: 1, target: 'attack' }],
-    flags: { swse: { lightsaberConfig: { crystalId: 'crystal-ilum' } } }
+    flags: { 'foundryvtt-swse': { lightsaberConfig: { crystalId: 'crystal-ilum' } } }
   });
   const crystalItem = { id: 'crystal-ilum', name: 'Ilum Crystal', type: 'weaponUpgrade' };
   const modifiers = WeaponsEngine.getWeaponModifiers(actorWith([weapon, crystalItem]));
@@ -189,7 +189,7 @@ console.log('  [4/6] the identical crystal record produces NO modifier for a non
     id: 'weapon-a', name: 'Weapon A', subtype: 'lightsaber',
     modifiers: [{ type: 'ATTACK_BONUS', value: 'not-a-number', target: 'attack' }],
     combat: { attack: { bonus: 3 } },
-    flags: { swse: { builtBy: 'test-actor', attunedBy: 'test-actor', lightsaberConfig: { crystalId: 'crystal-malformed' } } }
+    flags: { 'foundryvtt-swse': { builtBy: 'test-actor', attunedBy: 'test-actor', lightsaberConfig: { crystalId: 'crystal-malformed' } } }
   });
   const weaponB = equippedWeapon({ id: 'weapon-b', name: 'Weapon B', combat: { attack: { bonus: 2 } } });
   // two READIED weapons need two certified appendages (the same appendage cannot hold both)

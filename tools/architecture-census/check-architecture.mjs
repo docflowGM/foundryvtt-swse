@@ -43,6 +43,7 @@ run('probe-invariants.mjs', ['--census-dir', TMP]);
 const J = p => JSON.parse(fs.readFileSync(path.join(TMP, p), 'utf8'));
 const base = J('census-baseline.json');
 import { upwardPairs } from './layers.mjs';
+import { scanLegacyFlagRefs } from './flag-namespace.mjs';
 const probes = Object.fromEntries(J('contracts/invariant-probes.json').probes.map(p => [p.id, p]));
 
 // per-file (or per-edge) counts for each probe; a violation is "new" when its key's count rises
@@ -59,6 +60,7 @@ perKey['P-A09-prototype'] = countBy(probes['P-A09-compat-and-monkeypatch'].proto
 perKey['P-A09-modules'] = countBy(probes['P-A09-compat-and-monkeypatch'].patchModules, s => s.path);
 perKey['P-A10'] = countBy(probes['P-A10-credit-writes-outside-transaction-engine'].sites, s => s.path);
 perKey['P-LAYER-up'] = upwardPairs(J('import-graph.json').domainEdges);
+perKey['P-FLAG-legacy'] = scanLegacyFlagRefs(ROOT);
 perKey['P-A16'] = countBy(probes['P-A16-module-caches'].sites.filter(s => !s.hasInvalidate), s => s.path);
 
 const reach = base.js.runtimeReachability;
@@ -72,6 +74,7 @@ const aggregate = {
   chatMessageCreateOutsideSwseChat: base.stateWrites.chatMessageCreateOutsideSwseChat,
   runtimeDirectDocumentWriteSites: base.stateWrites.runtimeDirectDocumentWriteSites,
   upwardLayerEdges: Object.values(perKey['P-LAYER-up']).reduce((a, b) => a + b, 0),
+  legacyFlagNamespaceRefs: Object.values(perKey['P-FLAG-legacy']).reduce((a, b) => a + b, 0),
 };
 const current = { aggregate, perKey };
 

@@ -381,7 +381,7 @@ test('NPC-T19: profile/class identity conflicts are reported, never silently res
   assert.equal(state.identityConflicts[0].code, 'profile-vs-class-items');
   assert.equal(state.identityConflicts[0].declared, 'nonheroic');
   assert.equal(state.identityConflicts[0].derived, 'heroic');
-  const meta = withFilter(npcActor([classItem('Soldier', 3)], { flags: { swse: { sourcePack: 'swse.nonheroic-units' } } }));
+  const meta = withFilter(npcActor([classItem('Soldier', 3)], { flags: { 'foundryvtt-swse': { sourcePack: 'swse.nonheroic-units' } } }));
   assert.equal(npcMode.getNpcProfileState(meta).identityConflicts[0].code, 'metadata-vs-class-items');
 });
 
@@ -398,7 +398,7 @@ test('NPC-006: an NPC with no identity data is ambiguous and is NOT defaulted to
 test('NPC-T18: an imported statblock keeps statblock authority and calculation mode; classes do not flip it', () => {
   const imported = withFilter(npcActor([classItem('Soldier', 2)], {
     system: { npcProfile: { sourceAuthority: 'statblock' } },
-    flags: { swse: { import: { raw: { hp: 33 } } } },
+    flags: { 'foundryvtt-swse': { import: { raw: { hp: 33 } } } },
   }));
   const state = npcMode.getNpcProfileState(imported);
   assert.equal(state.sourceAuthority, 'statblock');
@@ -492,7 +492,7 @@ test('NPC-T08/T26: the real feat plan builder keeps two scoped Skill Focus items
     assert.equal(plan.items.length, 4, 'both Skill Focus instances survive (previously the 2nd was dropped by name-only dedupe)');
     const focus = plan.items.filter((i) => i.name === 'Skill Focus');
     assert.deepEqual(focus.map((i) => i.system.selectedChoice).sort(), ['perception', 'stealth']);
-    assert.equal(new Set(focus.map((i) => i.flags.swse.progression.selectionId)).size, 2, 'distinct per-scope selection identity');
+    assert.equal(new Set(focus.map((i) => i.flags['foundryvtt-swse'].progression.selectionId)).size, 2, 'distinct per-scope selection identity');
     for (const item of plan.items) assert.equal(item.system.acquisition.grantSource, 'class:nonheroic', 'provenance preserved');
     assert.equal(plan.items.every((i) => i.system.grantedByClass !== true), true, 'starting picks are not auto-granted exemptions');
 

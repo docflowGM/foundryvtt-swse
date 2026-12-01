@@ -199,7 +199,7 @@ export function getDefaultForceAlchemyState() {
 export function readForceAlchemyState(actor) {
   const raw = actor?.getFlag?.(FORCE_ALCHEMY_FLAG_SCOPE, FORCE_ALCHEMY_FLAG_KEY)
     ?? actor?.flags?.[FORCE_ALCHEMY_FLAG_SCOPE]?.[FORCE_ALCHEMY_FLAG_KEY]
-    ?? actor?.flags?.swse?.forceAlchemy
+    ?? actor?.flags?.['foundryvtt-swse']?.forceAlchemy
     ?? {};
   return normalizeForceAlchemyState(raw);
 }

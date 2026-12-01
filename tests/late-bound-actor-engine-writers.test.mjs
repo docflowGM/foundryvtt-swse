@@ -14,7 +14,7 @@ const original = ActorEngine.updateActor;
 ActorEngine.updateActor = async (actor, data, opts) => { calls.push({ data, opts }); return { ok: true }; };
 try {
   const { RageEngine } = await import('/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js');
-  const actor = { id: 'A', name: 'Rager', type: 'character', system: {}, flags: { swse: { rageActive: true, rageRoundsRemaining: 3 } }, getFlag: () => undefined, items: [] };
+  const actor = { id: 'A', name: 'Rager', type: 'character', system: {}, flags: { 'foundryvtt-swse': { rageActive: true, rageRoundsRemaining: 3 } }, getFlag: () => undefined, items: [] };
   await RageEngine.tickRageRound(actor);
   assert.ok(calls.some(c => c.opts?.source === 'RageEngine.tickRageRound'), 'tickRageRound reaches ActorEngine.updateActor');
 } finally { ActorEngine.updateActor = original; }

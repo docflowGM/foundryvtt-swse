@@ -65,15 +65,15 @@ function actorForceTraditionMembershipKeys(actor) {
   addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTradition, values);
   addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTraditions, values);
   addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.adoptedForceTraditions, values);
-  addForceTraditionValue(actor?.flags?.swse?.forceTradition, values);
-  addForceTraditionValue(actor?.flags?.swse?.forceTraditions, values);
-  addForceTraditionValue(actor?.flags?.swse?.adoptedForceTraditions, values);
+  addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTradition, values);
+  addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTraditions, values);
+  addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.adoptedForceTraditions, values);
 
   const customTraditions = [
     actor?.system?.customForceTraditions,
     actor?.system?.progression?.customForceTraditions,
     actor?.flags?.['foundryvtt-swse']?.customForceTraditions,
-    actor?.flags?.swse?.customForceTraditions,
+    actor?.flags?.['foundryvtt-swse']?.customForceTraditions,
   ];
   for (const source of customTraditions) {
     for (const entry of asArray(source)) {

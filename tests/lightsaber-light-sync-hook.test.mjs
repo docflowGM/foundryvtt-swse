@@ -20,6 +20,6 @@ try {
   fire(saber, { system: { notes: 'x' } }, {}, 'me'); assert.deepEqual(synced.splice(0), [], 'irrelevant change');
   fire({ ...saber, name: 'Blaster', type: 'weapon' }, { system: { active: true } }, {}, 'me'); assert.deepEqual(synced.splice(0), [], 'not a lightsaber');
   fire({ ...saber, isEmbedded: false }, { system: { active: true } }, {}, 'me'); assert.deepEqual(synced.splice(0), [], 'world items are ignored');
-  fire(saber, { flags: { swse: { bladeColor: 'red' } } }, {}, 'me'); assert.equal(synced.splice(0).length, 1, 'flag changes also sync');
+  fire(saber, { flags: { 'foundryvtt-swse': { bladeColor: 'red' } } }, {}, 'me'); assert.equal(synced.splice(0).length, 1, 'flag changes also sync');
 } finally { LightsaberLightSync.syncActorTokenLight = real; }
 console.log('lightsaber-light-sync-hook OK');

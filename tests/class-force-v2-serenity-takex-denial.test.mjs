@@ -30,7 +30,7 @@ const DOMAIN = 'skill.useTheForce';
 const makeActor = () => ({
   id: 'jedi-master', name: 'Jedi Master', type: 'character',
   system: { forcePoints: { value: 3, max: 3 }, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 10 } },
-  flags: { swse: {
+  flags: { 'foundryvtt-swse': {
     bonusForcePoints: { value: 0, entries: [] },
     forcePointLedger: { receipts: [] },
     classFeatures: { jediMaster: { serenity: { ...SERENITY } } }
@@ -39,8 +39,8 @@ const makeActor = () => ({
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
 const snapshot = (a) => JSON.stringify({
-  fp: a.system.forcePoints, bonus: a.flags.swse.bonusForcePoints, ledger: a.flags.swse.forcePointLedger,
-  serenity: a.flags.swse.classFeatures.jediMaster.serenity
+  fp: a.system.forcePoints, bonus: a.flags['foundryvtt-swse'].bonusForcePoints, ledger: a.flags['foundryvtt-swse'].forcePointLedger,
+  serenity: a.flags['foundryvtt-swse'].classFeatures.jediMaster.serenity
 });
 
 // Stub only what the guard is documented to run BEFORE; record anything that must NOT run.
@@ -72,7 +72,7 @@ try {
   // 2. Nothing was debited, rolled, taken, or consumed.
   assert.equal(snapshot(actor), before, 'Force Point balance, ledger and Serenity entitlement are byte-identical after the denial');
   assert.equal(actor.system.forcePoints.value, 3);
-  assert.deepEqual(actor.flags.swse.forcePointLedger.receipts, []);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].forcePointLedger.receipts, []);
   assert.equal(readSerenityState(actor).consumed, false, 'Serenity entitlement NOT consumed');
   assert.equal(calls.paidLogic, 0, 'no paid-option processing ran (the paid option is refused, not silently dropped)');
   assert.equal(calls.takeX, 0, 'no fixed take-X result was produced');
@@ -102,7 +102,7 @@ try {
   // 6. Legal retry C: ordinary take-X with no Serenity entitlement still works as before.
   reset();
   const plain = makeActor();
-  plain.flags.swse.classFeatures.jediMaster.serenity = null;
+  plain.flags['foundryvtt-swse'].classFeatures.jediMaster.serenity = null;
   const r = await RollCore.execute({ actor: plain, domain: DOMAIN, rollOptions: { isTakeX: true, takeXValue: 10 } });
   assert.equal(calls.takeX, 1, 'take-X without Serenity or Force Point is unchanged');
   assert.equal(r.success, true);

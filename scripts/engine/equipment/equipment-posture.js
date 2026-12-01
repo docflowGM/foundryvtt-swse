@@ -9,7 +9,7 @@
  *
  * This module only validates and projects an EXPLICIT posture declaration, `{ posture: 'STOWED'|'EQUIPPED'|'READIED' }`. It is not a persistence
  * authority and not a second source of truth: it does not choose where posture is stored, reads no Actor or Item document, and writes nothing. It
- * never derives posture from legacy fields -- `equipped`, `isEquipped`, `readied`, `active`, `activated`, `equippable.*`, `flags.swse.equipped`,
+ * never derives posture from legacy fields -- `equipped`, `isEquipped`, `readied`, `active`, `activated`, `equippable.*`, `flags.foundryvtt-swse.equipped`,
  * `equipStatus`, `status`, `state` -- even when they are present on the declaration; such keys are reported as ignored. Absent or malformed
  * declarations yield no posture: they can never become READIED (or anything else).
  *

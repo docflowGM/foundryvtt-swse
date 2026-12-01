@@ -16,8 +16,8 @@ globalThis.game = Object.assign(globalThis.game ?? {}, { user: { id: 'gm1', isGM
 const writer = async (actor, update) => { for (const [p, v] of Object.entries(update)) setPath(actor, p, v); return actor; };
 const { fake: ActorEngine, restore } = await graftRealForcePointMethods(writer);
 const mk = () => ({ id: 'tgt', name: 'T', type: 'character', system: { forcePoints: { value: 3, max: 5 }, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 5 } },
-  flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; } });
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; } });
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 const open = (a) => ActorEngine.spendForcePoints(a, 1, { useKind: 'ability-option', abilitySourceRef: 'reaction:testKey', gmAdjudication: { reason: 'adjudicated' } });
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 try {

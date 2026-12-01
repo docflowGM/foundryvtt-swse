@@ -97,7 +97,7 @@ function makeActorsCollection(actors = []) {
 }
 
 function makeFakeActor(overrides = {}) {
-  const flags = { [SYSTEM_ID]: {}, swse: {}, ...(overrides.flags || {}) };
+  const flags = { [SYSTEM_ID]: {}, 'foundryvtt-swse': {}, ...(overrides.flags || {}) };
   const actor = {
     id: 'actor-1', name: 'Test Actor', type: 'npc', uuid: 'Actor.actor-1', isOwner: false,
     system: {}, img: 'icons/x.png', items: [], effects: [], ownership: {},
@@ -272,7 +272,7 @@ function asPlayer(actors = []) {
     id: 'owner-1', type: 'character',
     flags: { [SYSTEM_ID]: { followerSlots: [{ id: 's1', dependentKind: 'follower', createdActorId: null }] } }
   });
-  const stockDroid = makeFakeActor({ id: 'droid-1', type: 'droid', flags: { swse: { stockDroidImport: { importMode: 'statblock' } } } });
+  const stockDroid = makeFakeActor({ id: 'droid-1', type: 'droid', flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } } });
   asGM([owner, stockDroid]);
   const vm = AlliesSurfaceService.buildNpcAssignmentPickerViewModel(owner);
   const card = vm.candidates.find(c => c.id === 'droid-1');
@@ -703,7 +703,7 @@ function asPlayer(actors = []) {
   assert.equal(isTargetAlreadyFollower({ system: {} }), false);
   assert.equal(isTargetAlreadyFollower({ system: { isFollower: true } }), true);
   assert.equal(isTargetAlreadyFollower({ system: { progression: { isFollower: true } } }), true);
-  assert.equal(isTargetAlreadyFollower({ flags: { swse: { follower: { isFollower: true } } } }), true);
+  assert.equal(isTargetAlreadyFollower({ flags: { 'foundryvtt-swse': { follower: { isFollower: true } } } }), true);
   assert.equal(isTargetAlreadyFollower({ getFlag: (scope, key) => scope === SYSTEM_ID && key === 'isFollower' }), true);
 }
 
@@ -818,7 +818,7 @@ function asPlayer(actors = []) {
 // 51. findExistingFollowerRelationship: the target's OWN flags catch the
 // common case (fast path, unchanged from isTargetAlreadyFollower).
 {
-  const follower = makeFakeActor({ id: 'f-1', type: 'npc', flags: { swse: { follower: { isFollower: true, ownerId: 'owner-9' } } } });
+  const follower = makeFakeActor({ id: 'f-1', type: 'npc', flags: { 'foundryvtt-swse': { follower: { isFollower: true, ownerId: 'owner-9' } } } });
   const rel = findExistingFollowerRelationship(follower);
   assert.equal(rel.isFollower, true);
   assert.equal(rel.source, 'target-flags');

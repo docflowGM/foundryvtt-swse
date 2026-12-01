@@ -24,7 +24,7 @@
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 const STORAGE_KEY = 'suggestionEngine';
 
 export class SuggestionStateService {

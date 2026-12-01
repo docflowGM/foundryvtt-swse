@@ -36,7 +36,7 @@ const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id 
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((name, i) => ({ id: `pf${i}`, type: 'feat', name, flags: {}, system: {} }));
 const makeActor = (weapons, extra = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...weapons]),
     system: { species: 'Human', size: 'Medium', bab: 6, level: 6, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'simple', 'advanced-melee'] },
     ...extra,
@@ -44,7 +44,7 @@ const makeActor = (weapons, extra = {}) => {
   for (const w of weapons) w.actor = actor;
   return actor;
 };
-const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 
 // ---- counters: every expenditure / roll / write / message ------------------------------------------------------------------------------------
 const c = { ammo: 0, rolls: 0, chat: 0, econ: 0, itemWrites: 0 };
@@ -78,27 +78,27 @@ const { ROLL_HOOKS } = await import('/systems/foundryvtt-swse/scripts/rolls/roll
   // legacy / hostile option bags cannot enhance a strike or smuggle mechanics in
   const hostile = Unarmed.buildVirtualUnarmedWeapon(a, { extraDamageDieSteps: 8, flagMarks: { slammerCrushExtraDie: true, martialArtsStep: 9 }, attackOptions: { slammer: true, ignoreDR: true } });
   assert.equal(hostile.system.damage, plain.system.damage, 'extraDamageDieSteps is not an input');
-  assert.equal(hostile.flags.swse.slammerCrushExtraDie, undefined); assert.equal(hostile.flags.swse.martialArtsStep, plain.flags.swse.martialArtsStep);
+  assert.equal(hostile.flags['foundryvtt-swse'].slammerCrushExtraDie, undefined); assert.equal(hostile.flags['foundryvtt-swse'].martialArtsStep, plain.flags['foundryvtt-swse'].martialArtsStep);
   assert.equal(hostile.system.attackOptions.slammer, undefined); assert.equal(hostile.system.attackOptions.ignoreDR, undefined);
   // a caller cannot ask for the Slammer enhancement either: eligibility is resolved from the actor
   const slamNoCrush = Unarmed.buildVirtualUnarmedWeapon(a, { variant: 'slammer', extraDamageDieSteps: 5, crush: true, flagMarks: { slammerCrushExtraDie: true } });
-  assert.equal(slamNoCrush.system.damage, plain.system.damage); assert.equal(slamNoCrush.flags.swse.slammerCrushExtraDie, undefined);
+  assert.equal(slamNoCrush.system.damage, plain.system.damage); assert.equal(slamNoCrush.flags['foundryvtt-swse'].slammerCrushExtraDie, undefined);
   assert.equal(slamNoCrush.system.attackOptions.slammer, true); assert.equal(slamNoCrush.id, 'swse-virtual-slammer');
   // an eligible actor (the Crush feat, or the stored Slammer rule) keeps the intended Crush die
   const crushFeat = { id: 'cf1', type: 'feat', name: 'Crush', flags: {}, system: {} };
   const crusher = makeActor([crushFeat]);
   const crushed = Unarmed.buildVirtualUnarmedWeapon(crusher, { variant: 'slammer' });
   assert.equal(crushed.system.damage, Unarmed.increaseDamageDie(Unarmed.buildVirtualUnarmedWeapon(crusher).system.damage, 1), 'Crush: one die-step');
-  assert.equal(crushed.flags.swse.slammerCrushExtraDie, true); assert.equal(A_.checkAttackSourceReadiness(crusher, crushed).ok, true, 'the eligible Slammer strike is an authenticated source');
+  assert.equal(crushed.flags['foundryvtt-swse'].slammerCrushExtraDie, true); assert.equal(A_.checkAttackSourceReadiness(crusher, crushed).ok, true, 'the eligible Slammer strike is an authenticated source');
   const ruled = makeActor([{ id: 'rt1', type: 'talent', name: 'Anything', flags: {}, system: { abilityMeta: { grappleRules: [{ type: 'SLAMMER_SPECIAL_ATTACK', crushFeatAddsUnarmedDamageDie: true }] } } }]);
   const ruledStrike = Unarmed.buildVirtualUnarmedWeapon(ruled, { variant: 'slammer' });
-  assert.equal(ruledStrike.system.damage, Unarmed.increaseDamageDie(Unarmed.buildVirtualUnarmedWeapon(ruled).system.damage, 1)); assert.equal(ruledStrike.flags.swse.slammerCrushExtraDie, true);
+  assert.equal(ruledStrike.system.damage, Unarmed.increaseDamageDie(Unarmed.buildVirtualUnarmedWeapon(ruled).system.damage, 1)); assert.equal(ruledStrike.flags['foundryvtt-swse'].slammerCrushExtraDie, true);
   const disabled = makeActor([{ ...crushFeat, id: 'cf2', system: { disabled: true } }]);
-  assert.equal(Unarmed.buildVirtualUnarmedWeapon(disabled, { variant: 'slammer' }).flags.swse.slammerCrushExtraDie, undefined, 'a disabled feat grants nothing');
+  assert.equal(Unarmed.buildVirtualUnarmedWeapon(disabled, { variant: 'slammer' }).flags['foundryvtt-swse'].slammerCrushExtraDie, undefined, 'a disabled feat grants nothing');
   // post-construction enhancement is still refused
   const bumped = Unarmed.buildVirtualUnarmedWeapon(a); bumped.system.damage = Unarmed.increaseDamageDie(bumped.system.damage, 3);
   assert.equal(A_.checkAttackSourceReadiness(a, bumped).ok, false);
-  const marked = Unarmed.buildVirtualUnarmedWeapon(a); marked.flags.swse.slammerCrushExtraDie = true;
+  const marked = Unarmed.buildVirtualUnarmedWeapon(a); marked.flags['foundryvtt-swse'].slammerCrushExtraDie = true;
   assert.equal(A_.checkAttackSourceReadiness(a, marked).ok, false);
   // an appendage the droid does not have is not honoured
   const droid = makeActor([], { type: 'droid' }); droid.system = { ...droid.system, droidSystems: { appendages: [] } };
@@ -150,7 +150,7 @@ const fpHarness = (onSpend = null) => {
   };
   ActorEngine.finalizeForcePointSpend = async (actor, receipt) => { const r = receipts.get(receipt?.receiptId); if (r) r.state = 'finalized'; return { finalized: true }; };
   ActorEngine.gainForcePoints = async (actor, n) => { fpLedger.gains.push(n); actor.system.forcePoints.value = Math.min(actor.system.forcePoints.max, actor.system.forcePoints.value + n); return {}; };
-  ActorEngine.updateActor = async (actor, data) => { fpLedger.restores.push(data); if ('flags.swse.bonusForcePoints' in data) actor.__bonus = data['flags.swse.bonusForcePoints']; if ('system.forcePoints.value' in data) actor.system.forcePoints.value = data['system.forcePoints.value']; return actor; };
+  ActorEngine.updateActor = async (actor, data) => { fpLedger.restores.push(data); if ('flags.foundryvtt-swse.bonusForcePoints' in data) actor.__bonus = data['flags.foundryvtt-swse.bonusForcePoints']; if ('system.forcePoints.value' in data) actor.system.forcePoints.value = data['system.forcePoints.value']; return actor; };
   globalThis.ChatMessage.create = async (m) => { fpLedger.chats.push(String(m?.content ?? '')); return {}; };
   RollEngine.safeRoll = async (f) => { if (/^1d20/.test(f)) { c.rolls += 1; fpLedger.attackRolls += 1; } else fpLedger.fpDice += 1; return { total: 15, formula: f, dice: [{ results: [{ result: 12 }] }] }; };
   SWSEDialogV2.prototype.render = function () { try { this.data?.buttons?.yes?.callback?.(); } catch { /* not the Force Point dialog */ } return this; };
@@ -250,59 +250,59 @@ const hookOnce = (name, fn) => { const real = globalThis.Hooks; globalThis.Hooks
 // ------------------------------------------------------------------------------------------------ C3-R3 reload persistence
 const trackingOn = () => { globalThis.game = { ...(globalThis.game ?? {}), settings: { get: (sys, key) => key === 'trackBlasterCharges' } }; };
 const EWEB = 'weapon-e-web-missile-launcher';
-const ewebWeapon = (id, { current = 0, max = 1, needsReload = true } = {}) => { const w = F.readiedWeapon(id, { key: EWEB, appendageIds: ['natural-arm-1', 'natural-arm-2'], wielded: 'two-handed', system: { ammunition: { current, max } } }); w.flags.swse.fireState = { v: 1, wielded: 'two-handed', ...(needsReload ? { needsReload: true } : {}) }; return w; };
+const ewebWeapon = (id, { current = 0, max = 1, needsReload = true } = {}) => { const w = F.readiedWeapon(id, { key: EWEB, appendageIds: ['natural-arm-1', 'natural-arm-2'], wielded: 'two-handed', system: { ammunition: { current, max } } }); w.flags['foundryvtt-swse'].fireState = { v: 1, wielded: 'two-handed', ...(needsReload ? { needsReload: true } : {}) }; return w; };
 const applyPatch = (actor, updates) => updates.map((u) => { const item = actor.items.get(u._id); for (const [k, v] of Object.entries(u)) if (k !== '_id') setPath(item, k, v); return item; });
 const setPath = (obj, path, value) => { const parts = path.split('.'); let node = obj; for (let i = 0; i < parts.length - 1; i++) node = (node[parts[i]] ??= {}); const last = parts.at(-1); if (last.startsWith('-=')) delete node[last.slice(2)]; else node[last] = JSON.parse(JSON.stringify(value)); };
 {
   trackingOn();
   const origUpdate = ActorEngine.updateOwnedItems; const warn = console.warn; const errLog = console.error; console.warn = () => {};
-  const isStateWrite = (u) => Object.keys(u).some((k) => k.startsWith('flags.swse.fireState'));
+  const isStateWrite = (u) => Object.keys(u).some((k) => k.startsWith('flags.foundryvtt-swse.fireState'));
   try {
     // (a) full pool + awaiting reload; the state write is rejected -> NOT a successful reload; nothing is claimed
     { const w = ewebWeapon('r1', { current: 1, max: 1 }); const a = makeActor([w]);
       ActorEngine.updateOwnedItems = async () => { throw new Error('write rejected'); };
       const r = await AmmoSystem.reloadWeapon(a, w);
       assert.equal(r.success, false); assert.equal(r.reason, 'reload-state-not-persisted'); assert.equal(r.ammunitionRestored, false); assert.equal(r.reloadStateCleared, false);
-      assert.equal(w.flags.swse.fireState.needsReload, true, 'the weapon still records that it needs a reload'); assert.equal(w.system.ammunition.current, 1); }
+      assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true, 'the weapon still records that it needs a reload'); assert.equal(w.system.ammunition.current, 1); }
     // (b) partially empty pool + awaiting reload; ammunition write succeeds, state write fails -> partial failure, truthfully reported, no duplicate on retry
     { const w = ewebWeapon('r2', { current: 0, max: 1 }); const a = makeActor([w]); const log = [];
       let failState = true; ActorEngine.updateOwnedItems = async (actor, updates) => { log.push(JSON.parse(JSON.stringify(updates))); if (failState && updates.some(isStateWrite)) throw new Error('state write rejected'); return applyPatch(actor, updates); };
       const r = await AmmoSystem.reloadWeapon(a, w);
       assert.equal(r.success, false); assert.equal(r.reason, 'reload-state-not-persisted'); assert.equal(r.ammunitionRestored, true); assert.equal(r.reloadStateCleared, false);
-      assert.equal(w.system.ammunition.current, 1, 'the pool really is full'); assert.equal(w.flags.swse.fireState.needsReload, true, 'but the weapon does not claim to be loaded');
+      assert.equal(w.system.ammunition.current, 1, 'the pool really is full'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true, 'but the weapon does not claim to be loaded');
       const rt = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js'); const runtime = rt.resolveAttackWeaponRuntime(w, {});
       assert.equal(FS.previewReadiness(a, w, runtime, {}).ready, false, 'the weapon cannot fire while it still awaits a reload');
       failState = false; log.length = 0;
       const retry = await AmmoSystem.reloadWeapon(a, w);
       assert.equal(retry.success, true); assert.equal(retry.reloadAmount, 0, 'the retry adds no ammunition'); assert.equal(w.system.ammunition.current, 1);
-      assert.ok(!log.flat().some((u) => 'system.ammunition.current' in u), 'the retry writes no ammunition'); assert.equal(w.flags.swse.fireState.needsReload, undefined); }
+      assert.ok(!log.flat().some((u) => 'system.ammunition.current' in u), 'the retry writes no ammunition'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, undefined); }
     // (c) tracked second-crew reload: the same partial failure gives the crew action back and says so
     { const w = ewebWeapon('r3', { current: 0, max: 1 }); const g = makeActor([w]); g.id = 'gunner'; const crew = { ...makeActor([]), id: 'crew-1', name: 'Crew' };
       let failState = true; ActorEngine.updateOwnedItems = async (actor, updates) => { if (failState && updates.some(isStateWrite)) throw new Error('state write rejected'); return applyPatch(actor, updates); };
       let spent = 0, rolled = 0; const origEcon = ActionEconomyConsumption.spend; ActionEconomyConsumption.spend = async () => { spent += 1; return { allowed: true, permitted: true, committed: true, rollback: async () => { rolled += 1; } }; };
       try {
         const r = await FS.reloadBySecondCrew(g, w, crew);
-        assert.equal(r.ok, false); assert.equal(r.reason, 'reload-failed'); assert.equal(r.ammunitionRestored, true); assert.equal(spent, 1); assert.equal(rolled, 1, 'the crew Move is given back'); assert.equal(w.flags.swse.fireState.needsReload, true);
+        assert.equal(r.ok, false); assert.equal(r.reason, 'reload-failed'); assert.equal(r.ammunitionRestored, true); assert.equal(spent, 1); assert.equal(rolled, 1, 'the crew Move is given back'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true);
         failState = false; const r2 = await FS.reloadBySecondCrew(g, w, crew);
-        assert.equal(r2.ok, true); assert.equal(spent, 2); assert.equal(rolled, 1, 'the successful retry keeps its action'); assert.equal(w.system.ammunition.current, 1, 'no duplicate ammunition'); assert.equal(w.flags.swse.fireState.needsReload, undefined);
+        assert.equal(r2.ok, true); assert.equal(spent, 2); assert.equal(rolled, 1, 'the successful retry keeps its action'); assert.equal(w.system.ammunition.current, 1, 'no duplicate ammunition'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, undefined);
       } finally { ActionEconomyConsumption.spend = origEcon; } }
     // (d) an empty / non-confirming update result is a persistence failure, never "persisted"
     { const w = ewebWeapon('r4', { current: 0, max: 1 }); const bl = F.readiedWeapon('r4b', { key: 'weapon-vibroblade', wielded: 'one-handed', appendageIds: ['natural-arm-1'] }); const a = makeActor([w, bl]); ActorEngine.updateOwnedItems = async () => [];
       const stock = await FS.setStockState(a, bl, 'extended', { free: true }); assert.equal(stock.ok, false); assert.equal(stock.reason, 'persist-failed');
-      const c1 = await FS.clearReload(a, w); assert.equal(c1.outcome, 'failed'); assert.equal(w.flags.swse.fireState.needsReload, true);
+      const c1 = await FS.clearReload(a, w); assert.equal(c1.outcome, 'failed'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true);
       const r = await AmmoSystem.reloadWeapon(a, w); assert.equal(r.success, false); assert.equal(r.reason, 'ammunition-not-updated'); assert.equal(w.system.ammunition.current, 0, 'nothing is claimed');
       // a no-diff update (Foundry returns nothing because the record already holds the state) is 'unchanged', not a failure
-      const w2 = ewebWeapon('r4c', { current: 1, max: 1, needsReload: false }); const a2 = makeActor([w2]); w2.flags.swse.fireState.stock = 'extended';
+      const w2 = ewebWeapon('r4c', { current: 1, max: 1, needsReload: false }); const a2 = makeActor([w2]); w2.flags['foundryvtt-swse'].fireState.stock = 'extended';
       const same = await FS.setStockState(a2, w2, 'extended', { free: true }); assert.equal(same.ok, true); assert.equal(same.persistence, 'unchanged'); }
     // (e) a normal successful reload
     { const w = ewebWeapon('r5', { current: 0, max: 1 }); const a = makeActor([w]); ActorEngine.updateOwnedItems = async (actor, updates) => applyPatch(actor, updates);
-      const r = await AmmoSystem.reloadWeapon(a, w); assert.equal(r.success, true); assert.equal(r.reloadAmount, 1); assert.equal(w.system.ammunition.current, 1); assert.equal(w.flags.swse.fireState.needsReload, undefined); }
+      const r = await AmmoSystem.reloadWeapon(a, w); assert.equal(r.success, true); assert.equal(r.reloadAmount, 1); assert.equal(w.system.ammunition.current, 1); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, undefined); }
     // (f) a coordinator grip change during the state write survives the reload
     { const w = ewebWeapon('r6', { current: 0, max: 1 }); const a = makeActor([w]); let release; const gate = new Promise((res) => { release = res; }); let reached; const atBarrier = new Promise((res) => { reached = res; }); const patches = [];
       ActorEngine.updateOwnedItems = async (actor, updates) => { patches.push(JSON.parse(JSON.stringify(updates))); if (updates.some(isStateWrite)) { reached(); await gate; } return applyPatch(actor, updates); };
       const done = AmmoSystem.reloadWeapon(a, w); await atBarrier;
-      w.flags.swse.fireState = { ...w.flags.swse.fireState, wielded: 'one-handed', concurrent: 'kept' }; release(); const r = await done;
-      assert.equal(r.success, true); assert.equal(w.flags.swse.fireState.wielded, 'one-handed', 'the coordinator-owned grip survives'); assert.equal(w.flags.swse.fireState.concurrent, 'kept');
+      w.flags['foundryvtt-swse'].fireState = { ...w.flags['foundryvtt-swse'].fireState, wielded: 'one-handed', concurrent: 'kept' }; release(); const r = await done;
+      assert.equal(r.success, true); assert.equal(w.flags['foundryvtt-swse'].fireState.wielded, 'one-handed', 'the coordinator-owned grip survives'); assert.equal(w.flags['foundryvtt-swse'].fireState.concurrent, 'kept');
       assert.ok(!patches.flat().some((u) => Object.keys(u).some((k) => /wielded/.test(k))), 'the write never names the grip'); }
   } finally { ActorEngine.updateOwnedItems = origUpdate; console.warn = warn; console.error = errLog; globalThis.game = { ...(globalThis.game ?? {}), settings: undefined }; }
   ok('C3-R3: a failed reload-state write is never a successful reload (full pool, partial pool, second crew); empty update results are failures; retries add no ammunition; the grip survives');
@@ -325,7 +325,7 @@ const setPath = (obj, path, value) => { const parts = path.split('.'); let node 
       const sheet = { actor: a, requestSurfaceRender: async () => {}, _deriveCombatActionEconomyType: () => 'standard', _chooseReloadMode: async () => ({ kind: 'ordinary' }),
         _spendActionEconomy: async () => { paid += 1; return { allowed: true, permitted: true, committed: true, rollback: async () => { rolledBack += 1; } }; } };
       zero(); const res = await proto._executeReloadCombatWorkflow.call(sheet, { action: { id: 'reload' }, weaponId: w.id }, {});
-      assert.equal(res, null, `the reload is reported as failed (tracked ammunition ${tracked})`); assert.equal(paid, 1); assert.equal(rolledBack, 1, 'the reload action is given back'); assert.equal(w.flags.swse.fireState.needsReload, true);
+      assert.equal(res, null, `the reload is reported as failed (tracked ammunition ${tracked})`); assert.equal(paid, 1); assert.equal(rolledBack, 1, 'the reload action is given back'); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true);
       assert.ok(notes.error.some((m) => /could not be recorded|reload/i.test(m)), 'the player is told');
     }
   } finally { ActorEngine.updateOwnedItems = origUpdate; console.warn = warn; globalThis.Hooks = realHooks; globalThis.game = { ...(globalThis.game ?? {}), settings: undefined }; }
@@ -431,7 +431,7 @@ const remaining = (actor) => AEP.getTurnState(actor, 'cmb1').remaining;
   };
   for (const [label, items] of Object.entries(cases)) {
     const actor = mk(items); const built = Unarmed.buildVirtualUnarmedWeapon(actor, { variant: 'slammer' });
-    assert.equal(built.flags.swse.slammerCrushExtraDie === true, legacyEligible(actor), `Crush eligibility for "${label}" is unchanged`);
+    assert.equal(built.flags['foundryvtt-swse'].slammerCrushExtraDie === true, legacyEligible(actor), `Crush eligibility for "${label}" is unchanged`);
   }
   ok('Crush / grapple-rule eligibility: the four readers have one definition (moved unchanged from grapple-feat-actions) imported by both consumers; Crush never uses the helper\'s own Martial Arts matcher (pinned); eligibility equals the pre-change condition on every fixture');
 }

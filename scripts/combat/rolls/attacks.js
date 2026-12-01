@@ -83,7 +83,7 @@ import { createModifier, ModifierType, ModifierSource } from "/systems/foundryvt
 // ============================================
 
 function hasFightingDefensivelyEffect(actor) {
-  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.swse?.combatAction === 'fighting-defensively');
+  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.['foundryvtt-swse']?.combatAction === 'fighting-defensively');
 }
 
 /**
@@ -1255,7 +1255,7 @@ export async function rollAttack(actor, weapon, options = {}) {
     roll,
     actor,
     flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus})`,
-    flags: { swse: {
+    flags: { 'foundryvtt-swse': {
       attackRoll: true,
       weaponId: weapon.id,
       attackRerollOptions,
@@ -1414,9 +1414,9 @@ export async function rollAttack(actor, weapon, options = {}) {
     domainReason: domainResolution.reason,
     domainWarnings: domainResolution.warnings,
     messageId: attackMessage?.id ?? null,
-    messageRevision: attackMessage?.getFlag?.('swse', 'revision') ?? 0,
-    messageAuthoritative: attackMessage?.getFlag?.('swse', 'authoritative') ?? null,
-    messageSuperseded: attackMessage?.getFlag?.('swse', 'superseded') ?? null,
+    messageRevision: attackMessage?.getFlag?.('foundryvtt-swse', 'revision') ?? 0,
+    messageAuthoritative: attackMessage?.getFlag?.('foundryvtt-swse', 'authoritative') ?? null,
+    messageSuperseded: attackMessage?.getFlag?.('foundryvtt-swse', 'superseded') ?? null,
     actor,
     vehicleActor: rollOptions?.vehicleActor ?? (actor?.type === 'vehicle' ? actor : null),
     operator: rollOptions?.operator ?? rollOptions?.gunner ?? (actor?.type !== 'vehicle' ? actor : null),
@@ -1614,7 +1614,7 @@ export async function rollAttackAndDamageWithNarration(actor, weapon, options = 
     roll: attackRoll,
     actor,
     flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus})`,
-    flags: { swse: {
+    flags: { 'foundryvtt-swse': {
       attackRoll: true,
       weaponId: weapon.id,
       attackRerollOptions,

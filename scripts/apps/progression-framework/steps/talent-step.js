@@ -1776,8 +1776,8 @@ export class TalentStep extends ProgressionStepPlugin {
       ...(Array.isArray(talent?.system?.actualTalentsToGrant) ? talent.system.actualTalentsToGrant : []),
       ...(Array.isArray(talent?.system?.grantsTalents) ? talent.system.grantsTalents : []),
       ...(Array.isArray(talent?.system?.equivalentTalents) ? talent.system.equivalentTalents : []),
-      ...(Array.isArray(talent?.flags?.swse?.actualTalentsToGrant) ? talent.flags.swse.actualTalentsToGrant : []),
-      ...(Array.isArray(talent?.flags?.swse?.grantsTalents) ? talent.flags.swse.grantsTalents : []),
+      ...(Array.isArray(talent?.flags?.['foundryvtt-swse']?.actualTalentsToGrant) ? talent.flags['foundryvtt-swse'].actualTalentsToGrant : []),
+      ...(Array.isArray(talent?.flags?.['foundryvtt-swse']?.grantsTalents) ? talent.flags['foundryvtt-swse'].grantsTalents : []),
     ];
     rawKeys.push(...grants);
     const normalized = rawKeys
@@ -1790,7 +1790,7 @@ export class TalentStep extends ProgressionStepPlugin {
       || talent?.system?.isBlockDeflectCombined === true
       || talent?.system?.flags?.isBlockDeflectCombined === true
       || talent?._data?.isBlockDeflectCombined === true
-      || talent?.flags?.swse?.isBlockDeflectCombined === true
+      || talent?.flags?.['foundryvtt-swse']?.isBlockDeflectCombined === true
       || (keySet.has('block') && keySet.has('deflect'));
     if (isBlockDeflectCombined) {
       keySet.add('block');
@@ -2148,7 +2148,7 @@ export class TalentStep extends ProgressionStepPlugin {
       talent.system?.slug,
       talent.system?.key,
       talent.system?.id,
-      talent.flags?.swse?.id,
+      talent.flags?.['foundryvtt-swse']?.id,
     ].filter(Boolean);
   }
 

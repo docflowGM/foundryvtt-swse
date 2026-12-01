@@ -99,8 +99,8 @@ function actorPortrait(actor) {
 
 function actorTypeLabel(actor) {
   const kind = actor?.system?.npcProfile?.kind
-    || actor?.flags?.swse?.follower?.kind
-    || actor?.flags?.swse?.minion?.kind
+    || actor?.flags?.['foundryvtt-swse']?.follower?.kind
+    || actor?.flags?.['foundryvtt-swse']?.minion?.kind
     || actor?.getFlag?.(SYSTEM_ID, 'assignedAllyKind')
     || actor?.type
     || 'npc';
@@ -111,15 +111,15 @@ function isDroidActor(actor) {
   if (!actor) return false;
   if (actor.type === 'droid') return true;
   const species = normalizeText(actor.system?.species?.name || actor.system?.species || actor.system?.race);
-  const kind = normalizeText(actor.system?.npcProfile?.kind || actor.flags?.swse?.follower?.originType || actor.flags?.swse?.follower?.type);
+  const kind = normalizeText(actor.system?.npcProfile?.kind || actor.flags?.['foundryvtt-swse']?.follower?.originType || actor.flags?.['foundryvtt-swse']?.follower?.type);
   return species.includes('droid') || kind.includes('droid') || actor.getFlag?.(SYSTEM_ID, 'isDroid') === true;
 }
 
 function isDismissed(actor) {
   return actor?.getFlag?.(SYSTEM_ID, 'dismissedAlly') === true
-    || actor?.flags?.swse?.follower?.active === false
-    || actor?.flags?.swse?.minion?.active === false
-    || actor?.flags?.swse?.beast?.active === false;
+    || actor?.flags?.['foundryvtt-swse']?.follower?.active === false
+    || actor?.flags?.['foundryvtt-swse']?.minion?.active === false
+    || actor?.flags?.['foundryvtt-swse']?.beast?.active === false;
 }
 
 function safeLevel(actor) {
@@ -223,7 +223,7 @@ function desiredLevelFor(actor, kind, owner) {
   const ownerLevel = ownerHeroicLevel(owner);
   if (kind === 'follower') return ownerLevel;
   if (kind === 'minion' || kind === 'privateer') {
-    const syncMode = actor?.getFlag?.(SYSTEM_ID, 'assignedAllySyncMode') || actor?.flags?.swse?.minion?.syncMode || 'owner-sync';
+    const syncMode = actor?.getFlag?.(SYSTEM_ID, 'assignedAllySyncMode') || actor?.flags?.['foundryvtt-swse']?.minion?.syncMode || 'owner-sync';
     if (syncMode === 'manual') return null;
     return Math.max(1, ownerLevel - 2);
   }
@@ -235,14 +235,14 @@ function mapActorCard(actor, kind = 'follower', owner = null, options = {}) {
   const desiredLevel = desiredLevelFor(actor, kind, owner);
   const isDroid = isDroidActor(actor);
   const template = actor?.system?.progression?.followerTemplate
-    || actor?.flags?.swse?.follower?.templateType
+    || actor?.flags?.['foundryvtt-swse']?.follower?.templateType
     || actor?.system?.npcProfile?.template
     || actor?.system?.npcProfile?.minion?.template
     || null;
-  const sourceTalent = actor?.flags?.swse?.follower?.sourceTalent
-    || actor?.flags?.swse?.follower?.grantingTalent
-    || actor?.flags?.swse?.minion?.sourceTalent
-    || actor?.flags?.swse?.minion?.grantingTalent
+  const sourceTalent = actor?.flags?.['foundryvtt-swse']?.follower?.sourceTalent
+    || actor?.flags?.['foundryvtt-swse']?.follower?.grantingTalent
+    || actor?.flags?.['foundryvtt-swse']?.minion?.sourceTalent
+    || actor?.flags?.['foundryvtt-swse']?.minion?.grantingTalent
     || actor?.system?.npcProfile?.sourceTalent
     || actor?.system?.npcProfile?.owner?.sourceTalent
     || actor?.getFlag?.(SYSTEM_ID, 'assignedAllySource')
@@ -1196,13 +1196,13 @@ export class AlliesSurfaceService {
     }
     if (game?.actors) {
       for (const candidate of game.actors) {
-        const ownerId = candidate?.flags?.swse?.beast?.ownerId || candidate?.system?.npcProfile?.owner?.actorId;
-        const kind = normalizeText(candidate?.system?.npcProfile?.kind || candidate?.flags?.swse?.beast?.kind || candidate?.system?.kind);
+        const ownerId = candidate?.flags?.['foundryvtt-swse']?.beast?.ownerId || candidate?.system?.npcProfile?.owner?.actorId;
+        const kind = normalizeText(candidate?.system?.npcProfile?.kind || candidate?.flags?.['foundryvtt-swse']?.beast?.kind || candidate?.system?.kind);
         if (ownerId === actor.id && kind === 'beast') ids.add(candidate.id);
         // GM-EXISTING-NPC-ASSIGNMENT — an assigned-ally beast uses the same
         // reciprocal flags.foundryvtt-swse.assignedAllyOwnerId/Kind pathway
         // every other assigned kind uses, discovered here (rather than the
-        // legacy flags.swse.beast.* namespace above) so it displays in the
+        // legacy flags.foundryvtt-swse.beast.* namespace above) so it displays in the
         // existing Beasts lane without a parallel beast registry.
         const assignedOwnerId = candidate?.getFlag?.(SYSTEM_ID, 'assignedAllyOwnerId');
         const assignedKind = candidate?.getFlag?.(SYSTEM_ID, 'assignedAllyKind');
@@ -1432,7 +1432,7 @@ export class AlliesSurfaceService {
     const legacyFactions = [
       ...asArray(actor?.system?.factions),
       ...asArray(actor?.system?.affiliations),
-      ...asArray(actor?.flags?.swse?.factions),
+      ...asArray(actor?.flags?.['foundryvtt-swse']?.factions),
       ...asArray(actor?.system?.relationships).filter(entry => relationshipKind(entry) === 'faction')
     ];
     const merged = new Map();
@@ -1573,7 +1573,7 @@ export class AlliesSurfaceService {
     const legacyBases = [
       ...asArray(actor?.system?.bases),
       ...asArray(actor?.system?.assets?.bases),
-      ...asArray(actor?.flags?.swse?.bases),
+      ...asArray(actor?.flags?.['foundryvtt-swse']?.bases),
       ...asArray(actor?.system?.relationships).filter(entry => relationshipKind(entry) === 'base')
     ];
 
@@ -1596,7 +1596,7 @@ export class AlliesSurfaceService {
       ...asArray(actor?.getFlag?.(SYSTEM_ID, 'organizations')),
       ...asArray(actor?.system?.organizations),
       ...asArray(actor?.system?.orgs),
-      ...asArray(actor?.flags?.swse?.organizations),
+      ...asArray(actor?.flags?.['foundryvtt-swse']?.organizations),
       ...asArray(actor?.system?.relationships).filter(entry => relationshipKind(entry) === 'organization')
     ]);
     const orgContext = {
@@ -1912,8 +1912,8 @@ export class AlliesSurfaceService {
     const kind = this._kindForAlly(ownerActor, ally);
     const slots = asArray(ownerActor.getFlag?.(SYSTEM_ID, 'followerSlots'));
     const slot = slots.find(entry => resolveFollowerSlotActorId(entry) === actorId) || null;
-    const sourceTalent = ally.flags?.swse?.follower?.grantingTalent
-      || ally.flags?.swse?.minion?.talentName
+    const sourceTalent = ally.flags?.['foundryvtt-swse']?.follower?.grantingTalent
+      || ally.flags?.['foundryvtt-swse']?.minion?.talentName
       || slot?.talentName
       || ally.getFlag?.(SYSTEM_ID, 'assignedAllySource')
       || 'Previously hired';
@@ -1949,9 +1949,9 @@ export class AlliesSurfaceService {
     await updateActorFlag(ally, SYSTEM_ID, 'dismissedAlly', true, { meta: { guardKey: 'allies-dismiss' } });
     await updateActorFlag(ally, SYSTEM_ID, 'dismissedFromOwnerId', ownerActor.id, { meta: { guardKey: 'allies-dismiss' } });
     await updateActorFlag(ally, SYSTEM_ID, 'dismissedAt', Date.now(), { meta: { guardKey: 'allies-dismiss' } });
-    if (kind === 'follower') await updateActor(ally, { 'flags.swse.follower.active': false }, { source: 'Allies.dismissFollower' });
-    if (['minion', 'privateer'].includes(kind)) await updateActor(ally, { 'flags.swse.minion.active': false }, { source: 'Allies.dismissMinion' });
-    if (kind === 'beast') await updateActor(ally, { 'flags.swse.beast.active': false }, { source: 'Allies.dismissBeast' });
+    if (kind === 'follower') await updateActor(ally, { 'flags.foundryvtt-swse.follower.active': false }, { source: 'Allies.dismissFollower' });
+    if (['minion', 'privateer'].includes(kind)) await updateActor(ally, { 'flags.foundryvtt-swse.minion.active': false }, { source: 'Allies.dismissMinion' });
+    if (kind === 'beast') await updateActor(ally, { 'flags.foundryvtt-swse.beast.active': false }, { source: 'Allies.dismissBeast' });
     return true;
   }
 
@@ -1990,9 +1990,9 @@ export class AlliesSurfaceService {
     await unsetActorFlag(ally, SYSTEM_ID, 'dismissedAlly', { meta: { guardKey: 'allies-rehire' } });
     await unsetActorFlag(ally, SYSTEM_ID, 'dismissedFromOwnerId', { meta: { guardKey: 'allies-rehire' } });
     await unsetActorFlag(ally, SYSTEM_ID, 'dismissedAt', { meta: { guardKey: 'allies-rehire' } });
-    if (kind === 'follower') await updateActor(ally, { 'flags.swse.follower.active': true }, { source: 'Allies.rehireFollower' });
-    if (['minion', 'privateer'].includes(kind)) await updateActor(ally, { 'flags.swse.minion.active': true }, { source: 'Allies.rehireMinion' });
-    if (kind === 'beast') await updateActor(ally, { 'flags.swse.beast.active': true }, { source: 'Allies.rehireBeast' });
+    if (kind === 'follower') await updateActor(ally, { 'flags.foundryvtt-swse.follower.active': true }, { source: 'Allies.rehireFollower' });
+    if (['minion', 'privateer'].includes(kind)) await updateActor(ally, { 'flags.foundryvtt-swse.minion.active': true }, { source: 'Allies.rehireMinion' });
+    if (kind === 'beast') await updateActor(ally, { 'flags.foundryvtt-swse.beast.active': true }, { source: 'Allies.rehireBeast' });
     return true;
   }
 
@@ -2036,7 +2036,7 @@ export class AlliesSurfaceService {
         }
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           beast: {
             ownerId: ownerActor.id,
             ownerName: ownerActor.name,
@@ -2101,9 +2101,9 @@ export class AlliesSurfaceService {
   static _kindForAlly(ownerActor, ally) {
     const profileKind = normalizeText(ally?.system?.npcProfile?.kind || ally?.getFlag?.(SYSTEM_ID, 'assignedAllyKind'));
     if (COMPANION_KINDS.has(profileKind)) return profileKind;
-    if (ally?.system?.isFollower || ally?.system?.progression?.isFollower || ally?.flags?.swse?.follower?.isFollower) return 'follower';
-    if (ally?.system?.isMinion || ally?.system?.progression?.isMinion || ally?.flags?.swse?.minion?.isMinion) return profileKind === 'privateer' ? 'privateer' : 'minion';
-    if (ally?.flags?.swse?.beast?.ownerId === ownerActor?.id || profileKind === 'beast') return 'beast';
+    if (ally?.system?.isFollower || ally?.system?.progression?.isFollower || ally?.flags?.['foundryvtt-swse']?.follower?.isFollower) return 'follower';
+    if (ally?.system?.isMinion || ally?.system?.progression?.isMinion || ally?.flags?.['foundryvtt-swse']?.minion?.isMinion) return profileKind === 'privateer' ? 'privateer' : 'minion';
+    if (ally?.flags?.['foundryvtt-swse']?.beast?.ownerId === ownerActor?.id || profileKind === 'beast') return 'beast';
     return 'assigned-nonheroic';
   }
 

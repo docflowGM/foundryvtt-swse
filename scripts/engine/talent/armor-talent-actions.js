@@ -3,7 +3,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { isEnergyShieldItem, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 const SHIELD_EXPERT_FLAG = 'shieldExpertUses';
 
 function esc(value) {
@@ -44,7 +44,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Armor Specialist Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { armorTalent: true, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { armorTalent: true, ...flags } } });
 }
 
 async function promptShield(actor, rows) {

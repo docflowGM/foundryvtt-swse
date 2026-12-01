@@ -13,8 +13,8 @@ function context({failure=null,rollbackInexact=null,spendResult={committed:true,
      assert.equal(opts.transactional,true);
      log.push('write:'+actor.id);
      if(plan.add?.items)actor.state.items.push(...clone(plan.add.items));
-     if(plan.set?.['flags.swse.classFeatures.officer.dailyShares'])
-       actor.state.usage=clone(plan.set['flags.swse.classFeatures.officer.dailyShares']);
+     if(plan.set?.['flags.foundryvtt-swse.classFeatures.officer.dailyShares'])
+       actor.state.usage=clone(plan.set['flags.foundryvtt-swse.classFeatures.officer.dailyShares']);
      if(failure===actor.id)throw new Error('simulated failure '+actor.id);
    },
    async restoreSnapshotVerified(actor,snapshot){

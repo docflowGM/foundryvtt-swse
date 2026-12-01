@@ -47,7 +47,7 @@ SWSEChat.postRoll = async (p) => { posted.push(p); return {}; };
 AmmoSystem.spendForWorkflow = async () => ({ success: true, spent: false });
 AmmoSystem.consumeAmmunition = async (a, w, n) => ({ success: true, newAmmo: 50 - n, previousAmmo: 50 });
 ActionEconomyConsumption.spend = async () => ({ allowed: true, committed: true, rollback: async () => {} });
-const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: [], getFlag() {}, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: [], getFlag() {}, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const flat = (f) => Number(Function(`return ${String(f).replace(/^\s*1d20/, '0')}`)());
 /** the real attack, then the real damage roll from the attack's own workflow context; returns { attackBonus, damageFormula } */
 async function realRoll(actor, weapon) {
@@ -134,7 +134,7 @@ test('PARITY: preview attack total and damage formula equal the real rollAttack 
     const w = mk(); const A = hero([w]);
     const p = await buildWeaponLoadoutPreview(A, w);
     const real = await realRoll(A, w);
-    const label = `${w.flags.swse.canonicalWeapon.identityKey}/${p.grip}`;
+    const label = `${w.flags['foundryvtt-swse'].canonicalWeapon.identityKey}/${p.grip}`;
     assert.equal(p.attackBonus, real.attackBonus, `${label}: attack total`);
     assert.equal(norm(p.damageFormula), norm(real.damageFormula), `${label}: damage formula`);
     // the displayed range contains every total the rolled formula can produce
@@ -213,8 +213,8 @@ test('workspace: an unresolved weapon shows dashes, never numbers; sheets withou
 // ---- feats, profiles, multipliers (real canonical records, parity with the real roll where the weapon can be fired headless) ----
 let ufid = 0;
 const mkItem = (type, name, extra = {}) => ({ id: `u${++ufid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
-const focusFeat = (choice) => mkItem('feat', 'Zxq Renamed Label', { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p89::weapon-focus' } } }, system: { selectedChoice: choice, abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } });
-const specFeat = (choice) => mkItem('feat', 'Zxq Spec', { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const focusFeat = (choice) => mkItem('feat', 'Zxq Renamed Label', { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p89::weapon-focus' } } }, system: { selectedChoice: choice, abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } });
+const specFeat = (choice) => mkItem('feat', 'Zxq Spec', { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 test('Weapon Focus raises the previewed attack; Weapon Specialization raises the damage bounds (preview equals the real roll)', async () => {
   const w = pistol(); const A0 = hero([w]); const base = await buildWeaponLoadoutPreview(A0, w);
   const withFocus = hero([w, focusFeat('pistols')]);
@@ -227,7 +227,7 @@ test('Weapon Focus raises the previewed attack; Weapon Specialization raises the
   assert.equal(norm((await realRoll(withSpec, w)).damageFormula), norm(sp.damageFormula), 'parity with the real damage roll');
 });
 test('the selected attack profile drives the preview (Variable Blaster low vs high setting)', async () => {
-  const mkVB = (setting) => F.readiedWeapon('v1', { key: 'weapon-variable-blaster', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { swse: { fireState: { v: 1, wielded: 'one-handed', settingProfile: setting } } } });
+  const mkVB = (setting) => F.readiedWeapon('v1', { key: 'weapon-variable-blaster', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { 'foundryvtt-swse': { fireState: { v: 1, wielded: 'one-handed', settingProfile: setting } } } });
   const lo = mkVB('low'), hi = mkVB('high');
   const a = await buildWeaponLoadoutPreview(hero([lo]), lo), b = await buildWeaponLoadoutPreview(hero([hi]), hi);
   assert.equal(a.profileId, 'low'); assert.equal(b.profileId, 'high');
@@ -241,7 +241,7 @@ test('a weapon damage multiplier keeps its stage: Light Concussion Missile Launc
   assert.equal(p.maximumDamage, boundsOfDiceExpression(p.damageFormula).max); assert.ok(p.maximumDamage >= 80);
 });
 const npcOf = (items) => { const a = F.actorOf(items, { type: 'npc' }); a.system = { species: 'Human', size: 'Medium', bab: 0, level: 3, npcProfile: { mode: 'play', sourceAuthority: 'statblock' }, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {} }; return a; };
-const flatBlaster = (flatDamageFormula) => F.readiedWeapon('n1', { key: 'weapon-blaster-pistol', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { swse: { npc: { useFlat: true, flatAttackBonus: 7, flatDamageFormula } } } });
+const flatBlaster = (flatDamageFormula) => F.readiedWeapon('n1', { key: 'weapon-blaster-pistol', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { 'foundryvtt-swse': { npc: { useFlat: true, flatAttackBonus: 7, flatDamageFormula } } } });
 test('NPC statblock-flat: the printed attack total and damage formula are preserved (not rebuilt from BAB / abilities)', async () => {
   const w = flatBlaster('2d6+3'); const A = npcOf([w]);
   const p = await buildWeaponLoadoutPreview(A, w);
@@ -284,7 +284,7 @@ test('rifle, thrown weapon and a multi-profile weapon (default profile) with wro
 });
 
 test('the preview names the attack profile it shows and says when the weapon has other attack modes', async () => {
-  const vb = F.readiedWeapon('v9', { key: 'weapon-variable-blaster', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { swse: { fireState: { v: 1, wielded: 'one-handed', settingProfile: 'high' } } } });
+  const vb = F.readiedWeapon('v9', { key: 'weapon-variable-blaster', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { 'foundryvtt-swse': { fireState: { v: 1, wielded: 'one-handed', settingProfile: 'high' } } } });
   const p = await buildWeaponLoadoutPreview(hero([vb]), vb);
   assert.equal(p.profileId, 'high'); assert.equal(p.profileLabel, 'High Power'); assert.equal(p.otherProfileCount, 2); assert.equal(p.profileIsDefault, false);
   const ws = await workspaceOf(hero([vb]));

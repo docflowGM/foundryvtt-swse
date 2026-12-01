@@ -61,17 +61,17 @@ let uid = 0;
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const featId = (slug, book = 'saga-edition-core-rulebook', page = 'p0') => `feat::${book}::${page}::${slug}`;
 // a canonical feat under a deliberately WRONG display name
-const canonFeat = (slug, name = 'Zxq Renamed Label', extra = {}) => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: featId(slug) } } }, ...extra });
-const canonTalent = (slug, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: `swse.talent.${slug.replace(/-/g, '_')}` } } });
+const canonFeat = (slug, name = 'Zxq Renamed Label', extra = {}) => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: featId(slug) } } }, ...extra });
+const canonTalent = (slug, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: `swse.talent.${slug.replace(/-/g, '_')}` } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
 const LS_PROF = canonFeat('weapon-proficiency-lightsabers', 'Wpn Prof LS');
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 let actorSeq = 0;
 const makeActor = (o = {}) => readyAllDirected(makeActorRaw(o));
 const makeActorRaw = ({ id = null, feats = [], items = [], level = 6, type = 'character', size = 'medium', grapple = 8, str = 0 } = {}) => {
   const actor = {
-    id: id ?? `a${++actorSeq}`, name: `Actor${actorSeq}`, type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: id ?? `a${++actorSeq}`, name: `Actor${actorSeq}`, type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, LS_PROF, ...feats, ...items]),
     system: { species: 'Human', bab: 6, level, size, attributes: { str: ab(str), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, hp: { value: 40, max: 40 }, conditionTrack: { current: 0 },
       derived: { speed: { total: 6 }, defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } }, forcePoints: { value: 1, max: 5 },
@@ -127,7 +127,7 @@ const restore = () => {
 const reset = () => { spent.ammo = 0; spent.actions.length = 0; posted = []; damage.length = 0; ctMoves.length = 0; formulas.length = 0; dice.d20 = 16; dice.next = []; dice.map = {}; notes.warn.length = 0; chatPosted.length = 0; };
 const world = (...actors) => { globalThis.game = { combat: null, user: { isGM: true, targets: { first: () => null } }, actors, scenes: { viewed: { tokens: [] } } }; return actors; };
 const setCombat = (round, actors, turnActor = null) => { globalThis.game = { ...(globalThis.game ?? {}), combat: { id: 'c1', started: true, round, turn: 0, combatant: { actor: turnActor ?? actors[0] }, combatants: actors.map((a) => ({ id: `cb-${a.id}`, actor: a })) }, actors, user: { isGM: true, targets: { first: () => null } }, scenes: { viewed: { tokens: [] } } }; };
-const mkT = ({ id = null, size = 'medium', reflex = 12, hp = 40, grapple = 5, type = 'npc' } = {}) => ({ id: id ?? `t${++actorSeq}`, name: `Dummy${actorSeq}`, type, flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; },
+const mkT = ({ id = null, size = 'medium', reflex = 12, hp = 40, grapple = 5, type = 'npc' } = {}) => ({ id: id ?? `t${++actorSeq}`, name: `Dummy${actorSeq}`, type, flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; },
   system: { size, hp: { value: hp, max: hp }, conditionTrack: { current: 0 }, derived: { speed: { total: 6 }, defenses: { reflex: { total: reflex }, fortitude: { total: 12 }, will: { total: 10 } } }, attributes: { str: ab(0) } }, __grapple: grapple });
 const mkMsg = () => { const store = {}; return { id: `m${++uid}`, getFlag: (s, k) => store[`${s}.${k}`] ?? null, setFlag: async (s, k, v) => { store[`${s}.${k}`] = v; }, store }; };
 const wfOf = () => posted.find((p) => p.context?.workflowContext)?.context.workflowContext;
@@ -235,8 +235,8 @@ try {
   ok('applying the hit creates the grabbed state with a control record (controller, target, state, source weapon identity / profile / id)');
 
   // 10: the record lives ON the existing state effect (no second store); a Lightwhip hit does not make the controller grappled
-  assert.equal(getGrappleStateInfo(T).effect.flags.swse.grappleState.control.id, c.id); assert.equal(stateOf(A), null);
-  assert.equal(A.flags.swse.control, undefined);
+  assert.equal(getGrappleStateInfo(T).effect.flags['foundryvtt-swse'].grappleState.control.id, c.id); assert.equal(stateOf(A), null);
+  assert.equal(A.flags['foundryvtt-swse'].control, undefined);
   ok('the control record rides on the grapple-state ActiveEffect itself (one store); grabbing leaves the wielder free');
 
   // 11: re-applying the same card is idempotent (receipt) and a fresh apply of the same record id cannot duplicate the control
@@ -461,7 +461,7 @@ try {
   ok('Shock Whip declares no recurring damage and no DC escape route (ordinary opposed escape); only the swift shock is declared');
 
   // 40: the shock damage and the lock are record data of the control (provenance), not actor flags
-  const c = controlOn(T1, A).control; assert.equal(c.lockWeapon, true); assert.equal(c.shock.formula, '2d6'); assert.equal(c.source.weaponId, w.id); assert.equal(A.flags.swse.control, undefined);
+  const c = controlOn(T1, A).control; assert.equal(c.lockWeapon, true); assert.equal(c.shock.formula, '2d6'); assert.equal(c.source.weaponId, w.id); assert.equal(A.flags['foundryvtt-swse'].control, undefined);
   ok('lock and shock live in the control record on the state effect (weapon provenance), not in actor flags');
 
   // 41: the Trip substitution is the canonical declaration, not a Pin / grab change: requiresFeatKey is the canonical slug

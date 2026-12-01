@@ -29,7 +29,7 @@ export function ammunitionOffers(vehicle) {
     const family = a?.ok ? a.ammunition : null;
     if (!family) continue;                                              // unlimited ammunition (or no resolved resource): no shortcut
     const aftermarket = family.origin === 'aftermarket';
-    const ledger = aftermarket ? (readAftermarketLedgers(vehicle)[family.installId] ?? null) : (item?.flags?.swse?.[LEDGER_FLAG] ?? item?.getFlag?.('swse', LEDGER_FLAG) ?? null);
+    const ledger = aftermarket ? (readAftermarketLedgers(vehicle)[family.installId] ?? null) : (item?.flags?.['foundryvtt-swse']?.[LEDGER_FLAG] ?? item?.getFlag?.('foundryvtt-swse', LEDGER_FLAG) ?? null);
     const unitPrice = aftermarket ? (Number.isInteger(family.unitPrice) && family.unitPrice > 0 ? family.unitPrice : null) : stockUnitPrice(family);
     let reason = null;
     if (unitPrice === null) reason = SHOP_REASONS.PRICE_NOT_PUBLISHED;

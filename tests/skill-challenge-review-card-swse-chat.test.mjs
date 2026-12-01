@@ -19,7 +19,7 @@ const msg = await SkillChallengeRollAdapter.postRollReviewCardFromSkillRoll({ sk
 assert.ok(msg, 'a card is posted');
 assert.equal(created.length, 1);
 assert.deepEqual(created[0].whisper, ['gm1'], 'whispered to GMs only');
-assert.equal(created[0].flags.swse.skillChallengeReviewCard, true);
-assert.deepEqual(created[0].flags.swse.skillChallengeIds, ['c1']);
+assert.equal(created[0].flags['foundryvtt-swse'].skillChallengeReviewCard, true);
+assert.deepEqual(created[0].flags['foundryvtt-swse'].skillChallengeIds, ['c1']);
 assert.equal(created[0].content, '<div>review</div>');
 console.log('skill-challenge-review-card-swse-chat OK');

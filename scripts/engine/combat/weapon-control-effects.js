@@ -274,10 +274,10 @@ async function performEntitledManeuver(rec, decl, ctx) {
 // ------------------------------------------------------------------------------------------------------------------------------------------------
 
 async function patchControl(target, effect, patch) {
-  const flag = effect?.flags?.swse?.grappleState;
+  const flag = effect?.flags?.['foundryvtt-swse']?.grappleState;
   if (!flag?.control) return null;
   const control = { ...flag.control, ...patch };
-  await ActorEngine.updateEmbeddedDocuments(target, 'ActiveEffect', [{ _id: effect.id, 'flags.swse.grappleState.control': control }], { render: false });
+  await ActorEngine.updateEmbeddedDocuments(target, 'ActiveEffect', [{ _id: effect.id, 'flags.foundryvtt-swse.grappleState.control': control }], { render: false });
   return control;
 }
 

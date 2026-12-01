@@ -189,7 +189,7 @@ export class StatusEffectsMechanics {
               removableBy: 'gm-or-owner'
             }
           },
-          swse: {
+          'foundryvtt-swse': {
             statusEffect: effect.id,
             temporary: true,
             severity: statusEffectSeverity(effect.id)
@@ -219,7 +219,7 @@ export class StatusEffectsMechanics {
       const effects = actor.effects.filter(e =>
         e.getFlag?.(NS, 'statusEffect') === effectId
         || e.flags?.[NS]?.statusEffect === effectId
-        || e.flags?.swse?.statusEffect === effectId
+        || e.flags?.['foundryvtt-swse']?.statusEffect === effectId
         || (Array.isArray(e.statuses) && e.statuses.includes(effectId))
       );
 
@@ -247,7 +247,7 @@ export class StatusEffectsMechanics {
     return actor.effects.some(e =>
       e.getFlag?.(NS, 'statusEffect') === effectId
       || e.flags?.[NS]?.statusEffect === effectId
-      || e.flags?.swse?.statusEffect === effectId
+      || e.flags?.['foundryvtt-swse']?.statusEffect === effectId
       || (Array.isArray(e.statuses) && e.statuses.includes(effectId))
     );
   }

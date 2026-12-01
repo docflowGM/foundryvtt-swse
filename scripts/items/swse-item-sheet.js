@@ -547,7 +547,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     state.draft.editEffectId = String(effectId || '');
     state.draft.editMode = 'advanced';
     state.draft.sourceEffectName = String(source.name || source.label || '');
-    const wizardFlags = source.flags?.['foundryvtt-swse']?.effectWizard ?? source.flags?.swse?.effectWizard ?? null;
+    const wizardFlags = source.flags?.['foundryvtt-swse']?.effectWizard ?? source.flags?.['foundryvtt-swse']?.effectWizard ?? null;
     if (Array.isArray(wizardFlags?.tags)) state.draft.tags = wizardFlags.tags;
     return state;
   }
@@ -2485,7 +2485,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     event.preventDefault();
 
     const actor = this.item?.actor;
-    const bladeColor = getSwseFlag(this.item, 'bladeColor') || actor?.getFlag?.('swse', 'preferredLightsaberColor') || 'blue';
+    const bladeColor = getSwseFlag(this.item, 'bladeColor') || actor?.getFlag?.('foundryvtt-swse', 'preferredLightsaberColor') || 'blue';
 
     if (actor?.activateItem) {
       await actor.activateItem(this.item);
@@ -2595,7 +2595,7 @@ export class SWSEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (!token?.document) return;
 
     if (enabled) {
-      const bladeColor = this.item.flags.swse?.bladeColor;
+      const bladeColor = this.item.flags['foundryvtt-swse']?.bladeColor;
       const hex = BLADE_COLOR_MAP[bladeColor] ?? "#00ffff";
 
       await token.document.update({

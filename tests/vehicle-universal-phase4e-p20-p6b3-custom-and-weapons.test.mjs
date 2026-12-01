@@ -25,7 +25,7 @@ function customShip(systemIds, { approved = true, frameId = 'superiority-fighter
   const v = C.validateDesign({ designId: 'd1', name: 'Test Ship', frame, systems, authorship: claims, crewQuality: 'skilled', authority: approved ? { verified: true } : null, rules: RULES });
   assert.deepEqual(v.reasons, [], 'design valid');
   const record = C.buildConstructionRecord({ designId: 'd1', name: 'Test Ship', frame, validation: v, authorship: claims, crewQuality: 'skilled' });
-  const data = approved ? C.buildCustomVehicleActorData({ record, frame }) : { name: 'Test Ship', type: 'vehicle', system: {}, flags: { swse: { vehicleConstruction: record } } };
+  const data = approved ? C.buildCustomVehicleActorData({ record, frame }) : { name: 'Test Ship', type: 'vehicle', system: {}, flags: { 'foundryvtt-swse': { vehicleConstruction: record } } };
   return Object.assign(structuredClone(data), { id: 'c1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } });
 }
 
@@ -33,7 +33,7 @@ test('custom ship: certified installed systems apply through the one effective-s
   const plain = customShip([]);
   const base = getEffectiveVehicleDerived(plain);
   assert.equal(base.origin, 'custom-constructed');
-  assert.equal(base.reflex, plain.flags.swse.vehicleConstruction.derived.reflexDefense);
+  assert.equal(base.reflex, plain.flags['foundryvtt-swse'].vehicleConstruction.derived.reflexDefense);
   assert.equal(base.shieldMax, 0, 'a stock frame includes no shields');
   const a = customShip(['armor-1', 'shields-20', 'maneuvering-jets-2', 'regenerating-shields']);
   const eff = getEffectiveVehicleDerived(a);
@@ -54,7 +54,7 @@ test('custom ship: certified installed systems apply through the one effective-s
 
 test('custom ship Pilot check: construction Pilot (generic crew) or crew Actor + frame size and effective Dex', () => {
   const a = customShip(['maneuvering-jets-2', 'sublight-accelerator']);
-  const d = a.flags.swse.vehicleConstruction.derived;
+  const d = a.flags['foundryvtt-swse'].vehicleConstruction.derived;
   assert.equal(O.vehiclePilotCheck(a).mode, 'GENERIC_CREW');
   assert.equal(O.vehiclePilotCheck(a).modifier, d.pilot + 1);
   assert.equal(O.vehiclePilotCheck(a, { purpose: 'increase-speed' }).modifier, d.pilot + 1 + 5);
@@ -66,7 +66,7 @@ test('custom ship Pilot check: construction Pilot (generic crew) or crew Actor +
 test('custom ship: unapproved or tampered construction records apply nothing; frame values never come from system data', () => {
   assert.equal(getEffectiveVehicleSource(customShip(['armor-1'], { approved: false })), null, 'pending approval');
   const t = customShip(['armor-1']);
-  t.flags.swse.vehicleConstruction.derived.reflexDefense += 5;
+  t.flags['foundryvtt-swse'].vehicleConstruction.derived.reflexDefense += 5;
   assert.equal(getEffectiveVehicleDerived(t), null, 'digest mismatch');
   const m = customShip(['maneuvering-jets-2']);
   m.system.attributes.dex.base = 40;                     // mutable mirror ignored

@@ -6,7 +6,7 @@ import { buildUniversalVehiclePackSources } from '../tools/build-universal-vehic
 import * as E from '../scripts/domain/vehicles/vehicle-store-eligibility.js';
 
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const byKey = new Map(actors.map(a => [a.system.vehicleSourceEntryKey, a]));
 const find = pred => rec(actors.find(a => pred(rec(a))));
 

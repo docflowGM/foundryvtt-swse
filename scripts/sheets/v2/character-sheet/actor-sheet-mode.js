@@ -84,7 +84,7 @@ export function isPromotedHeroicNpcActor(actor) {
 
   const profile = actor?.system?.npcProfile ?? {};
   const flags = actor?.flags ?? {};
-  const npcLevelUp = flags?.['foundryvtt-swse']?.npcLevelUp ?? flags?.swse?.npcLevelUp ?? {};
+  const npcLevelUp = flags?.['foundryvtt-swse']?.npcLevelUp ?? flags?.['foundryvtt-swse']?.npcLevelUp ?? {};
 
   if (actor?.system?.promotedFromNpc === true) return true;
   if (actor?.system?.actorMode === 'heroic') return true;

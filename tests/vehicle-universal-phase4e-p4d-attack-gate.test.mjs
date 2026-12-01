@@ -9,7 +9,7 @@ import { sealLedgerEntry, planVehicleInstallation } from '../scripts/domain/vehi
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 const base = key => structuredClone(actors.find(a => a.system.vehicleSourceEntryKey === key));
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 
 const token = (x, y, rotation = 0) => ({ center: { x, y }, document: { rotation } });
 function vehicleWith(a, items = [], pos = [0, 0]) {
@@ -27,7 +27,7 @@ function sealedEntry(over = {}, a = base(XW)) {
 }
 function armed(entryOver = {}, itemOver = {}, pos) {
   const a = base(XW);
-  a.flags.swse.vehicleInstallations = [sealedEntry(entryOver)];
+  a.flags['foundryvtt-swse'].vehicleInstallations = [sealedEntry(entryOver)];
   const item = { ...gun, ...itemOver, system: { vehicleMount: { ...gun.system.vehicleMount, ...(itemOver.system?.vehicleMount ?? {}) } } };
   return { vehicle: vehicleWith(a, [item], pos), weapon: item };
 }
@@ -67,11 +67,11 @@ test('sealed but non-executable or unsealed ledger entries do not arm a weapon',
   // unsealed (hand-written) entry
   const a = base(XW);
   const { entryDigest, ...unsealed } = sealedEntry();
-  a.flags.swse.vehicleInstallations = [unsealed];
+  a.flags['foundryvtt-swse'].vehicleInstallations = [unsealed];
   const v = vehicleWith(a, [{ ...gun }]);
   assert.equal(classifyInstalledVehicleWeapon(v, v.items.get('item1')).reason, 'SOURCE_BACKED_WEAPON_WITHOUT_CERTIFIED_INSTALLATION');
   // entry with a tampered field fails its seal
-  a.flags.swse.vehicleInstallations = [{ ...sealedEntry(), epCost: 99 }];
+  a.flags['foundryvtt-swse'].vehicleInstallations = [{ ...sealedEntry(), epCost: 99 }];
   assert.equal(classifyInstalledVehicleWeapon(vehicleWith(a, [{ ...gun }]), gun).kind, 'UNRESOLVED');
   // Item with no installId at all
   ({ vehicle, weapon } = armed({}, { system: { vehicleMount: { installId: undefined, crewRole: 'pilot' } } }));
@@ -117,7 +117,7 @@ test('operator role, name and ownership must match the certified entry', async (
 
 test('a record that fails digest verification is denied, never downgraded to the legacy exemption', () => {
   const a = base(XW);
-  a.flags.swse.universalVehicleSource.source.durability.hitPoints = 1; // breaks recordDigest
+  a.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints = 1; // breaks recordDigest
   a.system.weapons = [{ name: 'L', sourceModificationId: 'm' }];
   a.system.modificationData = { modifications: [{ id: 'm', name: 'L', category: 'weapon' }] };
   a.system.shipyard = { installedModifications: [{ id: 'm', name: 'L' }] };
@@ -127,7 +127,7 @@ test('a record that fails digest verification is denied, never downgraded to the
   v.items.set('i', item);
   assert.equal(classifyVehicleAttackPreflight({ vehicle: v, weapon: item }).ok, false);
   // stripping the provenance flags but leaving the source key mirror is still a source claim
-  const stripped = base(XW); delete stripped.flags.swse;
+  const stripped = base(XW); delete stripped.flags['foundryvtt-swse'];
   stripped.system.weapons = a.system.weapons; stripped.system.modificationData = a.system.modificationData; stripped.system.shipyard = a.system.shipyard;
   assert.equal(classifyVehicleAttackPreflight({ vehicle: vehicleWith(stripped), weapon: { id: 'system-weapons-0', name: 'L' } }).ok, false);
 });
@@ -153,19 +153,19 @@ import { authorizeLedgerWrite, clearLedgerWrite, isLedgerUpdateAllowed } from '.
 
 test('ledger flag is writable only through an authorized service write', () => {
   const ledger = [sealedEntry({ executable: false })];
-  const nested = { flags: { swse: { vehicleInstallations: ledger } } };
-  const flat = { 'flags.swse.vehicleInstallations': ledger };
+  const nested = { flags: { 'foundryvtt-swse': { vehicleInstallations: ledger } } };
+  const flat = { 'flags.foundryvtt-swse.vehicleInstallations': ledger };
   assert.equal(isLedgerUpdateAllowed('v', { 'system.hp.value': 3 }), true);
-  assert.equal(isLedgerUpdateAllowed('v', { flags: { swse: { other: 1 } } }), true);
+  assert.equal(isLedgerUpdateAllowed('v', { flags: { 'foundryvtt-swse': { other: 1 } } }), true);
   for (const c of [nested, flat]) assert.equal(isLedgerUpdateAllowed('v', c), false);
   authorizeLedgerWrite('v', ledger);
   for (const c of [nested, flat]) assert.equal(isLedgerUpdateAllowed('v', c), true);
   // authorization is for those exact contents and that actor only
-  assert.equal(isLedgerUpdateAllowed('v', { flags: { swse: { vehicleInstallations: [sealedEntry({ executable: true })] } } }), false);
+  assert.equal(isLedgerUpdateAllowed('v', { flags: { 'foundryvtt-swse': { vehicleInstallations: [sealedEntry({ executable: true })] } } }), false);
   assert.equal(isLedgerUpdateAllowed('other', nested), false);
   // deleting the ledger flag is never authorized
-  assert.equal(isLedgerUpdateAllowed('v', { flags: { swse: { '-=vehicleInstallations': null } } }), false);
-  assert.equal(isLedgerUpdateAllowed('v', { 'flags.swse.-=vehicleInstallations': null }), false);
+  assert.equal(isLedgerUpdateAllowed('v', { flags: { 'foundryvtt-swse': { '-=vehicleInstallations': null } } }), false);
+  assert.equal(isLedgerUpdateAllowed('v', { 'flags.foundryvtt-swse.-=vehicleInstallations': null }), false);
   clearLedgerWrite('v');
   assert.equal(isLedgerUpdateAllowed('v', nested), false);
 });

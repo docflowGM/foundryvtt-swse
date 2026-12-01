@@ -1,8 +1,8 @@
 /**
  * Phase 4E P2: pure installation ledger + fail-closed planner for canonical vehicles.
  *
- * The published base (flags.swse.universalVehicleSource) is never modified. Installed
- * hardware lives in a separate append/remove ledger at flags.swse.vehicleInstallations,
+ * The published base (flags.foundryvtt-swse.universalVehicleSource) is never modified. Installed
+ * hardware lives in a separate append/remove ledger at flags.foundryvtt-swse.vehicleInstallations,
  * each entry individually certified (book/page + MECHANIC_SPECIFIED) and digest-sealed.
  * The digest is tamper-evidence only, not a signature.
  *
@@ -20,7 +20,7 @@ import { costModifierForSize, nonstandardAssessment, quoteInstallation, systemCo
 import { LOGISTICS_FLAG } from './vehicle-logistics.js';
 
 export const VEHICLE_INSTALLATION_FLAG = 'vehicleInstallations';
-export const VEHICLE_INSTALLATION_FLAG_PATH = `flags.swse.${VEHICLE_INSTALLATION_FLAG}`;
+export const VEHICLE_INSTALLATION_FLAG_PATH = `flags.foundryvtt-swse.${VEHICLE_INSTALLATION_FLAG}`;
 
 const finite = v => typeof v === 'number' && Number.isFinite(v);
 const nonEmpty = v => typeof v === 'string' && v.trim() !== '';
@@ -99,7 +99,7 @@ export function isValidLedgerEntry(entry, sourceEntryKey) {
 
 /** Valid, sealed ledger entries for a vehicle; anything else is ignored (never trusted). */
 export function readCertifiedInstallations(flags, sourceEntryKey) {
-  const raw = flags?.swse?.[VEHICLE_INSTALLATION_FLAG];
+  const raw = flags?.['foundryvtt-swse']?.[VEHICLE_INSTALLATION_FLAG];
   if (!Array.isArray(raw)) return { entries: [], rejected: 0 };
   const entries = raw.filter(e => isValidLedgerEntry(e, sourceEntryKey));
   return { entries, rejected: raw.length - entries.length };
@@ -120,7 +120,7 @@ const deny = (...reasons) => ({ ok: false, reasons });
 /**
  * Plan one installation. Pure: caller supplies ids/timestamps and funds.
  * @param {object} p
- * @param {object} p.record        published source record (flags.swse.universalVehicleSource.source)
+ * @param {object} p.record        published source record (flags.foundryvtt-swse.universalVehicleSource.source)
  * @param {object} p.flags         actor flags (for the existing ledger)
  * @param {object} p.catalogEntry  catalog row (must carry a certification block)
  * @param {string} p.installId
@@ -221,7 +221,7 @@ export function planVehicleInstallation({ record, flags, catalogEntry, installId
   }
 
   const { entries } = readCertifiedInstallations(flags, key);
-  const rawLedger = Array.isArray(flags?.swse?.[VEHICLE_INSTALLATION_FLAG]) ? flags.swse[VEHICLE_INSTALLATION_FLAG] : [];
+  const rawLedger = Array.isArray(flags?.['foundryvtt-swse']?.[VEHICLE_INSTALLATION_FLAG]) ? flags['foundryvtt-swse'][VEHICLE_INSTALLATION_FLAG] : [];
   if (!nonEmpty(installId)) reasons.push('INSTALL_ID_MISSING');
   // Compare against the RAW ledger: an unsealed/invalid entry still occupies its id.
   else if (rawLedger.some(e => e?.installId === installId)) reasons.push('DUPLICATE_INSTALL_ID');
@@ -267,12 +267,12 @@ export function planVehicleInstallation({ record, flags, catalogEntry, installId
     installedAt: installedAt ?? null
   });
   return { ok: true, reasons: [], entry, cost: entry.priceCredits,
-    nextLedger: [...(Array.isArray(flags?.swse?.[VEHICLE_INSTALLATION_FLAG]) ? flags.swse[VEHICLE_INSTALLATION_FLAG] : []), entry] };
+    nextLedger: [...(Array.isArray(flags?.['foundryvtt-swse']?.[VEHICLE_INSTALLATION_FLAG]) ? flags['foundryvtt-swse'][VEHICLE_INSTALLATION_FLAG] : []), entry] };
 }
 
 export function planVehicleUninstall({ record, flags, installId, rules = DEFAULT_VEHICLE_INSTALLATION_RULES }) {
   const key = record?.identity?.sourceEntryKey;
-  const raw = Array.isArray(flags?.swse?.[VEHICLE_INSTALLATION_FLAG]) ? flags.swse[VEHICLE_INSTALLATION_FLAG] : [];
+  const raw = Array.isArray(flags?.['foundryvtt-swse']?.[VEHICLE_INSTALLATION_FLAG]) ? flags['foundryvtt-swse'][VEHICLE_INSTALLATION_FLAG] : [];
   const target = raw.find(e => e?.installId === installId);
   if (!target) return deny('INSTALL_NOT_FOUND');
   const certified = isValidLedgerEntry(target, key);
@@ -304,17 +304,17 @@ export function clearLedgerWrite(actorId) { for (const f of GUARDED_FLAGS) pendi
 /** @returns {boolean} true when the update does not touch a guarded flag or the touch is authorized */
 export function isLedgerUpdateAllowed(actorId, changes) {
   for (const flag of GUARDED_FLAGS) {
-    const path = `flags.swse.${flag}`, replacePath = `flags.swse.==${flag}`;
+    const path = `flags.foundryvtt-swse.${flag}`, replacePath = `flags.foundryvtt-swse.==${flag}`;
     const has = k => changes && Object.prototype.hasOwnProperty.call(changes, k);
     const flat = has(path);
-    const nested = changes?.flags?.swse && Object.prototype.hasOwnProperty.call(changes.flags.swse, flag);
+    const nested = changes?.flags?.['foundryvtt-swse'] && Object.prototype.hasOwnProperty.call(changes.flags['foundryvtt-swse'], flag);
     // Foundry's "==key" form REPLACES the stored object: it is a write of the flag like any other and must be authorized the same way
     const replaceFlat = has(replacePath);
-    const replaceNested = changes?.flags?.swse && Object.prototype.hasOwnProperty.call(changes.flags.swse, '==' + flag);
-    const removal = changes?.flags?.swse && Object.prototype.hasOwnProperty.call(changes.flags.swse, '-=' + flag);
-    if (!flat && !nested && !replaceFlat && !replaceNested && !removal && !has(`flags.swse.-=${flag}`)) continue;
-    if (removal || changes?.[`flags.swse.-=${flag}`] !== undefined) return false;
-    const proposed = flat ? changes[path] : nested ? changes.flags.swse[flag] : replaceFlat ? changes[replacePath] : changes.flags.swse['==' + flag];
+    const replaceNested = changes?.flags?.['foundryvtt-swse'] && Object.prototype.hasOwnProperty.call(changes.flags['foundryvtt-swse'], '==' + flag);
+    const removal = changes?.flags?.['foundryvtt-swse'] && Object.prototype.hasOwnProperty.call(changes.flags['foundryvtt-swse'], '-=' + flag);
+    if (!flat && !nested && !replaceFlat && !replaceNested && !removal && !has(`flags.foundryvtt-swse.-=${flag}`)) continue;
+    if (removal || changes?.[`flags.foundryvtt-swse.-=${flag}`] !== undefined) return false;
+    const proposed = flat ? changes[path] : nested ? changes.flags['foundryvtt-swse'][flag] : replaceFlat ? changes[replacePath] : changes.flags['foundryvtt-swse']['==' + flag];
     if (pendingWrites.get(`${actorId}:${flag}`) !== JSON.stringify(proposed)) return false;
   }
   return true;

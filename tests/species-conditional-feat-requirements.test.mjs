@@ -24,7 +24,7 @@ async function reconcile(deferred, { attrs = {}, bab = 0, feats = [], trained = 
   globalThis.SWSE = { ActorEngine: { async createEmbeddedDocuments(_a, _t, items) { created.push(...items.map(i => i.name)); }, async updateActor() {} } };
   const actor = {
     id: 'a', name: 'T', items: feats.map(name => ({ type: 'feat', name })),
-    flags: { swse: { deferredSpeciesBonusFeats: deferred, speciesGrantManifest: { grantKey: 'T|base' } } },
+    flags: { 'foundryvtt-swse': { deferredSpeciesBonusFeats: deferred, speciesGrantManifest: { grantKey: 'T|base' } } },
     system: { derived: { attributes: Object.fromEntries(Object.entries(attrs).map(([k, v]) => [k, { total: v }])), bab }, skills: Object.fromEntries(trained.map(k => [k, { trained: true }])) },
   };
   await quiet(() => SpeciesConditionalGrantResolver.reconcile(actor));

@@ -381,7 +381,7 @@ function protectionEntriesFromValue(value, kind = 'immunity', source = '') {
 }
 
 function collectFlagDamageProtections(actor = null) {
-  const flags = actor?.flags?.swse ?? actor?.flags?.['foundryvtt-swse'] ?? {};
+  const flags = actor?.flags?.['foundryvtt-swse'] ?? actor?.flags?.['foundryvtt-swse'] ?? {};
   const entries = [];
   entries.push(...protectionEntriesFromValue(flags.damageProtections, 'immunity', 'Actor Flag'));
   entries.push(...protectionEntriesFromValue(flags.damageImmunities, 'immunity', 'Actor Flag'));
@@ -397,7 +397,7 @@ function collectActiveEffectDamageProtections(actor = null) {
   for (const effect of asArray(actor?.effects)) {
     if (!effect || effect.disabled === true) continue;
     const source = effect.name ?? effect.label ?? 'Active Effect';
-    const swse = effect.flags?.swse ?? effect.flags?.['foundryvtt-swse'] ?? {};
+    const swse = effect.flags?.['foundryvtt-swse'] ?? effect.flags?.['foundryvtt-swse'] ?? {};
     entries.push(...protectionEntriesFromValue(swse.damageProtections, 'immunity', source));
     entries.push(...protectionEntriesFromValue(swse.damageImmunities ?? swse.damageImmunity, 'immunity', source));
     entries.push(...protectionEntriesFromValue(swse.damageResistances ?? swse.damageResistance, 'resistance', source));

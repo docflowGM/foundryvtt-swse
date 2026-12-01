@@ -43,7 +43,7 @@ test('keep both vs sacrifice extra: returns explicit selection and drives one at
     const plan=planForceDiscipleProphetAward({actor:a,manifest:manifest(),visionRequested:choice.visionRequested});
     assert.equal(plan.allowed,true,plan.reason);
     assert.equal(plan.grant,visionRequested?1:2);
-    assert.equal(plan.updates['flags.swse.forceDiscipleProphetAwards']['2'].pendingGmVision,visionRequested);
+    assert.equal(plan.updates['flags.foundryvtt-swse.forceDiscipleProphetAwards']['2'].pendingGmVision,visionRequested);
     assert.equal(a.system.destinyPoints.value,3,'never mutate before finalizer');
   }
 });

@@ -69,7 +69,7 @@ function patchCombatOptionResolver() {
 function registerChatHooks() {
   Hooks.on('createChatMessage', async (message) => {
     try {
-      const flags = message?.flags?.swse ?? message?.getFlag?.('swse') ?? {};
+      const flags = message?.flags?.['foundryvtt-swse'] ?? message?.getFlag?.('foundryvtt-swse') ?? {};
       const context = message?.context ?? {};
       if (flags.attackRoll === true || context?.type === 'attack') {
         const actor = getActorFromMessage(message);

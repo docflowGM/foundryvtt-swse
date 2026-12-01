@@ -45,8 +45,8 @@ function getBlockDeflectGrantNames(entry = {}) {
     entry?.system?.actualTalentsToGrant,
     entry?.system?.grantsTalents,
     entry?.system?.equivalentTalents,
-    entry?.flags?.swse?.actualTalentsToGrant,
-    entry?.flags?.swse?.grantsTalents,
+    entry?.flags?.['foundryvtt-swse']?.actualTalentsToGrant,
+    entry?.flags?.['foundryvtt-swse']?.grantsTalents,
   ];
   for (const source of sources) {
     for (const value of Array.isArray(source) ? source : []) add(value);
@@ -57,7 +57,7 @@ function getBlockDeflectGrantNames(entry = {}) {
     || entry?.system?.isBlockDeflectCombined === true
     || entry?.system?.flags?.isBlockDeflectCombined === true
     || entry?._data?.isBlockDeflectCombined === true
-    || entry?.flags?.swse?.isBlockDeflectCombined === true
+    || entry?.flags?.['foundryvtt-swse']?.isBlockDeflectCombined === true
     || (normalizedGrants.includes(normalizeNameKey('Block')) && normalizedGrants.includes(normalizeNameKey('Deflect')));
   return isCombined ? ['Block', 'Deflect'] : [];
 }
@@ -83,7 +83,7 @@ function expandCombinedTalentGrantEntries(entry) {
     delete clone.system.equivalentTalents;
     if (clone.system.flags) clone.system.flags.isBlockDeflectCombined = false;
     clone.flags = mergeObject(clone.flags || {}, {
-      swse: {
+      'foundryvtt-swse': {
         combinedHouseRuleSource: 'Block & Deflect',
         combinedHouseRuleComponent: name,
       },
@@ -135,7 +135,7 @@ function existingSessionMarkerSets(actor) {
   const exact = new Set();
   const legacy = new Set();
   for (const item of actor?.items || []) {
-    const meta = item.flags?.swse?.progression;
+    const meta = item.flags?.['foundryvtt-swse']?.progression;
     if (!meta?.sourceSession || !meta?.selectionKey || !meta?.selectionId) continue;
     const legacyMarker = `${meta.sourceSession}::${meta.selectionKey}::${meta.selectionId}::${meta.countIndex || 0}`;
     legacy.add(legacyMarker);
@@ -199,7 +199,7 @@ function ownedScopedFeatKeys(actor) {
 
 function progressionFlagsFor(domainKey, rawEntry, sessionId, selectionIdentity, selectionInstanceKey, idx, repeatableRank = null) {
   return {
-    swse: {
+    'foundryvtt-swse': {
       progression: {
         sourceSession: sessionId,
         selectionKey: domainKey,

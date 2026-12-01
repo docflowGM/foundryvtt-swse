@@ -29,7 +29,7 @@ const { CombatUIAdapter } = await import('/systems/foundryvtt-swse/scripts/engin
 const { registry } = await import('./helpers/weapon-runtime-fixture.mjs');
 rt.setSharedWeaponAuthorityRegistry(registry);
 
-const canon = (k, damage = '9d9') => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage, damageType: 'sonic' } });
+const canon = (k, damage = '9d9') => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage, damageType: 'sonic' } });
 const legacy = { id: 'hb', name: 'Homebrew', type: 'weapon', flags: {}, system: { damage: '2d6', weaponCategory: 'ranged' } };
 const attacker = { id: 'a1', name: 'A', type: 'character', items: [], getRollData: () => ({}), system: {} };
 

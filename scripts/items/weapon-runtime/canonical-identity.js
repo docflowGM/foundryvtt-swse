@@ -1,18 +1,18 @@
 // Phase 5B-3 -- canonical identity resolution. Never reads name, description, group or category text.
-// Order: (1) item.flags.swse.canonicalWeapon.identityKey stamp, (2) compendium source id -> production-id index, (3) none -> legacy.
+// Order: (1) item.flags.foundryvtt-swse.canonicalWeapon.identityKey stamp, (2) compendium source id -> production-id index, (3) none -> legacy.
 // A stamp that the registry does not know is an ERROR (fail closed), never a legacy fallback.
 import { WeaponRuntimeError, ERROR_CODES } from './errors.js';
 
 const lastSegment = (uuid) => (typeof uuid === 'string' && uuid.includes('.') ? uuid.split('.').pop() : null);
 
 function stampOf(item) {
-  const viaFlags = item?.flags?.swse?.canonicalWeapon?.identityKey;
+  const viaFlags = item?.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey;
   if (viaFlags) return viaFlags;
-  try { return item?.getFlag?.('swse', 'canonicalWeapon')?.identityKey ?? null; } catch (_e) { return null; }
+  try { return item?.getFlag?.('foundryvtt-swse', 'canonicalWeapon')?.identityKey ?? null; } catch (_e) { return null; }
 }
 
 function sourceIdOf(item) {
-  return item?._stats?.compendiumSource ?? item?.flags?.core?.sourceId ?? item?.flags?.swse?.sourceId ?? null;
+  return item?._stats?.compendiumSource ?? item?.flags?.core?.sourceId ?? item?.flags?.['foundryvtt-swse']?.sourceId ?? null;
 }
 
 /** @returns {{kind:'canonical'|'legacy', identityKey:string|null, via:string|null}} ; throws for unknown stamps. */

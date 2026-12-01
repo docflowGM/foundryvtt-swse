@@ -8,7 +8,7 @@
  * This owns only grant accounting: no equipment Item is invented or auto-issued
  * without a source-verified equipment selection and delivery workflow.
  */
-export const ENFORCER_RESOURCES_FLAG = 'flags.swse.classFeatures.enforcer.resources';
+export const ENFORCER_RESOURCES_FLAG = 'flags.foundryvtt-swse.classFeatures.enforcer.resources';
 const int = n => Number.isInteger(Number(n)) ? Number(n) : NaN;
 
 export function planEnforcerResourceEntitlement({ existing = [], classLevel, heroicLevel, sessionId }) {
@@ -46,7 +46,7 @@ export function planEnforcerResourceEntitlement({ existing = [], classLevel, her
 }
 
 export function pendingEnforcerResources(actor) {
-  const entries = actor?.flags?.swse?.classFeatures?.enforcer?.resources || [];
+  const entries = actor?.flags?.['foundryvtt-swse']?.classFeatures?.enforcer?.resources || [];
   if (!Array.isArray(entries)) throw new Error('Malformed Enforcer Resources actor ledger');
   return entries;
 }

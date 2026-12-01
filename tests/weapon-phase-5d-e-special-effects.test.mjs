@@ -44,7 +44,7 @@ const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 function makeActor({ str = 3, dex = 4, level = 6, type = 'character', feats = [], id = 'a1' } = {}) {
   return {
-    id, name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id, name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col(feats.map((f, i) => ({ id: `f${i}`, type: 'feat', name: f, system: {} }))),
     system: { bab: 5, level, attributes: { str: ab(str), dex: ab(dex), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } },
   };
@@ -52,12 +52,12 @@ function makeActor({ str = 3, dex = 4, level = 6, type = 'character', feats = []
 // a target the attack pipeline can read: prepared derived defenses, size, hp, condition track
 function makeTarget({ reflex = 12, fortitude = 18, will = 10, size = 'medium', hp = 30 } = {}) {
   const t = {
-    id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; },
+    id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; },
     system: { size, hp: { value: hp, max: hp }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: reflex }, fortitude: { total: fortitude }, will: { total: will } } } },
   };
   return t;
 }
-const canon = (k, system = {}, flags = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k }, ...flags } }, system: { damage: '9d9', damageType: 'sonic', ...system } });
+const canon = (k, system = {}, flags = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k }, ...flags } }, system: { damage: '9d9', damageType: 'sonic', ...system } });
 const legacy = (system = {}) => ({ id: 'hb', name: 'Homebrew', type: 'weapon', system: { weaponCategory: 'melee', damage: '2d6', damageType: 'energy', ...system } });
 const form = (k, sel) => ({ weaponForm: { identityKey: k, ...sel } });
 const comp = (actor, weapon, ctx = {}) => resolveDamageComposition(actor, weapon, ctx);
@@ -156,7 +156,7 @@ const fam = (mechs, f) => mechs.filter((m) => m.family === f);
     assert.equal(posted[0].context.damageType === 'slashing', false);
     assert.equal(rider.attack.damageMode, 'normal'); assert.equal(rider.damage.damageType, 'slashing', 'rider typed by its canonical component');
     assert.equal(rider.contextTags?.includes('stun') ?? false, false, 'rider is real damage, not stun');
-    assert.equal(posted[1].flags.swse.damageRider, true);
+    assert.equal(posted[1].flags['foundryvtt-swse'].damageRider, true);
     assert.equal(rider.special.riders['slashing-rider'].total, 3);
     assert.ok(main.contextTags?.includes('stun'), 'main card stays stun');
   } finally { RollEngine.safeRoll = origRE; SWSEChat.postRoll = origPost; globalThis.SWSE = origSWSE; }
@@ -367,7 +367,7 @@ const fam = (mechs, f) => mechs.filter((m) => m.family === f);
   } finally { RollEngine.safeRoll = origRE; SWSEChat.postRoll = origPost; AmmoSystem.spendForWorkflow = origAmmo; }
   // a stock droid published formula keeps precedence: no canonical multiplier / critical effect is layered on a flat contract
   const droid = makeActor({ type: 'droid' });
-  const stock = { ...canon('weapon-light-concussion-missile-launcher'), flags: { swse: { canonicalWeapon: { identityKey: 'weapon-light-concussion-missile-launcher' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
+  const stock = { ...canon('weapon-light-concussion-missile-launcher'), flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-light-concussion-missile-launcher' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
   const sc = comp(droid, stock, form('weapon-light-concussion-missile-launcher', { profileId: 'light-concussion-missile' }));
   if (sc.flags?.stockDamageFormula) { assert.equal(sc.dice.baseMultiplier, 1); assert.doesNotMatch(buildDamageFormula(sc), /\* 2/); }
   ok('legacy weapons carry no special state and compose identically; stock droid/NPC flat contracts do not receive canonical multipliers');

@@ -35,9 +35,9 @@ ForceAlchemyStateService.clearSlot = async () => {};
 
 const mk = (fp = 3) => ({ id: 'alc', name: 'Alchemist', type: 'character',
   system: { forcePoints: { value: fp, max: 5 }, credits: 1000, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 5 } },
-  flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; }, items: [] });
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; }, items: [] });
 const detail = (over = {}) => ({ ready: true, rite: { id: 'rapid-alchemy', name: 'Rapid Alchemy', timing: 'encounter', stateKey: 'encounter', fpCost: 1, dspCost: 0, creditCost: 0, mechanical: true }, selectedTarget: { name: 'T' }, selectedConfig: {}, ...over });
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 try {
   { const a = mk(); let r, err; try { r = await applyForceAlchemySelection(a, detail()); } catch (e) { err = e; }

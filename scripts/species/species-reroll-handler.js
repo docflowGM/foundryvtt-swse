@@ -3,7 +3,7 @@
  * Handles species-granted reroll abilities (like Duros Expert Pilot, Bothan Spy Network)
  *
  * PHASE 4: Now consumes durable species reroll state from Phase 3
- * Reads from: flags.swse.speciesRerolls array
+ * Reads from: flags.foundryvtt-swse.speciesRerolls array
  * Structure: [{scope, target, frequency, outcome, sourceTraitName, sourceTraitId}]
  */
 
@@ -66,7 +66,7 @@ export class SpeciesRerollHandler {
    */
   static getApplicableRerolls(actor, skillKey) {
     const speciesRerolls = [
-      ...(actor.flags?.swse?.speciesRerolls || []),
+      ...(actor.flags?.['foundryvtt-swse']?.speciesRerolls || []),
       ...this._getItemGrantedRerolls(actor)
     ];
     return speciesRerolls.filter(reroll => {
@@ -94,7 +94,7 @@ export class SpeciesRerollHandler {
    */
   static getAvailableRerolls(actor, rollType = 'any') {
     const speciesRerolls = [
-      ...(actor.flags?.swse?.speciesRerolls || []),
+      ...(actor.flags?.['foundryvtt-swse']?.speciesRerolls || []),
       ...this._getItemGrantedRerolls(actor)
     ];
 
@@ -424,7 +424,7 @@ export class SpeciesRerollHandler {
 
   static _collectRerollGrantSources(item) {
     const scopes = [
-      item?.flags?.swse,
+      item?.flags?.['foundryvtt-swse'],
       item?.flags?.['foundryvtt-swse'],
       item?.system,
       item?.system?.abilityMeta,

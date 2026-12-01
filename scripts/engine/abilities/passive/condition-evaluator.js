@@ -8,7 +8,7 @@
  * Supported condition types:
  * - WEAPON_CATEGORY: actor has equipped weapon of category
  * - EQUIPPED_ITEM_TYPE: actor has equipped item of type
- * - ACTOR_FLAG: actor has flag set in system.flags.swse
+ * - ACTOR_FLAG: actor has flag set in system.flags.foundryvtt-swse
  * - SKILL_CONTEXT: actor has skill proficiency/trained status
  *
  * All evaluation is synchronous and fresh each cycle.
@@ -213,11 +213,11 @@ export class ConditionEvaluator {
    * Check if actor has flag set.
    *
    * ACTOR_FLAG values: custom string identifiers
-   * Checks actor.flags.swse[flagName] for truthy value
+   * Checks actor.flags.foundryvtt-swse[flagName] for truthy value
    *
    * Examples:
-   * - "isForceUser" → checks actor.flags.swse.isForceUser
-   * - "inCombat" → checks actor.flags.swse.inCombat
+   * - "isForceUser" → checks actor.flags.foundryvtt-swse.isForceUser
+   * - "inCombat" → checks actor.flags.foundryvtt-swse.inCombat
    *
    * @private
    * @param {Object} actor
@@ -229,7 +229,7 @@ export class ConditionEvaluator {
       return false;
     }
 
-    return !!actor?.flags?.swse?.[flagName];
+    return !!actor?.flags?.['foundryvtt-swse']?.[flagName];
   }
 
   /**

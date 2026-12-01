@@ -61,7 +61,7 @@ function world({ hull = 'fighter', credits = 200000 } = {}) {
   owner = { id: 'owner1', name: 'Owner', isOwner: true, system: { credits }, flags: {}, toObject() { return { system: this.system }; }, getFlag: () => [] };
   Object.assign(globalThis.game, { user: Object.assign(globalThis.game.user ?? {}, { id: 'gm1', isGM: true }), actors: { get: id => ({ owner1: owner, veh1: vehicle })[id], contents: [] }, users: new Map() });
   ActorEngine.applyMutationPlan = async (actor, plan) => {
-    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.swse\.(.+)$/.exec(k); if (m) src.flags.swse[m[1]] = structuredClone(v); }
+    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
   };
   const snaps = new Map();
@@ -76,7 +76,7 @@ const catalogOf = (id, optionId = null) => new Map([[id, catalogRow(id)], ...(op
 const key = hull => HULLS[hull];
 const jobs = hull => J.readJobs(src.flags, key(hull)).jobs;
 const ledger = hull => L.readCertifiedInstallations(src.flags, key(hull)).entries;
-const managed = () => items.contents.filter(i => i.flags?.swse?.vehicleInstalledWeapon);
+const managed = () => items.contents.filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon);
 
 /** The published procedure with an optional weapon option: pay, log the time, the check succeeds, the ledger is sealed and the Item exists. */
 async function buy(id, hull, optionId = null, mountKey = 'turret-1') {
@@ -117,7 +117,7 @@ test('SOURCE: the point-defense row equals its PDF-verified Table 3-5 cells; the
   assert.equal(cert['point-defense'].status, 'MECHANIC_SPECIFIED'); assert.equal(cert['point-defense'].effectTest, 'tests/vehicle-universal-phase4e-p34-point-defense.test.mjs');
   assert.ok(ranges.some(r => r.slug === 'point-defense'));
   // a weapon option is bought WITH a weapon
-  const alone = L.planVehicleInstallation({ record: actors.find(a => a.system.vehicleSourceEntryKey === HULLS.frigate).flags.swse.universalVehicleSource.source, flags: { swse: {} }, catalogEntry: catalogRow('point-defense'), installId: 'x', availableCredits: 1e9, rules,
+  const alone = L.planVehicleInstallation({ record: actors.find(a => a.system.vehicleSourceEntryKey === HULLS.frigate).flags['foundryvtt-swse'].universalVehicleSource.source, flags: { 'foundryvtt-swse': {} }, catalogEntry: catalogRow('point-defense'), installId: 'x', availableCredits: 1e9, rules,
     mount: S.normalizeMount(GM_MOUNT, { isGM: true, userId: 'gm1', now: 1 }).mount, nonstandard: false });
   assert.ok(alone.reasons.includes('WEAPON_OPTION_REQUIRES_A_BASE_WEAPON'));
 });
@@ -193,7 +193,7 @@ test('eligibility: other weapons and starfighter hulls are refused before any ch
 test('price integrity: a catalog row with a changed point-defense price or EP is refused, not trusted; GM instant installation takes the same path', async () => {
   world({ hull: 'frigate' });
   const base = catalogRow('laser-cannon-light'), opt = catalogRow('point-defense');
-  const plan = o => L.planVehicleInstallation({ record: src.flags.swse.universalVehicleSource.source, flags: { swse: {} }, catalogEntry: base, option: o, installId: 'x', availableCredits: 1e9, rules,
+  const plan = o => L.planVehicleInstallation({ record: src.flags['foundryvtt-swse'].universalVehicleSource.source, flags: { 'foundryvtt-swse': {} }, catalogEntry: base, option: o, installId: 'x', availableCredits: 1e9, rules,
     mount: S.normalizeMount(GM_MOUNT, { isGM: true, userId: 'gm1', now: 1 }).mount, nonstandard: false });
   assert.deepEqual([plan(opt).ok, plan(opt).entry.priceCredits], [true, 5500]);
   assert.ok(plan({ ...opt, cost: 1 }).reasons.includes('OPTION_PRICE_DIFFERS_FROM_CERTIFIED_ROW'));
@@ -210,7 +210,7 @@ test('price integrity: a catalog row with a changed point-defense price or EP is
 test('seal: the option is part of the sealed entry; adding, removing or editing it breaks the seal and revokes the weapon; the Item cannot claim it', async () => {
   world({ hull: 'frigate' });
   const plain = await buy('laser-cannon-light', 'frigate');
-  const raw = () => src.flags.swse.vehicleInstallations;
+  const raw = () => src.flags['foundryvtt-swse'].vehicleInstallations;
   // forging point defense onto a plain weapon: the entry digest no longer matches, the entry is not trusted, the weapon cannot fire
   raw()[0].option = { catalogId: 'point-defense', label: 'Point-Defense', extraCredits: 4000, extraEmplacementPoints: 0, pointDefense: true, rangeSlug: 'point-defense' };
   assert.equal(ledger('frigate').length, 0);
@@ -243,7 +243,7 @@ test('SHEET: only a Colossal (frigate)-or-larger hull is offered the option; the
   const o1 = { id: 'o1', type: 'character' };
   const deps = { service, notify: { info() {}, warn() {} }, askReason: async () => 'r', askMount: async () => ({ mountKey: 'm', arc: 'omni', operatorRole: 'pilot', reason: 'r' }),
     game: { user: { isGM: true, character: o1 }, actors: { get: () => o1, contents: [o1] } } };
-  const veh = { id: 'v1', isOwner: true, system: { ownedByActorId: 'o1' }, flags: { swse: {} } };
+  const veh = { id: 'v1', isOwner: true, system: { ownedByActorId: 'o1' }, flags: { 'foundryvtt-swse': {} } };
   await runShipyardAction({ action: 'start-job', catalogId: 'laser-cannon-light', optionId: 'point-defense', vehicle: veh }, deps);
   await runShipyardAction({ action: 'start-job', catalogId: 'armor-1', optionId: 'point-defense', vehicle: veh }, deps);
   await runShipyardAction({ action: 'gm-instant', catalogId: 'laser-cannon-light', optionId: 'point-defense', vehicle: veh }, deps);

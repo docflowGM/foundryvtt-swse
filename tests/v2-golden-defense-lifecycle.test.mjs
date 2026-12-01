@@ -65,7 +65,7 @@ function makeGoldenActor() {
   actor.type = 'character';
   actor.isOwner = true;
   actor._stats = { modifiedTime: 777 };
-  actor.flags = { swse: {} };
+  actor.flags = { 'foundryvtt-swse': {} };
   actor.getFlag = (scope, key) => actor.flags?.[scope]?.[key];
   actor.items = [
     { id: 'scout-class-item', _id: 'scout-class-item', type: 'class', name: 'Scout', system: { level: 1, isNonheroic: false, className: 'Scout' } },

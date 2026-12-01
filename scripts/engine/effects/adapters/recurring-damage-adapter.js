@@ -13,8 +13,8 @@
  * @returns {Array} Array of pending recurring damage instances (may be empty)
  */
 function getPendingRecurringDamageFromActor(actor) {
-  if (Array.isArray(actor?.flags?.swse?.pendingRecurringDamage)) {
-    return actor.flags.swse.pendingRecurringDamage;
+  if (Array.isArray(actor?.flags?.['foundryvtt-swse']?.pendingRecurringDamage)) {
+    return actor.flags['foundryvtt-swse'].pendingRecurringDamage;
   }
   return [];
 }

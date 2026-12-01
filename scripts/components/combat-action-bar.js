@@ -41,8 +41,8 @@ export class CombatActionBar {
     const inCombat = game.combat?.combatants.some(c => c.actor?.id === actor.id);
 
     const effects = {
-      fightingDefensively: actor.effects.some(e => e.flags?.swse?.combatAction === 'fighting-defensively'),
-      totalDefense: actor.effects.some(e => e.flags?.swse?.combatAction === 'total-defense')
+      fightingDefensively: actor.effects.some(e => e.flags?.['foundryvtt-swse']?.combatAction === 'fighting-defensively'),
+      totalDefense: actor.effects.some(e => e.flags?.['foundryvtt-swse']?.combatAction === 'total-defense')
     };
 
     return `
@@ -270,7 +270,7 @@ export class CombatActionBar {
   }
 
   static async _doFightDefensively(actor) {
-    const wasActive = actor.effects.some(e => e.flags?.swse?.combatAction === 'fighting-defensively');
+    const wasActive = actor.effects.some(e => e.flags?.['foundryvtt-swse']?.combatAction === 'fighting-defensively');
     await SWSEActiveEffectsManager.toggleCombatActionEffect(actor, 'fighting-defensively');
     if (wasActive) return;
 
@@ -279,7 +279,7 @@ export class CombatActionBar {
   }
 
   static async _doTotalDefense(actor) {
-    const wasActive = actor.effects.some(e => e.flags?.swse?.combatAction === 'total-defense');
+    const wasActive = actor.effects.some(e => e.flags?.['foundryvtt-swse']?.combatAction === 'total-defense');
     await SWSEActiveEffectsManager.toggleCombatActionEffect(actor, 'total-defense');
     if (!wasActive) this._useAction(actor, 'standard');
   }

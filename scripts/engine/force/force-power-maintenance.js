@@ -7,7 +7,7 @@ import { ForcePowerEffectsEngine } from "/systems/foundryvtt-swse/scripts/engine
  *
  * One record per ACTIVATION (never per Power copy and never per power name): a recovered/expended Power copy, a second
  * copy of the same Power, or a second activation of Resist Force / Valor are all independent instances with their own
- * id, effects and maintenance. Records live on the caster at flags.swse.maintainedForcePowers.instances and every write
+ * id, effects and maintenance. Records live on the caster at flags.foundryvtt-swse.maintainedForcePowers.instances and every write
  * goes through ActorEngine.updateActor.
  *
  * Contract table = printed text only (KOTOR Campaign Guide pp. for Energy Resistance, Force Whirlwind, Resist Force, Valor;
@@ -63,7 +63,7 @@ const normalize = value => String(value ?? '').trim().toLowerCase();
 export const maintenanceContractFor = powerOrName =>
   MAINTENANCE_CONTRACTS[normalize(typeof powerOrName === 'string' ? powerOrName : powerOrName?.name)] ?? null;
 
-const STORE = 'flags.swse.maintainedForcePowers';
+const STORE = 'flags.foundryvtt-swse.maintainedForcePowers';
 const maintenanceContractByKey = (key) => Object.values(MAINTENANCE_CONTRACTS).find(c => c.key === key) ?? null;
 
 async function postCard(actor, content) {
@@ -82,7 +82,7 @@ async function rollUseTheForce(actor, label) {
   return Number(result?.finalTotal ?? result?.roll?.total ?? 0) || 0;
 }
 const readStore = actor =>
-  actor?.flags?.swse?.maintainedForcePowers?.instances ?? actor?.getFlag?.('swse', 'maintainedForcePowers')?.instances ?? {};
+  actor?.flags?.['foundryvtt-swse']?.maintainedForcePowers?.instances ?? actor?.getFlag?.('foundryvtt-swse', 'maintainedForcePowers')?.instances ?? {};
 // The caster's combat turn identity: maintenance is per round; an unmaintained instance lapses when the caster's turn ends.
 export function turnKey(combat = globalThis.game?.combat, round = null) {
   if (!combat?.started) return null;
@@ -117,7 +117,7 @@ export function verifyEnhancementReceipt(actor, receiptId, powerKey = null) {
   if (typeof receiptId !== 'string' || !receiptId) return false;
   const wantedRef = ENHANCEMENT_CONTRACT_REFS[powerKey] ?? null;
   if (!wantedRef) return false;
-  const receipts = actor?.flags?.swse?.forcePointLedger?.receipts ?? actor?.getFlag?.('swse', 'forcePointLedger')?.receipts ?? [];
+  const receipts = actor?.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? actor?.getFlag?.('foundryvtt-swse', 'forcePointLedger')?.receipts ?? [];
   const receipt = receipts.find(r => r.receiptId === receiptId);
   if (!receipt || receipt.actorId !== actor.id || !['committed', 'finalized'].includes(receipt.state)) return false;
   // Source match: the receipt must have been paid for exactly this power's printed option.

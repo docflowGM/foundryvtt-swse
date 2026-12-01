@@ -55,7 +55,7 @@ await check('3. several simultaneous discrepancies are independent: distinct sta
   assert.ok(bab); assert.equal(found.some(f => /FORCE_POINT/.test(f.code)), false, 'Force Point differences are optional, never findings');
   const fp = F.buildOptionalActions(report(a)).find(o => o.id === 'optional:force-points-max');
   assert.ok(fp); assert.notEqual(bab.id, fp.id);
-  a.flags.swse.reconciliationIgnored = F.addIgnored([], bab, {});
+  a.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored([], bab, {});
   const part = F.partitionFindings(F.buildFindings(report(a)), F.readIgnored(a));
   assert.equal(part.visible.some(f => f.id === bab.id), false); assert.equal(sheet(a).validation.playerActionable, false, 'ignored finding + optional action => no !');
   assert.equal(sheet(a).validation.optional.length, 1);

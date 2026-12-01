@@ -107,10 +107,10 @@ class PassiveStateMigrationEngine {
     };
 
     migrated.flags = migrated.flags || {};
-    migrated.flags.swse = migrated.flags.swse || {};
-    migrated.flags.swse.migratedToState = true;
-    migrated.flags.swse.migrationDate = new Date().toISOString();
-    migrated.flags.swse.detectedPredicates = predicates;
+    migrated.flags['foundryvtt-swse'] = migrated.flags['foundryvtt-swse'] || {};
+    migrated.flags['foundryvtt-swse'].migratedToState = true;
+    migrated.flags['foundryvtt-swse'].migrationDate = new Date().toISOString();
+    migrated.flags['foundryvtt-swse'].detectedPredicates = predicates;
 
     return migrated;
   }

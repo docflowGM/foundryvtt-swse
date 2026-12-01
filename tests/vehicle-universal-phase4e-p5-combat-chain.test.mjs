@@ -27,7 +27,7 @@ let reachedCosts = 0;
 const token = (x, y) => ({ center: { x, y }, document: { rotation: 0 } });
 function build({ executable = true, ledger = true, itemOver = {}, crew = null, itemsAsRow = false } = {}) {
   const a = structuredClone(actors.find(x => x.system.vehicleSourceEntryKey === XW));
-  if (ledger) a.flags.swse.vehicleInstallations = [sealLedgerEntry({ installId: 'inst1', catalogId: 'fx', name: 'Fixture Cannon',
+  if (ledger) a.flags['foundryvtt-swse'].vehicleInstallations = [sealLedgerEntry({ installId: 'inst1', catalogId: 'fx', name: 'Fixture Cannon',
     category: 'Weapon', sourceEntryKey: XW, certification: { status: 'MECHANIC_SPECIFIED', book: 'B', page: 1 },
     epCost: 1, priceCredits: 1, mount, executable, installedAt: 1 })];
   if (crew) a.system.crewPositions = crew;
@@ -98,7 +98,7 @@ test('the station comes from the sealed mount, not editable Item fields', async 
 
 test('a source-backed vehicle with a tampered publication record is denied (no legacy fallback)', async () => {
   const x = build();
-  x.vehicle.flags.swse.universalVehicleSource.source.durability.hitPoints = 1;
+  x.vehicle.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints = 1;
   await fire(x);
   assert.equal(reachedCosts, 0);
 });

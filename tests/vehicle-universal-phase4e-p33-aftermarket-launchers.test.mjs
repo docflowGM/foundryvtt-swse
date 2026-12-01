@@ -63,13 +63,13 @@ function world({ hull = 'fighter', credits = 500000, gm = true } = {}) {
   owner = { id: 'owner1', name: 'Owner', isOwner: true, system: { credits }, flags: {}, toObject() { return { system: this.system }; }, getFlag: () => [] };
   Object.assign(globalThis.game, { user: Object.assign(globalThis.game.user ?? {}, { id: gm ? 'gm1' : 'u1', isGM: gm }), actors: { get: id => ({ owner1: owner, veh1: vehicle })[id], contents: [] }, users: new Map(), combat: null });
   ActorEngine.applyMutationPlan = async (actor, plan) => {
-    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.swse\.(.+)$/.exec(k); if (m) src.flags.swse[m[1]] = structuredClone(v); }
+    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
   };
   const snaps = new Map();
   SnapshotManager.createSnapshot = async actor => { const t = snaps.size + 1; snaps.set(`${actor.id}:${t}`, { credits: actor.system?.credits, flags: structuredClone(src.flags) }); return { timestamp: t }; };
   SnapshotManager.getSnapshot = (_actor, ts) => ({ schemaVersion: 2, scope: 'full-actor', timestamp: ts });   // TI-2: recovery must be retrievable from the actor
-  SnapshotManager.restoreSnapshot = async (actor, ts) => { const s = snaps.get(`${actor.id}:${ts}`); if (s && actor.id === 'owner1') actor.system.credits = s.credits; if (s && actor.id === 'veh1') Object.assign(src.flags.swse, structuredClone(s.flags.swse)); return true; };
+  SnapshotManager.restoreSnapshot = async (actor, ts) => { const s = snaps.get(`${actor.id}:${ts}`); if (s && actor.id === 'owner1') actor.system.credits = s.credits; if (s && actor.id === 'veh1') Object.assign(src.flags['foundryvtt-swse'], structuredClone(s.flags['foundryvtt-swse'])); return true; };
   ActorEngine.createEmbeddedDocuments = async (_a, _n, data) => { for (const d of data) { const id = 'i' + (++seq); items.set(id, { id, ...structuredClone(d), actor: vehicle }); } };
   ActorEngine.deleteEmbeddedDocuments = async (_a, _n, ids) => { for (const id of ids) items.delete(id); };
   // actor writes land on the in-memory flags as ActorEngine would apply them ("==" replaces the stored object)
@@ -84,7 +84,7 @@ function world({ hull = 'fighter', credits = 500000, gm = true } = {}) {
 }
 const jobs = hull => J.readJobs(src.flags, HULLS[hull]).jobs;
 const entries = hull => L.readCertifiedInstallations(src.flags, HULLS[hull]).entries;
-const managed = () => items.contents.filter(i => i.flags?.swse?.vehicleInstalledWeapon);
+const managed = () => items.contents.filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon);
 const ledgerOf = installId => readAftermarketLedgers(vehicle)[installId];
 const conserved = l => l.loaded + l.reserve + l.expended === l.payload;
 const catalogOf = id => new Map([[id, catalogRow(id)]]);
@@ -243,22 +243,22 @@ test('integrity: the ammunition flag is guarded; hand-edited ledgers are refused
 
   // the write guard: nothing but the service may change the flag, in any of its spellings
   const next = { [id]: { ...l, loaded: 3 } };
-  for (const changes of [{ 'flags.swse.vehicleAmmunition': next }, { flags: { swse: { vehicleAmmunition: next } } }, { 'flags.swse.==vehicleAmmunition': next }, { flags: { swse: { '==vehicleAmmunition': next } } }, { 'flags.swse.-=vehicleAmmunition': null }])
+  for (const changes of [{ 'flags.foundryvtt-swse.vehicleAmmunition': next }, { flags: { 'foundryvtt-swse': { vehicleAmmunition: next } } }, { 'flags.foundryvtt-swse.==vehicleAmmunition': next }, { flags: { 'foundryvtt-swse': { '==vehicleAmmunition': next } } }, { 'flags.foundryvtt-swse.-=vehicleAmmunition': null }])
     assert.equal(L.isLedgerUpdateAllowed('veh1', changes), false, JSON.stringify(Object.keys(changes)));
   L.authorizeFlagWrite('veh1', 'vehicleAmmunition', next);
-  assert.equal(L.isLedgerUpdateAllowed('veh1', { 'flags.swse.==vehicleAmmunition': next }), true, 'the authorized exact value passes');
-  assert.equal(L.isLedgerUpdateAllowed('veh1', { 'flags.swse.==vehicleAmmunition': { [id]: { ...l, loaded: 2 } } }), false, 'any other value does not');
+  assert.equal(L.isLedgerUpdateAllowed('veh1', { 'flags.foundryvtt-swse.==vehicleAmmunition': next }), true, 'the authorized exact value passes');
+  assert.equal(L.isLedgerUpdateAllowed('veh1', { 'flags.foundryvtt-swse.==vehicleAmmunition': { [id]: { ...l, loaded: 2 } } }), false, 'any other value does not');
   L.clearLedgerWrite('veh1');
 
   // an edit that slips past the guard is still refused by the model: conservation and capacity
-  const keep = structuredClone(src.flags.swse.vehicleAmmunition);
+  const keep = structuredClone(src.flags['foundryvtt-swse'].vehicleAmmunition);
   for (const edit of [x => { x.loaded = 9; }, x => { x.payload = 99; }, x => { x.capacity = 99; x.loaded = 3; }, x => { x.reserve = 5; }, x => { x.launcherId = 'laser-cannon-light'; }, x => { x.launchers = 2; }, x => { x.expended = 0; }]) {
-    src.flags.swse.vehicleAmmunition = structuredClone(keep); edit(src.flags.swse.vehicleAmmunition[id]);
+    src.flags['foundryvtt-swse'].vehicleAmmunition = structuredClone(keep); edit(src.flags['foundryvtt-swse'].vehicleAmmunition[id]);
     const c = await VehicleAmmunitionService.canLaunch(vehicle, weapon);
-    assert.equal(c.ok, false, JSON.stringify(src.flags.swse.vehicleAmmunition[id]));
+    assert.equal(c.ok, false, JSON.stringify(src.flags['foundryvtt-swse'].vehicleAmmunition[id]));
     assert.equal(await shoot(vehicle, weapon, 15), null);
   }
-  src.flags.swse.vehicleAmmunition = keep;
+  src.flags['foundryvtt-swse'].vehicleAmmunition = keep;
 
   // deleting the owned Item and letting the Shipyard re-create it does not refill the launcher (the ledger belongs to the installation)
   items.delete(weapon.id);
@@ -349,7 +349,7 @@ test('SHEET: the view model lists each launcher with its ledger; only a GM sees 
 
   if (Handlebars) {
     const tpl = Handlebars.compile(readFileSync('templates/actors/vehicle/v2/partials/vehicle-schema-panel.hbs', 'utf8'));
-    const html = isGM => tpl({ view: { ...view(isGM), shipyard: { ...view(isGM).shipyard, canAct: true, isGM } }, swse: {}, canAct: true });
+    const html = isGM => tpl({ view: { ...view(isGM), shipyard: { ...view(isGM).shipyard, canAct: true, isGM } }, 'foundryvtt-swse': {}, canAct: true });
     const gm = html(true), player = html(false);
     assert.match(gm, /data-shipyard-action="buy-ammunition" data-install-id="[^"]+"/);
     assert.match(gm, /Proton Torpedo Launcher<\/strong> — loaded 3 \/ 3 · reserve 0 · expended 0 · bought 3 · 800 cr each/);
@@ -368,7 +368,7 @@ test('SHEET ACTIONS: buy-ammunition asks for units and calls the purchase servic
   const owner1 = { id: 'o1', type: 'character' };
   const deps = { service, notify: { info: m => said.push('info:' + m), warn: m => said.push('warn:' + m) }, askUnits: async () => 2,
     game: { user: { isGM: false, character: owner1 }, actors: { get: () => owner1, contents: [owner1] } } };
-  const veh = { id: 'veh1', isOwner: true, system: { ownedByActorId: 'o1' }, flags: { swse: {} } };
+  const veh = { id: 'veh1', isOwner: true, system: { ownedByActorId: 'o1' }, flags: { 'foundryvtt-swse': {} } };
   const r = await runShipyardAction({ action: 'buy-ammunition', installId: 'inst9', vehicle: veh }, deps);
   assert.equal(r.success, true); assert.deepEqual(calls[0], ['buy', 'inst9', 2, 'o1']);
   assert.match(said.at(-1), /Bought 2 for 1600 credits; it is in the launcher's reserve/);

@@ -201,14 +201,14 @@ function getSuggestionTalentTreeKeys(talent) {
         talent?.system?.tree,
         talent?.sourceTreeName,
         talent?.sourceTreeId,
-        talent?.flags?.swse?.treeId,
-        talent?.flags?.swse?.talentTreeId,
+        talent?.flags?.['foundryvtt-swse']?.treeId,
+        talent?.flags?.['foundryvtt-swse']?.talentTreeId,
     ].forEach(add);
 
     [
         talent?.id,
         talent?._id,
-        talent?.flags?.swse?.id,
+        talent?.flags?.['foundryvtt-swse']?.id,
         talent?.name,
     ].forEach((talentId) => add(TalentTreeDB.getTreeForTalent?.(talentId)));
 
@@ -500,7 +500,7 @@ export class ClassSuggestionEngine {
         const isDroid = actorIsDroidLike(actor, pendingData);
         const startingClass = pendingData?.startingClass
             || actor.getFlag?.('foundryvtt-swse', 'startingClass')
-            || actor.getFlag?.('swse', 'startingClass')
+            || actor.getFlag?.('foundryvtt-swse', 'startingClass')
             || this._inferStartingClassFromHistory(actor, classes);
         const baseClassLevel = Object.entries(classes || {})
             .filter(([className]) => BASE_CLASSES.includes(className))
@@ -541,7 +541,7 @@ export class ClassSuggestionEngine {
             actor?.system?.details?.startingClass,
             actor?.system?.swse?.startingClass,
             actor?.flags?.['foundryvtt-swse']?.startingClass,
-            actor?.flags?.swse?.startingClass,
+            actor?.flags?.['foundryvtt-swse']?.startingClass,
         ].filter(Boolean);
         if (candidates.length) return candidates[0];
 

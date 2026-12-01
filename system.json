@@ -335,7 +335,7 @@
       "path": "packs/talent-trees-homebrew",
       "system": "foundryvtt-swse",
       "flags": {
-        "swse": {
+        "foundryvtt-swse": {
           "noncanonical": true,
           "homebrew": true
         }
@@ -355,7 +355,7 @@
       "path": "packs/talents-homebrew",
       "system": "foundryvtt-swse",
       "flags": {
-        "swse": {
+        "foundryvtt-swse": {
           "noncanonical": true,
           "homebrew": true
         }

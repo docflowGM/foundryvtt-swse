@@ -103,8 +103,8 @@ function getTalentEquivalentNames(entry = {}) {
         entry?.system?.actualTalentsToGrant,
         entry?.system?.grantsTalents,
         entry?.system?.equivalentTalents,
-        entry?.flags?.swse?.actualTalentsToGrant,
-        entry?.flags?.swse?.grantsTalents,
+        entry?.flags?.['foundryvtt-swse']?.actualTalentsToGrant,
+        entry?.flags?.['foundryvtt-swse']?.grantsTalents,
     ];
     for (const source of grantSources) {
         for (const value of Array.isArray(source) ? source : []) add(value);
@@ -115,7 +115,7 @@ function getTalentEquivalentNames(entry = {}) {
         || entry?.system?.isBlockDeflectCombined === true
         || entry?.system?.flags?.isBlockDeflectCombined === true
         || entry?._data?.isBlockDeflectCombined === true
-        || entry?.flags?.swse?.isBlockDeflectCombined === true
+        || entry?.flags?.['foundryvtt-swse']?.isBlockDeflectCombined === true
         || (normalized.includes('block') && normalized.includes('deflect'));
     if (isBlockDeflectCombined) {
         add('Block & Deflect');
@@ -445,7 +445,7 @@ export class PrerequisiteChecker {
     /**
      * Talent prerequisite resolution (Phase 3G). Order:
      *   1. canonical source identity (UUID in either spelling, via talent-source-identity.js) against embedded items AND pending selections
-     *   2. legacy `id` leaves: `flags.swse.id` (actor items and pending entries that carry it) — compatibility evidence only
+     *   2. legacy `id` leaves: `flags.foundryvtt-swse.id` (actor items and pending entries that carry it) — compatibility evidence only
      *   3. slug, 4. name — both ONLY for candidates that carry no canonical identity; a candidate with a DIFFERENT canonical identity
      *      is a definite non-match and is never downgraded to a name match. When both are known, a tree mismatch also rejects a fallback.
      * @returns {{resolved:Object|null, via:string|null, fallback:boolean, authoritative:boolean, basis?:string, source?:string}}
@@ -471,7 +471,7 @@ export class PrerequisiteChecker {
             const wanted = String(prereq.id);
             for (const c of candidates) {
                 const it = c.item;
-                if (it.id === wanted || it._id === wanted || swseTalentIdOf(it) === wanted) return hit(c, 'id', false, false, { basis: 'flags.swse.id' });
+                if (it.id === wanted || it._id === wanted || swseTalentIdOf(it) === wanted) return hit(c, 'id', false, false, { basis: 'flags.foundryvtt-swse.id' });
             }
         }
 
@@ -527,7 +527,7 @@ export class PrerequisiteChecker {
                 i.type === itemType && (
                     i.id === prereq.id ||
                     i._id === prereq.id ||
-                    i.flags?.swse?.id === prereq.id
+                    i.flags?.['foundryvtt-swse']?.id === prereq.id
                 )
             );
             if (actorItemByStableId) {
@@ -2042,10 +2042,10 @@ export class PrerequisiteChecker {
     }
 
     static _checkSpeciesTraitCondition(prereq, actor, pending) {
-        // PHASE 5: Read from Phase 3 canonical actor state (flags.swse.speciesTraitIds)
+        // PHASE 5: Read from Phase 3 canonical actor state (flags.foundryvtt-swse.speciesTraitIds)
         // Fallback to old system.speciesTraits for backward compatibility
-        const traitIds = actor.flags?.swse?.speciesTraitIds || [];
-        const traitMetadata = actor.flags?.swse?.speciesTraits || {};
+        const traitIds = actor.flags?.['foundryvtt-swse']?.speciesTraitIds || [];
+        const traitMetadata = actor.flags?.['foundryvtt-swse']?.speciesTraits || {};
 
         // Check if trait exists by ID or name in metadata
         const hasTrait = traitIds.includes(prereq.trait) ||

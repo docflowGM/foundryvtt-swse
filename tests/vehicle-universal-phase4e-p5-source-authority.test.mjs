@@ -45,8 +45,8 @@ test('runtime mode still enforces everything except embedded Items', () => {
     a => { a.system.weapons = [{ name: 'x' }]; },
     a => { a.system.hp.max += 1; },
     a => { a.system.vehicleSourceEntryKey = 'other'; },
-    a => { a.flags.swse.canonicalPublication.foundryStockAttackTrusted = true; },
-    a => { a.flags.swse.universalVehicleSource.source.armament.firingGroups[0].mountKeys = ['m']; },
+    a => { a.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted = true; },
+    a => { a.flags['foundryvtt-swse'].universalVehicleSource.source.armament.firingGroups[0].mountKeys = ['m']; },
     a => { a.system.cost = 1; }
   ];
   for (const mutate of cases) { const a = base(); mutate(a); assert.equal(runtime(a).kind, 'invalid-canonical'); }
@@ -78,13 +78,13 @@ test('shared identity check: every drift code fires, and derived/attack consumer
     ['SOURCE_PUBLICATION_DRIFT', a => { a.system.vehicleSourcePage = 999; }],
     ['SOURCE_CATEGORY_DRIFT', a => { a.system.vehicleSourcePrimaryCategory = 'walker'; }],
     ['SOURCE_MODEL_DRIFT', a => { a.system.model = 'Fiction'; }],
-    ['SOURCE_ONLY_TRUST_REQUIRED', a => { a.flags.swse.canonicalPublication.physicalMountCertification = true; }],
-    ['SOURCE_RECORD_DIGEST_DRIFT', a => { a.flags.swse.universalVehicleSource.source.durability.hitPoints = 1; }],
-    ['SOURCE_EVIDENCE_MISSING', a => { delete a.flags.swse.universalVehicleSource.recordDigest; }]
+    ['SOURCE_ONLY_TRUST_REQUIRED', a => { a.flags['foundryvtt-swse'].canonicalPublication.physicalMountCertification = true; }],
+    ['SOURCE_RECORD_DIGEST_DRIFT', a => { a.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints = 1; }],
+    ['SOURCE_EVIDENCE_MISSING', a => { delete a.flags['foundryvtt-swse'].universalVehicleSource.recordDigest; }]
   ];
   for (const [code, mutate] of drifts) {
     const a = base(); mutate(a);
-    const errors = collectSourceIdentityErrors({ sys: a.system, canonical: a.flags.swse.canonicalPublication, universal: a.flags.swse.universalVehicleSource });
+    const errors = collectSourceIdentityErrors({ sys: a.system, canonical: a.flags['foundryvtt-swse'].canonicalPublication, universal: a.flags['foundryvtt-swse'].universalVehicleSource });
     assert.ok(errors.includes(code), code);
     // each consumer refuses the same actor
     assert.equal(getVerifiedPublishedRecord(a), null, code);
@@ -98,13 +98,13 @@ test('shared identity check: every drift code fires, and derived/attack consumer
 
 test('all 429 verify through the shared implementation', () => {
   for (const a of actors) {
-    assert.deepEqual(collectSourceIdentityErrors({ sys: a.system, canonical: a.flags.swse.canonicalPublication, universal: a.flags.swse.universalVehicleSource }), []);
+    assert.deepEqual(collectSourceIdentityErrors({ sys: a.system, canonical: a.flags['foundryvtt-swse'].canonicalPublication, universal: a.flags['foundryvtt-swse'].universalVehicleSource }), []);
     assert.ok(claimsPublishedSource(a));
   }
 });
 
 test('a bare identity mirror is a publication claim and cannot masquerade as a custom vehicle', () => {
-  const a = base(); delete a.flags.swse;
+  const a = base(); delete a.flags['foundryvtt-swse'];
   assert.equal(claimsPublishedSource(a), true);
   assert.equal(getVerifiedPublishedRecord(a), null);
   assert.throws(() => getPublishedVehicleInitiative(a), /UNIVERSAL_VEHICLE_SOURCE_INVALID/);
@@ -116,7 +116,7 @@ test('derived builder flags an invalid claim instead of treating it as a plain c
     .replace(/^import[\s\S]*?;\s*$/gm, '').replace(/^export\s+\{[^}]*\};?/gm, '').replace(/\bexport\s+/g, '');
   const ctx = { getPublishedDerivedBase, getEffectiveVehicleDerived, claimsPublishedSource };
   runInNewContext(code + '\nglobalThis.b = buildVehicleDerived;', ctx);
-  const bad = base(); bad.flags.swse.universalVehicleSource.source.durability.hitPoints = 1;
+  const bad = base(); bad.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints = 1;
   ctx.b(bad, bad.system);
   assert.equal(bad.system.derived.sourceInvalid, true);
   const good = base(); ctx.b(good, good.system);
@@ -130,26 +130,26 @@ test('provenance updates: identity, source record and printed fields are immutab
   const a = base();
   const deny = changes => assert.equal(checkProvenanceUpdate(a, changes).ok, false, JSON.stringify(changes));
   const allow = changes => assert.equal(checkProvenanceUpdate(a, changes).ok, true, JSON.stringify(changes));
-  deny({ flags: { swse: { universalVehicleSource: { source: { durability: { hitPoints: 1 } } } } } });
-  deny({ 'flags.swse.canonicalPublication.sourceEntryKey': 'x' });
-  deny({ flags: { swse: { canonicalPublication: { foundryStockAttackTrusted: true } } } });
+  deny({ flags: { 'foundryvtt-swse': { universalVehicleSource: { source: { durability: { hitPoints: 1 } } } } } });
+  deny({ 'flags.foundryvtt-swse.canonicalPublication.sourceEntryKey': 'x' });
+  deny({ flags: { 'foundryvtt-swse': { canonicalPublication: { foundryStockAttackTrusted: true } } } });
   deny({ system: { vehicleSourceEntryKey: 'x' } });
   deny({ 'system.vehiclePackName': 'x' });
   deny({ system: { model: 'Fiction' } });
   deny({ system: { hp: { max: 999 } } });
   deny({ 'system.initiative': 0 });
   deny({ system: { vehiclePublishedPrice: { status: 'priced', amountCredits: 1 } } });
-  deny({ 'flags.swse.-=universalVehicleSource': null });
-  deny({ flags: { swse: { '-=canonicalPublication': null } } });
-  deny({ flags: { '-=swse': null } });
-  deny({ flags: { swse: { '==universalVehicleSource': {} } } });
+  deny({ 'flags.foundryvtt-swse.-=universalVehicleSource': null });
+  deny({ flags: { 'foundryvtt-swse': { '-=canonicalPublication': null } } });
+  deny({ flags: { '-=foundryvtt-swse': null } });
+  deny({ flags: { 'foundryvtt-swse': { '==universalVehicleSource': {} } } });
   allow({ name: 'Red Five', img: 'x.webp' });
   allow({ system: { hp: { value: 10 }, shields: { value: 3 }, notes: 'n', crewPositions: { pilot: { id: 'a' } } } });
-  allow({ 'flags.swse.vehicleInstallations': [] });
+  allow({ 'flags.foundryvtt-swse.vehicleInstallations': [] });
   allow({ 'flags.other.thing': 1 });
   // re-submitting the current value is a no-op, not a change
   allow({ system: { model: a.system.model, hp: { max: a.system.hp.max } } });
-  allow({ flags: { swse: { canonicalPublication: { sourceEntryKey: a.flags.swse.canonicalPublication.sourceEntryKey } } } });
+  allow({ flags: { 'foundryvtt-swse': { canonicalPublication: { sourceEntryKey: a.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey } } } });
   assert.deepEqual(checkProvenanceUpdate({ type: 'vehicle', flags: {}, system: {} }, { system: { model: 'x' } }), { ok: true, paths: [] });
   assert.equal(checkProvenanceUpdate({ type: 'character' }, { system: { model: 'x' } }).ok, true);
 });

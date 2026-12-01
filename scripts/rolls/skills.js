@@ -355,7 +355,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
       actor,
       flavor,
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           skillRoll: true,
           skillKey: effectiveSkillKey,
           masterSaboteur: masterSaboteurEvidence,

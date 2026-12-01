@@ -85,7 +85,6 @@ import { registerLightsaberConstructionHooks } from "./scripts/applications/ligh
 import { initializeConceptParityDiagnostics } from "./scripts/ui/concept-parity/concept-parity-diagnostics.js";
 import { initializeShellResponsiveObserver } from "./scripts/ui/shell/shell-responsive-observer.js";
 import { registerTokenNameSyncHooks } from "./scripts/core/token-name-sync.js";
-import { installSwseFlagScopeCompatibility } from "./scripts/utils/flags/swse-flags.js";
 import { registerNpcDamageHydrationHooks } from "./scripts/engine/import/npc-damage-hydration-hooks.js";
 import { AttackRollDiagnostics } from "./scripts/engine/combat/attack-roll-diagnostics.js";
 import { registerActorPerfDiagnostics } from "./scripts/utils/actor-perf-diagnostics.js";
@@ -103,7 +102,6 @@ UIManager.init();
 // ============================================
 Hooks.once("init", async () => {
   console.log("SWSE | Initializing Star Wars Saga Edition system...");
-  installSwseFlagScopeCompatibility();
   registerForceSuiteRuntimeRepairs();
   installItemEditorTrace();
 

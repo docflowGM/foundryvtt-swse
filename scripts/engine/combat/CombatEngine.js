@@ -604,10 +604,10 @@ export class CombatEngine {
         ui?.notifications?.warn?.('Action item not found on actor.');
         return { success: false, reason: 'Item not found', actionKey: key };
       }
-      if (item.flags?.swse?.abilityKey === 'malkite-techniques' || item.system?.executionModel === 'poison-ability') {
+      if (item.flags?.['foundryvtt-swse']?.abilityKey === 'malkite-techniques' || item.system?.executionModel === 'poison-ability') {
         return PoisonEngine.useMalkiteTechniques(actor, item, executionOptions);
       }
-      if (item.flags?.swse?.isSpeciesAbility || item.flags?.swse?.isActorAbility || item.system?.executionModel === 'species-activated-ability' || item.system?.executionModel === 'actor-special-ability') {
+      if (item.flags?.['foundryvtt-swse']?.isSpeciesAbility || item.flags?.['foundryvtt-swse']?.isActorAbility || item.system?.executionModel === 'species-activated-ability' || item.system?.executionModel === 'actor-special-ability') {
         return SpeciesActivatedAbilityEngine.use(actor, item, executionOptions);
       }
       console.log(`Item action: ${key}`);

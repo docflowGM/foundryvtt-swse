@@ -14,7 +14,7 @@ export async function openProphetGmVisionReview(actor) {
  if(globalThis.game?.user?.isGM!==true)
   throw new Error('Only the GM can record a Prophet vision');
  if(!actor?.id)throw new Error('Prophet review requires an Actor');
- const awards=actor?.flags?.swse?.forceDiscipleProphetAwards??{};
+ const awards=actor?.flags?.['foundryvtt-swse']?.forceDiscipleProphetAwards??{};
  const pending=Object.entries(awards).filter(([level,row])=>
   row?.visionRequested===true&&row?.pendingGmVision===true);
  if(!pending.length) {

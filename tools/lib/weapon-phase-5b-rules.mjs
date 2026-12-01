@@ -9,7 +9,7 @@ const AUDIT = 'tools/verify-item-weapons-authority.mjs, 3C/3D builders (audit-on
 
 // ---- Phase 3B namespace (paths relative to an identity record) --------------------------------------------------------------
 export const RULES_3B = [
-  R('3b.identity', /^(identityKey|canonicalName)$/, ['SELECTOR', 'DISPLAY', 'STORE'], ['WeaponAuthorityRegistry.getByIdentityKey', 'canonical-identity (flags.swse.canonicalWeapon stamp)', 'store card', 'item sheet title'], 'ADAPTER_REQUIRED', '5B foundation / 5G stamp', { resolvedAt: 'identity' }),
+  R('3b.identity', /^(identityKey|canonicalName)$/, ['SELECTOR', 'DISPLAY', 'STORE'], ['WeaponAuthorityRegistry.getByIdentityKey', 'canonical-identity (flags.foundryvtt-swse.canonicalWeapon stamp)', 'store card', 'item sheet title'], 'ADAPTER_REQUIRED', '5B foundation / 5G stamp', { resolvedAt: 'identity' }),
   R('3b.repo.link', /^repo(\.(present|id))?$/, ['SELECTOR', 'VALIDATION'], ['WeaponAuthorityRegistry.productionIdIndex', 'production migration (5G)'], 'ADAPTER_REQUIRED', '5B foundation / 5G', { resolvedAt: 'identity.productionId' }),
   R('3b.repo.audit', /^repo\./, ['VALIDATION'], [AUDIT], 'VALIDATION_ONLY', 'n/a', { resolvedAt: 'provenance.repo' }),
   R('3b.claims.audit', /^sourceClaims(\[\])?\.(phase1|phase2|phase1Discrepancy|phase1ContentAction|relationship|phase2Ref(\..*)?)$/, ['VALIDATION', 'PROVENANCE'], [AUDIT], 'VALIDATION_ONLY', 'n/a', { resolvedAt: 'provenance.sourceClaims' }),
@@ -118,7 +118,7 @@ export const RULES_4H = [
 // ---- Canonical-corpus-only namespace (Phase 5C): fields that exist only in data/canonical/weapons.json -------------------------
 export const RULES_CANON = [
   R('canon.provenance', /^provenance(\.|$)/, ['VALIDATION', 'PROVENANCE'], ['ResolvedWeapon.provenance (hash pointers to the audit evidence)', 'canonical-weapons lossless verifier'], 'VALIDATION_ONLY', 'n/a', { resolvedAt: 'provenance' }),
-  R('canon.production.id', /^production\.id$/, ['SELECTOR', 'INVENTORY'], ['weapon production generator (_id)', 'WeaponAuthorityRegistry.productionIdIndex', 'flags.swse.canonicalWeapon identity stamp'], 'ALREADY_CONSUMED_CORRECTLY', '5C', { resolvedAt: 'identity.productionId' }),
+  R('canon.production.id', /^production\.id$/, ['SELECTOR', 'INVENTORY'], ['weapon production generator (_id)', 'WeaponAuthorityRegistry.productionIdIndex', 'flags.foundryvtt-swse.canonicalWeapon identity stamp'], 'ALREADY_CONSUMED_CORRECTLY', '5C', { resolvedAt: 'identity.productionId' }),
   R('canon.production.container', /^production$/, ['VALIDATION'], ['weapon production generator'], 'ALREADY_CONSUMED_CORRECTLY', '5C', { resolvedAt: 'identity.productionId' }),
   R('canon.production.rest', /^production\./, ['VALIDATION'], ['weapon production generator (Foundry document metadata, merged-record chassis overlay, legacy system carry-over projection)'], 'LEGACY_COMPATIBILITY_ONLY', '5C (retire with legacy projections)', { runtimeCarried: false }),
 ];

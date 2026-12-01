@@ -52,7 +52,7 @@ function projectItem(item) {
   projection.range = firstDefined(system.range, system.rangeText, weaponProfile?.range, weaponProfile?.mode, "");
   projection.attackBonus = firstDefined(system.attackBonus, system.attack, weaponProfile?.attackBonus, null);
   projection.weaponProfile = weaponProfile;
-  projection.integrated = isTruthyState(system.integrated) || isTruthyState(item?.flags?.swse?.integrated);
+  projection.integrated = isTruthyState(system.integrated) || isTruthyState(item?.flags?.['foundryvtt-swse']?.integrated);
   projection.equipped = isTruthyState(system.equipped)
     || isTruthyState(system.isEquipped)
     || isTruthyState(system.readied)
@@ -315,8 +315,8 @@ export class DroidSheetContextBuilder {
       // Phase 3A: Real validation/readiness diagnostics
       validation: this.buildValidationPanel(),
       // Phase 3B: Stock droid provenance
-      stockImport: this.actor?.flags?.swse?.stockDroidImport,
-      stockConversion: this.actor?.flags?.swse?.stockDroidConversionReport,
+      stockImport: this.actor?.flags?.['foundryvtt-swse']?.stockDroidImport,
+      stockConversion: this.actor?.flags?.['foundryvtt-swse']?.stockDroidConversionReport,
       // Droid Authority Consolidation Phase 3: whether this droid is still a
       // frozen published statblock (derived recalculation intentionally
       // skipped — see scripts/utils/hardening.js#shouldSkipDerivedData) and
@@ -345,8 +345,8 @@ export class DroidSheetContextBuilder {
     // but no longer doubles as the presentation-permission gate.
     const isOwner = this.actor?.isOwner === true;
     const canAct = this.isEditable;
-    const importState = this.actor?.flags?.swse?.stockDroidImport ?? null;
-    const conversionState = this.actor?.flags?.swse?.stockDroidConversion ?? null;
+    const importState = this.actor?.flags?.['foundryvtt-swse']?.stockDroidImport ?? null;
+    const conversionState = this.actor?.flags?.['foundryvtt-swse']?.stockDroidConversion ?? null;
 
     return {
       visible: Boolean(importState),
@@ -377,7 +377,7 @@ export class DroidSheetContextBuilder {
    * directly — see scripts/sheets/v2/character-sheet.js.
    */
   buildReconciliationControlsPanel() {
-    const importState = this.actor?.flags?.swse?.stockDroidImport ?? null;
+    const importState = this.actor?.flags?.['foundryvtt-swse']?.stockDroidImport ?? null;
     if (!importState) return { visible: false };
 
     const resolution = resolveDroidCalculationMode(this.actor);
@@ -399,7 +399,7 @@ export class DroidSheetContextBuilder {
     }
 
     const existingWeaponIds = this.actor?.items
-      ? Array.from(this.actor.items).filter(i => i?.flags?.swse?.stockDroidAttack).map(i => normalizeDroidPartId(i.system?.droidPartId ?? i.name)).filter(Boolean)
+      ? Array.from(this.actor.items).filter(i => i?.flags?.['foundryvtt-swse']?.stockDroidAttack).map(i => normalizeDroidPartId(i.system?.droidPartId ?? i.name)).filter(Boolean)
       : [];
 
     let candidates = classifyStockSystemSources(sourceEntries, {
@@ -411,7 +411,7 @@ export class DroidSheetContextBuilder {
     candidates = annotateWeaponCandidatesAgainstExistingItems(candidates, existingWeaponIds);
 
     const unreconciled = candidates.filter(c => !c.alreadyInstalled);
-    const reconciliationState = this.actor?.flags?.swse?.stockDroidReconciliation ?? null;
+    const reconciliationState = this.actor?.flags?.['foundryvtt-swse']?.stockDroidReconciliation ?? null;
 
     return {
       visible: true,
@@ -591,7 +591,7 @@ export class DroidSheetContextBuilder {
     const itemEntries = (this.actor?.items ?? [])
       .filter(i =>
         ["weapon", "lightsaber"].includes(i.type) &&
-        (isTruthyState(i.system?.integrated) || isTruthyState(i.flags?.swse?.integrated)) &&
+        (isTruthyState(i.system?.integrated) || isTruthyState(i.flags?.['foundryvtt-swse']?.integrated)) &&
         !builderIds.has(i.id)
       )
       .map(i => {
@@ -632,7 +632,7 @@ export class DroidSheetContextBuilder {
     const entries = (this.actor?.items ?? [])
       .filter((item) =>
         item.type !== "weapon" &&
-        (item.type === "integratedSystem" || item.system?.integrated === true || Boolean(item.flags?.swse?.integrated))
+        (item.type === "integratedSystem" || item.system?.integrated === true || Boolean(item.flags?.['foundryvtt-swse']?.integrated))
       )
       .map((item) => ({
         id: item.id,
@@ -999,7 +999,7 @@ export class DroidSheetContextBuilder {
   }
 
   buildSourceStatus(resolvedSystems) {
-    const swseFlags = this.actor?.flags?.swse ?? {};
+    const swseFlags = this.actor?.flags?.['foundryvtt-swse'] ?? {};
     const droidSystems = this.system?.droidSystems ?? {};
     const level = Number(this.system?.level ?? 0);
 
@@ -1086,7 +1086,7 @@ export class DroidSheetContextBuilder {
     const canEditSheet = this.isEditable;
     const droidSystems = this.system?.droidSystems ?? {};
     const hasConfiguration = Boolean(droidSystems.degree);
-    const isStock = Boolean(this.actor?.flags?.swse?.stockDroidImport);
+    const isStock = Boolean(this.actor?.flags?.['foundryvtt-swse']?.stockDroidImport);
 
     // Phase 5: lock detection — canonical flag is stateMode === 'FINALIZED'
     const isFinalized = droidSystems.stateMode === 'FINALIZED';
@@ -1114,7 +1114,7 @@ export class DroidSheetContextBuilder {
   }
 
   buildFlagsContext() {
-    const swseFlags = this.actor?.flags?.swse ?? {};
+    const swseFlags = this.actor?.flags?.['foundryvtt-swse'] ?? {};
     return {
       isStockDroid: Boolean(swseFlags.stockDroidImport),
       hasConversionReport: Boolean(swseFlags.stockDroidConversionReport),

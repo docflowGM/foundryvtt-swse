@@ -116,7 +116,7 @@ export function checkPublicationSelection(entry, variantId) {
 }
 
 const recordedSpeciesName = actor => String(actor?.system?.species?.name ?? actor?.system?.species ?? actor?.system?.race ?? '').trim().toLowerCase();
-const recordedVariantId = actor => actor?.system?.speciesVariant?.id ?? actor?.flags?.swse?.speciesVariant?.id ?? null;
+const recordedVariantId = actor => actor?.system?.speciesVariant?.id ?? actor?.flags?.['foundryvtt-swse']?.speciesVariant?.id ?? null;
 const normalizeVariantId = id => (id == null || id === '' || id === 'default' ? null : String(id));
 
 /**

@@ -160,7 +160,7 @@ console.log('  [4/5] resolveTargetContext() truthfully reports the applied defen
       hp: { max: 50, value: 50 }
     };
     if (derivedReflex !== undefined) system.derived.defenses = { reflex: { total: derivedReflex } };
-    return { id: name.toLowerCase(), name, type: 'character', items, system, flags: { swse: {} }, getRollData: () => ({}) };
+    return { id: name.toLowerCase(), name, type: 'character', items, system, flags: { 'foundryvtt-swse': {} }, getRollData: () => ({}) };
   }
 
   const grappleResistanceFeat = {

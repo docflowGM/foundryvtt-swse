@@ -35,7 +35,7 @@ test('new actor source import preserves numeric Initiative and missing shields, 
   assert.equal(Object.hasOwn(plan.system,'shields'),false);
   assert.equal(Object.hasOwn(plan.system,'hyperdrive_class'),false);
   assert.deepEqual(JSON.parse(JSON.stringify(plan.system.weapons)),[]);
-  assert.deepEqual(JSON.parse(JSON.stringify(plan['flags.swse.universalVehicleSource'])),source.flags.swse.universalVehicleSource);
+  assert.deepEqual(JSON.parse(JSON.stringify(plan['flags.foundryvtt-swse.universalVehicleSource'])),source.flags['foundryvtt-swse'].universalVehicleSource);
   assert.deepEqual(source,original);
   await VehicleImportEngine.apply(t,source,{mode:'replace'});
   assert.equal(writes.length,1);
@@ -51,7 +51,7 @@ test('unknown published shield data stays unknown even if Foundry adds zero-only
   hydrated.system.shieldRating=0;
   const plan=VehicleImportEngine.buildImportPlan(target(),hydrated,{mode:'replace'});
   assert.equal(plan.system.vehiclePublishedShieldStatus,'unknown');
-  assert.equal(typeof plan['flags.swse.universalVehicleSource'].source.defenses.shieldRating,'undefined');
+  assert.equal(typeof plan['flags.foundryvtt-swse.universalVehicleSource'].source.defenses.shieldRating,'undefined');
   const tampered=structuredClone(hydrated);
   tampered.system.shields.max=10;
   assert.throws(()=>VehicleImportEngine.buildImportPlan(target(),tampered),
@@ -76,10 +76,10 @@ test('tampered universal sources and partial merge are rejected, no weapon trust
   const variants=[
     d=>{d.system.initiative='+0';},
     d=>{d.system.weapons=[{name:'fabricated'}];},
-    d=>{d.flags.swse.canonicalPublication.foundryStockAttackTrusted=true;},
-    d=>{d.flags.swse.canonicalPublication.sourceEntryKey='wrong';},
+    d=>{d.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted=true;},
+    d=>{d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey='wrong';},
     d=>{d.system.shields.max=0;},
-    d=>{d.flags.swse.universalVehicleSource.source.armament.weaponMounts=[{}];},
+    d=>{d.flags['foundryvtt-swse'].universalVehicleSource.source.armament.weaponMounts=[{}];},
     d=>{d._id='forged';}
   ];
   for(const mutate of variants){

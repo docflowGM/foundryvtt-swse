@@ -37,11 +37,11 @@ function toItemsArray(items) {
  */
 function droidPartItemIdentities(actor) {
   return toItemsArray(actor?.items)
-    .filter(item => item?.flags?.swse?.stockDroidAttack || item?.system?.droidPartId || item?.flags?.swse?.droidPartId)
+    .filter(item => item?.flags?.['foundryvtt-swse']?.stockDroidAttack || item?.system?.droidPartId || item?.flags?.['foundryvtt-swse']?.droidPartId)
     .map(item => ({
       id: item.id ?? item._id ?? null,
-      canonicalId: item.system?.droidPartId ?? item.flags?.swse?.droidPartId ?? null,
-      sourceStatblock: item.flags?.swse?.stockDroidAttack?.sourceStatblock ?? null
+      canonicalId: item.system?.droidPartId ?? item.flags?.['foundryvtt-swse']?.droidPartId ?? null,
+      sourceStatblock: item.flags?.['foundryvtt-swse']?.stockDroidAttack?.sourceStatblock ?? null
     }))
     .sort((a, b) => String(a.id).localeCompare(String(b.id)));
 }
@@ -55,8 +55,8 @@ function droidPartItemIdentities(actor) {
  */
 export function buildDroidReconciliationRevision(actor) {
   const calculationMode = resolveDroidCalculationMode(actor);
-  const stockImport = actor?.flags?.swse?.stockDroidImport ?? null;
-  const reconciliation = actor?.flags?.swse?.stockDroidReconciliation ?? null;
+  const stockImport = actor?.flags?.['foundryvtt-swse']?.stockDroidImport ?? null;
+  const reconciliation = actor?.flags?.['foundryvtt-swse']?.stockDroidReconciliation ?? null;
 
   const fields = {
     actorId: actor?.id ?? null,

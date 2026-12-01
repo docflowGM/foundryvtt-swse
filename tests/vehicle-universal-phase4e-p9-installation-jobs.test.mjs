@@ -29,7 +29,7 @@ function world({ gm = false, credits = 10000, failAsset = false } = {}) {
   ActorEngine.applyMutationPlan = async (actor, plan) => {
     if (actor.id === 'veh1' && failAsset) throw new Error('asset write failed');
     if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) {
-      const m = /^flags\.swse\.(.+)$/.exec(k); if (m) src.flags.swse[m[1]] = structuredClone(v);
+      const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v);
     }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
     log.applied.push(actor.id);
@@ -93,7 +93,7 @@ test('a GM cannot bypass the installation time by recording a normal check; the 
   assert.equal(ledger().length, 0);
   assert.equal(jobs()[0].status, 'AWAITING_CHECK');
   // pure planner: there is no GM flag that skips the time
-  const p = J.planJobCheck({ record: src.flags.swse.universalVehicleSource.source, flags: src.flags, jobId: id, total: 40, gm: true });
+  const p = J.planJobCheck({ record: src.flags['foundryvtt-swse'].universalVehicleSource.source, flags: src.flags, jobId: id, total: 40, gm: true });
   assert.deepEqual(p.reasons, ['WORK_TIME_INCOMPLETE']);
   // the explicit waiver path needs a reason and records it
   assert.ok((await S.gmCompleteJob({ ownerActor: owner, vehicle, jobId: id, reason: '' })).reasons.includes('GM_OVERRIDE_REASON_REQUIRED'));
@@ -214,16 +214,16 @@ test('ownership, tampering and concurrency', async () => {
   assert.equal([a, b].filter(r => r.success).length, 1);
   assert.ok([a, b].some(r => r.reasons?.includes('INSTALLATION_IN_PROGRESS')));
   // tamper with a stored job: new work is refused
-  src.flags.swse.vehicleInstallationJobs[0].creditsSpent = 1;
+  src.flags['foundryvtt-swse'].vehicleInstallationJobs[0].creditsSpent = 1;
   assert.ok((await S.startJob({ ownerActor: owner, vehicle, catalogId: 'fx3', catalog })).reasons.includes('STORE_CONTAINS_UNVERIFIED_ENTRIES'));
   assert.equal(J.readJobs(src.flags, XW).rejected, 1);
 });
 
 test('the jobs store is write-guarded like the ledger', () => {
-  const p = 'flags.swse.vehicleInstallationJobs';
+  const p = 'flags.foundryvtt-swse.vehicleInstallationJobs';
   assert.equal(L.isLedgerUpdateAllowed('a1', { [p]: [] }), false);
-  assert.equal(L.isLedgerUpdateAllowed('a1', { flags: { swse: { vehicleInstallationJobs: [] } } }), false);
-  assert.equal(L.isLedgerUpdateAllowed('a1', { 'flags.swse.-=vehicleInstallationJobs': null }), false);
+  assert.equal(L.isLedgerUpdateAllowed('a1', { flags: { 'foundryvtt-swse': { vehicleInstallationJobs: [] } } }), false);
+  assert.equal(L.isLedgerUpdateAllowed('a1', { 'flags.foundryvtt-swse.-=vehicleInstallationJobs': null }), false);
   L.authorizeFlagWrite('a1', 'vehicleInstallationJobs', []);
   assert.equal(L.isLedgerUpdateAllowed('a1', { [p]: [] }), true);
   L.clearLedgerWrite('a1');

@@ -81,7 +81,7 @@ function getWeaponDamageType(weapon) {
 }
 
 function hasFightingDefensivelyEffect(actor) {
-  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.swse?.combatAction === 'fighting-defensively');
+  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.['foundryvtt-swse']?.combatAction === 'fighting-defensively');
 }
 
 function getFightingDefensivelyAttackPenalty(actor, options = {}) {
@@ -927,7 +927,7 @@ export class SWSERoll {
       });
 
       const message = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll],
-        flags: { swse: { attackRoll: true, weaponId: weapon.id, attackRerollOptions } } });
+        flags: { 'foundryvtt-swse': { attackRoll: true, weaponId: weapon.id, attackRerollOptions } } });
 
       const result = {
         success: true,
@@ -1496,7 +1496,7 @@ export class SWSERoll {
           roll,
           actor,
           flavor: `${abilityLabel} Check`,
-          flags: { swse: { rollType: 'ability', abilityKey } },
+          flags: { 'foundryvtt-swse': { rollType: 'ability', abilityKey } },
           rollMode: modifiers.rollMode || options.rollMode || null,
           context: {
             ...options,
@@ -2047,7 +2047,7 @@ if (!callPreRollHook(ROLL_HOOKS.PRE_INITIATIVE, context)) {
         roll,
         actor,
         flavor: `${power.name} — Use the Force`,
-        flags: { swse: { rollType: 'force', forcePowerId: power.id } },
+        flags: { 'foundryvtt-swse': { rollType: 'force', forcePowerId: power.id } },
         context: {
           type: 'force',
           label: power.name,

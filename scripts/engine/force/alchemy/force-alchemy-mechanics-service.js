@@ -101,7 +101,7 @@ function stateKeyForDetail(detail) {
 
 function forceAlchemyEffects(actor, predicate = () => true) {
   return Array.from(actor?.effects ?? []).filter(effect => {
-    const data = effect?.flags?.[EFFECT_SCOPE]?.forceAlchemyEffect ?? effect?.flags?.swse?.forceAlchemyEffect;
+    const data = effect?.flags?.[EFFECT_SCOPE]?.forceAlchemyEffect ?? effect?.flags?.['foundryvtt-swse']?.forceAlchemyEffect;
     return data && predicate(data, effect);
   });
 }
@@ -565,7 +565,7 @@ function mutationKindForTemplate(templateId) {
 }
 
 function getActorAlchemyFlags(actor) {
-  return actor?.flags?.[EFFECT_SCOPE]?.alchemy ?? actor?.flags?.swse?.alchemy ?? {};
+  return actor?.flags?.[EFFECT_SCOPE]?.alchemy ?? actor?.flags?.['foundryvtt-swse']?.alchemy ?? {};
 }
 
 function validateMutationProject(project) {
@@ -659,7 +659,7 @@ async function applyMutationFlagsToActor(creatorActor, targetActor, project, res
   const alchemyFlags = buildMutationFlagData(creatorActor, targetActor, project, template, resourceChanges);
   const updates = {
     [`flags.${EFFECT_SCOPE}.alchemy`]: alchemyFlags,
-    'flags.swse.alchemy': alchemyFlags,
+    'flags.foundryvtt-swse.alchemy': alchemyFlags,
     [`flags.${EFFECT_SCOPE}.forceAlchemyMutation`]: {
       projectId: project?.id ?? null,
       templateId: template.id,
@@ -669,7 +669,7 @@ async function applyMutationFlagsToActor(creatorActor, targetActor, project, res
       completedAt: nowIso(),
       requiresManualTemplateApplication: true
     },
-    'flags.swse.forceAlchemyMutation': {
+    'flags.foundryvtt-swse.forceAlchemyMutation': {
       projectId: project?.id ?? null,
       templateId: template.id,
       templateName: template.name,
@@ -685,7 +685,7 @@ async function applyMutationFlagsToActor(creatorActor, targetActor, project, res
 }
 
 function getItemAlchemyFlags(item) {
-  return item?.flags?.[EFFECT_SCOPE]?.alchemy ?? item?.flags?.swse?.alchemy ?? {};
+  return item?.flags?.[EFFECT_SCOPE]?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
 }
 
 function itemAlchemyKind(item) {
@@ -789,7 +789,7 @@ async function markItemAsSithWeapon(actor, item, project, resourceChanges) {
   const update = {
     _id: item.id,
     [`flags.${EFFECT_SCOPE}.alchemy`]: alchemyFlags,
-    'flags.swse.alchemy': alchemyFlags,
+    'flags.foundryvtt-swse.alchemy': alchemyFlags,
     [itemDescriptionUpdatePath(item)]: buildSithWeaponDescription(item, project)
   };
   await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [update], { source: 'force-alchemy:sith-weapon-complete' });
@@ -891,7 +891,7 @@ async function markItemForInstantAlchemyRite(actor, detail, resourceChanges) {
   const update = {
     _id: item.id,
     [`flags.${EFFECT_SCOPE}.alchemy`]: alchemyFlags,
-    'flags.swse.alchemy': alchemyFlags,
+    'flags.foundryvtt-swse.alchemy': alchemyFlags,
     [itemDescriptionUpdatePath(item)]: buildInstantAlchemyDescription(item, detail)
   };
   await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [update], { source: 'force-alchemy:instant-item-flags' });
@@ -986,8 +986,8 @@ async function markItemAsSithArmor(actor, item, project, resourceChanges) {
     _id: item.id,
     name: profile.resultName,
     [`flags.${EFFECT_SCOPE}.alchemy`]: alchemyFlags,
-    'flags.swse.alchemy': alchemyFlags,
-    'flags.swse.sithArmor': true,
+    'flags.foundryvtt-swse.alchemy': alchemyFlags,
+    'flags.foundryvtt-swse.sithArmor': true,
     'system.armorType': profile.armorType,
     'system.defenseBonus': profile.reflexBonus,
     'system.reflexBonus': profile.reflexBonus,
@@ -1054,7 +1054,7 @@ function buildSithAmuletItemData(actor, project, resourceChanges) {
     },
     flags: {
       [EFFECT_SCOPE]: { alchemy: alchemyFlags },
-      swse: { alchemy: alchemyFlags }
+      'foundryvtt-swse': { alchemy: alchemyFlags }
     }
   };
 }
@@ -1121,7 +1121,7 @@ async function applySpecialistTraitToItem(actor, item, project, resourceChanges)
   const update = {
     _id: item.id,
     [`flags.${EFFECT_SCOPE}.alchemy`]: alchemyFlags,
-    'flags.swse.alchemy': alchemyFlags,
+    'flags.foundryvtt-swse.alchemy': alchemyFlags,
     [itemDescriptionUpdatePath(item)]: specialistTraitDescription(item, trait)
   };
   await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [update], { source: 'force-alchemy:sith-alchemy-specialist-complete' });

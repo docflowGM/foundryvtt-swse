@@ -324,7 +324,7 @@ export class SWSEChat {
 
     const msgSpeaker = speaker ?? this.speaker({ actor, token });
 
-    const eventId = holoData?.eventContext?.eventId || context?.eventId || context?.attackEventId || flags?.swse?.eventId || null;
+    const eventId = holoData?.eventContext?.eventId || context?.eventId || context?.attackEventId || flags?.['foundryvtt-swse']?.eventId || null;
 
     const messageData = {
       user: game.user.id,
@@ -332,7 +332,7 @@ export class SWSEChat {
       content,
       flags: {
         ...flags,
-        swse: { ...(flags?.swse || {}), holo: true, ...(eventId ? { eventId } : {}) }
+        'foundryvtt-swse': { ...(flags?.['foundryvtt-swse'] || {}), holo: true, ...(eventId ? { eventId } : {}) }
       },
       blind,
       rolls: [roll.toJSON()]
@@ -416,7 +416,7 @@ export class SWSEChat {
       style,
       whisper,
       blind,
-      flags: { ...flags, swse: { ...(flags?.swse || {}), dialogueCard: true } }
+      flags: { ...flags, 'foundryvtt-swse': { ...(flags?.['foundryvtt-swse'] || {}), dialogueCard: true } }
     });
   }
 
@@ -446,7 +446,7 @@ export class SWSEChat {
       style,
       whisper,
       blind,
-      flags: { ...flags, swse: { ...(flags?.swse || {}), narrationCard: true } }
+      flags: { ...flags, 'foundryvtt-swse': { ...(flags?.['foundryvtt-swse'] || {}), narrationCard: true } }
     });
   }
 
@@ -537,8 +537,8 @@ export class SWSEChat {
       whisper: resolvedWhisper,
       flags: {
         ...flags,
-        swse: {
-          ...(flags?.swse || {}),
+        'foundryvtt-swse': {
+          ...(flags?.['foundryvtt-swse'] || {}),
           holonetCard: true,
           holonetRecordId: data.recordId,
           holonetThreadId: data.threadId
@@ -609,8 +609,8 @@ export class SWSEChat {
       whisper: resolvedWhisper,
       flags: {
         ...flags,
-        swse: {
-          ...(flags?.swse || {}),
+        'foundryvtt-swse': {
+          ...(flags?.['foundryvtt-swse'] || {}),
           storeReceipt: true,
           storeTransactionId: data.transactionId,
           storeSourceType: data.sourceType
@@ -661,8 +661,8 @@ export class SWSEChat {
       whisper,
       flags: {
         ...flags,
-        swse: {
-          ...(flags?.swse || {}),
+        'foundryvtt-swse': {
+          ...(flags?.['foundryvtt-swse'] || {}),
           combatStatusCard: true,
           combatStatusKind: kind,
           actorUuid: actor?.uuid || ''
@@ -684,7 +684,7 @@ export class SWSEChat {
       content,
       actor,
       whisper,
-      flags: { swse: { combatBanner: true, round: resolvedRound, turnName: resolvedTurnName } }
+      flags: { 'foundryvtt-swse': { combatBanner: true, round: resolvedRound, turnName: resolvedTurnName } }
     });
   }
 

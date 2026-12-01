@@ -129,7 +129,7 @@ function _resolveTreeId(context = null) {
   return context.treeId
     || context.talentTreeId
     || context.system?.treeId
-    || context.flags?.swse?.treeId
+    || context.flags?.['foundryvtt-swse']?.treeId
     || null;
 }
 

@@ -110,7 +110,7 @@ export class ForceTalentActions {
         duration: { rounds: 999, startRound: game?.combat?.round ?? null, startTurn: game?.combat?.turn ?? null },
         changes: [],
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             source: 'talent',
             talentName: 'Aversion',
             encounterEffect: true,
@@ -290,7 +290,7 @@ export class ForceTalentActions {
           forceActionLabel: 'Standard Action'
         },
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             forceTalent: true,
             talentName: 'Illusion',
             targetWill: baseDC || null,

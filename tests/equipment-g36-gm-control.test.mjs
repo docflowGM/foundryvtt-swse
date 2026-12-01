@@ -26,8 +26,8 @@ const fs = await import('node:fs');
 let n = 0;
 const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const h = installCoordinatorHarness(ActorEngine);
-const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: { swse: {} } }; for (const i of items) i.actor = a; return a; };
-const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
+const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: { 'foundryvtt-swse': {} } }; for (const i of items) i.actor = a; return a; };
+const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
 const history = []; const sw = { fail: 3 }; let fenceCalls = 0;
 const deps = { ...h.deps, isGm: () => true, ledger: new Map(), resolveActionCost: async () => 'move', isLightsaber: async () => false, currentUserId: () => 'gm-1',
   spendAction: async (_a, _t, meta) => { history.push(meta); return { allowed: true, committed: true }; },

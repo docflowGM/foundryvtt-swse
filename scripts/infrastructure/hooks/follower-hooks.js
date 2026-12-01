@@ -17,7 +17,7 @@ function _clonePlain(value) {
  * PHASE 10: Recursive guards prevent cascading follower deletion loops
  *
  * Responsibilities:
- * - Maintain flags.swse.followerSlots based on follower-granting talents.
+ * - Maintain flags.foundryvtt-swse.followerSlots based on follower-granting talents.
  * - Never open pop-out windows or dialogs.
  * - Provenance-safe cleanup: on talent loss, remove only items granted by that talent.
  *

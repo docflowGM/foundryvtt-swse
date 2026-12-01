@@ -66,7 +66,7 @@ function getEncounterId() {
 }
 
 function forcePowerMatchesTaintSelection(actor, power) {
-  const taint = actor?.getFlag?.('swse', 'taintOfTheDarkSide') ?? {};
+  const taint = actor?.getFlag?.('foundryvtt-swse', 'taintOfTheDarkSide') ?? {};
   if (!taint?.powerId && !taint?.powerName) return false;
   if (taint.powerId && String(taint.powerId) === String(power?.id ?? power?._id)) return true;
   return String(taint.powerName ?? '').toLowerCase() === String(power?.name ?? '').toLowerCase();
@@ -86,9 +86,9 @@ async function shouldSuppressTaintDarkSideIncrease(actor, power, options = {}) {
   if (!forcePowerMatchesTaintSelection(actor, power)) return false;
   if (forcePowerUseModifiedByPoint(options)) return false;
   const encounterId = getEncounterId();
-  const flag = actor.getFlag?.('swse', 'encounterUses.taintOfTheDarkSide') ?? {};
+  const flag = actor.getFlag?.('foundryvtt-swse', 'encounterUses.taintOfTheDarkSide') ?? {};
   if (flag?.encounterId === encounterId && flag?.used === true) return false;
-  await ActorEngine.updateActorFlags(actor, 'swse', 'encounterUses.taintOfTheDarkSide', {
+  await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'encounterUses.taintOfTheDarkSide', {
     encounterId,
     used: true,
     powerId: power?.id ?? null,
@@ -781,7 +781,7 @@ export class ForceExecutor {
         }
         const selected = actor.items.get(powerIds[0]);
         if (!selected || !isForcePowerItem(selected) ||
-            (selected?.system?.discarded !== true) || selected?.flags?.swse?.temptation) {
+            (selected?.system?.discarded !== true) || selected?.flags?.['foundryvtt-swse']?.temptation) {
           return { success: false, error: 'Selected Force Power instance is not owned and spent' };
         }
         powersToRecover = [selected];
@@ -1072,7 +1072,7 @@ export class ForceExecutor {
     }
 
     const hasForcePowerAdept = this._actorHasTalent(actor, 'Force Power Adept');
-    const forcePowerAdept = actor?.getFlag?.('swse', 'forcePowerAdept') ?? {};
+    const forcePowerAdept = actor?.getFlag?.('foundryvtt-swse', 'forcePowerAdept') ?? {};
     const adeptPowerNames = Array.isArray(forcePowerAdept?.powers) ? forcePowerAdept.powers : (forcePowerAdept?.powerName ? [forcePowerAdept.powerName] : []);
     const adeptPowerNameSet = new Set(adeptPowerNames.map(name => String(name ?? '').trim().toLowerCase()).filter(Boolean));
     const currentPowerName = String(power?.name ?? '').trim().toLowerCase();
@@ -1087,7 +1087,7 @@ export class ForceExecutor {
       });
     }
 
-    const focusedTalisman = actor?.getFlag?.('swse', 'focusedForceTalisman') ?? {};
+    const focusedTalisman = actor?.getFlag?.('foundryvtt-swse', 'focusedForceTalisman') ?? {};
     const focusedPowerName = String(focusedTalisman?.powerName ?? '').trim().toLowerCase();
     const hasFocusedForceTalisman = this._actorHasTalent(actor, 'Focused Force Talisman') || this._actorHasTalent(actor, 'Greater Focused Force Talisman');
     if (hasFocusedForceTalisman && focusedPowerName && focusedPowerName === currentPowerName) {
@@ -1221,7 +1221,7 @@ export class ForceExecutor {
           margin
         },
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             forcePower: true,
             powerId: power.id,
             powerName: power.name,
@@ -1276,9 +1276,9 @@ export function registerForceExecutorChatHooks() {
         await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'aversionActive', { recalc: false });
         await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'forceLink', { recalc: false });
         await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'telepathicLink', { recalc: false });
-        await ActorEngine.unsetActorFlag(actor, 'swse', 'encounterUses.guardianSpirit.vitalEncouragement', { recalc: false });
-        await ActorEngine.unsetActorFlag(actor, 'swse', 'encounterUses.guardianSpirit.crucialAdvice', { recalc: false });
-        await ActorEngine.unsetActorFlag(actor, 'swse', 'guardianSpirit', { recalc: false });
+        await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'encounterUses.guardianSpirit.vitalEncouragement', { recalc: false });
+        await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'encounterUses.guardianSpirit.crucialAdvice', { recalc: false });
+        await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'guardianSpirit', { recalc: false });
       }
     } catch (err) {
       console.warn('SWSE | Force talent encounter cleanup failed', err);

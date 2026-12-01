@@ -65,7 +65,7 @@ function featKeys(item = {}) {
   return [
     item.name,
     system.slug,
-    item.flags?.swse?.id,
+    item.flags?.['foundryvtt-swse']?.id,
     ...rules.map(rule => rule?.type)
   ].map(normalizeKey).filter(Boolean);
 }

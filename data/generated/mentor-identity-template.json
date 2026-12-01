@@ -1,6 +1,6 @@
 {
   "flags": {
-    "swse": {
+    "foundryvtt-swse": {
       "identity": {
         "classLocked": true,
         "identityReady": true,

@@ -2,7 +2,7 @@
  * BLASTER UPGRADES DATA
  *
  * First-wave structured blaster modifications used by the unified customization workbench.
- * These upgrades persist in item.flags.swse.blasterUpgrades[].
+ * These upgrades persist in item.flags.foundryvtt-swse.blasterUpgrades[].
  */
 
 export const BLASTER_UPGRADES = {

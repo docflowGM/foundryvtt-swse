@@ -4,13 +4,13 @@
  * Player-selectable visual styles for ranged weapon projectiles.
  * All styles are purely cosmetic and never influence combat mechanics.
  *
- * Storage Location: weapon.flags.swse.beamStyle
+ * Storage Location: weapon.flags.foundryvtt-swse.beamStyle
  *
  * Each style defines:
  * - id: unique identifier
  * - name: display name for UI
  * - description: brief flavor description
- * - color: default bolt color (can be overridden by flags.swse.boltColor)
+ * - color: default bolt color (can be overridden by flags.foundryvtt-swse.boltColor)
  */
 
 export const BEAM_STYLES = {

@@ -21,8 +21,8 @@ const { RollEngine } = await import('../scripts/engine/roll-engine.js');
 const { encodeCombatWorkflowContext, decodeCombatWorkflowContext } = await import('../scripts/engine/combat/workflow/combat-context-serializer.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const keyOf = d => d.flags.swse.canonicalPublication.sourceEntryKey;
-const recordOf = key => docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source;
+const keyOf = d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
+const recordOf = key => docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source;
 const KRAYT = 'sotg-krayt-s-honor';
 
 class Items extends Map {
@@ -42,7 +42,7 @@ async function armed(key) {
   await armStockWeaponsOnCreate(v, {}, 'u1');
   return v;
 }
-const stockItems = v => [...v.items.values()].filter(i => i.flags?.swse?.vehicleStockWeapon);
+const stockItems = v => [...v.items.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon);
 const itemNamed = (v, name) => stockItems(v).find(i => i.name === name);
 const target = (reflex = 15, id = 'tgt') => ({ id, type: 'character', items: [], system: { size: 'medium', defenses: { reflex: { total: reflex } } }, getActiveTokens: () => [token(300, 0)] });
 const log = [];
@@ -233,13 +233,13 @@ test('STOCK GATE: the counts are independent; facts that do not reconcile are re
 test('ITEM SYNC: one Item per executable MODE, idempotent; a battery\'s independent weapon is plainly labelled', () => {
   const rec = recordOf(KRAYT);
   const plan = planStockWeaponItemSync({ items: [], record: rec });
-  assert.deepEqual(plan.create.map(i => [i.name, i.flags.swse.vehicleStockWeapon.fireMode ?? 'single']).sort((a, b) => a[0].localeCompare(b[0])),
+  assert.deepEqual(plan.create.map(i => [i.name, i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode ?? 'single']).sort((a, b) => a[0].localeCompare(b[0])),
     [['laser cannon battery (single weapon)', 'independent-weapon'], ['quad laser cannon battery (single weapon)', 'independent-weapon'], ['turbolaser battery', 'full-battery'], ['turbolaser battery (single weapon)', 'independent-weapon']]);
   const made = plan.create.map((d, n) => ({ id: 'i' + n, ...structuredClone(d) }));
   assert.deepEqual(planStockWeaponItemSync({ items: made, record: rec }), { create: [], deleteIds: [], issueKeys: [] }, 'already in sync');
   // a flipped mode flag is a stale Item: replaced, not trusted
   const full = made.find(i => i.name === 'turbolaser battery');
-  full.flags.swse.vehicleStockWeapon.fireMode = 'independent-weapon';
+  full.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode = 'independent-weapon';
   const resync = planStockWeaponItemSync({ items: made, record: rec });
   assert.deepEqual(resync.deleteIds, [full.id], 'the Item whose mode no longer matches its identity is replaced');
   assert.deepEqual(resync.create.map(i => i.name), ['turbolaser battery'], 'and the full battery is recreated');
@@ -287,9 +287,9 @@ test('RUNTIME independent weapon: ONE weapon on the printed total minus exactly 
   bad.name = 'laser cannon battery';
   assert.equal(resolveVehicleWeaponAuthority(bad).reason, 'STOCK_WEAPON_ITEM_NAME_MISMATCH');
   const wrongMode = itemNamed(v, 'quad laser cannon battery (single weapon)');
-  wrongMode.flags.swse.vehicleStockWeapon.fireMode = 'full-battery';
+  wrongMode.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode = 'full-battery';
   assert.match(resolveVehicleWeaponAuthority(wrongMode).reason, /STOCK_WEAPON_MODE_NOT_EXECUTABLE/, 'the source does not support the full battery for this group');
-  wrongMode.flags.swse.vehicleStockWeapon.fireMode = undefined;
+  wrongMode.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode = undefined;
   assert.equal(resolveVehicleWeaponAuthority(wrongMode).reason, 'STOCK_WEAPON_ITEM_FIRE_MODE_MISMATCH');
 });
 
@@ -379,7 +379,7 @@ test('RUNTIME crew: generic (published) crew may fire the full battery; a named 
 });
 
 test('COVERAGE: batteries are counted once per group; full-battery and independent-weapon are reported apart', () => {
-  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
+  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
   const batteries = all.filter(x => x.g.battery);
   assert.equal(batteries.length, 274);
   const exec = batteries.filter(x => x.g.executable);

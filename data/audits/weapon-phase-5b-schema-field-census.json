@@ -5,7 +5,7 @@
  "purpose": "Programmatic census of every field path present in the operational canonical weapons corpus (data/canonical/weapons.json). Paths normalise array indices to []; each path is attributed to its certified origin (Phase 3B / Phase 4H) or to the canonical-only wrapper (provenance/production). Audit-only roots not carried by the corpus are enumerated in auditOnlyRootsNotCarried.",
  "identities": 203,
  "inputs": {
-  "data/canonical/weapons.json": "deea5adcbbdf4de3d5e30bf7d0588afe38d6814a35e2c839a4d9c1bb274f731e"
+  "data/canonical/weapons.json": "2d05a89f84133c21a1bb7c2bffbb32f2c91bbc050baa9de3398c9bbfb5d7c3b7"
  },
  "auditOnlyRootsNotCarried": {
   "phase3B": [
@@ -35839,8 +35839,8 @@
    "conditional": false
   },
   {
-   "canonicalPath": "production.flags.swse",
-   "fieldPath": "production.flags.swse",
+   "canonicalPath": "production.flags.foundryvtt-swse",
+   "fieldPath": "production.flags.foundryvtt-swse",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 13,
@@ -35853,8 +35853,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.flags.swse.attunedBy",
-   "fieldPath": "production.flags.swse.attunedBy",
+   "canonicalPath": "production.flags.foundryvtt-swse.attunedBy",
+   "fieldPath": "production.flags.foundryvtt-swse.attunedBy",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 13,
@@ -35867,8 +35867,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.flags.swse.builtAt",
-   "fieldPath": "production.flags.swse.builtAt",
+   "canonicalPath": "production.flags.foundryvtt-swse.builtAt",
+   "fieldPath": "production.flags.foundryvtt-swse.builtAt",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 13,
@@ -35881,8 +35881,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.flags.swse.builtBy",
-   "fieldPath": "production.flags.swse.builtBy",
+   "canonicalPath": "production.flags.foundryvtt-swse.builtBy",
+   "fieldPath": "production.flags.foundryvtt-swse.builtBy",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 13,
@@ -36782,8 +36782,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.mergedFrom[].flags.swse",
-   "fieldPath": "production.mergedFrom[].flags.swse",
+   "canonicalPath": "production.mergedFrom[].flags.foundryvtt-swse",
+   "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 2,
@@ -36796,8 +36796,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.mergedFrom[].flags.swse.attunedBy",
-   "fieldPath": "production.mergedFrom[].flags.swse.attunedBy",
+   "canonicalPath": "production.mergedFrom[].flags.foundryvtt-swse.attunedBy",
+   "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse.attunedBy",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 2,
@@ -36810,8 +36810,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.mergedFrom[].flags.swse.builtAt",
-   "fieldPath": "production.mergedFrom[].flags.swse.builtAt",
+   "canonicalPath": "production.mergedFrom[].flags.foundryvtt-swse.builtAt",
+   "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse.builtAt",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 2,
@@ -36824,8 +36824,8 @@
    "conditional": true
   },
   {
-   "canonicalPath": "production.mergedFrom[].flags.swse.builtBy",
-   "fieldPath": "production.mergedFrom[].flags.swse.builtBy",
+   "canonicalPath": "production.mergedFrom[].flags.foundryvtt-swse.builtBy",
+   "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse.builtBy",
    "namespace": "CANON",
    "sourceAuthority": "Phase 5C canonical corpus (provenance/production)",
    "occurrenceCount": 2,

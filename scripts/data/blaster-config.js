@@ -2,7 +2,7 @@
  * BLASTER CONFIGURATION DATA
  *
  * Bolt colors and visual properties for blaster weapons
- * Data-driven approach: colors persist in item.flags.swse.boltColor
+ * Data-driven approach: colors persist in item.flags.foundryvtt-swse.boltColor
  */
 
 export const BLASTER_BOLT_COLORS = {

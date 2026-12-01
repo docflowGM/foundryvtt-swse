@@ -10,7 +10,7 @@ const EVENT_STATES = ['standard', 'pending', 'success', 'failure', 'final'];
 function getFlagObject(message) {
   return message?.flags?.foundryvttSwse
     ?? message?.flags?.['foundryvtt-swse']
-    ?? message?.flags?.swse
+    ?? message?.flags?.['foundryvtt-swse']
     ?? {};
 }
 

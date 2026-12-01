@@ -27,7 +27,7 @@ import {
 } from '/systems/foundryvtt-swse/scripts/engine/combat/officer-share-talent-grant-plan.js';
 export {ownOfficerTalentItem, buildOfficerShareTalentGrant};
 
-const provenance=item=>item?.flags?.swse?.officerSharedTalent || null;
+const provenance=item=>item?.flags?.['foundryvtt-swse']?.officerSharedTalent || null;
 const dayFromClock=time=>Number.isFinite(Number(time))?Math.floor(Number(time)/86400):null;
 const uniqueActors=uniqueOfficerShareTalentActors;
 
@@ -55,7 +55,7 @@ export class OfficerShareTalentService {
       }
       const day=dayFromClock(globalThis.game?.time?.worldTime);
       if(day===null)throw new Error('Current campaign day is unavailable');
-      const previous=officer.flags?.swse?.classFeatures?.officer?.dailyShares||[];
+      const previous=officer.flags?.['foundryvtt-swse']?.classFeatures?.officer?.dailyShares||[];
       if(!Array.isArray(previous))throw new Error('Malformed Officer daily Share Talent usage');
       const {recipientActors:recipients,recipientProofs}=resolveOfficerShareTalentScene({
         officer,combat,recipientTokenIds,confirmedSenses,confirmedAllies,

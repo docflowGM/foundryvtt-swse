@@ -45,7 +45,7 @@ async function createDroidSelfDestructTemplate(actor, part) {
       borderColor: game.user?.color ?? '#ff6400',
       fillColor: game.user?.color ?? '#ff6400',
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           droidSelfDestruct: true,
           actorUuid: actor.uuid,
           partId: part?.ruleId ?? part?.id
@@ -71,7 +71,7 @@ function buildDroidPartVirtualWeapon(actor, part) {
     type: 'weapon',
     img: part?.img ?? actor?.img ?? 'icons/svg/aura.svg',
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         virtual: true,
         droidPart: true,
         droidPartId: part?.ruleId ?? part?.id,
@@ -204,7 +204,7 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
     const partName = button.dataset?.partName ?? button.dataset?.weaponName ?? null;
     const item = partId ? this.actor.items?.get?.(partId) : null;
     const lookupId = item?.system?.droidPartId
-      ?? item?.flags?.swse?.droidPartId
+      ?? item?.flags?.['foundryvtt-swse']?.droidPartId
       ?? button.dataset?.partRuleId
       ?? partName
       ?? partId;
@@ -344,7 +344,7 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
 
   async _viewOriginalDroidStatblock() {
     if (!this.actor || this.actor.type !== 'droid') return;
-    const importState = this.actor.flags?.swse?.stockDroidImport;
+    const importState = this.actor.flags?.['foundryvtt-swse']?.stockDroidImport;
     if (!importState) {
       ui.notifications?.warn?.('No original statblock snapshot found on this droid.');
       return;

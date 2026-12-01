@@ -96,7 +96,7 @@ const CORE_MANUAL_COMBAT_ACTIONS = [
     sort: 4.5,
     ownership: { default: 0 },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         coreInjected: true,
         phase: "phase-10i-spatial-predicate-policy"
       }

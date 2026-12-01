@@ -84,7 +84,7 @@ import {
 {
   const explicitType = { name: 'Mystery Part', system: { droidSystemType: 'locomotion' } };
   const explicitPartType = { name: 'Mystery Part', system: { droidPartType: 'Locomotion Booster' } };
-  const flaggedType = { name: 'Mystery Part', flags: { swse: { droidPartType: 'locomotion-secondary' } } };
+  const flaggedType = { name: 'Mystery Part', flags: { 'foundryvtt-swse': { droidPartType: 'locomotion-secondary' } } };
   const nameFallback = { name: 'Burrower Locomotion Drive', system: {} };
   const unrelated = { name: 'Vibroblade', system: { droidSystemType: 'weapon' } };
 

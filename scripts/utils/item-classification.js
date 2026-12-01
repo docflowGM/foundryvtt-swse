@@ -18,7 +18,7 @@ function includesAny(value, needles = []) {
 
 function allItemText(item) {
   const system = item?.system ?? {};
-  const flags = item?.flags?.swse ?? {};
+  const flags = item?.flags?.['foundryvtt-swse'] ?? {};
   const progression = flags.progression ?? {};
   const tags = [
     ...(Array.isArray(system.tags) ? system.tags : []),
@@ -74,7 +74,7 @@ export function isClassFeatureItem(item) {
   if (!item || isForcePowerItem(item)) return false;
   const type = normalizeText(item.type).replace(/\s+/g, '');
   const system = item.system ?? {};
-  const flags = item.flags?.swse ?? {};
+  const flags = item.flags?.['foundryvtt-swse'] ?? {};
   const progression = flags.progression ?? {};
 
   // Classes themselves are source records, not granted class features.
@@ -112,7 +112,7 @@ export function isFeatLikeItem(item) {
   if (!item || isForcePowerItem(item) || isClassFeatureItem(item)) return false;
   const type = normalizeText(item.type).replace(/\s+/g, '');
   const system = item.system ?? {};
-  const progressionKey = normalizeText(item.flags?.swse?.progression?.selectionKey);
+  const progressionKey = normalizeText(item.flags?.['foundryvtt-swse']?.progression?.selectionKey);
   const text = allItemText(item);
 
   if (type === 'feat') return true;
@@ -140,7 +140,7 @@ export function isTalentLikeItem(item) {
   if (!item || isForcePowerItem(item) || isFeatLikeItem(item)) return false;
   const type = normalizeText(item.type).replace(/\s+/g, '');
   const system = item.system ?? {};
-  const progressionKey = normalizeText(item.flags?.swse?.progression?.selectionKey);
+  const progressionKey = normalizeText(item.flags?.['foundryvtt-swse']?.progression?.selectionKey);
   const text = allItemText(item);
 
   if (type === 'talent') return true;

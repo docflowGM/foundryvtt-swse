@@ -123,7 +123,7 @@ function mutationActorTargetView(targetActor) {
     glyph: '&#9763;',
     note: `${typeText} | modified CL ${cl} | GM-gated`,
     kind: 'creature',
-    alchemyKind: targetActor?.flags?.swse?.alchemy?.kind ?? targetActor?.flags?.['foundryvtt-swse']?.alchemy?.kind ?? null,
+    alchemyKind: targetActor?.flags?.['foundryvtt-swse']?.alchemy?.kind ?? targetActor?.flags?.['foundryvtt-swse']?.alchemy?.kind ?? null,
     challengeLevel: cl,
     existingTraits: [],
     existingTraitCount: 0,
@@ -229,21 +229,21 @@ function isBattleArmor(item) {
 
 function isAlchemicalObject(item) {
   if (!item || isFeatureItem(item)) return false;
-  const flags = item?.flags?.swse?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
+  const flags = item?.flags?.['foundryvtt-swse']?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
   const text = itemCategoryText(item);
   return !!flags.kind || /sith weapon|sith armor|dark armor|sith talisman|sith amulet|abomination/.test(text);
 }
 
 function isCompletedSithWeapon(item) {
   if (!item || isFeatureItem(item)) return false;
-  const flags = item?.flags?.swse?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
+  const flags = item?.flags?.['foundryvtt-swse']?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
   const kind = normalizeToken(flags.kind || flags.targetKind || flags.alchemyKind);
   const text = itemCategoryText(item);
   return kind.includes('sithweapon') || /sith weapon|alchemical weapon/.test(text);
 }
 
 function classifyAlchemicalKind(item) {
-  const flags = item?.flags?.swse?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
+  const flags = item?.flags?.['foundryvtt-swse']?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
   const kind = normalizeToken(flags.kind || flags.targetKind || flags.alchemyKind);
   if (kind.includes('darkarmor') || kind.includes('sitharmor')) return 'dark-armor';
   if (kind.includes('sithweapon')) return 'sith-weapon';
@@ -266,7 +266,7 @@ function normalizeTraitIds(traits) {
 
 function targetView(item, targetTypes = []) {
   const system = itemSystem(item);
-  const flags = item?.flags?.swse?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
+  const flags = item?.flags?.['foundryvtt-swse']?.alchemy ?? item?.flags?.['foundryvtt-swse']?.alchemy ?? {};
   const existingTraits = normalizeTraitIds(flags.traits);
   return {
     id: itemId(item),

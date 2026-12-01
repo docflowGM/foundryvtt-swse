@@ -472,7 +472,7 @@ function simulateLinkFollowerToOwner({ owner, followerLink, slotId, ownershipSho
     id: 'follower-7',
     name: 'Old Name',
     system: { level: 3, race: 'Human' },
-    flags: { swse: { follower: { templateType: 'aggressive' } } },
+    flags: { 'foundryvtt-swse': { follower: { templateType: 'aggressive' } } },
     items: [{ _id: 'item-1', name: 'Weapon Proficiency (Simple Weapons)' }],
     effects: [],
     toObject(_source) {
@@ -489,11 +489,11 @@ function simulateLinkFollowerToOwner({ owner, followerLink, slotId, ownershipSho
   // the snapshot at all.
   await FakeActorEngine.updateActor(follower, {
     'system.level': 4,
-    'flags.swse.follower.templateType': 'defensive',
+    'flags.foundryvtt-swse.follower.templateType': 'defensive',
     'flags.foundryvtt-swse.isDroid': true
   });
   assert.equal(follower.system.level, 4);
-  assert.equal(follower.flags.swse.follower.templateType, 'defensive');
+  assert.equal(follower.flags['foundryvtt-swse'].follower.templateType, 'defensive');
   assert.equal(follower.flags['foundryvtt-swse'].isDroid, true);
 
   // ...then simulate _applyFollowerProgressionMaterial throwing partway
@@ -508,7 +508,7 @@ function simulateLinkFollowerToOwner({ owner, followerLink, slotId, ownershipSho
   assert.equal(follower.system.level, 3, 'system reverted via restoreFromSnapshot');
   assert.equal(follower.name, 'Old Name');
   assert.deepEqual(follower.items, [{ _id: 'item-1', name: 'Weapon Proficiency (Simple Weapons)' }]);
-  assert.equal(follower.flags.swse.follower.templateType, 'aggressive', 'existing flag key reverted to its prior value');
+  assert.equal(follower.flags['foundryvtt-swse'].follower.templateType, 'aggressive', 'existing flag key reverted to its prior value');
   assert.equal(follower.flags['foundryvtt-swse']?.isDroid, undefined, 'a flag key that did not exist before the failed update must be ABSENT after rollback, not merely left at its new value');
 }
 
@@ -516,8 +516,8 @@ function simulateLinkFollowerToOwner({ owner, followerLink, slotId, ownershipSho
 
 {
   // No changes at all -> empty patch (nothing to restore or delete).
-  const same = { swse: { follower: { templateType: 'aggressive' } } };
-  assert.deepEqual(buildFlagRestorationPatch(same, same), { 'flags.swse.follower.templateType': 'aggressive' });
+  const same = { 'foundryvtt-swse': { follower: { templateType: 'aggressive' } } };
+  assert.deepEqual(buildFlagRestorationPatch(same, same), { 'flags.foundryvtt-swse.follower.templateType': 'aggressive' });
 }
 
 {
@@ -532,10 +532,10 @@ function simulateLinkFollowerToOwner({ owner, followerLink, slotId, ownershipSho
 {
   // A value that changed (not newly introduced) is restored by overwrite,
   // not by a deletion marker.
-  const previous = { swse: { follower: { ownerId: 'owner-1' } } };
-  const current = { swse: { follower: { ownerId: 'owner-2' } } };
+  const previous = { 'foundryvtt-swse': { follower: { ownerId: 'owner-1' } } };
+  const current = { 'foundryvtt-swse': { follower: { ownerId: 'owner-2' } } };
   const patch = buildFlagRestorationPatch(previous, current);
-  assert.deepEqual(patch, { 'flags.swse.follower.ownerId': 'owner-1' });
+  assert.deepEqual(patch, { 'flags.foundryvtt-swse.follower.ownerId': 'owner-1' });
 }
 
 {
@@ -590,7 +590,7 @@ function simulateRemoveFollower({ owner, follower, shouldDelete, deletionShouldF
         name: 'follower-metadata-clear-commit',
         commit: async () => {
           await FakeActorEngine.updateActor(follower, {
-            'flags.swse.follower.ownerId': null,
+            'flags.foundryvtt-swse.follower.ownerId': null,
             'system.npcProfile.owner.actorId': null
           });
         }
@@ -610,7 +610,7 @@ function simulateRemoveFollower({ owner, follower, shouldDelete, deletionShouldF
   };
   const follower = {
     id: 'follower-8',
-    flags: { swse: { follower: { ownerId: 'owner-2' } } },
+    flags: { 'foundryvtt-swse': { follower: { ownerId: 'owner-2' } } },
     system: { npcProfile: { owner: { actorId: 'owner-2' } } }
   };
 
@@ -620,7 +620,7 @@ function simulateRemoveFollower({ owner, follower, shouldDelete, deletionShouldF
   assert.deepEqual(owner.flags['foundryvtt-swse'].followers, []);
   assert.deepEqual(owner.system.ownedActors, []);
   assert.equal(owner.flags['foundryvtt-swse'].followerSlots[0].createdActorId, null, 'the slot no longer claims the unlinked follower');
-  assert.equal(follower.flags.swse.follower.ownerId, null, "the surviving follower's own owner metadata is cleared");
+  assert.equal(follower.flags['foundryvtt-swse'].follower.ownerId, null, "the surviving follower's own owner metadata is cleared");
   assert.equal(follower.system.npcProfile.owner.actorId, null);
 }
 

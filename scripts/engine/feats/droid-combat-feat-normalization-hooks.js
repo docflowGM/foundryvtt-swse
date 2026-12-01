@@ -30,7 +30,7 @@ function getConfiguredChoice(item) {
     ?? item?.system?.selectedChoice
     ?? item?.system?.abilityMeta?.choice
     ?? item?.system?.abilityMeta?.selectedDegree
-    ?? item?.flags?.swse?.selectedDegree
+    ?? item?.flags?.['foundryvtt-swse']?.selectedDegree
     ?? null;
 }
 

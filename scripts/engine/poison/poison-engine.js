@@ -121,10 +121,10 @@ export class PoisonEngine {
       requiresAttackExceedsFortitude: !!malkite
     };
     if (resolvedWeapon.actor) {
-      await ActorEngine.updateOwnedItems(resolvedWeapon.actor, [{ _id: resolvedWeapon.id, 'flags.swse.appliedPoison': coating }]);
+      await ActorEngine.updateOwnedItems(resolvedWeapon.actor, [{ _id: resolvedWeapon.id, 'flags.foundryvtt-swse.appliedPoison': coating }]);
     } else {
       // @mutation-exception: world-item - unowned weapon (compendium/world), no owning actor to route through
-      await resolvedWeapon.update({ 'flags.swse.appliedPoison': coating });
+      await resolvedWeapon.update({ 'flags.foundryvtt-swse.appliedPoison': coating });
     }
     await this._postUtilityChat(actor, `<h2>${escapeHtml(resolvedPoison.name)} Applied</h2><p><strong>${escapeHtml(resolvedWeapon.name)}</strong> is coated. The poison will trigger the next time the weapon damages a valid target.</p>`);
     return { success: true, weapon: resolvedWeapon, poison: resolvedPoison, coating };
@@ -224,14 +224,14 @@ export class PoisonEngine {
   static async clearPoison(actor, poisonInstanceId, { reason = 'cleared' } = {}) {
     const current = this._getActivePoisons(actor);
     const next = current.filter(instance => instance.id !== poisonInstanceId);
-    const currentSources = Array.isArray(actor.flags?.swse?.conditionTrack?.poisonSources)
-      ? [...actor.flags.swse.conditionTrack.poisonSources]
+    const currentSources = Array.isArray(actor.flags?.['foundryvtt-swse']?.conditionTrack?.poisonSources)
+      ? [...actor.flags['foundryvtt-swse'].conditionTrack.poisonSources]
       : [];
     const poisonSources = currentSources.filter(source => source.instanceId !== poisonInstanceId);
     await ActorEngine.updateActor(actor, {
-      'flags.swse.activePoisons': next,
+      'flags.foundryvtt-swse.activePoisons': next,
       'system.activePoisons': next,
-      'flags.swse.conditionTrack.poisonSources': poisonSources
+      'flags.foundryvtt-swse.conditionTrack.poisonSources': poisonSources
     });
     if (!next.some(p => p.persistentConditionSource) && !poisonSources.length) {
       await ConditionEngine.setPersistent(actor, false, 'PoisonEngine.clearPoison');
@@ -241,7 +241,7 @@ export class PoisonEngine {
 
   static async applyWeaponPoisonFromAttack({ attacker, target, weapon, damage = 0, attackTotal = null } = {}) {
     if (!attacker || !target || !weapon || Number(damage || 0) <= 0) return null;
-    const explicitCoating = weapon.flags?.swse?.appliedPoison;
+    const explicitCoating = weapon.flags?.['foundryvtt-swse']?.appliedPoison;
     const coating = explicitCoating?.poisonKey ? explicitCoating : this._getIntrinsicWeaponPoisonCoating(attacker, weapon);
     if (!coating?.poisonKey) return null;
     const poison = PoisonRegistry.get(coating.poisonKey);
@@ -265,8 +265,8 @@ export class PoisonEngine {
     if (!coating.intrinsic) {
       const remaining = Math.max(0, Number(coating.remainingTriggers ?? 1) - 1);
       const coatingUpdate = remaining <= 0
-        ? { 'flags.swse.appliedPoison': null }
-        : { 'flags.swse.appliedPoison.remainingTriggers': remaining };
+        ? { 'flags.foundryvtt-swse.appliedPoison': null }
+        : { 'flags.foundryvtt-swse.appliedPoison.remainingTriggers': remaining };
       if (weapon.actor) {
         await ActorEngine.updateOwnedItems(weapon.actor, [{ _id: weapon.id, ...coatingUpdate }]);
       } else {
@@ -294,7 +294,7 @@ export class PoisonEngine {
       };
     }
 
-    const isNaturalWeapon = weapon.flags?.swse?.isNaturalWeapon || weapon.system?.naturalWeapon || /natural weapon|claw|bite|tusk|horn|tail/i.test(String(weapon.name || ''));
+    const isNaturalWeapon = weapon.flags?.['foundryvtt-swse']?.isNaturalWeapon || weapon.system?.naturalWeapon || /natural weapon|claw|bite|tusk|horn|tail/i.test(String(weapon.name || ''));
     if (isNaturalWeapon && this._actorHasAbility(attacker, 'vile-natural-weapons')) {
       return {
         poisonKey: 'sith-poison',
@@ -314,7 +314,7 @@ export class PoisonEngine {
 
   static _isJaggedWeapon(weapon) {
     if (!weapon) return false;
-    const flags = weapon.flags?.swse || {};
+    const flags = weapon.flags?.['foundryvtt-swse'] || {};
     const system = weapon.system || {};
     const traits = [
       flags.sithAlchemyTrait,
@@ -331,7 +331,7 @@ export class PoisonEngine {
 
   static _isVileWeapon(weapon) {
     if (!weapon) return false;
-    const flags = weapon.flags?.swse || {};
+    const flags = weapon.flags?.['foundryvtt-swse'] || {};
     const system = weapon.system || {};
     const traits = [
       flags.sithAlchemyTrait,
@@ -348,7 +348,7 @@ export class PoisonEngine {
 
   static async applyNaturalWeaponPoisonFromAttack({ attacker, target, weapon, damage = 0 } = {}) {
     if (!attacker || !target || !weapon || Number(damage || 0) <= 0) return null;
-    const isNaturalWeapon = weapon.flags?.swse?.isNaturalWeapon || weapon.system?.naturalWeapon || /natural weapon|claw|bite|tusk|horn|tail/i.test(String(weapon.name || ''));
+    const isNaturalWeapon = weapon.flags?.['foundryvtt-swse']?.isNaturalWeapon || weapon.system?.naturalWeapon || /natural weapon|claw|bite|tusk|horn|tail/i.test(String(weapon.name || ''));
     if (!isNaturalWeapon) return null;
     const hasSavripPoison = this._actorHasSpeciesTrait(attacker, 'Mantellian Savrip', 'Poison') || this._actorHasAbility(attacker, 'mantellian-savrip-poison') || this._actorHasAbility(attacker, 'natural-weapon-poison');
     if (!hasSavripPoison) return null;
@@ -408,7 +408,7 @@ export class PoisonEngine {
       if (poisonInstanceId && instance.id !== poisonInstanceId) return instance;
       return { ...instance, exposed: false, exposureEndedAt: Date.now() };
     });
-    await ActorEngine.updateActor(actor, { 'flags.swse.activePoisons': next, 'system.activePoisons': next });
+    await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.activePoisons': next, 'system.activePoisons': next });
     return { success: true, activePoisons: next };
   }
 
@@ -556,8 +556,8 @@ export class PoisonEngine {
         name: `${poison.name} Skill Impairment`,
         icon: 'icons/svg/acid.svg',
         durationRounds: 1,
-        changes: [{ key: 'flags.swse.skillPenalty.poison', ...activeEffectChangeType('override'), value: poison.damage.skillPenalty, priority: 25 }],
-        flags: { swse: { poisonKey: poison.key, skillPenalty: poison.damage.skillPenalty } }
+        changes: [{ key: 'flags.foundryvtt-swse.skillPenalty.poison', ...activeEffectChangeType('override'), value: poison.damage.skillPenalty, priority: 25 }],
+        flags: { 'foundryvtt-swse': { poisonKey: poison.key, skillPenalty: poison.damage.skillPenalty } }
       });
       effects.push('skillPenalty');
     }
@@ -565,8 +565,8 @@ export class PoisonEngine {
       await this._createEffect(targetActor, {
         name: 'Numbing Poison',
         icon: 'icons/svg/paralysis.svg',
-        changes: [{ key: 'flags.swse.defenses.denyDexToReflex', ...activeEffectChangeType('override'), value: true, priority: 25 }],
-        flags: { swse: { poisonKey: poison.key, malkiteTalent: 'Numbing Poison' } }
+        changes: [{ key: 'flags.foundryvtt-swse.defenses.denyDexToReflex', ...activeEffectChangeType('override'), value: true, priority: 25 }],
+        flags: { 'foundryvtt-swse': { poisonKey: poison.key, malkiteTalent: 'Numbing Poison' } }
       });
       effects.push('denyDexToReflex');
     }
@@ -579,7 +579,7 @@ export class PoisonEngine {
       effects.push('darkSideScore');
     }
     if (poison.special?.endTrackEffect) {
-      await ActorEngine.updateActor(targetActor, { [`flags.swse.poisonSpecial.${poison.key}.endTrackEffect`]: poison.special.endTrackEffect });
+      await ActorEngine.updateActor(targetActor, { [`flags.foundryvtt-swse.poisonSpecial.${poison.key}.endTrackEffect`]: poison.special.endTrackEffect });
       effects.push(poison.special.endTrackEffect);
     }
     return effects;
@@ -599,9 +599,9 @@ export class PoisonEngine {
   }
 
   static async _recordPoisonConditionSource(actor, poison, instance, steps) {
-    const sources = Array.isArray(actor.flags?.swse?.conditionTrack?.poisonSources) ? [...actor.flags.swse.conditionTrack.poisonSources] : [];
+    const sources = Array.isArray(actor.flags?.['foundryvtt-swse']?.conditionTrack?.poisonSources) ? [...actor.flags['foundryvtt-swse'].conditionTrack.poisonSources] : [];
     sources.push({ poisonKey: poison.key, poisonName: poison.name, instanceId: instance?.id, steps, timestamp: Date.now() });
-    await ActorEngine.updateActor(actor, { 'flags.swse.conditionTrack.poisonSources': sources });
+    await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.conditionTrack.poisonSources': sources });
   }
 
   static _buildPoisonInstance({ sourceActor, targetActor, poison, delivery, sourceItem, exposed }) {
@@ -639,11 +639,11 @@ export class PoisonEngine {
   static async _upsertPoisonInstance(actor, instance) {
     const current = this._getActivePoisons(actor).filter(p => p.id !== instance.id);
     current.push(instance);
-    await ActorEngine.updateActor(actor, { 'flags.swse.activePoisons': current, 'system.activePoisons': current });
+    await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.activePoisons': current, 'system.activePoisons': current });
   }
 
   static _getActivePoisons(actor) {
-    const fromFlags = actor?.flags?.swse?.activePoisons;
+    const fromFlags = actor?.flags?.['foundryvtt-swse']?.activePoisons;
     const fromSystem = actor?.system?.activePoisons;
     return Array.isArray(fromFlags) ? [...fromFlags] : (Array.isArray(fromSystem) ? [...fromSystem] : []);
   }
@@ -698,13 +698,13 @@ export class PoisonEngine {
 
   static _actorHasSpeciesTrait(actor, speciesName, traitName) {
     const species = `${actor?.system?.species || actor?.system?.race || ''}`;
-    const traits = [actor?.system?.special, actor?.system?.canonicalTraits, actor?.flags?.swse?.speciesTraits].flat().filter(Boolean);
+    const traits = [actor?.system?.special, actor?.system?.canonicalTraits, actor?.flags?.['foundryvtt-swse']?.speciesTraits].flat().filter(Boolean);
     return normalizePoisonKey(species).includes(normalizePoisonKey(speciesName)) || traits.some(t => `${t?.name || t}`.toLowerCase().includes(traitName.toLowerCase()));
   }
 
   static _actorHasAbility(actor, key) {
     const wanted = normalizePoisonKey(key);
-    return Array.from(actor?.items || []).some(item => normalizePoisonKey(item.flags?.swse?.speciesAbilityId || item.flags?.swse?.abilityKey || item.system?.speciesAbility?.id || item.name) === wanted);
+    return Array.from(actor?.items || []).some(item => normalizePoisonKey(item.flags?.['foundryvtt-swse']?.speciesAbilityId || item.flags?.['foundryvtt-swse']?.abilityKey || item.system?.speciesAbility?.id || item.name) === wanted);
   }
 
   static _hasOwnedTalent(actor, name) {
@@ -722,7 +722,7 @@ export class PoisonEngine {
 
   static _poisonFromItem(item) {
     if (!item) return null;
-    const key = item.flags?.swse?.poisonKey || item.system?.key || normalizePoisonKey(item.name);
+    const key = item.flags?.['foundryvtt-swse']?.poisonKey || item.system?.key || normalizePoisonKey(item.name);
     const registered = PoisonRegistry.get(key);
     if (registered) return foundry.utils.deepClone(registered);
     if (item.type === 'poison') {

@@ -47,7 +47,7 @@ for (const acquiredAt of [1, 3, 5]) {
 mode(undefined);
 // provenance of a chargen grant: mode + class-level basis (not the character level) and what was awarded
 {
-  const a = { id: 'a', items: [], flags: { swse: { progressionHistory: {} } }, system: {} };
+  const a = { id: 'a', items: [], flags: { 'foundryvtt-swse': { progressionHistory: {} } }, system: {} };
   const sel = create([{ class: noble, level: 2 }, { class: soldier, level: 3 }], 5);
   const hist = B.withChargenWealthHistory(a, sel, { targetLevel: 5 });
   const w = hist['swse.talent.wealth'];
@@ -57,7 +57,7 @@ mode(undefined);
 }
 // level-up with Wealth owned but NO history: only this level's grant is logged (no fabricated past payouts)
 {
-  const a = { id: 'a', type: 'character', items: [{ type: 'class', name: 'Noble', system: { classId: 'noble', level: 3 } }, wealth], system: { level: 3 }, flags: { swse: { progressionHistory: {} } } };
+  const a = { id: 'a', type: 'character', items: [{ type: 'class', name: 'Noble', system: { classId: 'noble', level: 3 } }, wealth], system: { level: 3 }, flags: { 'foundryvtt-swse': { progressionHistory: {} } } };
   assert.equal(B.computeLevelupWealthGrant(a, { class: noble }, { mode: 'levelup', targetLevel: 4 }), 20000);
   const w = B.withLevelupWealthHistory(a, { class: noble }, { mode: 'levelup', targetLevel: 4 }, 20000)['swse.talent.wealth'];
   assert.deepEqual(w.characterLevelsGranted, [4]); assert.equal(w.grantLog.length, 1);

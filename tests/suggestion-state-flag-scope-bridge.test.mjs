@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-// F-MEN-003: SuggestionStateService addresses actor flags with the legacy 'swse' scope. The actor base class bridges that scope to the
-// canonical 'foundryvtt-swse' namespace on every flag operation, so state is stored canonically; this guards that bridge.
+// F-MEN-003 / owner ruling D-4 (AD-014): the legacy 'swse' flag scope and its actor-base bridge are retired.
+// SuggestionStateService addresses actor flags with the canonical 'foundryvtt-swse' scope directly, and no layer rewrites scopes.
 const base = readFileSync('scripts/actors/base/swse-actor-base.js', 'utf8');
-assert.match(base, /getFlag\(scope, key\) \{\s*if \(scope === 'swse'\) \{\s*const val = super\.getFlag\('foundryvtt-swse', key\);\s*if \(val !== undefined\) \{return val;\}\s*return this\.flags\?\.swse\?\.\[key\];/, 'reads: canonical first, legacy fallback');
-assert.match(base, /async setFlag\(scope, key, value\) \{\s*if \(scope === 'swse'\) \{scope = 'foundryvtt-swse';\}/, 'writes land in the canonical namespace');
-assert.match(base, /async unsetFlag\(scope, key\) \{\s*if \(scope === 'swse'\) \{scope = 'foundryvtt-swse';\}/, 'unset targets the canonical namespace');
+assert.doesNotMatch(base, /scope === 'swse'/, 'the actor base class no longer remaps the legacy scope');
+assert.doesNotMatch(base, /\bgetFlag\(scope, key\)|\bsetFlag\(scope, key, value\)|\bunsetFlag\(scope, key\)/, 'no flag-method overrides remain on the actor base');
+const flags = readFileSync('scripts/utils/flags/swse-flags.js', 'utf8');
+assert.doesNotMatch(flags, /installSwseFlagScopeCompatibility|originalGetFlag|swseCompatibleGetFlag/, 'no Document.prototype scope bridge is installed');
 const svc = readFileSync('scripts/engine/suggestion/SuggestionStateService.js', 'utf8');
-assert.match(svc, /const NS = 'swse';/); assert.doesNotMatch(svc, /\.(setFlag|unsetFlag)\(/, 'the service never writes flags directly; ActorEngine.updateActorFlags -> actor.setFlag (bridged)');
+assert.match(svc, /const NS = 'foundryvtt-swse';/);
+assert.doesNotMatch(svc, /\.(setFlag|unsetFlag)\(/, 'the service never writes flags directly; it uses ActorEngine.updateActorFlags');
 assert.match(svc, /ActorEngine\.updateActorFlags\(actor, NS,/);
-console.log('suggestion state flag scope bridge: ok');
+console.log('suggestion state flag scope: ok');

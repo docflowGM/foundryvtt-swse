@@ -22,7 +22,7 @@ for (const [pid, exp] of Object.entries(fixture)) {
   if (exp.speed !== null && actor.system.speed !== exp.speed) problems.push(`speed ${actor.system.speed} != ${exp.speed}`);
   const langs = [...ctx.ledger.languages.automatic].sort().join(',');
   if (langs !== [...exp.languages].sort().join(',')) problems.push(`languages [${langs}] != [${[...exp.languages].sort()}]`);
-  const natural = actor.items.filter(i => i.flags?.swse?.isNaturalWeapon).length;
+  const natural = actor.items.filter(i => i.flags?.['foundryvtt-swse']?.isNaturalWeapon).length;
   if (natural !== 0 && exp.naturalAttacks === 0) problems.push(`unprinted natural weapons (${natural})`);
   if (problems.length) discrepancies.push([pid, exp.species, problems]);
 

@@ -85,8 +85,8 @@ export function catalogRequirementsOf(row = {}) {
  */
 export function isActorCombatActionGrant(item) {
   if (!item || item.type !== 'combat-action') return false;
-  return item.flags?.swse?.isSpeciesAbility === true
-    || item.flags?.swse?.isActorAbility === true
+  return item.flags?.['foundryvtt-swse']?.isSpeciesAbility === true
+    || item.flags?.['foundryvtt-swse']?.isActorAbility === true
     || item.system?.executionModel === 'actor-special-ability'
     || item.system?.executionModel === 'species-activated-ability';
 }

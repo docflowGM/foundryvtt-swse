@@ -21,7 +21,7 @@ export async function installReadinessEnvironment(names) {
 export function weaponItem(id, { key = PISTOL_KEY, posture = 'STOWED', purpose = null, appendageIds = [], wielded = null, system = {}, flags = {}, name = 'Renamed Thing' } = {}) {
   return {
     id, name, type: 'weapon',
-    flags: { swse: { canonicalWeapon: { identityKey: key }, ...(wielded ? { fireState: { v: 1, wielded } } : {}), ...(flags.swse ?? {}) }, ...Object.fromEntries(Object.entries(flags).filter(([k]) => k !== 'swse')) },
+    flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: key }, ...(wielded ? { fireState: { v: 1, wielded } } : {}), ...(flags['foundryvtt-swse'] ?? {}) }, ...Object.fromEntries(Object.entries(flags).filter(([k]) => k !== 'foundryvtt-swse')) },
     system: { ...REC(posture, purpose, appendageIds), ...system },
   };
 }
@@ -51,7 +51,7 @@ export function readyAllDirected(actor) {
     delete w.system.equipped;
     for (const [ids, grip] of configs) {
       Object.assign(w.system, REC('READIED', 'wield', ids));
-      w.flags = { ...(w.flags ?? {}), swse: { ...(w.flags?.swse ?? {}), fireState: { v: 1, wielded: grip } } };
+      w.flags = { ...(w.flags ?? {}), 'foundryvtt-swse': { ...(w.flags?.['foundryvtt-swse'] ?? {}), fireState: { v: 1, wielded: grip } } };
       const st = readActorEquipmentState(actor, { resolveSpeciesProfile: () => profile });
       const e = st.weapons.find((x) => x.itemId === w.id);
       if (e?.effectivePosture === 'READIED' && !e.pending && !e.gates.length && !st.conflicts.length) break;
@@ -69,7 +69,7 @@ export function readyAllDirected(actor) {
  */
 export function ownAndReady(actor, weapon) {
   if (!actor || !weapon || weapon.type !== 'weapon' || !Array.isArray(actor.items)) return weapon;
-  if (weapon.flags?.swse?.virtual === true && weapon.flags?.swse?.unarmed === true) return weapon; // the virtual unarmed source is never an owned Item
+  if (weapon.flags?.['foundryvtt-swse']?.virtual === true && weapon.flags?.['foundryvtt-swse']?.unarmed === true) return weapon; // the virtual unarmed source is never an owned Item
   if (!actor.items.includes(weapon)) {
     const dup = actor.items.findIndex((i) => i?.id === weapon.id);   // a different object with the same id: this attack source supersedes it
     if (dup >= 0) actor.items.splice(dup, 1, weapon); else actor.items.push(weapon);
@@ -84,15 +84,15 @@ export function ownAndReady(actor, weapon) {
   if (weapon.system?.weaponPosture === 'READIED' && already()) return weapon;   // an established configuration (e.g. a coordinator re-grip) is never overwritten
   const configs = [[['natural-arm-1'], 'one-handed'], [['natural-arm-2'], 'one-handed'], [['natural-arm-1', 'natural-arm-2'], 'two-handed']];
   const snapshot = { system: weapon.system, flags: weapon.flags };
-  const explicitMounted = weapon.flags?.swse?.fireState?.mounted;   // an explicit owned tripod statement (true OR false) is never overridden by the fixture
+  const explicitMounted = weapon.flags?.['foundryvtt-swse']?.fireState?.mounted;   // an explicit owned tripod statement (true OR false) is never overridden by the fixture
   const explicitlyUnmounted = explicitMounted === false;
   const attempt = (mounted = false) => {
     if (mounted && explicitMounted !== undefined) return false;
     for (const [ids, grip] of configs) {
       weapon.system = { ...(weapon.system ?? {}), ...REC('READIED', 'wield', ids) };
-      const fire = { ...(weapon.flags?.swse?.fireState ?? {}), v: 1, wielded: grip };
+      const fire = { ...(weapon.flags?.['foundryvtt-swse']?.fireState ?? {}), v: 1, wielded: grip };
       if (mounted) fire.mounted = true; else if (explicitMounted === undefined) delete fire.mounted;
-      weapon.flags = { ...(weapon.flags ?? {}), swse: { ...(weapon.flags?.swse ?? {}), fireState: fire } };
+      weapon.flags = { ...(weapon.flags ?? {}), 'foundryvtt-swse': { ...(weapon.flags?.['foundryvtt-swse'] ?? {}), fireState: fire } };
       const st = readActorEquipmentState(actor, { resolveSpeciesProfile: () => profile });
       const e = st.weapons.find((x) => x.itemId === weapon.id);
       if (e?.effectivePosture === 'READIED' && !e.pending && !e.gates.length && !st.conflicts.length) return true;

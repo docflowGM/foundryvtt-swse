@@ -90,7 +90,7 @@ let n = 0; const check = (m) => console.log(`PASS ${++n}: ${m}`);
 }
 // 4. Temptation powers are never regained or paid-recovered
 {
-  const tp = { id: 't1', type: 'force-power', name: 'Force Lightning', system: { discarded: true }, flags: { swse: { temptation: { kind: 'power' } } } };
+  const tp = { id: 't1', type: 'force-power', name: 'Force Lightning', system: { discarded: true }, flags: { 'foundryvtt-swse': { temptation: { kind: 'power' } } } };
   const normal = { id: 'n1', type: 'force-power', name: 'Surge', system: { discarded: true }, flags: {} };
   const a = mkActor('jedi3', [tp, normal]);
   assert.equal(isSpentInstance(tp), false);
@@ -115,7 +115,7 @@ let n = 0; const check = (m) => console.log(`PASS ${++n}: ${m}`);
   const intents = a.effects.map(e => e.flags['foundryvtt-swse'].effectIntent.target).sort();
   assert.deepEqual(intents, ['reflex', 'will'], 'paid: two defenses');
   assert.equal(a.system.forcePoints.value, 2, 'exactly one Force Point');
-  const receipts = a.flags.swse.forcePointLedger.receipts;
+  const receipts = a.flags['foundryvtt-swse'].forcePointLedger.receipts;
   assert.equal(receipts.at(-1).abilitySourceRef, 'forcePower:resistForceTwoDefenses');
   assert.equal(receipts.at(-1).state, 'finalized');
   power.system.discarded = false;

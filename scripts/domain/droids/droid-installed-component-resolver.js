@@ -130,16 +130,16 @@ function cleanIdentity(value) {
 function itemHasCredibleDroidPartMetadata(item) {
   return Boolean(
     item?.system?.droidPartId ||
-    item?.flags?.swse?.droidPartId ||
+    item?.flags?.['foundryvtt-swse']?.droidPartId ||
     item?.system?.droidPart?.id ||
     item?.system?.integrated === true ||
-    item?.flags?.swse?.integrated === true ||
+    item?.flags?.['foundryvtt-swse']?.integrated === true ||
     DROID_PART_ITEM_TYPES.has(item?.type)
   );
 }
 
 function itemDroidPartRawId(item) {
-  return item?.system?.droidPartId ?? item?.flags?.swse?.droidPartId ?? item?.system?.droidPart?.id ?? item?.name;
+  return item?.system?.droidPartId ?? item?.flags?.['foundryvtt-swse']?.droidPartId ?? item?.system?.droidPart?.id ?? item?.name;
 }
 
 function itemIsEnabled(item) {

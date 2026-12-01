@@ -11,7 +11,7 @@ import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-sws
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
 import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -90,7 +90,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Sith Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { sithTalent: true, talentName: title, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { sithTalent: true, talentName: title, ...flags } } });
 }
 
 async function chooseTargetActor(title, fallbackLabel = 'target') {
@@ -483,7 +483,7 @@ export class SithTalentActions {
     if (!powerId) return null;
     const power = spent.find(p => p.id === powerId);
     const targetFp = Number(target?.system?.forcePoints?.value ?? 0) || 0;
-    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: power.id, 'system.discarded': false, 'flags.swse.lastRecoverySource': 'drain-force' }], { source: 'drain-force', render: false });
+    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: power.id, 'system.discarded': false, 'flags.foundryvtt-swse.lastRecoverySource': 'drain-force' }], { source: 'drain-force', render: false });
     await ActorEngine.updateActor(target, { 'system.forcePoints.value': Math.max(0, targetFp - 1) }, { source: 'drain-force' });
     await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.drainForce', { encounterId: enc, used: true, recoveredPowerId: power.id, recoveredPowerName: power.name, targetActorId: target.id, usedAt: Date.now() }, { recalc: false });
     return postCard(actor, 'Drain Force', `<p>${esc(actor.name)} reacts after damaging Force-sensitive <strong>${esc(target.name)}</strong>.</p><p><strong>Recovered Force Power:</strong> ${esc(power.name)}.</p><p><strong>${esc(target.name)} Force Points:</strong> ${targetFp} → ${Math.max(0, targetFp - 1)}.</p>`, { targetActorId: target.id, recoveredPowerId: power.id });
@@ -703,7 +703,7 @@ export class SithTalentActions {
       return postCard(actor, 'Stolen Form', `<p>Recorded <strong>${esc(selected)}</strong> as a Stolen Form selection, but the talent document could not be loaded. Add it manually if needed.</p>`, { talentName: selected, manual: true });
     }
     const data = doc.toObject();
-    data.flags = foundry.utils.mergeObject(data.flags ?? {}, { swse: { grantedBy: 'Stolen Form', stolenFormSelection: true, originalTalentId: doc.id, selectedAt: Date.now() } }, { inplace: false, recursive: true });
+    data.flags = foundry.utils.mergeObject(data.flags ?? {}, { 'foundryvtt-swse': { grantedBy: 'Stolen Form', stolenFormSelection: true, originalTalentId: doc.id, selectedAt: Date.now() } }, { inplace: false, recursive: true });
     data.system = foundry.utils.mergeObject(data.system ?? {}, { grantedBy: 'Stolen Form', sourceTalent: 'Stolen Form' }, { inplace: false, recursive: true });
     const created = await ActorEngine.createEmbeddedDocuments(actor, 'Item', [data], { source: 'stolen-form' });
     await ActorEngine.updateActorFlags(actor, NS, `stolenForm.${slug(selected)}`, { talentName: selected, itemId: created?.[0]?.id ?? null, recordedAt: Date.now() }, { recalc: false });

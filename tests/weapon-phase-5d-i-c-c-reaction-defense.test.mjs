@@ -69,17 +69,17 @@ let uid = 0;
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const featId = (slug, book = 'saga-edition-core-rulebook', page = 'p0') => `feat::${book}::${page}::${slug}`;
 // a canonical feat under a deliberately WRONG display name
-const canonFeat = (slug, name = 'Zxq Renamed Label', extra = {}) => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: featId(slug) } } }, ...extra });
-const canonTalent = (slug, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: `swse.talent.${slug.replace(/-/g, '_')}` } } });
+const canonFeat = (slug, name = 'Zxq Renamed Label', extra = {}) => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: featId(slug) } } }, ...extra });
+const canonTalent = (slug, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: `swse.talent.${slug.replace(/-/g, '_')}` } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
 const LS_PROF = canonFeat('weapon-proficiency-lightsabers', 'Wpn Prof LS');
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 let actorSeq = 0;
 const makeActor = (o = {}) => readyAllDirected(makeActorRaw(o));
 const makeActorRaw = ({ id = null, feats = [], items = [], level = 6, type = 'character', size = 'medium', grapple = 8, str = 0 } = {}) => {
   const actor = {
-    id: id ?? `a${++actorSeq}`, name: `Actor${actorSeq}`, type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: id ?? `a${++actorSeq}`, name: `Actor${actorSeq}`, type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, LS_PROF, ...feats, ...items]),
     system: { species: 'Human', bab: 6, level, size, attributes: { str: ab(str), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, hp: { value: 40, max: 40 }, conditionTrack: { current: 0 },
       derived: { speed: { total: 6 }, defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } }, forcePoints: { value: 1, max: 5 },
@@ -135,7 +135,7 @@ const restore = () => {
 const reset = () => { spent.ammo = 0; spent.actions.length = 0; posted = []; damage.length = 0; ctMoves.length = 0; formulas.length = 0; dice.d20 = 16; dice.next = []; dice.map = {}; notes.warn.length = 0; chatPosted.length = 0; };
 const world = (...actors) => { globalThis.game = { combat: null, user: { isGM: true, targets: { first: () => null } }, actors, scenes: { viewed: { tokens: [] } } }; return actors; };
 const setCombat = (round, actors, turnActor = null) => { globalThis.game = { ...(globalThis.game ?? {}), combat: { id: 'c1', started: true, round, turn: 0, combatant: { actor: turnActor ?? actors[0] }, combatants: actors.map((a) => ({ id: `cb-${a.id}`, actor: a })) }, actors, user: { isGM: true, targets: { first: () => null } }, scenes: { viewed: { tokens: [] } } }; };
-const mkT = ({ id = null, size = 'medium', reflex = 12, hp = 40, grapple = 5, type = 'npc' } = {}) => ({ id: id ?? `t${++actorSeq}`, name: `Dummy${actorSeq}`, type, flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; },
+const mkT = ({ id = null, size = 'medium', reflex = 12, hp = 40, grapple = 5, type = 'npc' } = {}) => ({ id: id ?? `t${++actorSeq}`, name: `Dummy${actorSeq}`, type, flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; },
   system: { size, hp: { value: hp, max: hp }, conditionTrack: { current: 0 }, derived: { speed: { total: 6 }, defenses: { reflex: { total: reflex }, fortitude: { total: 12 }, will: { total: 10 } } }, attributes: { str: ab(0) } }, __grapple: grapple });
 const mkMsg = () => { const store = {}; return { id: `m${++uid}`, getFlag: (s, k) => store[`${s}.${k}`] ?? null, setFlag: async (s, k, v) => { store[`${s}.${k}`] = v; }, store }; };
 const wfOf = () => posted.find((p) => p.context?.workflowContext)?.context.workflowContext;
@@ -192,7 +192,7 @@ const reactor = ({ weapons = [], talents = TALENTS(), proficient = true, extra =
   return a;
 };
 const ls = (key, extra = {}) => canon(key, { equipped: true, activated: true, ...extra });
-const counter = (a) => a.__flags['swse.blockDeflectUseState'];
+const counter = (a) => a.__flags['foundryvtt-swse.blockDeflectUseState'];
 const lastMod = () => rolled.at(-1).customModifier;
 const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflect(a); const redirect = (a) => LTA.promptRedirectShot(a);
 
@@ -228,7 +228,7 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
   assert.equal(RR.accruedPenalty({ uses: 2 }), 10); assert.equal(RR.accruedPenalty({ increments: [2, 5] }), 7); assert.deepEqual(RR.withRecordedUse({ uses: 2 }, 2), { increments: [5, 5, 2], uses: 3 });
   assert.deepEqual(RR.withCreditedBackUse({ increments: [2, 2, 5] }), { increments: [2, 2], uses: 2 });
   const w = ls('lightsaber-chassis-crossguard'); const E = reactor({ weapons: [w] }); await block(E);
-  assert.deepEqual(Object.keys(w.flags.swse), ['canonicalWeapon', 'fireState'], 'only the identity and the coordinator-owned grip fixture; no counter is written to the weapon'); assert.deepEqual(w.flags.swse.fireState, { v: 1, wielded: 'one-handed' }); assert.ok(E.__flags['swse.blockDeflectUseState']);
+  assert.deepEqual(Object.keys(w.flags['foundryvtt-swse']), ['canonicalWeapon', 'fireState'], 'only the identity and the coordinator-owned grip fixture; no counter is written to the weapon'); assert.deepEqual(w.flags['foundryvtt-swse'].fireState, { v: 1, wielded: 'one-handed' }); assert.ok(E.__flags['foundryvtt-swse.blockDeflectUseState']);
   ok('the Block / Deflect counter stays with the actor flag (legacy records priced at 5 per use); no counter is written to a weapon');
 }
 
@@ -252,10 +252,10 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
   ok('Crossguard Deflect: flat -2 on all Deflect checks; each Deflect adds the normal 5 to the counter (the -2 increment is Block-only)');
   // 11: no cross-application: a weapon change between reactions never re-prices earlier uses
   const C = reactor({ weapons: [ls('lightsaber-chassis-crossguard'), ls('weapon-lightsaber')] }); resetReaction();
-  plan.chooseId = C.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'lightsaber-chassis-crossguard').id; await block(C);
-  plan.chooseId = C.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'weapon-lightsaber').id; await block(C);
+  plan.chooseId = C.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'lightsaber-chassis-crossguard').id; await block(C);
+  plan.chooseId = C.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'weapon-lightsaber').id; await block(C);
   assert.deepEqual(rolled.map((r) => r.customModifier), [0, -2]); assert.deepEqual(counter(C).increments, [2, 5]);
-  plan.chooseId = C.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'lightsaber-chassis-crossguard').id; await block(C);
+  plan.chooseId = C.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'lightsaber-chassis-crossguard').id; await block(C);
   assert.equal(lastMod(), -7);
   ok('Block and Deflect modifiers do not cross-apply, and switching weapons never re-prices earlier uses (2 then 5 recorded, next Crossguard Block sees -7)');
 }
@@ -300,7 +300,7 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
 // E. DUAL-PHASE (passive contextual defense)                                                                             [points 20-24]
 // ======================================================================================================================================
 {
-  const target = (setting) => { const t = mkT({ reflex: 12 }); const dp = ls('lightsaber-chassis-dual-phase'); t.system.species = 'Human'; t.items = col([dp]); readyAllDirected(t); if (setting) dp.flags.swse.fireState = { ...dp.flags.swse.fireState, v: 1, settingProfile: setting }; return t; };
+  const target = (setting) => { const t = mkT({ reflex: 12 }); const dp = ls('lightsaber-chassis-dual-phase'); t.system.species = 'Human'; t.items = col([dp]); readyAllDirected(t); if (setting) dp.flags['foundryvtt-swse'].fireState = { ...dp.flags['foundryvtt-swse'].fireState, v: 1, settingProfile: setting }; return t; };
   const shooter = withAmmo('weapon-blaster-pistol', 50); const A = makeActor({ items: [shooter] }); noAsk();
   const dcOf = async (t, extra = {}) => { reset(); const r = await rollAttack(A, shooter, { target: t, suppressChat: false, rangeBand: 'short', ...extra }); assert.ok(r); return posted.find((p) => p.context?.workflowContext).context.dc; };
   world(A);
@@ -309,7 +309,7 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
   assert.equal(await dcOf(ext, { adjacent: true }), 10); ok('extended blade + adjacent attacker: -2 Reflex Defense');
   assert.equal(await dcOf(ext, { adjacent: false }), 12); assert.equal(await dcOf(ext, { distance: 'near' }), 12); ok('extended blade + non-adjacent attacker: no penalty');
   assert.equal(ext.system.derived.defenses.reflex.total, 12); ok('the stored Reflex Defense is never changed (the penalty exists only in that attack\'s defense value)');
-  ext.items[0].flags.swse.fireState = { ...ext.items[0].flags.swse.fireState, v: 1, settingProfile: 'default' }; assert.equal(await dcOf(ext, { adjacent: true }), 12); ok('switching back to the default setting removes the penalty');
+  ext.items[0].flags['foundryvtt-swse'].fireState = { ...ext.items[0].flags['foundryvtt-swse'].fireState, v: 1, settingProfile: 'default' }; assert.equal(await dcOf(ext, { adjacent: true }), 12); ok('switching back to the default setting removes the penalty');
   // unobserved adjacency: asked once, an unanswered fact is never read as adjacent
   const ext2 = target('extended'); let asked = ask(async (q) => (/passive-defense/.test(q.id) ? true : null)); assert.equal(await dcOf(ext2), 10); assert.ok(asked.some((id) => /passive-defense:adjacent/.test(id)));
   ask(async () => null); assert.equal(await dcOf(ext2), 12); noAsk();
@@ -384,7 +384,7 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
   const dropOnly = RR.reactionDeclarationOf({ identityKey: 'x', operation: { cannotBeDropped: true } }); assert.deepEqual([RR.disarmProtection(dropOnly).immune, RR.disarmProtection(dropOnly).immuneReason], [true, 'cannot-be-dropped']);
   ok('cannotBeDropped protects against the combat-forced drop exactly like cannotBeDisarmed');
   // 42: mixed holder, item unspecified: asked once per protected weapon; named item: no question
-  const mixed = holder('unmapped::Vibroknucklers', 'weapon-lightsaber'); const bladeId = mixed.items.find((i) => i.flags.swse.canonicalWeapon.identityKey === 'weapon-lightsaber').id; const gloveId = mixed.items.find((i) => i.flags.swse.canonicalWeapon.identityKey === 'unmapped::Vibroknucklers').id;
+  const mixed = holder('unmapped::Vibroknucklers', 'weapon-lightsaber'); const bladeId = mixed.items.find((i) => i.flags['foundryvtt-swse'].canonicalWeapon.identityKey === 'weapon-lightsaber').id; const gloveId = mixed.items.find((i) => i.flags['foundryvtt-swse'].canonicalWeapon.identityKey === 'unmapped::Vibroknucklers').id;
   let asked = ask(async () => true); assert.equal((await atk(mixed, { maneuver: 'disarm' })).r, null); assert.equal(asked.length, 1);
   asked = ask(async () => false); assert.ok((await atk(mixed, { maneuver: 'disarm' })).r); noAsk();
   assert.ok((await atk(mixed, { maneuver: 'disarm', disarmItemId: bladeId })).r); assert.equal((await atk(mixed, { maneuver: 'disarm', disarmItemId: gloveId })).r, null);
@@ -423,7 +423,7 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
   const applyRec = (rec, t, m) => CSE.applyCanonicalSpecialEffects({ special: { records: [rec] }, target: t, attacker: A, weapon: dk, hpBefore: 40, hpAfter: 30, rawAmount: 10, message: m, weaponLabel: 'Darkstick' });
   const out = await applyRec(x.rec, x.t, msg); assert.equal(out.applied[0].result.returned, true); assert.equal(out.applied[0].result.weaponId, dk.id);
   ok('no feat is needed (the wielder owns no return ability): the weapon-native rule fires');
-  assert.equal(A.getFlag?.('swse', 'blockDeflectUseState'), undefined); assert.deepEqual(spent.actions, []); ok('no reaction is consumed and no action is spent');
+  assert.equal(A.getFlag?.('foundryvtt-swse', 'blockDeflectUseState'), undefined); assert.deepEqual(spent.actions, []); ok('no reaction is consumed and no action is spent');
   const again = await applyRec(x.rec, x.t, msg); assert.equal(again.skipped[0].reason, 'already-applied'); assert.equal(dk.system.weaponPosture, 'READIED');
   ok('the return fires once per card (receipt); the owned weapon is neither removed nor unequipped');
   const melee = await throwAt(10, 'melee'); assert.equal(melee.rec, undefined);
@@ -469,8 +469,8 @@ const block = (a) => LTA.promptBlock(a); const deflect = (a) => LTA.promptDeflec
   assert.equal(calls, 1); assert.equal(r.identityKey, 'lightsaber-chassis-guard-shoto'); ok('materially different legal weapons (Crossguard vs Guard Shoto): nothing is picked silently; the player chooses once');
   // 60: exactly ONE weapon executes: the chosen Guard Shoto gives +2 and NOT the Crossguard increment; the Crossguard gives its increment and NOT the +2
   resetReaction(); const B = mk2('lightsaber-chassis-crossguard', 'lightsaber-chassis-guard-shoto');
-  plan.chooseId = B.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'lightsaber-chassis-guard-shoto').id; const o1 = await block(B); assert.deepEqual([o1.weaponModifiers.equipmentBonus, o1.weaponModifiers.increment], [2, 5]);
-  plan.chooseId = B.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'lightsaber-chassis-crossguard').id; const o2 = await block(B); assert.deepEqual([o2.weaponModifiers.equipmentBonus, o2.weaponModifiers.increment], [0, 2]);
+  plan.chooseId = B.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'lightsaber-chassis-guard-shoto').id; const o1 = await block(B); assert.deepEqual([o1.weaponModifiers.equipmentBonus, o1.weaponModifiers.increment], [2, 5]);
+  plan.chooseId = B.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'lightsaber-chassis-crossguard').id; const o2 = await block(B); assert.deepEqual([o2.weaponModifiers.equipmentBonus, o2.weaponModifiers.increment], [0, 2]);
   assert.deepEqual(counter(B).increments, [5, 2]); assert.equal(plan.chooserCalls, 2);
   ok('exactly one reaction weapon executes: the best modifiers of two equipped weapons are never combined');
 }

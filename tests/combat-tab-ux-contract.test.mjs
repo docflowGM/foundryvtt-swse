@@ -156,7 +156,7 @@ test('B6 a multi-profile weapon names the shown profile and says other modes exi
   assert.match(c.profileNote, /Ranged shot/); assert.match(c.profileNote, /\+1 mode/);
 });
 test('B7 NPC statblock-flat attack keeps its published totals (preview-backed card)', async () => {
-  const w = F.readiedWeapon('n1', { key: 'weapon-blaster-pistol', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { swse: { npc: { useFlat: true, flatAttackBonus: 7, flatDamageFormula: '2d6+3' } } } });
+  const w = F.readiedWeapon('n1', { key: 'weapon-blaster-pistol', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged' }, flags: { 'foundryvtt-swse': { npc: { useFlat: true, flatAttackBonus: 7, flatDamageFormula: '2d6+3' } } } });
   const npc = hero([w], 'npc', { bab: 0, level: 3, npcProfile: { mode: 'play', sourceAuthority: 'statblock' } });
   const c = (await both(npc)).loadout.cards[0];
   assert.deepEqual([c.toHitLabel, c.damageFormula, c.damageRangeLabel], ['+7', '2d6+3', '5–15']);
@@ -168,7 +168,7 @@ test('B8 the card numbers equal what the real rollAttack / rollDamage produce fo
   SWSEChat.postRoll = async (p) => { posted.push(p); return {}; };
   AmmoSystem.spendForWorkflow = async () => ({ success: true, spent: false });
   ActionEconomyConsumption.spend = async () => ({ allowed: true, committed: true, rollback: async () => {} });
-  const tgt = { id: 't1', name: 'D', type: 'npc', flags: { swse: {} }, effects: [], items: [], getFlag() {}, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } };
+  const tgt = { id: 't1', name: 'D', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: [], getFlag() {}, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } };
   for (const w of [saber('two-handed'), saber('one-handed'), pistol('p9', ONE)]) {
     const A = hero([w]); const card = (await both(A)).loadout.cards[0];
     formulas.length = 0; posted = [];
@@ -256,7 +256,7 @@ test('D2 statblock-only attacks keep their published numbers and flat roll; no w
   assert.equal(out[0].preview, undefined); assert.equal(out[0].previewBlocked, undefined);
 });
 test('D3 an item-backed NPC attack shows the canonical preview (not the Item fields its Roll no longer uses)', async () => {
-  const w = F.readiedWeapon('n1', { key: 'weapon-blaster-pistol', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged', attackBonus: 99, damage: '9d9' }, flags: { swse: { npc: { useFlat: true, flatAttackBonus: 7, flatDamageFormula: '2d6+3' } } } });
+  const w = F.readiedWeapon('n1', { key: 'weapon-blaster-pistol', wielded: 'one-handed', appendageIds: ONE, system: { weaponCategory: 'ranged', attackBonus: 99, damage: '9d9' }, flags: { 'foundryvtt-swse': { npc: { useFlat: true, flatAttackBonus: 7, flatDamageFormula: '2d6+3' } } } });
   const npc = hero([w], 'npc', { bab: 0, level: 3, npcProfile: { mode: 'play', sourceAuthority: 'statblock' } });
   const previews = await buildLoadoutPreviews(npc);
   const [row] = overlayNpcAttackPreviews([{ name: 'Blaster', itemId: 'n1', attack: '+99', damage: '9d9' }], previews);

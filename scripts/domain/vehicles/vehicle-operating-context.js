@@ -16,13 +16,13 @@
 import { getEffectiveVehicleDerived, getEffectiveVehicleSource } from './vehicle-published-derived.js';
 
 export const VEHICLE_ENVIRONMENT = Object.freeze({ ATMOSPHERE: 'atmosphere', SPACE: 'space', UNKNOWN: 'unknown' });
-export const VEHICLE_ENVIRONMENT_FLAG_PATH = 'flags.swse.vehicleEnvironment';
+export const VEHICLE_ENVIRONMENT_FLAG_PATH = 'flags.foundryvtt-swse.vehicleEnvironment';
 const STATES = new Set([VEHICLE_ENVIRONMENT.ATMOSPHERE, VEHICLE_ENVIRONMENT.SPACE]);
 const finite = v => typeof v === 'number' && Number.isFinite(v);
 const raw = actor => (typeof actor?.toObject === 'function' ? actor.toObject() : actor);
 
 export function readVehicleEnvironment(actor) {
-  const s = raw(actor)?.flags?.swse?.vehicleEnvironment?.state;
+  const s = raw(actor)?.flags?.['foundryvtt-swse']?.vehicleEnvironment?.state;
   return STATES.has(s) ? s : VEHICLE_ENVIRONMENT.UNKNOWN;
 }
 
@@ -30,7 +30,7 @@ export function readVehicleEnvironment(actor) {
 export function planEnvironmentChange(actor, { state, user, reason = '', at = null } = {}) {
   if (user?.isGM !== true) return { ok: false, reasons: ['GM_REQUIRED'] };
   if (!STATES.has(state) && state !== VEHICLE_ENVIRONMENT.UNKNOWN) return { ok: false, reasons: ['ENVIRONMENT_STATE_INVALID'] };
-  const prior = raw(actor)?.flags?.swse?.vehicleEnvironment ?? {};
+  const prior = raw(actor)?.flags?.['foundryvtt-swse']?.vehicleEnvironment ?? {};
   const entry = { state, setBy: user.id ?? null, reason: String(reason ?? ''), at };
   return { ok: true, update: { [VEHICLE_ENVIRONMENT_FLAG_PATH]: { state, setBy: entry.setBy, at, history: [...(prior.history ?? []), entry].slice(-20) } } };
 }

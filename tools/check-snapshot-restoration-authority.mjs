@@ -308,7 +308,7 @@ function checkSafetySnapshotNeverPersisted(violations) {
     });
     return;
   }
-  if (/flags\.foundryvtt-swse\.snapshots['"]?\s*[:=][^=]/.test(source) || /flags\.swse\.snapshots['"]?\s*[:=][^=]/.test(source)) {
+  if (/flags\.foundryvtt-swse\.snapshots['"]?\s*[:=][^=]/.test(source) || /flags\.foundryvtt-swse\.snapshots['"]?\s*[:=][^=]/.test(source)) {
     violations.push({
       file: relative(SNAPSHOT_SERVICE),
       check: 'safety-snapshot-not-persisted',

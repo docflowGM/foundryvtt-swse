@@ -40,8 +40,8 @@ export function verifyFeats(io, opts = {}) {
   for (const d of docs) {
     const c = byId.get(d._id);
     if (!c) continue;
-    const st = d.flags?.swse?.canonicalFeat;
-    if (st?.identityKey !== c.identityKey || st?.canonicalId !== c.canonicalId) errs.push(`feat ${d.name}: missing/wrong flags.swse.canonicalFeat identity stamp`);
+    const st = d.flags?.['foundryvtt-swse']?.canonicalFeat;
+    if (st?.identityKey !== c.identityKey || st?.canonicalId !== c.canonicalId) errs.push(`feat ${d.name}: missing/wrong flags.foundryvtt-swse.canonicalFeat identity stamp`);
     const tags = d.system?.semanticTags ?? [];
     if (JSON.stringify(tags) !== JSON.stringify(c.semantic.finalTags)) errs.push(`feat ${d.name}: system.semanticTags differ from the certified assignment`);
     else semantic++;
@@ -101,7 +101,7 @@ export function verifyWeapons(io, opts = {}) {
   const { files } = attempt(errs, 'weapon generator', () => buildProduction(corpus), { files: {} });
   for (const [f, t] of Object.entries(files)) if (!io.exists(f) || io.read(f) !== t) errs.push(`generated weapon output ${f} differs from data/canonical/weapons.json (hand-edited or stale)`);
   const master = lines(io.read(MASTER_PACK)).map((l) => JSON.parse(l));
-  const weaponDocs = master.filter((d) => d.flags?.swse?.canonicalWeapon);
+  const weaponDocs = master.filter((d) => d.flags?.['foundryvtt-swse']?.canonicalWeapon);
   const packIds = weaponDocs.map((d) => d._id);
   if (new Set(packIds).size !== packIds.length) errs.push('weapon pack: duplicate _id');
   for (const id of ids) if (!packIds.includes(id)) errs.push(`weapon pack: missing canonical weapon ${id}`);
@@ -109,7 +109,7 @@ export function verifyWeapons(io, opts = {}) {
   const byId = new Map(corpus.identities.map((x) => [x.production.id, x]));
   for (const d of weaponDocs) {
     const c = byId.get(d._id);
-    if (c && d.flags.swse.canonicalWeapon.identityKey !== c.identityKey) errs.push(`weapon ${d.name}: lost/changed identity stamp`);
+    if (c && d.flags['foundryvtt-swse'].canonicalWeapon.identityKey !== c.identityKey) errs.push(`weapon ${d.name}: lost/changed identity stamp`);
     if (c && d.name !== c.canonicalName) errs.push(`weapon ${d.name}: name differs from canonical name`);
   }
   const retiredIds = new Set(corpus.retiredProductionRecords.map((r) => r.oldId));

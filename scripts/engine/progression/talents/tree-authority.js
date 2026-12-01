@@ -239,7 +239,7 @@ export function getActorCustomForceTraditions(actor) {
     actor?.system?.customForceTraditions,
     actor?.system?.progression?.customForceTraditions,
     actor?.flags?.['foundryvtt-swse']?.customForceTraditions,
-    actor?.flags?.swse?.customForceTraditions,
+    actor?.flags?.['foundryvtt-swse']?.customForceTraditions,
   ];
 
   for (const source of sources) {
@@ -266,9 +266,9 @@ export function getActorForceTraditions(actor) {
   addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTradition, values);
   addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTraditions, values);
   addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.adoptedForceTraditions, values);
-  addForceTraditionValue(actor?.flags?.swse?.forceTradition, values);
-  addForceTraditionValue(actor?.flags?.swse?.forceTraditions, values);
-  addForceTraditionValue(actor?.flags?.swse?.adoptedForceTraditions, values);
+  addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTradition, values);
+  addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.forceTraditions, values);
+  addForceTraditionValue(actor?.flags?.['foundryvtt-swse']?.adoptedForceTraditions, values);
   for (const custom of getActorCustomForceTraditions(actor)) {
     addForceTraditionValue([custom.value, custom.name, custom.label], values);
   }

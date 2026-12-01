@@ -35,12 +35,12 @@ function skillLabelFor(skillSlug = '', explicitLabel = '') {
 
 function rollTotalFromMessage(message = {}) {
   const roll = message?.rolls?.[0];
-  return numberOrNull(roll?.total ?? message?.flags?.swse?.total ?? message?.flags?.swse?.rollTotal);
+  return numberOrNull(roll?.total ?? message?.flags?.['foundryvtt-swse']?.total ?? message?.flags?.['foundryvtt-swse']?.rollTotal);
 }
 
 function normalizeRollContext(input = {}) {
   const message = input.message ?? null;
-  const flags = message?.flags?.swse ?? message?.flags?.foundryvttSwse ?? {};
+  const flags = message?.flags?.['foundryvtt-swse'] ?? message?.flags?.foundryvttSwse ?? {};
   const skillSlug = cleanString(input.skillSlug ?? flags.skillKey ?? flags.skillSlug ?? flags.skill ?? flags.rollData?.skill);
   const total = numberOrNull(input.total ?? flags.total ?? flags.rollTotal ?? rollTotalFromMessage(message));
   const actor = input.actor ?? (flags.actorId ? globalThis.game?.actors?.get?.(flags.actorId) : null);
@@ -104,7 +104,7 @@ async function createReviewMessage({ content, actor = null, rollContext = {}, ch
   const whisper = gmUserIds();
   // F-SKL-005: posted through SWSEChat (the single chat authority); speaker comes from the actor, whispered to the GMs
   const flags = {
-      swse: {
+      'foundryvtt-swse': {
         skillChallengeReviewCard: true,
         skillChallengeRollContext: {
           actorId: rollContext.actorId,
@@ -186,7 +186,7 @@ export class SkillChallengeRollAdapter {
 
     const action = cleanString(button?.dataset?.skillChallengeChatAction);
     const challengeId = cleanString(button?.dataset?.challengeId);
-    const flags = message?.flags?.swse ?? {};
+    const flags = message?.flags?.['foundryvtt-swse'] ?? {};
     const rollContext = normalizeRollContext(flags.skillChallengeRollContext ?? {});
     const challenge = await SkillChallengeStore.getById(challengeId);
 
@@ -228,8 +228,8 @@ export class SkillChallengeRollAdapter {
     if (!message?.id) return;
     try {
       await message.update?.({
-        'flags.swse.skillChallengeReviewResolved': true,
-        'flags.swse.skillChallengeReviewResolution': {
+        'flags.foundryvtt-swse.skillChallengeReviewResolved': true,
+        'flags.foundryvtt-swse.skillChallengeReviewResolution': {
           ...resolution,
           resolvedBy: globalThis.game?.user?.id ?? '',
           resolvedAt: new Date().toISOString()

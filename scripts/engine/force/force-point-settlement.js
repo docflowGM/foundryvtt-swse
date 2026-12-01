@@ -9,7 +9,7 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 export async function settleForcePointReceipt(actor, receipt, mode) {
   const wantState = mode === 'finalize' ? 'finalized' : 'rolled-back';
-  const stateNow = () => (actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {}).receipts
+  const stateNow = () => (actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {}).receipts
     ?.find?.((r) => r.receiptId === receipt.receiptId)?.state;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {

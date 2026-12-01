@@ -152,7 +152,7 @@ export class ModifierEngine {
       conditionTrack: actor?.system?.conditionTrack ?? null,
       customModifiers: actor?.system?.customModifiers ?? null,
       systemActiveEffects: actor?.system?.activeEffects ?? null,
-      flagsSwse: actor?.flags?.swse ?? null,
+      flagsSwse: actor?.flags?.['foundryvtt-swse'] ?? null,
       flagsSystem: actor?.flags?.['foundryvtt-swse'] ?? null,
       talentFlags: actor?.system?.talentFlags ?? null,
       armorProficiencies: actor?.system?.proficiencies?.armor ?? actor?.system?.armorProficiencies ?? null
@@ -173,10 +173,10 @@ export class ModifierEngine {
         item?.system?.isEquipped ?? '',
         item?.system?.readied ?? '',
         item?.system?.equippable?.equipped ?? '',
-        item?.flags?.swse?.equipped ?? '',
+        item?.flags?.['foundryvtt-swse']?.equipped ?? '',
         item?.system?.weaponPosture ?? '',
         JSON.stringify(item?.system?.weaponOccupancy ?? ''),
-        JSON.stringify(item?.flags?.swse?.fireState?.wielded ?? ''),
+        JSON.stringify(item?.flags?.['foundryvtt-swse']?.fireState?.wielded ?? ''),
         item?.system?.activated ?? item?.system?.active ?? '',
         item?.system?.quantity ?? '',
         item?.system?.uses?.value ?? item?.system?.ammo?.value ?? ''
@@ -1006,7 +1006,7 @@ export class ModifierEngine {
     try {
       // PHASE 4: Consume canonical background state from Phase 3 materialization
       // Occupation backgrounds grant +2 competence bonus to untrained checks with relevant skills
-      const occupationBonuses = actor.flags?.swse?.occupationUntrainedBonuses || [];
+      const occupationBonuses = actor.flags?.['foundryvtt-swse']?.occupationUntrainedBonuses || [];
 
       for (const bonus of occupationBonuses) {
         if (!bonus || typeof bonus.value !== 'number' || !Array.isArray(bonus.applicableSkills)) {
@@ -1047,7 +1047,7 @@ export class ModifierEngine {
       }
 
       // PHASE 4: Collect any other background bonuses (generic bonus structure)
-      const backgroundBonuses = actor.flags?.swse?.backgroundBonuses || {};
+      const backgroundBonuses = actor.flags?.['foundryvtt-swse']?.backgroundBonuses || {};
 
       // Process untrained bonuses
       const untrainedBonuses = backgroundBonuses.untrained || [];
@@ -1089,7 +1089,7 @@ export class ModifierEngine {
       // ._mergeBonuses() now collapses a background's duplicate
       // mechanicalEffect/specialAbilities representation of the same grant
       // into one ledger entry at the source, but this reads a persisted
-      // actor flag (flags.swse.backgroundBonuses), not a freshly-built
+      // actor flag (flags.foundryvtt-swse.backgroundBonuses), not a freshly-built
       // ledger -- an actor whose backgrounds were materialized before that
       // fix landed can still carry an already-persisted duplicate pair. The
       // two representations don't necessarily agree on every field (the

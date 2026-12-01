@@ -127,7 +127,7 @@ export function validateAcquisition({ actor, item, isGM = false, user = null, no
  */
 export async function recordAcquisitionEvidence({ actor, acquisition, engine, itemType = null, itemName = null } = {}) {
   if (!actor || !acquisition?.sourceSession || !acquisition.slotType) return { certified: false, reason: 'no-slot-context' };
-  const stamped = Array.from(actor?.items ?? []).find(i => (i?.system?.acquisition?.sourceSession ?? i?.flags?.swse?.progression?.sourceSession) === acquisition.sourceSession);
+  const stamped = Array.from(actor?.items ?? []).find(i => (i?.system?.acquisition?.sourceSession ?? i?.flags?.['foundryvtt-swse']?.progression?.sourceSession) === acquisition.sourceSession);
   if (!stamped) return { certified: false, reason: 'item-not-found' };
   // Real post-commit verification: THIS drop's item must exist as a persisted item stamped with this
   // acquisition's session id (not merely an older same-name item).

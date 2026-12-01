@@ -62,8 +62,8 @@ function getBuildPlanTotalLevel(actor, totalLevel = null, classLevels = null) {
 function getForcePointBaseForBuildPlan(actor = null, selectedClass = null, classLevels = null) {
     let highestBase = 5;
 
-    if (actor?.getFlag?.('swse', 'hasBase7FP') || actor?.flags?.swse?.hasBase7FP) highestBase = Math.max(highestBase, 7);
-    if (actor?.getFlag?.('swse', 'hasPrestigeFPBonus') || actor?.flags?.swse?.hasPrestigeFPBonus) highestBase = Math.max(highestBase, 6);
+    if (actor?.getFlag?.('foundryvtt-swse', 'hasBase7FP') || actor?.flags?.['foundryvtt-swse']?.hasBase7FP) highestBase = Math.max(highestBase, 7);
+    if (actor?.getFlag?.('foundryvtt-swse', 'hasPrestigeFPBonus') || actor?.flags?.['foundryvtt-swse']?.hasPrestigeFPBonus) highestBase = Math.max(highestBase, 6);
 
     const inspectClass = (entry) => {
         const classDef = resolveForcePointClassDefinition(entry);

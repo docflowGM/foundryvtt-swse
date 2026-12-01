@@ -34,10 +34,10 @@ export class VehicleImportEngine {
     if(options.mode && options.mode!=='replace')
       throw new Error('UNIVERSAL_VEHICLE_SOURCE_REPLACE_ONLY');
 
-    const universal=sourceActor.flags?.swse?.universalVehicleSource;
+    const universal=sourceActor.flags?.['foundryvtt-swse']?.universalVehicleSource;
     if(!universal)throw new Error('UNIVERSAL_VEHICLE_SOURCE_REQUIRED');
     const printed=universal.source;
-    const evidence=sourceActor.flags?.swse?.canonicalPublication;
+    const evidence=sourceActor.flags?.['foundryvtt-swse']?.canonicalPublication;
     const system=sourceActor.system;
     const key=printed?.identity?.sourceEntryKey;
     const id=sourceActor.id??sourceActor._id;
@@ -79,8 +79,8 @@ export class VehicleImportEngine {
       name:sourceActor.name,
       img:sourceActor.img,
       system:duplicate(system),
-      'flags.swse.canonicalPublication':duplicate(evidence),
-      'flags.swse.universalVehicleSource':duplicate(universal)
+      'flags.foundryvtt-swse.canonicalPublication':duplicate(evidence),
+      'flags.foundryvtt-swse.universalVehicleSource':duplicate(universal)
     };
   }
 

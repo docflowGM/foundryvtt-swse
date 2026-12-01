@@ -455,7 +455,7 @@ export class SkillFeatResolver {
       actor,
       content,
       rolls: [newRoll.toJSON()],
-      flags: { swse: { skillReroll: true, sourceName, skillKey, outcome, originalTotal, finalTotal } }
+      flags: { 'foundryvtt-swse': { skillReroll: true, sourceName, skillKey, outcome, originalTotal, finalTotal } }
     });
 
     return { actor, message, skillKey, sourceName, originalTotal, newRoll, finalTotal, outcome };

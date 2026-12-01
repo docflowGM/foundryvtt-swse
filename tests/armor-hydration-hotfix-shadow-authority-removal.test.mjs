@@ -93,7 +93,7 @@ function proficiencyFeat(type) {
 function actorWith(items, dexBase, { miscExtra = 0, pinned = false } = {}) {
   return {
     type: 'character', items,
-    effects: pinned ? [{ flags: { swse: { grappleState: { state: 'pinned', sourceId: 'attacker-1' } } } }] : [],
+    effects: pinned ? [{ flags: { 'foundryvtt-swse': { grappleState: { state: 'pinned', sourceId: 'attacker-1' } } } }] : [],
     system: {
       attributes: { dex: { base: dexBase, racial: 0, enhancement: 0, temp: 0 } },
       abilities: {},

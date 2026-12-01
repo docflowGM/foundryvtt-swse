@@ -39,7 +39,7 @@ export async function executeOfficerShareTalentTransaction({
     }
     touched.push(officer);
     await actorEngine.applyMutationPlan(officer,{
-      set:{'flags.swse.classFeatures.officer.dailyShares':usage},
+      set:{'flags.foundryvtt-swse.classFeatures.officer.dailyShares':usage},
     },{source:'OfficerShareTalentService.activate.usage',transactional:true});
     validateBeforeSpend();
     const spent=await spendStandardAction();

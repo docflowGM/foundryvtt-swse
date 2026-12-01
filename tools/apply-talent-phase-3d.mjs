@@ -89,7 +89,7 @@ export function detect3DState(manifest, talents) {
  * Embedded-actor snapshot refresh. Only canonical snapshot + source-identity fields are copied from the surviving
  * record; the embedded item's own _id, sort, ownership, effects, tags, class and every unrelated flag are preserved.
  * ---------------------------------------------------------------------------------------------- */
-export const SNAPSHOT_FIELDS = ['name', 'system.prerequisites', 'system.benefit', 'system.description', 'system.summary', 'system.source', 'system.page', 'system.treeId', 'system.talent_tree', 'system.tree', 'system.category', 'system.class', 'flags.swse.id', 'flags.core.sourceId'];
+export const SNAPSHOT_FIELDS = ['name', 'system.prerequisites', 'system.benefit', 'system.description', 'system.summary', 'system.source', 'system.page', 'system.treeId', 'system.talent_tree', 'system.tree', 'system.category', 'system.class', 'flags.foundryvtt-swse.id', 'flags.core.sourceId'];
 export function refreshSnapshot(item, survivor, survivorTree, targetPack = 'talents', classNameOf = id => id) {
   const sys = (item.system ??= {});
   const s = survivor.system ?? {};
@@ -108,9 +108,9 @@ export function refreshSnapshot(item, survivor, survivorTree, targetPack = 'tale
     if ('tree' in sys) sys.tree = survivorTree.name;
   }
   item.flags ??= {};
-  const swseId = survivor.flags?.swse?.id;
-  if (swseId) { item.flags.swse ??= {}; item.flags.swse.id = swseId; }
-  else if (item.flags.swse && 'id' in item.flags.swse) delete item.flags.swse.id;
+  const swseId = survivor.flags?.['foundryvtt-swse']?.id;
+  if (swseId) { item.flags['foundryvtt-swse'] ??= {}; item.flags['foundryvtt-swse'].id = swseId; }
+  else if (item.flags['foundryvtt-swse'] && 'id' in item.flags['foundryvtt-swse']) delete item.flags['foundryvtt-swse'].id;
   item.flags.core ??= {};
   item.flags.core.sourceId = sourceIdFor(targetPack, survivor._id);
   return item;
@@ -141,14 +141,14 @@ export function applyCanonicalPrerequisiteRepoints(manifest, talents, derived = 
   return touched;
 }
 
-/** Runtime identities (production ids and flags.swse.id values no surviving canonical record carries) of every record leaving the canonical pack. */
+/** Runtime identities (production ids and flags.foundryvtt-swse.id values no surviving canonical record carries) of every record leaving the canonical pack. */
 export function retiredIdentities(manifest, talentsBefore, canonicalAfter) {
   const beforeById = new Map(talentsBefore.map(t => [t._id, t]));
-  const carriedAfter = new Set(canonicalAfter.map(t => t.flags?.swse?.id).filter(Boolean));
+  const carriedAfter = new Set(canonicalAfter.map(t => t.flags?.['foundryvtt-swse']?.id).filter(Boolean));
   const dead = new Set();
   for (const r of manifest.records.filter(x => REMOVING.has(x.finalDisposition))) {
     dead.add(r.productionId);
-    const sid = beforeById.get(r.productionId)?.flags?.swse?.id;
+    const sid = beforeById.get(r.productionId)?.flags?.['foundryvtt-swse']?.id;
     if (sid && !carriedAfter.has(sid)) dead.add(sid);
   }
   return [...dead].sort();
@@ -521,7 +521,7 @@ export function buildReport(input, p, verification, root = ROOT) {
       note: 'Not loaded by any canonical talent engine; must never be presented as official SWSE content.'
     },
     followUps: [
-      'Structured talent prerequisites are only evaluated when a talent has no prerequisite text; all five repointed records have text, so the leaves are identity data. The survivors c67cbd59abd1cc53 (Bounty Hunter Notorious) and 9e4345faaaa94dd8 (Dastardly Strike) carry no flags.swse.id, so the production _id is stored; giving them runtime ids (or a uuid leaf) would make id-path resolution effective and is a separate canonical-record decision.',
+      'Structured talent prerequisites are only evaluated when a talent has no prerequisite text; all five repointed records have text, so the leaves are identity data. The survivors c67cbd59abd1cc53 (Bounty Hunter Notorious) and 9e4345faaaa94dd8 (Dastardly Strike) carry no flags.foundryvtt-swse.id, so the production _id is stored; giving them runtime ids (or a uuid leaf) would make id-path resolution effective and is a separate canonical-record decision.',
       'Add the six KEEP records and the Ranged Disarm correction to the canonical corpus through the Phase 2 → canonical → manifest chain (CANONICAL_CORPUS_ADDITION).'
     ],
     verification: { passed: verification.filter(v => v.ok).length, failed: verification.filter(v => !v.ok).length, results: verification }
@@ -635,7 +635,7 @@ export function verifyPostState(st, { exact = false, root = ROOT, scan = true } 
   check('derived talents.fixed.json mirrors carry no leaving id', DERIVED_FILES.every(rel => !leaving.some(r => (st.texts[rel === DERIVED_FILES[0] ? 'derivedGenerated' : 'derivedFixes'] ?? '').includes(`"${r.productionId}"`))));
 
   const packNames = new Map(st.systemJson.packs.map(p => [p.name, p]));
-  check('system.json registers both homebrew packs as noncanonical Item compendia, and the canonical packs still exist', packNames.has(HOMEBREW.talentsPack) && packNames.has(HOMEBREW.treesPack) && packNames.get(HOMEBREW.talentsPack).flags?.swse?.noncanonical === true && packNames.get(HOMEBREW.talentsPack).path === 'packs/talents-homebrew' && packNames.has('talents') && packNames.has('talent_trees') && /Homebrew/.test(packNames.get(HOMEBREW.talentsPack).label));
+  check('system.json registers both homebrew packs as noncanonical Item compendia, and the canonical packs still exist', packNames.has(HOMEBREW.talentsPack) && packNames.has(HOMEBREW.treesPack) && packNames.get(HOMEBREW.talentsPack).flags?.['foundryvtt-swse']?.noncanonical === true && packNames.get(HOMEBREW.talentsPack).path === 'packs/talents-homebrew' && packNames.has('talents') && packNames.has('talent_trees') && /Homebrew/.test(packNames.get(HOMEBREW.talentsPack).label));
 
   if (scan) {
     const res = scanResidualReferences({ root, manifest });

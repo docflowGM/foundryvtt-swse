@@ -13,9 +13,9 @@ globalThis.game = { user: { id: 'u1' } };
 const created = [];
 globalThis.ChatMessage = { create: async (d) => { created.push(d); return d; }, getSpeaker: ({ actor } = {}) => ({ alias: actor?.name ?? 'none' }) };
 const { SWSEChat } = await import('../scripts/chat/swse-chat.js');
-await SWSEChat.postHTML({ actor: { name: 'Ana' }, content: '<p>x</p>', rolls: [{ total: 9 }], flavor: 'Species Reroll: Stealth', flags: { swse: { skillReroll: true } } });
+await SWSEChat.postHTML({ actor: { name: 'Ana' }, content: '<p>x</p>', rolls: [{ total: 9 }], flavor: 'Species Reroll: Stealth', flags: { 'foundryvtt-swse': { skillReroll: true } } });
 const m = created[0];
-assert.equal(m.flavor, 'Species Reroll: Stealth'); assert.deepEqual(m.rolls, [{ total: 9 }]); assert.equal(m.flags.swse.skillReroll, true); assert.equal(m.speaker.alias, 'Ana'); assert.equal(m.user, 'u1');
+assert.equal(m.flavor, 'Species Reroll: Stealth'); assert.deepEqual(m.rolls, [{ total: 9 }]); assert.equal(m.flags['foundryvtt-swse'].skillReroll, true); assert.equal(m.speaker.alias, 'Ana'); assert.equal(m.user, 'u1');
 for (const f of ['scripts/combat/systems/grappling-system.js', 'scripts/combat/systems/enhanced-combat-system.js', 'scripts/engine/combat/ui/CombatUIAdapter.js', 'scripts/rolls/roll-config.js', 'scripts/combat/rolls/enhanced-rolls.js', 'scripts/engine/skills/skill-feat-resolver.js', 'scripts/species/species-reroll-handler.js', 'scripts/engine/feats/grapple-feat-actions.js']) {
   const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
   assert.doesNotMatch(src, /\bcreateChatMessage\s*\(/, `${f} no longer calls the createChatMessage wrapper`);

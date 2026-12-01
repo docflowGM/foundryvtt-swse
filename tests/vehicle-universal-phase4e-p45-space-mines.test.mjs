@@ -18,22 +18,22 @@ RollEngine.safeRoll = async f => ({ total: 10 + Number(/\+\s*(-?\d+)/.exec(f)?.[
 const none = r => assert.deepEqual([r.detonated.length, r.pending.length], [0, 0]);
 
 const GM = { isGM: true, id: 'gm1' }, PLAYER = { isGM: false, id: 'p1' };
-const ship = (id, hp = 400, size = 'medium', reflex = 15) => ({ id, type: 'vehicle', name: id, system: { size, hp: { value: hp, max: 400 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: reflex } }, damageThreshold: 999, damage: { threshold: 999, reduction: 0 }, hp: { value: hp, max: 400 }, shield: { current: 0, stored: false } } }, flags: { swse: {} }, effects: [], items: [], getFlag() { return undefined; }, setFlag: async () => {} });
+const ship = (id, hp = 400, size = 'medium', reflex = 15) => ({ id, type: 'vehicle', name: id, system: { size, hp: { value: hp, max: 400 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: reflex } }, damageThreshold: 999, damage: { threshold: 999, reduction: 0 }, hp: { value: hp, max: 400 }, shield: { current: 0, stored: false } } }, flags: { 'foundryvtt-swse': {} }, effects: [], items: [], getFlag() { return undefined; }, setFlag: async () => {} });
 const tok = (actor, col, row, w = 1, h = 1) => ({ id: `t-${actor.id}`, actor, x: col * 100, y: row * 100, width: w, height: h });
 function sceneWith(tokens = []) {
-  const scene = { id: 's1', grid: { size: 100 }, flags: { swse: {} }, tokens, fail: false,
+  const scene = { id: 's1', grid: { size: 100 }, flags: { 'foundryvtt-swse': {} }, tokens, fail: false,
     async update(d) { if (scene.fail) throw new Error('scene write failed'); for (const [k, v] of Object.entries(d)) { const parts = k.split('.'); let o = scene; for (const q of parts.slice(0, -1)) o = (o[q] ??= {}); const last = parts.at(-1); if (last.startsWith('-=')) delete o[last.slice(2)]; else o[last.replace(/^==/, '')] = structuredClone(v); } } };
   globalThis.canvas.scene = scene; return scene;
 }
 async function minelauncher(id = 'space-mine-launcher', mount = 'turret-1') {
   const w = await install(id, null, mount);
   const { vehicle, owner } = state();
-  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags.swse.vehicleInstalledWeapon.installId, units: 6 })).success, true);
+  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId, units: 6 })).success, true);
   await VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
   state().vehicle.getActiveTokens = () => [{ document: { x: 300, y: 100, width: 1, height: 1, parent: { id: 's1' } } }];
   return w;
 }
-const ledgerOf = w => { const { vehicle } = state(); return vehicle.flags.swse.vehicleAmmunition[w.flags.swse.vehicleInstalledWeapon.installId]; };
+const ledgerOf = w => { const { vehicle } = state(); return vehicle.flags['foundryvtt-swse'].vehicleAmmunition[w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId]; };
 
 test('GEOMETRY and statistics: a mine is deployed in a square; any square a hull occupies counts; the printed statistics', () => {
   assert.deepEqual(squareOfToken({ document: { x: 350, y: 120 } }, 100), { col: 3, row: 1 });

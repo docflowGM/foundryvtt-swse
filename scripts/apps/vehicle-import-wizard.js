@@ -210,7 +210,7 @@ export class VehicleImportWizard extends HandlebarsApplicationMixin(ApplicationV
     const system = document?.system || entry.raw?.system || {};
     // Advisory only: exact observed legacy pack ID/name is not certified
     // source provenance and MUST NOT alter the imported Actor.
-    const universal = document?.flags?.swse?.universalVehicleSource?.source ?? null;
+    const universal = document?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source ?? null;
     const cp21Advisory = universal ? null : inspectCP21LegacyPackCandidate({
       packName: entry.packName,
       documentId: entry.documentId,
@@ -298,7 +298,7 @@ export class VehicleImportWizard extends HandlebarsApplicationMixin(ApplicationV
       });
       // Legacy-only diagnostic probes are inapplicable to the new canonical
       // publication actors. They cannot issue weapon authority or receipts.
-      if (!this.state.selectedDocument.flags?.swse?.universalVehicleSource) {
+      if (!this.state.selectedDocument.flags?.['foundryvtt-swse']?.universalVehicleSource) {
         // CP9C: inspect the RESULT of a real controlled import. This is
         // diagnostics only and MUST NOT create an editable actor stock flag
         // or register a trusted weapon group. Other import paths remain unbound.

@@ -23,7 +23,7 @@ const prPack = { ...json('data/mentor-survey/prestige.json'), q1q3: json('data/m
 const manifest = json('data/mentor-survey/release-manifest.json');
 const [K1, K2, K3] = ['accuracy', 'evasion', 'tacticalAwareness']; // all three are ledger methods
 
-const it = (type, name, extra = {}) => ({ type, name, id: `${type}-${name}`, system: {}, flags: { swse: { canonicalTalent: { canonicalId: `c.${name}` } } }, ...extra });
+const it = (type, name, extra = {}) => ({ type, name, id: `${type}-${name}`, system: {}, flags: { 'foundryvtt-swse': { canonicalTalent: { canonicalId: `c.${name}` } } }, ...extra });
 const actor = (items, skills = {}) => ({ items: [it('class', 'Soldier', { system: { level: 3 } }), ...items], system: { skills } });
 const entry = (item, key) => ({ itemId: item.id, type: item.type, name: item.name, canonicalId: `c.${item.name}`, certified: true, ruleType: 'attackBonus', specificity: 'target' });
 const skillEntry = (k) => ({ skillKey: k, canonicalId: `skill:${k}`, trained: true, skillFocus: false });

@@ -1,13 +1,13 @@
 /**
  * The ONE writer of vehicle-combat state that lives on a Scene (gravity-well interdiction fields, deployed space mines). The system has no
  * scene-state authority (ActorEngine governs Actors and their Items), so persistent scene objects are kept as id-keyed maps under
- * flags.swse.<flag> and every write goes through this file, which is GM-only (a player cannot update a Scene in Foundry).
+ * flags.foundryvtt-swse.<flag> and every write goes through this file, which is GM-only (a player cannot update a Scene in Foundry).
  *
- * Writes are KEY-LEVEL (flags.swse.<flag>.<id> / flags.swse.<flag>.-=<id>), never a whole-map replacement: two writes touching different
+ * Writes are KEY-LEVEL (flags.foundryvtt-swse.<flag>.<id> / flags.foundryvtt-swse.<flag>.-=<id>), never a whole-map replacement: two writes touching different
  * records cannot erase each other, and removing a record removes only that record. withSceneLock serializes the read-check-write sequences
  * of one client (a claim such as "remove this mine before it detonates" re-reads the Scene inside the lock).
  */
-export const readSceneMap = (scene, flag, isValid) => Object.values(scene?.flags?.swse?.[flag] ?? scene?.getFlag?.('swse', flag) ?? {}).filter(isValid);
+export const readSceneMap = (scene, flag, isValid) => Object.values(scene?.flags?.['foundryvtt-swse']?.[flag] ?? scene?.getFlag?.('foundryvtt-swse', flag) ?? {}).filter(isValid);
 
 const tails = new Map();
 /** Run `fn` after every earlier call with the same scene + key has settled (a failure in one never blocks the next). */
@@ -20,8 +20,8 @@ export function withSceneLock(scene, key, fn) {
   return run;
 }
 
-export const putSceneRecord = (scene, flag, record) => scene.update({ [`flags.swse.${flag}.${record.id}`]: record });
-export const deleteSceneRecord = (scene, flag, id) => scene.update({ [`flags.swse.${flag}.-=${id}`]: null });
+export const putSceneRecord = (scene, flag, record) => scene.update({ [`flags.foundryvtt-swse.${flag}.${record.id}`]: record });
+export const deleteSceneRecord = (scene, flag, id) => scene.update({ [`flags.foundryvtt-swse.${flag}.-=${id}`]: null });
 export const sceneGridSize = scene => Number(scene?.grid?.size ?? globalThis.canvas?.grid?.size);
 
 /** The token an actor has on THIS scene (never a token on another scene: a position is only meaningful on its own scene). */

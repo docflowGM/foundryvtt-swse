@@ -21,8 +21,8 @@ const setPath = (obj, key, value) => { const parts = key.split('.'); let o = obj
 
 const found = (() => {
   for (const d of actors) {
-    const g = assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.find(x => x.gmBatteryConfigurable && x.executable && x.battery.gunners <= 3);
-    if (g) return { key: d.flags.swse.canonicalPublication.sourceEntryKey, doc: d, groupKey: g.groupKey, gunners: g.battery.gunners };
+    const g = assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(x => x.gmBatteryConfigurable && x.executable && x.battery.gunners <= 3);
+    if (g) return { key: d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey, doc: d, groupKey: g.groupKey, gunners: g.battery.gunners };
   }
   return null;
 })();
@@ -35,13 +35,13 @@ function stockVehicle() {
   ActorEngine.updateActor = async (actor, data) => { for (const [k, v] of Object.entries(data)) setPath(actor, k, v); };
   return veh;
 }
-const group = veh => assessStockWeaponGroups(veh.flags.swse.universalVehicleSource.source, { gmBattery: veh.flags?.swse?.[STOCK_BATTERY_CONFIG_FLAG] ?? {} }).groups.find(g => g.groupKey === found.groupKey);
-const itemsOf = veh => veh.items.contents.filter(i => i.flags?.swse?.vehicleStockWeapon?.groupKey === found.groupKey);
+const group = veh => assessStockWeaponGroups(veh.flags['foundryvtt-swse'].universalVehicleSource.source, { gmBattery: veh.flags?.['foundryvtt-swse']?.[STOCK_BATTERY_CONFIG_FLAG] ?? {} }).groups.find(g => g.groupKey === found.groupKey);
+const itemsOf = veh => veh.items.contents.filter(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon?.groupKey === found.groupKey);
 
 test('SOURCE: the canonical count never includes certifications; the certifiable batteries are reported apart', () => {
   assert.ok(found);
   let canonical = 0, certifiable = 0, full = 0;
-  for (const d of actors) for (const g of assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups) {
+  for (const d of actors) for (const g of assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups) {
     if (g.executable) canonical++;
     if (g.gmBatteryConfigurable && g.executable) certifiable++;
     if (g.modes?.['full-battery']?.executable) full++;
@@ -53,7 +53,7 @@ test('SOURCE: the canonical count never includes certifications; the certifiable
 });
 
 test('PLAN: the count must be legal for the battery model, never derived from the gunners; a reason is required', () => {
-  const g = assessStockWeaponGroups(found.doc.flags.swse.universalVehicleSource.source).groups.find(x => x.groupKey === found.groupKey);
+  const g = assessStockWeaponGroups(found.doc.flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(x => x.groupKey === found.groupKey);
   assert.equal(isBatteryConfigurable(g), true);
   const base = { group: g, sourceEntryKey: found.key, reason: 'table ruling', by: 'gm1' };
   assert.equal(planStockBatteryConfig({ ...base, reason: '', weaponCount: 4 }).reason, BATTERY_CONFIG_REASONS.REASON_REQUIRED);
@@ -69,22 +69,22 @@ test('PLAN: the count must be legal for the battery model, never derived from th
 test('SERVICE: GM-only; adds full-battery mode beside independent-weapon; participating weapons come from the certified count; clear removes only the full-battery Item', async () => {
   world(); globalThis.game.user.id = 'gm1';
   const veh = stockVehicle();
-  const record = structuredClone(veh.flags.swse.universalVehicleSource.source);
+  const record = structuredClone(veh.flags['foundryvtt-swse'].universalVehicleSource.source);
   await VehicleInstallationService.syncWeaponItems(veh);
-  assert.deepEqual(itemsOf(veh).map(i => i.flags.swse.vehicleStockWeapon.fireMode), ['independent-weapon']);
+  assert.deepEqual(itemsOf(veh).map(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode), ['independent-weapon']);
   assert.equal(Svc.batteryRows(veh).find(r => r.groupKey === found.groupKey).state, 'INDEPENDENT_WEAPON_ONLY');
   assert.deepEqual((await Svc.configureBattery({ vehicle: veh, groupKey: found.groupKey, weaponCount: 4, reason: 'x', user: { isGM: false } })).reasons, [BATTERY_CONFIG_REASONS.GM_ONLY]);
   assert.equal((await Svc.configureBattery({ vehicle: veh, groupKey: found.groupKey, weaponCount: 7, reason: 'x', user: GM })).reasons[0], BATTERY_CONFIG_REASONS.COUNT_INVALID);
   const r = await Svc.configureBattery({ vehicle: veh, groupKey: found.groupKey, weaponCount: 4, reason: 'table ruling', user: GM });
   assert.equal(r.success, true, JSON.stringify(r));
-  assert.deepEqual(itemsOf(veh).map(i => i.flags.swse.vehicleStockWeapon.fireMode).sort(), ['full-battery', 'independent-weapon']);
+  assert.deepEqual(itemsOf(veh).map(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode).sort(), ['full-battery', 'independent-weapon']);
   assert.deepEqual(executableModesOf(group(veh)).sort(), ['full-battery', 'independent-weapon']);
   assert.equal(Svc.batteryRows(veh).find(x => x.groupKey === found.groupKey).weaponCount, 4);
-  assert.deepEqual(veh.flags.swse.universalVehicleSource.source, record, 'the publication record is untouched');
+  assert.deepEqual(veh.flags['foundryvtt-swse'].universalVehicleSource.source, record, 'the publication record is untouched');
   assert.equal((await Svc.configureBattery({ vehicle: veh, groupKey: found.groupKey, weaponCount: 5, reason: 'again', user: GM })).reasons[0], BATTERY_CONFIG_REASONS.EXISTS);
   // the full-battery authority carries the battery; the independent one does not
-  const fullItem = itemsOf(veh).find(i => i.flags.swse.vehicleStockWeapon.fireMode === 'full-battery');
-  const indItem = itemsOf(veh).find(i => i.flags.swse.vehicleStockWeapon.fireMode === 'independent-weapon');
+  const fullItem = itemsOf(veh).find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode === 'full-battery');
+  const indItem = itemsOf(veh).find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode === 'independent-weapon');
   const fa = resolveVehicleWeaponAuthority(fullItem), ia = resolveVehicleWeaponAuthority(indItem);
   assert.deepEqual([fa.ok, fa.battery.participatingWeapons, ia.ok, ia.battery], [true, 4, true, undefined]);
   // margin hits add weapon dice BEFORE the multiplier, bounded by the participating weapons
@@ -95,17 +95,17 @@ test('SERVICE: GM-only; adds full-battery mode beside independent-weapon; partic
   assert.equal(resolveVehicleWeaponDamage(indItem, { batteryExtraHits: 1 }).ok, false, 'the independent weapon produces no margin hits');
   // clear
   assert.equal((await Svc.clearBattery({ vehicle: veh, groupKey: found.groupKey, user: GM })).success, true);
-  assert.deepEqual(itemsOf(veh).map(i => i.flags.swse.vehicleStockWeapon.fireMode), ['independent-weapon']);
+  assert.deepEqual(itemsOf(veh).map(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode), ['independent-weapon']);
 });
 
 test('INTEGRITY: the flag is guarded; a tampered certification is not trusted; sheet rows are GM-only', async () => {
   world(); globalThis.game.user.id = 'gm1';
-  assert.equal(guardVehicleInstallationLedger({ id: 'zz' }, { [`flags.swse.==${STOCK_BATTERY_CONFIG_FLAG}`]: { forged: true } }), false);
+  assert.equal(guardVehicleInstallationLedger({ id: 'zz' }, { [`flags.foundryvtt-swse.==${STOCK_BATTERY_CONFIG_FLAG}`]: { forged: true } }), false);
   const veh = stockVehicle();
-  veh.flags.swse[STOCK_BATTERY_CONFIG_FLAG] = { [found.groupKey]: { schema: 'swse.vehicle.stockBatteryConfig.v1', state: 'GM_CONFIGURED_EXECUTABLE', groupKey: found.groupKey, sourceEntryKey: found.key, weaponCount: 99, gunners: found.gunners } };
+  veh.flags['foundryvtt-swse'][STOCK_BATTERY_CONFIG_FLAG] = { [found.groupKey]: { schema: 'swse.vehicle.stockBatteryConfig.v1', state: 'GM_CONFIGURED_EXECUTABLE', groupKey: found.groupKey, sourceEntryKey: found.key, weaponCount: 99, gunners: found.gunners } };
   assert.equal(group(veh).modes['full-battery'].executable, false);
   const { buildWeaponOpsView, runWeaponAction } = await import('../scripts/sheets/v2/vehicle-sheet/vehicle-weapon-ops.js');
-  delete veh.flags.swse[STOCK_BATTERY_CONFIG_FLAG];
+  delete veh.flags['foundryvtt-swse'][STOCK_BATTERY_CONFIG_FLAG];
   assert.equal(buildWeaponOpsView(veh, { isGM: true }).hasBatteryRows, true);
   assert.equal(buildWeaponOpsView(veh, { isGM: false }).hasBatteryRows, false);
   const said = [];

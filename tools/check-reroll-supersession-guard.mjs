@@ -9,12 +9,12 @@
  *   1. Every chat-driven damage-action handler in
  *      scripts/ui/chat/chat-interaction-bridge.js must refuse to act on an
  *      attack message that has been superseded by a reroll
- *      (flags.swse.superseded === true) rather than silently applying
+ *      (flags.foundryvtt-swse.superseded === true) rather than silently applying
  *      stale hit/critical/damage data from before the reroll.
  *   2. No file outside scripts/engine/feats/meta-resource-feat-resolver.js
  *      (the sole authority for building a replacement AttackOutcomeResolver
- *      verdict on reroll) writes to `flags.swse.superseded` /
- *      `flags.swse.supersededBy` on a ChatMessage — that would let a second
+ *      verdict on reroll) writes to `flags.foundryvtt-swse.superseded` /
+ *      `flags.foundryvtt-swse.supersededBy` on a ChatMessage — that would let a second
  *      call site independently declare an attack message authoritative or
  *      superseded, defeating the single-authority point of this system.
  *
@@ -78,8 +78,8 @@ for (const file of walk(SCRIPTS)) {
   const rel = path.relative(ROOT, file).replaceAll(path.sep, '/');
   if (rel === SUPERSESSION_AUTHORITY) continue;
   const text = fs.readFileSync(file, 'utf8');
-  if (/flags\.swse\.superseded['"]?\s*:\s*true|'flags\.swse\.superseded':\s*true/.test(text)) {
-    problems.push(`${rel}: writes flags.swse.superseded outside the reroll authority (${SUPERSESSION_AUTHORITY}).`);
+  if (/flags\.foundryvtt-swse\.superseded['"]?\s*:\s*true|'flags\.foundryvtt-swse\.superseded':\s*true/.test(text)) {
+    problems.push(`${rel}: writes flags.foundryvtt-swse.superseded outside the reroll authority (${SUPERSESSION_AUTHORITY}).`);
   }
 }
 

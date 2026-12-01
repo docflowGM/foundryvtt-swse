@@ -144,10 +144,10 @@ export class FollowerManager {
     }
 
     static _getFixedProfileId(follower) {
-        return follower?.flags?.swse?.follower?.fixedFollowerProfileId
+        return follower?.flags?.['foundryvtt-swse']?.follower?.fixedFollowerProfileId
             || follower?.system?.npcProfile?.fixedProfileId
             || follower?.system?.progression?.fixedFollowerProfile?.id
-            || follower?.flags?.swse?.fixedFollowerProfile?.id
+            || follower?.flags?.['foundryvtt-swse']?.fixedFollowerProfile?.id
             || follower?.getFlag?.('foundryvtt-swse', 'fixedFollowerProfile')?.id
             || null;
     }
@@ -155,12 +155,12 @@ export class FollowerManager {
     static _isAkkDogFollower(follower) {
         if (!follower) return false;
         if (this._getFixedProfileId(follower) === AKK_DOG_FIXED_PROFILE_ID) return true;
-        const fixedSpecies = follower?.flags?.swse?.follower?.fixedSpeciesName
+        const fixedSpecies = follower?.flags?.['foundryvtt-swse']?.follower?.fixedSpeciesName
             || follower?.system?.npcProfile?.speciesType
             || follower?.system?.race
             || follower?.system?.species?.name
             || '';
-        const creatureKind = follower?.flags?.swse?.follower?.creatureKind
+        const creatureKind = follower?.flags?.['foundryvtt-swse']?.follower?.creatureKind
             || follower?.system?.npcProfile?.creatureKind
             || follower?.system?.progression?.creatureKind
             || '';
@@ -213,7 +213,7 @@ export class FollowerManager {
         const ownedNames = ownedRecruitingTalentNames(owner.items);
 
         for (const follower of FollowerCreator.getFollowers(owner)) {
-            const recruiter = follower.flags?.swse?.follower?.grantingTalent
+            const recruiter = follower.flags?.['foundryvtt-swse']?.follower?.grantingTalent
                 ?? follower.system?.progression?.grantingTalentName
                 ?? follower.system?.npcProfile?.owner?.talent?.name ?? null;
             if (!RECRUITING_TALENTS.includes(recruiter)) continue; // Akk Dog, minions, etc. are outside the rule
@@ -224,7 +224,7 @@ export class FollowerManager {
                 if (key && follower.system?.skills?.[key]?.trained === true) skillState.add(name);
             }
             const feats = Array.from(follower.items || []).filter(item => item.type === 'feat');
-            const recorded = follower.flags?.swse?.follower?.houseRuleShared || {};
+            const recorded = follower.flags?.['foundryvtt-swse']?.follower?.houseRuleShared || {};
             const plan = planSharedBenefitReconcile({
                 shared, ownedTalentNames: ownedNames, followerFeatNames: feats.map(item => item.name),
                 followerTrainedSkillNames: [...skillState], recorded,
@@ -241,7 +241,7 @@ export class FollowerManager {
                 const key = await resolveSkillKey(skillName);
                 if (key) await ActorEngine.updateActor(follower, { [`system.skills.${key}.trained`]: false }, { source: 'FollowerManager.reconcileSharedBenefits' });
             }
-            await ActorEngine.updateActor(follower, { 'flags.swse.follower.houseRuleShared': plan.record }, { source: 'FollowerManager.reconcileSharedBenefits' });
+            await ActorEngine.updateActor(follower, { 'flags.foundryvtt-swse.follower.houseRuleShared': plan.record }, { source: 'FollowerManager.reconcileSharedBenefits' });
         }
     }
 
@@ -380,8 +380,8 @@ export class FollowerManager {
 
         featData.flags = {
             ...(featData.flags || {}),
-            swse: {
-                ...(featData.flags?.swse || {}),
+            'foundryvtt-swse': {
+                ...(featData.flags?.['foundryvtt-swse'] || {}),
                 grantedByTalent: grantPayload,
                 followerEnhancement: true
             }
@@ -540,7 +540,7 @@ export class FollowerManager {
     }
 
     static _wasGrantedByEnhancement(item, sourceTalent = null, owner = null) {
-        const grant = item?.flags?.swse?.grantedByTalent;
+        const grant = item?.flags?.['foundryvtt-swse']?.grantedByTalent;
         if (!grant || grant.source !== 'follower-enhancement') return false;
 
         if (sourceTalent?.id && grant.talentItemId && grant.talentItemId !== sourceTalent.id) return false;
@@ -628,7 +628,7 @@ export class FollowerManager {
      * @returns {Array<Item>} Array of enhancement talents
      */
     static getFollowerEnhancements(follower) {
-        const ownerFlags = follower.flags?.swse?.follower;
+        const ownerFlags = follower.flags?.['foundryvtt-swse']?.follower;
         if (!ownerFlags) return [];
 
         const owner = game.actors.get(ownerFlags.ownerId);

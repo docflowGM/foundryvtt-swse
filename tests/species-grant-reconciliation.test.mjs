@@ -26,24 +26,24 @@ for (const [a, b] of [['Human', 'Wookiee'], ['Wookiee', 'Human'], ['Trandoshan',
   await selectSpecies(actor, 'Human');
   assert.equal(actor.system.attributes.str.racial, 0);
   assert.equal(actor.system.attributes.con.racial, 0);
-  assert.deepEqual(actor.items.filter(i => i.flags?.swse?.speciesGranted), []);
-  assert.equal(actor.flags.swse.hasRage, false);
-  assert.deepEqual(actor.flags.swse.speciesLanguages, []);
+  assert.deepEqual(actor.items.filter(i => i.flags?.['foundryvtt-swse']?.speciesGranted), []);
+  assert.equal(actor.flags['foundryvtt-swse'].hasRage, false);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesLanguages, []);
 }
 
 // ---- Unrelated actor content survives every switch ----
 {
   const actor = makeActor();
   actor.items.push({ id: 'blaster', type: 'weapon', name: 'Blaster Pistol', flags: {} });
-  actor.items.push({ id: 'talent', type: 'talent', name: 'Some Talent', flags: { swse: {} } });
-  actor.items.push({ id: 'manual-claws', type: 'weapon', name: 'Claws', flags: { swse: { isNaturalWeapon: true } } }); // user-made, not species-granted
-  actor.flags.swse.userNote = 'keep me';
+  actor.items.push({ id: 'talent', type: 'talent', name: 'Some Talent', flags: { 'foundryvtt-swse': {} } });
+  actor.items.push({ id: 'manual-claws', type: 'weapon', name: 'Claws', flags: { 'foundryvtt-swse': { isNaturalWeapon: true } } }); // user-made, not species-granted
+  actor.flags['foundryvtt-swse'].userNote = 'keep me';
   actor.system.skills.climb.trained = true; // trained by the player, not the species
   await selectSpecies(actor, 'Wookiee');
   await selectSpecies(actor, 'Human');
   await selectSpecies(actor, 'Trandoshan');
   for (const id of ['blaster', 'talent', 'manual-claws']) assert.ok(actor.items.some(i => i.id === id), id);
-  assert.equal(actor.flags.swse.userNote, 'keep me');
+  assert.equal(actor.flags['foundryvtt-swse'].userNote, 'keep me');
   assert.equal(actor.system.skills.climb.trained, true);
 }
 
@@ -84,11 +84,11 @@ for (const name of ['Wookiee', 'Barabel', 'Human']) {
 {
   const actor = makeActor();
   await selectSpecies(actor, 'Wookiee');
-  delete actor.flags.swse.speciesGrantManifest;                          // simulate pre-manifest actor
-  actor.items.forEach(i => { delete i.flags.swse.speciesGrantKey; });    // and pre-key items
+  delete actor.flags['foundryvtt-swse'].speciesGrantManifest;                          // simulate pre-manifest actor
+  actor.items.forEach(i => { delete i.flags['foundryvtt-swse'].speciesGrantKey; });    // and pre-key items
   await selectSpecies(actor, 'Human');
   assert.deepEqual(speciesFootprint(actor).racial, { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 });
-  assert.deepEqual(actor.items.filter(i => i.flags?.swse?.speciesGranted), []);
+  assert.deepEqual(actor.items.filter(i => i.flags?.['foundryvtt-swse']?.speciesGranted), []);
 }
 
 // ---- Unit: skills flipped by a grant are revoked; skills the player already had are not ----
@@ -135,11 +135,11 @@ for (const name of ['Wookiee', 'Barabel', 'Human']) {
 
 // ---- Unit: shared flags not written by this grant are never reset ----
 {
-  const r = reconcileSpeciesGrant({ grantKey: 'h|base', plan: {}, manifest: { grantKey: 'x|base', written: { 'flags.swse.speciesLanguages': 'array' } }, speciesName: 'H', items: [], actorState: {} });
-  assert.equal('flags.swse.hasRage' in r.resets, false, 'hasRage is manifest-owned only');
+  const r = reconcileSpeciesGrant({ grantKey: 'h|base', plan: {}, manifest: { grantKey: 'x|base', written: { 'flags.foundryvtt-swse.speciesLanguages': 'array' } }, speciesName: 'H', items: [], actorState: {} });
+  assert.equal('flags.foundryvtt-swse.hasRage' in r.resets, false, 'hasRage is manifest-owned only');
 }
 
 assert.equal(computeSpeciesGrantKey({ id: 'species-x', variant: { id: 'v' } }), 'species-x|v');
 assert.equal(computeSpeciesGrantKey({ id: 'species-x' }), 'species-x|base');
-assert.equal(MANIFEST_FLAG, 'flags.swse.speciesGrantManifest');
+assert.equal(MANIFEST_FLAG, 'flags.foundryvtt-swse.speciesGrantManifest');
 console.log('PASS: species grant reconciliation');

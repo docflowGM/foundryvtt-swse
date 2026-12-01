@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -51,7 +51,7 @@ try {
     assert.equal(await AttackEventAuthority.produce({ attacker, defender, attackType: 'melee', attackTotal: 'x' }), null, 'a non-numeric total mints nothing');
     const e = await mint();
     assert.equal(e.state, 'pending'); assert.equal(e.attackTotal, 24); assert.equal(e.round, 3);
-    assert.equal(attacker.flags.swse.outgoingAttackEvents.events.length, 1);
+    assert.equal(attacker.flags['foundryvtt-swse'].outgoingAttackEvents.events.length, 1);
     assert.equal(verify(e).valid, true);
     check('a real attack mints one pending event on the attacker; it verifies for its defender');
   }

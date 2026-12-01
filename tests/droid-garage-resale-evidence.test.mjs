@@ -21,7 +21,7 @@ function droid({ ledger = {}, droidSystems = {}, items = [], stock = false } = {
   const actor = {
     id: 'droid-1', name: 'Probe', type: 'droid', uuid: 'Actor.droid-1', isOwner: true,
     system: { credits: 10000, ...(stock ? { droidCalculationMode: 'stock-statblock' } : {}), droidSystems: { size: 'medium', ...droidSystems }, installedSystems: ledger },
-    img: '', items, effects: [], flags: { [SYSTEM_ID]: {}, swse: {} },
+    img: '', items, effects: [], flags: { [SYSTEM_ID]: {}, 'foundryvtt-swse': {} },
     getFlag(s, k) { return this.flags?.[s]?.[k]; },
     toObject() { return JSON.parse(JSON.stringify({ system: actor.system, name: actor.name, img: actor.img, items: actor.items, effects: actor.effects, flags: actor.flags })); }
   };

@@ -32,7 +32,7 @@ for (const line of fs.readFileSync(path.join(ROOT, 'packs/classes.db'), 'utf8').
 ClassesDB.isBuilt = true;
 
 let seq = 0;
-const item = (type, name, system = {}, flags = {}) => ({ id: `i${++seq}`, type, name, system, flags: { swse: flags } });
+const item = (type, name, system = {}, flags = {}) => ({ id: `i${++seq}`, type, name, system, flags: { 'foundryvtt-swse': flags } });
 const cls = (name, level) => item('class', name, { level, classId: name.toLowerCase().replace(/\s+/g, '_') });
 const row = (name, level) => ({ class: name, classId: name.toLowerCase().replace(/\s+/g, '_'), level });
 const forceBoon = () => item('feat', 'Force Boon', { abilityMeta: { resourceRules: { forcePoints: [{ type: 'MAX_BONUS', value: 3 }] } } });
@@ -40,14 +40,14 @@ const forceBoon = () => item('feat', 'Force Boon', { abilityMeta: { resourceRule
 function pc({ classes = [['Soldier', 3]], fpMax, fpValue = fpMax, items = [], type = 'character', flags = {}, level, refreshMax, override } = {}) {
   const total = classes.reduce((n, [, l]) => n + l, 0);
   return {
-    id: `a${++seq}`, name: 'Fixture', type, flags: { swse: { ...(override ? { overrides: { forcePointsMax: override } } : {}), ...flags } }, _stats: { modifiedTime: seq },
+    id: `a${++seq}`, name: 'Fixture', type, flags: { 'foundryvtt-swse': { ...(override ? { overrides: { forcePointsMax: override } } : {}), ...flags } }, _stats: { modifiedTime: seq },
     items: [...classes.map(([n, l]) => cls(n, l)), ...items],
     system: {
       level: level ?? total, hp: { max: 30 }, attributes: { con: { base: 10 } },
       forcePoints: { value: fpValue, max: fpMax },
       progression: { classLevels: classes.map(([n, l]) => row(n, l)), ...(refreshMax !== undefined ? { lastForcePointRefresh: { reason: 'level-up', newMax: refreshMax } } : {}) },
     },
-    getFlag(scope, key) { return this.flags?.[scope === 'swse' ? 'swse' : scope]?.[key]; },
+    getFlag(scope, key) { return this.flags?.[scope === 'foundryvtt-swse' ? 'foundryvtt-swse' : scope]?.[key]; },
   };
 }
 const R = new ProgressionReconciler();
@@ -210,7 +210,7 @@ await check('13. optional initialization resolves through the same safe path', a
 await check('14. the optional action is stable while the canonical value is unchanged, follows it when it changes, and is not ignorable', () => {
   const a = pc({ fpMax: 5, refreshMax: 5 });
   const o1 = fpOptional(a);
-  a.flags.swse.reconciliationIgnored = [{ id: o1.id, code: 'OPTIONAL_ACTION' }];
+  a.flags['foundryvtt-swse'].reconciliationIgnored = [{ id: o1.id, code: 'OPTIONAL_ACTION' }];
   assert.ok(fpOptional(a), 'an ignore record cannot hide an optional action (it is not a finding)');
   a.system.level = 4; a.items[0].system.level = 4; a.system.progression.classLevels = [row('Soldier', 4)]; a._stats.modifiedTime += 1;
   assert.equal(fpOptional(a).resolve.dataset.value, 7);
@@ -220,7 +220,7 @@ await check('14. the optional action is stable while the canonical value is unch
 // ---------------------------------------------------------------- derived lifecycle (D-1 / P1-F5)
 function babActor(derivedBab = 2) {
   return {
-    id: `b${++seq}`, name: 'Bab', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 },
+    id: `b${++seq}`, name: 'Bab', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 },
     items: [cls('Soldier', 4)],
     system: { level: 4, hp: {}, derived: { bab: derivedBab, babAdjustment: 0 }, progression: { classLevels: [row('Soldier', 4)] } },
   };

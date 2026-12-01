@@ -56,7 +56,7 @@ export function extractActorEntitlements(actor) {
       const slug = canonicalFeatSlug(item);
       if (item?.type === 'feat' || item?.type === 'talent') abilities.add(norm(slug ?? name));
       if (item?.type !== 'feat') continue;
-      const storedChoice = item?.flags?.swse?.choices?.weaponProficiency;
+      const storedChoice = item?.flags?.['foundryvtt-swse']?.choices?.weaponProficiency;
       if (slug !== null) {
         if (slug === 'exotic-weapon-proficiency') {
           if (storedChoice?.weaponIdentity) exoticIdentities.add(String(storedChoice.weaponIdentity));

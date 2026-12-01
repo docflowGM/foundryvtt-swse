@@ -8,7 +8,7 @@
  *   and, as of Phase 3 droid authority consolidation, stock-imported droids
  *   still in statblock mode)
  *
- * Snapshot is stored in flags.swse.npcLevelUp.snapshot (back-compat with existing UI).
+ * Snapshot is stored in flags.foundryvtt-swse.npcLevelUp.snapshot (back-compat with existing UI).
  *
  * Read-only helpers (no mutations).
  */
@@ -36,7 +36,7 @@ function _isFollowerNpc(actor) {
     || actor.system?.progression?.isFollower === true
     || profile.kind === 'follower'
     || profile.legalProfile === 'follower'
-    || actor.flags?.swse?.follower?.isFollower === true
+    || actor.flags?.['foundryvtt-swse']?.follower?.isFollower === true
     || actor.getFlag?.(SYSTEM_SCOPE_COMPAT, 'isFollower') === true;
 }
 

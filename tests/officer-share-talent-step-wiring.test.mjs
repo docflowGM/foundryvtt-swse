@@ -33,6 +33,6 @@ test('Share Talent selection is session-state-backed and separate from ordinary 
 test('finalization freezes Share Talent under Officer flags and NOT the new-talent item bucket',()=>{
  const finalizer=src('scripts/apps/progression-framework/shell/progression-finalizer.js');
  assert.match(finalizer,/resolveOfficerShareTalentChoice\(/);
- assert.match(finalizer,/flags\.swse\.classFeatures\.officer\.sharedTalents/);
+ assert.match(finalizer,/flags\.foundryvtt-swse\.classFeatures\.officer\.sharedTalents/);
  assert.match(finalizer,/persistedOfficerShareTalents\(actor\)/);
 });

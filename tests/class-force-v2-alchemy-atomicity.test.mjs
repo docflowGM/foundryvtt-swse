@@ -40,10 +40,10 @@ ForceAlchemyStateService.clearSlot = async () => { cleared += 1; };
 
 const mk = () => ({ id: 'alc', name: 'Alchemist', type: 'character',
   system: { forcePoints: { value: 3, max: 5 }, credits: 1000, darkSide: { value: 2 }, conditionTrack: { current: 0 }, level: { heroic: 5 } },
-  flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; }, items: [] });
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; }, items: [] });
 const rite = (over = {}) => ({ id: 'rapid-alchemy', name: 'Rapid Alchemy', timing: 'encounter', stateKey: 'encounter', fpCost: 1, dspCost: 1, creditCost: 100, mechanical: true, ...over });
 const detail = (r, extra = {}) => ({ ready: true, rite: r, selectedTarget: { name: 'T' }, selectedConfig: {}, gmAdjudication: { reason: 'adjudicated' }, ...extra });
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 const reset = () => { costWrite = 'ok'; midFlight = null; effectMode = 'ok'; cleared = 0; globalThis.game.user.isGM = true; };
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 try {

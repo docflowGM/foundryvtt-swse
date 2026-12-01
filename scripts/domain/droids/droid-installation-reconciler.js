@@ -204,7 +204,7 @@ export function deriveRepairItemIds(issue, actor) {
   for (const item of itemsArray(actor)) {
     const itemId = item?.id ?? item?._id ?? null;
     if (!itemId || !candidateIds.has(itemId)) continue;
-    const rawId = item?.system?.droidPartId ?? item?.flags?.swse?.droidPartId ?? item?.system?.droidPart?.id ?? item?.name;
+    const rawId = item?.system?.droidPartId ?? item?.flags?.['foundryvtt-swse']?.droidPartId ?? item?.system?.droidPart?.id ?? item?.name;
     const canonicalId = normalizeDroidPartId(rawId);
     if (canonicalId !== issue.canonicalId) continue;
     verified.push(itemId);

@@ -39,7 +39,7 @@ function tagsOf(entry) {
   return [
     ...asArray(entry?.tags),
     ...asArray(entry?.system?.tags),
-    ...asArray(entry?.flags?.swse?.tags),
+    ...asArray(entry?.flags?.['foundryvtt-swse']?.tags),
   ].map(tag => String(tag ?? '').trim().toLowerCase()).filter(Boolean);
 }
 
@@ -91,9 +91,8 @@ function entryIdentities(entry) {
     entry?.system?.selectionId,
     entry?.system?.sourceId,
     entry?.system?.acquisition?.selectionId,
-    entry?.flags?.swse?.id,
-    entry?.flags?.swse?.progression?.selectionId,
-    entry?.flags?.swse?.acquisition?.selectionId,
+    entry?.flags?.['foundryvtt-swse']?.id,
+    entry?.flags?.['foundryvtt-swse']?.progression?.selectionId,
     entry?.flags?.core?.sourceId,
   ];
   const name = entryName(entry);
@@ -184,7 +183,7 @@ function collectLedgerEntries(actor, pending, domain) {
   const { key, forceKey, extraKeys, pendingKeys } = domainConfig;
   const receiptSelections = [
     progression.levelUpFinalizationReceipt?.selections?.[key],
-    actor?.flags?.swse?.levelUpFinalizationReceipt?.selections?.[key],
+    actor?.flags?.['foundryvtt-swse']?.levelUpFinalizationReceipt?.selections?.[key],
     actor?.flags?.['foundryvtt-swse']?.levelUpFinalizationReceipt?.selections?.[key],
   ];
   const pools = [

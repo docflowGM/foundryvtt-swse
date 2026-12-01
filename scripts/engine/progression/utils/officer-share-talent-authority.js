@@ -14,7 +14,7 @@ export const OFFICER_SHARE_TREE_NAMES = Object.freeze([
   'Influence', 'Inspiration', 'Commando', 'Military Tactics',
 ]);
 
-export const OFFICER_SHARED_TALENTS_FLAG = 'flags.swse.classFeatures.officer.sharedTalents';
+export const OFFICER_SHARED_TALENTS_FLAG = 'flags.foundryvtt-swse.classFeatures.officer.sharedTalents';
 
 const normalized = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -34,7 +34,7 @@ function actorItems(actor) {
 }
 
 export function persistedOfficerShareTalents(actor) {
-  const list = actor?.flags?.swse?.classFeatures?.officer?.sharedTalents || [];
+  const list = actor?.flags?.['foundryvtt-swse']?.classFeatures?.officer?.sharedTalents || [];
   return Array.isArray(list) ? list : [];
 }
 

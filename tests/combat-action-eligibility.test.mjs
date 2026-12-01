@@ -156,7 +156,7 @@ test('a droid-only feat card (structured requiresDroid on the rule) is locked fo
 });
 
 test('actor-owned species abilities are the actor\'s own; the item must still be owned', () => {
-  const sp = { id: 's1', type: 'combat-action', name: 'Species Thing', system: {}, flags: { swse: { isSpeciesAbility: true } } };
+  const sp = { id: 's1', type: 'combat-action', name: 'Species Thing', system: {}, flags: { 'foundryvtt-swse': { isSpeciesAbility: true } } };
   const a = organic([sp]);
   assert.equal(ev(a, { origin: 'actor-item', itemId: 's1', sourceName: 'Species Thing' }).entitlement[0], E.SPECIES);
   a.items.splice(0, 1);
