@@ -41,3 +41,16 @@ Branch `refactor/coordinated-backlog-completion`, PR #1190 (open, **not merged, 
 
 ## Validation facts to re-verify on resume
 `node tools/run-rolling-tests.mjs` (978+ tests), `node tools/architecture-census/check-architecture.mjs` (ratchet), `node tools/architecture-census/tracker.mjs check`, `node tools/architecture-census/validate-replanned-queue.mjs`, `node tools/architecture-census/public-api-inventory.mjs --check`, `node tools/check-talent-phase-3c-ci.mjs`. Live Foundry testing remains post-merge (`docs/audits/post-merge-foundry-acceptance-register.md`).
+
+
+## Update — second working session (resumed from this handoff)
+Verified CI (exact commits): `ff73674dc` success; `a3ce49991` success. Later commits (`28d331ae0`, `bb28835bb`) are pushed; verify with `gh api repos/docflowGM/foundryvtt-swse/commits/<sha>/check-runs`.
+
+| Commit | Slice |
+|---|---|
+| `ff73674dc` | PKG-A1: `ActorEngine.apply()` executes non-adoption plans through `applyMutationPlan` (`legacyPlanToMutationPlan`, per-shape equivalence tests); fixes dropped `updateEmbedded` field updates. `applyProgression()` has zero production callers and its `swseProgressionLevelUp`/`Applied` Holonet hooks never fire: INTEGRATE into the finalizer commit or RETIRE (open). |
+| `a3ce49991` | PKG-C2 step 1: `ModifierEngine.SOURCE_COLLECTORS` ordered registry + `tests/modifier-engine-source-registry.test.mjs`. **Defect candidate pinned, not changed:** the async vehicle collector is not awaited, so legacy `installedSystems` modifiers never apply. |
+| `28d331ae0` | PKG-H2: status banners + `docs/architecture/v2-contracts/DOCUMENT-INDEX.md` (no deletions). |
+| `bb28835bb` | PKG-F1: remaining gameplay chat posts through `SWSEChat`; `tests/chat-single-authority-callers.test.mjs`. |
+
+Still next (unchanged order): C2 golden modifier snapshots then collector moves; C1 (F-DAT-001 level reader, F-SKL-002 normalizer equivalence, F-TAL-009 drift test; F-CLS-002 needs Foundry boot evidence); D1/B1/D2/B2; E1-E3; E4 metadata-exception classification; F2/F4; G1/A2 (optional); H1 ledger review; H4; H5. Owner blockers unchanged (P-1, P-3, P-4, R-1..R-9, S-1).
