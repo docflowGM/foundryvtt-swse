@@ -210,15 +210,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: status note added to the phase-0 census report (historical evidence kept); the census path rule/domain rename remains for the next census regeneration."
   },
   {
    "id": "F-GAL-009",
@@ -350,15 +352,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: ACTIVE-GUIDE.md's Force Point cost step corrected to ActorEngine.spendForcePoints / finalizeForcePointSpend; nothing deleted."
   },
   {
    "id": "F-ACT-014",
@@ -644,15 +648,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3C",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: status notes added to the three transaction-integrity documents pointing at B-STO; certifications and open items (G17, L2/L3) preserved unchanged."
   },
   {
    "id": "F-TAL-013",
@@ -5562,17 +5568,21 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-CMB-007"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ca3c795fb"
+   ],
+   "tests": [
+    "tests/combat-ui-hotfix-single-render-registration.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: ApplicationV2 fires render<ClassName> for each class in the chain AND renderApplicationV2, so the extra renderSWSEV2CharacterSheet / renderSWSEDialogV2 registrations made each repair run twice on those apps. Removed; each repair is registered once on renderApplicationV2 and exits on its first guard for every other app. Whether to scope them to specific sheet classes (or delete with F-CMB-007) is a design choice; no measurement of the remaining early-exit cost was possible offline. POST_MERGE_FOUNDRY_ACCEPTANCE: combat tab repairs and hidden-defense scrub still apply on the character sheet and roll dialog."
   },
   {
    "id": "F-EQP-006",
@@ -5602,15 +5612,17 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 MEASURED (offline Node, cold import of location-registry-service including the 139 KB seed catalog, 3 runs): 7.6, 8.0, 9.6 ms. One-time per client; the finding's own rule was 'if material'. Not material, so no restructuring. (A browser also fetches the 139 KB file once; a LAN/CDN cost, not a parse cost.) Revisit only if live startup profiling shows otherwise."
   },
   {
    "id": "F-GAM-006",
@@ -5686,17 +5698,19 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT"
    ],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: investigation found the cache was dead state: TalentBonusCache.get()/set() have NO callers anywhere, so it was never populated, and its key embedded the item/effect count so invalidate() could not find the entry it meant to drop after a create or delete. The class and its four global createItem/deleteItem/updateItem/updateActor hooks (firing on every client for every change) were removed, with the unused exports/imports. Suite green."
   },
   {
    "id": "F-SPC-005",
