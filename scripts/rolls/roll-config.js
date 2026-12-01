@@ -4,7 +4,7 @@
  * @module rolls/roll-config
  */
 
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { canApplyShaperLore, shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
@@ -2099,11 +2099,7 @@ export async function rollConcealmentCheck(missChance, actor = null) {
     </div>
   `;
 
-  await createChatMessage({
-    speaker: actor ? ChatMessage.getSpeaker({ actor }) : ChatMessage.getSpeaker(),
-    content: html,
-    rolls: [roll]
-  });
+  await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll] });
 
   return { roll, hit, missChance };
 }

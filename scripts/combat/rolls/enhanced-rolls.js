@@ -36,7 +36,6 @@ import {
   showFullAttackDialog,
   generateFullAttackCard
 } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
@@ -927,12 +926,8 @@ export class SWSERoll {
         ...options, formula, weaponId: weapon.id, isHit: targetResults.length ? targetResults.some((t) => t.isHit) : null, target: context.targets?.[0] ?? null
       });
 
-      const message = await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: html,
-        rolls: [roll],
-        flags: { swse: { attackRoll: true, weaponId: weapon.id, attackRerollOptions } }
-      });
+      const message = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll],
+        flags: { swse: { attackRoll: true, weaponId: weapon.id, attackRerollOptions } } });
 
       const result = {
         success: true,
@@ -1613,11 +1608,7 @@ export class SWSERoll {
         </div>
       `;
 
-      const msg = await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: html,
-        rolls: [roll]
-      });
+      const msg = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll] });
 
       result.message = msg;
 
@@ -1706,11 +1697,7 @@ if (!callPreRollHook(ROLL_HOOKS.PRE_INITIATIVE, context)) {
         </div>
       `;
 
-      const msg = await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: html,
-        rolls: [roll]
-      });
+      const msg = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll] });
 
       result.message = msg;
 

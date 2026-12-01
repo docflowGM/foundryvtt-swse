@@ -7,8 +7,8 @@
  * Structure: [{scope, target, frequency, outcome, sourceTraitName, sourceTraitId}]
  */
 
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SPECIES_TRAIT_TYPES, FREQUENCIES, SKILL_DISPLAY_NAMES } from "/systems/foundryvtt-swse/scripts/species/species-trait-types.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { registerChatInteractionBridge } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-interaction-bridge.js";
@@ -249,12 +249,7 @@ export class SpeciesRerollHandler {
       </div>
     `;
 
-    await createChatMessage({
-      user: game.user?.id,
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: content,
-      flavor: `Species Reroll: ${skillName}`
-    });
+    await SWSEChat.postHTML({ actor, content, flavor: `Species Reroll: ${skillName}` });
   }
 
   /**

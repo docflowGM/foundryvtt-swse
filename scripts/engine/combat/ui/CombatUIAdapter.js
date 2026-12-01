@@ -17,8 +17,8 @@
  * - Initiative orchestration (CombatEngine)
  */
 
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { DamageSystem } from "/systems/foundryvtt-swse/scripts/combat/damage-system.js";
 
 export class CombatUIAdapter {
@@ -90,12 +90,7 @@ export class CombatUIAdapter {
     if (blocked && reason) {
       html += `<div class="attack-blocked"><strong>⛔ ${reason}</strong></div>`;
       html += `</div>`;
-      await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor: attacker }),
-        content: html,
-        style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-        rolls: [roll]
-      });
+      await SWSEChat.postHTML({ actor: attacker, content: html, rolls: [roll] });
       return;
     }
 
@@ -128,12 +123,7 @@ export class CombatUIAdapter {
 
     html += `</div>`;
 
-    await createChatMessage({
-      speaker: ChatMessage.getSpeaker({ actor: attacker }),
-      content: html,
-      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      rolls: [roll]
-    });
+    await SWSEChat.postHTML({ actor: attacker, content: html, rolls: [roll] });
   }
 
   /**
@@ -163,11 +153,7 @@ export class CombatUIAdapter {
 
     html += `</div>`;
 
-    await createChatMessage({
-      speaker: ChatMessage.getSpeaker({ actor: attacker }),
-      content: html,
-      rolls: [roll]
-    });
+    await SWSEChat.postHTML({ actor: attacker, content: html, rolls: [roll] });
   }
 
   /* -------------------------------------------- */

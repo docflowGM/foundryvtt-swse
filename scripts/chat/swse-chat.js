@@ -363,7 +363,8 @@ export class SWSEChat {
     whisper = null,
     blind = false,
     sound = null,
-    rolls = null
+    rolls = null,
+    flavor = null
   } = {}) {
     const msgSpeaker = speaker ?? this.speaker({ actor, token });
 
@@ -378,6 +379,7 @@ export class SWSEChat {
 
     if (sound) {messageData.sound = sound;}
     if (Array.isArray(rolls) && rolls.length) {messageData.rolls = rolls;}
+    if (flavor) {messageData.flavor = flavor;}
     if (Array.isArray(whisper)) {messageData.whisper = whisper;}
 
     return createChatMessage(messageData);
