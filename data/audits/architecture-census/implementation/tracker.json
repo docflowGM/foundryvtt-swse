@@ -973,17 +973,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF"
    ],
-   "commits": [],
+   "commits": [
+    "0d369d304"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: deleted governance/sentinel/v2-comprehensive-audit.js (class C, superseded by the census). Evidence for each deleted file: census classifies it unreachable with static proof of no runtime path, zero tests import it, and a repo-wide text search (scripts, templates, helpers, tools, workflows, system.json, index.js; audit docs excluded) finds no reference to its file name or any other importer outside the deleted set; it registers nothing at load that anything depends on (it was never loaded). Remaining modules of the 55 are the UNIMPLEMENTED sentinel layers / integrity UI / audit-trail / export-marking set the register assigns to the owner (wire vs delete per cluster)."
   },
   {
    "id": "F-GOV-003",
@@ -1036,17 +1038,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-002 (drop-service)"
    ],
-   "commits": [],
+   "commits": [
+    "0d369d304"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: deleted the register's explicitly-named class-C bootstrap/utility files that pass the evidence check: core/phase5-init.js, core/utils-init.js (the game.swse.utils.math global it would have installed was NEVER installed, as nothing called it), bootstrap/holo-init.js (deprecated compat), utils/macro-functions.js, utils/string-utils.js, utils/character-utils.js, utils/dice-utils.js. Evidence for each deleted file: census classifies it unreachable with static proof of no runtime path, zero tests import it, and a repo-wide text search (scripts, templates, helpers, tools, workflows, system.json, index.js; audit docs excluded) finds no reference to its file name or any other importer outside the deleted set; it registers nothing at load that anything depends on (it was never loaded). NOT deleted: core/hardening-init.js (pinned by tests/sentinel-compendium-forensics-invariants.test.mjs as documented dead code), core/mutation-safety.js (live: document-api-v13 imports its validators), core/runtime-safety.js, infrastructure/hooks/index.js (referenced by system.json/workflows), utils/data-utils.js (live: actor-action-resolver), cluster (a) self-registering diagnostics and cluster (d) UNIMPLEMENTED integrations (owner wire-or-retire)."
   },
   {
    "id": "F-INF-002",
@@ -1415,17 +1419,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "CR-CMB-01 doc update"
    ],
-   "commits": [],
+   "commits": [
+    "0d369d304"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: deleted massive-damage-engine.js (class C in the register). Evidence for each deleted file: census classifies it unreachable with static proof of no runtime path, zero tests import it, and a repo-wide text search (scripts, templates, helpers, tools, workflows, system.json, index.js; audit docs excluded) finds no reference to its file name or any other importer outside the deleted set; it registers nothing at load that anything depends on (it was never loaded). CombatMechanicsEngine is NOT deleted (scripts/validate-architecture.js still names it); the three adapters and the test-only groundwork remain the owner's wire-or-retire call."
   },
   {
    "id": "F-CUS-003",
