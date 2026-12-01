@@ -11,7 +11,7 @@ globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
 // change to either side is a visible, reviewed event rather than silent drift.
 const { canonicalizeSkillKey: canon } = await import('/systems/foundryvtt-swse/scripts/utils/skill-normalization.js');
 const { resolveCanonicalSkillKey } = await import('/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/legacy-prereq-registry.js');
-const { normalizeSkillKey: chargenKey } = await import('/systems/foundryvtt-swse/scripts/apps/chargen/chargen-property-accessor.js');
+const { normalizeSkillKey: chargenKey } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-property-accessor.js');
 const { normalizeSkillName: comparisonName } = await import('/systems/foundryvtt-swse/scripts/engine/suggestion/shared-suggestion-utilities.js');
 const ALIASES = [
   ['Acrobatics', 'acrobatics'], ['Use the Force', 'useTheForce'], ['use_the_force', 'useTheForce'], ['Use The Force', 'useTheForce'],

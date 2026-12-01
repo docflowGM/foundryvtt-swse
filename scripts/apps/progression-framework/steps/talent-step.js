@@ -27,7 +27,7 @@ import { FeatChoiceDialog } from '/systems/foundryvtt-swse/scripts/apps/choices/
 import { SuggestionService } from '/systems/foundryvtt-swse/scripts/engine/suggestion/SuggestionService.js';
 import { SuggestionContextBuilder } from '/systems/foundryvtt-swse/scripts/engine/progression/suggestion/suggestion-context-builder.js';
 import { buildSuggestionDetailExplanation } from '/systems/foundryvtt-swse/scripts/engine/suggestion/suggestion-detail-explanation.js';
-import { buildDependencyGraph } from '/systems/foundryvtt-swse/scripts/apps/chargen/chargen-talent-tree-graph.js';
+import { buildDependencyGraph } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-talent-tree-graph.js';
 import { renderProgressionTalentTree } from './talent-tree-progression-renderer.js';
 import { buildTalentTreeMentorRead } from './talent-tree-mentor-commentary.js';
 import { getStepGuidance, handleAskMentor, handleAskMentorWithPicker } from './mentor-step-integration.js';

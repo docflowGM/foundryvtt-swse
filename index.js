@@ -90,6 +90,9 @@ import { registerNpcDamageHydrationHooks } from "./scripts/engine/import/npc-dam
 import { AttackRollDiagnostics } from "./scripts/engine/combat/attack-roll-diagnostics.js";
 import { registerActorPerfDiagnostics } from "./scripts/utils/actor-perf-diagnostics.js";
 import { isResponsibleGM } from "./scripts/utils/responsible-gm.js";
+// F-PAT-003: composition of the hotfix layer. ORDER MATTERS: the hotfix modules register their hooks / patches at module evaluation, so this import stays
+// ahead of the talent init modules below (it previously ran as a side effect of squad-actions-init.js, i.e. at exactly this point).
+import "./scripts/patches/runtime-bugfix-hotfixes-init.js";
 import "./scripts/talents/squad-actions-init.js";
 import "./scripts/talents/minion-actions-init.js";
 

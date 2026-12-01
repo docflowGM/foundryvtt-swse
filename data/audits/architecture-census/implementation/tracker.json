@@ -2027,7 +2027,7 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3A",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2035,7 +2035,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Not deleted: data/audits/weapon-v2-3gate-field-consumers.json cites tests/_scratch2.mjs as behavior-test evidence for 60+ ledger rows (tests/weapon-3gate-ledger.test.mjs fails if it moves). Deleting needs the ledger's evidence re-pointed to real suites first (separate item)."
+   "notes": "Not deleted: data/audits/weapon-v2-3gate-field-consumers.json cites tests/_scratch2.mjs as behavior-test evidence for 60+ ledger rows (tests/weapon-3gate-ledger.test.mjs fails if it moves). Deleting needs the ledger's evidence re-pointed to real suites first (separate item). || 2026-12-01 EVIDENCE-INTEGRITY DISCOVERY: tests/_scratch2.mjs is a console.log-only script (no assertions), yet data/audits/weapon-v2-3gate-field-consumers.json cites it as the behaviorTest for 63 DIRECT_CONSUMER rows (configurationStates, operatingModes, qualities consumers in weapon-runtime-resolver.js / weapon-descriptor.js). Deleting it would fail tests/weapon-3gate-ledger.test.mjs; keeping it leaves 63 rows whose 'behavior test' proves nothing. Correct fix = per-probe asserting tests (configurationStates, operatingModes, qualities) and re-pointing the rows, then deleting the scratch files; that is real verification work on the weapon authority, not cleanup, and each re-pointed row needs the assertion to match what that row claims. Not guessed at here; carried to the owner/reviewer report as a ledger-evidence weakness."
   },
   {
    "id": "F-MEN-015",

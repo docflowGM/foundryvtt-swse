@@ -5,7 +5,7 @@
 // ============================================
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { getTalentTreeName } from "/systems/foundryvtt-swse/scripts/apps/chargen/chargen-property-accessor.js";
+import { getTalentTreeName } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-property-accessor.js";
 import { getCanonicalPrerequisiteText } from "/systems/foundryvtt-swse/scripts/data/authority/prerequisite-text-helpers.js";
 
 /**

@@ -7,7 +7,7 @@
  * be shared by Jobs, generated NPC-owned ships, pirate vessels, Faction
  * flagships, Holonet/Intel references, and future starship generation,
  * alongside the existing `getRandomName()`/`getRandomDroidName()`
- * (`scripts/apps/chargen/chargen-shared.js`).
+ * (`scripts/engine/progression/utils/chargen-shared.js`).
  *
  * Contract: `[Adjective] [Noun]` composed from two small weighted/tagged
  * pools (`ship-name-adjectives.js`, `ship-name-nouns.js`) rather than a
