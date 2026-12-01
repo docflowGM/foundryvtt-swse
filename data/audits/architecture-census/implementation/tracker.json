@@ -2604,7 +2604,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3H",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": true,
    "requiredDecision": null,
@@ -2614,7 +2614,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified at HEAD 9d03b278f: no minion module writes flags directly any more - MinionManager and MinionCreator write only through ActorEngine.updateActorFlags/unsetActorFlag/updateActor, under the canonical foundryvtt-swse scope (D-4). REMAINING: minionTacticalAbilities, minionTalentRegistry and minionTalentBenefits are written and read only inside MinionManager (no combat/sheet consumer): disposition INTEGRATE (apply the benefits in the owning engine) or RETIRE belongs to the PKG-H1 module-disposition review; the createItem reaction should sit under the follower-slot lock (PKG-E3)."
   },
   {
    "id": "F-NPC-005",
