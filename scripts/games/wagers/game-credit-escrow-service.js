@@ -97,6 +97,14 @@ function ensureEscrow(session = {}) {
   return escrow;
 }
 
+// D-3 (PKG-B2): every escrow credit leg carries a stable idempotency key so a retried, replayed or double-clicked settlement can never pay or debit twice.
+// Returns null (no key) rather than a shared fallback when any identity part is missing.
+function escrowKey(escrowId, kind, ...parts) {
+  const ids = [escrowId, kind, ...parts];
+  if (ids.some((v) => v === null || v === undefined || String(v).trim() === '' || String(v) === 'unknown')) return null;
+  return `game-escrow:${ids.join(':')}`;
+}
+
 async function refundDebitEntries(session, entries = [], reason = 'Game escrow rollback') {
   const refunds = [];
   for (const entry of entries) {
@@ -121,6 +129,7 @@ async function refundDebitEntries(session, entries = [], reason = 'Game escrow r
       amount,
       reason,
       transactionContext: 'game-credit-refund',
+      idempotencyKey: escrowKey(session.escrow?.credits?.escrowId, 'refund', entry.seatId, entry.transactionId),
       audit: {
         ...baseAudit(session, { seatId: entry.seatId, displayName: entry.seatLabel }, {
           escrowId: session.escrow?.credits?.escrowId ?? null,
@@ -392,6 +401,7 @@ async function rollbackAppliedCreditPayouts(session = {}, payouts = [], reason =
       amount: -amount,
       reason,
       transactionContext: 'game-credit-refund',
+      idempotencyKey: escrowKey(session.escrow?.credits?.escrowId, 'payout-rollback', payout.seatId, payout.transactionId),
       audit: {
         ...baseAudit(session, { seatId: payout.seatId, displayName: payout.seatLabel || payout.actorName }, {
           rollbackOfTransactionId: payout.transactionId,
@@ -434,6 +444,7 @@ async function approveTableCreditBalanceSettlement(session = {}, escrow = {}, { 
       amount: approvedPayout,
       reason: gmReason,
       transactionContext: 'game-credit-payout',
+      idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-table', seat.seatId),
       audit: baseAudit(session, seat, {
         escrowId: escrow.credits.escrowId,
         payoutType: 'table-credit-balances',
@@ -578,6 +589,7 @@ async function refundSessionAuthoritative(sessionId, reason) {
         amount: state.amount,
         reason,
         transactionContext: 'game-credit-refund',
+        idempotencyKey: escrowKey(escrow0.credits.escrowId, 'refund', entry.seatId, entry.transactionId),
         audit: {
           ...baseAudit(first, { seatId: entry.seatId, displayName: entry.seatLabel }, {
             escrowId: escrow0.credits.escrowId ?? null,
@@ -785,6 +797,7 @@ export class GameCreditEscrowService {
         amount: -profile.buyIn,
         reason: `${session.title || gameTitle(session)} buy-in`,
         transactionContext: 'game-credit-escrow',
+        idempotencyKey: escrowKey(escrowId, 'buyin', seat.seatId),
         audit: baseAudit(session, seat, {
           escrowId,
           wagerType: 'buy-in',
@@ -889,6 +902,7 @@ export class GameCreditEscrowService {
         amount: approvedPayout,
         reason: reason || `${session.title || 'Game'} payout`,
         transactionContext: policy.payoutPolicy === 'refund-buy-in-only' ? 'game-credit-refund' : 'game-credit-payout',
+        idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-winner', winnerSeatId),
         audit: baseAudit(session, winnerSeat, {
           escrowId: escrow.credits.escrowId,
           payoutType: profile.payoutMode,
@@ -1036,6 +1050,7 @@ export class GameCreditEscrowService {
         amount: approvedPayout,
         reason: reason || `${session.title || 'Game'} table-credit cashout`,
         transactionContext: policyRecord?.policy?.payoutPolicy === 'refund-buy-in-only' ? 'game-credit-refund' : 'game-credit-payout',
+        idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-table', seat.seatId),
         audit: baseAudit(session, seat, {
           escrowId: escrow.credits.escrowId,
           payoutType: 'table-credit-balances',
@@ -1117,6 +1132,7 @@ export class GameCreditEscrowService {
         amount: approvedPayout,
         reason: gmReason,
         transactionContext: 'game-credit-payout',
+        idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-approved', winnerSeatId),
         audit: baseAudit(session, winnerSeat, {
           escrowId: escrow.credits.escrowId,
           payoutType: profile.payoutMode,
