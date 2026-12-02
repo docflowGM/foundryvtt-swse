@@ -1112,7 +1112,6 @@ const NPC_SHEET_WRITABLE_EXACT_PATHS = new Set([
   'system.speed',
   'system.challengeLevel',
   'system.level',
-  'system.credits',
   'system.hp.value',
   'system.health.value',
   'system.conditionTrack.value',
@@ -1138,7 +1137,6 @@ const NPC_QUIET_FIELD_PATHS = new Set([
   'system.size',
   'system.speed',
   'system.challengeLevel',
-  'system.credits',
   'system.hp.value',
   'system.health.value',
   'system.conditionTrack.value',
@@ -1169,6 +1167,7 @@ const NPC_SHEET_BLOCKED_PREFIXES = [
 ];
 
 const NPC_SHEET_BLOCKED_EXACT_PATHS = new Set([
+  'system.credits',   // TransactionEngine-governed (owner ruling D-3); the NPC sheet routes a GM edit through applyGovernedCreditEdit
   'system.hp.max',
   'system.health.max',
   'system.bab',
@@ -1187,7 +1186,6 @@ const NPC_STATBLOCK_AUTHORITY_EXACT_PATHS = new Set([
   'system.challengeLevel',
   'system.cl',
   'system.level',
-  'system.credits',
   'system.hp.value',
   'system.hp.max',
   'system.hp.temp',

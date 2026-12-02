@@ -14,6 +14,11 @@ assert.equal(isDirectFieldMutationPath('system.credits'), false, 'credits never 
 assert.equal(isDirectFieldMutationPath('system.speed'), true, 'other system fields are unchanged');
 assert.deepEqual(filterSSotProtectedFields({ system: { credits: 99999, speed: 6 } }), { 'system.speed': 6 }, 'the bulk submit drops credits');
 
+const npc = await import(new URL('../scripts/sheets/v2/npc/npc-sheet-helpers.js', import.meta.url).href);
+assert.equal(npc.isNpcSheetWritablePath('system.credits'), false, 'the NPC sheet no longer writes credits directly');
+assert.equal(npc.isNpcStatblockAuthorityPath('system.credits'), false, 'credits are not a statblock-authority field');
+assert.equal(npc.isNpcSheetWritablePath('system.speed'), true, 'other NPC fields are unchanged');
+
 const calls = [];
 const saved = TransactionEngine.executeCreditAdjustment;
 TransactionEngine.executeCreditAdjustment = async (ctx, opts) => { calls.push({ amount: ctx.amount, context: ctx.transactionContext, source: opts.source }); return { success: true }; };

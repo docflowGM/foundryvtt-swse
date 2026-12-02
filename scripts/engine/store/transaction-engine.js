@@ -38,6 +38,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 // parseTransactionCost lives in transaction-helpers.js (re-exported for existing importers).
 export { parseTransactionCost } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 import { findTransactionByIdempotencyKey } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
+import { inspectLedgerContinuity, LEDGER_STATUS, correctionKey } from "/systems/foundryvtt-swse/scripts/engine/store/ledger-continuity.js";
 
 import { assetApprovalLockKey, normalizeTransactionRecord, parseTransactionCost } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 
@@ -108,6 +109,65 @@ export class TransactionEngine {
   /** The ledger entry recorded for a caller-supplied idempotency key (durable, written atomically with the credit change), or null. */
   static findTransactionByIdempotencyKey(actor, idempotencyKey) {
     return findTransactionByIdempotencyKey(actor, idempotencyKey);
+  }
+
+  /** Read-only, conservative ledger classification (CLEAN | NEEDS_RECONCILIATION | INDETERMINATE) with the evidence behind it; never changes credits. */
+  static inspectLedger(actor) {
+    return inspectLedgerContinuity(actor);
+  }
+
+  /** Durable per-actor marker: set when the engine cannot establish that the committed balance matches its own ledger entry; cleared only by a GM resolution. */
+  static getLedgerReconciliationState(actor) {
+    const state = actor?.flags?.['foundryvtt-swse']?.ledgerReconciliation;
+    return state && typeof state === 'object' ? state : { required: false };
+  }
+
+  static async markLedgerReconciliationRequired(actor, reason, evidence = {}) {
+    if (!actor) return false;
+    try {
+      const prior = this.getLedgerReconciliationState(actor);
+      await ActorEngine.applyMutationPlan(actor, { set: { 'flags.foundryvtt-swse.ledgerReconciliation': { required: true, since: prior.required ? (prior.since ?? Date.now()) : Date.now(), reason: String(reason ?? ''), evidence, history: [...(prior.history ?? [])].slice(-20) } } }, { validate: false, rederive: false, source: 'TransactionEngine.markLedgerReconciliationRequired' });
+      return true;
+    } catch (_err) { return false; }   // best effort: the in-result flag and the inspectable ledger remain the evidence
+  }
+
+  /** GM-only: record that a GM reviewed the evidence and either accepted the balance or finished a correction; this clears the automatic-settlement hold. */
+  static async resolveLedgerReconciliation(actor, { user = globalThis.game?.user, note = '' } = {}) {
+    if (user?.isGM !== true) return { status: 'denied' };
+    const prior = this.getLedgerReconciliationState(actor);
+    if (prior.required !== true) return { status: 'clean' };
+    await ActorEngine.applyMutationPlan(actor, { set: { 'flags.foundryvtt-swse.ledgerReconciliation': { required: false, resolvedAt: Date.now(), resolvedBy: user?.id ?? null, note: String(note ?? ''), history: [...(prior.history ?? []), { since: prior.since ?? null, reason: prior.reason ?? '', resolvedAt: Date.now(), resolvedBy: user?.id ?? null, note: String(note ?? '') }].slice(-20) } } }, { validate: false, rederive: false, source: 'TransactionEngine.resolveLedgerReconciliation' });
+    return { status: 'resolved' };
+  }
+
+  /**
+   * GM-only, EXPLICITLY CONFIRMED correction of one proven overlap group. Never automatic: the caller must name the group and the amount the GM reviewed
+   * (`confirm: { groupId, amount }`); both must equal what the ledger evidence currently proves. INDETERMINATE ledgers are refused untouched. The correction is a
+   * normal ledgered adjustment whose idempotency key is the group identity, so replay (retry, double click, second GM) cannot apply it twice.
+   */
+  static async applyLedgerCorrection(actor, { user = globalThis.game?.user, confirm = null } = {}) {
+    if (user?.isGM !== true) return { status: 'denied' };
+    const report = inspectLedgerContinuity(actor);
+    if (report.status === LEDGER_STATUS.CLEAN) return { status: 'clean', report };
+    if (report.status === LEDGER_STATUS.INDETERMINATE) return { status: 'indeterminate', report };
+    const open = report.overlapGroups.filter((g) => !g.resolved);
+    const group = open.find((g) => g.groupId === confirm?.groupId);
+    if (!group || !group.identified || !Number.isFinite(group.lostDelta)) return { status: 'unconfirmed', report };
+    if (Number(confirm.amount) !== group.lostDelta) return { status: 'unconfirmed', expectedAmount: group.lostDelta, report };
+    if (group.lostDelta === 0) return { status: 'clean', report };
+    const result = await this.executeCreditAdjustment({
+      actor,
+      amount: group.lostDelta,
+      reason: `Confirmed ledger correction (overlap group ${group.groupId})`,
+      transactionContext: 'store-rollback-reconciliation',
+      idempotencyKey: correctionKey(actor.id, group.groupId),
+      audit: { overlapGroup: group, confirmedBy: user?.id ?? null }
+    }, { source: 'TransactionEngine.applyLedgerCorrection' });
+    if (result?.indeterminate) {
+      await this.markLedgerReconciliationRequired(actor, 'correction outcome indeterminate', { groupId: group.groupId });
+      return { status: 'indeterminate', result, report };
+    }
+    return { status: result?.success ? (result.duplicate ? 'duplicate' : 'corrected') : 'failed', result, report };
   }
 
   static getActorTransactions(actor, options = {}) {

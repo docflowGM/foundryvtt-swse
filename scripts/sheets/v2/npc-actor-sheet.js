@@ -1,3 +1,4 @@
+import { applyGovernedCreditEdit } from '/systems/foundryvtt-swse/scripts/engine/store/gm-credit-edit.js';
 import { buildActorEquipmentWorkspace } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/concept-context.js";
 import { SWSEV2CharacterLikeSheet } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-like-sheet.js";
 import { canUseActorSheetEditControls } from "/systems/foundryvtt-swse/scripts/sheets/v2/actor-sheet-base.js";
@@ -415,6 +416,15 @@ export class SWSEV2NpcSheet extends SWSEV2CharacterLikeSheet {
       if (!(field instanceof HTMLElement)) return;
       if (!canUseActorSheetEditControls(this, this.actor)) return;
       if (!field.name || field.hasAttribute('data-action') || field.disabled || field.hasAttribute('readonly')) return;
+
+      if (field.name === 'system.credits') {
+        // Credits are TransactionEngine-governed (D-3): a GM edit is a ledgered adjustment, anyone else is denied.
+        const outcome = await applyGovernedCreditEdit(this.actor, field.value);
+        if (outcome.status === 'denied') ui?.notifications?.warn?.('Credits change through game actions; ask your GM to adjust the balance.');
+        else if (outcome.status === 'failed') ui?.notifications?.error?.(`Credit adjustment failed: ${outcome.result?.error ?? 'unknown error'}`);
+        if (outcome.status !== 'adjusted') this.render?.(false);
+        return;
+      }
 
       const statblockAuthority = field.dataset?.npcStatblockAuthority === 'true' || isNpcStatblockAuthorityPath(field.name);
       if (!statblockAuthority && !isNpcSheetWritablePath(field.name)) return;
