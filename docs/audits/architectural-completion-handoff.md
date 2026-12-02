@@ -54,3 +54,14 @@ Verified CI (exact commits): `ff73674dc` success; `a3ce49991` success. Later com
 | `bb28835bb` | PKG-F1: remaining gameplay chat posts through `SWSEChat`; `tests/chat-single-authority-callers.test.mjs`. |
 
 Still next (unchanged order): C2 golden modifier snapshots then collector moves; C1 (F-DAT-001 level reader, F-SKL-002 normalizer equivalence, F-TAL-009 drift test; F-CLS-002 needs Foundry boot evidence); D1/B1/D2/B2; E1-E3; E4 metadata-exception classification; F2/F4; G1/A2 (optional); H1 ledger review; H4; H5. Owner blockers unchanged (P-1, P-3, P-4, R-1..R-9, S-1).
+
+
+## Update — third working session
+Verified CI (exact commits): `afc277865`, `90c1d951d`, `7c8585771` all four suites green.
+
+| Commit | Slice |
+|---|---|
+| `90c1d951d` | PKG-B1 foundation (D-3): `TransactionEngine.executeCreditAdjustment` accepts `idempotencyKey`, stored on the ledger entry in the same actor update as the credits (duplicates are no-ops, key reuse for a different request is refused, rolled-back attempts leave no key); `TransactionEngine.findTransactionByIdempotencyKey`; `tests/transaction-engine-idempotency.test.mjs` (duplicate, crash-recovery, failure-injection, concurrency). |
+| `7c8585771` | D-3 sheet credit field: `system.credits` excluded from the direct-field and bulk-submit paths; GM edit = `gm-credit-adjustment` delta, player edit denied (`applyGovernedCreditEdit`); `tests/sheet-credit-field-governed.test.mjs`. REMAINING: NPC sheet writable-path allowlists (`npc-sheet-helpers.js`) still contain `system.credits`; four templates' raw `system.credits` inputs should render read-only for non-GMs. |
+
+Next for the economy chain (dependency order): TE GM reconcile/inspect operation; PKG-D1 finalization record shape; PKG-D2 two-stage progression credit settlement (add the `progression-credit-grant` context, `creditSettlement` states, idempotency key = grantId); PKG-B2; Party Fund wallet only after owner decision P-1.
