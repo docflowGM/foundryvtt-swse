@@ -37,6 +37,7 @@ import { createProvisionalLedger } from '/systems/foundryvtt-swse/scripts/engine
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 // parseTransactionCost lives in transaction-helpers.js (re-exported for existing importers).
 export { parseTransactionCost } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
+import { findTransactionByIdempotencyKey } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 
 import { assetApprovalLockKey, normalizeTransactionRecord, parseTransactionCost } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 
@@ -102,6 +103,11 @@ export class TransactionEngine {
   /** Draft (provisional) purchasing-power ledger for progression/mannequin builds: pure, persists nothing (see provisional-ledger.js). */
   static createProvisionalLedger() {
     return createProvisionalLedger();
+  }
+
+  /** The ledger entry recorded for a caller-supplied idempotency key (durable, written atomically with the credit change), or null. */
+  static findTransactionByIdempotencyKey(actor, idempotencyKey) {
+    return findTransactionByIdempotencyKey(actor, idempotencyKey);
   }
 
   static getActorTransactions(actor, options = {}) {

@@ -7,7 +7,7 @@
  */
 import { normalizeCredits } from "/systems/foundryvtt-swse/scripts/utils/credit-normalization.js";
 import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/ledger-service.js";
-import { deriveTransactionType, emitCommitted, normalizeTransactionRecord, legSummary } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
+import { deriveTransactionType, emitCommitted, normalizeTransactionRecord, legSummary, findTransactionByIdempotencyKey } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { restoreVerified } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
@@ -18,7 +18,8 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
       amount = 0,
       reason = '',
       transactionContext = 'store-credit-adjustment',
-      audit = {}
+      audit = {},
+      idempotencyKey = null
     } = context;
 
     const {
@@ -42,6 +43,21 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
     const normalizedAmount = normalizeCredits(amount);
     if (!Number.isFinite(normalizedAmount) || normalizedAmount === 0) {
       return { success: false, transactionId, error: 'Credit adjustment amount must be a non-zero number' };
+    }
+
+    // Durable idempotency (D-3): a request carrying a key that is already recorded on this actor's ledger is a duplicate. It returns the original outcome and
+    // writes nothing, so a retried or double-delivered request (including from another client, once the first has committed) never pays twice.
+    if (idempotencyKey !== null) {
+      if (typeof idempotencyKey !== 'string' || !idempotencyKey.trim() || idempotencyKey.length > 200) {
+        return { success: false, transactionId, error: 'idempotencyKey must be a non-empty string of at most 200 characters' };
+      }
+      const prior = findTransactionByIdempotencyKey(freshActor, idempotencyKey);
+      if (prior) {
+        if (prior.context !== transactionContext || Number(prior.amount) !== normalizedAmount) {
+          return { success: false, transactionId, error: 'idempotencyKey was already used for a different credit adjustment', idempotencyConflict: true };
+        }
+        return { success: true, transactionId: prior.id, error: null, duplicate: true, idempotencyKey, creditsBefore: prior.creditsBefore, creditsAfter: prior.creditsAfter, amount: normalizedAmount };
+      }
     }
 
     const lockKey = `${freshActor.id}:${transactionContext}:credit-adjustment`;
@@ -86,6 +102,7 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
             userName: game?.user?.name ?? null,
             reason,
             source,
+            ...(idempotencyKey !== null ? { idempotencyKey } : {}),
             audit: {
               ...audit,
               reason,

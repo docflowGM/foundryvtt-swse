@@ -2119,7 +2119,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "lineage award routing unchanged (idempotency fixed under F-STO-004)"
+   "notes": "lineage award routing unchanged (idempotency fixed under F-STO-004) | PKG-B1 foundation (D-3): TransactionEngine.executeCreditAdjustment accepts an idempotencyKey recorded on the ledger entry in the same actor update as the credits (duplicates are no-ops, key reuse for a different request is refused, rolled-back attempts leave no key); tests/transaction-engine-idempotency.test.mjs. REMAINING (PKG-D2, needs PKG-D1): the two-stage finalization lifecycle (creditSettlement PENDING/COMPLETED/FAILED/INDETERMINATE) and routing GRANT_CREDITS / starting credits through it."
   },
   {
    "id": "F-CHT-001",
@@ -2801,7 +2801,7 @@
     "tests/progression-credit-grant-idempotency.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "GRANT_CREDITS (Lineage) idempotency fixed: credits + progressionHistory in one write. Remaining: grants/starting credits still bypass TransactionEngine (equipment-engine.setCredits, summary-step staging); legacy numeric-value branch of _grantCredits is not idempotent. Foundry acceptance NOT run. | GRANT_CREDITS idempotency fixed in progression-event-processor.js, but census now shows that module is test-only (its only importer was the deleted legacy ProgressionEngine stack): the fix guards code with no live runtime caller. Whether Lineage awards are wired elsewhere is part of the F-ABL-002 owner decision. TE-routing remains a decision."
+   "notes": "GRANT_CREDITS (Lineage) idempotency fixed: credits + progressionHistory in one write. Remaining: grants/starting credits still bypass TransactionEngine (equipment-engine.setCredits, summary-step staging); legacy numeric-value branch of _grantCredits is not idempotent. Foundry acceptance NOT run. | GRANT_CREDITS idempotency fixed in progression-event-processor.js, but census now shows that module is test-only (its only importer was the deleted legacy ProgressionEngine stack): the fix guards code with no live runtime caller. Whether Lineage awards are wired elsewhere is part of the F-ABL-002 owner decision. TE-routing remains a decision. | PKG-B1 foundation (D-3): TransactionEngine.executeCreditAdjustment accepts an idempotencyKey recorded on the ledger entry in the same actor update as the credits (duplicates are no-ops, key reuse for a different request is refused, rolled-back attempts leave no key); tests/transaction-engine-idempotency.test.mjs. REMAINING (PKG-D2, needs PKG-D1): the two-stage finalization lifecycle (creditSettlement PENDING/COMPLETED/FAILED/INDETERMINATE) and routing GRANT_CREDITS / starting credits through it."
   },
   {
    "id": "F-STO-005",
