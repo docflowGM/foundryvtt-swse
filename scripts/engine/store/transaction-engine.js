@@ -72,6 +72,7 @@ export class TransactionEngine {
     'sheet-credit-adjustment',   // an owner's manual wallet adjustment from the character sheet (recorded as a Correction)
     'gm-credit-refund',
     'store-rollback-reconciliation',
+    'progression-credit-grant',   // PKG-D2: progression credit grants settle here (idempotent by grantId), never in the progression plan
     'game-credit-escrow',
     'game-credit-payout',
     'game-credit-refund',

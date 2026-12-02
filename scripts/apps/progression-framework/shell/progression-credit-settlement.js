@@ -1,0 +1,94 @@
+/**
+ * Progression credit settlement (PKG-D1 / PKG-D2, owner ruling D-3).
+ *
+ * Progression never writes the credit balance in its mutation plan. The plan commits every NON-currency change; the credit grant is a SEPARATE, idempotent
+ * TransactionEngine operation that runs after it. A durable record on the actor tracks that settlement so it survives a crash between the two stages:
+ *
+ *   flags.foundryvtt-swse.progressionCreditSettlements[grantId] = { grantId, status, amount, mode, sessionId, ... }
+ *   status: PENDING -> COMPLETED | FAILED | INDETERMINATE   (NONE = no record: the session granted no credits)
+ *
+ * The record is written inside the SAME plan as the non-currency finalization (PENDING), so "finalized but never settled" is always visible and resumable.
+ * grantId doubles as the TransactionEngine idempotency key: re-running settlement (retry, second client, resumed after reload) pays at most once.
+ * This is not a multi-document atomic commit: between the two stages the actor is finalized with a PENDING grant; resume closes that window.
+ */
+import { TransactionEngine } from '/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js';
+import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
+
+export const CREDIT_SETTLEMENT_STATUS = Object.freeze({ NONE: 'NONE', PENDING: 'PENDING', COMPLETED: 'COMPLETED', FAILED: 'FAILED', INDETERMINATE: 'INDETERMINATE' });
+export const PROGRESSION_CREDIT_CONTEXT = 'progression-credit-grant';
+const RECORD_ROOT = 'flags.foundryvtt-swse.progressionCreditSettlements';
+
+export function creditGrantId(actorId, mode, sessionId) { return `progression-credit:${actorId ?? 'unknown'}:${mode ?? 'unknown'}:${sessionId ?? 'unknown'}`; }
+export function creditSettlementRecords(actor) { return actor?.flags?.['foundryvtt-swse']?.progressionCreditSettlements ?? {}; }
+const recordPath = (grantId) => `${RECORD_ROOT}.${String(grantId).replace(/\./g, '_')}`;
+const recordKey = (grantId) => String(grantId).replace(/\./g, '_');
+
+/**
+ * Lifts the balance write out of a compiled plan. Mutates `set` (removes `system.credits`) and returns the settlement descriptor, or null when the plan grants nothing.
+ * The amount is the delta between the compiled target balance and the balance the plan was compiled against; it is recorded so a replay never recomputes it.
+ */
+export function extractCreditSettlement(actor, set, { mode, sessionId } = {}) {
+  if (!set || !Object.prototype.hasOwnProperty.call(set, 'system.credits')) return null;
+  const target = Math.max(0, Math.floor(Number(set['system.credits']) || 0));
+  delete set['system.credits'];
+  const before = Math.max(0, Math.floor(Number(actor?.system?.credits ?? 0) || 0));
+  const amount = target - before;
+  if (amount === 0) return null;
+  const grantId = creditGrantId(actor?.id, mode, sessionId);
+  const record = { grantId, status: CREDIT_SETTLEMENT_STATUS.PENDING, amount, targetBalance: target, balanceAtCompile: before, mode: mode ?? null, sessionId: sessionId ?? null, createdAt: Date.now(), attempts: 0 };
+  set[recordPath(grantId)] = record;
+  return record;
+}
+
+async function writeRecord(actor, record, patch) {
+  const next = { ...record, ...patch, updatedAt: Date.now() };
+  await ActorEngine.applyMutationPlan(actor, { set: { [recordPath(record.grantId)]: next } }, { validate: false, rederive: false, source: 'ProgressionCreditSettlement.record' });
+  return next;
+}
+
+/**
+ * Runs (or resumes) the settlement for one grant. Safe to call repeatedly: TransactionEngine dedupes on grantId. Never throws; the outcome is in the record
+ * and the returned status. INDETERMINATE and reconciliation-held outcomes are NOT retried automatically.
+ */
+export async function settleProgressionCredits(actor, grantIdOrRecord, { user = globalThis.game?.user } = {}) {
+  const grantId = typeof grantIdOrRecord === 'string' ? grantIdOrRecord : grantIdOrRecord?.grantId;
+  const record = creditSettlementRecords(actor)[recordKey(grantId)] ?? (typeof grantIdOrRecord === 'object' ? grantIdOrRecord : null);
+  if (!record) return { status: CREDIT_SETTLEMENT_STATUS.NONE };
+  if (record.status === CREDIT_SETTLEMENT_STATUS.COMPLETED) return { status: record.status, record };
+  if (record.status === CREDIT_SETTLEMENT_STATUS.INDETERMINATE) return { status: record.status, record, blocked: 'indeterminate outcome requires GM reconciliation' };
+
+  let result;
+  try {
+    result = await TransactionEngine.executeCreditAdjustment({
+      actor,
+      amount: record.amount,
+      reason: `Progression credits (${record.mode ?? 'progression'})`,
+      transactionContext: PROGRESSION_CREDIT_CONTEXT,
+      idempotencyKey: record.grantId,
+      audit: { sessionId: record.sessionId, mode: record.mode, requestedBy: user?.id ?? null }
+    }, { source: 'ProgressionCreditSettlement' });
+  } catch (error) {
+    result = { success: false, indeterminate: true, error: error?.message ?? String(error) };
+  }
+
+  let status;
+  if (result?.success) status = CREDIT_SETTLEMENT_STATUS.COMPLETED;
+  else if (result?.indeterminate || result?.rollbackFailed || result?.reconcileRequired) status = CREDIT_SETTLEMENT_STATUS.INDETERMINATE;
+  else status = CREDIT_SETTLEMENT_STATUS.FAILED;   // definitive: nothing was paid; resumable
+  if (result?.success && result.reconcileRequired) status = CREDIT_SETTLEMENT_STATUS.INDETERMINATE;   // paid, but the committed state could not be confirmed
+
+  let saved = record;
+  try {
+    saved = await writeRecord(actor, record, { status, attempts: (record.attempts ?? 0) + 1, lastError: result?.success ? null : (result?.error ?? null), transactionId: result?.transactionId ?? null, reconciliationRequired: result?.reconciliationRequired === true || undefined });
+  } catch (_err) { /* the TransactionEngine ledger (keyed by grantId) remains the authority; the record is rewritten on the next resume */ }
+  return { status, record: saved, result };
+}
+
+/** Resumes every PENDING or FAILED settlement on the actor (e.g. on sheet open or by a GM). INDETERMINATE and COMPLETED records are left alone. */
+export async function resumePendingProgressionCredits(actor, options = {}) {
+  const out = [];
+  for (const record of Object.values(creditSettlementRecords(actor))) {
+    if (record?.status === CREDIT_SETTLEMENT_STATUS.PENDING || record?.status === CREDIT_SETTLEMENT_STATUS.FAILED) out.push(await settleProgressionCredits(actor, record, options));
+  }
+  return out;
+}

@@ -79,6 +79,7 @@ import { ForcePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progress
 import { SkillsLanguagesPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js';
 import { SpeciesBackgroundPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/species-background-plan-builder.js';
 import { compileProfileEquipmentItems, hasResolvedProfileWallet, profileKitProvidesLightsaber } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/profile-economy-plan-builder.js';
+import { extractCreditSettlement, settleProgressionCredits, CREDIT_SETTLEMENT_STATUS } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-credit-settlement.js';
 import { ProgressionEconomyPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js';
 import { ProgressionReconciler } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js';
 import { beginAbilityIncreaseTransaction, verifyAbilityIncreaseCommit, describeAbilityTransaction, ABILITY_HISTORY_KEY, strictCount } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/ability-increase-guard.js';
@@ -536,9 +537,17 @@ export class ProgressionFinalizer {
         actorName: actor.name,
       });
 
+      // Stage 2 (D-3): settle the progression credit grant through TransactionEngine. The non-currency finalization above is already committed; a failed or
+      // indeterminate settlement leaves a durable PENDING/FAILED/INDETERMINATE record (resumable) and never undoes the finalization.
+      let creditSettlement = { status: CREDIT_SETTLEMENT_STATUS.NONE };
+      if (finalMutationPlan.creditSettlement) {
+        const settled = await settleProgressionCredits(actor, finalMutationPlan.creditSettlement);
+        creditSettlement = { status: settled.status, grantId: finalMutationPlan.creditSettlement.grantId, amount: finalMutationPlan.creditSettlement.amount, ...(settled.record?.lastError ? { error: settled.record.lastError } : {}) };
+      }
+
       this._emitLevelUpComplete(actor, sessionState, options);
 
-      return { success: true, committed: true, result: { actorId: actor.id }, ...(result.postApplyIncomplete ? { postApplyIncomplete: true, postApplyWarnings: result.postApplyWarnings, postApplyRepair: result.postApplyRepair } : {}) };
+      return { success: true, committed: true, creditSettlement, result: { actorId: actor.id }, ...(result.postApplyIncomplete ? { postApplyIncomplete: true, postApplyWarnings: result.postApplyWarnings, postApplyRepair: result.postApplyRepair } : {}) };
     } catch (error) {
       swseLogger.error('[ProgressionFinalizer] Finalization aborted (no mutations applied)', error);
       return {
@@ -1239,6 +1248,9 @@ export class ProgressionFinalizer {
     });
     phase4RemoveInlineEconomyKeys(plan.set);
     Object.assign(plan.set, fragment);
+    // D-3 (PKG-D2): the credit balance is NOT part of the progression plan. It is lifted into a PENDING settlement record written with the plan and settled
+    // afterwards as a separate idempotent TransactionEngine operation.
+    plan.creditSettlement = extractCreditSettlement(actor, plan.set, { mode: sessionState.mode, sessionId: sessionState.sessionId || sessionState.progressionSession?.sessionId || null });
   }
 
   static _applyForceKnowledgePostApply(set, actor, postApply) { return applyForceKnowledgePostApply(set, actor, postApply); }
