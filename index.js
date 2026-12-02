@@ -66,7 +66,6 @@ import { FeatEffectApplier, initializeFeatEffectsHooks } from "./scripts/engine/
 import { FeatPackSeeder } from "./scripts/registries/feat-pack-seeder.js";
 import { RollEngine } from "./scripts/engine/roll-engine.js";
 import { registerForceExecutorChatHooks } from "./scripts/engine/force/force-executor.js";
-import { registerProgressionCreditRecovery } from "./scripts/apps/progression-framework/shell/progression-credit-settlement.js";
 import { registerForceSuiteRuntimeRepairs } from "./scripts/engine/force/force-suite-runtime-repairs.js";
 import { registerActionEconomyHooks } from "./scripts/engine/combat/action/action-economy-hooks.js";
 import { registerFeatHousekeepingRuntimePatches } from "./scripts/engine/progression/feats/feat-housekeeping-runtime-patches.js";
@@ -104,7 +103,6 @@ UIManager.init();
 Hooks.once("init", async () => {
   console.log("SWSE | Initializing Star Wars Saga Edition system...");
   registerForceSuiteRuntimeRepairs();
-  registerProgressionCreditRecovery();
   installItemEditorTrace();
 
   globalThis.SWSE ??= {};
