@@ -1215,25 +1215,26 @@ export class AlliesSurfaceService {
 
   static async reopenCompanionSlot(actor, slotId) {
     if (!actor || !slotId) return false;
-    const slots = asArray(actor.getFlag?.(SYSTEM_ID, 'followerSlots'));
     let changed = false;
-    const updated = slots.map(slot => {
-      if (slot?.id !== slotId) return slot;
-      const actorId = slotCreatedActorId(slot);
-      if (!actorId || slotLiveActor(slot)) return slot;
-      changed = true;
-      return {
-        ...slot,
-        createdActorId: null,
-        actorId: null,
-        assignedActorId: null,
-        dependentActorId: null,
-        npcActorId: null,
-        staleActorId: actorId,
-        reopenedAt: Date.now()
-      };
-    });
-    if (changed) await updateActorFlag(actor, SYSTEM_ID, 'followerSlots', updated, { meta: { guardKey: 'allies-reopen-slot' } });
+    await FollowerSlotService.mutateFollowerSlots(actor, (slots) => {
+      const updated = asArray(slots).map(slot => {
+        if (slot?.id !== slotId) return slot;
+        const actorId = slotCreatedActorId(slot);
+        if (!actorId || slotLiveActor(slot)) return slot;
+        changed = true;
+        return {
+          ...slot,
+          createdActorId: null,
+          actorId: null,
+          assignedActorId: null,
+          dependentActorId: null,
+          npcActorId: null,
+          staleActorId: actorId,
+          reopenedAt: Date.now()
+        };
+      });
+      return changed ? updated : null;
+    }, { source: 'Allies.reopenCompanionSlot' });
     return changed;
   }
 
@@ -1940,10 +1941,9 @@ export class AlliesSurfaceService {
     await this._removeActiveLink(ownerActor, ally, kind);
 
     if (slot) {
-      const updatedSlots = slots.map(entry => entry.id === slot.id
+      await FollowerSlotService.mutateFollowerSlots(ownerActor, (current) => asArray(current).map(entry => entry.id === slot.id
         ? { ...entry, createdActorId: null, dismissedActorId: ally.id, dismissedAt: Date.now() }
-        : entry);
-      await updateActorFlag(ownerActor, SYSTEM_ID, 'followerSlots', updatedSlots, { meta: { guardKey: 'allies-follower-slots' } });
+        : entry), { source: 'Allies.dismissCompanion' });
     }
 
     await updateActorFlag(ally, SYSTEM_ID, 'dismissedAlly', true, { meta: { guardKey: 'allies-dismiss' } });
@@ -1976,14 +1976,19 @@ export class AlliesSurfaceService {
 
     await this._addActiveLink(ownerActor, link, kind);
 
-    const slots = asArray(ownerActor.getFlag?.(SYSTEM_ID, 'followerSlots'));
-    if (entry.slotId) {
-      const updatedSlots = slots.map(slot => slot.id === entry.slotId
-        ? { ...slot, createdActorId: ally.id, rehireAt: Date.now(), dismissedActorId: null }
-        : slot);
-      await updateActorFlag(ownerActor, SYSTEM_ID, 'followerSlots', updatedSlots, { meta: { guardKey: 'allies-follower-slots' } });
-    } else if (entry.slotSnapshot && !slots.some(slot => slot.id === entry.slotSnapshot.id)) {
-      await updateActorFlag(ownerActor, SYSTEM_ID, 'followerSlots', [...slots, { ...entry.slotSnapshot, createdActorId: ally.id, rehireAt: Date.now() }], { meta: { guardKey: 'allies-follower-slots' } });
+    if (entry.slotId || entry.slotSnapshot) {
+      await FollowerSlotService.mutateFollowerSlots(ownerActor, (slots) => {
+        const current = asArray(slots);
+        if (entry.slotId) {
+          return current.map(slot => slot.id === entry.slotId
+            ? { ...slot, createdActorId: ally.id, rehireAt: Date.now(), dismissedActorId: null }
+            : slot);
+        }
+        if (entry.slotSnapshot && !current.some(slot => slot.id === entry.slotSnapshot.id)) {
+          return [...current, { ...entry.slotSnapshot, createdActorId: ally.id, rehireAt: Date.now() }];
+        }
+        return null;
+      }, { source: 'Allies.rehireCompanion' });
     }
 
     await updateActorFlag(ownerActor, SYSTEM_ID, 'previouslyHiredAllies', history.filter(item => (item.id || item.actorId) !== actorId), { meta: { guardKey: 'allies-rehire' } });
@@ -2074,10 +2079,9 @@ export class AlliesSurfaceService {
     await this._addActiveLink(ownerActor, link, 'beast');
 
     if (slotId && slots.length) {
-      const updatedSlots = slots.map(entry => entry?.id === slotId
+      await FollowerSlotService.mutateFollowerSlots(ownerActor, (current) => asArray(current).map(entry => entry?.id === slotId
         ? { ...entry, createdActorId: beast.id, actorId: beast.id, createdAt: Date.now() }
-        : entry);
-      await updateActorFlag(ownerActor, SYSTEM_ID, 'followerSlots', updatedSlots, { meta: { guardKey: 'allies-beast-slot-create' } });
+        : entry), { source: 'Allies.createBeastCompanion' });
     }
 
     const ownerUser = game.users?.find?.(u => u.character?.id === ownerActor.id);

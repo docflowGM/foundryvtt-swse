@@ -15,6 +15,7 @@ import { SpeciesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registr
 import { FeatRegistry } from "/systems/foundryvtt-swse/scripts/registries/feat-registry.js";
 import { getFollowerTalentConfig } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js";
 import { isFollowerSlotOccupied, resolveFollowerSlotActorId } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-occupancy.js";
+import { FollowerSlotService } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-slot-service.js";
 
 const SYSTEM_ID = 'foundryvtt-swse';
 
@@ -412,11 +413,10 @@ export class MinionCreator {
       source: 'MinionCreator.linkMinionToOwner.ownedActors'
     });
 
-    const slots = (ownerActor.getFlag(SYSTEM_ID, 'followerSlots') || []).map(existing => {
+    await FollowerSlotService.mutateFollowerSlots(ownerActor, (current) => (current || []).map(existing => {
       if (existing.id !== slot.id) return existing;
       return { ...existing, createdActorId: minion.id, createdAt: existing.createdAt || Date.now(), filledAt: Date.now() };
-    });
-    await ActorEngine.updateActorFlags(ownerActor, SYSTEM_ID, 'followerSlots', slots, { recalc: false });
+    }), { source: 'MinionCreator.linkMinionToOwner.followerSlots' });
 
     const ownerUser = game.users.find(u => u.character?.id === ownerActor.id);
     if (ownerUser) {
