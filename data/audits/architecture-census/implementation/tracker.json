@@ -2352,7 +2352,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OWNER_DECISION_REQUIRED",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": "Should direct sheet credit edits (Add/Subtract credits, raw system.credits fields) become TransactionEngine credit adjustments (ledgered, permission-checked), and may a player edit their own credits?",
@@ -2360,9 +2360,11 @@
     "B-STO store-economy"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/sheet-credit-field-governed.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "sheet credit edits unchanged"
+   "notes": "sheet credit edits unchanged | D-3: the character-sheet credit FIELD no longer writes the wallet: system.credits is excluded from the direct-field and bulk-submit paths; a GM edit becomes a TransactionEngine gm-credit-adjustment (delta, ledgered), a player edit is denied with a message (form.js applyGovernedCreditEdit). The add/remove-credits button already used the sheet-credit-adjustment context. REMAINING: the NPC sheet writable-path allowlists (npc-sheet-helpers.js) still contain system.credits; the raw system.credits inputs in four templates should render read-only for non-GMs (UX follow-up, verify post-merge)."
   },
   {
    "id": "F-VEH-002",
@@ -2812,15 +2814,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OWNER_DECISION_REQUIRED",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": "See F-UIS-001.",
    "dependencies": [],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/sheet-credit-field-governed.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "same decision as F-UIS-001"
+   "notes": "same decision as F-UIS-001 | D-3: the character-sheet credit FIELD no longer writes the wallet: system.credits is excluded from the direct-field and bulk-submit paths; a GM edit becomes a TransactionEngine gm-credit-adjustment (delta, ledgered), a player edit is denied with a message (form.js applyGovernedCreditEdit). The add/remove-credits button already used the sheet-credit-adjustment context. REMAINING: the NPC sheet writable-path allowlists (npc-sheet-helpers.js) still contain system.credits; the raw system.credits inputs in four templates should render read-only for non-GMs (UX follow-up, verify post-merge)."
   },
   {
    "id": "F-TAL-004",

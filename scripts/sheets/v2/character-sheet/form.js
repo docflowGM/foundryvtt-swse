@@ -7,6 +7,7 @@
  */
 
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { TransactionEngine } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js";
 import { mutateAndRepaint } from "/systems/foundryvtt-swse/scripts/ui/shell/mutate-and-repaint.js";
 import { traceLog } from "/systems/foundryvtt-swse/scripts/utils/mutation-trace.js";
 import { captureHydrationSnapshot, emitHydrationError, emitHydrationWarning, isHydrationSensitivePath, recordHydrationMutation } from "/systems/foundryvtt-swse/scripts/utils/hydration-diagnostics.js";
@@ -212,6 +213,26 @@ function resolveExplicitFieldTarget(event) {
   return null;
 }
 
+/**
+ * A credit field edited on the sheet (owner ruling D-3): players cannot set their own balance; a GM edit is recorded as a TransactionEngine
+ * credit adjustment (delta against the current balance, permission-checked and ledgered). Returns { status, result? } and never writes credits directly.
+ */
+export async function applyGovernedCreditEdit(actor, rawValue, { user = globalThis.game?.user } = {}) {
+  const next = Math.max(0, Math.floor(Number(rawValue)));
+  if (!actor || !Number.isFinite(next)) return { status: 'ignored' };
+  if (user?.isGM !== true) return { status: 'denied' };
+  const current = Math.floor(Number(actor.system?.credits ?? 0) || 0);
+  const delta = next - current;
+  if (delta === 0) return { status: 'noop' };
+  const result = await TransactionEngine.executeCreditAdjustment({
+    actor,
+    amount: delta,
+    reason: 'GM credit edit on the character sheet',
+    transactionContext: 'gm-credit-adjustment'
+  }, { source: 'character-sheet-gm-credit-field' });
+  return { status: result?.success ? 'adjusted' : 'failed', result };
+}
+
 export function isDirectFieldMutationPath(fieldName) {
   if (!fieldName || typeof fieldName !== 'string') return false;
 
@@ -224,6 +245,9 @@ export function isDirectFieldMutationPath(fieldName) {
   if (fieldName.startsWith('flags.foundryvtt-swse.character.')) return true;
   if (!fieldName.startsWith('system.')) return false;
   if (fieldName.startsWith('system.derived.')) return false;
+
+  // Credits are TransactionEngine-governed (owner ruling D-3): a sheet field never writes the balance directly.
+  if (fieldName === 'system.credits') return false;
 
   // system.hp.max is HP-engine owned. The visible max HP control is display-only
   // unless it goes through the explicit HP/recompute handler.
@@ -376,6 +400,14 @@ export async function handleFormSubmission(sheet, event) {
   const currentActor = game.actors.get(currentActorId);
   if (!currentActor) {
     console.error('[PERSISTENCE] Could not fetch fresh actor from world');
+    return;
+  }
+
+  if (explicitField?.name === 'system.credits') {
+    const outcome = await applyGovernedCreditEdit(currentActor, explicitField.value);
+    if (outcome.status === 'denied') ui?.notifications?.warn?.('Credits change through game actions (purchases, rewards, trades); ask your GM to adjust your balance.');
+    else if (outcome.status === 'failed') ui?.notifications?.error?.(`Credit adjustment failed: ${outcome.result?.error ?? 'unknown error'}`);
+    if (outcome.status !== 'adjusted') sheet?.render?.(false);   // restore the displayed balance
     return;
   }
 
@@ -637,6 +669,12 @@ export function filterSSotProtectedFields(expanded) {
     // BLOCK: system.derived.* (engine-owned, calculated)
     if (key.startsWith('system.derived.')) {
       SWSELogger.debug(`[PERSISTENCE] Filtered protected field: ${key}`);
+      continue;
+    }
+
+    // BLOCK: system.credits (TransactionEngine is the only credit writer, D-3; see applyGovernedCreditEdit)
+    if (key === 'system.credits') {
+      SWSELogger.debug('[PERSISTENCE] Filtered protected field: system.credits');
       continue;
     }
 
