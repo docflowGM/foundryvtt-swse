@@ -469,6 +469,38 @@ export async function getTalentMembership(tree) {
 }
 
 /**
+ * F-TAL-009 drift report (diagnostic only; never used for gameplay decisions and never changes membership).
+ * Membership is an additive union of up to four sources. This lists, per source, the talents that ONLY that source contributes, so a one-sided tag, registry
+ * entry or talentIds reference (the usual symptom of data drift) is visible and testable. Same resolvers as getTalentMembership.
+ * @returns {Promise<{treeId:string, sources:Record<string,string[]>, onlyBy:Record<string,string[]>, union:number}>}
+ */
+export async function getTalentMembershipDrift(tree) {
+  if (!tree) return { treeId: '', sources: {}, onlyBy: {}, union: 0 };
+  if (!TalentRegistry.isInitialized?.()) await TalentRegistry.initialize?.();
+  const registry = await loadRegistry();
+  const keyOf = (talent) => getTalentIdentity(talent) || normalizeTalentRefKey(talent?.name || talent?.id || talent?._id);
+  const registryEntry = tryRegistryLookup(registry, tree);
+  const registryRefs = registryEntry && Array.isArray(registryEntry.talents)
+    ? (Array.isArray(registryEntry.talentIds) && registryEntry.talentIds.length ? registryEntry.talentIds : registryEntry.talents)
+    : [];
+  const lists = {
+    'talent-side-membership': tryTalentSideMembership(tree),
+    'registry-lookup': registryRefs.map((ref) => resolveTalentReference(ref)).filter(Boolean),
+    'registry-scan': tryRegistryScan(tree),
+    'talentIds-resolution': tryTalentIdResolution(tree),
+  };
+  const sources = {};
+  const count = new Map();
+  for (const [name, list] of Object.entries(lists)) {
+    const keys = [...new Set((list || []).map(keyOf).filter(Boolean))];
+    sources[name] = keys;
+    for (const key of keys) count.set(key, (count.get(key) ?? 0) + 1);
+  }
+  const onlyBy = Object.fromEntries(Object.entries(sources).map(([name, keys]) => [name, keys.filter((key) => count.get(key) === 1)]));
+  return { treeId: String(tree.id ?? tree.sourceId ?? tree.name ?? ''), sources, onlyBy, union: count.size };
+}
+
+/**
  * Clear the cached registry (for testing/reload).
  */
 export function clearCache() {

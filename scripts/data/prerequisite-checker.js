@@ -10,6 +10,7 @@ import { compiledLeafToRequirement, compiledPrerequisiteEntryFor } from '/system
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { getLevelSplitFromItems } from "/systems/foundryvtt-swse/scripts/utils/hardening.js";
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
 //
 // THE CANONICAL PREREQUISITE ENGINE
@@ -3112,8 +3113,10 @@ export function checkPrerequisites(actor, className) {
 function getTotalLevel(actor) {
     if (!actor) {return 0;}
 
-    // v2 Architecture: Trust system.level as source of truth
-    // This field is maintained by ActorProgressionUpdater.finalize()
+    // F-DAT-001 (level half): committed actors read the canonical class-item level split (heroic + nonheroic; the reader level-split.js is built on), so a stale system.level mirror can
+    // neither pass nor fail a level prerequisite. Draft / mock actors that carry no class items keep the explicit system.level fallback (default 1).
+    const fromClasses = getLevelSplitFromItems(actor).totalLevel;
+    if (fromClasses > 0) {return fromClasses;}
     return actor.system?.level ?? 1;
 }
 
