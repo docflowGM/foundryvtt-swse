@@ -214,6 +214,9 @@ function resolveExplicitFieldTarget(event) {
 }
 
 import { applyGovernedCreditEdit } from "/systems/foundryvtt-swse/scripts/engine/store/gm-credit-edit.js";
+import { registerProgressionCreditRecovery } from "/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js";
+// The sheet is the surface that shows an unsettled progression credit grant (PENDING/FAILED resume once, INDETERMINATE is reported only): idempotent registration.
+registerProgressionCreditRecovery();
 export { applyGovernedCreditEdit };
 
 export function isDirectFieldMutationPath(fieldName) {

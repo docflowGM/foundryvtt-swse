@@ -13,6 +13,7 @@
  * Phase 3: Integrated as a DEPENDENT participant through the progression spine.
  */
 
+import { grantExactWallet } from '/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js';
 import { resolveFollowerDroidInstallation } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-initial-installation-service.js';
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
@@ -923,6 +924,7 @@ npcLevelUp: {
             || null
         );
 
+        let walletTarget = null;   // exact starting wallet, settled through TransactionEngine after the actor update (D-3)
         const materialUpdates = {
             'system.progression.feats': appliedFeats,
             'system.progression.trainedSkills': trainedSkills,
@@ -956,17 +958,19 @@ npcLevelUp: {
             materialUpdates['system.progression.droidConfig.droidCredits'] = droidCredits;
             materialUpdates['system.progression.droidConfig.spentCredits'] = droidCredits.spent;
             materialUpdates['system.progression.droidConfig.lostCredits'] = droidCredits.lost;
-            materialUpdates['system.credits'] = 0;
+            walletTarget = 0;
             materialUpdates['flags.foundryvtt-swse.isDroid'] = true;
         } else if (noStartingCredits) {
-            materialUpdates['system.credits'] = 0;
+            walletTarget = 0;
             materialUpdates['system.progression.startingCredits'] = 0;
             materialUpdates['system.progression.startingCreditMode'] = 'none';
         } else if (persistentChoices.startingCredits !== undefined && persistentChoices.startingCredits !== null) {
-            materialUpdates['system.credits'] = Number(persistentChoices.startingCredits || 0);
+            walletTarget = Number(persistentChoices.startingCredits || 0);
         }
 
         await ActorEngine.updateActor(follower, materialUpdates, { source: 'FollowerCreator.materializeFollowerProgression' });
+        // D-3: the follower's wallet is a TransactionEngine-settled grant (PENDING record, then an idempotent ledgered adjustment), never a direct write.
+        if (walletTarget !== null) await grantExactWallet(follower, walletTarget, { mode: 'follower-materialize' });
         const naturalWeapons = await this._upsertFixedProfileNaturalWeapons(follower, fixedProfile, grantMetadata);
 
         return { feats: appliedFeats, trainedSkills, languages: languageChoices, naturalWeapons };
@@ -1552,6 +1556,7 @@ npcLevelUp: {
             // Update follower state with canonical paths and explicit dot paths.
             // system.attributes is canonical ability storage (system.abilities is a read-only mirror).
             // system.hp.max requires isRecomputeHPCall; split object to avoid broad replacement.
+            let zeroWalletAfterUpdate = false;   // wallet reset to 0 is a TransactionEngine-settled debit, never a direct write (D-3)
             const updateData = {
                 'system.level': targetHeroicLevel,
                 'system.attributes': followerState.abilities,
@@ -1611,13 +1616,13 @@ npcLevelUp: {
                     spentCredits: droidCredits.spent,
                     lostCredits: droidCredits.lost
                 };
-                updateData['system.credits'] = 0;
                 updateData['flags.foundryvtt-swse.isDroid'] = true;
+                zeroWalletAfterUpdate = true;
             } else {
                 if (fixedProfile?.size || followerState.size) updateData['system.size'] = fixedProfile?.size || followerState.size;
                 if (fixedProfile?.speed || followerState.speed) updateData['system.speed'] = Number(fixedProfile?.speed || followerState.speed);
                 if (fixedProfile?.movement || followerState.movement) updateData['system.movement'] = this._clonePlain(fixedProfile?.movement || followerState.movement);
-                if (noStartingCredits) updateData['system.credits'] = 0;
+                if (noStartingCredits) zeroWalletAfterUpdate = true;
             }
 
             // Apply defense updates
@@ -1633,6 +1638,7 @@ npcLevelUp: {
                 source: 'FollowerCreator.updateFromMutation.progression',
                 isRecomputeHPCall: true
             });
+            if (zeroWalletAfterUpdate) await grantExactWallet(follower, 0, { mode: 'follower-progression' });
 
             const owner = game.actors.get(followerMutation.ownerActorId || follower.flags?.['foundryvtt-swse']?.follower?.ownerId);
             await this._applyFollowerProgressionMaterial(owner, follower, templateType, persistentChoices, followerMutation);

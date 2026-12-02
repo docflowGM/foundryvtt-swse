@@ -79,7 +79,7 @@ import { ForcePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progress
 import { SkillsLanguagesPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js';
 import { SpeciesBackgroundPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/species-background-plan-builder.js';
 import { compileProfileEquipmentItems, hasResolvedProfileWallet, profileKitProvidesLightsaber } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/profile-economy-plan-builder.js';
-import { extractCreditSettlement, settleProgressionCredits, CREDIT_SETTLEMENT_STATUS } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-credit-settlement.js';
+import { extractCreditSettlement, settleProgressionCredits, CREDIT_SETTLEMENT_STATUS } from '/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js';
 import { ProgressionEconomyPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js';
 import { ProgressionReconciler } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js';
 import { beginAbilityIncreaseTransaction, verifyAbilityIncreaseCommit, describeAbilityTransaction, ABILITY_HISTORY_KEY, strictCount } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/ability-increase-guard.js';

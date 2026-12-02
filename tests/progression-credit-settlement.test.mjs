@@ -64,7 +64,7 @@ SeamAE.applyMutationPlan = async function (actor, plan, options = {}) { stage.ap
 
 
 
-const S = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-credit-settlement.js');
+const S = await import('/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js');
 const { CREDIT_SETTLEMENT_STATUS: ST } = S;
 const compile = (target, over = {}) => { const set = { 'system.credits': target }; const rec = S.extractCreditSettlement(buyer, set, { mode: 'levelup', sessionId: over.sessionId ?? 'sess1' }); return { set, rec }; };
 const commitRecord = (rec) => { buyer.flags['foundryvtt-swse'] = buyer.flags['foundryvtt-swse'] ?? {}; (buyer.flags['foundryvtt-swse'].progressionCreditSettlements ??= {})[rec.grantId.replace(/\./g, '_')] = clone(rec); };
@@ -130,4 +130,33 @@ ok('the reconciliation hold blocks automatic grants until a GM resolves it');
 reset(1000); ({ rec } = compile(400)); commitRecord(rec); assert.equal(rec.amount, -600);
 out = await S.settleProgressionCredits(buyer, rec.grantId); assert.equal(out.status, ST.COMPLETED); assert.equal(buyer.system.credits, 400);
 ok('an exact lower wallet settles as one ledgered debit');
+// 8. no shared fallback identity: a session without a usable id gets a generated unique id stored in the record; two such grants never share a key
+reset(1000);
+const g1 = S.extractCreditSettlement(buyer, { 'system.credits': 1100 }, { mode: 'levelup', sessionId: null });
+const g2 = S.extractCreditSettlement(buyer, { 'system.credits': 1100 }, { mode: 'levelup', sessionId: 'unknown' });
+assert.notEqual(g1.grantId, g2.grantId); assert.equal(g1.grantId.includes('unknown'), false); assert.equal(g1.generatedId, true);
+assert.throws(() => S.creditGrantId('a', 'levelup', 'unknown')); assert.throws(() => S.creditGrantId(undefined, 'levelup', 's')); assert.throws(() => S.creditGrantId('a', null, 's'));
+ok('grant identity never falls back to a shared value');
+
+// 9. visible recovery: render-time surfacing resumes PENDING/FAILED once, reports INDETERMINATE without retrying, ignores COMPLETED, and respects ownership
+const notes = []; const notify = { info: (m) => notes.push(['info', m]), warn: (m) => notes.push(['warn', m]) };
+reset(1000); ({ rec } = compile(1300, { sessionId: 'surf1' })); commitRecord(rec);
+assert.deepEqual(await S.surfaceCreditSettlements(buyer, { user: { isGM: false }, notify }).then((r) => r.length), 1);
+assert.equal(buyer.system.credits, 1300); assert.equal(notes.at(-1)[0], 'info');
+assert.equal((await S.surfaceCreditSettlements(buyer, { user: { isGM: false }, notify })).length, 0, 'completed grants are not surfaced again');
+reset(1000); ({ rec } = compile(1400, { sessionId: 'surf2' })); commitRecord(rec);
+buyer.flags['foundryvtt-swse'].progressionCreditSettlements[rec.grantId].status = ST.INDETERMINATE;
+const before = buyer.system.credits;
+const rep = await S.surfaceCreditSettlements(buyer, { user: { isGM: true }, notify });
+assert.equal(rep[0].status, ST.INDETERMINATE); assert.equal(buyer.system.credits, before, 'INDETERMINATE is reported, never retried'); assert.equal(notes.at(-1)[0], 'warn');
+reset(1000); ({ rec } = compile(1500, { sessionId: 'surf3' })); commitRecord(rec);
+assert.equal((await S.surfaceCreditSettlements({ ...buyer, isOwner: false }, { user: { isGM: false }, notify })).length, 0, 'a non-owner non-GM cannot trigger settlement'); assert.equal(buyer.system.credits, 1000);
+ok('unsettled grants are surfaced; INDETERMINATE is reported only');
+
+// 10. grantExactWallet (follower flow): record then settle, once; a wallet already at the target is a no-op
+reset(1000);
+let gw = await S.grantExactWallet(buyer, 250, { mode: 'follower-materialize' });
+assert.equal(gw.status, ST.COMPLETED, JSON.stringify(gw.result)); assert.equal(buyer.system.credits, 250);
+assert.equal((await S.grantExactWallet(buyer, 250, { mode: 'follower-materialize' })).status, ST.NONE);
+ok('exact-wallet grants settle through TransactionEngine');
 process.stdout.write('progression-credit-settlement: ok\n');

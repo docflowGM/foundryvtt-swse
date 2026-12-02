@@ -18,7 +18,16 @@ export const CREDIT_SETTLEMENT_STATUS = Object.freeze({ NONE: 'NONE', PENDING: '
 export const PROGRESSION_CREDIT_CONTEXT = 'progression-credit-grant';
 const RECORD_ROOT = 'flags.foundryvtt-swse.progressionCreditSettlements';
 
-export function creditGrantId(actorId, mode, sessionId) { return `progression-credit:${actorId ?? 'unknown'}:${mode ?? 'unknown'}:${sessionId ?? 'unknown'}`; }
+/** A durable, unique finalization identity. Never a shared fallback: two distinct finalizations must never share an idempotency key. */
+export function newFinalizationId() {
+  const rnd = globalThis.foundry?.utils?.randomID?.(16) ?? globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+  return `fin-${rnd}`;
+}
+const isUsableId = (v) => typeof v === 'string' && v.trim() !== '' && v !== 'unknown';
+export function creditGrantId(actorId, mode, sessionId) {
+  if (!isUsableId(actorId) || !isUsableId(mode) || !isUsableId(sessionId)) throw new Error('creditGrantId requires a real actor id, mode and finalization id (no shared fallback)');
+  return `progression-credit:${actorId}:${mode}:${sessionId}`;
+}
 export function creditSettlementRecords(actor) { return actor?.flags?.['foundryvtt-swse']?.progressionCreditSettlements ?? {}; }
 const recordPath = (grantId) => `${RECORD_ROOT}.${String(grantId).replace(/\./g, '_')}`;
 const recordKey = (grantId) => String(grantId).replace(/\./g, '_');
@@ -34,8 +43,10 @@ export function extractCreditSettlement(actor, set, { mode, sessionId } = {}) {
   const before = Math.max(0, Math.floor(Number(actor?.system?.credits ?? 0) || 0));
   const amount = target - before;
   if (amount === 0) return null;
-  const grantId = creditGrantId(actor?.id, mode, sessionId);
-  const record = { grantId, status: CREDIT_SETTLEMENT_STATUS.PENDING, amount, targetBalance: target, balanceAtCompile: before, mode: mode ?? null, sessionId: sessionId ?? null, createdAt: Date.now(), attempts: 0 };
+  // A session without a usable id gets a generated unique one, stored in the record (committed with the plan) so every retry of THIS grant reuses it.
+  const finalizationId = isUsableId(sessionId) ? sessionId : newFinalizationId();
+  const grantId = creditGrantId(actor?.id, mode, finalizationId);
+  const record = { grantId, status: CREDIT_SETTLEMENT_STATUS.PENDING, amount, targetBalance: target, balanceAtCompile: before, mode, sessionId: finalizationId, generatedId: !isUsableId(sessionId) || undefined, createdAt: Date.now(), attempts: 0 };
   set[recordPath(grantId)] = record;
   return record;
 }
@@ -91,4 +102,49 @@ export async function resumePendingProgressionCredits(actor, options = {}) {
     if (record?.status === CREDIT_SETTLEMENT_STATUS.PENDING || record?.status === CREDIT_SETTLEMENT_STATUS.FAILED) out.push(await settleProgressionCredits(actor, record, options));
   }
   return out;
+}
+
+/**
+ * Direct grant for flows that are not progression-plan finalizations (e.g. follower materialization): commits the PENDING record first, then settles.
+ * `target` is the exact wallet the flow wants; the delta against the current balance is what settles.
+ */
+export async function grantExactWallet(actor, target, { mode, finalizationId = null } = {}) {
+  const set = { 'system.credits': target };
+  const record = extractCreditSettlement(actor, set, { mode, sessionId: finalizationId });
+  if (!record) return { status: CREDIT_SETTLEMENT_STATUS.NONE };
+  await ActorEngine.applyMutationPlan(actor, { set }, { validate: false, rederive: false, source: 'ProgressionCreditSettlement.record' });
+  return settleProgressionCredits(actor, record);
+}
+
+const announced = new Set();
+/**
+ * Visible recovery entry point (V2 sheet render): a finalized character with an unsettled grant is never silent. PENDING/FAILED grants are resumed once per session
+ * (idempotent; no re-finalization); INDETERMINATE grants are only REPORTED (never retried) until a GM reconciles the wallet.
+ */
+export async function surfaceCreditSettlements(actor, { user = globalThis.game?.user, notify = globalThis.ui?.notifications } = {}) {
+  if (!actor || !(user?.isGM || actor.isOwner)) return [];
+  const out = [];
+  for (const record of Object.values(creditSettlementRecords(actor))) {
+    if (!record || record.status === CREDIT_SETTLEMENT_STATUS.COMPLETED) continue;
+    const tag = `${actor.id}:${record.grantId}:${record.status}`;
+    if (record.status === CREDIT_SETTLEMENT_STATUS.INDETERMINATE) {
+      if (!announced.has(tag)) { announced.add(tag); notify?.warn?.(`${actor.name}: a progression credit grant (${record.amount} cr) has an indeterminate outcome and was NOT retried. A GM must review the wallet ledger.`); }
+      out.push({ status: record.status, record });
+      continue;
+    }
+    if (announced.has(tag)) continue;
+    announced.add(tag);
+    const result = await settleProgressionCredits(actor, record, { user });
+    if (result.status === CREDIT_SETTLEMENT_STATUS.COMPLETED) notify?.info?.(`${actor.name}: the pending progression credit grant (${record.amount} cr) has been settled.`);
+    else notify?.warn?.(`${actor.name}: a progression credit grant (${record.amount} cr) is ${result.status}. ${result.record?.lastError ?? ''}`.trim());
+    out.push(result);
+  }
+  return out;
+}
+
+let recoveryRegistered = false;
+export function registerProgressionCreditRecovery() {
+  if (recoveryRegistered) return;
+  recoveryRegistered = true;
+  globalThis.Hooks?.on?.('renderSWSEV2CharacterSheet', (app) => { void surfaceCreditSettlements(app?.actor ?? app?.document); });
 }
