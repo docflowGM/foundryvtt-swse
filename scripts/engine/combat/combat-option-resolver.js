@@ -22,7 +22,7 @@ import {
 
 const ATTACK_OPTION_RULE = "ATTACK_OPTION";
 
-const DEFAULT_ATTACK_OPTIONS = {
+export const DEFAULT_ATTACK_OPTIONS = {
   powerAttack: { id: "powerAttack", label: "Power Attack", control: "slider", max: 5, resource: "baseAttackBonus", requiresAttackType: "melee", attackModifierFormula: "-value", damageModifierFormula: "value", summary: "Trade attack bonus for bonus melee damage." },
   meleeDefense: { id: "meleeDefense", label: "Melee Defense", control: "slider", max: 5, resource: "baseAttackBonus", requiresAttackType: "melee", attackModifierFormula: "-value", defenseModifier: { target: "defense.reflex", type: "dodge", valueFormula: "value", duration: "untilStartOfNextTurn" }, summary: "Trade attack bonus for a dodge bonus to Reflex Defense until your next turn." },
   rapidShot: { id: "rapidShot", label: "Rapid Shot", control: "toggle", requiresAttackType: "ranged", expendsMultipleShots: true, attackModifier: -2, damageDiceStepBonus: 1, summary: "Take -2 on a ranged attack to deal +1 die of damage." },

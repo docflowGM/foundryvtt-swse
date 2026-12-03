@@ -49,7 +49,7 @@ export async function buildFeatNormalizationDiff(root) {
     const srcs = [...new Set(stamped.map((u) => u._src))];
     if (!stamped.length) { if (hasPack) rep.packOnly.push(rec.name); continue; }
     if (!hookRules.length) { rep.hookNoRules.push({ name: rec.name, srcs }); continue; }
-    if (!hasPack) { rep.hookOnly.push({ name: rec.name, srcs }); continue; }
+    if (!hasPack) { rep.hookOnly.push({ name: rec.name, srcs, hookRules }); continue; }
     if (JSON.stringify(packRules) === JSON.stringify(hookRules)) { rep.identical.push(rec.name); continue; }
     const lines = [];
     const n = Math.max(packRules.length, hookRules.length);
@@ -58,7 +58,7 @@ export async function buildFeatNormalizationDiff(root) {
     // with different values, or the pack has a key the hook lacks, or the rule counts differ.
     const flat = lines.flatMap((l) => l.diff);
     const additive = packRules.length === hookRules.length && flat.every((x) => x.pack === '(absent)');
-    rep.diverge.push({ name: rec.name, srcs, packRuleCount: packRules.length, hookRuleCount: hookRules.length, kind: additive ? 'additive' : 'conflict', lines });
+    rep.diverge.push({ name: rec.name, srcs, packRuleCount: packRules.length, hookRuleCount: hookRules.length, kind: additive ? 'additive' : 'conflict', lines, packRules, hookRules });
   }
   for (const k of ['identical', 'diverge', 'hookOnly', 'packOnly', 'hookNoRules']) rep[k].sort((a, b) => String(a.name ?? a).localeCompare(String(b.name ?? b)));
   return rep;
