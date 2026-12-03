@@ -124,10 +124,9 @@ function patchCombatOptionResolver() {
     return options.filter(optionIsPreAttackEligible);
   };
 
-  const originalCollect = CombatOptionResolver.collectAttackModifiers;
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
+  CombatOptionResolver.registerAttackModifierMiddleware('attack-dialog-combat-corrections', (next, actor, weapon, options) => {
     normalizeWeaponForCombat(weapon);
-    const result = originalCollect.call(this, actor, weapon, options) ?? {};
+    const result = next(actor, weapon, options) ?? {};
     result.attackBonus ??= 0;
     result.breakdown ??= [];
     result.flags ??= {};
@@ -150,7 +149,7 @@ function patchCombatOptionResolver() {
     }
 
     return result;
-  };
+  });
 
   CombatOptionResolver[PATCH_KEY] = true;
 }
