@@ -36,8 +36,9 @@ for (const [label, fn] of Object.entries(NORMALIZERS)) {
 }
 for (const [label, list] of Object.entries(report)) console.log(`  ${label}: ${list.length} of ${names.length} inputs differ${list.length ? ' e.g. ' + list.slice(0, 3).join('; ') : ''}`);
 // Ceiling measured on the committed tree (see console report above); may only go down.
-// Measured: 0 differences on every real skill name; 5 on alias spellings (upper-case ACROBATICS for two; snake_case / camelCase for the species ledger builder, which
+// After the species-ledger delegation (F-SKL-002) only the all-caps ACROBATICS spelling differs (canonicalizeSkillKey leaves it as 'aCROBATICS'; the local readers
+// lowercase first). That is a quirk of the canonical reader, pinned here and NOT changed because stored keys flow through it. Earlier: 0 differences on every real skill name; 5 on alias spellings (upper-case ACROBATICS for two; snake_case / camelCase for the species ledger builder, which
 // slugifies to kebab/lowercase). Migrating a normalizer to delegate to canonicalizeSkillKey removes entries; the ceiling only goes down.
-const CEILING = 5;
+const CEILING = 3;
 assert.ok(total <= CEILING, `skill-key drift ${total} exceeds ceiling ${CEILING}`);
 console.log(`skill-key-normalizer-drift: ${total} total differences over ${names.length} skills OK`);

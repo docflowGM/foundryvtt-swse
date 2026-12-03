@@ -20,6 +20,7 @@
  */
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { canonicalizeSkillKey, CANONICAL_SKILL_DEFS } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 
 /**
  * @typedef {Object} SpeciesGrantLedger
@@ -1913,7 +1914,11 @@ export class SpeciesGrantLedgerBuilder {
     };
 
     const lower = skillName.toLowerCase().trim();
-    return map[lower] || this._slugify(lower);
+    if (map[lower]) return map[lower];
+    // F-SKL-002: spellings the table above does not list (snake_case, camelCase) resolve through the canonical reader, but ONLY when that yields a real skill key;
+    // anything else keeps the historical slug so non-skill targets are unchanged.
+    const canonical = canonicalizeSkillKey(skillName);
+    return (canonical && CANONICAL_SKILL_DEFS[canonical]) ? canonical : this._slugify(lower);
   }
 
   /**
