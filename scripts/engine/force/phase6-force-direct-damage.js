@@ -166,9 +166,8 @@ export async function resolveForceSlam({ caster, power, checkTotal, targets = []
 
 export function installPhase6ForceDamage(ForceExecutor) {
   if (!ForceExecutor || ForceExecutor.__phase6ForceDamageInstalled) return;
-  const previous = ForceExecutor.executeForcePower.bind(ForceExecutor);
 
-  ForceExecutor.executeForcePower = async function phase6ExecuteForcePower(actor, powerId, options = {}) {
+  ForceExecutor.registerExecuteMiddleware('phase6-force-damage', async (previous, actor, powerId, options) => {
     const power = actor?.items?.get?.(powerId);
     const name = normalize(power?.name);
     const isLightning = name === 'force lightning';
@@ -206,7 +205,7 @@ export function installPhase6ForceDamage(ForceExecutor) {
       ui?.notifications?.error?.(`${power?.name ?? 'Force power'} failed: ${error.message}`);
       return { ...result, success: false, error: error.message };
     }
-  };
+  });
 
   Object.defineProperty(ForceExecutor, '__phase6ForceDamageInstalled', { value: true, configurable: false });
   SWSELogger.log('SWSE | Force Powers | Phase 6 direct damage integration installed');

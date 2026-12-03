@@ -196,7 +196,31 @@ export class ForceExecutor {
    * @param {boolean} options.useForce - Spend Force Point?
    * @returns {Object} Roll result
    */
+  /**
+   * Ordered middleware chain for executeForcePower (PKG-E2; replaces the former wrapper chain of
+   * force-suite-runtime-repairs / phase5 / phase6 / final-integration). First registered == innermost.
+   * A middleware is `async (next, actor, powerId, options) => result`.
+   */
+  static registerExecuteMiddleware(id, middleware) {
+    if (!id || typeof middleware !== 'function') return false;
+    const chain = this._executeMiddleware ??= [];
+    if (chain.some(entry => entry.id === id)) return false;
+    chain.push({ id, middleware });
+    return true;
+  }
+
+  static getExecuteMiddlewareIds() { return (this._executeMiddleware ?? []).map(entry => entry.id); }
+
   static async executeForcePower(actor, powerId, options = {}) {
+    let next = (a, p, o = {}) => this._executeForcePowerBase(a, p, o);
+    for (const { middleware } of (this._executeMiddleware ?? [])) {
+      const inner = next;
+      next = (a, p, o = {}) => middleware(inner, a, p, o);
+    }
+    return next(actor, powerId, options);
+  }
+
+  static async _executeForcePowerBase(actor, powerId, options = {}) {
     try {
       const power = actor.items.get(powerId);
       if (!power) throw new Error("Force power not found");

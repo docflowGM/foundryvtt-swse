@@ -147,17 +147,15 @@ function installTelekineticRepeatActionRepair() {
 
 function installForcePowerErrorRollback() {
   if (ForceExecutor[FORCE_EXECUTOR_ROLLBACK_PATCH_FLAG]) return;
-  const originalExecuteForcePower = ForceExecutor.executeForcePower;
-  if (typeof originalExecuteForcePower !== 'function') return;
 
-  ForceExecutor.executeForcePower = async function patchedExecuteForcePower(actor, powerId, options = {}) {
+  ForceExecutor.registerExecuteMiddleware('force-power-error-rollback', async (originalExecuteForcePower, actor, powerId, options) => {
     const beforePower = actor?.items?.get?.(powerId) ?? null;
     const wasDiscarded = beforePower?.system?.discarded === true;
     const startedAt = Date.now();
     let result;
 
     try {
-      result = await originalExecuteForcePower.call(this, actor, powerId, options);
+      result = await originalExecuteForcePower(actor, powerId, options);
     } catch (err) {
       result = { success: false, error: err?.message || String(err) };
       console.error('SWSE | Force power execution threw outside executor catch', err);
@@ -202,7 +200,7 @@ function installForcePowerErrorRollback() {
     }
 
     return result;
-  };
+  });
 
   ForceExecutor[FORCE_EXECUTOR_ROLLBACK_PATCH_FLAG] = true;
 }

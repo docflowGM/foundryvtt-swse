@@ -25,9 +25,8 @@ export const VITAL_TRANSFER_RESOLUTION = Object.freeze({
 
 export function installPhase5ForceHealing(ForceExecutor) {
   if (!ForceExecutor || ForceExecutor.__phase5HealingInstalled) return;
-  const original = ForceExecutor.executeForcePower.bind(ForceExecutor);
 
-  ForceExecutor.executeForcePower = async function phase5ExecuteForcePower(actor, powerId, options = {}) {
+  ForceExecutor.registerExecuteMiddleware('phase5-force-healing', async (original, actor, powerId, options) => {
     const power = actor?.items?.get?.(powerId);
     const isVitalTransfer = String(power?.name ?? '').trim().toLowerCase() === 'vital transfer';
     const target = options.target ?? options.targetActor ?? null;
@@ -74,7 +73,7 @@ export function installPhase5ForceHealing(ForceExecutor) {
       ui?.notifications?.error?.(`Vital Transfer failed: ${error.message}`);
       return { ...result, success: false, error: error.message };
     }
-  };
+  });
 
   Object.defineProperty(ForceExecutor, '__phase5HealingInstalled', { value: true, configurable: false });
   SWSELogger.log('SWSE | Force Powers | Phase 5 healing integration installed');
