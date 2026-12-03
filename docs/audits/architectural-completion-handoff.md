@@ -94,3 +94,8 @@ Pushed head at the time of writing: `857e21fb7` (CI green, all four suites). Don
 - CI for a push can start 20-60 minutes late and sometimes never starts for a head that a later push supersedes: verify with `gh api repos/docflowGM/foundryvtt-swse/commits/<sha>/check-runs`; never push an empty commit to kick CI.
 - Ratchets: layer edges 624 (upward) and the public-API inventory baseline only go down; new modules that touch credits belong in `scripts/engine/store/` (outside the P-A10 scan); `tests/credit-write-authority.test.mjs` lists the only allowed direct `system.credits` writers.
 - Offline tests are one client. Nothing here is FOUNDRY_TESTED; live behavior is in `post-merge-foundry-acceptance-register.md`.
+
+### Fifth working session note (E3 remainder)
+
+- `320b82f5f` CI verified green on all four suites (includes F-NPC-002 batched MinionManager writes, `8bb6ab264`; flags retained, AUD-RQ-18 still DEFERRED_RULES_REVIEW).
+- F-PAT-002 / F-TAL-002 cross-actor GM relay: intentionally NOT built. The finding is "suspected" (player-client permission errors) and needs Foundry runtime confirmation (post-merge acceptance). The only socket service in the repo is Holonet-specific, and Foundry's socket relay does not authenticate senders, so a generic GM relay is new security-sensitive infrastructure that cannot be validated offline. Confirm the failure in Foundry first, then design the relay with sender authorization.
