@@ -309,6 +309,7 @@ async function _reconcileFollowerSlotsLocked(actor) {
 }
 
 export function initializeFollowerHooks() {
+  registerFollowerLiveStateReconciliation();
 
   Hooks.on('createItem', async (item, options, userId) => {
     if (game.user.id !== userId) return;
@@ -452,4 +453,90 @@ export function initializeFollowerHooks() {
       swseLogger?.debug?.(`FollowerHooks: owner level changed; followers may require recalculation.`);
     }
   });
+}
+
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+// PKG-E1 (F-PRG-001 / F-PAT-002): delayed, originating-client-only follower entitlement reconciliation after settled item mutation. Folded verbatim from the former
+// scripts/patches/follower-progression-live-state-hotfix.js; registered by initializeFollowerHooks() so it no longer depends on the patch init order.
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+const LIVE_STATE_REGISTERED = Symbol.for('swse.followerProgressionLiveState.registered.v1');
+const RECONCILE_QUEUES = new Map();
+
+function isFollowerOwner(actor) {
+  return actor?.type === 'character' || actor?.type === 'droid';
+}
+
+function resolveItemOwner(item) {
+  return item?.parent || item?.actor || null;
+}
+
+function queueFollowerReconciliation(actor, reason = 'unknown') {
+  if (!isFollowerOwner(actor)) return;
+  const actorId = actor.id;
+  const prior = RECONCILE_QUEUES.get(actorId);
+  if (prior) globalThis.clearTimeout(prior);
+
+  const timer = globalThis.setTimeout(async () => {
+    RECONCILE_QUEUES.delete(actorId);
+    const currentActor = game.actors?.get(actorId) || actor;
+    if (!currentActor) return;
+    try {
+      await reconcileFollowerSlotsForActor(currentActor);
+      await reconcileFollowerEnhancementsForActor(currentActor);
+      swseLogger.debug('[FollowerProgressionLiveState] Reconciled follower entitlement after settled item mutation', {
+        actor: currentActor.name,
+        reason,
+      });
+    } catch (err) {
+      swseLogger.warn('[FollowerProgressionLiveState] Delayed follower reconciliation failed', {
+        actor: currentActor.name,
+        reason,
+        error: err?.message || String(err),
+      });
+    }
+  }, 0);
+
+  RECONCILE_QUEUES.set(actorId, timer);
+}
+
+function registerDelayedSlotReconciliation() {
+  Hooks.on('createItem', (item, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return; // originating client only
+    const actor = resolveItemOwner(item);
+    if (item?.type !== 'talent' || !actor) return;
+    if (!getFollowerTalentConfig(item.name, item)) return;
+    queueFollowerReconciliation(actor, 'create-follower-talent');
+  });
+
+  Hooks.on('updateItem', (item, _changes, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return; // originating client only
+    const actor = resolveItemOwner(item);
+    if (item?.type !== 'talent' || !actor) return;
+    if (!getFollowerTalentConfig(item.name, item)) return;
+    queueFollowerReconciliation(actor, 'update-follower-talent');
+  });
+
+  Hooks.on('swse:progression:completed', (data = {}) => {
+    if (isFollowerOwner(data.actor)) queueFollowerReconciliation(data.actor, 'progression-completed');
+  });
+
+  Hooks.on('renderApplicationV2', (application) => {
+    const actor = application?.actor || application?.document || null;
+    if (isFollowerOwner(actor)) queueFollowerReconciliation(actor, 'owner-sheet-render');
+  });
+
+  Hooks.once('ready', () => {
+    if (!game.user?.isGM) return;
+    for (const actor of game.actors || []) {
+      if (isFollowerOwner(actor)) queueFollowerReconciliation(actor, 'world-ready-repair');
+    }
+  });
+}
+
+export function registerFollowerLiveStateReconciliation() {
+  if (globalThis[LIVE_STATE_REGISTERED]) return;
+  registerDelayedSlotReconciliation();
+  Object.defineProperty(globalThis, LIVE_STATE_REGISTERED, { value: true });
+  swseLogger.log('[FollowerProgressionLiveState] Registered follower projection, language, and slot repairs');
 }
