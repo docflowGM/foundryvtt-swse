@@ -769,6 +769,26 @@ export class ModifierEngine {
    * @returns {Modifier[]}
    */
   static _getFeatModifiers(actor) {
+    const base = this._getBaseFeatModifiers(actor);
+    const out = Array.isArray(base) ? [...base] : [];
+    for (const { fn } of this._featModifierContributors) out.push(...(fn(actor) ?? []));
+    return out;
+  }
+
+  /**
+   * Ordered, idempotent-by-id contributors appended after the base feat modifiers (PKG-E2; replaces the former
+   * `ModifierEngine._getFeatModifiers` monkey-patch of defense-feat-runtime-patches.js).
+   */
+  static registerFeatModifierContributor(id, fn) {
+    if (!id || typeof fn !== 'function') return false;
+    if (this._featModifierContributors.some(entry => entry.id === id)) return false;
+    this._featModifierContributors.push({ id, fn });
+    return true;
+  }
+
+  static _featModifierContributors = [];
+
+  static _getBaseFeatModifiers(actor) {
     const modifiers = [];
     const feats = (actor?.items ?? []).filter(i => i.type === 'feat');
 
