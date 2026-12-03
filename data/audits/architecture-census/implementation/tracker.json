@@ -754,7 +754,7 @@
     "tests/feat-step-chain-refresh.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Folded into class code: canonical-ability-prerequisite-hotfix into PrerequisiteChecker via data/prerequisite-score-ledger.js (PKG-E1; 400-case golden parity test), progression-feat-chain-hotfix (FeatStep.onItemCommitted), finalizer force-knowledge and choice-resolution patches (F-PRG-002). Remaining prototype/static patches: progression-choice-language-hotfix (ProgressionShell/LanguageStep/FollowerStepBase/TalentStep), feat-housekeeping-runtime-patches (FeatStep), follower hotfixes."
+   "notes": "Folded into class code: canonical-ability-prerequisite-hotfix into PrerequisiteChecker via data/prerequisite-score-ledger.js (PKG-E1; 400-case golden parity test), progression-feat-chain-hotfix (FeatStep.onItemCommitted), finalizer force-knowledge and choice-resolution patches (F-PRG-002). Remaining prototype/static patches: progression-choice-language-hotfix (now only the resolved Skill Focus preCreate/create guard hooks; the follower-talent repeatability patch of TalentRegistry/TalentStep is folded via TalentRegistry.registerEntryDecorator and a TalentStep branch, PKG-E1), feat-housekeeping-runtime-patches (FeatStep), follower hotfixes."
   },
   {
    "id": "F-ABL-004",

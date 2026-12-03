@@ -15,6 +15,7 @@
  * Key principle: The graph shows structure. The details panel explains meaning.
  */
 
+import { getFollowerTalentConfig } from '/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js';
 import { pendingSourceFields } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
@@ -176,6 +177,14 @@ function firstDisplayText(...values) {
     if (text && text !== '[object Object]') return text;
   }
   return '';
+}
+
+function normalizeFollowerTalentToken(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '');
 }
 
 function isRepeatableTalentEntry(talent = {}) {
@@ -1823,6 +1832,25 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   _isTalentAlreadyTakenElsewhere(talent, shell) {
+    // PKG-E1: follower-granting talents are repeatable up to their configured maximum (formerly a runtime patch of this method).
+    const followerCfg = getFollowerTalentConfig(talent?.name, talent);
+    if (followerCfg && (followerCfg.repeatable === true || Number(followerCfg.maxCount ?? 0) > 1)) {
+      const target = normalizeFollowerTalentToken(talent?.name);
+      const actorCount = Array.from(shell?.actor?.items || [])
+        .filter(item => item?.type === 'talent' && normalizeFollowerTalentToken(item?.name) === target)
+        .length;
+      const pendingCount = this._getCommittedTalentSelections(shell)
+        .filter(selection => !this._entryMatchesCurrentSlot(selection))
+        .filter(selection => normalizeFollowerTalentToken(selection?.name) === target)
+        .length;
+      const currentCount = actorCount + pendingCount;
+      const max = Number(followerCfg.maxCount ?? 0);
+      if (max > 0 && currentCount >= max) {
+        ui?.notifications?.warn?.(`${talent.name} may be selected no more than ${max} times.`);
+        return true;
+      }
+      return false;
+    }
     if (isRepeatableTalentEntry(talent)) return false;
     const keys = this._getTalentIdentityKeys(talent);
     if (!keys.length) return false;

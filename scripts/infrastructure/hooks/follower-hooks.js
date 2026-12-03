@@ -1,4 +1,5 @@
-import { getFollowerTalentConfig } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js";
+import { getFollowerTalentConfig, decorateFollowerTalentEntry } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js";
+import { TalentRegistry } from "/systems/foundryvtt-swse/scripts/registries/talent-registry.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FollowerManager } from "/systems/foundryvtt-swse/scripts/apps/follower-manager.js";
 import { MinionManager } from "/systems/foundryvtt-swse/scripts/apps/minion-manager.js";
@@ -310,6 +311,7 @@ async function _reconcileFollowerSlotsLocked(actor) {
 
 export function initializeFollowerHooks() {
   registerFollowerLiveStateReconciliation();
+  TalentRegistry.registerEntryDecorator(decorateFollowerTalentEntry);
 
   Hooks.on('createItem', async (item, options, userId) => {
     if (game.user.id !== userId) return;
