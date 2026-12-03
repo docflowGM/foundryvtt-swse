@@ -57,7 +57,7 @@ Still next (unchanged order): C2 golden modifier snapshots then collector moves;
 
 
 ## Update — third working session
-Verified CI (exact commits): `afc277865`, `90c1d951d`, `7c8585771`, `f96fd04f9`, `68336399f`, `3c6ac1df7`, `5a5c7c3da` all four suites green (`29e358f38` and `e391245ed` never had runs of their own; `68336399f` contains both).
+Verified CI (exact commits): `afc277865`, `90c1d951d`, `7c8585771`, `f96fd04f9`, `68336399f`, `3c6ac1df7`, `5a5c7c3da`, `857e21fb7` all four suites green (`29e358f38` and `e391245ed` never had runs of their own; `68336399f` contains both).
 
 | Commit | Slice |
 |---|---|
@@ -75,3 +75,22 @@ PKG-C1 slice: F-DAT-001 level half (`prerequisite-checker.js` getTotalLevel read
 PKG-E3 slice: `FollowerSlotService.mutateFollowerSlots(owner, mutator, {source})` (locked read-inside-the-lock, ActorEngine write); migrated AlliesSurfaceService (reopen, dismiss, rehire, beast slot) and minion-creator. Remaining followerSlots writers are either already inside the follower-slot lock (follower-hooks, the two follower hotfix patches named `*Locked`) or are plan-level rollback restores (follower-creator priorState). NOT done in E3: F-NPC-002 MinionManager writes, the cross-actor GM relay (F-PAT-002, F-TAL-002), repair-entitlement/transfer-orphan service operations (the hotfix patches stay until E1).
 
 Next for the economy chain (dependency order): PKG-D1 finalization record shape; PKG-D2 two-stage progression credit settlement (add the `progression-credit-grant` context, `creditSettlement` states, idempotency key = grantId); PKG-B2; Party Fund wallet only after owner decision P-1.
+
+## Update — fourth working session: exact continuation point
+Pushed head at the time of writing: `857e21fb7` (CI green, all four suites). Done this session: B1 (conservative reconciliation), D1/D2 (+ acceptance pass), B2 escrow-key slice, C1 slices (F-DAT-001 level half, F-TAL-009 drift report, F-SKL-002 table half), E3 slot-writer slice. See the per-slice paragraphs above and the acceptance register rows.
+
+**Safe to continue (independent, no owner decision needed), in suggested order**
+1. **E3 remainder:** F-NPC-002 MinionManager writes behind ActorEngine/FollowerSlotService (check consumers of the minion flags first); the cross-actor GM relay for F-PAT-002/F-TAL-002 (look for an existing socket/GM-operation service before adding anything); service ops for repair-entitlement and transfer-orphan, then retire the two `scripts/patches/follower-*-hotfix.js` writers (they are the `*Locked` callers; do not call `mutateFollowerSlots` from inside their lock: the lock is not re-entrant).
+2. **E1/E2:** patch folds and wrapper chains to contributor registries (E2 depends on C2, done). F-FEA-003 must start with the hard-coded-vs-canonical feat diff report; any divergence is a RULES question for the owner (do not resolve).
+3. **C1 remainder:** F-SKL-002 delegation of the local alias maps (SkillFeatResolver, ExtraSkillUseRegistry, SpeciesGrantLedgerBuilder, equipment-skill-hook-resolver, location-registry-service, skill-feat-runtime-patches, active-step-computer): each needs the drift test ceiling lowered in the same commit; F-MEN-005 was assessed and left (the remaining `(score - 10) / 2` sites are hypothetical-score helpers with per-site NaN/default semantics, ranking-stability risk, finding already PARTIALLY_COMPLETE_BLOCKED).
+4. **B2 remainder:** Holonet messenger private rollback (`_restoreTradeSnapshot*`, whole-actor overwrite) replaced by TE settlement; job payouts need a stable payout-event identity DESIGN first (a thread may legitimately pay more than once: keying by thread would invent behavior). F-GAM-005 dependency inversion (games-owned invite API + hooks) is independent of P-3 only for the non-wager part.
+5. **H1** (disposition review of `module-disposition-ledger.json`; D-2: no deletion on zero references alone), **H4** (performance measurement bundle), **H5** (explicit composition root), **F2/F4** (F2 touches the S-1 staged deletions: leave until the owner rules; F4 approved-but-unwired features), **G1/A2** optional per seam.
+6. **A1 remainder:** `applyProgression()` has zero callers (disposition decision + Holonet level-up hooks never fire).
+
+**Do not do without the owner:** P-1 (Party Fund wallet schema: blocks F-HOL-003, F-VEH-006 and the Party Fund legs of the Holonet messenger), P-3 (Holonet credit wagers), P-4 (species replacement trigger), R-1..R-9 (rules rulings), S-1 (the 11 staged files in the primary checkout, plus untracked audit files: never include them in commits).
+
+**Pitfalls learned (re-verify on resume)**
+- Local mirror is `/tmp/ci-wt.sh` in the detached worktree `/tmp/wt` (it does `git add -A`; re-create it from the CI workflow if the container was reset). It cannot catch broken `index.js` imports: after any module move run an import-resolution scan (all `/systems/foundryvtt-swse/...` and relative specifiers must exist; 7 pre-existing doc-comment/legacy unresolved specifiers are known).
+- CI for a push can start 20-60 minutes late and sometimes never starts for a head that a later push supersedes: verify with `gh api repos/docflowGM/foundryvtt-swse/commits/<sha>/check-runs`; never push an empty commit to kick CI.
+- Ratchets: layer edges 624 (upward) and the public-API inventory baseline only go down; new modules that touch credits belong in `scripts/engine/store/` (outside the P-A10 scan); `tests/credit-write-authority.test.mjs` lists the only allowed direct `system.credits` writers.
+- Offline tests are one client. Nothing here is FOUNDRY_TESTED; live behavior is in `post-merge-foundry-acceptance-register.md`.
