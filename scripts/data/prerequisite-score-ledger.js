@@ -1,9 +1,9 @@
-import { PrerequisiteChecker } from '/systems/foundryvtt-swse/scripts/data/prerequisite-checker.js';
-import { AbilityEngine } from '/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js';
-import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
-
-const REGISTERED = Symbol.for('swse.canonicalAbilityPrerequisite.registered.v1');
-const PATCHED = Symbol.for('swse.canonicalAbilityPrerequisite.patched.v1');
+/**
+ * PKG-E1 (F-PRG-001 / AD-007): canonical ability-score authority for ability prerequisites.
+ * Folded verbatim from the former runtime patch scripts/patches/canonical-ability-prerequisite-hotfix.js, which wrapped PrerequisiteChecker._checkAbilityRequirement
+ * at load time. PrerequisiteChecker now calls applyCanonicalAbilityAuthority() itself, so the result no longer depends on import/registration order.
+ * V2 sheets and progression write system.attributes as the canonical ability ledger; system.abilities is a compatibility mirror that can be stale.
+ */
 
 const ABILITY_ALIASES = Object.freeze({
   str: 'str',
@@ -116,6 +116,12 @@ function pendingAbilityIncrease(pending = {}, key) {
   return 0;
 }
 
+function pendingDraftStatesScore(pending, key) {
+  const draft = pending?.attributes || pending?.abilityIncreases || null;
+  if (!draft || typeof draft !== 'object') return false;
+  return finiteNumber(draft.finalValues?.[key]) !== null || finiteNumber(draft.values?.[key]) !== null;
+}
+
 function resolveCanonicalAbilityScore(actor, pending = {}, key) {
   if (!key) return null;
   const canonical = scoreFromCanonicalAttribute(actor, key);
@@ -129,49 +135,31 @@ function resolveCanonicalAbilityScore(actor, pending = {}, key) {
   return score + pendingAbilityIncrease(pending, key);
 }
 
-function patchAbilityPrerequisiteAuthority() {
-  if (PrerequisiteChecker[PATCHED]) return;
-  const original = PrerequisiteChecker._checkAbilityRequirement;
-  if (typeof original !== 'function') {
-    swseLogger.warn('[CanonicalAbilityPrerequisite] PrerequisiteChecker._checkAbilityRequirement is unavailable');
-    return;
-  }
+/**
+ * Overlay the canonical-ledger result on the base interpreter's result. Returns the base result unchanged when the prerequisite names no ability or the actor has
+ * no readable score in either ledger.
+ */
+export function applyCanonicalAbilityAuthority(originalResult, prerequisite, actor, fallbackMinimum = 10, pending = {}) {
+  const key = resolveAbilityKey(prerequisite);
+  // A pending draft that states the score outright (attributes.finalValues / attributes.values) is authoritative: the base reader's documented contract, pinned by
+  // prerequisite-ability-score-authority.test.mjs. The former runtime patch ignored it; this is the one deliberate divergence from that patch's behavior.
+  if (key && pendingDraftStatesScore(pending, key)) return originalResult;
+  const actual = resolveCanonicalAbilityScore(actor, pending, key);
+  if (!key || actual === null) return originalResult;
 
-  PrerequisiteChecker._checkAbilityRequirement = function canonicalAbilityRequirement(
-    prerequisite,
-    actor,
-    fallbackMinimum = 10,
-    pending = {},
-  ) {
-    const originalResult = original.call(this, prerequisite, actor, fallbackMinimum, pending);
-    const key = resolveAbilityKey(prerequisite);
-    const actual = resolveCanonicalAbilityScore(actor, pending, key);
-    if (!key || actual === null) return originalResult;
+  const required = resolveRequiredScore(prerequisite, fallbackMinimum);
+  const met = actual >= required;
+  const label = ABILITY_LABELS[key] || key.toUpperCase();
 
-    const required = resolveRequiredScore(prerequisite, fallbackMinimum);
-    const met = actual >= required;
-    const label = ABILITY_LABELS[key] || key.toUpperCase();
-
-    return {
-      ...(originalResult || {}),
-      met,
-      actual,
-      required,
-      ability: key,
-      canonicalAbilitySource: actor?.system?.attributes?.[key] ? 'system.attributes' : 'system.abilities',
-      message: met
-        ? ''
-        : `Requires ${label} ${required} (you have ${actual})`,
-    };
+  return {
+    ...(originalResult || {}),
+    met,
+    actual,
+    required,
+    ability: key,
+    canonicalAbilitySource: actor?.system?.attributes?.[key] ? 'system.attributes' : 'system.abilities',
+    message: met
+      ? ''
+      : `Requires ${label} ${required} (you have ${actual})`,
   };
-
-  Object.defineProperty(PrerequisiteChecker, PATCHED, { value: true });
-}
-
-export function registerCanonicalAbilityPrerequisiteHotfix() {
-  if (globalThis[REGISTERED]) return;
-  patchAbilityPrerequisiteAuthority();
-  AbilityEngine.clearAcquisitionCache?.();
-  Object.defineProperty(globalThis, REGISTERED, { value: true });
-  swseLogger.log('[CanonicalAbilityPrerequisite] Registered canonical system.attributes prerequisite authority');
 }

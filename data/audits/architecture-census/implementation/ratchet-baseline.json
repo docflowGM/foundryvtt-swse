@@ -8,7 +8,7 @@
   "unreachableRuntimeModules": 281,
   "testOnlyRuntimeModules": 179,
   "exactFunctionCloneGroupsRuntime": 18,
-  "compatPatchModules": 19,
+  "compatPatchModules": 18,
   "chatMessageCreateOutsideSwseChat": 2,
   "runtimeDirectDocumentWriteSites": 144,
   "upwardLayerEdges": 624,
@@ -111,7 +111,6 @@
    "scripts/governance/snapshot/deletion-aware-patch.js": 1,
    "scripts/patches/armor-hydration-defense-hotfix.js": 1,
    "scripts/patches/attack-dialog-combat-corrections-hotfix.js": 1,
-   "scripts/patches/canonical-ability-prerequisite-hotfix.js": 1,
    "scripts/patches/combat-ui-behavior-hotfix.js": 1,
    "scripts/patches/follower-npc-sheet-parity-hotfix.js": 1,
    "scripts/patches/follower-orphan-transfer-hotfix.js": 1,
@@ -135,9 +134,6 @@
    "scripts/sheets/v2/actor-sheet-base.js": 1,
    "scripts/sheets/v2/character-like-sheet.js": 1,
    "scripts/sheets/v2/character-sheet/form.js": 1
-  },
-  "P-A16": {
-   "scripts/apps/progression-framework/steps/talent-step.js": 1
   },
   "P-LAYER-up": {
    "actor-core -> combat": 25,
@@ -251,6 +247,9 @@
    "settings-config -> houserules": 1,
    "vehicles -> holonet": 1
   },
-  "P-FLAG-legacy": {}
+  "P-FLAG-legacy": {},
+  "P-A16": {
+   "scripts/apps/progression-framework/steps/talent-step.js": 1
+  }
  }
 }

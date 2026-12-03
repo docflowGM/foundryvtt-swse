@@ -754,7 +754,7 @@
     "tests/feat-step-chain-refresh.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Folded into class code: progression-feat-chain-hotfix (FeatStep.onItemCommitted), finalizer force-knowledge and choice-resolution patches (F-PRG-002). Remaining prototype/static patches: progression-choice-language-hotfix (ProgressionShell/LanguageStep/FollowerStepBase/TalentStep), canonical-ability-prerequisite-hotfix (PrerequisiteChecker; belongs to 3N-PRQ), feat-housekeeping-runtime-patches (FeatStep), follower hotfixes."
+   "notes": "Folded into class code: canonical-ability-prerequisite-hotfix into PrerequisiteChecker via data/prerequisite-score-ledger.js (PKG-E1; 400-case golden parity test), progression-feat-chain-hotfix (FeatStep.onItemCommitted), finalizer force-knowledge and choice-resolution patches (F-PRG-002). Remaining prototype/static patches: progression-choice-language-hotfix (ProgressionShell/LanguageStep/FollowerStepBase/TalentStep), feat-housekeeping-runtime-patches (FeatStep), follower hotfixes."
   },
   {
    "id": "F-ABL-004",

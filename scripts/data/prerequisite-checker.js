@@ -3,6 +3,7 @@
 // UNIFIED Prerequisite Validator (v3)
 // ============================================
 
+import { applyCanonicalAbilityAuthority } from '/systems/foundryvtt-swse/scripts/data/prerequisite-score-ledger.js';
 import { resolvePrerequisiteAbilityScore } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/prerequisite-ability-score.js';
 import { ActorPrerequisiteSnapshot } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/actor-prerequisite-snapshot.js';
 import { PrerequisiteEvaluator } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/prerequisite-evaluator.js';
@@ -313,6 +314,11 @@ export class PrerequisiteChecker {
 
 
     static _checkAbilityRequirement(prereq, actor, fallbackMinimum = 10, pending = {}) {
+        // PKG-E1: the canonical system.attributes ledger overlays the base interpreter (formerly a load-time patch of this method).
+        return applyCanonicalAbilityAuthority(this._baseAbilityRequirement(prereq, actor, fallbackMinimum, pending), prereq, actor, fallbackMinimum, pending);
+    }
+
+    static _baseAbilityRequirement(prereq, actor, fallbackMinimum = 10, pending = {}) {
         const abilityKey = String(prereq?.ability || prereq?.attribute || '').toLowerCase();
         const required = Number(prereq?.minimum ?? prereq?.min ?? prereq?.value ?? fallbackMinimum);
         if (actorIsDroidLike(actor) && abilityKey === 'con') {

@@ -130,7 +130,7 @@ const READ_REVIEWED_BASELINE = new Set([
   'scripts/sheets/v2/character-like-sheet.js',
   'scripts/domain/droids/stock-droid-normalizer.js',
   'scripts/domain/droids/stock-droid-comparison-utility.js',
-  'scripts/patches/canonical-ability-prerequisite-hotfix.js'
+  'scripts/data/prerequisite-score-ledger.js'
 ]);
 
 const COMMENT_LINE = /^\s*(\/\/|\*|\/\*)/;
