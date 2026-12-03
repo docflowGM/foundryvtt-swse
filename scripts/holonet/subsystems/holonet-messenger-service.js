@@ -4415,6 +4415,8 @@ export class HolonetMessengerService {
       const requestId = HolonetSocketService.emitRequest('thread-action', payload);
       return { pending: true, requestId, threadId };
     }
+    // PKG-B2: a locally issued payout is one authorized occurrence; mint the identity a remote request already carries (the socket requestId).
+    if (action === 'job-payout' || action === 'job-payout-distribution') payload.requestId = payload.requestId || foundry.utils.randomID(16);
     return this._gmThreadAction(payload);
   }
 
@@ -4816,7 +4818,7 @@ export class HolonetMessengerService {
         if (!isGm) return false;
         const rewardPackage = approvedJobRewardPackage(meta.job || {});
         const payoutAmount = amount == null || Number(amount || 0) <= 0 ? rewardPackage.totalCredits : amount;
-        await this._gmDistributeJobCredits({ thread, amount: payoutAmount, payoutMode, recipientId, recipientIds, partyFundCutPercent, requesterId, senderRecipientId });
+        await this._gmDistributeJobCredits({ thread, amount: payoutAmount, payoutMode, recipientId, recipientIds, partyFundCutPercent, requesterId, senderRecipientId, payoutOccurrenceId: requestId });
         break;
       }
       case 'job-xp-payout': {
@@ -4919,7 +4921,7 @@ export class HolonetMessengerService {
       case 'transfer-credits':
       case 'job-payout': {
         if (!isGm && !hasRecipient(thread.participants, currentId)) return false;
-        await this._gmTransferCredits({ actorId, thread, amount, recipientId, requesterId, senderRecipientId, asJobPayout: action === 'job-payout', partyFundCutPercent });
+        await this._gmTransferCredits({ actorId, thread, amount, recipientId, requesterId, senderRecipientId, asJobPayout: action === 'job-payout', partyFundCutPercent, payoutOccurrenceId: action === 'job-payout' ? requestId : null });
         break;
       }
     }
@@ -5075,6 +5077,28 @@ export class HolonetMessengerService {
     return results;
   }
 
+  /**
+   * PKG-B2: identity of one AUTHORIZED payout occurrence. The occurrence is the request that authorized it (a thread alone is not enough: one thread can legitimately
+   * pay out several times); `lane` distinguishes the legs of that occurrence (one per recipient actor).
+   */
+  static _payoutIdempotencyKey(thread, occurrenceId, lane) {
+    if (!occurrenceId || !thread?.id) return undefined;
+    return `holonet-job-payout:${thread.id}:${occurrenceId}:${lane}`;
+  }
+
+  static _payoutOccurrenceSettled(thread, occurrenceId) {
+    if (!occurrenceId) return false;
+    return safeArray(thread?.metadata?.job?.rewardSettlement?.payoutOccurrences).includes(occurrenceId);
+  }
+
+  static async _markPayoutOccurrenceSettled(thread, occurrenceId) {
+    const job = thread?.metadata?.job;
+    if (!job || !occurrenceId) return;
+    job.rewardSettlement ??= {};
+    job.rewardSettlement.payoutOccurrences = [...safeArray(job.rewardSettlement.payoutOccurrences), occurrenceId].slice(-100);
+    await HolonetStorage.saveThread(thread);
+  }
+
   static async _recordJobRewardSettlement(thread, entry = {}) {
     const job = thread?.metadata?.job;
     if (!job) return null;
@@ -5101,9 +5125,10 @@ export class HolonetMessengerService {
     return job.rewardSettlement;
   }
 
-  static async _gmAtomicJobCreditPayout({ thread, amount, recipientId, targetActor = null, requesterId = null, senderRecipientId = null, partyFundCutPercent = null } = {}) {
+  static async _gmAtomicJobCreditPayout({ thread, amount, recipientId, targetActor = null, requesterId = null, senderRecipientId = null, partyFundCutPercent = null, payoutOccurrenceId = null } = {}) {
     const value = parsePositiveCredits(amount);
     if (!value) return false;
+    if (this._payoutOccurrenceSettled(thread, payoutOccurrenceId)) return true; // this authorized occurrence already paid: a redelivered request is a no-op
     const requester = requesterId ? game.users?.get(requesterId) : game.user;
     const requesterIsGm = HolonetMessengerService._isRequesterGm(requesterId);
     if (!requesterIsGm) return false;
@@ -5121,6 +5146,7 @@ export class HolonetMessengerService {
         }
       });
       if (!atomic?.success) return false;
+      await this._markPayoutOccurrenceSettled(thread, payoutOccurrenceId);
       await this._publishSystemMessage(thread, `Party Fund received ${formatCredits(value)} from Job Board. New balance: ${formatCredits(before + value)}.`, { eventType: 'party-fund-credit', amount: value });
       return true;
     }
@@ -5151,7 +5177,8 @@ export class HolonetMessengerService {
             amount: playerAmount,
             reason: 'Holonet job payout',
             transactionContext: 'holonet-job-payout',
-            audit: { source: 'holonet-job-payout', threadId: thread.id, requesterId }
+            idempotencyKey: this._payoutIdempotencyKey(thread, payoutOccurrenceId, `actor:${targetActor.id}`),
+            audit: { source: 'holonet-job-payout', threadId: thread.id, requesterId, payoutOccurrenceId }
           }, { source: 'HolonetMessengerService.atomicJobCreditPayout', validate: true, rederive: true });
           if (!credit?.success) throw new Error(credit?.error || 'Holonet job payout failed');
         }
@@ -5159,6 +5186,7 @@ export class HolonetMessengerService {
       }
     });
     if (!atomic?.success) return false;
+    await this._markPayoutOccurrenceSettled(thread, payoutOccurrenceId);
 
     const cutText = fundAmount > 0 ? ` ${formatCredits(fundAmount)} was routed to the Party Fund.` : '';
     await this._publishReceiptMessage(thread, { title: 'Job Payout Receipt', eventType: 'job-payout-receipt', amount: playerAmount, lines: [`To: ${targetActor.name}`, cutText.trim()].filter(Boolean) });
@@ -5174,9 +5202,10 @@ export class HolonetMessengerService {
   }
 
 
-  static async _gmDistributeJobCredits({ thread, amount = 0, payoutMode = 'single', recipientId = '', recipientIds = [], partyFundCutPercent = 0, requesterId = null, senderRecipientId = null } = {}) {
+  static async _gmDistributeJobCredits({ thread, amount = 0, payoutMode = 'single', recipientId = '', recipientIds = [], partyFundCutPercent = 0, requesterId = null, senderRecipientId = null, payoutOccurrenceId = null } = {}) {
     const value = parsePositiveCredits(amount);
     if (!value) return false;
+    if (this._payoutOccurrenceSettled(thread, payoutOccurrenceId)) return true; // already paid for this authorized occurrence
     const mode = String(payoutMode || 'single');
     const requester = requesterId ? game.users?.get(requesterId) : game.user;
     const requesterIsGm = HolonetMessengerService._isRequesterGm(requesterId);
@@ -5190,11 +5219,11 @@ export class HolonetMessengerService {
       .filter(row => row.actor);
 
     if (mode === 'partyFund') {
-      return this._gmAtomicJobCreditPayout({ thread, amount: value, recipientId: PARTY_FUND_RECIPIENT_ID, requesterId, senderRecipientId, partyFundCutPercent: 0 });
+      return this._gmAtomicJobCreditPayout({ thread, amount: value, recipientId: PARTY_FUND_RECIPIENT_ID, requesterId, senderRecipientId, partyFundCutPercent: 0, payoutOccurrenceId });
     }
 
     if (mode === 'single') {
-      return this._gmTransferCredits({ thread, amount: value, recipientId, requesterId, senderRecipientId, asJobPayout: true, partyFundCutPercent });
+      return this._gmTransferCredits({ thread, amount: value, recipientId, requesterId, senderRecipientId, asJobPayout: true, partyFundCutPercent, payoutOccurrenceId });
     }
 
     if (!actorTargets.length) return false;
@@ -5231,7 +5260,8 @@ export class HolonetMessengerService {
               amount: perActorAmount,
               reason: 'Holonet job payout',
               transactionContext: 'holonet-job-payout',
-              audit: { source: 'holonet-job-payout', threadId: thread.id, requesterId, payoutMode: mode }
+              idempotencyKey: this._payoutIdempotencyKey(thread, payoutOccurrenceId, `actor:${actor.id}`),
+              audit: { source: 'holonet-job-payout', threadId: thread.id, requesterId, payoutMode: mode, payoutOccurrenceId }
             }, { source: 'HolonetMessengerService.distributeJobCredits', validate: true, rederive: true });
             if (!credit?.success) throw new Error(credit?.error || `Holonet job payout failed for ${actor.name}`);
           }
@@ -5240,6 +5270,7 @@ export class HolonetMessengerService {
       }
     });
     if (!atomic?.success) return false;
+    await this._markPayoutOccurrenceSettled(thread, payoutOccurrenceId);
 
     await this._recordJobRewardSettlement(thread, { type: 'credits', amount: value, payoutMode: mode, perActorAmount, partyFundCut: fundAmount, recipientActorIds: actors.map(actor => actor.id), requesterId });
 
@@ -5508,7 +5539,7 @@ export class HolonetMessengerService {
     return true;
   }
 
-  static async _gmTransferCredits({ actorId, thread, amount, recipientId, requesterId = null, senderRecipientId = null, asJobPayout = false, partyFundCutPercent = null } = {}) {
+  static async _gmTransferCredits({ actorId, thread, amount, recipientId, requesterId = null, senderRecipientId = null, asJobPayout = false, partyFundCutPercent = null, payoutOccurrenceId = null } = {}) {
     const value = parsePositiveCredits(amount);
     if (!value) return false;
     const recipient = recipientId === PARTY_FUND_RECIPIENT_ID ? null : this._recipientFromStableId(recipientId);
@@ -5517,7 +5548,7 @@ export class HolonetMessengerService {
     const requesterIsGm = HolonetMessengerService._isRequesterGm(requesterId);
 
     if (asJobPayout && requesterIsGm) {
-      return this._gmAtomicJobCreditPayout({ thread, amount: value, recipientId, targetActor, requesterId, senderRecipientId, partyFundCutPercent });
+      return this._gmAtomicJobCreditPayout({ thread, amount: value, recipientId, targetActor, requesterId, senderRecipientId, partyFundCutPercent, payoutOccurrenceId });
     }
 
     if (recipientId === PARTY_FUND_RECIPIENT_ID) {
