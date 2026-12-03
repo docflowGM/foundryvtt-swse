@@ -330,8 +330,12 @@ function unmetToggleableReasons(option, weapon, context) {
 }
 
 export class CombatOptionResolver {
-  static getAvailableAttackOptions(actor, weapon, context = {}) { const options = []; for (const item of actorItems(actor)) for (const rule of getFeatRules(item)) { const option = hydrateOption(rule, actor, weapon, context); if (!option?.id) continue; if (!optionAllowedForWeapon(option, actor, weapon, context)) continue; if (optionProhibitedByCanonicalShape(option, item, weapon, context)) continue; option.sourceItemId = item.id; option.sourceName = item.name; if (!options.some(existing => existing.id === option.id)) options.push(option); } for (const granted of weaponGrantedOptions(weapon, context)) if (!options.some(existing => existing.id === granted.id)) options.push(granted); return options.sort((a, b) => String(a.label).localeCompare(String(b.label))); }
-  static summarizeAttackOptions(actor, weapon, options = {}) { const available = this.getAvailableAttackOptions(actor, weapon, options); return available.map(option => { const value = option.control === "passive" ? 1 : selectedValue(options, option.id); return { ...option, selectedValue: value, active: option.control === "passive" || value > 0 || (option.control === "flag" && Boolean(options?.combatOptions?.[option.id])) }; }); }
+  static getAvailableAttackOptions(actor, weapon, context = {}) { return this._runMiddleware('getAvailableAttackOptions', actor, weapon, context); }
+
+  static _getAvailableAttackOptionsBase(actor, weapon, context = {}) { const options = []; for (const item of actorItems(actor)) for (const rule of getFeatRules(item)) { const option = hydrateOption(rule, actor, weapon, context); if (!option?.id) continue; if (!optionAllowedForWeapon(option, actor, weapon, context)) continue; if (optionProhibitedByCanonicalShape(option, item, weapon, context)) continue; option.sourceItemId = item.id; option.sourceName = item.name; if (!options.some(existing => existing.id === option.id)) options.push(option); } for (const granted of weaponGrantedOptions(weapon, context)) if (!options.some(existing => existing.id === granted.id)) options.push(granted); return options.sort((a, b) => String(a.label).localeCompare(String(b.label))); }
+  static summarizeAttackOptions(actor, weapon, options = {}) { return this._runMiddleware('summarizeAttackOptions', actor, weapon, options); }
+
+  static _summarizeAttackOptionsBase(actor, weapon, options = {}) { const available = this.getAvailableAttackOptions(actor, weapon, options); return available.map(option => { const value = option.control === "passive" ? 1 : selectedValue(options, option.id); return { ...option, selectedValue: value, active: option.control === "passive" || value > 0 || (option.control === "flag" && Boolean(options?.combatOptions?.[option.id])) }; }); }
 
   /**
    * Math Integrity Freeze, Attack Bonus round 8 (Attack Context + Dynamic
@@ -409,26 +413,35 @@ export class CombatOptionResolver {
    * outermost. A middleware is `(next, actor, weapon, options) => result`, so it can
    * pre-process options, post-process the result, or both, exactly like the wrappers did.
    */
-  static registerAttackModifierMiddleware(id, middleware) {
+  static registerAttackModifierMiddleware(id, middleware) { return this._registerMiddleware('collectAttackModifiers', id, middleware); }
+  static registerAttackOptionsMiddleware(id, middleware) { return this._registerMiddleware('getAvailableAttackOptions', id, middleware); }
+  static registerAttackSummaryMiddleware(id, middleware) { return this._registerMiddleware('summarizeAttackOptions', id, middleware); }
+
+  static _registerMiddleware(method, id, middleware) {
     if (!id || typeof middleware !== 'function') return false;
-    const chain = this._attackModifierMiddleware ??= [];
+    const chains = this._middlewareChains ??= {};
+    const chain = chains[method] ??= [];
     if (chain.some(entry => entry.id === id)) return false;
     chain.push({ id, middleware });
     return true;
   }
 
   static getAttackModifierMiddlewareIds() {
-    return (this._attackModifierMiddleware ?? []).map(entry => entry.id);
+    return (this._middlewareChains?.collectAttackModifiers ?? []).map(entry => entry.id);
   }
 
-  static collectAttackModifiers(actor, weapon, options = {}) {
-    const chain = this._attackModifierMiddleware ?? [];
-    let next = (a, w, o = {}) => this._collectAttackModifiersBase(a, w, o);
-    for (const { middleware } of chain) {
+  static _runMiddleware(method, actor, weapon, options) {
+    const base = `_${method}Base`;
+    let next = (a, w, o = {}) => this[base](a, w, o);
+    for (const { middleware } of (this._middlewareChains?.[method] ?? [])) {
       const inner = next;
       next = (a, w, o = {}) => middleware(inner, a, w, o);
     }
     return next(actor, weapon, options);
+  }
+
+  static collectAttackModifiers(actor, weapon, options = {}) {
+    return this._runMiddleware('collectAttackModifiers', actor, weapon, options);
   }
 
   static _collectAttackModifiersBase(actor, weapon, options = {}) { const active = this.summarizeAttackOptions(actor, weapon, options); const result = { attackBonus: 0, attackAbilityBonus: 0, damageBonus: 0, damageContributions: [], damageDiceStepBonus: 0, damageExtraWeaponDice: 0, damageDieStepIncreases: 0, ammunitionCost: 0, defenseModifiers: [], targetEffectsOnHit: [], criticalThreatNaturalMin: null, criticalMultiplierMin: null, criticalDamageDieStepBonus: 0, targetDefenseType: null, targetEffectsOnCritical: [], flags: {}, breakdown: [], attackContributions: [] };

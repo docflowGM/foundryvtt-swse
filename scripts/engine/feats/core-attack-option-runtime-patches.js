@@ -171,11 +171,10 @@ export function registerCoreAttackOptionRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  const originalGetAvailableAttackOptions = CombatOptionResolver.getAvailableAttackOptions.bind(CombatOptionResolver);
-  CombatOptionResolver.getAvailableAttackOptions = function patchedGetAvailableAttackOptions(actor, weapon, context = {}) {
-    const options = originalGetAvailableAttackOptions(actor, weapon, context);
+  CombatOptionResolver.registerAttackOptionsMiddleware('core-attack-option', (next, actor, weapon, context) => {
+    const options = next(actor, weapon, context);
     return filterFlurryOption(options, actor, weapon);
-  };
+  });
 
   CombatOptionResolver.registerAttackModifierMiddleware('core-attack-option', (next, actor, weapon, options) => {
     const result = next(actor, weapon, options);

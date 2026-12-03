@@ -87,15 +87,12 @@ function decorateAutofireRiderOption(option) {
 
 function patchCombatOptionResolver() {
   if (CombatOptionResolver.__swseAutofireRiderSelectionPatched === true) return;
-  const originalSummarize = CombatOptionResolver.summarizeAttackOptions?.bind(CombatOptionResolver);
 
-  if (typeof originalSummarize === 'function') {
-    CombatOptionResolver.summarizeAttackOptions = function patchedSummarizeAttackOptions(actor, weapon, options = {}) {
-      const normalized = normalizeAutofireRiderSelection(options);
-      const summary = originalSummarize(actor, weapon, normalized) ?? [];
-      return summary.map(decorateAutofireRiderOption);
-    };
-  }
+  CombatOptionResolver.registerAttackSummaryMiddleware('weapon-autofire-rider', (next, actor, weapon, options) => {
+    const normalized = normalizeAutofireRiderSelection(options);
+    const summary = next(actor, weapon, normalized) ?? [];
+    return summary.map(decorateAutofireRiderOption);
+  });
 
   CombatOptionResolver.registerAttackModifierMiddleware('weapon-autofire-rider', (next, actor, weapon, options) => {
     const normalized = normalizeAutofireRiderSelection(options);

@@ -22,9 +22,11 @@ let oldFn = Old.base.bind(Old);
 for (const [, fn] of wrappers) { const inner = oldFn; oldFn = (a, w, o = {}) => fn(inner, a, w, o); }
 class Stub {
   static registerAttackModifierMiddleware = CombatOptionResolver.registerAttackModifierMiddleware;
+  static _registerMiddleware = CombatOptionResolver._registerMiddleware;
+  static _runMiddleware = CombatOptionResolver._runMiddleware;
+  static _collectAttackModifiersBase(a, w, o = {}) { return Old.base(a, w, o); }
   static getAttackModifierMiddlewareIds = CombatOptionResolver.getAttackModifierMiddlewareIds;
   static collectAttackModifiers = CombatOptionResolver.collectAttackModifiers;
-  static _collectAttackModifiersBase(a, w, o = {}) { return Old.base(a, w, o); }
 }
 for (const [id, fn] of wrappers) assert.equal(Stub.registerAttackModifierMiddleware(id, fn), true);
 assert.equal(Stub.registerAttackModifierMiddleware('A', () => { throw new Error('must not replace'); }), false, 'idempotent by id');
@@ -37,13 +39,17 @@ assert.equal(Stub.registerAttackModifierMiddleware('z', null), false);
 
 // 2. Real resolver still works with no middleware registered and with a registered one (restored afterwards).
 assert.equal(typeof CombatOptionResolver._collectAttackModifiersBase, 'function');
-const before = CombatOptionResolver._attackModifierMiddleware;
-CombatOptionResolver._attackModifierMiddleware = [];
+const before = CombatOptionResolver._middlewareChains;
+CombatOptionResolver._middlewareChains = {};
 const plain = CombatOptionResolver.collectAttackModifiers({ items: [] }, {}, {});
 assert.deepEqual(plain, CombatOptionResolver._collectAttackModifiersBase({ items: [] }, {}, {}));
 CombatOptionResolver.registerAttackModifierMiddleware('probe', (next, a, w, o) => { const r = next(a, w, o); r.flags.probe = true; return r; });
 assert.equal(CombatOptionResolver.collectAttackModifiers({ items: [] }, {}, {}).flags.probe, true);
-CombatOptionResolver._attackModifierMiddleware = before;
+assert.deepEqual(CombatOptionResolver.getAvailableAttackOptions({ items: [] }, {}, {}), CombatOptionResolver._getAvailableAttackOptionsBase({ items: [] }, {}, {}));
+CombatOptionResolver.registerAttackOptionsMiddleware('probe', (next, a, w, c) => [...next(a, w, c), { id: 'probe' }]);
+assert.equal(CombatOptionResolver.getAvailableAttackOptions({ items: [] }, {}, {}).at(-1).id, 'probe');
+assert.deepEqual(CombatOptionResolver.summarizeAttackOptions({ items: [] }, {}, {}).map(o => o.id).includes('probe'), CombatOptionResolver._summarizeAttackOptionsBase({ items: [] }, {}, {}).map(o => o.id).includes('probe'));
+CombatOptionResolver._middlewareChains = before;
 
 // 3. No module may reassign CombatOptionResolver.collectAttackModifiers any more; the registered ids are pinned to the former wrap order.
 const root = new URL('..', import.meta.url).pathname;
@@ -55,7 +61,7 @@ const ids = [];
     if (e.isDirectory()) { walk(p); continue; }
     if (!p.endsWith('.js')) continue;
     const src = fs.readFileSync(p, 'utf8');
-    if (/CombatOptionResolver\.collectAttackModifiers\s*=[^=]/.test(src)) hits.push(path.relative(root, p));
+    if (/CombatOptionResolver\.(collectAttackModifiers|getAvailableAttackOptions|summarizeAttackOptions)\s*=[^=]/.test(src)) hits.push(path.relative(root, p));
     for (const m of src.matchAll(/registerAttackModifierMiddleware\('([a-z-]+)'/g)) ids.push(m[1]);
   }
 })(path.join(root, 'scripts'));
