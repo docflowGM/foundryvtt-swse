@@ -1,0 +1,5 @@
+{
+  "schema": "phase-5c-executable-feat-declarations/1",
+  "note": "Declarations the Phase 5C feat workstream has certified as executable. Each entry is validated strictly by tools/phase-5c-ratchet/feat-contract-validator.mjs against the live V2 contract. Ratchet-governed: entries are added with the feat correction that certifies them and its regression test.",
+  "entries": []
+}

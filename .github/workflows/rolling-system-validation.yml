@@ -163,6 +163,19 @@ jobs:
           node tools/migrate-phase-5c-feat-references.mjs --check
           node tools/verify-canonical-production.mjs
 
+      - name: Guard — Phase 5C immutable V2 combat contract ratchet (feat workstream)
+        run: |
+          set -e
+          BASELINE=$(node -e "process.stdout.write(require('./data/audits/phase-5c-ratchet/protected-combat-contracts.json').baselineCommit)")
+          git fetch --no-tags --depth=1 origin "$BASELINE"
+          ARGS="--check --verify-baseline"
+          if [ -n "$GITHUB_BASE_REF" ]; then
+            git fetch --no-tags --depth=1 origin "+refs/heads/$GITHUB_BASE_REF:refs/remotes/origin/$GITHUB_BASE_REF"
+            ARGS="$ARGS --base-ref origin/$GITHUB_BASE_REF"
+          fi
+          node tools/phase-5c-ratchet/protected-contracts.mjs $ARGS
+          node tools/phase-5c-ratchet/feat-contract-validator.mjs --check
+
       - name: Guard — feats pack source integrity
         run: node tools/verify-feats-pack-source.mjs
 
