@@ -141,3 +141,19 @@ Verified-CI heads (all four suites green): `1e56fdb8f`, `51cc21917`, `5e84845f6`
   - Feat normalization hooks (44): not deleted; per-feat triage of the 59 RUNTIME_CONSUMER_CONFLICT feats and 115 hook-only feats remains the next feat-data work (owner decisions in `feat-normalization-owner-decisions.md`).
 - Blocked, not independently actionable: B2 Holonet snapshot rollback replacement and Party Fund (P-1), wagering (P-3), species replacement (P-4), F2/F4 (touch S-1 staged deletions), H1 ledger review (ledger is the untracked S-1 file), H4 (needs production data), H5 composition root (depends on E1/E2/H3 completion), E3 follower repair-entitlement/transfer-orphan service ops (heuristics + DOM badge, need Foundry validation), F-TAL-002 relay (post-merge evidence), AUD-RQ-18 minion flags.
 - Remaining independent-but-small: C1 alias maps over distinct identifier spaces (judged not unifiable without behavior change).
+
+## Ninth addendum — final independent-work review and readiness report (2026-12-04)
+
+Verified base ff30c8496; review commits 8e9e53b8f (feat-hook registration evidence, S-1 parity report, acceptance register PKG-E2) and 0e2310175 (H1 module-disposition review, remaining-package classification).
+
+**Reviewed:** H1 ledger (475 modules; `docs/audits/h1-module-disposition-review.md`, evidence JSON, currency test); feat authority (`feat-hook-registration-evidence.md`); S-1 field parity (`s1-custom-item-dialog-parity-report.md`); acceptance register (PKG-E2: CombatOptionResolver, ForceExecutor, ModifierEngine); package classification (`remaining-package-classification.md`).
+
+**Implemented from established authority:** E2 registries (attack modifiers/options/summary, Force execute, feat modifier contributors) with tests; no behavior change claimed beyond onion-order equivalence.
+
+**Deferred for rules review (unchanged, in `swse-rules-decisions-pending.md` / feat owner-decisions):** mechanical/source feat questions (live set reduced to 13 by the registration finding; 15 orphan-only questions have no live consequence until the owner decides whether orphan hooks are intentional).
+
+**Owner decisions needed:** (1) P-1 Party Fund; (2) S-1: rule on the 8 editor gaps and wrapper retirement before any staged deletion; (3) feat rules incl. whether to register the 27 orphan hook modules, 4 attack riders, area-explosives, return-fire, unknown-regions-combat, second-wind-rider; (4) P-3 wagering, P-4 species replacement; (5) AUD-RQ-18 minion flags; (6) authorize live Foundry testing.
+
+**Live-acceptance readiness:** scenarios, expected behavior and failure indicators recorded in `post-merge-foundry-acceptance-register.md` (incl. grapple seam, E3 relay, H4 profiling). Nothing was run in live Foundry.
+
+**Tests:** full local CI mirror fail=0 (mirror 55); exact-commit GitHub CI checked after push. **Outstanding technical blockers:** none independent; remaining E1 patch folds are large-but-unblocked and sequenced per patch.
