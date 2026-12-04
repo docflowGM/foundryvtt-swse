@@ -28012,7 +28012,7 @@
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "DEFECT_CONFIRMED",
-    "evidence": "Core Rulebook p.87: cap is BAB; pack max 5 + resolver clamp min(BAB,5) (tests/feat-mechanical-authority-trace.test.mjs #4)"
+    "evidence": "Core Rulebook p.87: cap is BAB (approved ruling); pack max 5 + resolver default/clamp min(BAB,5) (trace #4). Not fixable feat-side: the ATTACK_OPTION slider contract cannot express a BAB bound without a sentinel or arbitrary constant; ENGINE_CONTRACT_GAP ECG-001 (tests/feat-m1b-power-attack-contract-gap.test.mjs), owner approval required"
    },
    "certification": {
     "rulesCorrectness": "FAIL",

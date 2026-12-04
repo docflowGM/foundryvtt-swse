@@ -17,7 +17,7 @@ const META_ONLY = new Set(['mechanicsMode', 'applicationScope', 'staticSheetPoli
 // Feats whose printed text was compared with the shipped declaration and runtime in this investigation (reference/sourcebooks OCR; PDF page confirmation owed).
 // Everything not listed is UNVERIFIED by design: no bulk source verification is claimed.
 const VERIFIED = {
-  'Power Attack': { status: 'DEFECT_CONFIRMED', evidence: 'Core Rulebook p.87: cap is BAB; pack max 5 + resolver clamp min(BAB,5) (tests/feat-mechanical-authority-trace.test.mjs #4)' },
+  'Power Attack': { status: 'DEFECT_CONFIRMED', evidence: 'Core Rulebook p.87: cap is BAB (approved ruling); pack max 5 + resolver default/clamp min(BAB,5) (trace #4). Not fixable feat-side: the ATTACK_OPTION slider contract cannot express a BAB bound without a sentinel or arbitrary constant; ENGINE_CONTRACT_GAP ECG-001 (tests/feat-m1b-power-attack-contract-gap.test.mjs), owner approval required' },
   'Melee Defense': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.86: up to -5, not above BAB; hook max 99 is skipped in production (trace #5)' },
   'Improved Charge': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.85: non-straight charge, direction change; pack matches; divergent hook claim has no printed support and does not run' },
   'Controlled Rage': { status: 'RULES_QUESTION', evidence: 'Force Unleashed p.33; activation consistent; end-of-rage timing representation = AUD-RQ-FEA-004 (DEFERRED_RULES_REVIEW)' },
