@@ -89,3 +89,12 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
 | M1B-1 PBS attack | CORRECT (+1 via historical name-keyed path) | NOT CONVERGED | ECG-002 |
 | M1B-2a Extra Rage | IMPLEMENTED, OFFLINE_TESTED (+1 per selection) | CONVERGED (declared RAGE_USES_BONUS read by RageEngine); FOUNDRY_TEST_REQUIRED for hook timing | — |
 | M1B-2b Power Attack | **NOT IMPLEMENTED** (slider capped at 5 for BAB > 5) | NOT CONVERGED | ECG-001 |
+
+## ECG-001 specification delivered (2026-12-04)
+- `tests/contract-gap-specs/ecg-001-power-attack-max-bound.spec.mjs`: failure-first spec for the general workstream. It covers Power Attack
+  with `maxBound` (BAB 1–20, BAB 0 disabled, value clamping), the Power Attack default (no implicit 5), unknown bound values (never widen),
+  unaffected sliders (Melee Defense declared/default 5, Power Blast) and the feat-side Layer B follow-up.
+- `tests/feat-ecg001-spec-is-failure-first.test.mjs` (rolling suite) pins that the spec fails today, exactly at "Power Attack maxBound:
+  BAB 12 => 12".
+- Observation only (no ruling requested or implied): Power Blast ships `max: 99`, the arbitrary-constant form Layer B rejects for new
+  certifications. It is outside ECG-001, and the spec pins its current behavior. Its printed cap has not been assessed in this workstream.
