@@ -551,6 +551,11 @@
    "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
   },
   {
+   "path": "data/audits/architecture-census/implementation/feat-mechanical-matrix.json",
+   "class": "HISTORICAL_AUDIT_EVIDENCE",
+   "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
+  },
+  {
    "path": "data/audits/architecture-census/implementation/module-disposition-evidence.json",
    "class": "HISTORICAL_AUDIT_EVIDENCE",
    "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."

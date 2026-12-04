@@ -157,3 +157,8 @@ Verified base ff30c8496; review commits 8e9e53b8f (feat-hook registration eviden
 **Live-acceptance readiness:** scenarios, expected behavior and failure indicators recorded in `post-merge-foundry-acceptance-register.md` (incl. grapple seam, E3 relay, H4 profiling). Nothing was run in live Foundry.
 
 **Tests:** full local CI mirror fail=0 (mirror 55); exact-commit GitHub CI checked after push. **Outstanding technical blockers:** none independent; remaining E1 patch folds are large-but-unblocked and sequenced per patch.
+
+## Tenth addendum — Phase 5C Mechanical Convergence investigation (2026-12-04, investigation only)
+
+Owner assignment: forensic audit of F-FEA-003 (no feat/pack/hook change, no merge, no live Foundry). Delivered: `docs/audits/feat-mechanical-convergence-audit.md` (executive explanation, authority map, acquisition parity, case studies, schema proposal, roadmap, owner shortlist); `feat-mechanical-matrix.md` + `data/audits/architecture-census/implementation/feat-mechanical-matrix.json` (353 feats, 44 hook modules; generator `tools/architecture-census/feat-mechanical-matrix.mjs`, currency test `tests/feat-mechanical-matrix-current.test.mjs`); characterization pins `tests/feat-mechanical-authority-trace.test.mjs`; register entry `AUD-RQ-FEA-004` (Controlled Rage, `DEFERRED_RULES_REVIEW`).
+Key findings: pack mechanics are a verbatim legacy capture; production-faithful simulation shows only 46 feats can differ between pack and registered hooks (not 93/40); defects verified — Extra Rage double count (3 uses vs 2), Power Attack capped at 5 (print: BAB), Targeted Area +5 applied to the whole roll with an unreachable per-target second path; 45 feats carry rule carriers nothing reads. Pending owner decisions: audit §9.
