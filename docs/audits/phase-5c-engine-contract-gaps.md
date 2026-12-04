@@ -43,3 +43,49 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
 - **Executable evidence:** `tests/feat-m1b-power-attack-contract-gap.test.mjs` runs the real resolver: shipped record BAB 12 → 5; no declared max → 5;
   `max: "BAB"` → 12 only via the NaN fallback; `max: 99` → 12; `maxBound` ignored → 5. Layer B rejects the sentinel and `maxBound`.
 - **Current behavior (unchanged):** BAB 12 character is offered a slider capped at 5. **Status:** `ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED`.
+
+## Resolution record — ECG-001 (owner ruling 2026-12-04; original entry above preserved unchanged)
+- **Ruling: APPROVED.** The smallest targeted CombatOptionResolver extension supporting a BAB-dependent maximum, through an explicit, validated
+  contract such as `maxBound: "baseAttackBonus"`, interpreted directly by the consumer. No NaN sentinels, undocumented fallbacks or arbitrary
+  numeric maximums.
+- **Ownership:** the general architectural workstream implements the protected change. The feat workstream supplies the failure-first specification
+  (`tests/contract-gap-specs/ecg-001-power-attack-max-bound.spec.mjs`, run outside the rolling suite until the change lands) covering Power Attack,
+  Melee Defense, the other attack-option sliders and every affected default.
+- **Baseline:** the ratchet baseline advances only after that correction passes, through the reviewed baseline-update path.
+- **Feat-side follow-up once available:** declare `maxBound` on the canonical Power Attack record, add `maxBound` to Layer B through the resolver's own
+  read-set, certify the declaration, flip `tests/feat-m1b-power-attack-contract-gap.test.mjs` and authority-trace pin #4.
+- **Status:** APPROVED — AWAITING GENERAL-WORKSTREAM IMPLEMENTATION. Power Attack remains NOT implemented (cap 5 at BAB ≥ 5).
+
+## Resolution record — ECG-002 (owner ruling 2026-12-04; original entry above preserved unchanged)
+- **Ruling: APPROVED IN PRINCIPLE, IMPLEMENTATION GATED.** The canonical typed attack contribution should become authoritative for Point-Blank Shot.
+  Do not broadly enable previously unread attack modifiers without a complete effect-level audit; then propose the smallest safe consumer change through
+  the general architectural workstream using the existing predicate and modifier machinery, with coverage of the affected declarations and proof of no
+  duplicate bonuses. The name-keyed PBS attack path may remain only while it is the sole correct execution path.
+- **Audit (complete, evidence only):** `docs/audits/feat-ecg002-attack-modifier-audit.md` (tool + JSON + pin test). Scope: all 131 shipped modifiers on
+  `attack`/`attack.bonus` without the selected-choice predicate, across every pack, because the roll path reads every actor item. 128 are `enabled:false`
+  and 2 carry predicates `modifierAppliesToWeaponRoll` does not evaluate; all 130 stay skipped under the proposed extension. Exactly one would start
+  applying, Point-Blank Shot, and the real resolver shows it would duplicate the name-keyed +1. This corrects the earlier "102 might begin applying".
+- **Smallest safe consumer change (proposal for the general workstream):** in `collectModifierRollBonuses`, read an enabled, non-zero roll-path attack
+  modifier whose predicates are all evaluated by `modifierAppliesToWeaponRoll` (unknown predicates keep the existing default of false), emitting it as a
+  typed `attackContributions` entry (so it stacks through the existing pass in `resolveAttackBonus`) rather than as the flat `attackBonus`. In the same
+  change (or immediately after, before release) the feat workstream gates the PBS name-keyed attack branch exactly like its damage branch. Proof
+  obligations: the audit pin (one WOULD_APPLY row) still holds; PBS attack delta stays +1 within point-blank, 0 outside, 0 for melee; Layer C goldens
+  unchanged; Weapon Focus (selected-choice) unchanged.
+- **Status:** AUDIT COMPLETE — AWAITING GENERAL-WORKSTREAM CONSUMER CHANGE. PBS attack is mechanically correct (+1, single applicator) through the
+  historical name-keyed path; typed-authority convergence is NOT achieved.
+
+## Related owner rulings recorded 2026-12-04
+- **RageEngine:** protect its public mechanical contract and resource invariants once the Extra Rage correction (M1B-2a) is accepted: one
+  contribution per legitimate selection, no duplicate within an instance, no new Rage calculator. Until acceptance it stays in
+  `outOfScopeAuthorities`; adding it to the protected inventory is a reviewed baseline update, not a feat-branch edit.
+- **Ratchet governance:** CODEOWNERS recommendations plus required-review protections; enforcement must not depend exclusively on branch names;
+  protected-baseline changes require explicit review by the general architectural authority; goldens must distinguish correct invariants from
+  preserved existing behavior, and an approved, source-backed correction may update a golden with failure-first evidence.
+
+## Status — implementation correctness vs. architectural convergence (tracked separately)
+| Package | Mechanical correctness (offline) | Architectural convergence | Blocker |
+| --- | --- | --- | --- |
+| M1B-1 PBS damage | IMPLEMENTED, OFFLINE_TESTED (+1, single applicator) | CONVERGED (typed damage pool is sole applicator for data-driven records) | — |
+| M1B-1 PBS attack | CORRECT (+1 via historical name-keyed path) | NOT CONVERGED | ECG-002 |
+| M1B-2a Extra Rage | IMPLEMENTED, OFFLINE_TESTED (+1 per selection) | CONVERGED (declared RAGE_USES_BONUS read by RageEngine); FOUNDRY_TEST_REQUIRED for hook timing | — |
+| M1B-2b Power Attack | **NOT IMPLEMENTED** (slider capped at 5 for BAB > 5) | NOT CONVERGED | ECG-001 |
