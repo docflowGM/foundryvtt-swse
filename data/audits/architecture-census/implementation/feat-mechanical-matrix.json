@@ -848,27 +848,27 @@
   "byVerification": {
    "CONSISTENT_WITH_PRINT": 7,
    "DEFECT_CODE_TRACED": 1,
-   "DEFECT_CONFIRMED": 2,
+   "DEFECT_CONFIRMED": 3,
    "DUPLICATE_HARMLESS": 1,
    "RULES_QUESTION": 1,
-   "UNVERIFIED": 341
+   "UNVERIFIED": 340
   },
   "certification": {
    "rulesPassProvisional": 8,
-   "schemaFailStatic": 241,
-   "schemaPassStatic": 104,
-   "executionFail": 3,
+   "schemaFailStatic": 229,
+   "schemaPassStatic": 116,
+   "executionFail": 4,
    "lifecycleFail": 5,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 475,
-   "effectsWithUnreadFields": 259,
-   "featsWithUnreadFields": 223,
+   "effectsWithUnreadFields": 246,
+   "featsWithUnreadFields": 211,
    "featsWithoutAnyConsumerForSomeEffect": 185,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 102
+   "featsWithATestNamingThem": 104
   },
   "paritySplit": {
    "equivalent": 12,
@@ -4856,11 +4856,12 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -4875,10 +4876,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -4888,7 +4886,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -4899,15 +4897,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "d40dea327376ec90:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [],
     "mechanicallyComplete": false,
@@ -4923,7 +4913,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -10180,11 +10170,12 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -10199,10 +10190,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -10212,7 +10200,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -10223,21 +10211,13 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "45366d4f3a5e443d:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "acquisition-authority.test.mjs",
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "feat-choice-persistence-and-scoped-prerequisites.test.mjs",
-     "follower-sheet-parity-folded.test.mjs"
+     "feat-v2-contract-probes.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -10252,7 +10232,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -18715,11 +18695,12 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -18733,10 +18714,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -18746,7 +18724,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -18757,15 +18735,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "f8e2a30390d870e7:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "galactic-profile-end-to-end.test.mjs",
@@ -18784,7 +18754,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -19507,11 +19477,13 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "targetFromSelectedChoice",
@@ -19528,9 +19500,6 @@
       "metadataNotes"
      ],
      "fieldsUnreadByContract": [
-      "targetFromSelectedChoice",
-      "mechanicsMode",
-      "applicationScope",
       "metadataPhase",
       "metadataNotes"
      ]
@@ -19558,9 +19527,6 @@
      {
       "effectId": "9d70c309eb95da5e:modifiers:untyped:-",
       "unread": [
-       "targetFromSelectedChoice",
-       "mechanicsMode",
-       "applicationScope",
        "metadataPhase",
        "metadataNotes"
       ]
@@ -19581,7 +19547,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -22932,11 +22898,12 @@
      "type": "dodge",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -22950,10 +22917,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -22963,7 +22927,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -22976,21 +22940,13 @@
      "rule type UNARMED_DOES_NOT_PROVOKE_AOO (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "92f927c92ded9fcf:modifiers:dodge:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "damage-modifier-ssot.test.mjs",
-     "flat-footed-dodge-bonus-authority.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "feat-v2-contract-probes.test.mjs",
+     "flat-footed-dodge-bonus-authority.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -23078,11 +23034,12 @@
      "type": "dodge",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -23096,10 +23053,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -23109,7 +23063,7 @@
    },
    "certification": {
     "rulesCorrectness": "PASS_PROVISIONAL_OCR",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -23121,17 +23075,11 @@
      "rule type UNARMED_DAMAGE_STEP (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "5bedd71f0eead6b9:modifiers:dodge:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-v2-contract-probes.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23218,11 +23166,12 @@
      "type": "dodge",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -23236,10 +23185,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -23249,7 +23195,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -23261,17 +23207,11 @@
      "rule type UNARMED_DAMAGE_STEP (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "97dbebe63aa6af79:modifiers:dodge:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-v2-contract-probes.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24625,11 +24565,12 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -24644,10 +24585,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
@@ -24675,13 +24613,6 @@
       "unread": [
        "defenseModifier"
       ]
-     },
-     {
-      "effectId": "ff8eaa4e2f6d1cf1:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
@@ -24703,7 +24634,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "MIGRATE",
@@ -27852,11 +27783,13 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -27871,21 +27804,18 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "M1A runtime probe (real resolveDamageBonus on the shipped pack record): damage delta +2 within point-blank, printed +1; both CombatOptionResolver.collectModifierRollBonuses (typed pool) and ScopedCombatFeatResolver name-keyed branch apply it (the hasDataDrivenAttackModifier guard only checks attack, not damage); attack delta +1 (single)"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "FAIL",
+    "schemaCompliance": "PASS_STATIC",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -27895,21 +27825,13 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "05459ac4d439f229:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "attack-dialog-context-authority-correction.test.mjs",
      "combat-feat-attack-modifier-regression.test.mjs",
-     "mentor-survey-multiclass-q6.test.mjs",
-     "mentor-survey-reflection.test.mjs"
+     "feat-v2-contract-probes.test.mjs",
+     "mentor-survey-multiclass-q6.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -27924,14 +27846,14 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "2624254a23604d5b",
@@ -32016,11 +31938,13 @@
      "type": "species",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -32035,10 +31959,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -32048,7 +31969,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -32059,15 +31980,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "08a15012d82f0d16:modifiers:species:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [],
     "mechanicallyComplete": false,
@@ -32083,7 +31996,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -33523,11 +33436,12 @@
      "type": "competence",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "value",
@@ -33541,11 +33455,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "targetFromSelectedChoice",
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -33555,7 +33465,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -33566,16 +33476,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "1592aaedf4b6e40a:modifiers:competence:-",
-      "unread": [
-       "targetFromSelectedChoice",
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "actor-item-index.test.mjs",
@@ -33596,7 +33497,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -37744,11 +37645,12 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
       "scripts/engine/effects/modifiers/ModifierEngine.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -37762,10 +37664,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -37775,7 +37674,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -37786,15 +37685,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "e97cc5c5128a55ce:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [],
     "mechanicallyComplete": false,
@@ -37810,7 +37701,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -40741,11 +40632,13 @@
      "type": "morale",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -40760,10 +40653,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -40773,7 +40663,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -40784,15 +40674,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "a9a59c85cddbda1f:modifiers:morale:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [],
     "mechanicallyComplete": false,
@@ -40808,7 +40690,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -41216,11 +41098,13 @@
      "type": "untyped",
      "id": null,
      "source": "pack",
-     "contract": "ModifierEngine modifier contract",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -41235,10 +41119,7 @@
       "requiresSelectedChoice",
       "predicateRequirements"
      ],
-     "fieldsUnreadByContract": [
-      "mechanicsMode",
-      "applicationScope"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -41248,7 +41129,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -41259,15 +41140,7 @@
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "c41814601364b643:modifiers:untyped:-",
-      "unread": [
-       "mechanicsMode",
-       "applicationScope"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
@@ -41288,7 +41161,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",

@@ -24,6 +24,7 @@ const VERIFIED = {
   'Extra Rage': { status: 'DEFECT_CONFIRMED', evidence: 'Core Rulebook p.85 certified shape (+1 use per selection); embedded copy carries two RAGE_USES_BONUS rules, RageEngine sums them (trace #1)' },
   'Dreadful Rage': { status: 'DUPLICATE_HARMLESS', evidence: 'Core Rulebook p.84; duplicate override rule, engine takes max()' },
   'Targeted Area': { status: 'DEFECT_CODE_TRACED', evidence: 'Unknown Regions (page to confirm): +5 to one selected target; roll-level +5 applies to all targets; per-target packet path has no producer (trace #3)' },
+  'Point-Blank Shot': { status: 'DEFECT_CONFIRMED', evidence: 'M1A runtime probe (real resolveDamageBonus on the shipped pack record): damage delta +2 within point-blank, printed +1; both CombatOptionResolver.collectModifierRollBonuses (typed pool) and ScopedCombatFeatResolver name-keyed branch apply it (the hasDataDrivenAttackModifier guard only checks attack, not damage); attack delta +1 (single)' },
   'Rapid Shot': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 attack, +1 die; pack rule matches; stacking/ammo FOUNDRY_TEST_REQUIRED' },
   'Rapid Strike': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 attack, +1 die; pack rule matches' },
   'Burst Fire': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -5 attack, +2 dice, autofire; pack rule matches; ammo and Str clauses FOUNDRY_TEST_REQUIRED' },
@@ -56,9 +57,9 @@ function namedConsumers(name) { // engine files (not hooks/patches) naming the f
 const DISPLAY_KEYS = new Set(['label', 'summary', 'description', 'source', 'note', 'notes', 'title', 'text', 'conditionSummary']);
 const CONTRACT_FILES = {
   ATTACK_OPTION: ['scripts/engine/combat/combat-option-resolver.js', 'scripts/engine/combat/combat-roll-math.js', 'scripts/engine/combat/damage-packet-rules.js', 'scripts/engine/abilities/attack-option/', 'scripts/engine/roll/expression/', 'scripts/engine/feats/core-attack-option-runtime-patches.js', 'scripts/engine/feats/core-attack-option-action-economy.js', 'scripts/engine/feats/combat-feat-damage-rule-resolver.js'],
-  modifiers: ['scripts/engine/effects/modifiers/'],
+  modifiers: ['scripts/engine/effects/modifiers/', 'scripts/engine/abilities/passive/', 'scripts/engine/combat/combat-option-resolver.js', 'scripts/actors/derived/'],
 };
-const CONTRACT_NAME = (carrier, type) => carrier === 'modifiers' ? 'ModifierEngine modifier contract' : type === 'ATTACK_OPTION' ? 'CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)' : /^RAGE_/.test(type ?? '') ? 'RageEngine rule contract' : carrier === 'rules' ? `rule type ${type} (owner = its literal consumers)` : `${carrier} carrier (owner = its literal consumers)`;
+const CONTRACT_NAME = (carrier, type) => carrier === 'modifiers' ? 'abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)' : type === 'ATTACK_OPTION' ? 'CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)' : /^RAGE_/.test(type ?? '') ? 'RageEngine rule contract' : carrier === 'rules' ? `rule type ${type} (owner = its literal consumers)` : `${carrier} carrier (owner = its literal consumers)`;
 const filesByPrefix = (prefixes) => consumerText.filter(([f]) => prefixes.some((pre) => f === pre || f.startsWith(pre)));
 const readCache = new Map();
 function fieldReadable(key, fileSet) {
@@ -186,7 +187,7 @@ export async function buildMatrix() {
       let owners = (type ? consumersOf(type) : consumersOf(carrier)).slice(0, 3);
       let fn = owners[0] ? enclosingFunction(owners[0], type ?? carrier) : null;
       if (carrier === 'rules' && type === 'ATTACK_OPTION') { owners = ['scripts/engine/combat/combat-option-resolver.js', 'scripts/engine/combat/combat-roll-math.js', 'scripts/engine/combat/damage-packet-rules.js']; fn = 'CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)'; }
-      if (carrier === 'modifiers') { owners = ['scripts/engine/effects/modifiers/ModifierEngine.js']; fn = 'ModifierEngine._getBaseFeatModifiers (+ registered feat contributors)'; }
+      if (carrier === 'modifiers') { const sub = `${pack?.system?.executionModel}/${pack?.system?.subType}`; if (sub === 'PASSIVE/MODIFIER') { owners = ['scripts/engine/abilities/passive/passive-adapter.js', 'scripts/engine/effects/modifiers/ModifierEngine.js']; fn = 'PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers'; } else if (sub === 'PASSIVE/STATE') { owners = ['scripts/engine/combat/combat-option-resolver.js', 'scripts/actors/derived/defense-calculator.js', 'scripts/actors/derived/derived-calculator.js']; fn = 'by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)'; } else { owners = []; fn = null; } }
       return { effectId: `${id.canonicalId}:${carrier}:${type ?? 'carrier'}:${rid ?? '-'}`, carrier, type, id: rid, source, contract: CONTRACT_NAME(carrier, type), owners, consumerFunction: fn, ownerHint: CARRIER_OWNER_HINT[carrier] ?? null, fieldsDeclared: keys, fieldsUnreadByContract: unreadFields };
     };
     const effects = [
