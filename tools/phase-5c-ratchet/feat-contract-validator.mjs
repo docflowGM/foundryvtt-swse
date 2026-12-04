@@ -135,6 +135,7 @@ function selectEffect(record, entry) {
 }
 
 // Strict check of the certified-executable registry. Each entry: { feat, canonicalId, carrier, selector, contract, consumer, expected }.
+export const EVIDENCE_LEVELS = Object.freeze(['OFFLINE_TESTED', 'FOUNDRY_TESTED']);
 export function checkRegistry(C, registry, pack, canonical) {
   const failures = [];
   const keys = new Set();
@@ -142,7 +143,9 @@ export function checkRegistry(C, registry, pack, canonical) {
     const label = `${entry.feat} [${entry.contract}] ${JSON.stringify(entry.selector)}`;
     const key = `${entry.canonicalId}|${entry.carrier}|${JSON.stringify(entry.selector)}`;
     if (keys.has(key)) failures.push(`${label}: duplicate registry entry`); keys.add(key);
-    for (const f of ['feat', 'canonicalId', 'carrier', 'selector', 'contract', 'consumer', 'expected', 'test']) if (entry[f] === undefined || entry[f] === '') failures.push(`${label}: registry entry missing "${f}"`);
+    if (entry.evidenceLevel !== undefined && !EVIDENCE_LEVELS.includes(entry.evidenceLevel)) failures.push(`${label}: evidenceLevel must be one of ${EVIDENCE_LEVELS.join(', ')}`);
+    if (entry.evidenceLevel === 'OFFLINE_TESTED' && !entry.foundryTestRequired) failures.push(`${label}: OFFLINE_TESTED certification must state foundryTestRequired (what live runtime evidence is still owed)`);
+    for (const f of ['feat', 'canonicalId', 'carrier', 'selector', 'contract', 'consumer', 'expected', 'test', 'evidenceLevel']) if (entry[f] === undefined || entry[f] === '') failures.push(`${label}: registry entry missing "${f}"`);
     if (!C.consumers[entry.consumer]) failures.push(`${label}: consumer "${entry.consumer}" is not an identified V2 consumer`);
     if (canonical && !canonical.has(entry.canonicalId)) failures.push(`${label}: canonicalId not in data/canonical/feats.json`);
     else if (canonical && canonical.get(entry.canonicalId)?.displayName !== entry.feat) failures.push(`${label}: canonicalId names a different feat (${canonical.get(entry.canonicalId)?.displayName})`);

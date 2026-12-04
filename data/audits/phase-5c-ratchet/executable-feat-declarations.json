@@ -1,6 +1,6 @@
 {
   "schema": "phase-5c-executable-feat-declarations/1",
-  "note": "Declarations the Phase 5C feat workstream has certified as executable. Each entry is validated strictly by tools/phase-5c-ratchet/feat-contract-validator.mjs against the live V2 contract. Ratchet-governed: entries are added with the feat correction that certifies them and its regression test.",
+  "note": "Declarations the Phase 5C feat workstream has certified as executable. Each entry is validated strictly by tools/phase-5c-ratchet/feat-contract-validator.mjs against the live V2 contract. Ratchet-governed: entries are added with the feat correction that certifies them and its regression test. Certification is per declared effect, not per feat. evidenceLevel OFFLINE_TESTED means the real V2 calculation was executed offline on the generated record; it does not cover acquisition paths, item updates, actor reload or live Foundry hook timing (foundryTestRequired).",
   "entries": [
     {
       "feat": "Point-Blank Shot",
@@ -14,7 +14,9 @@
       "expected": "+1 untyped damage on ranged attacks within point-blank range, applied once by the typed damage pool (Core Rulebook feat entry)",
       "test": "feat-m1b-point-blank-shot.test.mjs",
       "certifiedIn": "M1B-1",
-      "scope": "damage only; attack +1 is name-keyed pending ECG-002"
+      "scope": "damage only; attack +1 is name-keyed pending ECG-002",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Extra Rage",
@@ -27,7 +29,9 @@
       "consumer": "RAGE",
       "expected": "+1 daily Rage use per selection; one contribution per item instance; separate selections stack (Core Rulebook p.85; approved ruling)",
       "test": "feat-m1b-extra-rage.test.mjs",
-      "certifiedIn": "M1B-2a"
+      "certifiedIn": "M1B-2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "live createItem/updateItem hook timing; acquisition via chargen, level-up, drag-drop, GM grant; actor reload"
     },
     {
       "feat": "Improved Defenses",
@@ -40,7 +44,9 @@
       "consumer": "modifiers.engine",
       "expected": "+1 untyped Reflex Defense, applied once (Core Rulebook p.85)",
       "test": "feat-m1c-passive-defense-family.test.mjs",
-      "certifiedIn": "M1C"
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Improved Defenses",
@@ -53,7 +59,9 @@
       "consumer": "modifiers.engine",
       "expected": "+1 untyped Fortitude Defense, applied once (Core Rulebook p.85)",
       "test": "feat-m1c-passive-defense-family.test.mjs",
-      "certifiedIn": "M1C"
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Improved Defenses",
@@ -66,7 +74,9 @@
       "consumer": "modifiers.engine",
       "expected": "+1 untyped Will Defense, applied once (Core Rulebook p.85)",
       "test": "feat-m1c-passive-defense-family.test.mjs",
-      "certifiedIn": "M1C"
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Martial Arts I",
@@ -80,7 +90,9 @@
       "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
       "test": "feat-m1c-passive-defense-family.test.mjs",
       "certifiedIn": "M1C",
-      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Martial Arts II",
@@ -94,7 +106,9 @@
       "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
       "test": "feat-m1c-passive-defense-family.test.mjs",
       "certifiedIn": "M1C",
-      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Martial Arts III",
@@ -108,7 +122,9 @@
       "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
       "test": "feat-m1c-passive-defense-family.test.mjs",
       "certifiedIn": "M1C",
-      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
     },
     {
       "feat": "Careful Shot",
@@ -121,7 +137,9 @@
       "consumer": "ATTACK_OPTION",
       "expected": "+1 ranged attack when aiming and selected; nothing otherwise (Core Rulebook p.82)",
       "test": "feat-m1c-core-attack-options.test.mjs",
-      "certifiedIn": "M1C"
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
     },
     {
       "feat": "Powerful Charge",
@@ -134,7 +152,9 @@
       "consumer": "ATTACK_OPTION",
       "expected": "+2 melee attack and +1/2 level damage when charging and selected (Core Rulebook p.87)",
       "test": "feat-m1c-core-attack-options.test.mjs",
-      "certifiedIn": "M1C"
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
     }
   ]
 }
