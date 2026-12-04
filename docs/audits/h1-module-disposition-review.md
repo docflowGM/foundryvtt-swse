@@ -10,11 +10,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 185 |
-| INTEGRATE | 56 |
+| HOLD_FOR_RULES_REVIEW | 188 |
+| INTEGRATE | 57 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
-| RETIRE | 11 |
-| UNREVIEWED | 162 |
+| RETIRE | 13 |
+| UNREVIEWED | 156 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -31,11 +31,16 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/directory-hooks.js`
 - `scripts/infrastructure/hooks/talent-effects-hooks.js`
 
-### R-NO-LIVE-EQUIVALENT (15)
+### R-HOLD-DESTINY-EFFECTS (3)
+
+- `scripts/apps/destiny-spending-dialog.js`
+- `scripts/infrastructure/hooks/destiny-hooks.js`
+- `scripts/utils/destiny-effects.js`
+
+### R-NO-LIVE-EQUIVALENT (14)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/apps/modifier-inspector-app.js`
-- `scripts/apps/xp-calculator.js`
 - `scripts/chat/chat-commands.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/combat-action-bar.js`
@@ -170,14 +175,19 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/utils/reason-inspector.js`
 - `scripts/utils/verify-suggestions.js`
 
+### R-INTEGRATE-GM-WORKSPACE (1)
+
+- `scripts/apps/xp-calculator.js`
+
 ### R-NOOP-STUB (1)
 
 - `scripts/automation/upkeep.js`
 
-### R-DEPRECATED-SUPERSEDED (2)
+### R-DEPRECATED-SUPERSEDED (3)
 
 - `scripts/engine/abilities/passive/rule-types.js`
 - `scripts/houserules/houserule-condition-track.js`
+- `scripts/ui/theme/theme-init.js`
 
 ### R-UNIMPORTED-BARREL (5)
 
@@ -225,9 +235,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/feats/weapon-foundation-feat-normalization-hooks.js`
 - `scripts/engine/feats/weapon-leftover-feat-normalization-hooks.js`
 
-### R-DUPLICATE-OF-LIVE (1)
+### R-DUPLICATE-OF-LIVE (2)
 
 - `scripts/engine/progression/xp-constants.js`
+- `scripts/utils/calc-conditions.js`
 
 ### R-INTEGRATE-GM-SUGGESTION (8)
 
@@ -395,7 +406,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-162 modules in 99 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+156 modules in 95 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -409,7 +420,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C015 | 4 | progression | R2b/R1 | - / - | `engine/progression/talents/TalentTreeRegistry.js` |
 | C016 | 4 | mentor-suggestion | R2b/R2/R1 | ready, createActor, updateActor, closeActorSheet / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C017 | 4 | mentor-suggestion | R2b/R1 | - / - | `mentor/mentor-suggestion-engine.js` |
-| C013 | 3 | ui-shell, infrastructure, abilities-effects | R3/R2 | swse.destinyPointSpent / DestinySpendingDialog, DestinyEffects | `apps/destiny-spending-dialog.js`, `infrastructure/hooks/index.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C024 | 3 | talents | R3/R2b/R2 | createItem, updateItem, deleteItem / SWSETalentNormalizer | `infrastructure/hooks/talent-effects-hooks.js` |
@@ -428,7 +438,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C028 | 1 | progression | R4 | - / - | `apps/progression-framework/steps/confirm-step.js` |
-| C029 | 1 | ui-shell | R2b | - / - | `apps/xp-calculator.js` |
 | C030 | 1 | infrastructure | R3 | ready / MigrationIntegrityAdapter | `core/migration-integrity-adapter.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
 | C034 | 1 | vehicles | R1 | - / - | `engine/import/vehicle-weapon-import-normalizer.js` |
@@ -492,9 +501,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
 | C177 | 1 | skills | R2b | - / - | `skills/skill-uses.js` |
 | C180 | 1 | ui-shell | R2 | ready, canvasReady, init / - | `ui/cursor-authority.js` |
-| C181 | 1 | ui-shell | R2 | ready / - | `ui/theme/theme-init.js` |
 | C182 | 1 | ui-shell | R1 | - / - | `ui/utils/ui-formatters.js` |
-| C183 | 1 | combat | R2b | - / - | `utils/calc-conditions.js` |
 | C184 | 1 | force | R2b | - / - | `utils/force-points.js` |
 | C185 | 1 | infrastructure | R2 | - / - | `utils/hook-performance.js` |
 | C188 | 1 | ui-shell | R2 | updateItem, deleteItem / - | `visual/energy-shield-visual-service.js` |
@@ -505,7 +512,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/apps/modifier-inspector-app.js` (R1) — ModifierInspectorApp — ApplicationV2 Migration System-wide modifier transparency and debugging
-- `scripts/apps/xp-calculator.js` (R2b) — GM Encounter XP Calculator AppV2 utility for calculating and distributing encounter XP. Supports multiple enem
 - `scripts/chat/chat-commands.js` (R2) — Register SWSE Chat Commands (Advanced Version)
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/combat-action-bar.js` (R1) — Modernized Combat Action Bar - Modular action definitions - Clean template rendering using foundry.js utilitie

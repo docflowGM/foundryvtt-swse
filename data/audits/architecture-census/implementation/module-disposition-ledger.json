@@ -101,7 +101,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -112,12 +112,16 @@
    "review": {
     "purpose": "Destiny Points Spending Dialog Allows characters to select and spend Destiny Points on various effects AppV2-based implementation",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C013 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "live Destiny Point accounting is ActorEngine point-ledgers; no live module implements Destiny spend effects (swse.destinyPointSpent has no live emitter)",
+    "uniqueBehaviorOrData": "Destiny Point spend effects (e.g. an Auto Crit handler) and a spending dialog: mechanics content that has never been rules-reviewed",
+    "supportingEvidence": "rule R-HOLD-DESTINY-EFFECTS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-DESTINY-EFFECTS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions)."
   },
   {
    "path": "scripts/apps/dialogs/forceful-recovery-picker.js",
@@ -1382,7 +1386,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1393,14 +1397,16 @@
    "review": {
     "purpose": "GM Encounter XP Calculator AppV2 utility for calculating and distributing encounter XP. Supports multiple enemies (multi-CL), per-CL reduction, and GM multiplier.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C029 (2 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "GM workspace (GMWorkspaceSurfaceController) already grants per-actor and party XP through xp-engine.applyXP, but offers no encounter calculator; the standalone SWSEXPCalculator (calculateEncounterXP over multi-CL enemies with per-CL reduction and GM multiplier) has no launcher",
+    "uniqueBehaviorOrData": "multi-enemy encounter XP calculator and distribution UI (xp-engine.calculateEncounterXP is live but has no caller from a UI); it imports the RETIRE candidate xp-constants, so repoint to engine/shared/xp-system.js when integrated",
+    "supportingEvidence": "rule R-INTEGRATE-GM-WORKSPACE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-GM-WORKSPACE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should an encounter XP calculator ship as a GM workspace surface? If yes, integrate there and import xp-system rather than xp-constants."
   },
   {
    "path": "scripts/automation/upkeep.js",
@@ -16853,7 +16859,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16864,12 +16870,16 @@
    "review": {
     "purpose": "Destiny System Hooks Registers handlers for Destiny Point spending and instant effects",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 7; globals: 0; settings registered: 0; component C013 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "live Destiny Point accounting is ActorEngine point-ledgers; no live module implements Destiny spend effects (swse.destinyPointSpent has no live emitter)",
+    "uniqueBehaviorOrData": "Destiny Point spend effects (e.g. an Auto Crit handler) and a spending dialog: mechanics content that has never been rules-reviewed",
+    "supportingEvidence": "rule R-HOLD-DESTINY-EFFECTS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-DESTINY-EFFECTS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions)."
   },
   {
    "path": "scripts/infrastructure/hooks/directory-hooks.js",
@@ -18230,7 +18240,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18241,12 +18251,16 @@
    "review": {
     "purpose": "============================================================================ THEME INITIALIZATION — LEGACY ADAPTER ============================================================================ DEPRECATED AS A SETTINGS OWNER. registerSystemSe",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C181 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "its header declares it a LEGACY ADAPTER; UIManager.init (index.js) runs applyThemeAndMotion on 'ready', which calls ThemeResolutionService.applyToRoot, and applyToRoot falls back to the same legacy uiTheme object (applyLegacyDisplayControls) when no settings are passed, so the 'ready' re-application is redundant",
+    "uniqueBehaviorOrData": "none: the only behavior is ThemeManager.loadFromSettings() on ready; the live boot path produces the same root theme/motion/display-control state",
+    "supportingEvidence": "rule R-DEPRECATED-SUPERSEDED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-DEPRECATED-SUPERSEDED",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm no module imports theme-init before deletion; deletion is never performed by this tool."
   },
   {
    "path": "scripts/ui/utils/RenderLifecycle.js",
@@ -18373,7 +18387,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18384,12 +18398,16 @@
    "review": {
     "purpose": "Condition Track Effects — canonical numeric adapter",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C183 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "conditionTrackPenaltyForStep (live, used by defense-calculator, base-actor, combat-utils, tooltip) is the canonical penalty; the module only assigned ad-hoc actor.conditionPenalty/isHelpless/isUnconscious/isDisabled properties, and no live code reads any of them",
+    "uniqueBehaviorOrData": "none: writes transient properties with no reader anywhere in scripts/",
+    "supportingEvidence": "rule R-DUPLICATE-OF-LIVE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-DUPLICATE-OF-LIVE",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm no world macro reads actor.conditionPenalty/isHelpless before deletion; deletion is never performed by this tool."
   },
   {
    "path": "scripts/utils/compendium-loader.js",
@@ -18491,7 +18509,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18502,12 +18520,16 @@
    "review": {
     "purpose": "Destiny Effects Utility Handles instant and procedural effects triggered by Destiny Point spending PHASE 7: All mutations routed through ActorEngine for atomic governance",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C013 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "live Destiny Point accounting is ActorEngine point-ledgers; no live module implements Destiny spend effects (swse.destinyPointSpent has no live emitter)",
+    "uniqueBehaviorOrData": "Destiny Point spend effects (e.g. an Auto Crit handler) and a spending dialog: mechanics content that has never been rules-reviewed",
+    "supportingEvidence": "rule R-HOLD-DESTINY-EFFECTS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-DESTINY-EFFECTS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions)."
   },
   {
    "path": "scripts/utils/force-enhancement-detector.js",
@@ -18927,10 +18949,10 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 185,
-  "INTEGRATE": 56,
+  "HOLD_FOR_RULES_REVIEW": 188,
+  "INTEGRATE": 57,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
-  "RETIRE": 11,
-  "UNREVIEWED": 162
+  "RETIRE": 13,
+  "UNREVIEWED": 156
  }
 }

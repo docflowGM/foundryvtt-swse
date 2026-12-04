@@ -165,6 +165,34 @@ const CURATED = [
     question: 'Confirm no world macro or house-rule hook calls the facade before deletion; deletion is never performed by this tool.'
   },
   {
+    id: 'R-DEPRECATED-SUPERSEDED', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/ui/theme/theme-init.js'], replacement: 'scripts/ui/ui-manager.js',
+    v2: "its header declares it a LEGACY ADAPTER; UIManager.init (index.js) runs applyThemeAndMotion on 'ready', which calls ThemeResolutionService.applyToRoot, and applyToRoot falls back to the same legacy uiTheme object (applyLegacyDisplayControls) when no settings are passed, so the 'ready' re-application is redundant",
+    unique: 'none: the only behavior is ThemeManager.loadFromSettings() on ready; the live boot path produces the same root theme/motion/display-control state',
+    question: 'Confirm no module imports theme-init before deletion; deletion is never performed by this tool.'
+  },
+  {
+    id: 'R-DUPLICATE-OF-LIVE', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/utils/calc-conditions.js'], replacement: 'scripts/utils/condition-track-penalty.js',
+    v2: 'conditionTrackPenaltyForStep (live, used by defense-calculator, base-actor, combat-utils, tooltip) is the canonical penalty; the module only assigned ad-hoc actor.conditionPenalty/isHelpless/isUnconscious/isDisabled properties, and no live code reads any of them',
+    unique: 'none: writes transient properties with no reader anywhere in scripts/',
+    question: 'Confirm no world macro reads actor.conditionPenalty/isHelpless before deletion; deletion is never performed by this tool.'
+  },
+  {
+    id: 'R-INTEGRATE-GM-WORKSPACE', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/apps/xp-calculator.js'],
+    v2: 'GM workspace (GMWorkspaceSurfaceController) already grants per-actor and party XP through xp-engine.applyXP, but offers no encounter calculator; the standalone SWSEXPCalculator (calculateEncounterXP over multi-CL enemies with per-CL reduction and GM multiplier) has no launcher',
+    unique: 'multi-enemy encounter XP calculator and distribution UI (xp-engine.calculateEncounterXP is live but has no caller from a UI); it imports the RETIRE candidate xp-constants, so repoint to engine/shared/xp-system.js when integrated',
+    question: 'Should an encounter XP calculator ship as a GM workspace surface? If yes, integrate there and import xp-system rather than xp-constants.'
+  },
+  {
+    id: 'R-HOLD-DESTINY-EFFECTS', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/apps/destiny-spending-dialog.js', 'scripts/infrastructure/hooks/destiny-hooks.js', 'scripts/utils/destiny-effects.js'],
+    v2: 'live Destiny Point accounting is ActorEngine point-ledgers; no live module implements Destiny spend effects (swse.destinyPointSpent has no live emitter)',
+    unique: 'Destiny Point spend effects (e.g. an Auto Crit handler) and a spending dialog: mechanics content that has never been rules-reviewed',
+    question: 'Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions).'
+  },
+  {
     id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/automation/upkeep.js'],
     v2: 'n/a (no behavior to replace)',
