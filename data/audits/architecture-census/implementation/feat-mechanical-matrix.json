@@ -845,15 +845,15 @@
    "PARTIAL_UNCONSUMED_DECLARATION": 79
   },
   "byVerification": {
-   "CONSISTENT_WITH_PRINT": 11,
+   "CONSISTENT_WITH_PRINT": 12,
    "DEFECT_CODE_TRACED": 1,
    "DEFECT_CONFIRMED": 1,
    "DUPLICATE_HARMLESS": 1,
    "RULES_QUESTION": 5,
-   "UNVERIFIED": 334
+   "UNVERIFIED": 333
   },
   "certification": {
-   "rulesPassProvisional": 12,
+   "rulesPassProvisional": 13,
    "schemaFailStatic": 229,
    "schemaPassStatic": 116,
    "executionFail": 2,
@@ -41113,11 +41113,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.89: +1 attack with the chosen group; repeatable for different selections; same selection does not stack. M1C: single typed applicator (scoped fallback silent for data-driven records), different selections independent; same-selection duplicates rejected at acquisition by FeatChoiceResolver.isDuplicateChoice"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -41157,7 +41157,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "ecc2471ac96ec2d4",

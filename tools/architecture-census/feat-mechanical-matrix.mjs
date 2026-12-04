@@ -36,6 +36,7 @@ const VERIFIED = {
   'Deadeye': { status: 'RULES_QUESTION', evidence: 'Core Rulebook p.84: after aiming, +1 weapon die; alone matches once (M1C test, with production middleware). Non-stacking with Rapid Shot/Burst Fire not enforced: AUD-RQ-FEA-005 / ECG-004' },
   'Careful Shot': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.82: +1 ranged attack after aiming. M1C: real resolver + production middleware; +1 only with aim, selection and a ranged weapon; live hook is a no-op for the shipped record' },
   'Powerful Charge': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.87: charging, additional +2 melee attack and +1/2 level damage. M1C: real resolver + production middleware; only when charging, selected, melee' },
+  'Weapon Focus': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.89: +1 attack with the chosen group; repeatable for different selections; same selection does not stack. M1C: single typed applicator (scoped fallback silent for data-driven records), different selections independent; same-selection duplicates rejected at acquisition by FeatChoiceResolver.isDuplicateChoice' },
 };
 const CARRIER_OWNER_HINT = { modifiers: 'ModifierEngine', skillCheckBonuses: 'SkillFeatResolver', skillRerolls: 'SkillFeatResolver', resourceRules: 'MetaResourceFeatResolver / resource adapters', actionRules: 'combat action eligibility / reaction engine', reactionRules: 'reaction engine', conditionalDefenseBonuses: 'ForceExecutor' };
 

@@ -19,7 +19,7 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Engine-contract evidence: 474 effect entries; 211 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 185 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 105 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 116, schema static fail 229 (declares a field its engine never reads, or no consumer); rules provisional pass 12; execution fail 2; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 116, schema static fail 229 (declares a field its engine never reads, or no consumer); rules provisional pass 13; execution fail 2; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
@@ -32,12 +32,12 @@ Four-condition certification (rules / schema / execution / lifecycle): **0 feats
 
 | Verification status | Feats |
 | --- | ---: |
-| CONSISTENT_WITH_PRINT | 11 |
+| CONSISTENT_WITH_PRINT | 12 |
 | DEFECT_CODE_TRACED | 1 |
 | DEFECT_CONFIRMED | 1 |
 | DUPLICATE_HARMLESS | 1 |
 | RULES_QUESTION | 5 |
-| UNVERIFIED | 334 |
+| UNVERIFIED | 333 |
 
 Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC statblock path (effect-level entries, owners and required tests are in the JSON).
 
@@ -448,7 +448,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Wary Defender | Clone Wars 32 | None. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | conditionalDefenseBonuses | ForceExecutor | targets,value,bonusType,requiresContextFlags,duration | DefenseAvoidanceFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven) |
 | Wary Sentries | Galaxy at War 30 | Trained in Perception. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | skillCheckBonuses, teamworkRules | SkillFeatResolver; teamworkRules carrier (owner = its literal consumers) | skillKey,evenWhenThreatenedOrRushed,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: teamworkRules (static scan; generic dispatch unproven) |
 | Weapon Finesse | Core 89 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | rule type ATTACK_ABILITY_SUBSTITUTION (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Weapon Focus | Core 89 | Proficient with selected exotic weapon or weapon group. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | modifiers | ModifierEngine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Weapon Focus | Core 89 | Proficient with selected exotic weapon or weapon group. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | modifiers | ModifierEngine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Weapon Proficiency | Core 89 | None; choose a weapon group. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | - | - | - | - | EQUIVALENT | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Whirlwind Attack | Core 89 | Dexterity 13, Intelligence 13, Melee Defense, base attack bonus +4. | MIGRATE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules, combatActions, combatActionCardSource, combatActionCardNotes | combatActionCardNotes carrier (owner = its literal consumers); combatActionCardSource carrier (owner = its literal consumers); combatActions carrier (owner = its literal consumers); rule type MULTI_TARGET_ATTACK_ACTION (owner = its literal consumers); rule type SPECIAL_AREA_ATTACK_ACTION (owner = its literal consumers) | action,requiresAttackType,targets,attackCount | AreaExplosivesFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | 1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition |
 | Wicked Strike | Scum and Villainy 25 | Rapid Strike. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | followupAttack | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |

@@ -155,6 +155,22 @@
       "certifiedIn": "M1C",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Weapon Focus",
+      "canonicalId": "c41814601364b643",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "attack.bonus"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.roll",
+      "expected": "+1 attack with the selected weapon group or exotic weapon, applied once; separate selections apply to their own groups (Core Rulebook p.89)",
+      "test": "feat-m1c-weapon-focus.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "same-selection non-stacking is enforced at acquisition (FeatChoiceResolver.isDuplicateChoice); a forced duplicate would stack in calculation",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "choice selection in chargen/level-up, attack dialog roll in a live world, actor reload"
     }
   ]
 }
