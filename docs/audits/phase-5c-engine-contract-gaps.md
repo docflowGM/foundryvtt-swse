@@ -125,3 +125,5 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
 - **Why blocked:** any declaration would need a field the resolver does not read (Layer B rejects it), and the intended semantics need a
   rules ruling first.
 - **Impact:** the individual options are correct and pinned. Combined use is not certified. No change made.
+- ECG-004 owner note (2026-12-04): preliminary preference for non-stacking extra damage over mutual exclusion; not yet a ruling (see
+  AUD-RQ-FEA-005). ECG-003 owner note: verify the published bonus-type and stacking semantics before any ModifierTypes change.

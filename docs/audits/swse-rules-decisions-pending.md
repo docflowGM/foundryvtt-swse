@@ -4638,3 +4638,8 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 - **Implementation impact:** Rapid Shot, Deadeye, Burst Fire, Rapid Strike and Mighty Swing stay uncertified for combined use. Their individual
   behavior is pinned by `tests/feat-m1c-core-attack-options.test.mjs`.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### Owner note on AUD-RQ-FEA-005 (2026-12-04, NOT a ruling; status unchanged)
+The project owner's preliminary preference is option (b): the extra damage does not stack, and the attack options are not automatically
+mutually exclusive, because the printed wording is about the extra damage. The owner asked that the complete printed text and the
+action-economy implications be checked before this becomes an implementation ruling. Status remains `DEFERRED_RULES_REVIEW`; Resolution is blank.
