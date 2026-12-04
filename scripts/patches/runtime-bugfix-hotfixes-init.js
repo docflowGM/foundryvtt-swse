@@ -1,6 +1,6 @@
 import { registerRuntimeBugfixHotfixes } from '/systems/foundryvtt-swse/scripts/patches/runtime-bugfix-hotfixes.js';
+import { registerWeaponBranchWriteHooks } from '/systems/foundryvtt-swse/scripts/items/weapon-branch-write-hooks.js';
 import { registerProgressionLedgerReconciliationHotfix } from '/systems/foundryvtt-swse/scripts/patches/progression-ledger-reconciliation-hotfix.js';
-import { registerWeaponBranchCoherenceHotfix } from '/systems/foundryvtt-swse/scripts/patches/weapon-branch-coherence-hotfix.js';
 import { registerAttackDialogCombatCorrectionsHotfix } from '/systems/foundryvtt-swse/scripts/patches/attack-dialog-combat-corrections-hotfix.js';
 import { registerCombatUiBehaviorHotfixes } from '/systems/foundryvtt-swse/scripts/patches/combat-ui-behavior-hotfix.js';
 import { registerProgressionChoiceLanguageHotfix } from '/systems/foundryvtt-swse/scripts/patches/progression-choice-language-hotfix.js';
@@ -15,7 +15,7 @@ import { registerCombatFeatureLegacyActionBridge } from '/systems/foundryvtt-sws
 
 registerRuntimeBugfixHotfixes();
 registerProgressionLedgerReconciliationHotfix();
-registerWeaponBranchCoherenceHotfix();
+registerWeaponBranchWriteHooks();
 registerAttackDialogCombatCorrectionsHotfix();
 registerCombatFeatureLegacyActionBridge();
 registerCombatUiBehaviorHotfixes();

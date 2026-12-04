@@ -1,5 +1,6 @@
 /**
- * Weapon Branch/Family Coherence Hotfix
+ * Weapon Branch/Family write-time coherence hooks (E1: relocated from scripts/patches/weapon-branch-coherence-hotfix.js; registered from the single
+ * runtime-bugfix-hotfixes-init.js composition point; registering from infrastructure/init-hooks would add an upward layer edge).
  *
  * Math Integrity Freeze, Batch 2B ("Bluebolt" defect). Confirmed root
  * cause: template.json's weapon schema defaults `meleeOrRanged` to
@@ -94,7 +95,7 @@ function correctedFields(currentSystem, submittedSystem, before) {
   return Object.keys(fields).length ? fields : null;
 }
 
-export function registerWeaponBranchCoherenceHotfix() {
+export function registerWeaponBranchWriteHooks() {
   if (registered) return false;
   registered = true;
 
@@ -134,4 +135,4 @@ export function registerWeaponBranchCoherenceHotfix() {
   return true;
 }
 
-export default registerWeaponBranchCoherenceHotfix;
+export default registerWeaponBranchWriteHooks;

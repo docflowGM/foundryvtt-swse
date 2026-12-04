@@ -8,7 +8,7 @@
   "unreachableRuntimeModules": 281,
   "testOnlyRuntimeModules": 179,
   "exactFunctionCloneGroupsRuntime": 18,
-  "compatPatchModules": 17,
+  "compatPatchModules": 15,
   "chatMessageCreateOutsideSwseChat": 2,
   "runtimeDirectDocumentWriteSites": 144,
   "upwardLayerEdges": 624,
@@ -109,7 +109,6 @@
    "scripts/engine/progression/engine/progression-patch.js": 1,
    "scripts/engine/progression/helpers/species-patch.js": 1,
    "scripts/governance/snapshot/deletion-aware-patch.js": 1,
-   "scripts/patches/armor-hydration-defense-hotfix.js": 1,
    "scripts/patches/attack-dialog-combat-corrections-hotfix.js": 1,
    "scripts/patches/combat-ui-behavior-hotfix.js": 1,
    "scripts/patches/follower-npc-sheet-parity-hotfix.js": 1,
@@ -121,7 +120,6 @@
    "scripts/patches/progression-ledger-reconciliation-hotfix.js": 1,
    "scripts/patches/runtime-bugfix-hotfixes-init.js": 1,
    "scripts/patches/runtime-bugfix-hotfixes.js": 1,
-   "scripts/patches/weapon-branch-coherence-hotfix.js": 1,
    "scripts/utils/dom-query-shim.js": 1
   },
   "P-A10": {
