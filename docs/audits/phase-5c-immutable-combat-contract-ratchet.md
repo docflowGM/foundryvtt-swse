@@ -52,16 +52,43 @@ approvedBy, sourceOrRuling, failureFirstTest }`. `from`/`to` must equal the base
 and records are append-only. This is enforced by `goldenUpdateProblems` in the checker (against the PR base) and by the Layer C test.
 
 ## Required repository settings (the owner applies these; this workstream does not change repository settings)
-`.github/CODEOWNERS` requests review from the general architectural authority (currently the repository owner) for: every protected glob,
-every governance file, the certified registry, the gap register, this document, the CI workflow and CODEOWNERS itself. **CODEOWNERS by itself
-enforces nothing: it only requests reviewers.** Enforcement needs a branch-protection rule or ruleset on every branch that feat PRs target
-(at least `main` and the architectural integration branch) with:
-- Require a pull request before merging; require at least 1 approval; **Require review from Code Owners**.
-- Dismiss stale approvals when new commits are pushed; require approval of the most recent reviewable push.
-- Require status checks to pass: `rolling-system-validation` (this workflow), with "require branches to be up to date".
-- Restrict who can push and bypass (no bypass for the feat workstream); block force pushes and deletions.
-- Optionally restrict who can apply the `phase-5c-ratchet-baseline-update` label (a ruleset or triage-role policy).
-GitHub reads CODEOWNERS from the PR's base branch, so it applies to PRs into a branch only after it exists on that branch.
+`.github/CODEOWNERS` lists the general architectural authority (currently the repository owner) for every protected glob, every governance
+file, the certified registry, the gap register, this document, the CI workflow and CODEOWNERS itself. Two facts limit what it does today:
+1. **It is not active yet for the integration branch.** GitHub reads CODEOWNERS from the PR's *target* branch. The file exists only on the
+   feat branch, so it protects nothing until it lands on `refactor/coordinated-backlog-completion` (and later `main`). It should land through
+   the general workstream, together with the first reviewed baseline update (runbook below), not through a feat PR.
+2. **CODEOWNERS only requests reviewers; it enforces nothing.** Enforcement needs a branch-protection rule or ruleset. GitHub does not let a PR
+   author approve their own PR. If `@docflowGM` is the only human with write access and opens these PRs, then "Require review from Code
+   Owners" would block every PR. Choose one:
+   - **(a) A second reviewer exists:** add that account or team to CODEOWNERS. Enable: require a PR, 1 approval, Require review from Code
+     Owners, dismiss stale approvals, require approval of the latest push.
+   - **(b) Sole maintainer:** do *not* enable "Require review from Code Owners". The gate is then (i) the required status check
+     `rolling-system-validation` (the ratchet runs in it), (ii) the `phase-5c-ratchet-baseline-update` label, which only the owner applies, and
+     (iii) the owner being the only one who can merge. Restrict merge/push to the owner, give no bypass to automation, and block force pushes
+     and deletions. In this mode CODEOWNERS only routes notifications. The real approval is the owner's own act of labelling and merging.
+   In both modes, require `rolling-system-validation` with "require branches to be up to date".
+
+## Baseline-update runbook (approved protected change, e.g. ECG-001 / ECG-002)
+Owner: the general architectural workstream. The feat workstream supplies evidence and specs but never opens this PR.
+1. **Implement** the approved change on the general branch. Move the matching failure-first spec into the rolling suite as a `*.test.mjs`
+   (ECG-001: `tests/contract-gap-specs/ecg-001-power-attack-max-bound.spec.mjs`) and delete its failure-first guard. Run the full suite: every
+   Layer C golden must still pass unchanged, unless step 3 applies.
+2. **Exception for the integrating PR:** for each changed protected file, add an `exceptions[]` entry to the manifest:
+   `{ path, sha256 (exact new content), approvalRef: "ECG-00x", approvedBy: "project owner" }`. Get the hash with
+   `node -e "console.log(require('crypto').createHash('sha256').update(require('fs').readFileSync('<path>')).digest('hex'))"`.
+   A new middleware registration or static reassignment is not covered by an exception; it needs an owner decision first.
+3. **Golden changes (only if the approved change alters a frozen invariant):** change the value and append a `goldenUpdates` record
+   `{ invariant, from, to, approvalRef, approvedBy, sourceOrRuling, failureFirstTest }`. If the owner certifies it against a source, set its
+   `classification` to `SOURCE_CITED_CORRECT` with `sourceOrRuling`. Neither ECG-001 nor ECG-002 is expected to change any of the 34 goldens.
+4. **Open the PR with the label `phase-5c-ratchet-baseline-update`.** CI then reports the governance edits as "REVIEW REQUIRED" and still
+   enforces everything else. The owner reviews and merges.
+5. **Baseline advance** (a later PR, same label): after merge, run `node tools/phase-5c-ratchet/protected-contracts.mjs --emit-baseline <merged
+   commit>`. Review the diff against the committed manifest, commit it by hand, and drop the exceptions it absorbs. Set the goldens'
+   `baselineCommit` to the same commit (the Layer C test requires equality). CI then re-derives every hash with `--verify-baseline`.
+6. **Feat-side follow-up** (feat workstream, ordinary PR): declare the new field on the canonical record and regenerate the pack. Add the
+   certification to the registry and flip the gap-evidence tests (ECG-001: `feat-m1b-power-attack-contract-gap.test.mjs`; ECG-002: gate the
+   name-keyed PBS attack branch in the same release).
+Protecting RageEngine (owner ruling, after Extra Rage is accepted) uses the same steps 4–5, with `rage-engine.js` added to `PROTECTED_GLOBS`.
 
 ## Layer B — contract compatibility (`tools/phase-5c-ratchet/feat-contract-validator.mjs`)
 Vocabularies are read at run time from the real readers: roll-path damage targets (`DAMAGE_TARGET_ALIASES`) and predicates (the `case` labels

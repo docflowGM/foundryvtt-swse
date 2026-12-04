@@ -5,6 +5,10 @@
 # "Require review from Code Owners" (and preferably "Dismiss stale approvals" and "Require approval of the most
 # recent reviewable push"). See docs/audits/phase-5c-immutable-combat-contract-ratchet.md, "Required repository settings".
 #
+# Sole-maintainer note: GitHub does not let a PR author approve their own PR. If the owner is the only reviewer, do not enable
+# "Require review from Code Owners" (it would block every PR); use the status-check + owner-only label/merge mode documented in
+# docs/audits/phase-5c-immutable-combat-contract-ratchet.md, where this file only routes review requests.
+#
 # The repository owner is listed as the general architectural authority. Replace or extend it with the general
 # architectural workstream's reviewer/team handle if that authority is delegated. GitHub reads this file from the
 # base branch of a pull request, so it takes effect for PRs into a branch only once it exists on that branch.
