@@ -21,7 +21,8 @@ Baseline: `325c5ee8f298f5bf1959f5a70637c70fa6ef61eb` (Phase 5C-M1A head on `refa
   `DerivedCalculator`, `PassiveAdapter`, `ActorEngine`, `DamageEngine`, `RollEngine`. Other branches: report-only.
 - Tamper resistance: `--verify-baseline` recomputes every hash, the registration list and the patch list from the baseline commit (CI fetches it),
   so a hash cannot be regenerated to hide a change. `--base-ref` fails if any governance file (manifest, goldens, registry, checker, validator,
-  ratchet tests and helper) differs from the PR base: the feat branch cannot edit its own ratchet or approve its own exception. An exception
+  ratchet tests and helper) differs from the PR base, and if a certified-executable registry entry present on the base was removed or
+  changed (the registry is append-only; new certifications are added with the correction that certifies them): the feat branch cannot edit its own ratchet or approve its own exception. An exception
   must match the exact file content and carry `approvalRef` and `approvedBy`, and it can only enter through a separately reviewed change.
 - The tool never writes the manifest; `--emit-baseline <commit>` prints a candidate for owner review.
 

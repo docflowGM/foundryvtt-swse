@@ -13,7 +13,7 @@ assert.match(manifest.baselineCommit, /^[0-9a-f]{40}$/, 'baseline is a fixed com
 assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest globs equal the checker globs');
 assert.deepEqual(manifest.exceptions, [], 'no exceptions at introduction; an exception is owner-approved, never self-granted');
 for (const f of ['data/audits/phase-5c-ratchet/protected-combat-contracts.json', 'data/audits/phase-5c-ratchet/combat-invariant-goldens.json',
-  'data/audits/phase-5c-ratchet/executable-feat-declarations.json', 'tools/phase-5c-ratchet/protected-contracts.mjs', 'tools/phase-5c-ratchet/feat-contract-validator.mjs',
+  'tools/phase-5c-ratchet/protected-contracts.mjs', 'tools/phase-5c-ratchet/feat-contract-validator.mjs',
   'tests/helpers/phase-5c-combat-invariants.mjs', 'tests/phase-5c-ratchet-protected-contracts.test.mjs', 'tests/phase-5c-ratchet-feat-contracts.test.mjs',
   'tests/phase-5c-ratchet-combat-invariants.test.mjs']) {
   assert.ok(manifest.governanceFiles.includes(f), `${f} is a governance file (cannot change inside a feat-workstream PR)`);
@@ -67,6 +67,13 @@ const withEx = (ex) => L.compareToManifest({ ...manifest, exceptions: [ex] }, ed
 assert.deepEqual(withEx({ path: RES, sha256: L.sha256('changed') }), ['PROTECTED_FILE_MODIFIED'], 'an exception without approval reference does not excuse');
 assert.deepEqual(withEx({ path: RES, sha256: L.sha256('other'), approvalRef: 'X', approvedBy: 'owner' }), ['PROTECTED_FILE_MODIFIED'], 'an exception for different content does not excuse');
 assert.deepEqual(withEx({ path: RES, sha256: L.sha256('changed'), approvalRef: 'ENGINE-GAP-1', approvedBy: 'project owner' }), [], 'an exact approved exception excuses');
+
+// The certified-executable registry is append-only (it grows with certifying corrections; nothing is withdrawn).
+assert.ok(!manifest.governanceFiles.includes(L.REGISTRY_PATH), 'registry entries are added with the certifying correction');
+const e1 = { feat: 'A', selector: { t: 1 } }; const e2 = { feat: 'B', selector: { t: 2 } };
+assert.deepEqual(L.registryAppendOnly([e1], [e1, e2]), [], 'adding a certification is allowed');
+assert.deepEqual(L.registryAppendOnly([e1, e2], [e2]).map((v) => v.kind), ['CERTIFIED_DECLARATION_REMOVED_OR_CHANGED'], 'removing one is detected');
+assert.deepEqual(L.registryAppendOnly([e1], [{ ...e1, selector: { t: 9 } }]).map((v) => v.kind), ['CERTIFIED_DECLARATION_REMOVED_OR_CHANGED'], 'changing one is detected');
 
 // Interface inventory lists the reviewed public surface of the core authorities.
 assert.ok(manifest.interfaceInventory['scripts/engine/combat/combat-option-resolver.js'].includes('static collectAttackModifiers'));

@@ -113,7 +113,6 @@ export function emitBaseline(commit) {
     governanceFiles: [
       MANIFEST_PATH,
       'data/audits/phase-5c-ratchet/combat-invariant-goldens.json',
-      'data/audits/phase-5c-ratchet/executable-feat-declarations.json',
       'tools/phase-5c-ratchet/protected-contracts.mjs',
       'tools/phase-5c-ratchet/feat-contract-validator.mjs',
       'tests/helpers/phase-5c-combat-invariants.mjs',
@@ -192,6 +191,20 @@ export function governanceDiff(manifest, baseRef) {
   return out;
 }
 
+// The certified-executable registry grows with each certifying feat correction but is append-only: an entry present on the PR base
+// must still be present (identical) on the head, so a certification cannot be silently withdrawn to escape strict validation.
+export const REGISTRY_PATH = 'data/audits/phase-5c-ratchet/executable-feat-declarations.json';
+export function registryAppendOnly(baseEntries, headEntries) {
+  const head = new Set((headEntries ?? []).map((e) => JSON.stringify(e)));
+  return (baseEntries ?? []).filter((e) => !head.has(JSON.stringify(e))).map((e) => ({ kind: 'CERTIFIED_DECLARATION_REMOVED_OR_CHANGED', entry: `${e.feat} ${JSON.stringify(e.selector)}` }));
+}
+function registryDiff(baseRef) {
+  let base;
+  try { base = JSON.parse(gitBlob(baseRef, REGISTRY_PATH).toString('utf8')); } catch { return []; }
+  const head = JSON.parse(fs.readFileSync(path.join(ROOT, REGISTRY_PATH), 'utf8'));
+  return registryAppendOnly(base.entries, head.entries);
+}
+
 function currentBranch() {
   if (process.env.GITHUB_HEAD_REF) return process.env.GITHUB_HEAD_REF;
   if (process.env.GITHUB_REF_NAME) return process.env.GITHUB_REF_NAME;
@@ -207,7 +220,7 @@ function main(argv) {
   const violations = compareToManifest(manifest, currentTree());
   if (argv.includes('--verify-baseline')) violations.push(...verifyBaseline(manifest));
   const baseRef = at('--base-ref');
-  if (baseRef) violations.push(...governanceDiff(manifest, baseRef));
+  if (baseRef) violations.push(...governanceDiff(manifest, baseRef), ...registryDiff(baseRef));
   const tag = enforce ? 'ENFORCED' : 'REPORT-ONLY';
   console.log(`phase-5c protected combat contracts [${tag}] branch=${branch || '(unknown)'} baseline=${manifest.baselineCommit.slice(0, 12)} protectedFiles=${Object.keys(manifest.protectedFiles).length} registrations=${manifest.middlewareRegistrations.length} patches=${manifest.staticPatchAssignments.length} exceptions=${(manifest.exceptions ?? []).length}`);
   for (const v of violations) console.log(`  ${v.kind}: ${v.path ?? v.entry ?? v.commit ?? ''}`);

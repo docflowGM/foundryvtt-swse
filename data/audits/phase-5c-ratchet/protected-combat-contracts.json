@@ -45,7 +45,6 @@
   "governanceFiles": [
     "data/audits/phase-5c-ratchet/protected-combat-contracts.json",
     "data/audits/phase-5c-ratchet/combat-invariant-goldens.json",
-    "data/audits/phase-5c-ratchet/executable-feat-declarations.json",
     "tools/phase-5c-ratchet/protected-contracts.mjs",
     "tools/phase-5c-ratchet/feat-contract-validator.mjs",
     "tests/helpers/phase-5c-combat-invariants.mjs",
