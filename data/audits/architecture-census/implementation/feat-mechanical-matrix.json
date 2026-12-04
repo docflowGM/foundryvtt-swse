@@ -27809,8 +27809,8 @@
     "testsNamingFeat": [
      "attack-dialog-context-authority-correction.test.mjs",
      "combat-feat-attack-modifier-regression.test.mjs",
-     "feat-m1b-point-blank-shot.test.mjs",
-     "feat-v2-contract-probes.test.mjs"
+     "feat-ecg002-attack-modifier-audit.test.mjs",
+     "feat-m1b-point-blank-shot.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
