@@ -12,10 +12,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 188 |
 | INTEGRATE | 58 |
-| REPLACE | 15 |
+| REPLACE | 18 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 138 |
+| UNREVIEWED | 135 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -437,9 +437,15 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/mentor/mentor-personalities.js`
 - `scripts/mentor/mentor-suggestion-data.js`
 
+### R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS (3)
+
+- `scripts/sheets/v2/character-sheet/abilities-ui.js`
+- `scripts/sheets/v2/character-sheet/combat-ui.js`
+- `scripts/sheets/v2/character-sheet/inventory-ui.js`
+
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-138 modules in 87 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+135 modules in 84 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -518,10 +524,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
 | C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
 | C170 | 1 | infrastructure | R2b | - / - | `services/drop-service.js` |
-| C171 | 1 | abilities-effects | R1 | - / - | `sheets/v2/character-sheet/abilities-ui.js` |
-| C172 | 1 | combat | R2b | - / - | `sheets/v2/character-sheet/combat-ui.js` |
 | C173 | 1 | ui-shell | R1 | - / - | `sheets/v2/character-sheet/drop-ui.js` |
-| C174 | 1 | equipment | R1 | - / - | `sheets/v2/character-sheet/inventory-ui.js` |
 | C175 | 1 | npc-followers | R2b | - / - | `sheets/v2/npc/PANEL_REGISTRY.js` |
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
 | C177 | 1 | skills | R2b | - / - | `skills/skill-uses.js` |

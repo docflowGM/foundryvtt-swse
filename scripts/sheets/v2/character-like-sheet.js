@@ -4587,6 +4587,16 @@ const forcePoints = [];
       }, { signal });
     });
 
+    // Gear-tab "Upgrade Workshop" launcher (inventory-panel.hbs). The unified sheet previously bound only
+    // construct-lightsaber, leaving this button inert; the V2 item customization workbench is the authority.
+    html.querySelectorAll('[data-action="open-upgrade-workshop"]').forEach(button => {
+      button.addEventListener('click', async (event) => {
+        event.preventDefault();
+        if (!this.actor) return;
+        await openItemCustomization(this.actor, null, { initialCategory: 'weapons', mode: 'owned' });
+      }, { signal });
+    });
+
     html.querySelectorAll('[data-action="construct-lightsaber"]').forEach(button => {
       button.addEventListener('click', async (event) => {
         event.preventDefault();

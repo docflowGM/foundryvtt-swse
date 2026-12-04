@@ -200,3 +200,7 @@ Mentor dialogue data compared programmatically: `mentor/mentor-suggestion-data.j
 ## Seventeenth addendum — H1 sixth pass (UNREVIEWED 141 → 138)
 
 REPLACE (proposed): the ArchetypeAffinityEngine trio (`ArchetypeAffinityEngine`, `ArchetypeEngineHooks`, `ArchetypeSuggestionIntegration`). Live suggestion scoring computes `archetypeAffinityIndex` in `BuildIntent` and weights it in `SuggestionScorer` via `engine/archetype/archetype-registry`; the trio's lifecycle hooks would persist `flags.foundryvtt-swse.archetypeAffinity`/`buildGuidance`, whose only accessor (`SchemaAdapters.getArchetypeAffinity`) has no caller. Counts: RETIRE 15, REPLACE 15, INTEGRATE 58, HOLD 188, DEV 61, UNREVIEWED 138. `EvidenceCardFactory`, `MentorSystem` and `validateClassArchetypes` remain UNREVIEWED.
+
+## Eighteenth addendum — H1 seventh pass and first functionality recovery (UNREVIEWED 138 → 135)
+
+Functionality recovered: the gear-tab "Upgrade Workshop" button was inert on the live sheet (its only binding lived in the unreachable `character-sheet/inventory-ui.js`); the sheet now binds it to the customization router with a regression test. New `actionParity` precondition in the H1 tool backs a REPLACE group for `abilities-ui`, `combat-ui`, `inventory-ui` (all their `data-action`s exist in the live sheet). The cybernetic-surgery dev audit still asserts text in `inventory-ui.js` and must be repointed before that module is ever retired. Counts: RETIRE 15, REPLACE 18, INTEGRATE 58, HOLD 188, DEV 61, UNREVIEWED 135.

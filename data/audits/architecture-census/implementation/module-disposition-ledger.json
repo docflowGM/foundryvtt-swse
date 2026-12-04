@@ -17850,7 +17850,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17861,12 +17861,16 @@
    "review": {
     "purpose": "Abilities, feats, and talents panel UI activation for SWSEV2CharacterSheet Handles opening ability sheets, adding feats/talents, and item creation/removal.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C171 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live unified sheet implements _activateAbilitiesUI/_activateCombatUI/_activateInventoryUI inside character-like-sheet.js; these modular extractions were never wired. The tool verifies on every run that every data-action they bind is also present in the live sheet source (inventory-ui.js exposed one gap, open-upgrade-workshop, fixed in the sheet with tests/inventory-upgrade-workshop-launcher-bound.test.mjs)",
+    "uniqueBehaviorOrData": "none after the open-upgrade-workshop fix: all bound data-actions have live equivalents",
+    "supportingEvidence": "rule R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "scripts/dev/audit-cybernetic-surgery-policy.mjs still asserts text inside inventory-ui.js (toggle-implant-active); retiring the module requires repointing that dev audit at the live sheet in the same change."
   },
   {
    "path": "scripts/sheets/v2/character-sheet/combat-ui.js",
@@ -17885,7 +17889,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17896,12 +17900,16 @@
    "review": {
     "purpose": "Combat UI event listener registration Handles all combat-related interactions: - Combat action filtering and sorting - Action economy reset - Combat action execution - Attack rolls - Action breakdown toggles",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C172 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live unified sheet implements _activateAbilitiesUI/_activateCombatUI/_activateInventoryUI inside character-like-sheet.js; these modular extractions were never wired. The tool verifies on every run that every data-action they bind is also present in the live sheet source (inventory-ui.js exposed one gap, open-upgrade-workshop, fixed in the sheet with tests/inventory-upgrade-workshop-launcher-bound.test.mjs)",
+    "uniqueBehaviorOrData": "none after the open-upgrade-workshop fix: all bound data-actions have live equivalents",
+    "supportingEvidence": "rule R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "scripts/dev/audit-cybernetic-surgery-policy.mjs still asserts text inside inventory-ui.js (toggle-implant-active); retiring the module requires repointing that dev audit at the live sheet in the same change."
   },
   {
    "path": "scripts/sheets/v2/character-sheet/drop-ui.js",
@@ -17955,7 +17963,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17966,12 +17974,16 @@
    "review": {
     "purpose": "Inventory UI event listener registration Handles all inventory-related interactions: - Item equip/unequip toggles - Item editing and deletion - Quantity management - Item selling - Gear tab interactions - Upgrade Workshop launch (Phase 11: ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C174 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live unified sheet implements _activateAbilitiesUI/_activateCombatUI/_activateInventoryUI inside character-like-sheet.js; these modular extractions were never wired. The tool verifies on every run that every data-action they bind is also present in the live sheet source (inventory-ui.js exposed one gap, open-upgrade-workshop, fixed in the sheet with tests/inventory-upgrade-workshop-launcher-bound.test.mjs)",
+    "uniqueBehaviorOrData": "none after the open-upgrade-workshop fix: all bound data-actions have live equivalents",
+    "supportingEvidence": "rule R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "scripts/dev/audit-cybernetic-surgery-policy.mjs still asserts text inside inventory-ui.js (toggle-implant-active); retiring the module requires repointing that dev audit at the live sheet in the same change."
   },
   {
    "path": "scripts/sheets/v2/npc/PANEL_REGISTRY.js",
@@ -19021,9 +19033,9 @@
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 188,
   "INTEGRATE": 58,
-  "REPLACE": 15,
+  "REPLACE": 18,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 138
+  "UNREVIEWED": 135
  }
 }

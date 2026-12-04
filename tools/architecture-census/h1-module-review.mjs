@@ -237,6 +237,14 @@ const CURATED = [
     question: 'Confirm no world macro reads actor.flags.foundryvtt-swse.archetypeAffinity or buildGuidance before retiring the trio and the unused SchemaAdapters.getArchetypeAffinity accessor.'
   },
   {
+    id: 'R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/sheets/v2/character-sheet/abilities-ui.js', 'scripts/sheets/v2/character-sheet/combat-ui.js', 'scripts/sheets/v2/character-sheet/inventory-ui.js'],
+    replacement: 'scripts/sheets/v2/character-like-sheet.js', actionParity: { sheet: 'scripts/sheets/v2/character-like-sheet.js' },
+    v2: 'the live unified sheet implements _activateAbilitiesUI/_activateCombatUI/_activateInventoryUI inside character-like-sheet.js; these modular extractions were never wired. The tool verifies on every run that every data-action they bind is also present in the live sheet source (inventory-ui.js exposed one gap, open-upgrade-workshop, fixed in the sheet with tests/inventory-upgrade-workshop-launcher-bound.test.mjs)',
+    unique: 'none after the open-upgrade-workshop fix: all bound data-actions have live equivalents',
+    question: 'scripts/dev/audit-cybernetic-surgery-policy.mjs still asserts text inside inventory-ui.js (toggle-implant-active); retiring the module requires repointing that dev audit at the live sheet in the same change.'
+  },
+  {
     id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/automation/upkeep.js'],
     v2: 'n/a (no behavior to replace)',
@@ -299,6 +307,14 @@ for (const g of CURATED) {
     if (g.id !== 'R-F4-GENERATION-HOLD') for (const f of live) if (stripComments(text.get(f) ?? '').includes(p.replace(/^scripts\//, '')) && f !== p) throw new Error(`live code references curated module ${p} from ${f}`);
   }
   if (g.replacement && !live.has(g.replacement)) throw new Error(`named replacement is not live: ${g.replacement}`);
+  if (g.actionParity) {
+    const sheetSrc = fs.readFileSync(g.actionParity.sheet, 'utf8');
+    for (const p of g.members) {
+      const acts = [...new Set([...fs.readFileSync(p, 'utf8').matchAll(/\[data-action="([a-z0-9-]+)"\]/gi)].map((x) => x[1]))];
+      const missing = acts.filter((a) => !sheetSrc.includes(a));
+      if (missing.length) throw new Error(`action parity broken: ${p} binds ${missing.join(', ')} absent from ${g.actionParity.sheet}`);
+    }
+  }
   for (const [mod, m] of Object.entries(g.dataMirror ?? {})) {
     const mine = (await import(pathToFileURL(path.resolve(mod)).href))[m.exportName];
     const mirror = JSON.parse(fs.readFileSync(m.json, 'utf8'));
