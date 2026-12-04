@@ -23,3 +23,9 @@ Companion to `s1-custom-item-dialog-parity-report.md`. Static repository evidenc
 1. Rule on #5/#6 (Force Point authoring path) and on #1 aliasing.
 2. Apply the #7–8 template edit with a test; optionally #3–4 and #2.
 3. Foundry-world macro check, then retire `CustomItemDialog`, its CSS, the three wrappers and `unified-customization-workbench.js` together (whole-surface removal).
+
+## Status update
+
+- Gaps 7–8 (force-power `sourcebook`, `page`) **implemented** in `templates/dialogs/entity/parts/body-force-power.hbs` (markup copied from `body-feat.hbs`; the view-model in `force-power-data-resolver.js` already supplied both values) with `tests/entity-dialog-force-power-provenance-editor.test.mjs`. No owner-gated S-1 file was touched.
+- Gaps 5–6 (Force Point authoring): recommendation, no implementation. Do **not** expose the legacy `system.forcePointCost` path: the live ability pipeline reads `system.abilityMeta.forcePointCost` (`force-power-adapter.js` lines 57/115, `force-power-ability-meta.js`, `force-power-contract.js`), so an editor on the legacy path would be inert. Any authoring control should write the `abilityMeta` contract through the existing contract validator. `system.forcePointEffect` is parsed as free text by `enhanced-rolls.js` (`_parseFPMechanics`); do not add a free-text editor until the owner approves a grammar and a validator for it. Both are rules-surface decisions and stay OWNER_DECISION_REQUIRED.
+- Gaps 2–4 (feat fields): deferred to the Phase 5C workstream to avoid overlapping feat-schema ownership.
