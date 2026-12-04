@@ -12,10 +12,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 188 |
 | INTEGRATE | 58 |
-| REPLACE | 12 |
+| REPLACE | 15 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 141 |
+| UNREVIEWED | 138 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -262,6 +262,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/xp-constants.js`
 - `scripts/utils/calc-conditions.js`
 
+### R-REPLACED-BY-BUILD-INTENT-AFFINITY (3)
+
+- `scripts/engine/suggestion/ArchetypeAffinityEngine.js`
+- `scripts/engine/suggestion/ArchetypeEngineHooks.js`
+- `scripts/engine/suggestion/ArchetypeSuggestionIntegration.js`
+
 ### R-INTEGRATE-GM-SUGGESTION (8)
 
 - `scripts/engine/suggestion/gm/gm-suggestion-panel.js`
@@ -433,7 +439,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-141 modules in 87 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+138 modules in 87 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -444,7 +450,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
 | C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
 | C009 | 4 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
-| C016 | 4 | mentor-suggestion | R2b/R2/R1 | ready, createActor, updateActor, closeActorSheet / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C024 | 3 | talents | R3/R2b/R2 | createItem, updateItem, deleteItem / SWSETalentNormalizer | `infrastructure/hooks/talent-effects-hooks.js` |
@@ -460,6 +465,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C045 | 2 | ui-shell | R1/R2b | - / - | `ui/utils/RenderLifecycle.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
+| C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C028 | 1 | progression | R4 | - / - | `apps/progression-framework/steps/confirm-step.js` |
 | C030 | 1 | infrastructure | R3 | ready / MigrationIntegrityAdapter | `core/migration-integrity-adapter.js` |

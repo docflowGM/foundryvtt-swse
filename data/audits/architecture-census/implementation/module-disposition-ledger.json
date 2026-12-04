@@ -7556,7 +7556,7 @@
    ],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7567,12 +7567,16 @@
    "review": {
     "purpose": "ArchetypeAffinityEngine JavaScript port of the Python archetype engine (Steps 2-6). Implements: - STEP 2: Archetype affinity scoring & suggestion weighting - STEP 3: Archetype dataset validation - STEP 3.5: Explanation generation - STEP 4.5",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C016 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "live suggestion scoring builds archetypeAffinityIndex inside BuildIntent and weights it through SuggestionScorer (archetypeAffinity signal) using engine/archetype/archetype-registry (ArchetypeRegistry); the ArchetypeAffinityEngine trio is an earlier 'JavaScript port of the Python archetype engine' whose lifecycle hooks (createActor/updateActor/closeActorSheet) persist flags.foundryvtt-swse.archetypeAffinity and buildGuidance, and the only reader of that flag, SchemaAdapters.getArchetypeAffinity, has no live caller",
+    "uniqueBehaviorOrData": "persisted per-actor affinity snapshot and buildGuidance flags with no live reader; the scoring role is covered by BuildIntent + SuggestionScorer",
+    "supportingEvidence": "rule R-REPLACED-BY-BUILD-INTENT-AFFINITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-BUILD-INTENT-AFFINITY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm no world macro reads actor.flags.foundryvtt-swse.archetypeAffinity or buildGuidance before retiring the trio and the unused SchemaAdapters.getArchetypeAffinity accessor."
   },
   {
    "path": "scripts/engine/suggestion/ArchetypeEngineHooks.js",
@@ -7591,7 +7595,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7602,12 +7606,16 @@
    "review": {
     "purpose": "ArchetypeEngineHooks Automatic initialization and integration of the archetype engine with Foundry's actor lifecycle. Call this module from your main module initialization to automatically: - Initialize archetype data on game ready - Calcul",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 5; globals: 0; settings registered: 0; component C016 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "live suggestion scoring builds archetypeAffinityIndex inside BuildIntent and weights it through SuggestionScorer (archetypeAffinity signal) using engine/archetype/archetype-registry (ArchetypeRegistry); the ArchetypeAffinityEngine trio is an earlier 'JavaScript port of the Python archetype engine' whose lifecycle hooks (createActor/updateActor/closeActorSheet) persist flags.foundryvtt-swse.archetypeAffinity and buildGuidance, and the only reader of that flag, SchemaAdapters.getArchetypeAffinity, has no live caller",
+    "uniqueBehaviorOrData": "persisted per-actor affinity snapshot and buildGuidance flags with no live reader; the scoring role is covered by BuildIntent + SuggestionScorer",
+    "supportingEvidence": "rule R-REPLACED-BY-BUILD-INTENT-AFFINITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-BUILD-INTENT-AFFINITY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm no world macro reads actor.flags.foundryvtt-swse.archetypeAffinity or buildGuidance before retiring the trio and the unused SchemaAdapters.getArchetypeAffinity accessor."
   },
   {
    "path": "scripts/engine/suggestion/ArchetypeSuggestionIntegration.js",
@@ -7633,7 +7641,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7644,12 +7652,16 @@
    "review": {
     "purpose": "ArchetypeSuggestionIntegration Bridges the ArchetypeAffinityEngine with the suggestion generation system. Responsibilities: - Apply archetype weighting to suggestion scores - Generate archetype-aware explanations - Integrate with existing B",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C016 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "live suggestion scoring builds archetypeAffinityIndex inside BuildIntent and weights it through SuggestionScorer (archetypeAffinity signal) using engine/archetype/archetype-registry (ArchetypeRegistry); the ArchetypeAffinityEngine trio is an earlier 'JavaScript port of the Python archetype engine' whose lifecycle hooks (createActor/updateActor/closeActorSheet) persist flags.foundryvtt-swse.archetypeAffinity and buildGuidance, and the only reader of that flag, SchemaAdapters.getArchetypeAffinity, has no live caller",
+    "uniqueBehaviorOrData": "persisted per-actor affinity snapshot and buildGuidance flags with no live reader; the scoring role is covered by BuildIntent + SuggestionScorer",
+    "supportingEvidence": "rule R-REPLACED-BY-BUILD-INTENT-AFFINITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-BUILD-INTENT-AFFINITY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm no world macro reads actor.flags.foundryvtt-swse.archetypeAffinity or buildGuidance before retiring the trio and the unused SchemaAdapters.getArchetypeAffinity accessor."
   },
   {
    "path": "scripts/engine/suggestion/equipment/combat-engine.js",
@@ -19009,9 +19021,9 @@
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 188,
   "INTEGRATE": 58,
-  "REPLACE": 12,
+  "REPLACE": 15,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 141
+  "UNREVIEWED": 138
  }
 }

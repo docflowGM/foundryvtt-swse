@@ -229,6 +229,14 @@ const CURATED = [
     question: 'No consumer remains once the legacy mentor suggestion engine is retired; confirm no world macro imports these data modules.'
   },
   {
+    id: 'R-REPLACED-BY-BUILD-INTENT-AFFINITY', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/engine/suggestion/ArchetypeAffinityEngine.js', 'scripts/engine/suggestion/ArchetypeEngineHooks.js', 'scripts/engine/suggestion/ArchetypeSuggestionIntegration.js'],
+    replacement: 'scripts/engine/suggestion/BuildIntent.js',
+    v2: "live suggestion scoring builds archetypeAffinityIndex inside BuildIntent and weights it through SuggestionScorer (archetypeAffinity signal) using engine/archetype/archetype-registry (ArchetypeRegistry); the ArchetypeAffinityEngine trio is an earlier 'JavaScript port of the Python archetype engine' whose lifecycle hooks (createActor/updateActor/closeActorSheet) persist flags.foundryvtt-swse.archetypeAffinity and buildGuidance, and the only reader of that flag, SchemaAdapters.getArchetypeAffinity, has no live caller",
+    unique: 'persisted per-actor affinity snapshot and buildGuidance flags with no live reader; the scoring role is covered by BuildIntent + SuggestionScorer',
+    question: 'Confirm no world macro reads actor.flags.foundryvtt-swse.archetypeAffinity or buildGuidance before retiring the trio and the unused SchemaAdapters.getArchetypeAffinity accessor.'
+  },
+  {
     id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/automation/upkeep.js'],
     v2: 'n/a (no behavior to replace)',
