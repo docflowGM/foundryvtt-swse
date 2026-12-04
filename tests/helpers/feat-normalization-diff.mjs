@@ -5,7 +5,21 @@ import fs from 'node:fs';
 import { registerFoundryPathLoader } from './foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './foundry-shim/globals.mjs';
 
-export async function buildFeatNormalizationDiff(root) {
+// A normalization hook module is REGISTERED when some other runtime file under scripts/ (or index.js) references it by file name; otherwise it is never loaded in
+// the product (an orphan). H1 evidence: 27 of the 45 hook modules are orphans. `registeredOnly` fires only the registered ones = what the runtime really stamps.
+export function registeredHookModules(root) {
+  const feats = `${root}/scripts/engine/feats`;
+  const hooks = fs.readdirSync(feats).filter((f) => /normalization-hooks\.js$/.test(f) || f === 'ability-meta-schema-default-hooks.js');
+  const sources = [];
+  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) walk(p); else if (e.name.endsWith('.js')) sources.push(p); } })(`${root}/scripts`);
+  sources.push(`${root}/index.js`);
+  const text = new Map(sources.map((f) => [f, fs.readFileSync(f, 'utf8')]));
+  const registered = new Set();
+  for (const h of hooks) for (const [f, t] of text) if (!f.endsWith(`/${h}`) && t.includes(h)) { registered.add(h); break; }
+  return { hooks: hooks.sort(), registered };
+}
+
+export async function buildFeatNormalizationDiff(root, { registeredOnly = false } = {}) {
   globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
   registerFoundryPathLoader(); installFoundryShimGlobals();
   globalThis.foundry.applications = globalThis.foundry.applications ?? {};
@@ -18,7 +32,8 @@ export async function buildFeatNormalizationDiff(root) {
   let captured = [];
   ActorEngine.updateEmbeddedDocuments = async (_a, _t, updates, o) => { captured.push(...updates.map((u) => ({ ...u, _src: o?.source }))); };
   ActorEngine.updateActor = async () => {}; ActorEngine.updateActorFlags = async () => {};
-  const files = fs.readdirSync(`${root}/scripts/engine/feats`).filter((f) => /normalization-hooks\.js$/.test(f)).sort();
+  const reg = registeredHookModules(root);
+  const files = fs.readdirSync(`${root}/scripts/engine/feats`).filter((f) => /normalization-hooks\.js$/.test(f)).filter((f) => !registeredOnly || reg.registered.has(f)).sort();
   const modules = []; const failed = [];
   for (const f of files) {
     try {
