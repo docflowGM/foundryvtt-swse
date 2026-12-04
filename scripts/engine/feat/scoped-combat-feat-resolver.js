@@ -119,11 +119,27 @@ function hasDataDrivenAttackModifier(item, domain = 'attack') {
   });
 }
 
+// Phase 5C-M1B-1: the damage targets CombatOptionResolver's typed damage pool applies (its DAMAGE_TARGET_ALIASES). Mirrored here
+// because the protected resolver does not export it; tests/feat-m1b-point-blank-shot.test.mjs asserts this set equals the
+// resolver's literal, so drift fails CI. When an item declares an enabled damage modifier on one of these targets, the pool is the
+// single applicator and this name-keyed fallback stays silent.
+export const POOL_DAMAGE_TARGETS = Object.freeze(['damage', 'damage.weapon', 'damage.ranged', 'damage.melee']);
+function hasPoolOwnedDamageModifier(item) {
+  const modifiers = item?.system?.abilityMeta?.modifiers;
+  if (!Array.isArray(modifiers)) return false;
+  return modifiers.some((mod) => mod && mod.enabled !== false
+    && (Array.isArray(mod.target) ? mod.target : [mod.target]).some((t) => POOL_DAMAGE_TARGETS.includes(String(t || ''))));
+}
+
 function explicitFeatBonus(item, weapon, target, context = {}) {
   const key = featBaseKey(item);
   if (key === 'point-blank-shot') {
     if (!isRangedWeapon(weapon, context) || !isPointBlankContext(context)) return 0;
-    return target === 'attack' || target === 'damage' ? 1 : 0;
+    // attack +1: the declared typed attack modifier has no sanctioned reader (ECG-002), so this branch is its single applicator
+    if (target === 'attack') return 1;
+    // damage +1: the declared typed damage modifier is authoritative (typed pool); this branch only serves legacy items without it
+    if (target === 'damage') return hasPoolOwnedDamageModifier(item) ? 0 : 1;
+    return 0;
   }
 
   if (key !== 'weapon-focus' && key !== 'weapon-specialization') return 0;

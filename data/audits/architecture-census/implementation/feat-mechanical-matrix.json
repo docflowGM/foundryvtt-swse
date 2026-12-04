@@ -846,18 +846,18 @@
    "PARTIAL_UNCONSUMED_DECLARATION": 79
   },
   "byVerification": {
-   "CONSISTENT_WITH_PRINT": 7,
+   "CONSISTENT_WITH_PRINT": 8,
    "DEFECT_CODE_TRACED": 1,
-   "DEFECT_CONFIRMED": 3,
+   "DEFECT_CONFIRMED": 2,
    "DUPLICATE_HARMLESS": 1,
    "RULES_QUESTION": 1,
    "UNVERIFIED": 340
   },
   "certification": {
-   "rulesPassProvisional": 8,
+   "rulesPassProvisional": 9,
    "schemaFailStatic": 229,
    "schemaPassStatic": 116,
-   "executionFail": 4,
+   "executionFail": 3,
    "lifecycleFail": 5,
    "mechanicallyCertified": 0
   },
@@ -27810,13 +27810,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "DEFECT_CONFIRMED",
-    "evidence": "M1A runtime probe (real resolveDamageBonus on the shipped pack record): damage delta +2 within point-blank, printed +1; both CombatOptionResolver.collectModifierRollBonuses (typed pool) and ScopedCombatFeatResolver name-keyed branch apply it (the hasDataDrivenAttackModifier guard only checks attack, not damage); attack delta +1 (single)"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook: +1 ranged attack and +1 damage within point-blank. M1A probe found damage +2 (typed pool + ScopedCombatFeatResolver); corrected in M1B-1 feat-side: the name-keyed fallback defers to the typed pool when the record declares a pool-owned damage modifier (tests/feat-m1b-point-blank-shot.test.mjs). Attack +1 remains name-keyed: the typed attack modifier has no sanctioned reader (ECG-002)"
    },
    "certification": {
-    "rulesCorrectness": "FAIL",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
-    "executionCorrectness": "FAIL",
+    "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -27831,8 +27831,8 @@
     "testsNamingFeat": [
      "attack-dialog-context-authority-correction.test.mjs",
      "combat-feat-attack-modifier-regression.test.mjs",
-     "feat-v2-contract-probes.test.mjs",
-     "mentor-survey-multiclass-q6.test.mjs"
+     "feat-m1b-point-blank-shot.test.mjs",
+     "feat-v2-contract-probes.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

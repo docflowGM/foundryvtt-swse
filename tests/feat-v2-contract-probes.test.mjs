@@ -8,14 +8,15 @@ import * as P from './helpers/feat-v2-probes.mjs';
 const rngd = P.ranged();
 const pb = { pointBlankRange: true };
 
-// Point-Blank Shot: printed +1 attack/+1 damage within point-blank (ranged). Attack applied once; damage applied TWICE (defect).
+// Point-Blank Shot: printed +1 attack/+1 damage within point-blank (ranged). Attack applied once; damage applied once since M1B-1 (S1;
+// was +2 from two applicators). Full lifecycle in tests/feat-m1b-point-blank-shot.test.mjs.
 assert.deepEqual(P.attackDelta('Point-Blank Shot', rngd, pb).delta, 1, 'PBS attack applied once');
 assert.deepEqual(P.attackDelta('Point-Blank Shot', rngd, {}).delta, 0, 'PBS attack requires point-blank context');
 assert.deepEqual(P.damageDelta('Point-Blank Shot', rngd, {}).delta, 0, 'PBS damage requires point-blank context');
-assert.equal(P.damageDelta('Point-Blank Shot', rngd, pb).delta, 2, 'CURRENT DEFECT PIN: two applicators (typed pool + ScopedCombatFeatResolver) => +2 where print is +1');
+assert.equal(P.damageDelta('Point-Blank Shot', rngd, pb).delta, 1, 'single applicator (typed pool); M1B-1 corrected the former +2');
 const comp = P.math.resolveDamageComposition(P.makeActor({ feats: [P.packFeat('Point-Blank Shot')] }), rngd, pb);
 assert.equal(comp.bonus.components['Effect Intent'], 1);
-assert.equal(comp.bonus.components['Scoped Feat'], 1);
+assert.ok(!comp.bonus.components['Scoped Feat'], 'scoped fallback silent for the data-driven record');
 
 // PASSIVE/MODIFIER defense feats register through PassiveAdapter -> ModifierEngine (NOT ModifierEngine._getBaseFeatModifiers).
 const { PassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js');

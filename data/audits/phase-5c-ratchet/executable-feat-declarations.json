@@ -1,5 +1,20 @@
 {
   "schema": "phase-5c-executable-feat-declarations/1",
   "note": "Declarations the Phase 5C feat workstream has certified as executable. Each entry is validated strictly by tools/phase-5c-ratchet/feat-contract-validator.mjs against the live V2 contract. Ratchet-governed: entries are added with the feat correction that certifies them and its regression test.",
-  "entries": []
+  "entries": [
+    {
+      "feat": "Point-Blank Shot",
+      "canonicalId": "05459ac4d439f229",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "damage.ranged"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.roll",
+      "expected": "+1 untyped damage on ranged attacks within point-blank range, applied once by the typed damage pool (Core Rulebook feat entry)",
+      "test": "feat-m1b-point-blank-shot.test.mjs",
+      "certifiedIn": "M1B-1",
+      "scope": "damage only; attack +1 is name-keyed pending ECG-002"
+    }
+  ]
 }
