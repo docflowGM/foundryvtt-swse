@@ -10,34 +10,32 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 35 |
-| INTEGRATE | 160 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 50 |
-| RETIRE | 7 |
-| UNREVIEWED | 223 |
+| HOLD_FOR_RULES_REVIEW | 185 |
+| INTEGRATE | 56 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
+| RETIRE | 11 |
+| UNREVIEWED | 162 |
 
 ### R-COMPAT-WRAPPER (2)
 
 - `scripts/apps/customization/unified-customization-workbench.js`
 - `scripts/apps/progression-framework/registries/progression-node-registry.js`
 
-### R-LIVE-EQUIVALENT-CANDIDATE (8)
+### R-LIVE-EQUIVALENT-CANDIDATE (7)
 
 - `scripts/apps/damage-app.js`
 - `scripts/engine/abilities/AbilityExecutionRouter.js`
 - `scripts/engine/chargen/CharacterGenerationEngine.js`
-- `scripts/houserules/houserule-condition-track.js`
 - `scripts/houserules/houserule-flanking.js`
 - `scripts/houserules/houserule-healing.js`
 - `scripts/infrastructure/hooks/directory-hooks.js`
 - `scripts/infrastructure/hooks/talent-effects-hooks.js`
 
-### R-NO-LIVE-EQUIVALENT (16)
+### R-NO-LIVE-EQUIVALENT (15)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/apps/modifier-inspector-app.js`
 - `scripts/apps/xp-calculator.js`
-- `scripts/automation/upkeep.js`
 - `scripts/chat/chat-commands.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/combat-action-bar.js`
@@ -51,7 +49,42 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/ui/cursor-authority.js`
 - `scripts/visual/energy-shield-visual-service.js`
 
-### R-TESTED-UNWIRED-FEATURE (160)
+### R-INTEGRATE-PROGRESSION-CONTENT (17)
+
+- `scripts/apps/progression-framework/content/advisory-domain-profiles.js`
+- `scripts/apps/progression-framework/content/bridge-to-starting-equipment.js`
+- `scripts/apps/progression-framework/content/bridge-to-store.js`
+- `scripts/apps/progression-framework/content/campaign-preset-bridge.js`
+- `scripts/apps/progression-framework/content/domain-support-closure.js`
+- `scripts/apps/progression-framework/content/faction-kit-bridge.js`
+- `scripts/apps/progression-framework/content/packaged-build-registry.js`
+- `scripts/apps/progression-framework/content/target-path-definitions.js`
+- `scripts/apps/progression-framework/content/template-personalization-engine.js`
+- `scripts/apps/progression-framework/ux/explanation-display.js`
+- `scripts/apps/progression-framework/ux/progression-recovery-manager.js`
+- `scripts/apps/progression-framework/ux/progression-shell-explainability-integration.js`
+- `scripts/apps/progression-framework/ux/recovery-coordinator.js`
+- `scripts/apps/progression-framework/ux/recovery-display.js`
+- `scripts/apps/progression-framework/ux/step-explainability-mixin.js`
+- `scripts/apps/progression-framework/ux/summary-step-enhancement.js`
+- `scripts/apps/progression-framework/ux/user-explainability.js`
+
+### R-DEV-TOOLING-HEADER (12)
+
+- `scripts/apps/progression-framework/content/content-growth-validator.js`
+- `scripts/core/compendium-pack-registration-repair.js`
+- `scripts/core/v1-api-scanner.js`
+- `scripts/engine/analysis/mentor-system-exploration.js`
+- `scripts/engine/mentor/mentor-decision-logger.js`
+- `scripts/engine/progression/contracts/content-contracts.js`
+- `scripts/engine/progression/coverage/support-tracker.js`
+- `scripts/engine/progression/debugging/progression-debug-helpers.js`
+- `scripts/engine/progression/governance/architecture-governance.js`
+- `scripts/engine/progression/validation/content-validator.js`
+- `scripts/governance/mutation/batch-1-validation.js`
+- `scripts/mentor/mentor-decision-logger.js`
+
+### R-TESTED-UNWIRED-FEATURE (31)
 
 - `scripts/apps/progression-framework/steps/confirm-step.js`
 - `scripts/domain/droids/droid-installation-drift-revision.js`
@@ -78,135 +111,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/utils/class-bab-table.js`
 - `scripts/engine/roll/expression/compose-roll.js`
 - `scripts/engine/roll/expression/legacy-keyword-adapter.js`
-- `scripts/generation/data/faction-goals.js`
-- `scripts/generation/data/faction-institutional-characters.js`
-- `scripts/generation/data/faction-internal-problems.js`
-- `scripts/generation/data/faction-leadership-structures.js`
-- `scripts/generation/data/faction-name-components.js`
-- `scripts/generation/data/faction-presets.js`
-- `scripts/generation/data/faction-resource-flavors.js`
-- `scripts/generation/data/galactic-commodities.js`
-- `scripts/generation/data/job-complications.js`
-- `scripts/generation/data/job-hooks.js`
-- `scripts/generation/data/job-reward-suggestions.js`
-- `scripts/generation/data/job-secrets.js`
-- `scripts/generation/data/job-stakes.js`
-- `scripts/generation/data/location-population-profiles.js`
-- `scripts/generation/data/npc-agendas.js`
-- `scripts/generation/data/npc-appearance-traits.js`
-- `scripts/generation/data/npc-complications.js`
-- `scripts/generation/data/npc-desires.js`
-- `scripts/generation/data/npc-droid-roles.js`
-- `scripts/generation/data/npc-faction-roles.js`
-- `scripts/generation/data/npc-fears.js`
-- `scripts/generation/data/npc-flavor-qualities-droid.js`
-- `scripts/generation/data/npc-flavor-qualities-organic.js`
-- `scripts/generation/data/npc-location-relationships.js`
-- `scripts/generation/data/npc-loyalty-profiles.js`
-- `scripts/generation/data/npc-mannerisms-droid.js`
-- `scripts/generation/data/npc-mannerisms.js`
-- `scripts/generation/data/npc-motivations.js`
-- `scripts/generation/data/npc-narrative-functions.js`
-- `scripts/generation/data/npc-occupations.js`
-- `scripts/generation/data/npc-personality-traits.js`
-- `scripts/generation/data/npc-relationship-hooks.js`
-- `scripts/generation/data/npc-roles.js`
-- `scripts/generation/data/npc-secrets.js`
-- `scripts/generation/data/npc-social-roles.js`
-- `scripts/generation/data/npc-social-styles.js`
-- `scripts/generation/data/npc-speech-styles.js`
-- `scripts/generation/data/npc-temperaments.js`
-- `scripts/generation/data/npc-voice-qualities-droid.js`
-- `scripts/generation/data/npc-voice-qualities-organic.js`
-- `scripts/generation/data/planet-economies.js`
-- `scripts/generation/data/planet-governments.js`
-- `scripts/generation/data/planet-hazards.js`
-- `scripts/generation/data/planet-history-hooks.js`
-- `scripts/generation/data/planet-hook-archetypes.js`
-- `scripts/generation/data/planet-name-syllables.js`
-- `scripts/generation/data/planet-presets.js`
-- `scripts/generation/data/planet-region-bias.js`
-- `scripts/generation/data/planet-traits.js`
-- `scripts/generation/data/poi-place-name-components.js`
-- `scripts/generation/data/poi-templates.js`
-- `scripts/generation/data/procedural-planet-names.js`
-- `scripts/generation/data/settlement-name-components.js`
-- `scripts/generation/data/ship-name-adjectives.js`
-- `scripts/generation/data/ship-name-nouns.js`
-- `scripts/generation/faction-doctrine-draft.js`
-- `scripts/generation/faction-draft.js`
-- `scripts/generation/faction-relationship-draft.js`
-- `scripts/generation/factions/faction-archetype.js`
-- `scripts/generation/factions/faction-bundle.js`
-- `scripts/generation/factions/faction-goals.js`
-- `scripts/generation/factions/faction-institutional-character.js`
-- `scripts/generation/factions/faction-internal-problems.js`
-- `scripts/generation/factions/faction-leadership-structure.js`
-- `scripts/generation/factions/faction-resource-profile.js`
-- `scripts/generation/jobs/cargo-concept.js`
-- `scripts/generation/jobs/encounter-phase.js`
-- `scripts/generation/jobs/intel-clue-concept.js`
-- `scripts/generation/jobs/job-archetype-metadata.js`
-- `scripts/generation/jobs/job-bundle.js`
-- `scripts/generation/jobs/job-complication.js`
-- `scripts/generation/jobs/job-consequence.js`
-- `scripts/generation/jobs/job-context.js`
-- `scripts/generation/jobs/job-draft.js`
-- `scripts/generation/jobs/job-field-authoring.js`
-- `scripts/generation/jobs/job-field-definitions.js`
-- `scripts/generation/jobs/job-legality-visibility.js`
-- `scripts/generation/jobs/job-twist.js`
-- `scripts/generation/jobs/job-urgency.js`
-- `scripts/generation/jobs/mission-subject.js`
-- `scripts/generation/jobs/objective-constraint.js`
-- `scripts/generation/jobs/opposition-request.js`
-- `scripts/generation/lib/description-composer.js`
-- `scripts/generation/lib/draft-field-authoring.js`
-- `scripts/generation/lib/draft-id.js`
-- `scripts/generation/lib/reference-duality.js`
-- `scripts/generation/lib/tag-utils.js`
-- `scripts/generation/lib/weighted-random.js`
-- `scripts/generation/location-draft.js`
-- `scripts/generation/location-event.js`
-- `scripts/generation/location-population-profile.js`
-- `scripts/generation/names/faction-name-generator.js`
-- `scripts/generation/names/planet-name-generator.js`
-- `scripts/generation/names/poi-place-name-generator.js`
-- `scripts/generation/names/settlement-name-generator.js`
-- `scripts/generation/names/system-name-generator.js`
-- `scripts/generation/npc-concept.js`
-- `scripts/generation/npc/npc-bundle.js`
-- `scripts/generation/npc/npc-characterization.js`
-- `scripts/generation/npc/npc-competence.js`
-- `scripts/generation/npc/npc-field-authoring.js`
-- `scripts/generation/npc/npc-flavor.js`
-- `scripts/generation/npc/npc-location-link-actions.js`
-- `scripts/generation/npc/npc-location-link.js`
-- `scripts/generation/npc/npc-narrative-generator.js`
-- `scripts/generation/npc/npc-occupation.js`
-- `scripts/generation/npc/npc-role.js`
-- `scripts/generation/objective-economy.js`
-- `scripts/generation/objective-template.js`
-- `scripts/generation/organization-metadata.js`
-- `scripts/generation/party-capability.js`
-- `scripts/generation/planets/planet-bundle.js`
-- `scripts/generation/planets/planet-draft.js`
-- `scripts/generation/planets/planet-economy.js`
-- `scripts/generation/planets/planet-hooks.js`
-- `scripts/generation/planets/planet-population.js`
-- `scripts/generation/planets/planet-profile.js`
-- `scripts/generation/planets/planet-quality-tables.js`
-- `scripts/generation/planets/planet-stability.js`
-- `scripts/generation/planets/planet-trade.js`
-- `scripts/generation/planets/poi-generator.js`
-- `scripts/generation/planets/poi-template.js`
-- `scripts/generation/population-profile.js`
-- `scripts/generation/provenance.js`
-- `scripts/generation/rank-metadata.js`
-- `scripts/generation/recruitment-profile.js`
-- `scripts/generation/reward-estimator.js`
-- `scripts/generation/reward-package.js`
-- `scripts/generation/ship-names/ship-name-generator.js`
 - `scripts/governance/actor-engine/hp-recompute-hooks.js`
 - `scripts/houserules/houserule-block-mechanic.js`
 - `scripts/houserules/houserule-grapple.js`
@@ -214,7 +118,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/species/species-languages.js`
 - `scripts/species/species-plan-transaction.js`
 
-### R-DEV-DIAGNOSTIC (50)
+### R-DEV-DIAGNOSTIC (49)
 
 - `scripts/apps/progression-framework/ux/progression-diagnostics-panel.js`
 - `scripts/contracts/diagnostic-mode.js`
@@ -234,7 +138,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/crafting/phase-3-advanced-crystal-system.js`
 - `scripts/engine/integrity/drift-detector.js`
 - `scripts/engine/integrity/world-integrity-sweep.js`
-- `scripts/generation/lib/generator-diagnostics.js`
 - `scripts/governance/integrity/prerequisite-integrity-tests.js`
 - `scripts/governance/sentinel/appv2-audit-runner.js`
 - `scripts/governance/sentinel/appv2-auditor.js`
@@ -266,6 +169,15 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/ui/repair/repair-panel.js`
 - `scripts/utils/reason-inspector.js`
 - `scripts/utils/verify-suggestions.js`
+
+### R-NOOP-STUB (1)
+
+- `scripts/automation/upkeep.js`
+
+### R-DEPRECATED-SUPERSEDED (2)
+
+- `scripts/engine/abilities/passive/rule-types.js`
+- `scripts/houserules/houserule-condition-track.js`
 
 ### R-UNIMPORTED-BARREL (5)
 
@@ -313,33 +225,198 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/feats/weapon-foundation-feat-normalization-hooks.js`
 - `scripts/engine/feats/weapon-leftover-feat-normalization-hooks.js`
 
+### R-DUPLICATE-OF-LIVE (1)
+
+- `scripts/engine/progression/xp-constants.js`
+
+### R-INTEGRATE-GM-SUGGESTION (8)
+
+- `scripts/engine/suggestion/gm/gm-suggestion-panel.js`
+- `scripts/engine/suggestion/gm/init.js`
+- `scripts/engine/suggestion/gm/insight-bus.js`
+- `scripts/engine/suggestion/gm/insight-types.js`
+- `scripts/engine/suggestion/gm/pacing-monitor.js`
+- `scripts/engine/suggestion/gm/pressure-monitor.js`
+- `scripts/engine/suggestion/gm/spotlight-monitor.js`
+- `scripts/engine/suggestion/gm/tuning-advisor.js`
+
+### R-F4-GENERATION-HOLD (150)
+
+- `scripts/generation/data/cargo-concepts.js`
+- `scripts/generation/data/faction-goals.js`
+- `scripts/generation/data/faction-institutional-characters.js`
+- `scripts/generation/data/faction-internal-problems.js`
+- `scripts/generation/data/faction-leadership-structures.js`
+- `scripts/generation/data/faction-name-components.js`
+- `scripts/generation/data/faction-presets.js`
+- `scripts/generation/data/faction-resource-flavors.js`
+- `scripts/generation/data/galactic-commodities.js`
+- `scripts/generation/data/intel-clue-concepts.js`
+- `scripts/generation/data/job-complications.js`
+- `scripts/generation/data/job-consequences.js`
+- `scripts/generation/data/job-hooks.js`
+- `scripts/generation/data/job-reward-suggestions.js`
+- `scripts/generation/data/job-secrets.js`
+- `scripts/generation/data/job-stakes.js`
+- `scripts/generation/data/job-twists.js`
+- `scripts/generation/data/location-events.js`
+- `scripts/generation/data/location-population-profiles.js`
+- `scripts/generation/data/mission-subject-archetypes.js`
+- `scripts/generation/data/npc-agendas.js`
+- `scripts/generation/data/npc-appearance-traits.js`
+- `scripts/generation/data/npc-complications.js`
+- `scripts/generation/data/npc-desires.js`
+- `scripts/generation/data/npc-droid-roles.js`
+- `scripts/generation/data/npc-faction-roles.js`
+- `scripts/generation/data/npc-fears.js`
+- `scripts/generation/data/npc-flavor-qualities-droid.js`
+- `scripts/generation/data/npc-flavor-qualities-organic.js`
+- `scripts/generation/data/npc-location-relationship-types.js`
+- `scripts/generation/data/npc-location-relationships.js`
+- `scripts/generation/data/npc-loyalty-profiles.js`
+- `scripts/generation/data/npc-mannerisms-droid.js`
+- `scripts/generation/data/npc-mannerisms.js`
+- `scripts/generation/data/npc-motivations.js`
+- `scripts/generation/data/npc-narrative-functions.js`
+- `scripts/generation/data/npc-occupations.js`
+- `scripts/generation/data/npc-personality-traits.js`
+- `scripts/generation/data/npc-relationship-hooks.js`
+- `scripts/generation/data/npc-roles.js`
+- `scripts/generation/data/npc-secrets.js`
+- `scripts/generation/data/npc-social-roles.js`
+- `scripts/generation/data/npc-social-styles.js`
+- `scripts/generation/data/npc-speech-styles.js`
+- `scripts/generation/data/npc-temperaments.js`
+- `scripts/generation/data/npc-voice-qualities-droid.js`
+- `scripts/generation/data/npc-voice-qualities-organic.js`
+- `scripts/generation/data/objective-constraints.js`
+- `scripts/generation/data/planet-economies.js`
+- `scripts/generation/data/planet-governments.js`
+- `scripts/generation/data/planet-hazards.js`
+- `scripts/generation/data/planet-history-hooks.js`
+- `scripts/generation/data/planet-hook-archetypes.js`
+- `scripts/generation/data/planet-name-syllables.js`
+- `scripts/generation/data/planet-presets.js`
+- `scripts/generation/data/planet-region-bias.js`
+- `scripts/generation/data/planet-secrets.js`
+- `scripts/generation/data/planet-traits.js`
+- `scripts/generation/data/poi-place-name-components.js`
+- `scripts/generation/data/poi-templates.js`
+- `scripts/generation/data/procedural-planet-names.js`
+- `scripts/generation/data/settlement-name-components.js`
+- `scripts/generation/data/ship-name-adjectives.js`
+- `scripts/generation/data/ship-name-nouns.js`
+- `scripts/generation/data/system-name-designations.js`
+- `scripts/generation/data/technology-specialties.js`
+- `scripts/generation/faction-doctrine-draft.js`
+- `scripts/generation/faction-draft.js`
+- `scripts/generation/faction-relationship-draft.js`
+- `scripts/generation/factions/faction-archetype.js`
+- `scripts/generation/factions/faction-bundle.js`
+- `scripts/generation/factions/faction-goals.js`
+- `scripts/generation/factions/faction-institutional-character.js`
+- `scripts/generation/factions/faction-internal-problems.js`
+- `scripts/generation/factions/faction-leadership-structure.js`
+- `scripts/generation/factions/faction-resource-profile.js`
+- `scripts/generation/jobs/cargo-concept.js`
+- `scripts/generation/jobs/encounter-phase.js`
+- `scripts/generation/jobs/intel-clue-concept.js`
+- `scripts/generation/jobs/job-archetype-metadata.js`
+- `scripts/generation/jobs/job-bundle.js`
+- `scripts/generation/jobs/job-complication.js`
+- `scripts/generation/jobs/job-consequence.js`
+- `scripts/generation/jobs/job-context.js`
+- `scripts/generation/jobs/job-draft.js`
+- `scripts/generation/jobs/job-field-authoring.js`
+- `scripts/generation/jobs/job-field-definitions.js`
+- `scripts/generation/jobs/job-hook.js`
+- `scripts/generation/jobs/job-legality-visibility.js`
+- `scripts/generation/jobs/job-reward-suggestion.js`
+- `scripts/generation/jobs/job-secret.js`
+- `scripts/generation/jobs/job-stake.js`
+- `scripts/generation/jobs/job-twist.js`
+- `scripts/generation/jobs/job-urgency.js`
+- `scripts/generation/jobs/mission-subject.js`
+- `scripts/generation/jobs/objective-constraint.js`
+- `scripts/generation/jobs/opposition-request.js`
+- `scripts/generation/lib/description-composer.js`
+- `scripts/generation/lib/draft-field-authoring.js`
+- `scripts/generation/lib/draft-id.js`
+- `scripts/generation/lib/generator-diagnostics.js`
+- `scripts/generation/lib/reference-duality.js`
+- `scripts/generation/lib/tag-utils.js`
+- `scripts/generation/lib/weighted-random.js`
+- `scripts/generation/location-draft.js`
+- `scripts/generation/location-event.js`
+- `scripts/generation/location-population-profile.js`
+- `scripts/generation/names/faction-name-generator.js`
+- `scripts/generation/names/planet-name-generator.js`
+- `scripts/generation/names/poi-place-name-generator.js`
+- `scripts/generation/names/settlement-name-generator.js`
+- `scripts/generation/names/system-name-generator.js`
+- `scripts/generation/npc-concept.js`
+- `scripts/generation/npc/npc-bundle.js`
+- `scripts/generation/npc/npc-characterization.js`
+- `scripts/generation/npc/npc-competence.js`
+- `scripts/generation/npc/npc-field-authoring.js`
+- `scripts/generation/npc/npc-field-definitions.js`
+- `scripts/generation/npc/npc-flavor.js`
+- `scripts/generation/npc/npc-location-link-actions.js`
+- `scripts/generation/npc/npc-location-link.js`
+- `scripts/generation/npc/npc-narrative-generator.js`
+- `scripts/generation/npc/npc-occupation.js`
+- `scripts/generation/npc/npc-role.js`
+- `scripts/generation/objective-economy.js`
+- `scripts/generation/objective-template.js`
+- `scripts/generation/organization-metadata.js`
+- `scripts/generation/party-capability.js`
+- `scripts/generation/planets/planet-bundle.js`
+- `scripts/generation/planets/planet-draft.js`
+- `scripts/generation/planets/planet-economy.js`
+- `scripts/generation/planets/planet-government.js`
+- `scripts/generation/planets/planet-hazards.js`
+- `scripts/generation/planets/planet-history-hooks.js`
+- `scripts/generation/planets/planet-hooks.js`
+- `scripts/generation/planets/planet-population.js`
+- `scripts/generation/planets/planet-profile.js`
+- `scripts/generation/planets/planet-quality-tables.js`
+- `scripts/generation/planets/planet-stability.js`
+- `scripts/generation/planets/planet-trade.js`
+- `scripts/generation/planets/planet-traits.js`
+- `scripts/generation/planets/poi-generator.js`
+- `scripts/generation/planets/poi-template.js`
+- `scripts/generation/population-profile.js`
+- `scripts/generation/provenance.js`
+- `scripts/generation/rank-metadata.js`
+- `scripts/generation/recruitment-profile.js`
+- `scripts/generation/reward-estimator.js`
+- `scripts/generation/reward-package.js`
+- `scripts/generation/ship-names/ship-name-generator.js`
+
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-223 modules in 117 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+162 modules in 99 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
-| C001 | 20 | galactic-profiles | R4 | - / - | `generation/factions/faction-bundle.js`, `generation/jobs/encounter-phase.js` |
-| C003 | 13 | progression | R1 | - / - | `apps/progression-framework/content/packaged-build-registry.js`, `apps/progression-framework/ux/progression-diagnostics-panel.js` |
-| C004 | 12 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
-| C005 | 8 | houserules | R2/R1 | renderApplicationV2, ready, preRollAttack, rollSkill / - | `houserules/houserule-mechanics.js` |
 | C006 | 8 | mentor-suggestion | R1 | - / - | `engine/mentor/mentor-interaction-orchestrator.js` |
+| C005 | 7 | houserules | R2/R1 | renderApplicationV2, preRollAttack, rollSkill, preRollDamage / - | `houserules/houserule-mechanics.js` |
 | C007 | 7 | governance | R3/R1 | ready, createActor, deleteActor, exportActor / ActorEngineEnforcementGates, ExportMarking, EnforcementPolicy | `governance/governance-integration.js` |
-| C008 | 6 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
+| C008 | 5 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
+| C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
 | C009 | 4 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
 | C015 | 4 | progression | R2b/R1 | - / - | `engine/progression/talents/TalentTreeRegistry.js` |
 | C016 | 4 | mentor-suggestion | R2b/R2/R1 | ready, createActor, updateActor, closeActorSheet / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C017 | 4 | mentor-suggestion | R2b/R1 | - / - | `mentor/mentor-suggestion-engine.js` |
 | C013 | 3 | ui-shell, infrastructure, abilities-effects | R3/R2 | swse.destinyPointSpent / DestinySpendingDialog, DestinyEffects | `apps/destiny-spending-dialog.js`, `infrastructure/hooks/index.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
-| C021 | 3 | mentor-suggestion | R2b/R1 | - / - | `engine/mentor/index.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C024 | 3 | talents | R3/R2b/R2 | createItem, updateItem, deleteItem / SWSETalentNormalizer | `infrastructure/hooks/talent-effects-hooks.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
+| C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
 | C023 | 2 | governance | R3 | - / ActorRepairEngine, IntegrityDashboard | `ui/repair/repair-panel.js` |
-| C029 | 2 | ui-shell, progression | R2b/R1 | - / - | `apps/xp-calculator.js` |
 | C036 | 2 | abilities-effects | R1/R2b | - / - | `engine/effects/modifiers/ModifierDomainResolver.js` |
 | C037 | 2 | vehicles, infrastructure | R2b | - / - | `engine/import/vehicle-import-normalizer.js` |
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
@@ -347,12 +424,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C042 | 2 | progression | R1 | - / - | `engine/progression/forecast/suggestion-context-adapter.js` |
 | C044 | 2 | mentor-suggestion, infrastructure | R2/R1 | swse:mentor:guidance, init / - | `mentor/mentor-guidance.js` |
 | C045 | 2 | ui-shell | R1/R2b | - / - | `ui/utils/RenderLifecycle.js` |
-| C002 | 1 | governance | R3 | - / onerror, Batch1Validation | `governance/sentinel/sentinel-registry.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
-| C012 | 1 | mentor-suggestion | R1 | - / - | `engine/analysis/index.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C028 | 1 | progression | R4 | - / - | `apps/progression-framework/steps/confirm-step.js` |
+| C029 | 1 | ui-shell | R2b | - / - | `apps/xp-calculator.js` |
 | C030 | 1 | infrastructure | R3 | ready / MigrationIntegrityAdapter | `core/migration-integrity-adapter.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
 | C034 | 1 | vehicles | R1 | - / - | `engine/import/vehicle-weapon-import-normalizer.js` |
@@ -362,15 +438,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
 | C049 | 1 | mentor-suggestion | R2b | - / - | `apps/mentor/mentor-suggestion-dialog.js` |
 | C050 | 1 | abilities-effects | R1 | - / - | `apps/modifier-inspector-app.js` |
-| C051 | 1 | progression | R1 | - / - | `apps/progression-framework/content/advisory-domain-profiles.js` |
-| C052 | 1 | progression | R1 | - / - | `apps/progression-framework/content/bridge-to-starting-equipment.js` |
-| C053 | 1 | progression | R1 | - / - | `apps/progression-framework/content/bridge-to-store.js` |
-| C054 | 1 | progression | R1 | - / - | `apps/progression-framework/content/campaign-preset-bridge.js` |
-| C055 | 1 | progression | R1 | - / - | `apps/progression-framework/content/content-growth-validator.js` |
-| C056 | 1 | progression | R1 | - / - | `apps/progression-framework/content/domain-support-closure.js` |
-| C057 | 1 | progression | R1 | - / - | `apps/progression-framework/content/faction-kit-bridge.js` |
-| C058 | 1 | progression | R1 | - / - | `apps/progression-framework/content/target-path-definitions.js` |
-| C059 | 1 | progression | R1 | - / - | `apps/progression-framework/content/template-personalization-engine.js` |
 | C061 | 1 | progression | R1 | - / - | `apps/progression-framework/rollout/legacy-entry-point-manager.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
@@ -378,12 +445,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C065 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-feat-step.js` |
 | C066 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js` |
 | C067 | 1 | progression | R2b | - / - | `apps/progression-framework/steps/name-step.js` |
-| C068 | 1 | infrastructure | R3 | updateCombat / SWSE_UPKEEP | `automation/upkeep.js` |
 | C069 | 1 | chat | R2 | chatMessage / - | `chat/chat-commands.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
 | C071 | 1 | combat | R1 | - / - | `components/combat-action-bar.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
-| C075 | 1 | infrastructure | R3 | setup, ready / SWSE_DEBUG_COMPENDIUMS | `core/compendium-pack-registration-repair.js` |
 | C076 | 1 | infrastructure | R3 | - / SWSETracing | `core/correlation-id.js` |
 | C077 | 1 | abilities-effects | R2 | preCreateItem, preUpdateItem, preCreateActor, preUpdateActor / - | `core/effect-sanitizer.js` |
 | C078 | 1 | infrastructure | R2 | error / - | `core/error-handler.js` |
@@ -396,7 +461,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C087 | 1 | vehicles | R1 | - / - | `data/vehicle-category-registry.js` |
 | C089 | 1 | droids | R1 | - / - | `domain/droids/stock-droid-comparison-utility.js` |
 | C090 | 1 | abilities-effects | R2b | - / - | `engine/abilities/AbilityExecutionRouter.js` |
-| C091 | 1 | abilities-effects | R2b | - / - | `engine/abilities/passive/rule-types.js` |
 | C093 | 1 | progression | R2b | - / - | `engine/chargen/CharacterGenerationEngine.js` |
 | C094 | 1 | combat | R2 | - / - | `engine/combat/aid-another-action-adapter.js` |
 | C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
@@ -404,7 +468,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C103 | 1 | abilities-effects | R1 | - / - | `engine/effects/modifiers/modifier-unification-schema.js` |
 | C139 | 1 | mentor-suggestion | R3 | init / MENTOR_DATA, SWSE | `engine/mentor/mentor-selector.js` |
 | C141 | 1 | progression | R1 | - / - | `engine/progression/forecast/build-signals-normalizer.js` |
-| C142 | 1 | progression | R1 | - / - | `engine/progression/governance/architecture-governance.js` |
 | C143 | 1 | progression | R2 | preDeleteItem, preUpdateItem / - | `engine/progression/hooks/immutability-hook.js` |
 | C144 | 1 | progression | R1 | - / - | `engine/progression/RuleEngine.js` |
 | C145 | 1 | progression | R1 | - / - | `engine/progression/talents/talent-registry-ui.js` |
@@ -412,7 +475,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
 | C158 | 1 | infrastructure | R2 | renderActorDirectory / - | `infrastructure/hooks/directory-hooks.js` |
-| C160 | 1 | mentor-suggestion | R1 | - / - | `mentor/mentor-decision-logger.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
 | C162 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-reflective-dialog.js` |
 | C163 | 1 | mentor-suggestion | R2b | - / - | `mentor/mentor-suggestion-dialog.js` |
@@ -444,7 +506,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/apps/modifier-inspector-app.js` (R1) — ModifierInspectorApp — ApplicationV2 Migration System-wide modifier transparency and debugging
 - `scripts/apps/xp-calculator.js` (R2b) — GM Encounter XP Calculator AppV2 utility for calculating and distributing encounter XP. Supports multiple enem
-- `scripts/automation/upkeep.js` (R3) — // scripts/automation/upkeep.js
 - `scripts/chat/chat-commands.js` (R2) — Register SWSE Chat Commands (Advanced Version)
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/combat-action-bar.js` (R1) — Modernized Combat Action Bar - Modular action definitions - Clean template rendering using foundry.js utilitie
@@ -463,7 +524,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/apps/damage-app.js` → `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/feats/meta-resource-feat-resolver.js`, `scripts/engine/rolls/swse-roll-engine.js`
 - `scripts/engine/abilities/AbilityExecutionRouter.js` → `scripts/engine/abilities/ActivationLimitEngine.js`, `scripts/engine/abilities/force-power/force-power-adapter.js`
 - `scripts/engine/chargen/CharacterGenerationEngine.js` → `scripts/governance/mutation/mutation-boundary-service.js`
-- `scripts/houserules/houserule-condition-track.js` → `scripts/governance/actor-engine/actor-engine.js`, `scripts/utils/schema-adapters.js`, `scripts/utils/condition-track-penalty.js`
 - `scripts/houserules/houserule-flanking.js` → `scripts/utils/settings-defaults.js`, `scripts/combat/utils/combat-utils.js`, `scripts/ui/shell/gm/GMHouseRulesSurfaceService.js`
 - `scripts/houserules/houserule-healing.js` → `scripts/holonet/subsystems/gm-combat-recovery-service.js`, `scripts/houserules/houserule-recovery.js`, `scripts/houserules/adapters/HealingRules.js`
 - `scripts/infrastructure/hooks/directory-hooks.js` → `scripts/infrastructure/hooks/actor-sidebar-controls.js`

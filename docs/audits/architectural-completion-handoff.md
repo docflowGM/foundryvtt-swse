@@ -171,3 +171,12 @@ E1 slices (non-feat patch folds; one commit each, mirror fail=0 before push):
 - `6eeb84088` armor-hydration-defense-hotfix retired — it only pre-registered the Effect Builder partial that `scripts/load-templates.js` already preloads and `index.js` awaits (bootstrap throws on any preload failure). Runtime-risk: none identified; live check: open an item sheet effects tab after a cold boot.
 - weapon-branch-coherence-hotfix relocated to `scripts/items/weapon-branch-write-hooks.js` and registered from the existing single hotfix init (an `init-hooks.js` registration was tried and rejected by the layer ratchet: new infrastructure→equipment upward edge) (same two `preCreateItem`/`preUpdateItem` hooks; resolver unchanged). Live check: create/purchase a ranged weapon and confirm `meleeOrRanged`/`weaponCategory` agree.
 - Deliberately not folded: `progression-choice-language-hotfix.js` (Skill Focus feat guard — feat-specific, belongs to Phase 5C); `progression-ledger-reconciliation-hotfix.js` (GM-gated class-item level sync hook; needs live multi-client validation); attack-dialog/combat-ui/follower hotfixes (combat-option and follower relay seams, live-Foundry-blocked per earlier addenda).
+
+## Twelfth addendum — H1 second pass (evidence-checked curated dispositions)
+
+UNREVIEWED 223 → 162. New `R-CURATED` rule in `tools/architecture-census/h1-module-review.mjs`: each curated group states its basis and the tool re-verifies, on every run, that members are not live, that no live non-comment code references them, and that any named replacement is live (a false premise fails `--write`/`--check`; this already caught a wrong replacement path during authoring). Proposed only; D-2 still forbids deletion.
+
+- RETIRE (4 modules, owner-confirm no world macro uses them): `engine/progression/xp-constants.js` (duplicate of live `engine/shared/xp-system.js`), `engine/abilities/passive/rule-types.js` (superseded by `engine/execution/rules/rule-enum.js`), `houserules/houserule-condition-track.js` (facade over ConditionEngine), `automation/upkeep.js` (no-op).
+- RETAIN_AS_DEVELOPMENT_EVIDENCE (12): validators, scanners, decision loggers, pack-repair diagnostics.
+- HOLD_FOR_RULES_REVIEW (generation/*, F4) and INTEGRATE (GM suggestion monitors, Phase 7/8 progression content/UX): owner picks the consuming surface.
+- Remaining 162 UNREVIEWED need behavior comparison or a macro-global policy decision (houserules, `game.swse.rolls`, mentor/suggestion engines, governance UI).

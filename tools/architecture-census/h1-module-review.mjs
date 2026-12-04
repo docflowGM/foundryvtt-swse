@@ -135,8 +135,108 @@ for (const r of rows) {
   };
 }
 
+// ---- curated, evidence-checked dispositions (second H1 pass) ------------------------------------------------------------------------------------------------
+// Each group states WHY the evidence is conclusive. The tool re-verifies the machine-checkable preconditions on every run, so a group whose premise
+// stops being true (a module becomes live, a named replacement disappears) makes --write/--check fail instead of silently going stale.
+//   notLive      : the module is not reachable from index.js (always asserted)
+//   noLiveCode   : no live module references the module's path or imports it (comments excluded)
+//   replacement  : a live module that must exist (named V2 authority / duplicate)
+const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+const CURATED = [
+  {
+    id: 'R-DUPLICATE-OF-LIVE', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/engine/progression/xp-constants.js'], replacement: 'scripts/engine/shared/xp-system.js',
+    v2: 'scripts/engine/shared/xp-system.js (live) exports the same XP_LEVEL_THRESHOLDS, XP_MAX_LEVEL and getXPFromCL; threshold values were compared and are identical',
+    unique: 'none: byte-for-byte equal threshold table already exported by the live authority',
+    question: 'Confirm no world macro imports the old path before deletion; deletion is never performed by this tool.'
+  },
+  {
+    id: 'R-DEPRECATED-SUPERSEDED', proposed: 'RETIRE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/engine/abilities/passive/rule-types.js'], replacement: 'scripts/engine/execution/rules/rule-enum.js',
+    v2: "its own header: 'DEPRECATED: Use RULES from rule-enum.js instead'; engine/execution/rules/rule-enum.js (RULES) is live and imported by combat-roll-math and passive-contract",
+    unique: 'none: declared a backwards-compatibility whitelist superseded by rule-enum.js (no live importer)',
+    question: 'Confirm no world macro imports it before deletion; deletion is never performed by this tool.'
+  },
+  {
+    id: 'R-DEPRECATED-SUPERSEDED', proposed: 'RETIRE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/houserules/houserule-condition-track.js'], replacement: 'scripts/engine/combat/ConditionEngine.js',
+    v2: "its own header: 'Deprecated ... compatibility facade'; the canonical authority is ConditionEngine / system.conditionTrack (live)",
+    unique: 'none: retained only as a facade for older callers; the parallel flag-based authority it described has been retired',
+    question: 'Confirm no world macro or house-rule hook calls the facade before deletion; deletion is never performed by this tool.'
+  },
+  {
+    id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/automation/upkeep.js'],
+    v2: 'n/a (no behavior to replace)',
+    unique: 'none: init() registers an updateCombat hook whose body contains only the comment "iterate combatants and apply upkeep"; it performs no upkeep',
+    question: 'Confirm no macro calls SWSE_UPKEEP before deletion; deletion is never performed by this tool.'
+  },
+  {
+    id: 'R-DEV-TOOLING-HEADER', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: [
+      'scripts/engine/progression/debugging/progression-debug-helpers.js', 'scripts/engine/progression/validation/content-validator.js',
+      'scripts/engine/progression/contracts/content-contracts.js', 'scripts/engine/progression/coverage/support-tracker.js',
+      'scripts/apps/progression-framework/content/content-growth-validator.js', 'scripts/engine/progression/governance/architecture-governance.js',
+      'scripts/core/v1-api-scanner.js', 'scripts/governance/mutation/batch-1-validation.js', 'scripts/mentor/mentor-decision-logger.js',
+      'scripts/engine/mentor/mentor-decision-logger.js', 'scripts/engine/analysis/mentor-system-exploration.js',
+      'scripts/core/compendium-pack-registration-repair.js'
+    ],
+    v2: 'n/a (authoring/diagnostic tooling: headers state developer/content-author use, validation suites, instrumentation or diagnostics-only behavior)',
+    unique: 'diagnostic/validation logic only; not wired into the runtime, so retention has no runtime effect',
+    question: null
+  },
+  {
+    id: 'R-F4-GENERATION-HOLD', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    prefix: 'scripts/generation/',
+    v2: 'none: Galactic Profile / job / planet generator content with no live consumer (F4 slices need an owner-chosen consumer)',
+    unique: 'generator vocabulary and pools (narrative and structural data) for approved-but-unwired Galactic Profile features',
+    question: 'Which surface consumes the generators (F4), and does the pool content need rules review before shipping? Retain until answered.'
+  },
+  {
+    id: 'R-INTEGRATE-GM-SUGGESTION', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    prefix: 'scripts/engine/suggestion/gm/',
+    v2: 'target authority: GM Holopad surfaces (scripts/ui/shell/gm/*); no live module registers GM insight monitors (probe: GMSuggestion/InsightBus/PacingMonitor/SpotlightMonitor = 0 live hits)',
+    unique: 'GM-only pacing, pressure, spotlight and tuning monitors with an insight bus and a panel: unique behavior with no live equivalent',
+    question: 'Should the GM insight monitors ship? If yes they belong behind a GM surface controller, not as a standalone init; if no, retire with owner approval.'
+  },
+  {
+    id: 'R-INTEGRATE-PROGRESSION-CONTENT', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/apps/progression-framework/content/advisory-domain-profiles.js', 'scripts/apps/progression-framework/content/bridge-to-starting-equipment.js',
+      'scripts/apps/progression-framework/content/bridge-to-store.js', 'scripts/apps/progression-framework/content/campaign-preset-bridge.js',
+      'scripts/apps/progression-framework/content/domain-support-closure.js', 'scripts/apps/progression-framework/content/faction-kit-bridge.js',
+      'scripts/apps/progression-framework/content/packaged-build-registry.js', 'scripts/apps/progression-framework/content/target-path-definitions.js',
+      'scripts/apps/progression-framework/content/template-personalization-engine.js',
+      'scripts/apps/progression-framework/ux/explanation-display.js', 'scripts/apps/progression-framework/ux/progression-recovery-manager.js',
+      'scripts/apps/progression-framework/ux/progression-shell-explainability-integration.js', 'scripts/apps/progression-framework/ux/recovery-coordinator.js',
+      'scripts/apps/progression-framework/ux/recovery-display.js', 'scripts/apps/progression-framework/ux/step-explainability-mixin.js',
+      'scripts/apps/progression-framework/ux/summary-step-enhancement.js', 'scripts/apps/progression-framework/ux/user-explainability.js'
+    ],
+    v2: 'target authority: ProgressionShell + progression content services; no live module references packaged builds, faction kits, target paths, recovery or explainability UI (probe: 0 live hits)',
+    unique: 'Phase 7/8 packaged-build library, ecosystem bridges, explainability and recovery UX that the live shell does not provide',
+    question: 'Are packaged builds and the Phase 7 explainability/recovery UX intended to ship? Wiring them is a ProgressionShell product decision (no V2 equivalent exists).'
+  }
+];
+for (const g of CURATED) {
+  g.members = g.paths ?? rows.filter((r) => r.path.startsWith(g.prefix)).map((r) => r.path);
+  if (!g.members.length) throw new Error(`curated group ${g.id} matches no ledger module`);
+  for (const p of g.members) {
+    const r = byPath.get(p);
+    if (!r) throw new Error(`curated path not in ledger: ${p}`);
+    if (live.has(p)) throw new Error(`curated module is LIVE (premise false): ${p}`);
+    if (g.id !== 'R-F4-GENERATION-HOLD') for (const f of live) if (stripComments(text.get(f) ?? '').includes(p.replace(/^scripts\//, '')) && f !== p) throw new Error(`live code references curated module ${p} from ${f}`);
+  }
+  if (g.replacement && !live.has(g.replacement)) throw new Error(`named replacement is not live: ${g.replacement}`);
+}
+const curatedByPath = new Map(CURATED.flatMap((g) => g.members.map((p) => [p, g])));
+
 // ---- rules ------------------------------------------------------------------------------------------------------------------------------------------------
 const RULES = [
+  {
+    id: 'R-CURATED',
+    when: (r) => curatedByPath.has(r.path),
+    out: (r) => { const g = curatedByPath.get(r.path); return { proposed: g.proposed, confidence: g.confidence, ownerDecision: g.ownerDecision, v2: g.v2, unique: g.unique, question: g.question, ruleId: g.id }; }
+  },
   {
     id: 'R-FEAT-UNREGISTERED',
     when: (r, e) => /^scripts\/engine\/feats\/.*(normalization-hooks|runtime-patches|schema-default-hooks)\.js$/.test(r.path) && !e.live,
@@ -222,12 +322,12 @@ for (const r of rows) {
     consumersAndRegistrations: consumers,
     v2Equivalent: out?.v2 ?? null,
     uniqueBehaviorOrData: out?.unique ?? null,
-    supportingEvidence: out ? `rule ${rule.id}; static reachability from index.js: ${e.live ? 'LIVE' : 'NOT LIVE'}; see module-disposition-evidence.json` : `static reachability: ${e.live ? 'LIVE' : 'NOT LIVE'}; no rule conclusive`,
+    supportingEvidence: out ? `rule ${out.ruleId ?? rule.id}; static reachability from index.js: ${e.live ? 'LIVE' : 'NOT LIVE'}; see module-disposition-evidence.json` : `static reachability: ${e.live ? 'LIVE' : 'NOT LIVE'}; no rule conclusive`,
     regressionRisk: out ? (out.ownerDecision ? 'requires owner decision before any change' : 'none from retention') : 'UNASSESSED (functionality comparison required)'
   };
   delete r.dispositionRule; delete r.dispositionConfidence; delete r.ownerDecisionRequired; delete r.executionAuthorized; delete r.ownerQuestion; delete r.reviewQueue;
   if (out && !keep) {
-    r.disposition = out.proposed; r.dispositionRule = rule.id; r.dispositionConfidence = out.confidence; r.ownerDecisionRequired = out.ownerDecision; r.executionAuthorized = false;
+    r.disposition = out.proposed; r.dispositionRule = out.ruleId ?? rule.id; r.dispositionConfidence = out.confidence; r.ownerDecisionRequired = out.ownerDecision; r.executionAuthorized = false;
     if (out.question) r.ownerQuestion = out.question;
   } else { r.disposition = 'UNREVIEWED'; r.reviewQueue = true; if (out?.question) r.ownerQuestion = out.question; if (out?.v2) r.review.v2Equivalent = out.v2; if (rule) r.dispositionRule = rule.id; queue.push(r); }
 }
