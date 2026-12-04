@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 475,
+    "effects": 474,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 187,
       "ADAPTER_REQUIRED": 62,
-      "ALIGNED": 185,
+      "ALIGNED": 186,
       "MANUAL_OR_ADVISORY": 31,
-      "DUPLICATE_OR_REDUNDANT": 10
+      "DUPLICATE_OR_REDUNDANT": 8
     },
     "byEvidence": {
-      "STATIC": 470,
+      "STATIC": 469,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -2279,23 +2279,9 @@
       "consumerFunction": "getRageUsesPerDay",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "DUPLICATE_OR_REDUNDANT",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "two live declarations share key RAGE_USES_BONUS::"
-    },
-    {
-      "effectId": "c01f64239af7705d:rules:RAGE_USES_BONUS:-",
-      "feat": "Extra Rage",
-      "canonicalId": "c01f64239af7705d",
-      "carrier": "rules",
-      "type": "RAGE_USES_BONUS",
-      "contract": "RageEngine rule contract",
-      "consumerFunction": "getRageUsesPerDay",
-      "mechanicalFieldsUnread": [],
-      "scopeMetadataUnread": [],
-      "class": "DUPLICATE_OR_REDUNDANT",
-      "evidence": "STATIC",
-      "basis": "two live declarations share key RAGE_USES_BONUS::"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "4e57ee834c301ad8:resourceRules:carrier:-",

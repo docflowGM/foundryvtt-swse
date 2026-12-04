@@ -350,8 +350,7 @@
    "loadError": null,
    "featsAppendedWithPackRulesIntact": [
     "Controlled Rage",
-    "Dreadful Rage",
-    "Extra Rage"
+    "Dreadful Rage"
    ],
    "featsSuppliedIfPackRulesAbsent": [
     "Controlled Rage",
@@ -825,44 +824,44 @@
   "feats": 353,
   "byDisposition": {
    "IMPLEMENT": 106,
-   "KEEP": 185,
+   "KEEP": 186,
    "MANUAL": 8,
-   "MERGE": 34,
+   "MERGE": 33,
    "MIGRATE": 20
   },
   "withAnyPackCarrier": 341,
   "withPackRules": 127,
   "liveRuleBearing": 150,
-  "liveDuplicateRuleCarriers": 5,
-  "hookAddsRules": 46,
+  "liveDuplicateRuleCarriers": 4,
+  "hookAddsRules": 45,
   "structuralCertified": 9,
   "withNamedEngineConsumer": 110,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 185,
-   "DUPLICATED": 5,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 186,
+   "DUPLICATED": 4,
    "HOOK_DEPENDENT": 23,
    "INACTIVE_NO_READER": 53,
    "MANUAL_ADJUDICATED": 8,
    "PARTIAL_UNCONSUMED_DECLARATION": 79
   },
   "byVerification": {
-   "CONSISTENT_WITH_PRINT": 8,
+   "CONSISTENT_WITH_PRINT": 9,
    "DEFECT_CODE_TRACED": 1,
-   "DEFECT_CONFIRMED": 2,
+   "DEFECT_CONFIRMED": 1,
    "DUPLICATE_HARMLESS": 1,
    "RULES_QUESTION": 1,
    "UNVERIFIED": 340
   },
   "certification": {
-   "rulesPassProvisional": 9,
+   "rulesPassProvisional": 10,
    "schemaFailStatic": 229,
    "schemaPassStatic": 116,
-   "executionFail": 3,
-   "lifecycleFail": 5,
+   "executionFail": 2,
+   "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 475,
+   "effectsTotal": 474,
    "effectsWithUnreadFields": 246,
    "featsWithUnreadFields": 211,
    "featsWithoutAnyConsumerForSomeEffect": 185,
@@ -12568,14 +12567,10 @@
     "RAGE_USES_BONUS"
    ],
    "packRuleCount": 1,
-   "liveHookModules": [
-    "RageFeatNormalization.normalize"
-   ],
-   "liveRuleCount": 2,
-   "hookAddedRuleCount": 1,
-   "duplicateRuleKeys": [
-    "RAGE_USES_BONUS::"
-   ],
+   "liveHookModules": [],
+   "liveRuleCount": 1,
+   "hookAddedRuleCount": 0,
+   "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
@@ -12602,35 +12597,18 @@
       "value"
      ],
      "fieldsUnreadByContract": []
-    },
-    {
-     "effectId": "c01f64239af7705d:rules:RAGE_USES_BONUS:-",
-     "carrier": "rules",
-     "type": "RAGE_USES_BONUS",
-     "id": null,
-     "source": "registered-hook",
-     "contract": "RageEngine rule contract",
-     "owners": [
-      "scripts/engine/species/rage-engine.js"
-     ],
-     "consumerFunction": "getRageUsesPerDay",
-     "ownerHint": null,
-     "fieldsDeclared": [
-      "value"
-     ],
-     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "DUPLICATED",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "DEFECT_CONFIRMED",
-    "evidence": "Core Rulebook p.85 certified shape (+1 use per selection); embedded copy carries two RAGE_USES_BONUS rules, RageEngine sums them (trace #1)"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.85 certified shape (+1 use per selection). M0 found two RAGE_USES_BONUS rules summed (3); corrected in M1B-2a (approved ruling): feat-side hook guards by rule type, RageEngine counts one contribution per item instance (tests/feat-m1b-extra-rage.test.mjs; trace #1)"
    },
    "certification": {
-    "rulesCorrectness": "FAIL",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
-    "executionCorrectness": "FAIL",
-    "lifecycleCorrectness": "FAIL",
+    "executionCorrectness": "UNVERIFIED",
+    "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
    },
@@ -12640,8 +12618,9 @@
     ],
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
-    "dualPathRisk": "DUPLICATE_DECLARATION",
+    "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-m1b-extra-rage.test.mjs",
      "feat-mechanical-authority-trace.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
@@ -12658,13 +12637,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/species/rage-engine.js)",
-    "duplicate-rule regression pin"
+    "owner-engine behavior test (scripts/engine/species/rage-engine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "MERGE",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "registered hook appends a rule that duplicates a pack rule key (RAGE_USES_BONUS::); one authority must carry it",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },

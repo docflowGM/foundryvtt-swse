@@ -15,6 +15,19 @@
       "test": "feat-m1b-point-blank-shot.test.mjs",
       "certifiedIn": "M1B-1",
       "scope": "damage only; attack +1 is name-keyed pending ECG-002"
+    },
+    {
+      "feat": "Extra Rage",
+      "canonicalId": "c01f64239af7705d",
+      "carrier": "rules",
+      "selector": {
+        "type": "RAGE_USES_BONUS"
+      },
+      "contract": "RAGE",
+      "consumer": "RAGE",
+      "expected": "+1 daily Rage use per selection; one contribution per item instance; separate selections stack (Core Rulebook p.85; approved ruling)",
+      "test": "feat-m1b-extra-rage.test.mjs",
+      "certifiedIn": "M1B-2a"
     }
   ]
 }

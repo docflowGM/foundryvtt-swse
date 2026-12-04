@@ -12,19 +12,19 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 | With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | 341 |
 | With pack `abilityMeta.rules` | 127 |
 | Embedded copy carries rules after registered hooks | 150 |
-| Registered hook APPENDS rules to the pack's rules | 46 |
-| ...of which the embedded copy carries a duplicate rule key (type+id) | 5 |
+| Registered hook APPENDS rules to the pack's rules | 45 |
+| ...of which the embedded copy carries a duplicate rule key (type+id) | 4 |
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 475 effect entries; 211 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 185 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 104 are named by any test).
+Engine-contract evidence: 474 effect entries; 211 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 185 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 104 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 116, schema static fail 229 (declares a field its engine never reads, or no consumer); rules provisional pass 9; execution fail 3; lifecycle fail 5.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 116, schema static fail 229 (declares a field its engine never reads, or no consumer); rules provisional pass 10; execution fail 2; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 185 |
-| DUPLICATED | 5 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 186 |
+| DUPLICATED | 4 |
 | HOOK_DEPENDENT | 23 |
 | INACTIVE_NO_READER | 53 |
 | MANUAL_ADJUDICATED | 8 |
@@ -32,9 +32,9 @@ Four-condition certification (rules / schema / execution / lifecycle): **0 feats
 
 | Verification status | Feats |
 | --- | ---: |
-| CONSISTENT_WITH_PRINT | 8 |
+| CONSISTENT_WITH_PRINT | 9 |
 | DEFECT_CODE_TRACED | 1 |
-| DEFECT_CONFIRMED | 2 |
+| DEFECT_CONFIRMED | 1 |
 | DUPLICATE_HARMLESS | 1 |
 | RULES_QUESTION | 1 |
 | UNVERIFIED | 340 |
@@ -44,9 +44,9 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 | Proposed disposition | Feats |
 | --- | ---: |
 | IMPLEMENT | 106 |
-| KEEP | 185 |
+| KEEP | 186 |
 | MANUAL | 8 |
-| MERGE | 34 |
+| MERGE | 33 |
 | MIGRATE | 20 |
 
 Disposition legend: **KEEP** single declaration with consumers; **MERGE** two live authorities for one rule key; **MIGRATE** hook-only live rule to move into the canonical definition; **IMPLEMENT** declared with no literal consumer; **MANUAL** no mechanical carrier (adjudicated). RETIRE applies to hook modules (see the registered/unregistered table in the audit), not to feats.
@@ -77,7 +77,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | melee-close-combat-feat-normalization-hooks.js | yes | 0 | 0 | REVIEW: registered but stamps no rules in this harness (non-rule fields or context-gated); classify its non-rule stamps before any retirement |
 | mobility-positioning-feat-normalization-hooks.js | yes | 7 | 7 | MERGE/MIGRATE rules into the canonical definition, then retire |
 | pistoleer-normalization-hooks.js | yes | 1 | 1 | MERGE/MIGRATE rules into the canonical definition, then retire |
-| rage-feat-normalization-hooks.js | yes | 3 | 3 | MERGE/MIGRATE rules into the canonical definition, then retire |
+| rage-feat-normalization-hooks.js | yes | 2 | 3 | MERGE/MIGRATE rules into the canonical definition, then retire |
 | ranged-combat-feat-normalization-hooks.js | yes | 0 | 0 | REVIEW: registered but stamps no rules in this harness (non-rule fields or context-gated); classify its non-rule stamps before any retirement |
 | rebellion-combat-feat-normalization-hooks.js | no | 6 | 6 | HOLD: orphan; recover any unique mechanic via owner-approved IMPLEMENT/MIGRATE, never register as-is |
 | rebellion-species-skill-feat-normalization-hooks.js | no | 26 | 26 | HOLD: orphan; recover any unique mechanic via owner-approved IMPLEMENT/MIGRATE, never register as-is |
@@ -202,7 +202,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Experienced Medic | Clone Wars 29 | Trained in Treat Injury. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,targetCountFormula | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: skillUseRules (static scan; generic dispatch unproven) |
 | Expert Briber | Galaxy of Intrigue 27 | Charisma 13. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,dcModifier | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: skillUseRules (static scan; generic dispatch unproven) |
 | Expert Droid Repair | Clone Wars 29 | Trained in Mechanics. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,targetType,targetCountFormula | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: skillUseRules (static scan; generic dispatch unproven) |
-| Extra Rage | Core 85 | Rage species trait. | MERGE | DUPLICATED | DEFECT_CONFIRMED | rules | RageEngine rule contract | - | RageFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | registered hook appends a rule that duplicates a pack rule key (RAGE_USES_BONUS::); one authority must carry it |
+| Extra Rage | Core 85 | Rage species trait. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | rules | RageEngine rule contract | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Extra Second Wind | Core 85 | Trained in Endurance. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Far Shot | Core 85 | Point Blank Shot. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Fast Surge | Rebellion Era 29 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
