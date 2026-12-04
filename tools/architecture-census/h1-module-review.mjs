@@ -193,6 +193,13 @@ const CURATED = [
     question: 'Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions).'
   },
   {
+    id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
+    v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",
+    unique: 'mentor choose/change dialog for an actor (writes the live-read mentorOverride flag and emits swse:mentor:changed)',
+    question: 'Which surface should expose mentor selection (ProgressionShell mentor rail, actor sheet, or Holopad profile)? The backend (setMentorOverride + resolver) already exists, so integration is a UI placement decision only.'
+  },
+  {
     id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/automation/upkeep.js'],
     v2: 'n/a (no behavior to replace)',

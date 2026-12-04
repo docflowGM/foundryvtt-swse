@@ -6269,7 +6269,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6280,14 +6280,16 @@
    "review": {
     "purpose": "Mentor Selector UI Allows players to choose or change their mentor",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 2; settings registered: 0; component C139 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",
+    "uniqueBehaviorOrData": "mentor choose/change dialog for an actor (writes the live-read mentorOverride flag and emits swse:mentor:changed)",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-OVERRIDE-UI; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-MENTOR-OVERRIDE-UI",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Which surface should expose mentor selection (ProgressionShell mentor rail, actor sheet, or Holopad profile)? The backend (setMentorOverride + resolver) already exists, so integration is a UI placement decision only."
   },
   {
    "path": "scripts/engine/progression/contracts/content-contracts.js",
@@ -18950,9 +18952,9 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 188,
-  "INTEGRATE": 57,
+  "INTEGRATE": 58,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 13,
-  "UNREVIEWED": 156
+  "UNREVIEWED": 155
  }
 }

@@ -11,10 +11,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 188 |
-| INTEGRATE | 57 |
+| INTEGRATE | 58 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 13 |
-| UNREVIEWED | 156 |
+| UNREVIEWED | 155 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -37,7 +37,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (14)
+### R-NO-LIVE-EQUIVALENT (13)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/apps/modifier-inspector-app.js`
@@ -48,7 +48,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/core/effect-sanitizer.js`
 - `scripts/core/error-handler.js`
 - `scripts/core/flag-registry.js`
-- `scripts/engine/mentor/mentor-selector.js`
 - `scripts/engine/progression/hooks/immutability-hook.js`
 - `scripts/export/swse-export-model.js`
 - `scripts/ui/cursor-authority.js`
@@ -235,6 +234,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/feats/weapon-foundation-feat-normalization-hooks.js`
 - `scripts/engine/feats/weapon-leftover-feat-normalization-hooks.js`
 
+### R-INTEGRATE-MENTOR-OVERRIDE-UI (1)
+
+- `scripts/engine/mentor/mentor-selector.js`
+
 ### R-DUPLICATE-OF-LIVE (2)
 
 - `scripts/engine/progression/xp-constants.js`
@@ -406,7 +409,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-156 modules in 95 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+155 modules in 94 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -475,7 +478,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
 | C099 | 1 | customization | R1 | - / - | `engine/crafting/modification-intent-builder.js` |
 | C103 | 1 | abilities-effects | R1 | - / - | `engine/effects/modifiers/modifier-unification-schema.js` |
-| C139 | 1 | mentor-suggestion | R3 | init / MENTOR_DATA, SWSE | `engine/mentor/mentor-selector.js` |
 | C141 | 1 | progression | R1 | - / - | `engine/progression/forecast/build-signals-normalizer.js` |
 | C143 | 1 | progression | R2 | preDeleteItem, preUpdateItem / - | `engine/progression/hooks/immutability-hook.js` |
 | C144 | 1 | progression | R1 | - / - | `engine/progression/RuleEngine.js` |
@@ -519,7 +521,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/core/effect-sanitizer.js` (R2) — Effect Sanitizer Sanitizes ActiveEffect data to ensure compatibility with Foundry v13+ Removes invalid effect 
 - `scripts/core/error-handler.js` (R2) — Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge er
 - `scripts/core/flag-registry.js` (R2) — FlagRegistry — Centralized flag scope registration Ensures all document classes have the system flag scope reg
-- `scripts/engine/mentor/mentor-selector.js` (R3) — Mentor Selector UI Allows players to choose or change their mentor
 - `scripts/engine/progression/hooks/immutability-hook.js` (R2) — immutability-hook.js Enforce immutability rules for Force power items Rules: - Force Sensitivity-granted power
 - `scripts/export/swse-export-model.js` (R1) — Build a semantic, PDF-agnostic export model from a SWSE Actor. This is the authoritative representation of cha
 - `scripts/ui/cursor-authority.js` (R2) — cursor-authority.js Enforces SWSE cursor pack across all UI surfaces including the main board/canvas. Handles 
