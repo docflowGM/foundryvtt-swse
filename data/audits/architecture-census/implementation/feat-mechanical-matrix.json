@@ -845,15 +845,15 @@
    "PARTIAL_UNCONSUMED_DECLARATION": 79
   },
   "byVerification": {
-   "CONSISTENT_WITH_PRINT": 12,
+   "CONSISTENT_WITH_PRINT": 11,
    "DEFECT_CODE_TRACED": 1,
    "DEFECT_CONFIRMED": 1,
    "DUPLICATE_HARMLESS": 1,
-   "RULES_QUESTION": 1,
-   "UNVERIFIED": 337
+   "RULES_QUESTION": 5,
+   "UNVERIFIED": 334
   },
   "certification": {
-   "rulesPassProvisional": 13,
+   "rulesPassProvisional": 12,
    "schemaFailStatic": 229,
    "schemaPassStatic": 116,
    "executionFail": 2,
@@ -5327,11 +5327,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "CONSISTENT_WITH_PRINT",
-    "evidence": "Core Rulebook: -5 attack, +2 dice, autofire; pack rule matches; ammo and Str clauses FOUNDRY_TEST_REQUIRED"
+    "status": "RULES_QUESTION",
+    "evidence": "Core Rulebook: -5 attack, +2 dice, autofire; pack rule matches alone. Combined with Rapid Shot gives -7/+3 dice (print: extra damage does not stack): AUD-RQ-FEA-005 / ECG-004; ammo and Str clauses FOUNDRY_TEST_REQUIRED"
    },
    "certification": {
-    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
+    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
     "schemaCompliance": "FAIL_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -5553,11 +5553,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.82: +1 ranged attack after aiming. M1C: real resolver + production middleware; +1 only with aim, selection and a ranged weapon; live hook is a no-op for the shipped record"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -5597,7 +5597,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "14f0d916e9228368",
@@ -8346,11 +8346,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "RULES_QUESTION",
+    "evidence": "Core Rulebook p.84: after aiming, +1 weapon die; alone matches once (M1C test, with production middleware). Non-stacking with Rapid Shot/Burst Fire not enforced: AUD-RQ-FEA-005 / ECG-004"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -8390,7 +8390,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "6fb0f56dd9b9b75c",
@@ -18829,7 +18829,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "action-authority-groundwork.test.mjs"
+     "action-authority-groundwork.test.mjs",
+     "feat-m1c-core-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28246,11 +28247,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.87: charging, additional +2 melee attack and +1/2 level damage. M1C: real resolver + production middleware; only when charging, selected, melee"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -28290,7 +28291,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "e9d1e9099a3e4ecc",
@@ -29596,11 +29597,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "CONSISTENT_WITH_PRINT",
-    "evidence": "Core Rulebook: -2 attack, +1 die; pack rule matches; stacking/ammo FOUNDRY_TEST_REQUIRED"
+    "status": "RULES_QUESTION",
+    "evidence": "Core Rulebook p.88: -2 attack, +1 die; alone matches (M1C test). Printed non-stacking with Deadeye/Burst Fire extra damage is not enforced (combined probes stack): AUD-RQ-FEA-005 / ECG-004. Str<13 and ammo clauses FOUNDRY_TEST_REQUIRED"
    },
    "certification": {
-    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
+    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -29711,11 +29712,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "CONSISTENT_WITH_PRINT",
-    "evidence": "Core Rulebook: -2 attack, +1 die; pack rule matches"
+    "status": "RULES_QUESTION",
+    "evidence": "Core Rulebook p.88: -2 attack, +1 die; alone matches (M1C test). Printed non-stacking with Mighty Swing not enforced: AUD-RQ-FEA-005 / ECG-004"
    },
    "certification": {
-    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
+    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",

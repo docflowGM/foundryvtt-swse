@@ -1,5 +1,5 @@
 // Phase 5C-M1C — passive defense family (Improved Defenses, Martial Arts I-III; Thick Skin value only).
-// Executed through the REAL V2 path: PassiveAdapter -> ModifierEngine.aggregateAll -> DefenseCalculator.calculate (adjustments), plus
+// Executed through the REAL V2 path (with the production 'defense-feats' ModifierEngine contributor installed): PassiveAdapter -> ModifierEngine.aggregateAll -> DefenseCalculator.calculate (adjustments), plus
 // DefenseCalculator's PASSIVE/STATE defense reader. Printed rules (data/canonical/feats.json certified shapes):
 //   Improved Defenses (Core p.85): +1 Reflex, +1 Fortitude, +1 Will.
 //   Martial Arts I/II/III (Core p.86): +1 dodge bonus to Reflex each, stacking.
@@ -16,6 +16,8 @@ const P = await import('${new URL('./helpers/feat-v2-probes.mjs', import.meta.ur
 const { PassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js');
 const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js');
 const { DefenseCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js');
+globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; } };
+(await import('/systems/foundryvtt-swse/scripts/engine/feats/defense-feat-runtime-patches.js')).registerDefenseFeatRuntimePatches(); // production contributor
 const names = JSON.parse(process.argv[1]);
 const a = P.makeActor({ feats: names.map((n) => P.packFeat(n)) });
 a.system.attributes.dex = { base: 20, racial: 0, enhancement: 0, temp: 0 }; a.system.defenses = {}; a.system.conditionTrack = { current: 0 };

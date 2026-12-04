@@ -109,6 +109,32 @@
       "test": "feat-m1c-passive-defense-family.test.mjs",
       "certifiedIn": "M1C",
       "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
+    },
+    {
+      "feat": "Careful Shot",
+      "canonicalId": "62fdf44c56b24507",
+      "carrier": "rules",
+      "selector": {
+        "option": "carefulShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 ranged attack when aiming and selected; nothing otherwise (Core Rulebook p.82)",
+      "test": "feat-m1c-core-attack-options.test.mjs",
+      "certifiedIn": "M1C"
+    },
+    {
+      "feat": "Powerful Charge",
+      "canonicalId": "e73873cdc77a6451",
+      "carrier": "rules",
+      "selector": {
+        "option": "powerfulCharge"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 melee attack and +1/2 level damage when charging and selected (Core Rulebook p.87)",
+      "test": "feat-m1c-core-attack-options.test.mjs",
+      "certifiedIn": "M1C"
     }
   ]
 }

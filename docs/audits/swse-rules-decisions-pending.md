@@ -4615,3 +4615,26 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 - **Options:** none source-supported beyond the printed text; no interpretation is preferred. **Recommended ruling:** none.
 - **Implementation impact:** blocks changing `RAGE_ACTION_MODE` semantics or retiring the duplicate hook rule in the rage normalization hook only as far as the representation changes; the dormant duplicate hook rule (`activation: swift`) is separately an authority-consolidation item.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-005 — Rapid Shot / Deadeye / Burst Fire: "extra damage does not stack" (registered 2026-12-04)
+- **Decision ID:** AUD-RQ-FEA-005 · **Rules domain:** feats / attack options · **Features:** Rapid Shot, Deadeye, Burst Fire (and the Rapid
+  Strike / Mighty Swing pair worded the same way)
+- **Source:** Saga Edition Core Rulebook: Rapid Shot p.88, Deadeye p.84, Burst Fire (Core feat entry), Rapid Strike p.88. Certified shapes are in
+  `data/canonical/feats.json`.
+- **Evidence (paraphrased):** Rapid Shot and Deadeye each say their extra damage does not stack with each other's or with Burst Fire's extra
+  damage. Rapid Strike says it does not stack with Mighty Swing's extra damage.
+- **Confirmed behavior (offline, real CombatOptionResolver + combat-roll-math, pistol 3d6):**
+  - Each option alone matches print: Rapid Shot -2 and +1d6, Deadeye +1d6 after aiming, Burst Fire -5 and +2d6.
+  - Combined, everything stacks: Rapid Shot + Deadeye gives -2 and +2d6; Rapid Shot + Burst Fire gives -7 and +3d6.
+- **Unresolved question:** what "does not stack" means when both are chosen:
+  - Is the combination simply not selectable?
+  - Or can both be used, with all attack penalties applying but only one feat's extra damage (and if so, which one)?
+  - Separately, the attack resolver has no field to express exclusivity; that is engine contract gap ECG-004.
+- **Options (from the printed wording only):**
+  - (a) The options are mutually exclusive on one attack.
+  - (b) All selected penalties apply and only the largest extra-damage contribution applies.
+
+  **Recommended ruling:** none.
+- **Implementation impact:** Rapid Shot, Deadeye, Burst Fire, Rapid Strike and Mighty Swing stay uncertified for combined use. Their individual
+  behavior is pinned by `tests/feat-m1c-core-attack-options.test.mjs`.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

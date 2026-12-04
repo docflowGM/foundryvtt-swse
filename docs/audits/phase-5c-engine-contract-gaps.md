@@ -116,3 +116,12 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
 - **Impact:** Thick Skin is not added to the certified registry; it is mechanically correct in value but not certified for bonus type.
   Behavior differs only when an actor has two species-typed bonuses to the same defense.
 - **Decision authority:** project owner. **Resolution:** _pending_.
+
+## ECG-004 — Attack options have no exclusivity / non-stacking contract (Rapid Shot, Deadeye, Burst Fire, Rapid Strike, Mighty Swing)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (raised 2026-12-04, M1C). Its rules meaning is AUD-RQ-FEA-005 (DEFERRED_RULES_REVIEW).
+- **Evidence:** `CombatOptionResolver` sums every selected option's `attackModifier`, `damageDiceStepBonus` and `damageExtraWeaponDice`. Its
+  attack-option read-set has no field for exclusion or for highest-only extra damage. Probes: Rapid Shot + Deadeye gives +2d6, and Rapid
+  Shot + Burst Fire gives -7 and +3d6. Print says the extra damage does not stack.
+- **Why blocked:** any declaration would need a field the resolver does not read (Layer B rejects it), and the intended semantics need a
+  rules ruling first.
+- **Impact:** the individual options are correct and pinned. Combined use is not certified. No change made.
