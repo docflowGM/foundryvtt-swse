@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
@@ -133,10 +134,9 @@ console.log('  [1/4] sanity fixtures reproduce the certified pre-hotfix values (
 
 // ─── Register the hotfix, exactly as the real runtime does ────────────────
 
-const { registerArmorHydrationDefenseHotfix } = await import(
-  '/systems/foundryvtt-swse/scripts/patches/armor-hydration-defense-hotfix.js'
-);
-registerArmorHydrationDefenseHotfix();
+// E1: the hotfix module is retired (its Effect Builder partial is preloaded by scripts/load-templates.js, awaited at init).
+// The invariants below now hold against the canonical calculator alone.
+assert.ok(!fs.existsSync(new URL('../scripts/patches/armor-hydration-defense-hotfix.js', import.meta.url)), 'E1: hotfix module is gone');
 
 // ─── Required invariant: registering the hotfix must not change ───────────
 //     DefenseCalculator's output, across every certified domain.
