@@ -7,6 +7,7 @@
 // Usage: node tools/architecture-census/h1-module-review.mjs [--write]
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const LEDGER = 'data/audits/architecture-census/implementation/module-disposition-ledger.json';
 const EVIDENCE = 'data/audits/architecture-census/implementation/module-disposition-evidence.json';
@@ -141,6 +142,7 @@ for (const r of rows) {
 //   notLive      : the module is not reachable from index.js (always asserted)
 //   noLiveCode   : no live module references the module's path or imports it (comments excluded)
 //   replacement  : a live module that must exist (named V2 authority / duplicate)
+const sortKeys = (o) => Array.isArray(o) ? o.map(sortKeys) : (o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])])) : o);
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const CURATED = [
   {
@@ -201,7 +203,7 @@ const CURATED = [
   },
   {
     id: 'R-REPLACED-BY-MENTOR-RAIL', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
-    paths: ['scripts/mentor/mentor-guidance.js', 'scripts/utils/typing-animation.js', 'scripts/apps/mentor/mentor-suggestion-dialog.js', 'scripts/mentor/mentor-suggestion-dialog.js', 'scripts/mentor/mentor-suggestion-engine.js'],
+    paths: ['scripts/mentor/mentor-guidance.js', 'scripts/utils/typing-animation.js', 'scripts/apps/mentor/mentor-suggestion-dialog.js', 'scripts/mentor/mentor-suggestion-dialog.js', 'scripts/mentor/mentor-suggestion-engine.js', 'scripts/mentor/mentor-suggestion-json-loader.js'],
     replacement: 'scripts/apps/progression-framework/shell/mentor-rail.js',
     v2: 'ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller',
     unique: 'minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition',
@@ -217,6 +219,14 @@ const CURATED = [
     v2: "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
     unique: 'a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it',
     question: 'Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together.'
+  },
+  {
+    id: 'R-DATA-MIRRORED-IN-JSON', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/mentor/mentor-suggestion-data.js', 'scripts/mentor/mentor-personalities.js'],
+    dataMirror: { 'scripts/mentor/mentor-suggestion-data.js': { exportName: 'MENTOR_SUGGESTION_DIALOGUES', json: 'data/dialogue/mentor-suggestions/mentor-suggestion-dialogues.json', root: 'dialogues' }, 'scripts/mentor/mentor-personalities.js': { exportName: 'MENTOR_PERSONALITIES', json: 'data/dialogue/mentor-suggestions/mentor-personalities.json', root: 'personalities' } },
+    v2: 'the JSON mirrors under data/dialogue/mentor-suggestions/ hold the same content; the tool deep-compares each module export with its mirror on every run and fails if they diverge',
+    unique: 'none: the exported data is deep-equal to the retained JSON mirror (the dialogue content is preserved there); the module header itself calls the JS a compatibility fallback',
+    question: 'No consumer remains once the legacy mentor suggestion engine is retired; confirm no world macro imports these data modules.'
   },
   {
     id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
@@ -281,6 +291,12 @@ for (const g of CURATED) {
     if (g.id !== 'R-F4-GENERATION-HOLD') for (const f of live) if (stripComments(text.get(f) ?? '').includes(p.replace(/^scripts\//, '')) && f !== p) throw new Error(`live code references curated module ${p} from ${f}`);
   }
   if (g.replacement && !live.has(g.replacement)) throw new Error(`named replacement is not live: ${g.replacement}`);
+  for (const [mod, m] of Object.entries(g.dataMirror ?? {})) {
+    const mine = (await import(pathToFileURL(path.resolve(mod)).href))[m.exportName];
+    const mirror = JSON.parse(fs.readFileSync(m.json, 'utf8'));
+    const theirs = m.root ? mirror[m.root] : mirror;
+    if (JSON.stringify(sortKeys(mine)) !== JSON.stringify(sortKeys(theirs))) throw new Error(`data mirror diverges: ${mod} vs ${m.json}`);
+  }
 }
 const curatedByPath = new Map(CURATED.flatMap((g) => g.members.map((p) => [p, g])));
 

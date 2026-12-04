@@ -12,10 +12,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 188 |
 | INTEGRATE | 58 |
-| REPLACE | 11 |
+| REPLACE | 12 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
-| RETIRE | 13 |
-| UNREVIEWED | 144 |
+| RETIRE | 15 |
+| UNREVIEWED | 141 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -54,12 +54,13 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/ui/cursor-authority.js`
 - `scripts/visual/energy-shield-visual-service.js`
 
-### R-REPLACED-BY-MENTOR-RAIL (5)
+### R-REPLACED-BY-MENTOR-RAIL (6)
 
 - `scripts/apps/mentor/mentor-suggestion-dialog.js`
 - `scripts/mentor/mentor-guidance.js`
 - `scripts/mentor/mentor-suggestion-dialog.js`
 - `scripts/mentor/mentor-suggestion-engine.js`
+- `scripts/mentor/mentor-suggestion-json-loader.js`
 - `scripts/utils/typing-animation.js`
 
 ### R-INTEGRATE-PROGRESSION-CONTENT (17)
@@ -425,9 +426,14 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/generation/reward-package.js`
 - `scripts/generation/ship-names/ship-name-generator.js`
 
+### R-DATA-MIRRORED-IN-JSON (2)
+
+- `scripts/mentor/mentor-personalities.js`
+- `scripts/mentor/mentor-suggestion-data.js`
+
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-144 modules in 88 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+141 modules in 87 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -439,7 +445,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
 | C009 | 4 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
 | C016 | 4 | mentor-suggestion | R2b/R2/R1 | ready, createActor, updateActor, closeActorSheet / - | `engine/suggestion/ArchetypeEngineHooks.js` |
-| C017 | 3 | mentor-suggestion | R2b/R1 | - / - | `mentor/mentor-suggestion-engine.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C024 | 3 | talents | R3/R2b/R2 | createItem, updateItem, deleteItem / SWSETalentNormalizer | `infrastructure/hooks/talent-effects-hooks.js` |

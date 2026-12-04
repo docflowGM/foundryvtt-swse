@@ -17196,7 +17196,7 @@
    ],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17207,12 +17207,16 @@
    "review": {
     "purpose": "Mentor personality configuration. Extracted from scripts/mentor/mentor-suggestion-dialogues.js so the legacy public path can remain a small compatibility wrapper.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C017 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the JSON mirrors under data/dialogue/mentor-suggestions/ hold the same content; the tool deep-compares each module export with its mirror on every run and fails if they diverge",
+    "uniqueBehaviorOrData": "none: the exported data is deep-equal to the retained JSON mirror (the dialogue content is preserved there); the module header itself calls the JS a compatibility fallback",
+    "supportingEvidence": "rule R-DATA-MIRRORED-IN-JSON; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-DATA-MIRRORED-IN-JSON",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "No consumer remains once the legacy mentor suggestion engine is retired; confirm no world macro imports these data modules."
   },
   {
    "path": "scripts/mentor/mentor-reflective-dialog.js",
@@ -17266,7 +17270,7 @@
    ],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17277,12 +17281,16 @@
    "review": {
     "purpose": "Phase-indexed mentor suggestion dialogue templates. Extracted from scripts/mentor/mentor-suggestion-dialogues.js. This JS module remains as a compatibility fallback while JSON mirrors live under data/dialogue/mentor-suggestions/.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C017 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the JSON mirrors under data/dialogue/mentor-suggestions/ hold the same content; the tool deep-compares each module export with its mirror on every run and fails if they diverge",
+    "uniqueBehaviorOrData": "none: the exported data is deep-equal to the retained JSON mirror (the dialogue content is preserved there); the module header itself calls the JS a compatibility fallback",
+    "supportingEvidence": "rule R-DATA-MIRRORED-IN-JSON; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-DATA-MIRRORED-IN-JSON",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "No consumer remains once the legacy mentor suggestion engine is retired; confirm no world macro imports these data modules."
   },
   {
    "path": "scripts/mentor/mentor-suggestion-dialog.js",
@@ -17389,7 +17397,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17400,12 +17408,16 @@
    "review": {
     "purpose": "Mentor Suggestion JSON Loader Loads phase-indexed mentor suggestion/personality JSON mirrored under data/dialogue/mentor-suggestions/. This is intentionally separate from the structured mentor biography/advisory JSON under data/dialogue/men",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C017 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller",
+    "uniqueBehaviorOrData": "minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition",
+    "supportingEvidence": "rule R-REPLACED-BY-MENTOR-RAIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MENTOR-RAIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately."
   },
   {
    "path": "scripts/mentor/translation-presets.js",
@@ -18997,9 +19009,9 @@
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 188,
   "INTEGRATE": 58,
-  "REPLACE": 11,
+  "REPLACE": 12,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
-  "RETIRE": 13,
-  "UNREVIEWED": 144
+  "RETIRE": 15,
+  "UNREVIEWED": 141
  }
 }
