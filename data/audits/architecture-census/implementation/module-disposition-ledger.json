@@ -213,7 +213,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -224,12 +224,16 @@
    "review": {
     "purpose": "SWSE Mentor Suggestion Dialog Displays mentor-voiced suggestions during levelup with an \"Apply Suggestion\" button. Styled to match the rest of the levelup UI. Features typing animation for mentor text for immersion. AppV2-based implementati",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C049 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller",
+    "uniqueBehaviorOrData": "minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition",
+    "supportingEvidence": "rule R-REPLACED-BY-MENTOR-RAIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MENTOR-RAIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately."
   },
   {
    "path": "scripts/apps/modifier-inspector-app.js",
@@ -6996,7 +7000,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7007,12 +7011,16 @@
    "review": {
     "purpose": "MAIN ENTRY: checks \"is this talent pick legal?\"",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C144 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    "uniqueBehaviorOrData": "a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-TALENT-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together."
   },
   {
    "path": "scripts/engine/progression/talents/slot-validator.js",
@@ -7064,7 +7072,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7075,12 +7083,16 @@
    "review": {
     "purpose": "Talent Registry - UI facade over canonical TalentRegistry.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C145 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    "uniqueBehaviorOrData": "a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-TALENT-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together."
   },
   {
    "path": "scripts/engine/progression/talents/TalentNode.js",
@@ -7099,7 +7111,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7110,12 +7122,16 @@
    "review": {
     "purpose": "// ======================================================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C015 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    "uniqueBehaviorOrData": "a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-TALENT-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together."
   },
   {
    "path": "scripts/engine/progression/talents/TalentTreeGraph.js",
@@ -7136,7 +7152,7 @@
    ],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7147,12 +7163,16 @@
    "review": {
     "purpose": "Establish directional edges: If Talent A requires Talent B → B.unlocks.add(A), A.requires.add(B)",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C015 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    "uniqueBehaviorOrData": "a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-TALENT-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together."
   },
   {
    "path": "scripts/engine/progression/talents/TalentTreeRegistry.js",
@@ -7172,7 +7192,7 @@
    ],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7183,12 +7203,16 @@
    "review": {
     "purpose": "",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C015 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    "uniqueBehaviorOrData": "a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-TALENT-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together."
   },
   {
    "path": "scripts/engine/progression/talents/tree-unlock-manager.js",
@@ -7282,7 +7306,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7293,12 +7317,16 @@
    "review": {
     "purpose": "Accepts a Foundry Document and enriches its TalentNode prereq array.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C015 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    "uniqueBehaviorOrData": "a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-TALENT-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-TALENT-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together."
   },
   {
    "path": "scripts/engine/progression/validation/content-validator.js",
@@ -17094,7 +17122,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17105,12 +17133,16 @@
    "review": {
     "purpose": "Mentor Guidance System Displays mentor guidance when players navigate to character progression steps Features typing animation for immersive mentor text.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C044 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller",
+    "uniqueBehaviorOrData": "minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition",
+    "supportingEvidence": "rule R-REPLACED-BY-MENTOR-RAIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MENTOR-RAIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately."
   },
   {
    "path": "scripts/mentor/mentor-help-strings.js",
@@ -17267,7 +17299,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17278,12 +17310,16 @@
    "review": {
     "purpose": "SWSE Mentor Suggestion Dialog Displays mentor-voiced suggestions during levelup with an \"Apply Suggestion\" button. Styled to match the rest of the levelup UI. Features typing animation for mentor text for immersion. AppV2-based implementati",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C163 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller",
+    "uniqueBehaviorOrData": "minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition",
+    "supportingEvidence": "rule R-REPLACED-BY-MENTOR-RAIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MENTOR-RAIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately."
   },
   {
    "path": "scripts/mentor/mentor-suggestion-engine.js",
@@ -17309,7 +17345,7 @@
    ],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17320,12 +17356,16 @@
    "review": {
     "purpose": "SWSE Mentor Suggestion Engine Runtime functions for generating contextual mentor dialogue responses. Consumes JSON suggestion data first, with JS compatibility data as fallback.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C017 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller",
+    "uniqueBehaviorOrData": "minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition",
+    "supportingEvidence": "rule R-REPLACED-BY-MENTOR-RAIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MENTOR-RAIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately."
   },
   {
    "path": "scripts/mentor/mentor-suggestion-json-loader.js",
@@ -18816,7 +18856,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18827,12 +18867,16 @@
    "review": {
     "purpose": "SWSE Typing Animation Utility Provides typing animation effects for mentor dialogues and other text displays. Creates an immersive experience where text appears character-by-character.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C044 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller",
+    "uniqueBehaviorOrData": "minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition",
+    "supportingEvidence": "rule R-REPLACED-BY-MENTOR-RAIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MENTOR-RAIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately."
   },
   {
    "path": "scripts/utils/validation-utils.js",
@@ -18953,8 +18997,9 @@
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 188,
   "INTEGRATE": 58,
+  "REPLACE": 11,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 13,
-  "UNREVIEWED": 155
+  "UNREVIEWED": 144
  }
 }

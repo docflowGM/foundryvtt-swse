@@ -200,6 +200,25 @@ const CURATED = [
     question: 'Which surface should expose mentor selection (ProgressionShell mentor rail, actor sheet, or Holopad profile)? The backend (setMentorOverride + resolver) already exists, so integration is a UI placement decision only.'
   },
   {
+    id: 'R-REPLACED-BY-MENTOR-RAIL', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/mentor/mentor-guidance.js', 'scripts/utils/typing-animation.js', 'scripts/apps/mentor/mentor-suggestion-dialog.js', 'scripts/mentor/mentor-suggestion-dialog.js', 'scripts/mentor/mentor-suggestion-engine.js'],
+    replacement: 'scripts/apps/progression-framework/shell/mentor-rail.js',
+    v2: 'ProgressionShell MentorRail (own typewriter, non-blocking speech) driven by MentorRecommendationController and mentor-choice-reaction-router, which already honors the mentorGuidanceEnabled setting; the legacy popup listened for the swse:mentor:guidance hook, which has no live emitter, and the suggestion dialog/engine/typing helper have no live caller',
+    unique: 'minor: popup dialog presentation and a chat-card fallback when mentorGuidanceEnabled is false (V2 simply stays silent in that mode). The per-mentor dialogue DATA (mentor-suggestion-data.js, mentor-suggestion-json-loader.js, mentor-personalities.js, mentor-help-strings.js) is deliberately NOT included: it may be unique content and needs comparison with the JSON mirrors before any disposition',
+    question: 'Confirm the chat-card fallback for disabled guidance is not wanted; then the five modules can be retired as a set with the data modules reviewed separately.'
+  },
+  {
+    id: 'R-REPLACED-BY-CANONICAL-TALENT-REGISTRY', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: [
+      'scripts/engine/progression/talents/TalentNode.js', 'scripts/engine/progression/talents/TalentTreeGraph.js', 'scripts/engine/progression/talents/TalentTreeRegistry.js',
+      'scripts/engine/progression/talents/talent-registry-ui.js', 'scripts/engine/progression/RuleEngine.js', 'scripts/engine/progression/utils/PrerequisiteEnricher.js'
+    ],
+    replacement: 'scripts/registries/talent-registry.js',
+    v2: "these six files are the output of the one-off generator tools/scripts/generate-talent-backend.py (TalentNode, TalentTreeGraph, PrerequisiteEnricher, RuleEngine, TalentTreeRegistry, talent-registry-ui); the live authority is registries/talent-registry.js (canonical TalentRegistry) with the canonical prerequisite index/normalizer under engine/progression/prerequisites and the live chargen talent-tree graph renderer (utils/chargen-talent-tree-graph.js); none of the six names is imported by live code",
+    unique: 'a DAG-of-TalentNode prerequisite-qualification model (RuleEngine.qualifies) that the live prerequisite assessment already covers through canonical-prerequisite-index and the progression talent step; no live consumer and no test exercises it',
+    question: 'Confirm the generator script is no longer the intended way to produce a talent backend; then retire the six files and mark the script as development evidence together.'
+  },
+  {
     id: 'R-NOOP-STUB', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/automation/upkeep.js'],
     v2: 'n/a (no behavior to replace)',

@@ -12,9 +12,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 188 |
 | INTEGRATE | 58 |
+| REPLACE | 11 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 13 |
-| UNREVIEWED | 155 |
+| UNREVIEWED | 144 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -52,6 +53,14 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/export/swse-export-model.js`
 - `scripts/ui/cursor-authority.js`
 - `scripts/visual/energy-shield-visual-service.js`
+
+### R-REPLACED-BY-MENTOR-RAIL (5)
+
+- `scripts/apps/mentor/mentor-suggestion-dialog.js`
+- `scripts/mentor/mentor-guidance.js`
+- `scripts/mentor/mentor-suggestion-dialog.js`
+- `scripts/mentor/mentor-suggestion-engine.js`
+- `scripts/utils/typing-animation.js`
 
 ### R-INTEGRATE-PROGRESSION-CONTENT (17)
 
@@ -238,6 +247,15 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/engine/mentor/mentor-selector.js`
 
+### R-REPLACED-BY-CANONICAL-TALENT-REGISTRY (6)
+
+- `scripts/engine/progression/RuleEngine.js`
+- `scripts/engine/progression/talents/talent-registry-ui.js`
+- `scripts/engine/progression/talents/TalentNode.js`
+- `scripts/engine/progression/talents/TalentTreeGraph.js`
+- `scripts/engine/progression/talents/TalentTreeRegistry.js`
+- `scripts/engine/progression/utils/PrerequisiteEnricher.js`
+
 ### R-DUPLICATE-OF-LIVE (2)
 
 - `scripts/engine/progression/xp-constants.js`
@@ -409,7 +427,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-155 modules in 94 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+144 modules in 88 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -420,9 +438,8 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
 | C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
 | C009 | 4 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
-| C015 | 4 | progression | R2b/R1 | - / - | `engine/progression/talents/TalentTreeRegistry.js` |
 | C016 | 4 | mentor-suggestion | R2b/R2/R1 | ready, createActor, updateActor, closeActorSheet / - | `engine/suggestion/ArchetypeEngineHooks.js` |
-| C017 | 4 | mentor-suggestion | R2b/R1 | - / - | `mentor/mentor-suggestion-engine.js` |
+| C017 | 3 | mentor-suggestion | R2b/R1 | - / - | `mentor/mentor-suggestion-engine.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C024 | 3 | talents | R3/R2b/R2 | createItem, updateItem, deleteItem / SWSETalentNormalizer | `infrastructure/hooks/talent-effects-hooks.js` |
@@ -435,7 +452,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
 | C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
 | C042 | 2 | progression | R1 | - / - | `engine/progression/forecast/suggestion-context-adapter.js` |
-| C044 | 2 | mentor-suggestion, infrastructure | R2/R1 | swse:mentor:guidance, init / - | `mentor/mentor-guidance.js` |
 | C045 | 2 | ui-shell | R1/R2b | - / - | `ui/utils/RenderLifecycle.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
@@ -448,7 +464,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C041 | 1 | progression | R1 | - / - | `engine/progression/engine/tools/prestige-readiness.js` |
 | C047 | 1 | combat | R2b | - / - | `apps/damage-app.js` |
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
-| C049 | 1 | mentor-suggestion | R2b | - / - | `apps/mentor/mentor-suggestion-dialog.js` |
 | C050 | 1 | abilities-effects | R1 | - / - | `apps/modifier-inspector-app.js` |
 | C061 | 1 | progression | R1 | - / - | `apps/progression-framework/rollout/legacy-entry-point-manager.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
@@ -480,15 +495,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C103 | 1 | abilities-effects | R1 | - / - | `engine/effects/modifiers/modifier-unification-schema.js` |
 | C141 | 1 | progression | R1 | - / - | `engine/progression/forecast/build-signals-normalizer.js` |
 | C143 | 1 | progression | R2 | preDeleteItem, preUpdateItem / - | `engine/progression/hooks/immutability-hook.js` |
-| C144 | 1 | progression | R1 | - / - | `engine/progression/RuleEngine.js` |
-| C145 | 1 | progression | R1 | - / - | `engine/progression/talents/talent-registry-ui.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
 | C158 | 1 | infrastructure | R2 | renderActorDirectory / - | `infrastructure/hooks/directory-hooks.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
 | C162 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-reflective-dialog.js` |
-| C163 | 1 | mentor-suggestion | R2b | - / - | `mentor/mentor-suggestion-dialog.js` |
 | C165 | 1 | migration | R1 | - / - | `migration/armor-system-migration-v4.js` |
 | C166 | 1 | migration | R2b | - / - | `migrations/json-backed-ids-migration.js` |
 | C167 | 1 | migration | R2b | - / - | `migrations/phase5-compendium-heal.js` |
