@@ -63,4 +63,12 @@ assert.ok(fails({ ...entry, selector: { target: 'attack.bonus' } }).some((f) => 
 assert.ok(fails({ ...entry, selector: { target: 'damage.nothing' } }).some((f) => /exactly one generated declaration/.test(f)));
 assert.ok(V.checkRegistry(C, { entries: [entry, entry] }, pack, canonical).some((f) => /duplicate registry entry/.test(f)));
 
+// Route check: the named consumer must be the reader of the record's execution model (no dead or dual routing).
+const maId = [...canonical.values()].find((r) => r.displayName === 'Martial Arts I').canonicalId;
+const ma = { feat: 'Martial Arts I', canonicalId: maId, carrier: 'modifiers', selector: { target: 'defense.reflex' }, contract: 'modifiers', consumer: 'modifiers.defenseState', expected: '+1 dodge Reflex', test: 'phase-5c-ratchet-feat-contracts.test.mjs' };
+assert.deepEqual(fails(ma), [], 'PASSIVE/STATE defense record certified against the state reader');
+assert.ok(fails({ ...ma, consumer: 'modifiers.engine' }).some((f) => /requires PASSIVE\/MODIFIER/.test(f)), 'STATE record cannot claim the ModifierEngine passive pool');
+const idId = [...canonical.values()].find((r) => r.displayName === 'Improved Defenses').canonicalId;
+assert.ok(fails({ ...ma, feat: 'Improved Defenses', canonicalId: idId }).some((f) => /requires PASSIVE\/STATE/.test(f)), 'MODIFIER record cannot claim the state reader');
+
 console.log(`phase-5c ratchet Layer B OK (report: ${JSON.stringify(V.reportAll(C, pack).conforming)} conforming of ${V.reportAll(C, pack).declarations} shipped declarations)`);

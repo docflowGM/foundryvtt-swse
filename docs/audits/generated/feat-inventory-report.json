@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-12T17:49:38.271Z",
-  "gitCommit": "c0d008549bb52c9812d7eef2294c83d823c7bab7",
+  "generatedAt": "2026-12-04T18:49:54.564Z",
+  "gitCommit": "6a853878aa8acf7b3bee627a2b4e0abc21475ddc",
   "canonicalSource": "data/feat-catalog.json",
   "catalog": {
     "path": "data/feat-catalog.json",
     "count": 353,
-    "hash": "a44946418f305dcca25598f16062760ed12101f30a87dc2c40fbe53390881344"
+    "hash": "54ddd2d8f2ca833089f0fff4351d918acca9e7f5dcad488a77df142302614ae2"
   },
   "packSource": {
     "path": "packs/feats.db",
     "count": 353,
-    "hash": "2a8fbfd5e2c2d4c76735c2ede8871ffebb0275e0d3a7ff8b1a05657855e9ff4d"
+    "hash": "1087063aa1fbd810e28958ae66c8063e8825b9d8cc91c7cdd3de3dffa2b9b4b3"
   },
   "totals": {
     "statusCounts": {
@@ -296,6 +296,11 @@
     {
       "file": "docs/audits/attack-options-feat-implementation-addendum-2026-07-03.json",
       "name": "Improved Stun",
+      "occurrences": 1
+    },
+    {
+      "file": "docs/audits/class-phase-6c-starting-feats-features-ledger.json",
+      "name": "Delay Damage",
       "occurrences": 1
     },
     {

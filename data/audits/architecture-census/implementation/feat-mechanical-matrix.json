@@ -845,15 +845,15 @@
    "PARTIAL_UNCONSUMED_DECLARATION": 79
   },
   "byVerification": {
-   "CONSISTENT_WITH_PRINT": 9,
+   "CONSISTENT_WITH_PRINT": 12,
    "DEFECT_CODE_TRACED": 1,
    "DEFECT_CONFIRMED": 1,
    "DUPLICATE_HARMLESS": 1,
    "RULES_QUESTION": 1,
-   "UNVERIFIED": 340
+   "UNVERIFIED": 337
   },
   "certification": {
-   "rulesPassProvisional": 10,
+   "rulesPassProvisional": 13,
    "schemaFailStatic": 229,
    "schemaPassStatic": 116,
    "executionFail": 2,
@@ -867,7 +867,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 185,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 104
+   "featsWithATestNamingThem": 105
   },
   "paritySplit": {
    "equivalent": 12,
@@ -18698,11 +18698,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.85: +1 Reflex, Fortitude and Will. M1C: three untyped modifiers via PassiveAdapter -> ModifierEngine -> DefenseCalculator adjustments, +1 each, once; hp-recompute-hooks supplies them only when an item has no modifiers"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -18717,8 +18717,10 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-m1c-passive-defense-family.test.mjs",
      "galactic-profile-end-to-end.test.mjs",
-     "galactic-profile-mutation-plan.test.mjs"
+     "galactic-profile-mutation-plan.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -18740,7 +18742,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "ce473e52f90b160a",
@@ -22879,10 +22881,11 @@
      "source": "pack",
      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/abilities/passive/passive-adapter.js",
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -22901,11 +22904,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.86: one unarmed die step and +1 dodge Reflex. M1C: PASSIVE/STATE; Reflex +1 once, lost when flat-footed (established: v2 math-integrity ledger, Flat-Footed Reflex domain); orphan hook unregistered"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -22924,8 +22927,8 @@
     "testsNamingFeat": [
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "damage-modifier-ssot.test.mjs",
-     "feat-v2-contract-probes.test.mjs",
-     "flat-footed-dodge-bonus-authority.test.mjs"
+     "feat-m1c-passive-defense-family.test.mjs",
+     "feat-v2-contract-probes.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -22947,7 +22950,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "5bedd71f0eead6b9",
@@ -23015,10 +23018,11 @@
      "source": "pack",
      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/abilities/passive/passive-adapter.js",
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -23038,7 +23042,7 @@
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "CONSISTENT_WITH_PRINT",
-    "evidence": "Core Rulebook: one unarmed die step and +1 dodge Reflex; pack rule + modifier match; orphan hooks would duplicate if registered"
+    "evidence": "Core Rulebook p.86: one unarmed die step and +1 dodge Reflex (stacking); pack rule + modifier match; orphan hook unregistered. M1C: shipped PASSIVE/STATE so DefenseCalculator applies the dodge once and flat-footed strips it (tests/feat-m1c-passive-defense-family.test.mjs)"
    },
    "certification": {
     "rulesCorrectness": "PASS_PROVISIONAL_OCR",
@@ -23057,6 +23061,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-m1c-passive-defense-family.test.mjs",
      "feat-v2-contract-probes.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -23147,10 +23152,11 @@
      "source": "pack",
      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/abilities/passive/passive-adapter.js",
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -23169,11 +23175,11 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "CONSISTENT_WITH_PRINT",
+    "evidence": "Core Rulebook p.86: another unarmed die step and +1 dodge Reflex stacking with I and II. M1C: PASSIVE/STATE; I-III total +3 Reflex, all lost when flat-footed"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
     "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
@@ -23189,6 +23195,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-m1c-passive-defense-family.test.mjs",
      "feat-v2-contract-probes.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -23211,7 +23218,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "b531781f373c3031",
@@ -37666,7 +37673,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-m1c-passive-defense-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

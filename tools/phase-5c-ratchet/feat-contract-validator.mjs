@@ -71,6 +71,7 @@ export async function loadContracts() {
     consumers: {
       'modifiers.roll': 'CombatOptionResolver.collectModifierRollBonuses (combat-option-resolver.js)',
       'modifiers.engine': 'PassiveAdapter.handleModifier -> ModifierEngine._getPassiveModifiers / DefenseCalculator / DerivedCalculator',
+      'modifiers.defenseState': 'DefenseCalculator._getDefenseSourceProfile (PASSIVE/STATE defense modifiers) -> _sumPassiveStateDefenseModifiers (totals; dodge stripped when flat-footed)',
       ATTACK_OPTION: 'CombatOptionResolver._getAvailableAttackOptionsBase -> hydrateOption -> _collectAttackModifiersBase',
       RAGE: 'RageEngine (rage-engine.js)'
     }
@@ -151,6 +152,10 @@ export function checkRegistry(C, registry, pack, canonical) {
     const matches = selectEffect(record, entry);
     if (matches.length !== 1) { failures.push(`${label}: expected exactly one generated declaration, found ${matches.length}`); continue; }
     for (const p of validateDeclaration(C, entry.contract, matches[0])) failures.push(`${label}: ${p}`);
+    // Route check: the consumer must be the one that actually reads this record's execution model (no dual or dead routing).
+    const sub = record.system?.subType; const model = record.system?.executionModel;
+    if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);
+    if (entry.consumer === 'modifiers.defenseState' && !(model === 'PASSIVE' && sub === 'STATE' && [].concat(matches[0].target).every((t) => String(t).startsWith('defense')))) failures.push(`${label}: modifiers.defenseState requires PASSIVE/STATE and a defense target (record is ${model}/${sub})`);
   }
   return failures;
 }

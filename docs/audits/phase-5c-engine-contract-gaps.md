@@ -98,3 +98,21 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
   BAB 12 => 12".
 - Observation only (no ruling requested or implied): Power Blast ships `max: 99`, the arbitrary-constant form Layer B rejects for new
   certifications. It is outside ECG-001, and the spec pins its current behavior. Its printed cap has not been assessed in this workstream.
+
+## ECG-003 — "species" bonus type has no ModifierType (Thick Skin; Scion of Dorin)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (raised 2026-12-04, M1C). No data or engine change made.
+- **Feature / source:** Thick Skin, Rebellion Era Campaign Guide p.36. The certified shape in `data/canonical/feats.json` is "+2 species bonus
+  to Fortitude Defense" (Trandoshan prerequisite). Scion of Dorin also ships a `type: "species"` Fortitude modifier (+5); it was not
+  source-reviewed in this batch.
+- **Confirmed behavior (offline, real engines):** Thick Skin gives exactly +2 Fortitude, once, through PassiveAdapter → ModifierEngine →
+  DefenseCalculator (`tests/feat-m1c-passive-defense-family.test.mjs`). The value and target match the printed rule.
+- **Gap:** `ModifierType` (protected `ModifierTypes.js`) has no `species` member; `species` exists only as a `ModifierSource`. Thick Skin
+  therefore ships `untyped` (stacks with everything). Scion of Dorin ships the non-vocabulary `species`, which `getStackingRule` treats as the
+  `'stack'` fallback, so it behaves the same. Layer B already rejects Scion of Dorin's declaration ("not a ModifierType").
+- **Why blocked:** typing the bonus faithfully needs a new ModifierType and a stacking rule. Both are protected V2 contract changes, and the
+  stacking semantics of species bonuses are a rules question this workstream may not settle.
+- **Options (no recommendation):** (a) leave both untyped/stacking (current behavior); (b) add `ModifierType.SPECIES` with a stacking rule the
+  owner specifies, then retype both records feat-side.
+- **Impact:** Thick Skin is not added to the certified registry; it is mechanically correct in value but not certified for bonus type.
+  Behavior differs only when an actor has two species-typed bonuses to the same defense.
+- **Decision authority:** project owner. **Resolution:** _pending_.

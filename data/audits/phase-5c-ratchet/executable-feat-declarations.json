@@ -28,6 +28,87 @@
       "expected": "+1 daily Rage use per selection; one contribution per item instance; separate selections stack (Core Rulebook p.85; approved ruling)",
       "test": "feat-m1b-extra-rage.test.mjs",
       "certifiedIn": "M1B-2a"
+    },
+    {
+      "feat": "Improved Defenses",
+      "canonicalId": "f8e2a30390d870e7",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.engine",
+      "expected": "+1 untyped Reflex Defense, applied once (Core Rulebook p.85)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C"
+    },
+    {
+      "feat": "Improved Defenses",
+      "canonicalId": "f8e2a30390d870e7",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.fortitude"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.engine",
+      "expected": "+1 untyped Fortitude Defense, applied once (Core Rulebook p.85)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C"
+    },
+    {
+      "feat": "Improved Defenses",
+      "canonicalId": "f8e2a30390d870e7",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.will"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.engine",
+      "expected": "+1 untyped Will Defense, applied once (Core Rulebook p.85)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C"
+    },
+    {
+      "feat": "Martial Arts I",
+      "canonicalId": "92f927c92ded9fcf",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.defenseState",
+      "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
+    },
+    {
+      "feat": "Martial Arts II",
+      "canonicalId": "5bedd71f0eead6b9",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.defenseState",
+      "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
+    },
+    {
+      "feat": "Martial Arts III",
+      "canonicalId": "97dbebe63aa6af79",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.defenseState",
+      "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here"
     }
   ]
 }

@@ -29,7 +29,10 @@ const VERIFIED = {
   'Rapid Strike': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 attack, +1 die; pack rule matches' },
   'Burst Fire': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -5 attack, +2 dice, autofire; pack rule matches; ammo and Str clauses FOUNDRY_TEST_REQUIRED' },
   'Dual Weapon Mastery II': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 instead of -10 full-attack penalty; implemented name-keyed in scripts/combat/multi-attack.js getDualWeaponPenalty; hook rule DUAL_WEAPON_MASTERY_PENALTY has no reader' },
-  'Martial Arts II': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: one unarmed die step and +1 dodge Reflex; pack rule + modifier match; orphan hooks would duplicate if registered' },
+  'Martial Arts II': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.86: one unarmed die step and +1 dodge Reflex (stacking); pack rule + modifier match; orphan hook unregistered. M1C: shipped PASSIVE/STATE so DefenseCalculator applies the dodge once and flat-footed strips it (tests/feat-m1c-passive-defense-family.test.mjs)' },
+  'Martial Arts I': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.86: one unarmed die step and +1 dodge Reflex. M1C: PASSIVE/STATE; Reflex +1 once, lost when flat-footed (established: v2 math-integrity ledger, Flat-Footed Reflex domain); orphan hook unregistered' },
+  'Martial Arts III': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.86: another unarmed die step and +1 dodge Reflex stacking with I and II. M1C: PASSIVE/STATE; I-III total +3 Reflex, all lost when flat-footed' },
+  'Improved Defenses': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.85: +1 Reflex, Fortitude and Will. M1C: three untyped modifiers via PassiveAdapter -> ModifierEngine -> DefenseCalculator adjustments, +1 each, once; hp-recompute-hooks supplies them only when an item has no modifiers' },
 };
 const CARRIER_OWNER_HINT = { modifiers: 'ModifierEngine', skillCheckBonuses: 'SkillFeatResolver', skillRerolls: 'SkillFeatResolver', resourceRules: 'MetaResourceFeatResolver / resource adapters', actionRules: 'combat action eligibility / reaction engine', reactionRules: 'reaction engine', conditionalDefenseBonuses: 'ForceExecutor' };
 
