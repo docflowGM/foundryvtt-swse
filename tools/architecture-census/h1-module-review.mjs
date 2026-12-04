@@ -1,0 +1,295 @@
+#!/usr/bin/env node
+// PKG-H1: evidence-based review of the 475-module disposition ledger. READ-ONLY with respect to scripts/: it never deletes or edits a module. It (1) recomputes static
+// reachability from index.js, (2) gathers per-module evidence (live reachability, registrations, globals, hooks, settings, mutations, export-name collisions with live
+// modules), (3) groups modules into import components, and (4) applies explicit, documented rules to record a PROPOSED disposition with a rule id. D-2 applies: no rule
+// authorizes deletion; `RETIRE` here means "proposed for retirement after the owner confirms", and a module only gets a disposition when a rule's evidence is conclusive.
+// Modules that need a product/rules decision or a functionality comparison keep UNREVIEWED and are listed in the review queue with the exact question.
+// Usage: node tools/architecture-census/h1-module-review.mjs [--write]
+import fs from 'node:fs';
+import path from 'node:path';
+
+const LEDGER = 'data/audits/architecture-census/implementation/module-disposition-ledger.json';
+const EVIDENCE = 'data/audits/architecture-census/implementation/module-disposition-evidence.json';
+const REPORT = 'docs/audits/h1-module-disposition-review.md';
+const ledger = JSON.parse(fs.readFileSync(LEDGER, 'utf8'));
+const rows = ledger.rows;
+const byPath = new Map(rows.map((r) => [r.path, r]));
+
+// ---- file universe ---------------------------------------------------------------------------------------------------------------------------------------
+const scriptFiles = [];
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    if (['node_modules', '.git', 'packs', 'assets'].includes(e.name)) continue;
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p); else if (/\.(js|mjs)$/.test(e.name)) scriptFiles.push(p.replace(/^\.\//, ''));
+  }
+})('.');
+const text = new Map(scriptFiles.map((f) => [f, fs.readFileSync(f, 'utf8')]));
+
+// ---- static reachability from index.js (static + literal dynamic imports) --------------------------------------------------------------------------------
+const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g;
+const resolve = (spec, from) => (spec.startsWith('/systems/foundryvtt-swse/') ? spec.slice('/systems/foundryvtt-swse/'.length) : spec.startsWith('.') ? path.normalize(path.join(path.dirname(from), spec)) : null);
+const live = new Set();
+const stack = ['index.js'];
+while (stack.length) {
+  const f = stack.pop();
+  if (live.has(f) || !text.has(f)) continue;
+  live.add(f);
+  for (const m of text.get(f).matchAll(IMPORT)) { const r = resolve(m[1] ?? m[2] ?? m[3] ?? '', f); if (r && r.endsWith('.js')) stack.push(r); }
+}
+
+// ---- hooks fired by live code (custom hook names only) ------------------------------------------------------------------------------------------------------
+const FOUNDRY_CORE_HOOKS = new Set('init setup ready canvasReady createActor updateActor deleteActor preCreateActor preUpdateActor createItem updateItem deleteItem preCreateItem preUpdateItem createChatMessage preCreateChatMessage renderChatMessage renderChatMessageHTML renderApplicationV2 renderApplication renderActorSheet renderItemSheet updateCombat combatStart combatTurn combatRound combatTurnChange combatRoundChange deleteCombat createCombatant preCreateCombatant updateToken createToken deleteToken updateCombatant closeActorSheet chatMessage error getActorDirectoryEntryContext renderActorDirectory renderSidebarTab updateSetting userConnected createActiveEffect deleteActiveEffect updateActiveEffect preCreateActiveEffect combatEnd updateScene canvasInit renderSettings getSceneControlButtons renderTokenHUD preDeleteItem preDeleteActor renderDocumentSheetV2 preRenderApplicationV2'.split(' '));
+const firedByLive = new Set();
+for (const f of live) for (const m of (text.get(f) ?? '').matchAll(/Hooks\.(?:call|callAll)\(\s*['"`]([^'"`]+)/g)) firedByLive.add(m[1]);
+
+// ---- export-name collisions with live modules -------------------------------------------------------------------------------------------------------------
+const defs = new Map();
+for (const [f, t] of text) {
+  if (!f.startsWith('scripts/')) continue;
+  for (const m of t.matchAll(/export\s+(?:default\s+)?(?:async\s+)?(?:class|function\*?|const|let|var)\s+([A-Za-z_$][\w$]*)/g)) {
+    if (!defs.has(m[1])) defs.set(m[1], []);
+    defs.get(m[1]).push(f);
+  }
+}
+
+// ---- import components ------------------------------------------------------------------------------------------------------------------------------------
+const parent = new Map(rows.map((r) => [r.path, r.path]));
+const find = (x) => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
+for (const r of rows) for (const i of r.importers) if (byPath.has(i)) parent.set(find(i), find(r.path));
+const comps = new Map();
+for (const r of rows) { const k = find(r.path); if (!comps.has(k)) comps.set(k, []); comps.get(k).push(r.path); }
+const compOf = new Map();
+let ci = 0;
+for (const members of [...comps.values()].sort((a, b) => b.length - a.length || a[0].localeCompare(b[0]))) {
+  ci++;
+  const roots = members.filter((p) => !byPath.get(p).importers.some((i) => byPath.has(i)));
+  for (const m of members) compOf.set(m, { id: `C${String(ci).padStart(3, '0')}`, size: members.length, roots });
+}
+
+// ---- live-equivalent probes (reproducible): for modules with unique player-facing behavior, does ANY live module contain the distinguishing hook/identifier? ------------
+const PROBES = {
+  'scripts/chat/chat-commands.js': /Hooks\.on\(\s*['"]chatMessage['"]/,
+  'scripts/combat/combat-automation.js': /Hooks\.(?:on|once)\(\s*['"]combatStart['"]/,
+  'scripts/core/effect-sanitizer.js': /EffectSanitizer|sanitiz\w*Effect|preCreateActiveEffect/,
+  'scripts/core/error-handler.js': /Hooks\.on\(\s*['"]error['"]/,
+  'scripts/core/flag-registry.js': /FlagRegistry/,
+  'scripts/ui/cursor-authority.js': /cursor-authority|cursorAuthority/,
+  'scripts/components/condition-track.js': /ConditionTrackComponent|components\/condition-track/,
+  'scripts/components/combat-action-bar.js': /CombatActionBar|combat-action-bar/,
+  'scripts/apps/modifier-inspector-app.js': /ModifierInspector/,
+  'scripts/apps/house-rules-app.js': /HouseRulesApp|house-rules-app/,
+  'scripts/engine/mentor/mentor-selector.js': /MentorSelector|mentor-selector/,
+  'scripts/export/swse-export-model.js': /swse-export-model|buildExportModel|SWSEExport/,
+  'scripts/apps/xp-calculator.js': /XPCalculator|XpCalculator|xp-calculator/,
+  'scripts/apps/damage-app.js': /DamageApp|damage-app/,
+  'scripts/visual/energy-shield-visual-service.js': /EnergyShieldVisual|shieldAura/,
+  'scripts/engine/progression/hooks/immutability-hook.js': /immutability-hook|ImmutabilityHook/,
+  'scripts/infrastructure/hooks/directory-hooks.js': /directory-hooks|renderActorDirectory/,
+  'scripts/automation/upkeep.js': /SWSE_UPKEEP/,
+  'scripts/engine/abilities/AbilityExecutionRouter.js': /AbilityExecutionRouter/,
+  'scripts/engine/chargen/CharacterGenerationEngine.js': /CharacterGenerationEngine/,
+  'scripts/houserules/houserule-flanking.js': /flankingEnabled|getFlankingBonus/,
+  'scripts/houserules/houserule-condition-track.js': /ConditionTrackRules|conditionTrack/,
+  'scripts/houserules/houserule-healing.js': /HealingRules/,
+  'scripts/infrastructure/hooks/talent-effects-hooks.js': /talent-effects-hooks|SWSETalentNormalizer/
+};
+function probeFor(p) {
+  const re = PROBES[p];
+  if (!re) return null;
+  const hits = [...live].filter((f) => f !== p && re.test(text.get(f) ?? ''));
+  return { pattern: String(re), liveHits: hits.length, examples: hits.slice(0, 3) };
+}
+
+// ---- per-module evidence ----------------------------------------------------------------------------------------------------------------------------------
+const evidence = {};
+for (const r of rows) {
+  const src = text.get(r.path) ?? '';
+  const base = path.basename(r.path);
+  const stringRefs = [];
+  for (const [f, t] of text) if (f !== r.path && (t.includes(r.path) || t.includes(`/${base}`)) && !f.startsWith('tests/')) stringRefs.push(f);
+  const collisions = {};
+  for (const e of r.exports ?? []) {
+    if (e.length < 4 || e === 'default') continue;
+    const lv = (defs.get(e) ?? []).filter((d) => live.has(d) && d !== r.path);
+    if (lv.length) collisions[e] = lv.slice(0, 2);
+  }
+  evidence[r.path] = {
+    component: compOf.get(r.path).id,
+    componentSize: compOf.get(r.path).size,
+    componentRoots: compOf.get(r.path).roots,
+    live: live.has(r.path),
+    liveImporters: r.importers.filter((i) => live.has(i)),
+    testImporters: r.importers.filter((i) => i.startsWith('tests/')).length,
+    toolImporters: r.importers.filter((i) => i.startsWith('tools/')).length,
+    runtimeStringRefs: stringRefs.filter((f) => live.has(f)).slice(0, 4),
+    hooks: [...src.matchAll(/Hooks\.(?:on|once)\(\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]),
+    globals: [...new Set([...src.matchAll(/(?:globalThis|window)\.([A-Za-z_]\w*)\s*=/g)].map((m) => m[1]).concat([...src.matchAll(/game\.swse\.([A-Za-z_]\w*)\s*=/g)].map((m) => `game.swse.${m[1]}`)))],
+    settingsRegistered: (src.match(/game\.settings\.register\(/g) ?? []).length,
+    documentMutations: (src.match(/\.(update|updateEmbeddedDocuments|createEmbeddedDocuments|deleteEmbeddedDocuments|setFlag|unsetFlag)\(/g) ?? []).length,
+    deadHooks: [...src.matchAll(/Hooks\.(?:on|once)\(\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]).filter((h) => !FOUNDRY_CORE_HOOKS.has(h) && !firedByLive.has(h)),
+    exportNameCollisionsWithLive: collisions,
+    liveEquivalentProbe: probeFor(r.path),
+    deprecatedHeader: /deprecated[\s\S]{0,40}(wrapper|shim)|compatibility (wrapper|shim)/i.test(src.slice(0, 1200)),
+    reexportOnly: /^\s*export\s*(\{[^}]*\}|\*)\s*from/m.test(src) && r.sloc <= 40
+  };
+}
+
+// ---- rules ------------------------------------------------------------------------------------------------------------------------------------------------
+const RULES = [
+  {
+    id: 'R-FEAT-UNREGISTERED',
+    when: (r, e) => /^scripts\/engine\/feats\/.*(normalization-hooks|runtime-patches|schema-default-hooks)\.js$/.test(r.path) && !e.live,
+    out: () => ({
+      proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'HIGH', ownerDecision: true,
+      v2: 'none identified; pack data (packs/feats.db abilityMeta.rules) is the only runtime representation of these feats today',
+      unique: 'stamps/applies feat rule shapes (see docs/audits/feat-hook-registration-evidence.md); registering it would change runtime behavior',
+      question: 'Is this feat module intentionally unregistered (superseded) or an omission from register-feat-runtime.js? Registration is a feat-authority decision (AUD-RQ-FEA-003).'
+    })
+  },
+  {
+    id: 'R-COMPAT-WRAPPER',
+    when: (r, e) => e.deprecatedHeader && r.sloc <= 40 && !e.live,
+    out: (r) => ({
+      proposed: 'RETIRE', confidence: 'MEDIUM', ownerDecision: /scripts\/apps\/customization\//.test(r.path),
+      v2: 'delegates to the module named in its own header (header and sub-40-line body read by the rule)',
+      unique: 'none: the file only re-exports or delegates; no unique data or behavior (D-2 completeness check recorded by rule)',
+      question: 'Confirm no world macro/module imports it (needs a Foundry-world check) before any deletion; deletion is never performed by this tool.'
+    })
+  },
+  {
+    id: 'R-UNIMPORTED-BARREL',
+    when: (r, e) => !e.live && r.sloc <= 15 && /^\s*export\s*(\{[^}]*\}|\*)\s*from/m.test(text.get(r.path) ?? '') && r.importers.length === 0,
+    out: () => ({
+      proposed: 'RETIRE', confidence: 'MEDIUM', ownerDecision: false,
+      v2: 'the modules it re-exports are importable directly',
+      unique: 'none: a re-export barrel with no importer holds no behavior or data',
+      question: 'Confirm no external macro imports the barrel before deletion; deletion is never performed by this tool.'
+    })
+  },
+  {
+    id: 'R-DEV-DIAGNOSTIC',
+    when: (r, e) => !e.live && (r.domain === 'dev-tooling' || /\/(debug|dev)\//.test(r.path) || /(verify-|reason-inspector|diagnostic|forensic|instrumentation|-audit|auditor|test-harness|damage-engine-test|phase-\d+-)/i.test(path.basename(r.path)) || /^scripts\/(governance\/sentinel|engine\/integrity|ui\/repair|governance\/integrity)\//.test(r.path)),
+    out: () => ({
+      proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+      v2: 'n/a (developer/diagnostic utility, not a player-facing feature)',
+      unique: 'diagnostic or audit logic only; not wired into the runtime, so retention has no runtime effect',
+      question: null
+    })
+  },
+  {
+    id: 'R-NO-LIVE-EQUIVALENT',
+    when: (r, e) => !e.live && e.liveEquivalentProbe && e.liveEquivalentProbe.liveHits === 0,
+    out: () => ({
+      proposed: null, confidence: null, ownerDecision: true,
+      v2: 'NONE FOUND by probe (no live module contains the distinguishing hook/identifier)',
+      unique: 'POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)',
+      question: 'Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.',
+      keepUnreviewed: true
+    })
+  },
+  {
+    id: 'R-LIVE-EQUIVALENT-CANDIDATE',
+    when: (r, e) => !e.live && e.liveEquivalentProbe && e.liveEquivalentProbe.liveHits > 0,
+    out: (r, e) => ({
+      proposed: null, confidence: null, ownerDecision: false,
+      v2: `candidate live modules: ${e.liveEquivalentProbe.examples.join(', ')} (probe ${e.liveEquivalentProbe.pattern}); a behavior comparison is still required`,
+      unique: 'unverified',
+      question: 'Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.',
+      keepUnreviewed: true
+    })
+  },
+  {
+    id: 'R-TESTED-UNWIRED-FEATURE',
+    when: (r, e) => !e.live && r.class === 'R4' && (e.testImporters > 0 || r.testsDirect > 0),
+    out: () => ({
+      proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+      v2: 'none identified; imported only by tests (and tools), never by a runtime module',
+      unique: 'implemented and offline-tested but unwired; wiring or superseding it is a product decision',
+      question: 'Is this feature intended to ship (wire it) or superseded (name the V2 equivalent)? Retain until answered.'
+    })
+  }
+];
+const queue = [];
+for (const r of rows) {
+  const e = evidence[r.path];
+  const rule = RULES.find((x) => x.when(r, e));
+  const out = rule?.out(r, e);
+  const keep = out?.keepUnreviewed === true;
+  const consumers = `live importers: ${e.liveImporters.length}; tests: ${e.testImporters}; tools: ${e.toolImporters}; runtime string refs: ${e.runtimeStringRefs.length}; hooks: ${e.hooks.length}; globals: ${e.globals.length}; settings registered: ${e.settingsRegistered}; component ${e.component} (${e.componentSize} modules)`;
+  r.review = {
+    purpose: r.purposeHint ?? null,
+    consumersAndRegistrations: consumers,
+    v2Equivalent: out?.v2 ?? null,
+    uniqueBehaviorOrData: out?.unique ?? null,
+    supportingEvidence: out ? `rule ${rule.id}; static reachability from index.js: ${e.live ? 'LIVE' : 'NOT LIVE'}; see module-disposition-evidence.json` : `static reachability: ${e.live ? 'LIVE' : 'NOT LIVE'}; no rule conclusive`,
+    regressionRisk: out ? (out.ownerDecision ? 'requires owner decision before any change' : 'none from retention') : 'UNASSESSED (functionality comparison required)'
+  };
+  delete r.dispositionRule; delete r.dispositionConfidence; delete r.ownerDecisionRequired; delete r.executionAuthorized; delete r.ownerQuestion; delete r.reviewQueue;
+  if (out && !keep) {
+    r.disposition = out.proposed; r.dispositionRule = rule.id; r.dispositionConfidence = out.confidence; r.ownerDecisionRequired = out.ownerDecision; r.executionAuthorized = false;
+    if (out.question) r.ownerQuestion = out.question;
+  } else { r.disposition = 'UNREVIEWED'; r.reviewQueue = true; if (out?.question) r.ownerQuestion = out.question; if (out?.v2) r.review.v2Equivalent = out.v2; if (rule) r.dispositionRule = rule.id; queue.push(r); }
+}
+ledger.note = 'Evidence review (PKG-H1). Dispositions are PROPOSED and never authorize deletion (D-2); executionAuthorized is false everywhere. UNREVIEWED rows need a functionality comparison or a product decision and are listed in docs/audits/h1-module-disposition-review.md.';
+ledger.reviewSummary = Object.fromEntries([...new Set(rows.map((r) => r.disposition))].sort().map((d) => [d, rows.filter((r) => r.disposition === d).length]));
+
+// ---- report -----------------------------------------------------------------------------------------------------------------------------------------------
+const L = [];
+L.push('# PKG-H1 — module disposition review (evidence)'); L.push('');
+L.push('Generated by `tools/architecture-census/h1-module-review.mjs --write`. Read-only toward `scripts/`: no module is deleted or edited. Every disposition is a PROPOSAL (`executionAuthorized: false`); D-2 forbids deletion on zero references alone and requires a feature-completeness review, which this report starts but does not finish for the UNREVIEWED queue. Per-module evidence is in `module-disposition-evidence.json`; the ledger rows carry the recorded `review` fields.'); L.push('');
+L.push('## Independently recomputed reachability'); L.push('');
+const nLive = rows.filter((r) => live.has(r.path)).length;
+L.push(`Static + literal-dynamic import walk from \`index.js\` (the only \`esmodules\` entry of \`system.json\`) reaches ${live.size} modules; **${nLive} of the 475 ledger modules are reachable**, ${nLive === 0 ? 'confirming the census' : 'differing from the census'}. Non-literal dynamic imports exist in \`effect-resolver.js\` (\`handlerPath\` from world data, cannot be evaluated offline), \`ability-evidence-wiring.js\` and \`archetype-registry.js\` (template paths to non-ledger modules).`); L.push('');
+L.push('## Recorded dispositions'); L.push('');
+L.push('| Disposition | Modules |'); L.push('| --- | ---: |');
+for (const [d, n] of Object.entries(ledger.reviewSummary)) L.push(`| ${d} | ${n} |`);
+L.push('');
+const byRule = {};
+for (const r of rows) if (r.dispositionRule) (byRule[r.dispositionRule] ??= []).push(r.path);
+for (const [rule, ps] of Object.entries(byRule)) { L.push(`### ${rule} (${ps.length})`); L.push(''); for (const p of ps) L.push(`- \`${p}\``); L.push(''); }
+L.push('## Review queue (UNREVIEWED: functionality comparison or product decision required)'); L.push('');
+const qByComp = new Map();
+for (const r of queue) { const k = evidence[r.path].component; if (!qByComp.has(k)) qByComp.set(k, []); qByComp.get(k).push(r); }
+L.push(`${queue.length} modules in ${qByComp.size} import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*`); L.push('');
+L.push('| Component | Modules | Domain | Class | Hooks / globals | Roots |'); L.push('| --- | ---: | --- | --- | --- | --- |');
+for (const [id, rs] of [...qByComp].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))) {
+  const doms = [...new Set(rs.map((r) => r.domain))].join(', ');
+  const cls = [...new Set(rs.map((r) => r.class))].join('/');
+  const hooks = [...new Set(rs.flatMap((r) => evidence[r.path].hooks))].slice(0, 4).join(', ');
+  const globals = [...new Set(rs.flatMap((r) => evidence[r.path].globals))].slice(0, 3).join(', ');
+  L.push(`| ${id} | ${rs.length} | ${doms} | ${cls} | ${hooks || '-'} / ${globals || '-'} | ${evidence[rs[0].path].componentRoots.slice(0, 2).map((p) => `\`${p.replace(/^scripts\//, '')}\``).join(', ')} |`);
+}
+L.push('');
+const noEq = rows.filter((r) => r.dispositionRule === 'R-NO-LIVE-EQUIVALENT');
+L.push('## Possible lost functionality: unwired modules with NO live equivalent found by probe'); L.push('');
+L.push('These are the D-2 priority items. A probe is a reproducible regex for the module\'s distinguishing hook/identifier searched in every module reachable from `index.js`; zero hits means no live module registers or references that behavior. It is not proof of loss (a differently-named V2 mechanism may cover it), only the cheapest conclusive evidence, so none is proposed for retirement.'); L.push('');
+for (const r of noEq) L.push(`- \`${r.path}\` (${r.class}) — ${(r.purposeHint ?? '').replace(/\s+/g, ' ').slice(0, 110)}`);
+L.push('');
+const cand = rows.filter((r) => r.dispositionRule === 'R-LIVE-EQUIVALENT-CANDIDATE');
+L.push('## Live-equivalent candidates (behavior comparison still required)'); L.push('');
+for (const r of cand) L.push(`- \`${r.path}\` → ${evidence[r.path].liveEquivalentProbe.examples.map((x) => `\`${x}\``).join(', ')}`);
+L.push('');
+const deadH = rows.filter((r) => evidence[r.path].deadHooks.length);
+L.push('## Modules registering custom hooks that no live code fires'); L.push('');
+for (const r of deadH) L.push(`- \`${r.path}\`: ${[...new Set(evidence[r.path].deadHooks)].slice(0, 4).join(', ')}`);
+L.push('');
+const collide = rows.filter((r) => Object.keys(evidence[r.path].exportNameCollisionsWithLive).length);
+L.push('## Export names also defined by a live module (strong V2-equivalent candidates)'); L.push('');
+for (const r of collide) L.push(`- \`${r.path}\`: ${Object.entries(evidence[r.path].exportNameCollisionsWithLive).map(([k, v]) => `${k} ↔ ${v[0]}`).join('; ')}`);
+L.push('');
+const md = L.join('\n');
+if (process.argv.includes('--check')) {
+  const want = [[LEDGER, JSON.stringify(ledger, null, 1) + '\n'], [EVIDENCE, JSON.stringify({ schema: 'swse.module-disposition-evidence/1', liveModuleCount: live.size, evidence }, null, 1) + '\n'], [REPORT, md]];
+  const stale = want.filter(([f, c]) => fs.readFileSync(f, 'utf8') !== c).map(([f]) => f);
+  if (stale.length) { console.error(`stale (run node tools/architecture-census/h1-module-review.mjs --write): ${stale.join(', ')}`); process.exit(1); }
+  console.log('h1-module-review: ledger, evidence and report are current');
+  process.exit(0);
+}
+if (process.argv.includes('--write')) {
+  fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 1) + '\n');
+  fs.writeFileSync(EVIDENCE, JSON.stringify({ schema: 'swse.module-disposition-evidence/1', liveModuleCount: live.size, evidence }, null, 1) + '\n');
+  fs.writeFileSync(REPORT, md);
+  console.log('wrote ledger, evidence, report');
+}
+console.log(JSON.stringify(ledger.reviewSummary));
