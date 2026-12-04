@@ -22,4 +22,15 @@ assert.equal(g.targetedAreaSelected.amount, 25); assert.equal(g.targetedAreaOthe
 assert.equal(g.targetedAreaThenImprovedEvasionHit.amount, 12, '+5 enters before Improved Evasion halves');
 assert.equal(g.targetedAreaReapplyRefused.amount, 25, 'per-target packet bonus applies once');
 assert.equal(g.attackOptionDedupeById, 1);
+// Every invariant is classified (correct invariant vs preserved behavior vs known defect), and golden updates are well formed.
+const STATUSES = Object.keys(goldens.classificationLegend);
+assert.deepEqual(STATUSES.sort(), ['KNOWN_DEFECT', 'PRESERVED_BASELINE_BEHAVIOR', 'SOURCE_CITED_CORRECT']);
+assert.deepEqual(Object.keys(goldens.classification).sort(), Object.keys(goldens.invariants).sort(), 'every invariant classified');
+for (const [k, c] of Object.entries(goldens.classification)) {
+  assert.ok(STATUSES.includes(c.status), `${k}: unknown status ${c.status}`);
+  if (c.status === 'KNOWN_DEFECT') assert.ok(c.defectRef, `${k}: KNOWN_DEFECT needs defectRef`);
+  if (c.status === 'SOURCE_CITED_CORRECT') assert.ok(c.sourceOrRuling, `${k}: SOURCE_CITED_CORRECT needs sourceOrRuling`);
+}
+const { goldenUpdateProblems } = await import('../tools/phase-5c-ratchet/protected-contracts.mjs');
+assert.deepEqual(goldenUpdateProblems(null, goldens), [], 'goldenUpdates records complete');
 console.log(`phase-5c ratchet Layer C OK (${Object.keys(actual).length} invariants)`);

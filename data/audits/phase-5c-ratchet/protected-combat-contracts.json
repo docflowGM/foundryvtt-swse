@@ -4,11 +4,9 @@
   "rule": "Existing V2 combat schemas and execution contracts are immutable to the feat workstream; feat declarations, projections and adapters conform to them.",
   "baselineCommit": "325c5ee8f298f5bf1959f5a70637c70fa6ef61eb",
   "scope": {
-    "enforceOnBranches": [
-      "^feature/phase-5c-",
-      "^phase-5c/"
-    ],
-    "note": "Report-only on other branches; the general architectural workstream keeps separately approved combat maintenance."
+    "enforcement": "universal",
+    "baselineUpdateLabel": "phase-5c-ratchet-baseline-update",
+    "note": "Enforced on every branch. Separately approved protected changes enter only through manifest exceptions or a baseline update, in a pull request labelled baselineUpdateLabel and reviewed by the general architectural authority (CODEOWNERS + required review)."
   },
   "protectedGlobs": [
     "scripts/engine/combat/**",
@@ -50,7 +48,8 @@
     "tests/helpers/phase-5c-combat-invariants.mjs",
     "tests/phase-5c-ratchet-protected-contracts.test.mjs",
     "tests/phase-5c-ratchet-feat-contracts.test.mjs",
-    "tests/phase-5c-ratchet-combat-invariants.test.mjs"
+    "tests/phase-5c-ratchet-combat-invariants.test.mjs",
+    ".github/CODEOWNERS"
   ],
   "outOfScopeAuthorities": {
     "scripts/engine/species/rage-engine.js": "Species Rage resource authority (not a combat calculation contract). The owner directed Extra Rage deduplication \"through its existing Rage authority\"; listed here so moving it into the protected set is an explicit owner choice.",

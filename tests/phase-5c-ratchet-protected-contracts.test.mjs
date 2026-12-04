@@ -75,6 +75,49 @@ assert.deepEqual(L.registryAppendOnly([e1], [e1, e2]), [], 'adding a certificati
 assert.deepEqual(L.registryAppendOnly([e1, e2], [e2]).map((v) => v.kind), ['CERTIFIED_DECLARATION_REMOVED_OR_CHANGED'], 'removing one is detected');
 assert.deepEqual(L.registryAppendOnly([e1], [{ ...e1, selector: { t: 9 } }]).map((v) => v.kind), ['CERTIFIED_DECLARATION_REMOVED_OR_CHANGED'], 'changing one is detected');
 
+// Enforcement is universal (not branch-name based); the baseline-update label waives ONLY governance-file edits (CODEOWNER review gates them).
+assert.equal(manifest.scope.enforcement, 'universal');
+assert.ok(!('enforceOnBranches' in manifest.scope), 'no branch-name scoping');
+assert.deepEqual(manifest.scope, { ...L.SCOPE }, 'manifest scope equals the checker scope');
+const gov = { kind: 'GOVERNANCE_FILE_CHANGED_IN_FEAT_WORKSTREAM', path: L.MANIFEST_PATH };
+const mod = { kind: 'PROTECTED_FILE_MODIFIED', path: RES };
+assert.deepEqual(L.classifyViolations([gov, mod], []).fatal, [gov, mod], 'unlabelled: everything fatal');
+const lab = L.classifyViolations([gov, mod], [L.BASELINE_UPDATE_LABEL]);
+assert.deepEqual(lab.waived, [gov]); assert.deepEqual(lab.fatal, [mod], 'label never excuses a protected-file change');
+const evDir = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'p5c-ev-'));
+const evPath = path.join(evDir, 'event.json');
+fs.writeFileSync(evPath, JSON.stringify({ pull_request: { labels: [{ name: L.BASELINE_UPDATE_LABEL }, { name: 'other' }] } }));
+assert.deepEqual(L.prLabels({ GITHUB_EVENT_PATH: evPath }), [L.BASELINE_UPDATE_LABEL, 'other'], 'labels read from the event payload');
+assert.deepEqual(L.prLabels({ GITHUB_HEAD_REF: `feature/phase-5c-x-${L.BASELINE_UPDATE_LABEL}` }), [], 'a branch name never acts as a label');
+fs.rmSync(evDir, { recursive: true, force: true });
+
+// Goldens change only with a complete, approved, failure-first goldenUpdates record whose from/to match exactly.
+const g0 = { invariants: { a: 1, b: 2 }, goldenUpdates: [] };
+const exists = () => true;
+assert.deepEqual(L.goldenUpdateProblems(g0, { invariants: { a: 1, b: 2 }, goldenUpdates: [] }, exists), []);
+assert.deepEqual(L.goldenUpdateProblems(g0, { invariants: { a: 1, b: 3 }, goldenUpdates: [] }, exists).map((v) => v.kind), ['GOLDEN_CHANGED_WITHOUT_APPROVED_UPDATE']);
+const rec = { invariant: 'b', from: 2, to: 3, approvalRef: 'ECG-X', approvedBy: 'project owner', sourceOrRuling: 'Core p.1', failureFirstTest: 'tests/x.test.mjs' };
+assert.deepEqual(L.goldenUpdateProblems(g0, { invariants: { a: 1, b: 3 }, goldenUpdates: [rec] }, exists), [], 'approved update accepted');
+assert.deepEqual(L.goldenUpdateProblems(g0, { invariants: { a: 1, b: 4 }, goldenUpdates: [rec] }, exists).map((v) => v.kind), ['GOLDEN_CHANGED_WITHOUT_APPROVED_UPDATE'], 'to must match');
+assert.deepEqual(L.goldenUpdateProblems(g0, { invariants: { a: 1, b: 3 }, goldenUpdates: [{ ...rec, approvedBy: '' }] }, exists).map((v) => v.kind).sort(), ['GOLDEN_CHANGED_WITHOUT_APPROVED_UPDATE', 'GOLDEN_UPDATE_RECORD_INCOMPLETE']);
+assert.deepEqual(L.goldenUpdateProblems(g0, { invariants: { a: 1, b: 3 }, goldenUpdates: [rec] }, () => false).map((v) => v.kind), ['GOLDEN_UPDATE_TEST_MISSING']);
+assert.deepEqual(L.goldenUpdateProblems({ ...g0, invariants: { a: 1, b: 3 }, goldenUpdates: [rec] }, { invariants: { a: 1, b: 3 }, goldenUpdates: [] }, exists).map((v) => v.kind), ['GOLDEN_UPDATE_RECORD_REMOVED_OR_CHANGED'], 'records are append-only');
+
+// CODEOWNERS requests general-authority review on every protected glob, every governance file and the CI step; the step stays wired.
+const owners = fs.readFileSync('.github/CODEOWNERS', 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
+const ownerPatterns = owners.map(([pat]) => pat.replace(/^\//, ''));
+assert.ok(owners.every((o) => o.length >= 2 && o.slice(1).every((h) => h.startsWith('@'))), 'every CODEOWNERS line names an owner');
+const covered = (f) => ownerPatterns.some((pat) => pat.endsWith('/') ? f.startsWith(pat) : pat.includes('*') ? new RegExp(`^${pat.replace(/[.]/g, '\\.').replace(/\*/g, '[^/]*')}$`).test(f) : f === pat);
+for (const glob of L.PROTECTED_GLOBS) assert.ok(covered(glob.replace(/\*\*$/, 'x.js')), `CODEOWNERS covers protected ${glob}`);
+for (const f of manifest.governanceFiles) assert.ok(covered(f), `CODEOWNERS covers governance ${f}`);
+assert.ok(covered(L.REGISTRY_PATH) && covered('.github/workflows/rolling-system-validation.yml'));
+const wf = fs.readFileSync('.github/workflows/rolling-system-validation.yml', 'utf8');
+assert.match(wf, /ARGS="--check --verify-baseline"/, 'CI runs the ratchet with baseline verification');
+assert.match(wf, /--base-ref origin\/\$GITHUB_BASE_REF/, 'CI compares governance files with the PR base');
+assert.match(wf, /node tools\/phase-5c-ratchet\/protected-contracts\.mjs \$ARGS/);
+assert.match(wf, /node tools\/phase-5c-ratchet\/feat-contract-validator\.mjs --check/);
+assert.doesNotMatch(wf, /protected-contracts\.mjs[^\n]*--report/, 'CI never runs the ratchet report-only');
+
 // Interface inventory lists the reviewed public surface of the core authorities.
 assert.ok(manifest.interfaceInventory['scripts/engine/combat/combat-option-resolver.js'].includes('static collectAttackModifiers'));
 assert.ok(manifest.interfaceInventory['scripts/engine/combat/combat-roll-math.js'].includes('export resolveDamageComposition'));
