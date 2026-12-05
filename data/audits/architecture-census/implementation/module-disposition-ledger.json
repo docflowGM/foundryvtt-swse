@@ -810,7 +810,7 @@
    ],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "ACTIVE_CURRENT_AUTHORITY",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -821,12 +821,15 @@
    "review": {
     "purpose": "Progression Rail Resizer Desktop/tablet enhancement for the v2 progression shell. This helper owns only presentation state: the summary/details rail widths and collapsed flags. It does not read or mutate progression selections, rules, actor",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C063 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)",
+    "uniqueBehaviorOrData": "live code; the census marked it string-referenced-only because it does not follow template inline imports",
+    "supportingEvidence": "rule R-ACTIVE-AUTHORITY; static reachability from index.js: LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-ACTIVE-AUTHORITY",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/apps/progression-framework/steps/confirm-step.js",
@@ -18906,7 +18909,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18917,12 +18920,16 @@
    "review": {
     "purpose": "Enhanced Compendium Loader Provides efficient, cached loading of compendium data",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C026 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "a self-contained chain: maintenance/migrate-templates-to-ids -> template-id-mapper -> compendium-loader -> validation-utils; the maintenance entry point has no caller in index.js or the hook registries",
+    "uniqueBehaviorOrData": "one-shot conversion of template data from name-based references to compendium ids; no runtime behavior depends on it",
+    "supportingEvidence": "rule R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk data conversion tooling: keep as a maintenance tool or retire after confirming no template still needs converting. Never auto-run."
   },
   {
    "path": "scripts/utils/data-utils.js",
@@ -18950,7 +18957,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18961,12 +18968,16 @@
    "review": {
     "purpose": "Data Transformation and Validation Utilities for SWSE",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C011 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "its only consumer is engine/actions/actor-action-resolver.js, which tests exercise but no live module imports (action-authority groundwork); the helper (deepClone) travels with that resolver",
+    "uniqueBehaviorOrData": "a small deep-clone helper; nothing else",
+    "supportingEvidence": "rule R-INTEGRATE-ACTION-AUTHORITY-GROUNDWORK-UTIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-ACTION-AUTHORITY-GROUNDWORK-UTIL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false,
+   "ownerQuestion": "Follows the action-authority groundwork: integrate with the resolver or retire with it."
   },
   {
    "path": "scripts/utils/destiny-effects.js",
@@ -19270,7 +19281,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -19281,12 +19292,16 @@
    "review": {
     "purpose": "Template ID Mapper Converts template data from name-based references to compendium IDs Uses existing SSOT registries (TalentDB, ClassesDB, FeatureIndex, etc.) This mapper leverages the existing Foundry infrastructure: - TalentDB for talent ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C026 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "a self-contained chain: maintenance/migrate-templates-to-ids -> template-id-mapper -> compendium-loader -> validation-utils; the maintenance entry point has no caller in index.js or the hook registries",
+    "uniqueBehaviorOrData": "one-shot conversion of template data from name-based references to compendium ids; no runtime behavior depends on it",
+    "supportingEvidence": "rule R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk data conversion tooling: keep as a maintenance tool or retire after confirming no template still needs converting. Never auto-run."
   },
   {
    "path": "scripts/utils/typing-animation.js",
@@ -19353,7 +19368,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -19364,12 +19379,16 @@
    "review": {
     "purpose": "Input Validation Utilities for SWSE",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C026 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "a self-contained chain: maintenance/migrate-templates-to-ids -> template-id-mapper -> compendium-loader -> validation-utils; the maintenance entry point has no caller in index.js or the hook registries",
+    "uniqueBehaviorOrData": "one-shot conversion of template data from name-based references to compendium ids; no runtime behavior depends on it",
+    "supportingEvidence": "rule R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk data conversion tooling: keep as a maintenance tool or retire after confirming no template still needs converting. Never auto-run."
   },
   {
    "path": "scripts/utils/verify-suggestions.js",
@@ -19448,11 +19467,12 @@
   }
  ],
  "reviewSummary": {
+  "ACTIVE_CURRENT_AUTHORITY": 1,
   "HOLD_FOR_RULES_REVIEW": 220,
-  "INTEGRATE": 119,
+  "INTEGRATE": 120,
   "REPLACE": 35,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 69,
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
   "RETIRE": 15,
-  "UNREVIEWED": 17
+  "UNREVIEWED": 12
  }
 }

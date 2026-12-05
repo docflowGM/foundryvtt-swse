@@ -32,6 +32,16 @@ const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*['"](
 const resolve = (spec, from) => (spec.startsWith('/systems/foundryvtt-swse/') ? spec.slice('/systems/foundryvtt-swse/'.length) : spec.startsWith('.') ? path.normalize(path.join(path.dirname(from), spec)) : null);
 const live = new Set();
 const stack = ['index.js'];
+// Runtime templates may import scripts inline (e.g. onpointerenter="import('/systems/foundryvtt-swse/scripts/...js')"); those modules are live
+// even though no JS file imports them (found for progression-rail-resizer.js). Only literal import('...') calls inside templates count.
+(function walkTemplates(d) {
+  if (!fs.existsSync(d)) return;
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walkTemplates(p);
+    else if (/\.hbs$/.test(e.name)) for (const m of fs.readFileSync(p, 'utf8').matchAll(/import\(\s*['"]\/systems\/foundryvtt-swse\/(scripts\/[^'"]+\.js)['"]\s*\)/g)) stack.push(m[1]);
+  }
+})('templates');
 while (stack.length) {
   const f = stack.pop();
   if (live.has(f) || !text.has(f)) continue;
@@ -587,6 +597,20 @@ const CURATED = [
     question: null
   },
   {
+    id: 'R-RETAIN-TEMPLATE-ID-MIGRATION-UTILS', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/utils/template-id-mapper.js', 'scripts/utils/compendium-loader.js', 'scripts/utils/validation-utils.js'],
+    v2: 'a self-contained chain: maintenance/migrate-templates-to-ids -> template-id-mapper -> compendium-loader -> validation-utils; the maintenance entry point has no caller in index.js or the hook registries',
+    unique: 'one-shot conversion of template data from name-based references to compendium ids; no runtime behavior depends on it',
+    question: 'Runtime-risk data conversion tooling: keep as a maintenance tool or retire after confirming no template still needs converting. Never auto-run.'
+  },
+  {
+    id: 'R-INTEGRATE-ACTION-AUTHORITY-GROUNDWORK-UTIL', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: false,
+    paths: ['scripts/utils/data-utils.js'],
+    v2: 'its only consumer is engine/actions/actor-action-resolver.js, which tests exercise but no live module imports (action-authority groundwork); the helper (deepClone) travels with that resolver',
+    unique: 'a small deep-clone helper; nothing else',
+    question: 'Follows the action-authority groundwork: integrate with the resolver or retire with it.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",
@@ -718,6 +742,16 @@ const curatedByPath = new Map(CURATED.flatMap((g) => g.members.map((p) => [p, g]
 
 // ---- rules ------------------------------------------------------------------------------------------------------------------------------------------------
 const RULES = [
+  {
+    id: 'R-ACTIVE-AUTHORITY',
+    when: (r) => live.has(r.path),
+    out: () => ({
+      proposed: 'ACTIVE_CURRENT_AUTHORITY', confidence: 'HIGH', ownerDecision: false,
+      v2: 'reachable at runtime: from index.js through imports, or through a literal import() in a runtime template (e.g. progression-shell.hbs imports progression-rail-resizer.js inline)',
+      unique: 'live code; the census marked it string-referenced-only because it does not follow template inline imports',
+      question: null
+    })
+  },
   {
     id: 'R-CURATED',
     when: (r) => curatedByPath.has(r.path),

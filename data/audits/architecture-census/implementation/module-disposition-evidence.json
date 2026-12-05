@@ -1,6 +1,6 @@
 {
  "schema": "swse.module-disposition-evidence/1",
- "liveModuleCount": 1641,
+ "liveModuleCount": 1642,
  "evidence": {
   "scripts/apps/customization/unified-customization-workbench.js": {
    "component": "C046",
@@ -478,7 +478,7 @@
    "componentRoots": [
     "scripts/apps/progression-framework/shell/progression-rail-resizer.js"
    ],
-   "live": false,
+   "live": true,
    "liveImporters": [],
    "testImporters": 0,
    "toolImporters": 0,
