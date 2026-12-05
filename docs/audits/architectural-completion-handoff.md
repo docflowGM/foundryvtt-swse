@@ -284,3 +284,7 @@ Seven previously unreviewed modules triaged by reference scan (no importer in `s
 ## Addendum 38 — H1 twenty-fourth pass (core hardening suite)
 
 `670d9d7ee` pushed (twenty-third pass). The eight-module core hardening suite (`hardening-init`, `runtime-safety`, `feature-flags`, `first-run-experience`, `tooltip-discovery`, `schema-validator`, `error-handler`, `migration-integrity-adapter`) → INTEGRATE, LOW, owner decision + LIVE_FOUNDRY_REQUIRED: `initializeHardeningSystem()` has no caller, so none of it loads; which startup checks should run cannot be decided statically. First-run/tooltip UI added as dialogue inventory row 12. Counts: RETIRE 15, REPLACE 35, INTEGRATE 102, HOLD 210, RETAIN 67, UNREVIEWED 46.
+
+## Addendum 39 — H1 twenty-fifth pass (governance hub)
+
+`eb277f6b1` pushed (twenty-fourth pass). Nine governance modules (`governance-integration`, the two enforcement gates, `export-marking`, `audit-trail`, and the four integrity UI modules) → INTEGRATE, LOW, owner decision: `GovernanceIntegration.initialize()` has no caller and `audit-trail` is reachable only from the unimported `drift-detector`. The hub must not be activated wholesale; blocking level-up on missing prerequisites is a rules-bearing enforcement choice. HP recompute remains handled by its own matrix. Counts: RETIRE 15, REPLACE 35, INTEGRATE 111, HOLD 210, RETAIN 67, UNREVIEWED 37.

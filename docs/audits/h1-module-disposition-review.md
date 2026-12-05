@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 210 |
-| INTEGRATE | 102 |
+| INTEGRATE | 111 |
 | REPLACE | 35 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 67 |
 | RETIRE | 15 |
-| UNREVIEWED | 46 |
+| UNREVIEWED | 37 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -592,6 +592,18 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/generation/reward-package.js`
 - `scripts/generation/ship-names/ship-name-generator.js`
 
+### R-INTEGRATE-GOVERNANCE-HUB (9)
+
+- `scripts/governance/audit/audit-trail.js`
+- `scripts/governance/enforcement/actor-engine-enforcement-gates.js`
+- `scripts/governance/enforcement/levelup-preflight-gate.js`
+- `scripts/governance/export/export-marking.js`
+- `scripts/governance/governance-integration.js`
+- `scripts/governance/ui/integrity-banner.js`
+- `scripts/governance/ui/integrity-dashboard.js`
+- `scripts/governance/ui/rebuild-orchestrator.js`
+- `scripts/governance/ui/slot-resolution-flow.js`
+
 ### R-LIVE-EQUIVALENT-CANDIDATE (2)
 
 - `scripts/houserules/houserule-flanking.js`
@@ -645,12 +657,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-46 modules in 27 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+37 modules in 24 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
 | C005 | 7 | houserules | R2/R1 | renderApplicationV2, preRollAttack, rollSkill, preRollDamage / - | `houserules/houserule-mechanics.js` |
-| C007 | 7 | governance | R3/R1 | ready, createActor, deleteActor, exportActor / ActorEngineEnforcementGates, ExportMarking, EnforcementPolicy | `governance/governance-integration.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
@@ -658,10 +669,8 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
-| C023 | 1 | governance | R3 | - / IntegrityDashboard | `ui/repair/repair-panel.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
-| C038 | 1 | governance | R3 | - / AuditTrail | `engine/integrity/drift-detector.js` |
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |

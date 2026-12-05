@@ -15142,7 +15142,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -15153,12 +15153,16 @@
    "review": {
     "purpose": "PHASE 5B-5: Audit Trail Tracks all governance decisions and enforcement events over time. Events tracked: - Violations detected/resolved - Governance mode changes - Enforcement decisions (allow/warn/block) - Overrides and approvals - Policy",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C038 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/enforcement/actor-engine-enforcement-gates.js",
@@ -15179,7 +15183,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -15190,12 +15194,16 @@
    "review": {
     "purpose": "PHASE 4: ActorEngine Enforcement Gates Governance-aware enforcement for ActorEngine mutations These gates check governance mode before allowing mutations: - NORMAL mode: Full enforcement, block if violations exist - OVERRIDE/FREEBUILD: Allo",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/enforcement/levelup-preflight-gate.js",
@@ -15217,7 +15225,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -15228,12 +15236,16 @@
    "review": {
     "purpose": "PHASE 4: Level-Up Preflight Gate Enforces that actors cannot level up if they have unresolved violations Behavior: - If missingPrerequisites is not empty AND enforcementMode === 'normal': Block level-up and show modal - If enforcementMode !",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/export/export-marking.js",
@@ -15254,7 +15266,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -15265,12 +15277,16 @@
    "review": {
     "purpose": "PHASE 4: Export Marking Marks actors with non-normal governance modes on export When exporting an actor: - If governance.enforcementMode !== 'normal': Append badge (OM or FB) to actor name in export view - Include governance object in expor",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/governance-integration.js",
@@ -15289,7 +15305,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -15300,12 +15316,16 @@
    "review": {
     "purpose": "PHASE 4: Governance Integration Orchestrates all governance systems together This module coordinates: - Governance system initialization - Sheet-level UI integration (banner, buttons) - Level-up gate enforcement - Slot resolution flow - Exp",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 7; globals: 2; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/integrity/prerequisite-integrity-tests.js",
@@ -16462,7 +16482,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16473,12 +16493,16 @@
    "review": {
     "purpose": "PHASE 4: Integrity Banner Sheet-level UI component for displaying prerequisite violations Displays at the top of character sheets: - Warning icon + violation count - \"Fix Issues\" button linking to RebuildOrchestrator - Governance badge (OM/",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/ui/integrity-dashboard.js",
@@ -16499,7 +16523,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16510,12 +16534,16 @@
    "review": {
     "purpose": "PHASE 5B-4: Integrity Dashboard Exposes complete compliance state for an actor. Unified interface for all governance and violation data. Used by: - UI sheets (integrity banner, violation lists) - External systems (audit trails, reports) - D",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C023 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/ui/rebuild-orchestrator.js",
@@ -16538,7 +16566,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16549,12 +16577,16 @@
    "review": {
     "purpose": "PHASE 4: Rebuild Orchestrator Modal for listing and fixing invalid item selections Displays a table of: - Item name, type, missing prerequisites - Action buttons (Remove, Navigate to replacement, View details) After each action: - Routes mu",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/governance/ui/slot-resolution-flow.js",
@@ -16576,7 +16608,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16587,12 +16619,16 @@
    "review": {
     "purpose": "PHASE 4: Slot Resolution Flow Handles slot overflow when slots disappear (e.g., species change) When a slot changes: 1. Detect overflow (total filled > total available) 2. Enter resolution mode 3. Player chooses which items to remove 4. Rou",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C007 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale",
+    "uniqueBehaviorOrData": "governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI",
+    "supportingEvidence": "rule R-INTEGRATE-GOVERNANCE-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GOVERNANCE-HUB",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8)."
   },
   {
    "path": "scripts/houserules/houserule-actor-enhancements.js",
@@ -19341,10 +19377,10 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 210,
-  "INTEGRATE": 102,
+  "INTEGRATE": 111,
   "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 67,
   "RETIRE": 15,
-  "UNREVIEWED": 46
+  "UNREVIEWED": 37
  }
 }

@@ -524,6 +524,19 @@ const CURATED = [
     question: 'LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here.'
   },
   {
+    id: 'R-INTEGRATE-GOVERNANCE-HUB', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/governance/governance-integration.js', 'scripts/governance/enforcement/actor-engine-enforcement-gates.js',
+      'scripts/governance/enforcement/levelup-preflight-gate.js', 'scripts/governance/export/export-marking.js',
+      'scripts/governance/audit/audit-trail.js', 'scripts/governance/ui/integrity-banner.js',
+      'scripts/governance/ui/integrity-dashboard.js', 'scripts/governance/ui/rebuild-orchestrator.js',
+      'scripts/governance/ui/slot-resolution-flow.js'
+    ],
+    v2: 'GovernanceIntegration.initialize() has no caller, so the hub and the gates/export marking/UI it imports never run; audit-trail is imported only by engine/integrity/drift-detector, which nothing imports. HP recomputation, the one piece of the hub with player-visible effect, is handled separately (see hp-recompute-registration-matrix.md); the hub is not to be activated wholesale',
+    unique: 'governance-mode enforcement gates (normal vs override/freebuild), a level-up preflight that blocks on unresolved violations, export marking badges, an audit trail, and the integrity banner/dashboard/rebuild/slot-resolution UI',
+    question: 'Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8).'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",
