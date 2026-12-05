@@ -349,6 +349,33 @@ const CURATED = [
     question: ''
   },
   {
+    id: 'R-INTEGRATE-GM-SUGGESTION-PRODUCER', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    prefix: 'scripts/engine/suggestion/equipment/',
+    v2: 'the four modules (CombatSuggestionEngine, combat hooks, TacticalEvaluator, SuggestionReport schema) form the producer side of the GM insight suite under engine/suggestion/gm/ (which emits a SuggestionReport consumed by GM monitors); neither side is registered, and the equipment/ directory name does not match its combat-suggestion content. The live combat hooks are infrastructure/hooks/combat-hooks.js, a different module',
+    unique: 'turn-by-turn tactical suggestion evaluation for combat (SuggestionReport with player-visible and GM-only party aggregate sections), triggered on combat turn changes',
+    question: 'Same decision as the GM insight monitors (R-INTEGRATE-GM-SUGGESTION): should GM tactical suggestions ship? If yes, register the producer and the monitors together behind a GM surface controller; if no, retire both with owner approval. Tactical evaluation content is unreviewed, so no suggestion text or thresholds are activated by this review.'
+  },
+  {
+    id: 'R-REPLACED-BY-CUSTOMIZATION-WORKFLOW', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/engine/crafting/modification-intent-builder.js'], replacement: 'scripts/engine/customization/customization-workflow.js',
+    v2: 'nothing imports the builder; live customization flows (ItemCustomizationWorkbench via openItemCustomization, CustomizationWorkflow, install-remove-engine, UpgradeSlotEngine) produce their own mutation plans routed through ActorEngine',
+    unique: 'none: a UI-selection to modification-intent adapter for the old per-item customization modals (lightsaber, blaster, armor, gear), which the single workbench replaced',
+    question: ''
+  },
+  {
+    id: 'R-INTEGRATE-MENTOR-REFLECTION', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/mentor/address-engine.js',
+      'scripts/engine/mentor/address-policy.js', 'scripts/engine/mentor/address-profiles.js',
+      'scripts/dialogue/runtime/emotionalRoutingMatrix.js', 'scripts/dialogue/runtime/getEncouragementLine.js',
+      'scripts/dialogue/runtime/getJudgmentOverlay.js', 'scripts/mentor/mentor-reflective-dialog.js'
+    ],
+    replacement: 'scripts/engine/mentor/mentor-judgment-engine.js',
+    v2: 'the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix',
+    unique: 'mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet',
+    question: 'Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

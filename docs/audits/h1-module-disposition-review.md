@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 202 |
-| INTEGRATE | 66 |
-| REPLACE | 31 |
+| INTEGRATE | 78 |
+| REPLACE | 32 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 100 |
+| UNREVIEWED | 87 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -212,6 +212,17 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/utils/force-enhancement-detector.js`
 - `scripts/utils/force-enhancement-dialog.js`
 
+### R-INTEGRATE-MENTOR-REFLECTION (8)
+
+- `scripts/dialogue/runtime/emotionalRoutingMatrix.js`
+- `scripts/dialogue/runtime/getEncouragementLine.js`
+- `scripts/dialogue/runtime/getJudgmentOverlay.js`
+- `scripts/engine/mentor/address-engine.js`
+- `scripts/engine/mentor/address-policy.js`
+- `scripts/engine/mentor/address-profiles.js`
+- `scripts/engine/mentor/mentor-interaction-orchestrator.js`
+- `scripts/mentor/mentor-reflective-dialog.js`
+
 ### R-REPLACED-BY-DROP-RESOLUTION-ENGINE (3)
 
 - `scripts/drag-drop/drop-handler.js`
@@ -238,6 +249,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/customization/index.js`
 - `scripts/infrastructure/hooks/index.js`
 - `scripts/mentor/translation-presets.js`
+
+### R-REPLACED-BY-CUSTOMIZATION-WORKFLOW (1)
+
+- `scripts/engine/crafting/modification-intent-builder.js`
 
 ### R-HOLD-MODIFIER-STACKING-EXTENSIONS (3)
 
@@ -325,6 +340,13 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/suggestion/ArchetypeAffinityEngine.js`
 - `scripts/engine/suggestion/ArchetypeEngineHooks.js`
 - `scripts/engine/suggestion/ArchetypeSuggestionIntegration.js`
+
+### R-INTEGRATE-GM-SUGGESTION-PRODUCER (4)
+
+- `scripts/engine/suggestion/equipment/combat-engine.js`
+- `scripts/engine/suggestion/equipment/combat-hooks.js`
+- `scripts/engine/suggestion/equipment/report-schema.js`
+- `scripts/engine/suggestion/equipment/tactical-evaluator.js`
 
 ### R-INTEGRATE-GM-SUGGESTION (8)
 
@@ -531,16 +553,14 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-100 modules in 59 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+87 modules in 56 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
-| C006 | 8 | mentor-suggestion | R1 | - / - | `engine/mentor/mentor-interaction-orchestrator.js` |
 | C005 | 7 | houserules | R2/R1 | renderApplicationV2, preRollAttack, rollSkill, preRollDamage / - | `houserules/houserule-mechanics.js` |
 | C007 | 7 | governance | R3/R1 | ready, createActor, deleteActor, exportActor / ActorEngineEnforcementGates, ExportMarking, EnforcementPolicy | `governance/governance-integration.js` |
 | C008 | 5 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
-| C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
@@ -549,6 +569,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C037 | 2 | vehicles, infrastructure | R2b | - / - | `engine/import/vehicle-import-normalizer.js` |
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
 | C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
+| C006 | 1 | mentor-suggestion | R1 | - / - | `engine/mentor/mentor-interaction-orchestrator.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
@@ -579,12 +600,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C093 | 1 | progression | R2b | - / - | `engine/chargen/CharacterGenerationEngine.js` |
 | C094 | 1 | combat | R2 | - / - | `engine/combat/aid-another-action-adapter.js` |
 | C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
-| C099 | 1 | customization | R1 | - / - | `engine/crafting/modification-intent-builder.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
-| C162 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-reflective-dialog.js` |
 | C165 | 1 | migration | R1 | - / - | `migration/armor-system-migration-v4.js` |
 | C166 | 1 | migration | R2b | - / - | `migrations/json-backed-ids-migration.js` |
 | C167 | 1 | migration | R2b | - / - | `migrations/phase5-compendium-heal.js` |

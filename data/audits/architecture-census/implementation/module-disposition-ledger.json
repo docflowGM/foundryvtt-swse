@@ -2858,7 +2858,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2869,12 +2869,16 @@
    "review": {
     "purpose": "EMOTIONAL ROUTING MATRIX Deterministic, tier-aligned mapping of advisory type → judgment category. No inference. No dynamic selection. Fixed policy. Maps: advisoryType -> tier -> judgment category name Each category must exist in mentor.jud",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/dialogue/runtime/getEncouragementLine.js",
@@ -2893,7 +2897,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2904,12 +2908,16 @@
    "review": {
     "purpose": "getEncouragementLine Deterministic encouragement selector. Retrieves index 0 of the tier array from mentorData.judgments.encouragement. No randomness. No fallback tier. Throws on any missing structure.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/dialogue/runtime/getJudgmentOverlay.js",
@@ -2928,7 +2936,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2939,12 +2947,16 @@
    "review": {
     "purpose": "getJudgmentOverlay Deterministic judgment category overlay selector. Uses emotionalRoutingMatrix to route advisory type → judgment category. Retrieves index 0 of the tier array. No randomness. No fallback tier. No dynamic inference. Throws ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/domain/droids/droid-installation-drift-revision.js",
@@ -4124,7 +4136,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -4135,12 +4147,15 @@
    "review": {
     "purpose": "MODIFICATION INTENT BUILDER Converts UI selections from customization modals into standardized modification intents Acts as adapter between UI layer and modification engine layer All customization flows (lightsaber, blaster, armor, gear) mu",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C099 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports the builder; live customization flows (ItemCustomizationWorkbench via openItemCustomization, CustomizationWorkflow, install-remove-engine, UpgradeSlotEngine) produce their own mutation plans routed through ActorEngine",
+    "uniqueBehaviorOrData": "none: a UI-selection to modification-intent adapter for the old per-item customization modals (lightsaber, blaster, armor, gear), which the single workbench replaced",
+    "supportingEvidence": "rule R-REPLACED-BY-CUSTOMIZATION-WORKFLOW; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CUSTOMIZATION-WORKFLOW",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/crafting/phase-3-advanced-crystal-system.js",
@@ -6068,7 +6083,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6079,12 +6094,16 @@
    "review": {
     "purpose": "ADDRESS ENGINE - Mentor Address Resolution Resolves which form of address (nickname or literal name) to use based on mentor profile, severity tier, and policy flags. Rules: - Returns { text: \"...\", type: \"nickname\" | \"literal\" } - Respects ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/mentor/address-policy.js",
@@ -6103,7 +6122,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6114,12 +6133,16 @@
    "review": {
     "purpose": "ADDRESS POLICY - Mentor Address Invocation Logic Determines when and where to invoke mentor addresses: - Mandatory cases (first class level, level up, talk-to-mentor) - Weighted probabilistic cases (advisory type + severity) - Position rule",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/mentor/address-profiles.js",
@@ -6138,7 +6161,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6149,12 +6172,16 @@
    "review": {
     "purpose": "ADDRESS PROFILES - Mentor Address Registry Defines nickname pools for each mentor, with global uniqueness enforcement. Ensures no nickname token overlap except {actor_name}. Each profile specifies: - pool: Array of available addresses (nick",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/mentor/index.js",
@@ -6246,7 +6273,7 @@
    ],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6257,12 +6284,16 @@
    "review": {
     "purpose": "MENTOR INTERACTION ORCHESTRATOR Coordinates three interaction modes for mentor advisory: 1. Selection Mode - During level-up (uses SuggestionEngine) 2. Reflection Mode - Character sheet review (uses BuildAnalysisEngine) 3. Hybrid Mode - Cho",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/mentor/mentor-reason-renderer.js",
@@ -7749,7 +7780,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7760,12 +7791,16 @@
    "review": {
     "purpose": "Combat Suggestion Engine Evaluates tactical decision space during combat. Emits a SuggestionReport that triggers all GM modules. Integration points: - Called after each combat turn - Called on significant state changes (combat start/end, re",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C004 (12 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the four modules (CombatSuggestionEngine, combat hooks, TacticalEvaluator, SuggestionReport schema) form the producer side of the GM insight suite under engine/suggestion/gm/ (which emits a SuggestionReport consumed by GM monitors); neither side is registered, and the equipment/ directory name does not match its combat-suggestion content. The live combat hooks are infrastructure/hooks/combat-hooks.js, a different module",
+    "uniqueBehaviorOrData": "turn-by-turn tactical suggestion evaluation for combat (SuggestionReport with player-visible and GM-only party aggregate sections), triggered on combat turn changes",
+    "supportingEvidence": "rule R-INTEGRATE-GM-SUGGESTION-PRODUCER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GM-SUGGESTION-PRODUCER",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Same decision as the GM insight monitors (R-INTEGRATE-GM-SUGGESTION): should GM tactical suggestions ship? If yes, register the producer and the monitors together behind a GM surface controller; if no, retire both with owner approval. Tactical evaluation content is unreviewed, so no suggestion text or thresholds are activated by this review."
   },
   {
    "path": "scripts/engine/suggestion/equipment/combat-hooks.js",
@@ -7783,7 +7818,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7794,12 +7829,16 @@
    "review": {
     "purpose": "Combat Suggestion Engine Hook Registration Triggers suggestion evaluation at key combat moments.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 4; globals: 0; settings registered: 0; component C004 (12 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the four modules (CombatSuggestionEngine, combat hooks, TacticalEvaluator, SuggestionReport schema) form the producer side of the GM insight suite under engine/suggestion/gm/ (which emits a SuggestionReport consumed by GM monitors); neither side is registered, and the equipment/ directory name does not match its combat-suggestion content. The live combat hooks are infrastructure/hooks/combat-hooks.js, a different module",
+    "uniqueBehaviorOrData": "turn-by-turn tactical suggestion evaluation for combat (SuggestionReport with player-visible and GM-only party aggregate sections), triggered on combat turn changes",
+    "supportingEvidence": "rule R-INTEGRATE-GM-SUGGESTION-PRODUCER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GM-SUGGESTION-PRODUCER",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Same decision as the GM insight monitors (R-INTEGRATE-GM-SUGGESTION): should GM tactical suggestions ship? If yes, register the producer and the monitors together behind a GM surface controller; if no, retire both with owner approval. Tactical evaluation content is unreviewed, so no suggestion text or thresholds are activated by this review."
   },
   {
    "path": "scripts/engine/suggestion/equipment/report-schema.js",
@@ -7822,7 +7861,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7833,12 +7872,16 @@
    "review": {
     "purpose": "SuggestionReport Schema — Single source of truth for all suggestion evaluation Immutable structure emitted by the core Suggestion Engine. All GM modules consume this. Never modified after emission. Design: - One engine → one report per cycl",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C004 (12 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the four modules (CombatSuggestionEngine, combat hooks, TacticalEvaluator, SuggestionReport schema) form the producer side of the GM insight suite under engine/suggestion/gm/ (which emits a SuggestionReport consumed by GM monitors); neither side is registered, and the equipment/ directory name does not match its combat-suggestion content. The live combat hooks are infrastructure/hooks/combat-hooks.js, a different module",
+    "uniqueBehaviorOrData": "turn-by-turn tactical suggestion evaluation for combat (SuggestionReport with player-visible and GM-only party aggregate sections), triggered on combat turn changes",
+    "supportingEvidence": "rule R-INTEGRATE-GM-SUGGESTION-PRODUCER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GM-SUGGESTION-PRODUCER",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Same decision as the GM insight monitors (R-INTEGRATE-GM-SUGGESTION): should GM tactical suggestions ship? If yes, register the producer and the monitors together behind a GM surface controller; if no, retire both with owner approval. Tactical evaluation content is unreviewed, so no suggestion text or thresholds are activated by this review."
   },
   {
    "path": "scripts/engine/suggestion/equipment/tactical-evaluator.js",
@@ -7857,7 +7900,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7868,12 +7911,16 @@
    "review": {
     "purpose": "Tactical Suggestion Evaluator Generates real suggestions based on combat state. Replaces placeholders in CombatSuggestionEngine.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C004 (12 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the four modules (CombatSuggestionEngine, combat hooks, TacticalEvaluator, SuggestionReport schema) form the producer side of the GM insight suite under engine/suggestion/gm/ (which emits a SuggestionReport consumed by GM monitors); neither side is registered, and the equipment/ directory name does not match its combat-suggestion content. The live combat hooks are infrastructure/hooks/combat-hooks.js, a different module",
+    "uniqueBehaviorOrData": "turn-by-turn tactical suggestion evaluation for combat (SuggestionReport with player-visible and GM-only party aggregate sections), triggered on combat turn changes",
+    "supportingEvidence": "rule R-INTEGRATE-GM-SUGGESTION-PRODUCER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-GM-SUGGESTION-PRODUCER",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Same decision as the GM insight monitors (R-INTEGRATE-GM-SUGGESTION): should GM tactical suggestions ship? If yes, register the producer and the monitors together behind a GM surface controller; if no, retire both with owner approval. Tactical evaluation content is unreviewed, so no suggestion text or thresholds are activated by this review."
   },
   {
    "path": "scripts/engine/suggestion/EvidenceCardFactory.js",
@@ -17325,7 +17372,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17336,12 +17383,16 @@
    "review": {
     "purpose": "Mentor Reflective Dialog Displays mentor reflective content during gameplay",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C162 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/mentor/mentor-suggestion-data.js",
@@ -19145,10 +19196,10 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 202,
-  "INTEGRATE": 66,
-  "REPLACE": 31,
+  "INTEGRATE": 78,
+  "REPLACE": 32,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 100
+  "UNREVIEWED": 87
  }
 }
