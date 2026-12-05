@@ -824,23 +824,23 @@
   "feats": 353,
   "convergence": {
    "byFeatStatus": {
-    "CERTIFIED_OFFLINE": 7,
-    "CORRECTED_AND_TESTED": 4,
-    "PARTIALLY_CERTIFIED": 29,
-    "ENGINE_CONTRACT_GAP": 8,
+    "CERTIFIED_OFFLINE": 16,
+    "CORRECTED_AND_TESTED": 7,
+    "PARTIALLY_CERTIFIED": 39,
+    "ENGINE_CONTRACT_GAP": 9,
     "RULES_DECISION_REQUIRED": 19,
-    "UNREVIEWED": 286
+    "UNREVIEWED": 263
    },
    "byEffectStatus": {
-    "CERTIFIED_OFFLINE": 14,
-    "CORRECTED_AND_TESTED": 5,
-    "PARTIALLY_CERTIFIED": 25,
-    "ENGINE_CONTRACT_GAP": 9,
+    "CERTIFIED_OFFLINE": 26,
+    "CORRECTED_AND_TESTED": 8,
+    "PARTIALLY_CERTIFIED": 34,
+    "ENGINE_CONTRACT_GAP": 10,
     "RULES_DECISION_REQUIRED": 25,
-    "UNREVIEWED": 389
+    "UNREVIEWED": 364
    },
-   "reviewedFeats": 70,
-   "unreviewedFeats": 283,
+   "reviewedFeats": 97,
+   "unreviewedFeats": 256,
    "effects": 467,
    "openGaps": [
     "ECG-001",
@@ -848,7 +848,8 @@
     "ECG-003",
     "ECG-004",
     "ECG-005",
-    "ECG-006"
+    "ECG-006",
+    "ECG-007"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-003",
@@ -863,9 +864,9 @@
    "MERGE": 33,
    "MIGRATE": 20
   },
-  "withAnyPackCarrier": 341,
-  "withPackRules": 127,
-  "liveRuleBearing": 150,
+  "withAnyPackCarrier": 340,
+  "withPackRules": 126,
+  "liveRuleBearing": 149,
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 45,
   "structuralCertified": 9,
@@ -895,17 +896,17 @@
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 469,
+   "effectsTotal": 468,
    "effectsWithUnreadFields": 242,
    "featsWithUnreadFields": 207,
    "featsWithoutAnyConsumerForSomeEffect": 181,
-   "featsWithDualPathRisk": 55,
+   "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 136
+   "featsWithATestNamingThem": 154
   },
   "paritySplit": {
-   "equivalent": 12,
-   "divergesNpcStatblock": 341
+   "equivalent": 13,
+   "divergesNpcStatblock": 340
   }
  },
  "rows": [
@@ -1766,17 +1767,13 @@
    ],
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
-   "packCarriers": [
-    "rules"
-   ],
-   "packRuleTypes": [
-    "ATTACK_OPTION"
-   ],
-   "packRuleCount": 1,
+   "packCarriers": [],
+   "packRuleTypes": [],
+   "packRuleCount": 0,
    "liveHookModules": [
     "DamageThresholdFeatNormalization.normalize"
    ],
-   "liveRuleCount": 1,
+   "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -1791,50 +1788,34 @@
     "damage_bonus"
    ],
    "semanticCertified": true,
-   "effects": [
-    {
-     "effectId": "9de63b7a605768c2:rules:ATTACK_OPTION:advantageousAttack",
-     "carrier": "rules",
-     "type": "ATTACK_OPTION",
-     "id": "advantageousAttack",
-     "source": "pack",
-     "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
-     "owners": [
-      "scripts/engine/combat/combat-option-resolver.js",
-      "scripts/engine/combat/combat-roll-math.js",
-      "scripts/engine/combat/damage-packet-rules.js"
-     ],
-     "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
-     "ownerHint": null,
-     "fieldsDeclared": [
-      "control",
-      "requiresContextFlags",
-      "attackModifierFormula"
-     ],
-     "fieldsUnreadByContract": []
-    }
-   ],
+   "effects": [],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
-      "key": "rules:ATTACK_OPTION:advantageousAttack",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "key": "manual:benefit",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "B2a removed the invented +heroic-level attack bonus; the printed full-heroic-level damage needs a new option formula",
+      "gaps": [
+       "ECG-007"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-007"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: ECG-007",
     "problems": []
    },
    "certification": {
@@ -1846,29 +1827,30 @@
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
    },
    "engineContract": {
-    "designatedExecutionAuthority": [
-     "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)"
-    ],
+    "designatedExecutionAuthority": [],
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
-    "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "dualPathRisk": "NONE_DETECTED",
+    "testsNamingFeat": [
+     "action-authority-136-record-reconciliation.test.mjs",
+     "feat-b2a-attack-options.test.mjs",
+     "feat-ecg007-spec-is-failure-first.test.mjs",
+     "feat-mechanical-matrix-current.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
    "materialization": {
-    "chargenLevelupDragDropGmGrant": "full pack system (declared carriers present)",
-    "npcStatblockImport": "description+choiceMeta only; pack mechanics NOT carried (statblock-authority design suspected)",
-    "parityAcrossPaths": "DIVERGES_NPC_STATBLOCK"
+    "chargenLevelupDragDropGmGrant": "full pack system (no mechanical carrier)",
+    "npcStatblockImport": "description+choiceMeta only (no mechanics to lose)",
+    "parityAcrossPaths": "EQUIVALENT"
    },
    "requiredTests": [
     "canonical identity/provenance stability",
     "generator determinism",
-    "single-application (no duplicate carrier) test",
-    "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
+    "manual/advisory status declared in canonical record"
    ],
-   "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
+   "liveAcceptance": "none beyond sheet display",
    "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
@@ -2084,13 +2066,16 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:aimingAccuracy",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      },
@@ -2103,8 +2088,10 @@
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "action batch: AIM_ACTION_VARIANT hook (full-round Aim action variant)",
     "problems": []
    },
    "certification": {
@@ -2131,7 +2118,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -2497,8 +2486,8 @@
    },
    "convergence": {
     "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:anointedHunterThrownMove",
@@ -2510,7 +2499,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "no effect with a thrown canonical weapon: the ranged + \"thrown\" gate does not recognize a thrown melee weapon",
     "problems": []
    },
    "certification": {
@@ -3708,21 +3697,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:attackComboFireAndStrike",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -3740,7 +3734,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -3831,21 +3827,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:attackComboMelee",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -3863,7 +3864,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -3953,21 +3956,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:attackComboRanged",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -3985,7 +3993,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -5732,21 +5742,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:bowcasterMarksman",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -5764,7 +5779,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -8346,13 +8363,16 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:cornered",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      },
@@ -8365,8 +8385,10 @@
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -8392,7 +8414,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -9041,8 +9065,8 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "control",
-      "requiresTargetFlatFooted",
-      "attackModifier"
+      "attackModifier",
+      "requiresTargetDeniedDexBonus"
      ],
      "fieldsUnreadByContract": []
     }
@@ -9053,21 +9077,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CORRECTED_AND_TESTED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:cunningAttack",
-      "status": "UNREVIEWED",
+      "status": "CORRECTED_AND_TESTED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": null,
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -9086,7 +9115,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "attack-dialog-context-authority-correction.test.mjs"
+     "attack-dialog-context-authority-correction.test.mjs",
+     "feat-b2a-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12710,27 +12740,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:droidHunterDamage",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "Proficiency is not checked by the option.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      },
      {
       "key": "rules:ATTACK_OPTION:droidHunterIonDamage",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "Proficiency is not checked by the option.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -12752,7 +12790,7 @@
      "action-authority-groundwork.test.mjs",
      "attack-dialog-context-authority-correction.test.mjs",
      "combat-action-eligibility.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs"
+     "feat-b2a-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -14964,21 +15002,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:farShot",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: the base benefit only; the KotOR combined-feat clause is not certified.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "KotOR combined-feat clause not declared",
     "problems": []
    },
    "certification": {
@@ -14999,8 +15042,8 @@
     "testsNamingFeat": [
      "action-authority-presentation-reconciliation.test.mjs",
      "combat-feat-attack-modifier-regression.test.mjs",
-     "npc-v2-convergence.test.mjs",
-     "weapon-phase-5d-i-a-core-attack-residuals.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "npc-v2-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19939,8 +19982,8 @@
    },
    "convergence": {
     "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:heavyHitter",
@@ -19952,7 +19995,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "needs a canonical weapon-emplacement/system fixture; context.attackMarginDividedBy5 formula unverified",
     "problems": []
    },
    "certification": {
@@ -20216,21 +20259,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:hijkataCounterattack",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: the trigger (adjacent enemy damages you) is declared; the once-per-encounter attack penalty rider is surfaced as a manual target-effect note (CombatTargetEffectAdapter executes only condition-track shifts).",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "once-per-encounter attack-penalty rider is a manual target effect (batch 2b)",
     "problems": []
    },
    "certification": {
@@ -20248,7 +20296,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22019,21 +22069,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:improvedDisarm",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: \"no free attack on a failed Disarm\" (suppresses flag) has no consumer.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "\"no free attack on a failed Disarm\" (suppresses.failedDisarmCounterattack) has no consumer",
     "problems": []
    },
    "certification": {
@@ -22053,6 +22108,7 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "action-authority-groundwork.test.mjs",
+     "feat-b2a-attack-options.test.mjs",
      "feat-m1c-core-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -24484,21 +24540,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:justiceSeeker",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The condition is declared by context.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -24516,7 +24577,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24637,13 +24700,16 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:ktaraFlatFootedStrike",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: the once-per-encounter mute strike is not certified (unread oncePer field).",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      },
@@ -24656,8 +24722,10 @@
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "batch 2c: ktaraMuteStrike carries the unread oncePer field",
     "problems": []
    },
    "certification": {
@@ -24682,7 +24750,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -26450,21 +26520,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:mandalorianTrainingChargingFire",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: the attack bonus only; the +2 morale bonus to Will Defense is not declared or certified.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "the +2 morale bonus to Will Defense is not declared (defense batch)",
     "problems": []
    },
    "certification": {
@@ -26482,7 +26557,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -31057,21 +31134,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:opportunisticShooter",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": null,
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -31089,7 +31171,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32304,8 +32388,8 @@
    },
    "convergence": {
     "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:WEAPON_PROPERTY_OVERRIDE:-",
@@ -32323,7 +32407,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "dedicated pass: hold-out clause split between pistoleer middleware (weapon-name text) and an option whose weapon text misses canonical identities; inconsistent results",
     "problems": []
    },
    "certification": {
@@ -32355,7 +32439,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33406,8 +33492,8 @@
    },
    "convergence": {
     "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:preciseShot",
@@ -33419,7 +33505,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "behavior correct offline via a feat-name check in protected combat-roll-math (shootingIntoMeleePenalty); the option suppresses flag is unread. Converging needs a protected change",
     "problems": []
    },
    "certification": {
@@ -33629,7 +33715,8 @@
       "control",
       "requiresAttackType",
       "requiresContextFlags",
-      "attackModifier"
+      "attackModifier",
+      "requiresRangeBand"
      ],
      "fieldsUnreadByContract": []
     }
@@ -33640,21 +33727,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CORRECTED_AND_TESTED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:primeShot",
-      "status": "UNREVIEWED",
+      "status": "CORRECTED_AND_TESTED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -33673,7 +33765,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "attack-bonus-math-integrity.test.mjs"
+     "attack-bonus-math-integrity.test.mjs",
+     "feat-b2a-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -36826,6 +36919,7 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs",
      "weapon-phase-5d-h-executable-field-closure.test.mjs",
      "weapon-phase-5d-i-a-core-attack-residuals.test.mjs"
     ],
@@ -37426,9 +37520,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "elite-droid-talent-tree-hydration.test.mjs",
+     "feat-b2a-attack-options.test.mjs",
      "gm-locations-truthful-ui-contract.test.mjs",
-     "ship-combat-action-recharge-shields-data-authority.test.mjs",
-     "talent-phase-3b-source-text-corrections.test.mjs"
+     "ship-combat-action-recharge-shields-data-authority.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -37813,21 +37907,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:separatistMilitaryTraining",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "Adjacency is declared by context; \"one attack\" is the toggle.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -37845,7 +37944,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -40049,8 +40150,8 @@
     "testsNamingFeat": [
      "action-authority-136-record-reconciliation.test.mjs",
      "combat-action-identity.test.mjs",
-     "talent-feat-pass3b-2a-owner-adjudication.test.mjs",
-     "weapon-phase-5d-i-a-core-attack-residuals.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "talent-feat-pass3b-2a-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -40455,9 +40556,9 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
@@ -40467,13 +40568,19 @@
      },
      {
       "key": "rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: slugthrower rifle (d8 -> d12) and sporting blaster pistol (reroll 1s) clauses are not certified.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      },
      {
       "key": "rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: see the slugthrower pistol entry.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      },
@@ -40486,8 +40593,10 @@
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)",
     "problems": []
    },
    "certification": {
@@ -40516,10 +40625,10 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs",
      "weapon-phase-5d-h-executable-field-closure.test.mjs",
      "weapon-phase-5d-i-a-core-attack-residuals.test.mjs",
-     "weapon-phase-5d-i-d-f-ammo-power-reload.test.mjs",
-     "weapon-production-mixed-resource-ammunition.test.mjs"
+     "weapon-phase-5d-i-d-f-ammo-power-reload.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -43027,8 +43136,7 @@
       "option",
       "control",
       "requiresAttackType",
-      "attackModifierFormula",
-      "maxContextValue"
+      "attackModifierFormula"
      ],
      "fieldsUnreadByContract": []
     }
@@ -43039,21 +43147,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CORRECTED_AND_TESTED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:swarm",
-      "status": "UNREVIEWED",
+      "status": "CORRECTED_AND_TESTED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "Ally count is supplied by context.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -43071,7 +43184,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43460,21 +43575,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:taeJitsuCritical",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: the d12 maximum is not exercised; the primary-adversary Dodge designation is a manual target effect.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": "primary-adversary Dodge designation is a manual target effect (batch 2b)",
     "problems": []
    },
    "certification": {
@@ -43492,7 +43612,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -45095,21 +45217,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:trenchWarrior",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "The cover condition is declared by context.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -45127,7 +45254,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -46328,10 +46457,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs",
      "feat-m1c-skill-family.test.mjs",
      "feat-tags-semantic-authority.test.mjs",
-     "species-conditional-feat-requirements.test.mjs",
-     "species-primitive-class-grants.test.mjs"
+     "species-conditional-feat-requirements.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -49711,7 +49840,8 @@
       "requiresAttackType",
       "requiresRangeBand",
       "attackModifier",
-      "damageExtraWeaponDice"
+      "damageExtraWeaponDice",
+      "excludesWeaponGroups"
      ],
      "fieldsUnreadByContract": []
     }
@@ -49722,21 +49852,26 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:zeroRange",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2a-attack-options.test.mjs",
+      "scope": "PARTIAL: adjacency is declared (toggle, gated to Point-Blank Range); the non-stacking clause with Burst Fire / Rapid Shot is ECG-004; the no-vehicle-combat clause is not certified.",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -49754,7 +49889,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2a-attack-options.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

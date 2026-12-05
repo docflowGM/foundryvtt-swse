@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 469,
+    "effects": 468,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 183,
       "ADAPTER_REQUIRED": 62,
-      "ALIGNED": 185,
+      "ALIGNED": 184,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 8
     },
     "byEvidence": {
-      "STATIC": 464,
+      "STATIC": 463,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -176,20 +176,6 @@
       "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
-    },
-    {
-      "effectId": "9de63b7a605768c2:rules:ATTACK_OPTION:advantageousAttack",
-      "feat": "Advantageous Attack",
-      "canonicalId": "9de63b7a605768c2",
-      "carrier": "rules",
-      "type": "ATTACK_OPTION",
-      "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
-      "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
-      "mechanicalFieldsUnread": [],
-      "scopeMetadataUnread": [],
-      "class": "ALIGNED",
-      "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "289588197d691d64:actionRules:COVER_BENEFIT_UPGRADE:-",

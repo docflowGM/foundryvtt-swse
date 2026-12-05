@@ -3339,7 +3339,11 @@
             ],
             "attackModifier": 1,
             "damageExtraWeaponDice": 1,
-            "summary": "Against an adjacent/same-space target, gain +1 attack and +1 weapon die of damage."
+            "summary": "Against a target within or adjacent to your Fighting Space (declared; gated to Point-Blank Range), gain +1 attack and +1 weapon die of damage. Not with Heavy Weapons or Vehicle Weapons.",
+            "excludesWeaponGroups": [
+              "heavy",
+              "vehicle"
+            ]
           }
         ]
       },
@@ -21706,7 +21710,6 @@
             "control": "passive",
             "requiresAttackType": "melee",
             "attackModifierFormula": "context.adjacentAlliesToTarget",
-            "maxContextValue": 8,
             "summary": "Gain +1 melee attack per allied character adjacent to your target when adjacentAlliesToTarget is supplied."
           }
         ],
@@ -29504,9 +29507,9 @@
             "id": "cunningAttack",
             "label": "Cunning Attack",
             "control": "passive",
-            "requiresTargetFlatFooted": true,
             "attackModifier": 2,
-            "summary": "Gain +2 attack against flat-footed targets."
+            "summary": "Gain +2 attack against a flat-footed target or one denied its Dexterity bonus to Reflex Defense.",
+            "requiresTargetDeniedDexBonus": true
           }
         ],
         "implementationStatus": "cunningAttack_attack_option_phase13"
@@ -33643,19 +33646,7 @@
         "metadataNotes": "Phase 13 converts clear remaining manual/scaffold feats into skill bonuses, attack options, action/resource metadata, or safer non-static rider metadata.",
         "executionModel": "PASSIVE",
         "subType": "RULE",
-        "rules": [
-          {
-            "type": "ATTACK_OPTION",
-            "id": "advantageousAttack",
-            "label": "Advantageous Attack",
-            "control": "passive",
-            "requiresContextFlags": [
-              "targetSpeedLower"
-            ],
-            "attackModifierFormula": "heroicLevel",
-            "summary": "When the target is slower than you, add your heroic level to the attack roll."
-          }
-        ],
+        "rules": [],
         "implementationStatus": "advantageousAttack_attack_option_phase13"
       },
       "grantsActions": [],
@@ -48286,7 +48277,11 @@
               "attackerCloserThanAllies"
             ],
             "attackModifier": 1,
-            "summary": "Gain +1 ranged attack when you are closer to the target than your allies."
+            "summary": "Gain +1 circumstance bonus on a ranged attack when no ally is closer to the target than you and the target is at Short Range or closer.",
+            "requiresRangeBand": [
+              "point-blank",
+              "short"
+            ]
           }
         ],
         "implementationStatus": "primeShot_attack_option_phase13"

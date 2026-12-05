@@ -798,6 +798,149 @@
    "name": "Droid Focus",
    "family": "droid-combat",
    "nextAction": "droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there"
+  },
+  "8d1747eda25693b0": {
+   "name": "Cunning Attack",
+   "family": "attack-option",
+   "corrected": [
+    "rules:ATTACK_OPTION:cunningAttack"
+   ]
+  },
+  "dec7203bc81176dc": {
+   "name": "Prime Shot",
+   "family": "attack-option",
+   "corrected": [
+    "rules:ATTACK_OPTION:primeShot"
+   ]
+  },
+  "0dbd1d12c0b99725": {
+   "name": "Zero Range",
+   "family": "attack-option",
+   "corrected": [
+    "rules:ATTACK_OPTION:zeroRange"
+   ]
+  },
+  "643c54c206ed5f64": {
+   "name": "Swarm",
+   "family": "attack-option",
+   "corrected": [
+    "rules:ATTACK_OPTION:swarm"
+   ]
+  },
+  "5f479944307731d1": {
+   "name": "Attack Combo (Melee)",
+   "family": "attack-option"
+  },
+  "b573d4f48af37b42": {
+   "name": "Attack Combo (Ranged)",
+   "family": "attack-option"
+  },
+  "52f1a7f7eb33a1f4": {
+   "name": "Attack Combo (Fire and Strike)",
+   "family": "attack-option"
+  },
+  "e8e6b74907471ad5": {
+   "name": "Cornered",
+   "family": "attack-option"
+  },
+  "5d17898fc9652370": {
+   "name": "Droid Hunter",
+   "family": "attack-option"
+  },
+  "3595086bb17d4303": {
+   "name": "Justice Seeker",
+   "family": "attack-option"
+  },
+  "4595bed5d4117164": {
+   "name": "Opportunistic Shooter",
+   "family": "attack-option"
+  },
+  "477b62d36e012719": {
+   "name": "Separatist Military Training",
+   "family": "attack-option"
+  },
+  "7d8366d0481d76e2": {
+   "name": "Trench Warrior",
+   "family": "attack-option"
+  },
+  "db82e1df17c3110b": {
+   "name": "Bowcaster Marksman",
+   "family": "attack-option"
+  },
+  "80805c30ea6dd11e": {
+   "name": "Aiming Accuracy",
+   "family": "attack-option",
+   "nextAction": "action batch: AIM_ACTION_VARIANT hook (full-round Aim action variant)"
+  },
+  "b5a8d5899e02139c": {
+   "name": "Far Shot",
+   "family": "attack-option",
+   "nextAction": "KotOR combined-feat clause not declared"
+  },
+  "6723270208549f73": {
+   "name": "Mandalorian Training",
+   "family": "attack-option",
+   "nextAction": "the +2 morale bonus to Will Defense is not declared (defense batch)"
+  },
+  "8778b4271420f789": {
+   "name": "Sport Hunter",
+   "family": "attack-option",
+   "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)"
+  },
+  "1dfbddf5f1aa57c3": {
+   "name": "K'tara Training",
+   "family": "attack-option",
+   "nextAction": "batch 2c: ktaraMuteStrike carries the unread oncePer field"
+  },
+  "6dcb59b199dba6a1": {
+   "name": "Hijkata Training",
+   "family": "attack-option",
+   "nextAction": "once-per-encounter attack-penalty rider is a manual target effect (batch 2b)"
+  },
+  "6b6a0dc594ad4e3c": {
+   "name": "Tae-Jitsu Training",
+   "family": "attack-option",
+   "nextAction": "primary-adversary Dodge designation is a manual target effect (batch 2b)"
+  },
+  "ce473e52f90b160a": {
+   "name": "Improved Disarm",
+   "family": "attack-option",
+   "nextAction": "\"no free attack on a failed Disarm\" (suppresses.failedDisarmCounterattack) has no consumer"
+  },
+  "9de63b7a605768c2": {
+   "name": "Advantageous Attack",
+   "family": "attack-option",
+   "corrected": [],
+   "effects": {
+    "manual:benefit": {
+     "status": "ENGINE_CONTRACT_GAP",
+     "gaps": [
+      "ECG-007"
+     ],
+     "note": "B2a removed the invented +heroic-level attack bonus; the printed full-heroic-level damage needs a new option formula"
+    }
+   },
+   "nextAction": "owner: ECG-007"
+  },
+  "c180eee7d3bc29b2": {
+   "name": "Precise Shot",
+   "family": "attack-option",
+   "nextAction": "behavior correct offline via a feat-name check in protected combat-roll-math (shootingIntoMeleePenalty); the option suppresses flag is unread. Converging needs a protected change"
+  },
+  "da2e6fb7a11b3d63": {
+   "name": "Pistoleer",
+   "family": "attack-option",
+   "nextAction": "dedicated pass: hold-out clause split between pistoleer middleware (weapon-name text) and an option whose weapon text misses canonical identities; inconsistent results"
+  },
+  "4dc36deda6faf597": {
+   "name": "Anointed Hunter",
+   "family": "attack-option",
+   "nextAction": "no effect with a thrown canonical weapon: the ranged + \"thrown\" gate does not recognize a thrown melee weapon"
+  },
+  "a16df0d4edf3e7bf": {
+   "name": "Heavy Hitter",
+   "family": "attack-option",
+   "nextAction": "needs a canonical weapon-emplacement/system fixture; context.attackMarginDividedBy5 formula unverified"
   }
  }
 }

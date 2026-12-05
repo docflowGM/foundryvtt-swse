@@ -705,6 +705,396 @@
       "expected": "optionally use the Wisdom modifier instead of the Intelligence modifier on all Intelligence-based skill checks (Knowledge, Mechanics, Use Computer): applied as the positive Wis-over-Int delta (Rebellion Era Campaign Guide p.34)",
       "scope": "Skill checks routed through the skill roll; the delta is summed untyped with other skill feat bonuses.",
       "foundryTestRequired": "Mechanics roll for a Cerean with Wis > Int in a live world"
+    },
+    {
+      "feat": "Aiming Accuracy",
+      "canonicalId": "80805c30ea6dd11e",
+      "carrier": "rules",
+      "selector": {
+        "id": "aimingAccuracy"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+5 on the next attack after a full-round Aim (Scavenger's Guide to Droids)",
+      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Attack Combo (Melee)",
+      "canonicalId": "5f479944307731d1",
+      "carrier": "rules",
+      "selector": {
+        "id": "attackComboMelee"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage on further melee/unarmed attacks after two consecutive hits on one target (Legacy Era Campaign Guide)",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Attack Combo (Ranged)",
+      "canonicalId": "b573d4f48af37b42",
+      "carrier": "rules",
+      "selector": {
+        "id": "attackComboRanged"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage on further ranged attacks after two consecutive ranged hits on one target (Legacy Era Campaign Guide)",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Attack Combo (Fire and Strike)",
+      "canonicalId": "52f1a7f7eb33a1f4",
+      "carrier": "rules",
+      "selector": {
+        "id": "attackComboFireAndStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage on further ranged, melee or unarmed attacks after two consecutive hits on one target (Legacy Era Campaign Guide)",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Cornered",
+      "canonicalId": "e8e6b74907471ad5",
+      "carrier": "rules",
+      "selector": {
+        "id": "cornered"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 attack while threatened and unable to Withdraw (Scum and Villainy)",
+      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Cunning Attack",
+      "canonicalId": "8d1747eda25693b0",
+      "carrier": "rules",
+      "selector": {
+        "id": "cunningAttack"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 attack vs a flat-footed target or one denied its Dexterity bonus to Reflex (Force Unleashed Campaign Guide)",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: gate changed from flat-footed only to the denied-Dexterity gate (which includes flat-footed)"
+    },
+    {
+      "feat": "Droid Hunter",
+      "canonicalId": "5d17898fc9652370",
+      "carrier": "rules",
+      "selector": {
+        "excludesDamageType": [
+          "ion"
+        ]
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 damage vs droid enemies with a non-ion weapon (Clone Wars Campaign Guide)",
+      "scope": "Proficiency is not checked by the option.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Droid Hunter",
+      "canonicalId": "5d17898fc9652370",
+      "carrier": "rules",
+      "selector": {
+        "requiresDamageType": [
+          "ion"
+        ]
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+4 damage vs droid enemies with an ion weapon (Clone Wars Campaign Guide)",
+      "scope": "Proficiency is not checked by the option.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Far Shot",
+      "canonicalId": "b5a8d5899e02139c",
+      "carrier": "rules",
+      "selector": {
+        "option": "farShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "ranged range category one less: Short 0, Medium -2, Long -5 (Core Rulebook)",
+      "scope": "PARTIAL: the base benefit only; the KotOR combined-feat clause is not certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Justice Seeker",
+      "canonicalId": "3595086bb17d4303",
+      "carrier": "rules",
+      "selector": {
+        "option": "justiceSeeker"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 damage vs a target that damaged an ally since the end of your last turn (Rebellion Era Campaign Guide)",
+      "scope": "The condition is declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Mandalorian Training",
+      "canonicalId": "6723270208549f73",
+      "carrier": "rules",
+      "selector": {
+        "id": "mandalorianTrainingChargingFire"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 on the ranged attack at the end of a Charge made with Charging Fire (Knights of the Old Republic Campaign Guide)",
+      "scope": "PARTIAL: the attack bonus only; the +2 morale bonus to Will Defense is not declared or certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Opportunistic Shooter",
+      "canonicalId": "4595bed5d4117164",
+      "carrier": "rules",
+      "selector": {
+        "option": "opportunisticShooter"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 on ranged Attacks of Opportunity (Galaxy at War)",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Prime Shot",
+      "canonicalId": "dec7203bc81176dc",
+      "carrier": "rules",
+      "selector": {
+        "id": "primeShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on a ranged attack when no ally is closer to the target and it is at Short Range or closer (Rebellion Era Campaign Guide)",
+      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: added the printed Short-Range-or-closer gate"
+    },
+    {
+      "feat": "Separatist Military Training",
+      "canonicalId": "477b62d36e012719",
+      "carrier": "rules",
+      "selector": {
+        "option": "separatistMilitaryTraining"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on one attack while adjacent to an ally (Clone Wars Campaign Guide)",
+      "scope": "Adjacency is declared by context; \"one attack\" is the toggle.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Swarm",
+      "canonicalId": "643c54c206ed5f64",
+      "carrier": "rules",
+      "selector": {
+        "option": "swarm"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on melee attacks per allied character adjacent to the target (Force Unleashed Campaign Guide)",
+      "scope": "Ally count is supplied by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: removed an invented +8 cap (no printed maximum)"
+    },
+    {
+      "feat": "Trench Warrior",
+      "canonicalId": "7d8366d0481d76e2",
+      "carrier": "rules",
+      "selector": {
+        "option": "trenchWarrior"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on attacks vs a target you have cover from while adjacent to that cover (Clone Wars Campaign Guide)",
+      "scope": "The cover condition is declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Zero Range",
+      "canonicalId": "0dbd1d12c0b99725",
+      "carrier": "rules",
+      "selector": {
+        "option": "zeroRange"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 attack and +1 die of damage vs a target within or adjacent to your Fighting Space; not with Heavy or Vehicle Weapons (Legacy Era Campaign Guide)",
+      "scope": "PARTIAL: adjacency is declared (toggle, gated to Point-Blank Range); the non-stacking clause with Burst Fire / Rapid Shot is ECG-004; the no-vehicle-combat clause is not certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: excluded Heavy and Vehicle Weapons (printed)"
+    },
+    {
+      "feat": "Bowcaster Marksman",
+      "canonicalId": "db82e1df17c3110b",
+      "carrier": "rules",
+      "selector": {
+        "option": "bowcasterMarksman"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "damage bonus equal to the Force Point amount added to a bowcaster attack (Rebellion Era Campaign Guide)",
+      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Sport Hunter",
+      "canonicalId": "8778b4271420f789",
+      "carrier": "rules",
+      "selector": {
+        "id": "sportHunterSlugthrowerPistolPointBlank"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage with a slugthrower pistol at Point-Blank Range (Galaxy at War)",
+      "scope": "PARTIAL: slugthrower rifle (d8 -> d12) and sporting blaster pistol (reroll 1s) clauses are not certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Sport Hunter",
+      "canonicalId": "8778b4271420f789",
+      "carrier": "rules",
+      "selector": {
+        "id": "sportHunterSportingBlasterRifleAim"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 attack with a sporting blaster rifle after Aiming (Galaxy at War)",
+      "scope": "PARTIAL: see the slugthrower pistol entry.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "K'tara Training",
+      "canonicalId": "1dfbddf5f1aa57c3",
+      "carrier": "rules",
+      "selector": {
+        "id": "ktaraFlatFootedStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage vs a flat-footed enemy on one unarmed attack (Galaxy at War)",
+      "scope": "PARTIAL: the once-per-encounter mute strike is not certified (unread oncePer field).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Hijkata Training",
+      "canonicalId": "6dcb59b199dba6a1",
+      "carrier": "rules",
+      "selector": {
+        "id": "hijkataCounterattack"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "the unarmed counter Attack of Opportunity is made at -5 (Galaxy at War)",
+      "scope": "PARTIAL: the trigger (adjacent enemy damages you) is declared; the once-per-encounter attack penalty rider is surfaced as a manual target-effect note (CombatTargetEffectAdapter executes only condition-track shifts).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Tae-Jitsu Training",
+      "canonicalId": "6b6a0dc594ad4e3c",
+      "carrier": "rules",
+      "selector": {
+        "id": "taeJitsuCritical"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "unarmed critical hit damage die +1 step (Galaxy at War)",
+      "scope": "PARTIAL: the d12 maximum is not exercised; the primary-adversary Dodge designation is a manual target effect.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Improved Disarm",
+      "canonicalId": "ce473e52f90b160a",
+      "carrier": "rules",
+      "selector": {
+        "option": "improvedDisarm"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+5 on the melee attack roll to Disarm (Core Rulebook)",
+      "scope": "PARTIAL: \"no free attack on a failed Disarm\" (suppresses flag) has no consumer.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
     }
   ]
 }

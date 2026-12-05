@@ -12,59 +12,76 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **70** of 353 (unreviewed 283); convergence effects: 467. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006. Open rules questions: AUD-RQ-FEA-003, AUD-RQ-FEA-004.
+Reviewed feats: **97** of 353 (unreviewed 256); convergence effects: 467. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007. Open rules questions: AUD-RQ-FEA-003, AUD-RQ-FEA-004.
 
 | Feat status | Feats |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 7 |
-| CORRECTED_AND_TESTED | 4 |
-| PARTIALLY_CERTIFIED | 29 |
-| ENGINE_CONTRACT_GAP | 8 |
+| CERTIFIED_OFFLINE | 16 |
+| CORRECTED_AND_TESTED | 7 |
+| PARTIALLY_CERTIFIED | 39 |
+| ENGINE_CONTRACT_GAP | 9 |
 | RULES_DECISION_REQUIRED | 19 |
-| UNREVIEWED | 286 |
+| UNREVIEWED | 263 |
 
 | Effect status | Effects |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 14 |
-| CORRECTED_AND_TESTED | 5 |
-| PARTIALLY_CERTIFIED | 25 |
-| ENGINE_CONTRACT_GAP | 9 |
+| CERTIFIED_OFFLINE | 26 |
+| CORRECTED_AND_TESTED | 8 |
+| PARTIALLY_CERTIFIED | 34 |
+| ENGINE_CONTRACT_GAP | 10 |
 | RULES_DECISION_REQUIRED | 25 |
-| UNREVIEWED | 389 |
+| UNREVIEWED | 364 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
+| Advantageous Attack | ENGINE_CONTRACT_GAP | attack-option | manual:benefit=ENGINE_CONTRACT_GAP | ECG-007 |  | owner: ECG-007 |
+| Aiming Accuracy | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:aimingAccuracy=CERTIFIED_OFFLINE; hook:AIM_ACTION_VARIANT:aimingAccuracyFullRoundAim=UNREVIEWED |  |  | action batch: AIM_ACTION_VARIANT hook (full-round Aim action variant) |
 | Angled Throw | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:angledThrow=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Anointed Hunter | UNREVIEWED | attack-option | rules:ATTACK_OPTION:anointedHunterThrownMove=UNREVIEWED |  |  | no effect with a thrown canonical weapon: the ranged + "thrown" gate does not recognize a thrown melee weapon |
 | Aquatic Specialists | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
 | Ascension Specialists | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
+| Attack Combo (Fire and Strike) | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:attackComboFireAndStrike=CERTIFIED_OFFLINE |  |  |  |
+| Attack Combo (Melee) | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:attackComboMelee=CERTIFIED_OFFLINE |  |  |  |
+| Attack Combo (Ranged) | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:attackComboRanged=CERTIFIED_OFFLINE |  |  |  |
 | Autofire Assault | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:autofireAssault=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Autofire Sweep | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:autofireSweep=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Bowcaster Marksman | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:bowcasterMarksman=CERTIFIED_OFFLINE |  |  |  |
 | Burst Fire | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:burstFire=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Careful Shot | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:carefulShot=CERTIFIED_OFFLINE |  |  |  |
 | Conditioning | PARTIALLY_CERTIFIED | skill-reroll | skillRerolls=PARTIALLY_CERTIFIED |  |  | printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract |
 | Controlled Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ACTION_MODE:-=RULES_DECISION_REQUIRED; hook:RAGE_ACTION_MODE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-004 | owner: AUD-RQ-FEA-004 |
+| Cornered | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:cornered=CERTIFIED_OFFLINE; hook:ATTACK_ADVISORY_OPTION:cornered=UNREVIEWED |  |  |  |
 | Covert Operatives | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
 | Critical Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:criticalStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Cunning Attack | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:cunningAttack=CORRECTED_AND_TESTED |  |  |  |
 | Deadeye | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:deadeye=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Deadly Sniper | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:deadlySniper=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Disarming Charm | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE; skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Dreadful Countenance | CERTIFIED_OFFLINE | skill | skillRerolls=CERTIFIED_OFFLINE; skillRerolls=CERTIFIED_OFFLINE |  |  |  |
 | Dreadful Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 (hook value 5 source verification); duplicate rule is harmless (engine takes max) |
 | Droid Focus | UNREVIEWED | droid-combat | hook:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree=UNREVIEWED; skillCheckBonuses=UNREVIEWED; riderRules=UNREVIEWED |  |  | droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there |
+| Droid Hunter | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:droidHunterDamage=CERTIFIED_OFFLINE; rules:ATTACK_OPTION:droidHunterIonDamage=CERTIFIED_OFFLINE |  |  |  |
 | Extra Rage | CORRECTED_AND_TESTED | resource-rage | rules:RAGE_USES_BONUS:-=CORRECTED_AND_TESTED |  |  |  |
 | Extra Second Wind | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED | ECG-006 |  | general workstream: ECG-006 (approved 2026-12-05) |
+| Far Shot | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:farShot=PARTIALLY_CERTIFIED |  |  | KotOR combined-feat clause not declared |
 | Flawless Pilot | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
 | Flurry | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:flurry=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Focused Rage | PARTIALLY_CERTIFIED | skill-rage | rules:RAGE_ALLOW_PATIENCE_SKILLS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | rage batch: RAGE_ALLOW_PATIENCE_SKILLS permission |
 | Force Boon | CORRECTED_AND_TESTED | resource-force-points | resourceRules.forcePoints:MAX_BONUS=CORRECTED_AND_TESTED |  |  |  |
 | Forest Stalker | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
 | Great Cleave | RULES_DECISION_REQUIRED | extra-attack | rules:EXTRA_ATTACK_LIMIT_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Heavy Hitter | UNREVIEWED | attack-option | rules:ATTACK_OPTION:heavyHitter=UNREVIEWED |  |  | needs a canonical weapon-emplacement/system fixture; context.attackMarginDividedBy5 formula unverified |
+| Hijkata Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:hijkataCounterattack=PARTIALLY_CERTIFIED |  |  | once-per-encounter attack-penalty rider is a manual target effect (batch 2b) |
 | Hobbling Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:hobblingStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Hunter's Instincts | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
 | Improved Charge | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:improvedCharge=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Improved Defenses | CERTIFIED_OFFLINE | passive-defense-modifier | modifiers:defense.fortitude=CERTIFIED_OFFLINE; modifiers:defense.reflex=CERTIFIED_OFFLINE; modifiers:defense.will=CERTIFIED_OFFLINE |  |  |  |
+| Improved Disarm | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:improvedDisarm=PARTIALLY_CERTIFIED |  |  | "no free attack on a failed Disarm" (suppresses.failedDisarmCounterattack) has no consumer |
 | Improved Rapid Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:improvedRapidStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Instinctive Perception | UNREVIEWED | skill-reroll | resourceRules.forcePoints:TEMPORARY_FORCE_POINT_ON_REROLL_LOWER=UNREVIEWED |  |  | B1 removed the free Perception reroll it wrongly granted; the temporary Force Point rider (resourceRules.forcePoints) has no consumer — review in the resource batch |
+| Justice Seeker | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:justiceSeeker=CERTIFIED_OFFLINE |  |  |  |
+| K'tara Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:ktaraFlatFootedStrike=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:ktaraMuteStrike=UNREVIEWED |  |  | batch 2c: ktaraMuteStrike carries the unread oncePer field |
+| Mandalorian Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:mandalorianTrainingChargingFire=PARTIALLY_CERTIFIED |  |  | the +2 morale bonus to Will Defense is not declared (defense batch) |
 | Martial Arts I | PARTIALLY_CERTIFIED | passive-defense-state + unarmed-damage | modifiers:defense.reflex=CERTIFIED_OFFLINE; rules:UNARMED_DAMAGE_STEP:-=RULES_DECISION_REQUIRED; rules:UNARMED_DOES_NOT_PROVOKE_AOO:-=UNREVIEWED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer |
 | Martial Arts II | PARTIALLY_CERTIFIED | passive-defense-state + unarmed-damage | modifiers:defense.reflex=CERTIFIED_OFFLINE; rules:UNARMED_DAMAGE_STEP:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer |
 | Martial Arts III | PARTIALLY_CERTIFIED | passive-defense-state + unarmed-damage | modifiers:defense.reflex=CERTIFIED_OFFLINE; rules:UNARMED_DAMAGE_STEP:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer |
@@ -76,26 +93,35 @@ Reviewed feats: **70** of 353 (unreviewed 283); convergence effects: 467. Open e
 | Mounted Regiment | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
 | Nikto Survival | UNREVIEWED | skill-reroll | skillRerolls=UNREVIEWED; conditionNotes=UNREVIEWED |  |  | source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying |
 | Nimble Team | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
+| Opportunistic Shooter | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:opportunisticShooter=CERTIFIED_OFFLINE |  |  |  |
 | Overwhelming Attack | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:overwhelmingAttack=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Pall of the Dark Side | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Perfect Intuition | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
 | Perfect Swimmer | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
+| Pistoleer | UNREVIEWED | attack-option | rules:WEAPON_PROPERTY_OVERRIDE:-=UNREVIEWED; rules:ATTACK_OPTION:pistoleerHoldOut=UNREVIEWED |  |  | dedicated pass: hold-out clause split between pistoleer middleware (weapon-name text) and an option whose weapon text misses canonical identities; inconsistent results |
 | Point-Blank Shot | PARTIALLY_CERTIFIED | conditional-attack-damage-modifier | modifiers:attack.bonus=ENGINE_CONTRACT_GAP; modifiers:damage.ranged=CORRECTED_AND_TESTED | ECG-002 |  | general workstream: ECG-002 |
 | Power Attack | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:powerAttack=ENGINE_CONTRACT_GAP | ECG-001 |  | general workstream: ECG-001 |
 | Power Blast | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:powerBlast=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Powerful Charge | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:powerfulCharge=CERTIFIED_OFFLINE |  |  |  |
 | Powerful Rage | PARTIALLY_CERTIFIED | skill-rage | rules:RAGE_STRENGTH_SKILL_BONUS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | rage batch: RAGE_STRENGTH_SKILL_BONUS rule (Strength ability checks while raging) |
+| Precise Shot | UNREVIEWED | attack-option | rules:ATTACK_OPTION:preciseShot=UNREVIEWED |  |  | behavior correct offline via a feat-name check in protected combat-roll-math (shootingIntoMeleePenalty); the option suppresses flag is unread. Converging needs a protected change |
+| Prime Shot | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:primeShot=CORRECTED_AND_TESTED |  |  |  |
 | Rapid Shot | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidShot=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Running Attack | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:runningAttack=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Scion of Dorin | ENGINE_CONTRACT_GAP | conditional-defense-state | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 |
+| Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE |  |  |  |
 | Slicer Team | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
+| Sport Hunter | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNREVIEWED; rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim=PARTIALLY_CERTIFIED; rules:WEAPON_DAMAGE_DICE_REROLL:sportHunterSportingBlasterPistolRerollOnes=UNREVIEWED |  |  | weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol) |
 | Strong in the Force | PARTIALLY_CERTIFIED | resource-force-points | resourceRules.forcePoints:DIE_SIZE=PARTIALLY_CERTIFIED |  |  | audit Force Point spend consumers for the attack/skill/ability context before adding a die-size gate |
+| Swarm | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:swarm=CORRECTED_AND_TESTED |  |  |  |
+| Tae-Jitsu Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:taeJitsuCritical=PARTIALLY_CERTIFIED |  |  | primary-adversary Dodge designation is a manual target effect (batch 2b) |
 | Targeted Area | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:targetedArea=RULES_DECISION_REQUIRED; hook:ATTACK_OPTION:targetedArea=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Technical Experts | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
 | Thick Skin | ENGINE_CONTRACT_GAP | passive-defense-modifier | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 (species ModifierType) |
 | Tireless Squad | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
 | Toughness | CORRECTED_AND_TESTED | resource-hit-points | resourceRules.hitPoints:MAX_BONUS_PER_LEVEL=CORRECTED_AND_TESTED |  |  |  |
+| Trench Warrior | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:trenchWarrior=CERTIFIED_OFFLINE |  |  |  |
 | Triple Crit | RULES_DECISION_REQUIRED | critical-multiplier | rules:WEAPON_CRITICAL_MULTIPLIER_MIN:triple_crit_critical_x3=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Unhindered Approach | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
 | Unified Squadron | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
@@ -104,17 +130,18 @@ Reviewed feats: **70** of 353 (unreviewed 283); convergence effects: 467. Open e
 | Weapon Finesse | RULES_DECISION_REQUIRED | attack-ability-substitution | rules:ATTACK_ABILITY_SUBSTITUTION:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Weapon Focus | PARTIALLY_CERTIFIED | selected-choice-weapon-modifier | modifiers:attack.bonus=PARTIALLY_CERTIFIED | ECG-005 |  | general workstream: ECG-005 (same-choice duplicate dedupe) |
 | Wilderness Specialists | PARTIALLY_CERTIFIED | skill-team | skillCheckBonuses=PARTIALLY_CERTIFIED; teamworkRules=UNREVIEWED |  |  | BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause |
+| Zero Range | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:zeroRange=PARTIALLY_CERTIFIED |  |  |  |
 
 | Canonical feats | 353 |
-| With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | 341 |
-| With pack `abilityMeta.rules` | 127 |
-| Embedded copy carries rules after registered hooks | 150 |
+| With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | 340 |
+| With pack `abilityMeta.rules` | 126 |
+| Embedded copy carries rules after registered hooks | 149 |
 | Registered hook APPENDS rules to the pack's rules | 45 |
 | ...of which the embedded copy carries a duplicate rule key (type+id) | 4 |
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 469 effect entries; 207 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 136 are named by any test).
+Engine-contract evidence: 468 effect entries; 207 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 154 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
@@ -136,7 +163,7 @@ Four-condition certification (rules / schema / execution / lifecycle): **0 feats
 | RULES_QUESTION | 1 |
 | UNVERIFIED | 328 |
 
-Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC statblock path (effect-level entries, owners and required tests are in the JSON).
+Acquisition parity: 13 feats equivalent across paths; 340 diverge on the NPC statblock path (effect-level entries, owners and required tests are in the JSON).
 
 | Proposed disposition | Feats |
 | --- | ---: |
@@ -209,7 +236,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Acrobatic Dodge | Unknown Regions 24 |  | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | reactionRules | reaction engine | trigger,action,oncePer,movement | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Acrobatic Strike | Core 82 | Trained in Acrobatics. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type RIDER_EFFECT (owner = its literal consumers) | trigger,target,attackModifier,bonusType,expires | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: RIDER_EFFECT (static scan; generic dispatch unproven) |
 | Adaptable Talent | Galaxy of Intrigue 25 | None. | MANUAL | MANUAL_ADJUDICATED | UNVERIFIED | - | - | - | - | EQUIVALENT | no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only |
-| Advantageous Attack | The Force Unleashed 31 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Advantageous Attack | The Force Unleashed 31 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | - | - | - | DamageThresholdFeatNormalization.normalize | EQUIVALENT | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Advantageous Cover | The Force Unleashed 31 | Trained in the Stealth skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Aiming Accuracy | Scavenger's Guide to Droids 22 | Droid, Point Blank Shot, Precise Shot, proficient with weapon. | MERGE | HOOK_DEPENDENT | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type AIM_ACTION_VARIANT (owner = its literal consumers) | aimDuration,requiresLineOfSight | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Ample Foraging | Rebellion Era 31 | Ewok species. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | skillUseEffects, gmManaged | gmManaged carrier (owner = its literal consumers); skillUseEffects carrier (owner = its literal consumers) | skill,application,bonus,duration | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: skillUseEffects (static scan; generic dispatch unproven) |

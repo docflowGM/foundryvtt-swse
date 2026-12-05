@@ -306,3 +306,52 @@ Observation, not registered as a gap: skill feat bonuses are summed untyped by t
 circumstance) is not applied between skill sources. No certified batch-1 feat currently overlaps another source of the same type on the same
 skill, so no certified result is wrong today. The species-type case is already ECG-003. If a future batch certifies two same-type sources
 on one skill, register a gap then.
+
+## ECG-007 — Attack options cannot add "full heroic level instead of half" to damage (Advantageous Attack) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/combat-option-resolver.js`). Technical gap
+  against an established printed rule; no rules adjudication requested.
+- **Rule (The Force Unleashed Campaign Guide, Advantageous Attack; pack source text):** "When you make a successful attack against an enemy
+  who has not yet acted in combat, you add your full Heroic Level to damage rolls. Normal: Typically you add only one-half your Heroic
+  Level to damage rolls."
+- **Evidence (offline, real resolver):**
+  - The shipped option added `attackModifierFormula: "heroicLevel"` to the ATTACK roll when the target is slower. Wrong roll, wrong
+    condition, invented benefit. Batch 2a removed it (Lane B), so the feat is currently inert.
+  - The `damageModifierFormula` values the resolver handles are `value`, `halfLevel`, `halfLevelMinusOne`, `level`/`heroicLevel` (all
+    `actorLevel()`, which is total character level), and `context.*`. None yields heroicLevel - floor(heroicLevel/2), and none reads
+    heroic level from the authority the damage path uses (`level-split.js` `getHeroicLevel` / `getHalfHeroicLevel`).
+- **Why not feat-side:** composing two options (+level, -half) is impossible because passive values are fixed at +1, and the level basis
+  would still be total character level. A new formula is a contract extension.
+- **Proposed smallest change (general workstream):** one formula (for example `heroicLevelOverHalf`) in the resolver's damage formula
+  branch, computed from `getHeroicLevel` / `getHalfHeroicLevel` and contributing nothing where `getHalfLevelDamageBonus` contributes nothing
+  (vehicle weapons, excluded damage). Then the feat workstream re-declares Advantageous Attack with `requiresContextFlags:
+  ["targetHasNotActed"]`.
+- **Spec:** `tests/contract-gap-specs/ecg-007-full-heroic-level-damage.spec.mjs` (failure-first: heroic 6 => +3, heroic 5 => +3, nothing
+  when the target has acted, no attack bonus) and its guard `tests/feat-ecg007-spec-is-failure-first.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## Attack-option family, batch 2a (2026-12-05) — feat-side fixes and observations (not engine-contract gaps)
+
+Authority: `CombatOptionResolver` (protected) plus the seven registered feat middlewares that wrap it, executed offline in
+`tests/feat-b2a-attack-options.test.mjs`. The attack-dialog combat-corrections hotfix also wraps the resolver but needs a DOM, so every
+registry entry carries a live-Foundry requirement. Weapon-kind gates were exercised with canonical registry weapons.
+
+Lane B corrections (canonical data only):
+- **Cunning Attack:** gate changed from flat-footed only to the denied-Dexterity gate, which includes flat-footed (printed "or").
+- **Prime Shot:** added the printed "Short Range or closer" gate.
+- **Zero Range:** excluded Heavy and Vehicle Weapons (printed). Adjacency stays a declared toggle gated to Point-Blank Range, because no
+  producer emits an "adjacent" range band.
+- **Swarm:** removed an invented +8 cap.
+- **Advantageous Attack:** removed the invented attack bonus (ECG-007).
+Prime Shot and Zero Range are in the AUD-RQ-FEA-003 population as runtime-consumer conflicts (the hook rule type is not consumed), not as
+owner questions. The edits implement the printed text with consumed fields; the population stays at 93 and its classification is unchanged.
+
+Observations:
+- **On-hit target effects.** `CombatTargetEffectAdapter` executes only condition-track shifts; every other `targetEffectsOnHit` type
+  (forced movement, conditions, defense penalties, concealment, follow-up attacks) is surfaced as a manual note by design. Options whose
+  benefit is such an effect are reviewed in batch 2b as manual target effects, not certified as automated.
+- **Precise Shot.** The no-penalty behavior comes from a feat-name check in protected `combat-roll-math.js` (`shootingIntoMeleePenalty`).
+  The option's `suppresses` flag is unread. It is correct offline, but the authority is name-keyed; converging it needs a protected change.
+- **Pistoleer.** The hold-out clause is split between the registered pistoleer middleware (text match on the weapon name) and an option
+  whose weapon text never matches canonical identities. The results are inconsistent; it is set aside for a dedicated pass.
+- **Anointed Hunter.** No effect even with a thrown canonical weapon (vibrodagger with the thrown quality): the ranged + "thrown" weapon
+  gate does not recognize a thrown melee weapon. Not certified; next action recorded.

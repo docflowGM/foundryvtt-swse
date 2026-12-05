@@ -180,22 +180,26 @@ function convergenceEffectKeys(am, liveRules, packRules, inert) {
   }
   return [...new Set(keys)];
 }
-function registryKey(e) {
+// A registry entry's effect key is derived from the pack declaration its selector picks (as the Layer B validator does), so an entry selected
+// by any field (id, option, damage type...) keys exactly like the generated effect. Falls back to the selector when nothing matches.
+const selectorPicks = (decl, sel) => Object.entries(sel).every(([k, v]) => JSON.stringify(decl?.[k]) === JSON.stringify(v));
+function registryKey(e, packRules = []) {
   const sel = e.selector ?? {};
   if (e.carrier === 'modifiers') return `modifiers:${[].concat(sel.target ?? '?').join('+')}`;
+  if (e.carrier === 'rules') { const hits = packRules.filter((r) => selectorPicks(r, sel)); if (hits.length === 1) return ruleKey(hits[0]); }
   if (e.carrier === 'rules') return `rules:${sel.type ?? (sel.option ? 'ATTACK_OPTION' : '?')}:${sel.option ?? sel.id ?? '-'}`;
   if (String(e.carrier).startsWith('resourceRules.')) return `${e.carrier}:${sel.type ?? '?'}`;
   return e.carrier;
 }
-export function buildConvergence(canonicalId, name, derivedKeys) {
+export function buildConvergence(canonicalId, name, derivedKeys, packRules = []) {
   const review = REVIEW.feats?.[canonicalId] ?? null;
   const problems = [];
   if (review && review.name !== name) problems.push(`review record ${canonicalId} names "${review.name}", canonical feat is "${name}"`);
   const certified = (REGISTRY.entries ?? []).filter((e) => e.canonicalId === canonicalId);
   const keys = derivedKeys.length ? [...derivedKeys] : ['manual:benefit'];
   // A registry selector for rules may omit the option/id (e.g. {type: RAGE_USES_BONUS}); match it to the derived key by type prefix.
-  const certFor = (key) => certified.find((e) => { const rk = registryKey(e); return rk === key || (rk.endsWith(':-') && key.startsWith(rk.slice(0, -1))); });
-  for (const e of certified) if (!keys.some((k) => certFor(k) === e)) keys.push(registryKey(e)); // certified effect outside the pack carriers
+  const certFor = (key) => certified.find((e) => { const rk = registryKey(e, packRules); return rk === key || (rk.endsWith(':-') && key.startsWith(rk.slice(0, -1))); });
+  for (const e of certified) if (!keys.some((k) => certFor(k) === e)) keys.push(registryKey(e, packRules)); // certified effect outside the pack carriers
   for (const k of Object.keys(review?.effects ?? {})) if (!k.endsWith('*') && !keys.includes(k)) {
     if (review.effects[k].extra === true) keys.push(k); else problems.push(`${name}: review effect "${k}" matches no derived effect (mark extra:true for an effect outside the pack carriers)`);
   }
@@ -305,7 +309,7 @@ export async function buildMatrix() {
       typesWithoutLiteralConsumer, carriersWithoutConsumer, namedEngineConsumers: named,
       prerequisites: pub.content?.canonicalPrerequisites ?? null, semanticTags: id.semantic?.finalTags ?? [], semanticCertified: id.semantic?.certified ?? null,
       effects, automationStatus, verification: ver,
-      convergence: buildConvergence(id.canonicalId, name, convergenceEffectKeys(am, liveRules, packRules, inertModifier)),
+      convergence: buildConvergence(id.canonicalId, name, convergenceEffectKeys(am, liveRules, packRules, inertModifier), packRules),
       certification: (() => {
         const bad = ['DEFECT_CONFIRMED', 'DEFECT_CODE_TRACED'].includes(ver.status);
         const unread = effects.some((e) => e.fieldsUnreadByContract.length); const noConsumer = effects.some((e) => e.owners.length === 0);
