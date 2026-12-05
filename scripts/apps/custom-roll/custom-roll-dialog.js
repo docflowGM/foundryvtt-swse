@@ -11,6 +11,8 @@ import { SettingsHelper } from "/systems/foundryvtt-swse/scripts/utils/settings-
 import { getActorSheetTheme, buildActorSheetThemeStyle } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-theme-registry.js";
 import { getActorSheetMotionStyle, buildActorSheetMotionStyle } from "/systems/foundryvtt-swse/scripts/theme/actor-sheet-motion-registry.js";
 import { CustomRollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll/custom-roll-engine.js";
+import { buildGuidedFormula } from "/systems/foundryvtt-swse/scripts/engine/roll/dice-formula.js";
+import { DiceChallengeSession } from "/systems/foundryvtt-swse/scripts/engine/roll/dice-challenge-session.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 function playerUiI18n(key, data = {}) {
@@ -23,6 +25,8 @@ function playerUiI18n(key, data = {}) {
 
 export class CustomRollDialog extends BaseSWSEAppV2 {
   static #instance = null;
+  #challenge = null; // DiceChallengeSession; round records live in the session and in the posted chat messages
+  #busy = false;     // blocks a double-click from rolling twice
 
   static DEFAULT_OPTIONS = {
     id: 'swse-custom-roll-dialog',
@@ -60,6 +64,10 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
 
   async _prepareContext(options) {
     if (this.options?.window) this.options.window.title = playerUiI18n('SWSE.PlayerUI.CustomRoll.Title');
+    if (!this.#challenge) {
+      // Reconstruct an unfinished challenge from the committed chat records (never from client-held totals).
+      try { this.#challenge = DiceChallengeSession.recoverActive(game.messages?.contents ?? [], game.user?.id); } catch (_err) { this.#challenge = null; }
+    }
     const context = await super._prepareContext(options);
     const actor = CustomRollEngine.getDefaultActor();
     const themeKey = getActorSheetTheme(actor?.getFlag?.('foundryvtt-swse', 'sheetTheme') ?? SettingsHelper.getString('sheetTheme', 'holo'));
@@ -71,6 +79,8 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
       diceOptions: CustomRollEngine.getDiceOptions(),
       rollModeOptions: CustomRollEngine.getRollModeOptions(),
       defaultRollMode: CustomRollEngine.getDefaultRollMode(),
+      guidedDice: [4, 6, 8, 10, 12, 20, 100],
+      challenge: this.#challengeContext(),
       themeKey,
       motionStyle,
       themeStyleInline: buildActorSheetThemeStyle(themeKey),
@@ -89,18 +99,100 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
       this.#resetForm();
     });
     this.onRoot('change', 'input[name="rollSource"]', () => this.#syncRollSource());
+    this.onRoot('input', '[data-swse-custom-roll-form]', () => this.#updatePreview());
+    this.onRoot('click', '[data-action="build-guided"]', (event) => { event.preventDefault(); this.#applyGuided(); });
+    this.onRoot('click', '[data-action="finish-challenge"]', (event) => { event.preventDefault(); this.#finishChallenge(); });
+    this.onRoot('click', '[data-action="cancel-pending"]', (event) => { event.preventDefault(); this.#resetForm(); });
+    this.onRoot('click', '[data-action="new-challenge"]', (event) => { event.preventDefault(); this.#challenge = null; this.render(); });
     this.#syncRollSource();
+    this.#updatePreview();
+  }
+
+  #challengeContext() {
+    const session = this.#challenge;
+    if (!session) return { show: false, active: false, finished: false, rounds: [], total: 0 };
+    return { show: true, active: session.state === 'active', finished: session.state === 'finished', title: session.title, total: session.total, rounds: session.rounds };
+  }
+
+  #formValues(form) {
+    return Object.fromEntries(new FormData(form).entries());
+  }
+
+  /** Display-only: the effective formula the engine would roll, or the validation message. Never a predicted result. */
+  #updatePreview() {
+    const form = this.element?.querySelector?.('[data-swse-custom-roll-form]');
+    const out = form?.querySelector?.('[data-formula-preview-text]');
+    if (!form || !out) return;
+    const data = this.#formValues(form);
+    try {
+      out.textContent = CustomRollEngine.buildFormula({ rollSource: data.rollSource, die: data.die, customFormula: data.customFormula, modifier: data.modifier });
+      out.classList.remove('is-invalid');
+    } catch (err) {
+      out.textContent = err?.message ?? '—';
+      out.classList.add('is-invalid');
+    }
+  }
+
+  #applyGuided() {
+    const form = this.element?.querySelector?.('[data-swse-custom-roll-form]');
+    if (!form) return;
+    const d = this.#formValues(form);
+    const num = (v) => (v === undefined || v === '' ? null : Number(v));
+    const [mode, kind] = String(d.guidedKeepDrop ?? '').split(':');
+    const count = num(d.guidedKeepDropCount);
+    try {
+      const formula = buildGuidedFormula({
+        quantity: num(d.guidedQuantity) ?? 1, die: num(d.guidedDie) ?? 20,
+        keep: mode === 'keep' ? { mode: kind, count } : null, drop: mode === 'drop' ? { mode: kind, count } : null,
+        explode: d.guidedExplode === 'on', rerollOnce: num(d.guidedRerollOnce), rerollRepeat: num(d.guidedRerollRepeat), successAtLeast: num(d.guidedSuccess)
+      });
+      form.querySelector('input[name="customFormula"]').value = formula;
+      form.querySelector('input[name="rollSource"][value="formula"]').checked = true;
+      this.#syncRollSource();
+      this.#updatePreview();
+    } catch (err) {
+      ui?.notifications?.warn?.(err?.message ?? 'Invalid guided dice options.');
+    }
+  }
+
+  async #finishChallenge() {
+    const session = this.#challenge;
+    if (!session || session.state !== 'active') return;
+    try {
+      if (session.roundCount) await CustomRollEngine.finishChallenge(session, { actor: CustomRollEngine.getDefaultActor() });
+      else session.cancel();
+    } catch (err) {
+      SWSELogger.error('[CustomRollDialog] Finishing the challenge failed:', err);
+      ui?.notifications?.error?.(err?.message ?? playerUiI18n('SWSE.PlayerUI.CustomRoll.Failed'));
+    }
+    this.render();
   }
 
   async #onSubmit(event, form) {
     event.preventDefault();
     form = form ?? event.target?.closest?.('[data-swse-custom-roll-form]');
     if (!form) return;
+    if (this.#busy) return;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
+    this.#busy = true;
     try {
+      // Dice Challenge: the first confirmed roll creates the session; its visibility is then fixed for every round.
+      let challenge = null;
+      if (this.#challenge?.state === 'active' || (data.diceChallenge === 'on' && !this.#challenge)) {
+        if (!this.#challenge) {
+          const actor = CustomRollEngine.getDefaultActor();
+          this.#challenge = new DiceChallengeSession({
+            id: foundry.utils.randomID(), userId: game.user.id, actorId: actor?.id ?? null,
+            title: data.label || playerUiI18n('SWSE.PlayerUI.CustomRoll.DiceChallenge'),
+            visibility: CustomRollEngine.resolveChatVisibility(data.rollMode).rollMode
+          });
+        }
+        challenge = { session: this.#challenge, requestId: foundry.utils.randomID() };
+      }
       await CustomRollEngine.execute({
+        challenge,
         actor: CustomRollEngine.getDefaultActor(),
         rollSource: data.rollSource,
         die: data.die,
@@ -113,6 +205,9 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
     } catch (err) {
       SWSELogger.error('[CustomRollDialog] Custom roll failed:', err);
       ui?.notifications?.error?.(err?.message ?? playerUiI18n('SWSE.PlayerUI.CustomRoll.Failed'));
+    } finally {
+      this.#busy = false;
+      if (this.#challenge) this.render(); // restore the active challenge state (running total, history, locked visibility)
     }
   }
 

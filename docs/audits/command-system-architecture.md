@@ -44,7 +44,7 @@ Every manually initiated roll goes through its existing pre-roll dialog (`showRo
 
 ## 6. Dice Console — status
 
-Existing reuse: dialog, engine, `RollEngine.safeRoll`, `SWSEChat.postRoll`, visibility resolution. Planned extensions (not yet implemented): native-parser formula validation with a tested `!` alias, guided keep/drop/explode/reroll controls, category launchers delegating to canonical pre-roll workflows, Dice Challenge session coordinator (cumulative total from actual evaluated roll totals, one fixed visibility policy per session, idempotent round append, no XP/credit effects), the D20 launcher icon, and roll-flash animation reuse through the existing chat presentation.
+Implemented in the Dice Console slice; the contract, advanced syntax, Dice Challenge session rules and acceptance scenarios are in `dice-console-contract.md`. Still pending: the mechanical category launchers (each must delegate to a verified canonical pre-roll workflow) and the roll-flash convergence audit.
 
 ## 7. Implementation status
 
@@ -53,7 +53,7 @@ Existing reuse: dialog, engine, `RollEngine.safeRoll`, `SWSEChat.postRoll`, visi
 | Catalog data (150) | yes | yes | yes | n/a |
 | Parser, target resolver, permissions, dispatcher, help | yes | no | no | no |
 | Executable commands | yes | 0 of 150 | no | no |
-| Advanced formulas, Dice Challenge, launcher icon | yes | no | no | no |
+| Advanced formulas, Dice Challenge, launcher icon | yes | yes | yes (offline) | no |
 | Roll flash/animation convergence | yes | no | no | no |
 
 Reserved/blocked: Phase 5C (`grant feat`, `remove feat`), Unified Dialogue (autocomplete, guided args, forecast, mentor, message composer, encounter builder), rules review (`rest`, `encounter xp`), live Foundry acceptance (progression restore/reconcile/finalize, ledger reconcile, actor repair).

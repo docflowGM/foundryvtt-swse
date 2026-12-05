@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SWSE holographic d20">
+  <title>SWSE holographic d20</title>
+  <!-- hexagonal datapad frame -->
+  <path d="M32 3 56 17v30L32 61 8 47V17z" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <!-- d20 silhouette -->
+  <path d="M32 11 50 22v20L32 53 14 42V22z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 11 14 42h36zM14 22l18 11 18-11M32 33v20" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- holographic scan lines -->
+  <path d="M4 26h8M52 38h8M4 38h6M54 26h6" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+</svg>

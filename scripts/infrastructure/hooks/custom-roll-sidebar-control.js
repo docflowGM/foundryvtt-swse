@@ -28,8 +28,8 @@ export function registerCustomRollSidebarControl() {
 
     controls.unshift({
       action: 'swse-custom-roll',
-      icon: 'fa-solid fa-dice-d20',
-      label: 'Custom Roll',
+      icon: 'swse-d20-icon',
+      label: 'Dice Console',
       visible: true,
       handler: () => CustomRollDialog.open()
     });
