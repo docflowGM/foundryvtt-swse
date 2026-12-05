@@ -732,7 +732,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -743,12 +743,15 @@
    "review": {
     "purpose": "Legacy Entry Point Manager — Phase 7 Steps 3-4 Manages migration off legacy build systems: - Identifies remaining legacy entry points - Wraps legacy calls to unified progression - Shows deprecation warnings - Tracks deprecation status for e",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C061 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the manager tracks and redirects legacy chargen/level-up entry points (scripts/apps/chargen/*, swse-levelup*.js, chargen.js, quickbuild); those files no longer exist (scripts/apps/chargen is gone) and the live entry points are launchProgression/launchNewProgression in progression-entry.js, which actor-sidebar-controls and the sheets call directly",
+    "uniqueBehaviorOrData": "none: a deprecation-warning and redirect registry for systems that have already been removed",
+    "supportingEvidence": "rule R-REPLACED-BY-PROGRESSION-ENTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-PROGRESSION-ENTRY",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/apps/progression-framework/shell/build-analysis-integration.js",
@@ -6650,7 +6653,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6661,12 +6664,16 @@
    "review": {
     "purpose": "SWSE Prestige Class Readiness Evaluator Checks if a character meets prerequisites for prestige classes",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C041 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "evaluatePrestigeReadiness/getReadyPrestigeClasses/getUnreadyPrestigeClasses have no caller; the live class step lists prestige classes with a Show Locked/Unavailable filter driven by the shared prerequisite assessment",
+    "uniqueBehaviorOrData": "a standalone per-prestige-class readiness report (which requirements are met or missing) built on its own prerequisite reading rather than PrerequisiteChecker",
+    "supportingEvidence": "rule R-REPLACED-BY-CLASS-STEP-AVAILABILITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CLASS-STEP-AVAILABILITY",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm the live class step shows missing prestige requirements per class (not just locked/unlocked) before retiring; any per-requirement explanation gap should be closed through the shared prerequisite assessment, not by reviving this evaluator."
   },
   {
    "path": "scripts/engine/progression/feats/feat-slot-schema.js",
@@ -19140,9 +19147,9 @@
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 202,
   "INTEGRATE": 66,
-  "REPLACE": 29,
+  "REPLACE": 31,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 102
+  "UNREVIEWED": 100
  }
 }

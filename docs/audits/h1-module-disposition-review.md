@@ -12,10 +12,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 202 |
 | INTEGRATE | 66 |
-| REPLACE | 29 |
+| REPLACE | 31 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 102 |
+| UNREVIEWED | 100 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -89,6 +89,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/validation/content-validator.js`
 - `scripts/governance/mutation/batch-1-validation.js`
 - `scripts/mentor/mentor-decision-logger.js`
+
+### R-REPLACED-BY-PROGRESSION-ENTRY (1)
+
+- `scripts/apps/progression-framework/rollout/legacy-entry-point-manager.js`
 
 ### R-TESTED-UNWIRED-FEATURE (31)
 
@@ -282,6 +286,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-MENTOR-OVERRIDE-UI (1)
 
 - `scripts/engine/mentor/mentor-selector.js`
+
+### R-REPLACED-BY-CLASS-STEP-AVAILABILITY (1)
+
+- `scripts/engine/progression/engine/tools/prestige-readiness.js`
 
 ### R-INTEGRATE-PROGRESSION-FORECAST (3)
 
@@ -523,7 +531,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-102 modules in 61 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+100 modules in 59 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -551,9 +559,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
 | C034 | 1 | vehicles | R1 | - / - | `engine/import/vehicle-weapon-import-normalizer.js` |
 | C038 | 1 | governance | R3 | - / AuditTrail | `engine/integrity/drift-detector.js` |
-| C041 | 1 | progression | R1 | - / - | `engine/progression/engine/tools/prestige-readiness.js` |
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
-| C061 | 1 | progression | R1 | - / - | `apps/progression-framework/rollout/legacy-entry-point-manager.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |

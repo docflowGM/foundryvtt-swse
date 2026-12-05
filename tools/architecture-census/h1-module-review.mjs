@@ -335,6 +335,20 @@ const CURATED = [
     question: ''
   },
   {
+    id: 'R-REPLACED-BY-PROGRESSION-ENTRY', proposed: 'REPLACE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/apps/progression-framework/rollout/legacy-entry-point-manager.js'], replacement: 'scripts/apps/progression-framework/progression-entry.js',
+    v2: 'the manager tracks and redirects legacy chargen/level-up entry points (scripts/apps/chargen/*, swse-levelup*.js, chargen.js, quickbuild); those files no longer exist (scripts/apps/chargen is gone) and the live entry points are launchProgression/launchNewProgression in progression-entry.js, which actor-sidebar-controls and the sheets call directly',
+    unique: 'none: a deprecation-warning and redirect registry for systems that have already been removed',
+    question: ''
+  },
+  {
+    id: 'R-REPLACED-BY-CLASS-STEP-AVAILABILITY', proposed: 'REPLACE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/engine/progression/engine/tools/prestige-readiness.js'], replacement: 'scripts/apps/progression-framework/steps/class-step.js',
+    v2: 'evaluatePrestigeReadiness/getReadyPrestigeClasses/getUnreadyPrestigeClasses have no caller; the live class step lists prestige classes with a Show Locked/Unavailable filter driven by the shared prerequisite assessment',
+    unique: 'a standalone per-prestige-class readiness report (which requirements are met or missing) built on its own prerequisite reading rather than PrerequisiteChecker',
+    question: 'Confirm the live class step shows missing prestige requirements per class (not just locked/unlocked) before retiring; any per-requirement explanation gap should be closed through the shared prerequisite assessment, not by reviving this evaluator.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

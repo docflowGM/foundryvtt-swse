@@ -248,3 +248,7 @@ Talent slot validator and tree-unlock manager REPLACE (tree-authority is live); 
 ## Twenty-ninth addendum — H1 fifteenth pass (UNREVIEWED 107 → 102; RETIRE 15, REPLACE 29, INTEGRATE 66, HOLD 202, DEV 61)
 
 Modifier stacking/cap extension trio HOLD_FOR_RULES_REVIEW; `RenderLifecycle`/`repaint` REPLACE by `mutate-and-repaint`. Counts per ledger report. Nothing deleted.
+
+## Thirtieth addendum — H1 sixteenth pass (UNREVIEWED 102 → 100)
+
+`legacy-entry-point-manager` REPLACE (entry points already removed; `progression-entry` is live); `prestige-readiness` REPLACE (low confidence; class step availability). Counts: RETIRE 15, REPLACE 31, INTEGRATE 66, HOLD 202, DEV 61, UNREVIEWED 100. Nothing deleted.
