@@ -11,12 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | ACTIVE_CURRENT_AUTHORITY | 1 |
-| HOLD_FOR_RULES_REVIEW | 220 |
-| INTEGRATE | 120 |
-| REPLACE | 35 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 72 |
+| HOLD_FOR_RULES_REVIEW | 225 |
+| INTEGRATE | 125 |
+| REPLACE | 36 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 73 |
 | RETIRE | 15 |
-| UNREVIEWED | 12 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,6 +31,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/apps/destiny-spending-dialog.js`
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
+
+### R-HOLD-PHASE5C-FEAT-DIALOGS (3)
+
+- `scripts/apps/dialogs/forceful-recovery-picker.js`
+- `scripts/apps/proficiency-selection-dialog.js`
+- `scripts/engine/progression/feats/feat-slot-schema.js`
 
 ### R-INTEGRATE-HOUSERULE-CONFIG-UI (4)
 
@@ -91,6 +96,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-REPLACED-BY-PROGRESSION-ENTRY (1)
 
 - `scripts/apps/progression-framework/rollout/legacy-entry-point-manager.js`
+
+### R-INTEGRATE-BUILD-ANALYSIS-DISPLAY (1)
+
+- `scripts/apps/progression-framework/shell/build-analysis-integration.js`
 
 ### R-ACTIVE-AUTHORITY (1)
 
@@ -208,14 +217,17 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/chat/chat-commands.js`
 
-### R-NO-LIVE-EQUIVALENT (2)
+### R-HOLD-COMBAT-AUTOMATION-HOOKS (1)
 
 - `scripts/combat/combat-automation.js`
-- `scripts/components/condition-track.js`
 
 ### R-REPLACED-BY-COMBAT-ACTIONS-PANEL (1)
 
 - `scripts/components/combat-action-bar.js`
+
+### R-REPLACED-BY-CONDITION-ENGINE-UI (1)
+
+- `scripts/components/condition-track.js`
 
 ### R-HOLD-LEGACY-FORCE-SUITE (3)
 
@@ -263,7 +275,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/data/talent-relationship-registry.js`
 - `scripts/data/vehicle-category-registry.js`
 
-### R-INTEGRATE-MENTOR-REFLECTION (11)
+### R-INTEGRATE-TALENT-TREE-IDENTITY (1)
+
+- `scripts/data/talent-tree-metadata.js`
+
+### R-INTEGRATE-MENTOR-REFLECTION (14)
 
 - `scripts/dialogue/runtime/emotionalRoutingMatrix.js`
 - `scripts/dialogue/runtime/getEncouragementLine.js`
@@ -272,8 +288,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/mentor/address-engine.js`
 - `scripts/engine/mentor/address-policy.js`
 - `scripts/engine/mentor/address-profiles.js`
+- `scripts/engine/mentor/index.js`
 - `scripts/engine/mentor/mentor-interaction-orchestrator.js`
+- `scripts/engine/mentor/mentor-reason-renderer.js`
 - `scripts/engine/suggestion/EvidenceCardFactory.js`
+- `scripts/engine/suggestion/MentorSystem.js`
 - `scripts/mentor/mentor-help-strings.js`
 - `scripts/mentor/mentor-reflective-dialog.js`
 
@@ -451,6 +470,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/suggestion/gm/pressure-monitor.js`
 - `scripts/engine/suggestion/gm/spotlight-monitor.js`
 - `scripts/engine/suggestion/gm/tuning-advisor.js`
+
+### R-RETAIN-CLASS-ARCHETYPE-GUARD (1)
+
+- `scripts/engine/suggestion/validateClassArchetypes.js`
 
 ### R-HOLD-TALENT-EFFECTS-TABLE (3)
 
@@ -702,30 +725,21 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/utils/data-utils.js`
 
+### R-HOLD-FORCE-POINT-UTIL (1)
+
+- `scripts/utils/force-points.js`
+
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-12 modules in 11 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+0 modules in 0 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
-| C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
-| C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
-| C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
-| C022 | 1 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
-| C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
-| C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
-| C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
-| C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
-| C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
-| C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
-| C184 | 1 | force | R2b | - / - | `utils/force-points.js` |
 
 ## Possible lost functionality: unwired modules with NO live equivalent found by probe
 
 These are the D-2 priority items. A probe is a reproducible regex for the module's distinguishing hook/identifier searched in every module reachable from `index.js`; zero hits means no live module registers or references that behavior. It is not proof of loss (a differently-named V2 mechanism may cover it), only the cheapest conclusive evidence, so none is proposed for retirement.
 
-- `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
-- `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
 
 ## Live-equivalent candidates (behavior comparison still required)
 

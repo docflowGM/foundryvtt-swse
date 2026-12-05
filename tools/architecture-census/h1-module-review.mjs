@@ -375,7 +375,7 @@ const CURATED = [
   {
     id: 'R-INTEGRATE-MENTOR-REFLECTION', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
     paths: [
-      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/analysis/trajectory-planning-engine.js', 'scripts/engine/suggestion/EvidenceCardFactory.js', 'scripts/mentor/mentor-help-strings.js', 'scripts/engine/mentor/address-engine.js',
+      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/analysis/trajectory-planning-engine.js', 'scripts/engine/suggestion/EvidenceCardFactory.js', 'scripts/mentor/mentor-help-strings.js', 'scripts/engine/mentor/index.js', 'scripts/engine/mentor/mentor-reason-renderer.js', 'scripts/engine/suggestion/MentorSystem.js', 'scripts/engine/mentor/address-engine.js',
       'scripts/engine/mentor/address-policy.js', 'scripts/engine/mentor/address-profiles.js',
       'scripts/dialogue/runtime/emotionalRoutingMatrix.js', 'scripts/dialogue/runtime/getEncouragementLine.js',
       'scripts/dialogue/runtime/getJudgmentOverlay.js', 'scripts/mentor/mentor-reflective-dialog.js'
@@ -609,6 +609,59 @@ const CURATED = [
     v2: 'its only consumer is engine/actions/actor-action-resolver.js, which tests exercise but no live module imports (action-authority groundwork); the helper (deepClone) travels with that resolver',
     unique: 'a small deep-clone helper; nothing else',
     question: 'Follows the action-authority groundwork: integrate with the resolver or retire with it.'
+  },
+  {
+    id: 'R-HOLD-FORCE-POINT-UTIL', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/utils/force-points.js'],
+    v2: 'ForcePointsUtil has no live importer; tests pin it as an ActorEngine-routed Force Point writer. The live sheet binds its own Force Point boost through force-suite actions and ForceExecutor',
+    unique: 'Force Point roll/spend with dark-side-point handling (rollForcePoint, canUseDarkSide, reduceDarkSide) and a Force Point chat card',
+    question: 'Force Point spending and Dark Side Point interaction are rules content (see the Destiny/Force Point authoring decisions); which flow is authoritative is a project-owner ruling. Not wired here.'
+  },
+  {
+    id: 'R-HOLD-COMBAT-AUTOMATION-HOOKS', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/combat/combat-automation.js'],
+    v2: 'SWSECombatAutomation (combatTurn / combatStart / combatEnd hooks) has no caller; combat turn economy and start-of-combat handling are live through the combat engine and feature handlers',
+    unique: 'automated start/turn/end-of-combat prompts and effects built on CombatRules and ConditionTrackFeatActions',
+    question: 'Runtime-risk (combat turn economy) and rules content: not activated without a Foundry combat test and an owner ruling on which automations are wanted.'
+  },
+  {
+    id: 'R-REPLACED-BY-CONDITION-ENGINE-UI', proposed: 'REPLACE', confidence: 'LOW', ownerDecision: false,
+    paths: ['scripts/components/condition-track.js'],
+    replacement: 'scripts/engine/combat/ConditionEngine.js',
+    v2: 'ConditionTrackComponent is imported only by the (inert) house-rule mechanics hub and itself; the live condition track is driven through ConditionEngine and the sheet condition panel',
+    unique: 'none verified: an older sheet-component wrapper over condition-track changes',
+    question: ''
+  },
+  {
+    id: 'R-INTEGRATE-BUILD-ANALYSIS-DISPLAY', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/apps/progression-framework/shell/build-analysis-integration.js'],
+    v2: 'BuildAnalysisIntegration (L1 Survey build-analysis display) has no importer; the live ProgressionShell does not run BuildAnalysisEngine on survey entry',
+    unique: 'conflict and strength signals shown to the player during the L1 Survey step',
+    question: 'Whether the survey step should show build-analysis signals is a ProgressionShell product decision (advisory display only; UNIFIED_DIALOGUE_MIGRATION_CANDIDATE adjacent).'
+  },
+  {
+    id: 'R-INTEGRATE-TALENT-TREE-IDENTITY', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/data/talent-tree-metadata.js'],
+    v2: 'imported only by prerequisite-normalizer.js (not live) and a dev audit; live tree access is tree-authority.js and TalentTreeDB',
+    unique: 'static canonical talent-tree identity table with source ids, a fallback for tree normalization',
+    question: 'Compare with TalentTreeDB identities before wiring; the table is rules/data content the owner should confirm.'
+  },
+  {
+    id: 'R-RETAIN-CLASS-ARCHETYPE-GUARD', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/engine/suggestion/validateClassArchetypes.js'],
+    v2: 'SSOT guard for data/class-archetypes.json, imported only by ArchetypeAffinityEngine (not live); defines no archetype facts',
+    unique: 'validation guard only; no runtime behavior depends on it',
+    question: null
+  },
+  {
+    id: 'R-HOLD-PHASE5C-FEAT-DIALOGS', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: [
+      'scripts/apps/dialogs/forceful-recovery-picker.js', 'scripts/apps/proficiency-selection-dialog.js',
+      'scripts/engine/progression/feats/feat-slot-schema.js'
+    ],
+    v2: 'referenced only by Phase 5C feat runtime/schema modules (second-wind-rider-runtime-patches, feat slot schema); no live module opens them',
+    unique: 'feat-specific selection dialogs and the feat slot schema',
+    question: 'CROSS_WORKSTREAM_DEPENDENCY: feat mechanics and their dialogs belong to the Phase 5C workstream; not touched. Dialog placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE.'
   },
   {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,

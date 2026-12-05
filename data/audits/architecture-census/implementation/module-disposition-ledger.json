@@ -145,7 +145,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -156,12 +156,16 @@
    "review": {
     "purpose": "",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C027 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "referenced only by Phase 5C feat runtime/schema modules (second-wind-rider-runtime-patches, feat slot schema); no live module opens them",
+    "uniqueBehaviorOrData": "feat-specific selection dialogs and the feat slot schema",
+    "supportingEvidence": "rule R-HOLD-PHASE5C-FEAT-DIALOGS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PHASE5C-FEAT-DIALOGS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "CROSS_WORKSTREAM_DEPENDENCY: feat mechanics and their dialogs belong to the Phase 5C workstream; not touched. Dialog placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE."
   },
   {
    "path": "scripts/apps/house-rules-app.js",
@@ -295,7 +299,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -306,12 +310,16 @@
    "review": {
     "purpose": "Proficiency Selection Dialog Handles category selection for Weapon/Armor Proficiency, Weapon Focus, and Weapon Specialization feats",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C009 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "referenced only by Phase 5C feat runtime/schema modules (second-wind-rider-runtime-patches, feat slot schema); no live module opens them",
+    "uniqueBehaviorOrData": "feat-specific selection dialogs and the feat slot schema",
+    "supportingEvidence": "rule R-HOLD-PHASE5C-FEAT-DIALOGS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PHASE5C-FEAT-DIALOGS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "CROSS_WORKSTREAM_DEPENDENCY: feat mechanics and their dialogs belong to the Phase 5C workstream; not touched. Dialog placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE."
   },
   {
    "path": "scripts/apps/progression-framework/content/advisory-domain-profiles.js",
@@ -770,7 +778,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -781,12 +789,16 @@
    "review": {
     "purpose": "BuildAnalysisIntegration - L1 Survey Analysis Display Implements Phase 9 (relabeled Phase 4) of the chargen architecture gap fix sequence. Addresses Gap #6: Build Analysis Not Triggered on Selections Architecture: - Runs BuildAnalysisEngine",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C062 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "BuildAnalysisIntegration (L1 Survey build-analysis display) has no importer; the live ProgressionShell does not run BuildAnalysisEngine on survey entry",
+    "uniqueBehaviorOrData": "conflict and strength signals shown to the player during the L1 Survey step",
+    "supportingEvidence": "rule R-INTEGRATE-BUILD-ANALYSIS-DISPLAY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-BUILD-ANALYSIS-DISPLAY",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Whether the survey step should show build-analysis signals is a ProgressionShell product decision (advisory display only; UNIFIED_DIALOGUE_MIGRATION_CANDIDATE adjacent)."
   },
   {
    "path": "scripts/apps/progression-framework/shell/progression-rail-resizer.js",
@@ -1538,7 +1550,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1549,14 +1561,16 @@
    "review": {
     "purpose": "SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & damage logic - Safe asynchronous turn-handling - Optional resource reset on combat start - Updated for structured Active Effects (B3",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 3; globals: 0; settings registered: 0; component C070 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "SWSECombatAutomation (combatTurn / combatStart / combatEnd hooks) has no caller; combat turn economy and start-of-combat handling are live through the combat engine and feature handlers",
+    "uniqueBehaviorOrData": "automated start/turn/end-of-combat prompts and effects built on CombatRules and ConditionTrackFeatActions",
+    "supportingEvidence": "rule R-HOLD-COMBAT-AUTOMATION-HOOKS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-HOLD-COMBAT-AUTOMATION-HOOKS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk (combat turn economy) and rules content: not activated without a Foundry combat test and an owner ruling on which automations are wanted."
   },
   {
    "path": "scripts/components/combat-action-bar.js",
@@ -1614,7 +1628,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1625,14 +1639,15 @@
    "review": {
     "purpose": "SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent condition restrictions - Consistent with ActorEngine condition mutations - UI safely triggers CT updates without breaking Active Effe",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C072 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "v2Equivalent": "ConditionTrackComponent is imported only by the (inert) house-rule mechanics hub and itself; the live condition track is driven through ConditionEngine and the sheet condition panel",
+    "uniqueBehaviorOrData": "none verified: an older sheet-component wrapper over condition-track changes",
+    "supportingEvidence": "rule R-REPLACED-BY-CONDITION-ENGINE-UI; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-REPLACED-BY-CONDITION-ENGINE-UI",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/components/force-suite.js",
@@ -2621,7 +2636,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-E3",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2632,12 +2647,16 @@
    "review": {
     "purpose": "@type {Record<string, {key: string, name: string, sourceId: string, aliases: string[]}>}",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C031 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "imported only by prerequisite-normalizer.js (not live) and a dev audit; live tree access is tree-authority.js and TalentTreeDB",
+    "uniqueBehaviorOrData": "static canonical talent-tree identity table with source ids, a fallback for tree normalization",
+    "supportingEvidence": "rule R-INTEGRATE-TALENT-TREE-IDENTITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-TALENT-TREE-IDENTITY",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Compare with TalentTreeDB identities before wiring; the table is rules/data content the owner should confirm."
   },
   {
    "path": "scripts/data/vehicle-category-registry.js",
@@ -6291,7 +6310,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6302,12 +6321,16 @@
    "review": {
     "purpose": "MENTOR JUDGMENT ENGINE - Main Entry Point Exports all mentor judgment subsystems: - Intensity Atoms: Weighted factors for confidence judgment - Decision Logger: Structured judgment capture - Reason Renderer: Explanation formatting This is a",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 4; hooks: 0; globals: 0; settings registered: 0; component C021 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/mentor/mentor-decision-logger.js",
@@ -6412,7 +6435,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6423,12 +6446,16 @@
    "review": {
     "purpose": "MENTOR REASON RENDERER - Decision Explanation Formatter Converts structured mentor decision records into human-readable explanations. This is an ENGINE-LAYER formatting module. RESPONSIBILITY: - Format decision records into UI-safe explanat",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 3; hooks: 0; globals: 0; settings registered: 0; component C021 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/mentor/mentor-selector.js",
@@ -6833,7 +6860,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6844,12 +6871,16 @@
    "review": {
     "purpose": "Feat Slot Schema - Phase 1.5 Structured feat slot objects matching unified slot model. Symmetric with talent slots to ensure consistent grant/authority system.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C022 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "referenced only by Phase 5C feat runtime/schema modules (second-wind-rider-runtime-patches, feat slot schema); no live module opens them",
+    "uniqueBehaviorOrData": "feat-specific selection dialogs and the feat slot schema",
+    "supportingEvidence": "rule R-HOLD-PHASE5C-FEAT-DIALOGS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PHASE5C-FEAT-DIALOGS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "CROSS_WORKSTREAM_DEPENDENCY: feat mechanics and their dialogs belong to the Phase 5C workstream; not touched. Dialog placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE."
   },
   {
    "path": "scripts/engine/progression/forecast/build-signals-normalizer.js",
@@ -8426,7 +8457,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -8437,12 +8468,16 @@
    "review": {
     "purpose": "MentorSystem - Async, fault-tolerant narrative guidance system Provides in-character mentor advice during character progression without blocking or affecting core mechanics. Operates asynchronously via events. Key Principles: - Async: Never",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 5; globals: 0; settings registered: 0; component C149 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/suggestion/validateClassArchetypes.js",
@@ -8461,7 +8496,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -8472,12 +8507,15 @@
    "review": {
     "purpose": "validateClassArchetypes SSOT guard for /data/class-archetypes.json. This module MUST NOT define archetype facts.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C016 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "SSOT guard for data/class-archetypes.json, imported only by ArchetypeAffinityEngine (not live); defines no archetype facts",
+    "uniqueBehaviorOrData": "validation guard only; no runtime behavior depends on it",
+    "supportingEvidence": "rule R-RETAIN-CLASS-ARCHETYPE-GUARD; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-CLASS-ARCHETYPE-GUARD",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/talent/TalentNormalizerEngine.js",
@@ -19123,7 +19161,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -19134,12 +19172,16 @@
    "review": {
     "purpose": "Force Points utility functions for rolling and spending Force Points",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 4; hooks: 0; globals: 0; settings registered: 0; component C184 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "ForcePointsUtil has no live importer; tests pin it as an ActorEngine-routed Force Point writer. The live sheet binds its own Force Point boost through force-suite actions and ForceExecutor",
+    "uniqueBehaviorOrData": "Force Point roll/spend with dark-side-point handling (rollForcePoint, canUseDarkSide, reduceDarkSide) and a Force Point chat card",
+    "supportingEvidence": "rule R-HOLD-FORCE-POINT-UTIL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-FORCE-POINT-UTIL",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Force Point spending and Dark Side Point interaction are rules content (see the Destiny/Force Point authoring decisions); which flow is authoritative is a project-owner ruling. Not wired here."
   },
   {
    "path": "scripts/utils/hook-performance.js",
@@ -19468,11 +19510,10 @@
  ],
  "reviewSummary": {
   "ACTIVE_CURRENT_AUTHORITY": 1,
-  "HOLD_FOR_RULES_REVIEW": 220,
-  "INTEGRATE": 120,
-  "REPLACE": 35,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
-  "RETIRE": 15,
-  "UNREVIEWED": 12
+  "HOLD_FOR_RULES_REVIEW": 225,
+  "INTEGRATE": 125,
+  "REPLACE": 36,
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 73,
+  "RETIRE": 15
  }
 }
