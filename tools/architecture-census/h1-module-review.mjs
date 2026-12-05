@@ -342,11 +342,11 @@ const CURATED = [
     question: ''
   },
   {
-    id: 'R-REPLACED-BY-CLASS-STEP-AVAILABILITY', proposed: 'REPLACE', confidence: 'LOW', ownerDecision: true,
+    id: 'R-REPLACED-BY-CLASS-STEP-AVAILABILITY', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
     paths: ['scripts/engine/progression/engine/tools/prestige-readiness.js'], replacement: 'scripts/apps/progression-framework/steps/class-step.js',
-    v2: 'evaluatePrestigeReadiness/getReadyPrestigeClasses/getUnreadyPrestigeClasses have no caller; the live class step lists prestige classes with a Show Locked/Unavailable filter driven by the shared prerequisite assessment',
+    v2: 'evaluatePrestigeReadiness/getReadyPrestigeClasses/getUnreadyPrestigeClasses have no caller; the live class step lists prestige classes with a Show Locked/Unavailable filter and, per class, reports the unmet requirements itself (evaluateClassEligibility from class-prerequisites-cache.js feeds missingPrereqs, prerequisiteRows and lockReason)',
     unique: 'a standalone per-prestige-class readiness report (which requirements are met or missing) built on its own prerequisite reading rather than PrerequisiteChecker',
-    question: 'Confirm the live class step shows missing prestige requirements per class (not just locked/unlocked) before retiring; any per-requirement explanation gap should be closed through the shared prerequisite assessment, not by reviving this evaluator.'
+    question: ''
   },
   {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,

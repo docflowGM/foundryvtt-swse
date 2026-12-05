@@ -6664,16 +6664,15 @@
    "review": {
     "purpose": "SWSE Prestige Class Readiness Evaluator Checks if a character meets prerequisites for prestige classes",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C041 (2 modules)",
-    "v2Equivalent": "evaluatePrestigeReadiness/getReadyPrestigeClasses/getUnreadyPrestigeClasses have no caller; the live class step lists prestige classes with a Show Locked/Unavailable filter driven by the shared prerequisite assessment",
+    "v2Equivalent": "evaluatePrestigeReadiness/getReadyPrestigeClasses/getUnreadyPrestigeClasses have no caller; the live class step lists prestige classes with a Show Locked/Unavailable filter and, per class, reports the unmet requirements itself (evaluateClassEligibility from class-prerequisites-cache.js feeds missingPrereqs, prerequisiteRows and lockReason)",
     "uniqueBehaviorOrData": "a standalone per-prestige-class readiness report (which requirements are met or missing) built on its own prerequisite reading rather than PrerequisiteChecker",
     "supportingEvidence": "rule R-REPLACED-BY-CLASS-STEP-AVAILABILITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "regressionRisk": "none from retention"
    },
    "dispositionRule": "R-REPLACED-BY-CLASS-STEP-AVAILABILITY",
-   "dispositionConfidence": "LOW",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm the live class step shows missing prestige requirements per class (not just locked/unlocked) before retiring; any per-requirement explanation gap should be closed through the shared prerequisite assessment, not by reviving this evaluator."
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/progression/feats/feat-slot-schema.js",

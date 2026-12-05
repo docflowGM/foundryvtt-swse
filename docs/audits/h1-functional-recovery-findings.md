@@ -104,4 +104,4 @@ Full behavior/registration matrix, duplicate-update risks and Foundry acceptance
 
 ## 17. Legacy entry manager and prestige readiness (H1 sixteenth pass)
 - `rollout/legacy-entry-point-manager.js`: **REPLACE** by `progression-entry.js`. It tracks legacy chargen/level-up entry points whose files are already gone (`scripts/apps/chargen/` no longer exists); the live entries are `launchProgression`/`launchNewProgression`.
-- `engine/progression/engine/tools/prestige-readiness.js`: **REPLACE (low confidence, owner-gated)** by the live class step's availability handling (locked/unavailable filter over the shared prerequisite assessment). To confirm: the class step explains missing prestige requirements per class; any gap is closed through the shared assessment, not by reviving this evaluator.
+- `engine/progression/engine/tools/prestige-readiness.js`: **REPLACE (medium confidence)** by the live class step: `evaluateClassEligibility` (class-prerequisites-cache) feeds `missingPrereqs`, `prerequisiteRows` and `lockReason` per class, so the per-requirement explanation the evaluator offered is already present. Nothing was recovered from it.

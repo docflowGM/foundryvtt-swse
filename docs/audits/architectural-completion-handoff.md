@@ -251,4 +251,4 @@ Modifier stacking/cap extension trio HOLD_FOR_RULES_REVIEW; `RenderLifecycle`/`r
 
 ## Thirtieth addendum — H1 sixteenth pass (UNREVIEWED 102 → 100)
 
-`legacy-entry-point-manager` REPLACE (entry points already removed; `progression-entry` is live); `prestige-readiness` REPLACE (low confidence; class step availability). Counts: RETIRE 15, REPLACE 31, INTEGRATE 66, HOLD 202, DEV 61, UNREVIEWED 100. Nothing deleted.
+`legacy-entry-point-manager` REPLACE (entry points already removed; `progression-entry` is live); `prestige-readiness` REPLACE (medium confidence after verifying the class step reports per-class missing prerequisites). Counts: RETIRE 15, REPLACE 31, INTEGRATE 66, HOLD 202, DEV 61, UNREVIEWED 100. Nothing deleted.
