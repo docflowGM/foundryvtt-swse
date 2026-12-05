@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 202 |
-| INTEGRATE | 78 |
-| REPLACE | 32 |
+| INTEGRATE | 79 |
+| REPLACE | 35 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 87 |
+| UNREVIEWED | 83 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -190,6 +190,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/utils/reason-inspector.js`
 - `scripts/utils/verify-suggestions.js`
 
+### R-INTEGRATE-VEHICLE-IMPORT-WIZARD (1)
+
+- `scripts/apps/vehicle-import-wizard.js`
+
 ### R-INTEGRATE-GM-WORKSPACE (1)
 
 - `scripts/apps/xp-calculator.js`
@@ -297,6 +301,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/feats/weapon-critical-feat-normalization-hooks.js`
 - `scripts/engine/feats/weapon-foundation-feat-normalization-hooks.js`
 - `scripts/engine/feats/weapon-leftover-feat-normalization-hooks.js`
+
+### R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT (3)
+
+- `scripts/engine/import/vehicle-import-normalizer.js`
+- `scripts/engine/import/vehicle-weapon-import-normalizer.js`
+- `scripts/utils/movement-normalizer.js`
 
 ### R-INTEGRATE-MENTOR-OVERRIDE-UI (1)
 
@@ -553,7 +563,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-87 modules in 56 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+83 modules in 53 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -566,19 +576,16 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
 | C023 | 2 | governance | R3 | - / ActorRepairEngine, IntegrityDashboard | `ui/repair/repair-panel.js` |
-| C037 | 2 | vehicles, infrastructure | R2b | - / - | `engine/import/vehicle-import-normalizer.js` |
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
 | C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
 | C006 | 1 | mentor-suggestion | R1 | - / - | `engine/mentor/mentor-interaction-orchestrator.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
-| C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C028 | 1 | progression | R4 | - / - | `apps/progression-framework/steps/confirm-step.js` |
 | C030 | 1 | infrastructure | R3 | ready / MigrationIntegrityAdapter | `core/migration-integrity-adapter.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
-| C034 | 1 | vehicles | R1 | - / - | `engine/import/vehicle-weapon-import-normalizer.js` |
 | C038 | 1 | governance | R3 | - / AuditTrail | `engine/integrity/drift-detector.js` |
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |

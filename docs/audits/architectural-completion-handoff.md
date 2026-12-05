@@ -256,3 +256,7 @@ Modifier stacking/cap extension trio HOLD_FOR_RULES_REVIEW; `RenderLifecycle`/`r
 ## Thirty-first addendum — H1 seventeenth pass (UNREVIEWED 100 → 87)
 
 GM tactical suggestion producer (`engine/suggestion/equipment/*`) INTEGRATE with the GM insight monitors (decide together); `modification-intent-builder` REPLACE (customization workflow); mentor reflection/hybrid/address chain INTEGRATE (owner placement). Counts: RETIRE 15, REPLACE 32, INTEGRATE 78, HOLD 202, DEV 61, UNREVIEWED 87. Nothing deleted.
+
+## Thirty-second addendum — H1 eighteenth pass (UNREVIEWED 87 → 83)
+
+Vehicle import wizard INTEGRATE (existing owner decision F-VEH-001); legacy vehicle normalizers REPLACE (canonical VehicleImportEngine; nine tests still pin them). Counts: RETIRE 15, REPLACE 35, INTEGRATE 79, HOLD 202, DEV 61, UNREVIEWED 83. Nothing deleted.

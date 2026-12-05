@@ -376,6 +376,24 @@ const CURATED = [
     question: 'Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval.'
   },
   {
+    id: 'R-INTEGRATE-VEHICLE-IMPORT-WIZARD', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/apps/vehicle-import-wizard.js'], replacement: 'scripts/engine/import/vehicle-import-engine.js',
+    v2: 'owner decision F-VEH-001 (v2-owner-decision-report.md) already records that VehicleImportWizard (template preloaded, fail-closed through VehicleImportEngine) has zero importers while the vehicle sheet import-vehicle button is force-disabled; the engine it drives is the canonical source-aware vehicle import authority',
+    unique: 'the GM browse/preview/mode/confirm wizard over the native vehicle packs: the only UI for importing a source-backed vehicle statblock onto an actor',
+    question: 'Existing owner decision F-VEH-001: wire import-vehicle to VehicleImportWizard.create({ actor }) or retire the wizard. Vehicle import/materialization is a runtime-risk area, so no wiring without a Foundry check and the native-vehicle-packs evidence.'
+  },
+  {
+    id: 'R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: [
+      'scripts/engine/import/vehicle-import-normalizer.js', 'scripts/engine/import/vehicle-weapon-import-normalizer.js',
+      'scripts/utils/movement-normalizer.js'
+    ],
+    replacement: 'scripts/engine/import/vehicle-import-engine.js',
+    v2: 'the Phase 4C cutover checkpoint (docs/audits/vehicles/universal-vehicle-phase4c-runtime-cutover-checkpoint.md) records that VehicleImportEngine only accepts canonical source actors, replaces the whole statblock and does not call normalizeVehicleImportData at all; nothing imports these legacy normalizers (movement-normalizer is imported only by vehicle-import-normalizer)',
+    unique: 'none: legacy statblock normalization that the canonical source-aware import deliberately stopped using, so that unrecognized legacy documents fail closed. Nine tests (phase2c_cp8/cp9a/cp23c4c, vehicle source/gunnery/crew guards, droid strict authority) still import or grep these modules as boundary evidence, so any retirement must repoint those tests first',
+    question: ''
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

@@ -1379,7 +1379,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1390,12 +1390,16 @@
    "review": {
     "purpose": "",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C014 (4 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "owner decision F-VEH-001 (v2-owner-decision-report.md) already records that VehicleImportWizard (template preloaded, fail-closed through VehicleImportEngine) has zero importers while the vehicle sheet import-vehicle button is force-disabled; the engine it drives is the canonical source-aware vehicle import authority",
+    "uniqueBehaviorOrData": "the GM browse/preview/mode/confirm wizard over the native vehicle packs: the only UI for importing a source-backed vehicle statblock onto an actor",
+    "supportingEvidence": "rule R-INTEGRATE-VEHICLE-IMPORT-WIZARD; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-VEHICLE-IMPORT-WIZARD",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Existing owner decision F-VEH-001: wire import-vehicle to VehicleImportWizard.create({ actor }) or retire the wizard. Vehicle import/materialization is a runtime-risk area, so no wiring without a Foundry check and the native-vehicle-packs evidence."
   },
   {
    "path": "scripts/apps/xp-calculator.js",
@@ -5930,7 +5934,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -5941,12 +5945,15 @@
    "review": {
     "purpose": "Vehicle Import Normalizer (Phase 4) Normalizes vehicle data from compendium imports to ensure compatibility with: - vehicle-derived-builder contracts (defenses as {base, total, adjustment, stateBonus}) - vehicle-context-builder expectations",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C037 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the Phase 4C cutover checkpoint (docs/audits/vehicles/universal-vehicle-phase4c-runtime-cutover-checkpoint.md) records that VehicleImportEngine only accepts canonical source actors, replaces the whole statblock and does not call normalizeVehicleImportData at all; nothing imports these legacy normalizers (movement-normalizer is imported only by vehicle-import-normalizer)",
+    "uniqueBehaviorOrData": "none: legacy statblock normalization that the canonical source-aware import deliberately stopped using, so that unrecognized legacy documents fail closed. Nine tests (phase2c_cp8/cp9a/cp23c4c, vehicle source/gunnery/crew guards, droid strict authority) still import or grep these modules as boundary evidence, so any retirement must repoint those tests first",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/import/vehicle-weapon-import-normalizer.js",
@@ -5970,7 +5977,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -5981,12 +5988,15 @@
    "review": {
     "purpose": "Vehicle Weapon Import Normalizer (Phase: Vehicle Weapons Importer) Parses and normalizes vehicle weapon data from compendium imports. Handles: - Structured weapon objects (modern format) - Semi-structured text (legacy format) - Creates moun",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C034 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the Phase 4C cutover checkpoint (docs/audits/vehicles/universal-vehicle-phase4c-runtime-cutover-checkpoint.md) records that VehicleImportEngine only accepts canonical source actors, replaces the whole statblock and does not call normalizeVehicleImportData at all; nothing imports these legacy normalizers (movement-normalizer is imported only by vehicle-import-normalizer)",
+    "uniqueBehaviorOrData": "none: legacy statblock normalization that the canonical source-aware import deliberately stopped using, so that unrecognized legacy documents fail closed. Nine tests (phase2c_cp8/cp9a/cp23c4c, vehicle source/gunnery/crew guards, droid strict authority) still import or grep these modules as boundary evidence, so any retirement must repoint those tests first",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/integrity/drift-detector.js",
@@ -18943,7 +18953,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18954,12 +18964,15 @@
    "review": {
     "purpose": "scripts/utils/movement-normalizer.js Best-effort parsing of SWSE vehicle speed strings. Examples: - \"Fly 12 Squares (Character Scale), Fly 2 Squares (Starship Scale); (Maximum Velocity 800 km/h)\" - \"Walk 6 squares\" - \"Fly 2 squares (Starshi",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C037 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the Phase 4C cutover checkpoint (docs/audits/vehicles/universal-vehicle-phase4c-runtime-cutover-checkpoint.md) records that VehicleImportEngine only accepts canonical source actors, replaces the whole statblock and does not call normalizeVehicleImportData at all; nothing imports these legacy normalizers (movement-normalizer is imported only by vehicle-import-normalizer)",
+    "uniqueBehaviorOrData": "none: legacy statblock normalization that the canonical source-aware import deliberately stopped using, so that unrecognized legacy documents fail closed. Nine tests (phase2c_cp8/cp9a/cp23c4c, vehicle source/gunnery/crew guards, droid strict authority) still import or grep these modules as boundary evidence, so any retirement must repoint those tests first",
+    "supportingEvidence": "rule R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CANONICAL-VEHICLE-IMPORT",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/utils/reason-inspector.js",
@@ -19196,10 +19209,10 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 202,
-  "INTEGRATE": 78,
-  "REPLACE": 32,
+  "INTEGRATE": 79,
+  "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 87
+  "UNREVIEWED": 83
  }
 }
