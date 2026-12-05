@@ -240,3 +240,7 @@ Legacy Force suite trio (`force-suite`, `force-enhancement-dialog`, `force-enhan
 ## Twenty-seventh addendum — H1 thirteenth pass (UNREVIEWED 117 → 110)
 
 `name-step` REPLACE (summary-step); follower details/feat/human-bonus steps HOLD_FOR_RULES_REVIEW (E3 source check); progression forecast trio INTEGRATE (owner-gated). Counts per ledger report (RETIRE 15, REPLACE 25, INTEGRATE 66, HOLD 198, DEV 61). Nothing deleted.
+
+## Twenty-eighth addendum — H1 fourteenth pass (UNREVIEWED 110 → 107)
+
+Talent slot validator and tree-unlock manager REPLACE (tree-authority is live); Force immutability hook HOLD_FOR_RULES_REVIEW (never registered; `isLocked` still written). Counts: RETIRE 15, REPLACE 27, INTEGRATE 66, HOLD 199, DEV 61, UNREVIEWED 107. Nothing deleted.

@@ -302,6 +302,21 @@ const CURATED = [
     question: 'Is a what-if forecast surface wanted in the progression shell? If so ForecastEngine is the existing safe seam (it delegates to PrerequisiteChecker); the context adapter and signal normalizer duplicate suggestion-context-builder/BuildIntent and should be reconciled with those rather than added beside them.'
   },
   {
+    id: 'R-REPLACED-BY-TREE-AUTHORITY', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/engine/progression/talents/slot-validator.js', 'scripts/engine/progression/talents/tree-unlock-manager.js'],
+    replacement: 'scripts/engine/progression/talents/tree-authority.js',
+    v2: 'tree-authority.js (getAllowedTalentTrees, countForceTalents) is the live derived authority used by the prerequisite evaluator and the suggestion engines; TreeUnlockManager is the self-described Phase 1 minimal implementation that tree-authority replaced ("Phase 2: Derived"), and TalentSlotValidator was reached only by the legacy DropHandler, which is itself unreachable',
+    unique: 'none verified: a Phase 1 talent slot validation path layered over tree access, not used by the live talent step or the sheet acquisition gate',
+    question: ''
+  },
+  {
+    id: 'R-HOLD-FORCE-IMMUTABILITY-HOOK', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/progression/hooks/immutability-hook.js'],
+    v2: 'registerImmutabilityHooks() has no caller ("call from index.js" is never done). force-provenance-engine.js live code still writes system.provenance.isLocked for Force Sensitivity grants, but nothing enforces it',
+    unique: 'preDeleteItem/preUpdateItem guards that block deleting a Force Sensitivity-granted Force power while the Force Sensitivity feat exists and block clearing the isLocked flag',
+    question: 'Is it intended that Force Sensitivity-granted powers cannot be removed by the player or GM while the feat exists? That is a game-design/rules restriction (it also constrains GM edits and reconciliation repairs), so it is not activated here; the guard and the live isLocked writer are both preserved.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

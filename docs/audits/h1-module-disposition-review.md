@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 198 |
+| HOLD_FOR_RULES_REVIEW | 199 |
 | INTEGRATE | 66 |
-| REPLACE | 25 |
+| REPLACE | 27 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 110 |
+| UNREVIEWED | 107 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,7 +32,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (8)
+### R-NO-LIVE-EQUIVALENT (7)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/combat/combat-automation.js`
@@ -40,7 +40,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/core/effect-sanitizer.js`
 - `scripts/core/error-handler.js`
 - `scripts/core/flag-registry.js`
-- `scripts/engine/progression/hooks/immutability-hook.js`
 - `scripts/export/swse-export-model.js`
 
 ### R-REPLACED-BY-MENTOR-RAIL (6)
@@ -284,6 +283,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/forecast/forecast-engine.js`
 - `scripts/engine/progression/forecast/suggestion-context-adapter.js`
 
+### R-HOLD-FORCE-IMMUTABILITY-HOOK (1)
+
+- `scripts/engine/progression/hooks/immutability-hook.js`
+
 ### R-REPLACED-BY-CANONICAL-TALENT-REGISTRY (6)
 
 - `scripts/engine/progression/RuleEngine.js`
@@ -292,6 +295,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/talents/TalentTreeGraph.js`
 - `scripts/engine/progression/talents/TalentTreeRegistry.js`
 - `scripts/engine/progression/utils/PrerequisiteEnricher.js`
+
+### R-REPLACED-BY-TREE-AUTHORITY (2)
+
+- `scripts/engine/progression/talents/slot-validator.js`
+- `scripts/engine/progression/talents/tree-unlock-manager.js`
 
 ### R-DUPLICATE-OF-LIVE (2)
 
@@ -504,7 +512,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-110 modules in 65 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+107 modules in 64 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -514,7 +522,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C008 | 5 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
 | C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
-| C009 | 3 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
@@ -525,6 +532,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
 | C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
 | C045 | 2 | ui-shell | R1/R2b | - / - | `ui/utils/RenderLifecycle.js` |
+| C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
@@ -558,7 +566,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
 | C099 | 1 | customization | R1 | - / - | `engine/crafting/modification-intent-builder.js` |
 | C103 | 1 | abilities-effects | R1 | - / - | `engine/effects/modifiers/modifier-unification-schema.js` |
-| C143 | 1 | progression | R2 | preDeleteItem, preUpdateItem / - | `engine/progression/hooks/immutability-hook.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
@@ -584,7 +591,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/core/effect-sanitizer.js` (R2) — Effect Sanitizer Sanitizes ActiveEffect data to ensure compatibility with Foundry v13+ Removes invalid effect 
 - `scripts/core/error-handler.js` (R2) — Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge er
 - `scripts/core/flag-registry.js` (R2) — FlagRegistry — Centralized flag scope registration Ensures all document classes have the system flag scope reg
-- `scripts/engine/progression/hooks/immutability-hook.js` (R2) — immutability-hook.js Enforce immutability rules for Force power items Rules: - Force Sensitivity-granted power
 - `scripts/export/swse-export-model.js` (R1) — Build a semantic, PDF-agnostic export model from a SWSE Actor. This is the authoritative representation of cha
 
 ## Live-equivalent candidates (behavior comparison still required)

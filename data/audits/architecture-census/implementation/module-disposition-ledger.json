@@ -6857,7 +6857,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6868,14 +6868,16 @@
    "review": {
     "purpose": "immutability-hook.js Enforce immutability rules for Force power items Rules: - Force Sensitivity-granted powers (isLocked: true) cannot be deleted while FS feat exists - Prevents accidental power loss while maintaining game balance",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C143 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "registerImmutabilityHooks() has no caller (\"call from index.js\" is never done). force-provenance-engine.js live code still writes system.provenance.isLocked for Force Sensitivity grants, but nothing enforces it",
+    "uniqueBehaviorOrData": "preDeleteItem/preUpdateItem guards that block deleting a Force Sensitivity-granted Force power while the Force Sensitivity feat exists and block clearing the isLocked flag",
+    "supportingEvidence": "rule R-HOLD-FORCE-IMMUTABILITY-HOOK; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-HOLD-FORCE-IMMUTABILITY-HOOK",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is it intended that Force Sensitivity-granted powers cannot be removed by the player or GM while the feat exists? That is a game-design/rules restriction (it also constrains GM edits and reconciliation repairs), so it is not activated here; the guard and the live isLocked writer are both preserved."
   },
   {
    "path": "scripts/engine/progression/policies/multiclass-policy-integration.js",
@@ -7082,7 +7084,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7093,12 +7095,15 @@
    "review": {
     "purpose": "Talent Slot Validator - Phase 1 SINGLE VALIDATION PATH for talent slot usage. All validation goes through this class - no parallel logic branches. SlotType determines slot behavior; Source is metadata only.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C009 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "tree-authority.js (getAllowedTalentTrees, countForceTalents) is the live derived authority used by the prerequisite evaluator and the suggestion engines; TreeUnlockManager is the self-described Phase 1 minimal implementation that tree-authority replaced (\"Phase 2: Derived\"), and TalentSlotValidator was reached only by the legacy DropHandler, which is itself unreachable",
+    "uniqueBehaviorOrData": "none verified: a Phase 1 talent slot validation path layered over tree access, not used by the live talent step or the sheet acquisition gate",
+    "supportingEvidence": "rule R-REPLACED-BY-TREE-AUTHORITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-TREE-AUTHORITY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/progression/talents/talent-registry-ui.js",
@@ -7274,7 +7279,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7285,12 +7290,15 @@
    "review": {
     "purpose": "Talent Tree Unlock Manager - Phase 1 / Phase 4 Manages talent tree unlock state at L1. Minimal implementation: tracks which trees are accessible for talent selection. Phase 4: Route all mutations through ActorEngine (governance compliance).",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C009 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "tree-authority.js (getAllowedTalentTrees, countForceTalents) is the live derived authority used by the prerequisite evaluator and the suggestion engines; TreeUnlockManager is the self-described Phase 1 minimal implementation that tree-authority replaced (\"Phase 2: Derived\"), and TalentSlotValidator was reached only by the legacy DropHandler, which is itself unreachable",
+    "uniqueBehaviorOrData": "none verified: a Phase 1 talent slot validation path layered over tree access, not used by the live talent step or the sheet acquisition gate",
+    "supportingEvidence": "rule R-REPLACED-BY-TREE-AUTHORITY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-TREE-AUTHORITY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/progression/utils/class-bab-table.js",
@@ -19112,11 +19120,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 198,
+  "HOLD_FOR_RULES_REVIEW": 199,
   "INTEGRATE": 66,
-  "REPLACE": 25,
+  "REPLACE": 27,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 110
+  "UNREVIEWED": 107
  }
 }
