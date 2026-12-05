@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 202 |
-| INTEGRATE | 79 |
+| INTEGRATE | 83 |
 | REPLACE | 35 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 64 |
 | RETIRE | 15 |
-| UNREVIEWED | 83 |
+| UNREVIEWED | 76 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,14 +32,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (7)
+### R-NO-LIVE-EQUIVALENT (5)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/condition-track.js`
-- `scripts/core/effect-sanitizer.js`
 - `scripts/core/error-handler.js`
-- `scripts/core/flag-registry.js`
 - `scripts/export/swse-export-model.js`
 
 ### R-REPLACED-BY-MENTOR-RAIL (6)
@@ -215,6 +213,22 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/components/force-suite.js`
 - `scripts/utils/force-enhancement-detector.js`
 - `scripts/utils/force-enhancement-dialog.js`
+
+### R-RETAIN-PHASE5-DIAGNOSTICS (3)
+
+- `scripts/core/correlation-id.js`
+- `scripts/core/version-adapter.js`
+- `scripts/utils/hook-performance.js`
+
+### R-INTEGRATE-FOUNDRY-COMPAT-GUARDS (3)
+
+- `scripts/core/effect-sanitizer.js`
+- `scripts/core/flag-registry.js`
+- `scripts/core/sheet-stabilizer.js`
+
+### R-INTEGRATE-PHASE5-EXTENSION-HOOKS (1)
+
+- `scripts/core/hooks-emitter.js`
 
 ### R-INTEGRATE-MENTOR-REFLECTION (8)
 
@@ -563,7 +577,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-83 modules in 53 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+76 modules in 46 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -592,14 +606,8 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
-| C076 | 1 | infrastructure | R3 | - / SWSETracing | `core/correlation-id.js` |
-| C077 | 1 | abilities-effects | R2 | preCreateItem, preUpdateItem, preCreateActor, preUpdateActor / - | `core/effect-sanitizer.js` |
 | C078 | 1 | infrastructure | R2 | error / - | `core/error-handler.js` |
-| C079 | 1 | infrastructure | R2 | init / - | `core/flag-registry.js` |
-| C081 | 1 | infrastructure | R2 | swse.chargen.complete, chargen.complete, ${SYSTEM_ID}.${event} / - | `core/hooks-emitter.js` |
 | C082 | 1 | infrastructure | R3 | - / SWSEValidation | `core/schema-validator.js` |
-| C083 | 1 | infrastructure | R2 | init, ready / - | `core/sheet-stabilizer.js` |
-| C085 | 1 | infrastructure | R3 | - / SWSEVersion | `core/version-adapter.js` |
 | C086 | 1 | talents | R1 | - / - | `data/talent-relationship-registry.js` |
 | C087 | 1 | vehicles | R1 | - / - | `data/vehicle-category-registry.js` |
 | C089 | 1 | droids | R1 | - / - | `domain/droids/stock-droid-comparison-utility.js` |
@@ -619,7 +627,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
 | C182 | 1 | ui-shell | R1 | - / - | `ui/utils/ui-formatters.js` |
 | C184 | 1 | force | R2b | - / - | `utils/force-points.js` |
-| C185 | 1 | infrastructure | R2 | - / - | `utils/hook-performance.js` |
 
 ## Possible lost functionality: unwired modules with NO live equivalent found by probe
 
@@ -628,9 +635,7 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
-- `scripts/core/effect-sanitizer.js` (R2) — Effect Sanitizer Sanitizes ActiveEffect data to ensure compatibility with Foundry v13+ Removes invalid effect 
 - `scripts/core/error-handler.js` (R2) — Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge er
-- `scripts/core/flag-registry.js` (R2) — FlagRegistry — Centralized flag scope registration Ensures all document classes have the system flag scope reg
 - `scripts/export/swse-export-model.js` (R1) — Build a semantic, PDF-agnostic export model from a SWSE Actor. This is the authoritative representation of cha
 
 ## Live-equivalent candidates (behavior comparison still required)

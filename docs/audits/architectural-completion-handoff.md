@@ -260,3 +260,7 @@ GM tactical suggestion producer (`engine/suggestion/equipment/*`) INTEGRATE with
 ## Thirty-second addendum — H1 eighteenth pass (UNREVIEWED 87 → 83)
 
 Vehicle import wizard INTEGRATE (existing owner decision F-VEH-001); legacy vehicle normalizers REPLACE (canonical VehicleImportEngine; nine tests still pin them). Counts: RETIRE 15, REPLACE 35, INTEGRATE 79, HOLD 202, DEV 61, UNREVIEWED 83. Nothing deleted.
+
+## Addendum 33 — H1 nineteenth pass (core/utils leftovers)
+
+Seven previously unreviewed modules triaged by reference scan (no importer in `scripts/`, `index.js`, `system.json` or tests): `correlation-id`, `version-adapter`, `utils/hook-performance` → RETAIN_AS_DEVELOPMENT_EVIDENCE; `core/hooks-emitter` → INTEGRATE (owner decision: publishing public extension hooks from the finalizer); `effect-sanitizer`, `flag-registry`, `sheet-stabilizer` → INTEGRATE, LOW, LIVE_FOUNDRY_REQUIRED (console evidence needed before registering any guard). Counts: RETIRE 15, REPLACE 35, INTEGRATE 83, HOLD_FOR_RULES_REVIEW 202, RETAIN 64, UNREVIEWED 76. Nothing deleted or registered.

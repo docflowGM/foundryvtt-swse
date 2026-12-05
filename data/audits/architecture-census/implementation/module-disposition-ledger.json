@@ -1810,7 +1810,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1821,12 +1821,15 @@
    "review": {
     "purpose": "Correlation ID Tracing System - Phase 5 Observability Provides trace context for async operations (chargen, levelup, import, combat). Allows following requests through async call chains for debugging and diagnostics. Usage: const traceId = ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C076 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "n/a (Phase 5 observability helpers: trace-id context, Foundry version predicates, hook timing/debounce wrappers; no importer anywhere in scripts, index.js or tests)",
+    "uniqueBehaviorOrData": "diagnostic/compatibility helpers only; no runtime behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-PHASE5-DIAGNOSTICS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-PHASE5-DIAGNOSTICS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/core/effect-sanitizer.js",
@@ -1845,7 +1848,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1856,14 +1859,16 @@
    "review": {
     "purpose": "Effect Sanitizer Sanitizes ActiveEffect data to ensure compatibility with Foundry v13+ Removes invalid effect type fields that don't conform to Foundry standards. This runs proactively when: - Items are being created or updated - Actors are",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 5; globals: 0; settings registered: 0; component C077 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "none of the three is imported or registered; each is an init/render-time Foundry v13 guard (ActiveEffect type sanitising, CONFIG flag-scope registration, template-readiness before sheet instantiation)",
+    "uniqueBehaviorOrData": "Foundry-runtime guards whose necessity can only be shown in a live world (missing flag scope errors, invalid effect types, stale _sheet cache)",
+    "supportingEvidence": "rule R-INTEGRATE-FOUNDRY-COMPAT-GUARDS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-FOUNDRY-COMPAT-GUARDS",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED: check the browser console for flag-scope, effect-type and sheet-null errors before deciding whether any guard should be registered."
   },
   {
    "path": "scripts/core/error-handler.js",
@@ -2008,7 +2013,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2019,14 +2024,16 @@
    "review": {
     "purpose": "FlagRegistry — Centralized flag scope registration Ensures all document classes have the system flag scope registered during the 'init' hook, preventing flag access errors in render paths. Uses game.system.id to remain rename-safe and fork-",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C079 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "none of the three is imported or registered; each is an init/render-time Foundry v13 guard (ActiveEffect type sanitising, CONFIG flag-scope registration, template-readiness before sheet instantiation)",
+    "uniqueBehaviorOrData": "Foundry-runtime guards whose necessity can only be shown in a live world (missing flag scope errors, invalid effect types, stale _sheet cache)",
+    "supportingEvidence": "rule R-INTEGRATE-FOUNDRY-COMPAT-GUARDS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-FOUNDRY-COMPAT-GUARDS",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED: check the browser console for flag-scope, effect-type and sheet-null errors before deciding whether any guard should be registered."
   },
   {
    "path": "scripts/core/forensic-sheet-diagnostic.js",
@@ -2130,7 +2137,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2141,12 +2148,16 @@
    "review": {
     "purpose": "System Event Emitter - Phase 5 Extension Safety Centralizes custom hook firing for system events. Allows third-party modules to hook into critical flows: - Chargen completion - Level-up finalization - Character import - Migration events Usa",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 4; globals: 0; settings registered: 0; component C081 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no live caller of emitChargenComplete / emitLevelupComplete / emitImportComplete; the progression finalizer does not fire these third-party hooks",
+    "uniqueBehaviorOrData": "documented extension hooks (foundryvtt-swse.chargen.complete, levelup.complete, import.complete) for third-party modules",
+    "supportingEvidence": "rule R-INTEGRATE-PHASE5-EXTENSION-HOOKS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-PHASE5-EXTENSION-HOOKS",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the progression finalizer publish these public extension hooks? That fixes a public hook contract; if wanted, fire them after a successful finalizer commit only (no mutation)."
   },
   {
    "path": "scripts/core/migration-integrity-adapter.js",
@@ -2321,7 +2332,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2332,12 +2343,16 @@
    "review": {
     "purpose": "========================================================================== SHEET STABILIZER Ensures templates are ready before sheet instantiation Prevents stale _sheet = null cache from persisting ==========================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C083 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "none of the three is imported or registered; each is an init/render-time Foundry v13 guard (ActiveEffect type sanitising, CONFIG flag-scope registration, template-readiness before sheet instantiation)",
+    "uniqueBehaviorOrData": "Foundry-runtime guards whose necessity can only be shown in a live world (missing flag scope errors, invalid effect types, stale _sheet cache)",
+    "supportingEvidence": "rule R-INTEGRATE-FOUNDRY-COMPAT-GUARDS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-FOUNDRY-COMPAT-GUARDS",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED: check the browser console for flag-scope, effect-type and sheet-null errors before deciding whether any guard should be registered."
   },
   {
    "path": "scripts/core/sidebar-icon-instrumentation.js",
@@ -2487,7 +2502,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2498,12 +2513,15 @@
    "review": {
     "purpose": "Foundry Version Adapter - Phase 5 Forward Compatibility Isolates version-specific APIs behind adapters. Makes it easier to support multiple Foundry versions. Usage: const version = getFoundryVersion(); if (isV13()) { ... } if (supportsFormA",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C085 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "n/a (Phase 5 observability helpers: trace-id context, Foundry version predicates, hook timing/debounce wrappers; no importer anywhere in scripts, index.js or tests)",
+    "uniqueBehaviorOrData": "diagnostic/compatibility helpers only; no runtime behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-PHASE5-DIAGNOSTICS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-PHASE5-DIAGNOSTICS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/data/talent-relationship-registry.js",
@@ -18915,7 +18933,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18926,12 +18944,15 @@
    "review": {
     "purpose": "Hook Performance Utilities Provides monitoring and optimization for Foundry hooks",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C185 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "n/a (Phase 5 observability helpers: trace-id context, Foundry version predicates, hook timing/debounce wrappers; no importer anywhere in scripts, index.js or tests)",
+    "uniqueBehaviorOrData": "diagnostic/compatibility helpers only; no runtime behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-PHASE5-DIAGNOSTICS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-PHASE5-DIAGNOSTICS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/utils/movement-normalizer.js",
@@ -19209,10 +19230,10 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 202,
-  "INTEGRATE": 79,
+  "INTEGRATE": 83,
   "REPLACE": 35,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 64,
   "RETIRE": 15,
-  "UNREVIEWED": 83
+  "UNREVIEWED": 76
  }
 }

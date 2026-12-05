@@ -394,6 +394,27 @@ const CURATED = [
     question: ''
   },
   {
+    id: 'R-RETAIN-PHASE5-DIAGNOSTICS', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/core/correlation-id.js', 'scripts/core/version-adapter.js', 'scripts/utils/hook-performance.js'],
+    v2: 'n/a (Phase 5 observability helpers: trace-id context, Foundry version predicates, hook timing/debounce wrappers; no importer anywhere in scripts, index.js or tests)',
+    unique: 'diagnostic/compatibility helpers only; no runtime behavior depends on them',
+    question: null
+  },
+  {
+    id: 'R-INTEGRATE-PHASE5-EXTENSION-HOOKS', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/core/hooks-emitter.js'],
+    v2: 'no live caller of emitChargenComplete / emitLevelupComplete / emitImportComplete; the progression finalizer does not fire these third-party hooks',
+    unique: 'documented extension hooks (foundryvtt-swse.chargen.complete, levelup.complete, import.complete) for third-party modules',
+    question: 'Should the progression finalizer publish these public extension hooks? That fixes a public hook contract; if wanted, fire them after a successful finalizer commit only (no mutation).'
+  },
+  {
+    id: 'R-INTEGRATE-FOUNDRY-COMPAT-GUARDS', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/core/effect-sanitizer.js', 'scripts/core/flag-registry.js', 'scripts/core/sheet-stabilizer.js'],
+    v2: 'none of the three is imported or registered; each is an init/render-time Foundry v13 guard (ActiveEffect type sanitising, CONFIG flag-scope registration, template-readiness before sheet instantiation)',
+    unique: 'Foundry-runtime guards whose necessity can only be shown in a live world (missing flag scope errors, invalid effect types, stale _sheet cache)',
+    question: 'LIVE_FOUNDRY_REQUIRED: check the browser console for flag-scope, effect-type and sheet-null errors before deciding whether any guard should be registered.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",
