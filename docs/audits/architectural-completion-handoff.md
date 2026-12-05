@@ -244,3 +244,7 @@ Legacy Force suite trio (`force-suite`, `force-enhancement-dialog`, `force-enhan
 ## Twenty-eighth addendum — H1 fourteenth pass (UNREVIEWED 110 → 107)
 
 Talent slot validator and tree-unlock manager REPLACE (tree-authority is live); Force immutability hook HOLD_FOR_RULES_REVIEW (never registered; `isLocked` still written). Counts: RETIRE 15, REPLACE 27, INTEGRATE 66, HOLD 199, DEV 61, UNREVIEWED 107. Nothing deleted.
+
+## Twenty-ninth addendum — H1 fifteenth pass (UNREVIEWED 107 → 102; RETIRE 15, REPLACE 29, INTEGRATE 66, HOLD 202, DEV 61)
+
+Modifier stacking/cap extension trio HOLD_FOR_RULES_REVIEW; `RenderLifecycle`/`repaint` REPLACE by `mutate-and-repaint`. Counts per ledger report. Nothing deleted.

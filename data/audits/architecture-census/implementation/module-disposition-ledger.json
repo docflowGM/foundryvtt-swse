@@ -4276,7 +4276,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -4287,12 +4287,16 @@
    "review": {
     "purpose": "Modifier Unification Schema PHASE 7: Canonical modifier resolution and breakdown structure Goals: - Unified target key namespace across all entity types - Consistent effect resolution - Standard modifier breakdown format - Immutable canonic",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C103 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live ModifierEngine owns collection, ordered source registry and aggregation; nothing imports these three modules (ModifierDomainResolver is imported only by its sibling extension chain). They would add per-domain stacking rules, bonus caps, penalty calculation and a unified target-key namespace beside it",
+    "uniqueBehaviorOrData": "a second layer of domain definitions, stacking rules and bonus-cap enforcement, plus a canonical modifier target namespace and breakdown format: stacking and bonus-type behavior is rules content that CLAUDE.md reserves for the project owner",
+    "supportingEvidence": "rule R-HOLD-MODIFIER-STACKING-EXTENSIONS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-MODIFIER-STACKING-EXTENSIONS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Are any of these stacking/cap rules authoritative, or is the live ModifierEngine ordered registry the only stacking authority? No stacking, cap or bonus-type behavior is activated or changed here; the unification schema is a candidate contract for the PKG-C2 modifier work and should be assessed there."
   },
   {
    "path": "scripts/engine/effects/modifiers/ModifierDomainResolver.js",
@@ -4311,7 +4315,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -4322,12 +4326,16 @@
    "review": {
     "purpose": "ModifierDomainResolver Orchestrates modifier resolution across multiple domains. Provides complete modifier context for attacks, defenses, skills, etc. Owns: - Multi-domain modifier orchestration - Context-aware modifier selection - Modifie",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C036 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live ModifierEngine owns collection, ordered source registry and aggregation; nothing imports these three modules (ModifierDomainResolver is imported only by its sibling extension chain). They would add per-domain stacking rules, bonus caps, penalty calculation and a unified target-key namespace beside it",
+    "uniqueBehaviorOrData": "a second layer of domain definitions, stacking rules and bonus-cap enforcement, plus a canonical modifier target namespace and breakdown format: stacking and bonus-type behavior is rules content that CLAUDE.md reserves for the project owner",
+    "supportingEvidence": "rule R-HOLD-MODIFIER-STACKING-EXTENSIONS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-MODIFIER-STACKING-EXTENSIONS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Are any of these stacking/cap rules authoritative, or is the live ModifierEngine ordered registry the only stacking authority? No stacking, cap or bonus-type behavior is activated or changed here; the unification schema is a candidate contract for the PKG-C2 modifier work and should be assessed there."
   },
   {
    "path": "scripts/engine/effects/modifiers/ModifierEngineExtensions.js",
@@ -4351,7 +4359,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -4362,12 +4370,16 @@
    "review": {
     "purpose": "ModifierEngineExtensions Extends ModifierEngine with specialized domains and stacking rules. Provides domain-specific modifier calculation and bonus cap enforcement. Owns: - Modifier domain definitions - Domain-specific stacking rules - Bon",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C036 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live ModifierEngine owns collection, ordered source registry and aggregation; nothing imports these three modules (ModifierDomainResolver is imported only by its sibling extension chain). They would add per-domain stacking rules, bonus caps, penalty calculation and a unified target-key namespace beside it",
+    "uniqueBehaviorOrData": "a second layer of domain definitions, stacking rules and bonus-cap enforcement, plus a canonical modifier target namespace and breakdown format: stacking and bonus-type behavior is rules content that CLAUDE.md reserves for the project owner",
+    "supportingEvidence": "rule R-HOLD-MODIFIER-STACKING-EXTENSIONS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-MODIFIER-STACKING-EXTENSIONS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Are any of these stacking/cap rules authoritative, or is the live ModifierEngine ordered registry the only stacking authority? No stacking, cap or bonus-type behavior is activated or changed here; the unification schema is a candidate contract for the PKG-C2 modifier work and should be assessed there."
   },
   {
    "path": "scripts/engine/equipment/equipment-executor-lease.js",
@@ -18434,7 +18446,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18445,12 +18457,15 @@
    "review": {
     "purpose": "============================================================================ RENDER LIFECYCLE Controls when and how often renders happen Prevents cascading renders, double-clicks, and input reset bugs =======================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C045 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live shell uses mutateAndRepaint/mutateShellOnly (ui/shell/mutate-and-repaint.js, used by the GM surface controllers and the sheet reset path) for scoped repaint after a mutation; RenderLifecycle and Repaint are the older, unimported equivalents (repaint.js is imported only by RenderLifecycle)",
+    "uniqueBehaviorOrData": "none verified: render throttling and minimal-DOM repaint helpers superseded by the shell repaint authority",
+    "supportingEvidence": "rule R-REPLACED-BY-MUTATE-AND-REPAINT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MUTATE-AND-REPAINT",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/ui/utils/repaint.js",
@@ -18469,7 +18484,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18480,12 +18495,15 @@
    "review": {
     "purpose": "============================================================================ REPAINT UTILITIES Minimal DOM updates without full re-render Fixes input reset, focus loss, and accordion collapse bugs ===========================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C045 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live shell uses mutateAndRepaint/mutateShellOnly (ui/shell/mutate-and-repaint.js, used by the GM surface controllers and the sheet reset path) for scoped repaint after a mutation; RenderLifecycle and Repaint are the older, unimported equivalents (repaint.js is imported only by RenderLifecycle)",
+    "uniqueBehaviorOrData": "none verified: render throttling and minimal-DOM repaint helpers superseded by the shell repaint authority",
+    "supportingEvidence": "rule R-REPLACED-BY-MUTATE-AND-REPAINT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-MUTATE-AND-REPAINT",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/ui/utils/ui-formatters.js",
@@ -19120,11 +19138,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 199,
+  "HOLD_FOR_RULES_REVIEW": 202,
   "INTEGRATE": 66,
-  "REPLACE": 27,
+  "REPLACE": 29,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 107
+  "UNREVIEWED": 102
  }
 }

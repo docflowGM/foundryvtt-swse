@@ -317,6 +317,24 @@ const CURATED = [
     question: 'Is it intended that Force Sensitivity-granted powers cannot be removed by the player or GM while the feat exists? That is a game-design/rules restriction (it also constrains GM edits and reconciliation repairs), so it is not activated here; the guard and the live isLocked writer are both preserved.'
   },
   {
+    id: 'R-HOLD-MODIFIER-STACKING-EXTENSIONS', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: [
+      'scripts/engine/effects/modifiers/ModifierEngineExtensions.js', 'scripts/engine/effects/modifiers/ModifierDomainResolver.js',
+      'scripts/engine/effects/modifiers/modifier-unification-schema.js'
+    ],
+    replacement: 'scripts/engine/effects/modifiers/ModifierEngine.js',
+    v2: 'the live ModifierEngine owns collection, ordered source registry and aggregation; nothing imports these three modules (ModifierDomainResolver is imported only by its sibling extension chain). They would add per-domain stacking rules, bonus caps, penalty calculation and a unified target-key namespace beside it',
+    unique: 'a second layer of domain definitions, stacking rules and bonus-cap enforcement, plus a canonical modifier target namespace and breakdown format: stacking and bonus-type behavior is rules content that CLAUDE.md reserves for the project owner',
+    question: 'Are any of these stacking/cap rules authoritative, or is the live ModifierEngine ordered registry the only stacking authority? No stacking, cap or bonus-type behavior is activated or changed here; the unification schema is a candidate contract for the PKG-C2 modifier work and should be assessed there.'
+  },
+  {
+    id: 'R-REPLACED-BY-MUTATE-AND-REPAINT', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/ui/utils/RenderLifecycle.js', 'scripts/ui/utils/repaint.js'], replacement: 'scripts/ui/shell/mutate-and-repaint.js',
+    v2: 'the live shell uses mutateAndRepaint/mutateShellOnly (ui/shell/mutate-and-repaint.js, used by the GM surface controllers and the sheet reset path) for scoped repaint after a mutation; RenderLifecycle and Repaint are the older, unimported equivalents (repaint.js is imported only by RenderLifecycle)',
+    unique: 'none verified: render throttling and minimal-DOM repaint helpers superseded by the shell repaint authority',
+    question: ''
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 199 |
+| HOLD_FOR_RULES_REVIEW | 202 |
 | INTEGRATE | 66 |
-| REPLACE | 27 |
+| REPLACE | 29 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 107 |
+| UNREVIEWED | 102 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -234,6 +234,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/customization/index.js`
 - `scripts/infrastructure/hooks/index.js`
 - `scripts/mentor/translation-presets.js`
+
+### R-HOLD-MODIFIER-STACKING-EXTENSIONS (3)
+
+- `scripts/engine/effects/modifiers/modifier-unification-schema.js`
+- `scripts/engine/effects/modifiers/ModifierDomainResolver.js`
+- `scripts/engine/effects/modifiers/ModifierEngineExtensions.js`
 
 ### R-FEAT-UNREGISTERED (35)
 
@@ -510,9 +516,14 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/ui/cursor-authority.js`
 - `scripts/visual/energy-shield-visual-service.js`
 
+### R-REPLACED-BY-MUTATE-AND-REPAINT (2)
+
+- `scripts/ui/utils/RenderLifecycle.js`
+- `scripts/ui/utils/repaint.js`
+
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-107 modules in 64 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+102 modules in 61 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -527,11 +538,9 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
 | C023 | 2 | governance | R3 | - / ActorRepairEngine, IntegrityDashboard | `ui/repair/repair-panel.js` |
-| C036 | 2 | abilities-effects | R1/R2b | - / - | `engine/effects/modifiers/ModifierDomainResolver.js` |
 | C037 | 2 | vehicles, infrastructure | R2b | - / - | `engine/import/vehicle-import-normalizer.js` |
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
 | C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
-| C045 | 2 | ui-shell | R1/R2b | - / - | `ui/utils/RenderLifecycle.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
@@ -565,7 +574,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C094 | 1 | combat | R2 | - / - | `engine/combat/aid-another-action-adapter.js` |
 | C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
 | C099 | 1 | customization | R1 | - / - | `engine/crafting/modification-intent-builder.js` |
-| C103 | 1 | abilities-effects | R1 | - / - | `engine/effects/modifiers/modifier-unification-schema.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
