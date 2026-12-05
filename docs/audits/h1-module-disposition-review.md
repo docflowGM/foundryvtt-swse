@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 204 |
+| HOLD_FOR_RULES_REVIEW | 209 |
 | INTEGRATE | 84 |
 | REPLACE | 35 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 64 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 66 |
 | RETIRE | 15 |
-| UNREVIEWED | 73 |
+| UNREVIEWED | 66 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -337,6 +337,13 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/engine/mentor/mentor-selector.js`
 
+### R-HOLD-PROGRESSION-COMPILER-CHAIN (4)
+
+- `scripts/engine/progression/engine/engine-helpers.js`
+- `scripts/engine/progression/engine/feature-normalizer.js`
+- `scripts/engine/progression/engine/manual-step-processor.js`
+- `scripts/engine/progression/ProgressionCompiler.js`
+
 ### R-REPLACED-BY-CLASS-STEP-AVAILABILITY (1)
 
 - `scripts/engine/progression/engine/tools/prestige-readiness.js`
@@ -562,6 +569,15 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/mentor/mentor-personalities.js`
 - `scripts/mentor/mentor-suggestion-data.js`
 
+### R-HOLD-ARMOR-FLAG-MIGRATION (1)
+
+- `scripts/migration/armor-system-migration-v4.js`
+
+### R-RETAIN-ONE-SHOT-DATA-MIGRATIONS (2)
+
+- `scripts/migrations/json-backed-ids-migration.js`
+- `scripts/migrations/phase5-compendium-heal.js`
+
 ### R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS (3)
 
 - `scripts/sheets/v2/character-sheet/abilities-ui.js`
@@ -588,7 +604,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-73 modules in 43 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+66 modules in 38 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -601,8 +617,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
 | C023 | 2 | governance | R3 | - / ActorRepairEngine, IntegrityDashboard | `ui/repair/repair-panel.js` |
-| C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
-| C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
 | C006 | 1 | mentor-suggestion | R1 | - / - | `engine/mentor/mentor-interaction-orchestrator.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
@@ -627,9 +641,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
-| C165 | 1 | migration | R1 | - / - | `migration/armor-system-migration-v4.js` |
-| C166 | 1 | migration | R2b | - / - | `migrations/json-backed-ids-migration.js` |
-| C167 | 1 | migration | R2b | - / - | `migrations/phase5-compendium-heal.js` |
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
 | C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |

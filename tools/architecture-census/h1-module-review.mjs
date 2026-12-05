@@ -436,6 +436,31 @@ const CURATED = [
     question: 'Usage limits, per-encounter counters and their reset timing are action-economy rules content. Which authority should own active-ability use limits (this chain, ForceExecutor/ForcePowerMaintenance, or per-item resource fields) is a project-owner decision.'
   },
   {
+    id: 'R-HOLD-ARMOR-FLAG-MIGRATION', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/migration/armor-system-migration-v4.js'],
+    v2: 'no importer or hook runs ArmorSystemMigrationV4. Live code (ModifierEngine, axis-b-engine, species-grant-ledger-builder) reads system.proficiencies.armor and system.talentFlags, which this migration back-fills from legacy name-based talent detection',
+    unique: 'one-shot back-fill of armor proficiency / armored-defense flags and powered-armor markers for worlds created before structured flags',
+    question: 'Runtime-risk data migration with rules-adjacent mapping (talent names to armor flags). Does any existing world still hold legacy-only actors? If so the owner must approve the mapping and a run policy; it is not registered or run here.'
+  },
+  {
+    id: 'R-RETAIN-ONE-SHOT-DATA-MIGRATIONS', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/migrations/json-backed-ids-migration.js', 'scripts/migrations/phase5-compendium-heal.js'],
+    v2: 'no live caller (index.js runs only migrateDarkSidePoints, which cites these two as structural models in comments). Both are console/macro-style one-shots; phase5-compendium-heal defaults to dryRun = true',
+    unique: 'one-shot id back-fill and compendium heal tools; no behavior depends on them',
+    question: 'Runtime-risk (world/compendium writes). Keep as maintenance tools or retire after confirming no world needs them; never auto-run.'
+  },
+  {
+    id: 'R-HOLD-PROGRESSION-COMPILER-CHAIN', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: [
+      'scripts/engine/progression/ProgressionCompiler.js', 'scripts/engine/progression/engine/manual-step-processor.js',
+      'scripts/engine/progression/engine/feature-normalizer.js', 'scripts/engine/progression/engine/engine-helpers.js'
+    ],
+    replacement: 'scripts/apps/progression-framework/shell/progression-finalizer.js',
+    v2: 'only the chain itself imports these (ProgressionCompiler is named by manual-step-processor and one characterization test; feature-normalizer imports engine-helpers). The live commit path is ProgressionShell session draft -> progression-finalizer plan -> ActorEngine.applyMutationPlan',
+    unique: 'a second selection->delta compiler (compileStep/compile) with its own feature normalization and intent building, i.e. a parallel progression decision layer',
+    question: 'Generator-path decision: is the compiler/generator route to be revived or retired in favor of the finalizer? Reviving would create a parallel progression authority, so it is not done here; the finalizer remains the single commit path.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

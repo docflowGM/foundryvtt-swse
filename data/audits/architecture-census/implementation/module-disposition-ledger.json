@@ -6542,7 +6542,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6553,12 +6553,16 @@
    "review": {
     "purpose": "ENGINE HELPERS Utility functions used by the dispatcher, progression engine, and related systems. Provides: - Safe actor/item updates - Feature normalization - Scaling expression resolution - Item data builders",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C039 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the chain itself imports these (ProgressionCompiler is named by manual-step-processor and one characterization test; feature-normalizer imports engine-helpers). The live commit path is ProgressionShell session draft -> progression-finalizer plan -> ActorEngine.applyMutationPlan",
+    "uniqueBehaviorOrData": "a second selection->delta compiler (compileStep/compile) with its own feature normalization and intent building, i.e. a parallel progression decision layer",
+    "supportingEvidence": "rule R-HOLD-PROGRESSION-COMPILER-CHAIN; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PROGRESSION-COMPILER-CHAIN",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Generator-path decision: is the compiler/generator route to be revived or retired in favor of the finalizer? Reviving would create a parallel progression authority, so it is not done here; the finalizer remains the single commit path."
   },
   {
    "path": "scripts/engine/progression/engine/equipment-engine.js",
@@ -6613,7 +6617,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6624,12 +6628,16 @@
    "review": {
     "purpose": "FEATURE NORMALIZER Normalizes every feature from any source into a consistent, safe structure. All features must pass through this before dispatch to Feature Dispatcher. Handles inconsistencies in feature definition across different sources",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C039 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the chain itself imports these (ProgressionCompiler is named by manual-step-processor and one characterization test; feature-normalizer imports engine-helpers). The live commit path is ProgressionShell session draft -> progression-finalizer plan -> ActorEngine.applyMutationPlan",
+    "uniqueBehaviorOrData": "a second selection->delta compiler (compileStep/compile) with its own feature normalization and intent building, i.e. a parallel progression decision layer",
+    "supportingEvidence": "rule R-HOLD-PROGRESSION-COMPILER-CHAIN; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PROGRESSION-COMPILER-CHAIN",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Generator-path decision: is the compiler/generator route to be revived or retired in favor of the finalizer? Reviving would create a parallel progression authority, so it is not done here; the finalizer remains the single commit path."
   },
   {
    "path": "scripts/engine/progression/engine/manual-step-processor.js",
@@ -6648,7 +6656,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6659,12 +6667,16 @@
    "review": {
     "purpose": "Manual Step Processor Thin normalization adapter for processing manual user input. Architecture principle: - ManualStepProcessor: Normalizes UI input to canonical selections - ProgressionCompiler: Owns ALL intent building, validation, and d",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C040 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the chain itself imports these (ProgressionCompiler is named by manual-step-processor and one characterization test; feature-normalizer imports engine-helpers). The live commit path is ProgressionShell session draft -> progression-finalizer plan -> ActorEngine.applyMutationPlan",
+    "uniqueBehaviorOrData": "a second selection->delta compiler (compileStep/compile) with its own feature normalization and intent building, i.e. a parallel progression decision layer",
+    "supportingEvidence": "rule R-HOLD-PROGRESSION-COMPILER-CHAIN; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PROGRESSION-COMPILER-CHAIN",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Generator-path decision: is the compiler/generator route to be revived or retired in favor of the finalizer? Reviving would create a parallel progression authority, so it is not done here; the finalizer remains the single commit path."
   },
   {
    "path": "scripts/engine/progression/engine/starship-maneuver-suggestion-engine.js",
@@ -7099,7 +7111,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7110,12 +7122,16 @@
    "review": {
     "purpose": "ProgressionCompiler — The v2 Heart Transform (snapshot + selections) → deterministic delta. This is the ONLY place where progression decisions and intent construction happen. Two-level interface: - compileStep(stepId, selections) — high-lev",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C040 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the chain itself imports these (ProgressionCompiler is named by manual-step-processor and one characterization test; feature-normalizer imports engine-helpers). The live commit path is ProgressionShell session draft -> progression-finalizer plan -> ActorEngine.applyMutationPlan",
+    "uniqueBehaviorOrData": "a second selection->delta compiler (compileStep/compile) with its own feature normalization and intent building, i.e. a parallel progression decision layer",
+    "supportingEvidence": "rule R-HOLD-PROGRESSION-COMPILER-CHAIN; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-PROGRESSION-COMPILER-CHAIN",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Generator-path decision: is the compiler/generator route to be revived or retired in favor of the finalizer? Reviving would create a parallel progression authority, so it is not done here; the finalizer remains the single commit path."
   },
   {
    "path": "scripts/engine/progression/RuleEngine.js",
@@ -17652,7 +17668,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17663,12 +17679,16 @@
    "review": {
     "purpose": "Armor System Migration v4 — Legacy Data → Structured Flags Migrates actors and items from legacy name-based detection to structured flags. This enables Phase 4 completion and Phase 5 upgrade integration. Migration Targets: 1. Actor proficie",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C165 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer or hook runs ArmorSystemMigrationV4. Live code (ModifierEngine, axis-b-engine, species-grant-ledger-builder) reads system.proficiencies.armor and system.talentFlags, which this migration back-fills from legacy name-based talent detection",
+    "uniqueBehaviorOrData": "one-shot back-fill of armor proficiency / armored-defense flags and powered-armor markers for worlds created before structured flags",
+    "supportingEvidence": "rule R-HOLD-ARMOR-FLAG-MIGRATION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-ARMOR-FLAG-MIGRATION",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk data migration with rules-adjacent mapping (talent names to armor flags). Does any existing world still hold legacy-only actors? If so the owner must approve the mapping and a run policy; it is not registered or run here."
   },
   {
    "path": "scripts/migrations/json-backed-ids-migration.js",
@@ -17687,7 +17707,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17698,12 +17718,16 @@
    "review": {
     "purpose": "Backfill deterministic IDs for JSON-backed content. - system.backgroundId (from system.progression.background) - system.progression.backgroundInternalId - system.languageIds (from system.languages) - system.progression.languageIds (from sys",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C166 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no live caller (index.js runs only migrateDarkSidePoints, which cites these two as structural models in comments). Both are console/macro-style one-shots; phase5-compendium-heal defaults to dryRun = true",
+    "uniqueBehaviorOrData": "one-shot id back-fill and compendium heal tools; no behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-ONE-SHOT-DATA-MIGRATIONS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-ONE-SHOT-DATA-MIGRATIONS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk (world/compendium writes). Keep as maintenance tools or retire after confirming no world needs them; never auto-run."
   },
   {
    "path": "scripts/migrations/phase5-compendium-heal.js",
@@ -17722,7 +17746,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17733,12 +17757,16 @@
    "review": {
     "purpose": "Phase 5: Data Migration & Compendium Healing Migrates compendium packs from legacy schema to canonical SSOT schema: - system.abilities → system.attributes.*.base - system.defenses.fort/ref → system.defenses.fortitude/reflex - Remove legacy ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C167 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no live caller (index.js runs only migrateDarkSidePoints, which cites these two as structural models in comments). Both are console/macro-style one-shots; phase5-compendium-heal defaults to dryRun = true",
+    "uniqueBehaviorOrData": "one-shot id back-fill and compendium heal tools; no behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-ONE-SHOT-DATA-MIGRATIONS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-ONE-SHOT-DATA-MIGRATIONS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Runtime-risk (world/compendium writes). Keep as maintenance tools or retire after confirming no world needs them; never auto-run."
   },
   {
    "path": "scripts/registries/feat-stub-pack.js",
@@ -19239,11 +19267,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 204,
+  "HOLD_FOR_RULES_REVIEW": 209,
   "INTEGRATE": 84,
   "REPLACE": 35,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 64,
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 66,
   "RETIRE": 15,
-  "UNREVIEWED": 73
+  "UNREVIEWED": 66
  }
 }
