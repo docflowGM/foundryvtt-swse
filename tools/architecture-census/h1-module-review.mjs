@@ -273,6 +273,35 @@ const CURATED = [
     question: 'Confirm per action that the live combat panel and handlers cover each quick action before retiring (fight defensively, total defense, charge and aid another have not yet been compared one by one). Retirement is the Action Palette family and needs the usual macro check.'
   },
   {
+    id: 'R-REPLACED-BY-SUMMARY-STEP-NAMING', proposed: 'REPLACE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/apps/progression-framework/steps/name-step.js'], replacement: 'scripts/apps/progression-framework/steps/summary-step.js',
+    v2: 'chargen-shell.js documents that NameStep was removed (Phase 2 Summary Refactor) and character naming is handled in SummaryStep (it carries the character name and starting level into the summary and finalizer: summary.characterName)',
+    unique: 'none: a standalone name and starting-level step that the canonical chargen sequence no longer contains',
+    question: ''
+  },
+  {
+    id: 'R-HOLD-FOLLOWER-RULES-STEPS', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: [
+      'scripts/apps/progression-framework/steps/follower-steps/follower-details-step.js',
+      'scripts/apps/progression-framework/steps/follower-steps/follower-feat-step.js',
+      'scripts/apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js'
+    ],
+    v2: 'the live FollowerShell step list is origin, species, droid-builder, template, background, skills, languages, summary; these three steps are not part of it',
+    unique: 'follower feat selection constrained by follower rules, the Human follower special-case choice (no normal Human bonus feat or trained skill unless a rule says otherwise) and compact follower detail choices: follower rules content never reviewed against the printed rules',
+    question: 'How are follower feats and the Human follower rule granted in the live flow (follower template/summary and follower-creator), and is the legacy step set superseded or missing a rule? Source check required (E3 follower integration); no rules decided here.'
+  },
+  {
+    id: 'R-INTEGRATE-PROGRESSION-FORECAST', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/engine/progression/forecast/forecast-engine.js', 'scripts/engine/progression/forecast/suggestion-context-adapter.js',
+      'scripts/engine/progression/forecast/build-signals-normalizer.js'
+    ],
+    replacement: 'scripts/engine/progression/suggestion/suggestion-context-builder.js',
+    v2: 'nothing imports the Phase 4 forecast package; live suggestions assemble their context in suggestion-context-builder.js and legality flows through PrerequisiteChecker. The forecast engine wraps PrerequisiteChecker (no second rules engine) and adds hypothetical what-if evaluation',
+    unique: 'forward-looking acquisition forecasts and target-path viability (what-if legality), a canonical suggestion context adapter, and explicit-versus-inferred build signal normalization',
+    question: 'Is a what-if forecast surface wanted in the progression shell? If so ForecastEngine is the existing safe seam (it delegates to PrerequisiteChecker); the context adapter and signal normalizer duplicate suggestion-context-builder/BuildIntent and should be reconciled with those rather than added beside them.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

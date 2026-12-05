@@ -236,3 +236,7 @@ Legacy Force suite trio (`force-suite`, `force-enhancement-dialog`, `force-enhan
 ## Twenty-sixth addendum — H1 twelfth pass (UNREVIEWED 119 → 117; RETIRE 15, REPLACE 24, INTEGRATE 63, HOLD 195, DEV 61)
 
 `skills/skill-uses.js` HOLD_FOR_RULES_REVIEW (hard-coded skill applications vs the data-driven registry); `components/combat-action-bar.js` REPLACE (low confidence). Counts: see ledger report; nothing deleted.
+
+## Twenty-seventh addendum — H1 thirteenth pass (UNREVIEWED 117 → 110)
+
+`name-step` REPLACE (summary-step); follower details/feat/human-bonus steps HOLD_FOR_RULES_REVIEW (E3 source check); progression forecast trio INTEGRATE (owner-gated). Counts per ledger report (RETIRE 15, REPLACE 25, INTEGRATE 66, HOLD 198, DEV 61). Nothing deleted.

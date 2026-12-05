@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 195 |
-| INTEGRATE | 63 |
-| REPLACE | 24 |
+| HOLD_FOR_RULES_REVIEW | 198 |
+| INTEGRATE | 66 |
+| REPLACE | 25 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 117 |
+| UNREVIEWED | 110 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -124,6 +124,16 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/mentor/mentor-conditional-variants.js`
 - `scripts/species/species-languages.js`
 - `scripts/species/species-plan-transaction.js`
+
+### R-HOLD-FOLLOWER-RULES-STEPS (3)
+
+- `scripts/apps/progression-framework/steps/follower-steps/follower-details-step.js`
+- `scripts/apps/progression-framework/steps/follower-steps/follower-feat-step.js`
+- `scripts/apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js`
+
+### R-REPLACED-BY-SUMMARY-STEP-NAMING (1)
+
+- `scripts/apps/progression-framework/steps/name-step.js`
 
 ### R-DEV-DIAGNOSTIC (49)
 
@@ -267,6 +277,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-MENTOR-OVERRIDE-UI (1)
 
 - `scripts/engine/mentor/mentor-selector.js`
+
+### R-INTEGRATE-PROGRESSION-FORECAST (3)
+
+- `scripts/engine/progression/forecast/build-signals-normalizer.js`
+- `scripts/engine/progression/forecast/forecast-engine.js`
+- `scripts/engine/progression/forecast/suggestion-context-adapter.js`
 
 ### R-REPLACED-BY-CANONICAL-TALENT-REGISTRY (6)
 
@@ -488,7 +504,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-117 modules in 71 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+110 modules in 65 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -508,7 +524,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C037 | 2 | vehicles, infrastructure | R2b | - / - | `engine/import/vehicle-import-normalizer.js` |
 | C039 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/feature-normalizer.js` |
 | C040 | 2 | progression | R1/R2b | - / - | `engine/progression/engine/manual-step-processor.js` |
-| C042 | 2 | progression | R1 | - / - | `engine/progression/forecast/suggestion-context-adapter.js` |
 | C045 | 2 | ui-shell | R1/R2b | - / - | `ui/utils/RenderLifecycle.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C014 | 1 | vehicles | R2b | - / - | `apps/vehicle-import-wizard.js` |
@@ -524,10 +539,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C061 | 1 | progression | R1 | - / - | `apps/progression-framework/rollout/legacy-entry-point-manager.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
-| C064 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-details-step.js` |
-| C065 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-feat-step.js` |
-| C066 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js` |
-| C067 | 1 | progression | R2b | - / - | `apps/progression-framework/steps/name-step.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
 | C076 | 1 | infrastructure | R3 | - / SWSETracing | `core/correlation-id.js` |
@@ -547,7 +558,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
 | C099 | 1 | customization | R1 | - / - | `engine/crafting/modification-intent-builder.js` |
 | C103 | 1 | abilities-effects | R1 | - / - | `engine/effects/modifiers/modifier-unification-schema.js` |
-| C141 | 1 | progression | R1 | - / - | `engine/progression/forecast/build-signals-normalizer.js` |
 | C143 | 1 | progression | R2 | preDeleteItem, preUpdateItem / - | `engine/progression/hooks/immutability-hook.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |

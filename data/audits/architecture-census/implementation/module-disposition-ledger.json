@@ -879,7 +879,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -890,12 +890,16 @@
    "review": {
     "purpose": "FollowerDetailsStep Compact detail step for follower-only choices: optional background, Human cross-template bonus, constrained skills, and languages. Followers do not use normal feat/talent/class steps.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C064 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live FollowerShell step list is origin, species, droid-builder, template, background, skills, languages, summary; these three steps are not part of it",
+    "uniqueBehaviorOrData": "follower feat selection constrained by follower rules, the Human follower special-case choice (no normal Human bonus feat or trained skill unless a rule says otherwise) and compact follower detail choices: follower rules content never reviewed against the printed rules",
+    "supportingEvidence": "rule R-HOLD-FOLLOWER-RULES-STEPS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-FOLLOWER-RULES-STEPS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "How are follower feats and the Human follower rule granted in the live flow (follower template/summary and follower-creator), and is the legacy step set superseded or missing a rule? Source check required (E3 follower integration); no rules decided here."
   },
   {
    "path": "scripts/apps/progression-framework/steps/follower-steps/follower-feat-step.js",
@@ -912,7 +916,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -923,12 +927,16 @@
    "review": {
     "purpose": "FollowerFeatStep HEAVILY CONSTRAINED feat selection for followers. CONSTRAINT: Followers get ONLY: - Weapon Proficiency (Simple Weapons) — all followers, always - Template-specific bonus feats (from template definition) NO normal feat brows",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C065 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live FollowerShell step list is origin, species, droid-builder, template, background, skills, languages, summary; these three steps are not part of it",
+    "uniqueBehaviorOrData": "follower feat selection constrained by follower rules, the Human follower special-case choice (no normal Human bonus feat or trained skill unless a rule says otherwise) and compact follower detail choices: follower rules content never reviewed against the printed rules",
+    "supportingEvidence": "rule R-HOLD-FOLLOWER-RULES-STEPS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-FOLLOWER-RULES-STEPS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "How are follower feats and the Human follower rule granted in the live flow (follower template/summary and follower-creator), and is the legacy step set superseded or missing a rule? Source check required (E3 follower integration); no rules decided here."
   },
   {
    "path": "scripts/apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js",
@@ -945,7 +953,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -956,12 +964,16 @@
    "review": {
     "purpose": "Human follower special rule. By default, Human followers do not receive the normal Human bonus feat or trained skill. Instead, they choose one benefit from another follower template. A houserule can restore normal Human behavior and auto-sk",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C066 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live FollowerShell step list is origin, species, droid-builder, template, background, skills, languages, summary; these three steps are not part of it",
+    "uniqueBehaviorOrData": "follower feat selection constrained by follower rules, the Human follower special-case choice (no normal Human bonus feat or trained skill unless a rule says otherwise) and compact follower detail choices: follower rules content never reviewed against the printed rules",
+    "supportingEvidence": "rule R-HOLD-FOLLOWER-RULES-STEPS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-FOLLOWER-RULES-STEPS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "How are follower feats and the Human follower rule granted in the live flow (follower template/summary and follower-creator), and is the legacy step set superseded or missing a rule? Source check required (E3 follower integration); no rules decided here."
   },
   {
    "path": "scripts/apps/progression-framework/steps/name-step.js",
@@ -978,7 +990,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -989,12 +1001,15 @@
    "review": {
     "purpose": "NameStep plugin Handles character name and starting level selection. Reuses the shared data-driven random name generator from chargen-shared.js. Data: - characterName: string - startingLevel: number (1-20, defaults to 1)",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C067 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "chargen-shell.js documents that NameStep was removed (Phase 2 Summary Refactor) and character naming is handled in SummaryStep (it carries the character name and starting level into the summary and finalizer: summary.characterName)",
+    "uniqueBehaviorOrData": "none: a standalone name and starting-level step that the canonical chargen sequence no longer contains",
+    "supportingEvidence": "rule R-REPLACED-BY-SUMMARY-STEP-NAMING; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-SUMMARY-STEP-NAMING",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/apps/progression-framework/ux/explanation-display.js",
@@ -6691,7 +6706,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6702,12 +6717,16 @@
    "review": {
     "purpose": "Build Signals Normalizer — Phase 4 Work Package D Normalizes build signals into a canonical domain structure. Distinguishes explicit (declared) from inferred (computed) signals. Signal Sources: - L1 Survey answers (explicit archetype/role/g",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C141 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports the Phase 4 forecast package; live suggestions assemble their context in suggestion-context-builder.js and legality flows through PrerequisiteChecker. The forecast engine wraps PrerequisiteChecker (no second rules engine) and adds hypothetical what-if evaluation",
+    "uniqueBehaviorOrData": "forward-looking acquisition forecasts and target-path viability (what-if legality), a canonical suggestion context adapter, and explicit-versus-inferred build signal normalization",
+    "supportingEvidence": "rule R-INTEGRATE-PROGRESSION-FORECAST; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-PROGRESSION-FORECAST",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is a what-if forecast surface wanted in the progression shell? If so ForecastEngine is the existing safe seam (it delegates to PrerequisiteChecker); the context adapter and signal normalizer duplicate suggestion-context-builder/BuildIntent and should be reconciled with those rather than added beside them."
   },
   {
    "path": "scripts/engine/progression/forecast/forecast-engine.js",
@@ -6726,7 +6745,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6737,12 +6756,16 @@
    "review": {
     "purpose": "Forecast Engine — Phase 4 Work Package A Extends the prerequisite authority with forward-looking APIs. Architecture: - Wraps PrerequisiteChecker for legality validation - Adds hypothetical/projected evaluation - Provides unified forecast sc",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C042 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports the Phase 4 forecast package; live suggestions assemble their context in suggestion-context-builder.js and legality flows through PrerequisiteChecker. The forecast engine wraps PrerequisiteChecker (no second rules engine) and adds hypothetical what-if evaluation",
+    "uniqueBehaviorOrData": "forward-looking acquisition forecasts and target-path viability (what-if legality), a canonical suggestion context adapter, and explicit-versus-inferred build signal normalization",
+    "supportingEvidence": "rule R-INTEGRATE-PROGRESSION-FORECAST; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-PROGRESSION-FORECAST",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is a what-if forecast surface wanted in the progression shell? If so ForecastEngine is the existing safe seam (it delegates to PrerequisiteChecker); the context adapter and signal normalizer duplicate suggestion-context-builder/BuildIntent and should be reconciled with those rather than added beside them."
   },
   {
    "path": "scripts/engine/progression/forecast/suggestion-context-adapter.js",
@@ -6759,7 +6782,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6770,12 +6793,16 @@
    "review": {
     "purpose": "Suggestion Context Adapter — Phase 4 Work Package B Builds a unified, canonical context object that suggestion engines consume. Replaces ad-hoc context assembly scattered across individual engines. Source of Truth: - progression session (se",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C042 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports the Phase 4 forecast package; live suggestions assemble their context in suggestion-context-builder.js and legality flows through PrerequisiteChecker. The forecast engine wraps PrerequisiteChecker (no second rules engine) and adds hypothetical what-if evaluation",
+    "uniqueBehaviorOrData": "forward-looking acquisition forecasts and target-path viability (what-if legality), a canonical suggestion context adapter, and explicit-versus-inferred build signal normalization",
+    "supportingEvidence": "rule R-INTEGRATE-PROGRESSION-FORECAST; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-PROGRESSION-FORECAST",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is a what-if forecast surface wanted in the progression shell? If so ForecastEngine is the existing safe seam (it delegates to PrerequisiteChecker); the context adapter and signal normalizer duplicate suggestion-context-builder/BuildIntent and should be reconciled with those rather than added beside them."
   },
   {
    "path": "scripts/engine/progression/governance/architecture-governance.js",
@@ -19085,11 +19112,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 195,
-  "INTEGRATE": 63,
-  "REPLACE": 24,
+  "HOLD_FOR_RULES_REVIEW": 198,
+  "INTEGRATE": 66,
+  "REPLACE": 25,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 117
+  "UNREVIEWED": 110
  }
 }
