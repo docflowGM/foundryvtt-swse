@@ -1468,7 +1468,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1479,14 +1479,16 @@
    "review": {
     "purpose": "Register SWSE Chat Commands (Advanced Version)",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C069 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "registerChatCommands() has no caller: the /damage /heal /sethp /temphp /force /xp /levelup /condition /recalc /rollswse /rest /stamina chat commands are not registered; the live equivalents are sheet and GM-workspace controls routed through ActorEngine/TransactionEngine",
+    "uniqueBehaviorOrData": "selected-token chat shortcuts for damage, healing, HP, Force Points, XP, level-up, conditions, rolls and rests; several write directly (actor.applyDamage, direct HP updates) without GM gating or the damage engine",
+    "supportingEvidence": "rule R-INTEGRATE-CHAT-COMMANDS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-CHAT-COMMANDS",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Do you want slash commands at all? If so they must be GM-gated and routed through the existing damage, HP, XP and Force Point authorities (not the direct writes in the legacy file), and the commands that duplicate sheet actions may be dropped."
   },
   {
    "path": "scripts/combat/combat-automation.js",
@@ -8251,7 +8253,7 @@
    ],
    "routingPackage": "PKG-E3",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -8262,12 +8264,16 @@
    "review": {
     "purpose": "SWSE Talent Normalizer Engine Runtime utility to audit and normalize talent metadata based on descriptions. This is intentionally heuristic and does not rewrite original description text. What it does: - Extracts action economy (Passive / F",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C024 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeTalentEffectsHooks() has no caller, so the TALENT_EFFECTS table (188 talent definitions, 138 with ActiveEffect changes: Skill Focus +5 misc, Devastating/Penetrating Attack, Multiattack Proficiency, Force Resistance, Damage Reduction) is never applied; live talent/feat mechanics flow through abilityMeta modifiers and ModifierEngine",
+    "uniqueBehaviorOrData": "a hand-written effect-key table for 138 talents/feats: mechanics content with no rules review, overlapping Phase 5C feat convergence and the live ModifierEngine (activating it risks double-counting)",
+    "supportingEvidence": "rule R-HOLD-TALENT-EFFECTS-TABLE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-TALENT-EFFECTS-TABLE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is any of the TALENT_EFFECTS table authoritative, or is it fully superseded by abilityMeta/ModifierEngine and the Phase 5C feat definitions? Coordinate with the Phase 5C owner before wiring or retiring; no wiring without a ruling."
   },
   {
    "path": "scripts/engine/talent/talents.js",
@@ -8294,7 +8300,7 @@
    ],
    "routingPackage": "PKG-E3",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -8305,12 +8311,16 @@
    "review": {
     "purpose": "talents.js - Comprehensive Talent Effect Definitions This module defines Active Effects for SWSE talents that can be automatically applied when a talent is added to a character. Effect modes: 0 = CUSTOM 1 = MULTIPLY 2 = ADD 3 = DOWNGRADE 4 ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 2; hooks: 0; globals: 0; settings registered: 0; component C024 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeTalentEffectsHooks() has no caller, so the TALENT_EFFECTS table (188 talent definitions, 138 with ActiveEffect changes: Skill Focus +5 misc, Devastating/Penetrating Attack, Multiattack Proficiency, Force Resistance, Damage Reduction) is never applied; live talent/feat mechanics flow through abilityMeta modifiers and ModifierEngine",
+    "uniqueBehaviorOrData": "a hand-written effect-key table for 138 talents/feats: mechanics content with no rules review, overlapping Phase 5C feat convergence and the live ModifierEngine (activating it risks double-counting)",
+    "supportingEvidence": "rule R-HOLD-TALENT-EFFECTS-TABLE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-TALENT-EFFECTS-TABLE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is any of the TALENT_EFFECTS table authoritative, or is it fully superseded by abilityMeta/ModifierEngine and the Phase 5C feat definitions? Coordinate with the Phase 5C owner before wiring or retiring; no wiring without a ruling."
   },
   {
    "path": "scripts/export/swse-export-model.js",
@@ -16940,7 +16950,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16951,14 +16961,15 @@
    "review": {
     "purpose": "Actor Directory Integration Adds SWSE character creation buttons to the Actor Directory header Safe V13 pattern - no sidebar or layout contamination",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C158 (1 modules)",
-    "v2Equivalent": "candidate live modules: scripts/infrastructure/hooks/actor-sidebar-controls.js (probe /directory-hooks|renderActorDirectory/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "registerDirectoryHooks() has no caller; its Chargen button called launchNewProgression({ actorType: character }), which the live actor-sidebar-controls.js already invokes from the Actor Directory launchers (launchNewProgression, including the profile-picker variant)",
+    "uniqueBehaviorOrData": "none: a Chargen launcher button on the Actor Directory header that the live sidebar controls already provide through the same progression entry point",
+    "supportingEvidence": "rule R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/infrastructure/hooks/index.js",
@@ -17014,7 +17025,7 @@
    ],
    "routingPackage": "PKG-E3",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17025,14 +17036,16 @@
    "review": {
     "purpose": "Talent Effects Hooks Applies and removes Active Effects defined in scripts/talents/talents.js when talent Items are created or deleted on an Actor. Provenance: - Each created ActiveEffect gets flags['foundryvtt-swse'].talentEffect = { talen",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 3; globals: 0; settings registered: 0; component C024 (3 modules)",
-    "v2Equivalent": "candidate live modules: scripts/engine/features/feat-effect-applier.js (probe /talent-effects-hooks|SWSETalentNormalizer/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "none from retention"
+    "v2Equivalent": "initializeTalentEffectsHooks() has no caller, so the TALENT_EFFECTS table (188 talent definitions, 138 with ActiveEffect changes: Skill Focus +5 misc, Devastating/Penetrating Attack, Multiattack Proficiency, Force Resistance, Damage Reduction) is never applied; live talent/feat mechanics flow through abilityMeta modifiers and ModifierEngine",
+    "uniqueBehaviorOrData": "a hand-written effect-key table for 138 talents/feats: mechanics content with no rules review, overlapping Phase 5C feat convergence and the live ModifierEngine (activating it risks double-counting)",
+    "supportingEvidence": "rule R-HOLD-TALENT-EFFECTS-TABLE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-HOLD-TALENT-EFFECTS-TABLE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is any of the TALENT_EFFECTS table authoritative, or is it fully superseded by abilityMeta/ModifierEngine and the Phase 5C feat definitions? Coordinate with the Phase 5C owner before wiring or retiring; no wiring without a ruling."
   },
   {
    "path": "scripts/mentor/mentor-conditional-variants.js",
@@ -19031,11 +19044,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 188,
-  "INTEGRATE": 58,
-  "REPLACE": 18,
+  "HOLD_FOR_RULES_REVIEW": 191,
+  "INTEGRATE": 59,
+  "REPLACE": 19,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 135
+  "UNREVIEWED": 130
  }
 }

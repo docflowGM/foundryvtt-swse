@@ -195,6 +195,27 @@ const CURATED = [
     question: 'Which Destiny Point spend effects are authorised by the printed rules? The Auto Crit handler in particular needs a ruling before any wiring (CLAUDE.md: no unauthorised rules decisions).'
   },
   {
+    id: 'R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS', proposed: 'REPLACE', confidence: 'HIGH', ownerDecision: false,
+    paths: ['scripts/infrastructure/hooks/directory-hooks.js'], replacement: 'scripts/infrastructure/hooks/actor-sidebar-controls.js',
+    v2: 'registerDirectoryHooks() has no caller; its Chargen button called launchNewProgression({ actorType: character }), which the live actor-sidebar-controls.js already invokes from the Actor Directory launchers (launchNewProgression, including the profile-picker variant)',
+    unique: 'none: a Chargen launcher button on the Actor Directory header that the live sidebar controls already provide through the same progression entry point',
+    question: ''
+  },
+  {
+    id: 'R-HOLD-TALENT-EFFECTS-TABLE', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/infrastructure/hooks/talent-effects-hooks.js', 'scripts/engine/talent/talents.js', 'scripts/engine/talent/TalentNormalizerEngine.js'],
+    v2: 'initializeTalentEffectsHooks() has no caller, so the TALENT_EFFECTS table (188 talent definitions, 138 with ActiveEffect changes: Skill Focus +5 misc, Devastating/Penetrating Attack, Multiattack Proficiency, Force Resistance, Damage Reduction) is never applied; live talent/feat mechanics flow through abilityMeta modifiers and ModifierEngine',
+    unique: 'a hand-written effect-key table for 138 talents/feats: mechanics content with no rules review, overlapping Phase 5C feat convergence and the live ModifierEngine (activating it risks double-counting)',
+    question: 'Is any of the TALENT_EFFECTS table authoritative, or is it fully superseded by abilityMeta/ModifierEngine and the Phase 5C feat definitions? Coordinate with the Phase 5C owner before wiring or retiring; no wiring without a ruling.'
+  },
+  {
+    id: 'R-INTEGRATE-CHAT-COMMANDS', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/chat/chat-commands.js'],
+    v2: 'registerChatCommands() has no caller: the /damage /heal /sethp /temphp /force /xp /levelup /condition /recalc /rollswse /rest /stamina chat commands are not registered; the live equivalents are sheet and GM-workspace controls routed through ActorEngine/TransactionEngine',
+    unique: 'selected-token chat shortcuts for damage, healing, HP, Force Points, XP, level-up, conditions, rolls and rests; several write directly (actor.applyDamage, direct HP updates) without GM gating or the damage engine',
+    question: 'Do you want slash commands at all? If so they must be GM-gated and routed through the existing damage, HP, XP and Force Point authorities (not the direct writes in the legacy file), and the commands that duplicate sheet actions may be dropped.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

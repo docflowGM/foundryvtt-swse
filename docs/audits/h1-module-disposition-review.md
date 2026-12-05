@@ -10,27 +10,25 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 188 |
-| INTEGRATE | 58 |
-| REPLACE | 18 |
+| HOLD_FOR_RULES_REVIEW | 191 |
+| INTEGRATE | 59 |
+| REPLACE | 19 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 135 |
+| UNREVIEWED | 130 |
 
 ### R-COMPAT-WRAPPER (2)
 
 - `scripts/apps/customization/unified-customization-workbench.js`
 - `scripts/apps/progression-framework/registries/progression-node-registry.js`
 
-### R-LIVE-EQUIVALENT-CANDIDATE (7)
+### R-LIVE-EQUIVALENT-CANDIDATE (5)
 
 - `scripts/apps/damage-app.js`
 - `scripts/engine/abilities/AbilityExecutionRouter.js`
 - `scripts/engine/chargen/CharacterGenerationEngine.js`
 - `scripts/houserules/houserule-flanking.js`
 - `scripts/houserules/houserule-healing.js`
-- `scripts/infrastructure/hooks/directory-hooks.js`
-- `scripts/infrastructure/hooks/talent-effects-hooks.js`
 
 ### R-HOLD-DESTINY-EFFECTS (3)
 
@@ -38,11 +36,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (13)
+### R-NO-LIVE-EQUIVALENT (12)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/apps/modifier-inspector-app.js`
-- `scripts/chat/chat-commands.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/combat-action-bar.js`
 - `scripts/components/condition-track.js`
@@ -192,6 +189,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/automation/upkeep.js`
 
+### R-INTEGRATE-CHAT-COMMANDS (1)
+
+- `scripts/chat/chat-commands.js`
+
 ### R-DEPRECATED-SUPERSEDED (3)
 
 - `scripts/engine/abilities/passive/rule-types.js`
@@ -278,6 +279,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/suggestion/gm/pressure-monitor.js`
 - `scripts/engine/suggestion/gm/spotlight-monitor.js`
 - `scripts/engine/suggestion/gm/tuning-advisor.js`
+
+### R-HOLD-TALENT-EFFECTS-TABLE (3)
+
+- `scripts/engine/talent/TalentNormalizerEngine.js`
+- `scripts/engine/talent/talents.js`
+- `scripts/infrastructure/hooks/talent-effects-hooks.js`
 
 ### R-F4-GENERATION-HOLD (150)
 
@@ -432,6 +439,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/generation/reward-package.js`
 - `scripts/generation/ship-names/ship-name-generator.js`
 
+### R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS (1)
+
+- `scripts/infrastructure/hooks/directory-hooks.js`
+
 ### R-DATA-MIRRORED-IN-JSON (2)
 
 - `scripts/mentor/mentor-personalities.js`
@@ -445,7 +456,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-135 modules in 84 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+130 modules in 81 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -458,7 +469,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C009 | 4 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
-| C024 | 3 | talents | R3/R2b/R2 | createItem, updateItem, deleteItem / SWSETalentNormalizer | `infrastructure/hooks/talent-effects-hooks.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
@@ -489,7 +499,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C065 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-feat-step.js` |
 | C066 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js` |
 | C067 | 1 | progression | R2b | - / - | `apps/progression-framework/steps/name-step.js` |
-| C069 | 1 | chat | R2 | chatMessage / - | `chat/chat-commands.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
 | C071 | 1 | combat | R1 | - / - | `components/combat-action-bar.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
@@ -515,7 +524,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
-| C158 | 1 | infrastructure | R2 | renderActorDirectory / - | `infrastructure/hooks/directory-hooks.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
 | C162 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-reflective-dialog.js` |
 | C165 | 1 | migration | R1 | - / - | `migration/armor-system-migration-v4.js` |
@@ -540,7 +548,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/apps/modifier-inspector-app.js` (R1) — ModifierInspectorApp — ApplicationV2 Migration System-wide modifier transparency and debugging
-- `scripts/chat/chat-commands.js` (R2) — Register SWSE Chat Commands (Advanced Version)
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/combat-action-bar.js` (R1) — Modernized Combat Action Bar - Modular action definitions - Clean template rendering using foundry.js utilitie
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
@@ -559,8 +566,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/engine/chargen/CharacterGenerationEngine.js` → `scripts/governance/mutation/mutation-boundary-service.js`
 - `scripts/houserules/houserule-flanking.js` → `scripts/utils/settings-defaults.js`, `scripts/combat/utils/combat-utils.js`, `scripts/ui/shell/gm/GMHouseRulesSurfaceService.js`
 - `scripts/houserules/houserule-healing.js` → `scripts/holonet/subsystems/gm-combat-recovery-service.js`, `scripts/houserules/houserule-recovery.js`, `scripts/houserules/adapters/HealingRules.js`
-- `scripts/infrastructure/hooks/directory-hooks.js` → `scripts/infrastructure/hooks/actor-sidebar-controls.js`
-- `scripts/infrastructure/hooks/talent-effects-hooks.js` → `scripts/engine/features/feat-effect-applier.js`
 
 ## Modules registering custom hooks that no live code fires
 

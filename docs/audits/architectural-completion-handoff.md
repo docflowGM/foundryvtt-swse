@@ -212,3 +212,7 @@ Functionality recovered: the gear-tab "Upgrade Workshop" button was inert on the
 ## Twentieth addendum — unified dialogue preparation
 
 New small inventory `docs/audits/unified-dialogue-integration-inventory.md` (11 rows: XP calculator, mentor override, Upgrade Workshop, entity/custom-item authoring, Spent/Discarded, Destiny, mentor popups, governance UI, house-rule configuration, progression shells, recovery/admin). Marker `UNIFIED_DIALOGUE_MIGRATION_CANDIDATE` is a future integration flag only. No API, framework or placeholder contract was added; recovered controls keep binding to existing domain operations. The shared dialogue contract is owned by a separate workstream; rows are to be re-assessed against it once it exists in the repository.
+
+## Twenty-first addendum — H1 eighth pass (UNREVIEWED 135 → 130)
+
+`directory-hooks` REPLACE (live `actor-sidebar-controls` launches the same progression entry); `chat-commands` INTEGRATE (owner-gated: no caller, direct writes bypassing authorities, GM gating needed); `talent-effects-hooks` + `talents.js` + `TalentNormalizerEngine` HOLD_FOR_RULES_REVIEW (never-applied 188-talent effect table overlapping Phase 5C and ModifierEngine). Counts: RETIRE 15, REPLACE 19, INTEGRATE 59, HOLD 191, DEV 61, UNREVIEWED 130. Nothing deleted.
