@@ -228,3 +228,7 @@ Drag-drop cluster (`drop-handler`, `drop-service`, `character-sheet/drop-ui`) RE
 ## Twenty-fourth addendum — H1 tenth pass (UNREVIEWED 127 → 122)
 
 INTEGRATE (owner-gated): `damage-app` (manual damage/heal dialog, broken template path, DamageEngine live), `modifier-inspector-app`, cosmetic `energy-shield-visual-service` and `cursor-authority` (LIVE_FOUNDRY_REQUIRED). REPLACE: `sheets/v2/npc/PANEL_REGISTRY` (context registry is live). Counts: RETIRE 15, REPLACE 23, INTEGRATE 63, HOLD 191, DEV 61, UNREVIEWED 122. Next: `skill-uses` vs `extra-skill-use-registry`, `combat-action-bar`, force-suite/force-enhancement chain, `second-wind-rider-runtime-patches` (feat territory, cross-workstream).
+
+## Twenty-fifth addendum — H1 eleventh pass (UNREVIEWED 122 → 119)
+
+Legacy Force suite trio (`force-suite`, `force-enhancement-dialog`, `force-enhancement-detector`) HOLD_FOR_RULES_REVIEW: live sheet/ForceExecutor cover use and recovery (with proof), but Technique/Secret use-time selection has no verified live equivalent. Counts: RETIRE 15, REPLACE 23, INTEGRATE 63, HOLD 194, DEV 61, UNREVIEWED 119. e33d9f727 Rolling was cancelled (superseded by 804e411c0), not passed.

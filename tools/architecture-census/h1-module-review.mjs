@@ -252,6 +252,13 @@ const CURATED = [
     question: ''
   },
   {
+    id: 'R-HOLD-LEGACY-FORCE-SUITE', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/components/force-suite.js', 'scripts/utils/force-enhancement-dialog.js', 'scripts/utils/force-enhancement-detector.js'],
+    v2: 'the live sheet binds its own force-suite-* actions (flip card, Force Point boost, recover-all and pick-recovery routed through ForceExecutor.recoverForcePowers with GM/roll proof, never unconditional); power use goes through ForceExecutor.activateForce and ForcePowerMaintenance enhancement contracts. None of the three legacy modules is reachable',
+    unique: 'a use-time prompt that lets the player pick applicable Force Techniques/Secrets (ForceEnhancementDialog/Detector), a natural-20 pendingFullRegain flag, a dark-side-descriptor auto Dark Side Score house rule, and READY/SPENT drag zones; the technique/secret application mechanics have no verified live equivalent',
+    question: 'How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

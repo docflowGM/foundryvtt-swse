@@ -1622,7 +1622,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1633,12 +1633,16 @@
    "review": {
     "purpose": "Force Suite Component (RAW SWSE Accurate) - All known powers are always available (\"in suite\") - Using a power spends it - Powers can be regained in several RAW-compliant ways - Two zones only: READY and SPENT PHASE 7: All mutations routed ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C018 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live sheet binds its own force-suite-* actions (flip card, Force Point boost, recover-all and pick-recovery routed through ForceExecutor.recoverForcePowers with GM/roll proof, never unconditional); power use goes through ForceExecutor.activateForce and ForcePowerMaintenance enhancement contracts. None of the three legacy modules is reachable",
+    "uniqueBehaviorOrData": "a use-time prompt that lets the player pick applicable Force Techniques/Secrets (ForceEnhancementDialog/Detector), a natural-20 pendingFullRegain flag, a dark-side-descriptor auto Dark Side Score house rule, and READY/SPENT drag zones; the technique/secret application mechanics have no verified live equivalent",
+    "supportingEvidence": "rule R-HOLD-LEGACY-FORCE-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-LEGACY-FORCE-SUITE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision."
   },
   {
    "path": "scripts/contracts/diagnostic-mode.js",
@@ -18663,7 +18667,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18674,12 +18678,16 @@
    "review": {
     "purpose": "Force Enhancement Detector Detects applicable Force Techniques and Force Secrets that can enhance a Force Power",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C018 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live sheet binds its own force-suite-* actions (flip card, Force Point boost, recover-all and pick-recovery routed through ForceExecutor.recoverForcePowers with GM/roll proof, never unconditional); power use goes through ForceExecutor.activateForce and ForcePowerMaintenance enhancement contracts. None of the three legacy modules is reachable",
+    "uniqueBehaviorOrData": "a use-time prompt that lets the player pick applicable Force Techniques/Secrets (ForceEnhancementDialog/Detector), a natural-20 pendingFullRegain flag, a dark-side-descriptor auto Dark Side Score house rule, and READY/SPENT drag zones; the technique/secret application mechanics have no verified live equivalent",
+    "supportingEvidence": "rule R-HOLD-LEGACY-FORCE-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-LEGACY-FORCE-SUITE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision."
   },
   {
    "path": "scripts/utils/force-enhancement-dialog.js",
@@ -18700,7 +18708,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18711,12 +18719,16 @@
    "review": {
     "purpose": "Force Enhancement Dialog Prompts the player to select Force Techniques and Force Secrets to apply to a Force Power",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C018 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live sheet binds its own force-suite-* actions (flip card, Force Point boost, recover-all and pick-recovery routed through ForceExecutor.recoverForcePowers with GM/roll proof, never unconditional); power use goes through ForceExecutor.activateForce and ForcePowerMaintenance enhancement contracts. None of the three legacy modules is reachable",
+    "uniqueBehaviorOrData": "a use-time prompt that lets the player pick applicable Force Techniques/Secrets (ForceEnhancementDialog/Detector), a natural-20 pendingFullRegain flag, a dark-side-descriptor auto Dark Side Score house rule, and READY/SPENT drag zones; the technique/secret application mechanics have no verified live equivalent",
+    "supportingEvidence": "rule R-HOLD-LEGACY-FORCE-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-LEGACY-FORCE-SUITE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision."
   },
   {
    "path": "scripts/utils/force-points.js",
@@ -19067,11 +19079,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 191,
+  "HOLD_FOR_RULES_REVIEW": 194,
   "INTEGRATE": 63,
   "REPLACE": 23,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 122
+  "UNREVIEWED": 119
  }
 }

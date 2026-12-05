@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 191 |
+| HOLD_FOR_RULES_REVIEW | 194 |
 | INTEGRATE | 63 |
 | REPLACE | 23 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 122 |
+| UNREVIEWED | 119 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -189,6 +189,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-CHAT-COMMANDS (1)
 
 - `scripts/chat/chat-commands.js`
+
+### R-HOLD-LEGACY-FORCE-SUITE (3)
+
+- `scripts/components/force-suite.js`
+- `scripts/utils/force-enhancement-detector.js`
+- `scripts/utils/force-enhancement-dialog.js`
 
 ### R-REPLACED-BY-DROP-RESOLUTION-ENGINE (3)
 
@@ -475,7 +481,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-122 modules in 74 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+119 modules in 73 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -486,7 +492,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
 | C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
 | C009 | 3 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
-| C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
