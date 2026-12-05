@@ -26,7 +26,7 @@ Reserved Foundry commands that SWSE must not claim are listed in `RESERVED_NATIV
 
 `scripts/commands/command-definitions.js` holds all 150 definitions (50 player, 100 GM, ten GM groups of ten). `tests/command-registry-catalog.test.mjs` enforces: exact counts, unique ids and paths, existing authority modules, a documented blocker for every unavailable command, GM permission for every GM command, TransactionEngine for every credit-moving command, a declared roll-producing set, alias safety, and "no command claims AVAILABLE without a handler".
 
-**Availability today:** 0 AVAILABLE, 0 LAUNCHER, 150 NOT_YET_AVAILABLE. Handlers are bound slice by slice, each with tests (Milestone C). Each unavailable command carries a blocker code: `HANDLER_PENDING` (an authority exists, the adapter is not yet bound), `NO_V2_AUTHORITY`, `UNIFIED_DIALOGUE`, `PHASE_5C`, `RULES_REVIEW`, `FOUNDRY_ACCEPTANCE`. The `blocker` field is a first classification from the authority audit, to be re-verified when each handler is bound.
+**Availability today:** 10 AVAILABLE (`help`, `gm help` and eight read-only reports: `status`, `defenses`, `skills`, `credits`, `inventory`, `feats`, `talents`, `conditions`), 1 LAUNCHER (`sheet`), 139 NOT_YET_AVAILABLE. Read-only handlers read the same derived/system fields the character sheet displays and are tested to write nothing; ownership is enforced by the dispatcher. Handlers are bound slice by slice, each with tests (Milestone C). Each unavailable command carries a blocker code: `HANDLER_PENDING` (an authority exists, the adapter is not yet bound), `NO_V2_AUTHORITY`, `UNIFIED_DIALOGUE`, `PHASE_5C`, `RULES_REVIEW`, `FOUNDRY_ACCEPTANCE`. The `blocker` field is a first classification from the authority audit, to be re-verified when each handler is bound.
 
 ## 4. Permission matrix (contract)
 
@@ -52,7 +52,7 @@ Implemented in the Dice Console slice; the contract, advanced syntax, Dice Chall
 |---|---|---|---|---|
 | Catalog data (150) | yes | yes | yes | n/a |
 | Parser, target resolver, permissions, dispatcher, help | yes | no | no | no |
-| Executable commands | yes | 0 of 150 | no | no |
+| Executable commands | yes | 11 of 150 (10 available, 1 launcher) | yes (offline) | no |
 | Advanced formulas, Dice Challenge, launcher icon | yes | yes | yes (offline) | no |
 | Roll flash/animation convergence | yes | no | no | no |
 

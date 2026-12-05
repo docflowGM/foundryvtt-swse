@@ -88,3 +88,5 @@ console.log(`command-registry-catalog OK (150 commands; ${matrix.available + mat
 // /dice is bound by the surface that owns the Dice Console (no application is imported by the command layer).
 assert.match(fs.readFileSync('scripts/infrastructure/hooks/custom-roll-sidebar-control.js', 'utf8'), /registerCommandLauncher\('dice-console'/);
 assert.doesNotMatch(fs.readFileSync('scripts/commands/register-commands.js', 'utf8'), /custom-roll-dialog/);
+// A handler marked read-only may only serve a non-mutating definition.
+for (const [id, h] of Object.entries(COMMAND_HANDLERS)) if (h.readOnly) assert.equal(ALL_COMMANDS.find((c) => c.id === id).mutating, false, `${id}: read-only handler on a mutating command`);
