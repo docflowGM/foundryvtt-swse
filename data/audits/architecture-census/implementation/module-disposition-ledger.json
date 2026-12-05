@@ -3228,7 +3228,7 @@
    ],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -3239,12 +3239,16 @@
    "review": {
     "purpose": "Centralized Drag-Drop Handler for SWSE Handles dropping Items onto Actors with automatic stat application PHASE 8: All embedded mutations routed through ActorEngine",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C009 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live sheet _onDrop (character-like-sheet.js) resolves drops through DropResolutionEngine and applies the plan with ActorEngine.apply, with _handleActorDrop/_handleBackgroundDrop/_gateItemAcquisition; none of the three modules is reachable. The droid-chassis and vehicle-template item types the legacy DropHandler switches on are declared in neither system.json nor template.json, so those branches cannot fire",
+    "uniqueBehaviorOrData": "legacy DropHandler.handleSpeciesDrop applies a canonical species (publication selection, ability choice, plan transaction with rollback), whereas the live DropResolutionEngine handleSpecies only sets system.race/species and the species flags",
+    "supportingEvidence": "rule R-REPLACED-BY-DROP-RESOLUTION-ENGINE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-DROP-RESOLUTION-ENGINE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is rename-only the intended live behavior for a species item dropped on a sheet, or should the drop route into the species-application pipeline (species overhaul workstream, PR #1037)? A rules-bearing species application is not decided here; the legacy DropHandler species path is the only evidence of the older behavior."
   },
   {
    "path": "scripts/engine/abilities/AbilityExecutionRouter.js",
@@ -17828,7 +17832,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17839,12 +17843,16 @@
    "review": {
     "purpose": "============================================================================ SWSE Unified Drop Service Single deterministic drag contract for all V2 sheets. All sheet-level drops route through this service. Tab-level drag (Force/Maneuver re",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C170 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live sheet _onDrop (character-like-sheet.js) resolves drops through DropResolutionEngine and applies the plan with ActorEngine.apply, with _handleActorDrop/_handleBackgroundDrop/_gateItemAcquisition; none of the three modules is reachable. The droid-chassis and vehicle-template item types the legacy DropHandler switches on are declared in neither system.json nor template.json, so those branches cannot fire",
+    "uniqueBehaviorOrData": "legacy DropHandler.handleSpeciesDrop applies a canonical species (publication selection, ability choice, plan transaction with rollback), whereas the live DropResolutionEngine handleSpecies only sets system.race/species and the species flags",
+    "supportingEvidence": "rule R-REPLACED-BY-DROP-RESOLUTION-ENGINE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-DROP-RESOLUTION-ENGINE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is rename-only the intended live behavior for a species item dropped on a sheet, or should the drop route into the species-application pipeline (species overhaul workstream, PR #1037)? A rules-bearing species application is not decided here; the legacy DropHandler species path is the only evidence of the older behavior."
   },
   {
    "path": "scripts/sheets/v2/character-sheet/abilities-ui.js",
@@ -17941,7 +17949,7 @@
    ],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17952,12 +17960,16 @@
    "review": {
     "purpose": "Drop event handling for SWSEV2CharacterSheet Handles actor and item drops, relationships, and adoption",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C173 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live sheet _onDrop (character-like-sheet.js) resolves drops through DropResolutionEngine and applies the plan with ActorEngine.apply, with _handleActorDrop/_handleBackgroundDrop/_gateItemAcquisition; none of the three modules is reachable. The droid-chassis and vehicle-template item types the legacy DropHandler switches on are declared in neither system.json nor template.json, so those branches cannot fire",
+    "uniqueBehaviorOrData": "legacy DropHandler.handleSpeciesDrop applies a canonical species (publication selection, ability choice, plan transaction with rollback), whereas the live DropResolutionEngine handleSpecies only sets system.race/species and the species flags",
+    "supportingEvidence": "rule R-REPLACED-BY-DROP-RESOLUTION-ENGINE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-DROP-RESOLUTION-ENGINE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is rename-only the intended live behavior for a species item dropped on a sheet, or should the drop route into the species-application pipeline (species overhaul workstream, PR #1037)? A rules-bearing species application is not decided here; the legacy DropHandler species path is the only evidence of the older behavior."
   },
   {
    "path": "scripts/sheets/v2/character-sheet/inventory-ui.js",
@@ -19046,9 +19058,9 @@
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 191,
   "INTEGRATE": 59,
-  "REPLACE": 19,
+  "REPLACE": 22,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 130
+  "UNREVIEWED": 127
  }
 }

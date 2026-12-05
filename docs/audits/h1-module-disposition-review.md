@@ -12,10 +12,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 191 |
 | INTEGRATE | 59 |
-| REPLACE | 19 |
+| REPLACE | 22 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 130 |
+| UNREVIEWED | 127 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -192,6 +192,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-CHAT-COMMANDS (1)
 
 - `scripts/chat/chat-commands.js`
+
+### R-REPLACED-BY-DROP-RESOLUTION-ENGINE (3)
+
+- `scripts/drag-drop/drop-handler.js`
+- `scripts/services/drop-service.js`
+- `scripts/sheets/v2/character-sheet/drop-ui.js`
 
 ### R-DEPRECATED-SUPERSEDED (3)
 
@@ -456,7 +462,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-130 modules in 81 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+127 modules in 79 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -466,7 +472,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C008 | 5 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
 | C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
 | C004 | 4 | mentor-suggestion | R1/R2 | combatTurnChange, combatRoundChange, combatStart, updateToken / - | `engine/suggestion/equipment/combat-hooks.js` |
-| C009 | 4 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
+| C009 | 3 | ui-shell, progression | R1/R2b | - / - | `drag-drop/drop-handler.js` |
 | C018 | 3 | force | R2b/R1 | - / - | `components/force-suite.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
@@ -531,8 +537,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C167 | 1 | migration | R2b | - / - | `migrations/phase5-compendium-heal.js` |
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
 | C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
-| C170 | 1 | infrastructure | R2b | - / - | `services/drop-service.js` |
-| C173 | 1 | ui-shell | R1 | - / - | `sheets/v2/character-sheet/drop-ui.js` |
 | C175 | 1 | npc-followers | R2b | - / - | `sheets/v2/npc/PANEL_REGISTRY.js` |
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
 | C177 | 1 | skills | R2b | - / - | `skills/skill-uses.js` |

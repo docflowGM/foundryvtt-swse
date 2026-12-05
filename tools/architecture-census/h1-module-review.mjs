@@ -216,6 +216,14 @@ const CURATED = [
     question: 'Do you want slash commands at all? If so they must be GM-gated and routed through the existing damage, HP, XP and Force Point authorities (not the direct writes in the legacy file), and the commands that duplicate sheet actions may be dropped.'
   },
   {
+    id: 'R-REPLACED-BY-DROP-RESOLUTION-ENGINE', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/drag-drop/drop-handler.js', 'scripts/services/drop-service.js', 'scripts/sheets/v2/character-sheet/drop-ui.js'],
+    replacement: 'scripts/engine/interactions/drop-resolution-engine.js',
+    v2: 'the live sheet _onDrop (character-like-sheet.js) resolves drops through DropResolutionEngine and applies the plan with ActorEngine.apply, with _handleActorDrop/_handleBackgroundDrop/_gateItemAcquisition; none of the three modules is reachable. The droid-chassis and vehicle-template item types the legacy DropHandler switches on are declared in neither system.json nor template.json, so those branches cannot fire',
+    unique: 'legacy DropHandler.handleSpeciesDrop applies a canonical species (publication selection, ability choice, plan transaction with rollback), whereas the live DropResolutionEngine handleSpecies only sets system.race/species and the species flags',
+    question: 'Is rename-only the intended live behavior for a species item dropped on a sheet, or should the drop route into the species-application pipeline (species overhaul workstream, PR #1037)? A rules-bearing species application is not decided here; the legacy DropHandler species path is the only evidence of the older behavior.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

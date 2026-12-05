@@ -220,3 +220,7 @@ New small inventory `docs/audits/unified-dialogue-integration-inventory.md` (11 
 ## Twenty-second addendum — HP isolation characterization and dialogue-inventory tracing
 
 `tests/hp-recompute-hooks-characterization.test.mjs` pins the HP hook behavior without enabling any hook: gates, trigger set, `recomputeHP` idempotence, the in-flight skip with no retry, and the verified coupling of feat rule normalization to the item handler. New static finding in `hp-recompute-registration-matrix.md` §7: because the Foundry `updateActor` hook fires inside `ActorEngine.updateActor`'s in-flight window, the actor-update listener would skip every engine-routed CON/level/`hp.bonus` edit even if registered unchanged; an HP-only design needs a post-clear recompute. Proposal only (a `normalize: false` HP-only registration, or splitting the HP trigger set into its own module); Foundry acceptance steps 9–10 added. Dialogue inventory rows 8 and 11 traced (governance UI is read-only banner/dashboard plus ActorEngine-routed deletions; the repair engine is analysis-only).
+
+## Twenty-third addendum — H1 ninth pass (UNREVIEWED 130 → 127)
+
+Drag-drop cluster (`drop-handler`, `drop-service`, `character-sheet/drop-ui`) REPLACE by `DropResolutionEngine` (live `_onDrop`). Open species-drop question recorded (OWNER_DECISION_REQUIRED, species overhaul workstream); `proficiency-selection-dialog` left UNREVIEWED as CROSS_WORKSTREAM_DEPENDENCY (Phase 5C). Counts: RETIRE 15, REPLACE 22, INTEGRATE 59, HOLD 191, DEV 61, UNREVIEWED 127.
