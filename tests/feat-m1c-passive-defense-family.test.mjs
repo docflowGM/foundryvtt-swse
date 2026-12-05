@@ -18,20 +18,21 @@ const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine
 const { DefenseCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js');
 globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; } };
 (await import('/systems/foundryvtt-swse/scripts/engine/feats/defense-feat-runtime-patches.js')).registerDefenseFeatRuntimePatches(); // production contributor
-const names = JSON.parse(process.argv[1]);
+const names = JSON.parse(process.argv[1]); const ctx = JSON.parse(process.argv[2] || '{}');
 const a = P.makeActor({ feats: names.map((n) => P.packFeat(n)) });
 a.system.attributes.dex = { base: 20, racial: 0, enhancement: 0, temp: 0 }; a.system.defenses = {}; a.system.conditionTrack = { current: 0 };
 a._passiveModifiers = {}; for (const it of a.items) PassiveAdapter.register(a, it);
 const map = await ModifierEngine.aggregateAll(a, {});
-const r = await DefenseCalculator.calculate(a, [], { adjustments: { fort: map['defense.fortitude'] || 0, ref: map['defense.reflex'] || 0, will: map['defense.will'] || 0 } }, {});
+const r = await DefenseCalculator.calculate(a, [], { adjustments: { fort: map['defense.fortitude'] || 0, ref: map['defense.reflex'] || 0, will: map['defense.will'] || 0 } }, ctx);
 process.stdout.write('\\n@@' + JSON.stringify({ ref: r.reflex.total, ff: r.flatFooted.total, fort: r.fortitude.total, will: r.will.total }));
 `;
-const probe = (...names) => {
-  const res = spawnSync(process.execPath, ['--import', new URL('./helpers/foundry-shim/preload.mjs', import.meta.url).pathname, '--input-type=module', '-e', PROBE, JSON.stringify(names)], { encoding: 'utf8' });
+const probeCtx = (names, ctx) => {
+  const res = spawnSync(process.execPath, ['--import', new URL('./helpers/foundry-shim/preload.mjs', import.meta.url).pathname, '--input-type=module', '-e', PROBE, JSON.stringify(names), JSON.stringify(ctx)], { encoding: 'utf8' });
   const line = (res.stdout || '').split('@@')[1];
   assert.ok(line, `probe failed for ${names.join(', ')}: ${res.stderr.slice(0, 800)}`);
   return JSON.parse(line);
 };
+const probe = (...names) => probeCtx(names, {});
 
 const base = probe();
 assert.deepEqual(base, { ref: 15, ff: 10, fort: 10, will: 10 }, 'baseline actor (Dex 20, level 0)');
@@ -49,6 +50,12 @@ assert.equal(ma1.ff, base.ff, 'flat-footed loses the Martial Arts I dodge bonus'
 const ma = probe('Martial Arts I', 'Martial Arts II', 'Martial Arts III');
 assert.equal(ma.ref - base.ref, 3, 'Martial Arts I-III dodge bonuses stack (+3), each applied once');
 assert.equal(ma.ff, base.ff, 'flat-footed loses all Martial Arts dodge bonuses');
+
+// Scion of Dorin (Rebellion Era Campaign Guide p.35; owner-confirmed): +5 species Fortitude ONLY against natural hazards (ECG-003 for the type).
+assert.equal(probe('Scion of Dorin').fort, base.fort, 'Scion of Dorin: no static Fortitude bonus');
+assert.equal(probeCtx(['Scion of Dorin'], { defenseType: 'fortitude' }).fort, base.fort, 'Scion of Dorin: no bonus without a natural hazard');
+assert.equal(probeCtx(['Scion of Dorin'], { naturalHazard: true, defenseType: 'fortitude' }).fort, base.fort + 5, 'Scion of Dorin: +5 Fortitude against a natural hazard');
+assert.equal(probeCtx(['Thick Skin'], { naturalHazard: true, defenseType: 'fortitude' }).fort, base.fort + 2, 'Thick Skin: +2 regardless of hazard');
 
 // The dormant Martial Arts normalization hook is not registered anywhere (no second dodge modifier can be appended at runtime).
 const live = spawnSync('grep', ['-rln', 'registerMartialArtsFeatNormalizationHooks', 'scripts'], { encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
