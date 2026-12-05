@@ -496,6 +496,23 @@ const CURATED = [
     question: 'Is a character export/print feature wanted, and from which surface? The model is read-only; no PDF generator exists to consume it.'
   },
   {
+    id: 'R-INTEGRATE-MACRO-ROLLS-GLOBAL', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/core/rolls-init.js', 'scripts/rolls/defenses.js', 'scripts/rolls/dice.js',
+      'scripts/rolls/saves.js', 'scripts/rolls/force-powers.js'
+    ],
+    v2: 'initializeRolls() (the only thing exposing game.swse.rolls) has no caller; the live skills roller (rolls/skills.js) is imported directly by combat modules. rollForcePower overlaps the live ForceExecutor.activateForce / ForcePowerMaintenance flow and must not be exposed beside it',
+    unique: 'the macro-facing game.swse.rolls namespace (defense, dice, save helpers) for hotbar macros',
+    question: 'Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace.'
+  },
+  {
+    id: 'R-RETAIN-SKILLS-REFERENCE', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/rolls/skills-reference.js'],
+    v2: 'header describes itself as a "quick reference for implementation" of the skills data model; no importer. The live roller is scripts/rolls/skills.js',
+    unique: 'reference/documentation of skill calculations; no runtime behavior depends on it',
+    question: null
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

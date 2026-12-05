@@ -2211,7 +2211,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2222,12 +2222,16 @@
    "review": {
     "purpose": "Initialize roll functions and expose them on game.swse.rolls",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C010 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeRolls() (the only thing exposing game.swse.rolls) has no caller; the live skills roller (rolls/skills.js) is imported directly by combat modules. rollForcePower overlaps the live ForceExecutor.activateForce / ForcePowerMaintenance flow and must not be exposed beside it",
+    "uniqueBehaviorOrData": "the macro-facing game.swse.rolls namespace (defense, dice, save helpers) for hotbar macros",
+    "supportingEvidence": "rule R-INTEGRATE-MACRO-ROLLS-GLOBAL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MACRO-ROLLS-GLOBAL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace."
   },
   {
    "path": "scripts/core/runtime-safety.js",
@@ -17847,7 +17851,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17858,12 +17862,16 @@
    "review": {
     "purpose": "DEPRECATED: calculateDefense() - Use RollCore + ModifierEngine instead Kept for backward compatibility but should not be called for rolls @param {Actor} actor - The actor @param {string} type - Defense type (fortitude, reflex, will) @return",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C010 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeRolls() (the only thing exposing game.swse.rolls) has no caller; the live skills roller (rolls/skills.js) is imported directly by combat modules. rollForcePower overlaps the live ForceExecutor.activateForce / ForcePowerMaintenance flow and must not be exposed beside it",
+    "uniqueBehaviorOrData": "the macro-facing game.swse.rolls namespace (defense, dice, save helpers) for hotbar macros",
+    "supportingEvidence": "rule R-INTEGRATE-MACRO-ROLLS-GLOBAL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MACRO-ROLLS-GLOBAL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace."
   },
   {
    "path": "scripts/rolls/dice.js",
@@ -17887,7 +17895,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17898,12 +17906,16 @@
    "review": {
     "purpose": "Roll dice with a formula and render through SWSEChat. @param {string} formula - Dice formula (e.g., \"2d6+3\") @param {object} data - Data for formula variables @param {string} label - Label for the roll @returns {Promise<Roll|null>} The roll",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C010 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeRolls() (the only thing exposing game.swse.rolls) has no caller; the live skills roller (rolls/skills.js) is imported directly by combat modules. rollForcePower overlaps the live ForceExecutor.activateForce / ForcePowerMaintenance flow and must not be exposed beside it",
+    "uniqueBehaviorOrData": "the macro-facing game.swse.rolls namespace (defense, dice, save helpers) for hotbar macros",
+    "supportingEvidence": "rule R-INTEGRATE-MACRO-ROLLS-GLOBAL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MACRO-ROLLS-GLOBAL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace."
   },
   {
    "path": "scripts/rolls/force-powers.js",
@@ -17925,7 +17937,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17936,12 +17948,16 @@
    "review": {
     "purpose": "Roll a force power use via RollCore @param {Actor} actor - The actor using the force power @param {string} itemId - The force power item ID @param {Object} options - Additional options @param {boolean} options.useForce - Spend Force Points ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C010 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeRolls() (the only thing exposing game.swse.rolls) has no caller; the live skills roller (rolls/skills.js) is imported directly by combat modules. rollForcePower overlaps the live ForceExecutor.activateForce / ForcePowerMaintenance flow and must not be exposed beside it",
+    "uniqueBehaviorOrData": "the macro-facing game.swse.rolls namespace (defense, dice, save helpers) for hotbar macros",
+    "supportingEvidence": "rule R-INTEGRATE-MACRO-ROLLS-GLOBAL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MACRO-ROLLS-GLOBAL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace."
   },
   {
    "path": "scripts/rolls/saves.js",
@@ -17963,7 +17979,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17974,12 +17990,16 @@
    "review": {
     "purpose": "Roll a saving throw via RollCore In SWSE, \"saves\" are defense checks @param {Actor} actor - The actor making the save @param {string} type - Save type (fortitude, reflex, will) @param {Object} options - Additional options @param {boolean} o",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C010 (5 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeRolls() (the only thing exposing game.swse.rolls) has no caller; the live skills roller (rolls/skills.js) is imported directly by combat modules. rollForcePower overlaps the live ForceExecutor.activateForce / ForcePowerMaintenance flow and must not be exposed beside it",
+    "uniqueBehaviorOrData": "the macro-facing game.swse.rolls namespace (defense, dice, save helpers) for hotbar macros",
+    "supportingEvidence": "rule R-INTEGRATE-MACRO-ROLLS-GLOBAL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MACRO-ROLLS-GLOBAL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace."
   },
   {
    "path": "scripts/rolls/skills-reference.js",
@@ -17996,7 +18016,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18007,12 +18027,15 @@
    "review": {
     "purpose": "============================================== SWSE SKILLS - DATA MODEL & CALCULATIONS Quick reference for implementation ==============================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 2; hooks: 0; globals: 0; settings registered: 0; component C169 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "header describes itself as a \"quick reference for implementation\" of the skills data model; no importer. The live roller is scripts/rolls/skills.js",
+    "uniqueBehaviorOrData": "reference/documentation of skill calculations; no runtime behavior depends on it",
+    "supportingEvidence": "rule R-RETAIN-SKILLS-REFERENCE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-SKILLS-REFERENCE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/services/drop-service.js",
@@ -19288,10 +19311,10 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 210,
-  "INTEGRATE": 89,
+  "INTEGRATE": 94,
   "REPLACE": 35,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 66,
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 67,
   "RETIRE": 15,
-  "UNREVIEWED": 60
+  "UNREVIEWED": 54
  }
 }

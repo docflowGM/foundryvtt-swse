@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 210 |
-| INTEGRATE | 89 |
+| INTEGRATE | 94 |
 | REPLACE | 35 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 66 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 67 |
 | RETIRE | 15 |
-| UNREVIEWED | 60 |
+| UNREVIEWED | 54 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -228,6 +228,14 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-PHASE5-EXTENSION-HOOKS (1)
 
 - `scripts/core/hooks-emitter.js`
+
+### R-INTEGRATE-MACRO-ROLLS-GLOBAL (5)
+
+- `scripts/core/rolls-init.js`
+- `scripts/rolls/defenses.js`
+- `scripts/rolls/dice.js`
+- `scripts/rolls/force-powers.js`
+- `scripts/rolls/saves.js`
 
 ### R-INTEGRATE-MENTOR-REFLECTION (9)
 
@@ -597,6 +605,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/migrations/json-backed-ids-migration.js`
 - `scripts/migrations/phase5-compendium-heal.js`
 
+### R-RETAIN-SKILLS-REFERENCE (1)
+
+- `scripts/rolls/skills-reference.js`
+
 ### R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS (3)
 
 - `scripts/sheets/v2/character-sheet/abilities-ui.js`
@@ -623,14 +635,13 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-60 modules in 33 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+54 modules in 31 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
 | C005 | 7 | houserules | R2/R1 | renderApplicationV2, preRollAttack, rollSkill, preRollDamage / - | `houserules/houserule-mechanics.js` |
 | C007 | 7 | governance | R3/R1 | ready, createActor, deleteActor, exportActor / ActorEngineEnforcementGates, ExportMarking, EnforcementPolicy | `governance/governance-integration.js` |
 | C008 | 5 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
-| C010 | 5 | rolls | R3/R2b/R1 | - / game.swse.rolls | `core/rolls-init.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
@@ -656,7 +667,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
-| C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
 | C182 | 1 | ui-shell | R1 | - / - | `ui/utils/ui-formatters.js` |
 | C184 | 1 | force | R2b | - / - | `utils/force-points.js` |

@@ -276,3 +276,7 @@ Seven previously unreviewed modules triaged by reference scan (no importer in `s
 ## Addendum 36 — H1 twenty-second pass (equipment, chargen rules, repair, export)
 
 `294a3cbf9` pushed (twenty-first pass). Six more modules classified, nothing registered: `equipment-engine` → INTEGRATE (starting-equipment grants have no live path; its direct credit writers bypass TransactionEngine and must not be reused); `CharacterGenerationEngine` → HOLD (ability-score methods, starting wealth, droid construction are rules content); `stock-droid-comparison-utility` → INTEGRATE (placement); `actor-repair-engine` → INTEGRATE (GM surface; dialogue candidate, row 11); `swse-export-model` → INTEGRATE (is an export feature wanted?); `trajectory-planning-engine` joins the mentor-reflection chain group. Counts: RETIRE 15, REPLACE 35, INTEGRATE 89, HOLD 210, RETAIN 66, UNREVIEWED 60.
+
+## Addendum 37 — H1 twenty-third pass (macro rolls namespace)
+
+`e7a6890d6` pushed (twenty-second pass). Six modules classified, nothing exposed or registered: `core/rolls-init`, `rolls/{defenses,dice,saves,force-powers}` → INTEGRATE, LOW, owner decision (macro-global policy for `game.swse.rolls`; `rollForcePower` overlaps the live ForceExecutor flow and must not be exposed beside it); `rolls/skills-reference` → RETAIN_AS_DEVELOPMENT_EVIDENCE (reference text; the live roller is `rolls/skills.js`). Counts: RETIRE 15, REPLACE 35, INTEGRATE 94, HOLD 210, RETAIN 67, UNREVIEWED 54.
