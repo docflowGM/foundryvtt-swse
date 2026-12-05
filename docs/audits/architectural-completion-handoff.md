@@ -288,3 +288,7 @@ Seven previously unreviewed modules triaged by reference scan (no importer in `s
 ## Addendum 39 — H1 twenty-fifth pass (governance hub)
 
 `eb277f6b1` pushed (twenty-fourth pass). Nine governance modules (`governance-integration`, the two enforcement gates, `export-marking`, `audit-trail`, and the four integrity UI modules) → INTEGRATE, LOW, owner decision: `GovernanceIntegration.initialize()` has no caller and `audit-trail` is reachable only from the unimported `drift-detector`. The hub must not be activated wholesale; blocking level-up on missing prerequisites is a rules-bearing enforcement choice. HP recompute remains handled by its own matrix. Counts: RETIRE 15, REPLACE 35, INTEGRATE 111, HOLD 210, RETAIN 67, UNREVIEWED 37.
+
+## Addendum 40 — H1 twenty-sixth pass (house-rule family)
+
+`97b4eacea` pushed (twenty-fifth pass). Eleven house-rule modules classified, none activated: the mechanics hub (`houserule-mechanics`, flanking, healing, healing-skill-integration, skill-training, actor-enhancements, `houserules-data`) → HOLD_FOR_RULES_REVIEW (family integrate-or-retire; `initialize()` has no caller); the configuration UI chain (`houserules-config`, menus, presets, `house-rules-app`) → INTEGRATE, LOW (GM surface placement; dialogue inventory row 9). Live house-rule settings are unaffected (registered via `houserule-settings.js` / `settings/house-rules.js`, read through `HouseRuleService`). Counts: RETIRE 15, REPLACE 35, INTEGRATE 115, HOLD 217, RETAIN 67, UNREVIEWED 26.

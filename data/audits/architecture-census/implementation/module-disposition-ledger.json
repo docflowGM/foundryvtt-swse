@@ -180,7 +180,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -191,14 +191,16 @@
    "review": {
     "purpose": "House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by category with elegant toggle controls",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C048 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "nothing imports HouserulesConfig (houserules-config has no importer); menus and presets are reachable only through it, and house-rules-app only from a test. GM house-rule configuration is live through Foundry world settings",
+    "uniqueBehaviorOrData": "grouped GM configuration forms with named presets for the house-rule settings",
+    "supportingEvidence": "rule R-INTEGRATE-HOUSERULE-CONFIG-UI; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-HOUSERULE-CONFIG-UI",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the GM get a grouped house-rule configuration surface beyond raw world settings? Placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 9); preset contents are rules content for the owner."
   },
   {
    "path": "scripts/apps/mentor/mentor-suggestion-dialog.js",
@@ -16649,7 +16651,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16660,12 +16662,16 @@
    "review": {
     "purpose": "Actor Sheet Enhancements for House Rules Displays training points, healing cooldowns, and other house rule information on character sheets",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/houserules/houserule-block-mechanic.js",
@@ -16772,7 +16778,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16783,14 +16789,16 @@
    "review": {
     "purpose": "Flanking House Rule Mechanics Handles flanking bonuses and positioning",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": "candidate live modules: scripts/utils/settings-defaults.js, scripts/combat/utils/combat-utils.js, scripts/ui/shell/gm/GMHouseRulesSurfaceService.js (probe /flankingEnabled|getFlankingBonus/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "none from retention"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/houserules/houserule-grapple.js",
@@ -16856,7 +16864,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16867,12 +16875,16 @@
    "review": {
     "purpose": "Healing Skill Integration - Treat Injury Skill Hooks Connects the HealingMechanics to the skill system for use in combat and roleplay PHASE 3B: Healing skill integration reads routed through HealingRules adapter",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/houserules/houserule-healing.js",
@@ -16894,7 +16906,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16905,14 +16917,16 @@
    "review": {
     "purpose": "Healing Skill Integration House Rule Implements Treat Injury skill-based HP recovery (First Aid, Long-Term Care, Surgery, etc.) Based on SWSE official rules PHASE 7: All mutations routed through ActorEngine for atomic governance PHASE 3B: H",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": "candidate live modules: scripts/holonet/subsystems/gm-combat-recovery-service.js, scripts/houserules/houserule-recovery.js, scripts/houserules/adapters/HealingRules.js (probe /HealingRules/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "none from retention"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/houserules/houserule-mechanics.js",
@@ -16931,7 +16945,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16942,12 +16956,16 @@
    "review": {
     "purpose": "HouseruleMechanics Centralized container for rule-altering mechanics. Modernized for Foundry VTT V13+ with strict safety and performance improvements.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 5; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/houserules/houserule-menus.js",
@@ -16975,7 +16993,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -16986,12 +17004,16 @@
    "review": {
     "purpose": "SWSE Houserule Configuration Menus (Upgraded) Modernizes all FormApplication classes for Foundry VTT V13–V15 compatibility Includes safety, sanitation, error handling, and maintainability improvements.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C025 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports HouserulesConfig (houserules-config has no importer); menus and presets are reachable only through it, and house-rules-app only from a test. GM house-rule configuration is live through Foundry world settings",
+    "uniqueBehaviorOrData": "grouped GM configuration forms with named presets for the house-rule settings",
+    "supportingEvidence": "rule R-INTEGRATE-HOUSERULE-CONFIG-UI; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-HOUSERULE-CONFIG-UI",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the GM get a grouped house-rule configuration surface beyond raw world settings? Placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 9); preset contents are rules content for the owner."
   },
   {
    "path": "scripts/houserules/houserule-presets.js",
@@ -17015,7 +17037,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17026,12 +17048,16 @@
    "review": {
     "purpose": "CENTRAL DEFINITIONS FOR PRESET BUNDLES Each preset must only use top-level registered setting keys. Nested objects (characterCreation, deathSystem, skillFocusRestriction) are deep-merged so partial overrides do not destroy unset sub-keys. S",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C025 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports HouserulesConfig (houserules-config has no importer); menus and presets are reachable only through it, and house-rules-app only from a test. GM house-rule configuration is live through Foundry world settings",
+    "uniqueBehaviorOrData": "grouped GM configuration forms with named presets for the house-rule settings",
+    "supportingEvidence": "rule R-INTEGRATE-HOUSERULE-CONFIG-UI; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-HOUSERULE-CONFIG-UI",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the GM get a grouped house-rule configuration surface beyond raw world settings? Placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 9); preset contents are rules content for the owner."
   },
   {
    "path": "scripts/houserules/houserule-skill-training.js",
@@ -17053,7 +17079,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17064,12 +17090,16 @@
    "review": {
     "purpose": "Training-Based Skill Advancement House Rule Handles skill improvement through training points PHASE 3C: Skill training rules routed through SkillRules adapter",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/houserules/houserules-config.js",
@@ -17088,7 +17118,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17099,12 +17129,16 @@
    "review": {
     "purpose": "Houserules Configuration Application (Upgraded for Foundry V13–V15) Main launcher UI for all houserule sub-menus.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 2; settings registered: 0; component C025 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports HouserulesConfig (houserules-config has no importer); menus and presets are reachable only through it, and house-rules-app only from a test. GM house-rule configuration is live through Foundry world settings",
+    "uniqueBehaviorOrData": "grouped GM configuration forms with named presets for the house-rule settings",
+    "supportingEvidence": "rule R-INTEGRATE-HOUSERULE-CONFIG-UI; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-HOUSERULE-CONFIG-UI",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the GM get a grouped house-rule configuration surface beyond raw world settings? Placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 9); preset contents are rules content for the owner."
   },
   {
    "path": "scripts/houserules/houserules-data.js",
@@ -17132,7 +17166,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17143,12 +17177,16 @@
    "review": {
     "purpose": "Houserules Reference Data (Upgraded for Foundry V13–V15) Provides structured & immutable data for mechanics, menus, and presets. Includes normalized accessors and safety checks for all houserule lookups.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C005 (10 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js",
+    "uniqueBehaviorOrData": "flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings",
+    "supportingEvidence": "rule R-HOLD-HOUSERULE-MECHANICS-HUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-HOUSERULE-MECHANICS-HUB",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names."
   },
   {
    "path": "scripts/infrastructure/hooks/destiny-hooks.js",
@@ -19376,11 +19414,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 210,
-  "INTEGRATE": 111,
+  "HOLD_FOR_RULES_REVIEW": 217,
+  "INTEGRATE": 115,
   "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 67,
   "RETIRE": 15,
-  "UNREVIEWED": 37
+  "UNREVIEWED": 26
  }
 }

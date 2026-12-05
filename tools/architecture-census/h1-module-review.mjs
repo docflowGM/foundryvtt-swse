@@ -537,6 +537,28 @@ const CURATED = [
     question: 'Owner decision: is governance-mode enforcement (blocking level-up on missing prerequisites, export badges) a wanted rules/UX policy? That is a rules-bearing enforcement choice, so no gate is enabled; integrity UI placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 8).'
   },
   {
+    id: 'R-HOLD-HOUSERULE-MECHANICS-HUB', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: [
+      'scripts/houserules/houserule-mechanics.js', 'scripts/houserules/houserule-flanking.js',
+      'scripts/houserules/houserule-healing.js', 'scripts/houserules/houserule-healing-skill-integration.js',
+      'scripts/houserules/houserule-skill-training.js', 'scripts/houserules/houserule-actor-enhancements.js',
+      'scripts/houserules/houserules-data.js'
+    ],
+    v2: 'HouseruleMechanics.initialize() has no caller; the six modules are imported only by it (and by each other). Live code reads house-rule settings through HouseRuleService; the settings themselves are registered by core/settings -> houserule-settings.js and settings/house-rules.js',
+    unique: 'flanking bonus, healing/first-aid and skill-training house-rule mechanics plus actor-sheet enhancements that would apply those settings',
+    question: 'House-rule family integrate-or-retire (owner): each mechanic is rules content, and 28 manifest keys marked wired are untrue until it is decided. Nothing is activated; no rule is inferred from the setting names.'
+  },
+  {
+    id: 'R-INTEGRATE-HOUSERULE-CONFIG-UI', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/houserules/houserules-config.js', 'scripts/houserules/houserule-menus.js',
+      'scripts/houserules/houserule-presets.js', 'scripts/apps/house-rules-app.js'
+    ],
+    v2: 'nothing imports HouserulesConfig (houserules-config has no importer); menus and presets are reachable only through it, and house-rules-app only from a test. GM house-rule configuration is live through Foundry world settings',
+    unique: 'grouped GM configuration forms with named presets for the house-rule settings',
+    question: 'Should the GM get a grouped house-rule configuration surface beyond raw world settings? Placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 9); preset contents are rules content for the owner.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

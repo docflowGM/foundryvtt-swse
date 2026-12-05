@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 210 |
-| INTEGRATE | 111 |
+| HOLD_FOR_RULES_REVIEW | 217 |
+| INTEGRATE | 115 |
 | REPLACE | 35 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 67 |
 | RETIRE | 15 |
-| UNREVIEWED | 37 |
+| UNREVIEWED | 26 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,11 +32,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (3)
+### R-INTEGRATE-HOUSERULE-CONFIG-UI (4)
 
 - `scripts/apps/house-rules-app.js`
-- `scripts/combat/combat-automation.js`
-- `scripts/components/condition-track.js`
+- `scripts/houserules/houserule-menus.js`
+- `scripts/houserules/houserule-presets.js`
+- `scripts/houserules/houserules-config.js`
 
 ### R-REPLACED-BY-MENTOR-RAIL (6)
 
@@ -201,6 +202,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-CHAT-COMMANDS (1)
 
 - `scripts/chat/chat-commands.js`
+
+### R-NO-LIVE-EQUIVALENT (2)
+
+- `scripts/combat/combat-automation.js`
+- `scripts/components/condition-track.js`
 
 ### R-REPLACED-BY-COMBAT-ACTIONS-PANEL (1)
 
@@ -604,10 +610,15 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/governance/ui/rebuild-orchestrator.js`
 - `scripts/governance/ui/slot-resolution-flow.js`
 
-### R-LIVE-EQUIVALENT-CANDIDATE (2)
+### R-HOLD-HOUSERULE-MECHANICS-HUB (7)
 
+- `scripts/houserules/houserule-actor-enhancements.js`
 - `scripts/houserules/houserule-flanking.js`
+- `scripts/houserules/houserule-healing-skill-integration.js`
 - `scripts/houserules/houserule-healing.js`
+- `scripts/houserules/houserule-mechanics.js`
+- `scripts/houserules/houserule-skill-training.js`
+- `scripts/houserules/houserules-data.js`
 
 ### R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS (1)
 
@@ -657,13 +668,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-37 modules in 24 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+26 modules in 21 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
-| C005 | 7 | houserules | R2/R1 | renderApplicationV2, preRollAttack, rollSkill, preRollDamage / - | `houserules/houserule-mechanics.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
-| C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
@@ -671,7 +680,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
-| C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
@@ -690,14 +698,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 These are the D-2 priority items. A probe is a reproducible regex for the module's distinguishing hook/identifier searched in every module reachable from `index.js`; zero hits means no live module registers or references that behavior. It is not proof of loss (a differently-named V2 mechanism may cover it), only the cheapest conclusive evidence, so none is proposed for retirement.
 
-- `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
 
 ## Live-equivalent candidates (behavior comparison still required)
 
-- `scripts/houserules/houserule-flanking.js` → `scripts/utils/settings-defaults.js`, `scripts/combat/utils/combat-utils.js`, `scripts/ui/shell/gm/GMHouseRulesSurfaceService.js`
-- `scripts/houserules/houserule-healing.js` → `scripts/holonet/subsystems/gm-combat-recovery-service.js`, `scripts/houserules/houserule-recovery.js`, `scripts/houserules/adapters/HealingRules.js`
 
 ## Modules registering custom hooks that no live code fires
 
