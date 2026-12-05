@@ -3330,7 +3330,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -3341,14 +3341,16 @@
    "review": {
     "purpose": "AbilityExecutionRouter SINGLE ENTRY POINT for all runtime ability activation. Responsibilities: - Gate every activation through ActivationLimitEngine before execution - Route to the correct downstream engine (ForceEngine, ConditionEngine, A",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C090 (1 modules)",
-    "v2Equivalent": "candidate live modules: scripts/engine/abilities/ActivationLimitEngine.js, scripts/engine/abilities/force-power/force-power-adapter.js (probe /AbilityExecutionRouter/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "none from retention"
+    "v2Equivalent": "nothing imports the router; the live ability-execution-coordinator.js covers passive/derived grants (base-actor, actor-hooks) and does not track usage limits. ActivationLimitEngine states the router is its only caller",
+    "uniqueBehaviorOrData": "active-ability execution gate with per-round/per-encounter use limits and reset helpers",
+    "supportingEvidence": "rule R-HOLD-ACTIVE-ABILITY-LIMIT-ROUTER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-HOLD-ACTIVE-ABILITY-LIMIT-ROUTER",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Usage limits, per-encounter counters and their reset timing are action-economy rules content. Which authority should own active-ability use limits (this chain, ForceExecutor/ForcePowerMaintenance, or per-item resource fields) is a project-owner decision."
   },
   {
    "path": "scripts/engine/abilities/passive/rule-types.js",
@@ -3971,7 +3973,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -3982,12 +3984,16 @@
    "review": {
     "purpose": "",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C094 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "registerAidAnotherActionAdapter() has no caller; its sibling registerDroidCombatActionAdapter() is called from engine/feats/register-feat-runtime.js (a Phase 5C feat-runtime file, not touched here)",
+    "uniqueBehaviorOrData": "combat-action definitions for Aid Another (skill and attack) with feat-rider collection (e.g. the Rapport Aid Another insight rider) and a chat card",
+    "supportingEvidence": "rule R-INTEGRATE-AID-ANOTHER-ADAPTER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-AID-ANOTHER-ADAPTER",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "CROSS_WORKSTREAM_DEPENDENCY: wiring mirrors the droid adapter inside register-feat-runtime.js, which belongs to the Phase 5C workstream; and the rider collection is feat-specific rules content. Hand off to Phase 5C rather than register here."
   },
   {
    "path": "scripts/engine/combat/attack-of-opportunity-feat-rules.js",
@@ -4046,7 +4052,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -4057,12 +4063,16 @@
    "review": {
     "purpose": "CombatMechanicsEngine Owns: Rule variant interpretation and selection Delegates to: DamageResolutionEngine, ThresholdEngine, ConditionEngine, MovementEngine, ModifierEngine, SkillEngine Never owns: Damage calculation, threshold math, condit",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C096 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only scripts/validate-architecture.js names it (tier map); no runtime caller. It reads HouseRuleService to choose death/condition/skill/armor/combat-start rule variants and returns a decision structure without doing the math",
+    "uniqueBehaviorOrData": "house-rule variant decision layer (death, condition-track cap, skill, armor, combat start) that no live combat path consults",
+    "supportingEvidence": "rule R-HOLD-COMBAT-VARIANT-SELECTOR; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-COMBAT-VARIANT-SELECTOR",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Belongs to the house-rule family integrate-or-retire decision (28 manifest keys marked wired are untrue); variant semantics are rules content reserved for the project owner."
   },
   {
    "path": "scripts/engine/combat/damage-engine-test.js",
@@ -19229,11 +19239,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 202,
-  "INTEGRATE": 83,
+  "HOLD_FOR_RULES_REVIEW": 204,
+  "INTEGRATE": 84,
   "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 64,
   "RETIRE": 15,
-  "UNREVIEWED": 76
+  "UNREVIEWED": 73
  }
 }

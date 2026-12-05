@@ -264,3 +264,7 @@ Vehicle import wizard INTEGRATE (existing owner decision F-VEH-001); legacy vehi
 ## Addendum 33 — H1 nineteenth pass (core/utils leftovers)
 
 Seven previously unreviewed modules triaged by reference scan (no importer in `scripts/`, `index.js`, `system.json` or tests): `correlation-id`, `version-adapter`, `utils/hook-performance` → RETAIN_AS_DEVELOPMENT_EVIDENCE; `core/hooks-emitter` → INTEGRATE (owner decision: publishing public extension hooks from the finalizer); `effect-sanitizer`, `flag-registry`, `sheet-stabilizer` → INTEGRATE, LOW, LIVE_FOUNDRY_REQUIRED (console evidence needed before registering any guard). Counts: RETIRE 15, REPLACE 35, INTEGRATE 83, HOLD_FOR_RULES_REVIEW 202, RETAIN 64, UNREVIEWED 76. Nothing deleted or registered.
+
+## Addendum 34 — H1 twentieth pass (combat/ability leftovers)
+
+`774da90b4` (nineteenth pass) is four-for-four green on GitHub. Three more modules classified: `aid-another-action-adapter` → INTEGRATE (CROSS_WORKSTREAM_DEPENDENCY: its droid sibling is registered in the Phase 5C `register-feat-runtime.js`, so wiring is handed off, not done here); `CombatMechanicsEngine` → HOLD_FOR_RULES_REVIEW (house-rule variant selector, part of the house-rule integrate-or-retire decision); `AbilityExecutionRouter` → HOLD_FOR_RULES_REVIEW (use-limit ownership is action-economy rules content; the live coordinator handles passive grants only). Counts: RETIRE 15, REPLACE 35, INTEGRATE 84, HOLD 204, RETAIN 64, UNREVIEWED 73. Nothing deleted or registered.

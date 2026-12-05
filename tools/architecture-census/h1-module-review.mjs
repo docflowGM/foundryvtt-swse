@@ -415,6 +415,27 @@ const CURATED = [
     question: 'LIVE_FOUNDRY_REQUIRED: check the browser console for flag-scope, effect-type and sheet-null errors before deciding whether any guard should be registered.'
   },
   {
+    id: 'R-INTEGRATE-AID-ANOTHER-ADAPTER', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/combat/aid-another-action-adapter.js'],
+    v2: 'registerAidAnotherActionAdapter() has no caller; its sibling registerDroidCombatActionAdapter() is called from engine/feats/register-feat-runtime.js (a Phase 5C feat-runtime file, not touched here)',
+    unique: 'combat-action definitions for Aid Another (skill and attack) with feat-rider collection (e.g. the Rapport Aid Another insight rider) and a chat card',
+    question: 'CROSS_WORKSTREAM_DEPENDENCY: wiring mirrors the droid adapter inside register-feat-runtime.js, which belongs to the Phase 5C workstream; and the rider collection is feat-specific rules content. Hand off to Phase 5C rather than register here.'
+  },
+  {
+    id: 'R-HOLD-COMBAT-VARIANT-SELECTOR', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/combat/CombatMechanicsEngine.js'],
+    v2: 'only scripts/validate-architecture.js names it (tier map); no runtime caller. It reads HouseRuleService to choose death/condition/skill/armor/combat-start rule variants and returns a decision structure without doing the math',
+    unique: 'house-rule variant decision layer (death, condition-track cap, skill, armor, combat start) that no live combat path consults',
+    question: 'Belongs to the house-rule family integrate-or-retire decision (28 manifest keys marked wired are untrue); variant semantics are rules content reserved for the project owner.'
+  },
+  {
+    id: 'R-HOLD-ACTIVE-ABILITY-LIMIT-ROUTER', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/abilities/AbilityExecutionRouter.js'],
+    v2: 'nothing imports the router; the live ability-execution-coordinator.js covers passive/derived grants (base-actor, actor-hooks) and does not track usage limits. ActivationLimitEngine states the router is its only caller',
+    unique: 'active-ability execution gate with per-round/per-encounter use limits and reset helpers',
+    question: 'Usage limits, per-encounter counters and their reset timing are action-economy rules content. Which authority should own active-ability use limits (this chain, ForceExecutor/ForcePowerMaintenance, or per-item resource fields) is a project-owner decision.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

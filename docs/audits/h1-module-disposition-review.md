@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 202 |
-| INTEGRATE | 83 |
+| HOLD_FOR_RULES_REVIEW | 204 |
+| INTEGRATE | 84 |
 | REPLACE | 35 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 64 |
 | RETIRE | 15 |
-| UNREVIEWED | 76 |
+| UNREVIEWED | 73 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -247,12 +247,9 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/services/drop-service.js`
 - `scripts/sheets/v2/character-sheet/drop-ui.js`
 
-### R-LIVE-EQUIVALENT-CANDIDATE (4)
+### R-HOLD-ACTIVE-ABILITY-LIMIT-ROUTER (1)
 
 - `scripts/engine/abilities/AbilityExecutionRouter.js`
-- `scripts/engine/chargen/CharacterGenerationEngine.js`
-- `scripts/houserules/houserule-flanking.js`
-- `scripts/houserules/houserule-healing.js`
 
 ### R-DEPRECATED-SUPERSEDED (3)
 
@@ -267,6 +264,20 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/customization/index.js`
 - `scripts/infrastructure/hooks/index.js`
 - `scripts/mentor/translation-presets.js`
+
+### R-LIVE-EQUIVALENT-CANDIDATE (3)
+
+- `scripts/engine/chargen/CharacterGenerationEngine.js`
+- `scripts/houserules/houserule-flanking.js`
+- `scripts/houserules/houserule-healing.js`
+
+### R-INTEGRATE-AID-ANOTHER-ADAPTER (1)
+
+- `scripts/engine/combat/aid-another-action-adapter.js`
+
+### R-HOLD-COMBAT-VARIANT-SELECTOR (1)
+
+- `scripts/engine/combat/CombatMechanicsEngine.js`
 
 ### R-REPLACED-BY-CUSTOMIZATION-WORKFLOW (1)
 
@@ -577,7 +588,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-76 modules in 46 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+73 modules in 43 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -611,10 +622,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C086 | 1 | talents | R1 | - / - | `data/talent-relationship-registry.js` |
 | C087 | 1 | vehicles | R1 | - / - | `data/vehicle-category-registry.js` |
 | C089 | 1 | droids | R1 | - / - | `domain/droids/stock-droid-comparison-utility.js` |
-| C090 | 1 | abilities-effects | R2b | - / - | `engine/abilities/AbilityExecutionRouter.js` |
 | C093 | 1 | progression | R2b | - / - | `engine/chargen/CharacterGenerationEngine.js` |
-| C094 | 1 | combat | R2 | - / - | `engine/combat/aid-another-action-adapter.js` |
-| C096 | 1 | combat | R1 | - / - | `engine/combat/CombatMechanicsEngine.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
 | C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
@@ -640,7 +648,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 
 ## Live-equivalent candidates (behavior comparison still required)
 
-- `scripts/engine/abilities/AbilityExecutionRouter.js` → `scripts/engine/abilities/ActivationLimitEngine.js`, `scripts/engine/abilities/force-power/force-power-adapter.js`
 - `scripts/engine/chargen/CharacterGenerationEngine.js` → `scripts/governance/mutation/mutation-boundary-service.js`
 - `scripts/houserules/houserule-flanking.js` → `scripts/utils/settings-defaults.js`, `scripts/combat/utils/combat-utils.js`, `scripts/ui/shell/gm/GMHouseRulesSurfaceService.js`
 - `scripts/houserules/houserule-healing.js` → `scripts/holonet/subsystems/gm-combat-recovery-service.js`, `scripts/houserules/houserule-recovery.js`, `scripts/houserules/adapters/HealingRules.js`
