@@ -81,9 +81,9 @@ export class ProgressionOwnershipClassifier {
       id: item?.id || item?._id || null,
       name: item?.name || 'Unnamed',
       type: item?.type || 'unknown',
-      slotType: item?.system?.slotType || item?.flags?.swse?.slotType || item?.flags?.swse?.progression?.slotType || '',
-      source: item?.system?.source || item?.system?.sourceType || item?.flags?.swse?.source || item?.flags?.swse?.progression?.source || '',
-      selectionKey: item?.flags?.swse?.progression?.selectionKey || item?.system?.progression?.selectionKey || '',
+      slotType: item?.system?.slotType || item?.flags?.['foundryvtt-swse']?.slotType || item?.flags?.['foundryvtt-swse']?.progression?.slotType || '',
+      source: item?.system?.source || item?.system?.sourceType || item?.flags?.['foundryvtt-swse']?.source || item?.flags?.['foundryvtt-swse']?.progression?.source || '',
+      selectionKey: item?.flags?.['foundryvtt-swse']?.progression?.selectionKey || item?.system?.progression?.selectionKey || '',
     }));
   }
 }

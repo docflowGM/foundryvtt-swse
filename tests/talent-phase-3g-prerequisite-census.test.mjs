@@ -28,8 +28,8 @@ test('the five Phase 3D repairs are exactly the five production-id leaves and no
   assert.deepEqual(c.phase3dRepairs.sort(), ['Fearsome -> Saga Edition Core Rulebook|Bounty Hunter|Notorious', 'Ruthless Negotiator -> Saga Edition Core Rulebook|Bounty Hunter|Notorious', 'Shared Notoriety -> Saga Edition Core Rulebook|Infamy|Notorious', 'Unsavory Reputation -> Saga Edition Core Rulebook|Infamy|Notorious', 'Weakening Strike -> Saga Edition Core Rulebook|Misfortune|Dastardly Strike']);
   for (const r of c.rows.filter(x => x.idForm === 'PRODUCTION_ID')) { assert.equal(r.runtime.embeddedFinalizerShape.met, false); assert.equal(r.runtime.embeddedSourceLinked.met, false); assert.equal(r.runtime.pendingTalentStepShape.met, false); }
 });
-test('identity experiments: id leaves resolve only via flags.swse.id on embedded copies; pending never; UUID needs a source link and the legacy form; dead uuid needs a name to fall back', () => {
-  assert.equal(ex['E1 swse.talent id vs embedded copy (flags.swse.id kept)'].via, 'id');
+test('identity experiments: id leaves resolve only via flags.foundryvtt-swse.id on embedded copies; pending never; UUID needs a source link and the legacy form; dead uuid needs a name to fall back', () => {
+  assert.equal(ex['E1 swse.talent id vs embedded copy (flags.foundryvtt-swse.id kept)'].via, 'id');
   assert.equal(ex['E1b same, embedded copy with flags stripped'].met, false);
   for (const k of Object.keys(ex).filter(k => /^E2/.test(k))) assert.equal(ex[k].met, false, k);
   assert.ok(ex['E4 same-name: prereq swse.talent.seize_the_moment vs EITHER Seize copy'].every(x => x.met), 'a shared swse id is satisfied by either same-name copy');

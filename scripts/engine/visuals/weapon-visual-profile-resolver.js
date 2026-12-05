@@ -5,7 +5,7 @@ import { BEAM_STYLES, getBoltColor } from "/systems/foundryvtt-swse/scripts/cons
 import { getSwseFlag } from "/systems/foundryvtt-swse/scripts/utils/flags/swse-flags.js";
 
 const CANONICAL_SCOPE = "foundryvtt-swse";
-const LEGACY_SCOPE = "swse";
+const LEGACY_SCOPE = "foundryvtt-swse";
 const DEFAULT_LIGHT = Object.freeze({
   dim: 20,
   bright: 10,
@@ -111,7 +111,7 @@ export class WeaponVisualProfileResolver {
       item?.flags?.[LEGACY_SCOPE]?.lightsaberConfig?.bladeColor,
       readSystem(item, "lightsaber.bladeColor"),
       readSystem(item, "bladeColor"),
-      actor?.getFlag?.("swse", "preferredLightsaberColor"),
+      actor?.getFlag?.('foundryvtt-swse', "preferredLightsaberColor"),
       DEFAULT_BLADE_COLOR
     );
     const key = normalizeKey(color, DEFAULT_BLADE_COLOR);

@@ -241,7 +241,7 @@ export function titleForCommandTier(commandTier, tierMap = MILITARY_RANK_TIER_MA
 async function resolveNameProvider(kind, { nameProvider, droidNameProvider } = {}) {
   if (kind === NPC_CONCEPT_KIND.DROID && droidNameProvider) return droidNameProvider;
   if (kind === NPC_CONCEPT_KIND.LIVING && nameProvider) return nameProvider;
-  const mod = await import('../../apps/chargen/chargen-shared.js');
+  const mod = await import('../../engine/progression/utils/chargen-shared.js');
   return kind === NPC_CONCEPT_KIND.DROID ? mod.getRandomDroidName : mod.getRandomName;
 }
 

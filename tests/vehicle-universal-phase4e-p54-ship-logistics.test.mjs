@@ -37,14 +37,14 @@ const GM = { isGM: true, id: 'gm1' };
 class Items extends Map { [Symbol.iterator]() { return this.values(); } get contents() { return [...this.values()]; } filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); } }
 
 function launcherDoc() {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === ARC));
-  const src = d.flags.swse.universalVehicleSource.source;
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === ARC));
+  const src = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = src.armament.firingGroups.find(x => x.label === 'proton torpedoes');
   g.specialNotes = g.specialNotes.replace('"hardwareCount":"SOURCE_SILENT_CONFIRMED"', '"hardwareCount":1');
-  d.flags.swse.universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
+  d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
   return d;
 }
-const doc = launcherDoc(), record = doc.flags.swse.universalVehicleSource.source;
+const doc = launcherDoc(), record = doc.flags['foundryvtt-swse'].universalVehicleSource.source;
 const groups = () => assessStockWeaponGroups(record).groups;
 let seq = 0;
 function vehicle({ credits = 100000 } = {}) {
@@ -94,7 +94,7 @@ function setup(included = true) {
   return { v, owner, w, key: `stock:${w.id}` };
 }
 const setUser = (isGM, id = isGM ? 'gm1' : 'p1') => { Object.assign(globalThis.game.user, { isGM, id }); return globalThis.game.user; };
-const ledgerOf = w => w.flags.swse.vehicleAmmo;
+const ledgerOf = w => w.flags['foundryvtt-swse'].vehicleAmmo;
 
 
 // the scaffold's mutation-plan stub also applies `set` flag paths to the vehicle (as ActorEngine.applyMutationPlan does)
@@ -193,15 +193,15 @@ test('CONSUMABLES: the printed value is the MAXIMUM (source data); initializatio
   // the GM cannot set the remaining supply above the maximum
   assert.equal((await V.gmSetConsumables(v, { remainingDays: 6, reason: 'x', user: globalThis.game.user })).reason, G.LOGISTICS_REASONS.QUANTITY_INVALID);
   // the printed value itself is untouched
-  assert.equal(v.flags.swse.universalVehicleSource.source.capacity.consumables.raw, '5 days');
+  assert.equal(v.flags['foundryvtt-swse'].universalVehicleSource.source.capacity.consumables.raw, '5 days');
 });
 
 test('ATOMIC: a failed write or too few credits changes neither the credits nor the resource; a stranger cannot buy', async () => {
   const { v, owner } = ship({ credits: 100 });
   await V.gmConfigureFuel(v, { capacity: 10, current: 0, reason: 'r', user: globalThis.game.user });
-  const before = structuredClone(v.flags.swse.shipLogistics);
+  const before = structuredClone(v.flags['foundryvtt-swse'].shipLogistics);
   const poor = await V.purchaseFuel({ ownerActor: owner, vehicle: v, days: 5 });                 // 250 > 100
-  assert.deepEqual([poor.success, poor.reasons, owner.system.credits, v.flags.swse.shipLogistics], [false, ['INSUFFICIENT_CREDITS'], 100, before]);
+  assert.deepEqual([poor.success, poor.reasons, owner.system.credits, v.flags['foundryvtt-swse'].shipLogistics], [false, ['INSUFFICIENT_CREDITS'], 100, before]);
   setUser(false);
   assert.deepEqual((await V.purchaseFuel({ ownerActor: { id: 'stranger' }, vehicle: v, days: 1 })).reasons, ['OWNER_VEHICLE_NOT_ASSOCIATED']);
   GM_USER();
@@ -210,7 +210,7 @@ test('ATOMIC: a failed write or too few credits changes neither the credits nor 
   ActorEngine.applyMutationPlan = async (actor, plan) => { if (actor.id === 'veh1') throw new Error('asset write failed'); if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits']; };
   const broken = await V.purchaseFuel({ ownerActor: owner, vehicle: v, days: 1 });
   ActorEngine.applyMutationPlan = real;
-  assert.deepEqual([broken.success, owner.system.credits, v.flags.swse.shipLogistics], [false, 100, before]);
+  assert.deepEqual([broken.success, owner.system.credits, v.flags['foundryvtt-swse'].shipLogistics], [false, 100, before]);
 });
 
 test('PARTY FUND: fuel and supplies use the same request / GM approval / settlement core; no payment or delivery while pending; duplicate approval and a stale basis change nothing', async () => {
@@ -268,12 +268,12 @@ test('PERSISTENCE: reopening the sheet, resynchronizing weapons and re-running i
   await V.initialize(v, { user: globalThis.game.user });
   await V.gmConfigureFuel(v, { capacity: 10, current: 4, reason: 'r', user: globalThis.game.user });
   await V.gmSetConsumables(v, { remainingDays: 2, reason: 'r', user: globalThis.game.user });
-  const before = structuredClone(v.flags.swse.shipLogistics);
+  const before = structuredClone(v.flags['foundryvtt-swse'].shipLogistics);
   for (let i = 0; i < 3; i++) { V.view(v); sync(v); await V.initialize(v, { user: globalThis.game.user }); await V.initializeOnCreate(v, 'gm1'); }
-  assert.deepEqual(v.flags.swse.shipLogistics, before);
+  assert.deepEqual(v.flags['foundryvtt-swse'].shipLogistics, before);
   // the resource is a guarded flag: only the service writes it
-  assert.equal(isLedgerUpdateAllowed('veh1', { 'flags.swse.shipLogistics': { schema: 'x' } }), false);
-  assert.equal(isLedgerUpdateAllowed('veh1', { 'flags.swse.==shipLogistics': { schema: 'x' } }), false);
+  assert.equal(isLedgerUpdateAllowed('veh1', { 'flags.foundryvtt-swse.shipLogistics': { schema: 'x' } }), false);
+  assert.equal(isLedgerUpdateAllowed('veh1', { 'flags.foundryvtt-swse.==shipLogistics': { schema: 'x' } }), false);
 });
 
 test('DOCKING AND MAINTENANCE are GM-administered reference information: no charging operation exists, nothing is billed, simplified upkeep is not added', () => {
@@ -412,7 +412,7 @@ test('FUEL EVENT IDEMPOTENCY is permanent: after far more than the stored window
   const base = 1700000000000, ids = Array.from({ length: 260 }, (_, i) => G.newFuelEventId(base + i * 1000, 'x' + i));
   for (const id of ids) assert.equal((await V.consumeFuel(v, { event: 'realspace-day', eventId: id, user: globalThis.game.user })).success, true);
   assert.equal(V.view(v).fuel.current, 1000 - 260);
-  assert.ok(v.flags.swse.shipLogistics.events.length <= 200, 'storage stays bounded');
+  assert.ok(v.flags['foundryvtt-swse'].shipLogistics.events.length <= 200, 'storage stays bounded');
   for (const id of [ids[0], ids[10], ids[59]]) assert.equal((await V.consumeFuel(v, { event: 'realspace-day', eventId: id, user: globalThis.game.user })).reason, 'FUEL_EVENT_STALE_REISSUE', `${id}: dropped from the window, refused by the floor`);
   assert.equal((await V.consumeFuel(v, { event: 'realspace-day', eventId: ids[259], user: globalThis.game.user })).reason, 'FUEL_EVENT_ALREADY_PROCESSED', 'still in the window');
   assert.equal(V.view(v).fuel.current, 1000 - 260, 'no replay spent anything');
@@ -474,8 +474,8 @@ test('PARTY FUND DELIVERY is once per settlement, even while the request stays `
   assert.equal(V.view(v).fuel.current, 4);
   const again = await call();
   assert.deepEqual([again.success, again.reason, V.view(v).fuel.current], [false, G.LOGISTICS_REASONS.SETTLEMENT_ALREADY_DELIVERED, 4], 'a repeat while still settling adds nothing');
-  assert.equal(v.flags.swse.shipLogistics.deliveries.length, 1);
-  assert.equal(v.flags.swse.shipLogistics.deliveries[0].id, req.requestId, 'recorded in the same write as the delivery');
+  assert.equal(v.flags['foundryvtt-swse'].shipLogistics.deliveries.length, 1);
+  assert.equal(v.flags['foundryvtt-swse'].shipLogistics.deliveries[0].id, req.requestId, 'recorded in the same write as the delivery');
   // a different settlement is independent
   setUser(false);
   const req2 = await P.requestResourcePartyFund({ vehicle: v, requesterActor: owner, resource: 'fuel', days: 2 });

@@ -94,7 +94,7 @@ export function planEnforcerEquipmentDelivery({actor,entries,classLevel,selected
           temporaryId,type:'vehicle',
           data:{
             ...clone(raw),type:'vehicle',
-            flags:{...(raw.flags||{}),swse:{...(raw.flags?.swse||{}),...clone(provenance)}},
+            flags:{...(raw.flags||{}),'foundryvtt-swse':{...(raw.flags?.['foundryvtt-swse']||{}),...clone(provenance)}},
           },
         });
       }
@@ -102,7 +102,7 @@ export function planEnforcerEquipmentDelivery({actor,entries,classLevel,selected
       add.push({
         ...raw,quantity:qty,
         system:{...(raw.system||{}),quantity:qty},
-        flags:{...(raw.flags||{}),swse:{...(raw.flags?.swse||{}),...clone(provenance)}},
+        flags:{...(raw.flags||{}),'foundryvtt-swse':{...(raw.flags?.['foundryvtt-swse']||{}),...clone(provenance)}},
       });
     }
     receipt.push({id,name:listing.name,unitValue:unit,quantity:qty,subtotal:amount});

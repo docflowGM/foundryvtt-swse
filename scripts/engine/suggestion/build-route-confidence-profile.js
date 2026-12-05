@@ -323,7 +323,7 @@ function classEntries(actor, pendingData = {}) {
 }
 
 function startingClassName(actor, pendingData = {}) {
-  const explicit = actor?.system?.startingClass || actor?.system?.details?.startingClass || actor?.flags?.swse?.startingClass || pendingData?.startingClass;
+  const explicit = actor?.system?.startingClass || actor?.system?.details?.startingClass || actor?.flags?.['foundryvtt-swse']?.startingClass || pendingData?.startingClass;
   if (explicit?.name) return explicit.name;
   if (typeof explicit === 'string' && explicit.trim()) return explicit;
   const entries = classEntries(actor, pendingData);

@@ -67,12 +67,11 @@ test('Improviser Rebellion p.41: Contraband appears only at 2/4/6/8/10 with exac
   }
 });
 
-test('Share Talent dispatch and level-up entitlements cannot masquerade as ordinary talent acquisition', () => {
+test('Share Talent level-up entitlements cannot masquerade as ordinary talent acquisition', () => {
   const manifest = text('scripts/engine/progression/utils/levelup-entitlement-manifest.js');
-  const dispatcher = text('scripts/engine/progression/engine/feature-dispatcher.js');
   const finalAudit = text('scripts/engine/progression/utils/levelup-finalization-audit.js');
   assert.match(manifest, /share_talent_choice:\s*'shareTalentChoices'/);
-  assert.match(dispatcher, /'share_talent_choice':\s*handleShareTalentChoice/);
+  // F-PRG-005: the legacy feature-dispatcher (no runtime importer) was deleted; the live entitlement path is the manifest + finalization audit asserted here.
   assert.match(finalAudit, /shareTalentChoices/);
   assert.match(finalAudit, /Share Talent requires exactly one previously-owned canonical talent selection/);
 });

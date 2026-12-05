@@ -303,7 +303,7 @@ export async function maybeResolveForcePointRescue(engine, actor, resolution, da
       const sourceEventId = globalThis.foundry?.utils?.randomID?.() || globalThis.crypto?.randomUUID?.();
       if (!sourceEventId) throw new Error('Death-rescue event identity unavailable');
       await engine.updateActor(actor, {
-        'flags.swse.forceDeathRescueEvent': { id: sourceEventId, actorId: actor.id, state: 'eligible', createdAt: Date.now() }
+        'flags.foundryvtt-swse.forceDeathRescueEvent': { id: sourceEventId, actorId: actor.id, state: 'eligible', createdAt: Date.now() }
       });
       let spend;
       try {
@@ -313,7 +313,7 @@ export async function maybeResolveForcePointRescue(engine, actor, resolution, da
         return false;
       } finally {
         // Single-use: the receipt can never authorize a second spend.
-        await engine.updateActor(actor, { 'flags.swse.forceDeathRescueEvent': { id: sourceEventId, actorId: actor.id, state: 'consumed' } });
+        await engine.updateActor(actor, { 'flags.foundryvtt-swse.forceDeathRescueEvent': { id: sourceEventId, actorId: actor.id, state: 'consumed' } });
       }
       if (!spend?.spent) {
         ui.notifications?.warn?.(`${actor.name}: Force Point rescue failed — no Force Points remaining.`);

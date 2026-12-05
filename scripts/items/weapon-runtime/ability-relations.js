@@ -6,7 +6,7 @@
 // the 5D-H audit). No weapon name, feat name, talent name or description text participates for canonical content.
 import { shapeOfWeapon } from './attack-consumer.js';
 import { canonicalSelectionFromContext, normalizeToken } from './attack-shape.js';
-import { canonicalFeatSlug } from './ability-selector.js';
+import { canonicalFeatSlug } from '../../utils/canonical-ability-identity.js';
 
 /**
  * Policy census of EVERY distinct relation the canonical weapon corpus declares.

@@ -250,7 +250,7 @@ export function analyzeSource(file, src) {
         if (s) {
           const inner0 = s.start + 1; const inner1 = s.end - 1;
           // The string is "exact" when the WHOLE literal is one dotted document path that contains the protected fragment
-          // (so 'system.forcePoints.value' and 'flags.swse.actionEconomy.history' are exact; a log sentence is not).
+          // (so 'system.forcePoints.value' and 'flags.foundryvtt-swse.actionEconomy.history' are exact; a log sentence is not).
           const content = masked.slice(inner0, inner1);
           const exact = !content.includes('${') && /^[A-Za-z_$][\w$-]*(?:\.[\w$-]+)*$/.test(content);
           if (!exact) {

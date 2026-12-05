@@ -77,6 +77,34 @@ function userParticipates(session, userId) {
   return Array.isArray(session.seats) && session.seats.some(seat => seat.userId === userId);
 }
 
+// F-GAM-006: all sessions live in ONE world-setting array, and every mutation is read -> change -> write the whole array. Without ordering, two
+// overlapping mutations (e.g. a move on one table and a seat update on another) read the same array and the later write erased the earlier one. Every
+// write path below runs on this per-client queue (settled success or failure; a rejection never poisons it). It orders writes made on ONE client; it
+// is not cross-client locking, which a settings-backed store cannot provide. Never call a queued method from inside a queued function.
+let writeQueue = Promise.resolve();
+function serializeWrite(fn) {
+  const scheduled = writeQueue.then(fn, fn);
+  writeQueue = scheduled.then(() => undefined, () => undefined);
+  return scheduled;
+}
+
+async function writeAllNow(sessions = []) {
+  const normalized = Array.isArray(sessions) ? sessions.map(normalizeSession) : [];
+  await game.settings.set(MODULE_ID, SESSION_SETTING, normalized);
+  Hooks.callAll?.('swseGamesUpdated', { sessions: normalized });
+  return normalized;
+}
+
+async function upsertNow(session = {}) {
+  const normalized = normalizeSession({ ...session, updatedAt: now() });
+  const sessions = GameSessionStore.getAllSessions();
+  const index = sessions.findIndex(existing => existing.id === normalized.id);
+  if (index >= 0) sessions[index] = normalized;
+  else sessions.push(normalized);
+  await writeAllNow(sessions);
+  return normalized;
+}
+
 export class GameSessionStore {
   static getAllSessions() {
     try {
@@ -87,11 +115,8 @@ export class GameSessionStore {
     }
   }
 
-  static async setAllSessions(sessions = []) {
-    const normalized = Array.isArray(sessions) ? sessions.map(normalizeSession) : [];
-    await game.settings.set(MODULE_ID, SESSION_SETTING, normalized);
-    Hooks.callAll?.('swseGamesUpdated', { sessions: normalized });
-    return normalized;
+  static setAllSessions(sessions = []) {
+    return serializeWrite(() => writeAllNow(sessions));
   }
 
   static getSession(sessionId) {
@@ -100,23 +125,20 @@ export class GameSessionStore {
     return this.getAllSessions().find(session => session.id === id) ?? null;
   }
 
-  static async upsertSession(session = {}) {
-    const normalized = normalizeSession({ ...session, updatedAt: now() });
-    const sessions = this.getAllSessions();
-    const index = sessions.findIndex(existing => existing.id === normalized.id);
-    if (index >= 0) sessions[index] = normalized;
-    else sessions.push(normalized);
-    await this.setAllSessions(sessions);
-    return normalized;
+  static upsertSession(session = {}) {
+    return serializeWrite(() => upsertNow(session));
   }
 
 
-  static async updateSession(sessionId, updater) {
-    const current = this.getSession(sessionId);
-    if (!current) return null;
-    const patch = typeof updater === 'function' ? updater(clone(current)) : updater;
-    if (!patch) return current;
-    return this.upsertSession({ ...current, ...patch });
+  static updateSession(sessionId, updater) {
+    // the read, the updater and the write all happen inside the queue, so the updater always sees every earlier queued write
+    return serializeWrite(async () => {
+      const current = this.getSession(sessionId);
+      if (!current) return null;
+      const patch = typeof updater === 'function' ? updater(clone(current)) : updater;
+      if (!patch) return current;
+      return upsertNow({ ...current, ...patch });
+    });
   }
 
   static async setSeatStatus(sessionId, recipientId, status, extra = {}) {
@@ -140,14 +162,16 @@ export class GameSessionStore {
     });
   }
 
-  static async deleteSession(sessionId) {
+  static deleteSession(sessionId) {
     const id = String(sessionId || '');
-    if (!id) return false;
-    const before = this.getAllSessions();
-    const after = before.filter(session => session.id !== id);
-    if (after.length === before.length) return false;
-    await this.setAllSessions(after);
-    return true;
+    if (!id) return Promise.resolve(false);
+    return serializeWrite(async () => {
+      const before = this.getAllSessions();
+      const after = before.filter(session => session.id !== id);
+      if (after.length === before.length) return false;
+      await writeAllNow(after);
+      return true;
+    });
   }
 
   static listForActor(actor, options = {}) {

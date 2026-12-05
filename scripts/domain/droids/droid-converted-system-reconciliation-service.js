@@ -67,7 +67,7 @@ function itemsArray(actor) {
 
 /**
  * Enumerate every system.droidSystems source record from a droid's
- * immutable, import-time snapshot (flags.swse.stockDroidImport.publishedTotals.droidSystems
+ * immutable, import-time snapshot (flags.foundryvtt-swse.stockDroidImport.publishedTotals.droidSystems
  * — NOT the live, Garage-mutable system.droidSystems mirror, which may
  * already contain post-import additions merged into the same object by
  * DroidCustomizationEngine). Reconciling against the frozen import
@@ -102,8 +102,8 @@ function enumerateStockSystemSources(publishedDroidSystems) {
 
 function existingWeaponCanonicalIds(actor) {
   return itemsArray(actor)
-    .filter(item => item?.flags?.swse?.stockDroidAttack)
-    .map(item => normalizeDroidPartId(item.system?.droidPartId ?? item.flags?.swse?.droidPartId ?? item.name))
+    .filter(item => item?.flags?.['foundryvtt-swse']?.stockDroidAttack)
+    .map(item => normalizeDroidPartId(item.system?.droidPartId ?? item.flags?.['foundryvtt-swse']?.droidPartId ?? item.name))
     .filter(Boolean);
 }
 
@@ -125,7 +125,7 @@ export async function inspectReconciliation(actor) {
     return { actorId: actor?.id ?? null, calculationMode, candidates: [], conflicts: [], warnings: ['Not a droid actor'], canApply: false, inspectionRevision: null };
   }
 
-  const stockImport = actor.flags?.swse?.stockDroidImport ?? null;
+  const stockImport = actor.flags?.['foundryvtt-swse']?.stockDroidImport ?? null;
   if (!stockImport) {
     return {
       actorId: actor.id,
@@ -159,7 +159,7 @@ export async function inspectReconciliation(actor) {
     for (const w of candidate.warnings) warnings.push(`${candidate.canonicalId ?? candidate.sourcePaths[0]}: ${w}`);
   }
 
-  const alreadyReconciled = Boolean(actor.flags?.swse?.stockDroidReconciliation);
+  const alreadyReconciled = Boolean(actor.flags?.['foundryvtt-swse']?.stockDroidReconciliation);
   if (alreadyReconciled) {
     warnings.push('This droid has already been reconciled at least once; re-inspecting shows only currently-unreconciled candidates.');
   }
@@ -389,9 +389,9 @@ export async function applyReconciliation(actor, intent = {}, options = {}) {
         // definitions and the current inspection — never from anything in
         // `intent`. These reconciliation-level flags are likewise entirely
         // service-constructed.
-        'flags.swse.stockDroidReconciliation.reconciledAt': timestamp,
-        'flags.swse.stockDroidReconciliation.snapshotTimestamp': snapshot.timestamp,
-        'flags.swse.stockDroidReconciliation.reconciledIds': built.applied.map(a => a.canonicalId)
+        'flags.foundryvtt-swse.stockDroidReconciliation.reconciledAt': timestamp,
+        'flags.foundryvtt-swse.stockDroidReconciliation.snapshotTimestamp': snapshot.timestamp,
+        'flags.foundryvtt-swse.stockDroidReconciliation.reconciledIds': built.applied.map(a => a.canonicalId)
       }
     };
 
@@ -441,7 +441,7 @@ export async function applyReconciliation(actor, intent = {}, options = {}) {
  * and scripts/governance/snapshot/snapshot-service.js).
  *
  * PHASE 10 ADDENDUM (P1-7): migrated to `restoreSnapshotExact()`. Exact
- * flags restoration deletes `flags.swse.stockDroidReconciliation`
+ * flags restoration deletes `flags.foundryvtt-swse.stockDroidReconciliation`
  * entirely (it didn't exist pre-reconciliation), so the previous record
  * is captured before the restore and reapplied in full — with
  * `rolledBackAt` stamped on top — rather than re-stamping a bare new key,
@@ -459,18 +459,18 @@ export async function rollbackReconciliation(actor) {
   if (!canActOnReconciliation(actor)) {
     return { success: false, error: 'Only the GM or an owner may roll back this reconciliation.' };
   }
-  const snapshotTimestamp = actor.flags?.swse?.stockDroidReconciliation?.snapshotTimestamp;
+  const snapshotTimestamp = actor.flags?.['foundryvtt-swse']?.stockDroidReconciliation?.snapshotTimestamp;
   if (!Number.isFinite(snapshotTimestamp)) {
     return { success: false, error: 'No reconciliation snapshot found on this actor — nothing to roll back.' };
   }
-  // Deep-cloned: root restoration mutates `actor.flags.swse.stockDroidReconciliation`
+  // Deep-cloned: root restoration mutates `actor.flags.foundryvtt-swse.stockDroidReconciliation`
   // in place (deleting individual leaf keys off the live object) when the
-  // pre-reconciliation snapshot's `flags.swse` branch already existed with
+  // pre-reconciliation snapshot's `flags.foundryvtt-swse` branch already existed with
   // other content — a bare reference here would observe itself stripped
   // down to `{}` by the time it's read below (see the matching note in
   // droid-statblock-conversion-service.js#rollbackConversion).
-  const previousReconciliationRecord = actor.flags?.swse?.stockDroidReconciliation
-    ? foundry.utils.deepClone(actor.flags.swse.stockDroidReconciliation)
+  const previousReconciliationRecord = actor.flags?.['foundryvtt-swse']?.stockDroidReconciliation
+    ? foundry.utils.deepClone(actor.flags['foundryvtt-swse'].stockDroidReconciliation)
     : null;
 
   try {
@@ -483,7 +483,7 @@ export async function rollbackReconciliation(actor) {
     }
     await ActorEngine.applyMutationPlan(actor, {
       set: {
-        'flags.swse.stockDroidReconciliation': {
+        'flags.foundryvtt-swse.stockDroidReconciliation': {
           ...(previousReconciliationRecord ?? {}),
           rolledBackAt: Date.now()
         }

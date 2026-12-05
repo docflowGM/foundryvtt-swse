@@ -104,19 +104,19 @@ export function diagnoseDroidAuthority(actor) {
   // scripts/domain/droids/droid-statblock-conversion-service.js's
   // (async) inspectConversion(actor) instead.
   const calculationMode = resolveDroidCalculationMode(actor);
-  const importState = actor.flags?.swse?.stockDroidImport ?? null;
-  const conversionState = actor.flags?.swse?.stockDroidConversion ?? null;
+  const importState = actor.flags?.['foundryvtt-swse']?.stockDroidImport ?? null;
+  const conversionState = actor.flags?.['foundryvtt-swse']?.stockDroidConversion ?? null;
   // PHASE 4 — Converted-System Reconciliation.
-  const reconciliationState = actor.flags?.swse?.stockDroidReconciliation ?? null;
+  const reconciliationState = actor.flags?.['foundryvtt-swse']?.stockDroidReconciliation ?? null;
   const itemList = typeof actor.items?.contents !== 'undefined' ? actor.items.contents : Array.from(actor.items ?? []);
   const stockAttackContracts = itemList
-    .filter(item => item?.flags?.swse?.stockDroidAttack)
+    .filter(item => item?.flags?.['foundryvtt-swse']?.stockDroidAttack)
     .map(item => ({
       itemId: item.id,
       name: item.name,
-      publishedAttackTotal: item.flags.swse.stockDroidAttack.publishedAttackTotal ?? null,
-      mode: item.flags.swse.stockDroidAttack.mode ?? null,
-      sourceStatblock: item.flags.swse.stockDroidAttack.sourceStatblock === true
+      publishedAttackTotal: item.flags['foundryvtt-swse'].stockDroidAttack.publishedAttackTotal ?? null,
+      mode: item.flags['foundryvtt-swse'].stockDroidAttack.mode ?? null,
+      sourceStatblock: item.flags['foundryvtt-swse'].stockDroidAttack.sourceStatblock === true
     }));
 
   return {

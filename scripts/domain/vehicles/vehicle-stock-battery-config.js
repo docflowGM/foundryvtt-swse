@@ -35,4 +35,4 @@ export function validateStockBatteryConfig(config, group, sourceEntryKey) {
   if (!Number.isInteger(config.weaponCount) || !establishPublishedBattery({ gunners: config.gunners, weaponCount: config.weaponCount }).ok) return fail(BATTERY_CONFIG_REASONS.COUNT_INVALID);
   return { ok: true };
 }
-export const readStockBatteryConfigs = vehicle => vehicle?.flags?.swse?.[STOCK_BATTERY_CONFIG_FLAG] ?? vehicle?.getFlag?.('swse', STOCK_BATTERY_CONFIG_FLAG) ?? {};
+export const readStockBatteryConfigs = vehicle => vehicle?.flags?.['foundryvtt-swse']?.[STOCK_BATTERY_CONFIG_FLAG] ?? vehicle?.getFlag?.('foundryvtt-swse', STOCK_BATTERY_CONFIG_FLAG) ?? {};

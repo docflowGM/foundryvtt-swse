@@ -20,6 +20,7 @@
 
 import { ActorEngine } from '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js';
 import { swseLogger } from '/systems/foundryvtt-swse/scripts/utils/logger.js';
+import { withFollowerSlotLock } from '/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-lock.js';
 import {
   isFollowerSlotOccupied,
   resolveFollowerSlotReservation,
@@ -178,6 +179,25 @@ export class FollowerSlotService {
   static _inFlightGrants = new Map();
 
   /**
+   * Locked read-modify-write of the owner's followerSlots (PKG-E3, F-NPC-001). The ONLY sanctioned way for non-hook code to change slots: the current array is
+   * read INSIDE the per-owner lock (never from a stale caller snapshot), `mutator(currentSlots)` returns the next array (or null/undefined for "no change"),
+   * and the write goes through ActorEngine. Do not call this from inside another follower-slot lock for the same owner (the lock is not re-entrant).
+   * No GM check here: callers keep their own authority rules (owner player flows exist, e.g. minion creation).
+   * @returns {Promise<{changed:boolean, slots:Array}>}
+   */
+  static async mutateFollowerSlots(ownerActor, mutator, { source = 'FollowerSlotService.mutateFollowerSlots' } = {}) {
+    if (!ownerActor || typeof mutator !== 'function') throw new Error('mutateFollowerSlots requires an owner actor and a mutator function');
+    return withFollowerSlotLock(ownerActor.id, async () => {
+      const raw = ownerActor.getFlag?.(SYSTEM_ID, FOLLOWER_SLOTS_FLAG);
+      const current = Array.isArray(raw) ? raw : [];
+      const next = await mutator(current);
+      if (!Array.isArray(next)) return { changed: false, slots: current };
+      await ActorEngine.updateActor(ownerActor, { [`flags.${SYSTEM_ID}.${FOLLOWER_SLOTS_FLAG}`]: next }, { source });
+      return { changed: true, slots: next };
+    });
+  }
+
+  /**
    * Grant a new, empty, GM-manual follower slot to an owner Actor.
    *
    * @param {Actor} ownerActor
@@ -212,7 +232,12 @@ export class FollowerSlotService {
     return grantPromise;
   }
 
-  static async _grantManualFollowerSlotInternal(ownerActor, options = {}) {
+  // F-NPC-001: the read-modify-write of followerSlots runs under the per-owner FIFO lock shared with the createItem/deleteItem/progression reactions.
+  static _grantManualFollowerSlotInternal(ownerActor, options = {}) {
+    return withFollowerSlotLock(ownerActor?.id, () => this._grantManualFollowerSlotLocked(ownerActor, options));
+  }
+
+  static async _grantManualFollowerSlotLocked(ownerActor, options = {}) {
     const currentSlots = Array.isArray(ownerActor.getFlag?.(SYSTEM_ID, FOLLOWER_SLOTS_FLAG))
       ? ownerActor.getFlag(SYSTEM_ID, FOLLOWER_SLOTS_FLAG)
       : [];
@@ -248,7 +273,11 @@ export class FollowerSlotService {
     if (!ownerActor || !slotId) {
       throw new Error('revokeManualFollowerSlot requires an owner Actor and a slot id.');
     }
+    // F-NPC-001: serialized with every other followerSlots read-modify-write for this owner
+    return withFollowerSlotLock(ownerActor.id, () => this._revokeManualFollowerSlotLocked(ownerActor, slotId, options));
+  }
 
+  static async _revokeManualFollowerSlotLocked(ownerActor, slotId, options = {}) {
     const currentSlots = Array.isArray(ownerActor.getFlag?.(SYSTEM_ID, FOLLOWER_SLOTS_FLAG))
       ? ownerActor.getFlag(SYSTEM_ID, FOLLOWER_SLOTS_FLAG)
       : [];

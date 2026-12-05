@@ -109,7 +109,7 @@ export function buildVehicleCatalogListing(sourceActors) {
   const seen = new Set(), issues = [], entries = [];
   const counts = { priced: 0, 'not-for-sale': 0, ambiguous: 0, absent: 0 };
   for (const a of sourceActors) {
-    const record = a?.flags?.swse?.universalVehicleSource?.source;
+    const record = a?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source;
     const key = record?.identity?.sourceEntryKey;
     if (!key) { issues.push('MISSING_SOURCE_IDENTITY'); continue; }
     if (seen.has(key)) { issues.push('DUPLICATE_SOURCE_IDENTITY:' + key); continue; }

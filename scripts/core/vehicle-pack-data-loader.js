@@ -48,7 +48,7 @@ function normalizeIndexEntry(doc,packName,pack){
     srStatus:sys.vehiclePublishedShieldStatus,
     cl:sys.challengeLevel??'',cost:sys.cost??'',
     speed:sys.vehicleMovementRaw??'',
-    economics:doc.flags?.swse?.universalVehicleSource?.source?.economics??null,
+    economics:doc.flags?.['foundryvtt-swse']?.universalVehicleSource?.source?.economics??null,
     searchText:lower([doc.name,category,book,page,key,spec.label,sys.size,crew,cargo].join(' ')),
     raw:doc
   };
@@ -73,7 +73,7 @@ export class VehiclePackDataLoader {
         'system.size','system.vehicleCrewLabel','system.vehicleCrewCount',
         'system.vehiclePublishedCargo','system.vehiclePublishedConsumables',
         'system.vehicleMovementRaw','system.challengeLevel','system.cost',
-        'flags.swse.universalVehicleSource.source.economics'
+        'flags.foundryvtt-swse.universalVehicleSource.source.economics'
       ]});
       for(const doc of getVehicleCompendiumIndexEntries(index)){
         const entry=normalizeIndexEntry(doc,name,pack);
@@ -94,7 +94,7 @@ export class VehiclePackDataLoader {
     const pack=game?.packs?.get(packId(entry.packName));
     if(!pack)throw new Error('UNIVERSAL_VEHICLE_PACK_MISSING: '+entry.packName);
     const doc=await pack.getDocument(entry.documentId);
-    const sourceKey=doc?.flags?.swse?.canonicalPublication?.sourceEntryKey;
+    const sourceKey=doc?.flags?.['foundryvtt-swse']?.canonicalPublication?.sourceEntryKey;
     if(!doc||sourceKey!==entry.sourceEntryKey||doc.type!=='vehicle')
       throw new Error('UNIVERSAL_VEHICLE_DOCUMENT_MISMATCH: '+entry.sourceEntryKey);
     return doc;

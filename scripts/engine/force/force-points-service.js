@@ -117,10 +117,10 @@ export class ForcePointsService {
     if (!actor) return 5;
 
     // Check persistent flags (once unlocked, never downgrades)
-    const hasBase7 = actor.getFlag?.('swse', 'hasBase7FP');
+    const hasBase7 = actor.getFlag?.('foundryvtt-swse', 'hasBase7FP');
     if (hasBase7) return 7;
 
-    const hasBase6 = actor.getFlag?.('swse', 'hasPrestigeFPBonus');
+    const hasBase6 = actor.getFlag?.('foundryvtt-swse', 'hasPrestigeFPBonus');
     if (hasBase6) return 6;
 
     // Check current classes for prestige markers
@@ -276,7 +276,7 @@ export class ForcePointsService {
         if (!['block', 'deflect'].includes(talent) || domain !== 'skill.useTheForce') return reject('A reaction Force Point must enhance the Use the Force check that activates Block or Deflect');
         const verdict = verifyAttackEventRecord({ defender: actor, attackerId: claim.attackerId, eventId: claim.id, reactionKey: talent, allowConsumed: true });
         if (!verdict.valid) return reject(`Reaction event not verified: ${verdict.message}`);
-        const priorLedger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+        const priorLedger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
         if ((priorLedger.receipts ?? []).some(r => r.reactionEventId === claim.id && ['committed', 'finalized'].includes(r.state))) {
           return reject('A Force Point was already spent on this attack reaction');
         }
@@ -303,7 +303,7 @@ export class ForcePointsService {
       const item = Array.from(actor.items ?? []).find(i => i.id === context.targetItemInstanceId);
       const power = useKind === 'recover-one-force-power';
       if (!item || (power ? !['force-power', 'lightsaber-form-power'].includes(item.type) : item.type !== 'maneuver') ||
-          item.system?.discarded !== true || item.flags?.swse?.temptation) {
+          item.system?.discarded !== true || item.flags?.['foundryvtt-swse']?.temptation) {
         // Canonical suite state only (system.discarded); a Temptation power (FUCG p.85) can never be recovered.
         return reject('A specific owned spent suite instance is required for recovery');
       }
@@ -311,7 +311,7 @@ export class ForcePointsService {
       // Never accept a caller's verifiedDamageEvent boolean as proof.
       // The damage owner must persist an eligible, matching event receipt.
       // Until that consumer is cut over, death-rescue spending fails closed.
-      const event = actor.getFlag?.('swse', 'forceDeathRescueEvent');
+      const event = actor.getFlag?.('foundryvtt-swse', 'forceDeathRescueEvent');
       if (!context.sourceEventId || event?.id !== context.sourceEventId ||
           event?.actorId !== actor.id || event?.state !== 'eligible') {
         return reject('Actor-owned lethal damage event receipt required');
@@ -333,7 +333,7 @@ export class ForcePointsService {
         if (!contractEval.valid) return reject(contractEval.message);
         timing = contractEval.actionCost;
         if (contractEval.eventKey) {
-          const ledger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+          const ledger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
           if ((ledger.receipts ?? []).some(r => r.reactionEventId === contractEval.eventKey && ['committed', 'finalized'].includes(r.state))) {
             return reject('A Force Point was already spent on this triggering event for this ability');
           }
@@ -378,7 +378,7 @@ export class ForcePointsService {
           return reject('This Force Point use is not permitted off turn');
         }
       }
-      const journal = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+      const journal = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
       // Core p.146 (owner ruling FP-RD-005): avoiding death is allowed even if a
       // Force Point was already spent this round. It bypasses only the check
       // against PRIOR counted spends; the rescue is still recorded as counted,
@@ -389,7 +389,7 @@ export class ForcePointsService {
       }
     }
 
-    const journal = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+    const journal = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
     if (context.requestId && (journal.receipts ?? []).some(r => r.requestId === context.requestId)) {
       return reject('Force Point request identifier has already been used');
     }

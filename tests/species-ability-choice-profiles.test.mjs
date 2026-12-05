@@ -38,7 +38,7 @@ const step = () => { const s = Object.create(SpeciesStep.prototype); s._selected
   assert.deepEqual(racial(actor), { str: 0, dex: -2, con: 0, int: 2, wis: 2, cha: 0 }, 'female set replaces the male set (no stacking)');
   await quiet(() => selectSpecies(actor, 'Devaronian', null, { strict: true, abilityChoice: { id: 'female', label: 'Female', mods: options[1].mods } }));
   assert.deepEqual(racial(actor), { str: 0, dex: -2, con: 0, int: 2, wis: 2, cha: 0 }, 'idempotent');
-  assert.equal(actor.flags.swse.speciesTraitIds.includes('conditional-bonus-feat'), true);
+  assert.equal(actor.flags['foundryvtt-swse'].speciesTraitIds.includes('conditional-bonus-feat'), true);
 
   // Existing actors that recorded the legacy variant still restore it unchanged.
   const legacy = makeActor();

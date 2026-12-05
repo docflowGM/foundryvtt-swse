@@ -27,6 +27,20 @@
 
 import { SWSELogger as swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import WeaponsEngine from "/systems/foundryvtt-swse/scripts/engine/combat/weapons-engine.js";
+import { resolveAttackBonus, resolveDamageBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
+
+// F-ACT-001: the tooltip reads the canonical resolvers directly (these used to be WeaponsEngine pass-through getters, whose import of combat-roll-math
+// closed a ModifierEngine/WeaponsEngine/combat-roll-math import cycle). Identical math to actual attack and damage rolls.
+const attackBreakdown = (actor, weapon) => {
+  if (!actor || !weapon || weapon.type !== 'weapon') return { total: 0, components: {} };
+  const result = resolveAttackBonus(actor, weapon);
+  return { total: result.total, components: result.components };
+};
+const damageBreakdown = (actor, weapon) => {
+  if (!actor || !weapon || weapon.type !== 'weapon') return { total: 0, components: {} };
+  const result = resolveDamageBonus(actor, weapon);
+  return { total: result.total, components: result.components };
+};
 import { TooltipRegistry } from "/systems/foundryvtt-swse/scripts/ui/discovery/tooltip-registry.js";
 
 export class WeaponTooltip {
@@ -48,7 +62,7 @@ export class WeaponTooltip {
    * @returns {{title: string, body: string}}
    */
   static getAttackBreakdownContent(actor, weapon) {
-    const breakdown = WeaponsEngine.getAttackBonusBreakdown(actor, weapon);
+    const breakdown = attackBreakdown(actor, weapon);
     const modifiers = this._getModifiersForTarget(actor, 'attack.bonus');
 
     let lines = [];
@@ -85,7 +99,7 @@ export class WeaponTooltip {
    * @returns {{title: string, body: string}}
    */
   static getDamageBreakdownContent(actor, weapon) {
-    const breakdown = WeaponsEngine.getDamageBonusBreakdown(actor, weapon);
+    const breakdown = damageBreakdown(actor, weapon);
     const modifiers = this._getModifiersForTarget(actor, 'damage.melee');
     const properties = this._getWeaponPropertyEffects(weapon);
 
@@ -129,7 +143,7 @@ export class WeaponTooltip {
    * @deprecated Use getAttackBreakdownContent instead
    */
   static getAttackBreakdown(actor, weapon) {
-    const breakdown = WeaponsEngine.getAttackBonusBreakdown(actor, weapon);
+    const breakdown = attackBreakdown(actor, weapon);
     const modifiers = this._getModifiersForTarget(actor, 'attack.bonus');
 
     return {
@@ -147,7 +161,7 @@ export class WeaponTooltip {
    * @deprecated Use getDamageBreakdownContent instead
    */
   static getDamageBreakdown(actor, weapon) {
-    const breakdown = WeaponsEngine.getDamageBonusBreakdown(actor, weapon);
+    const breakdown = damageBreakdown(actor, weapon);
     const modifiers = this._getModifiersForTarget(actor, 'damage.melee');
     const properties = this._getWeaponPropertyEffects(weapon);
 

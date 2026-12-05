@@ -1,7 +1,7 @@
 /**
  * Phase 4E P0: one source-aware, read-only vehicle Actor boundary.
  *
- * The published record in flags.swse.universalVehicleSource.source is the
+ * The published record in flags.foundryvtt-swse.universalVehicleSource.source is the
  * publication claim; it is never an authorization to install or fire weapons.
  * This module has no Foundry globals and can be used in Node tests.
  */
@@ -118,8 +118,8 @@ function inspect(document, data) {
   // a canonical claim in the initialized Document, or vice versa.
   const docSystem = raw?.system ?? document?.system ?? {};
   const inputSystem = data?.system ?? {};
-  const docFlags = raw?.flags?.swse ?? document?.flags?.swse ?? {};
-  const inputFlags = data?.flags?.swse ?? {};
+  const docFlags = raw?.flags?.['foundryvtt-swse'] ?? document?.flags?.['foundryvtt-swse'] ?? {};
+  const inputFlags = data?.flags?.['foundryvtt-swse'] ?? {};
   const hasClaim = [docFlags, inputFlags].some(f =>
     own(f, 'canonicalPublication') || own(f, 'universalVehicleSource')) ||
     [docSystem, inputSystem].some(s => fieldsWithClaims.some(k => own(s, k)));
@@ -176,7 +176,7 @@ export function classifyVehicleActorSource(document, data = undefined, options =
   }
   // A supplied swse canonical-claim payload must be complete. An omitted
   // half of provenance cannot be inherited from a different creation surface.
-  if (object(data?.flags?.swse) &&
+  if (object(data?.flags?.['foundryvtt-swse']) &&
       (own(view.inputFlags, 'canonicalPublication') || own(view.inputFlags, 'universalVehicleSource')) &&
       (!own(view.inputFlags, 'canonicalPublication') || !own(view.inputFlags, 'universalVehicleSource')))
     issue(errors, 'INCOMPLETE_CREATION_PROVENANCE');
@@ -270,7 +270,7 @@ export function getVehicleRuntimeProjection(actor) {
 
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
   const sys = raw.system ?? {};
-  const record = raw.flags.swse.universalVehicleSource.source;
+  const record = raw.flags['foundryvtt-swse'].universalVehicleSource.source;
   const shield = record.defenses?.shieldRating;
   const fieldStates = record.fieldStates ?? {};
   const state = (path, value) => getVehiclePublishedFieldState(
@@ -320,7 +320,7 @@ export function getVehicleRuntimeProjection(actor) {
 }
 
 function installedShieldRating(flags, key) {
-  const { entries } = readCertifiedInstallations({ swse: flags }, key);
+  const { entries } = readCertifiedInstallations({ 'foundryvtt-swse': flags }, key);
   return entries.reduce((m, e) => (EFFECTS[e.catalogId]?.kind === 'shield' ? Math.max(m, EFFECTS[e.catalogId].value) : m), 0);
 }
 

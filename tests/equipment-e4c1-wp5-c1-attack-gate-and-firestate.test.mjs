@@ -35,7 +35,7 @@ const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id 
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((name, i) => ({ id: `pf${i}`, type: 'feat', name, flags: {}, system: {} }));
 const makeActor = (weapons, extra = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...weapons]),
     system: { species: 'Human', size: 'Medium', bab: 6, level: 6, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'simple', 'advanced-melee'] },
     ...extra,
@@ -43,7 +43,7 @@ const makeActor = (weapons, extra = {}) => {
   for (const w of weapons) w.actor = actor;
   return actor;
 };
-const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 
 // ---- counters: every expenditure / roll / write / message ------------------------------------------------------------------------------------
 const c = { ammo: 0, rolls: 0, chat: 0, econ: 0, itemWrites: 0 };
@@ -73,8 +73,8 @@ for (const [label, make, re] of [
   ['A3: STOWED', () => F.weaponItem('p3', { key: F.PISTOL_KEY }), /not verified ready \(stowed\)/],
   ['A4: declared READIED that fails verification (nonexistent appendage)', () => pistol('p4', { appendageIds: ['natural-arm-9'] }), /not verified ready/],
   ['A4b: declared READIED with no chosen grip', () => pistol('p4b', { wielded: null }), /not verified ready/],
-  ['A4c: legacy equipped flag only', () => ({ id: 'p4c', type: 'weapon', name: 'x', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { equipped: true } }), /not verified ready/],
-  ['A4d: uncertified natural/integrated weapon identity', () => pistol('p4d', { flags: { swse: { isNaturalWeapon: true } } }), /not verified ready/],
+  ['A4c: legacy equipped flag only', () => ({ id: 'p4c', type: 'weapon', name: 'x', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { equipped: true } }), /not verified ready/],
+  ['A4d: uncertified natural/integrated weapon identity', () => pistol('p4d', { flags: { 'foundryvtt-swse': { isNaturalWeapon: true } } }), /not verified ready/],
 ]) {
   const w = make(); const a = makeActor([w]);
   zero(); assert.equal(await A_.rollAttack(a, w, opts), null); refusedBy(re); noEffect();
@@ -91,19 +91,19 @@ for (const [label, make, re] of [
 {
   const w = pistol('p6'); const a = makeActor([w]);
   const entry = J.addPreparedEntry([], { requestId: 'r1', intentDigest: fingerprintIntent('i'), planDigest: fingerprintIntent('p'), items: [{ id: 'p6', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'READIED' } }], spend: { state: 'pending', actionType: 'move' } });
-  a.flags.swse.equipmentTxn = J.toStored(entry);
+  a.flags['foundryvtt-swse'].equipmentTxn = J.toStored(entry);
   zero(); assert.equal(await A_.rollAttack(a, w, opts), null); refusedBy(/equipment-transaction|not verified ready/); noEffect();
   zero(); assert.equal(await narrated(a, w), null); noEffect();
-  a.flags.swse.equipmentTxn = { schemaVersion: 1, entries: 'garbage' };
+  a.flags['foundryvtt-swse'].equipmentTxn = { schemaVersion: 1, entries: 'garbage' };
   zero(); assert.equal(await A_.rollAttack(a, w, opts), null); noEffect();
-  a.flags.swse.equipmentTxn = J.toStored(J.transitionEntry(J.transitionEntry(entry, 'r1', 'APPLIED'), 'r1', 'FINALIZED'));
+  a.flags['foundryvtt-swse'].equipmentTxn = J.toStored(J.transitionEntry(J.transitionEntry(entry, 'r1', 'APPLIED'), 'r1', 'FINALIZED'));
   zero(); assert.ok(await A_.rollAttack(a, w, opts), 'a FINALIZED journal releases the gate');
   ok('A6: an unresolved or unreadable equipment journal fails closed; FINALIZED releases it');
 }
 {
   const a = makeActor([]); const virt = Unarmed.buildVirtualUnarmedWeapon(a);
   { const g = A_.checkAttackSourceReadiness(a, virt); assert.equal(g.ok, true); assert.equal(g.path, 'virtual-unarmed'); assert.equal(g.source, virt); }
-  const forged = pistol('p7', { flags: { swse: { virtual: true, unarmed: true } }, posture: 'STOWED', purpose: null, appendageIds: [], wielded: null }); const fa = makeActor([forged]);
+  const forged = pistol('p7', { flags: { 'foundryvtt-swse': { virtual: true, unarmed: true } }, posture: 'STOWED', purpose: null, appendageIds: [], wielded: null }); const fa = makeActor([forged]);
   assert.equal(A_.checkAttackSourceReadiness(fa, forged).ok, false, 'an owned Item cannot claim the virtual exception by carrying its markers');
   zero(); await A_.rollAttack(a, virt, opts);
   assert.ok(!notes.warn.some((m) => /cannot attack:/.test(m)), 'the virtual strike is not refused by the readiness gate');
@@ -126,12 +126,12 @@ for (const [label, make, re] of [
   for (const flagOpts of [{ isVehicleAttack: true }, { vehicle: true }, { vehicleActor: { id: 'v', type: 'vehicle', items: col([]) } }, { vehicleActor: a }]) {
     zero(); assert.equal(await A_.rollAttack(a, w, { ...opts, ...flagOpts }), null, JSON.stringify(Object.keys(flagOpts))); noEffect();
   }
-  const veh = { id: 'veh1', type: 'vehicle', name: 'Ship', items: col([]), system: {}, flags: { swse: {} } };
-  const gun = { id: 'gun1', type: 'weapon', name: 'Turbolaser', flags: { swse: {} }, system: {} }; veh.items.push(gun); gun.actor = veh;
+  const veh = { id: 'veh1', type: 'vehicle', name: 'Ship', items: col([]), system: {}, flags: { 'foundryvtt-swse': {} } };
+  const gun = { id: 'gun1', type: 'weapon', name: 'Turbolaser', flags: { 'foundryvtt-swse': {} }, system: {} }; veh.items.push(gun); gun.actor = veh;
   assert.equal(A_.checkAttackSourceReadiness(veh, gun, { abstractCrewQuality: 'average' }).path, 'vehicle-routed-weapon', 'a routed vehicle weapon keeps its existing vehicle attack path (routing evidence only)');
   const gunner = makeActor([]); gunner.id = 'gunner';
   assert.equal(A_.checkAttackSourceReadiness(gunner, gun, { vehicleActor: veh }).path, 'vehicle-routed-weapon', 'crew attacking with the vehicle-owned weapon keeps the crew path');
-  const orphan = { id: 'gun2', type: 'weapon', name: 'Fake Turbolaser', flags: { swse: {} }, system: {} };
+  const orphan = { id: 'gun2', type: 'weapon', name: 'Fake Turbolaser', flags: { 'foundryvtt-swse': {} }, system: {} };
   assert.equal(A_.checkAttackSourceReadiness(gunner, orphan, { vehicleActor: veh }).ok, false, 'a vehicle weapon the vehicle does not own is not exempt');
   const src = (await import('node:fs')).readFileSync(new URL('../scripts/combat/rolls/attack-readiness-gate.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   const gateBody = src.slice(src.indexOf('export function checkAttackSourceReadiness'), src.indexOf('function refuseUnreadyAttack'));
@@ -174,15 +174,15 @@ function pausedPersistence({ refreshMemory }) {
 }
 const coordinatorChangesGrip = (w) => {
   w.system.weaponPosture = 'READIED'; w.system.weaponOccupancy = { schemaVersion: 1, purpose: 'wield', appendageIds: ['natural-arm-1', 'natural-arm-2'] };
-  w.flags.swse.fireState = { ...w.flags.swse.fireState, wielded: 'two-handed' };
+  w.flags['foundryvtt-swse'].fireState = { ...w.flags['foundryvtt-swse'].fireState, wielded: 'two-handed' };
 };
 const finalCheck = (a, w) => {
   const r = CR.getWeaponReadiness(a, w);
-  assert.equal(w.flags.swse.fireState.wielded, 'two-handed', 'the coordinator-owned grip survives');
+  assert.equal(w.flags['foundryvtt-swse'].fireState.wielded, 'two-handed', 'the coordinator-owned grip survives');
   assert.equal(r.grip.requiredHands != null, true); assert.equal(r.ready, true, 'readiness reflects the combined authoritative state');
 };
 const blade = (id, fire = {}) => F.readiedWeapon(id, { key: 'weapon-vibroblade', wielded: 'one-handed', appendageIds: ['natural-arm-1'] });
-const withFire = (w, extra) => { w.flags.swse.fireState = { v: 1, wielded: 'one-handed', ...extra }; return w; };
+const withFire = (w, extra) => { w.flags['foundryvtt-swse'].fireState = { v: 1, wielded: 'one-handed', ...extra }; return w; };
 
 for (const refreshMemory of [true, false]) {
   const tag = refreshMemory ? 'document refreshed by the write' : 'in-memory Item NOT refreshed by the write';
@@ -191,17 +191,17 @@ for (const refreshMemory of [true, false]) {
     const w = blade('b1'); const a = makeActor([w]); const pp = pausedPersistence({ refreshMemory });
     const done = FS.setStockState(a, w, 'extended', { free: true });
     await pp.atBarrier; coordinatorChangesGrip(w); pp.release(); const res = await done;
-    assert.equal(res.ok, true); assert.equal(w.flags.swse.fireState.stock, 'extended', 'the authorized update survives');
-    assert.deepEqual(Object.keys(pp.patches[0][0]).filter((k) => k !== '_id').sort(), ['flags.swse.fireState.stock'], 'only the owned field is persisted');
+    assert.equal(res.ok, true); assert.equal(w.flags['foundryvtt-swse'].fireState.stock, 'extended', 'the authorized update survives');
+    assert.deepEqual(Object.keys(pp.patches[0][0]).filter((k) => k !== '_id').sort(), ['flags.foundryvtt-swse.fireState.stock'], 'only the owned field is persisted');
     finalCheck(a, w);
   }
   // clearReload
   {
     const w = withFire(blade('b2'), { needsReload: true, other: 'keep' }); const a = makeActor([w]); const pp = pausedPersistence({ refreshMemory });
     const done = FS.clearReload(a, w);
-    await pp.atBarrier; coordinatorChangesGrip(w); w.flags.swse.fireState.concurrent = 'kept'; pp.release(); await done;
-    assert.ok(!w.flags.swse.fireState.needsReload, 'the reload clear survives'); assert.equal(w.flags.swse.fireState.other, 'keep');
-    assert.equal(w.flags.swse.fireState.concurrent, 'kept', 'an unrelated concurrent field is not reverted');
+    await pp.atBarrier; coordinatorChangesGrip(w); w.flags['foundryvtt-swse'].fireState.concurrent = 'kept'; pp.release(); await done;
+    assert.ok(!w.flags['foundryvtt-swse'].fireState.needsReload, 'the reload clear survives'); assert.equal(w.flags['foundryvtt-swse'].fireState.other, 'keep');
+    assert.equal(w.flags['foundryvtt-swse'].fireState.concurrent, 'kept', 'an unrelated concurrent field is not reverted');
     finalCheck(a, w);
   }
   // commitFired (reload-required weapon)
@@ -210,9 +210,9 @@ for (const refreshMemory of [true, false]) {
     const rt = (await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js'));
     const runtime = rt.resolveAttackWeaponRuntime(w, {});
     const done = FS.commitFired(a, w, runtime, {}, []);
-    await pp.atBarrier; w.flags.swse.fireState = { ...w.flags.swse.fireState, wielded: 'two-handed', concurrent: 'kept' }; w.system.weaponOccupancy = { schemaVersion: 1, purpose: 'wield', appendageIds: ['natural-arm-1', 'natural-arm-2'] }; pp.release(); await done;
-    assert.equal(w.flags.swse.fireState.needsReload, true, 'the fired-shot record survives');
-    assert.equal(w.flags.swse.fireState.wielded, 'two-handed'); assert.equal(w.flags.swse.fireState.concurrent, 'kept');
+    await pp.atBarrier; w.flags['foundryvtt-swse'].fireState = { ...w.flags['foundryvtt-swse'].fireState, wielded: 'two-handed', concurrent: 'kept' }; w.system.weaponOccupancy = { schemaVersion: 1, purpose: 'wield', appendageIds: ['natural-arm-1', 'natural-arm-2'] }; pp.release(); await done;
+    assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true, 'the fired-shot record survives');
+    assert.equal(w.flags['foundryvtt-swse'].fireState.wielded, 'two-handed'); assert.equal(w.flags['foundryvtt-swse'].fireState.concurrent, 'kept');
     assert.ok(!Object.keys(pp.patches[0][0]).some((k) => /wielded/.test(k)), 'the write never names the grip');
   }
   // primePreparedAttack
@@ -222,9 +222,9 @@ for (const refreshMemory of [true, false]) {
     const rt = (await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js'));
     const runtime = rt.resolveAttackWeaponRuntime(w, {});
     const done = FS.primePreparedAttack(a, w, runtime, {});
-    await pp.atBarrier; w.flags.swse.fireState = { ...w.flags.swse.fireState, wielded: 'two-handed', concurrent: 'kept' }; pp.release(); const res = await done;
-    assert.equal(res.ok, true, JSON.stringify(res)); assert.ok(w.flags.swse.fireState.primed, 'the priming survives');
-    assert.equal(w.flags.swse.fireState.wielded, 'two-handed'); assert.equal(w.flags.swse.fireState.concurrent, 'kept');
+    await pp.atBarrier; w.flags['foundryvtt-swse'].fireState = { ...w.flags['foundryvtt-swse'].fireState, wielded: 'two-handed', concurrent: 'kept' }; pp.release(); const res = await done;
+    assert.equal(res.ok, true, JSON.stringify(res)); assert.ok(w.flags['foundryvtt-swse'].fireState.primed, 'the priming survives');
+    assert.equal(w.flags['foundryvtt-swse'].fireState.wielded, 'two-handed'); assert.equal(w.flags['foundryvtt-swse'].fireState.concurrent, 'kept');
     globalThis.game.combat = null;
   }
   ok(`B1 (${tag}): persistOwned, clearReload, commitFired and primePreparedAttack keep a concurrent coordinator grip change and unrelated fields while their own update survives`);
@@ -235,17 +235,17 @@ for (const refreshMemory of [true, false]) {
   ActorEngine.updateOwnedItems = async () => { throw new Error('write rejected'); };
   const warn = console.warn; console.warn = () => {};
   try {
-    const w = blade('f1'); const a = makeActor([w]); const before = JSON.stringify(w.flags.swse.fireState ?? null);
+    const w = blade('f1'); const a = makeActor([w]); const before = JSON.stringify(w.flags['foundryvtt-swse'].fireState ?? null);
     const res = await FS.setStockState(a, w, 'extended', { free: true });
-    assert.equal(JSON.stringify(w.flags.swse.fireState ?? null), before, 'best-effort failure: the in-memory Item does not claim the update'); assert.notEqual(w.flags.swse.fireState?.stock, 'extended');
+    assert.equal(JSON.stringify(w.flags['foundryvtt-swse'].fireState ?? null), before, 'best-effort failure: the in-memory Item does not claim the update'); assert.notEqual(w.flags['foundryvtt-swse'].fireState?.stock, 'extended');
     assert.equal(res.state?.stock === 'extended', false);
     const w2 = withFire(blade('f2'), { needsReload: true }); const a2 = makeActor([w2]);
-    await FS.clearReload(a2, w2); assert.equal(w2.flags.swse.fireState.needsReload, true, 'a failed reload-clear leaves the stored fact');
+    await FS.clearReload(a2, w2); assert.equal(w2.flags['foundryvtt-swse'].fireState.needsReload, true, 'a failed reload-clear leaves the stored fact');
     const w3 = F.readiedWeapon('f3', { key: 'weapon-micro-grenade-launcher', wielded: 'one-handed', appendageIds: ['natural-arm-1'] }); const a3 = makeActor([w3]);
     const strict = await FS.setSizeTreatment(a3, w3, 'Small');
     assert.equal(strict.ok, false); assert.ok(['persist-failed', 'no-size-treatment', 'size-not-allowed'].includes(strict.reason), strict.reason);
     const h = F.readiedWeapon('f4', { key: 'unmapped::Darkstick', wielded: 'one-handed', appendageIds: ['natural-arm-1'] });
-    assert.ok(!h.flags.swse.fireState?.heldTogetherIds);
+    assert.ok(!h.flags['foundryvtt-swse'].fireState?.heldTogetherIds);
   } finally { console.warn = warn; }
   ok('B2: a rejected write never leaves the in-memory Item claiming it was stored (best-effort keeps its established tolerance; strict operations still report persist-failed)');
 }
@@ -255,7 +255,7 @@ for (const refreshMemory of [true, false]) {
   const d = FS.fireStateDeltaFor({ v: 1, wielded: 'one-handed', stock: 'retracted', gone: 1 }, { v: 1, wielded: 'two-handed', stock: 'extended' });
   assert.deepEqual(d, { set: { stock: 'extended' }, unset: ['gone'], initialize: false });
   assert.deepEqual(FS.fireStateUpdateFor({ v: 1, wielded: 'one-handed' }, { v: 1, wielded: 'two-handed' }), {});
-  assert.deepEqual(FS.fireStateUpdateFor(null, { stock: 'extended' }), { 'flags.swse.fireState.stock': 'extended', 'flags.swse.fireState.v': 1 });
+  assert.deepEqual(FS.fireStateUpdateFor(null, { stock: 'extended' }), { 'flags.foundryvtt-swse.fireState.stock': 'extended', 'flags.foundryvtt-swse.fireState.v': 1 });
   ok('B3: the delta names only FireStateStore-owned changed keys (never the grip, never the whole record)');
 }
 

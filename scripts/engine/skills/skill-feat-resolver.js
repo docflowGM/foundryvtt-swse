@@ -7,8 +7,8 @@
  * the skill use being attempted or to the roll that was just produced.
  */
 
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
@@ -451,12 +451,11 @@ export class SkillFeatResolver {
       </div>
     `;
 
-    await createChatMessage({
-      user: game.user?.id,
-      speaker: ChatMessage.getSpeaker({ actor }),
+    await SWSEChat.postHTML({
+      actor,
       content,
       rolls: [newRoll.toJSON()],
-      flags: { swse: { skillReroll: true, sourceName, skillKey, outcome, originalTotal, finalTotal } }
+      flags: { 'foundryvtt-swse': { skillReroll: true, sourceName, skillKey, outcome, originalTotal, finalTotal } }
     });
 
     return { actor, message, skillKey, sourceName, originalTotal, newRoll, finalTotal, outcome };

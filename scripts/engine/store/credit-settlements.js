@@ -7,7 +7,7 @@
  */
 import { normalizeCredits } from "/systems/foundryvtt-swse/scripts/utils/credit-normalization.js";
 import { LedgerService } from "/systems/foundryvtt-swse/scripts/engine/store/ledger-service.js";
-import { deriveTransactionType, emitCommitted, normalizeTransactionRecord, legSummary } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
+import { deriveTransactionType, emitCommitted, normalizeTransactionRecord, legSummary, findTransactionByIdempotencyKey } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-helpers.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { restoreVerified } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-recovery.js";
@@ -18,7 +18,8 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
       amount = 0,
       reason = '',
       transactionContext = 'store-credit-adjustment',
-      audit = {}
+      audit = {},
+      idempotencyKey = null
     } = context;
 
     const {
@@ -42,6 +43,27 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
     const normalizedAmount = normalizeCredits(amount);
     if (!Number.isFinite(normalizedAmount) || normalizedAmount === 0) {
       return { success: false, transactionId, error: 'Credit adjustment amount must be a non-zero number' };
+    }
+
+    // Durable hold (D-3, conservative): while the ledger needs reconciliation only GM contexts may adjust this wallet; automatic settlements are refused, not guessed.
+    const GM_CONTEXTS = new Set(['gm-credit-adjustment', 'store-rollback-reconciliation', 'sheet-credit-adjustment']);
+    if (freshActor.flags?.['foundryvtt-swse']?.ledgerReconciliation?.required === true && !GM_CONTEXTS.has(transactionContext)) {
+      return { success: false, transactionId, reconciliationRequired: true, error: 'This wallet has an unresolved ledger inconsistency; a GM must reconcile it before automatic credit settlements resume.' };
+    }
+
+    // Durable idempotency (D-3): a request carrying a key that is already recorded on this actor's ledger is a duplicate. It returns the original outcome and
+    // writes nothing, so a retried or double-delivered request (including from another client, once the first has committed) never pays twice.
+    if (idempotencyKey !== null) {
+      if (typeof idempotencyKey !== 'string' || !idempotencyKey.trim() || idempotencyKey.length > 200) {
+        return { success: false, transactionId, error: 'idempotencyKey must be a non-empty string of at most 200 characters' };
+      }
+      const prior = findTransactionByIdempotencyKey(freshActor, idempotencyKey);
+      if (prior) {
+        if (prior.context !== transactionContext || Number(prior.amount) !== normalizedAmount) {
+          return { success: false, transactionId, error: 'idempotencyKey was already used for a different credit adjustment', idempotencyConflict: true };
+        }
+        return { success: true, transactionId: prior.id, error: null, duplicate: true, idempotencyKey, creditsBefore: prior.creditsBefore, creditsAfter: prior.creditsAfter, amount: normalizedAmount };
+      }
     }
 
     const lockKey = `${freshActor.id}:${transactionContext}:credit-adjustment`;
@@ -86,6 +108,7 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
             userName: game?.user?.name ?? null,
             reason,
             source,
+            ...(idempotencyKey !== null ? { idempotencyKey } : {}),
             audit: {
               ...audit,
               reason,
@@ -125,6 +148,16 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
         source: `${source}.${transactionContext}`
       });
 
+      // Post-commit read-back: the write succeeded, but if the committed document does not show this ledger entry with this balance another writer interleaved
+      // (a lost update across clients). It cannot be undone safely (a restore would revert the other writer), so it is reported for GM reconciliation.
+      const committed = game?.actors?.get?.(freshActor.id) || freshActor;
+      const committedEntry = committed?.flags?.['foundryvtt-swse']?.transactions?.[transactionId];
+      const reconcileRequired = !committedEntry || LedgerService.getCurrentCredits(committed) !== creditsAfter;
+      if (reconcileRequired) {
+        swseLogger.warn('TransactionEngine: committed state differs from the applied adjustment (concurrent writer suspected); GM ledger reconciliation required', { transactionId, expectedCredits: creditsAfter });
+        await engine.markLedgerReconciliationRequired?.(committed, 'committed balance differs from the applied adjustment', { transactionId, expectedCredits: creditsAfter, committedCredits: LedgerService.getCurrentCredits(committed) });
+      }
+
       swseLogger.info('TransactionEngine: Credit adjustment complete', {
         transactionId,
         context: transactionContext,
@@ -140,7 +173,7 @@ export async function executeCreditAdjustmentImpl(engine, context = {}, options 
         success: true
       }));
 
-      return { success: true, transactionId, error: null, creditsBefore, creditsAfter, amount: normalizedAmount, ...(presentationError ? { presentationError } : {}) };
+      return { success: true, transactionId, error: null, creditsBefore, creditsAfter, amount: normalizedAmount, ...(reconcileRequired ? { reconcileRequired: true } : {}), ...(presentationError ? { presentationError } : {}) };
     } catch (error) {
       swseLogger.error('TransactionEngine: Credit adjustment failed', {
         transactionId,

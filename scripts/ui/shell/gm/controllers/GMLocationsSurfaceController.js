@@ -853,7 +853,7 @@ export class GMLocationsSurfaceController {
       try { document = await fromUuid(`Compendium.${pack}.${id}`); } catch (_err) { document = null; }
     }
 
-    const flagSeedId = String(document?.getFlag?.('swse', 'locationSeedId') || document?.flags?.swse?.locationSeedId || document?.flags?.swse?.locationSeed?.id || '').trim();
+    const flagSeedId = String(document?.getFlag?.('foundryvtt-swse', 'locationSeedId') || document?.flags?.['foundryvtt-swse']?.locationSeedId || document?.flags?.['foundryvtt-swse']?.locationSeed?.id || '').trim();
     if (flagSeedId && LocationRegistryService.getLibrarySeed(flagSeedId)) return flagSeedId;
 
     const name = String(document?.name || payload.name || '').trim().toLowerCase();

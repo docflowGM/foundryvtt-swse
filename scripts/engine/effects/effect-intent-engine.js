@@ -862,7 +862,7 @@ function categoryToTarget(intent = {}) {
 
 function getNestedFlag(effect = {}, scope = SWSE_EFFECT_FLAG_SCOPE, key = SWSE_EFFECT_INTENT_KEY) {
   const flags = effect?.flags ?? {};
-  return flags?.[scope]?.[key] ?? flags?.swse?.[key] ?? effect?.system?.swseEffect ?? null;
+  return flags?.[scope]?.[key] ?? flags?.['foundryvtt-swse']?.[key] ?? effect?.system?.swseEffect ?? null;
 }
 
 
@@ -916,7 +916,7 @@ function parseRoundDuration(value = '') {
 function getLifecycleFlag(effect = {}) {
   const flags = effect?.flags ?? {};
   return flags?.[SWSE_EFFECT_FLAG_SCOPE]?.[SWSE_EFFECT_LIFECYCLE_KEY]
-    ?? flags?.swse?.[SWSE_EFFECT_LIFECYCLE_KEY]
+    ?? flags?.['foundryvtt-swse']?.[SWSE_EFFECT_LIFECYCLE_KEY]
     ?? null;
 }
 

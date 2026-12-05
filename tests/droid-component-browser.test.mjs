@@ -15,7 +15,7 @@ const { buildDroidComponentBrowser, statusOf } = await import('../scripts/sheets
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const hand = (i) => ({ id: 'hand', instanceId: `inst-h${i}`, locationId: `slot-${i}`, installed: true, enabled: true });
 const ledger = (rows) => Object.fromEntries(rows.map((r) => [`${r.id}--${r.instanceId}`, { ...r, category: 'appendage', slot: 'appendage' }]));
-const droid = (system, items = []) => ({ id: 'd1', type: 'droid', name: 'Unit', items, system: { droidSystems: { size: 'medium' }, ...system }, flags: { swse: {} } });
+const droid = (system, items = []) => ({ id: 'd1', type: 'droid', name: 'Unit', items, system: { droidSystems: { size: 'medium' }, ...system }, flags: { 'foundryvtt-swse': {} } });
 const browse = (actor, opts = { canOpenGarage: true }) => buildDroidComponentBrowser(actor, new DroidSystemsResolver(actor).resolve(), opts);
 const by = (b, pred) => b.entries.filter(pred);
 

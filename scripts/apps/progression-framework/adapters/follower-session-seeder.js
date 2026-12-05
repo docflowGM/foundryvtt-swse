@@ -135,7 +135,7 @@ export async function seedFollowerSession(session, ownerActor, slotId = null, ex
       slotTalentItemId: targetSlot.talentItemId,
       slotTalentTreeId: targetSlot.talentTreeId || null,
       templateChoices: targetSlot.templateChoices || [],
-      templateType: existingFollower?.system?.progression?.followerTemplate || existingFollower?.flags?.swse?.follower?.templateType || null,
+      templateType: existingFollower?.system?.progression?.followerTemplate || existingFollower?.flags?.['foundryvtt-swse']?.follower?.templateType || null,
       speciesName: profile?.speciesName || existingFollower?.system?.race || null,
       persistentChoices,
       existingFollowerId: existingFollower?.id || null,

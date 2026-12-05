@@ -4,7 +4,7 @@ import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
 // Store V2 catalog and pricing: a Store purchase creates the COMPENDIUM record the listing came from (canonical identity, effects, full
-// system data) -- never the normalized store listing, which silently drops `flags` (flags.swse.canonicalWeapon) -- and the price the Store
+// system data) -- never the normalized store listing, which silently drops `flags` (flags.foundryvtt-swse.canonicalWeapon) -- and the price the Store
 // displays, puts in the cart and charges is one calculation (base system.cost x GM markup x GM discount). Real pack records
 // (packs/*.db, generated from data/canonical), the real normalizer / pricing / checkout plan builder / weapon runtime / Modification V2
 // catalog. Transaction safety (insufficient credits, double click, rollback, H7 cost validation) is covered by ti2-commerce-integrity.
@@ -59,7 +59,7 @@ const GEAR = record('equipment-tools', (d) => d.system?.cost > 0);
 {
   for (const [label, raw] of [['document', asDocument(PISTOL, 'weapons-pistols')]]) {
     const owned = buy(listing(raw));
-    assert.equal(owned.flags?.swse?.canonicalWeapon?.identityKey, 'weapon-blaster-pistol', `${label}: canonical weapon identity kept`);
+    assert.equal(owned.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey, 'weapon-blaster-pistol', `${label}: canonical weapon identity kept`);
     assert.deepEqual(owned.system, PISTOL.system, `${label}: the full canonical system data`);
     assert.equal(owned.type, 'weapon'); assert.equal(owned.name, 'Blaster Pistol');
     assert.equal(owned._stats?.compendiumSource, `Compendium.foundryvtt-swse.weapons-pistols.${PISTOL._id}`, `${label}: provenance`);

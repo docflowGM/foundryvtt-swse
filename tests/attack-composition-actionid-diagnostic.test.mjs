@@ -60,7 +60,7 @@ const makeActor = ({ bab = 7, str = 2, itemList = [], effects = [] } = {}) => ({
 const meleeWeapon = () => ({ id: 'w-melee', name: 'Vibro Axe', type: 'weapon', system: { weaponCategory: 'melee', proficiency: 'simple', damage: '2d6' } });
 const competenceAttackEffect = (value) => ({
   id: 'effect-competence-attack', name: 'Inspiring Presence', disabled: false, origin: null,
-  flags: { swse: { effectIntent: {
+  flags: { 'foundryvtt-swse': { effectIntent: {
     application: 'always', activeState: 'enabled', scope: 'self', operation: 'increase', category: 'attack', target: '',
     amount: value, bonusType: 'competence', duration: '', transfer: true, filterType: 'all', filterValue: '',
     conditions: [], note: ''

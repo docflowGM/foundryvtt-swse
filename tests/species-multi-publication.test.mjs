@@ -57,15 +57,15 @@ const EXPECT = {
 };
 const sameSet = (a, b) => assert.deepEqual([...a].sort(), [...b].sort());
 const racialOf = a => Object.fromEntries(Object.entries(a.system.attributes).map(([k, v]) => [k, v.racial]).filter(([, v]) => v));
-const rerollsOf = a => (a.flags.swse.speciesRerolls ?? []).map(r => r.target);
-const passivesOf = a => Object.keys(a.flags.swse.speciesPassiveBonuses ?? {});
+const rerollsOf = a => (a.flags['foundryvtt-swse'].speciesRerolls ?? []).map(r => r.target);
+const passivesOf = a => Object.keys(a.flags['foundryvtt-swse'].speciesPassiveBonuses ?? {});
 
 async function observe(name, variant, actor = makeActor()) {
   const { ctx } = await selectSpecies(actor, name, variant);
   const d = await computeDefenses(actor);
   return {
     actor, ctx, racial: racialOf(actor), size: actor.system.size, speed: actor.system.speed, langs: ctx.ledger.languages.automatic,
-    traits: actor.flags.swse.speciesTraitIds, rerolls: rerollsOf(actor), passives: passivesOf(actor),
+    traits: actor.flags['foundryvtt-swse'].speciesTraitIds, rerolls: rerollsOf(actor), passives: passivesOf(actor),
     def: ['fortitude', 'reflex', 'will'].map(k => d[k].flagBonus + d[k].modifierBonus),
     grants: ctx.traits.filter(t => t.classification === 'grant').map(t => t.id),
   };

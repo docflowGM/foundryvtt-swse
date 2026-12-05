@@ -75,7 +75,7 @@ async function postReceiptOnce(kind, transactionId, actor, receipt) {
       actor,
       receipt: { ...receipt, actor, transactionId },
       whisper: ownerWhisper(actor),
-      flags: { swse: { storeReceiptProjection: true, receiptKind: kind } }
+      flags: { 'foundryvtt-swse': { storeReceiptProjection: true, receiptKind: kind } }
     });
   } catch (err) {
     postedKeys.delete(key);

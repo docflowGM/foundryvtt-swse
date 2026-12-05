@@ -275,7 +275,7 @@ function collectJsonStatblocks() {
 }
 
 function actorSourceKind(actor, packPath) {
-  const profileKind = actor.system?.npcProfile?.kind ?? actor.system?.npcType ?? actor.flags?.swse?.import?.templateType ?? actor.flags?.['foundryvtt-swse']?.templateType;
+  const profileKind = actor.system?.npcProfile?.kind ?? actor.system?.npcType ?? actor.flags?.['foundryvtt-swse']?.import?.templateType ?? actor.flags?.['foundryvtt-swse']?.templateType;
   if (profileKind) return String(profileKind);
   if (/beasts\.db$/.test(packPath)) return 'beast-pack';
   if (/droids\.db$/.test(packPath)) return 'droid-pack';
@@ -305,7 +305,7 @@ function collectActorPacks() {
       }
 
       const sourceKind = actorSourceKind(actor, packPath);
-      const rawStatblock = actor.flags?.swse?.import?.raw ?? actor.flags?.['foundryvtt-swse']?.originalStatblock ?? null;
+      const rawStatblock = actor.flags?.['foundryvtt-swse']?.import?.raw ?? actor.flags?.['foundryvtt-swse']?.originalStatblock ?? null;
       if (rawStatblock && typeof rawStatblock === 'object') {
         records.push(...collectFromStatblock(rawStatblock, {
           sourcePath: packPath,
@@ -317,12 +317,12 @@ function collectActorPacks() {
       for (const item of asArray(actor.items)) {
         if (item?.type !== 'weapon') continue;
         const system = item.system ?? {};
-        const raw = clean(item.flags?.swse?.import?.raw ?? system.description ?? item.name);
+        const raw = clean(item.flags?.['foundryvtt-swse']?.import?.raw ?? system.description ?? item.name);
         const row = classifyWeapon(raw || item.name, {
           sourcePath: packPath,
           sourceKind,
           actor: actor.name,
-          sourceBook: normalizeBook(actor.system?.source?.book ?? actor.flags?.swse?.sourceBook ?? extractReferenceBook(JSON.stringify(rawStatblock ?? {}))),
+          sourceBook: normalizeBook(actor.system?.source?.book ?? actor.flags?.['foundryvtt-swse']?.sourceBook ?? extractReferenceBook(JSON.stringify(rawStatblock ?? {}))),
           attackKind: system.weaponType ?? system.category ?? 'embedded-weapon'
         });
         row.embeddedItemName = item.name;

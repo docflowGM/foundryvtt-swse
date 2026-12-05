@@ -19,24 +19,24 @@
  * ACTOR SCHEMA CHANGES (from Phase 3):
  * - system.species: string - canonical species name
  * - system.speciesMovement: object - structured movement modes {walk, swim, fly, hover, glide, burrow, climb}
- * - flags.swse.speciesUuid: string - compendium UUID for re-resolution
- * - flags.swse.speciesSource: string - content source for audit
- * - flags.swse.speciesFeatsRequired: number - entitlements ref
- * - flags.swse.speciesBonusSpeed: number - movement bonus
- * - flags.swse.speciesTraitIds: array - trait IDs for prerequisites
- * - flags.swse.speciesTraits: object - trait metadata for visibility
- * - flags.swse.speciesLanguages: array - species-granted languages
- * - flags.swse.speciesPassiveBonuses: object - passive bonus registry
- * - flags.swse.speciesRerolls: array - reroll rights registration
- * - flags.swse.speciesImmunities: array - immunity metadata { key, label, sourceTrait, notes }
- * - flags.swse.speciesResistances: array - resistance metadata { key, label, sourceTrait, value, notes }
+ * - flags.foundryvtt-swse.speciesUuid: string - compendium UUID for re-resolution
+ * - flags.foundryvtt-swse.speciesSource: string - content source for audit
+ * - flags.foundryvtt-swse.speciesFeatsRequired: number - entitlements ref
+ * - flags.foundryvtt-swse.speciesBonusSpeed: number - movement bonus
+ * - flags.foundryvtt-swse.speciesTraitIds: array - trait IDs for prerequisites
+ * - flags.foundryvtt-swse.speciesTraits: object - trait metadata for visibility
+ * - flags.foundryvtt-swse.speciesLanguages: array - species-granted languages
+ * - flags.foundryvtt-swse.speciesPassiveBonuses: object - passive bonus registry
+ * - flags.foundryvtt-swse.speciesRerolls: array - reroll rights registration
+ * - flags.foundryvtt-swse.speciesImmunities: array - immunity metadata { key, label, sourceTrait, notes }
+ * - flags.foundryvtt-swse.speciesResistances: array - resistance metadata { key, label, sourceTrait, value, notes }
  *
  * NATURAL WEAPON ITEM FLAGS (identification):
- * - flags.swse.isNaturalWeapon: true - marks as natural weapon
- * - flags.swse.speciesGranted: true - species-managed item
- * - flags.swse.sourceSpecies: string - which species granted it
- * - flags.swse.alwaysArmed: true - always counts as armed
- * - flags.swse.autoEquipped: true - auto-equip on materialization
+ * - flags.foundryvtt-swse.isNaturalWeapon: true - marks as natural weapon
+ * - flags.foundryvtt-swse.speciesGranted: true - species-managed item
+ * - flags.foundryvtt-swse.sourceSpecies: string - which species granted it
+ * - flags.foundryvtt-swse.alwaysArmed: true - always counts as armed
+ * - flags.foundryvtt-swse.autoEquipped: true - auto-equip on materialization
  *
  * ARCHITECTURE:
  * applyCanonicalSpeciesToActor(actor, pendingContext)
@@ -154,7 +154,7 @@ export async function applyCanonicalSpeciesToActor(actor, pendingContext) {
         .flatMap(t => t.grants || [])
         .filter(g => g.grantType === 'feat' && g.target && Array.isArray(g.requirements) && g.requirements.length)
         .map(g => ({ name: g.target, requirements: g.requirements.map(r => ({ ...r })), frequency: g.frequency, species: pendingContext.identity.name, grantKey: grantKeyForFeats }));
-      mutations['flags.swse.deferredSpeciesBonusFeats'] = deferredFeats;
+      mutations['flags.foundryvtt-swse.deferredSpeciesBonusFeats'] = deferredFeats;
     }
 
     // PHASE 11: Source-aware reconciliation (revoke the previous species/variant grant,
@@ -163,7 +163,7 @@ export async function applyCanonicalSpeciesToActor(actor, pendingContext) {
     const reconciliation = reconcileSpeciesGrant({
       grantKey,
       plan: mutations,
-      manifest: actor.flags?.swse?.speciesGrantManifest ?? null,
+      manifest: actor.flags?.['foundryvtt-swse']?.speciesGrantManifest ?? null,
       actorState: { skills: actor.system?.skills, conBase: actor.system?.attributes?.con?.base },
       items: Array.from(actor.items || []),
       speciesName: pendingContext.identity.name,
@@ -224,22 +224,22 @@ function _materializeSpeciesIdentity(actor, pendingContext) {
 
   // Store variant profile, if selected.
   if (selectedVariant?.id) {
-    mutations['flags.swse.speciesVariant'] = selectedVariant;
+    mutations['flags.foundryvtt-swse.speciesVariant'] = selectedVariant;
     mutations['system.speciesVariant'] = selectedVariant;
   }
 
   // Record which published within-profile option was chosen (restoration / reopening); the racial scores hold its modifiers.
   if (pendingContext.identity?.abilityChoice?.id) {
-    mutations['flags.swse.speciesAbilityChoice'] = { id: pendingContext.identity.abilityChoice.id, label: pendingContext.identity.abilityChoice.label ?? null };
+    mutations['flags.foundryvtt-swse.speciesAbilityChoice'] = { id: pendingContext.identity.abilityChoice.id, label: pendingContext.identity.abilityChoice.label ?? null };
   }
 
   // Store UUID if available (for later re-resolution)
   if (pendingContext.identity.doc?.uuid) {
-    mutations['flags.swse.speciesUuid'] = pendingContext.identity.doc.uuid;
+    mutations['flags.foundryvtt-swse.speciesUuid'] = pendingContext.identity.doc.uuid;
   }
 
   // Store full species source for audit/tracing
-  mutations['flags.swse.speciesSource'] = speciesSource;
+  mutations['flags.foundryvtt-swse.speciesSource'] = speciesSource;
 
   const speciesRules = pendingContext.metadata?.speciesRules || pendingContext.ledger?.rules || {};
   const droidBuilder = speciesRules.droidBuilder || pendingContext.metadata?.droidBuilder || null;
@@ -256,15 +256,15 @@ function _materializeSpeciesIdentity(actor, pendingContext) {
   // instead of normal no-CON droids, so keep CON unless the species explicitly says noConstitution.
   if (speciesName.toLowerCase() === 'droid' || speciesName.toLowerCase().includes('droid') || droidBuilder?.speciesActsAsDroid) {
     mutations['system.isDroid'] = !!speciesRules.noConstitution || droidBuilder?.mode === 'replica-droid' || speciesName.toLowerCase() === 'droid';
-    mutations['flags.swse.speciesActsAsDroid'] = true;
+    mutations['flags.foundryvtt-swse.speciesActsAsDroid'] = true;
   }
   if (speciesRules.noConstitution) {
     mutations['system.attributes.con.base'] = 0;
     mutations['system.attributes.con.racial'] = 0;
-    mutations['flags.swse.noConstitutionFromSpecies'] = true;
+    mutations['flags.foundryvtt-swse.noConstitutionFromSpecies'] = true;
   }
   if (speciesRules.retainsConstitution) {
-    mutations['flags.swse.retainsConstitutionInDroidShell'] = true;
+    mutations['flags.foundryvtt-swse.retainsConstitutionInDroidShell'] = true;
   }
 
   return mutations;
@@ -353,11 +353,11 @@ function _materializeLanguages(actor, pendingContext) {
   if (languages.length > 0) {
     // Store in flags for now - sheet integration handles system.languages
     // This marks them as species-granted for later differentiation
-    mutations['flags.swse.speciesLanguages'] = languages;
+    mutations['flags.foundryvtt-swse.speciesLanguages'] = languages;
   }
   const understandOnly = pendingContext.ledger?.languages?.understands || [];
   if (understandOnly.length > 0) {
-    mutations['flags.swse.speciesLanguageRestrictions'] = Object.fromEntries(understandOnly.map(name => [name, 'understand-only']));
+    mutations['flags.foundryvtt-swse.speciesLanguageRestrictions'] = Object.fromEntries(understandOnly.map(name => [name, 'understand-only']));
   }
 
   return mutations;
@@ -410,7 +410,7 @@ function _materializeSenses(actor, pendingContext) {
 
   // Store in flags if any senses exist
   if (allSenses.length > 0) {
-    mutations['flags.swse.speciesSenses'] = allSenses;
+    mutations['flags.foundryvtt-swse.speciesSenses'] = allSenses;
   }
 
   return mutations;
@@ -447,7 +447,7 @@ function _materializeEnvironment(actor, pendingContext) {
     }
 
     if (deduped.length > 0) {
-      mutations['flags.swse.speciesEnvironment'] = deduped;
+      mutations['flags.foundryvtt-swse.speciesEnvironment'] = deduped;
     }
   }
 
@@ -468,12 +468,12 @@ function _materializeEntitlements(actor, pendingContext) {
   // featsRequired is computed per RAW (Human gets 2, others get 1, NPC+1, Droid 0)
   // Store this for reference but let progression handle actual feat selection
   if (entitlements.featsRequired !== undefined) {
-    mutations['flags.swse.speciesFeatsRequired'] = entitlements.featsRequired;
+    mutations['flags.foundryvtt-swse.speciesFeatsRequired'] = entitlements.featsRequired;
   }
 
   // Bonus speed (if any - movement modes beyond standard 6)
   if (entitlements.bonusSpeed && entitlements.bonusSpeed !== 0) {
-    mutations['flags.swse.speciesBonusSpeed'] = entitlements.bonusSpeed;
+    mutations['flags.foundryvtt-swse.speciesBonusSpeed'] = entitlements.bonusSpeed;
   }
 
   // Phase 10A: Bonus trained skills (specific/always grants).
@@ -489,7 +489,7 @@ function _materializeEntitlements(actor, pendingContext) {
   }
 
   // Phase 10A: Bonus class skills (specific/always grants).
-  // Store as flags.swse.speciesBonusClassSkills for downstream consumption
+  // Store as flags.foundryvtt-swse.speciesBonusClassSkills for downstream consumption
   // and also set system.skills.<key>.classSkill = true on each named skill.
   const bonusClassSkillGrants = traits
     .filter(t => t.classification === 'grant' && t.source === 'bonusClassSkill')
@@ -498,7 +498,7 @@ function _materializeEntitlements(actor, pendingContext) {
 
   if (bonusClassSkillGrants.length > 0) {
     const classSkillTargets = bonusClassSkillGrants.map(g => g.target);
-    mutations['flags.swse.speciesBonusClassSkills'] = classSkillTargets;
+    mutations['flags.foundryvtt-swse.speciesBonusClassSkills'] = classSkillTargets;
     for (const skillKey of classSkillTargets) {
       mutations[`system.skills.${skillKey}.classSkill`] = true;
     }
@@ -542,22 +542,22 @@ function _materializeTraitFlags(actor, pendingContext) {
       id: 'primitive',
       type: 'special',
     };
-    mutations['flags.swse.primitiveSpecies'] = true;
-    mutations['flags.swse.suppressedClassProficiencies'] = speciesRules.suppressedClassProficiencies || [];
+    mutations['flags.foundryvtt-swse.primitiveSpecies'] = true;
+    mutations['flags.foundryvtt-swse.suppressedClassProficiencies'] = speciesRules.suppressedClassProficiencies || [];
   }
   if (speciesRules.droidBuilder) {
     traitIds.add('droid-builder-required');
-    mutations['flags.swse.droidBuilderSpecies'] = speciesRules.droidBuilder;
+    mutations['flags.foundryvtt-swse.droidBuilderSpecies'] = speciesRules.droidBuilder;
   }
 
   // Store all trait IDs for prerequisite visibility
   if (traitIds.size > 0) {
-    mutations['flags.swse.speciesTraitIds'] = Array.from(traitIds);
+    mutations['flags.foundryvtt-swse.speciesTraitIds'] = Array.from(traitIds);
   }
 
   // Store trait metadata
   if (Object.keys(traitFlags).length > 0) {
-    mutations['flags.swse.speciesTraits'] = traitFlags;
+    mutations['flags.foundryvtt-swse.speciesTraits'] = traitFlags;
   }
 
   return mutations;
@@ -595,7 +595,7 @@ function _materializePassiveBonuses(actor, pendingContext) {
 
   // Store passive bonuses for sheet/calculators to consume
   if (Object.keys(passiveBonuses).length > 0) {
-    mutations['flags.swse.speciesPassiveBonuses'] = passiveBonuses;
+    mutations['flags.foundryvtt-swse.speciesPassiveBonuses'] = passiveBonuses;
   }
 
   return mutations;
@@ -629,7 +629,7 @@ function _materializeRerolls(actor, pendingContext) {
 
   // Store reroll registry for roll hooks to consume
   if (rerolls.length > 0) {
-    mutations['flags.swse.speciesRerolls'] = rerolls;
+    mutations['flags.foundryvtt-swse.speciesRerolls'] = rerolls;
   }
 
   return mutations;
@@ -638,8 +638,8 @@ function _materializeRerolls(actor, pendingContext) {
 /**
  * Materialize species immunities and resistances as durable actor flags.
  *
- * Phase 10G: Metadata-only. Writes flags.swse.speciesImmunities and
- * flags.swse.speciesResistances. No mechanic enforcement — these flags
+ * Phase 10G: Metadata-only. Writes flags.foundryvtt-swse.speciesImmunities and
+ * flags.foundryvtt-swse.speciesResistances. No mechanic enforcement — these flags
  * exist for GM visibility, sheet display, and future consumer integration.
  *
  * Normalized entry schema:
@@ -688,10 +688,10 @@ function _materializeImmunities(actor, pendingContext) {
   }
 
   if (dedupedImmune.length > 0) {
-    mutations['flags.swse.speciesImmunities'] = dedupedImmune;
+    mutations['flags.foundryvtt-swse.speciesImmunities'] = dedupedImmune;
   }
   if (dedupedResistant.length > 0) {
-    mutations['flags.swse.speciesResistances'] = dedupedResistant;
+    mutations['flags.foundryvtt-swse.speciesResistances'] = dedupedResistant;
   }
 
   return mutations;
@@ -731,7 +731,7 @@ async function _materializeNaturalWeapons(actor, pendingContext) {
         source: 'species-natural-weapon',
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           isNaturalWeapon: true,
           speciesGranted: true,
           sourceSpecies: pendingContext.identity.name,
@@ -766,8 +766,8 @@ async function _materializeActivatedSpeciesAbilities(actor, pendingContext) {
     if (!ability?.id) continue;
     const abilityId = _slugifySpeciesAbility(ability.id);
     if (abilityId === 'rage') {
-      flags['flags.swse.hasRage'] = true;
-      flags['flags.swse.rageUnlocked'] = true;
+      flags['flags.foundryvtt-swse.hasRage'] = true;
+      flags['flags.foundryvtt-swse.rageUnlocked'] = true;
     }
     const actionType = String(ability.actionType || 'standard').toLowerCase().replace(/_/g, '-');
     const itemData = {
@@ -798,7 +798,7 @@ async function _materializeActivatedSpeciesAbilities(actor, pendingContext) {
         }
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           isSpeciesAbility: true,
           speciesGranted: true,
           sourceSpecies: ability.sourceSpecies || pendingContext.identity?.name || '',
@@ -818,8 +818,8 @@ async function _materializeActivatedSpeciesAbilities(actor, pendingContext) {
     itemsToCreate.push(itemData);
   }
 
-  if (abilities.length) flags['flags.swse.activeSpeciesAbilities'] = abilities;
-  if (reactionKeys.length) flags['flags.swse.speciesReactionKeys'] = reactionKeys;
+  if (abilities.length) flags['flags.foundryvtt-swse.activeSpeciesAbilities'] = abilities;
+  if (reactionKeys.length) flags['flags.foundryvtt-swse.speciesReactionKeys'] = reactionKeys;
   return { items: itemsToCreate, flags };
 }
 

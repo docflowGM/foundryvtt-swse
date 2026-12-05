@@ -43,9 +43,9 @@ function makeActor({ bab = 5, str = 2, dex = 4, species = '', feats = [], talent
     items: items(all), effects: [], getFlag() { return undefined; },
   };
 }
-const canon = (identityKey, system = {}) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey } } }, system });
+const canon = (identityKey, system = {}) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey } } }, system });
 const atk = (actor, weapon, ctx = {}) => resolveAttackBonus(actor, weapon, null, ctx);
-const exoticChoice = (identity, name = 'Weapon Proficiency') => ({ name, flags: { swse: { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: identity } } } } });
+const exoticChoice = (identity, name = 'Weapon Proficiency') => ({ name, flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: identity } } } } });
 
 // ---- 1-3: ordinary canonical weapon: group proficiency / -5 / system.proficient cannot erase it ----------------------------
 {
@@ -84,7 +84,7 @@ const exoticChoice = (identity, name = 'Weapon Proficiency') => ({ name, flags: 
   assert.equal(atk(makeActor({ feats: [exoticChoice('unmapped::Atlatl')] }), bow).components['Proficiency'], -5, 'wrong Exotic Weapon Proficiency stays -5');
   // legacy name-only actor data (pre-5C) still works as a compatibility fallback
   assert.equal(atk(makeActor({ feats: ['Exotic Weapon Proficiency (Bowcaster)'] }), bow).components['Proficiency'], undefined);
-  assert.equal(atk(makeActor({ feats: [{ name: 'Weapon Proficiency', flags: { swse: { choices: { weaponProficiency: { group: 'exotic', weapon: 'Bowcaster' } } } } }] }), bow).components['Proficiency'], undefined);
+  assert.equal(atk(makeActor({ feats: [{ name: 'Weapon Proficiency', flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { group: 'exotic', weapon: 'Bowcaster' } } } } }] }), bow).components['Proficiency'], undefined);
   const ent = rt.extractActorEntitlements(makeActor({ feats: [exoticChoice('weapon-bowcaster', 'Exotic Weapon Proficiency (Bowcaster)')] }));
   assert.ok(ent.exoticIdentities.has('weapon-bowcaster'));
   assert.equal(ent.exotic.size, 0, 'a canonical identity is never converted back into a name');
@@ -199,7 +199,7 @@ const exoticChoice = (identity, name = 'Weapon Proficiency') => ({ name, flags: 
   const npc = makeActor({ type: 'npc' });
   npc.flags = {}; npc.system.npcProfile = { mode: 'play' };
   const w = canon('weapon-blaster-pistol');
-  w.flags.swse.npc = { useFlat: true, flatAttackBonus: 9 };
+  w.flags['foundryvtt-swse'].npc = { useFlat: true, flatAttackBonus: 9 };
   const flat = atk(npc, w);
   assert.equal(flat.flags.npcFlat, true);
   assert.equal(flat.components['Proficiency'], undefined, 'published total already assumes proficiency');

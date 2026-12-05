@@ -1,7 +1,7 @@
 /**
  * Equipment state coordinator -- GM-LOCAL EXECUTION FOUNDATION (E4-C1 WP3-A, NOT CONVERGED).
  *
- * The one writer of `system.weaponPosture`, `system.weaponOccupancy` and the posture-relevant grip choice (`flags.swse.fireState.wielded`).
+ * The one writer of `system.weaponPosture`, `system.weaponOccupancy` and the posture-relevant grip choice (`flags.foundryvtt-swse.fireState.wielded`).
  * Callers submit an INTENT (stow / equip / ready with EXPLICIT appendages and grip); they never submit field updates. The coordinator creates no
  * game rule: physical occupancy, grips, species permissions and effective posture come from the E3 resolvers through the equipment-state reader,
  * the draw/holster action cost from resolveActionCost(), the spend from ActionEconomyConsumption. It never stows, selects hands or reassigns a
@@ -35,7 +35,7 @@ export const GM_LOCAL_CONTEXT = Object.freeze({ kind: 'gm-local-execution', remo
 export const INTENT_TYPES = Object.freeze(['stow', 'equip', 'ready', 'ready-ignite']);
 export const GRIPS = Object.freeze(['one-handed', 'two-handed']);
 /** Field paths the coordinator may write on a weapon Item. Nothing else is ever sent. */
-export const OWNED_PATHS = Object.freeze(['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fireState.wielded', 'flags.swse.fireState.v']);
+export const OWNED_PATHS = Object.freeze(['system.weaponPosture', 'system.weaponOccupancy', 'flags.foundryvtt-swse.fireState.wielded', 'flags.foundryvtt-swse.fireState.v']);
 /**
  * Activation fields written ONLY by the combined `ready-ignite` intent (the published single-Swift Draw & Ignite). They are included in the same
  * journaled, verified, spend-last transaction as the posture record because igniting a drawn blade and drawing it are one action: two separately
@@ -146,7 +146,7 @@ async function defaultWriteItems(actor, updates) {
 }
 async function defaultWriteJournal(actor, stored) {
   const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
-  return ActorEngine.updateActor(actor, { 'flags.swse.equipmentTxn': stored }, { meta: { guardKey: 'EquipmentStateCoordinator.journal' } });
+  return ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.equipmentTxn': stored }, { meta: { guardKey: 'EquipmentStateCoordinator.journal' } });
 }
 async function defaultResolveActionCost(actor, item, direction) {
   const { resolveActionCost } = await import('/systems/foundryvtt-swse/scripts/engine/feats/action-speed-runtime-patches.js');
@@ -450,7 +450,7 @@ export async function executeEquipmentIntent(actor, request, options = {}, deps)
 
 async function runExecution(actor, request, intent, ctx, ledger, deps) {
   // ---- duplicate / identity binding: durable journal first, then the local ledger. A duplicate is never executed again. ----
-  const journal = readJournal(actor.flags?.swse?.equipmentTxn);
+  const journal = readJournal(actor.flags?.['foundryvtt-swse']?.equipmentTxn);
   const journaled = journal.status === JOURNAL_STATUS.VALID ? findEntry(journal.entries, ctx.requestId) : null;
   if (journaled) {
     if (journaled.intentDigest !== ctx.intentDigest) return outcomeOf(OUTCOME.REQUEST_ID_CONFLICT, ctx, { issues: [issue('request-id-reused-with-different-intent', 'blocking', 'This request id is already journaled for a different intent.')] });
@@ -578,7 +578,7 @@ export async function inspectEquipmentTransaction(actor, requestId, deps) {
   if (!actor || typeof actor !== 'object') throw new EquipmentIntentError('INVALID_ACTOR', 'actor must be an Actor-like object');
   if (!nonEmpty(requestId)) throw new EquipmentIntentError('INVALID_REQUEST', 'requestId must be a non-empty string');
   const d = readDeps(deps);
-  const journal = readJournal(actor.flags?.swse?.equipmentTxn);
+  const journal = readJournal(actor.flags?.['foundryvtt-swse']?.equipmentTxn);
   if (journal.status === JOURNAL_STATUS.INVALID) return deepFreeze({ found: false, journalStatus: journal.status, issues: journal.issues });
   const entry = findEntry(journal.entries, requestId);
   if (!entry) return deepFreeze({ found: false, journalStatus: journal.status, issues: [] });
@@ -648,7 +648,7 @@ export async function reconcileEquipmentTransaction(actor, requestId, options = 
 }
 
 async function runReconcile(actor, requestId, options, deps, base) {
-  const journal = readJournal(actor.flags?.swse?.equipmentTxn);
+  const journal = readJournal(actor.flags?.['foundryvtt-swse']?.equipmentTxn);
   if (journal.status === JOURNAL_STATUS.INVALID) return deepFreeze({ ...base, status: RECONCILE_STATUS.JOURNAL_UNREADABLE, issues: journal.issues });
   const entry = findEntry(journal.entries, requestId);
   if (!entry) return deepFreeze({ ...base, status: RECONCILE_STATUS.NOT_FOUND });

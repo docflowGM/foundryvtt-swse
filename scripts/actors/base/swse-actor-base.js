@@ -21,7 +21,7 @@
  */
 
 /** Coordinator-owned and retired weapon state paths (system.weaponPosture/weaponOccupancy, equip aliases, legacy grip booleans, the grip choice). */
-const WEAPON_STATE_KEYS = /^(system\.(weaponPosture|weaponOccupancy|equipped|isEquipped|readied|dualWielded|wieldedTwoHanded)(\.|$)|system\.equippable(\.equipped)?$|system\.equippable\.equipped$|flags\.swse\.equipped$|flags\.swse\.fireState\.wielded$)/;
+const WEAPON_STATE_KEYS = /^(system\.(weaponPosture|weaponOccupancy|equipped|isEquipped|readied|dualWielded|wieldedTwoHanded)(\.|$)|system\.equippable(\.equipped)?$|system\.equippable\.equipped$|flags\.foundryvtt-swse\.equipped$|flags\.foundryvtt-swse\.fireState\.wielded$)/;
 
 export class SWSEActorBase extends Actor {
   /* -------------------------------------------------------------------------- */
@@ -351,7 +351,9 @@ export class SWSEActorBase extends Actor {
       // PHASE 5: ActorEngine is REQUIRED. No fallback to direct update.
       // Failure here indicates a critical module loading issue that must be fixed.
       const ActorEngine = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js").then(m => m.ActorEngine);
-      await ActorEngine.updateActor(this, { 'system.forcePoints.value': newValue });
+      // F-ACT-010: the typed Force Point ledger (ActorEngine.gainForcePoints -> ForcePointsService.calcGain) owns gains; this no longer writes the
+      // untyped system.forcePoints.value path itself. `regained` is already clamped to the pool, so max > 0 here.
+      await ActorEngine.gainForcePoints(this, regained);
     }
 
     return {
@@ -435,47 +437,6 @@ export class SWSEActorBase extends Actor {
   /* -------------------------------------------------------------------------- */
   /* FLAG COMPATIBILITY                                                         */
   /* -------------------------------------------------------------------------- */
-
-  /**
-   * Get actor flag with backwards-compatibility for 'swse' scope.
-   *
-   * @param {string} scope
-   * @param {string} key
-   * @returns {*}
-   */
-  getFlag(scope, key) {
-    if (scope === 'swse') {
-      const val = super.getFlag('foundryvtt-swse', key);
-      if (val !== undefined) {return val;}
-      return this.flags?.swse?.[key];
-    }
-    return super.getFlag(scope, key);
-  }
-
-  /**
-   * Set actor flag with backwards-compatibility for 'swse' scope.
-   *
-   * @param {string} scope
-   * @param {string} key
-   * @param {*} value
-   * @returns {Promise<Actor>}
-   */
-  async setFlag(scope, key, value) {
-    if (scope === 'swse') {scope = 'foundryvtt-swse';}
-    return super.setFlag(scope, key, value);
-  }
-
-  /**
-   * Unset actor flag with backwards-compatibility for 'swse' scope.
-   *
-   * @param {string} scope
-   * @param {string} key
-   * @returns {Promise<Actor>}
-   */
-  async unsetFlag(scope, key) {
-    if (scope === 'swse') {scope = 'foundryvtt-swse';}
-    return super.unsetFlag(scope, key);
-  }
 
   /* -------------------------------------------------------------------------- */
   /* ACTION EXECUTION (Stubs - Implemented in SWSEV2BaseActor)                  */

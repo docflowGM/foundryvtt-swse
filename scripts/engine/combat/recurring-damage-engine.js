@@ -2,7 +2,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
 import { DamageEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-engine.js";
 
 const TURN_TICK_HOOKS = ["combatTurn", "combatTurnChange"];
-const FLAG_PATH = "flags.swse.pendingRecurringDamage";
+const FLAG_PATH = "flags.foundryvtt-swse.pendingRecurringDamage";
 
 function asArray(value) {
   if (Array.isArray(value)) return value;
@@ -45,8 +45,8 @@ function actorFromCombatHook(...args) {
 }
 
 function getPending(actor = null) {
-  return Array.isArray(actor?.flags?.swse?.pendingRecurringDamage)
-    ? [...actor.flags.swse.pendingRecurringDamage]
+  return Array.isArray(actor?.flags?.['foundryvtt-swse']?.pendingRecurringDamage)
+    ? [...actor.flags['foundryvtt-swse'].pendingRecurringDamage]
     : [];
 }
 

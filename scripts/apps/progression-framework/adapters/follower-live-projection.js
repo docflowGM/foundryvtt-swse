@@ -1,6 +1,6 @@
 /**
  * Live follower projection (V2 realignment 3N, finding F-PAT-001/F-NPC-007).
- * Formerly installed at runtime on FollowerSubtypeAdapter.prototype by scripts/patches/follower-progression-live-state-hotfix.js; moved verbatim.
+ * Formerly installed at runtime on FollowerSubtypeAdapter.prototype by scripts/patches/follower-hooks.js (registerFollowerLiveStateReconciliation); moved verbatim.
  * `projected` is the base adapter's projection; returns it enriched with the derived follower state (abilities, languages, defenses, hp).
  */
 import { deriveFollowerStateForApply, getFollowerDerivationContext } from './follower-deriver.js';

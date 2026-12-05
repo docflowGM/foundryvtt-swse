@@ -30,10 +30,10 @@ function isPlaceholderNpcActorName(value) {
 
 function resolveBeastImportName(source = {}, data = {}) {
     return String(
-        source?.flags?.swse?.beastData?.name
+        source?.flags?.['foundryvtt-swse']?.beastData?.name
         ?? source?.flags?.['foundryvtt-swse']?.beastData?.name
         ?? source?.system?.beastData?.name
-        ?? data?.flags?.swse?.beastData?.name
+        ?? data?.flags?.['foundryvtt-swse']?.beastData?.name
         ?? data?.flags?.['foundryvtt-swse']?.beastData?.name
         ?? data?.system?.beastData?.name
         ?? ''
@@ -85,7 +85,7 @@ export function registerActorHooks() {
         if (userId !== undefined && userId !== game.user?.id) return; // reconcile (a write) only on the originating client
         if (options?.meta?.guardKey === 'species-conditional-reconciliation') return;
         if (!_touchesRelevantDomains(changes)) return;
-        if (!actor?.flags?.swse?.deferredSpeciesBonusFeats?.length) return;
+        if (!actor?.flags?.['foundryvtt-swse']?.deferredSpeciesBonusFeats?.length) return;
         setTimeout(() => {
             SpeciesConditionalGrantResolver.reconcile(actor).catch((err) => {
                 SWSELogger.warn(`[SpeciesGrants] Reconciliation error for ${actor?.name}:`, err);
@@ -268,13 +268,13 @@ async function handleItemCreate(item, options, userId) {
     // Handle Starship Tactics feat addition (domain unlock)
     // Apply actor preferred lightsaber color to newly created lightsabers
     if (item.type === 'weapon' && (item.system?.weaponCategory === 'lightsaber' || item.system?.subtype === 'lightsaber')) {
-        const preferredColor = actor.getFlag?.('swse', 'preferredLightsaberColor');
-        if (preferredColor && item.flags?.swse?.bladeColor !== preferredColor) {
+        const preferredColor = actor.getFlag?.('foundryvtt-swse', 'preferredLightsaberColor');
+        if (preferredColor && item.flags?.['foundryvtt-swse']?.bladeColor !== preferredColor) {
             try {
                 await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{
                     _id: item.id,
                     'flags.foundryvtt-swse.bladeColor': preferredColor,
-                    'flags.swse.bladeColor': preferredColor
+                    'flags.foundryvtt-swse.bladeColor': preferredColor
                 }]);
                 SWSELogger.log(`Applied preferred lightsaber color ${preferredColor} to ${item.name}`);
             } catch (err) {

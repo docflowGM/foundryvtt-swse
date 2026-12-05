@@ -24,7 +24,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Aquatic Specialists",
               "effectType": "skill_bonus",
@@ -58,7 +58,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Armor Proficiency (Heavy)",
               "effectType": "armor_proficiency"
@@ -91,7 +91,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Armor Proficiency (Light)",
               "effectType": "armor_proficiency"
@@ -124,7 +124,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Armor Proficiency (Medium)",
               "effectType": "armor_proficiency"
@@ -151,7 +151,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Ascension Specialists",
               "effectType": "skill_bonus",
@@ -185,7 +185,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Autofire Assault",
               "effectType": "damage_bonus"
@@ -212,7 +212,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Binary Mind",
               "effectType": "mind_resistance",
@@ -246,7 +246,7 @@
           "disabled": true,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Bothan Will",
               "effectType": "will_defense_bonus",
@@ -274,7 +274,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Bowcaster Marksman",
               "effectType": "combat_bonus",
@@ -302,7 +302,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Coordinated Attack",
               "effectType": "combat_bonus",
@@ -330,7 +330,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Covert Operatives",
               "effectType": "skill_bonus",
@@ -358,7 +358,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Darkness Dweller",
               "effectType": "passive_effect",
@@ -386,7 +386,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Disarming Charm",
               "effectType": "skill_bonus",
@@ -421,7 +421,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "feat-defense-bonus",
               "source": "Dodge",
               "defenseType": "reflex",
@@ -449,7 +449,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Dual Weapon Mastery I",
               "effectType": "passive_effect",
@@ -477,7 +477,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Dual Weapon Mastery II",
               "effectType": "special",
@@ -505,7 +505,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Dual Weapon Mastery III",
               "effectType": "passive_effect",
@@ -533,7 +533,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Far Shot",
               "effectType": "passive_effect",
@@ -561,7 +561,7 @@
           "disabled": true,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Fast Swimmer",
               "effectType": "passive_effect",
@@ -590,7 +590,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Force Boon",
               "effectType": "passive",
@@ -618,7 +618,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Force Training",
               "effectType": "passive_effect",
@@ -646,7 +646,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Fringe Benefits",
               "effectType": "passive_effect",
@@ -674,7 +674,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Gungan Weapon Master",
               "effectType": "special",
@@ -702,7 +702,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Imperceptible Liar",
               "effectType": "special",
@@ -737,7 +737,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "migratedToPassive": true
             }
           },
@@ -769,7 +769,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "defense-bonus",
               "defense": "reflex",
               "migratedToPassive": true
@@ -796,7 +796,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "defense-bonus",
               "defense": "fortitude",
               "migratedToPassive": true
@@ -823,7 +823,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "defense-bonus",
               "defense": "will",
               "migratedToPassive": true
@@ -850,7 +850,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Improved Disarm",
               "effectType": "combat_bonus",
@@ -878,7 +878,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Jedi Heritage",
               "effectType": "passive_effect",
@@ -906,7 +906,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Justice Seeker",
               "effectType": "combat_bonus",
@@ -934,7 +934,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Lasting Influence",
               "effectType": "passive_effect",
@@ -962,7 +962,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Master Tracker",
               "effectType": "special",
@@ -990,7 +990,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Medical Team",
               "effectType": "skill_bonus",
@@ -1025,7 +1025,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "conditional",
               "condition": "vs attacks of opportunity",
               "migratedToPassive": true
@@ -1052,7 +1052,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Mon Calamari Shipwright",
               "effectType": "special",
@@ -1080,7 +1080,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Nature Specialist",
               "effectType": "special",
@@ -1108,7 +1108,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Pitiless Warrior",
               "effectType": "combat_bonus",
@@ -1136,7 +1136,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Precise Shot",
               "effectType": "passive_effect",
@@ -1164,7 +1164,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Read the Winds",
               "effectType": "passive_effect",
@@ -1192,7 +1192,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Resurgent Vitality",
               "effectType": "bonus",
@@ -1220,7 +1220,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Scion of Dorin",
               "effectType": "defense_bonus",
@@ -1248,7 +1248,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Sharp Senses",
               "effectType": "special",
@@ -1283,7 +1283,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "skill-bonus",
               "skill": "43c5941072ec78af",
               "source": "Skill Focus",
@@ -1311,7 +1311,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Slicer Team",
               "effectType": "skill_bonus",
@@ -1339,7 +1339,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Spacer's Surge",
               "effectType": "passive_effect",
@@ -1367,7 +1367,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Technical Experts",
               "effectType": "skill_bonus",
@@ -1395,7 +1395,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Teräs Käsi Training",
               "effectType": "special",
@@ -1423,7 +1423,7 @@
           "disabled": true,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Thick Skin",
               "effectType": "defense_bonus",
@@ -1452,7 +1452,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Tireless Squad",
               "effectType": "skill_bonus",
@@ -1487,7 +1487,7 @@
           "disabled": true,
           "transfer": true,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "type": "hit-points",
               "perLevel": true,
               "migratedToPassive": true
@@ -1514,7 +1514,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Unhindered Approach",
               "effectType": "skill_bonus",
@@ -1542,7 +1542,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Unified Squadron",
               "effectType": "skill_bonus",
@@ -1570,7 +1570,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Veteran Spacer",
               "effectType": "skill_bonus",
@@ -1598,7 +1598,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Warrior Heritage",
               "effectType": "defense_bonus",
@@ -1626,7 +1626,7 @@
           "disabled": false,
           "transfer": false,
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "source": "feat",
               "featName": "Wilderness Specialists",
               "effectType": "skill_bonus",

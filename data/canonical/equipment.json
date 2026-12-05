@@ -9342,14 +9342,12 @@
           "default": 0
         },
         "flags": {
-          "swse": {
+          "foundryvtt-swse": {
+            "equipmentBucket": "survival",
+            "equipmentPhase": "survival-phase6",
             "speciesSupport": [
               "Kel Dor"
             ]
-          },
-          "foundryvtt-swse": {
-            "equipmentBucket": "survival",
-            "equipmentPhase": "survival-phase6"
           }
         }
       }
@@ -9665,15 +9663,13 @@
           "default": 0
         },
         "flags": {
-          "swse": {
+          "foundryvtt-swse": {
+            "equipmentBucket": "survival",
+            "equipmentPhase": "survival-phase6",
             "speciesSupport": [
               "Gand",
               "Ubese"
             ]
-          },
-          "foundryvtt-swse": {
-            "equipmentBucket": "survival",
-            "equipmentPhase": "survival-phase6"
           }
         }
       }
@@ -9772,14 +9768,12 @@
           "default": 0
         },
         "flags": {
-          "swse": {
+          "foundryvtt-swse": {
+            "equipmentBucket": "survival",
+            "equipmentPhase": "survival-phase6",
             "speciesSupport": [
               "Celegian"
             ]
-          },
-          "foundryvtt-swse": {
-            "equipmentBucket": "survival",
-            "equipmentPhase": "survival-phase6"
           }
         }
       }
@@ -10402,14 +10396,12 @@
           "default": 0
         },
         "flags": {
-          "swse": {
+          "foundryvtt-swse": {
+            "equipmentBucket": "survival",
+            "equipmentPhase": "survival-phase6",
             "speciesSupport": [
               "Gand"
             ]
-          },
-          "foundryvtt-swse": {
-            "equipmentBucket": "survival",
-            "equipmentPhase": "survival-phase6"
           }
         }
       }
@@ -10510,14 +10502,12 @@
           "default": 0
         },
         "flags": {
-          "swse": {
+          "foundryvtt-swse": {
+            "equipmentBucket": "survival",
+            "equipmentPhase": "survival-phase6",
             "speciesSupport": [
               "Ubese"
             ]
-          },
-          "foundryvtt-swse": {
-            "equipmentBucket": "survival",
-            "equipmentPhase": "survival-phase6"
           }
         }
       }
@@ -10616,14 +10606,12 @@
           "default": 0
         },
         "flags": {
-          "swse": {
+          "foundryvtt-swse": {
+            "equipmentBucket": "survival",
+            "equipmentPhase": "survival-phase6",
             "speciesSupport": [
               "Defel"
             ]
-          },
-          "foundryvtt-swse": {
-            "equipmentBucket": "survival",
-            "equipmentPhase": "survival-phase6"
           }
         }
       }

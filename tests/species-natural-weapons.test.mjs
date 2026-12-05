@@ -4,7 +4,7 @@ import { makeActor, selectSpecies } from './helpers/species-actor-sim.mjs';
 // Natural attacks are granted through the existing species natural-weapon item contract only, per publication.
 const quiet = async fn => { const l = console.log, w = console.warn; console.log = () => {}; console.warn = () => {}; try { return await fn(); } finally { console.log = l; console.warn = w; } };
 const pick = (name, variantId) => quiet(() => selectSpecies(actorRef, name, variantId, { strict: true }));
-const naturals = a => a.items.filter(i => i.type === 'weapon' && i.flags?.swse?.isNaturalWeapon).map(i => `${i.name}:${i.system.damage.formula}:${i.system.damage.type}`).sort();
+const naturals = a => a.items.filter(i => i.type === 'weapon' && i.flags?.['foundryvtt-swse']?.isNaturalWeapon).map(i => `${i.name}:${i.system.damage.formula}:${i.system.damage.type}`).sort();
 let actorRef;
 
 const SV = ['Claws:1d6:slashing', 'Tail:1d6:bludgeoning', 'Teeth:1d6:piercing'];
@@ -15,12 +15,12 @@ await pick('Barabel', 'barabel-sv-2f-10');
 assert.deepEqual(naturals(actorRef), SV, 'Scum and Villainy attacks');
 const item = actorRef.items.find(i => i.name === 'Claws');
 assert.equal(item.system.source, 'species-natural-weapon');
-assert.equal(item.flags.swse.alwaysArmed, true);
+assert.equal(item.flags['foundryvtt-swse'].alwaysArmed, true);
 assert.equal(item.system.attackAbility, 'str');
 assert.equal(item.system.category, 'melee');
 
 // An independently owned weapon with the same name (no species stamp) is never touched.
-actorRef.items.push({ id: 'own1', type: 'weapon', name: 'Claws', system: { damage: { formula: '1d3', type: 'slashing' } }, flags: { swse: {} } });
+actorRef.items.push({ id: 'own1', type: 'weapon', name: 'Claws', system: { damage: { formula: '1d3', type: 'slashing' } }, flags: { 'foundryvtt-swse': {} } });
 
 // Idempotent reapply: no duplicates.
 await pick('Barabel', 'barabel-sv-2f-10');

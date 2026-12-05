@@ -32,12 +32,12 @@ for (const line of read('packs/classes.db').split(/\r?\n/).filter(Boolean)) {
 ClassesDB.isBuilt = true;
 
 let seq = 0;
-const cls = (name, level, extra = {}) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase(), ...extra }, flags: { swse: {} } });
+const cls = (name, level, extra = {}) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase(), ...extra }, flags: { 'foundryvtt-swse': {} } });
 const check = async (name, fn) => { await fn(); console.log(`PASS ${name}`); };
 
 function hpActor({ items, level, max, con = 14, type = 'character' }) {
   return {
-    id: `h${++seq}`, name: 'HP', type, flags: { swse: {} }, items,
+    id: `h${++seq}`, name: 'HP', type, flags: { 'foundryvtt-swse': {} }, items,
     system: { level, hp: { max }, attributes: { con: { base: con } } },
   };
 }
@@ -68,7 +68,7 @@ await check('2. HP repair is not wired: no Resolve for the finding, none in the 
 
 function missingFeatActor() {
   return {
-    id: 'm1', name: 'M', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 },
+    id: 'm1', name: 'M', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 },
     items: [cls('Soldier', 4)],
     system: { level: 4, hp: {}, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 4 }] } },
   };

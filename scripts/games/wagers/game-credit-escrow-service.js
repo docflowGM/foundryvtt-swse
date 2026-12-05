@@ -97,6 +97,14 @@ function ensureEscrow(session = {}) {
   return escrow;
 }
 
+// D-3 (PKG-B2): every escrow credit leg carries a stable idempotency key so a retried, replayed or double-clicked settlement can never pay or debit twice.
+// Returns null (no key) rather than a shared fallback when any identity part is missing.
+function escrowKey(escrowId, kind, ...parts) {
+  const ids = [escrowId, kind, ...parts];
+  if (ids.some((v) => v === null || v === undefined || String(v).trim() === '' || String(v) === 'unknown')) return null;
+  return `game-escrow:${ids.join(':')}`;
+}
+
 async function refundDebitEntries(session, entries = [], reason = 'Game escrow rollback') {
   const refunds = [];
   for (const entry of entries) {
@@ -121,6 +129,7 @@ async function refundDebitEntries(session, entries = [], reason = 'Game escrow r
       amount,
       reason,
       transactionContext: 'game-credit-refund',
+      idempotencyKey: escrowKey(session.escrow?.credits?.escrowId, 'refund', entry.seatId, entry.transactionId),
       audit: {
         ...baseAudit(session, { seatId: entry.seatId, displayName: entry.seatLabel }, {
           escrowId: session.escrow?.credits?.escrowId ?? null,
@@ -392,6 +401,7 @@ async function rollbackAppliedCreditPayouts(session = {}, payouts = [], reason =
       amount: -amount,
       reason,
       transactionContext: 'game-credit-refund',
+      idempotencyKey: escrowKey(session.escrow?.credits?.escrowId, 'payout-rollback', payout.seatId, payout.transactionId),
       audit: {
         ...baseAudit(session, { seatId: payout.seatId, displayName: payout.seatLabel || payout.actorName }, {
           rollbackOfTransactionId: payout.transactionId,
@@ -434,6 +444,7 @@ async function approveTableCreditBalanceSettlement(session = {}, escrow = {}, { 
       amount: approvedPayout,
       reason: gmReason,
       transactionContext: 'game-credit-payout',
+      idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-table', seat.seatId),
       audit: baseAudit(session, seat, {
         escrowId: escrow.credits.escrowId,
         payoutType: 'table-credit-balances',
@@ -489,6 +500,22 @@ async function approveTableCreditBalanceSettlement(session = {}, escrow = {}, { 
     log: [...(session.log ?? []), { id: randomId('log'), at: now(), type: status === 'settled' ? 'credit-table-balances-gm-settled' : 'credit-table-balances-payout-failed', by: by ?? game.user?.id ?? null, requestedBalances, approvedBalances, approvedPayout: approvedTotal, decision, error: status === 'payout-failed' ? message : null }]
   });
   return { ok: status === 'settled', session: updated, payouts, error: status === 'payout-failed' ? message : null };
+}
+
+// F-GAM-004: settlement idempotency must not depend on the caller's session snapshot. The STORED escrow status decides whether a settlement may run
+// (a stale "escrowed" snapshot cannot pay out twice), and one settlement per session runs at a time. The caller's snapshot is still what gets
+// persisted, so unsaved table state is not lost.
+const settlementsInFlight = new Set();
+async function withSettlementGuard(session, expectedStatus, notReadyMessage, run) {
+  const id = String(session?.id || '');
+  if (!id) return run();
+  const stored = GameSessionStore.getSession(id);
+  const storedStatus = stored?.escrow?.credits?.status;
+  if (storedStatus === 'settled') return { ok: true, skipped: true, session: stored };
+  if (stored && storedStatus && storedStatus !== expectedStatus) return { ok: false, error: notReadyMessage, session: stored };
+  if (settlementsInFlight.has(id)) return { ok: false, error: 'A settlement for this game session is already in progress.', session: stored || session };
+  settlementsInFlight.add(id);
+  try { return await run(); } finally { settlementsInFlight.delete(id); }
 }
 
 async function refundSessionAuthoritative(sessionId, reason) {
@@ -562,6 +589,7 @@ async function refundSessionAuthoritative(sessionId, reason) {
         amount: state.amount,
         reason,
         transactionContext: 'game-credit-refund',
+        idempotencyKey: escrowKey(escrow0.credits.escrowId, 'refund', entry.seatId, entry.transactionId),
         audit: {
           ...baseAudit(first, { seatId: entry.seatId, displayName: entry.seatLabel }, {
             escrowId: escrow0.credits.escrowId ?? null,
@@ -769,6 +797,7 @@ export class GameCreditEscrowService {
         amount: -profile.buyIn,
         reason: `${session.title || gameTitle(session)} buy-in`,
         transactionContext: 'game-credit-escrow',
+        idempotencyKey: escrowKey(escrowId, 'buyin', seat.seatId),
         audit: baseAudit(session, seat, {
           escrowId,
           wagerType: 'buy-in',
@@ -841,7 +870,11 @@ export class GameCreditEscrowService {
     return { ok: true, session: updated, pot, entries };
   }
 
-  static async settleSession(session = {}, { winnerSeatId = null, reason = '' } = {}) {
+  static async settleSession(session = {}, options = {}) {
+    return withSettlementGuard(session, 'escrowed', 'Credit escrow is not ready to settle.', () => this._settleSessionImpl(session, options));
+  }
+
+  static async _settleSessionImpl(session = {}, { winnerSeatId = null, reason = '' } = {}) {
     const profile = getCreditProfile(session);
     if (!profile.enabled) return { ok: true, skipped: true, session };
     const escrow = ensureEscrow(session);
@@ -869,6 +902,7 @@ export class GameCreditEscrowService {
         amount: approvedPayout,
         reason: reason || `${session.title || 'Game'} payout`,
         transactionContext: policy.payoutPolicy === 'refund-buy-in-only' ? 'game-credit-refund' : 'game-credit-payout',
+        idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-winner', winnerSeatId),
         audit: baseAudit(session, winnerSeat, {
           escrowId: escrow.credits.escrowId,
           payoutType: profile.payoutMode,
@@ -913,7 +947,11 @@ export class GameCreditEscrowService {
   }
 
 
-  static async settleTableCreditBalances(session = {}, { balances = {}, reason = '' } = {}) {
+  static async settleTableCreditBalances(session = {}, options = {}) {
+    return withSettlementGuard(session, 'escrowed', 'Credit escrow is not ready to settle.', () => this._settleTableCreditBalancesImpl(session, options));
+  }
+
+  static async _settleTableCreditBalancesImpl(session = {}, { balances = {}, reason = '' } = {}) {
     const profile = getCreditProfile(session);
     if (!profile.enabled) return { ok: true, skipped: true, session };
     const escrow = ensureEscrow(session);
@@ -923,6 +961,20 @@ export class GameCreditEscrowService {
     const normalizedBalances = Object.fromEntries(Object.entries(balances || {})
       .map(([seatId, amount]) => [seatId, safeAmount(amount)])
       .filter(([_seatId, amount]) => amount > 0));
+    // F-GAM-003 conservation (player-pool sessions): table credits only ever come from the escrowed pot (buy-ins + house stake), so a
+    // cashout can never pay more than that. AI/GM-house sessions keep their own GM-approval policy path (a GM may approve more).
+    // Checked before any policy or payout so nothing moves; recorded as payout-failed, which stays refundable.
+    const escrowedPot = safeAmount(escrow.credits.pot);
+    const requestedTotal = sumBalanceMap(normalizedBalances);
+    if (GameEconomyPolicyService.classifySession(session) === 'player-pool' && requestedTotal > escrowedPot) {
+      const message = `Table-credit cashout of ${requestedTotal.toLocaleString()} credits would exceed the escrowed pot of ${escrowedPot.toLocaleString()}; no credits were paid.`;
+      const updated = await GameSessionStore.upsertSession({
+        ...session,
+        escrow: { ...escrow, credits: { ...escrow.credits, status: 'payout-failed', payoutMode: 'table-credit-balances', payoutBalances: normalizedBalances, settlementMessage: message } },
+        log: [...(session.log ?? []), { id: randomId('log'), at: now(), type: 'credit-table-balances-pot-exceeded', by: game.user?.id ?? null, payoutBalances: normalizedBalances, pot: escrowedPot, error: message }]
+      });
+      return { ok: false, session: updated, error: message };
+    }
     const missingActorSeats = playableSeats(session).filter(seat => !isAutomatedSeat(seat) && normalizedBalances[seat.seatId] > 0 && !actorForSeat(seat));
     if (missingActorSeats.length) {
       const message = missingActorSeats.map(seat => `${seatLabel(seat)} has no actor-backed wallet for table-credit cashout.`).join(' ');
@@ -998,6 +1050,7 @@ export class GameCreditEscrowService {
         amount: approvedPayout,
         reason: reason || `${session.title || 'Game'} table-credit cashout`,
         transactionContext: policyRecord?.policy?.payoutPolicy === 'refund-buy-in-only' ? 'game-credit-refund' : 'game-credit-payout',
+        idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-table', seat.seatId),
         audit: baseAudit(session, seat, {
           escrowId: escrow.credits.escrowId,
           payoutType: 'table-credit-balances',
@@ -1043,7 +1096,11 @@ export class GameCreditEscrowService {
   }
 
 
-  static async approvePendingSettlement(session = {}, { payoutAmount = 0, decision = 'custom', reason = '', by = null } = {}) {
+  static async approvePendingSettlement(session = {}, options = {}) {
+    return withSettlementGuard(session, 'pending-gm-settlement', 'This session is not waiting for GM settlement approval.', () => this._approvePendingSettlementImpl(session, options));
+  }
+
+  static async _approvePendingSettlementImpl(session = {}, { payoutAmount = 0, decision = 'custom', reason = '', by = null } = {}) {
     const profile = getCreditProfile(session);
     if (!profile.enabled) return { ok: false, error: 'This session does not have a credit wager.', session };
     const escrow = ensureEscrow(session);
@@ -1075,6 +1132,7 @@ export class GameCreditEscrowService {
         amount: approvedPayout,
         reason: gmReason,
         transactionContext: 'game-credit-payout',
+        idempotencyKey: escrowKey(escrow.credits.escrowId, 'payout-approved', winnerSeatId),
         audit: baseAudit(session, winnerSeat, {
           escrowId: escrow.credits.escrowId,
           payoutType: profile.payoutMode,

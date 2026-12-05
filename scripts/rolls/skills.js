@@ -7,7 +7,6 @@ import { SkillEnforcementEngine } from "/systems/foundryvtt-swse/scripts/engine/
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 // PHASE 5: Import species reroll handler for skill reroll integration
 import { SpeciesRerollHandler } from "/systems/foundryvtt-swse/scripts/species/species-reroll-handler.js";
 import { SkillFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-feat-resolver.js";
@@ -20,7 +19,6 @@ import { resolveEquipmentForSkillUse } from "/systems/foundryvtt-swse/scripts/en
 import { shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
 import { spendMasterOfMovement } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-of-movement.js";
 import { observedSkillBonus, observedSkillRerolls, soleTargetedActor } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
-import { resolveArmorUsageEffects } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 import { canMasterSaboteurReroll } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-saboteur-reroll.js";
 import { resolveSaboteurSkillUse } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/saboteur-quick-sabotage.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
@@ -357,7 +355,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
       actor,
       flavor,
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           skillRoll: true,
           skillKey: effectiveSkillKey,
           masterSaboteur: masterSaboteurEvidence,
@@ -420,27 +418,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
 
 export const rollSkillCheck = rollSkill;
 
-export function calculateSkillModifier(actor, skillKey) {
-  const skill = SchemaAdapters.getSkill(actor, skillKey);
-  const attributes = SchemaAdapters.getAttributes(actor);
-
-  if (!skill) return 0;
-
-  const abilityKey = skill.ability || 'str';
-  const abilityMod = attributes[abilityKey]?.mod || 0;
-  const trainedBonus = skill.trained ? 5 : 0;
-  const focusBonus = skill.focused ? 5 : 0;
-  // Math Integrity Freeze Batch 2A: actor.system.armorCheckPenalty is a flat
-  // actor-level field that nothing in this codebase ever writes -- this ACP
-  // term was always silently 0, an SSOT bypass of the real armor/shield ACP
-  // authority (armor-usage-resolver.js), which ModifierEngine's own
-  // skill.<key> modifiers already consume for the live derived-skill total.
-  const armorPenalty = skill.armorCheck ? resolveArmorUsageEffects(actor).skillCheckPenalty : 0;
-  const miscMod = skill.miscMod || 0;
-
-  return abilityMod + trainedBonus + focusBonus + armorPenalty + miscMod;
-}
-
+// F-ROL-001: the caller-less local skill-total formula calculateSkillModifier was deleted; skill totals come from derived data (system.derived.skills).
 export async function rollSkillWithConfig(actor, skillKey, options = {}) {
   try {
     return await showRollModifiersDialog({

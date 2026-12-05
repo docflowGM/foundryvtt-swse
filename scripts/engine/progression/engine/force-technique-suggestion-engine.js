@@ -79,7 +79,7 @@ function isUseTheForceTechnique(technique = {}) {
 
 function inferAssociatedPowers(technique = {}) {
   const system = technique?.system || {};
-  const enrichedData = technique.flags?.swse?.suggestion || system.suggestion || {};
+  const enrichedData = technique.flags?.['foundryvtt-swse']?.suggestion || system.suggestion || {};
   const associated = [
     ...(Array.isArray(enrichedData.associatedPowers) ? enrichedData.associatedPowers : []),
     ...(Array.isArray(enrichedData.requiredPowers) ? enrichedData.requiredPowers : []),
@@ -202,7 +202,7 @@ export class ForceTechniqueSuggestionEngine {
     if (!technique) {return null;}
 
     // Load enriched technique data if available
-    const enrichedData = technique.flags?.swse?.suggestion ||
+    const enrichedData = technique.flags?.['foundryvtt-swse']?.suggestion ||
                        technique.system?.suggestion ||
                        {};
 

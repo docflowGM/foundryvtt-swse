@@ -130,7 +130,7 @@ export function assetOwnershipEvidence(asset, ownerActor) {
   }
   const system = asset.system ?? {};
   const flags = asset.flags ?? {};
-  const grant = flags['foundryvtt-swse']?.assetGrant ?? flags.swse?.assetGrant ?? {};
+  const grant = flags['foundryvtt-swse']?.assetGrant ?? flags['foundryvtt-swse']?.assetGrant ?? {};
   const accessIds = [...asArray(system.assetOwnership?.accessActorIds), ...asArray(grant.recipientActorIds)].map(v => String(v ?? '').trim());
   if (accessIds.includes(id)) return { ...none, status: 'ACCESS_ONLY', accessOnly: true };
   if (listAcquisitionProvenanceIds(asset).includes(id)) return { ...none, status: 'FORMER_OWNER' };
@@ -141,7 +141,7 @@ export function assetOwnershipEvidence(asset, ownerActor) {
   const names = [
     system.ownedByActorName, system.ownerActorName, system.ownerName, typeof sysOwner === 'string' ? sysOwner : sysOwner?.name,
     system.assetOwnership?.primaryOwnerActorName, system.storeAcquisition?.ownerActorName,
-    (flags['foundryvtt-swse']?.storeAcquisition ?? flags.swse?.storeAcquisition ?? {}).ownerActorName
+    (flags['foundryvtt-swse']?.storeAcquisition ?? flags['foundryvtt-swse']?.storeAcquisition ?? {}).ownerActorName
   ].map(value => String(value || '').trim().toLowerCase()).filter(Boolean);
   // A name record never establishes possession, and is "unresolved" only when the asset carries no stable identity at all.
   return { ...none, status: !hasStableIdentity && !!ownerName && names.includes(ownerName) ? 'NAME_ONLY' : 'NOT_LINKED', nameOnly: !hasStableIdentity && !!ownerName && names.includes(ownerName) };

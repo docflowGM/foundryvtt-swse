@@ -61,7 +61,7 @@ const NARROW_SELF_CONSISTENT_ALLOWLIST = new Set([
   // talent-granted follower slots specifically — they read back only what
   // they themselves just wrote, in the same governed creation/removal
   // transaction (see docs/audits/follower-mutation-transaction-authority-phase-6-addendum.md).
-  path.join(ROOT, 'scripts/apps/progression-framework/adapters/follower-mutation-transaction.js'),
+  path.join(ROOT, 'scripts/engine/followers/follower-mutation-transaction.js'),
   // Lower-risk, pure-display projections already reviewed and left with
   // partial (createdActorId/actorId) alias awareness rather than full
   // migration, since they never gate a mutation decision.

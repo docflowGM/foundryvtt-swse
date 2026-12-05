@@ -31,7 +31,7 @@ function explicitPlayableDroid(overrides = {}) {
 function legacyStatblockDroid(overrides = {}) {
   return {
     type: 'droid',
-    flags: { swse: { stockDroidImport: { importMode: 'statblock', sourceId: 'abc', ...overrides } } }
+    flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock', sourceId: 'abc', ...overrides } } }
   };
 }
 
@@ -55,7 +55,7 @@ function legacyStatblockDroid(overrides = {}) {
 // Explicit field wins even when a contradicting legacy flag is also present.
 {
   const actor = explicitPlayableDroid();
-  actor.flags = { swse: { stockDroidImport: { importMode: 'statblock' } } };
+  actor.flags = { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } };
   const resolution = resolveDroidCalculationMode(actor);
   assert.equal(resolution.mode, DROID_CALCULATION_MODE.PLAYABLE_DERIVED);
   assert.equal(resolution.explicit, true);
@@ -78,7 +78,7 @@ function legacyStatblockDroid(overrides = {}) {
 // stock droid and lose its published totals.
 {
   const actor = explicitStockDroid({ droidCalculationMode: 'garbage-value' });
-  actor.flags = { swse: { stockDroidImport: { importMode: 'statblock', sourceId: 'abc' } } };
+  actor.flags = { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock', sourceId: 'abc' } } };
   const resolution = resolveDroidCalculationMode(actor);
   assert.equal(resolution.mode, DROID_CALCULATION_MODE.STOCK_STATBLOCK);
   assert.equal(resolution.explicit, false);
@@ -92,7 +92,7 @@ function legacyStatblockDroid(overrides = {}) {
 // the conservative fallback only protects genuine stock provenance.
 {
   const actor = explicitStockDroid({ droidCalculationMode: 'garbage-value' });
-  actor.flags = { swse: { stockDroidImport: { importMode: 'playable', sourceId: 'abc' } } };
+  actor.flags = { 'foundryvtt-swse': { stockDroidImport: { importMode: 'playable', sourceId: 'abc' } } };
   const resolution = resolveDroidCalculationMode(actor);
   assert.equal(resolution.mode, DROID_CALCULATION_MODE.PLAYABLE_DERIVED);
   assert.equal(resolution.reason, 'malformed-explicit-value');
@@ -238,7 +238,7 @@ function legacyStatblockDroid(overrides = {}) {
 // ── getStockAttackFlatBonus (Tests 24, 26, 31) ──────────────────────────────
 
 function stockWeapon(overrides = {}) {
-  return { flags: { swse: { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'playable-derived', sourceStatblock: true, ...overrides } } } };
+  return { flags: { 'foundryvtt-swse': { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'playable-derived', sourceStatblock: true, ...overrides } } } };
 }
 
 {
@@ -361,14 +361,14 @@ function stockWeapon(overrides = {}) {
 // Test 4: an ordinary NPC actor is entirely unaffected, even one that
 // happens to carry a droid-shaped flag from a data-entry mistake.
 {
-  const npc = { type: 'npc', name: 'Some NPC', flags: { swse: { stockDroidImport: { importMode: 'statblock' } } } };
+  const npc = { type: 'npc', name: 'Some NPC', flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } } };
   assert.equal(evaluateProgressionGuard(npc).blocked, false);
 }
 
 // Test 5: legacy inferred stock mode (no explicit system.droidCalculationMode,
 // only the pre-Phase-3 legacy import flag) is still blocked.
 {
-  const actor = { type: 'droid', name: 'Legacy Unit', flags: { swse: { stockDroidImport: { importMode: 'statblock' } } } };
+  const actor = { type: 'droid', name: 'Legacy Unit', flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } } };
   const result = evaluateProgressionGuard(actor);
   assert.equal(result.blocked, true);
   assert.equal(result.reason, 'stock-statblock-mode');

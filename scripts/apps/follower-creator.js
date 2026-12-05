@@ -13,6 +13,7 @@
  * Phase 3: Integrated as a DEPENDENT participant through the progression spine.
  */
 
+import { grantExactWallet } from '/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js';
 import { resolveFollowerDroidInstallation } from '/systems/foundryvtt-swse/scripts/domain/droids/droid-initial-installation-service.js';
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
@@ -35,7 +36,7 @@ import {
     buildFollowerUnlinkOwnerUpdate,
     buildFollowerSlotUpdate,
     clearFollowerSlotByActorId
-} from "/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js";
+} from "/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js";
 import {
     choiceArray,
     uniqueList,
@@ -348,18 +349,16 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                 }
             },
             flags: {
-                swse: {
+                'foundryvtt-swse': {
                     follower: {
                         ownerId: owner.id,
                         templateType: followerData.templateType,
                         grantingTalent: grantingTalent?.name || null
-                    }
-                },
-                'foundryvtt-swse': {
-                    npcLevelUp: {
+                    },
+npcLevelUp: {
                         mode: 'statblock'
                     }
-                }
+}
             }
         };
 
@@ -581,8 +580,8 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                 if (grantMetadata) {
                     featData.flags = {
                         ...(featData.flags || {}),
-                        swse: {
-                            ...(featData.flags?.swse || {}),
+                        'foundryvtt-swse': {
+                            ...(featData.flags?.['foundryvtt-swse'] || {}),
                             grantedByTalent: grantMetadata,
                             followerMaterializedGrant: true
                         }
@@ -776,7 +775,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                 }
             },
             flags: {
-                swse: {
+                'foundryvtt-swse': {
                     followerNaturalWeapon: true,
                     sourceFixedFollowerProfile: profileId,
                     grantedByTalent: grantMetadata || null
@@ -793,8 +792,8 @@ static async createFollower(owner, templateType, grantingTalent = null) {
         for (const weapon of weapons) {
             const itemData = this._buildNaturalWeaponItemData(weapon, profile, follower, grantMetadata);
             const existing = Array.from(follower.items || []).find(item => item?.type === 'weapon' && (
-                item.flags?.swse?.followerNaturalWeapon === true
-                || item.flags?.swse?.sourceFixedFollowerProfile === profile?.id
+                item.flags?.['foundryvtt-swse']?.followerNaturalWeapon === true
+                || item.flags?.['foundryvtt-swse']?.sourceFixedFollowerProfile === profile?.id
                 || item.name === itemData.name
             ));
 
@@ -832,11 +831,11 @@ static async createFollower(owner, templateType, grantingTalent = null) {
         materialUpdates['system.progression.skillPenalties'] = this._clonePlain(profile.skillPenalties || {});
         materialUpdates['system.progression.ruleNotes'] = Array.isArray(profile.ruleNotes) ? Array.from(profile.ruleNotes) : [];
         materialUpdates['system.progression.carryCapacityMultiplier'] = profile.carryCapacityMultiplier ?? null;
-        materialUpdates['flags.swse.follower.fixedFollowerProfileId'] = profile.id || null;
-        materialUpdates['flags.swse.follower.fixedSpeciesName'] = profile.speciesName || null;
-        materialUpdates['flags.swse.follower.creatureKind'] = profile.creatureKind || null;
-        materialUpdates['flags.swse.follower.noStartingCredits'] = profile.noStartingCredits === true;
-        materialUpdates['flags.swse.fixedFollowerProfile'] = this._clonePlain(profile);
+        materialUpdates['flags.foundryvtt-swse.follower.fixedFollowerProfileId'] = profile.id || null;
+        materialUpdates['flags.foundryvtt-swse.follower.fixedSpeciesName'] = profile.speciesName || null;
+        materialUpdates['flags.foundryvtt-swse.follower.creatureKind'] = profile.creatureKind || null;
+        materialUpdates['flags.foundryvtt-swse.follower.noStartingCredits'] = profile.noStartingCredits === true;
+        materialUpdates['flags.foundryvtt-swse.fixedFollowerProfile'] = this._clonePlain(profile);
     }
 
     static _resolveFollowerName(owner, templateType, persistentChoices = {}) {
@@ -925,6 +924,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
             || null
         );
 
+        let walletTarget = null;   // exact starting wallet, settled through TransactionEngine after the actor update (D-3)
         const materialUpdates = {
             'system.progression.feats': appliedFeats,
             'system.progression.trainedSkills': trainedSkills,
@@ -935,8 +935,8 @@ static async createFollower(owner, templateType, grantingTalent = null) {
             'system.progression.humanTemplateBonus': humanBonus,
             'system.progression.droidConfig': persistentChoices.droidConfig || null,
             'system.npcProfile.owner.talent': grantingTalentName ? { id: grantingTalentItemId, name: grantingTalentName } : follower.system?.npcProfile?.owner?.talent ?? null,
-            'flags.swse.follower.grantingTalent': grantingTalentName,
-            'flags.swse.follower.grantingTalentItemId': grantingTalentItemId
+            'flags.foundryvtt-swse.follower.grantingTalent': grantingTalentName,
+            'flags.foundryvtt-swse.follower.grantingTalentItemId': grantingTalentItemId
         };
 
         this._applyFixedProfileActorUpdates(materialUpdates, fixedProfile);
@@ -958,17 +958,19 @@ static async createFollower(owner, templateType, grantingTalent = null) {
             materialUpdates['system.progression.droidConfig.droidCredits'] = droidCredits;
             materialUpdates['system.progression.droidConfig.spentCredits'] = droidCredits.spent;
             materialUpdates['system.progression.droidConfig.lostCredits'] = droidCredits.lost;
-            materialUpdates['system.credits'] = 0;
+            walletTarget = 0;
             materialUpdates['flags.foundryvtt-swse.isDroid'] = true;
         } else if (noStartingCredits) {
-            materialUpdates['system.credits'] = 0;
+            walletTarget = 0;
             materialUpdates['system.progression.startingCredits'] = 0;
             materialUpdates['system.progression.startingCreditMode'] = 'none';
         } else if (persistentChoices.startingCredits !== undefined && persistentChoices.startingCredits !== null) {
-            materialUpdates['system.credits'] = Number(persistentChoices.startingCredits || 0);
+            walletTarget = Number(persistentChoices.startingCredits || 0);
         }
 
         await ActorEngine.updateActor(follower, materialUpdates, { source: 'FollowerCreator.materializeFollowerProgression' });
+        // D-3: the follower's wallet is a TransactionEngine-settled grant (PENDING record, then an idempotent ledgered adjustment), never a direct write.
+        if (walletTarget !== null) await grantExactWallet(follower, walletTarget, { mode: 'follower-materialize' });
         const naturalWeapons = await this._upsertFixedProfileNaturalWeapons(follower, fixedProfile, grantMetadata);
 
         return { feats: appliedFeats, trainedSkills, languages: languageChoices, naturalWeapons };
@@ -1026,7 +1028,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
             type: follower.type,
             img: follower.img,
             talent: grantingTalent?.name || follower.system?.npcProfile?.owner?.talent || null,
-            templateType: follower.system?.progression?.followerTemplate || follower.flags?.swse?.follower?.templateType || null,
+            templateType: follower.system?.progression?.followerTemplate || follower.flags?.['foundryvtt-swse']?.follower?.templateType || null,
             finalizationToken: options.finalizationToken || null
         };
 
@@ -1128,12 +1130,12 @@ static async createFollower(owner, templateType, grantingTalent = null) {
 
         if (game?.actors) {
             for (const candidate of game.actors) {
-                const kind = candidate?.system?.npcProfile?.kind || candidate?.flags?.swse?.follower?.kind || null;
+                const kind = candidate?.system?.npcProfile?.kind || candidate?.flags?.['foundryvtt-swse']?.follower?.kind || null;
                 if (kind && kind !== 'follower') continue;
-                const ownerId = candidate?.flags?.swse?.follower?.ownerId || candidate?.system?.npcProfile?.owner?.actorId;
+                const ownerId = candidate?.flags?.['foundryvtt-swse']?.follower?.ownerId || candidate?.system?.npcProfile?.owner?.actorId;
                 const isFollower = candidate?.system?.isFollower === true
                     || candidate?.system?.progression?.isFollower === true
-                    || candidate?.flags?.swse?.follower?.isFollower === true
+                    || candidate?.flags?.['foundryvtt-swse']?.follower?.isFollower === true
                     || candidate?.getFlag?.('foundryvtt-swse', 'isFollower') === true;
                 if (ownerId === actor.id && isFollower) ids.add(candidate.id);
             }
@@ -1142,7 +1144,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
         return Array.from(ids)
             .map(id => game.actors.get(id))
             .filter(Boolean)
-            .filter(follower => follower.getFlag?.('foundryvtt-swse', 'dismissedAlly') !== true && follower.flags?.swse?.follower?.active !== false);
+            .filter(follower => follower.getFlag?.('foundryvtt-swse', 'dismissedAlly') !== true && follower.flags?.['foundryvtt-swse']?.follower?.active !== false);
     }
 
     /**
@@ -1154,7 +1156,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
      * (the matching slot's `createdActorId` is cleared, not left pointing
      * at a deleted/unlinked Actor), owner `system.ownedActors`, and — for
      * the unlink-only path, where the follower Actor survives in the world
-     * — the follower's own `flags.swse.follower.ownerId` and
+     * — the follower's own `flags.foundryvtt-swse.follower.ownerId` and
      * `system.npcProfile.owner.actorId`, cleared so a surviving,
      * no-longer-linked follower does not keep claiming its former owner.
      *
@@ -1236,7 +1238,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                         // not keep claiming the owner it is no longer linked
                         // to.
                         await ActorEngine.updateActor(follower, {
-                            'flags.swse.follower.ownerId': null,
+                            'flags.foundryvtt-swse.follower.ownerId': null,
                             'system.npcProfile.owner.actorId': null
                         }, { source: 'FollowerCreator.removeFollower.clearFollowerOwnerMetadata' });
                     }
@@ -1554,6 +1556,7 @@ static async createFollower(owner, templateType, grantingTalent = null) {
             // Update follower state with canonical paths and explicit dot paths.
             // system.attributes is canonical ability storage (system.abilities is a read-only mirror).
             // system.hp.max requires isRecomputeHPCall; split object to avoid broad replacement.
+            let zeroWalletAfterUpdate = false;   // wallet reset to 0 is a TransactionEngine-settled debit, never a direct write (D-3)
             const updateData = {
                 'system.level': targetHeroicLevel,
                 'system.attributes': followerState.abilities,
@@ -1576,16 +1579,16 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                     name: String(persistentChoices.followerName).trim(),
                     'system.progression.followerName': String(persistentChoices.followerName).trim(),
                     'system.npcProfile.displayName': String(persistentChoices.followerName).trim(),
-                    'flags.swse.follower.followerName': String(persistentChoices.followerName).trim()
+                    'flags.foundryvtt-swse.follower.followerName': String(persistentChoices.followerName).trim()
                 } : {}),
-                'flags.swse.follower.ownerId': follower.flags?.swse?.follower?.ownerId || followerMutation.ownerActorId,
-                'flags.swse.follower.templateType': templateType,
-                'flags.swse.follower.isFollower': true,
-                'flags.swse.follower.fixedFollowerProfileId': fixedProfile?.id || null,
-                'flags.swse.follower.fixedSpeciesName': fixedProfile?.speciesName || null,
-                'flags.swse.follower.creatureKind': fixedProfile?.creatureKind || null,
-                'flags.swse.follower.noStartingCredits': noStartingCredits,
-                'flags.swse.fixedFollowerProfile': fixedProfile ? this._clonePlain(fixedProfile) : null,
+                'flags.foundryvtt-swse.follower.ownerId': follower.flags?.['foundryvtt-swse']?.follower?.ownerId || followerMutation.ownerActorId,
+                'flags.foundryvtt-swse.follower.templateType': templateType,
+                'flags.foundryvtt-swse.follower.isFollower': true,
+                'flags.foundryvtt-swse.follower.fixedFollowerProfileId': fixedProfile?.id || null,
+                'flags.foundryvtt-swse.follower.fixedSpeciesName': fixedProfile?.speciesName || null,
+                'flags.foundryvtt-swse.follower.creatureKind': fixedProfile?.creatureKind || null,
+                'flags.foundryvtt-swse.follower.noStartingCredits': noStartingCredits,
+                'flags.foundryvtt-swse.fixedFollowerProfile': fixedProfile ? this._clonePlain(fixedProfile) : null,
                 'flags.foundryvtt-swse.isFollower': true,
                 'flags.foundryvtt-swse.fixedFollowerProfile': fixedProfile ? this._clonePlain(fixedProfile) : null
             };
@@ -1613,13 +1616,13 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                     spentCredits: droidCredits.spent,
                     lostCredits: droidCredits.lost
                 };
-                updateData['system.credits'] = 0;
                 updateData['flags.foundryvtt-swse.isDroid'] = true;
+                zeroWalletAfterUpdate = true;
             } else {
                 if (fixedProfile?.size || followerState.size) updateData['system.size'] = fixedProfile?.size || followerState.size;
                 if (fixedProfile?.speed || followerState.speed) updateData['system.speed'] = Number(fixedProfile?.speed || followerState.speed);
                 if (fixedProfile?.movement || followerState.movement) updateData['system.movement'] = this._clonePlain(fixedProfile?.movement || followerState.movement);
-                if (noStartingCredits) updateData['system.credits'] = 0;
+                if (noStartingCredits) zeroWalletAfterUpdate = true;
             }
 
             // Apply defense updates
@@ -1635,8 +1638,9 @@ static async createFollower(owner, templateType, grantingTalent = null) {
                 source: 'FollowerCreator.updateFromMutation.progression',
                 isRecomputeHPCall: true
             });
+            if (zeroWalletAfterUpdate) await grantExactWallet(follower, 0, { mode: 'follower-progression' });
 
-            const owner = game.actors.get(followerMutation.ownerActorId || follower.flags?.swse?.follower?.ownerId);
+            const owner = game.actors.get(followerMutation.ownerActorId || follower.flags?.['foundryvtt-swse']?.follower?.ownerId);
             await this._applyFollowerProgressionMaterial(owner, follower, templateType, persistentChoices, followerMutation);
 
             swseLogger.log('[FollowerCreator] Follower updated from mutation:', {
@@ -1682,17 +1686,17 @@ static async createFollower(owner, templateType, grantingTalent = null) {
      */
     static async updateFollowerForOwnerLevel(owner, follower, options = {}) {
         if (!owner || !follower) return false;
-        if (follower.getFlag?.('foundryvtt-swse', 'dismissedAlly') === true || follower.flags?.swse?.follower?.active === false) return false;
+        if (follower.getFlag?.('foundryvtt-swse', 'dismissedAlly') === true || follower.flags?.['foundryvtt-swse']?.follower?.active === false) return false;
 
         const { deriveFollowerStateForApply } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-deriver.js');
         const ownerLevel = getHeroicLevel(owner) || 1;
         const isFollower = follower.system?.isFollower === true
             || follower.system?.progression?.isFollower === true
-            || follower.flags?.swse?.follower?.isFollower === true
+            || follower.flags?.['foundryvtt-swse']?.follower?.isFollower === true
             || follower.getFlag?.('foundryvtt-swse', 'isFollower') === true;
         if (!isFollower) return false;
 
-        const templateType = follower.system?.progression?.followerTemplate || follower.flags?.swse?.follower?.templateType;
+        const templateType = follower.system?.progression?.followerTemplate || follower.flags?.['foundryvtt-swse']?.follower?.templateType;
         const speciesName = follower.system?.race || follower.system?.species?.name || follower.name;
         const persistentChoices = follower.system?.progression?.followerChoices || {};
         const followerState = await deriveFollowerStateForApply(ownerLevel, speciesName, templateType, persistentChoices);

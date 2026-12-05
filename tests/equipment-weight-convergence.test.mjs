@@ -90,7 +90,7 @@ assert.equal(inv.totalWeight, authority); ok('inventory panel total comes from t
   for (const f of fsx.readdirSync('packs').filter((x) => /^weapons-.*\.db$/.test(x))) {
     for (const line of fsx.readFileSync(`packs/${f}`, 'utf8').split('\n')) {
       if (!line.trim()) continue; let r; try { r = JSON.parse(line); } catch { continue; }
-      const k = r.flags?.swse?.canonicalWeapon?.identityKey; const w = kg.get(k);
+      const k = r.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey; const w = kg.get(k);
       if (r.type !== 'weapon' || w == null || r.system?.weight == null) continue;
       compared++; if (Number(r.system.weight) !== Number(w)) diff.push(`${r.name}: ${r.system.weight} vs ${w}`);
     }

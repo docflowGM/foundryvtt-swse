@@ -45,6 +45,16 @@
       <label>Use the Force DC</label>
       <input type="number" name="system.useTheForce" value="{{entityDialog.forcePower.useTheForce}}" data-dtype="Number" min="0" />
     </div>
+
+    <div class="form-field">
+      <label>Source Book</label>
+      <input type="text" name="system.sourcebook" value="{{entityDialog.forcePower.sourcebook}}" placeholder="Saga Edition Core Rulebook" />
+    </div>
+
+    <div class="form-field">
+      <label>Page</label>
+      <input type="number" name="system.page" value="{{entityDialog.forcePower.page}}" data-dtype="Number" min="0" />
+    </div>
   </section>
 
   <section class="item-editor__section">
@@ -106,8 +116,7 @@
 
     <div class="swse-entity-dialog__toggle-grid">
       <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.inSuite" {{#if entityDialog.forcePower.inSuite}}checked{{/if}} /> In Suite</label>
-      <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.discarded" {{#if entityDialog.forcePower.spent}}checked{{/if}} /> Spent</label>
-      <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.discarded" {{#if entityDialog.forcePower.discarded}}checked{{/if}} /> Discarded</label>
+      <label class="swse-entity-dialog__toggle"><input type="checkbox" name="system.discarded" {{#if entityDialog.forcePower.discarded}}checked{{/if}} /> Spent / Discarded</label>
     </div>
 
     <div class="form-field form-field--full">

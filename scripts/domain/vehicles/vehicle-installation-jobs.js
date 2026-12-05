@@ -1,7 +1,7 @@
 /**
  * Persistent installation jobs (Starships of the Galaxy, pp. 38-40) for source-backed vehicles.
  *
- * A job is NOT installed equipment. It lives in its own sealed store (flags.swse.vehicleInstallationJobs)
+ * A job is NOT installed equipment. It lives in its own sealed store (flags.foundryvtt-swse.vehicleInstallationJobs)
  * and only a successful check - or an explicit, recorded GM adjudication - appends the certified entry to
  * the installation ledger. While a job is pending its EP is RESERVED (reservedEpFromJobs), which the planner
  * subtracts from the unused EP so a conflicting installation cannot consume it; it is not counted as
@@ -18,7 +18,7 @@ import { planVehicleInstallation, sealLedgerEntry, readCertifiedInstallations, V
 import { startInstallationJob, recordInstallationCheck, beginInstallationRetry, JOB_STATUS } from './vehicle-installation-job.js';
 
 export { VEHICLE_INSTALLATION_JOBS_FLAG };
-export const VEHICLE_INSTALLATION_JOBS_FLAG_PATH = `flags.swse.${VEHICLE_INSTALLATION_JOBS_FLAG}`;
+export const VEHICLE_INSTALLATION_JOBS_FLAG_PATH = `flags.foundryvtt-swse.${VEHICLE_INSTALLATION_JOBS_FLAG}`;
 export const JOB_SCHEMA = 'swse.vehicle.installation-job.v1';
 export const ACTIVE_JOB_STATUSES = Object.freeze([JOB_STATUS.AWAITING_CHECK, JOB_STATUS.PARTIAL_FAILURE]);
 
@@ -42,7 +42,7 @@ export function isValidJob(job, sourceEntryKey) {
 }
 
 export function readJobs(flags, sourceEntryKey) {
-  const raw = Array.isArray(flags?.swse?.[VEHICLE_INSTALLATION_JOBS_FLAG]) ? flags.swse[VEHICLE_INSTALLATION_JOBS_FLAG] : [];
+  const raw = Array.isArray(flags?.['foundryvtt-swse']?.[VEHICLE_INSTALLATION_JOBS_FLAG]) ? flags['foundryvtt-swse'][VEHICLE_INSTALLATION_JOBS_FLAG] : [];
   const jobs = raw.filter(j => isValidJob(j, sourceEntryKey));
   return { jobs, rejected: raw.length - jobs.length, raw };
 }
@@ -129,7 +129,7 @@ export function planLogWorkDays({ record, flags, jobId, days }) {
 
 function appendCompleted(flags, key, job, completion, installedAt) {
   const { entries } = readCertifiedInstallations(flags, key);
-  const raw = Array.isArray(flags?.swse?.[VEHICLE_INSTALLATION_FLAG]) ? flags.swse[VEHICLE_INSTALLATION_FLAG] : [];
+  const raw = Array.isArray(flags?.['foundryvtt-swse']?.[VEHICLE_INSTALLATION_FLAG]) ? flags['foundryvtt-swse'][VEHICLE_INSTALLATION_FLAG] : [];
   if (raw.some(e => e?.installId === job.plannedEntry.installId)) return { error: 'DUPLICATE_INSTALL_ID' };
   if (entries.some(e => e.catalogId === job.catalogId && job.unique === true)) return { error: 'ALREADY_INSTALLED' };
   const entry = sealLedgerEntry({ ...job.plannedEntry, installedAt: installedAt ?? null, completion });
@@ -198,7 +198,7 @@ export function planGmCompleteJob({ record, flags, jobId, userId, reason, instal
 export function planGmInstantInstall(args) {
   const start = planJobStart(args);
   if (!start.ok) return start;
-  const flags = { swse: { ...(args.flags?.swse ?? {}), [VEHICLE_INSTALLATION_JOBS_FLAG]: start.nextJobs } };
+  const flags = { 'foundryvtt-swse': { ...(args.flags?.['foundryvtt-swse'] ?? {}), [VEHICLE_INSTALLATION_JOBS_FLAG]: start.nextJobs } };
   const done = planGmCompleteJob({ record: args.record, flags, jobId: args.jobId, userId: args.userId, reason: args.reason, installedAt: args.createdAt });
   if (!done.ok) return done;
   return { ...done, charge: start.charge };

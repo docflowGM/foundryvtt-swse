@@ -167,7 +167,7 @@ function actorFor({ str, dex, size = 'medium', speciesGrapple = 0, backgroundFla
       speciesCombatBonuses: speciesGrapple ? { grapple: speciesGrapple } : undefined,
       hp: { max: 50, value: 50 }
     },
-    flags: backgroundFlat.length ? { swse: { backgroundBonuses: { flat: backgroundFlat } } } : { swse: {} }
+    flags: backgroundFlat.length ? { 'foundryvtt-swse': { backgroundBonuses: { flat: backgroundFlat } } } : { 'foundryvtt-swse': {} }
   };
 }
 
@@ -431,7 +431,7 @@ console.log('  [5/6] Grapple Resistance applies contextually (resist modes only)
   assert.equal(ledger.bonuses.flat[0].value, 2);
   assert.equal(ledger.bonuses.flat[0].bonusType, 'competence');
 
-  const actor = { id: 'real-pipeline', name: 'Real Pipeline Test', flags: { swse: {} } };
+  const actor = { id: 'real-pipeline', name: 'Real Pipeline Test', flags: { 'foundryvtt-swse': {} } };
   const pendingContext = {
     selectedIds: ['enslaved'],
     selectedBackgrounds: [hydrated],
@@ -444,7 +444,7 @@ console.log('  [5/6] Grapple Resistance applies contextually (resist modes only)
   };
   const result = await applyCanonicalBackgroundsToActor(actor, pendingContext);
   assert.equal(result.success, true);
-  actor.flags.swse.backgroundBonuses = result.mutations['flags.swse.backgroundBonuses'];
+  actor.flags['foundryvtt-swse'].backgroundBonuses = result.mutations['flags.foundryvtt-swse.backgroundBonuses'];
 
   const modifiers = ModifierEngine._getBackgroundModifiers(actor);
   const grappleModifiers = modifiers.filter(m => m.target === 'grapple');

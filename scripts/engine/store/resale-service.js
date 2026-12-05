@@ -204,9 +204,9 @@ export class ResaleService {
 
   /** Sealed construction record of a custom ship, from the designer's own project ledger. */
   static designProjectFor(ownerActor, assetData) {
-    const designId = assetData?.flags?.swse?.vehicleConstructionCompletion?.designId;
+    const designId = assetData?.flags?.['foundryvtt-swse']?.vehicleConstructionCompletion?.designId;
     if (!designId) return null;
-    const raw = ownerActor?.flags?.swse?.[VEHICLE_DESIGN_PROJECTS_FLAG] ?? ownerActor?.getFlag?.('swse', VEHICLE_DESIGN_PROJECTS_FLAG);
+    const raw = ownerActor?.flags?.['foundryvtt-swse']?.[VEHICLE_DESIGN_PROJECTS_FLAG] ?? ownerActor?.getFlag?.('foundryvtt-swse', VEHICLE_DESIGN_PROJECTS_FLAG);
     return (Array.isArray(raw) ? raw : []).find(p => p?.designId === designId) ?? null;
   }
 

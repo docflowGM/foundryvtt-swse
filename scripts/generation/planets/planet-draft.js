@@ -950,13 +950,14 @@ export function rerollPlanetDemographics(draft, { rng, availableSpeciesIds = [] 
 }
 
 /**
- * PHASE 8D-3A correction pass: `rerollPlanetName()`/`rerollPlanetSystem()`/
+ * PHASE 8D-3A correction pass: `rerollPlanetDraftName()`/`rerollPlanetSystem()`/
  * `rerollPlanetGravity()`/`rerollPlanetAtmosphere()` were missing entirely
  * -- the phase spec's own targeted-reroll checklist (§45) names all four
  * alongside every other planet field, a gap caught on re-check.
  */
 
 /**
+ * (F-GAL-008: named `rerollPlanetDraftName` so it no longer collides with the name generator's `rerollPlanetName`, which takes different options.)
  * Reroll ONLY the planet's own name. When the draft's current system
  * name is DERIVED from the planet name (`systemDraft.independent ===
  * false`, the default), the system name is re-derived from the NEW
@@ -966,7 +967,7 @@ export function rerollPlanetDemographics(draft, { rng, availableSpeciesIds = [] 
  * planet) is left untouched, since by definition it never depended on
  * the old name in the first place.
  */
-export function rerollPlanetName(draft, { rng } = {}) {
+export function rerollPlanetDraftName(draft, { rng } = {}) {
   const nameDraft = getRandomPlanetName({ rng, preferTags: generationPreferenceTagsForDraft(draft) });
   const systemDraft = draft.systemDraft?.independent
     ? draft.systemDraft

@@ -20,16 +20,16 @@ const { DamageMitigationManager } = await import('/systems/foundryvtt-swse/scrip
 
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (l) => { const a = [...l]; a.get = (id) => a.find((i) => i.id === id); return a; };
-const hero = (items = [], str = 3) => ({ id: 'a', name: 'H', type: 'character', flags: { swse: {} }, effects: [], getFlag() {}, getRollData() { return {}; }, items: col(items),
+const hero = (items = [], str = 3) => ({ id: 'a', name: 'H', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() {}, getRollData() { return {}; }, items: col(items),
   system: { bab: 5, level: 5, size: 'medium', attributes: { str: ab(str), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } } });
-const item = (k, system = {}) => ({ id: `w-${k}`, name: 'Renamed', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', equipped: true, ...system } });
-const compose = (A, w, profileId, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId }, ...ctx });
+const item = (k, system = {}) => ({ id: `w-${k}`, name: 'Renamed', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', equipped: true, ...system } });
+const compose = (A, w, profileId, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId }, ...ctx });
 const formula = (A, w, profileId, ctx, opts) => buildDamageFormula(compose(A, w, profileId, ctx), opts).replace(/\s/g, '');
 /** every NdM becomes 10 so the staged arithmetic is exact and order-sensitive: (10+3)*2 = 26, never 10*2+3 = 23 */
 const withTens = (f) => Number(Function(`return ${f.replace(/\d*d\d+(rr[<=\d]*)?/gi, '10')}`)());
 let ufid = 0;
 const feat = (name, flags, system = {}) => ({ id: `f${++ufid}`, type: 'feat', name, flags, system });
-const spec = (choice) => feat('Zxq Spec', { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, { selectedChoice: choice });
+const spec = (choice) => feat('Zxq Spec', { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, { selectedChoice: choice });
 
 test('M-05 thrown melee: the canonical thrown profile adds half level + Strength to damage', () => {
   for (const [k, pid] of [['weapon-gungan-electropole', 'thrown'], ['weapon-discblade', 'thrown']]) {
@@ -78,7 +78,7 @@ const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governanc
 ActorEngine.updateActor = async () => {};
 const { DamageResolutionEngine } = await import('/systems/foundryvtt-swse/scripts/engine/combat/damage-resolution-engine.js');
 globalThis.game = { ...(globalThis.game ?? {}), settings: { get: () => undefined }, combat: null, user: { id: 'u1' } };
-const tgt = ({ type = 'character', hp = 100, dt = 20, extra = {}, items = [] } = {}) => ({ id: `t-${type}`, name: `Target ${type}`, type, flags: { swse: {} }, effects: [], items: col(items), getFlag() {}, setFlag: async () => {},
+const tgt = ({ type = 'character', hp = 100, dt = 20, extra = {}, items = [] } = {}) => ({ id: `t-${type}`, name: `Target ${type}`, type, flags: { 'foundryvtt-swse': {} }, effects: [], items: col(items), getFlag() {}, setFlag: async () => {},
   system: { size: 'medium', hp: { value: hp, max: 100 }, conditionTrack: { current: 0 }, ...extra, derived: { damageThreshold: dt, damage: { threshold: dt, reduction: 0 }, hp: { value: hp, max: 100 }, shield: { current: 0, stored: false } } } });
 const ARMED = item('weapon-frag-grenade', { weaponCategory: 'ranged', damageType: 'energy' });   // a real attack always has a weapon: the packet enhancer is what marks an area attack as Evasion-eligible
 async function strike(t, rolled, { type = 'normal', hit = true, area = false, half = false, cover = false, weapon = ARMED } = {}) {

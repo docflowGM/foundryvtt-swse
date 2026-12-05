@@ -12,7 +12,7 @@ const entries = value => Array.from(value?.contents || value || []);
 const idOf = value => String(value?.id || value?._id || '').trim();
 const effectItemId = effect => String(
   effect?.flags?.['foundryvtt-swse']?.talentEffect?.talentItemId
-  || effect?.flags?.swse?.talentEffect?.talentItemId || ''
+  || effect?.flags?.['foundryvtt-swse']?.talentEffect?.talentItemId || ''
 ).trim();
 
 export function planOfficerShareTalentExpiry({actor,encounterId}={}) {
@@ -20,7 +20,7 @@ export function planOfficerShareTalentExpiry({actor,encounterId}={}) {
     throw new Error('Officer Share Talent expiry needs actor and encounter identity');
   }
   const candidates=entries(actor.items).filter(item=>
-    item?.flags?.swse?.officerSharedTalent?.encounterId===encounterId
+    item?.flags?.['foundryvtt-swse']?.officerSharedTalent?.encounterId===encounterId
   );
   // Never silently strand an expired benefit if a document/schema update
   // dropped part of the required canonical provenance. Do not guess which

@@ -25,9 +25,9 @@ export function listRecordedOwnerIds(actor) {
   if (!actor) return { single: [], co: [] };
   const s = actor.system ?? {};
   const single = [
-    s.ownedByActorId, actor.flags?.swse?.ownedByActorId, actor.flags?.[SYSTEM_ID]?.ownedByActorId,
+    s.ownedByActorId, actor.flags?.['foundryvtt-swse']?.ownedByActorId, actor.flags?.[SYSTEM_ID]?.ownedByActorId,
     s.assetOwnership?.primaryOwnerActorId,
-    s.npcProfile?.owner?.actorId, actor.flags?.swse?.follower?.ownerId
+    s.npcProfile?.owner?.actorId, actor.flags?.['foundryvtt-swse']?.follower?.ownerId
   ].map(clean).filter(Boolean);
   const co = s.assetOwnership?.shared === true
     ? (Array.isArray(s.assetOwnership?.ownerActorIds) ? s.assetOwnership.ownerActorIds : []).map(clean).filter(Boolean)

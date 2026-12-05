@@ -17,6 +17,7 @@
 import { TooltipRegistry } from "/systems/foundryvtt-swse/scripts/ui/discovery/tooltip-registry.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { computeGrappleBonus, getGrappleSizeModifier } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
+import { conditionTrackPenaltyForStep } from '/systems/foundryvtt-swse/scripts/utils/condition-track-penalty.js';
 
 export class CombatStatsTooltip {
 
@@ -230,8 +231,7 @@ export class CombatStatsTooltip {
     // Condition track penalty
     const conditionStep = system.conditionTrack?.current ?? 0;
     if (conditionStep > 0) {
-      const conditionPenalties = { 1: -1, 2: -2, 3: -5, 4: -10 };
-      const penalty = conditionPenalties[conditionStep] || 0;
+      const penalty = conditionTrackPenaltyForStep(conditionStep);
       if (penalty !== 0) {
         rows.push({
           label: 'Condition Track',

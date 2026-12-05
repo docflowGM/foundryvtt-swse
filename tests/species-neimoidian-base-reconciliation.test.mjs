@@ -32,8 +32,8 @@ const actor = makeActor();
 await selectSpecies(actor, 'Neimoidian');
 const fp = speciesFootprint(actor);
 assert.deepEqual(fp.racial, { str: -2, dex: 0, con: 0, int: 0, wis: 0, cha: 2 });
-assert.deepEqual(Object.keys(actor.flags.swse.speciesTraits), ['Conditional Bonus Feats']);
-assert.deepEqual(actor.flags.swse.speciesLanguages ?? [], []);
+assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesTraits), ['Conditional Bonus Feats']);
+assert.deepEqual(actor.flags['foundryvtt-swse'].speciesLanguages ?? [], []);
 assert.deepEqual(fp.flags.speciesPassiveBonuses ?? {}, {});
 
 const { DefenseCalculator } = await import('/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js');
@@ -43,7 +43,7 @@ const registered = [];
 const original = PassiveAdapter.register;
 PassiveAdapter.register = (_a, ability) => registered.push(ability);
 try {
-  SpeciesTraitPassiveAdapter.registerFromActor({ system: { race: 'Neimoidian' }, flags: { swse: {} } }, {});
+  SpeciesTraitPassiveAdapter.registerFromActor({ system: { race: 'Neimoidian' }, flags: { 'foundryvtt-swse': {} } }, {});
   assert.deepEqual(registered, [], 'no sidecar-derived Neimoidian passives');
 } finally { PassiveAdapter.register = original; }
 assert.equal(DefenseCalculator._collectSpeciesDefenseBonus({ items: [], system: {}, flags: actor.flags }, 'will'), 0);

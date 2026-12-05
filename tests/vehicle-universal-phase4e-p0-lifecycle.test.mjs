@@ -48,7 +48,7 @@ test('two printed Vultures retain distinct publication keys; hybrid keeps moveme
   for (const actor of [core, sotg, hybrid])
     assert.equal(classifyVehicleActorSource(actor).kind, 'canonical');
   assert.deepEqual(getVehicleRuntimeProjection(hybrid).published.movementModes,
-    hybrid.flags.swse.universalVehicleSource.source.movement?.speedModes ?? []);
+    hybrid.flags['foundryvtt-swse'].universalVehicleSource.source.movement?.speedModes ?? []);
 });
 
 test('zero and negative Initiative retain numeric meaning', () => {
@@ -85,8 +85,8 @@ test('unknown, explicit zero, and positive SR are separate publication facts', (
 test('malformed canonical claims cannot pass as custom Actors', () => {
   const baseline = pick(d => d.system.shieldRating > 0);
   const variants = [
-    d => { d.flags.swse.canonicalPublication.sourceEntryKey = 'tampered'; },
-    d => { delete d.flags.swse.canonicalPublication; },
+    d => { d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey = 'tampered'; },
+    d => { delete d.flags['foundryvtt-swse'].canonicalPublication; },
     d => { d.system.vehicleSourceEntryKey = 'another-key'; },
     d => { d.system.vehiclePackName = 'vehicles-nonexistent'; },
     d => { d.system.vehicleSourcePrimaryCategory = 'made-up'; },
@@ -96,10 +96,10 @@ test('malformed canonical claims cannot pass as custom Actors', () => {
     d => { d.system.initiative = '+0'; },
     d => { d.system.weapons = [{ name: 'uncertified' }]; },
     d => { d.items = [{ name: 'uncertified weapon' }]; },
-    d => { d.flags.swse.canonicalPublication.foundryStockAttackTrusted = true; },
-    d => { d.flags.swse.universalVehicleSource.source.armament.weaponMounts = [{}]; },
-    d => { d.flags.swse.universalVehicleSource.source.armament.firingGroups[0].mountKeys = ['fake']; },
-    d => { delete d.flags.swse.universalVehicleSource; },
+    d => { d.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted = true; },
+    d => { d.flags['foundryvtt-swse'].universalVehicleSource.source.armament.weaponMounts = [{}]; },
+    d => { d.flags['foundryvtt-swse'].universalVehicleSource.source.armament.firingGroups[0].mountKeys = ['fake']; },
+    d => { delete d.flags['foundryvtt-swse'].universalVehicleSource; },
     d => { d.system.vehicleMovementModes = []; }
   ];
   for (const [index, mutate] of variants.entries()) {
@@ -142,15 +142,15 @@ test('old consumer mirrors cannot replace printed crew, cargo, passengers, or pr
 
 test('unknown publication fields cannot be populated through consumer-friendly defaults', () => {
   const cases = [
-    [d => d.flags.swse.universalVehicleSource.source.capacity?.passengerCount == null,
+    [d => d.flags['foundryvtt-swse'].universalVehicleSource.source.capacity?.passengerCount == null,
       d => { d.system.passengers = 6; }, 'UNKNOWN_PASSENGER_COUNT_FABRICATED'],
-    [d => d.flags.swse.universalVehicleSource.source.capacity?.cargo == null,
+    [d => d.flags['foundryvtt-swse'].universalVehicleSource.source.capacity?.cargo == null,
       d => { d.system.vehiclePublishedCargo = { value: 500, unit: 'tons' }; }, 'UNKNOWN_CARGO_FABRICATED'],
-    [d => d.flags.swse.universalVehicleSource.source.capacity?.consumables == null,
+    [d => d.flags['foundryvtt-swse'].universalVehicleSource.source.capacity?.consumables == null,
       d => { d.system.vehiclePublishedConsumables = { value: 12, unit: 'months' }; }, 'UNKNOWN_CONSUMABLES_FABRICATED'],
-    [d => d.flags.swse.universalVehicleSource.source.economics?.priceNew?.status !== 'priced',
+    [d => d.flags['foundryvtt-swse'].universalVehicleSource.source.economics?.priceNew?.status !== 'priced',
       d => { d.system.cost = '10000'; }, 'UNKNOWN_PRICE_PROMOTED_TO_NUMBER'],
-    [d => Object.keys(d.flags.swse.universalVehicleSource.source.hyperspace ?? {}).length === 0,
+    [d => Object.keys(d.flags['foundryvtt-swse'].universalVehicleSource.source.hyperspace ?? {}).length === 0,
       d => { d.system.vehiclePublishedHyperdrive = { capability: 'equipped' }; }, 'UNKNOWN_HYPERDRIVE_FABRICATED']
   ];
   for (const [predicate, mutate, code] of cases) {
@@ -166,7 +166,7 @@ test('creation input and Document cannot disagree about canonical provenance', (
   data.system.vehicleSourceEntryKey = 'fake-key';
   assert.equal(classifyVehicleActorSource(actor, data).kind, 'invalid-canonical');
   const broken = clone(actor);
-  delete broken.flags.swse.universalVehicleSource;
+  delete broken.flags['foundryvtt-swse'].universalVehicleSource;
   assert.equal(classifyVehicleActorSource(broken, actor).kind, 'invalid-canonical');
 });
 
@@ -194,7 +194,7 @@ test('uncertified modification claims remain reference-only rather than installe
 test('intentionally blank Phase 4D shell and explicit custom vehicles remain separate', () => {
   const scratch = {
     name: '[SWSE PHASE4D SCRATCH]', type: 'vehicle',
-    system: {}, flags: { swse: { vehiclePhase4dScratch: { sourceKey: 'sample' } } }
+    system: {}, flags: { 'foundryvtt-swse': { vehiclePhase4dScratch: { sourceKey: 'sample' } } }
   };
   assert.equal(classifyVehicleActorSource(scratch).kind, 'scratch');
   assert.equal(classifyVehicleActorSource({ type: 'vehicle', system: {} }).kind, 'custom');

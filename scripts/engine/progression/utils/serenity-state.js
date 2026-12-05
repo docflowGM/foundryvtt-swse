@@ -5,10 +5,10 @@
  * service owns action receipts and ActorEngine writes; RollCore is the
  * existing authority for the actual natural-20 d20 evaluation.
  */
-export const SERENITY_PATH='flags.swse.classFeatures.jediMaster.serenity';
+export const SERENITY_PATH='flags.foundryvtt-swse.classFeatures.jediMaster.serenity';
 
 export function readSerenityState(actor){
-  const state=actor?.flags?.swse?.classFeatures?.jediMaster?.serenity??null;
+  const state=actor?.flags?.['foundryvtt-swse']?.classFeatures?.jediMaster?.serenity??null;
   return state&&typeof state==='object'?state:null;
 }
 export function validSerenityCombat(combat) {

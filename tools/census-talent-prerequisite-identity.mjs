@@ -67,7 +67,7 @@ export async function build() {
   for (const { manifest } of loadCommittedManifests()) for (const r of manifest.records) { const i = r.identityResolution; identityOf.set(i.productionRecordId || i.createRecordId, r.canonicalIdentity); }
   for (const a of JSON.parse(read('data/audits/talent-phase-3e-canonical-additions.json')).additions) identityOf.set(a.production.id, a.canonicalIdentity);
   const byId = new Map(talents.map(t => [t._id, t])), bySwse = new Map(), byName = new Map();
-  for (const t of talents) { const f = t.flags?.swse?.id; if (f) bySwse.set(f, [...(bySwse.get(f) ?? []), t]); byName.set(t.name.toLowerCase(), [...(byName.get(t.name.toLowerCase()) ?? []), t]); }
+  for (const t of talents) { const f = t.flags?.['foundryvtt-swse']?.id; if (f) bySwse.set(f, [...(bySwse.get(f) ?? []), t]); byName.set(t.name.toLowerCase(), [...(byName.get(t.name.toLowerCase()) ?? []), t]); }
   const treeOfTalent = new Map(); for (const tr of trees) for (const id of tr.system.talentIds) treeOfTalent.set(id, tr);
   const sameNameNames = new Set(canonical.sameNameDifferentTreeGroups.map(g => g.name.toLowerCase()));
   const { PrerequisiteChecker, restore } = await loadRuntime(talents, trees);
@@ -93,11 +93,11 @@ export async function build() {
       const row = {
         owner: { id: t._id, name: t.name, canonicalIdentity: identityOf.get(t._id) ?? null, hasTextPrerequisite: hasText, textPrerequisite: t.system.prerequisites ?? '' },
         path: p, leaf: { id: condition.id ?? null, uuid: condition.uuid ?? null, slug: condition.slug ?? null, name: condition.name ?? null, extraKeys: Object.keys(condition).filter(k => !['type', 'id', 'uuid', 'slug', 'name'].includes(k)) },
-        idForm, resolution, targetCandidates: targets.map(x => ({ id: x._id, name: x.name, canonicalIdentity: identityOf.get(x._id) ?? null, tree: treeOfTalent.get(x._id)?.name ?? null, treeId: treeOfTalent.get(x._id)?._id ?? null, flagsSwseId: x.flags?.swse?.id ?? null }))
+        idForm, resolution, targetCandidates: targets.map(x => ({ id: x._id, name: x.name, canonicalIdentity: identityOf.get(x._id) ?? null, tree: treeOfTalent.get(x._id)?.name ?? null, treeId: treeOfTalent.get(x._id)?._id ?? null, flagsSwseId: x.flags?.['foundryvtt-swse']?.id ?? null }))
       };
       if (target) {
         const sameNameCount = byName.get(target.name.toLowerCase()).length;
-        row.target = { id: target._id, name: target.name, canonicalIdentity: identityOf.get(target._id) ?? null, tree: treeOfTalent.get(target._id)?.name ?? null, flagsSwseId: target.flags?.swse?.id ?? null, hasFlagsSwseId: !!target.flags?.swse?.id, canonicalUuid: `Compendium.${TALENT_PACK}.Item.${target._id}`, nameGloballyUnique: sameNameCount === 1, inSameNameCrossTreeGroup: sameNameNames.has(target.name.toLowerCase()) };
+        row.target = { id: target._id, name: target.name, canonicalIdentity: identityOf.get(target._id) ?? null, tree: treeOfTalent.get(target._id)?.name ?? null, flagsSwseId: target.flags?.['foundryvtt-swse']?.id ?? null, hasFlagsSwseId: !!target.flags?.['foundryvtt-swse']?.id, canonicalUuid: `Compendium.${TALENT_PACK}.Item.${target._id}`, nameGloballyUnique: sameNameCount === 1, inSameNameCrossTreeGroup: sameNameNames.has(target.name.toLowerCase()) };
         const rt = {};
         rt.embeddedFinalizerShape = eval_(condition, actor([finalizerEmbedded(target)]));
         rt.embeddedSourceLinked = eval_(condition, actor([sourceLinked(target)]));
@@ -137,7 +137,7 @@ function renderMd(c) {
     `**${k.records} canonical talents** carry \`system.prerequisitesStructured\` (the only structured field in production: \`structuredPrerequisites\` ${c.fieldsConsumedByRuntime.structuredPrerequisites}, \`prereqClauses\` ${c.fieldsConsumedByRuntime.prereqClauses}). They hold **${k.talentLeaves} talent-to-talent conditions**; other structured conditions are untouched by this phase: ${Object.entries(c.nonTalentStructuredConditions).map(([a, b]) => `${a} ${b}`).join(', ')}.`, '',
     `${k.recordsWithTextPrerequisite} of the owning records also carry printed prerequisite text (the checker's text path wins there); ${k.recordsWithoutTextPrerequisite} have structured data only. Display/normalization consumers prefer the structured data over text.`, '',
     '## Identity forms and static resolution', '', '| | Count |', '|---|---|', ...Object.entries(k.byIdForm).map(([a, b]) => `| leaf id form \`${a}\` | ${b} |`), ...Object.entries(k.byResolution).map(([a, b]) => `| target resolution \`${a}\` | ${b} |`),
-    `| target name globally unique | ${k.targetNameGloballyUnique} |`, `| target in a same-name cross-tree group | ${k.targetInSameNameGroup} |`, `| target record has no \`flags.swse.id\` | ${k.targetsWithoutFlagsSwseId} |`, '',
+    `| target name globally unique | ${k.targetNameGloballyUnique} |`, `| target in a same-name cross-tree group | ${k.targetInSameNameGroup} |`, `| target record has no \`flags.foundryvtt-swse.id\` | ${k.targetsWithoutFlagsSwseId} |`, '',
     '## What the real checker does (per leaf, real `PrerequisiteChecker`)', '', '| Runtime shape | Met | Not met | via identity | via name fallback |', '|---|---|---|---|---|',
     row('embedded copy exactly as the finalizer creates it (new `_id`, flags kept, no source link)', rt.embeddedFinalizerShape), row('embedded copy with `flags.core.sourceId` set', rt.embeddedSourceLinked), row('pending selection exactly as the talent step commits it', rt.pendingTalentStepShape), '',
     `Wrong same-name copy: ${k.wrongSameNameSatisfies} of ${k.wrongSameNameChecked} same-name targets are satisfied by the WRONG-tree talent.`, '',

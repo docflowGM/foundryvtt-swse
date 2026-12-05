@@ -84,8 +84,8 @@ function getForcePowerMasteryChoiceFromEntry(entry) {
     entry?.system?.forcePowerMastery,
     entry?.system?.choice,
     entry?.system?.selectedChoice,
-    entry?.flags?.swse?.forcePowerMastery,
-    entry?.flags?.swse?.progression?.forcePowerMastery,
+    entry?.flags?.['foundryvtt-swse']?.forcePowerMastery,
+    entry?.flags?.['foundryvtt-swse']?.progression?.forcePowerMastery,
     entry?.flags?.['foundryvtt-swse']?.forcePowerMastery,
   ].filter(Boolean);
   for (const candidate of candidates) {
@@ -803,7 +803,7 @@ export class ForceTechniqueStep extends ProgressionStepPlugin {
       addKey(entry?.label);
       addKey(entry?.system?.slug);
       addKey(entry?.system?.name);
-      addKey(entry?.flags?.swse?.id);
+      addKey(entry?.flags?.['foundryvtt-swse']?.id);
 
       const choice = getForcePowerMasteryChoiceFromEntry(entry);
       if (choice?.slug) {
@@ -834,7 +834,7 @@ export class ForceTechniqueStep extends ProgressionStepPlugin {
       technique?.label,
       technique?.system?.slug,
       technique?.system?.name,
-      technique?.flags?.swse?.id,
+      technique?.flags?.['foundryvtt-swse']?.id,
     ];
 
     const choice = getForcePowerMasteryChoiceFromEntry(technique);
@@ -895,7 +895,7 @@ export class ForceTechniqueStep extends ProgressionStepPlugin {
         forcePowerMastery: choice,
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           forcePowerMastery: choice,
           progression: {
             forcePowerMastery: choice,

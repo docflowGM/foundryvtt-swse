@@ -47,25 +47,25 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -100,8 +100,8 @@ const corpus = JSON.parse(fs.readFileSync('data/canonical/weapons.json', 'utf8')
 const rec = (k) => corpus.identities.find((i) => i.identityKey === k);
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 const form = (identityKey, profileId = 'primary', extra = {}) => ({ weaponForm: { identityKey, profileId, ...extra } });
-const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
-const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
+const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
+const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
 const fx = (f) => Number(Function(`return ${String(f).replace(/^\s*1d20/, '0')}`)());
 const formulas = [];
 const origSafe = { RE: RollEngine.safeRoll, S: SWSERoll._safeRoll, W: globalThis.SWSE };
@@ -180,10 +180,10 @@ try {
   const wb = owned('weapon-wrist-blaster'); const B = makeActor({ items: [wb] });
   reset(); assert.equal(await attack(B, wb, {}), null); assert.equal(ammoOf(wb), 1, 'a refused attack spends no energy'); assert.equal(spent.rolls, 0);
   const wr = owned('weapon-wrist-rocket-launcher'); const C = makeActor({ items: [wr] });
-  reset(); assert.equal(await attack(C, wr, {}), null); assert.equal(ammoOf(wr), 1); assert.equal(wr.flags?.swse?.fireState?.needsReload, undefined);
+  reset(); assert.equal(await attack(C, wr, {}), null); assert.equal(ammoOf(wr), 1); assert.equal(wr.flags?.['foundryvtt-swse']?.fireState?.needsReload, undefined);
   // a LEGACY (uncertified) weapon is refused by the gate too and writes nothing
   const lg = legacy({ ammunition: { current: 1, max: 1 } }); const L = makeActor({ items: [lg] });
-  reset(); assert.equal(await attack(L, lg, {}), null); assert.deepEqual(Object.keys(lg.flags?.swse?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), [], 'legacy: no fire state written');
+  reset(); assert.equal(await attack(L, lg, {}), null); assert.deepEqual(Object.keys(lg.flags?.['foundryvtt-swse']?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), [], 'legacy: no fire state written');
   noRealAmmo(); restoreHarness(); reinstall();
   ok('capacity production path: grenade launcher 4 -> refused at empty; worn wrist weapons and uncertified legacy weapons are refused by the gate and spend nothing');
 }
@@ -214,7 +214,7 @@ try {
     // an unpayable change refuses the attack and writes nothing
     reinstall({ econAllowed: false });
     const vb2 = canon(id); const A2 = makeActor({ items: [vb2] });
-    reset(); assert.equal(await attack(A2, vb2, { profileId: 'medium' }), null, 'cannot pay the swift: the attack is refused'); assert.equal(spent.rolls, 0); assert.deepEqual(Object.keys(vb2.flags?.swse?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), []);
+    reset(); assert.equal(await attack(A2, vb2, { profileId: 'medium' }), null, 'cannot pay the swift: the attack is refused'); assert.equal(spent.rolls, 0); assert.deepEqual(Object.keys(vb2.flags?.['foundryvtt-swse']?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), []);
     reinstall();
   }
   ok('powerLevelSwitchAction: a swift action per change of power level (free at the baseline and when unchanged), 1/5/10 and 1/10/20 shots, unpayable switch fails closed');
@@ -266,7 +266,7 @@ try {
     reset(); assert.equal(await attack(A, w, {}), null, `${id}: confirmed missing -> the attack is refused`); assert.equal(spent.rolls, 0); assert.deepEqual(spent.actions, []);
     assert.match(notes.warn.at(-1) ?? '', /power source is confirmed missing/);
     // a one-attack option overrides the owned state either way and leaves it untouched
-    reset(); assert.ok(await attack(A, w, { powerSourceInstalled: true })); assert.equal(w.flags.swse.fireState.powerSource, 'missing', 'the option does not rewrite the owned state');
+    reset(); assert.ok(await attack(A, w, { powerSourceInstalled: true })); assert.equal(w.flags['foundryvtt-swse'].fireState.powerSource, 'missing', 'the option does not rewrite the owned state');
     // unconfirmed again -> proceeds
     assert.equal((await FireStateStoreRef.setPowerSourceState(A, w, null)).ok, true);
     reset(); assert.ok(await attack(A, w, {}));
@@ -300,19 +300,19 @@ try {
   };
   {
     const { ew, G } = await fresh();
-    assert.equal(ammoOf(ew), 0); assert.equal(ew.flags.swse.fireState.needsReload, true);
+    assert.equal(ammoOf(ew), 0); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
     reset(); assert.equal(await attack(G, ew, {}), null, 'cannot fire again before the reload');
     const C = crewActor('crew-1');
     // no crew -> nothing happens
     for (const bad of [undefined, null, {}, G]) {
       const r = await FireStateStoreRef.reloadBySecondCrew(G, ew, bad); assert.equal(r.ok, false); assert.equal(r.reason, 'second-crew-required');
     }
-    assert.deepEqual(crewSpends, [], 'no crew member is invented: nothing spent'); assert.equal(ammoOf(ew), 0); assert.equal(ew.flags.swse.fireState.needsReload, true);
+    assert.deepEqual(crewSpends, [], 'no crew member is invented: nothing spent'); assert.equal(ammoOf(ew), 0); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
     // crew supplied -> Move action charged to the CREW, the existing AmmoSystem reload restores the launcher
     const ok1 = await FireStateStoreRef.reloadBySecondCrew(G, ew, C);
     assert.equal(ok1.ok, true); assert.equal(ok1.action, 'move'); assert.deepEqual(ok1.chargedTo, { id: 'crew-1', name: 'Crew crew-1' });
     assert.deepEqual(crewSpends, [{ actor: 'crew-1', type: 'move' }], 'exactly one Move, charged to the crew member, never the gunner');
-    assert.equal(ammoOf(ew), 1, 'AmmoSystem restored the pool'); assert.equal(ew.flags.swse.fireState.needsReload, undefined, 'awaiting-reload cleared');
+    assert.equal(ammoOf(ew), 1, 'AmmoSystem restored the pool'); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, undefined, 'awaiting-reload cleared');
     // no double reload / double spend
     const again = await FireStateStoreRef.reloadBySecondCrew(G, ew, C); assert.equal(again.ok, false); assert.equal(again.reason, 'already-loaded');
     assert.equal(crewSpends.length, 1, 'the second call spent nothing');
@@ -322,7 +322,7 @@ try {
     // the crew member cannot pay the Move -> nothing reloads
     const { ew, G } = await fresh(); installCrewEcon(false);
     const r = await FireStateStoreRef.reloadBySecondCrew(G, ew, crewActor('crew-2')); assert.equal(r.reason, 'crew-action-unavailable');
-    assert.equal(ammoOf(ew), 0); assert.equal(ew.flags.swse.fireState.needsReload, true);
+    assert.equal(ammoOf(ew), 0); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
     // a failed reload gives the crew's action back
     installCrewEcon(true); const origReload = AmmoSystem.reloadWeapon; AmmoSystem.reloadWeapon = async () => ({ success: false, message: 'boom' });
     const f = await FireStateStoreRef.reloadBySecondCrew(G, ew, crewActor('crew-3')); AmmoSystem.reloadWeapon = origReload;
@@ -342,7 +342,7 @@ try {
     const stranger = crewActor('stranger');
     const refused = await FireStateStoreRef.reloadBySecondCrew(G, ew, stranger);
     assert.equal(refused.ok, false); assert.equal(refused.reason, 'crew-not-in-combat');
-    assert.deepEqual(crewSpends, [], 'nothing spent'); assert.equal(ammoOf(ew), 0); assert.equal(ew.flags.swse.fireState.needsReload, true, 'still awaiting reload');
+    assert.deepEqual(crewSpends, [], 'nothing spent'); assert.equal(ammoOf(ew), 0); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true, 'still awaiting reload');
     // the gunner as crew / no crew: still refused in combat
     assert.equal((await FireStateStoreRef.reloadBySecondCrew(G, ew, G)).reason, 'second-crew-required');
     assert.equal((await FireStateStoreRef.reloadBySecondCrew(G, ew, null)).reason, 'second-crew-required');
@@ -386,13 +386,13 @@ try {
   AmmoSystem.isTrackingEnabled = () => false;
   // E4-C1 WP5-C1: the reload cycle is exercised on a READIED single-shot reload-required weapon (the worn wrist launcher is refused by the attack gate, EQ-003)
   { const wr = owned('weapon-black-powder-pistol'); const A = makeActor({ items: [wr] }); A.id = 'solo'; A.name = 'Solo';
-    reset(); assert.ok(await attack(A, wr, {})); assert.equal(wr.flags.swse.fireState.needsReload, true);
+    reset(); assert.ok(await attack(A, wr, {})); assert.equal(wr.flags['foundryvtt-swse'].fireState.needsReload, true);
     charges.length = 0; const res = await run(mkSheet(A), { weaponId: wr.id }); 
-    assert.equal(res?.success, true, 'reload resolved with ammunition tracking off'); assert.equal(wr.flags.swse.fireState.needsReload, undefined);
+    assert.equal(res?.success, true, 'reload resolved with ammunition tracking off'); assert.equal(wr.flags['foundryvtt-swse'].fireState.needsReload, undefined);
     assert.deepEqual(charges, [{ actor: 'solo', type: 'standard' }], 'the reload action is charged once');
     reset(); assert.ok(await attack(A, wr, {}), 'fires again');
     // tracking off and NOT awaiting: nothing to resolve, nothing spent
-    charges.length = 0; wr.flags.swse.fireState.needsReload = false;
+    charges.length = 0; wr.flags['foundryvtt-swse'].fireState.needsReload = false;
     const idle = await run(mkSheet(A), { weaponId: wr.id }); assert.equal(idle?.reason, 'ammo-tracking-disabled'); assert.deepEqual(charges, []);
   }
   AmmoSystem.isTrackingEnabled = () => true;
@@ -405,28 +405,28 @@ try {
     charges.length = 0;
     const res = await run(mkSheet(G), { weaponId: ew.id }, { secondCrewActorId: 'crew-9' });
     assert.equal(res.ok, true); assert.deepEqual(crewSpends, [{ actor: 'crew-9', type: 'move' }], 'Move charged to the crew member'); assert.deepEqual(charges, [], 'the gunner is not charged');
-    assert.equal(ammoOf(ew), 1); assert.equal(ew.flags.swse.fireState.needsReload, undefined);
+    assert.equal(ammoOf(ew), 1); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, undefined);
     // no crew chosen: the dialog's "reload it myself" keeps the ordinary reload (nothing is invented)
     reset(); assert.ok(await attack(G, ew, {})); crewSpends.length = 0; charges.length = 0;
     SWSEDialogV2.prompt = async () => 'full';
     const solo = await run(mkSheet(G), { weaponId: ew.id }); assert.equal(solo.success, true); assert.deepEqual(crewSpends, []); assert.deepEqual(charges, [{ actor: 'gunner', type: 'standard' }]);
     // cancelling the dialog does nothing at all
     reset(); assert.ok(await attack(G, ew, {})); charges.length = 0; SWSEDialogV2.prompt = async () => null;
-    assert.equal(await run(mkSheet(G), { weaponId: ew.id }), null); assert.deepEqual(charges, []); assert.equal(ew.flags.swse.fireState.needsReload, true);
+    assert.equal(await run(mkSheet(G), { weaponId: ew.id }), null); assert.deepEqual(charges, []); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
     SWSEDialogV2.prompt = origPrompt; ActionEconomyConsumption.spend = origSpend;
   }
 
   // tracking OFF x second crew (the intersection): the Move is charged to the crew, the awaiting-reload state clears, the numerical pool is NOT touched
   { const ew = owned('weapon-e-web-missile-launcher'); const G = makeActor({ items: [ew] }); G.id = 'gunner'; G.name = 'Gunner';
     AmmoSystem.isTrackingEnabled = () => false;
-    reset(); assert.ok(await attack(G, ew, {})); assert.equal(ew.flags.swse.fireState.needsReload, true);
+    reset(); assert.ok(await attack(G, ew, {})); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
     ew.system.ammunition.current = 0; // an untracked pool is left exactly as it is
     const crewSpends = []; const origSpend = ActionEconomyConsumption.spend;
     ActionEconomyConsumption.spend = async (a, type) => { crewSpends.push({ actor: a.id, type }); return { allowed: true, committed: true, rollback: async () => {} }; };
     charges.length = 0;
     const res = await run(mkSheet(G), { weaponId: ew.id }, { secondCrewActorId: 'crew-9' });
     assert.equal(res.ok, true); assert.deepEqual(crewSpends, [{ actor: 'crew-9', type: 'move' }], 'Move charged to the crew member'); assert.deepEqual(charges, [], 'not to the gunner');
-    assert.equal(ew.flags.swse.fireState.needsReload, undefined, 'awaiting-reload cleared'); assert.equal(ammoOf(ew), 0, 'the untracked numerical pool was not manipulated');
+    assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, undefined, 'awaiting-reload cleared'); assert.equal(ammoOf(ew), 0, 'the untracked numerical pool was not manipulated');
     assert.equal(res.reload.reloadAmount, 0);
     reset(); assert.ok(await attack(G, ew, {}), 'fires again');
     ActionEconomyConsumption.spend = origSpend; AmmoSystem.isTrackingEnabled = () => true;

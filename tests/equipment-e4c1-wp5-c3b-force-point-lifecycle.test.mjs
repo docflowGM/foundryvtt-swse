@@ -37,7 +37,7 @@ const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id 
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((name, i) => ({ id: `pf${i}`, type: 'feat', name, flags: {}, system: {} }));
 const makeActor = (weapons, extra = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...weapons]),
     system: { species: 'Human', size: 'Medium', bab: 6, level: 6, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'simple', 'advanced-melee'] },
     ...extra,
@@ -45,7 +45,7 @@ const makeActor = (weapons, extra = {}) => {
   for (const w of weapons) w.actor = actor;
   return actor;
 };
-const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 
 // ---- counters: every expenditure / roll / write / message ------------------------------------------------------------------------------------
 const c = { ammo: 0, rolls: 0, chat: 0, econ: 0, itemWrites: 0 };
@@ -86,7 +86,7 @@ const realSpend = engine.spendForcePoints; const realGain = engine.gainForcePoin
 engine.spendForcePoints = async (...a) => { ctl.spends += 1; return realSpend.apply(engine, a); };
 engine.gainForcePoints = async (actor, n) => { ctl.gains.push(n); return realGain.call(engine, actor, n); };
 const reset = () => { Object.assign(ctl, { gate: null, failWrite: null, applyThenThrow: false, writes: 0, spends: 0, gains: [] }); };
-const mk = ({ normal = 3, bonus = null } = {}) => { const a = makeActor([]); a.system.forcePoints = { value: normal, max: 5 }; a.flags = { swse: bonus ? { bonusForcePoints: bonus } : {} }; a.getFlag = (s, k) => a.flags?.[s]?.[k]; return a; };
+const mk = ({ normal = 3, bonus = null } = {}) => { const a = makeActor([]); a.system.forcePoints = { value: normal, max: 5 }; a.flags = { 'foundryvtt-swse': bonus ? { bonusForcePoints: bonus } : {} }; a.getFlag = (s, k) => a.flags?.[s]?.[k]; return a; };
 const tx = (a, extra = {}) => createForcePointTransaction({ actor: a, result: 7, formula: '1d6', reason: 'review follow-up', roll: { total: 7 }, ...extra });
 // presentation side effects
 const present = { chats: 0, hooks: 0, chatMode: 'ok', hookMode: 'ok' };
@@ -240,7 +240,7 @@ try {
     reset(); installPresentation(); present.chatMode = 'null';
     SWSEDialogV2.prototype.render = function () { try { this.data?.buttons?.yes?.callback?.(); } catch { /* not the Force Point dialog */ } return this; };
     const realSafe = RollEngine.safeRoll; RollEngine.safeRoll = async (f) => { if (/^1d20/.test(f)) c.rolls += 1; return { total: 15, formula: f, dice: [{ results: [{ result: 12 }] }] }; };
-    const w = pistol('atk'); const a = makeActor([w]); a.system.forcePoints = { value: 3, max: 5 }; a.flags = { swse: {} }; a.getFlag = () => undefined; zero();
+    const w = pistol('atk'); const a = makeActor([w]); a.system.forcePoints = { value: 3, max: 5 }; a.flags = { 'foundryvtt-swse': {} }; a.getFlag = () => undefined; zero();
     const res = await silent(() => SWSERoll.rollAttack(a, w, { ...opts, useForcePoint: true }));
     assert.ok(res, 'the attack resolved'); assert.equal(a.system.forcePoints.value, 2, 'the Force Point stays spent'); assert.deepEqual(ctl.gains, [], 'a completed attack is not refunded because the card failed'); assert.ok(c.rolls >= 1);
     RollEngine.safeRoll = realSafe;

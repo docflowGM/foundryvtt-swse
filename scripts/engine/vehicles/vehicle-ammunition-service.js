@@ -1,5 +1,5 @@
 /**
- * The finite-ammunition ledger of a vehicle launcher, kept on the OWNED launcher Item (flags.swse.vehicleAmmo) and changed only here,
+ * The finite-ammunition ledger of a vehicle launcher, kept on the OWNED launcher Item (flags.foundryvtt-swse.vehicleAmmo) and changed only here,
  * through ActorEngine. It does not depend on the optional `trackBlasterCharges` house rule (AmmoSystem tracks only when that is on, which
  * would make a finite vehicle supply unlimited); the model and its invariants are in scripts/domain/vehicles/vehicle-ammunition-ledger.js.
  *
@@ -12,8 +12,8 @@ import { resolveVehicleWeaponAuthority } from "/systems/foundryvtt-swse/scripts/
 import { LEDGER_FLAG, AFTERMARKET_AMMO_FLAG, AMMO_REASONS, validateLedger, validateAftermarketLedger, emptyAftermarketLedger, initialLedger, planLaunch, planRefund, planGmReload, planGmAllocation, planGmGrant, planPurchase, planStockPurchase, launchUnits } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-ammunition-ledger.js";
 import { authorizeFlagWrite, clearLedgerWrite } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-installation-ledger.js";
 
-const flagOf = weapon => weapon?.flags?.swse?.[LEDGER_FLAG] ?? weapon?.getFlag?.('swse', LEDGER_FLAG) ?? null;
-const stockWrite = (vehicle, weapon, ledger) => ActorEngine.updateOwnedItems(vehicle, [{ _id: weapon.id, [`flags.swse.==${LEDGER_FLAG}`]: ledger }]);
+const flagOf = weapon => weapon?.flags?.['foundryvtt-swse']?.[LEDGER_FLAG] ?? weapon?.getFlag?.('foundryvtt-swse', LEDGER_FLAG) ?? null;
+const stockWrite = (vehicle, weapon, ledger) => ActorEngine.updateOwnedItems(vehicle, [{ _id: weapon.id, [`flags.foundryvtt-swse.==${LEDGER_FLAG}`]: ledger }]);
 
 /**
  * Two storages, one model. A STOCK launcher keeps its ledger on its managed Item (the source family is the integrity check). An
@@ -23,13 +23,13 @@ const stockWrite = (vehicle, weapon, ledger) => ActorEngine.updateOwnedItems(veh
  */
 const isAftermarket = family => family?.origin === 'aftermarket';
 /** The aftermarket ammunition map of a vehicle (installId -> ledger). */
-export const readAftermarketLedgers = vehicle => vehicle?.flags?.swse?.[AFTERMARKET_AMMO_FLAG] ?? vehicle?.getFlag?.('swse', AFTERMARKET_AMMO_FLAG) ?? {};
+export const readAftermarketLedgers = vehicle => vehicle?.flags?.['foundryvtt-swse']?.[AFTERMARKET_AMMO_FLAG] ?? vehicle?.getFlag?.('foundryvtt-swse', AFTERMARKET_AMMO_FLAG) ?? {};
 const read = (vehicle, weapon, family) => (isAftermarket(family) ? readAftermarketLedgers(vehicle)[family.installId] ?? null : flagOf(weapon));
 async function write(vehicle, weapon, ledger, family) {
   if (!isAftermarket(family)) return stockWrite(vehicle, weapon, ledger);
   const next = { ...readAftermarketLedgers(vehicle), [family.installId]: ledger };
   authorizeFlagWrite(vehicle.id, AFTERMARKET_AMMO_FLAG, next);
-  try { return await ActorEngine.updateActor(vehicle, { [`flags.swse.==${AFTERMARKET_AMMO_FLAG}`]: next }); }
+  try { return await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.==${AFTERMARKET_AMMO_FLAG}`]: next }); }
   finally { clearLedgerWrite(vehicle.id); }
 }
 const refuse = (reason, extra = {}) => ({ ok: false, reason, ...extra });

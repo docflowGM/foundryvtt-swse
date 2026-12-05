@@ -42,15 +42,15 @@ ClassesDB.isBuilt = true;
 let seq = 0;
 const stamp = (type, name, session, slotType, extra = {}) => ({
   id: `${type}${++seq}`, type, name, system: { acquisition: { sourceSession: session, selectionKey: `${type}s`, selectionId: name, slotType, source: slotType } },
-  flags: { swse: { progression: { sourceSession: session, selectionKey: `${type}s`, selectionId: name, slotType, source: slotType, ...extra } } },
+  flags: { 'foundryvtt-swse': { progression: { sourceSession: session, selectionKey: `${type}s`, selectionId: name, slotType, source: slotType, ...extra } } },
 });
-const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { swse: {} } });
+const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { 'foundryvtt-swse': {} } });
 const man = (classId, className, classLevel, characterLevel) => ({ classId, className, classLevel, characterLevel });
 
 // A legitimately generated and leveled multiclass character: Soldier 2 / Scout 1 (character level 3).
 function buildLifecycle() {
   const actor = {
-    id: 'hero', name: 'Hero', type: 'character', flags: { swse: {} }, items: [cls('Soldier', 2), cls('Scout', 1)], _stats: { modifiedTime: 1 },
+    id: 'hero', name: 'Hero', type: 'character', flags: { 'foundryvtt-swse': {} }, items: [cls('Soldier', 2), cls('Scout', 1)], _stats: { modifiedTime: 1 },
     system: {
       level: 3, hp: {}, class: { id: 'soldier', name: 'Soldier' },
       progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 2 }, { class: 'Scout', classId: 'scout', level: 1 }] },
@@ -62,7 +62,7 @@ function buildLifecycle() {
       actor, sessionId: session, mode, manifest, audit,
       fallbackClass: manifest ? null : { classId: 'soldier', className: 'Soldier', classLevel: 1, characterLevel: 1 },
     });
-    if (record) { certs.push(record); actor.flags.swse.progressionCertifications = evidence.appendCertification(actor.flags.swse.progressionCertifications, record); }
+    if (record) { certs.push(record); actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(actor.flags['foundryvtt-swse'].progressionCertifications, record); }
     return record;
   };
   // chargen (character level 1, Soldier 1): one general feat, one class talent
@@ -123,7 +123,7 @@ await check('2b. REGRESSION: reopening the sheet (new reconciler, memoized path)
 
 await check('3. the same character WITHOUT certifications: weaker heuristics can neither fill nor accuse (evidence gap)', () => {
   const { actor } = buildLifecycle();
-  delete actor.flags.swse.progressionCertifications;
+  delete actor.flags['foundryvtt-swse'].progressionCertifications;
   const r = run(actor);
   assert.equal(r.rollup.counts.extra, 0, 'never "extra" from a failed match');
   assert.equal(r.rollup.playerActionable === true && r.slots.classTalents.some(s => s.status === 'overfilled'), false);
@@ -134,7 +134,7 @@ await check('3. the same character WITHOUT certifications: weaker heuristics can
 await check('4. an audit-FAILED (or malformed) transaction record is never trusted', () => {
   const { actor, certs } = buildLifecycle();
   const bad = { ...certs.find(c => c.sessionId === 'S3'), outcome: 'audit-failed', audit: { ok: false, kind: 'levelup-post-finalization', errorCount: 1, errors: ['Missing talent: Evasion'] } };
-  actor.flags.swse.progressionCertifications = evidence.appendCertification(actor.flags.swse.progressionCertifications, bad);
+  actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(actor.flags['foundryvtt-swse'].progressionCertifications, bad);
   const history = evidence.getVerifiedHistory(actor);
   assert.equal(history.untrusted.length, 1);
   assert.ok(!history.trusted.some(c => c.sessionId === 'S3'));
@@ -142,7 +142,7 @@ await check('4. an audit-FAILED (or malformed) transaction record is never trust
   assert.ok(r.engineFindings.some(f => f.code === 'progression-record-untrusted'));
   assert.equal(r.rollup.playerActionable, false, 'tooling/evidence problems never become a player-facing character error');
   const forged = { kind: 'swse-progression-certification', sessionId: 'S9', outcome: 'certified', audit: { ok: false, kind: 'levelup-post-finalization' }, grants: [] };
-  actor.flags.swse.progressionCertifications.push(forged);
+  actor.flags['foundryvtt-swse'].progressionCertifications.push(forged);
   assert.equal(evidence.getVerifiedHistory(actor).untrusted.length, 2, 'outcome "certified" without audit.ok === true is untrusted');
 });
 
@@ -171,7 +171,7 @@ await check('6. class level removed after certification: GM diagnostic, certifie
 
 await check('7. a feat added by hand after the fact is an unattributed record, not a confirmed illegal extra', () => {
   const { actor } = buildLifecycle();
-  actor.items.push({ id: 'manual1', type: 'feat', name: 'GM Gift', system: {}, flags: { swse: {} } });
+  actor.items.push({ id: 'manual1', type: 'feat', name: 'GM Gift', system: {}, flags: { 'foundryvtt-swse': {} } });
   const r = run(actor);
   assert.equal(r.evidence.counts.none, 1);
   assert.equal(r.rollup.playerActionable, false);
@@ -214,19 +214,19 @@ await check('10. finalizer writes the certification only after the mutation, via
 await check('11. _certifyProgressionSession end-to-end with a stub ActorEngine', async () => {
   const { ProgressionFinalizer } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-finalizer.js');
   const { actor } = buildLifecycle();
-  delete actor.flags.swse.progressionCertifications;
+  delete actor.flags['foundryvtt-swse'].progressionCertifications;
   const writes = [];
   ProgressionFinalizer._actorEngineOverride = { applyMutationPlan: async () => ({}), updateActor: async (a, data, opts) => { writes.push({ data, opts }); } };
   const ok = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S3', mode: 'levelup', progressionSession: {} },
-    { set: { 'flags.swse.levelUpEntitlementManifest': man('scout', 'Scout', 1, 3) } }, { ok: true, errors: [] });
+    { set: { 'flags.foundryvtt-swse.levelUpEntitlementManifest': man('scout', 'Scout', 1, 3) } }, { ok: true, errors: [] });
   assert.equal(ok.certified, true);
   assert.equal(writes.length, 1);
-  const saved = writes[0].data['flags.swse.progressionCertifications'];
+  const saved = writes[0].data['flags.foundryvtt-swse.progressionCertifications'];
   assert.equal(saved[0].outcome, 'certified');
   const failed = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S3', mode: 'levelup', progressionSession: {} },
-    { set: { 'flags.swse.levelUpEntitlementManifest': man('scout', 'Scout', 1, 3) } }, { ok: false, errors: ['x'] });
+    { set: { 'flags.foundryvtt-swse.levelUpEntitlementManifest': man('scout', 'Scout', 1, 3) } }, { ok: false, errors: ['x'] });
   assert.equal(failed.certified, false);
-  assert.equal(writes[1].data['flags.swse.progressionCertifications'].at(-1).outcome, 'audit-failed');
+  assert.equal(writes[1].data['flags.foundryvtt-swse.progressionCertifications'].at(-1).outcome, 'audit-failed');
   ProgressionFinalizer._actorEngineOverride.updateActor = async () => { throw new Error('write failed'); };
   const swallowed = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S3', mode: 'levelup', progressionSession: {} }, {}, { ok: true });
   assert.equal(swallowed.certified, false, 'a certification write failure is contained');
@@ -239,11 +239,11 @@ await check('12. [unit] no audit / unlabelled audit / vacuous audit => "unverifi
     const rec = evidence.buildProgressionCertification({ actor, sessionId: 'S3', mode: 'chargen', audit });
     assert.equal(rec.outcome, 'unverified');
     assert.equal(rec.audit.ok, false);
-    const probe = { flags: { swse: { progressionCertifications: [rec] } }, items: actor.items };
+    const probe = { flags: { 'foundryvtt-swse': { progressionCertifications: [rec] } }, items: actor.items };
     assert.equal(evidence.getVerifiedHistory(probe).trusted.length, 0);
   }
   const hand = { kind: 'swse-progression-certification', sessionId: 'Sx', outcome: 'certified', audit: { ok: true }, grants: [] };
-  assert.equal(evidence.getVerifiedHistory({ flags: { swse: { progressionCertifications: [hand] } }, items: [] }).trusted.length, 0, 'a certified record with no labelled verification is untrusted');
+  assert.equal(evidence.getVerifiedHistory({ flags: { 'foundryvtt-swse': { progressionCertifications: [hand] } }, items: [] }).trusted.length, 0, 'a certified record with no labelled verification is untrusted');
 });
 
 await check('13. [unit] level-up audit with no manifest is vacuous and is NOT certified', async () => {
@@ -251,13 +251,13 @@ await check('13. [unit] level-up audit with no manifest is vacuous and is NOT ce
   assert.equal(auditLevelUpActorAfterFinalization({ items: [], system: {} }, null, null).vacuous, true);
   const { ProgressionFinalizer } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-finalizer.js');
   const { actor } = buildLifecycle();
-  delete actor.flags.swse.progressionCertifications;
+  delete actor.flags['foundryvtt-swse'].progressionCertifications;
   const writes = [];
   ProgressionFinalizer._actorEngineOverride = { applyMutationPlan: async () => ({}), updateActor: async (a, data) => { writes.push(data); } };
   const res = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S3', mode: 'levelup', progressionSession: {} }, {}, { ok: true, vacuous: true, errors: [] });
   assert.equal(res.certified, false);
-  assert.equal(writes[0]['flags.swse.progressionCertifications'][0].outcome, 'unverified');
-  const none = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S3', mode: 'levelup', progressionSession: {} }, { set: { 'flags.swse.levelUpEntitlementManifest': man('scout', 'Scout', 1, 3) } }, null);
+  assert.equal(writes[0]['flags.foundryvtt-swse.progressionCertifications'][0].outcome, 'unverified');
+  const none = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S3', mode: 'levelup', progressionSession: {} }, { set: { 'flags.foundryvtt-swse.levelUpEntitlementManifest': man('scout', 'Scout', 1, 3) } }, null);
   assert.equal(none.certified, false, 'a level-up with no post-apply audit result is unverified');
 });
 
@@ -265,7 +265,7 @@ await check('14. [unit, real validators] chargen/recovery are certified only by 
   const { ProgressionFinalizer } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-finalizer.js');
   const { actor } = buildLifecycle();
   const writes = [];
-  ProgressionFinalizer._actorEngineOverride = { applyMutationPlan: async () => ({}), updateActor: async (a, data) => { writes.push(data['flags.swse.progressionCertifications'].at(-1)); } };
+  ProgressionFinalizer._actorEngineOverride = { applyMutationPlan: async () => ({}), updateActor: async (a, data) => { writes.push(data['flags.foundryvtt-swse.progressionCertifications'].at(-1)); } };
   const session = names => ({ draftSelections: { feats: names.feats || [], talents: names.talents || [] } });
   const ok = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S1', mode: 'chargen', progressionSession: session({ feats: [{ name: 'Toughness' }], talents: [{ name: 'Armor Specialization' }] }) }, {}, null);
   assert.equal(ok.certified, true);
@@ -292,10 +292,10 @@ await check('15. [unit] identity: a different item stored under a certified item
   assert.equal(r.slots.classTalents.find(s => s.classId === 'scout').status, 'open', 'the replaced award is a real missing choice, not satisfied');
   assert.ok(!r.slots.classTalents.find(s => s.classId === 'scout').filledByName);
   // replaced and the stamp rewritten / dropped
-  ({ actor, t } = swap(item => { item.name = 'Other'; item.flags.swse.progression = {}; item.system.acquisition = {}; }));
+  ({ actor, t } = swap(item => { item.name = 'Other'; item.flags['foundryvtt-swse'].progression = {}; item.system.acquisition = {}; }));
   assert.notEqual(evidence.getAcquisitionEvidence(actor, t).status, 'certified');
   // same name but a different transaction stamp
-  ({ actor, t } = swap(item => { item.flags.swse.progression.sourceSession = 'S-OTHER'; item.system.acquisition.sourceSession = 'S-OTHER'; }));
+  ({ actor, t } = swap(item => { item.flags['foundryvtt-swse'].progression.sourceSession = 'S-OTHER'; item.system.acquisition.sourceSession = 'S-OTHER'; }));
   assert.equal(evidence.getAcquisitionEvidence(actor, t).status, 'identity-mismatch');
   // item type changed
   ({ actor, t } = swap(item => { item.type = 'feat'; }));
@@ -314,7 +314,7 @@ await check('16. [unit] cosmetic rename of an item with a stable canonical id ke
   const t = actor.items.find(i => i.name === 'Evasion');
   t.flags.core = { sourceId: 'Compendium.x.talents.Evasion' };
   const record = evidence.buildProgressionCertification({ actor, sessionId: 'S3', mode: 'levelup', manifest: man('scout', 'Scout', 1, 3), audit: { ok: true, kind: 'levelup-post-finalization' } });
-  actor.flags.swse.progressionCertifications = evidence.appendCertification(actor.flags.swse.progressionCertifications, record);
+  actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(actor.flags['foundryvtt-swse'].progressionCertifications, record);
   assert.equal(record.grants.find(g => g.itemId === t.id).canonicalId, 'compendium_x_talents_evasion');
   t.name = 'Evasion (house renamed)';
   assert.equal(evidence.getAcquisitionEvidence(actor, t).status, 'certified');
@@ -322,11 +322,11 @@ await check('16. [unit] cosmetic rename of an item with a stable canonical id ke
 
 await check('17. [unit] a certified grant is never credited to a DIFFERENT slot: missing target slot, other slots stay open', () => {
   // class: certified (Soldier, class level 2) talent, but Soldier has no talent slot at class level 2; Soldier L1 talent is open
-  const actor = { id: 'x1', name: 'X', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 }, items: [cls('Soldier', 2)], system: { level: 2, hp: {}, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 2 }] } } };
+  const actor = { id: 'x1', name: 'X', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 }, items: [cls('Soldier', 2)], system: { level: 2, hp: {}, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 2 }] } } };
   const t = stamp('talent', 'Phantom Talent', 'SX', 'class');
   actor.items.push(t);
   const rec = evidence.buildProgressionCertification({ actor, sessionId: 'SX', mode: 'levelup', manifest: man('soldier', 'Soldier', 2, 2), audit: { ok: true, kind: 'levelup-post-finalization' } });
-  actor.flags.swse.progressionCertifications = evidence.appendCertification(null, rec);
+  actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(null, rec);
   let r = run(actor);
   const l1 = r.slots.classTalents.find(s => s.classLevel === 1);
   assert.equal(l1.status, 'open', 'the unrelated Soldier level-1 talent entitlement must stay open');
@@ -338,15 +338,15 @@ await check('17. [unit] a certified grant is never credited to a DIFFERENT slot:
   const t2 = stamp('talent', 'Phantom Talent', 'SY', 'class');
   actor.items = actor.items.filter(i => i !== t); actor.items.push(t2);
   noLevel.grants[0].itemId = t2.id;
-  actor.flags.swse.progressionCertifications = evidence.appendCertification(null, noLevel);
+  actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(null, noLevel);
   r = run(actor);
   assert.equal(r.slots.classTalents.find(s => s.classLevel === 1).status, 'open');
   // general: certified feat at character level 2 (no general slot at level 2) must not fill the open level-1 slot
-  const g = { id: 'x2', name: 'G', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 }, items: [cls('Soldier', 2)], system: { level: 2, hp: {}, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 2 }] } } };
+  const g = { id: 'x2', name: 'G', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 }, items: [cls('Soldier', 2)], system: { level: 2, hp: {}, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 2 }] } } };
   const f = stamp('feat', 'Off-Level Feat', 'SZ', 'general');
   g.items.push(f);
   const grec = evidence.buildProgressionCertification({ actor: g, sessionId: 'SZ', mode: 'levelup', manifest: man('soldier', 'Soldier', 2, 2), audit: { ok: true, kind: 'levelup-post-finalization' } });
-  g.flags.swse.progressionCertifications = evidence.appendCertification(null, grec);
+  g.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(null, grec);
   const gr = run(g);
   assert.equal(gr.slots.generalFeats.find(s => s.characterLevel === 1).status, 'open', 'a level-2 certified feat must not satisfy the level-1 entitlement');
   assert.ok(gr.engineFindings.some(x => x.code === 'certified-grant-unmatched'));
@@ -379,20 +379,20 @@ await check('18. [unit] F1: an OLDER same-name item or a PLANNED item does not p
 await check('19. [unit, real validators] F1 through the finalizer: same-name older item => audit-failed, never certified; level-up needs BOTH audits', async () => {
   const { ProgressionFinalizer } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-finalizer.js');
   const writes = [];
-  ProgressionFinalizer._actorEngineOverride = { applyMutationPlan: async () => ({}), updateActor: async (a, data) => { writes.push(data['flags.swse.progressionCertifications'].at(-1)); } };
-  const actor = { id: 'z', type: 'character', flags: { swse: {} }, system: { level: 2 }, items: [stamp('feat', 'Weapon Focus', 'S-OLD', 'general'), stamp('feat', 'Dodge', 'S2', 'class')] };
+  ProgressionFinalizer._actorEngineOverride = { applyMutationPlan: async () => ({}), updateActor: async (a, data) => { writes.push(data['flags.foundryvtt-swse.progressionCertifications'].at(-1)); } };
+  const actor = { id: 'z', type: 'character', flags: { 'foundryvtt-swse': {} }, system: { level: 2 }, items: [stamp('feat', 'Weapon Focus', 'S-OLD', 'general'), stamp('feat', 'Dodge', 'S2', 'class')] };
   const plan = { add: { items: [{ name: 'Weapon Focus', type: 'feat' }] } };
   const chargen = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S2', mode: 'chargen', progressionSession: { draftSelections: { feats: [{ name: 'Weapon Focus' }] } } }, plan, null);
   assert.equal(chargen.certified, false);
   assert.equal(writes.at(-1).outcome, 'audit-failed');
   // level-up: post-apply audit passed, but this transaction's selection never materialized
   const manifest = man('soldier', 'Soldier', 2, 2);
-  const lvl = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S2', mode: 'levelup', progressionSession: { draftSelections: { feats: [{ name: 'Weapon Focus' }] } } }, { set: { 'flags.swse.levelUpEntitlementManifest': manifest } }, { ok: true, errors: [] });
+  const lvl = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S2', mode: 'levelup', progressionSession: { draftSelections: { feats: [{ name: 'Weapon Focus' }] } } }, { set: { 'flags.foundryvtt-swse.levelUpEntitlementManifest': manifest } }, { ok: true, errors: [] });
   assert.equal(lvl.certified, false);
   assert.equal(writes.at(-1).outcome, 'audit-failed');
   assert.match(writes.at(-1).audit.errors.join(' '), /did not materialize/);
   // and when it did materialize, level-up certifies
-  const ok = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S2', mode: 'levelup', progressionSession: { draftSelections: { feats: [{ name: 'Dodge' }] } } }, { set: { 'flags.swse.levelUpEntitlementManifest': manifest } }, { ok: true, errors: [] });
+  const ok = await ProgressionFinalizer._certifyProgressionSession(actor, { sessionId: 'S2', mode: 'levelup', progressionSession: { draftSelections: { feats: [{ name: 'Dodge' }] } } }, { set: { 'flags.foundryvtt-swse.levelUpEntitlementManifest': manifest } }, { ok: true, errors: [] });
   assert.equal(ok.certified, true);
   assert.equal(writes.at(-1).audit.kind, 'levelup-post-finalization+transaction-materialization');
 });
@@ -422,7 +422,7 @@ await check('21. [unit] F3: a grant with a canonical identity never falls back t
   const t = actor.items.find(i => i.name === 'Evasion');
   t.flags.core = { sourceId: 'Compendium.x.talents.Evasion' };
   const record = evidence.buildProgressionCertification({ actor, sessionId: 'S3', mode: 'levelup', manifest: man('scout', 'Scout', 1, 3), audit: { ok: true, kind: 'levelup-post-finalization' } });
-  actor.flags.swse.progressionCertifications = evidence.appendCertification(actor.flags.swse.progressionCertifications, record);
+  actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(actor.flags['foundryvtt-swse'].progressionCertifications, record);
   assert.equal(evidence.getAcquisitionEvidence(actor, t).status, 'certified');
   delete t.flags.core;                       // canonical identity lost, SAME name, SAME stamp
   assert.equal(evidence.getAcquisitionEvidence(actor, t).status, 'identity-mismatch');

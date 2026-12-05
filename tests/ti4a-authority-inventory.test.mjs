@@ -148,7 +148,7 @@ check('the lexer masks comments and keeps string contents; templates with substi
   const { masked, strings } = lex("a = 'x'; // c 'system.credits'\n/* system.credits */ b = `p ${q} system.credits`;");
   assert.ok(!masked.includes('// c') && !/\/\* system/.test(masked));
   assert.equal(strings.length, 2);
-  assert.deepEqual(kinds(rec('scripts/x/t.js', 'x = `flags.swse.actionEconomy.${k}`;')), ['actionEconomy:unresolved-use:string-literal-use']);
+  assert.deepEqual(kinds(rec('scripts/x/t.js', 'x = `flags.foundryvtt-swse.actionEconomy.${k}`;')), ['actionEconomy:unresolved-use:string-literal-use']);
 });
 
 /* ------------------------------------------------------------------------------------------ */

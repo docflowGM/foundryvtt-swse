@@ -21,7 +21,7 @@ const deps = { normalizeId: normalizeDroidPartId, getDefinition: getDroidPartDef
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const mkItems = (items) => ({ get: (id) => items.find((i) => i.id === id) ?? null, find: (f) => items.find(f), filter: (f) => items.filter(f), map: (f) => items.map(f), [Symbol.iterator]: () => items[Symbol.iterator](), contents: items, size: items.length });
 const sdItem = { id: 'sd1', type: 'droid-system', name: 'Self-Destruct System', system: { droidPartId: 'self-destruct-system', category: 'weapon', integrated: true, weaponProfile: { name: 'Self-Destruct System', mode: 'area', selfDestruct: true, damageBySize: { medium: '6d6' } } }, flags: {} };
-const droid = (system = {}, items = [], extra = {}) => ({ id: 'd1', type: 'droid', name: 'Unit', items: mkItems(items), system: { droidSystems: { size: 'medium' }, ...system }, flags: { swse: {} }, ...extra });
+const droid = (system = {}, items = [], extra = {}) => ({ id: 'd1', type: 'droid', name: 'Unit', items: mkItems(items), system: { droidSystems: { size: 'medium' }, ...system }, flags: { 'foundryvtt-swse': {} }, ...extra });
 const ledger = (id, over = {}) => ({ installedSystems: { [id]: { installed: true, enabled: true, ...over } } });
 
 // 1. unit statuses

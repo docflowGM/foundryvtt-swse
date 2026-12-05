@@ -47,10 +47,10 @@ export class ModificationIntentBuilder {
       changes: [
         { path: "flags.foundryvtt-swse.boltColor", value: config.boltColor },
         { path: "flags.foundryvtt-swse.fxType", value: config.fxType },
-        { path: "flags.swse.boltColor", value: config.boltColor },
-        { path: "flags.swse.fxType", value: config.fxType },
-        { path: "flags.swse.modifiedAt", value: game.time.worldTime },
-        { path: "flags.swse.modifiedBy", value: actor.id }
+        { path: "flags.foundryvtt-swse.boltColor", value: config.boltColor },
+        { path: "flags.foundryvtt-swse.fxType", value: config.fxType },
+        { path: "flags.foundryvtt-swse.modifiedAt", value: game.time.worldTime },
+        { path: "flags.foundryvtt-swse.modifiedBy", value: actor.id }
       ],
       metadata: {
         source: "blaster-customization-modal",
@@ -76,9 +76,9 @@ export class ModificationIntentBuilder {
       targetId: weapon.id,
       changes: [
         { path: "flags.foundryvtt-swse.bladeColor", value: bladeColor },
-        { path: "flags.swse.bladeColor", value: bladeColor },
-        { path: "flags.swse.builtBy", value: actor.id },
-        { path: "flags.swse.builtAt", value: game.time.worldTime }
+        { path: "flags.foundryvtt-swse.bladeColor", value: bladeColor },
+        { path: "flags.foundryvtt-swse.builtBy", value: actor.id },
+        { path: "flags.foundryvtt-swse.builtAt", value: game.time.worldTime }
       ],
       metadata: {
         source: "lightsaber-construction-modal",
@@ -102,7 +102,7 @@ export class ModificationIntentBuilder {
       targetId: armor.id,
       changes: [
         { path: "system.installedUpgrades", value: installedUpgradeIds },
-        { path: "flags.swse.modifiedAt", value: game.time.worldTime }
+        { path: "flags.foundryvtt-swse.modifiedAt", value: game.time.worldTime }
       ],
       metadata: {
         source: "armor-customization-modal",
@@ -138,8 +138,8 @@ export class ModificationIntentBuilder {
       targetId: item.id,
       changes: [
         ...changes,
-        { path: "flags.swse.modifiedAt", value: game.time.worldTime },
-        { path: "flags.swse.modifiedBy", value: actor.id }
+        { path: "flags.foundryvtt-swse.modifiedAt", value: game.time.worldTime },
+        { path: "flags.foundryvtt-swse.modifiedBy", value: actor.id }
       ],
       costContext,
       metadata: {

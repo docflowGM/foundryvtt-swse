@@ -15,6 +15,7 @@
             <div class="swse-vehicle-station-status">
               {{#if station.occupied}}
                 <span class="swse-vehicle-crew-status swse-vehicle-crew-status--assigned">{{station.occupantName}}</span>
+                {{#if station.actionBudget}}<small class="swse-vehicle-crew-budget" title="This crew member's own actions this turn (shared across every role they hold)">{{station.actionBudget.label}}</small>{{/if}}
               {{else}}
                 <span class="swse-vehicle-crew-status swse-vehicle-crew-status--empty">Unassigned</span>
               {{/if}}
@@ -72,6 +73,7 @@
                         data-label="{{action.label}}"
                         data-skill-use-id="{{action.skillUseId}}">
                   {{action.use}}
+                  <small class="swse-vehicle-action-tag swse-vehicle-action-tag--{{action.category}}" title="{{action.effectSummary}}">{{action.categoryLabel}}{{#if action.costLabel}} · {{action.costLabel}}{{/if}}</small>
                 </button>
               {{/each}}
             </div>

@@ -11,7 +11,7 @@ const { buildDamagePacket, finalizeDamagePacketForTarget, buildDamageApplyOption
 const { resolveVehicleWeaponAuthority } = await import('../scripts/domain/vehicles/vehicle-weapon-damage.js');
 
 class Items extends Map { [Symbol.iterator]() { return this.values(); } get contents() { return [...this.values()]; } filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); } }
-const defender = ({ hp = 400, sr = 0, dr = 0 } = {}) => ({ id: 'def', name: 'Defender', type: 'vehicle', flags: { swse: {} }, effects: [], items: new Items(), getFlag() { return undefined; }, setFlag: async () => {},
+const defender = ({ hp = 400, sr = 0, dr = 0 } = {}) => ({ id: 'def', name: 'Defender', type: 'vehicle', flags: { 'foundryvtt-swse': {} }, effects: [], items: new Items(), getFlag() { return undefined; }, setFlag: async () => {},
   system: { size: 'medium', hp: { value: hp, max: 400 }, conditionTrack: { current: 0 }, ...(dr ? { damageReduction: dr } : {}),
     derived: { damageThreshold: 999, damage: { threshold: 999, reduction: dr }, hp: { value: hp, max: 400 }, shield: { current: sr, stored: false }, ...(dr ? { damageReduction: { value: dr, highestValue: dr } } : {}) } } });
 const realUpdate = ActorEngine.updateActor;
@@ -26,7 +26,7 @@ async function launcher(id) {
   world();
   const w = await install(id);
   const { vehicle, owner } = state();
-  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags.swse.vehicleInstalledWeapon.installId, units: 3 })).success, true);
+  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId, units: 3 })).success, true);
   await VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
   return w;
 }

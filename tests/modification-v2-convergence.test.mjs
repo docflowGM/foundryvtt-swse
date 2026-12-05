@@ -57,7 +57,7 @@ ActorEngine.applyMutationPlan = async (a, plan) => {
 };
 ActorEngine.updateOwnedItems = async (a, updates) => { model.itemWrites += 1; for (const u of updates) { const it = a.items.get(u._id); for (const [k, v] of Object.entries(u)) if (k !== '_id') setPath(it, k, v); } return updates; };
 
-const pistol = () => ({ id: 'w1', name: 'Blaster Pistol', type: 'weapon', system: {}, flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } } } });
+const pistol = () => ({ id: 'w1', name: 'Blaster Pistol', type: 'weapon', system: {}, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } } } });
 const vest = () => ({ id: 'a1', name: 'Blast Vest', type: 'armor', system: { armorType: 'light' }, flags: {} });
 let actor;
 const reset = (credits = 1000, trained = true) => {
@@ -220,7 +220,7 @@ const install = (item, extra = {}, d = deps()) => silent(() => P.installProvisio
   const store = await import('/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-data-store.js');
   store.setVerifiedModificationData(data);
   reset(5000);
-  const rifle = { id: 'r1', name: 'Blaster Rifle', type: 'weapon', system: { ammunition: { current: 10, max: 10 } }, flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-rifle' } } } };
+  const rifle = { id: 'r1', name: 'Blaster Rifle', type: 'weapon', system: { ammunition: { current: 10, max: 10 } }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-rifle' } } } };
   rifle.actor = actor; actor.items.push(rifle);
   const R = () => actor.items.get('r1');
   let devOn = false;
@@ -231,12 +231,12 @@ const install = (item, extra = {}, d = deps()) => silent(() => P.installProvisio
   devOn = true;
   assert.ok(iecOf().hard.some((h) => h.code === 'SLOT_OVERFLOW'), 'a plain rifle has 1 slot; Improved Energy Cell needs 2');
   // a recorded strip never grants capacity (Phase 1a D16, host feature evidence unestablished), so it does not help:
-  R().flags['foundryvtt-swse'] = { customization: { structural: { sizeIncreaseApplied: false, strippedAreas: ['design'] } } };
-  R().flags.swse.customizationStructural = { sizeIncreaseApplied: false, strippedAreas: ['design'] };
+  R().flags['foundryvtt-swse'] = { ...R().flags['foundryvtt-swse'], customization: { structural: { sizeIncreaseApplied: false, strippedAreas: ['design'] } } };
+  R().flags['foundryvtt-swse'].customizationStructural = { sizeIncreaseApplied: false, strippedAreas: ['design'] };
   assert.ok(iecOf().hard.some((h) => h.code === 'SLOT_STATE_UNRESOLVED'), 'D16: a strip leaves capacity unresolved');
   // the workbench "Increase Size / Bulk" structural change is a verified +1 slot (recorded canonically and mirrored, as the workbench Apply writes it)
-  R().flags['foundryvtt-swse'] = { customization: { structural: { sizeIncreaseApplied: true, strippedAreas: [] } } };
-  R().flags.swse.customizationStructural = { sizeIncreaseApplied: true, strippedAreas: [] };
+  R().flags['foundryvtt-swse'] = { ...R().flags['foundryvtt-swse'], customization: { structural: { sizeIncreaseApplied: true, strippedAreas: [] } } };
+  R().flags['foundryvtt-swse'].customizationStructural = { sizeIncreaseApplied: true, strippedAreas: [] };
   const review = iecOf();
   assert.equal(review.availability, 'development', JSON.stringify(review.hard)); assert.equal(review.dc, 30); assert.equal(review.time, '1 day (8 hours)'); assert.equal(review.price, 4000);
   assert.match(review.source, /D-013 pending/); assert.equal(review.slotImpact.free, 2);
@@ -277,8 +277,8 @@ const install = (item, extra = {}, d = deps()) => silent(() => P.installProvisio
   const armorReq = { stockClass: 'light', powered: false };
   const meshOf = () => P.listDomainModifications({ data, item: A(), armor: P.armorAttestation({ ...armorReq, gmId: 'gm1' }) }).find((m) => m.typedDefinitionId === MESH);
   assert.ok(meshOf().hard.some((h) => h.code === 'SLOT_OVERFLOW'), 'light armor has 1 slot; Mesh Underlay needs 2');
-  A().flags['foundryvtt-swse'] = { customization: { structural: { sizeIncreaseApplied: true, strippedAreas: [] } } };
-  A().flags.swse = { customizationStructural: { sizeIncreaseApplied: true, strippedAreas: [] } };
+  A().flags['foundryvtt-swse'] = { ...A().flags['foundryvtt-swse'], customization: { structural: { sizeIncreaseApplied: true, strippedAreas: [] } } };
+  A().flags['foundryvtt-swse'] = { ...A().flags['foundryvtt-swse'], customizationStructural: { sizeIncreaseApplied: true, strippedAreas: [] } };
   const review = meshOf();
   assert.equal(review.availability, 'development', JSON.stringify(review.hard)); assert.equal(review.price, 2500); assert.equal(review.dc, 30);
   const reinforcement = P.listDomainModifications({ data, item: A(), armor: P.armorAttestation({ ...armorReq, gmId: 'gm1' }) }).find((m) => m.typedDefinitionId === 'kotor-accessory-armor-reinforcement::armor');
@@ -367,10 +367,12 @@ const install = (item, extra = {}, d = deps()) => silent(() => P.installProvisio
   let devOn = true;
   globalThis.game.settings = { get: (ns, key) => (key === 'modificationV2DevelopmentMode' ? devOn : undefined) };
   const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
-  const shooter = { id: 's1', name: 'S', type: 'character', flags: { swse: {} }, effects: [], items: Object.assign([], { get: () => null }), getFlag() { return undefined; }, getRollData() { return {}; },
+  const shooter = { id: 's1', name: 'S', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], items: Object.assign([], { get: () => null }), getFlag() { return undefined; }, getRollData() { return {}; },
     system: { bab: 5, level: 6, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {} } };
-  const bonded = (state = 'installed') => ({ id: 'wp', name: 'Pistol', type: 'weapon', system: {}, flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } }, 'foundryvtt-swse': { customization: { installedUpgrades: [
-    { instanceId: 'db1', typedDefinitionId: 'kotor-accessory-durasteel-bonding::weapon', domain: 'weapon', state, basis: 'DEVELOPMENT_GM_POLICY', provisional: true }] } } } });
+  const bonded = (state = 'installed') => ({ id: 'wp', name: 'Pistol', type: 'weapon', system: {}, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' },
+customization: { installedUpgrades: [
+    { instanceId: 'db1', typedDefinitionId: 'kotor-accessory-durasteel-bonding::weapon', domain: 'weapon', state, basis: 'DEVELOPMENT_GM_POLICY', provisional: true }] }
+} } });
   const crit = (w, ctx = {}) => resolveDamageComposition(shooter, w, { isCritical: true, ...ctx });
   const c = crit(bonded());
   assert.equal(c.dice.base, '3d6');
@@ -382,7 +384,7 @@ const install = (item, extra = {}, d = deps()) => silent(() => P.installProvisio
   const E = await import('/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js');
   assert.deepEqual(E.criticalPostMultiplierDice(bonded(), stepDamageDieFormula('3d6', 1), { developmentMode: true }).terms, ['1d8'], 'the current (stepped) die');
   assert.deepEqual(E.criticalPostMultiplierDice(bonded(), '2d6 + 1d4', { developmentMode: true }), { terms: [], unresolved: [{ instanceId: 'db1', reason: 'mixed weapon damage dice' }] }, 'no single current die: not applied, reason reported');
-  const review = P.listDomainModifications({ data, item: { ...bonded(), flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } } } }, weaponLookup: await P.productionWeaponLookup() }).find((m) => m.typedDefinitionId === 'kotor-accessory-durasteel-bonding::weapon');
+  const review = P.listDomainModifications({ data, item: { ...bonded(), flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } } } }, weaponLookup: await P.productionWeaponLookup() }).find((m) => m.typedDefinitionId === 'kotor-accessory-durasteel-bonding::weapon');
   assert.equal(review.availability, 'development', JSON.stringify(review.hard)); assert.equal(review.price, 2000); assert.equal(review.dc, 20);
   globalThis.game.settings = { get: () => undefined };
   ok('12: Durasteel Bonding (GM development policy): critical hit adds 1 die of the current weapon damage die after the multiplier (3d6 pistol: (..)*2 + 1d6); not on ordinary hits, deactivated or with the setting off; mixed dice -> not applied with the reason; 2000 cr, DC 20');

@@ -65,7 +65,7 @@ test('install: credits and ledger settle in one transaction, charged exactly onc
     assert.equal(owner.system.credits, 4000);
     const assetWrites = p.log.applied.filter(a => a.actor === 'veh1');
     assert.equal(assetWrites.length, 1);
-    assert.ok(assetWrites[0].keys.includes('flags.swse.vehicleInstallations'));
+    assert.ok(assetWrites[0].keys.includes('flags.foundryvtt-swse.vehicleInstallations'));
     assert.ok(!assetWrites[0].keys.some(k => k.includes('universalVehicleSource') || k.startsWith('system.')));
     assert.equal(p.log.applied.filter(a => a.actor === 'owner1').length, 1);
   } finally { p.restore(); VehicleInstallationService.rules = L.DEFAULT_VEHICLE_INSTALLATION_RULES; }
@@ -82,7 +82,7 @@ test('rollback: a failed asset write restores both actors and reports failure; n
     assert.ok(p.log.restores.includes('owner1'));
     assert.ok(p.log.restores.includes('veh1'));
     // the ledger-write authorization does not outlive the failed transaction
-    assert.equal(L.isLedgerUpdateAllowed('veh1', { flags: { swse: { vehicleInstallations: [] } } }), false);
+    assert.equal(L.isLedgerUpdateAllowed('veh1', { flags: { 'foundryvtt-swse': { vehicleInstallations: [] } } }), false);
   } finally { p.restore(); VehicleInstallationService.rules = L.DEFAULT_VEHICLE_INSTALLATION_RULES; }
 });
 
@@ -105,7 +105,7 @@ test('postcondition: an uninstall whose ledger write did not persist keeps the h
   try {
     const inst = await VehicleInstallationService.gmInstantInstall({ reason: 'test override', ownerActor: owner, vehicle, catalogId: 'fx', catalog });
     assert.equal(inst.success, true, JSON.stringify(inst));
-    const ledgerNow = vehicle.flags.swse.vehicleInstallations;
+    const ledgerNow = vehicle.flags['foundryvtt-swse'].vehicleInstallations;
     const installId = (Array.isArray(ledgerNow) ? ledgerNow : ledgerNow?.entries ?? [])[0]?.installId;
     assert.ok(installId, 'installed entry has an id');
     p.restore();
@@ -164,8 +164,8 @@ test('concurrent requests on one vehicle: the second is refused while the first 
 });
 
 // ---------- pure planner integrity ----------
-const record = () => actors.find(a => a.system.vehicleSourceEntryKey === XW).flags.swse.universalVehicleSource.source;
-const flagsWith = ledger => { const f = structuredClone(actors.find(a => a.system.vehicleSourceEntryKey === XW).flags); f.swse.vehicleInstallations = ledger; return f; };
+const record = () => actors.find(a => a.system.vehicleSourceEntryKey === XW).flags['foundryvtt-swse'].universalVehicleSource.source;
+const flagsWith = ledger => { const f = structuredClone(actors.find(a => a.system.vehicleSourceEntryKey === XW).flags); f['foundryvtt-swse'].vehicleInstallations = ledger; return f; };
 const plan = (over = {}) => L.planVehicleInstallation({ record: record(), flags: flagsWith([]), catalogEntry: catalogRow(), installId: 'i1', availableCredits: 5000, rules: fixtureRules, ...over });
 
 test('duplicate installation ids are refused, including ids held by unverified entries', () => {
@@ -184,9 +184,9 @@ test('duplicate installation ids are refused, including ids held by unverified e
 
 test('installing never rewrites the published hull: the plan only extends the ledger', () => {
   const flags = flagsWith([]);
-  const before = JSON.stringify(flags.swse.universalVehicleSource);
+  const before = JSON.stringify(flags['foundryvtt-swse'].universalVehicleSource);
   const r = L.planVehicleInstallation({ record: record(), flags, catalogEntry: catalogRow(), installId: 'i1', availableCredits: 5000, rules: fixtureRules });
-  assert.equal(JSON.stringify(flags.swse.universalVehicleSource), before);
+  assert.equal(JSON.stringify(flags['foundryvtt-swse'].universalVehicleSource), before);
   assert.equal(r.nextLedger.length, 1);
   assert.deepEqual(Object.keys(r), ['ok', 'reasons', 'entry', 'cost', 'nextLedger']);
 });

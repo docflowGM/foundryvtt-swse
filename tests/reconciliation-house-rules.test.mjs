@@ -50,18 +50,18 @@ for (const line of fs.readFileSync(path.join(ROOT, 'packs/classes.db'), 'utf8').
 ClassesDB.isBuilt = true;
 
 let seq = 0;
-const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { swse: {} } });
+const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { 'foundryvtt-swse': {} } });
 const actorOf = (items = [], level = 1, extra = {}) => ({
-  id: `a${++seq}`, name: 'Hero', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 },
+  id: `a${++seq}`, name: 'Hero', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 },
   items: [cls('Soldier', level), ...items],
   system: { level, hp: {}, class: { id: 'soldier', name: 'Soldier' }, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level }] }, ...extra },
 });
 const ruleItem = (setting, kind = 'automatic') => {
   const g = T.grantForSetting(setting);
-  return { id: `hr${++seq}`, type: g.type, name: g.name, system: { houseRuleGranted: true, houseRuleSetting: setting, acquisition: T.buildGrantAcquisition({ settingKey: setting, grantKind: kind }) }, flags: { swse: { houseRuleGranted: true } } };
+  return { id: `hr${++seq}`, type: g.type, name: g.name, system: { houseRuleGranted: true, houseRuleSetting: setting, acquisition: T.buildGrantAcquisition({ settingKey: setting, grantKind: kind }) }, flags: { 'foundryvtt-swse': { houseRuleGranted: true } } };
 };
-const plainItem = (type, name, system = {}) => ({ id: `p${++seq}`, type, name, system, flags: { swse: {} } });
-const stamped = (type, name, session, slotType, extra = {}) => ({ id: `s${++seq}`, type, name, system: { acquisition: { sourceSession: session, selectionKey: `${type}s`, slotType, ...extra } }, flags: { swse: { progression: { sourceSession: session, selectionKey: `${type}s`, slotType, ...extra } } } });
+const plainItem = (type, name, system = {}) => ({ id: `p${++seq}`, type, name, system, flags: { 'foundryvtt-swse': {} } });
+const stamped = (type, name, session, slotType, extra = {}) => ({ id: `s${++seq}`, type, name, system: { acquisition: { sourceSession: session, selectionKey: `${type}s`, slotType, ...extra } }, flags: { 'foundryvtt-swse': { progression: { sourceSession: session, selectionKey: `${type}s`, slotType, ...extra } } } });
 const report = a => ProgressionReconciler.safeReconcileActor(a, { output: 'report', fresh: true });
 const findings = a => F.buildFindings(report(a));
 const sheet = a => ProgressionReconciler.safeReconcileActor(a, { output: 'sheet', fresh: true });
@@ -346,8 +346,8 @@ await check('15. Ignore a house-rule finding: persists, suppresses only it, rest
   setRule('dodgeDefault', true); setRule('powerAttackDefault', true);
   const a = actorOf();
   const f = findings(a).find(x => x.id === 'houserule-grant:dodgeDefault');
-  a.flags.swse.reconciliationIgnored = F.addIgnored([], f, { userId: 'u1' });
-  assert.equal(a.flags.swse.reconciliationIgnored[0].source, 'houserule:dodgeDefault');
+  a.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored([], f, { userId: 'u1' });
+  assert.equal(a.flags['foundryvtt-swse'].reconciliationIgnored[0].source, 'houserule:dodgeDefault');
   let s = sheet(a);
   assert.ok(!s.validation.findings.some(x => x.id === f.id));
   assert.ok(s.validation.findings.some(x => x.id === 'houserule-grant:powerAttackDefault'), 'other house-rule findings stay');
@@ -355,7 +355,7 @@ await check('15. Ignore a house-rule finding: persists, suppresses only it, rest
   setRule('dodgeDefault', false);               // discrepancy gone => record is stale, not hiding anything
   s = sheet(a);
   assert.ok(s.validation.staleIgnored.some(r => r.id === f.id));
-  a.flags.swse.reconciliationIgnored = F.removeIgnored(F.readIgnored(a), f.id);
+  a.flags['foundryvtt-swse'].reconciliationIgnored = F.removeIgnored(F.readIgnored(a), f.id);
   setRule('dodgeDefault', true);
   assert.ok(sheet(a).validation.findings.some(x => x.id === f.id), 'restored');
 });

@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** HISTORICAL EVIDENCE. Authoritative contract: B-ACT-actor-core.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Phase 3 — Derived-Data + Performance Optimization
 
 Builds on the accepted Phase 2 / Phase 2B gate (`docs/audits/v2-phase-2-actor-authority-normalization.md`,

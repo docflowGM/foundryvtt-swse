@@ -260,22 +260,5 @@ export class EquipmentEngine {
 
         return total;
     }
-
-    /**
-     * Calculate carrying capacity
-     * SWSE rule: Strength score * 10 in pounds
-     */
-    static getCarryingCapacity(actor) {
-        const str = actor.system.attributes?.str?.value || 10;
-        return str * 10;
-    }
-
-    /**
-     * Check if over encumbrance limit
-     */
-    static isOverEncumbered(actor) {
-        const weight = this.getTotalWeight(actor);
-        const capacity = this.getCarryingCapacity(actor);
-        return weight > capacity;
-    }
+    // F-EQP-008: the dead Str x 10 getCarryingCapacity/isOverEncumbered rule was removed; encumbrance is EncumbranceEngine (math-utils.calculateCarryingCapacity, size-aware).
 }

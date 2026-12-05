@@ -49,7 +49,7 @@ function makeDroidActor(overrides = {}) {
     type: 'droid',
     isOwner: false,
     items: [],
-    flags: { swse: {} },
+    flags: { 'foundryvtt-swse': {} },
     system: {
       level: 1,
       droidSystems: {

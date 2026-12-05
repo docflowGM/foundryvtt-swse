@@ -72,7 +72,7 @@ const REC = (posture, purpose, appendageIds) => ({ weaponPosture: posture, weapo
 
 // ------------------------------------------------------------------------------------------------ journal (pure)
 const D1 = fp.fingerprintIntent('intent-1'); const D2 = fp.fingerprintIntent('plan-1');
-const entryItems = [{ id: 'w1', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'READIED', 'flags.swse.fireState.wielded': 'one-handed' }, beforeAbsent: ['flags.swse.fireState.wielded'] }];
+const entryItems = [{ id: 'w1', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'READIED', 'flags.foundryvtt-swse.fireState.wielded': 'one-handed' }, beforeAbsent: ['flags.foundryvtt-swse.fireState.wielded'] }];
 {
   assert.equal(J.readJournal(undefined).status, 'absent');
   assert.equal(J.readJournal({ schemaVersion: 1, entries: [] }).status, 'valid');
@@ -100,12 +100,12 @@ const entryItems = [{ id: 'w1', before: { 'system.weaponPosture': 'STOWED' }, ta
 {
   const entry = J.addPreparedEntry([], { requestId: 'r1', intentDigest: D1, planDigest: D2, items: entryItems, spend: { state: 'pending', actionType: 'move' } })[0];
   const obs = (o) => ({ w1: o });
-  const target = { 'system.weaponPosture': 'READIED', 'flags.swse.fireState.wielded': 'one-handed' };
-  const before = { 'system.weaponPosture': 'STOWED', 'flags.swse.fireState.wielded': undefined };
+  const target = { 'system.weaponPosture': 'READIED', 'flags.foundryvtt-swse.fireState.wielded': 'one-handed' };
+  const before = { 'system.weaponPosture': 'STOWED', 'flags.foundryvtt-swse.fireState.wielded': undefined };
   assert.equal(J.classifyTransaction(entry, obs(target)).classification, 'APPLIED');
   assert.equal(J.classifyTransaction(entry, obs(before)).classification, 'NOT_APPLIED');
-  assert.equal(J.classifyTransaction(entry, obs({ 'system.weaponPosture': 'READIED', 'flags.swse.fireState.wielded': undefined })).classification, 'INDETERMINATE');
-  assert.equal(J.classifyTransaction(entry, obs({ 'system.weaponPosture': 'EQUIPPED', 'flags.swse.fireState.wielded': 'one-handed' })).classification, 'INDETERMINATE');
+  assert.equal(J.classifyTransaction(entry, obs({ 'system.weaponPosture': 'READIED', 'flags.foundryvtt-swse.fireState.wielded': undefined })).classification, 'INDETERMINATE');
+  assert.equal(J.classifyTransaction(entry, obs({ 'system.weaponPosture': 'EQUIPPED', 'flags.foundryvtt-swse.fireState.wielded': 'one-handed' })).classification, 'INDETERMINATE');
   assert.equal(J.classifyTransaction(entry, {}).classification, 'INDETERMINATE');
   const two = J.addPreparedEntry([], { requestId: 'r2', intentDigest: D1, planDigest: D2, spend: { state: 'not-required' }, items: [entryItems[0], { id: 'w2', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'EQUIPPED' } }] })[0];
   assert.equal(J.classifyTransaction(two, { w1: target, w2: { 'system.weaponPosture': 'STOWED' } }).classification, 'PARTIAL');
@@ -118,7 +118,7 @@ const entryItems = [{ id: 'w1', before: { 'system.weaponPosture': 'STOWED' }, ta
 }
 
 // ------------------------------------------------------------------------------------------------ fixtures
-const item = (id, identityKey, system, extra = {}) => ({ id, type: 'weapon', name: 'Renamed Thing', flags: { swse: { canonicalWeapon: { identityKey }, ...(extra.fireState ? { fireState: extra.fireState } : {}), ...(extra.swse ?? {}) } }, system });
+const item = (id, identityKey, system, extra = {}) => ({ id, type: 'weapon', name: 'Renamed Thing', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey }, ...(extra.fireState ? { fireState: extra.fireState } : {}), ...(extra['foundryvtt-swse'] ?? {}) } }, system });
 const SABER = 'lightsaber-chassis-archaic-lightsaber'; const GREAT = 'lightsaber-chassis-great';
 const ONE = { v: 1, wielded: 'one-handed' };
 const human = () => ({ name: 'Human' });
@@ -168,7 +168,7 @@ const codes = (r) => (r.issues ?? []).map((i) => i.code);
   // forged / uncertain special identity can never make a hand assignment disappear
   const forged = rd(actorOf([
     item('a', SABER, REC('READIED', 'wield', ['natural-arm-1']), { fireState: ONE }),
-    item('n', SABER, REC('EQUIPPED', 'hold', ['natural-arm-1']), { swse: { isNaturalWeapon: true, alwaysArmed: true } }),
+    item('n', SABER, REC('EQUIPPED', 'hold', ['natural-arm-1']), { 'foundryvtt-swse': { isNaturalWeapon: true, alwaysArmed: true } }),
   ]));
   assert.equal(by(forged, 'a').effectivePosture, null); assert.ok(by(forged, 'a').gates.some((g) => g.code === 'uncertain-occupancy-collision'));
   assert.equal(by(forged, 'n').pending.kind, 'natural-weapon'); assert.equal(by(forged, 'n').effectivePosture, null);
@@ -200,7 +200,7 @@ const codes = (r) => (r.issues ?? []).map((i) => i.code);
 }
 {
   // unresolved transaction withholds; journal unreadable withholds positive readiness; resolved entries release
-  const base = (txn) => actorOf([item('a', SABER, REC('READIED', 'wield', ['natural-arm-1']), { fireState: ONE }), item('s', SABER, REC('STOWED', null, []))], { flags: { swse: txn === undefined ? {} : { equipmentTxn: txn } } });
+  const base = (txn) => actorOf([item('a', SABER, REC('READIED', 'wield', ['natural-arm-1']), { fireState: ONE }), item('s', SABER, REC('STOWED', null, []))], { flags: { 'foundryvtt-swse': txn === undefined ? {} : { equipmentTxn: txn } } });
   assert.equal(by(rd(base(undefined)), 'a').effectivePosture, 'READIED');
   const entry = (phase, requestId = 'r1') => { let e = J.addPreparedEntry([], { requestId, intentDigest: D1, planDigest: D2, spend: { state: 'pending' }, items: [{ id: 'a', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'READIED' } }] }); if (phase === 'APPLIED') e = J.transitionEntry(e, requestId, 'APPLIED'); if (phase === 'FINALIZED') e = J.transitionEntry(J.transitionEntry(e, requestId, 'APPLIED'), requestId, 'FINALIZED'); if (phase === 'NOT_APPLIED') e = J.transitionEntry(e, requestId, 'NOT_APPLIED'); if (phase === 'PARTIAL') e = J.transitionEntry(e, requestId, 'PARTIAL'); if (phase === 'INDETERMINATE') e = J.transitionEntry(e, requestId, 'INDETERMINATE'); return J.toStored(e); };
   for (const phase of ['PREPARED', 'APPLIED', 'PARTIAL', 'INDETERMINATE']) {
@@ -244,7 +244,7 @@ function setPath(obj, path, value) {
   if (last.startsWith('-=')) delete node[last.slice(2)]; else node[last] = JSON.parse(JSON.stringify(value));
 }
 function world(items, opts = {}) {
-  const actor = actorOf(items, { flags: { swse: {} } });
+  const actor = actorOf(items, { flags: { 'foundryvtt-swse': {} } });
   const log = { itemWrites: [], journalWrites: [], spends: [], history: [] };
   const hooks = { failItemWrite: false, failItemWriteAfterApply: false, failJournalWrite: null, failSpend: null, spendThrows: false, markerThrows: false, afterItemWrite: null, spendCommitted: true, ...opts };
   const deps = {
@@ -264,7 +264,7 @@ function world(items, opts = {}) {
       const phase = stored.entries.at(-1) && stored.entries.map((e) => e.phase).join(',');
       if (hooks.failJournalWrite && hooks.failJournalWrite(stored, log.journalWrites.length)) throw new Error('journal write failed');
       log.journalWrites.push(phase);
-      (a.flags.swse ??= {}).equipmentTxn = JSON.parse(JSON.stringify(stored));
+      (a.flags['foundryvtt-swse'] ??= {}).equipmentTxn = JSON.parse(JSON.stringify(stored));
     },
     spendAction: async (a, type, meta) => {
       if (hooks.spendThrows) throw new Error('spend threw');
@@ -290,11 +290,11 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   const w = world(baseItems());
   const { plan, out } = await run(w, 'req-1', readyIntent());
   assert.equal(plan.status, O.PLANNED); assert.deepEqual(plan.action, { required: true, actionType: 'move', direction: 'draw' });
-  assert.deepEqual(plan.itemWrites[0].set['flags.swse.fireState.v'], 1);
+  assert.deepEqual(plan.itemWrites[0].set['flags.foundryvtt-swse.fireState.v'], 1);
   assert.equal(out.status, O.COMMITTED); assert.equal(out.verified, true); assert.equal(out.finalized, true);
   const it = w.actor.items.get('s');
   assert.equal(it.system.weaponPosture, 'READIED'); assert.deepEqual(it.system.weaponOccupancy, { schemaVersion: 1, purpose: 'wield', appendageIds: ['natural-arm-1'] });
-  assert.equal(it.flags.swse.fireState.wielded, 'one-handed');
+  assert.equal(it.flags['foundryvtt-swse'].fireState.wielded, 'one-handed');
   assert.deepEqual(w.log.journalWrites, ['PREPARED', 'APPLIED', 'FINALIZED']);
   assert.equal(w.log.spends.length, 1); assert.equal(w.log.spends[0].meta.requestId, 'req-1'); assert.equal(w.log.spends[0].type, 'move');
   assert.equal(by(rd(w.actor), 's').effectivePosture, 'READIED');
@@ -397,7 +397,7 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   const order = [];
   const w = world(baseItems(), { afterItemWrite: async () => order.push('items-written') });
   const origSpend = w.deps.spendAction;
-  w.deps.spendAction = async (...a) => { order.push(`spend:${w.actor.flags.swse.equipmentTxn.entries[0].phase}:${w.actor.items.get('s').system.weaponPosture}`); return origSpend(...a); };
+  w.deps.spendAction = async (...a) => { order.push(`spend:${w.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase}:${w.actor.items.get('s').system.weaponPosture}`); return origSpend(...a); };
   await run(w, 'o1', readyIntent());
   assert.deepEqual(order, ['items-written', 'spend:APPLIED:READIED'], 'the spend runs after the write, only once the journal reads APPLIED');
   const f = world(baseItems(), { failSpend: true });
@@ -409,9 +409,9 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   assert.equal(seenDuring[0], null, 'between the Item write and the finalized spend the reader withholds readiness');
   const s = f.actor.items.get('s');
   assert.equal(s.system.weaponPosture, 'STOWED'); assert.deepEqual(s.system.weaponOccupancy, { schemaVersion: 1, purpose: null, appendageIds: [] });
-  assert.equal(s.flags.swse.fireState?.wielded, undefined, 'the grip choice written by the attempt is removed again');
+  assert.equal(s.flags['foundryvtt-swse'].fireState?.wielded, undefined, 'the grip choice written by the attempt is removed again');
   assert.equal(by(rd(f.actor), 's').effectivePosture, 'STOWED');
-  assert.equal(f.actor.flags.swse.equipmentTxn.entries[0].phase, 'NOT_APPLIED');
+  assert.equal(f.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'NOT_APPLIED');
   assert.equal(f.log.spends.length, 0);
   ok('16: the action is spent only after the Item write is verified and journaled APPLIED; a refused spend compensates the owned fields, ends NOT_APPLIED and never leaves usable readiness');
 }
@@ -429,7 +429,7 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   const c = world(baseItems(), { spendThrows: true, markerThrows: true });
   const rc = await run(c, 'e3', readyIntent());
   assert.equal(rc.out.status, O.INDETERMINATE);
-  assert.equal(c.actor.flags.swse.equipmentTxn.entries[0].phase, 'INDETERMINATE');
+  assert.equal(c.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'INDETERMINATE');
   assert.equal(c.actor.items.get('s').system.weaponPosture, 'READIED', 'evidence is preserved, not reset');
   assert.equal(by(rd(c.actor), 's').effectivePosture, null, 'an indeterminate transaction withholds readiness');
   const again = await C.executeEquipmentIntent(c.actor, { requestId: 'e3', intent: readyIntent() }, { context: GM }, c.deps);
@@ -449,11 +449,11 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   const app = world(baseItems(), { failJournalWrite: (stored) => stored.entries.at(-1).phase === 'APPLIED' });
   const r1 = await run(app, 'j1', readyIntent());
   assert.equal(r1.out.status, O.UNRESOLVED_JOURNAL); assert.equal(app.log.spends.length, 0, 'no spend before APPLIED is recorded');
-  assert.equal(app.actor.flags.swse.equipmentTxn.entries[0].phase, 'PREPARED'); assert.equal(by(rd(app.actor), 's').effectivePosture, null);
+  assert.equal(app.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'PREPARED'); assert.equal(by(rd(app.actor), 's').effectivePosture, null);
   const fin = world(baseItems(), { failJournalWrite: (stored) => stored.entries.at(-1).phase === 'FINALIZED' });
   const r2 = await run(fin, 'j2', readyIntent());
   assert.equal(r2.out.status, O.UNRESOLVED_FINALIZE); assert.equal(r2.out.finalized, false); assert.notEqual(r2.out.status, O.COMMITTED);
-  assert.equal(fin.actor.flags.swse.equipmentTxn.entries[0].phase, 'APPLIED');
+  assert.equal(fin.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'APPLIED');
   assert.equal(by(rd(fin.actor), 's').effectivePosture, null, 'a spent but unfinalized change is not usable readiness');
   assert.equal(fin.log.spends.length, 1);
   const retry = await C.executeEquipmentIntent(fin.actor, { requestId: 'j2', intent: readyIntent() }, { context: GM }, fin.deps);
@@ -464,7 +464,7 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   // item write failure modes + conditional compensation
   const nf = world(baseItems(), { failItemWrite: true });
   const r0 = await run(nf, 'w0', readyIntent());
-  assert.equal(r0.out.status, O.FAILED_NOT_APPLIED); assert.equal(nf.actor.flags.swse.equipmentTxn.entries[0].phase, 'NOT_APPLIED'); assert.equal(nf.log.spends.length, 0);
+  assert.equal(r0.out.status, O.FAILED_NOT_APPLIED); assert.equal(nf.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'NOT_APPLIED'); assert.equal(nf.log.spends.length, 0);
   assert.equal(by(rd(nf.actor), 's').effectivePosture, 'STOWED');
   // write applied but threw: compensated field by field
   const tw = world(baseItems(), { failItemWriteAfterApply: true });
@@ -474,15 +474,15 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   // unrelated and concurrent changes survive; a concurrently changed owned path is left alone and reported
   const cc = world(baseItems(), { failSpend: true });
   cc.actor.system.attributes = { hp: 20 }; cc.actor.credits = 500; cc.actor.items.get('o').system.weaponPosture = 'STOWED';
-  cc.deps.spendAction = async (a) => { a.system.attributes.hp = 7; a.items.get('o').flags.swse.note = 'kept'; a.items.get('s').system.weaponOccupancy.appendageIds = ['natural-arm-2']; return { allowed: false }; };
+  cc.deps.spendAction = async (a) => { a.system.attributes.hp = 7; a.items.get('o').flags['foundryvtt-swse'].note = 'kept'; a.items.get('s').system.weaponOccupancy.appendageIds = ['natural-arm-2']; return { allowed: false }; };
   const r2 = await run(cc, 'w2', readyIntent());
   assert.equal(r2.out.status, O.FAILED_PARTIAL);
   assert.equal(cc.actor.system.attributes.hp, 7, 'unrelated actor data is never restored');
-  assert.equal(cc.actor.credits, 500); assert.equal(cc.actor.items.get('o').flags.swse.note, 'kept');
+  assert.equal(cc.actor.credits, 500); assert.equal(cc.actor.items.get('o').flags['foundryvtt-swse'].note, 'kept');
   assert.deepEqual(cc.actor.items.get('s').system.weaponOccupancy.appendageIds, ['natural-arm-2'], 'a concurrently changed owned path is left untouched');
   assert.ok(r2.out.skippedConcurrentPaths.includes('s:system.weaponOccupancy'));
   assert.equal(cc.actor.items.get('s').system.weaponPosture, 'STOWED', 'the untouched-by-others path was restored');
-  assert.equal(cc.actor.flags.swse.equipmentTxn.entries[0].phase, 'PARTIAL');
+  assert.equal(cc.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'PARTIAL');
   assert.equal(by(rd(cc.actor), 's').effectivePosture, null);
   assert.ok(r2.out.issues.some((i) => i.code === 'compensation-incomplete' && /not atomic/.test(i.message)));
   ok('19: write failures end NOT_APPLIED or are compensated per field; unrelated actor/Item changes survive and a concurrently changed owned field is left alone, reported and PARTIAL (compensation is conditional, not atomic)');
@@ -492,7 +492,7 @@ async function run(w, requestId, intent, { confirm = true, context = GM } = {}) 
   const w = world(baseItems(), { afterItemWrite: async (a) => { a.items.get('s').system.weaponPosture = 'EQUIPPED'; } });
   const r = await run(w, 'i1', readyIntent());
   assert.equal(r.out.status, O.INDETERMINATE); assert.equal(w.actor.items.get('s').system.weaponPosture, 'EQUIPPED', 'neither restored nor reset');
-  assert.equal(w.actor.flags.swse.equipmentTxn.entries[0].phase, 'INDETERMINATE'); assert.equal(w.log.spends.length, 0);
+  assert.equal(w.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'INDETERMINATE'); assert.equal(w.log.spends.length, 0);
   ok('20: persisted values that match neither the before nor the planned values end INDETERMINATE with the evidence preserved and nothing spent');
 }
 {

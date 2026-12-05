@@ -15,13 +15,13 @@ test('Phase 4B 429/429 source identities appear exactly once in eleven disjoint 
   assert.equal(output.size,11);
   assert.equal(all.length,429);
   assert.equal(new Set(all.map(x=>x._id)).size,429);
-  assert.equal(new Set(all.map(x=>x.flags.swse.canonicalPublication.sourceEntryKey)).size,429);
-  assert.deepEqual(all.map(x=>x.flags.swse.canonicalPublication.sourceEntryKey).sort(),canonical.map(r=>r.identity.sourceEntryKey).sort());
+  assert.equal(new Set(all.map(x=>x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey)).size,429);
+  assert.deepEqual(all.map(x=>x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey).sort(),canonical.map(r=>r.identity.sourceEntryKey).sort());
   assert.equal(Object.values(manifest.packs).reduce((n,v)=>n+v.documents,0),429);
   const listed=Object.values(PACKS).flat();
   assert.equal(listed.length,new Set(listed).size);
   for(const [pack,docs] of output) {
-    assert.deepEqual(docs.map(x=>x.flags.swse.canonicalPublication.sourceEntryKey),docs.map(x=>x.flags.swse.canonicalPublication.sourceEntryKey).slice().sort());
+    assert.deepEqual(docs.map(x=>x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey),docs.map(x=>x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey).slice().sort());
     assert.equal(manifest.packs[pack].documents,docs.length);
     assert.equal(createHash('sha256').update(docs.map(d=>JSON.stringify(d)).join('\n')+'\n').digest('hex'),manifest.packs[pack].sha256);
   }
@@ -33,12 +33,12 @@ test('Every document is a Foundry vehicle with stable provenance and no certifie
     assert.equal(doc.type,'vehicle');
     assert.deepEqual(doc.system.weapons,[]);
     assert.deepEqual(doc.items,[]);
-    assert.equal(doc.flags.swse.canonicalPublication.foundryStockAttackTrusted,false);
-    assert.equal(doc.flags.swse.canonicalPublication.physicalMountCertification,false);
-    const key=doc.flags.swse.canonicalPublication.sourceEntryKey;
+    assert.equal(doc.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted,false);
+    assert.equal(doc.flags['foundryvtt-swse'].canonicalPublication.physicalMountCertification,false);
+    const key=doc.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
     const source=byKey.get(key);
-    assert.deepEqual(doc.flags.swse.universalVehicleSource.source,source);
-    assert.equal(doc.flags.swse.universalVehicleSource.recordDigest,createHash('sha256').update(JSON.stringify(source)).digest('hex'));
+    assert.deepEqual(doc.flags['foundryvtt-swse'].universalVehicleSource.source,source);
+    assert.equal(doc.flags['foundryvtt-swse'].universalVehicleSource.recordDigest,createHash('sha256').update(JSON.stringify(source)).digest('hex'));
     assert.equal(doc.system.initiative,source.abilities.initiativePrinted);
     assert.equal(doc.system.hp.max,source.durability.hitPoints);
     assert.equal(doc.system.reflexDefense,source.defenses.reflex);
@@ -53,7 +53,7 @@ test('Every document is a Foundry vehicle with stable provenance and no certifie
 test('Unknown shields stay unknown, explicit printed zero stays zero, values remain numeric',()=>{
   let unknown=0,zero=0,positive=0;
   for(const doc of all){
-    const source=byKey.get(doc.flags.swse.canonicalPublication.sourceEntryKey);
+    const source=byKey.get(doc.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey);
     const value=source.defenses?.shieldRating;
     if(typeof value!=='number'){
       unknown++;
@@ -71,7 +71,7 @@ test('Unknown shields stay unknown, explicit printed zero stays zero, values rem
 });
 
 test('Vulture source amendment retained; hybrid/multimode publication creates one Actor',()=>{
-  const find=key=>all.find(d=>d.flags.swse.canonicalPublication.sourceEntryKey===key);
+  const find=key=>all.find(d=>d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey===key);
   const core=find('core-vulture-class-droid-starfighter');
   assert.ok(core);
   assert.equal(core.system.vehicleSourcePage,181);

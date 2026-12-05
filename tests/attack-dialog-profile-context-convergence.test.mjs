@@ -35,8 +35,8 @@ const ownedTalent = (name) => { const d = TALENTS.find((x) => x.name === name); 
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 const actorWith = (owned = []) => ({ id: 'a1', type: 'character', name: 'T', items: col(owned), flags: {}, effects: [], getFlag() {}, getRollData() { return {}; },
   system: { bab: 6, level: 6, species: 'Human', size: 'medium', attributes: { str: { base: 14 }, dex: { base: 14 }, con: { base: 10 }, int: { base: 10 }, wis: { base: 10 }, cha: { base: 10 } }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } } });
-const canon = (identityKey, system = {}) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey } } }, system });
-const formOf = (w, value) => { const info = buildAttackForms(w, {}, { actor: null }); const f = info.forms.find((x) => x.value === value); assert.ok(f, `${value} on ${w.flags.swse.canonicalWeapon.identityKey}`); return f; };
+const canon = (identityKey, system = {}) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey } } }, system });
+const formOf = (w, value) => { const info = buildAttackForms(w, {}, { actor: null }); const f = info.forms.find((x) => x.value === value); assert.ok(f, `${value} on ${w.flags['foundryvtt-swse'].canonicalWeapon.identityKey}`); return f; };
 const ids = (options, state) => options.filter((o) => !state || o.state === state).map((o) => o.id).sort();
 
 const POWER_SET_NAMES = ['Power Attack', 'Rapid Strike', 'Flurry', 'Rapid Shot', 'Careful Shot', 'Burst Fire', 'Deadeye', 'Powerful Charge', 'Charging Fire'];
@@ -317,7 +317,7 @@ test('F3 an installed modification reaches the modal ammunition status; an unins
   globalThis.game.settings = { get: (_sys, key) => (key === 'trackBlasterCharges' ? true : key === 'modificationV2DevelopmentMode' ? dev : undefined) };
   try {
     const iec = (state = 'installed') => ({ instanceId: 'i1', typedDefinitionId: 'kotor-accessory-improved-energy-cell::weapon', domain: 'weapon', state, basis: 'DEVELOPMENT_GM_POLICY', provisional: true });
-    const rifle = (instances) => { const w = canon('weapon-blaster-rifle', { ammunition: { current: 8, max: 10 } }); w.flags['foundryvtt-swse'] = { customization: { installedUpgrades: instances } }; return w; };
+    const rifle = (instances) => { const w = canon('weapon-blaster-rifle', { ammunition: { current: 8, max: 10 } }); w.flags['foundryvtt-swse'] = { ...w.flags['foundryvtt-swse'], customization: { installedUpgrades: instances } }; return w; };
     const status = (w) => ATTACKS.previewAmmoPreflight(actorWith([]), w, { attackType: 'ranged' });
     assert.equal(status(rifle([iec()])).max, 20, 'installed: the certified capacity doubling is visible in the dialog status');
     assert.equal(status(rifle([])).max, 10, 'not installed: nothing');

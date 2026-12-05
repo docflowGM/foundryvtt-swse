@@ -301,7 +301,7 @@ function resolveWeapon(item, ctx, collector, base) {
 function sizeIncreaseRecords(item) {
   const sources = [
     ['flags.foundryvtt-swse.customization.structural.sizeIncreaseApplied', read(item, 'flags', 'foundryvtt-swse', 'customization', 'structural', 'sizeIncreaseApplied')],
-    ['flags.swse.customizationStructural.sizeIncreaseApplied', read(item, 'flags', 'swse', 'customizationStructural', 'sizeIncreaseApplied')],
+    ['flags.foundryvtt-swse.customizationStructural.sizeIncreaseApplied', read(item, 'flags', 'foundryvtt-swse', 'customizationStructural', 'sizeIncreaseApplied')],
     ['system.sizeIncreaseApplied', read(item, 'system', 'sizeIncreaseApplied')]
   ];
   return sources.filter(([, value]) => value === true).map(([path]) => path);
@@ -434,14 +434,14 @@ function reconcileLegacyStrips(item, canonicalRaw, validAreas, collector) {
     unreadable.push({ path: 'system.strippedFeatures', value: safeCopy(features) });
   }
 
-  const flagAreas = read(item, 'flags', 'swse', 'customizationStructural', 'strippedAreas');
+  const flagAreas = read(item, 'flags', 'foundryvtt-swse', 'customizationStructural', 'strippedAreas');
   if (Array.isArray(flagAreas)) {
     for (const entry of flagAreas) {
-      if (typeof entry === 'string') note(entry, 'flags.swse.customizationStructural.strippedAreas');
-      else unreadable.push({ path: 'flags.swse.customizationStructural.strippedAreas', value: safeCopy(entry) });
+      if (typeof entry === 'string') note(entry, 'flags.foundryvtt-swse.customizationStructural.strippedAreas');
+      else unreadable.push({ path: 'flags.foundryvtt-swse.customizationStructural.strippedAreas', value: safeCopy(entry) });
     }
   } else if (flagAreas !== undefined && flagAreas !== null) {
-    unreadable.push({ path: 'flags.swse.customizationStructural.strippedAreas', value: safeCopy(flagAreas) });
+    unreadable.push({ path: 'flags.foundryvtt-swse.customizationStructural.strippedAreas', value: safeCopy(flagAreas) });
   }
 
   const unrepresented = [...legacy.keys()].filter((area) => !canonical.has(area)).sort();
@@ -555,7 +555,7 @@ function resolveAdjustments(item, domain, base, collector, sizePaths) {
   reconcileLegacyStrips(item, rawStrips, validAreas, collector);
 
   // Tech Specialist device slot: source unverified, never a certified grant and never a certified zero.
-  const traits = read(item, 'flags', 'swse', 'techSpecialist', 'traits');
+  const traits = read(item, 'flags', 'foundryvtt-swse', 'techSpecialist', 'traits');
   if (Array.isArray(traits)) {
     let ordinal = 0;
     const found = [];
@@ -571,7 +571,7 @@ function resolveAdjustments(item, domain, base, collector, sizePaths) {
         kind: 'tech-specialist-device-slot',
         status: 'unverified',
         slots: null,
-        provenance: { path: 'flags.swse.techSpecialist.traits', instanceId: recordId },
+        provenance: { path: 'flags.foundryvtt-swse.techSpecialist.traits', instanceId: recordId },
         source: null,
         reasons: ['TECH_SPECIALIST_DEVICE_SLOT_UNVERIFIED']
       });
@@ -622,15 +622,15 @@ function collectOccupantEntries(item, collector) {
     else collector.block('SLOT_COST_UNRESOLVED', 'occupied.system.installedUpgrades', { reason: 'installedUpgrades-not-an-array' });
   }
   for (const name of LEGACY_KEY_ARRAYS) {
-    const list = read(item, 'flags', 'swse', name);
+    const list = read(item, 'flags', 'foundryvtt-swse', name);
     if (list === undefined || list === null) continue;
     if (!Array.isArray(list)) {
-      collector.block('SLOT_COST_UNRESOLVED', `occupied.flags.swse.${name}`, { reason: 'key-array-not-an-array' });
+      collector.block('SLOT_COST_UNRESOLVED', `occupied.flags.foundryvtt-swse.${name}`, { reason: 'key-array-not-an-array' });
       continue;
     }
     for (const raw of list) {
       entries.push({
-        representation: `flags.swse.${name}`,
+        representation: `flags.foundryvtt-swse.${name}`,
         instanceId: null,
         upgradeKey: isNonEmptyString(raw) ? raw : null,
         recordedCost: null,
@@ -851,9 +851,9 @@ function legacyEvidence(item) {
   if (isObject(stripped) && Object.values(stripped).some((value) => value === true)) {
     evidence.push({ field: 'system.strippedFeatures', value: safeCopy(stripped), classification: 'legacy-evidence', usedInTotals: false });
   }
-  const structural = read(item, 'flags', 'swse', 'customizationStructural');
+  const structural = read(item, 'flags', 'foundryvtt-swse', 'customizationStructural');
   if (isObject(structural) && ((Array.isArray(structural.strippedAreas) && structural.strippedAreas.length > 0) || (structural.strippedAreas != null && !Array.isArray(structural.strippedAreas)) || structural.sizeIncreaseApplied === true)) {
-    evidence.push({ field: 'flags.swse.customizationStructural', value: safeCopy(structural), classification: 'legacy-evidence', usedInTotals: false });
+    evidence.push({ field: 'flags.foundryvtt-swse.customizationStructural', value: safeCopy(structural), classification: 'legacy-evidence', usedInTotals: false });
   }
   return evidence;
 }

@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** DESIGN NOTE. Authoritative contract: B-FRC-force.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Force Power Resolution Schema v1
 
 Phase 1 establishes the data contract only. It does not rewrite the Force power compendium and does not change live Force power execution.

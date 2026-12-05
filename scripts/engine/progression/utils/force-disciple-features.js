@@ -70,7 +70,7 @@ function readPool(actor) {
 }
 
 function recordedAward(actor, nextLevel) {
-  return !!actor?.flags?.swse?.forceDiscipleProphetAwards?.[String(nextLevel)];
+  return !!actor?.flags?.['foundryvtt-swse']?.forceDiscipleProphetAwards?.[String(nextLevel)];
 }
 
 /**
@@ -107,7 +107,7 @@ export function planForceDiscipleProphetAward({ actor, manifest, visionRequested
   if (!pool) return no('destiny-pool-unverified');
 
   const grant=visionRequested===true?1:2;
-  const awards={...(actor?.flags?.swse?.forceDiscipleProphetAwards??{})};
+  const awards={...(actor?.flags?.['foundryvtt-swse']?.forceDiscipleProphetAwards??{})};
   awards[String(classLevel)]={
     classLevel, characterLevel, granted:grant,
     visionRequested:visionRequested===true, pendingGmVision:visionRequested===true,
@@ -119,7 +119,7 @@ export function planForceDiscipleProphetAward({ actor, manifest, visionRequested
     updates:{
       'system.destinyPoints.value':pool.value+grant,
       'system.destinyPoints.max':Math.max(pool.max,pool.value)+grant,
-      'flags.swse.forceDiscipleProphetAwards':awards,
+      'flags.foundryvtt-swse.forceDiscipleProphetAwards':awards,
     },
   };
 }

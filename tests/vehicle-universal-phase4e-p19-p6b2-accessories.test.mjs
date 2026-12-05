@@ -20,13 +20,13 @@ const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter';           // Gargantuan, 110 kg cargo
 const YT = 'core-corellian-yt-1300-transport'; const LAATC = 'cw-laat-c-carrier'; const C99 = 'cw-c-9979-landing-craft';
 const rules = { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 40 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
-const actorOf = key => { const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === key)); return Object.assign(d, { id: 'v1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } }); };
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const actorOf = key => { const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key)); return Object.assign(d, { id: 'v1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } }); };
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 function plan(a, id, installId = 'i-' + id) {
   return L.planVehicleInstallation({ record: rec(a), flags: a.flags, catalogEntry: { ...catalog.find(c => c.id === id), certification: cert[id] }, installId, availableCredits: 1e9, rules, nonstandard: false });
 }
-function install(a, id, installId) { const p = plan(a, id, installId); assert.equal(p.ok, true, id + ': ' + (p.reasons ?? []).join()); a.flags.swse.vehicleInstallations = p.nextLedger; return p; }
-const remove = (a, installId) => { a.flags.swse.vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; };
+function install(a, id, installId) { const p = plan(a, id, installId); assert.equal(p.ok, true, id + ': ' + (p.reasons ?? []).join()); a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger; return p; }
+const remove = (a, installId) => { a.flags['foundryvtt-swse'].vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; };
 
 
 test('certification: the eleven P6B-2 accessories are MECHANIC_SPECIFIED from the PDF overlay; unclear accessories stay closed', () => {

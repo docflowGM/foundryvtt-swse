@@ -25,7 +25,7 @@ function engineFor(actor) {
     async createEmbeddedDocuments(a, _t, data) {
       const created = data.map(d => ({ ...structuredClone(d), id: `f${nextId++}`, parent: a }));
       a.items.push(...created);
-      if (created.some(i => i.flags?.swse?.grantedViaReconciliation)) resolverCreates++;
+      if (created.some(i => i.flags?.['foundryvtt-swse']?.grantedViaReconciliation)) resolverCreates++;
       for (const item of created) { hookCalls++; fire('createItem', item); }
     },
     async updateActor(a, fields) {
@@ -48,8 +48,8 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
 {
   const a = makeActor(); a.items.forEach(i => (i.parent = a)); engineFor(a);
   await apply(a, 'Ebruchi');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats.length, 1, 'recorded against the species grant');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats[0].grantKey, a.flags.swse.speciesGrantManifest.grantKey);
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.length, 1, 'recorded against the species grant');
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats[0].grantKey, a.flags['foundryvtt-swse'].speciesGrantManifest.grantKey);
   withDerived(a, { con: 12 });
   await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 0, 'not eligible at Con 12');
@@ -57,8 +57,8 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   await reconcile(a);
   const granted = feats(a, 'Improved Damage Threshold');
   assert.equal(granted.length, 1);
-  assert.equal(granted[0].flags.swse.speciesGrantKey, a.flags.swse.speciesGrantManifest.grantKey, 'carries the grant key');
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats, []);
+  assert.equal(granted[0].flags['foundryvtt-swse'].speciesGrantKey, a.flags['foundryvtt-swse'].speciesGrantManifest.grantKey, 'carries the grant key');
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats, []);
 
   // Reapplying the same species neither duplicates nor revokes it; a second pass is idempotent.
   await apply(a, 'Ebruchi'); await reconcile(a); await reconcile(a);
@@ -67,7 +67,7 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   // Switching to Human removes the species-owned feat; an independently acquired feat of the same name would survive.
   await apply(a, 'Human');
   assert.equal(feats(a, 'Improved Damage Threshold').length, 0, 'species-owned feat revoked');
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats ?? [], [], 'no deferred grant left attached to the new species');
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats ?? [], [], 'no deferred grant left attached to the new species');
 
   // A -> B -> A grants it again exactly once.
   await apply(a, 'Ebruchi'); await reconcile(a);
@@ -75,10 +75,10 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
 }
 { // independent ownership survives and the species entitlement stays tracked
   const a = makeActor(); engineFor(a);
-  a.items.push({ id: 'own', type: 'feat', name: 'Improved Damage Threshold', flags: { swse: {} }, system: {}, parent: a });
+  a.items.push({ id: 'own', type: 'feat', name: 'Improved Damage Threshold', flags: { 'foundryvtt-swse': {} }, system: {}, parent: a });
   await apply(a, 'Ebruchi'); withDerived(a, { con: 14 }); await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1, 'the independent copy satisfies it; no duplicate');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats[0].satisfiedByIndependentFeat, true, 'entitlement is still tracked');
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats[0].satisfiedByIndependentFeat, true, 'entitlement is still tracked');
   await reconcile(a); await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1, 'stable');
   // The independent copy is removed later: the species grant supplies the feat it entitles.
@@ -86,42 +86,42 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   await settle();
   const supplied = feats(a, 'Improved Damage Threshold');
   assert.equal(supplied.length, 1, 'species entitlement not silently lost');
-  assert.equal(supplied[0].flags.swse.speciesGrantKey, a.flags.swse.speciesGrantManifest.grantKey);
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats, []);
+  assert.equal(supplied[0].flags['foundryvtt-swse'].speciesGrantKey, a.flags['foundryvtt-swse'].speciesGrantManifest.grantKey);
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats, []);
   await apply(a, 'Human');
   assert.equal(feats(a, 'Improved Damage Threshold').length, 0);
 }
 { // an independent copy that outlives the species stays independent
   const a = makeActor(); engineFor(a);
-  a.items.push({ id: 'own', type: 'feat', name: 'Improved Damage Threshold', flags: { swse: {} }, system: {}, parent: a });
+  a.items.push({ id: 'own', type: 'feat', name: 'Improved Damage Threshold', flags: { 'foundryvtt-swse': {} }, system: {}, parent: a });
   await apply(a, 'Ebruchi'); withDerived(a, { con: 14 }); await reconcile(a);
   await apply(a, 'Human');
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1);
-  assert.equal(a.items.find(i => i.id === 'own').flags.swse.speciesGranted, undefined);
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats ?? [], [], 'no entitlement left attached to Human');
+  assert.equal(a.items.find(i => i.id === 'own').flags['foundryvtt-swse'].speciesGranted, undefined);
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats ?? [], [], 'no entitlement left attached to Human');
 }
 { // grant-key authority: stale, legacy (unkeyed) and unestablished keys never execute
   const a = makeActor(); engineFor(a);
   await apply(a, 'Ebruchi');
   a.system.skills.climb.trained = true; withDerived(a, { con: 10 });
-  a.flags.swse.deferredSpeciesBonusFeats.push({ name: 'Precise Shot', requirements: [{ type: 'skillTrained', skill: 'climb' }], grantKey: 'Gran|base', species: 'Gran' });
+  a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.push({ name: 'Precise Shot', requirements: [{ type: 'skillTrained', skill: 'climb' }], grantKey: 'Gran|base', species: 'Gran' });
   await reconcile(a);
   assert.equal(feats(a, 'Precise Shot').length, 0, 'another species grant key: dropped');
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats.map(g => g.name), ['Improved Damage Threshold']);
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.map(g => g.name), ['Improved Damage Threshold']);
 
-  a.flags.swse.deferredSpeciesBonusFeats.push({ name: 'Precise Shot', requirements: [{ type: 'skillTrained', skill: 'climb' }], species: 'Ebruchi' });
+  a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.push({ name: 'Precise Shot', requirements: [{ type: 'skillTrained', skill: 'climb' }], species: 'Ebruchi' });
   await reconcile(a);
   assert.equal(feats(a, 'Precise Shot').length, 0, 'legacy unkeyed entry cannot be attributed: not granted');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats.find(g => g.name === 'Precise Shot').pendingReason, 'LEGACY_UNKEYED_GRANT', 'kept with a diagnostic');
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.find(g => g.name === 'Precise Shot').pendingReason, 'LEGACY_UNKEYED_GRANT', 'kept with a diagnostic');
 
   // No current species grant key (actor never reconciled): even a keyed entry waits.
-  const key = a.flags.swse.speciesGrantManifest.grantKey;
-  delete a.flags.swse.speciesGrantManifest;
+  const key = a.flags['foundryvtt-swse'].speciesGrantManifest.grantKey;
+  delete a.flags['foundryvtt-swse'].speciesGrantManifest;
   withDerived(a, { con: 13 });
   await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 0, 'missing current key: fails closed');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats.find(g => g.name === 'Improved Damage Threshold').pendingReason, 'SPECIES_GRANT_KEY_UNESTABLISHED');
-  a.flags.swse.speciesGrantManifest = { grantKey: key };
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.find(g => g.name === 'Improved Damage Threshold').pendingReason, 'SPECIES_GRANT_KEY_UNESTABLISHED');
+  a.flags['foundryvtt-swse'].speciesGrantManifest = { grantKey: key };
   await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1, 'once the grant is established it proceeds');
 }
@@ -133,7 +133,7 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   stub.missing.add('Improved Damage Threshold');
   await reconcile(a);
   assert.equal(a.items.filter(i => i.type === 'feat').length, 0, 'no minimal substitute item is created');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats[0].pendingReason, 'FEAT_DOCUMENT_UNRESOLVED', 'stays pending with a reason');
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats[0].pendingReason, 'FEAT_DOCUMENT_UNRESOLVED', 'stays pending with a reason');
   await reconcile(a);
   assert.equal(a.items.filter(i => i.type === 'feat').length, 0);
   stub.missing.delete('Improved Damage Threshold');
@@ -141,7 +141,7 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1);
   await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1, 'idempotent');
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats, []);
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats, []);
 }
 // ---- A failed write after creation leaves no duplicate or orphan on retry ----
 {
@@ -150,10 +150,10 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   failUpdateOnce = true;
   await assert.rejects(() => reconcile(a), /simulated/);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1, 'created, keyed to the species grant (revocable)');
-  assert.equal(a.flags.swse.deferredSpeciesBonusFeats.length, 1, 'still listed because the write failed');
+  assert.equal(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats.length, 1, 'still listed because the write failed');
   await reconcile(a);
   assert.equal(feats(a, 'Improved Damage Threshold').length, 1, 'no duplicate on retry');
-  assert.deepEqual(a.flags.swse.deferredSpeciesBonusFeats, []);
+  assert.deepEqual(a.flags['foundryvtt-swse'].deferredSpeciesBonusFeats, []);
   await apply(a, 'Human');
   assert.equal(feats(a, 'Improved Damage Threshold').length, 0, 'the keyed item is revoked with its species grant');
 }
@@ -166,20 +166,20 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   hookCalls = 0; resolverCreates = 0;
   const E = globalThis.SWSE.ActorEngine;
   // Rapid consecutive operations without waiting for the hooks to settle.
-  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Point Blank Shot', type: 'feat', system: {}, flags: { swse: {} } }]);
-  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Weapon Finesse', type: 'feat', system: {}, flags: { swse: {} } }]);
-  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Dodge', type: 'feat', system: {}, flags: { swse: {} } }]);
+  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Point Blank Shot', type: 'feat', system: {}, flags: { 'foundryvtt-swse': {} } }]);
+  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Weapon Finesse', type: 'feat', system: {}, flags: { 'foundryvtt-swse': {} } }]);
+  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Dodge', type: 'feat', system: {}, flags: { 'foundryvtt-swse': {} } }]);
   await settle();
   assert.equal(feats(a, 'Precise Shot').length, 1, 'granted exactly once despite three rapid creations');
   assert.equal(resolverCreates, 1, 'one resolver create; its own item did not recurse');
   assert.equal(hookCalls, 4, 'three independent creations + the one resolver item');
-  assert.equal(feats(a, 'Precise Shot')[0].flags.swse.speciesGrantKey, a.flags.swse.speciesGrantManifest.grantKey);
+  assert.equal(feats(a, 'Precise Shot')[0].flags['foundryvtt-swse'].speciesGrantKey, a.flags['foundryvtt-swse'].speciesGrantManifest.grantKey);
   // Losing the prerequisite: no revocation semantics are invented.
   await E.deleteEmbeddedDocuments(a, 'Item', [feats(a, 'Point Blank Shot')[0].id]);
   await settle();
   assert.equal(feats(a, 'Precise Shot').length, 1, 'printed text grants it; nothing says it is lost again');
   // Rapid delete + create (re-acquire) is stable.
-  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Point Blank Shot', type: 'feat', system: {}, flags: { swse: {} } }]);
+  await E.createEmbeddedDocuments(a, 'Item', [{ name: 'Point Blank Shot', type: 'feat', system: {}, flags: { 'foundryvtt-swse': {} } }]);
   await E.deleteEmbeddedDocuments(a, 'Item', [feats(a, 'Point Blank Shot')[0].id]);
   await settle();
   assert.equal(feats(a, 'Precise Shot').length, 1);
@@ -196,7 +196,7 @@ const reconcile = a => quiet(() => SpeciesConditionalGrantResolver.reconcile(a))
   const ctx = await quiet(() => buildPendingSpeciesContext(a, 'species-devaronian', { source: 'progression' }));
   assert.equal(ctx, null, 'rematerialization is deferred: the unrecorded option is never inferred');
   assert.deepEqual(a.system.attributes, before, 'stored racial modifiers untouched');
-  a.flags.swse.speciesAbilityChoice = { id: 'male' };
+  a.flags['foundryvtt-swse'].speciesAbilityChoice = { id: 'male' };
   a.system.speciesVariant = { id: 'devaronian-leg-2c-13' };
   const ok = await quiet(() => buildPendingSpeciesContext(a, 'species-devaronian', { source: 'progression' }));
   assert.equal(ok.identity.abilityChoice.id, 'male', 'with a recorded choice the exact configuration is restorable');

@@ -117,17 +117,15 @@ function optionIsPreAttackEligible(option) {
 function patchCombatOptionResolver() {
   if (CombatOptionResolver[PATCH_KEY]) return;
 
-  const originalGetAvailable = CombatOptionResolver.getAvailableAttackOptions;
-  CombatOptionResolver.getAvailableAttackOptions = function patchedGetAvailableAttackOptions(actor, weapon, context = {}) {
+  CombatOptionResolver.registerAttackOptionsMiddleware('attack-dialog-combat-corrections', (next, actor, weapon, context) => {
     normalizeWeaponForCombat(weapon);
-    const options = originalGetAvailable.call(this, actor, weapon, context) ?? [];
+    const options = next(actor, weapon, context) ?? [];
     return options.filter(optionIsPreAttackEligible);
-  };
+  });
 
-  const originalCollect = CombatOptionResolver.collectAttackModifiers;
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
+  CombatOptionResolver.registerAttackModifierMiddleware('attack-dialog-combat-corrections', (next, actor, weapon, options) => {
     normalizeWeaponForCombat(weapon);
-    const result = originalCollect.call(this, actor, weapon, options) ?? {};
+    const result = next(actor, weapon, options) ?? {};
     result.attackBonus ??= 0;
     result.breakdown ??= [];
     result.flags ??= {};
@@ -150,7 +148,7 @@ function patchCombatOptionResolver() {
     }
 
     return result;
-  };
+  });
 
   CombatOptionResolver[PATCH_KEY] = true;
 }

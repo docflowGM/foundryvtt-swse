@@ -1,0 +1,154 @@
+/* Pazaak game space (arcade layout): brushed-metal frame; top bar with both players and scores; player (left) and opponent (right)
+ * halves, each a 3x3 grid of play spaces with set lights on the outer side; Player Hand and Opponent Hand below with End Turn / Stand /
+ * Forfeit. Scoped to .swse-pazaak-arcade so other games are untouched. Card faces live in games-pazaak-cards.css. */
+.swse-games-surface .swse-pazaak-arcade {
+  --metal-hi: #a39e93; --metal-mid: #6d6960; --metal-lo: #4b4740;
+  --void-a: #171410; --void-b: #211d17;
+  --gold: #d7b84a;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, auto) auto;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+  padding: 12px 16px 14px;
+  box-sizing: border-box;
+  border: 3px solid #26231f;
+  border-radius: 26px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, var(--metal-hi), var(--metal-mid) 38%, var(--metal-hi) 58%, var(--metal-lo));
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.18), inset 0 0 36px rgba(0, 0, 0, 0.55), 0 6px 18px rgba(0, 0, 0, 0.6);
+  color: #d9d2c0;
+  overflow: hidden;
+}
+
+/* Top bar: player | scores | opponent */
+.swse-pazaak-arcade__top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.swse-pazaak-arcade__player {
+  display: flex; align-items: center; gap: 12px; min-height: 2.4rem; padding: 0.2rem 0.9rem 0.2rem 0.3rem;
+  background: #050505; border-radius: 999px; box-shadow: inset 0 0 0 1px #2b2820;
+  text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.82rem; color: #d9d2c0;
+}
+.swse-pazaak-arcade__player--right { justify-content: flex-end; padding: 0.2rem 0.3rem 0.2rem 0.9rem; }
+.swse-pazaak-arcade__player b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.swse-pazaak-arcade__disc {
+  flex: 0 0 auto; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8a8a8a, #2e2e2e 70%); box-shadow: 0 0 0 2px #1a1a1a, inset 0 -3px 6px rgba(0, 0, 0, 0.6);
+}
+.swse-pazaak-arcade__player.is-current .swse-pazaak-arcade__disc {
+  background: radial-gradient(circle at 35% 30%, #ff7a68, #c4160a 70%); box-shadow: 0 0 0 2px #1a1a1a, 0 0 12px rgba(255, 70, 50, 0.7), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+}
+.swse-pazaak-arcade__scores { display: flex; gap: 10px; }
+.swse-pazaak-arcade__score {
+  min-width: 3.2rem; text-align: center; padding: 0.2rem 1rem; background: #050505; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #2b2820; color: #fff; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.06em;
+}
+.swse-pazaak-arcade__score.is-twenty { color: var(--gold); }
+.swse-pazaak-arcade__score.is-bust, .swse-pazaak-arcade__score.is-bust-risk { color: #ff7d6e; }
+
+/* Boards: two halves with a centre divider */
+.swse-pazaak-arcade__boards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 0; position: relative; }
+.swse-pazaak-arcade__boards::before {
+  content: ''; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 4px; transform: translateX(-50%); border-radius: 3px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.18));
+}
+.swse-pazaak-half {
+  display: grid; align-items: stretch; gap: 10px; min-height: 0; padding: 10px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.08)); box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.swse-pazaak-half--viewer { grid-template-columns: auto minmax(0, 1fr); }
+.swse-pazaak-half--opponent { grid-template-columns: minmax(0, 1fr) auto; }
+.swse-pazaak-set-lights {
+  display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 8px; background: #050505; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #2b2820; align-self: start; margin-top: 8%;
+}
+.swse-pazaak-set-lights i {
+  display: block; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 3px solid #6d6d6d; background: radial-gradient(circle, #1b1b1b, #000);
+}
+.swse-pazaak-set-lights i.on { border-color: #ff4a3d; background: radial-gradient(circle, #ff8a7a, #a3150b); box-shadow: 0 0 8px rgba(255, 70, 50, 0.75); }
+
+.swse-pazaak-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 0; height: 100%;
+}
+.swse-games-surface.swse-games-surface .swse-pazaak-grid .swse-pazaak-slot {
+  position: relative; height: 100%; width: auto; max-width: 100%; aspect-ratio: 5 / 7; justify-self: center; min-height: 0; padding: 0; display: block;
+}
+.swse-games-surface.swse-games-surface .swse-pazaak-grid .swse-pazaak-slot .swse-pazaak-template-card { width: 100%; height: 100%; }
+
+/* Hands row */
+.swse-pazaak-arcade__hands { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 0; }
+.swse-pazaak-handbox { display: grid; align-content: start; gap: 8px; min-height: 0; }
+.swse-pazaak-hand-titlebar {
+  text-align: center; padding: 0.4rem 0.6rem; background: #050505; border-radius: 8px; box-shadow: inset 0 0 0 1px #2b2820;
+  text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.78rem; color: #d9d2c0;
+}
+.swse-pazaak-hand-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-void,
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-card-back,
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card {
+  display: block; width: 100%; max-width: 6.2rem; aspect-ratio: 5 / 7; justify-self: center; margin: 0; padding: 0;
+}
+.swse-pazaak-hand-void {
+  border-radius: 8px;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px), linear-gradient(180deg, var(--void-a), var(--void-b));
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.95), inset 0 0 0 2px #0a0907, 0 1px 0 rgba(255, 255, 255, 0.14), 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Selectable dealt cards */
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card {
+  appearance: none; background: none; border: 0; box-shadow: none; padding: 0; min-height: 0; cursor: pointer; position: relative; border-radius: 9% / 6.5%;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card .swse-pazaak-template-card { width: 100%; height: 100%; }
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card:not(.is-playable) { filter: saturate(0.55) brightness(0.8); }
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card:hover { transform: translateY(-4px); }
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card.is-selected { transform: translateY(-9px); filter: none; box-shadow: 0 0 0 3px var(--gold), 0 0 16px rgba(215, 184, 74, 0.65); }
+
+/* Play panel for the selected card (the big black panel under the hand) */
+.swse-pazaak-play-selected {
+  display: grid; gap: 6px; padding: 10px 12px; min-height: 4.2rem; background: #050505; border-radius: 10px; box-shadow: inset 0 0 0 1px #2b2820;
+}
+.swse-pazaak-play-selected p { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; color: #d9d2c0; }
+.swse-pazaak-play-selected .swse-pazaak-preview { color: #9fb6c9; }
+.swse-pazaak-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.swse-pazaak-choices[hidden] { display: none; }
+
+/* Buttons: gold on black */
+.swse-pazaak-arcade__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.swse-pazaak-arcade__actions form { margin: 0; display: contents; }
+.swse-pazaak-arcade__forfeit { grid-column: 1 / -1; }
+.swse-pazaak-arcade__btn {
+  width: 100%; min-height: 2.4rem; padding: 0.4rem 0.9rem; cursor: pointer;
+  background: linear-gradient(180deg, #1b1b1b, #000); border: 1px solid #3a3326; border-radius: 8px;
+  color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.78rem; font-weight: 600;
+}
+.swse-pazaak-arcade__btn:hover:not(:disabled) { border-color: var(--gold); box-shadow: 0 0 10px rgba(215, 184, 74, 0.35); }
+.swse-pazaak-arcade__btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.swse-pazaak-arcade__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.swse-pazaak-arcade__btn--forfeit { background: linear-gradient(90deg, #000, #5a4a12 50%, #000); }
+
+/* Table info + log: collapsed under the arcade, never over the table */
+.swse-pazaak-arcade__info { background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 0.3rem 0.8rem; }
+.swse-pazaak-arcade__info > summary { cursor: pointer; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.swse-pazaak-arcade__info-body { max-height: 9rem; overflow: auto; font-size: 0.78rem; display: grid; gap: 4px; padding-top: 6px; }
+.swse-pazaak-arcade__info-body p { margin: 0; }
+
+/* Short or narrow windows: stack the halves and hands, scroll the arcade instead of clipping it */
+@media (max-width: 900px) {
+  .swse-games-surface .swse-pazaak-arcade { overflow: auto; grid-template-rows: auto; }
+  .swse-pazaak-arcade__boards, .swse-pazaak-arcade__hands { grid-template-columns: minmax(0, 1fr); }
+  .swse-pazaak-arcade__boards::before { display: none; }
+  .swse-pazaak-grid { height: auto; grid-template-rows: none; }
+  .swse-games-surface.swse-games-surface .swse-pazaak-grid .swse-pazaak-slot { height: auto; width: 100%; }
+}
+
+/* Slot index numbers are not part of the arcade look. */
+.swse-games-surface.swse-games-surface .swse-pazaak-grid .swse-pazaak-slot .swse-pazaak-slot__idx { display: none; }
+
+/* Drag and drop: playable cards can be dragged onto your table. */
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card[draggable="true"] { cursor: grab; }
+.swse-games-surface.swse-games-surface .swse-pazaak-hand-slots .swse-pazaak-hand-card.is-dragging { opacity: 0.55; transform: scale(0.96); cursor: grabbing; }
+.swse-pazaak-half--viewer.is-drop-ready { outline: 2px dashed var(--gold); outline-offset: -4px; }
+.swse-pazaak-half--viewer.is-over { outline-style: solid; box-shadow: inset 0 0 26px rgba(215, 184, 74, 0.35); }
+@media (prefers-reduced-motion: reduce) { .swse-pazaak-hand-slots .swse-pazaak-hand-card { transition: none; } }

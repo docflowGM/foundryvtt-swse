@@ -16,7 +16,7 @@
 function getSwseFlagFromEffect(effect, key) {
   const canonical = effect?.flags?.['foundryvtt-swse']?.[key];
   if (canonical !== undefined) return canonical;
-  return effect?.flags?.swse?.[key];
+  return effect?.flags?.['foundryvtt-swse']?.[key];
 }
 
 /**

@@ -1,6 +1,7 @@
 import { SabaccEngine } from './sabacc-engine.js';
 import { SABACC_HAND_HIERARCHY_HELP, evaluateSabaccHand } from './sabacc-rules.js';
 import { SabaccAi, buildSabaccAiProfile } from './sabacc-ai.js';
+import { ORSL_RULESET_ID, getSabaccRuleset } from './sabacc-rulesets.js';
 
 function formatTime(value) {
   if (!value) return '';
@@ -138,23 +139,48 @@ function seatVm(session, state, seat, viewerSeatId) {
   };
 }
 
+// S-09: the results banner reports who won, with what, what was paid, and every remaining hand's final standing (hands are revealed at showdown).
+export function buildShowdownVm(session, state, seats = []) {
+  const showdown = state.showdown;
+  const label = (id) => playableSeats(session).find(seat => seat.seatId === id)?.displayName || id || 'Unknown Seat';
+  const tiedIds = showdown.tiedSeatIds || [];
+  const hand = (state.handHistory || [])[0];
+  const paid = hand && Number(hand.round) === Number(state.round) ? hand : null;
+  const handPaid = Number(paid?.potWon || 0);
+  const sabaccPaid = Number(paid?.sabaccPotWon || 0);
+  const payoutParts = [handPaid > 0 ? `Hand pot ${handPaid} cr` : '', sabaccPaid > 0 ? `Sabacc pot ${sabaccPaid} cr` : ''].filter(Boolean);
+  return {
+    ...showdown,
+    timeLabel: formatTime(showdown.at),
+    winnerLabel: showdown.winnerSeatId ? label(showdown.winnerSeatId) : '',
+    tiedLabels: tiedIds.map(label).join(', '),
+    payoutLabel: payoutParts.length ? `Paid: ${payoutParts.join(' · ')}` : '',
+    hasPayout: payoutParts.length > 0,
+    standings: seats.filter(seat => seat.statusLabel !== 'Folded').map(seat => ({
+      displayName: seat.displayName,
+      totalLabel: seat.totalLabel,
+      isWinner: seat.seatId === showdown.winnerSeatId,
+      isTied: tiedIds.includes(seat.seatId),
+      isViewer: seat.isViewer
+    })),
+    foldedLabels: seats.filter(seat => seat.statusLabel === 'Folded').map(seat => seat.displayName).join(', ')
+  };
+}
+
 export class SabaccViewModel {
   static build({ session, actor, participantId } = {}) {
     const state = SabaccEngine.getState(session);
     const currentSeat = SabaccEngine.findSeatForActor(session, actor, participantId);
     const viewerSeatId = currentSeat?.seatId || null;
     const viewerPlayer = viewerSeatId ? state.players?.[viewerSeatId] : null;
+    // ORSL has no all-in (owner ruling SAB-RD-016): a wager may never leave less than the junk penalty, so the controls offer only what the engine accepts.
+    const betReserve = state.rulesVariant === ORSL_RULESET_ID ? getSabaccRuleset(ORSL_RULESET_ID).junkPenalty : 0;
     const canAct = Boolean(currentSeat && ['betting', 'drawing'].includes(state.phase) && state.activeSeatId === currentSeat.seatId && viewerPlayer && !viewerPlayer.called && !viewerPlayer.folded && !viewerPlayer.bombedOut);
     const rawEvents = Array.isArray(state.eventLog) ? state.eventLog : [];
     const publicEvents = rawEvents.filter(event => !event.gmOnly || game?.user?.isGM);
     const gmAudit = game?.user?.isGM ? rawEvents.filter(event => event.gmOnly || event.type === 'ai-fairness-audit').map(event => ({ ...event, timeLabel: formatTime(event.at) })) : [];
-    const showdown = state.showdown ? {
-      ...state.showdown,
-      timeLabel: formatTime(state.showdown.at),
-      winnerLabel: state.showdown.winnerSeatId ? (playableSeats(session).find(seat => seat.seatId === state.showdown.winnerSeatId)?.displayName || 'Unknown Seat') : '',
-      tiedLabels: (state.showdown.tiedSeatIds || []).map(id => playableSeats(session).find(seat => seat.seatId === id)?.displayName || id).join(', ')
-    } : null;
     const seats = playableSeats(session).map(seat => seatVm(session, state, seat, viewerSeatId));
+    const showdown = state.showdown ? buildShowdownVm(session, state, seats) : null;
     const tableSeats = seats.filter(seat => !seat.isViewer).map((seat, index, arr) => ({
       ...seat,
       seatNumber: index + 1,
@@ -169,6 +195,12 @@ export class SabaccViewModel {
       rulesVariant: state.rulesVariant || 'corellian-spike-holopad-wagered',
       rulesVariantLabel: state.rulesVariantLabel || 'Corellian Spike — Holopad Wagered Variant',
       marketRuleLabel: state.marketRuleLabel || 'Holopad Casino Market — House Rule',
+      isOrsl: state.rulesVariant === ORSL_RULESET_ID,
+      orsl: state.rulesVariant === ORSL_RULESET_ID ? (() => {
+        const prof = getSabaccRuleset(ORSL_RULESET_ID); const discard = Array.isArray(state.discard) ? state.discard : []; const credits = Number(viewerPlayer?.tableCredits || 0);
+        return { buyDeckCost: prof.buyDeckCost, buyDiscardCost: prof.buyDiscardCost, junkPenalty: prof.junkPenalty, deckCount: (state.deck || []).length, discardCount: discard.length, junkCount: (state.junkPile || []).length,
+          discardTop: discard.length ? cardVm(discard[discard.length - 1], true) : null, canBuyDeck: credits >= prof.buyDeckCost && (state.deck || []).length > 0, canBuyDiscard: credits >= prof.buyDiscardCost && discard.length > 0, canTradeDeck: (state.deck || []).length > 0, canTradeDiscard: discard.length > 0 };
+      })() : null,
       jackpotRuleLabel: state.jackpotRuleLabel || "Sabacc pot pays only on Idiot's Array or Pure Sabacc.",
       phasePlan: state.phasePlan || 'Three action rounds per hand: card action → betting → spike dice.',
       statusLabel: state.statusLabel || state.phase,
@@ -212,10 +244,12 @@ export class SabaccViewModel {
         minRaise: Number(state.betting?.minRaise || state.ante || 1),
         toCall: viewerSeatId ? Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) : 0,
         canCheck: Boolean(canAct && state.phase === 'betting' && Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) <= 0),
-        canBet: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) <= 0 && Number(viewerPlayer?.tableCredits || 0) >= Number(state.betting?.minBet || state.ante || 1)),
-        canCall: Boolean(canAct && state.phase === 'betting' && Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) > 0 && Number(viewerPlayer?.tableCredits || 0) >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0))),
-        canRaise: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) > 0 && Number(viewerPlayer?.tableCredits || 0) >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) + Number(state.betting?.minRaise || state.ante || 1)),
-        maxBet: Math.max(0, Number(viewerPlayer?.tableCredits || 0)),
+        canBet: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) <= 0 && Number(viewerPlayer?.tableCredits || 0) - betReserve >= Number(state.betting?.minBet || state.ante || 1)),
+        canCall: Boolean(canAct && state.phase === 'betting' && Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) > 0 && Number(viewerPlayer?.tableCredits || 0) - betReserve >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0))),
+        canRaise: Boolean(canAct && state.phase === 'betting' && Number(state.betting?.currentBet || 0) > 0 && Number(viewerPlayer?.tableCredits || 0) - betReserve >= Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) + Number(state.betting?.minRaise || state.ante || 1)),
+        maxBet: Math.max(0, Number(viewerPlayer?.tableCredits || 0) - betReserve),
+        // A raise costs toCall + raiseBy (sabacc-engine applyBettingAction), so the largest raise BY is the credits left after calling.
+        maxRaise: Math.max(0, Number(viewerPlayer?.tableCredits || 0) - betReserve - (viewerSeatId ? Math.max(0, Number(state.betting?.currentBet || 0) - Number(state.betting?.contributions?.[viewerSeatId] ?? viewerPlayer?.roundContribution ?? 0)) : 0)),
         suggestedBet: Math.max(Number(state.betting?.minBet || state.ante || 1), Math.min(Number(viewerPlayer?.tableCredits || 0), Number(state.betting?.minBet || state.ante || 1) * 2)),
         suggestedRaise: Math.max(Number(state.betting?.minRaise || state.ante || 1), Math.min(Number(viewerPlayer?.tableCredits || 0), Number(state.betting?.minRaise || state.ante || 1) * 2))
       },
@@ -240,7 +274,7 @@ export class SabaccViewModel {
           ...cardVm(card, true),
           sessionId: session.id,
           seatId: viewerSeatId,
-          canShift: Boolean(canAct && state.phase === 'drawing'),
+          canShift: Boolean(canAct && state.phase === 'drawing' && state.rulesVariant !== ORSL_RULESET_ID),
           canDiscard: false,
           market: (state.marketEnabled && Array.isArray(state.market) ? state.market : []).map(marketSlotVm)
         })),

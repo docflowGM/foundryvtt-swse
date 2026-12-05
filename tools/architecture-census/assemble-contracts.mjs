@@ -60,13 +60,7 @@ const NON_RUNTIME = {
   localization: 'lang/*.json declared in system.json. No mechanical authority.',
   'repo-config': 'Manifest, template.json schema, CI workflows. template.json is the actor/item data-shape authority (schema changes are out of scope for Phases 0–2).',
 };
-const LAYERS = { // PROPOSED (A-P1)
-  infrastructure: 0, 'settings-config': 0, 'data-registries': 0, chat: 0, governance: 0,
-  'actor-core': 1, 'abilities-effects': 1, rolls: 1,
-  classes: 2, species: 2, skills: 2, feats: 2, talents: 2, force: 2, combat: 2, equipment: 2, customization: 2, 'store-economy': 2, vehicles: 2, droids: 2, 'npc-followers': 2, houserules: 2,
-  progression: 3, 'mentor-suggestion': 3, 'galactic-profiles': 3, holonet: 3, games: 3,
-  'ui-shell': 4, migration: 5, 'compat-patches': 5,
-};
+import { LAYERS } from './layers.mjs';
 
 // ---------- load sidecars ----------
 const SD = path.join(CD, 'domains');

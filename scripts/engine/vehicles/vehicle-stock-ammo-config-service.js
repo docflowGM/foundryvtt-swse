@@ -1,6 +1,6 @@
 /**
  * GM configuration of a stock launcher whose source leaves the ammunition incomplete. GM-only. The configuration is written to the WORLD
- * Actor under a guarded flag (flags.swse.stockAmmoConfig; any write this service did not authorize is refused by the same guard as the
+ * Actor under a guarded flag (flags.foundryvtt-swse.stockAmmoConfig; any write this service did not authorize is refused by the same guard as the
  * installation ledger), then the existing weapon-Item sync arms the launcher, whose ledger is the ordinary stock ledger
  * (VehicleAmmunitionService owns spending, refunds and reloads -- nothing here duplicates them). The publication record is never touched.
  */
@@ -18,7 +18,7 @@ const isGM = user => user?.isGM === true;
 
 async function writeFlag(vehicle, flag, next) {
   authorizeFlagWrite(vehicle.id, flag, next);
-  try { await ActorEngine.updateActor(vehicle, { [`flags.swse.==${flag}`]: next }); }
+  try { await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.==${flag}`]: next }); }
   finally { clearLedgerWrite(vehicle.id); }
 }
 const writeConfigs = (vehicle, next) => writeFlag(vehicle, STOCK_AMMO_CONFIG_FLAG, next);

@@ -118,4 +118,4 @@ export function familyFromConfig(config) {
     capacitySource: config.capacitySource, launchers: config.launchers, allocation: 'gm-configured', initialLoaded: config.loaded, gmConfigured: true };
 }
 
-export const readStockAmmoConfigs = vehicle => vehicle?.flags?.swse?.[STOCK_AMMO_CONFIG_FLAG] ?? vehicle?.getFlag?.('swse', STOCK_AMMO_CONFIG_FLAG) ?? {};
+export const readStockAmmoConfigs = vehicle => vehicle?.flags?.['foundryvtt-swse']?.[STOCK_AMMO_CONFIG_FLAG] ?? vehicle?.getFlag?.('foundryvtt-swse', STOCK_AMMO_CONFIG_FLAG) ?? {};

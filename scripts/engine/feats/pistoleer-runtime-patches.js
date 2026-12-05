@@ -135,11 +135,10 @@ export function registerPistoleerRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  const originalCollectAttackModifiers = CombatOptionResolver.collectAttackModifiers.bind(CombatOptionResolver);
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
-    const result = originalCollectAttackModifiers(actor, weapon, options);
+  CombatOptionResolver.registerAttackModifierMiddleware('pistoleer', (next, actor, weapon, options) => {
+    const result = next(actor, weapon, options);
     return applyPistoleer(result, actor, weapon, options);
-  };
+  });
 }
 
 export default registerPistoleerRuntimePatches;

@@ -6,7 +6,7 @@ const { legacyInstalledSystemsMayModify } = await import('../scripts/domain/vehi
 const { classifyVehicleActorSource } = await import('../scripts/domain/vehicles/vehicle-runtime-contract.js');
 
 // SSOT N-06: a forged/stale `system.installedSystems` map must not change a certified vehicle's mechanics.
-const v = (flags = {}, system = {}) => ({ type: 'vehicle', system: { installedSystems: { 'shield-generator': true }, ...system }, flags: { swse: flags }, items: [] });
+const v = (flags = {}, system = {}) => ({ type: 'vehicle', system: { installedSystems: { 'shield-generator': true }, ...system }, flags: { 'foundryvtt-swse': flags }, items: [] });
 
 // Unclaimed homebrew hull keeps the legacy (paid, GM-visible) lane.
 assert.equal(legacyInstalledSystemsMayModify(v()), true);

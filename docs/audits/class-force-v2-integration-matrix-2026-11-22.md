@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** CERTIFICATION EVIDENCE (never delete). Authoritative contract: B-FRC-force.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Class/Force ↔ Force V2 integration — slice status and per-contract matrix
 
 **Branch:** `integration/class-force-v2-20261122` (isolated; base = Force V2 head `046f7389c`, PR #1165, pinned game-night line preserved). **Not for `main`. #1165 untouched, no rebase, no force-push.** Owner direction: PR #1171 comment, 2026-11-21. Nothing here is `FOUNDRY_TESTED`; all results are offline (Node + Foundry shim). No rules were decided.
@@ -115,7 +117,7 @@ Mutation checks (tests fail when the safeguard is removed): trusting committed r
 | `scripts/engine/combat/threshold-engine.js` | 498, 556 | Last Grasp; engineer Force Point |
 | `scripts/engine/combat/weapons-engine.js` | 391–392 | weapon Force Point spend (also writes `resources.forcePoints`) |
 | `scripts/engine/abilities/active/active-adapter.js` | 181 | ability cost (reads `forcePoints.available`) |
-| `scripts/apps/force-alchemy/force-alchemy-mechanics-service.js` | 404 (cost), 426 (restore) | Force Alchemy |
+| `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js` | 404 (cost), 426 (restore) | Force Alchemy |
 
 Routing these through `ActorEngine.spendForcePoints` would start enforcing V2's restrictions and round caps on them, which is a gameplay change and therefore not made here. (`swse-actor-base.js:354` is a regain, not a spend.) Chain phases 6X (Dark Side talent receipt bypasses) and 6Y–6AA (paid reaction receipts) target some of these paths and must be re-derived on V2 receipts, not merged.
 

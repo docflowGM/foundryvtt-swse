@@ -100,7 +100,7 @@ function itemDisabled(item) {
 
 function itemSearchText(item) {
   const system = item?.system ?? {};
-  const flags = item?.flags?.swse ?? {};
+  const flags = item?.flags?.['foundryvtt-swse'] ?? {};
   const bits = [
     item?.name,
     item?.type,
@@ -132,7 +132,7 @@ function abilityMetaGrappleAppendages(item) {
 }
 
 function inferFreeGrappleAppendages(actor) {
-  const explicitFlag = Number(actor?.flags?.swse?.freeGrappleLimbs ?? actor?.flags?.swse?.grappleAppendages);
+  const explicitFlag = Number(actor?.flags?.['foundryvtt-swse']?.freeGrappleLimbs ?? actor?.flags?.['foundryvtt-swse']?.grappleAppendages);
   if (Number.isFinite(explicitFlag) && explicitFlag > 0) {
     return { count: explicitFlag, source: 'actor flags' };
   }
@@ -145,8 +145,8 @@ function inferFreeGrappleAppendages(actor) {
       item?.system?.grapple?.freeLimbs
       ?? item?.system?.grappleAppendages
       ?? item?.system?.freeGrappleLimbs
-      ?? item?.flags?.swse?.freeGrappleLimbs
-      ?? item?.flags?.swse?.grappleAppendages
+      ?? item?.flags?.['foundryvtt-swse']?.freeGrappleLimbs
+      ?? item?.flags?.['foundryvtt-swse']?.grappleAppendages
     );
     if (Number.isFinite(direct) && direct > 0) encoded += direct;
 
@@ -165,7 +165,7 @@ function inferFreeGrappleAppendages(actor) {
       || text.includes('bite')
       || text.includes('slam')
       || item?.system?.naturalWeapon === true
-      || item?.flags?.swse?.grappleNaturalWeapon === true
+      || item?.flags?.['foundryvtt-swse']?.grappleNaturalWeapon === true
     )) {
       naturalWeapon = true;
     }

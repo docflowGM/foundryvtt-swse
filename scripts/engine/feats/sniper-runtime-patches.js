@@ -123,11 +123,10 @@ export function registerSniperRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  const originalCollectAttackModifiers = CombatOptionResolver.collectAttackModifiers.bind(CombatOptionResolver);
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
-    const result = originalCollectAttackModifiers(actor, weapon, options);
+  CombatOptionResolver.registerAttackModifierMiddleware('sniper', (next, actor, weapon, options) => {
+    const result = next(actor, weapon, options);
     return applySniper(result, actor, weapon, options);
-  };
+  });
 }
 
 export default registerSniperRuntimePatches;

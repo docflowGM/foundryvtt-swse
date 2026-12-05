@@ -202,19 +202,19 @@
     <div class="item-editor__col">
       <div class="form-field">
         <label>Beam Style</label>
-        <select name="flags.swse.beamStyle">
-          <option value="laser" {{#if (eq item.flags.swse.beamStyle "laser")}}selected{{/if}}>Laser Line</option>
-          <option value="bolt" {{#if (eq item.flags.swse.beamStyle "bolt")}}selected{{/if}}>Energy Bolt</option>
-          <option value="heavy" {{#if (eq item.flags.swse.beamStyle "heavy")}}selected{{/if}}>Heavy Bolt</option>
-          <option value="pulse" {{#if (eq item.flags.swse.beamStyle "pulse")}}selected{{/if}}>Rapid Pulse</option>
-          <option value="ion" {{#if (eq item.flags.swse.beamStyle "ion")}}selected{{/if}}>Ion Stream</option>
-          <option value="plasma" {{#if (eq item.flags.swse.beamStyle "plasma")}}selected{{/if}}>Plasma Shot</option>
+        <select name="flags.foundryvtt-swse.beamStyle">
+          <option value="laser" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "laser")}}selected{{/if}}>Laser Line</option>
+          <option value="bolt" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "bolt")}}selected{{/if}}>Energy Bolt</option>
+          <option value="heavy" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "heavy")}}selected{{/if}}>Heavy Bolt</option>
+          <option value="pulse" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "pulse")}}selected{{/if}}>Rapid Pulse</option>
+          <option value="ion" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "ion")}}selected{{/if}}>Ion Stream</option>
+          <option value="plasma" {{#if (eq item.flags.[foundryvtt-swse].beamStyle "plasma")}}selected{{/if}}>Plasma Shot</option>
         </select>
       </div>
 
       <div class="form-field">
         <label>Bolt Color</label>
-        <input type="color" name="flags.swse.boltColor" value="{{entityDialog.weapon.boltColorHex}}" />
+        <input type="color" name="flags.foundryvtt-swse.boltColor" value="{{entityDialog.weapon.boltColorHex}}" />
       </div>
     </div>
   </div>
@@ -241,7 +241,7 @@
   <div class="item-editor__grid item-editor__grid--two-col">
     <div class="form-field form-field--checkbox">
       <label>
-        <input type="checkbox" class="emit-light-toggle" {{#if item.flags.swse.emitLight}}checked{{/if}} />
+        <input type="checkbox" class="emit-light-toggle" {{#if item.flags.[foundryvtt-swse].emitLight}}checked{{/if}} />
         Emit Blade Light
       </label>
     </div>

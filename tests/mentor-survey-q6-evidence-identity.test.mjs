@@ -18,7 +18,7 @@ const prPack = { ...json('data/mentor-survey/prestige.json'), q1q3: json('data/m
 const manifest = json('data/mentor-survey/release-manifest.json');
 const K1 = 'accuracy';
 
-const it = (type, name, certified = true) => ({ type, name, id: `${type}-${name}`, system: {}, flags: certified ? { swse: { canonicalTalent: { canonicalId: `c.${name}` } } } : {} });
+const it = (type, name, certified = true) => ({ type, name, id: `${type}-${name}`, system: {}, flags: certified ? { 'foundryvtt-swse': { canonicalTalent: { canonicalId: `c.${name}` } } } : {} });
 const actor = (items, skills = {}) => ({ items: [{ type: 'class', name: 'Soldier', id: 'cls', system: { level: 3 } }, ...items], system: { skills } });
 const entry = (item) => ({ itemId: item.id, type: item.type, name: item.name, canonicalId: E.canonicalIdOf(item).canonicalId, certified: E.canonicalIdOf(item).certified, ruleType: 'attackBonus', specificity: 'target' });
 const sk = (k) => ({ skillKey: k, canonicalId: `skill:${k}`, trained: true, skillFocus: false });

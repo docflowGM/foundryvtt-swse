@@ -182,10 +182,10 @@ class ActiveMigrationEngine {
     }
 
     migrated.flags = migrated.flags || {};
-    migrated.flags.swse = migrated.flags.swse || {};
-    migrated.flags.swse.migratedToActive = true;
-    migrated.flags.swse.migratedSubtype = subtype;
-    migrated.flags.swse.migrationDate = new Date().toISOString();
+    migrated.flags['foundryvtt-swse'] = migrated.flags['foundryvtt-swse'] || {};
+    migrated.flags['foundryvtt-swse'].migratedToActive = true;
+    migrated.flags['foundryvtt-swse'].migratedSubtype = subtype;
+    migrated.flags['foundryvtt-swse'].migrationDate = new Date().toISOString();
 
     return migrated;
   }

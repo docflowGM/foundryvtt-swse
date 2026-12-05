@@ -74,7 +74,7 @@ function makeActorsCollection(actors = []) {
 }
 
 function makeFakeActor(overrides = {}) {
-  const flags = { [SYSTEM_ID]: {}, swse: {}, ...(overrides.flags || {}) };
+  const flags = { [SYSTEM_ID]: {}, 'foundryvtt-swse': {}, ...(overrides.flags || {}) };
   const actor = {
     isOwner: true,
     img: 'icons/x.png', items: [], effects: [],

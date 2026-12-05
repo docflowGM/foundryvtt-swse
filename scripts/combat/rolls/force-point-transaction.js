@@ -20,7 +20,6 @@
  * outcome, and a rollback waits for an in-flight commit. state: new -> committing -> committed -> (final) | rolled-back; a commit whose spend threw
  * AFTER the pool visibly changed is 'indeterminate': closed, never repeated, never refunded automatically.
  */
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { ROLL_HOOKS } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { readBonusPool } from "/systems/foundryvtt-swse/scripts/engine/force/bonus-force-point-pool.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
@@ -174,7 +173,7 @@ export function createForcePointTransaction({ actor, result, formula, reason = '
             <p>FP Remaining: ${tx.shown.remaining}/${tx.shown.max}</p>
           </div>
         ` });
-          if (message) {tx.chatPosted = true;}   // createChatMessage resolves null (it does not throw) when the message was not created
+          if (message) {tx.chatPosted = true;}   // SWSEChat.postHTML resolves null (it does not throw) when the message was not created
           else {tx.announceError = new Error('chat message was not created');}
         } catch (err) { tx.announceError = err; }
       }

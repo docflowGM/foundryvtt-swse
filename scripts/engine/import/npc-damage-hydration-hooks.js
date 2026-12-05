@@ -42,7 +42,7 @@ function splitAttackRows(value) {
 
 function collectActorAttackRows(actor) {
   const rows = [];
-  const namespaces = [actor.flags?.swse, actor.flags?.['foundryvtt-swse']].filter(Boolean);
+  const namespaces = [actor.flags?.['foundryvtt-swse'], actor.flags?.['foundryvtt-swse']].filter(Boolean);
 
   for (const flags of namespaces) {
     const raw = flags?.import?.raw ?? {};
@@ -60,12 +60,12 @@ function itemHasUsableDamage(item) {
     cleanText(system.damageFormula)
     || cleanText(system.damage)
     || system.statblockHydrated
-    || item.flags?.swse?.damageProfile?.slug
+    || item.flags?.['foundryvtt-swse']?.damageProfile?.slug
   );
 }
 
 function findRawRowForItem(item, actorRows) {
-  const explicit = cleanText(item.flags?.swse?.import?.raw ?? item.flags?.['foundryvtt-swse']?.import?.raw);
+  const explicit = cleanText(item.flags?.['foundryvtt-swse']?.import?.raw ?? item.flags?.['foundryvtt-swse']?.import?.raw);
   if (explicit) return explicit;
 
   const itemName = normalize(item.name);

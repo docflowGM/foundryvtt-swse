@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** LIVE PLAN (unfinished tasks; do not delete). Authoritative contract: B-ACT-actor-core.md + docs/audits/architecture-census/actor-engine-classification.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # ActorEngine Thin-Facade Extraction Plan (Phase 5)
 
 **Date:** 2026-07-09

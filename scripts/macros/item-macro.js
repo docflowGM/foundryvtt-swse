@@ -36,7 +36,7 @@ export async function createItemMacro(data, slot) {
       type: 'script',
       img: item.img,
       command: command,
-      flags: { 'swse.itemMacro': true }
+      flags: { 'foundryvtt-swse': { itemMacro: true } }
     });
   }
 

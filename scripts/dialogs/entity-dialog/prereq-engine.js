@@ -179,7 +179,8 @@ function evaluateClause(clause, subject = {}) {
       break;
     }
     case 'class': {
-      const have = toNumber(getMapValue(subject, 'classes', c.key || c.label, 0), 0);
+      const snap = subject?.snapshot;
+      const have = snap?.classes?.getLevel ? toNumber(snap.classes.getLevel(c.key || c.label), 0) : toNumber(getMapValue(subject, 'classes', c.key || c.label, 0), 0);
       const need = toNumber(c.value, 1);
       met = have >= need;
       display = `${c.label || c.key || 'Class'} ${need}`;
@@ -187,20 +188,23 @@ function evaluateClause(clause, subject = {}) {
       break;
     }
     case 'feat': {
-      met = hasNamed(subject, 'feats', c.value || c.key || c.label);
+      const featName = c.value || c.key || c.label;
+      met = subject?.snapshot?.feats?.has ? subject.snapshot.feats.has(featName) : hasNamed(subject, 'feats', featName);
       display = c.label || c.value || c.key || 'Feat';
       break;
     }
     case 'talent': {
-      met = hasNamed(subject, 'talents', c.value || c.key || c.label);
+      const talentName = c.value || c.key || c.label;
+      met = subject?.snapshot?.talents?.has ? subject.snapshot.talents.has(talentName) : hasNamed(subject, 'talents', talentName);
       display = c.label || c.value || c.key || 'Talent';
       break;
     }
     case 'skill': {
       const skillName = c.label || c.key || c.value;
-      const skill = getMapValue(subject, 'skills', skillName, null);
-      const trained = typeof skill === 'object' ? !!skill.trained : skill === true;
-      const ranks = typeof skill === 'object' ? toNumber(skill.ranks, 0) : 0;
+      const snapSkills = subject?.snapshot?.skills;
+      const skill = snapSkills ? null : getMapValue(subject, 'skills', skillName, null);
+      const trained = snapSkills ? snapSkills.hasTrained(skillName) : (typeof skill === 'object' ? !!skill.trained : skill === true);
+      const ranks = snapSkills ? toNumber(snapSkills.getRanks(skillName), 0) : (typeof skill === 'object' ? toNumber(skill.ranks, 0) : 0);
       if (c.trained) {
         met = trained;
         detail = trained ? 'trained' : 'untrained';
@@ -284,7 +288,13 @@ function actorItemsOfType(actor, type) {
   return [];
 }
 
-export function subjectFromActor(actor) {
+/**
+ * @param {Actor} actor
+ * @param {{ abilityScore?: (key: string) => number, snapshot?: object }} [canonical] F-UIS-006: the canonical readers, supplied by the caller (this
+ *   module stays pure). `abilityScore` is SchemaAdapters.getAbilityScore; `snapshot` is buildActorPrerequisiteSnapshot(actor), the same snapshot the
+ *   progression evaluator uses for feats, talents, class levels, total level, BAB and skills. Without them the legacy local readers apply.
+ */
+export function subjectFromActor(actor, canonical = {}) {
   if (!actor) return null;
   const system = actor.system ?? {};
   const feats = actorItemsOfType(actor, 'feat');
@@ -318,17 +328,20 @@ export function subjectFromActor(actor) {
     ...feats.filter((feat) => /proficiency/i.test(String(feat?.name || ''))).map((feat) => feat.name)
   ].filter(Boolean).map((entry) => String(entry).toLowerCase()));
 
+  const snapshot = canonical?.snapshot ?? null;
+  const readAbility = (key) => (typeof canonical?.abilityScore === 'function' ? toNumber(canonical.abilityScore(key), 0) : actorAbility(system, key));
   return {
+    snapshot,
     abilities: {
-      str: actorAbility(system, 'str'),
-      dex: actorAbility(system, 'dex'),
-      con: actorAbility(system, 'con'),
-      int: actorAbility(system, 'int'),
-      wis: actorAbility(system, 'wis'),
-      cha: actorAbility(system, 'cha')
+      str: readAbility('str'),
+      dex: readAbility('dex'),
+      con: readAbility('con'),
+      int: readAbility('int'),
+      wis: readAbility('wis'),
+      cha: readAbility('cha')
     },
-    level: toNumber(system.details?.level ?? system.level ?? system.characterLevel, 0),
-    bab: toNumber(system.attack?.bab ?? system.bab ?? system.derived?.bab, 0),
+    level: snapshot?.classes ? toNumber(snapshot.classes.totalLevel, 0) : toNumber(system.details?.level ?? system.level ?? system.characterLevel, 0),
+    bab: snapshot?.classes ? toNumber(snapshot.classes.bab, 0) : toNumber(system.attack?.bab ?? system.bab ?? system.derived?.bab, 0),
     classes,
     feats: featNames,
     talents: talentNames,

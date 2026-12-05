@@ -32,18 +32,18 @@ for (const line of fs.readFileSync(path.join(ROOT, 'packs/classes.db'), 'utf8').
 ClassesDB.isBuilt = true;
 
 let seq = 0;
-const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { swse: {} } });
-const certified = (type, name, slotType) => ({ id: `${type}${++seq}`, type, name, system: { acquisition: { sourceSession: 'S1', selectionKey: `${type}s`, slotType } }, flags: { swse: { progression: { sourceSession: 'S1', selectionKey: `${type}s`, slotType } } } });
+const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { 'foundryvtt-swse': {} } });
+const certified = (type, name, slotType) => ({ id: `${type}${++seq}`, type, name, system: { acquisition: { sourceSession: 'S1', selectionKey: `${type}s`, slotType } }, flags: { 'foundryvtt-swse': { progression: { sourceSession: 'S1', selectionKey: `${type}s`, slotType } } } });
 function soldier1(extraItems = [], { satisfied = false } = {}) {
   const actor = {
-    id: `a${++seq}`, name: 'Hero', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 },
+    id: `a${++seq}`, name: 'Hero', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 },
     items: [cls('Soldier', 1), ...extraItems],
     system: { level: 1, hp: {}, class: { id: 'soldier', name: 'Soldier' }, progression: { classLevels: [{ class: 'Soldier', classId: 'soldier', level: 1 }] } },
   };
   if (satisfied) {
     actor.items.push(certified('feat', 'Toughness', 'general'), certified('talent', 'Armor Specialization', 'class'));
     const rec = evidence.buildProgressionCertification({ actor, sessionId: 'S1', mode: 'chargen', audit: { ok: true, kind: 'transaction-materialization', checked: 2 }, fallbackClass: { classId: 'soldier', className: 'Soldier', classLevel: 1, characterLevel: 1 } });
-    actor.flags.swse.progressionCertifications = evidence.appendCertification(null, rec);
+    actor.flags['foundryvtt-swse'].progressionCertifications = evidence.appendCertification(null, rec);
   }
   return actor;
 }
@@ -83,7 +83,7 @@ await check('3. unmet prerequisites (proven, no unresolved terms) block a player
 
 await check('4. undeterminable entitlement (unattributed history / engine unavailable) is allowed, never certified into a slot', () => {
   noPrereq();
-  const withManual = soldier1([{ id: 'm1', type: 'feat', name: 'Manual', system: {}, flags: { swse: {} } }, certified('talent', 'Armor Specialization', 'class')]);
+  const withManual = soldier1([{ id: 'm1', type: 'feat', name: 'Manual', system: {}, flags: { 'foundryvtt-swse': {} } }, certified('talent', 'Armor Specialization', 'class')]);
   const v = acq.validateAcquisition({ actor: withManual, item: feat('Another') });
   assert.equal(v.decision, 'allow');
   assert.equal(v.entitlement.status, 'unverifiable');
@@ -110,13 +110,13 @@ await check('7. a drop proven to satisfy a slot leaves certified evidence that r
   const actor = soldier1();
   const v = acq.validateAcquisition({ actor, item: feat() });
   // simulate DropResolutionEngine._createItemMutation + ActorEngine.apply
-  actor.items.push({ id: 'new1', type: 'feat', name: 'Dodge', system: { acquisition: { ...v.acquisition } }, flags: { swse: {} } });
+  actor.items.push({ id: 'new1', type: 'feat', name: 'Dodge', system: { acquisition: { ...v.acquisition } }, flags: { 'foundryvtt-swse': {} } });
   const writes = [];
-  const engine = { updateActor: async (a, data) => { writes.push(data); a.flags.swse.progressionCertifications = data['flags.swse.progressionCertifications']; } };
+  const engine = { updateActor: async (a, data) => { writes.push(data); a.flags['foundryvtt-swse'].progressionCertifications = data['flags.foundryvtt-swse.progressionCertifications']; } };
   const res = await acq.recordAcquisitionEvidence({ actor, acquisition: v.acquisition, engine });
   assert.equal(res.certified, true);
-  assert.equal(writes[0]['flags.swse.progressionCertifications'][0].mode, 'drop');
-  assert.equal(writes[0]['flags.swse.progressionCertifications'][0].audit.kind, 'transaction-materialization');
+  assert.equal(writes[0]['flags.foundryvtt-swse.progressionCertifications'][0].mode, 'drop');
+  assert.equal(writes[0]['flags.foundryvtt-swse.progressionCertifications'][0].audit.kind, 'transaction-materialization');
   const r = new ProgressionReconciler().reconcileActor(actor, {});
   assert.equal(r.slots.generalFeats.find(s => s.characterLevel === 1).status, 'filled');
   assert.equal(r.slots.generalFeats.find(s => s.characterLevel === 1).evidence, 'certified');
@@ -131,12 +131,12 @@ await check('8. recordAcquisitionEvidence does nothing without a proven slot, an
 });
 
 await check('9. GM-authorized exception (countsAgainstSlot:false) stays outside slot accounting; it neither fills nor hides a missing choice', () => {
-  const grant = { id: 'gm1', type: 'feat', name: 'GM Reward Feat', system: { acquisition: { source: 'gm-reward', countsAgainstSlot: false, grantedBy: 'u1', grantedByName: 'GM', reason: 'quest' } }, flags: { swse: {} } };
+  const grant = { id: 'gm1', type: 'feat', name: 'GM Reward Feat', system: { acquisition: { source: 'gm-reward', countsAgainstSlot: false, grantedBy: 'u1', grantedByName: 'GM', reason: 'quest' } }, flags: { 'foundryvtt-swse': {} } };
   const r = new ProgressionReconciler().reconcileActor(soldier1([grant]), {});
   assert.equal(r.evidence.counts.external, 1);
   assert.equal(r.slots.generalFeats.find(s => s.characterLevel === 1).status, 'open', 'a reward does not satisfy the general feat slot');
   assert.equal(r.rollup.counts.extra, 0);
-  const manual = { id: 'm2', type: 'feat', name: 'Manual', system: {}, flags: { swse: {} } };
+  const manual = { id: 'm2', type: 'feat', name: 'Manual', system: {}, flags: { 'foundryvtt-swse': {} } };
   const r2 = new ProgressionReconciler().reconcileActor(soldier1([manual]), {});
   assert.equal(r2.slots.generalFeats.find(s => s.characterLevel === 1).status, 'unverifiable', 'an unexplained item still only makes the slot unverifiable');
 });

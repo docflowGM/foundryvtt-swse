@@ -47,7 +47,7 @@ const { DefenseCalculator } = await import(
 
 function actorWithDex(dexBase, grappleState = null) {
   const effects = grappleState
-    ? [{ flags: { swse: { grappleState: { state: grappleState, sourceId: 'attacker-1' } } } }]
+    ? [{ flags: { 'foundryvtt-swse': { grappleState: { state: grappleState, sourceId: 'attacker-1' } } } }]
     : [];
   return {
     type: 'character',

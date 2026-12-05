@@ -1,7 +1,7 @@
 {
  "schemaVersion": "5C.1",
  "role": "GENERATED_REPORT",
- "corpusSha256": "deea5adcbbdf4de3d5e30bf7d0588afe38d6814a35e2c839a4d9c1bb274f731e",
+ "corpusSha256": "2d05a89f84133c21a1bb7c2bffbb32f2c91bbc050baa9de3398c9bbfb5d7c3b7",
  "projectionTable": [
   {
    "legacy": "name",
@@ -76,7 +76,7 @@
    "retire": "lightsaber workbench migration"
   },
   {
-   "legacy": "flags.swse.canonicalWeapon",
+   "legacy": "flags.foundryvtt-swse.canonicalWeapon",
    "canonical": "identityKey + record hash",
    "consumers": "WeaponRuntimeResolver, parity verifiers",
    "retire": "permanent"

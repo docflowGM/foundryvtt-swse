@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
@@ -93,7 +94,7 @@ function proficiencyFeat(type) {
 function actorWith(items, dexBase, { miscExtra = 0, pinned = false } = {}) {
   return {
     type: 'character', items,
-    effects: pinned ? [{ flags: { swse: { grappleState: { state: 'pinned', sourceId: 'attacker-1' } } } }] : [],
+    effects: pinned ? [{ flags: { 'foundryvtt-swse': { grappleState: { state: 'pinned', sourceId: 'attacker-1' } } } }] : [],
     system: {
       attributes: { dex: { base: dexBase, racial: 0, enhancement: 0, temp: 0 } },
       abilities: {},
@@ -133,10 +134,9 @@ console.log('  [1/4] sanity fixtures reproduce the certified pre-hotfix values (
 
 // ─── Register the hotfix, exactly as the real runtime does ────────────────
 
-const { registerArmorHydrationDefenseHotfix } = await import(
-  '/systems/foundryvtt-swse/scripts/patches/armor-hydration-defense-hotfix.js'
-);
-registerArmorHydrationDefenseHotfix();
+// E1: the hotfix module is retired (its Effect Builder partial is preloaded by scripts/load-templates.js, awaited at init).
+// The invariants below now hold against the canonical calculator alone.
+assert.ok(!fs.existsSync(new URL('../scripts/patches/armor-hydration-defense-hotfix.js', import.meta.url)), 'E1: hotfix module is gone');
 
 // ─── Required invariant: registering the hotfix must not change ───────────
 //     DefenseCalculator's output, across every certified domain.

@@ -49,7 +49,7 @@ test('profile.wielding duplicate proof: the size authority forces two hands on t
   const { registry } = await import('./helpers/weapon-runtime-fixture.mjs'); rt.setSharedWeaponAuthorityRegistry(registry);
   const { resolveEffectiveWieldingSize } = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/wielding-size.js');
   const { resolveWielding } = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/owned-state.js');
-  const w = { id: 'l', name: 'Renamed', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'weapon-massassi-lanvarok' } } }, system: {} };
+  const w = { id: 'l', name: 'Renamed', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-massassi-lanvarok' } } }, system: {} };
   const shape = rt.shapeOfWeapon(w, { profileId: 'melee' });
   const sizing = resolveEffectiveWieldingSize(shape, 'medium', {});
   const one = resolveWielding(shape.wielding, { option: 1, state: {}, sizing });

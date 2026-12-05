@@ -87,7 +87,7 @@ ok('active lightsaber stow is blocked in the production view and rejected by the
 ok('legacy toggleEquip on an ordinary weapon routes through the coordinator (stow = Move; draw = CHOICE_REQUIRED) and a non-GM client writes and spends nothing');
 
 { // 4. natural / integrated weapons: identity is not certified, the coordinator refuses and writes nothing
-  const nat = { id: 'n1', name: 'Claws', type: 'weapon', system: { equipped: false, naturalWeapon: true, ...REC('STOWED', null, []) }, flags: { swse: { isNaturalWeapon: true, alwaysArmed: true, autoEquipped: true } } };
+  const nat = { id: 'n1', name: 'Claws', type: 'weapon', system: { equipped: false, naturalWeapon: true, ...REC('STOWED', null, []) }, flags: { 'foundryvtt-swse': { isNaturalWeapon: true, alwaysArmed: true, autoEquipped: true } } };
   const integ = { id: 'i1', name: 'Integrated Blaster', type: 'weapon', system: { equipped: false, integrated: true, weaponCategory: 'pistols', ...REC('STOWED', null, []) } };
   for (const [item, actor, label] of [[nat, mkActor([nat]), 'natural'], [integ, mkActor([integ], { type: 'droid', system: { isDroid: true } }), 'integrated']]) {
     const before = JSON.stringify(item.system); spent.length = 0; const w = harness.log.itemWrites.length;
@@ -115,7 +115,7 @@ ok('natural and integrated-droid weapons: no Draw/Stow UI; direct stow/toggle ar
     assert.equal(r.ok, true, JSON.stringify(legacy));
     assert.equal(b.system.weaponPosture, 'STOWED');
     for (const [k, v] of Object.entries(legacy)) assert.equal(JSON.stringify({ [k]: b.system[k] }), JSON.stringify({ [k]: v }), `${k} is left untouched`);
-    assert.ok(harness.log.itemWrites.at(-1).every((u) => Object.keys(u).every((key) => key === '_id' || ['system.weaponPosture', 'system.weaponOccupancy', 'flags.swse.fireState.wielded', 'flags.swse.fireState.v'].includes(key))), 'only coordinator-owned paths are sent');
+    assert.ok(harness.log.itemWrites.at(-1).every((u) => Object.keys(u).every((key) => key === '_id' || ['system.weaponPosture', 'system.weaponOccupancy', 'flags.foundryvtt-swse.fireState.wielded', 'flags.foundryvtt-swse.fireState.v'].includes(key))), 'only coordinator-owned paths are sent');
   }
 }
 ok('Stow never writes a retired equip alias (active/readied/equippable/activation/isEquipped/equipped stay untouched); only coordinator-owned paths are sent');

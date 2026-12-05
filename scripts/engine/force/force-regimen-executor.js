@@ -161,7 +161,7 @@ export class ForceRegimenExecutor {
       grantId: `${regimenKeyFor(regimen.name)}-${now}`
     });
     if (built) {
-      const failedAt = (actor.getFlag?.('swse', 'regimenFailures') ?? actor.flags?.swse?.regimenFailures ?? {})[regimenKeyFor(regimen.name)] ?? null;
+      const failedAt = (actor.getFlag?.('foundryvtt-swse', 'regimenFailures') ?? actor.flags?.['foundryvtt-swse']?.regimenFailures ?? {})[regimenKeyFor(regimen.name)] ?? null;
       forcePointEntitlement = await ActorEngine.grantRegimenEntitlement(actor, built, { now, failedAt });
     }
     return { success: true, regimenName: regimen.name, effect, forcePointEntitlement };
@@ -342,7 +342,7 @@ export class ForceRegimenExecutor {
           margin
         },
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             forceRegimen: true,
             regimenId: regimen.id,
             regimenName: regimen.name,

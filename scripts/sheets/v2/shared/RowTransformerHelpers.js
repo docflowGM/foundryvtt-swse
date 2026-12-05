@@ -28,7 +28,7 @@
  *     cssClass: `row--${item.type}`,
  *     canEdit: true,
  *     canDelete: item.type !== 'equipped-armor',
- *     tags: item.getFlag('swse', 'tags') || [],
+ *     tags: item.getFlag('foundryvtt-swse', 'tags') || [],
  *     display: {
  *       qty: item.system.quantity,
  *       weight: item.system.weight || 0,

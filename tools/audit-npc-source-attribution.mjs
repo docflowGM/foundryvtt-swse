@@ -115,11 +115,11 @@ const SOURCE_PATHS = [
   'system.details.source',
   'system.details.sourceBook',
   'system.npcProfile.source.book',
-  'flags.swse.sourceBook',
-  'flags.swse.source.book',
-  'flags.swse.import.sourceBook',
-  'flags.swse.import.raw.notes',
-  'flags.swse.import.raw.Notes',
+  'flags.foundryvtt-swse.sourceBook',
+  'flags.foundryvtt-swse.source.book',
+  'flags.foundryvtt-swse.import.sourceBook',
+  'flags.foundryvtt-swse.import.raw.notes',
+  'flags.foundryvtt-swse.import.raw.Notes',
   'flags.foundryvtt-swse.sourceBook',
   'flags.foundryvtt-swse.originalStatblock.notes',
   'flags.foundryvtt-swse.originalStatblock.Notes'
@@ -158,7 +158,7 @@ function extractActorSource(actor) {
 }
 
 function inferActorKind(actor, fallbackBucket) {
-  const npcProfileKind = actor.system?.npcProfile?.kind ?? actor.system?.npcType ?? actor.flags?.swse?.import?.templateType ?? actor.flags?.['foundryvtt-swse']?.templateType;
+  const npcProfileKind = actor.system?.npcProfile?.kind ?? actor.system?.npcType ?? actor.flags?.['foundryvtt-swse']?.import?.templateType ?? actor.flags?.['foundryvtt-swse']?.templateType;
   if (npcProfileKind) return clean(npcProfileKind);
   if (fallbackBucket === 'heroic') return 'heroic';
   if (fallbackBucket === 'nonheroic') return 'nonheroic';

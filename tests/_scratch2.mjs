@@ -4,8 +4,8 @@ globalThis.window = globalThis.window || {}; registerFoundryPathLoader(); instal
 const rt = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js');
 const { registry, registryData } = await import('./helpers/weapon-runtime-fixture.mjs');
 rt.setSharedWeaponAuthorityRegistry(registry);
-const pike = { id:'p', name:'x', type:'weapon', flags:{swse:{canonicalWeapon:{identityKey:'lightsaber-chassis-pike'}}}, system:{} };
-const actor = { id:'a', items:[{type:'feat',name:'Zzz',flags:{swse:{canonicalFeat:{identityKey:'feat::scum::p1::long-haft-strike'}}}}] };
+const pike = { id:'p', name:'x', type:'weapon', flags:{'foundryvtt-swse':{canonicalWeapon:{identityKey:'lightsaber-chassis-pike'}}}, system:{} };
+const actor = { id:'a', items:[{type:'feat',name:'Zzz',flags:{'foundryvtt-swse':{canonicalFeat:{identityKey:'feat::scum::p1::long-haft-strike'}}}}] };
 pike.actor = actor;
 const s = rt.shapeOfWeapon(pike, {});
 console.log(s.source, JSON.stringify(s.doubleWeapon), s.abilityRelations?.length);

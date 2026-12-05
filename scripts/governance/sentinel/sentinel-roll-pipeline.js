@@ -70,8 +70,8 @@ export class SentinelRollPipeline {
     }
 
     // Check 2: SWSE governance flags
-    const hasSwseFlags = message.flags?.swse !== undefined;
-    const hasRollSource = message.flags?.swse?.source !== undefined;
+    const hasSwseFlags = message.flags?.['foundryvtt-swse'] !== undefined;
+    const hasRollSource = message.flags?.['foundryvtt-swse']?.source !== undefined;
 
     if (!hasSwseFlags) {
       issues.push({
@@ -88,7 +88,7 @@ export class SentinelRollPipeline {
     }
 
     // Check 3: Metadata presence
-    const hasMetadata = message.flags?.swse?.metadata !== undefined;
+    const hasMetadata = message.flags?.['foundryvtt-swse']?.metadata !== undefined;
     if (!hasMetadata) {
       issues.push({
         type: "MISSING_METADATA",
@@ -119,7 +119,7 @@ export class SentinelRollPipeline {
           validatedCount: this.validatedCount,
           issues: issues.slice(0, 3), // Limit to first 3
           actor: message.author?.name,
-          source: message.flags?.swse?.source || "unknown"
+          source: message.flags?.['foundryvtt-swse']?.source || "unknown"
         },
         timestamp: Date.now()
       });

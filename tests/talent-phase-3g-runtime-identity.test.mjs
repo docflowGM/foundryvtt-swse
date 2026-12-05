@@ -54,8 +54,8 @@ await test('helper: both UUID spellings name the same talent; v13 is the emitted
 });
 await test('helper: source identity of embedded items (both forms, never the fresh embedded id), stamping preserves unrelated flags', () => {
   assert.equal(H.sourceUuidOfEmbedded(embedded(cast, legacy(cast))), v13(cast)); assert.equal(H.sourceUuidOfEmbedded(embedded(cast, v13(cast))), v13(cast)); assert.equal(H.sourceUuidOfEmbedded(embedded(cast, null)), null);
-  const d = H.stampSourceLink({ _id: 'x', flags: { swse: { id: 'swse.talent.x' }, core: { other: 1 } } }, cast._id);
-  assert.equal(d.flags.core.sourceId, v13(cast)); assert.equal(d.flags.core.other, 1); assert.equal(d.flags.swse.id, 'swse.talent.x'); assert.equal(d._id, 'x');
+  const d = H.stampSourceLink({ _id: 'x', flags: { 'foundryvtt-swse': { id: 'swse.talent.x' }, core: { other: 1 } } }, cast._id);
+  assert.equal(d.flags.core.sourceId, v13(cast)); assert.equal(d.flags.core.other, 1); assert.equal(d.flags['foundryvtt-swse'].id, 'swse.talent.x'); assert.equal(d._id, 'x');
 });
 await test('EMBEDDED canonical copy: a different embedded _id + canonical flags.core.sourceId satisfies a UUID leaf AUTHORITATIVELY (no fallback)', () => {
   const item = embedded(cast, v13(cast)); assert.notEqual(item._id, cast._id);
@@ -78,7 +78,7 @@ await test('PENDING: the talent step threads the canonical source identity; a pe
 await test('FINALIZER: the real plan builder stamps flags.core.sourceId (v13), keeps unrelated flags, and the stamped copy satisfies a UUID prerequisite', async () => {
   const plan = await FeatTalentPlanBuilder.build({ actor: actor([]), selections: { talents: [pendingOf(cast)] }, sessionState: { sessionId: 's1' } });
   assert.equal(plan.items.length, 1); const it = plan.items[0];
-  assert.equal(it.flags.core.sourceId, v13(cast)); assert.equal(it.flags.swse.id, cast.flags.swse.id); assert.ok(it.flags.swse.progression, 'progression flags preserved');
+  assert.equal(it.flags.core.sourceId, v13(cast)); assert.equal(it.flags['foundryvtt-swse'].id, cast.flags['foundryvtt-swse'].id); assert.ok(it.flags['foundryvtt-swse'].progression, 'progression flags preserved');
   const created = { ...it, _id: 'FOUNDRY_NEW_ID', id: 'FOUNDRY_NEW_ID' }; assert.notEqual(created._id, cast._id);
   assert.equal(resolve(leaf(cast), actor([created])).via, 'uuid');
 });

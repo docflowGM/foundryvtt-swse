@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+registerFoundryPathLoader(); installFoundryShimGlobals();
+globalThis.foundry.applications = globalThis.foundry.applications ?? {};
+globalThis.foundry.applications.api = globalThis.foundry.applications.api ?? { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} };
+globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
+// F-PRG-013: the per-user "don't show the registration prompt" choice is stored in USER flags, never written to the actor; the legacy actor map is honoured read-only.
+const { isPromptDisabledForUser, setPromptDisabledForUser } = await import('/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/chargen-onboarding.js');
+const mkUser = (id) => { const f = {}; return { id, flags: f, getFlag: (s, k) => f[`${s}.${k}`], async setFlag(s, k, v) { f[`${s}.${k}`] = v; } }; };
+let actorWrites = 0;
+const actor = { id: 'A1', getFlag: () => undefined, setFlag: async () => { actorWrites += 1; }, update: async () => { actorWrites += 1; } };
+const u1 = mkUser('U1'), u2 = mkUser('U2');
+assert.equal(isPromptDisabledForUser(actor, u1), false);
+await setPromptDisabledForUser(actor, u1);
+assert.equal(isPromptDisabledForUser(actor, u1), true, 'the choosing user is remembered');
+assert.equal(isPromptDisabledForUser(actor, u2), false, 'other users still see the prompt');
+assert.equal(isPromptDisabledForUser({ ...actor, id: 'A2' }, u1), false, 'per actor');
+assert.equal(actorWrites, 0, 'nothing is written to the actor');
+const legacyActor = { id: 'A3', getFlag: () => ({ U2: 123 }) };
+assert.equal(isPromptDisabledForUser(legacyActor, u2), true, 'an earlier "No" stored on the actor still counts');
+console.log('chargen-prompt-preference-user-flag OK');

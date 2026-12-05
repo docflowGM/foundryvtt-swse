@@ -2,9 +2,9 @@
 
 import { BaseSWSEAppV2 } from "/systems/foundryvtt-swse/scripts/apps/base/base-swse-appv2.js";
 import { ForceAlchemyContextResolver, getForceAlchemySuggestedRiteForItem, resolveForceAlchemyActor } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-context-resolver.js";
-import { FORCE_ALCHEMY_CATEGORIES, FORCE_ALCHEMY_RITES } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-data.js";
-import { ForceAlchemyStateService } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-state-service.js";
-import { ForceAlchemyMechanicsService } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-mechanics-service.js";
+import { FORCE_ALCHEMY_CATEGORIES, FORCE_ALCHEMY_RITES } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
+import { ForceAlchemyStateService } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-state-service.js";
+import { ForceAlchemyMechanicsService } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-mechanics-service.js";
 import { registerUiPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 

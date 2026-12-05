@@ -15,6 +15,7 @@ import { SpeciesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registr
 import { FeatRegistry } from "/systems/foundryvtt-swse/scripts/registries/feat-registry.js";
 import { getFollowerTalentConfig } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js";
 import { isFollowerSlotOccupied, resolveFollowerSlotActorId } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-occupancy.js";
+import { FollowerSlotService } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-slot-service.js";
 
 const SYSTEM_ID = 'foundryvtt-swse';
 
@@ -84,7 +85,7 @@ function _nonheroicClassItem(level) {
       trainedSkills: 0
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         progression: {
           source: 'minion-creator',
           nonheroicDependent: true
@@ -151,11 +152,11 @@ export class MinionCreator {
 
     if (game?.actors) {
       for (const candidate of game.actors) {
-        const ownerId = candidate?.flags?.swse?.minion?.ownerId || candidate?.system?.npcProfile?.owner?.actorId;
-        const kind = candidate?.system?.npcProfile?.kind || candidate?.flags?.swse?.minion?.kind;
+        const ownerId = candidate?.flags?.['foundryvtt-swse']?.minion?.ownerId || candidate?.system?.npcProfile?.owner?.actorId;
+        const kind = candidate?.system?.npcProfile?.kind || candidate?.flags?.['foundryvtt-swse']?.minion?.kind;
         const isMinion = candidate?.system?.isMinion === true
           || candidate?.system?.progression?.isMinion === true
-          || candidate?.flags?.swse?.minion?.isMinion === true
+          || candidate?.flags?.['foundryvtt-swse']?.minion?.isMinion === true
           || candidate?.getFlag?.(SYSTEM_ID, 'isMinion') === true;
         if (ownerId === ownerActor.id && isMinion && _isMinionKind(kind)) ids.add(candidate.id);
       }
@@ -164,8 +165,8 @@ export class MinionCreator {
     return Array.from(ids)
       .map(id => game.actors.get(id))
       .filter(Boolean)
-      .filter(actor => actor.getFlag?.(SYSTEM_ID, 'dismissedAlly') !== true && actor.flags?.swse?.minion?.active !== false)
-      .filter(actor => !kindFilter || (actor.system?.npcProfile?.kind || actor.flags?.swse?.minion?.kind) === kindFilter);
+      .filter(actor => actor.getFlag?.(SYSTEM_ID, 'dismissedAlly') !== true && actor.flags?.['foundryvtt-swse']?.minion?.active !== false)
+      .filter(actor => !kindFilter || (actor.system?.npcProfile?.kind || actor.flags?.['foundryvtt-swse']?.minion?.kind) === kindFilter);
   }
 
   static async launchMinionCreation(ownerActor, options = {}) {
@@ -303,7 +304,7 @@ export class MinionCreator {
         }
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           minion: {
             ownerId: ownerActor.id,
             ownerName: ownerActor.name,
@@ -377,8 +378,8 @@ export class MinionCreator {
     if (grantMetadata) {
       featData.flags = {
         ...(featData.flags || {}),
-        swse: {
-          ...(featData.flags?.swse || {}),
+        'foundryvtt-swse': {
+          ...(featData.flags?.['foundryvtt-swse'] || {}),
           grantedByTalent: grantMetadata,
           minionMaterializedGrant: true
         }
@@ -412,11 +413,10 @@ export class MinionCreator {
       source: 'MinionCreator.linkMinionToOwner.ownedActors'
     });
 
-    const slots = (ownerActor.getFlag(SYSTEM_ID, 'followerSlots') || []).map(existing => {
+    await FollowerSlotService.mutateFollowerSlots(ownerActor, (current) => (current || []).map(existing => {
       if (existing.id !== slot.id) return existing;
       return { ...existing, createdActorId: minion.id, createdAt: existing.createdAt || Date.now(), filledAt: Date.now() };
-    });
-    await ActorEngine.updateActorFlags(ownerActor, SYSTEM_ID, 'followerSlots', slots, { recalc: false });
+    }), { source: 'MinionCreator.linkMinionToOwner.followerSlots' });
 
     const ownerUser = game.users.find(u => u.character?.id === ownerActor.id);
     if (ownerUser) {
@@ -428,7 +428,7 @@ export class MinionCreator {
 
   static async updateMinionForOwnerLevel(ownerActor, minion) {
     if (!ownerActor || !minion) return false;
-    if (minion.getFlag?.(SYSTEM_ID, 'dismissedAlly') === true || minion.flags?.swse?.minion?.active === false) return false;
+    if (minion.getFlag?.(SYSTEM_ID, 'dismissedAlly') === true || minion.flags?.['foundryvtt-swse']?.minion?.active === false) return false;
     const slot = (ownerActor.getFlag(SYSTEM_ID, 'followerSlots') || [])
       .find(s => s.createdActorId === minion.id);
     if (!slot) return false;
@@ -466,7 +466,7 @@ export class MinionCreator {
       'system.isMinion': true,
       'system.npcProfile.minion.nonheroicLevel': level,
       'system.npcProfile.minion.levelOffset': Number(slot.minionLevelOffset ?? (getFollowerTalentConfig(slot.talentName) || {}).minionLevelOffset ?? -2) || -2,
-      'flags.swse.minion.isMinion': true,
+      'flags.foundryvtt-swse.minion.isMinion': true,
       [`flags.${SYSTEM_ID}.isMinion`]: true,
       [`flags.${SYSTEM_ID}.npcLevelUp.mode`]: 'owner-sync',
       [`flags.${SYSTEM_ID}.npcLevelUp.track`]: 'nonheroic',

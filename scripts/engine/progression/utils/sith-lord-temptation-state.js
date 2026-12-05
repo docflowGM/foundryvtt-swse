@@ -6,8 +6,8 @@
  * chosen by the affected actor only after a committed FP/DP spend, and
  * expires when the source Sith Lord next begins a turn.
  */
-export const TEMPTATION_PATH='flags.swse.classFeatures.sithLord.temptation';
-export const TEMPTATION_EVENTS_PATH='flags.swse.classFeatures.sithLord.temptationEvents';
+export const TEMPTATION_PATH='flags.foundryvtt-swse.classFeatures.sithLord.temptation';
+export const TEMPTATION_EVENTS_PATH='flags.foundryvtt-swse.classFeatures.sithLord.temptationEvents';
 
 const MAX_HISTORICAL_MARKS=25;
 export const actorIdentity = actor => String(actor?.uuid||actor?.id||'');
@@ -15,11 +15,11 @@ export const hasCurrentCombat = combat =>
   Boolean(combat?.id&&combat.started===true&&Number.isSafeInteger(combat.round)&&combat.round>=0);
 
 export function currentTemptations(actor) {
-  const rows=actor?.flags?.swse?.classFeatures?.sithLord?.temptation;
+  const rows=actor?.flags?.['foundryvtt-swse']?.classFeatures?.sithLord?.temptation;
   return Array.isArray(rows)?rows:[];
 }
 export function currentTemptationEvents(actor) {
-  const rows=actor?.flags?.swse?.classFeatures?.sithLord?.temptationEvents;
+  const rows=actor?.flags?.['foundryvtt-swse']?.classFeatures?.sithLord?.temptationEvents;
   return Array.isArray(rows)?rows:[];
 }
 export function planTemptationMark({caster,target,combat,checkTotal,willDefense,confirmedLineOfSight=false}={}){

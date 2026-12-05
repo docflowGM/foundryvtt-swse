@@ -1,6 +1,6 @@
 // Phase 5D-I-B -- OWNED weapon state (pure).
 // Canonical data says what a weapon CAN do; this module says what to do with the facts about what state the weapon is CURRENTLY in.
-// The persisted record is the one owned-state authority that already exists (`flags.swse.fireState` on the owned Item, written by
+// The persisted record is the one owned-state authority that already exists (`flags.foundryvtt-swse.fireState` on the owned Item, written by
 // FireStateStore through ActorEngine) -- these functions only read/transform that record; nothing here touches an Item, an actor, the
 // registry, chat or dice. Nothing mutable is ever stored in the canonical registry.
 //

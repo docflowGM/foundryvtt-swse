@@ -8,7 +8,7 @@ import { resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-d
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 const SYSTEM_ID = 'foundryvtt-swse';
-const FLAG_SCOPE = 'swse';
+const FLAG_SCOPE = 'foundryvtt-swse';
 const TECH_FLAG = 'techSpecialist';
 
 const TECH_TRAITS = [
@@ -169,8 +169,8 @@ function getSuperiorChoiceCategories(actor) {
     const name = String(item.name || '');
     const norm = normalize(name);
     if (norm === 'superior_tech') {
-      const choice = item.flags?.swse?.selectedChoice ?? item.system?.selectedChoice ?? item.system?.choice ?? null;
-      const actorChoice = actor?.flags?.swse?.choices?.superior_tech ?? actor?.flags?.[SYSTEM_ID]?.choices?.superior_tech ?? null;
+      const choice = item.flags?.['foundryvtt-swse']?.selectedChoice ?? item.system?.selectedChoice ?? item.system?.choice ?? null;
+      const actorChoice = actor?.flags?.['foundryvtt-swse']?.choices?.superior_tech ?? actor?.flags?.[SYSTEM_ID]?.choices?.superior_tech ?? null;
       for (const value of [choice, actorChoice].flat(5).filter(Boolean)) categories.add(normalize(value));
     }
     const match = name.match(/Superior\s+Tech\s*\(([^)]+)\)/i);
@@ -194,7 +194,7 @@ function superiorAllows(actor, subjectType) {
 }
 
 function getTechFlag(subject) {
-  return subject?.flags?.swse?.techSpecialist || subject?.flags?.[SYSTEM_ID]?.techSpecialist || {};
+  return subject?.flags?.['foundryvtt-swse']?.techSpecialist || subject?.flags?.[SYSTEM_ID]?.techSpecialist || {};
 }
 
 function getInstalledTraits(subject) {
@@ -208,7 +208,7 @@ function activeTraitId(subject) {
 }
 
 function signatureFlag(actor) {
-  return actor?.flags?.swse?.techSpecialist?.signatureDevice || actor?.flags?.[SYSTEM_ID]?.techSpecialist?.signatureDevice || null;
+  return actor?.flags?.['foundryvtt-swse']?.techSpecialist?.signatureDevice || actor?.flags?.[SYSTEM_ID]?.techSpecialist?.signatureDevice || null;
 }
 
 function subjectIsSignature(actor, subject) {
@@ -270,7 +270,7 @@ function baseCostInfo(subject) {
     ['system.economics.cost', subject?.system?.economics?.cost],
     ['system.price', subject?.system?.price],
     ['system.value', subject?.system?.value],
-    ['flags.swse.store.baseCost', subject?.flags?.swse?.store?.baseCost]
+    ['flags.foundryvtt-swse.store.baseCost', subject?.flags?.['foundryvtt-swse']?.store?.baseCost]
   ];
   for (const [source, value] of candidates) {
     const n = numberFromCreditText(value);
@@ -376,15 +376,15 @@ function applyTraitSystemUpdatesToItem(update, subject, trait, sign = 1) {
   if (kind === 'damageReduction') update['system.damageReduction'] = currentNumber(subject, ['system.damageReduction', 'system.dr'], 0) + amount;
   if (kind === 'selectiveFire') {
     update['system.selectiveFire'] = Number(sign) < 0 ? false : true;
-    update['flags.swse.selectiveFire'] = Number(sign) < 0 ? false : true;
+    update['flags.foundryvtt-swse.selectiveFire'] = Number(sign) < 0 ? false : true;
   }
-  if (kind === 'capacityMultiplier') update['flags.swse.capacityMultiplier'] = Number(sign) < 0 ? null : rawAmount;
-  if (kind === 'rangeMultiplier') update['flags.swse.rangeMultiplier'] = Number(sign) < 0 ? null : rawAmount;
-  if (kind === 'wearerSpeed') update['flags.swse.wearerSpeedBonus'] = currentNumber(subject, ['flags.swse.wearerSpeedBonus'], 0) + amount;
-  if (kind === 'perceptionEquipment') update['flags.swse.perceptionEquipmentBonus'] = currentNumber(subject, ['flags.swse.perceptionEquipmentBonus'], 0) + amount;
-  if (kind === 'equipmentSkillBonus') update['flags.swse.equipmentSkillBonus'] = currentNumber(subject, ['flags.swse.equipmentSkillBonus'], 0) + amount;
-  if (kind === 'breakDc') update['flags.swse.breakDcBonus'] = currentNumber(subject, ['flags.swse.breakDcBonus'], 0) + amount;
-  if (kind?.startsWith?.('device') || kind === 'deviceStrength') update[`flags.swse.techSpecialist.device.${kind}`] = amount;
+  if (kind === 'capacityMultiplier') update['flags.foundryvtt-swse.capacityMultiplier'] = Number(sign) < 0 ? null : rawAmount;
+  if (kind === 'rangeMultiplier') update['flags.foundryvtt-swse.rangeMultiplier'] = Number(sign) < 0 ? null : rawAmount;
+  if (kind === 'wearerSpeed') update['flags.foundryvtt-swse.wearerSpeedBonus'] = currentNumber(subject, ['flags.foundryvtt-swse.wearerSpeedBonus'], 0) + amount;
+  if (kind === 'perceptionEquipment') update['flags.foundryvtt-swse.perceptionEquipmentBonus'] = currentNumber(subject, ['flags.foundryvtt-swse.perceptionEquipmentBonus'], 0) + amount;
+  if (kind === 'equipmentSkillBonus') update['flags.foundryvtt-swse.equipmentSkillBonus'] = currentNumber(subject, ['flags.foundryvtt-swse.equipmentSkillBonus'], 0) + amount;
+  if (kind === 'breakDc') update['flags.foundryvtt-swse.breakDcBonus'] = currentNumber(subject, ['flags.foundryvtt-swse.breakDcBonus'], 0) + amount;
+  if (kind?.startsWith?.('device') || kind === 'deviceStrength') update[`flags.foundryvtt-swse.techSpecialist.device.${kind}`] = amount;
 }
 
 function applyTraitSystemUpdatesToActor(set, subject, trait, sign = 1) {
@@ -396,12 +396,12 @@ function applyTraitSystemUpdatesToActor(set, subject, trait, sign = 1) {
     addSet(set, `system.attributes.${ability}.enhancement`, currentNumber(subject, [`system.attributes.${ability}.enhancement`], 0) + amount);
   }
   if (kind === 'vehicleAbility' && ability) {
-    addSet(set, `flags.swse.techSpecialist.abilityEnhancements.${ability}`, currentNumber(subject, [`flags.swse.techSpecialist.abilityEnhancements.${ability}`], 0) + amount);
+    addSet(set, `flags.foundryvtt-swse.techSpecialist.abilityEnhancements.${ability}`, currentNumber(subject, [`flags.foundryvtt-swse.techSpecialist.abilityEnhancements.${ability}`], 0) + amount);
   }
   if (kind === 'shieldRating') addSet(set, 'system.shieldRating', currentNumber(subject, ['system.shieldRating', 'system.sr'], 0) + amount);
-  if (kind === 'speedMultiplier') addSet(set, 'flags.swse.techSpecialist.speedMultiplierBonus', Number(sign) < 0 ? 0 : Number(trait.update.amount || 0));
-  if (kind === 'vehiclePerception') addSet(set, 'flags.swse.techSpecialist.perceptionBonus', currentNumber(subject, ['flags.swse.techSpecialist.perceptionBonus'], 0) + amount);
-  if (kind === 'ionDr') addSet(set, 'flags.swse.techSpecialist.ionDamageReduction', currentNumber(subject, ['flags.swse.techSpecialist.ionDamageReduction'], 0) + amount);
+  if (kind === 'speedMultiplier') addSet(set, 'flags.foundryvtt-swse.techSpecialist.speedMultiplierBonus', Number(sign) < 0 ? 0 : Number(trait.update.amount || 0));
+  if (kind === 'vehiclePerception') addSet(set, 'flags.foundryvtt-swse.techSpecialist.perceptionBonus', currentNumber(subject, ['flags.foundryvtt-swse.techSpecialist.perceptionBonus'], 0) + amount);
+  if (kind === 'ionDr') addSet(set, 'flags.foundryvtt-swse.techSpecialist.ionDamageReduction', currentNumber(subject, ['flags.foundryvtt-swse.techSpecialist.ionDamageReduction'], 0) + amount);
 }
 
 function makeTraitRecord({ trait, cost, dc, rollTotal, sourceFeat, signatureSecond = false }) {

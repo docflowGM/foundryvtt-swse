@@ -107,7 +107,7 @@ function makeGrappleActor(name, { items = [], effects = [] } = {}) {
 }
 
 function grappledEffect(sourceActor) {
-  return { flags: { swse: { grappleState: { state: 'grappled', sourceId: sourceActor.id } } } };
+  return { flags: { 'foundryvtt-swse': { grappleState: { state: 'grappled', sourceId: sourceActor.id } } } };
 }
 
 // Queues fixed roll totals in call order (attacker roll first, then
@@ -150,7 +150,7 @@ function withFixedRollTotals(totals) {
     const restore = withFixedRollTotals([24, 24]);
     await SWSEGrappling.grappleCheck(attacker, defender, { skipLegalityConfirm: true });
     restore();
-    assert.ok(defender.effects.some(e => e?.flags?.swse?.grappleState?.state === 'grappled'), 'a tied grappleCheck() must advance the defender to Grappled, not silently no-op');
+    assert.ok(defender.effects.some(e => e?.flags?.['foundryvtt-swse']?.grappleState?.state === 'grappled'), 'a tied grappleCheck() must advance the defender to Grappled, not silently no-op');
   }
 }
 

@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 registerFoundryPathLoader();
 installFoundryShimGlobals({ game: { items: [] } });
 const u = (rel) => pathToFileURL(path.join(ROOT, rel)).href;
-const { IdentityEngine } = await import(u('scripts/engine/prestige/identity-engine.js'));
+const { IdentityEngine } = await import(u('scripts/engine/suggestion/identity/identity-engine.js'));
 const T = await import(u('scripts/engine/suggestion/tag-signal-engine.js'));
 const I = await import(u('scripts/mentor/mentor-survey-v2/survey-influence.js'));
 const L = await import(u('scripts/mentor/mentor-survey-v2/intent-ledger.js'));

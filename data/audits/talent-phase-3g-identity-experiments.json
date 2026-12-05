@@ -8,7 +8,7 @@
       "coreSource": null,
       "stats": null
     },
-    "E1 swse.talent id vs embedded copy (flags.swse.id kept)": {
+    "E1 swse.talent id vs embedded copy (flags.foundryvtt-swse.id kept)": {
       "via": "id",
       "fallback": false,
       "resolvedId": true,

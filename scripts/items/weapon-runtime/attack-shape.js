@@ -269,8 +269,8 @@ export function featChoiceSelectors(item, { actor = null, choiceKind = null } = 
   const groups = new Set(), identities = new Set();
   const sys = item?.system ?? {};
   const raw = [sys.selectedChoice, sys.selectedChoices, sys.choiceMeta?.selectedChoice, sys.choiceMeta?.choice, sys.abilityMeta?.selectedChoice].filter((x) => x != null);
-  // repeatable choices live at the actor-level storage path declared by the feat's choice metadata (flags.swse.choices.<kind>)
-  const stored = choiceKind ? actor?.flags?.swse?.choices?.[choiceKind] : undefined;
+  // repeatable choices live at the actor-level storage path declared by the feat's choice metadata (flags.foundryvtt-swse.choices.<kind>)
+  const stored = choiceKind ? actor?.flags?.['foundryvtt-swse']?.choices?.[choiceKind] : undefined;
   if (stored != null && !raw.length) raw.push(stored);
   const visit = (v) => {
     if (v == null) return;

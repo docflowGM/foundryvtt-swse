@@ -16,7 +16,7 @@
  *  - Seeded documents are fully-hydrated Item documents (the catalog already is
  *    a list of complete Item docs), but every doc also carries a stable
  *    reference back to its canonical feat record (`_id`, `system.slug`, and
- *    `flags.swse.featCatalogId` / `flags.swse.featSlug`).
+ *    `flags.foundryvtt-swse.featCatalogId` / `flags.foundryvtt-swse.featSlug`).
  *  - On drop onto an actor, a stub feat is intercepted and re-hydrated from
  *    FeatRegistry (the SSOT) by that stable reference, so the actor always
  *    receives canonical feat data regardless of stub-doc completeness.
@@ -84,8 +84,8 @@ export class FeatStubPack {
     const slug = String(raw?.system?.slug || doc?.system?.slug || "").trim() || null;
     const canonicalUuid = FeatRegistry.canonicalUuidForSlug?.(slug) || (slug ? `swse.feat.${slug}` : null);
     doc.flags = doc.flags || {};
-    doc.flags.swse = {
-      ...(doc.flags.swse || {}),
+    doc.flags['foundryvtt-swse'] = {
+      ...(doc.flags['foundryvtt-swse'] || {}),
       featStub: true,
       canonicalUuid,      // primary match authority (swse.feat.<slug>)
       featSlug: slug,     // secondary match authority
@@ -234,7 +234,7 @@ export class FeatStubPack {
   static _isStubFeatData(item, data) {
     const type = data?.type || item?.type;
     if (type !== "feat") return false;
-    const swseFlags = data?.flags?.swse || item?.flags?.swse || {};
+    const swseFlags = data?.flags?.['foundryvtt-swse'] || item?.flags?.['foundryvtt-swse'] || {};
     if (swseFlags.featStub === true) return true;
     const source = String(
       data?._stats?.compendiumSource ||
@@ -257,7 +257,7 @@ export class FeatStubPack {
       if (!parent || parent.documentName !== "Actor") return;
       if (!this._isStubFeatData(item, data)) return;
 
-      const swseFlags = data?.flags?.swse || item?.flags?.swse || {};
+      const swseFlags = data?.flags?.['foundryvtt-swse'] || item?.flags?.['foundryvtt-swse'] || {};
       const canonicalUuid = swseFlags.canonicalUuid || null;
       const slug = swseFlags.featSlug || data?.system?.slug || null;
       const name = data?.name || item?.name || null;
@@ -275,7 +275,7 @@ export class FeatStubPack {
       if (!canonical) {
         // No canonical record found; leave the (already-hydrated) stub as-is but
         // clear the stub marker so it is not re-processed.
-        item.updateSource({ "flags.swse.featStub": false });
+        item.updateSource({ "flags.foundryvtt-swse.featStub": false });
         _dlog(`No FeatRegistry match for stub feat "${name}" (uuid=${canonicalUuid}, slug=${slug}, id=${catalogId}); left as-is.`);
         return;
       }
@@ -284,11 +284,11 @@ export class FeatStubPack {
         name: canonical.name,
         img: canonical.img,
         system: canonical.system,
-        "flags.swse.featStub": false,
-        "flags.swse.hydratedFromCatalog": true,
-        "flags.swse.canonicalUuid": canonical.canonicalUuid || canonicalUuid,
-        "flags.swse.featSlug": canonical.slug || slug,
-        "flags.swse.featCatalogId": canonical.id || catalogId
+        "flags.foundryvtt-swse.featStub": false,
+        "flags.foundryvtt-swse.hydratedFromCatalog": true,
+        "flags.foundryvtt-swse.canonicalUuid": canonical.canonicalUuid || canonicalUuid,
+        "flags.foundryvtt-swse.featSlug": canonical.slug || slug,
+        "flags.foundryvtt-swse.featCatalogId": canonical.id || catalogId
       };
       // Only override effects when the canonical record actually carries them and
       // the incoming data does not, so we never strip a fully-hydrated stub.

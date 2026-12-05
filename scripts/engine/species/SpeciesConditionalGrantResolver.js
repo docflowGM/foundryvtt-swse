@@ -1,6 +1,6 @@
 // scripts/engine/species/SpeciesConditionalGrantResolver.js
 // Evaluates and executes deferred species bonus feat grants after actor mutations.
-// Reads flags.swse.deferredSpeciesBonusFeats, evaluates structured requirements
+// Reads flags.foundryvtt-swse.deferredSpeciesBonusFeats, evaluates structured requirements
 // against live actor state, and creates feat items for newly qualifying grants.
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
@@ -75,8 +75,8 @@ export class SpeciesConditionalGrantResolver {
   static onItemCreated(item) {
     const actor = item?.parent;
     if (!actor || item.type !== 'feat') return null;
-    if (item.flags?.swse?.grantedViaReconciliation) return null;
-    if (!actor.flags?.swse?.deferredSpeciesBonusFeats?.length) return null;
+    if (item.flags?.['foundryvtt-swse']?.grantedViaReconciliation) return null;
+    if (!actor.flags?.['foundryvtt-swse']?.deferredSpeciesBonusFeats?.length) return null;
     return this.reconcile(actor).catch((err) => {
       SWSELogger.warn(`[SpeciesGrants] Reconciliation error for ${actor?.name}:`, err);
     });
@@ -89,7 +89,7 @@ export class SpeciesConditionalGrantResolver {
   static onItemDeleted(item) {
     const actor = item?.parent;
     if (!actor || item.type !== 'feat') return null;
-    if (!(actor.flags?.swse?.deferredSpeciesBonusFeats ?? []).some((g) => g.satisfiedByIndependentFeat)) return null;
+    if (!(actor.flags?.['foundryvtt-swse']?.deferredSpeciesBonusFeats ?? []).some((g) => g.satisfiedByIndependentFeat)) return null;
     return this.reconcile(actor).catch((err) => {
       SWSELogger.warn(`[SpeciesGrants] Reconciliation error for ${actor?.name}:`, err);
     });
@@ -128,11 +128,11 @@ export class SpeciesConditionalGrantResolver {
   }
 
   static async _reconcile(actor) {
-    const deferred = actor.flags?.swse?.deferredSpeciesBonusFeats;
+    const deferred = actor.flags?.['foundryvtt-swse']?.deferredSpeciesBonusFeats;
     if (!Array.isArray(deferred) || deferred.length === 0) return;
 
     const actorSystem = actor.system || {};
-    const currentKey = actor.flags?.swse?.speciesGrantManifest?.grantKey ?? null;
+    const currentKey = actor.flags?.['foundryvtt-swse']?.speciesGrantManifest?.grantKey ?? null;
     const grantable = [];
     const stillDeferred = [];
     let changed = false;
@@ -173,7 +173,7 @@ export class SpeciesConditionalGrantResolver {
       if (!name) continue;
       const copies = feats.filter((i) => lower(i.name) === lower(name));
       // Already supplied by this species grant: satisfied, nothing left to track.
-      if (copies.some((i) => i.flags?.swse?.speciesGrantKey === currentKey)) { changed = true; continue; }
+      if (copies.some((i) => i.flags?.['foundryvtt-swse']?.speciesGrantKey === currentKey)) { changed = true; continue; }
       // An independently owned copy satisfies the feat for now (no duplicate is created), but the species
       // entitlement stays tracked: if that copy is later removed, the species grant supplies it.
       if (copies.length) {
@@ -200,7 +200,7 @@ export class SpeciesConditionalGrantResolver {
         autoGranted: true,
       }, { inplace: false, recursive: true, overwrite: false });
       baseItem.flags = foundry.utils.mergeObject(baseItem.flags || {}, {
-        swse: {
+        'foundryvtt-swse': {
           speciesGranted: true,
           sourceSpecies: grant.species || null,
           // Provenance for species-grant reconciliation: removed when the species/variant that granted it is replaced.
@@ -222,7 +222,7 @@ export class SpeciesConditionalGrantResolver {
     // Persist the updated list. If this write fails after items were created, the next pass finds them by grant key
     // and clears the entry, so nothing is granted twice.
     await globalThis.SWSE.ActorEngine.updateActor(actor, {
-      'flags.swse.deferredSpeciesBonusFeats': stillDeferred.length > 0 ? stillDeferred : [],
+      'flags.foundryvtt-swse.deferredSpeciesBonusFeats': stillDeferred.length > 0 ? stillDeferred : [],
     }, { meta: { guardKey: 'species-conditional-reconciliation' } });
   }
 }

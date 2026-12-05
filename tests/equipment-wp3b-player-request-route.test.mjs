@@ -23,19 +23,19 @@ let n = 0;
 const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const TEST_MECH = 'test-injected-authenticated';
 const setPath = (obj, path, value) => { const parts = path.split('.'); let node = obj; for (let i = 0; i < parts.length - 1; i++) node = (node[parts[i]] ??= {}); const last = parts.at(-1); if (last.startsWith('-=')) delete node[last.slice(2)]; else node[last] = JSON.parse(JSON.stringify(value)); };
-const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
+const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
 const readyIntent = { type: 'ready', itemId: 's', appendageIds: ['natural-arm-1'], grip: 'one-handed' };
 
 async function world({ owner = 'p1', now = 1000 } = {}) {
   const items = [weapon('s')]; items.get = (id) => items.find((i) => i.id === id);
-  const actor = { id: 'a1', type: 'character', items, system: { size: 'Medium' }, flags: { swse: {} }, ownership: { [owner]: 3 } };
+  const actor = { id: 'a1', type: 'character', items, system: { size: 'Medium' }, flags: { 'foundryvtt-swse': {} }, ownership: { [owner]: 3 } };
   const users = { gm: { id: 'gm', isGM: true }, p1: { id: 'p1', isGM: false }, p2: { id: 'p2', isGM: false } };
   const log = { itemWrites: 0, journalWrites: 0, spends: [] };
   const coordinatorDeps = {
     loadSpecies: async () => ({ status: 'resolved', profile: { name: 'Human' }, reason: null, evidence: { speciesName: 'Human', variantId: null } }),
     ledger: new Map(), resolveActionCost: async () => 'move', isLightsaber: async () => false,
     writeItems: async (a, ups) => { log.itemWrites++; for (const u of ups) { const it = a.items.get(u._id); for (const [k, v] of Object.entries(u)) if (k !== '_id') setPath(it, k, v); } },
-    writeJournal: async (a, stored) => { log.journalWrites++; a.flags.swse.equipmentTxn = JSON.parse(JSON.stringify(stored)); },
+    writeJournal: async (a, stored) => { log.journalWrites++; a.flags['foundryvtt-swse'].equipmentTxn = JSON.parse(JSON.stringify(stored)); },
     spendAction: async (_a, type, meta) => { log.spends.push({ type, meta }); return { allowed: true, committed: true }; },
     spendMarkerPresent: async (_a, id) => log.spends.some((s) => s.meta.requestId === id),
   };
@@ -88,7 +88,7 @@ const nothingWritten = (w) => { assert.equal(w.log.itemWrites, 0); assert.equal(
   const r = await R.handleEquipmentRequest(w.env, w.sender, w.deps);
   assert.equal(r.status, R.ROUTE_OUTCOME.EXECUTED); assert.equal(r.outcome.status, 'COMMITTED');
   assert.equal(w.actor.items.get('s').system.weaponPosture, 'READIED');
-  const entry = w.actor.flags.swse.equipmentTxn.entries[0];
+  const entry = w.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0];
   assert.equal(entry.requestId, 'req-1'); assert.deepEqual(entry.executor, { userId: 'gm', epoch: 1 });
   assert.equal(w.log.spends.length, 1); assert.equal(w.log.spends[0].meta.requestId, 'req-1');
   const again = await R.handleEquipmentRequest(w.env, w.sender, w.deps);
@@ -109,7 +109,7 @@ const nothingWritten = (w) => { assert.equal(w.log.itemWrites, 0); assert.equal(
   const r = await R.handleEquipmentRequest(v.env, v.sender, v.deps);
   assert.equal(r.outcome.status, 'EXECUTOR_FENCED');
   assert.equal(v.log.itemWrites, 0, 'a superseded executor writes no Item'); assert.equal(v.log.spends.length, 0);
-  assert.equal(v.actor.flags.swse.equipmentTxn.entries[0].phase, 'PREPARED', 'the unresolved entry is left for GM reconciliation');
+  assert.equal(v.actor.flags['foundryvtt-swse'].equipmentTxn.entries[0].phase, 'PREPARED', 'the unresolved entry is left for GM reconciliation');
   ok('5: an expired lease refuses the request; a lease lost mid-execution stops the executor before the next mutation step');
 }
 {
@@ -134,12 +134,12 @@ const nothingWritten = (w) => { assert.equal(w.log.itemWrites, 0); assert.equal(
   const w = await world();
   const replies = [];
   const handler = T.createRequestMessageHandler({ ...w.deps, verifiedMechanisms: [R.CHAT_AUTHOR_MECHANISM], createMessage: async (d) => replies.push(d) });
-  const msg = { id: 'm1', author: { id: 'p1' }, flags: { swse: { [T.REQUEST_FLAG]: w.env } } };
+  const msg = { id: 'm1', author: { id: 'p1' }, flags: { 'foundryvtt-swse': { [T.REQUEST_FLAG]: w.env } } };
   const res = await handler(msg, {}, 'p1');
   assert.equal(res.outcome.status, 'COMMITTED');
   assert.equal(await handler(msg, {}, 'p1'), null, 'the same created message is handled once');
-  assert.deepEqual(replies[0].whisper, ['p1']); assert.equal(replies[0].flags.swse[T.REPLY_FLAG].requestId, 'req-1');
-  const forged = await handler({ id: 'm2', author: { id: 'p1' }, flags: { swse: { [T.REQUEST_FLAG]: { ...w.env, requestId: 'req-2' } } } }, {}, 'gm');
+  assert.deepEqual(replies[0].whisper, ['p1']); assert.equal(replies[0].flags['foundryvtt-swse'][T.REPLY_FLAG].requestId, 'req-1');
+  const forged = await handler({ id: 'm2', author: { id: 'p1' }, flags: { 'foundryvtt-swse': { [T.REQUEST_FLAG]: { ...w.env, requestId: 'req-2' } } } }, {}, 'gm');
   assert.equal(forged.status, R.ROUTE_OUTCOME.IDENTITY_UNVERIFIED, 'author and hook user disagree: no sender');
   const timed = await T.sendEquipmentRequest(w.env, { createMessage: async () => {}, gmUserIds: () => ['gm'], onReply: () => () => {}, timeoutMs: 5 });
   assert.deepEqual([timed.status, timed.requestId], ['UNKNOWN_OUTCOME', 'req-1']);

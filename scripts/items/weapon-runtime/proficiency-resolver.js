@@ -4,7 +4,7 @@
 // NOT replace actorIsProficientForAttack (consumer migration is a later phase).
 // Future integrations (Implant / Spacehound) are explicit inputs: context.proficiencyIntegrations.
 import { WeaponRuntimeError, ERROR_CODES } from './errors.js';
-import { canonicalFeatSlug } from './ability-selector.js';
+import { canonicalFeatSlug } from '../../utils/canonical-ability-identity.js';
 import { ownedTalentIdentities, talentIdentityOfReference } from './talent-identity.js';
 
 const norm = (v) => String(v ?? '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '');
@@ -56,7 +56,7 @@ export function extractActorEntitlements(actor) {
       const slug = canonicalFeatSlug(item);
       if (item?.type === 'feat' || item?.type === 'talent') abilities.add(norm(slug ?? name));
       if (item?.type !== 'feat') continue;
-      const storedChoice = item?.flags?.swse?.choices?.weaponProficiency;
+      const storedChoice = item?.flags?.['foundryvtt-swse']?.choices?.weaponProficiency;
       if (slug !== null) {
         if (slug === 'exotic-weapon-proficiency') {
           if (storedChoice?.weaponIdentity) exoticIdentities.add(String(storedChoice.weaponIdentity));

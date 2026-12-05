@@ -27,7 +27,7 @@ const posted = [];
 SWSEChat.postRoll = async (p) => { posted.push(p); return {}; };
 
 const BASE = 10; // derived Stealth / Survival total in the fixture (the roll must add modifiers on top of it, never inside it)
-const weapon = (id, identityKey, extra = {}) => ({ id, name: `Item ${id}`, type: 'weapon', system: { quantity: 1, ...(extra.system ?? {}) }, flags: { swse: { canonicalWeapon: { identityKey } } } });
+const weapon = (id, identityKey, extra = {}) => ({ id, name: `Item ${id}`, type: 'weapon', system: { quantity: 1, ...(extra.system ?? {}) }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey } } } });
 const gear = (id, hooks, extra = {}) => ({ id, name: `Gear ${id}`, type: 'equipment', system: { quantity: 1, equipped: true, skillHooks: hooks, ...(extra.system ?? {}) } });
 const mkActor = (items, system = {}) => {
   items.get = (id) => items.find((i) => i.id === id);
@@ -42,7 +42,7 @@ const SURVIVAL = { key: 'basic-survival', label: 'Basic survival', application: 
 const roll = async (actor, skill, use, extra = {}) => {
   posted.length = 0;
   const r = await rollSkill(actor, skill, { skillUse: use, take10: true, skipEquipmentSkillPrompt: true, ...extra });
-  return { total: r?.total, ctx: posted[0]?.context, flags: posted[0]?.flags?.swse };
+  return { total: r?.total, ctx: posted[0]?.context, flags: posted[0]?.flags?.['foundryvtt-swse'] };
 };
 const delta = async (actor, skill, use, extra) => (await roll(actor, skill, use, extra)).total - (10 + BASE + 0);
 
@@ -113,7 +113,7 @@ ok('Magna Caster +5 applies to the Snipe use with that weapon only');
 // 6. Wookiee Ryyk Blade: carried + proficient + forest/jungle + the Basic Survival use
 {
   const ryyk = weapon('r1', 'weapon-wookiee-ryyk-blade');
-  const proficientFeat = { id: 'f1', name: 'Exotic Weapon Proficiency (Ryyk Blade)', type: 'feat', system: {}, flags: { swse: { choices: { weaponProficiency: { weaponIdentity: 'weapon-wookiee-ryyk-blade' } } } } };
+  const proficientFeat = { id: 'f1', name: 'Exotic Weapon Proficiency (Ryyk Blade)', type: 'feat', system: {}, flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { weaponIdentity: 'weapon-wookiee-ryyk-blade' } } } } };
   const a = mkActor([ryyk, proficientFeat]);
   assert.equal(await delta(a, 'survival', SURVIVAL, { terrain: 'forest' }), 2);
   assert.equal(await delta(a, 'survival', SURVIVAL, { terrain: 'jungle' }), 2);
@@ -273,7 +273,7 @@ ok('roll card reconciles exactly with derived + custom + feat + equipment bonus 
   r = await rollSkill(a, 'stealth', { skillUse: CONCEAL, take10: true });
   assert.equal(r.total, 10 + BASE, 'an item id that is not one of the offered candidates is rejected');
   globalThis.Dialog = { prompt: async () => ({ hookItemId: 'e1', terrain: null }) };
-  const ryyk = mkActor([weapon('r1', 'weapon-wookiee-ryyk-blade'), { id: 'f1', name: 'Exotic Weapon Proficiency (Ryyk Blade)', type: 'feat', system: {}, flags: { swse: { choices: { weaponProficiency: { weaponIdentity: 'weapon-wookiee-ryyk-blade' } } } } }]);
+  const ryyk = mkActor([weapon('r1', 'weapon-wookiee-ryyk-blade'), { id: 'f1', name: 'Exotic Weapon Proficiency (Ryyk Blade)', type: 'feat', system: {}, flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { weaponIdentity: 'weapon-wookiee-ryyk-blade' } } } } }]);
   globalThis.Dialog = { prompt: async () => ({ hookItemId: null, terrain: 'desert' }) };
   r = await rollSkill(ryyk, 'survival', { skillUse: SURVIVAL, take10: true });
   assert.equal(r.total, 10 + BASE, 'a terrain that is not one of the offered options is not accepted');

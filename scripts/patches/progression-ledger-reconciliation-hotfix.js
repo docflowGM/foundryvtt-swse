@@ -186,8 +186,8 @@ async function syncActorClassItemsToLedger(actor, { reason = 'progression-ledger
       'system.classLevel': row.level,
       'system.className': item?.system?.className || row.className,
       'system.classId': item?.system?.classId || row.classId,
-      'flags.swse.progression.ledgerSynced': true,
-      'flags.swse.progression.ledgerSyncReason': reason
+      'flags.foundryvtt-swse.progression.ledgerSynced': true,
+      'flags.foundryvtt-swse.progression.ledgerSyncReason': reason
     });
   }
 

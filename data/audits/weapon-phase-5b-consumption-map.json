@@ -265,7 +265,7 @@
    ],
    "consumers": [
     "WeaponAuthorityRegistry.getByIdentityKey",
-    "canonical-identity (flags.swse.canonicalWeapon stamp)",
+    "canonical-identity (flags.foundryvtt-swse.canonicalWeapon stamp)",
     "store card",
     "item sheet title"
    ],
@@ -19135,7 +19135,7 @@
    ],
    "consumers": [
     "WeaponAuthorityRegistry.getByIdentityKey",
-    "canonical-identity (flags.swse.canonicalWeapon stamp)",
+    "canonical-identity (flags.foundryvtt-swse.canonicalWeapon stamp)",
     "store card",
     "item sheet title"
    ],
@@ -43125,7 +43125,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.flags.swse",
+   "path": "CANON:production.flags.foundryvtt-swse",
    "classification": [
     "VALIDATION"
    ],
@@ -43142,7 +43142,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.flags.swse.attunedBy",
+   "path": "CANON:production.flags.foundryvtt-swse.attunedBy",
    "classification": [
     "VALIDATION"
    ],
@@ -43159,7 +43159,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.flags.swse.builtAt",
+   "path": "CANON:production.flags.foundryvtt-swse.builtAt",
    "classification": [
     "VALIDATION"
    ],
@@ -43176,7 +43176,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.flags.swse.builtBy",
+   "path": "CANON:production.flags.foundryvtt-swse.builtBy",
    "classification": [
     "VALIDATION"
    ],
@@ -43218,7 +43218,7 @@
    "consumers": [
     "weapon production generator (_id)",
     "WeaponAuthorityRegistry.productionIdIndex",
-    "flags.swse.canonicalWeapon identity stamp"
+    "flags.foundryvtt-swse.canonicalWeapon identity stamp"
    ],
    "implementationState": "ALREADY_CONSUMED_CORRECTLY",
    "migrationPhase": "5C",
@@ -44114,7 +44114,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.mergedFrom[].flags.swse",
+   "path": "CANON:production.mergedFrom[].flags.foundryvtt-swse",
    "classification": [
     "VALIDATION"
    ],
@@ -44131,7 +44131,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.mergedFrom[].flags.swse.attunedBy",
+   "path": "CANON:production.mergedFrom[].flags.foundryvtt-swse.attunedBy",
    "classification": [
     "VALIDATION"
    ],
@@ -44148,7 +44148,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.mergedFrom[].flags.swse.builtAt",
+   "path": "CANON:production.mergedFrom[].flags.foundryvtt-swse.builtAt",
    "classification": [
     "VALIDATION"
    ],
@@ -44165,7 +44165,7 @@
    "note": null
   },
   {
-   "path": "CANON:production.mergedFrom[].flags.swse.builtBy",
+   "path": "CANON:production.mergedFrom[].flags.foundryvtt-swse.builtBy",
    "classification": [
     "VALIDATION"
    ],

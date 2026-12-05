@@ -102,7 +102,7 @@ export class TalentRegistry {
                     continue;
                 }
 
-                const entry = this._normalizeEntry(doc);
+                const entry = this._decorateEntry(this._normalizeEntry(doc));
                 this._entries.push(entry);
 
                 // Index by id
@@ -157,6 +157,24 @@ export class TalentRegistry {
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/-+/g, '-')
             .replace(/^-|-$/g, '');
+    }
+
+    /**
+     * PKG-E1: named extension point replacing runtime wrapping of _normalizeEntry. A decorator receives each normalized entry (and every entry already built when it
+     * registers) and returns it, possibly annotated. Registration is idempotent per function.
+     */
+    static _entryDecorators = [];
+
+    static registerEntryDecorator(decorator) {
+        if (typeof decorator !== 'function' || this._entryDecorators.includes(decorator)) return;
+        this._entryDecorators.push(decorator);
+        for (const entry of this._entries || []) decorator(entry);
+    }
+
+    static _decorateEntry(entry) {
+        let result = entry;
+        for (const decorator of this._entryDecorators) result = decorator(result) ?? result;
+        return result;
     }
 
     static _normalizeEntry(doc) {

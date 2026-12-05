@@ -89,6 +89,7 @@ export function normalizeTransactionRecord(actor, record) {
   return {
     id: record.id || record.transactionId || '',
     transactionId: record.id || record.transactionId || '',
+    idempotencyKey: record.idempotencyKey ?? null,
     context: record.context || 'unknown',
     timestamp: record.createdAt || record.timestamp || 0,
     actorId: record.actorId || actor?.id || '',
@@ -134,4 +135,18 @@ export function parseTransactionCost(value) {
   if (typeof value === 'number') return value;
   if (typeof value === 'string' && value.trim() !== '') return Number(value);
   return NaN;
+}
+
+/**
+ * Durable idempotency lookup (PKG-B1 / D-3): the ledger entry written by a TransactionEngine operation carries the caller's `idempotencyKey` in the SAME actor update
+ * that moved the credits, so the key exists exactly when the credits moved. Returns the stored record or null. Read-only.
+ */
+export function findTransactionByIdempotencyKey(actor, idempotencyKey) {
+  const key = typeof idempotencyKey === 'string' ? idempotencyKey : '';
+  if (!actor || !key) return null;
+  const records = actor.flags?.['foundryvtt-swse']?.transactions ?? {};
+  for (const record of Object.values(records)) {
+    if (record && typeof record === 'object' && record.idempotencyKey === key) return record;
+  }
+  return null;
 }

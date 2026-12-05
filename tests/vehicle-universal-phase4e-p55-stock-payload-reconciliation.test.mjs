@@ -15,7 +15,7 @@ const L = await import('../scripts/domain/vehicles/vehicle-ammunition-ledger.js'
 const { assessStockWeaponGroups } = await import('../scripts/domain/vehicles/vehicle-stock-weapon-groups.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const recordOf = key => docs.find(d => d.flags.swse.canonicalPublication.sourceEntryKey === key).flags.swse.universalVehicleSource.source;
+const recordOf = key => docs.find(d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key).flags['foundryvtt-swse'].universalVehicleSource.source;
 
 test('DESIGNATIONS: only grammatical normalization; an unsized or other wording names no launcher', () => {
   for (const [label, key] of [['medium concussion missile', 'medium concussion missiles'], ['Proton torpedo launchers', 'proton torpedoes'], ['proton torpedoes', 'proton torpedoes'], ['Heavy concussion missile launcher', 'heavy concussion missiles'], ['light concussion missiles', 'light concussion missiles'], ['shieldbuster torpedo', 'shieldbuster torpedoes']])

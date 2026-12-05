@@ -26,7 +26,7 @@ test('BOUNDARY: no vehicle module looks a feat up by display name, writes grappl
   for (const f of vehicleModules) {
     const src = strip(read(f));
     assert.doesNotMatch(src, /['"`]burst fire['"`]/i, `${f}: Burst Fire belongs to CombatOptionResolver`);
-    assert.doesNotMatch(src, /flags\.swse\.grappleState|GrappleStateEngine\.(advancePair|clearPair|clearState)/, `${f}: grapple/control state belongs to weapon-control-effects + GrappleStateEngine`);
+    assert.doesNotMatch(src, /flags\.foundryvtt-swse\.grappleState|GrappleStateEngine\.(advancePair|clearPair|clearState)/, `${f}: grapple/control state belongs to weapon-control-effects + GrappleStateEngine`);
     assert.doesNotMatch(src, /['"`]system\.(hp\.value|shields\.value|conditionTrack\.current)['"`]/, `${f}: HP / shields / condition track are written by ActorEngine's damage resolution`);
   }
 });
@@ -150,12 +150,12 @@ test('STATE: a launcher has exactly one ammunition balance: an Item cannot claim
   const { resolveVehicleWeaponAuthority } = await import('../scripts/domain/vehicles/vehicle-weapon-damage.js');
   const { VehicleAmmunitionService } = await import('../scripts/engine/vehicles/vehicle-ammunition-service.js');
   const w = await install('proton-torpedo-launcher');
-  const both = { ...w, flags: { swse: { ...w.flags.swse, vehicleStockWeapon: { sourceEntryKey: 'x', groupKey: 'y' } } }, actor: w.actor, system: w.system };
+  const both = { ...w, flags: { 'foundryvtt-swse': { ...w.flags['foundryvtt-swse'], vehicleStockWeapon: { sourceEntryKey: 'x', groupKey: 'y' } } }, actor: w.actor, system: w.system };
   assert.equal(resolveVehicleWeaponAuthority(both).ok, false);
   assert.match(resolveVehicleWeaponAuthority(both).reason, /BOTH_STOCK_AND_INSTALLED/);
   const family = VehicleAmmunitionService.familyOf(w);
   assert.equal(family.origin, 'aftermarket');
-  assert.equal(w.flags.swse.vehicleAmmo, undefined, 'an aftermarket launcher keeps no Item-level ledger (the vehicle flag is its only balance)');
+  assert.equal(w.flags['foundryvtt-swse'].vehicleAmmo, undefined, 'an aftermarket launcher keeps no Item-level ledger (the vehicle flag is its only balance)');
 });
 
 test('SCENE STATE: only vehicle-scene-state.js writes a Scene (key-level, under the scene lock); the proximity and turn hooks act only on the active GM client', () => {
@@ -165,8 +165,8 @@ test('SCENE STATE: only vehicle-scene-state.js writes a Scene (key-level, under 
     assert.doesNotMatch(src, /writeSceneMap/, `${f}: whole-map scene writes were replaced by key-level records`);
   }
   const scene = strip(read('scripts/engine/vehicles/vehicle-scene-state.js'));
-  assert.match(scene, /flags\.swse\.\$\{flag\}\.\$\{record\.id\}/);
-  assert.match(scene, /flags\.swse\.\$\{flag\}\.-=\$\{id\}/);
+  assert.match(scene, /flags\.foundryvtt-swse\.\$\{flag\}\.\$\{record\.id\}/);
+  assert.match(scene, /flags\.foundryvtt-swse\.\$\{flag\}\.-=\$\{id\}/);
   const mines = strip(read('scripts/engine/vehicles/vehicle-mine-service.js'));
   assert.match(mines, /claimMine\(scene, mineId/, 'a mine is claimed under the lock before it resolves');
   assert.match(mines, /isResponsibleGM\(user\)/);
@@ -188,7 +188,7 @@ test('AMMUNITION PURCHASING: one workflow -- the shortcuts and the store context
   for (const needle of ['VehicleInstallationService.purchaseLauncherAmmunition', 'pendingCustomPurchases', 'VehicleAmmunitionService.deliverPurchased', 'PartyFundAccess', 'authorizePurchaser', 'isRecordedOwner'])
     assert.ok(svc.includes(needle), `the purchase service must use ${needle}`);
   assert.doesNotMatch(svc, /holonetPartyFund(Balance|Ledger|Enabled)|game\.settings/, 'the fund is reached only through PartyFundAccess (the messenger service\'s own helpers)');
-  assert.doesNotMatch(svc, /flags\.swse\.(vehicleAmmo|vehicleAmmunition)\b/, 'ammunition ledgers are written only by VehicleAmmunitionService');
+  assert.doesNotMatch(svc, /flags\.foundryvtt-swse\.(vehicleAmmo|vehicleAmmunition)\b/, 'ammunition ledgers are written only by VehicleAmmunitionService');
   const store = strip(read('scripts/apps/store/store-vehicle-ammunition.js'));
   assert.ok(store.includes('VehicleAmmunitionPurchaseService'), 'the store context calls the one workflow');
   assert.doesNotMatch(store, /TransactionEngine|ActorEngine|updateActor|setBalance/, 'the store context moves no credits itself');
@@ -203,7 +203,7 @@ test('SHIP LOGISTICS: formulas live in the domain, the guarded flag is written o
   const svc = strip(read('scripts/engine/vehicles/vehicle-logistics-service.js'));
   assert.ok(svc.includes('TransactionEngine.executeAssetCustomizationTransaction') && svc.includes('authorizeFlagWrite'));
   for (const f of walk('scripts').filter(f => f.endsWith('.js') && !f.endsWith('vehicle-logistics-service.js') && !f.endsWith('vehicle-logistics.js') && !f.endsWith('vehicle-installation-ledger.js'))) {
-    assert.doesNotMatch(strip(read(f)), /flags\.swse\.(==)?shipLogistics|\['shipLogistics'\]/, `${f}: only the logistics service writes the resource state`);
+    assert.doesNotMatch(strip(read(f)), /flags\.foundryvtt-swse\.(==)?shipLogistics|\['shipLogistics'\]/, `${f}: only the logistics service writes the resource state`);
   }
   const purchase = strip(read('scripts/engine/vehicles/vehicle-ammunition-purchase-service.js'));
   assert.ok(purchase.includes('VehicleLogisticsService.deliverPurchased') && purchase.includes('LOGISTICS_REQUEST_KIND'), 'fuel and supplies reuse the Party Fund settlement core');

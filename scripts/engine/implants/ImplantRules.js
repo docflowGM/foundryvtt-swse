@@ -141,7 +141,7 @@ export class ImplantRules {
       return Array.from(actor?.items ?? []).some(item => {
         if (item?.type !== 'feat' || item?.system?.disabled === true) return false;
         const slug = ImplantRules._normalizeSlug(item.system?.slug || item.slug || item.name);
-        const flagId = ImplantRules._normalizeSlug(item.flags?.swse?.id || item.flags?.[SYSTEM_ID]?.id || '');
+        const flagId = ImplantRules._normalizeSlug(item.flags?.['foundryvtt-swse']?.id || item.flags?.[SYSTEM_ID]?.id || '');
         return IMPLANT_TRAINING_SLUGS.has(slug) || flagId.endsWith('implant-training') || flagId.endsWith('implant_training');
       });
     } catch (_err) {
@@ -152,7 +152,7 @@ export class ImplantRules {
   static _actorHasImplantFlag(actor) {
     const system = actor?.system ?? {};
     const flags = actor?.flags ?? {};
-    const swseFlags = flags.swse ?? flags[SYSTEM_ID] ?? {};
+    const swseFlags = flags['foundryvtt-swse'] ?? flags[SYSTEM_ID] ?? {};
 
     const candidates = [
       system.hasImplant,

@@ -196,24 +196,6 @@ export function randomPazaakTableFact() {
   return randomItem(getPazaakAiPersonalityData().opponentProfile.tableFacts, 'keeps a lucky chip near the table');
 }
 
-export function forceFeelingForNextCard(currentScore, nextCardValue) {
-  const score = Number(currentScore || 0);
-  const value = Number(nextCardValue || 0);
-  if (!Number.isFinite(value)) return 'unclear';
-  const after = score + value;
-  if (after === 20) return 'excellent';
-  if (after > 20) return 'dangerous';
-  if (after >= 17) return 'safe';
-  return 'unclear';
-}
-
-export function randomForceFeelingLine(feeling = 'unclear') {
-  const lines = getPazaakAiPersonalityData().forceSensitive.feelings?.[feeling]
-    || getPazaakAiPersonalityData().forceSensitive.feelings?.unclear
-    || FALLBACK_DATA.forceSensitive.feelings.unclear;
-  return randomItem(lines, 'The table goes quiet in the wrong way.');
-}
-
 export function defaultForceSensitiveNpcChance() {
   return Number(getPazaakAiPersonalityData().forceSensitive.defaultNpcChance || 0.02) || 0.02;
 }

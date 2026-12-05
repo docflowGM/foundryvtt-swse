@@ -31,6 +31,7 @@ import { primeManifest as primeMentorSurveyManifest } from "./scripts/mentor/men
 import { UIManager } from "./scripts/ui/ui-manager.js";
 import { registerInitHooks } from "./scripts/infrastructure/hooks/init-hooks.js";
 import { initializeSceneControls } from "./scripts/scene-controls/init.js";
+import { resolveOptionCardAction } from "./scripts/apps/progression-framework/shell/option-card-action.js";
 import { initializeDiscoverySystem, onDiscoveryReady } from "./scripts/ui/discovery/index.js";
 import { initializeSentinelGovernance } from "./scripts/governance/sentinel/sentinel-init.js";
 import { MutationInterceptor } from "./scripts/governance/mutation/MutationInterceptor.js";
@@ -84,11 +85,13 @@ import { registerLightsaberConstructionHooks } from "./scripts/applications/ligh
 import { initializeConceptParityDiagnostics } from "./scripts/ui/concept-parity/concept-parity-diagnostics.js";
 import { initializeShellResponsiveObserver } from "./scripts/ui/shell/shell-responsive-observer.js";
 import { registerTokenNameSyncHooks } from "./scripts/core/token-name-sync.js";
-import { installSwseFlagScopeCompatibility } from "./scripts/utils/flags/swse-flags.js";
 import { registerNpcDamageHydrationHooks } from "./scripts/engine/import/npc-damage-hydration-hooks.js";
 import { AttackRollDiagnostics } from "./scripts/engine/combat/attack-roll-diagnostics.js";
 import { registerActorPerfDiagnostics } from "./scripts/utils/actor-perf-diagnostics.js";
 import { isResponsibleGM } from "./scripts/utils/responsible-gm.js";
+// F-PAT-003: composition of the hotfix layer. ORDER MATTERS: the hotfix modules register their hooks / patches at module evaluation, so this import stays
+// ahead of the talent init modules below (it previously ran as a side effect of squad-actions-init.js, i.e. at exactly this point).
+import "./scripts/patches/runtime-bugfix-hotfixes-init.js";
 import "./scripts/talents/squad-actions-init.js";
 import "./scripts/talents/minion-actions-init.js";
 
@@ -99,7 +102,6 @@ UIManager.init();
 // ============================================
 Hooks.once("init", async () => {
   console.log("SWSE | Initializing Star Wars Saga Edition system...");
-  installSwseFlagScopeCompatibility();
   registerForceSuiteRuntimeRepairs();
   installItemEditorTrace();
 
@@ -206,7 +208,6 @@ Hooks.once("init", async () => {
   registerLegacyHandlebarsHelpers();
   registerSystemHandlebarsHelpers();
 
-  registerSettings();
   registerForceTraditionHouseRuleSettings();
   registerCustomContentApprovalSettings();
   registerMentorSurveyPreviewSetting();
@@ -325,6 +326,13 @@ Hooks.once("ready", async () => {
 // ============================================
 function registerLegacyHandlebarsHelpers() {
   const helpers = {
+    // Option-card button label and accessible name. The progression work-surface partial option-card-action.hbs calls these; they used to be
+    // registered only in scripts/core/init.js, which nothing imports, so they were missing in production. Both route through the one resolver.
+    optionCardLabel: options => resolveOptionCardAction(options?.hash ?? {}).label,
+    optionCardAria: options => resolveOptionCardAction(options?.hash ?? {}).ariaLabel,
+    // Confidence bar helpers used by templates/partials/suggestion-card.hbs (also previously only in the dead init.js).
+    mul: (a, b) => a * b,
+    roundPercent: num => Math.round((num || 0) * 100),
     toUpperCase: str => typeof str === "string" ? str.toUpperCase() : "",
     array: function () { return Array.prototype.slice.call(arguments, 0, -1); },
     keys: obj => obj ? Object.keys(obj) : [],
@@ -354,52 +362,3 @@ function registerLegacyHandlebarsHelpers() {
   }
 }
 
-// ============================================
-// LEGACY SETTINGS
-// ============================================
-function registerSettings() {
-  const register = (key, data) => {
-    const fullKey = `swse.${key}`;
-    if (!game.settings.settings.has(fullKey)) game.settings.register("swse", key, data);
-  };
-
-  register("forcePointBonus", {
-    name: "Force Point Bonus",
-    hint: "Extra modifier applied when spending a Force Point on a power.",
-    scope: "world",
-    config: true,
-    type: Number,
-    default: 2
-  });
-
-  register("storeSettings", {
-    name: "Store Price Settings",
-    scope: "world",
-    config: false,
-    type: Object,
-    default: { buyMultiplier: 1.0, sellMultiplier: 0.5 }
-  });
-
-  register("storeMarkup", {
-    name: "Store Markup %",
-    scope: "world",
-    config: false,
-    type: Number,
-    default: 0
-  });
-
-  register("storeDiscount", {
-    name: "Store Discount %",
-    scope: "world",
-    config: false,
-    type: Number,
-    default: 0
-  });
-
-  register("dataLoaded", {
-    scope: "world",
-    config: false,
-    type: Boolean,
-    default: false
-  });
-}

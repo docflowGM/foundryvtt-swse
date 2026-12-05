@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSession } from './helpers/session-harness.mjs';
+
+// D-3 (PKG-D2): the progression plan carries NO balance write; the exact final wallet is the compiled settlement's target balance (a plan with no settlement leaves the balance untouched: these fixtures start at 0).
+const finalBalance = (plan) => plan.creditSettlement ? plan.creditSettlement.targetBalance : 0;
 import { createOfflineResolvers, loadProfilesDoc } from './helpers/galactic-profile-fixtures.mjs';
 
 const { ProgressionFinalizer } = await import('../scripts/apps/progression-framework/shell/progression-finalizer.js');
@@ -32,20 +35,20 @@ async function planFor(profile, { actor } = {}) {
 
 test('the real finalizer compiles an applied profile into ONE plan: exact credits, class item with full system, kit, feat, talent', async () => {
   const { plan } = await planFor(byId('noble_leader'));
-  assert.equal(plan.set['system.credits'], 625);
+  assert.equal(finalBalance(plan), 625);
   const items = plan.add.items;
   const cls = items.find(i => i.type === 'class');
   assert.equal(cls.name, 'Noble');
   assert.ok(Object.keys(cls.system).length > 0, 'class item carries the registry system');
-  assert.deepEqual(items.filter(i => i.flags?.swse?.progression?.selectionKey === 'galactic-profile-equipment').map(i => i.name).sort(), ['Comlink, Short-Range', 'Heavy Blaster Pistol', 'Medpac']);
+  assert.deepEqual(items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment').map(i => i.name).sort(), ['Comlink, Short-Range', 'Heavy Blaster Pistol', 'Medpac']);
   assert.ok(items.some(i => i.type === 'feat' && i.name === 'Improved Defenses'));
   assert.ok(items.some(i => i.type === 'talent' && i.name === 'Born Leader'));
 });
 
 test('a resolved zero balance is WRITTEN as 0 (not skipped, not recomputed from class credits)', async () => {
   const p = byId('noble_leader'); p.choices.wallet.credits = 0;
-  const { plan } = await planFor(p, { actor: { id: 'a1', name: 'N', type: 'character', items: [], system: { level: 0, credits: 99999 }, flags: { swse: { chargenStore: { initialized: true, startingCredits: 4000, lastStagedCredits: 4000 } } }, img: 'icons/svg/mystery-man.svg' } });
-  assert.equal(plan.set['system.credits'], 0);
+  const { plan } = await planFor(p, { actor: { id: 'a1', name: 'N', type: 'character', items: [], system: { level: 0, credits: 99999 }, flags: { 'foundryvtt-swse': { chargenStore: { initialized: true, startingCredits: 4000, lastStagedCredits: 4000 } } }, img: 'icons/svg/mystery-man.svg' } });
+  assert.equal(finalBalance(plan), 0);
 });
 
 test('the Wealth talent never changes the authored balance (GP-RD-004)', async () => {
@@ -53,15 +56,15 @@ test('the Wealth talent never changes the authored balance (GP-RD-004)', async (
   p.choices.talents = [{ name: 'Wealth', sourceIds: ['wealth'] }];
   p.choices.wallet.credits = 465;
   const { plan } = await planFor(p);
-  assert.equal(plan.set['system.credits'], 465);
+  assert.equal(finalBalance(plan), 465);
 });
 
 test('a Jedi profile kit lightsaber is the ONLY lightsaber in the plan (class starter is superseded)', async () => {
   const { plan } = await planFor(byId('jedi_defender'));
   const sabers = plan.add.items.filter(i => /lightsaber/i.test(i.name));
   assert.equal(sabers.length, 1);
-  assert.equal(sabers[0].flags.swse.progression.selectionKey, 'galactic-profile-equipment');
-  assert.equal(plan.set['system.credits'], 475);
+  assert.equal(sabers[0].flags['foundryvtt-swse'].progression.selectionKey, 'galactic-profile-equipment');
+  assert.equal(finalBalance(plan), 475);
 });
 
 test('Force powers withheld by V2 entitlement are NOT in the plan (Jedi Defender has no Force Training)', async () => {
@@ -72,14 +75,14 @@ test('Force powers withheld by V2 entitlement are NOT in the plan (Jedi Defender
 test('equipment quantities come from the profile and each item is loaded exactly once per compile', async () => {
   loaded.length = 0;
   const { plan } = await planFor(byId('soldier_gunner'));
-  const kit = plan.add.items.filter(i => i.flags?.swse?.progression?.selectionKey === 'galactic-profile-equipment');
+  const kit = plan.add.items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment');
   assert.equal(kit.length, byId('soldier_gunner').choices.equipment.length);
   assert.equal(loaded.length, kit.length);
   for (const [i, e] of byId('soldier_gunner').choices.equipment.entries()) assert.equal(kit[i].system.quantity, e.qty);
 });
 
 test('preview and final compile produce an identical plan for an immutable build (parity)', async () => {
-  const strip = plan => JSON.stringify({ credits: plan.set['system.credits'], items: plan.add.items.map(i => [i.type, i.name, i.system?.quantity ?? null]) });
+  const strip = plan => JSON.stringify({ credits: finalBalance(plan), items: plan.add.items.map(i => [i.type, i.name, i.system?.quantity ?? null]) });
   const a = await planFor(byId('scoundrel_pistoleer'));
   const b = await planFor(byId('scoundrel_pistoleer'));
   assert.equal(strip(a.plan), strip(b.plan));
@@ -95,9 +98,9 @@ test('droid: the subtype adapter seeds the installed ledger and build into the S
   assert.equal(finalPlan.set['system.attributes.con.base'], 0, 'V2 forces CON=0; the profile never supplied one');
   assert.equal(finalPlan.set['system.attributes.dex.racial'], 2, 'degree modifier applied once, by V2');
   assert.equal(finalPlan.set['system.attributes.int.racial'], -2);
-  assert.equal(plan.set['system.credits'], 875, 'exact final class-credit balance; construction credits are separate');
+  assert.equal(finalBalance(plan), 875, 'exact final class-credit balance; construction credits are separate');
   const hardware = new Set(['plasteel-shell', 'internal-comlink', 'improved-sensor-package', 'darkvision', 'heuristic', 'walking']);
-  assert.equal(plan.add.items.some(i => hardware.has(String(i.flags?.swse?.progression?.selectionId))), false, 'integrated hardware is never an external item');
+  assert.equal(plan.add.items.some(i => hardware.has(String(i.flags?.['foundryvtt-swse']?.progression?.selectionId))), false, 'integrated hardware is never an external item');
   const again = await adapter.contributeMutationPlan(JSON.parse(JSON.stringify(plan)), session, actor);
   assert.deepEqual(Object.keys(again.set['system.installedSystems']).sort(), Object.keys(finalPlan.set['system.installedSystems']).sort(), 'deterministic / idempotent ledger identities');
 });

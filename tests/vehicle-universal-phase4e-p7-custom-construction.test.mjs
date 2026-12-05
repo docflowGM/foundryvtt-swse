@@ -10,7 +10,7 @@ import { claimsPublishedSource } from '../scripts/domain/vehicles/vehicle-source
 const frames = JSON.parse(readFileSync('data/canonical/vehicles/construction/stock-frames.json', 'utf8')).frames;
 const frame = id => frames.find(f => f.id === id);
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 
 const claims = { kind: 'rules-legal', designerActorId: 'a1', starshipDesigner: true, shipyardAidApprovedBy: 'gm1' };
 const homebrew = { kind: 'gm-homebrew', gmUserId: 'gm1' };
@@ -254,8 +254,8 @@ test('only an approved design becomes an Actor; it is custom, sealed, and carrie
   assert.deepEqual(data.items, []);
   assert.deepEqual(data.system.weapons, []);
   assert.deepEqual([data.system.reflexDefense, data.system.hp.max, data.system.initiative], [18, 120, 7]);
-  assert.equal(data.flags.swse.canonicalPublication, undefined);
-  assert.equal(data.flags.swse.universalVehicleSource, undefined);
+  assert.equal(data.flags['foundryvtt-swse'].canonicalPublication, undefined);
+  assert.equal(data.flags['foundryvtt-swse'].universalVehicleSource, undefined);
   assert.equal(data.system.vehicleSourceEntryKey, undefined);
   assert.equal(classifyVehicleActorSource({ ...data }).kind, 'custom');
   assert.equal(claimsPublishedSource(data), false);

@@ -721,7 +721,7 @@
 }
 
 .swse-vehicle-subsystem-details {
-  margin-top: 0.45rem;
+  margin: 0.45rem 0 0;
   padding-left: 1rem;
   color: var(--swse-vehicle-text-muted);
   font-size: 0.74rem;
@@ -1711,3 +1711,8 @@ button.swse-vehicle-order-card {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* Weapon readiness chips (UI-06): informational, never a promise that the weapon can fire. */
+.swse-vehicle-weapon-readiness--blocked { border-color: #ff6b6b; color: #ff9d9d; }
+.swse-vehicle-weapon-readiness--needs-station { border-color: #ffd166; color: #ffd166; }
+.swse-vehicle-weapon-readiness--staffed { border-color: #5ee6a8; }

@@ -113,12 +113,12 @@ export class SelectedRailContext {
     if (session.subtype) return session.subtype;
 
     // Check for droid
-    if (actor.flags?.swse?.droidData || session.droidContext?.isDroid) {
+    if (actor.flags?.['foundryvtt-swse']?.droidData || session.droidContext?.isDroid) {
       return 'droid';
     }
 
     // Check for beast
-    if (actor.flags?.swse?.beastData || session.beastContext?.isBeast) {
+    if (actor.flags?.['foundryvtt-swse']?.beastData || session.beastContext?.isBeast) {
       return 'beast';
     }
 

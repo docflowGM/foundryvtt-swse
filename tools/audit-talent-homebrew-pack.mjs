@@ -19,7 +19,7 @@ for (const [name, file] of [['talents-homebrew', 'packs/talents-homebrew.db'], [
   const p = packs.get(name);
   if (!p) { fail(`system.json has no "${name}" pack`); continue; }
   if (p.type !== 'Item') fail(`${name}: type must be Item`);
-  if (p.flags?.swse?.noncanonical !== true) fail(`${name}: pack is not flagged noncanonical`);
+  if (p.flags?.['foundryvtt-swse']?.noncanonical !== true) fail(`${name}: pack is not flagged noncanonical`);
   if (!/Homebrew/i.test(p.label) || !/Noncanonical/i.test(p.label)) fail(`${name}: label must say Homebrew and Noncanonical (${p.label})`);
   if (!fs.existsSync(path.join(ROOT, file))) fail(`${file} is missing`);
 }

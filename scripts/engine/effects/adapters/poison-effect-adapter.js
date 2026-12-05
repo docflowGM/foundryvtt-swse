@@ -15,8 +15,8 @@ import { PoisonRegistry } from "/systems/foundryvtt-swse/scripts/engine/poison/p
  */
 function getActivePoisonsFromActor(actor) {
   // Try flags first (primary source)
-  if (Array.isArray(actor?.flags?.swse?.activePoisons)) {
-    return actor.flags.swse.activePoisons;
+  if (Array.isArray(actor?.flags?.['foundryvtt-swse']?.activePoisons)) {
+    return actor.flags['foundryvtt-swse'].activePoisons;
   }
   // Try system path as fallback (kept in sync by PoisonEngine)
   if (Array.isArray(actor?.system?.activePoisons)) {

@@ -107,19 +107,17 @@ export function buildMitigationEffectData(powerItem, outcome) {
     duration: outcome.duration ?? {},
     changes: [],
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         effectType: outcome.kind,
         mitigationValue: value,
-        mitigationType: outcome.damageType ?? outcome.category ?? 'all'
-      },
-      'foundryvtt-swse': {
-        forcePowerMitigation: {
+        mitigationType: outcome.damageType ?? outcome.category ?? 'all',
+forcePowerMitigation: {
           kind: outcome.kind,
           amount: value,
           damageType: outcome.damageType ?? null,
           sourceVerified: outcome.sourceVerified === true
         }
-      }
+}
     }
   };
 }

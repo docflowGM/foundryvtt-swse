@@ -99,6 +99,10 @@ jobs:
       - name: Guard — talent/tree membership
         run: node tools/audit-talent-tree-membership.mjs
 
+      # D-1 / AD-011: no new accidentally exposed global / game.swse surface; document it as a public contract or do not expose it.
+      - name: Guard — public API inventory
+        run: node tools/architecture-census/public-api-inventory.mjs --check
+
       # Architecture ratchet (V2 realignment Phase 3A.4). Censuses the CURRENT code and compares per-file
       # violation counts (direct document writes, chat bypasses, engine settings reads, engine->UI imports,
       # render-time writes, runtime monkey-patches, credit writes, import cycles, unreachable modules) with

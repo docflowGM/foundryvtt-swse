@@ -18,17 +18,17 @@ function isFollowerOwner(actor) {
 
 function isFollowerActor(actor) {
   if (!actor || actor.type !== 'npc') return false;
-  const kind = actor.system?.npcProfile?.kind || actor.flags?.swse?.follower?.kind || null;
+  const kind = actor.system?.npcProfile?.kind || actor.flags?.['foundryvtt-swse']?.follower?.kind || null;
   return kind === 'follower'
     || actor.system?.isFollower === true
     || actor.system?.progression?.isFollower === true
-    || actor.flags?.swse?.follower?.isFollower === true
+    || actor.flags?.['foundryvtt-swse']?.follower?.isFollower === true
     || actor.getFlag?.('foundryvtt-swse', 'isFollower') === true;
 }
 
 function ownerIdForFollower(follower) {
   return follower?.system?.npcProfile?.owner?.actorId
-    || follower?.flags?.swse?.follower?.ownerId
+    || follower?.flags?.['foundryvtt-swse']?.follower?.ownerId
     || null;
 }
 
@@ -47,8 +47,8 @@ function isExplicitlyDead(actor) {
   return hasDeadStatus
     || actor.system?.dead === true
     || actor.system?.isDead === true
-    || actor.flags?.swse?.dead === true
-    || actor.flags?.swse?.isDead === true
+    || actor.flags?.['foundryvtt-swse']?.dead === true
+    || actor.flags?.['foundryvtt-swse']?.isDead === true
     || systemStatus === 'dead'
     || systemStatus === 'deceased';
 }
@@ -79,7 +79,7 @@ function followerLink(follower, slot = null) {
     img: follower.img,
     kind: 'follower',
     talent: slot?.talentName || follower.system?.npcProfile?.owner?.talent || null,
-    templateType: follower.system?.progression?.followerTemplate || follower.flags?.swse?.follower?.templateType || null,
+    templateType: follower.system?.progression?.followerTemplate || follower.flags?.['foundryvtt-swse']?.follower?.templateType || null,
   };
 }
 
@@ -111,11 +111,11 @@ async function clearOwnerRegistriesLocked(owner, followerId, { clearSlot = true 
 
 async function markFollowerOrphaned(follower, owner, reason) {
   const priorTalent = follower.system?.npcProfile?.owner?.talent || {
-    id: follower.flags?.swse?.follower?.grantingTalentItemId || null,
-    name: follower.flags?.swse?.follower?.grantingTalent || null,
+    id: follower.flags?.['foundryvtt-swse']?.follower?.grantingTalentItemId || null,
+    name: follower.flags?.['foundryvtt-swse']?.follower?.grantingTalent || null,
   };
   const priorOwnerId = owner?.id || ownerIdForFollower(follower);
-  const priorOwnerName = owner?.name || follower.flags?.swse?.follower?.formerOwnerName || 'Unknown Owner';
+  const priorOwnerName = owner?.name || follower.flags?.['foundryvtt-swse']?.follower?.formerOwnerName || 'Unknown Owner';
   const orphanedAt = Date.now();
 
   await ActorEngine.updateActor(follower, {
@@ -127,14 +127,14 @@ async function markFollowerOrphaned(follower, owner, reason) {
     'system.npcProfile.owner.formerTalent': priorTalent,
     'system.npcProfile.owner.orphanReason': reason,
     'system.npcProfile.owner.orphanedAt': orphanedAt,
-    'flags.swse.follower.ownerId': null,
-    'flags.swse.follower.orphaned': true,
-    'flags.swse.follower.orphanReason': reason,
-    'flags.swse.follower.orphanedAt': orphanedAt,
-    'flags.swse.follower.formerOwnerId': priorOwnerId,
-    'flags.swse.follower.formerOwnerName': priorOwnerName,
-    'flags.swse.follower.formerGrantingTalent': priorTalent,
-    'flags.swse.follower.active': true,
+    'flags.foundryvtt-swse.follower.ownerId': null,
+    'flags.foundryvtt-swse.follower.orphaned': true,
+    'flags.foundryvtt-swse.follower.orphanReason': reason,
+    'flags.foundryvtt-swse.follower.orphanedAt': orphanedAt,
+    'flags.foundryvtt-swse.follower.formerOwnerId': priorOwnerId,
+    'flags.foundryvtt-swse.follower.formerOwnerName': priorOwnerName,
+    'flags.foundryvtt-swse.follower.formerGrantingTalent': priorTalent,
+    'flags.foundryvtt-swse.follower.active': true,
   }, { source: 'FollowerOrphanTransfer.markFollowerOrphaned' });
 
   swseLogger.log('[FollowerOrphanTransfer] Follower preserved as orphan', {
@@ -169,7 +169,7 @@ export async function orphanFollowersForOwner(owner, { reason = 'owner-unavailab
 function isOrphanFollower(follower) {
   if (!isFollowerActor(follower)) return false;
   const ownerId = ownerIdForFollower(follower);
-  return follower.flags?.swse?.follower?.orphaned === true
+  return follower.flags?.['foundryvtt-swse']?.follower?.orphaned === true
     || follower.system?.npcProfile?.owner?.orphaned === true
     || !ownerId
     || !game.actors?.get(ownerId);
@@ -180,14 +180,14 @@ function slotSupportsFollower(slot, follower) {
   if (slot.dependentKind && slot.dependentKind !== 'follower') return false;
 
   const templateType = follower.system?.progression?.followerTemplate
-    || follower.flags?.swse?.follower?.templateType
+    || follower.flags?.['foundryvtt-swse']?.follower?.templateType
     || null;
   if (templateType && Array.isArray(slot.templateChoices) && slot.templateChoices.length && !slot.templateChoices.includes(templateType)) {
     return false;
   }
 
   const fixedProfileId = follower.system?.progression?.fixedFollowerProfile?.id
-    || follower.flags?.swse?.follower?.fixedFollowerProfileId
+    || follower.flags?.['foundryvtt-swse']?.follower?.fixedFollowerProfileId
     || follower.flags?.['foundryvtt-swse']?.fixedFollowerProfile?.id
     || null;
   const slotFixedProfileId = slot.fixedFollowerProfileId || null;
@@ -258,7 +258,7 @@ export async function transferOrphanFollower(follower, newOwner, slot) {
 
   TRANSFERRING_FOLLOWERS.add(follower.id);
   try {
-    const formerOwnerId = follower.flags?.swse?.follower?.formerOwnerId || null;
+    const formerOwnerId = follower.flags?.['foundryvtt-swse']?.follower?.formerOwnerId || null;
     const formerOwner = formerOwnerId ? game.actors?.get(formerOwnerId) : null;
     if (formerOwner) await clearOwnerRegistries(formerOwner, follower.id);
 
@@ -270,20 +270,20 @@ export async function transferOrphanFollower(follower, newOwner, slot) {
       'system.npcProfile.owner.orphaned': false,
       'system.npcProfile.owner.adopted': true,
       'system.npcProfile.owner.adoptedAt': Date.now(),
-      'flags.swse.follower.ownerId': newOwner.id,
-      'flags.swse.follower.grantingTalent': slot.talentName || null,
-      'flags.swse.follower.grantingTalentItemId': slot.talentItemId || null,
-      'flags.swse.follower.orphaned': false,
-      'flags.swse.follower.orphanReason': null,
-      'flags.swse.follower.active': true,
-      'flags.swse.follower.adoptedAt': Date.now(),
-      'flags.swse.follower.adoptedByOwnerId': newOwner.id,
+      'flags.foundryvtt-swse.follower.ownerId': newOwner.id,
+      'flags.foundryvtt-swse.follower.grantingTalent': slot.talentName || null,
+      'flags.foundryvtt-swse.follower.grantingTalentItemId': slot.talentItemId || null,
+      'flags.foundryvtt-swse.follower.orphaned': false,
+      'flags.foundryvtt-swse.follower.orphanReason': null,
+      'flags.foundryvtt-swse.follower.active': true,
+      'flags.foundryvtt-swse.follower.adoptedAt': Date.now(),
+      'flags.foundryvtt-swse.follower.adoptedByOwnerId': newOwner.id,
     }, { source: 'FollowerOrphanTransfer.transfer' });
 
     await grantNewOwnerPermission(newOwner, follower);
 
     const persistentChoices = follower.system?.progression?.followerChoices || {};
-    const templateType = follower.system?.progression?.followerTemplate || follower.flags?.swse?.follower?.templateType;
+    const templateType = follower.system?.progression?.followerTemplate || follower.flags?.['foundryvtt-swse']?.follower?.templateType;
     const speciesName = follower.system?.race || persistentChoices.speciesName;
     if (templateType && speciesName) {
       const ownerHeroicLevel = getHeroicLevel(newOwner) || 1;
@@ -426,9 +426,9 @@ export function registerFollowerOrphanTransferHotfix() {
   Hooks.on('updateActor', async (actor, _changes, _options, userId) => {
     if (game.user?.id !== userId || !isFollowerOwner(actor)) return;
     if (!isExplicitlyDead(actor)) return;
-    const processed = actor.flags?.swse?.followerOwnerDeathProcessed === true;
+    const processed = actor.flags?.['foundryvtt-swse']?.followerOwnerDeathProcessed === true;
     if (processed) return;
-    await ActorEngine.updateActor(actor, { 'flags.swse.followerOwnerDeathProcessed': true }, {
+    await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.followerOwnerDeathProcessed': true }, {
       source: 'FollowerOrphanTransfer.markOwnerDeathProcessed',
     });
     await orphanFollowersForOwner(actor, { reason: 'owner-dead' });

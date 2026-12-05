@@ -20,7 +20,7 @@ function makeFakeDroid({ installedSystems = {}, droidSystems = {} } = {}) {
   const actor = {
     id: 'd1', name: 'Test Droid', type: 'droid', uuid: 'Actor.d1', isOwner: true,
     system: { credits: 10000, droidSystems: { size: 'medium', ...droidSystems }, installedSystems },
-    img: 'icons/x.png', items: [], effects: [], flags: { [SYSTEM_ID]: {}, swse: {} },
+    img: 'icons/x.png', items: [], effects: [], flags: { [SYSTEM_ID]: {}, 'foundryvtt-swse': {} },
     getFlag(scope, key) { return this.flags?.[scope]?.[key]; },
     toObject() { return JSON.parse(JSON.stringify({ system: actor.system, name: actor.name, img: actor.img, prototypeToken: actor.prototypeToken, items: actor.items, effects: actor.effects, flags: actor.flags })); }
   };

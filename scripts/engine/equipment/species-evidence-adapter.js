@@ -20,7 +20,7 @@ function recordedSpeciesName(actor) {
   const name = typeof s === 'string' ? s : s?.name ?? actor?.system?.race;
   return typeof name === 'string' && name.trim() ? name.trim() : null;
 }
-const recordedVariantId = (actor) => norm(actor?.system?.speciesVariant?.id ?? actor?.flags?.swse?.speciesVariant?.id ?? null);
+const recordedVariantId = (actor) => norm(actor?.system?.speciesVariant?.id ?? actor?.flags?.['foundryvtt-swse']?.speciesVariant?.id ?? null);
 
 function resolveWith(actor, registry, apply) {
   const speciesName = recordedSpeciesName(actor);

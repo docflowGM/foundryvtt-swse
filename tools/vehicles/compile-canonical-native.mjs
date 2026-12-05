@@ -30,7 +30,7 @@ export async function buildNative({cliRoot,out,repoRoot=root}){
    if(!original||seen.has(actor._id))fail('READBACK_ID');seen.add(actor._id);
    for(const field of ['_id','name','type','img','system','flags'])
     if(JSON.stringify(actor[field])!==JSON.stringify(original[field]))fail('READBACK_DRIFT_'+actor._id+'_'+field);
-   if(actor.system.weapons.length||actor.flags.swse.canonicalPublication.foundryStockAttackTrusted!==false)fail('UNTRUSTED_MOUNT');
+   if(actor.system.weapons.length||actor.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted!==false)fail('UNTRUSTED_MOUNT');
   }
   success=true;return {count:files.length,verified:true,stockWeaponsInstalled:0};
  }finally{rmSync(tmp,{recursive:true,force:true});if(!success)rmSync(dest,{recursive:true,force:true})}

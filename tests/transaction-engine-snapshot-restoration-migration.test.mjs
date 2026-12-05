@@ -65,7 +65,7 @@ assert.doesNotMatch(TRANSACTION_ENGINE_SOURCE, /restoreSnapshotExact\(/, 'transa
 function actorLike(overrides = {}) {
   const actor = {
     id: 'actor-1', name: 'Test Actor', img: 'actor.png',
-    system: { hp: { value: 10 } }, flags: { swse: {} },
+    system: { hp: { value: 10 } }, flags: { 'foundryvtt-swse': {} },
     ownership: { default: 0 }, prototypeToken: { name: 'Test Actor' },
     items: [], effects: [],
     getFlag(scope, key) { return this.flags?.[scope]?.[key]; },

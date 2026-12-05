@@ -88,7 +88,9 @@ async function _ensureTalentMeta(talentItem) {
     const { meta } = TalentNormalizerEngine.normalizeTalentMeta(talentItem);
     const changed = Object.keys(TalentNormalizerEngine.diffMeta(oldMeta, meta)).length > 0;
     if (changed) {
-      await talentItem.setFlag('foundryvtt-swse', 'talentMeta', meta);
+      // F-TAL-001: governed write for an owned talent; the fallback keeps unowned behaviour
+      if (talentItem.actor?.items && talentItem.id) await ActorEngine.updateOwnedItems(talentItem.actor, [{ _id: talentItem.id, 'flags.foundryvtt-swse.talentMeta': meta }], { meta: { guardKey: 'talent-meta-normalize' } });
+      else await talentItem.setFlag('foundryvtt-swse', 'talentMeta', meta); // @mutation-exception: unowned talent item
     }
   } catch (e) {
     // Never break creation for metadata

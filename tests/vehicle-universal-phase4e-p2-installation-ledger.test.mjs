@@ -9,7 +9,7 @@ import * as J from '../scripts/domain/vehicles/vehicle-installation-jobs.js';
 
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
 const byKey = new Map(actors.map(a => [a.system.vehicleSourceEntryKey, a]));
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 
 // Fixture for the project-owner-ruling seam; NOT a rules claim.
@@ -62,14 +62,14 @@ test('fail-closed reasons: unknown EP, price, availability, credits, size, excee
 
 test('legal install: sealed ledger entry, base untouched, EP accounted', () => {
   const a = byKey.get(XW);
-  const before = JSON.stringify(a.flags.swse);
+  const before = JSON.stringify(a.flags['foundryvtt-swse']);
   const r = plan();
   assert.equal(r.ok, true);
   assert.equal(r.cost, 1000);
   assert.equal(r.entry.executable, false);
   assert.equal(L.isValidLedgerEntry(r.entry, XW), true);
-  assert.equal(JSON.stringify(a.flags.swse), before);
-  const flags = structuredClone(a.flags); flags.swse.vehicleInstallations = r.nextLedger;
+  assert.equal(JSON.stringify(a.flags['foundryvtt-swse']), before);
+  const flags = structuredClone(a.flags); flags['foundryvtt-swse'].vehicleInstallations = r.nextLedger;
   const second = plan({ catalogEntry: certified({ id: 'fx-2', emplacementPoints: 3 }) }, XW, flags);
   assert.ok(second.reasons.includes('EP_EXCEEDED'), '2 used + 3 > 4');
   const s = L.summarizeInstallations(L.readCertifiedInstallations(flags, XW).entries, { state: 'known', total: 4 });
@@ -79,7 +79,7 @@ test('legal install: sealed ledger entry, base untouched, EP accounted', () => {
 test('projection reads only sealed entries; forged or edited entries are ignored; source stays canonical', () => {
   const a = structuredClone(byKey.get(XW));
   const good = plan().entry;
-  a.flags.swse.vehicleInstallations = [good, { ...good, installId: 'f', epCost: 0 }, { installId: 'g' }];
+  a.flags['foundryvtt-swse'].vehicleInstallations = [good, { ...good, installId: 'f', epCost: 0 }, { installId: 'g' }];
   const p = getVehicleRuntimeProjection(a);
   assert.equal(p.installed.modifications.length, 1);
   assert.equal(p.installed.rejectedLedgerEntries, 2);
@@ -92,7 +92,7 @@ test('projection reads only sealed entries; forged or edited entries are ignored
 
 test('ledger entry sealed for a different hull is ignored', () => {
   const a = structuredClone(byKey.get('core-tie-fighter'));
-  a.flags.swse.vehicleInstallations = [plan().entry];
+  a.flags['foundryvtt-swse'].vehicleInstallations = [plan().entry];
   assert.equal(getVehicleRuntimeProjection(a).installed.modifications.length, 0);
 });
 
@@ -104,7 +104,7 @@ test('weapons: mount evidence required; installed weapon is still not executable
   const r = plan({ catalogEntry: w, mount });
   assert.equal(r.ok, true);
   assert.equal(r.entry.executable, false);
-  const a = structuredClone(byKey.get(XW)); a.flags.swse.vehicleInstallations = r.nextLedger;
+  const a = structuredClone(byKey.get(XW)); a.flags['foundryvtt-swse'].vehicleInstallations = r.nextLedger;
   const p = getVehicleRuntimeProjection(a);
   assert.equal(p.installed.mounts.length, 1);
   assert.deepEqual(a.system.weapons, []);
@@ -112,7 +112,7 @@ test('weapons: mount evidence required; installed weapon is still not executable
 
 test('uninstall: removes entry, no refund without a ruling, reports policy undecided', () => {
   const a = structuredClone(byKey.get(XW));
-  a.flags.swse.vehicleInstallations = plan().nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = plan().nextLedger;
   const r = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId: 'i1' });
   assert.equal(r.ok, true);
   assert.equal(r.refund, 0);
@@ -170,7 +170,7 @@ test('service: one transaction writes only the ledger path; failure and denial l
   const r = await ok.S.gmInstantInstall({ reason: 'test override', ownerActor: { id: 'o1', credits: 5000 }, vehicle: vehicleDoc(XW), catalogId: 'fx-armor', catalog });
   assert.equal(r.success, true);
   assert.equal(ok.calls.length, 1);
-  assert.deepEqual([...Object.keys(ok.calls[0].assetMutationPlan.set)].sort(), ['flags.swse.vehicleInstallationJobs', 'flags.swse.vehicleInstallations']);
+  assert.deepEqual([...Object.keys(ok.calls[0].assetMutationPlan.set)].sort(), ['flags.foundryvtt-swse.vehicleInstallationJobs', 'flags.foundryvtt-swse.vehicleInstallations']);
   assert.equal(ok.calls[0].cost, 1000);
 
   const failed = service(async () => ({ success: false, error: 'boom' }));

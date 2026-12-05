@@ -14,13 +14,13 @@ assert.equal(post.canonicalEqual({ a: 1, b: undefined }, { a: 1 }), true, 'undef
 assert.equal(post.canonicalEqual([1, 2], [2, 1]), false, 'array order matters');
 assert.equal(post.canonicalEqual({ a: 1 }, { a: 2 }), false);
 assert.equal(post.canonicalEqual(null, undefined), true);
-const actor = { flags: { swse: { vehicleInstallations: [{ id: 'x', n: 1 }] } }, system: { installedSystems: { s: { id: 's' } } }, items: [{ id: 'i1', flags: { swse: { ledger: { units: 3 } } } }] };
-assert.equal(post.verifyStoredPaths({ 'flags.swse.vehicleInstallations': [{ n: 1, id: 'x' }] })(actor).ok, true);
-assert.equal(post.verifyStoredPaths({ 'flags.swse.vehicleInstallations': [] })(actor).ok, false);
-assert.equal(post.verifyStoredPaths({ 'flags.swse.==vehicleInstallations': [{ n: 1, id: 'x' }] })(actor).ok, true, "'==' replace syntax is read as the plain key");
-assert.equal(post.verifyEmbeddedItemFlag('i1', 'swse', 'ledger', { units: 3 })(actor).ok, true);
-assert.equal(post.verifyEmbeddedItemFlag('i1', 'swse', 'ledger', { units: 4 })(actor).ok, false);
-assert.equal(post.verifyEmbeddedItemFlag('nope', 'swse', 'ledger', {})(actor).ok, false);
+const actor = { flags: { 'foundryvtt-swse': { vehicleInstallations: [{ id: 'x', n: 1 }] } }, system: { installedSystems: { s: { id: 's' } } }, items: [{ id: 'i1', flags: { 'foundryvtt-swse': { ledger: { units: 3 } } } }] };
+assert.equal(post.verifyStoredPaths({ 'flags.foundryvtt-swse.vehicleInstallations': [{ n: 1, id: 'x' }] })(actor).ok, true);
+assert.equal(post.verifyStoredPaths({ 'flags.foundryvtt-swse.vehicleInstallations': [] })(actor).ok, false);
+assert.equal(post.verifyStoredPaths({ 'flags.foundryvtt-swse.==vehicleInstallations': [{ n: 1, id: 'x' }] })(actor).ok, true, "'==' replace syntax is read as the plain key");
+assert.equal(post.verifyEmbeddedItemFlag('i1', 'foundryvtt-swse', 'ledger', { units: 3 })(actor).ok, true);
+assert.equal(post.verifyEmbeddedItemFlag('i1', 'foundryvtt-swse', 'ledger', { units: 4 })(actor).ok, false);
+assert.equal(post.verifyEmbeddedItemFlag('nope', 'foundryvtt-swse', 'ledger', {})(actor).ok, false);
 
 // ---- VehicleCustomizationEngine (non-canonical lane): charged but unpersisted -> failure + restore -------------
 const { resetFakeActorEngine } = await import('./helpers/foundry-shim/fakes/actor-engine.fake.mjs');
@@ -28,7 +28,7 @@ const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governanc
 const { VehicleCustomizationEngine } = await import('../scripts/engine/customization/vehicle-customization-engine.js');
 const { VEHICLE_SYSTEM_DEFINITIONS } = await import('../scripts/domain/vehicles/vehicle-system-definitions.js');
 const sysId = Object.keys(VEHICLE_SYSTEM_DEFINITIONS)[0];
-const veh = () => { const a = { id: 'v1', name: 'Hull', type: 'vehicle', isOwner: true, uuid: 'Actor.v1', img: '', items: [], effects: [], flags: { swse: {}, [SYSTEM_ID]: {} },
+const veh = () => { const a = { id: 'v1', name: 'Hull', type: 'vehicle', isOwner: true, uuid: 'Actor.v1', img: '', items: [], effects: [], flags: { 'foundryvtt-swse': {}, [SYSTEM_ID]: {} },
   system: { credits: 100000, installedSystems: {}, type: VEHICLE_SYSTEM_DEFINITIONS[sysId].compatibility?.type?.[0] ?? 'transport' }, getFlag(s, k) { return this.flags?.[s]?.[k]; },
   toObject() { return JSON.parse(JSON.stringify({ system: a.system, name: a.name, img: a.img, items: a.items, effects: a.effects, flags: a.flags })); } }; a.items.get = () => null; return a; };
 const world = (a) => installFoundryShimGlobals({ game: { user: { isGM: true, id: 'gm' }, actors: { get: id => (id === a.id ? a : null) }, users: [] } });
@@ -71,9 +71,9 @@ const world = (a) => installFoundryShimGlobals({ game: { user: { isGM: true, id:
 const has = (file, re, msg) => assert.match(fs.readFileSync(file, 'utf8'), re, msg);
 has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(set\)/, 'commit funnel');
 has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(\{ \[VEHICLE_INSTALLATION_FLAG_PATH\]: plan\.nextLedger \}\)/, 'uninstall');
-has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.swse\.\$\{AFTERMARKET_AMMO_FLAG\}`\]: next \}\)/, 'aftermarket ammunition purchase');
-has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyEmbeddedItemFlag\(item\.id, 'swse', LEDGER_FLAG, plan\.ledger\)/, 'stock ammunition purchase');
-has('scripts/engine/vehicles/vehicle-logistics-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.swse\.\$\{LOGISTICS_FLAG\}`\]: next \}\)/, 'fuel/supplies purchase');
+has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.foundryvtt-swse\.\$\{AFTERMARKET_AMMO_FLAG\}`\]: next \}\)/, 'aftermarket ammunition purchase');
+has('scripts/engine/vehicles/vehicle-installation-service.js', /verifyAsset: verifyEmbeddedItemFlag\(item\.id, 'foundryvtt-swse', LEDGER_FLAG, plan\.ledger\)/, 'stock ammunition purchase');
+has('scripts/engine/vehicles/vehicle-logistics-service.js', /verifyAsset: verifyStoredPaths\(\{ \[`flags\.foundryvtt-swse\.\$\{LOGISTICS_FLAG\}`\]: next \}\)/, 'fuel/supplies purchase');
 has('scripts/engine/customization/vehicle-customization-engine.js', /verifyAsset: verifyStoredPaths\(\{ 'system\.installedSystems': installedSystems \}\)/, 'legacy vehicle customization');
 has('scripts/engine/customization/tech-specialist-modification-service.js', /assetMutationPlan: \{ set \}, verifyAsset: verifyStoredPaths\(/, 'Tech Specialist (actor subject)');
 has('scripts/engine/customization/tech-specialist-modification-service.js', /verify: \(fresh\) =>/, 'Tech Specialist (item subject)');

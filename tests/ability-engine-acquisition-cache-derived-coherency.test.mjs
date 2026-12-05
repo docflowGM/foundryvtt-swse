@@ -61,7 +61,7 @@ function makeActor({ dexEnhancement = 0, derivedDexTotal = 14, derivedDexMod = 2
     _stats: { modifiedTime: 500 }, // persisted revision R — never changes in this test
     items: [],
     effects: [],
-    flags: { swse: {} },
+    flags: { 'foundryvtt-swse': {} },
     system: {
       level: 1,
       isDroid: false,

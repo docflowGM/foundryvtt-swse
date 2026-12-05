@@ -19,9 +19,6 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 registerFoundryPathLoader();
 installFoundryShimGlobals();
 
-const { VehicleCrewPositions } = await import(
-  '/systems/foundryvtt-swse/scripts/actors/vehicle/vehicle-crew-positions.js'
-);
 const {
   extractAbilityScores,
   extractAbilityModifiers,
@@ -65,21 +62,8 @@ function rawExportActor({ dexBase = 10 } = {}) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// VehicleCrewPositions._calculateSkillBonus must use the real Dex 20 (+5),
-// not the stale system.abilities mirror's Dex 10 (+0).
-// ---------------------------------------------------------------------------
-{
-  const actor = rawExportActor({ dexBase: 20 });
-  const bonus = VehicleCrewPositions._calculateSkillBonus(actor, 'pilot');
-  // trained (+5) + dex mod (+5) + miscMod (0) = 10
-  assert.equal(bonus, 10, 'crew pilot skill bonus must use the real Dex 20 modifier (+5), not the stale mirror (+0)');
-}
-{
-  const actor = rawExportActor({ dexBase: 10 });
-  const bonus = VehicleCrewPositions._calculateSkillBonus(actor, 'pilot');
-  assert.equal(bonus, 5, 'crew pilot skill bonus with Dex 10 must be trained-only (+5)');
-}
+// VehicleCrewPositions._calculateSkillBonus (the duplicate crew skill calculation) was removed in VC-11;
+// crew skill math has a single path in the crew skill router.
 
 // ---------------------------------------------------------------------------
 // shared-suggestion-utilities.js: extractAbilityScores/Modifiers and
@@ -94,16 +78,8 @@ function rawExportActor({ dexBase = 10 } = {}) {
   const mods = extractAbilityModifiers(actor);
   assert.equal(mods.dex, 5, 'extractAbilityModifiers must derive +5 from the real Dex 20');
 
-  // NOTE: findHighestAbility() has an independent, pre-existing bug (its
-  // Array#reduce has no initial value, so `max` is an [key, val] entry pair
-  // rather than a bare key on every iteration, and `scores[max]` is always
-  // undefined) that makes it always return the first Object.entries() key
-  // ('str') regardless of actual scores. This is a reduce-logic defect, not
-  // an ability-schema-authority defect (it would misbehave identically even
-  // with correct schema data), so it is out of scope for this migration and
-  // intentionally left unfixed here. Flagged as a follow-up item.
-  const highest = findHighestAbility(actor);
-  assert.equal(highest, 'str', 'findHighestAbility has a pre-existing unrelated reduce bug that always returns the first key (documented above, not fixed in this migration)');
+  // findHighestAbility() formerly always returned 'str' (reduce without an initial value); fixed under F-MEN-005 follow-up.
+  assert.equal(findHighestAbility(actor), 'dex', 'the real Dex 20 is the highest score');
 }
 
 // ---------------------------------------------------------------------------
@@ -144,4 +120,4 @@ function rawExportActor({ dexBase = 10 } = {}) {
   // (template-character-creator.js was retired in the Galactic Profiles cutover; its _openSkillTraining guard retired with it.)
 }
 
-console.log('Consumer-batch ability authority guards passed (VehicleCrewPositions, shared-suggestion-utilities, mentor-conditional-variants, MentorDialogueV2Integration, store/index.js, template-character-creator.js).');
+console.log('Consumer-batch ability authority guards passed (shared-suggestion-utilities, mentor-conditional-variants, MentorDialogueV2Integration, store/index.js, template-character-creator.js).');

@@ -85,6 +85,14 @@ const realPathEngine = {
   updateActorFlags: async (actor, scope, key, value) => setPath(actor, `flags.${scope}.${key}`, value),
 };
 
+// D-3 (PKG-D2): progression credits settle in a SECOND stage through the real TransactionEngine. Its imports resolve to HarnessActorEngine / SnapshotManager, so give
+// them the same in-memory seams as the finalizer stage (real plan application on the clone; a credits-only recovery snapshot).
+HarnessActorEngine.applyMutationPlan = (actor, plan, options) => realPathEngine.applyMutationPlan(actor, plan, options);
+const settleSnaps = [];
+SnapshotManager.createSnapshot = async (a, label) => { const s = { schemaVersion: 2, scope: 'full-actor', timestamp: settleSnaps.length + 1, label, data: { credits: a.system.credits } }; settleSnaps.push(s); return s; };
+SnapshotManager.getSnapshot = (a, ts) => settleSnaps.find((x) => x.timestamp === ts) ?? null;
+SnapshotManager.restoreSnapshot = async (a, ts) => { a.system.credits = settleSnaps.find((x) => x.timestamp === ts).data.credits; return true; };
+
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // Fixtures
 // ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -160,7 +168,7 @@ const { actor: src, state } = scenario();
   assert.equal(canDiscardMaterializedActor(r), true);
   // 2. RETRY after the compensation: the credit delta is granted exactly once
   const calls = []; const r2 = await run(a, state, 'ok', calls);
-  assert.equal(r2.success, true, r2.error); assert.equal(a.system.credits, 2500, '500 + the 2,000 delta, once');
+   assert.equal(r2.success, true, r2.error); assert.equal(a.system.credits, 2500, '500 + the 2,000 delta, once');
   // 3. re-finalizing the completed session changes nothing (no second grant, nothing applied)
   const calls3 = []; const r3 = await run(a, state, 'ok', calls3);
   assert.equal(r3.success, false); assert.equal(r3.alreadyFinalized, true); assert.equal(calls3.length, 0, 'applyMutationPlan not even called'); assert.equal(a.system.credits, 2500);
@@ -179,14 +187,19 @@ const { actor: src, state } = scenario();
   let r; try { r = await ProgressionFinalizer.finalize({ ...state, actor: a }, a); } finally { ProgressionFinalizer._actorEngineOverride = null; }
   assert.equal(r.success, false); assert.equal(r.rollbackOutcome, undefined); assert.notEqual(r.committed, true); assert.equal(a.system.credits, 500);
 }
-// 6. the compiled plan is deterministic: same draft, same credit write, no clock-dependent difference in the credit field
+// 6. the compiled plan is deterministic AND carries no balance write (D-3): the credit grant is a PENDING settlement record with a stable grantId and amount
 {
   const plans = [];
   for (let i = 0; i < 2; i += 1) {
     const a = cloneOf(src); ProgressionFinalizer._actorEngineOverride = { ...realPathEngine, async applyMutationPlan(actor, plan) { plans.push(plan); throw Object.assign(new Error('stop'), { rollback: { outcome: 'FAILED_COMPENSATED' } }); } };
     try { await ProgressionFinalizer.finalize({ ...state, actor: a }, a); } finally { ProgressionFinalizer._actorEngineOverride = null; }
   }
-  const credit = (p) => (p.set ?? p)['system.credits'];
-  assert.equal(credit(plans[0]), 2500); assert.equal(credit(plans[1]), 2500);
+  const stable = (p) => { const { createdAt, ...rest } = p.creditSettlement; return rest; };
+  for (const p of plans) {
+    assert.equal(Object.prototype.hasOwnProperty.call(p.set, 'system.credits'), false, 'the progression plan never writes the balance');
+    assert.equal(p.creditSettlement.status, 'PENDING'); assert.equal(p.creditSettlement.amount, 2000); assert.equal(p.creditSettlement.targetBalance, 2500);
+    assert.deepEqual(p.set[`flags.foundryvtt-swse.progressionCreditSettlements.${p.creditSettlement.grantId}`], p.creditSettlement, 'the PENDING record commits with the plan');
+  }
+  assert.deepEqual(stable(plans[0]), stable(plans[1]));
 }
 process.stdout.write('progression-finalize-settlement-failure-injection: ok\n');

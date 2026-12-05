@@ -266,7 +266,7 @@ export function buildFollowerCreationPreflight(owner, followerMutation) {
       }
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         follower: {
           ownerId: owner.id,
           templateType: templateType,
@@ -278,16 +278,14 @@ export function buildFollowerCreationPreflight(owner, followerMutation) {
           fixedSpeciesName: fixedProfile?.speciesName || null,
           creatureKind: fixedProfile?.creatureKind || null,
           noStartingCredits
-        }
-      },
-      'foundryvtt-swse': {
-        isFollower: true,
-        isDroid: isDroidFollower,
-        fixedFollowerProfile: fixedProfile ? clonePlain(fixedProfile) : null,
-        npcLevelUp: {
+        },
+isFollower: true,
+isDroid: isDroidFollower,
+fixedFollowerProfile: fixedProfile ? clonePlain(fixedProfile) : null,
+npcLevelUp: {
           mode: 'statblock'
         }
-      }
+}
     }
   };
 

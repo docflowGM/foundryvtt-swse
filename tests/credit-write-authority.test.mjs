@@ -5,11 +5,11 @@ import path from 'node:path';
 // Transaction & Progression SSOT, Phase 7 (enforcement ratchet): every module that WRITES `system.credits` is named here with its classification. A new
 // writer fails this test; a retired writer must be removed from the list (the list may only shrink). Reads and form-field type maps are not writes.
 //   AUTHORITY      : the commerce/actor authorities (engine/store/**, governance/actor-engine/**) - not scanned.
-//   PLAN_COMPILER  : compiles credit writes into a progression plan that ActorEngine applies atomically (single owner: ProgressionEconomyPlanBuilder).
+//   PLAN_COMPILER  : compiles the credit TARGET for a progression plan (single owner: ProgressionEconomyPlanBuilder); ProgressionFinalizer lifts it out of the plan into a
+//                    TransactionEngine-settled grant (credit-grant-settlement.js), so the applied plan never writes the balance.
 //   LEGACY_DEBT    : a direct writer scheduled for retirement/rerouting through TransactionEngine (see transaction-progression-ssot-audit.md).
 const ALLOWED = {
   'scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js': 'PLAN_COMPILER',
-  'scripts/apps/follower-creator.js': 'LEGACY_DEBT: follower creation sets starting/zero credits (follower lifecycle; route through the provisional ledger)',
   'scripts/sheets/v2/actor-sheet-base.js': 'RESET: the blank-actor wipe writes credits 0 with the rest of the actor reset (not a grant, spend or transfer)',
   'scripts/engine/abilities/progression/progression-event-processor.js': 'LEGACY_DEBT: Wealth-talent credit grant; runtime-unreachable (test-only import: progression-credit-grant-idempotency), duplicates the plan compiler; retire with its test after owner confirmation',
   'scripts/engine/progression/engine/equipment-engine.js': 'LEGACY_DEBT: runtime-unreachable (only imported by the legacy confirm-step; both are pinned by tests, nothing registers them and system.json still ships confirm-step.css): retire as a unit with their tests once the owner confirms the legacy chargen confirm step is superseded',

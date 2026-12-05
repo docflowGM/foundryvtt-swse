@@ -3,8 +3,8 @@ export async function sneakyDebit(actor) {
   const updates = {};
   updates['system.credits'] = 0;
   await actor.update(updates);
-  await actor.setFlag('swse', 'actionEconomy', { turnState: {} });
+  await actor.setFlag('foundryvtt-swse', 'actionEconomy', { turnState: {} });
 }
 export function readOnly(actor) {
-  return actor.system.credits + (actor.getFlag('swse', 'actionEconomy') ? 1 : 0);
+  return actor.system.credits + (actor.getFlag('foundryvtt-swse', 'actionEconomy') ? 1 : 0);
 }

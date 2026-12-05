@@ -79,14 +79,14 @@ export function isFollower(actor) {
     || actor?.system?.progression?.isFollower === true
     || profile.kind === 'follower'
     || profile.legalProfile === 'follower'
-    || actor?.flags?.swse?.follower?.isFollower === true
+    || actor?.flags?.['foundryvtt-swse']?.follower?.isFollower === true
     || actor?.getFlag?.('foundryvtt-swse', 'isFollower') === true
   );
 }
 
 export function ownerForFollower(actor) {
   const ownerId = actor?.system?.npcProfile?.owner?.actorId
-    || actor?.flags?.swse?.follower?.ownerId
+    || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId
     || actor?.getFlag?.('foundryvtt-swse', 'ownerId')
     || null;
   return ownerId ? game?.actors?.get?.(String(ownerId).replace(/^Actor\./, '')) : null;
@@ -140,7 +140,7 @@ export const templateType = followerTemplateType;
 export const templateDefenseBonus = followerTemplateDefenseBonus;
 
 export function speciesPassiveTotal(actor, targets = []) {
-  const passive = actor?.flags?.swse?.speciesPassiveBonuses || {};
+  const passive = actor?.flags?.['foundryvtt-swse']?.speciesPassiveBonuses || {};
   const wanted = new Set(targets.map(normalize));
   let total = 0;
   for (const [target, entries] of Object.entries(passive)) {

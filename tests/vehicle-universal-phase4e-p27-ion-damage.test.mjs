@@ -19,8 +19,8 @@ const { SWSEChat } = await import('../scripts/chat/swse-chat.js');
 const { RollEngine } = await import('../scripts/engine/roll-engine.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const keyOf = d => d.flags.swse.canonicalPublication.sourceEntryKey;
-const recordOf = key => docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source;
+const keyOf = d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
+const recordOf = key => docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source;
 const YWING = 'core-koensayr-y-wing-starfighter';
 
 class Items extends Map {
@@ -40,7 +40,7 @@ async function armed(key) {
   await armStockWeaponsOnCreate(v, {}, 'u1');
   return v;
 }
-const stockItem = (v, label) => [...v.items.values()].find(i => i.flags?.swse?.vehicleStockWeapon && i.name === label);
+const stockItem = (v, label) => [...v.items.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon && i.name === label);
 globalThis.ui = { notifications: { warn() {}, error() {}, info() {} } };
 globalThis.game.settings = { get: () => undefined };
 
@@ -48,7 +48,7 @@ globalThis.game.settings = { get: () => undefined };
 // Targets and the apply-damage chain exactly as the chat card runs it: packet -> target rules -> ActorEngine.applyDamage
 // ---------------------------------------------------------------------------------------------------------------------
 const target = ({ type = 'vehicle', hp = 100, dt = 40, ct = 0, sr = 0, dr = 0, cyber = false } = {}) => ({
-  id: `t-${type}`, name: `Target ${type}`, type, flags: { swse: {} }, effects: [], items: new Items(), getFlag() { return undefined; }, setFlag: async () => {},
+  id: `t-${type}`, name: `Target ${type}`, type, flags: { 'foundryvtt-swse': {} }, effects: [], items: new Items(), getFlag() { return undefined; }, setFlag: async () => {},
   system: { size: 'medium', hp: { value: hp, max: 100 }, conditionTrack: { current: ct },
     ...(dr ? { damageReduction: dr } : {}),
     derived: { damageThreshold: dt, damage: { threshold: dt, reduction: dr }, hp: { value: hp, max: 100 }, shield: { current: sr, stored: false }, ...(dr ? { damageReduction: { value: dr, highestValue: dr } } : {}) } },
@@ -106,7 +106,7 @@ test('SOURCE: ion is a typed damage only where the source types it (printed dama
 });
 
 test('COVERAGE: exactly the typed, plain ion groups that pass every other gate are executable; the rest keep a named refusal', () => {
-  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
+  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
   const ion = all.filter(x => x.g.damage?.type === 'ion');
   assert.equal(ion.length, 69);
   assert.equal(ion.filter(x => x.g.executable).length, 59, '35 single-operator groups + 24 ion batteries as one independent weapon each (the Subjugator\'s area ion pulse cannons are refused)');

@@ -37,7 +37,7 @@ const { fakeActorEngineCallLog, resetFakeActorEngine, ActorEngine: FakeActorEngi
 const SYSTEM_ID = 'foundryvtt-swse';
 
 function makeFakeActor(overrides = {}) {
-  const flags = { [SYSTEM_ID]: {}, swse: {}, ...(overrides.flags || {}) };
+  const flags = { [SYSTEM_ID]: {}, 'foundryvtt-swse': {}, ...(overrides.flags || {}) };
   const actor = {
     id: 'actor-1', name: 'Test Actor', type: 'npc', uuid: 'Actor.actor-1', isOwner: false,
     system: {}, img: 'icons/x.png', items: [], effects: [], ownership: {},

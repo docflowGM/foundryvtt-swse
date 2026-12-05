@@ -8,11 +8,10 @@ export function registerDualWieldRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  const originalCollectAttackModifiers = CombatOptionResolver.collectAttackModifiers.bind(CombatOptionResolver);
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
-    const result = originalCollectAttackModifiers(actor, weapon, options);
+  CombatOptionResolver.registerAttackModifierMiddleware('dual-wield', (next, actor, weapon, options) => {
+    const result = next(actor, weapon, options);
     return DualWieldCombatShapeResolver.annotateModifierResult(result, actor, weapon, options);
-  };
+  });
 
   globalThis.SWSE ??= {};
   globalThis.SWSE.DualWieldCombatShapeResolver = DualWieldCombatShapeResolver;

@@ -45,7 +45,7 @@ function isFollowerNpc(actor) {
     actor?.system?.progression?.isFollower === true ||
     profile.kind === 'follower' ||
     profile.legalProfile === 'follower' ||
-    actor?.flags?.swse?.follower?.isFollower === true ||
+    actor?.flags?.['foundryvtt-swse']?.follower?.isFollower === true ||
     actor?.getFlag?.('foundryvtt-swse', 'isFollower') === true
   );
 }
@@ -53,7 +53,7 @@ function isFollowerNpc(actor) {
 function getFollowerDefenseLevel(actor, fallbackHeroicLevel = 0) {
   if (!isFollowerNpc(actor)) return Number(fallbackHeroicLevel) || 0;
 
-  const ownerId = actor?.system?.npcProfile?.owner?.actorId || actor?.flags?.swse?.follower?.ownerId || actor?.getFlag?.('foundryvtt-swse', 'ownerId') || null;
+  const ownerId = actor?.system?.npcProfile?.owner?.actorId || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId || actor?.getFlag?.('foundryvtt-swse', 'ownerId') || null;
   const owner = ownerId ? globalThis.game?.actors?.get?.(String(ownerId).replace(/^Actor\./, '')) : null;
   const ownerHeroicLevel = owner ? getHeroicLevel(owner) : 0;
   const storedFollowerLevel = Number(actor?.system?.level ?? actor?.system?.attributes?.level ?? 0) || 0;
@@ -302,7 +302,7 @@ function sourceActorStillThreateningForSithCommander(sourceActorId) {
 
 function getSithCommanderDefenseBonus(actor, defenseType) {
   if (String(defenseType ?? '').toLowerCase() !== 'reflex') return 0;
-  const state = actor?.getFlag?.('swse', 'sithCommander.inciteRage') ?? null;
+  const state = actor?.getFlag?.('foundryvtt-swse', 'sithCommander.inciteRage') ?? null;
   if (!state || state.encounterId !== currentCombatEncounterId()) return 0;
   if (!sourceActorStillThreateningForSithCommander(state.sourceActorId)) return 0;
   return Number(state.reflexPenalty ?? -2) || -2;
@@ -375,7 +375,7 @@ export class DefenseCalculator {
         item?.system?.equipped ?? item?.system?.isEquipped ?? '',
         item?.system?.weaponPosture ?? '',
         JSON.stringify(item?.system?.weaponOccupancy ?? ''),
-        JSON.stringify(item?.flags?.swse?.fireState?.wielded ?? ''),
+        JSON.stringify(item?.flags?.['foundryvtt-swse']?.fireState?.wielded ?? ''),
         item?.system?.activated ?? item?.system?.active ?? '',
         item?.system?.quantity ?? ''
       ].join(':'))
@@ -397,7 +397,7 @@ export class DefenseCalculator {
       species: actor?.system?.species ?? null,
       speciesTraitBonuses: actor?.system?.speciesTraitBonuses ?? null,
       speciesCombatBonuses: actor?.system?.speciesCombatBonuses ?? null,
-      speciesPassiveBonuses: actor?.flags?.swse?.speciesPassiveBonuses ?? null,
+      speciesPassiveBonuses: actor?.flags?.['foundryvtt-swse']?.speciesPassiveBonuses ?? null,
       abilityRegistration: actor?._swseAbilityRegistrationSignature ?? null
     };
 
@@ -679,8 +679,8 @@ export class DefenseCalculator {
     }
 
     // Phase 3 canonical materialization: passive defense bonuses stored in actor flags
-    // (e.g. natural armor → flags.swse.speciesPassiveBonuses.reflex)
-    const passiveBonuses = actor?.flags?.swse?.speciesPassiveBonuses || {};
+    // (e.g. natural armor → flags.foundryvtt-swse.speciesPassiveBonuses.reflex)
+    const passiveBonuses = actor?.flags?.['foundryvtt-swse']?.speciesPassiveBonuses || {};
     const passiveEntries = passiveBonuses[key] || [];
     const passiveTotal = passiveEntries.reduce((sum, b) => sum + (Number(b.value) || 0), 0);
     if (passiveTotal !== 0) return passiveTotal;

@@ -12,7 +12,7 @@ import { EFFECTS, effectiveWeaponDamage } from './vehicle-modification-effects.j
 import { INSTALLED_WEAPON_FLAG } from './vehicle-weapon-damage.js';
 
 export { INSTALLED_WEAPON_FLAG };
-const installIdOf = item => item?.flags?.swse?.[INSTALLED_WEAPON_FLAG]?.installId ?? null;
+const installIdOf = item => item?.flags?.['foundryvtt-swse']?.[INSTALLED_WEAPON_FLAG]?.installId ?? null;
 
 export function buildInstalledWeaponItemData(entry) {
   const fx = EFFECTS[entry.catalogId];
@@ -28,14 +28,14 @@ export function buildInstalledWeaponItemData(entry) {
         mountBasis: m.basis ?? null
       }
     },
-    flags: { swse: { [INSTALLED_WEAPON_FLAG]: { installId: entry.installId, catalogId: entry.catalogId, sourceEntryKey: entry.sourceEntryKey } } }
+    flags: { 'foundryvtt-swse': { [INSTALLED_WEAPON_FLAG]: { installId: entry.installId, catalogId: entry.catalogId, sourceEntryKey: entry.sourceEntryKey } } }
   };
 }
 
 /** Does a managed Item still equal the representation the sealed entry calls for? (damage, name, mount, identity) */
 export function managedItemMatches(item, expected) {
   const vm = item?.system?.vehicleMount ?? {}, ev = expected.system.vehicleMount;
-  const flag = item?.flags?.swse?.[INSTALLED_WEAPON_FLAG] ?? {}, ef = expected.flags.swse[INSTALLED_WEAPON_FLAG];
+  const flag = item?.flags?.['foundryvtt-swse']?.[INSTALLED_WEAPON_FLAG] ?? {}, ef = expected.flags['foundryvtt-swse'][INSTALLED_WEAPON_FLAG];
   return item?.name === expected.name && item?.system?.damage === expected.system.damage && item?.system?.arc === expected.system.arc
     && vm.installId === ev.installId && vm.mountKey === ev.mountKey && vm.arc === ev.arc && vm.crewRole === ev.crewRole
     && flag.installId === ef.installId && flag.catalogId === ef.catalogId && flag.sourceEntryKey === ef.sourceEntryKey;

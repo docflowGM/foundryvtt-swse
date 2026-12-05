@@ -46,7 +46,7 @@ export function isInstalledVehicleWeaponItem(weapon) {
   return weapon?.actor?.type === 'vehicle' && text(weapon?.system?.vehicleMount?.installId) !== '';
 }
 
-const flagOf = (weapon, name) => weapon?.flags?.swse?.[name] ?? weapon?.getFlag?.('swse', name) ?? null;
+const flagOf = (weapon, name) => weapon?.flags?.['foundryvtt-swse']?.[name] ?? weapon?.getFlag?.('foundryvtt-swse', name) ?? null;
 
 /** A Shipyard-managed (aftermarket) weapon Item: created by the installation service. */
 export function isShipyardManagedWeaponItem(weapon) {
@@ -81,7 +81,7 @@ export function resolveCertifiedInstalledWeapon(weapon) {
   if (spec?.kind !== 'weapon') return { ok: false, reason: 'INSTALLED_WEAPON_HAS_NO_CERTIFIED_SPECIFICATION' };
   if (entry.executable !== true || !/^weapon$/i.test(entry.category ?? '') || !entry.mount) return { ok: false, reason: 'INSTALLED_WEAPON_NOT_EXECUTABLE' };
   // The Item must still be the representation of THIS installation.
-  const flag = weapon.flags?.swse?.[INSTALLED_WEAPON_FLAG] ?? weapon.getFlag?.('swse', INSTALLED_WEAPON_FLAG) ?? null;
+  const flag = weapon.flags?.['foundryvtt-swse']?.[INSTALLED_WEAPON_FLAG] ?? weapon.getFlag?.('foundryvtt-swse', INSTALLED_WEAPON_FLAG) ?? null;
   const vm = weapon.system.vehicleMount;
   const m = entry.mount;
   if (flag?.installId !== entry.installId || flag?.catalogId !== entry.catalogId || flag?.sourceEntryKey !== key)

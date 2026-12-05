@@ -41,7 +41,7 @@ test('unattended objects/devices qualify only with explicit unattended evidence'
    assert.equal(result(2,targetCategory).multiplier,1);
    assert.equal(result(2,targetCategory,{target:{system:{unattended:true}}}).multiplier,2);
    assert.equal(result(2,targetCategory,{target:{system:{isUnattended:true}}}).multiplier,2);
-   assert.equal(result(2,targetCategory,{target:{flags:{swse:{unattended:true}}}}).multiplier,2);
+   assert.equal(result(2,targetCategory,{target:{flags:{'foundryvtt-swse':{unattended:true}}}}).multiplier,2);
    assert.equal(result(2,targetCategory,{unattendedTarget:true}).multiplier,2);
    assert.equal(result(2,targetCategory,{target:{system:{unattended:false}}}).multiplier,1);
  }

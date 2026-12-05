@@ -652,7 +652,7 @@ export async function createVehiclePlans(cartVehicles, itemsById) {
     // by id in the merchant index), never just a cart value the client holds.
     const merchantItem = itemsById?.get(vehicle.id) ?? template;
     const condition = vehicle.condition;   // evaluateVehicleMerchantPurchase refuses anything but 'new' | 'used'
-    const verdict = evaluateVehicleMerchantPurchase(canonicalActor.toObject().flags.swse.universalVehicleSource.source, {
+    const verdict = evaluateVehicleMerchantPurchase(canonicalActor.toObject().flags['foundryvtt-swse'].universalVehicleSource.source, {
       condition,
       merchantPrice: getVehicleConditionCost(merchantItem, condition),
       cartPrice: vehicle.cost ?? null

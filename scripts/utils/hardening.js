@@ -8,20 +8,15 @@
  *   and, as of Phase 3 droid authority consolidation, stock-imported droids
  *   still in statblock mode)
  *
- * Snapshot is stored in flags.swse.npcLevelUp.snapshot (back-compat with existing UI).
+ * Snapshot is stored in flags.foundryvtt-swse.npcLevelUp.snapshot (back-compat with existing UI).
  *
- * PHASE 7: All mutations routed through ActorEngine for atomic governance.
+ * Read-only helpers (no mutations).
  */
 
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { isNpcStatblockMode } from "/systems/foundryvtt-swse/scripts/actors/npc/npc-mode-adapter.js";
 import { isDroidStatblockMode } from "/systems/foundryvtt-swse/scripts/actors/droid/droid-mode-adapter.js";
 
 const SYSTEM_SCOPE_COMPAT = 'foundryvtt-swse';
-const FLAG_SNAPSHOT = 'npcLevelUp.snapshot';
-const FLAG_MODE = 'npcLevelUp.mode';
-const FLAG_TRACK = 'npcLevelUp.track';
-const FLAG_STARTED_AT = 'npcLevelUp.startedAt';
 
 const MIXED_WARN_KEY = '__swseMixedTrackWarned__';
 
@@ -41,7 +36,7 @@ function _isFollowerNpc(actor) {
     || actor.system?.progression?.isFollower === true
     || profile.kind === 'follower'
     || profile.legalProfile === 'follower'
-    || actor.flags?.swse?.follower?.isFollower === true
+    || actor.flags?.['foundryvtt-swse']?.follower?.isFollower === true
     || actor.getFlag?.(SYSTEM_SCOPE_COMPAT, 'isFollower') === true;
 }
 
@@ -110,44 +105,5 @@ export function warnIfMixedTracks(actor, context = 'unknown') {
   }
 }
 
-export async function ensureNpcStatblockSnapshot(actor) {
-  if (!actor) {return;}
-  const existing = actor.getFlag?.(SYSTEM_SCOPE_COMPAT, FLAG_SNAPSHOT);
-  if (existing) {return;}
-
-  const raw = actor.toObject();
-  const snapshot = {
-    version: 1,
-    createdAt: new Date().toISOString(),
-    actorUuid: actor.uuid ?? '',
-    name: raw.name,
-    img: raw.img,
-    system: foundry.utils.deepClone(raw.system ?? {}),
-    prototypeToken: foundry.utils.deepClone(raw.prototypeToken ?? {}),
-    items: foundry.utils.deepClone(raw.items ?? []),
-    effects: foundry.utils.deepClone(raw.effects ?? [])
-  };
-
-  await actor.setFlag(SYSTEM_SCOPE_COMPAT, FLAG_SNAPSHOT, snapshot);
-}
-
-export async function rollbackNpcToStatblockSnapshot(actor) {
-  const snap = actor?.getFlag?.(SYSTEM_SCOPE_COMPAT, FLAG_SNAPSHOT);
-  if (!snap) {
-    ui.notifications.warn('No NPC snapshot found.');
-    return;
-  }
-
-  const result = await ActorEngine.restoreFromSnapshot(actor, snap, {
-    diff: false,
-    [SYSTEM_SCOPE_COMPAT]: { skipProgression: true }
-  });
-
-  if (result.success) {
-    await actor.setFlag(SYSTEM_SCOPE_COMPAT, FLAG_MODE, 'statblock');
-    await actor.unsetFlag(SYSTEM_SCOPE_COMPAT, FLAG_TRACK);
-    await actor.unsetFlag(SYSTEM_SCOPE_COMPAT, FLAG_STARTED_AT);
-
-    ui.notifications.info('NPC reverted to statblock snapshot.');
-  }
-}
+// F-INF-002: the caller-less ensureNpcStatblockSnapshot / rollbackNpcToStatblockSnapshot (direct flag writes + an ActorEngine import that closed a
+// dependency cycle) were removed.

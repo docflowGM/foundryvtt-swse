@@ -9,10 +9,12 @@
 
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { ConditionTrackRules } from "/systems/foundryvtt-swse/scripts/engine/combat/ConditionTrackRules.js";
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+// F-ACT-001: late-bound ActorEngine. A static import here closes the 13-file derived-calculator/ModifierEngine/ActorEngine import cycle; every use is
+// inside an async method, so the module is resolved on first write instead (ES module cache: one load).
+const getActorEngine = async () => (await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js")).ActorEngine;
 import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 
-const RAGE_FLAG_PATH = "swse";
+const RAGE_FLAG_PATH = "foundryvtt-swse";
 const RAGE_BASE_BONUS = 2;
 const RAGE_BASE_USES = 1;
 const RAGE_DEFAULT_MAX_BONUS = 5;
@@ -42,7 +44,7 @@ function actorItems(actor) {
 }
 
 function getRuleItems(actor) {
-  return actorItems(actor).filter(item => item?.type === "feat" || item?.type === "talent" || item?.type === "speciesability" || item?.flags?.swse?.speciesAbilityId === "rage");
+  return actorItems(actor).filter(item => item?.type === "feat" || item?.type === "talent" || item?.type === "speciesability" || item?.flags?.['foundryvtt-swse']?.speciesAbilityId === "rage");
 }
 
 function getRules(item) {
@@ -91,7 +93,7 @@ function isMeleeWeapon(weapon, context = {}) {
 }
 
 function actorFlag(actor, key, fallback = undefined) {
-  const flags = actor?.flags?.[RAGE_FLAG_PATH] ?? actor?.flags?.swse ?? {};
+  const flags = actor?.flags?.[RAGE_FLAG_PATH] ?? actor?.flags?.['foundryvtt-swse'] ?? {};
   return flags?.[key] ?? fallback;
 }
 
@@ -242,30 +244,30 @@ export class RageEngine {
     const nextSpent = Math.min(usesPerDay, (ledger.spent ?? 0) + 1);
 
     if (mode === "channelRage" || mode === "channel") {
-      await ActorEngine.updateActor(actor, {
-        "flags.swse.rageActive": false,
-        "flags.swse.rageChannelActive": true,
-        "flags.swse.rageChannelStartedAt": Date.now(),
-        "flags.swse.rageUsesPerDay": usesPerDay,
-        "flags.swse.rageUsesSpent": nextSpent,
-        "flags.swse.rageUsesSpentDate": ledger.date,
-        "flags.swse.rageActionMode": action.activation,
-        "flags.swse.rageCanEndAtWill": action.canEndAtWill
+      await (await getActorEngine()).updateActor(actor, {
+        "flags.foundryvtt-swse.rageActive": false,
+        "flags.foundryvtt-swse.rageChannelActive": true,
+        "flags.foundryvtt-swse.rageChannelStartedAt": Date.now(),
+        "flags.foundryvtt-swse.rageUsesPerDay": usesPerDay,
+        "flags.foundryvtt-swse.rageUsesSpent": nextSpent,
+        "flags.foundryvtt-swse.rageUsesSpentDate": ledger.date,
+        "flags.foundryvtt-swse.rageActionMode": action.activation,
+        "flags.foundryvtt-swse.rageCanEndAtWill": action.canEndAtWill
       }, { source: 'RageEngine.channelRage' });
       return { mode: "channelRage", duration, usesPerDay, usesSpent: nextSpent, action };
     }
 
-    await ActorEngine.updateActor(actor, {
-      "flags.swse.rageActive": true,
-      "flags.swse.rageChannelActive": false,
-      "flags.swse.rageRoundsRemaining": duration,
-      "flags.swse.rageStartedAt": Date.now(),
-      "flags.swse.rageUsesPerDay": usesPerDay,
-      "flags.swse.rageUsesSpent": nextSpent,
-      "flags.swse.rageUsesSpentDate": ledger.date,
-      "flags.swse.rageActionMode": action.activation,
-      "flags.swse.rageCanEndAtWill": action.canEndAtWill,
-      "flags.swse.rageAttackDamageBonus": this.getRageAttackDamageBonus(actor)
+    await (await getActorEngine()).updateActor(actor, {
+      "flags.foundryvtt-swse.rageActive": true,
+      "flags.foundryvtt-swse.rageChannelActive": false,
+      "flags.foundryvtt-swse.rageRoundsRemaining": duration,
+      "flags.foundryvtt-swse.rageStartedAt": Date.now(),
+      "flags.foundryvtt-swse.rageUsesPerDay": usesPerDay,
+      "flags.foundryvtt-swse.rageUsesSpent": nextSpent,
+      "flags.foundryvtt-swse.rageUsesSpentDate": ledger.date,
+      "flags.foundryvtt-swse.rageActionMode": action.activation,
+      "flags.foundryvtt-swse.rageCanEndAtWill": action.canEndAtWill,
+      "flags.foundryvtt-swse.rageAttackDamageBonus": this.getRageAttackDamageBonus(actor)
     }, { source: 'RageEngine.activateRage' });
     return { mode: "rage", duration, usesPerDay, usesSpent: nextSpent, action };
   }
@@ -274,21 +276,21 @@ export class RageEngine {
     if (!actor?.update) return null;
     const wasRaging = this.isRaging(actor);
     const updates = {
-      "flags.swse.rageActive": false,
-      "flags.swse.rageChannelActive": false,
-      "flags.swse.rageRoundsRemaining": 0
+      "flags.foundryvtt-swse.rageActive": false,
+      "flags.foundryvtt-swse.rageChannelActive": false,
+      "flags.foundryvtt-swse.rageRoundsRemaining": 0
     };
 
     if (wasRaging) {
       const current = getConditionStep(actor);
       updates["system.conditionTrack.current"] = Math.min(ConditionTrackRules.getConditionStepCap(), current + 1);
       updates["system.conditionTrack.persistent"] = true;
-      updates["flags.swse.rageAftereffectActive"] = true;
-      updates["flags.swse.rageAftereffectSource"] = RAGE_AFTEREFFECT_SOURCE;
-      updates["flags.swse.rageAftereffectNote"] = "Persistent -1 condition step from Rage; remove after 10 minutes of non-strenuous recuperation.";
+      updates["flags.foundryvtt-swse.rageAftereffectActive"] = true;
+      updates["flags.foundryvtt-swse.rageAftereffectSource"] = RAGE_AFTEREFFECT_SOURCE;
+      updates["flags.foundryvtt-swse.rageAftereffectNote"] = "Persistent -1 condition step from Rage; remove after 10 minutes of non-strenuous recuperation.";
     }
 
-    await ActorEngine.updateActor(actor, updates, { source: 'RageEngine.endRage' });
+    await (await getActorEngine()).updateActor(actor, updates, { source: 'RageEngine.endRage' });
     return { ended: true, wasRaging };
   }
 
@@ -300,7 +302,7 @@ export class RageEngine {
       const ended = await this.endRage(actor);
       return { active: false, expired: true, ended };
     }
-    await ActorEngine.updateActor(actor, { "flags.swse.rageRoundsRemaining": next }, { source: 'RageEngine.tickRageRound' });
+    await (await getActorEngine()).updateActor(actor, { "flags.foundryvtt-swse.rageRoundsRemaining": next }, { source: 'RageEngine.tickRageRound' });
     return { active: true, roundsRemaining: next };
   }
 

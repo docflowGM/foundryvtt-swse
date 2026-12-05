@@ -109,8 +109,7 @@ function identityCandidates(entry) {
     entry?.system?.selectionId,
     entry?.system?.sourceId,
     entry?.system?.acquisition?.selectionId,
-    entry?.flags?.swse?.progression?.selectionId,
-    entry?.flags?.swse?.acquisition?.selectionId,
+    entry?.flags?.['foundryvtt-swse']?.progression?.selectionId,
     entry?.flags?.core?.sourceId,
   ];
   const name = entryName(entry);
@@ -355,7 +354,7 @@ export function auditLevelUpActorAfterFinalization(actor, manifest, progressionS
   // choice flag, not a Talent Item. Include it in post-apply certification.
   if (Number(manifest.choices?.shareTalentChoices || 0) > 0) {
     const wanted = selectionArray(progressionSession, 'shareTalentSelections')[0];
-    const stored = actor?.flags?.swse?.classFeatures?.officer?.sharedTalents || [];
+    const stored = actor?.flags?.['foundryvtt-swse']?.classFeatures?.officer?.sharedTalents || [];
     if (!wanted || !Array.isArray(stored)
       || !stored.some(entry => entry.officerLevel === manifest.classLevel
           && entry.talentId === wanted.talentId && entry.treeId === wanted.treeId)) {
@@ -364,7 +363,7 @@ export function auditLevelUpActorAfterFinalization(actor, manifest, progressionS
   }
 
   if (manifest.className === 'Enforcer') {
-    const entries = actor?.flags?.swse?.classFeatures?.enforcer?.resources || [];
+    const entries = actor?.flags?.['foundryvtt-swse']?.classFeatures?.enforcer?.resources || [];
     const expected = Array.isArray(entries) ? entries.filter(x =>
       x.enforcerClassLevel === manifest.classLevel) : [];
     if (expected.length !== 1 || !Number.isInteger(expected[0]?.heroicLevel)
@@ -409,7 +408,7 @@ export function auditTransactionMaterialization(actor, selections = {}, sessionI
   }
   const owned = Array.from(actor?.items || []);
   const claimed = new Set();
-  const stampOf = item => item?.flags?.swse?.progression?.sourceSession ?? item?.system?.acquisition?.sourceSession ?? null;
+  const stampOf = item => item?.flags?.['foundryvtt-swse']?.progression?.sourceSession ?? item?.system?.acquisition?.sourceSession ?? null;
   for (const [key, type] of [['feats', 'feat'], ['talents', 'talent']]) {
     const raw = asArray(selections?.[key]);
     const entries = key === 'talents' && typeof expand === 'function' ? raw.flatMap(entry => asArray(expand(entry))) : raw;

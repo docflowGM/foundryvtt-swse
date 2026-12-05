@@ -20,10 +20,10 @@ test('the finalizer defines the Force-knowledge post-apply methods itself', () =
 
 test('object-shaped skill values and stored choices resolve without the choice-resolution patch', () => {
   assert.equal(ProgressionFinalizer._canonicalSkillKey({ name: 'Use the Force' }), ProgressionFinalizer._canonicalSkillKey('Use the Force'));
-  const feat = { name: 'Skill Focus', flags: { swse: { selectedChoice: 'Stealth' } } };
+  const feat = { name: 'Skill Focus', flags: { 'foundryvtt-swse': { selectedChoice: 'Stealth' } } };
   assert.equal(FeatChoiceResolver.getStoredChoice(null, feat), 'Stealth');
   const patch = FeatChoiceResolver.buildChoicePatch({ name: 'Skill Focus' }, 'Stealth');
-  assert.equal(patch.system.selectedChoice, 'Stealth'); assert.equal(patch.flags.swse.selectedChoice, 'Stealth');
+  assert.equal(patch.system.selectedChoice, 'Stealth'); assert.equal(patch.flags['foundryvtt-swse'].selectedChoice, 'Stealth');
   assert.deepEqual(ProgressionFinalizer._extractSkillFocusKeysFromSelections({ feats: [feat] }), [ProgressionFinalizer._canonicalSkillKey('Stealth')].filter(Boolean));
 });
 

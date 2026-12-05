@@ -19,7 +19,7 @@ const { buildVehicleWeaponMountPanel } = await import('../scripts/sheets/v2/vehi
 const { resolveAbstractCrewAttackBonus, resolveVehicleAttackBonus } = await import('../scripts/engine/combat/vehicle-attack-math.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const keyOf = d => d.flags.swse.canonicalPublication.sourceEntryKey;
+const keyOf = d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 class Items extends Map {   // the parts of Foundry's Collection the system uses
   [Symbol.iterator]() { return this.values(); }
@@ -50,7 +50,7 @@ async function armed(key, over) {
   await armStockWeaponsOnCreate(v, {}, 'u1');                 // the createActor hook, as run by the creating client
   return v;
 }
-const stockItems = v => [...v.items.values()].filter(i => i.flags?.swse?.vehicleStockWeapon);
+const stockItems = v => [...v.items.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon);
 const target = (size = 'medium', type = 'character') => ({ id: 'tgt', type, items: [], system: { size, defenses: { reflex: { total: 15 } } }, getActiveTokens: () => [token(300, 0)] });
 const log = [];
 globalThis.ui = { notifications: { warn: m => log.push(String(m)), error: m => log.push('ERR ' + m), info() {} } };
@@ -62,7 +62,7 @@ const fire = async (vehicle, weapon, t = target(), opts = {}) => {
 };
 
 test('SOURCE: the X-wing record yields exactly one executable stock group; torpedoes stay reference-only', () => {
-  const rec = docs.find(d => keyOf(d) === XW).flags.swse.universalVehicleSource.source;
+  const rec = docs.find(d => keyOf(d) === XW).flags['foundryvtt-swse'].universalVehicleSource.source;
   const groups = assessStockWeaponGroups(rec).groups;
   const lc = groups.find(g => g.label === 'laser cannons'), pt = groups.find(g => g.label === 'proton torpedoes');
   assert.equal(lc.executable, true);
@@ -76,7 +76,7 @@ test('IMPORT -> DISPLAY: creating the vehicle arms its factory laser cannons as 
   const v = await armed(XW);
   const items = stockItems(v);
   assert.deepEqual(items.map(i => i.name), ['laser cannons']);
-  assert.equal(v.flags.swse.vehicleInstallations ?? undefined, undefined, 'no installation ledger entry was created');
+  assert.equal(v.flags['foundryvtt-swse'].vehicleInstallations ?? undefined, undefined, 'no installation ledger entry was created');
   const panel = buildVehicleWeaponMountPanel(v);
   const row = (panel.mounts ?? panel.weapons ?? panel.rows ?? []).find?.(m => /laser cannons/i.test(m.name ?? m.label ?? ''));
   assert.ok(row ?? JSON.stringify(panel).includes('laser cannons'), 'the sheet mount panel lists the stock weapon');
@@ -117,7 +117,7 @@ test('ARC RULING: a world may still require a GM adjudication for source-unstate
 
 test('ARC RULING hierarchy: a PUBLISHED arc is enforced, never overridden by source silence (Ghtroc 720 fixed-forward cannon)', async () => {
   const gh = 'sotg-ghtroc-industries-class-720-freighter';
-  const rec = docs.find(d => keyOf(d) === gh).flags.swse.universalVehicleSource.source;
+  const rec = docs.find(d => keyOf(d) === gh).flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = assessStockWeaponGroups(rec).groups[0];
   assert.deepEqual([g.executable, g.arc.state, g.arc.value], [true, 'PUBLISHED', 'forward']);
   assert.match(g.arc.basis, /fixed-forward per p\.88/);
@@ -136,7 +136,7 @@ test('ARC RULING hierarchy: a PUBLISHED arc is enforced, never overridden by sou
 
 test('ARC RULING hierarchy: stated-but-uninterpreted and never-reviewed arcs stay refused', () => {
   const find = (key, label) => {
-    const rec = docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source;
+    const rec = docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source;
     return assessStockWeaponGroups(rec).groups.find(x => x.label === label);
   };
   const turret = find('sotg-koensayr-manufacturing-btl-58-k-wing', 'quad laser cannon');
@@ -159,7 +159,7 @@ test('ARC RULING: certified aftermarket installations keep their certified mount
   const cert = { ...JSON.parse(readFileSync('data/vehicle-modifications/certification-p6a.json', 'utf8')).rows, ...JSON.parse(readFileSync('data/vehicle-modifications/certification.json', 'utf8')).rows }['laser-cannon-light'];
   const v = importVehicle(XW);
   const rules = { ...DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 4 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
-  const plan = mount => planVehicleInstallation({ record: v.flags.swse.universalVehicleSource.source, flags: v.flags, catalogEntry: { ...wsys, certification: cert }, installId: 'w1', availableCredits: 1e9, rules, mount, nonstandard: false });
+  const plan = mount => planVehicleInstallation({ record: v.flags['foundryvtt-swse'].universalVehicleSource.source, flags: v.flags, catalogEntry: { ...wsys, certification: cert }, installId: 'w1', availableCredits: 1e9, rules, mount, nonstandard: false });
   assert.ok(plan(null).reasons.includes('WEAPON_MOUNT_UNCERTIFIED'), 'still needs a certified mount');
   assert.ok(plan(Svc.normalizeMount({ mountKey: 'n', arc: 'sideways', operatorRole: 'pilot', reason: 'r' }, { isGM: true, userId: 'g', now: 1 }).mount).reasons.includes('WEAPON_MOUNT_ARC_INVALID'));
 });
@@ -184,24 +184,24 @@ test('CREW -> TARGET -> ATTACK: generic crew uses the printed +5 once; its compo
 });
 
 test('PRINTED TOTAL accounting: a +2 pilot-crewed total is the trained-Pilot rule, shown as included; unexplained totals are refused', async () => {
-  const rec = k => docs.find(d => keyOf(d) === k).flags.swse.universalVehicleSource.source;
+  const rec = k => docs.find(d => keyOf(d) === k).flags['foundryvtt-swse'].universalVehicleSource.source;
   const arc170 = assessStockWeaponGroups(rec('core-arc-170-starfighter')).groups.find(g => g.label === 'heavy laser cannons');
   assert.equal(arc170.attackBasis.kind, 'BAB_PLUS_INT');
   const sotgPilot = assessStockWeaponGroups(rec('sotg-ghtroc-industries-class-720-freighter')).groups[0];
   assert.ok(['BAB_PLUS_INT', 'BAB_PLUS_INT_PLUS_TRAINED_PILOT'].includes(sotgPilot.attackBasis.kind));
   // find a pilot-crewed group whose total includes the +2
   let plus2 = null;
-  for (const d of docs) { const g = assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.find(x => x.executable && x.attackBasis.kind === 'BAB_PLUS_INT_PLUS_TRAINED_PILOT'); if (g) { plus2 = [keyOf(d), g]; break; } }
+  for (const d of docs) { const g = assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(x => x.executable && x.attackBasis.kind === 'BAB_PLUS_INT_PLUS_TRAINED_PILOT'); if (g) { plus2 = [keyOf(d), g]; break; } }
   assert.ok(plus2, 'there are pilot-crewed groups whose printed total includes the Core +2');
   assert.equal(plus2[1].operator, 'pilot');
   assert.deepEqual(plus2[1].attackBasis.components.map(c => c.id), ['crew-bab', 'vehicle-int', 'pilot-trained']);
-  const v = await armed(plus2[0]); const w = stockItems(v).find(i => i.flags.swse.vehicleStockWeapon.groupKey === plus2[1].groupKey);
+  const v = await armed(plus2[0]); const w = stockItems(v).find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey === plus2[1].groupKey);
   setPolicy(undefined);
   const r = await fire(v, w);
-  assert.equal(r.result.atkBonus, plus2[1].attackBonusPrinted - (CAPITAL_SIZES_FOR_TEST.has(v.flags.swse.universalVehicleSource.source.classification.printedSize) ? 20 : 0));
+  assert.equal(r.result.atkBonus, plus2[1].attackBonusPrinted - (CAPITAL_SIZES_FOR_TEST.has(v.flags['foundryvtt-swse'].universalVehicleSource.source.classification.printedSize) ? 20 : 0));
   assert.equal(r.result.componentLedger.find(e => e.id === 'included-pilot-trained').applied, false);
   // a total the published rules cannot explain stays refused (not "corrected" to fit)
-  const unexplained = docs.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups).filter(g => g.reasons.includes('STOCK_ATTACK_TOTAL_UNEXPLAINED_DELTA'));
+  const unexplained = docs.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups).filter(g => g.reasons.includes('STOCK_ATTACK_TOTAL_UNEXPLAINED_DELTA'));
   assert.ok(unexplained.length > 0 && unexplained.every(g => !g.executable));
 });
 
@@ -261,9 +261,9 @@ test('INTEGRITY: forged, edited and foreign stock Items never fire and never res
     operator: w => { w.system.vehicleMount.crewRole = 'gunner'; },
     mountKey: w => { w.system.vehicleMount.mountKey = 'x'; },
     name: w => { w.name = 'turbolaser'; },
-    groupKey: w => { w.flags.swse.vehicleStockWeapon.groupKey = `${XW}-printed-attack-2`; w.system.vehicleMount.stockGroupKey = `${XW}-printed-attack-2`; },   // the torpedoes
-    unknownGroup: w => { w.flags.swse.vehicleStockWeapon.groupKey = 'made-up'; },
-    foreignSource: w => { w.flags.swse.vehicleStockWeapon.sourceEntryKey = 'core-tie-fighter'; },
+    groupKey: w => { w.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey = `${XW}-printed-attack-2`; w.system.vehicleMount.stockGroupKey = `${XW}-printed-attack-2`; },   // the torpedoes
+    unknownGroup: w => { w.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey = 'made-up'; },
+    foreignSource: w => { w.flags['foundryvtt-swse'].vehicleStockWeapon.sourceEntryKey = 'core-tie-fighter'; },
     alsoInstalled: w => { w.system.vehicleMount.installId = 'inst1'; }
   };
   for (const [name, tamper] of Object.entries(cases)) {
@@ -274,7 +274,7 @@ test('INTEGRITY: forged, edited and foreign stock Items never fire and never res
   }
   // a source record that fails verification denies every stock weapon, with no fallback to the legacy path
   const v = await armed(XW); const w = stockItems(v)[0];
-  v.flags.swse.universalVehicleSource.source.armament.firingGroups[0].attackBonusPrinted = 99;
+  v.flags['foundryvtt-swse'].universalVehicleSource.source.armament.firingGroups[0].attackBonusPrinted = 99;
   assert.equal(resolveTrustedStockAttackGroup(v, w), null);
   assert.equal((await fire(v, w)).result, null);
   setPolicy(undefined);
@@ -305,9 +305,9 @@ test('AUTOFIRE and BURST need the weapon to be SET to autofire (a swift action);
   const { VehicleFireModeService } = await import('../scripts/engine/vehicles/vehicle-fire-mode-service.js');
   assert.equal((await VehicleFireModeService.setMode({ vehicle: v, weapon: w, mode: 'autofire', user: { isGM: true } })).reason, 'AUTOFIRE_CAPABILITY_NOT_ESTABLISHED');
   // a stock group whose record PRINTS an autofire figure (attack total less 5) can be set to autofire and fires at exactly -5
-  const capable = docs.map(d => ({ key: keyOf(d), g: assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.find(g => g.executable && g.autofireCapable && !g.area && !g.ammunition && !g.battery) })).find(x => x.g);
+  const capable = docs.map(d => ({ key: keyOf(d), g: assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(g => g.executable && g.autofireCapable && !g.area && !g.ammunition && !g.battery) })).find(x => x.g);
   assert.ok(capable, 'an executable autofire-capable stock group exists');
-  const cv = await armed(capable.key); const cw = stockItems(cv).find(i => i.flags.swse.vehicleStockWeapon.groupKey === capable.g.groupKey);
+  const cv = await armed(capable.key); const cw = stockItems(cv).find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey === capable.g.groupKey);
   const single = await fire(cv, cw, target('medium', 'vehicle'));
   const { ActorEngine: AE } = await import('../scripts/governance/actor-engine/actor-engine.js');
   const realUpdate = AE.updateActor;
@@ -325,7 +325,7 @@ test('AUTOFIRE and BURST need the weapon to be SET to autofire (a swift action);
 test('the managed stock Item cannot be edited, and Resync restores a tampered one without touching others', async () => {
   const v = await armed(XW); const w = stockItems(v)[0];
   const item = { ...w, parent: v };
-  for (const c of [{ 'system.damage': '9d10' }, { 'system.vehicleMount.crewRole': 'gunner' }, { name: 'x' }, { 'flags.swse.vehicleStockWeapon.groupKey': 'x' }])
+  for (const c of [{ 'system.damage': '9d10' }, { 'system.vehicleMount.crewRole': 'gunner' }, { name: 'x' }, { 'flags.foundryvtt-swse.vehicleStockWeapon.groupKey': 'x' }])
     assert.equal(guardShipyardWeaponItem(item, c), false, JSON.stringify(c));
   v.items.set('mine', { id: 'mine', name: 'Hold-out', flags: {}, system: { damage: '3d4' }, actor: v });
   w.system.damage = '99d10x9';                                            // tampered behind the hook (e.g. a macro)
@@ -379,7 +379,7 @@ test('CORPUS: each executable stock group arms, attacks at its printed total, an
   const failures = [];
   const modesOf = g => (g.modes ? Object.entries(g.modes).filter(([, m]) => m.executable).map(([k, m]) => [k, m.attackBasis.printed]) : [['single', g.attackBonusPrinted]]);
   for (const d of docs) {
-    const rec = d.flags.swse.universalVehicleSource.source;
+    const rec = d.flags['foundryvtt-swse'].universalVehicleSource.source;
     const groups = assessStockWeaponGroups(rec).groups.filter(g => g.executable);
     if (!groups.length) continue;
     const v = await armed(keyOf(d));
@@ -388,7 +388,7 @@ test('CORPUS: each executable stock group arms, attacks at its printed total, an
     if (items.length !== expectedItems) { failures.push(`${keyOf(d)}: armed ${items.length} of ${expectedItems}`); continue; }
     for (const g of groups) {
       for (const [mode, printed] of modesOf(g)) {
-        const w = items.find(i => i.flags.swse.vehicleStockWeapon.groupKey === g.groupKey && (i.flags.swse.vehicleStockWeapon.fireMode ?? 'single') === mode);
+        const w = items.find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey === g.groupKey && (i.flags['foundryvtt-swse'].vehicleStockWeapon.fireMode ?? 'single') === mode);
         if (!w) { failures.push(`${g.groupKey}|${mode}: not armed`); continue; }
         const capital = CAPITAL_SIZES.has(rec.classification.printedSize);
         // an ordinary splash resolves at starship scale only (vehicles-only encounter); the targets are ONE square away: point blank for every Table 10-2 row, so the
@@ -434,7 +434,7 @@ test('COVERAGE REPORT: current, and its executable counts are exactly what the C
 });
 
 test('AMMUNITION-LIMITED groups are never executable (no magazine authority); an ion-NAMED group runs only when the source types its damage as ion', () => {
-  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
+  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
   const ammo = all.filter(x => /\b(missiles?|torpedo(es)?|rockets?|mines?|bombs?|grenades?|launchers?|projectiles?)\b/i.test(x.g.label));
   assert.ok(ammo.length > 50, 'there are many ammunition-based groups');
   // a finite-ammunition group runs only with a COMPLETE source-established family (printed payload, exact launcher, printed launcher count): otherwise it is refused
@@ -454,10 +454,10 @@ test('AMMUNITION-LIMITED groups are never executable (no magazine authority); an
 
 test('COPILOT-operated stock groups: armed, fire from the copilot station, and get no pilot bonus', async () => {
   const key = 'cw-barloz-class-freighter';
-  const rec = docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source;
+  const rec = docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = assessStockWeaponGroups(rec).groups.find(x => x.operator === 'copilot' && x.executable);
   assert.ok(g, 'a copilot group is executable');
-  const v = await armed(key); const w = stockItems(v).find(i => i.flags.swse.vehicleStockWeapon.groupKey === g.groupKey);
+  const v = await armed(key); const w = stockItems(v).find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey === g.groupKey);
   assert.equal(w.system.vehicleMount.crewRole, 'copilot');
   setPolicy(undefined);
   const r = await fire(v, w);
@@ -506,7 +506,7 @@ test('P6C-2A capital multipliers: x5 is multiplication, never exploding dice; cr
 test('P6C-2A capital ships: the Core -20 is applied once at attack time and the statblock\'s vs-small figure is only a consistency check', async () => {
   setPolicy(undefined);
   const { v, w } = await stockOf('sotg-venator-class-star-destroyer', 'medium double turbolasers');
-  const rec = v.flags.swse.universalVehicleSource.source;
+  const rec = v.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = assessStockWeaponGroups(rec).groups.find(x => x.label === 'medium double turbolasers');
   assert.equal(g.executable, true);
   const evKey = Object.keys(g.evidence).find(k => /smaller/i.test(k));
@@ -519,13 +519,13 @@ test('P6C-2A capital ships: the Core -20 is applied once at attack time and the 
   const bad = structuredClone(rec); bad.armament.firingGroups.find(x => x.label === 'medium double turbolasers').specialNotes = bad.armament.firingGroups.find(x => x.label === 'medium double turbolasers').specialNotes.replace(/"(\w*[Ss]maller\w*)":-?\d+/, '"$1":-3');
   assert.ok(assessStockWeaponGroups(bad).groups.find(x => x.label === 'medium double turbolasers').reasons.includes('STOCK_SIZE_DEPENDENT_ATTACK_ADJUSTMENT'));
   for (const key of ['sotg-eclipse', 'sotg-sienar-fleet-systems-gat-12h']) {
-    const r2 = docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source;
+    const r2 = docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source;
     assert.ok(assessStockWeaponGroups(r2).groups.some(x => x.reasons.includes('STOCK_SIZE_DEPENDENT_ATTACK_ADJUSTMENT')), key);
   }
 });
 
 test('P6C-2A: a group with a plain multiplier but another special mechanic stays refused; area-looking names only deny', () => {
-  const find = (key, label) => assessStockWeaponGroups(docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source).groups.find(x => x.label === label);
+  const find = (key, label) => assessStockWeaponGroups(docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(x => x.label === label);
   const flak = find('re-at-aa-anti-aircraft-platform', 'Flak pod');
   assert.deepEqual([flak.executable, flak.damage.multiplier], [false, 5]);
   assert.ok(flak.reasons.includes('STOCK_POSSIBLE_AREA_WEAPON_UNVERIFIED'));
@@ -540,17 +540,17 @@ test('P6C-2A: a group with a plain multiplier but another special mechanic stays
 // their evidence states a mechanic the runtime does not model.
 // ---------------------------------------------------------------------------------------------------------------------
 test('EVIDENCE GATE: area, variant-specific, qualitatively-aimed and specially-notated groups are refused by name', () => {
-  const find = (key, label) => assessStockWeaponGroups(docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source).groups.find(g => g.label === label);
+  const find = (key, label) => assessStockWeaponGroups(docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(g => g.label === label);
   const pulse = find('cw-subjugator-class-heavy-cruiser', 'ion pulse cannons');
   assert.equal(pulse.executable, false);
   assert.ok(pulse.reasons.includes('STOCK_DAMAGE_AREA_OR_SPLASH'), 'a 5-square area weapon with hit/miss/recharge rules is not a plain weapon');
-  const variants = assessStockWeaponGroups(docs.find(d => /belbullab/i.test(keyOf(d))).flags.swse.universalVehicleSource.source).groups.filter(g => /Belbullab-2\d/.test(g.label));
+  const variants = assessStockWeaponGroups(docs.find(d => /belbullab/i.test(keyOf(d))).flags['foundryvtt-swse'].universalVehicleSource.source).groups.filter(g => /Belbullab-2\d/.test(g.label));
   assert.ok(variants.length >= 2 && variants.every(g => !g.executable && g.reasons.includes('STOCK_VARIANT_SPECIFIC_GROUP_UNMODELED')), 'a group that applies to only some variants is not armed on the generic ship');
-  const scurrg = assessStockWeaponGroups(docs.find(d => /scurrg/i.test(keyOf(d))).flags.swse.universalVehicleSource.source).groups.find(g => /forward-mounted/.test(g.label));
+  const scurrg = assessStockWeaponGroups(docs.find(d => /scurrg/i.test(keyOf(d))).flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(g => /forward-mounted/.test(g.label));
   assert.ok(scurrg.reasons.includes('STOCK_FIRING_ARC_STATED_UNPARSED'), 'a qualitative direction the source calls "not a fully defined firing arc" is a stated, uninterpreted arc');
   assert.equal(scurrg.executable, false);
   // an unknown evidence key refuses; a null figure refuses nothing
-  const rec = structuredClone(docs.find(d => keyOf(d) === XW).flags.swse.universalVehicleSource.source);
+  const rec = structuredClone(docs.find(d => keyOf(d) === XW).flags['foundryvtt-swse'].universalVehicleSource.source);
   const lc = rec.armament.firingGroups.find(g => g.label === 'laser cannons');
   const base = assessStockWeaponGroups(rec).groups.find(g => g.label === 'laser cannons');
   assert.equal(base.executable, true);
@@ -564,7 +564,7 @@ test('EVIDENCE GATE: area, variant-specific, qualitatively-aimed and specially-n
 test('EVIDENCE GATE invariant: no executable group carries an evidence key outside the understood set', () => {
   const understood = new Set(['splash', 'payload', 'payloadCount', 'payloadSource', 'firingArc', 'damageType', 'hardwareCount', 'hardwareCountBasis', 'hardwareCountKind', 'hardwareCountStatus', 'hardwareEvidence', 'physicalMountCount', 'physicalMountSource', 'physicalCountEvidence', 'narrativePhysicalCount', 'printedMultiplicity', 'printedRangedMultiplicity', 'rangedMultiplicity', 'printedRangedGroupCount', 'printedRangedCount', 'printedRangedWeaponCount', 'firingGroupCountEvidence', 'attackGroupIndex', 'batteryCount', 'batteryComposition', 'gunnerCountPrinted', 'sourceEvidenceStatus', 'printedWeaponDesignation', 'fireLink', 'fireLinkOption', 'autofire', 'autofireBonus', 'autofireAttackBonus', 'auto', 'ammunition', 'attackScale', 'specialAttackNotation', 'qualitativeDirection', 'applicableVariants']);
   const sizeKey = /smaller|small|vs|against/i;
-  for (const d of docs) for (const g of assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.filter(x => x.executable)) {
+  for (const d of docs) for (const g of assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.filter(x => x.executable)) {
     for (const [k, v] of Object.entries(g.evidence ?? {})) {
       assert.ok(understood.has(k) || sizeKey.test(k), `${g.groupKey}: unexplained evidence key ${k}`);
       if (['specialAttackNotation', 'qualitativeDirection'].includes(k)) assert.ok(!v, `${g.groupKey}: ${k} must be empty on an executable group`);

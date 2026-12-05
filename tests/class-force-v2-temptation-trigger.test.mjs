@@ -52,14 +52,14 @@ ActorEngine.applyMutationPlan = async (actor, plan) => {
   return writer(actor, plan.set);
 };
 
-const TEMPT = 'flags.swse.classFeatures.sithLord.temptation';
-const EVENTS = (a) => a.flags?.swse?.classFeatures?.sithLord?.temptationEvents ?? [];
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+const TEMPT = 'flags.foundryvtt-swse.classFeatures.sithLord.temptation';
+const EVENTS = (a) => a.flags?.['foundryvtt-swse']?.classFeatures?.sithLord?.temptationEvents ?? [];
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 const makeTarget = (id = 'target-1', { owner = true } = {}) => {
   const a = {
     id, name: `Target ${id}`, type: 'character',
     system: { forcePoints: { value: 5, max: 5 }, destinyPoints: { value: 3 }, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 1 } },
-    flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } }, items: [],
+    flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, items: [],
     getFlag(scope, name) { return this.flags?.[scope]?.[name]; },
     testUserPermission() { return owner; }
   };
@@ -81,7 +81,7 @@ const actAs = (actor) => {
   live.turn = WHERE === 'after' ? ORDER.length : 0;
 };
 const spend = (actor) => { actAs(actor); return ActorEngine.spendForcePoints(actor, 1, { useKind: 'roll-bonus', rollDomain: 'skill.acrobatics', requestId: `r${++req}` }); };
-const dledger = (a) => a.flags?.swse?.destinyPointLedger?.receipts ?? [];
+const dledger = (a) => a.flags?.['foundryvtt-swse']?.destinyPointLedger?.receipts ?? [];
 let dreq = 0;
 const dspend = (actor, amount = 1) => { actAs(actor); return ActorEngine.spendDestinyPoints(actor, amount, { requestId: `d${++dreq}` }); };
 let n = 0;
@@ -230,7 +230,7 @@ try {
   // 10. Overlapping marks: one spend yields one choice per active source; separate spends are separate receipts.
   {
     const t = makeTarget('t10');
-    setPath(t, TEMPT, [...t.flags.swse.classFeatures.sithLord.temptation, {
+    setPath(t, TEMPT, [...t.flags['foundryvtt-swse'].classFeatures.sithLord.temptation, {
       id: `sith2:${live.id}:2:5`, sourceActorId: 'sith2', sourceCombatantId: 'cb-sith2', targetActorId: 't10',
       encounterId: live.id, createdRound: 2, createdTurn: 5, checkTotal: 30, willDefense: 10, state: 'active'
     }]);
@@ -270,7 +270,7 @@ try {
     unregister(); fail = false;
     // push the ledger past its 200-receipt bound with settled receipts that have NO pending trigger
     const filler = Array.from({ length: 230 }, (_, i) => ({ receiptId: `old-${i}`, actorId: t.id, state: 'finalized', spent: 1, requestId: `old-${i}` }));
-    setPath(t, 'flags.swse.forcePointLedger', { receipts: [ledger(t)[0], ...filler] });
+    setPath(t, 'flags.foundryvtt-swse.forcePointLedger', { receipts: [ledger(t)[0], ...filler] });
     live.round = 3;
     const extra = await spend(t);
     live.round = 2;
@@ -280,7 +280,7 @@ try {
   }
 
   // ===================== Decision C: eligibility is judged at the SPEND commit =====================
-  const marks = (t) => t.flags.swse.classFeatures.sithLord.temptation;
+  const marks = (t) => t.flags['foundryvtt-swse'].classFeatures.sithLord.temptation;
   const expireMarks = (t) => setPath(t, TEMPT, marks(t).map((m) => ({ ...m, state: 'expired' })));
   const withMark = (t, over = {}) => setPath(t, TEMPT, [...marks(t), {
     id: `sithX:${live.id}:${over.createdRound ?? 2}:${over.createdTurn ?? 5}`, sourceActorId: 'sithX', sourceCombatantId: 'cb-sithX',
@@ -690,7 +690,7 @@ try {
       const first = await withJump(14 * 24 * 60 * 60 * 1000, () => SithLordTemptationService.reconcileSpendTriggers());
       assert.equal(first.delivered, 1, `${kind}: reconnect delivers the owed consequence`);
       assert.equal(EVENTS(reloaded).length, 1);
-      assert.equal(reloaded.flags.swse.classFeatures.sithLord.temptation.every((m) => m.state === 'active'), true, 'reloading manufactured no elapsed game time');
+      assert.equal(reloaded.flags['foundryvtt-swse'].classFeatures.sithLord.temptation.every((m) => m.state === 'active'), true, 'reloading manufactured no elapsed game time');
       assert.equal(kind === 'force' ? reloaded.system.forcePoints.value : reloaded.system.destinyPoints.value, poolBefore, 'no re-charge');
       const again = await SithLordTemptationService.reconcileSpendTriggers();
       assert.equal(again.delivered, 0, 'a second reconcile does nothing');

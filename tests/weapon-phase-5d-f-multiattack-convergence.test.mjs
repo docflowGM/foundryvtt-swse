@@ -42,21 +42,21 @@ let step = 0;
 const ok = (label) => { step += 1; console.log(`  [${step}] ${label} OK`); };
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); a.filter = Array.prototype.filter.bind(a); return a; };
-const canonFeat = (slug) => ({ swse: { canonicalFeat: { identityKey: `feat::saga-edition-core-rulebook::p84::${slug}` } } });
+const canonFeat = (slug) => ({ 'foundryvtt-swse': { canonicalFeat: { identityKey: `feat::saga-edition-core-rulebook::p84::${slug}` } } });
 let uid = 0;
 const feat = (name, extra = {}) => ({ id: `f${++uid}`, type: 'feat', name, flags: extra.flags ?? {}, system: { ...(extra.system ?? {}) } });
 const choiceFeat = (slug, name, choice) => feat(name, { flags: canonFeat(slug), system: { slug, selectedChoice: choice } });
 const optionFeat = (name, optionId) => feat(name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)', 'Weapon Proficiency (Heavy Weapons)'].map((n) => feat(n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb-${name}`, name, type: 'weapon', system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = (opts = {}) => readyAllDirected(makeActorRaw(opts));
 const makeActorRaw = ({ feats = [], items = [], level = 6, type = 'character', flags = {} } = {}) => ({
-  id: 'a1', name: 'Tester', type, flags: { swse: flags }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+  id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': flags }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
   items: col([...PROF, ...feats, ...items]),
   system: { species: 'Human', size: 'Medium', bab: 6, level, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'advanced-melee', 'heavy-weapons'] },
 });
-const target = (o = {}) => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } }, ...o } });
+const target = (o = {}) => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } }, ...o } });
 const sel = (weapon, ctx = {}) => rt.shapeOfWeapon(weapon, ctx);
 
 // ---- 1: ordinary single attack unchanged ------------------------------------------------------------------------------------------------
@@ -436,7 +436,7 @@ const sel = (weapon, ctx = {}) => rt.shapeOfWeapon(weapon, ctx);
 // ---- 25: stock droid / NPC flat contracts unchanged ----------------------------------------------------------------------------------------
 {
   const droid = makeActor({ type: 'droid' });
-  const stock = { ...canon('weapon-blaster-pistol'), flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
+  const stock = { ...canon('weapon-blaster-pistol'), flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
   const c = resolveDamageComposition(droid, stock, {});
   if (c.flags?.stockDamageFormula) assert.equal(c.dice.base, c.flags.stockDamageFormula);
   assert.equal(c.dice.baseMultiplier, 1);

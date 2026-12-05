@@ -124,11 +124,10 @@ export function registerRiflemasterRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  const originalCollectAttackModifiers = CombatOptionResolver.collectAttackModifiers.bind(CombatOptionResolver);
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
-    const result = originalCollectAttackModifiers(actor, weapon, options);
+  CombatOptionResolver.registerAttackModifierMiddleware('riflemaster', (next, actor, weapon, options) => {
+    const result = next(actor, weapon, options);
     return applyRiflemaster(result, actor, weapon, options);
-  };
+  });
 }
 
 export default registerRiflemasterRuntimePatches;

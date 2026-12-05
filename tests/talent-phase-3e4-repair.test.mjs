@@ -1,3 +1,5 @@
+import '../tools/lib/certified-talent-pack-view.mjs'; // D-4: certification test evaluates the certified legacy view of the talent packs
+process.env.NODE_OPTIONS = ((process.env.NODE_OPTIONS ?? '') + ' --import=' + new URL('../tools/lib/certified-talent-pack-view.mjs', import.meta.url).href).trim(); // child verifiers inherit it
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';

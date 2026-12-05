@@ -8,7 +8,7 @@ export const REGISTRY_PATH = path.join(ROOT, 'data/weapons/canonical-weapon-regi
 export const registryData = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
 export const registry = new WeaponAuthorityRegistry(registryData);
 export const resolver = new WeaponRuntimeResolver(registry);
-export const stamped = (identityKey, extra = {}) => ({ name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey } } }, system: {}, ...extra });
+export const stamped = (identityKey, extra = {}) => ({ name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey } } }, system: {}, ...extra });
 export const feat = (name) => ({ type: 'feat', name });
 export const talent = (name) => ({ type: 'talent', name });
 export const actor = ({ feats = [], talents = [], species = '', groups = [] } = {}) => ({

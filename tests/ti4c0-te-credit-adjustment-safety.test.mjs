@@ -65,7 +65,10 @@ function install({ credits = 900, snapshot = 'ok', applyMode = 'ok', restore = '
   ActorEngine.applyMutationPlan = async (a, plan) => {
     probe.apply++;
     if (applyMode === 'throw-before-commit') throw new Error('plan validation failed');
-    a.system.credits = plan.set['system.credits'];                        // _applySetOps committed
+    for (const [k, v] of Object.entries(plan.set ?? {})) {                // _applySetOps committed every set path (credits AND the ledger entry), like the real plan
+      const parts = k.split('.'); let t = a; for (let i = 0; i < parts.length - 1; i++) t = (t[parts[i]] ??= {});
+      t[parts.at(-1)] = JSON.parse(JSON.stringify(v));
+    }
     if (applyMode === 'commit-then-throw') throw new Error('derived-data recompute failed');   // Phase 3 recalcAll
   };
 }

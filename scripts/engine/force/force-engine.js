@@ -5,7 +5,7 @@
 
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
-import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
+import { increaseDarkSideScore } from "/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js";
 
 export class ForceEngine {
   /**
@@ -41,24 +41,10 @@ export class ForceEngine {
    * Routes through ActorEngine for audit log + validation
    */
   static async gainDarkSidePoint(actor, reason = '') {
-    // Compute next value from canonical location
-    const newValue = DSPEngine.getNextValue(actor, 1);
-
-    // Audit log
-    const log = actor.system.dspLog || [];
-    log.push({
-      round: game.combat?.round || 0,
-      reason: reason,
-      timestamp: Date.now()
-    });
-
-    // Write to canonical location via ActorEngine
-    await ActorEngine.updateActor(actor, {
-      'system.darkSide.value': newValue,
-      'system.dspLog': log
-    });
-
-    return { dspCurrent: newValue, reason };
+    // F-FRC-004: the shared governed Dark Side Score writer (DSPEngine arithmetic + ActorEngine write + log entry). The former inline copy
+    // also pushed onto the live system.dspLog array in place before writing it.
+    const { after } = await increaseDarkSideScore(actor, 1, reason);
+    return { dspCurrent: after, reason };
   }
 
   /**

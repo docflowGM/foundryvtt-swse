@@ -32,7 +32,7 @@ test('registered manifest, generated pack taxonomy and store share one active ca
 test('runtime-ready source-backed Actor projection does not synthesize missing gameplay facts',()=>{
   let unknown=0,positive=0,zero=0,priced=0;
   for(const doc of all){
-    const source=doc.flags.swse.universalVehicleSource.source;
+    const source=doc.flags['foundryvtt-swse'].universalVehicleSource.source;
     assert.equal(doc.system.vehicleSourceEntryKey,source.identity.sourceEntryKey);
     assert.equal(getUniversalVehiclePackForCategory(source.classification.primaryCategory).name,doc.system.vehiclePackName);
     assert.equal(doc.system.vehicleBucket,doc.system.vehiclePackName.replace('vehicles-',''));
@@ -113,7 +113,7 @@ test('vehicle browser lists all 429 once, preserving same-name publication varia
   assert.equal(vulture.sourcePage,181);
   assert.equal(vulture.sourceBook,'Core Rulebook');
   const selected=await Browser.loadVehicleDocument(vulture);
-  assert.equal(selected.flags.swse.canonicalPublication.sourceEntryKey,vulture.sourceEntryKey);
+  assert.equal(selected.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey,vulture.sourceEntryKey);
   assert.equal(await Browser.loadVehicleIndex(),results);
 });
 

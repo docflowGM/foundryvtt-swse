@@ -22,7 +22,7 @@ test('canonical source never fabricates shields or attacks',()=>{
  for(const actor of actors){
   assert.deepEqual(actor.system.weapons,[]);
   assert.equal(actor.system.vehicleHasWeapons,false);
-  assert.equal(actor.flags.swse.canonicalPublication.foundryStockAttackTrusted,false);
+  assert.equal(actor.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted,false);
   assert.ok(!Object.hasOwn(actor.system,'stockSourceEntryKey'));
  }
  const yt=actors.find(x=>x.name==='Corellian YT-1300 Transport'&&x.system.sourcebook==='Core Rulebook');

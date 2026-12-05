@@ -12,7 +12,8 @@ const ndjson = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').split('\n'
 
 const ROUTES = jsonOf('data/mentor-survey/class-mentor-routes.json');
 const REGISTRY = jsonOf('data/dialogue/mentor_registry.json').mentors;
-const { MENTOR_PERSONALITIES } = await import(pathToFileURL(path.join(ROOT, 'scripts/mentor/mentor-personalities.js')).href);
+// F-MEN-010: cross-check against the LIVE runtime mentor table (MENTORS), not the unreachable mentor-personalities.js
+const { MENTORS } = await import(pathToFileURL(path.join(ROOT, 'scripts/engine/mentor/mentor-dialogues.data.js')).href);
 
 // Owner roster (Prestige Q6 handoff section 6; L1 v0.19 section A). Display names must match the registry.
 const FOUNDATION_ROSTER = { Jedi: 'Miraj', Noble: 'J0-N1', Scoundrel: "Ol' Salty", Scout: 'Lead', Soldier: 'Breach' };
@@ -60,20 +61,20 @@ test('SV-28 Melee Duelist/Kharjo is registered (previously missing) and its dial
   assert.equal(new Set(ids).size, ids.length, 'mentor_id values are unique');
 });
 
-test('SV-28 every routed Mentor has a registry dialogue file and agrees with MENTOR_PERSONALITIES', () => {
+test('SV-28 every routed Mentor has a registry dialogue file and agrees with the runtime MENTORS table', () => {
   const all = [...Object.values(ROUTES.foundation), ...Object.values(ROUTES.prestige)];
   for (const route of all) {
     const entry = REGISTRY[route.mentorRegistryKey];
     assert.ok(fs.existsSync(path.join(ROOT, entry.dialogue_path)), `${route.className}: ${entry.dialogue_path}`);
-    const personality = MENTOR_PERSONALITIES[route.className];
-    assert.ok(personality?.key, `${route.className} has a personality key`);
+    const personality = MENTORS[route.className];
+    assert.ok(personality?.name, `${route.className} has a runtime mentor`);
     // personality key and registry key refer to the same person: compare normalized forms
     const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
     const registryForms = [route.mentorRegistryKey, entry.display_name, ...(entry.aliases || [])].map(norm);
-    const pk = norm(personality.key);
+    const pk = norm(personality.name);
     assert.ok(
       registryForms.some((f) => f === pk || f.includes(pk)),
-      `${route.className}: personality "${personality.key}" vs registry "${route.mentorRegistryKey}"`,
+      `${route.className}: runtime mentor "${personality.name}" vs registry "${route.mentorRegistryKey}"`,
     );
   }
 });

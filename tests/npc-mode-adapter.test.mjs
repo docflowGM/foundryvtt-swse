@@ -73,7 +73,7 @@ function npcActor(overrides = {}) {
     system: {
       npcProfile: { kind: 'heroic', mode: 'play', sourceAuthority: 'statblock' }
     },
-    flags: { swse: { import: { raw: 'Some Statblock Text' } } }
+    flags: { 'foundryvtt-swse': { import: { raw: 'Some Statblock Text' } } }
   });
   assert.equal(resolveNpcCalculationMode(actor), 'statblock');
   assert.equal(isNpcStatblockMode(actor), true);
@@ -86,7 +86,7 @@ function npcActor(overrides = {}) {
 {
   const beastStatblock = npcActor({
     system: { npcProfile: { kind: 'beast' } },
-    flags: { swse: { beastData: { size: 'Large' } } }
+    flags: { 'foundryvtt-swse': { beastData: { size: 'Large' } } }
   });
   const mode = resolveNpcCalculationMode(beastStatblock);
   assert.ok(['statblock', 'progression', 'follower'].includes(mode), 'beast NPCs must still resolve to one of the three real calculationMode values');

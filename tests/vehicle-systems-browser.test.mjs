@@ -59,7 +59,7 @@ test('legacy system.weapons: a published vehicle carrying it is source-invalid (
   const { vehicle } = state();
   vehicle.system.weapons = [{ name: 'Legacy Gun', damage: '5d10' }];
   assert.equal(browse(vehicle), null, 'the existing authority invalidates the published source, so nothing is presented as installed');
-  const custom = { id: 'cv', type: 'vehicle', name: 'Skiff', isOwner: true, items: [], flags: { swse: {} }, system: { weapons: [{ name: 'Legacy Gun', damage: '5d10' }] } };
+  const custom = { id: 'cv', type: 'vehicle', name: 'Skiff', isOwner: true, items: [], flags: { 'foundryvtt-swse': {} }, system: { weapons: [{ name: 'Legacy Gun', damage: '5d10' }] } };
   const b = browse(custom);
   const legacy = b.entries.find((e) => e.key.startsWith('legacy:'));
   assert.equal(legacy.status.key, 'legacy'); assert.equal(legacy.category, 'weapon-blocked'); assert.equal(legacy.operations.length, 0); assert.match(legacy.notes.join(' '), /not installation evidence/);

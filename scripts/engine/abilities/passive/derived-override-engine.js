@@ -21,6 +21,7 @@
  * This adds Charisma modifier to Reflex Defense (if conditions met).
  */
 
+import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { ConditionEvaluator } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/condition-evaluator.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
@@ -181,20 +182,8 @@ export class DerivedOverrideEngine {
       return 0;
     }
 
-    // Try derived first (more accurate)
-    const derivedMod = actor?.system?.derived?.attributes?.[abilityKey]?.mod;
-    if (typeof derivedMod === 'number') {
-      return derivedMod;
-    }
-
-    // Fallback to base ability calculation
-    const ability = actor?.system?.attributes?.[abilityKey];
-    if (ability && typeof ability === 'object') {
-      const total = (ability.base || 10) + (ability.racial || 0) + (ability.enhancement || 0) + (ability.temp || 0);
-      return Math.floor((total - 10) / 2);
-    }
-
-    return 0;
+    // F-ABL-005: one canonical reader (derived modifier first, then the summed components) instead of a local score formula.
+    return SchemaAdapters.getAbilityMod(actor, abilityKey);
   }
 
   /**

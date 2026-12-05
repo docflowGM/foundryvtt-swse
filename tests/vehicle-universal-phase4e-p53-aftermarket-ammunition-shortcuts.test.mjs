@@ -21,7 +21,7 @@ async function ship() {
   world({ hull: 'frigate' });
   const w = await install('proton-torpedo-launcher', null, 'turret-1');
   const { vehicle, owner } = state();
-  return { vehicle, owner, w, installId: w.flags.swse.vehicleInstalledWeapon.installId };
+  return { vehicle, owner, w, installId: w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId };
 }
 const ledgerOf = (vehicle, installId) => readAftermarketLedgers(vehicle)[installId];
 

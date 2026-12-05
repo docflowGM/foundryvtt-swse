@@ -22,7 +22,7 @@ function digestMatches(record, expected) {
 
 /** Does this vehicle make ANY publication claim (flags or identity mirrors)? */
 export function claimsPublishedSource(vehicle) {
-  const swse = vehicle?.flags?.swse;
+  const swse = vehicle?.flags?.['foundryvtt-swse'];
   return Boolean(swse?.universalVehicleSource || swse?.canonicalPublication ||
     vehicle?.system?.vehicleSourceEntryKey || vehicle?.system?.vehicleSourcePrimaryCategory);
 }
@@ -65,7 +65,7 @@ export function collectSourceIdentityErrors({ sys = {}, canonical, universal }) 
 
 /** The verified publication record of a vehicle, or null (claims never fall back to legacy). */
 export function getVerifiedPublishedRecord(vehicle) {
-  const flags = vehicle?.flags?.swse;
+  const flags = vehicle?.flags?.['foundryvtt-swse'];
   if (!flags?.universalVehicleSource) return null;
   const errors = collectSourceIdentityErrors({
     sys: vehicle.system ?? {}, canonical: flags.canonicalPublication, universal: flags.universalVehicleSource
@@ -77,7 +77,7 @@ export function getVerifiedPublishedRecord(vehicle) {
 /* Update protection                                                   */
 /* ------------------------------------------------------------------ */
 
-const PROTECTED_FLAG_ROOTS = ['flags.swse.universalVehicleSource', 'flags.swse.canonicalPublication'];
+const PROTECTED_FLAG_ROOTS = ['flags.foundryvtt-swse.universalVehicleSource', 'flags.foundryvtt-swse.canonicalPublication'];
 // Legacy published-field mirrors (validated against the record at creation) are published
 // facts too: price, crew, passengers, cargo, consumables, hyperdrive, size, movement.
 const PROTECTED_SYSTEM = [

@@ -266,7 +266,7 @@ export class SWSEInitiative {
         actor,
         flavor: isTake10 ? `${actor.name} Takes 10 on Initiative!` : `${actor.name} Reacts!`,
         rollMode: options.rollMode || null,
-        flags: { swse: { rollType: 'initiative', checkMode: isTake10 ? 'take10' : 'roll' }, core: { initiativeRoll: true } },
+        flags: { 'foundryvtt-swse': { rollType: 'initiative', checkMode: isTake10 ? 'take10' : 'roll' }, core: { initiativeRoll: true } },
         context: {
           type: 'initiative',
           label: isTake10 ? 'Initiative — Take 10' : 'Initiative',

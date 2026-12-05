@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -69,7 +69,7 @@ try {
       restrictions: 'Power or technique only', expires: 'daily-rest-cycle'
     }] });
     assert.equal(ForcePointsService.authorizeSpend(a, rollContext('restricted')).valid, false);
-    assert.equal(a.flags.swse.bonusForcePoints.value, 1);
+    assert.equal(a.flags['foundryvtt-swse'].bonusForcePoints.value, 1);
     check('restricted bonus cannot pay unrelated roll and is not consumed');
   }
   {
@@ -87,11 +87,11 @@ try {
     assert.equal(receipt.normalSpent, 0);
     assert.equal(receipt.bonusEntriesSpent[0].id, 'bonus-1');
     assert.equal(a.system.forcePoints.value, 3);
-    assert.equal(a.flags.swse.bonusForcePoints.value, 0);
+    assert.equal(a.flags['foundryvtt-swse'].bonusForcePoints.value, 0);
     const refund = await ActorEngine.rollbackForcePointSpend(a, receipt);
     assert.equal(refund.rolledBack, true);
     assert.equal(a.system.forcePoints.value, 3);
-    assert.deepEqual(a.flags.swse.bonusForcePoints.entries, bonus);
+    assert.deepEqual(a.flags['foundryvtt-swse'].bonusForcePoints.entries, bonus);
     assert.equal((await ActorEngine.rollbackForcePointSpend(a, receipt)).rolledBack, false);
     check('spent bonus restored into exact entry even at normal FP cap, once only');
   }
@@ -102,7 +102,7 @@ try {
     const receipt = await ActorEngine.spendForcePoints(a, 1, rollContext('normal-while-bonus-limited'));
     assert.equal(receipt.normalSpent, 1);
     assert.equal(a.system.forcePoints.value, 0);
-    assert.equal(a.flags.swse.bonusForcePoints.entries[0].value, 1);
+    assert.equal(a.flags['foundryvtt-swse'].bonusForcePoints.entries[0].value, 1);
     assert.equal((await ActorEngine.rollbackForcePointSpend(a, receipt)).rolledBack, true);
     assert.equal(a.system.forcePoints.value, 1);
     check('unrelated restricted entry untouched while eligible normal FP is used');
@@ -117,7 +117,7 @@ try {
     assert.equal(decisions.filter(r => r.status === 'fulfilled').length, 1);
     assert.equal(decisions.filter(r => r.status === 'rejected').length, 1);
     assert.equal(a.system.forcePoints.value, 1);
-    assert.equal(a.flags.swse.forcePointLedger.receipts.filter(r => r.state === 'committed').length, 1);
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts.filter(r => r.state === 'committed').length, 1);
     check('two concurrent requests share one counted round allowance');
     game.combat.round = 2;
     assert.equal((await ActorEngine.spendForcePoints(a, 1, rollContext('new-round'))).spent, 1);
@@ -212,14 +212,14 @@ try {
       assert.equal(result.success, true);
       assert.equal(a.system.forcePoints.value, 1);
       assert.equal(a.items.get('owned-power').system.discarded, false, 'the canonical suite field is readied');
-      assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'finalized');
+      assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'finalized');
       assert.equal(deletedEffects, 0, 'recovery does not delete a maintained effect instance');
       failItemWrite = true;
       a = mkPowerActor();
       result = await ForceExecutor.recoverForcePowers(a, ['owned-power']);
       assert.equal(result.success, false);
       assert.equal(a.system.forcePoints.value, 2);
-      assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'rolled-back');
+      assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'rolled-back');
       check('recovery validates target before debit, finalizes on success, compensates rejected Item write');
     } finally {
       ActorEngine.updateEmbeddedDocuments = savedItemWrite;

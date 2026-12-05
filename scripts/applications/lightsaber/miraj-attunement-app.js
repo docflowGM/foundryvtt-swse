@@ -57,7 +57,7 @@ export class MirajAttunementApp extends BaseSWSEAppV2 {
       weapon: this.weapon,
       weaponName: this.weapon.name,
       hasForcePoint: ((this.actor.system?.resources?.forcePoints?.value ?? this.actor.system?.forcePoints?.value ?? 0) >= 1),
-      bladeColor: this.weapon.flags?.swse?.bladeColor || "blue",
+      bladeColor: this.weapon.flags?.['foundryvtt-swse']?.bladeColor || "blue",
       themeStyleInline: buildActorSheetThemeStyle(themeKey),
       motionStyleInline: buildActorSheetMotionStyle(motionStyle)
     };

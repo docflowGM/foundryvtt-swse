@@ -59,18 +59,70 @@
 
       <label class="swse-custom-roll-field swse-custom-roll-field--full">
         <span>{{localize 'SWSE.PlayerUI.CustomRoll.Visibility'}}</span>
-        <select name="rollMode">
+        <select name="rollMode" {{#if challenge.active}}disabled title="{{localize 'SWSE.PlayerUI.CustomRoll.VisibilityLocked'}}"{{/if}}>
           {{#each rollModeOptions}}
             <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
           {{/each}}
         </select>
       </label>
     </div>
+
+    <details class="swse-custom-roll-guided" data-guided-dice>
+      <summary>{{localize 'SWSE.PlayerUI.CustomRoll.Guided'}}</summary>
+      <div class="swse-custom-roll-grid">
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.Quantity'}}</span><input type="number" name="guidedQuantity" value="1" min="1" max="100" step="1"></label>
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.Die'}}</span>
+          <select name="guidedDie">{{#each guidedDice}}<option value="{{this}}" {{#if (eq this 20)}}selected{{/if}}>d{{this}}</option>{{/each}}</select></label>
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.KeepDrop'}}</span>
+          <select name="guidedKeepDrop">
+            <option value="">{{localize 'SWSE.PlayerUI.CustomRoll.KeepDropNone'}}</option>
+            <option value="keep:highest">{{localize 'SWSE.PlayerUI.CustomRoll.KeepHighest'}}</option>
+            <option value="keep:lowest">{{localize 'SWSE.PlayerUI.CustomRoll.KeepLowest'}}</option>
+            <option value="drop:highest">{{localize 'SWSE.PlayerUI.CustomRoll.DropHighest'}}</option>
+            <option value="drop:lowest">{{localize 'SWSE.PlayerUI.CustomRoll.DropLowest'}}</option>
+          </select></label>
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.KeepDropCount'}}</span><input type="number" name="guidedKeepDropCount" min="1" step="1"></label>
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.RerollOnce'}}</span><input type="number" name="guidedRerollOnce" step="1"></label>
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.RerollRepeat'}}</span><input type="number" name="guidedRerollRepeat" step="1"></label>
+        <label class="swse-custom-roll-field"><span>{{localize 'SWSE.PlayerUI.CustomRoll.SuccessAtLeast'}}</span><input type="number" name="guidedSuccess" step="1"></label>
+        <label class="swse-custom-roll-field swse-custom-roll-field--check"><input type="checkbox" name="guidedExplode"> <span>{{localize 'SWSE.PlayerUI.CustomRoll.Explode'}}</span></label>
+      </div>
+      <button type="button" class="swse-custom-roll-button secondary" data-action="build-guided">{{localize 'SWSE.PlayerUI.CustomRoll.BuildFormula'}}</button>
+    </details>
+
+    <p class="swse-custom-roll-preview" data-formula-preview aria-live="polite">
+      <span>{{localize 'SWSE.PlayerUI.CustomRoll.Effective'}}:</span> <code data-formula-preview-text>—</code>
+    </p>
+
+    <label class="swse-custom-roll-challenge-toggle">
+      <input type="checkbox" name="diceChallenge" {{#if challenge.active}}checked disabled{{/if}}>
+      <span>{{localize 'SWSE.PlayerUI.CustomRoll.DiceChallenge'}}</span>
+    </label>
+
+    {{#if challenge.show}}
+    <section class="swse-custom-roll-challenge" data-challenge-panel aria-live="polite">
+      <h3>{{challenge.title}} — {{localize 'SWSE.PlayerUI.CustomRoll.ChallengeRunning'}}: <strong data-challenge-total>{{challenge.total}}</strong>{{#if challenge.finished}} ({{localize 'SWSE.PlayerUI.CustomRoll.ChallengeFinished'}}){{/if}}</h3>
+      {{#if challenge.rounds.length}}
+      <table class="swse-custom-roll-challenge__history">
+        <thead><tr><th>#</th><th>{{localize 'SWSE.PlayerUI.CustomRoll.Formula'}}</th><th>Total</th><th>{{localize 'SWSE.PlayerUI.CustomRoll.ChallengeRunning'}}</th></tr></thead>
+        <tbody>{{#each challenge.rounds}}<tr><td>{{round}}</td><td>{{formula}}</td><td>{{total}}</td><td>{{cumulative}}</td></tr>{{/each}}</tbody>
+      </table>
+      {{/if}}
+      <div class="swse-custom-roll-challenge__actions">
+        {{#if challenge.active}}
+          <button type="button" class="swse-custom-roll-button secondary" data-action="cancel-pending">{{localize 'SWSE.PlayerUI.CustomRoll.CancelPending'}}</button>
+          <button type="button" class="swse-custom-roll-button secondary" data-action="finish-challenge">{{localize 'SWSE.PlayerUI.CustomRoll.FinishChallenge'}}</button>
+        {{else}}
+          <button type="button" class="swse-custom-roll-button secondary" data-action="new-challenge">{{localize 'SWSE.PlayerUI.CustomRoll.NewChallenge'}}</button>
+        {{/if}}
+      </div>
+    </section>
+    {{/if}}
   </section>
 
   <footer class="swse-custom-roll-dialog__footer">
     <button type="button" class="swse-custom-roll-button secondary" data-action="reset">{{localize 'SWSE.PlayerUI.CustomRoll.Reset'}}</button>
     <button type="button" class="swse-custom-roll-button ghost" data-action="cancel">{{localize 'SWSE.PlayerUI.CustomRoll.Close'}}</button>
-    <button type="submit" class="swse-custom-roll-button primary">{{localize 'SWSE.PlayerUI.CustomRoll.Roll'}}</button>
+    <button type="submit" class="swse-custom-roll-button primary" data-submit {{#if challenge.finished}}disabled{{/if}}>{{#if challenge.active}}{{localize 'SWSE.PlayerUI.CustomRoll.RollAndAdd'}}{{else}}{{localize 'SWSE.PlayerUI.CustomRoll.Roll'}}{{/if}}</button>
   </footer>
 </form>

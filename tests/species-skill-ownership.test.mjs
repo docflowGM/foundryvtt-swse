@@ -7,7 +7,7 @@ const { claimIndependentSkills, reconcileSpeciesGrant, MANIFEST_FLAG } =
 
 // Mirrors what ActorEngine.updateActor does with the payload before it is applied.
 function engineUpdate(actor, payload) {
-  const extra = claimIndependentSkills(actor.flags.swse.speciesGrantManifest, payload);
+  const extra = claimIndependentSkills(actor.flags['foundryvtt-swse'].speciesGrantManifest, payload);
   for (const [k, v] of Object.entries({ ...payload, ...(extra || {}) })) setPath(actor, k, v);
 }
 
@@ -15,7 +15,7 @@ function engineUpdate(actor, payload) {
 {
   const src = readFileSync(new URL('../scripts/governance/actor-engine/actor-engine.js', import.meta.url), 'utf8');
   const fn = src.slice(src.indexOf('async updateActor(actor, updateData, options = {}) {'));
-  assert.ok(fn.slice(0, 1800).includes('claimIndependentSkills(actor?.flags?.swse?.speciesGrantManifest, updateData)'));
+  assert.ok(fn.slice(0, 1800).includes("claimIndependentSkills(actor?.flags?.['foundryvtt-swse']?.speciesGrantManifest, updateData)"));
 }
 
 // ---- Unit: claim rule ----
@@ -32,12 +32,12 @@ assert.equal(claimIndependentSkills(null, { 'system.skills.climb.trained': true 
 {
   const actor = makeActor();
   await selectSpecies(actor, 'Anzati');
-  assert.deepEqual(actor.flags.swse.speciesGrantManifest.classSkills.sort(), ['stealth', 'survival']);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesGrantManifest.classSkills.sort(), ['stealth', 'survival']);
   assert.equal(actor.system.skills.stealth.classSkill, true);
 
   // The player later independently gains Stealth class-skill access (e.g. via a class or feat).
   engineUpdate(actor, { 'system.skills.stealth.classSkill': true });
-  assert.deepEqual(actor.flags.swse.speciesGrantManifest.classSkills, ['survival']);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesGrantManifest.classSkills, ['survival']);
 
   await selectSpecies(actor, 'Human');
   assert.equal(actor.system.skills.stealth.classSkill, true, 'independently acquired access survives the switch');
@@ -55,7 +55,7 @@ assert.equal(claimIndependentSkills(null, { 'system.skills.climb.trained': true 
   const actor = makeActor();
   await selectSpecies(actor, 'Shistavanen');                 // survival
   await selectSpecies(actor, 'Anzati');                      // stealth + survival (survival already true)
-  assert.deepEqual(actor.flags.swse.speciesGrantManifest.classSkills.sort(), ['stealth', 'survival']);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesGrantManifest.classSkills.sort(), ['stealth', 'survival']);
   engineUpdate(actor, { 'system.skills.survival.classSkill': true });
   await selectSpecies(actor, 'Human');
   assert.equal(actor.system.skills.survival.classSkill, true);

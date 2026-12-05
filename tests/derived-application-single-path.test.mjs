@@ -16,7 +16,7 @@ const ab = (b) => ({ base: b, racial: 0, enhancement: 0, temp: 0 });
 const mkSystem = (derived) => ({ attributes: { str: ab(10), dex: ab(14), con: ab(12), int: ab(10), wis: ab(10), cha: ab(10) }, level: 4, hp: { max: 30, value: 30 }, skills: {}, progression: {}, derived });
 function mkActor(id, derived) {
   const a = Object.create(SWSEV2BaseActor.prototype);
-  Object.assign(a, { id, name: id, type: 'character', _stats: { modifiedTime: 1000 }, items: [], effects: [], apps: {}, flags: { swse: {} } });
+  Object.assign(a, { id, name: id, type: 'character', _stats: { modifiedTime: 1000 }, items: [], effects: [], apps: {}, flags: { 'foundryvtt-swse': {} } });
   a.system = mkSystem(derived);
   a.getFlag = () => undefined;
   return a;

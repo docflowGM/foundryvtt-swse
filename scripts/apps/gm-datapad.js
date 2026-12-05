@@ -934,7 +934,7 @@ export class GMDatapad extends BaseSWSEAppV2 {
     const droidSystems = actor.system?.droidSystems ?? {};
     const system = actor.system ?? {};
     const flags = actor.flags ?? {};
-    const swseFlags = flags['foundryvtt-swse'] ?? flags.swse ?? {};
+    const swseFlags = flags['foundryvtt-swse'] ?? flags['foundryvtt-swse'] ?? {};
     const storeFlags = swseFlags.storeAcquisition ?? flags.storeAcquisition ?? {};
     const pendingFlags = swseFlags.pendingApproval ?? flags.pendingApproval ?? {};
     const candidates = [

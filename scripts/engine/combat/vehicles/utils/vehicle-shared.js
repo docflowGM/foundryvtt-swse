@@ -44,7 +44,7 @@ export function createVehicleCTEffect(step, originUUID = null) {
         { key: 'system.vehicle.speed', ...activeEffectChangeType('override'), value: 0 },
         { key: 'system.vehicle.operational', ...activeEffectChangeType('override'), value: false }
       ],
-      flags: { swse: { vehicleCT: step } }
+      flags: { 'foundryvtt-swse': { vehicleCT: step } }
     };
   }
 
@@ -56,7 +56,7 @@ export function createVehicleCTEffect(step, originUUID = null) {
     changes: [
       { key: 'system.vehicle.handling', ...activeEffectChangeType('add'), value: s.penalty }
     ],
-    flags: { swse: { vehicleCT: step } }
+    flags: { 'foundryvtt-swse': { vehicleCT: step } }
   };
 }
 

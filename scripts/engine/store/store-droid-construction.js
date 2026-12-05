@@ -129,7 +129,7 @@ export function buildCustomDroidActorData({ quote, name, approvalId, owner }) {
       },
       storeAcquisition: { source: STORE_DROID_APPROVAL_KIND, approvalId, quoteHash: quote.provenance.snapshotHash, costCredits: totalCost, ownerActorId: owner?.id ?? null, ownerActorName: owner?.name ?? null }
     },
-    flags: { swse: { storeDroidConstruction: { approvalId, quoteHash: quote.provenance.snapshotHash, totalCredits: totalCost, grants: quote.grants } } }
+    flags: { 'foundryvtt-swse': { storeDroidConstruction: { approvalId, quoteHash: quote.provenance.snapshotHash, totalCredits: totalCost, grants: quote.grants } } }
   };
 }
 

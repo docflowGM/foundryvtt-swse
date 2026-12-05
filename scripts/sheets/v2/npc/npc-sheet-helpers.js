@@ -78,7 +78,7 @@ function isPlaceholderNpcName(value) {
 }
 
 function getNpcBeastData(actor) {
-  return actor?.flags?.swse?.beastData
+  return actor?.flags?.['foundryvtt-swse']?.beastData
     ?? actor?.flags?.['foundryvtt-swse']?.beastData
     ?? actor?.system?.beastData
     ?? null;
@@ -167,7 +167,7 @@ function isFollowerNpcActor(actor, context = {}) {
   // TRUE — a positive match there is authoritative. Deliberately do NOT
   // short-circuit on a canonical FALSE: npc-mode-adapter.js's inferKind()
   // does not check system.progression?.isFollower, profile.legalProfile,
-  // context.npcKind, or the exact flags.swse.follower.isFollower /
+  // context.npcKind, or the exact flags.foundryvtt-swse.follower.isFollower /
   // flags['foundryvtt-swse'].isFollower keys the legacy chain below checks,
   // so a canonical "false" is not proof this actor isn't a follower by the
   // broader legacy definition — always fall through to the full chain in
@@ -182,13 +182,13 @@ function isFollowerNpcActor(actor, context = {}) {
     profile.kind === 'follower' ||
     profile.legalProfile === 'follower' ||
     context?.npcKind === 'follower' ||
-    actor?.flags?.swse?.follower?.isFollower === true ||
+    actor?.flags?.['foundryvtt-swse']?.follower?.isFollower === true ||
     actor?.getFlag?.('foundryvtt-swse', 'isFollower') === true
   );
 }
 
 function getFollowerSheetLevel(actor, context = {}) {
-  const ownerId = actor?.system?.npcProfile?.owner?.actorId || actor?.flags?.swse?.follower?.ownerId || null;
+  const ownerId = actor?.system?.npcProfile?.owner?.actorId || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId || null;
   const owner = ownerId ? game?.actors?.get?.(String(ownerId).replace(/^Actor\./, '')) : null;
   const ownerHeroicLevel = owner ? getHeroicLevel(owner) : 0;
   const contextLevel = Number(context?.ownerHeroicLevel ?? context?.followerSummary?.ownerHeroicLevel ?? 0) || 0;
@@ -689,8 +689,8 @@ async function buildNpcCombatActions(actor) {
 
     for (const item of actor?.items || []) {
       if (item?.type !== 'combat-action') continue;
-      const isActorAbility = item.flags?.swse?.isSpeciesAbility === true
-        || item.flags?.swse?.isActorAbility === true
+      const isActorAbility = item.flags?.['foundryvtt-swse']?.isSpeciesAbility === true
+        || item.flags?.['foundryvtt-swse']?.isActorAbility === true
         || item.system?.executionModel === 'actor-special-ability'
         || item.system?.executionModel === 'species-activated-ability';
       if (!isActorAbility) continue;
@@ -703,7 +703,7 @@ async function buildNpcCombatActions(actor) {
         notes: item.system?.description ?? item.system?.speciesAbility?.description ?? '',
         description: item.system?.description ?? item.system?.speciesAbility?.description ?? '',
         relatedSkills: item.system?.relatedSkills ?? [],
-        sourceName: item.flags?.swse?.sourceSpecies ?? item.flags?.swse?.sourceName ?? item.system?.specialAbility?.sourceName ?? 'Special Ability',
+        sourceName: item.flags?.['foundryvtt-swse']?.sourceSpecies ?? item.flags?.['foundryvtt-swse']?.sourceName ?? item.system?.specialAbility?.sourceName ?? 'Special Ability',
         executable: true,
         useLabel: 'Use'
       });
@@ -1112,7 +1112,6 @@ const NPC_SHEET_WRITABLE_EXACT_PATHS = new Set([
   'system.speed',
   'system.challengeLevel',
   'system.level',
-  'system.credits',
   'system.hp.value',
   'system.health.value',
   'system.conditionTrack.value',
@@ -1138,7 +1137,6 @@ const NPC_QUIET_FIELD_PATHS = new Set([
   'system.size',
   'system.speed',
   'system.challengeLevel',
-  'system.credits',
   'system.hp.value',
   'system.health.value',
   'system.conditionTrack.value',
@@ -1164,11 +1162,12 @@ const NPC_SHEET_BLOCKED_PREFIXES = [
   'system.npcProfile.legalReview.',
   'system.npcProfile.importAudit.',
   'system.npcProfile.normalization.',
-  'flags.swse.import.raw',
-  'flags.swse.beastData'
+  'flags.foundryvtt-swse.import.raw',
+  'flags.foundryvtt-swse.beastData'
 ];
 
 const NPC_SHEET_BLOCKED_EXACT_PATHS = new Set([
+  'system.credits',   // TransactionEngine-governed (owner ruling D-3); the NPC sheet routes a GM edit through applyGovernedCreditEdit
   'system.hp.max',
   'system.health.max',
   'system.bab',
@@ -1187,7 +1186,6 @@ const NPC_STATBLOCK_AUTHORITY_EXACT_PATHS = new Set([
   'system.challengeLevel',
   'system.cl',
   'system.level',
-  'system.credits',
   'system.hp.value',
   'system.hp.max',
   'system.hp.temp',

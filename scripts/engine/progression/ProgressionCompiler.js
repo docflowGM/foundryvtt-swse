@@ -20,7 +20,7 @@
  * Phase 2: Build intent from selections (compiler internal)
  * Phase 3: Validate (PrerequisiteChecker)
  * Phase 4: Resolve (compile delta)
- * Phase 5: Apply (ActorEngine.applyDelta)
+ * Phase 5: Apply (via ActorEngine.applyMutationPlan; applyDelta was retired under D-1)
  * Phase 6: Derive (prepareDerivedData)
  */
 

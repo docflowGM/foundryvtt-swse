@@ -23,7 +23,7 @@ const archetypes = json('data/archetypes.json').archetypes;
 const lookup = (id) => archetypes[id] || null;
 
 const item = (type, name, extra = {}) => ({ type, name, id: `id-${name}`, system: {}, flags: {}, ...extra });
-const rich = { items: [item('class', 'Soldier', { system: { level: 3 } }), item('feat', 'Point-Blank Shot', { flags: { swse: { canonicalFeat: { canonicalId: 'f1' } } } }), item('talent', 'Battle Analysis', { flags: { swse: { id: 't1' } } })], system: { skills: { useTheForce: { trained: true }, treatInjury: { trained: true } } } };
+const rich = { items: [item('class', 'Soldier', { system: { level: 3 } }), item('feat', 'Point-Blank Shot', { flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'f1' } } } }), item('talent', 'Battle Analysis', { flags: { 'foundryvtt-swse': { id: 't1' } } })], system: { skills: { useTheForce: { trained: true }, treatInjury: { trained: true } } } };
 const thin = { items: [item('class', 'Soldier', { system: { level: 1 } })], system: { skills: {} } };
 const goalEvents = (quote = 'I want to keep my companions safe.', lane = 'l1.long_term_ambition', target = { type: 'response_only', id: null }) => L.buildCompletionEvents({ payload: { surveyKind: 'l1', scopeId: 'soldier', definitionVersion: 1, contextRevision: 'x', answers: {} }, transactionId: 'c1', actorLevel: 1, completedAt: 'x', goals: [{ goalLane: lane, target, questionId: 'q5', optionId: 'o', quote }] });
 const start = (actor = rich, events = [], over = {}) => new M.MulticlassSurveyController({ pack, manifest, preview: true, archetypeLookup: lookup, ...over })

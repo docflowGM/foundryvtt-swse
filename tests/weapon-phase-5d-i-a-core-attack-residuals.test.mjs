@@ -47,25 +47,25 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -100,8 +100,8 @@ const corpus = JSON.parse(fs.readFileSync('data/canonical/weapons.json', 'utf8')
 const rec = (k) => corpus.identities.find((i) => i.identityKey === k);
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 const form = (identityKey, profileId = 'primary', extra = {}) => ({ weaponForm: { identityKey, profileId, ...extra } });
-const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
-const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
+const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
+const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
 const fx = (f) => Number(Function(`return ${String(f).replace(/^\s*1d20/, '0')}`)());
 const formulas = [];
 const origSafe = { RE: RollEngine.safeRoll, S: SWSERoll._safeRoll, W: globalThis.SWSE };
@@ -399,8 +399,8 @@ try {
   const sum = (c) => Object.values(c).reduce((a, b) => a + (Number(b) || 0), 0);
   const zero = makeActor({ items: [ranged('weapon-bow'), ranged('weapon-sling')] });
   const diff = (w, wz) => sum(strOf(w)) - sum(dmg(zero, wz).bonus.components);
-  assert.equal(diff(bow, zero.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'weapon-bow')), 2, 'Strength +2 applies to bow damage exactly once');
-  assert.equal(diff(sling, zero.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'weapon-sling')), 2, 'and to sling damage');
+  assert.equal(diff(bow, zero.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'weapon-bow')), 2, 'Strength +2 applies to bow damage exactly once');
+  assert.equal(diff(sling, zero.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'weapon-sling')), 2, 'and to sling damage');
   const zeroPistol = makeActor({ items: [ranged('weapon-blaster-pistol')] });
   assert.equal(sum(strOf(bp)) - sum(dmg(zeroPistol, zeroPistol.items.find((i) => i.type === 'weapon')).bonus.components), 0, 'an ordinary ranged weapon still gets no Strength damage');
   ok('bow and sling add the Strength modifier to damage once (CONSUMER_DEFECT: it was silently lost); other ranged weapons unchanged');
@@ -469,14 +469,14 @@ try {
   // the structured stun-setting facts above are still asserted.
   const swiftCount = () => spent.actions.filter((a) => a === 'swift').length;
   reset(); assert.equal(await attack(G, gl, { profileId: 'unarmed-stun' }), null); assert.equal(swiftCount(), 0, 'refused before the switch action is paid'); assert.equal(spent.rolls, 0);
-  assert.notEqual(gl.flags.swse.fireState?.settingProfile, 'unarmed-stun', 'nothing persisted by a refused attack');
+  assert.notEqual(gl.flags['foundryvtt-swse'].fireState?.settingProfile, 'unarmed-stun', 'nothing persisted by a refused attack');
   reset(); const prev = await computeFinalAttackComposition(G, gl, { profileId: 'unarmed-lethal' }); assert.deepEqual(prev.readiness.requiredActions, [], 'preview is non-mutating');
   ok('stun switch timing: the structured stun setting is intact; the worn Shockboxing Gloves are refused by the attack gate (EQ-003), paying and persisting nothing');
 
   // 23: a blaster pistol with an unpriced stun setting is untouched (no action, no state written)
   const bp = withAmmo('weapon-blaster-pistol', 50); const P = makeActor({ items: [bp] });
   assert.equal(rt.shapeOfWeapon(bp, {}).stunSetting.persistent, false);
-  reset(); assert.ok(await attack(P, bp, { damageMode: 'stun' })); assert.deepEqual(spent.actions, []); assert.deepEqual(Object.keys(bp.flags.swse?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), []);
+  reset(); assert.ok(await attack(P, bp, { damageMode: 'stun' })); assert.deepEqual(spent.actions, []); assert.deepEqual(Object.keys(bp.flags['foundryvtt-swse']?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), []);
   ok('a stun setting that costs no action is unchanged: nothing paid, nothing written');
 }
 
@@ -554,7 +554,7 @@ try {
 
   // 29: stock droid / NPC flat contracts keep precedence over every new damage term
   const droid = makeActor({ type: 'droid' });
-  const stock = { ...canon('weapon-pulse-wave-pistol'), flags: { swse: { canonicalWeapon: { identityKey: 'weapon-pulse-wave-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
+  const stock = { ...canon('weapon-pulse-wave-pistol'), flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-pulse-wave-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
   const sc = dmg(droid, stock, { rangeBand: 'pointBlank' });
   if (sc.flags?.stockDamageFormula) assert.equal(sc.dice.conditionalFlat, 0, 'a published flat contract does not receive the weapon\'s point-blank bonus');
   assert.equal(buildDamageFormula(sc).includes('rr'), false);
@@ -562,7 +562,7 @@ try {
 
   // 30: 5D-H prepared / brace, 5D-G fire state, 5D-F autofire survive: reload-after-each-shot still blocks the next shot; an autofire-only brace still costs two swifts
   const ew = withAmmo('weapon-e-web-missile-launcher', 20); const E = makeActor({ items: [ew] });
-  reset(); assert.ok(await attack(E, ew, {})); assert.equal(ew.flags.swse.fireState.needsReload, true);
+  reset(); assert.ok(await attack(E, ew, {})); assert.equal(ew.flags['foundryvtt-swse'].fireState.needsReload, true);
   reset(); assert.equal(await attack(E, ew, {}), null, '5D-G: awaiting reload'); assert.equal(spent.rolls, 0);
   const hab = withAmmo('weapon-heavy-assault-blaster', 50); const H = makeActor({ items: [hab] });
   reset(); formulas.length = 0; assert.ok((await SWSERoll.rollAutofire(H, ownAndReady(H, hab), { targets: [target()], skipFP: true, braced: true }))?.success); assert.deepEqual(spent.actions, ['swift', 'swift'], '5D-H brace: two swift actions');

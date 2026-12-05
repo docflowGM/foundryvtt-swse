@@ -54,21 +54,7 @@ export function registerDefenseFeatRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  if (ModifierEngine.__swseDefenseFeatRuntimePatched === true) return;
-  const original = ModifierEngine._getFeatModifiers?.bind(ModifierEngine);
-  if (typeof original !== 'function') {
-    SWSELogger.warn('[DefenseFeatRuntime] ModifierEngine._getFeatModifiers unavailable; defense feat runtime patch not installed');
-    return;
-  }
-
-  ModifierEngine._getFeatModifiers = function patchedGetFeatModifiers(actor) {
-    const base = asArray(original(actor));
-    return [
-      ...base,
-      ...collectStaticDefenseFeatModifiers(actor)
-    ];
-  };
-
+  ModifierEngine.registerFeatModifierContributor('defense-feats', collectStaticDefenseFeatModifiers);
   ModifierEngine.__swseDefenseFeatRuntimePatched = true;
   SWSELogger.log('[DefenseFeatRuntime] Runtime patches registered');
 }

@@ -16,7 +16,7 @@ const { getRangePenalty } = await import('/systems/foundryvtt-swse/scripts/engin
 const { registry } = await import('./helpers/weapon-runtime-fixture.mjs');
 rt.setSharedWeaponAuthorityRegistry(registry);
 
-const canon = (k) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', weaponCategory: 'ranged' } });
+const canon = (k) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', weaponCategory: 'ranged' } });
 const actor = { id: 'a1', type: 'character', items: [], flags: {}, system: {} };
 const runtimeOf = (k) => rt.resolveAttackWeaponRuntime(canon(k), {});
 const check = (k, o) => rt.assertAttackFormResolvable(runtimeOf(k), { actor, ...o });

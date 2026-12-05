@@ -38,12 +38,12 @@ function canSeeDefense(actor) {
 }
 
 function resolveTargetForChat(context = {}, flags = {}) {
-  const targetContext = context.targetContext ?? flags?.swse?.workflowContext?.targetContext ?? {};
+  const targetContext = context.targetContext ?? flags?.['foundryvtt-swse']?.workflowContext?.targetContext ?? {};
   return context.target?.actor
     ?? context.target
     ?? tokenActorFromId(targetContext.tokenId)
     ?? actorFromId(targetContext.actorId)
-    ?? actorFromId(flags?.swse?.workflowContext?.targetId)
+    ?? actorFromId(flags?.['foundryvtt-swse']?.workflowContext?.targetId)
     ?? actorFromId(context.targetId)
     ?? null;
 }
@@ -61,7 +61,7 @@ export function normalizeAttackChatPayload(payload = {}) {
   const roll = payload.roll;
   const natural = Number(d20Result(roll));
   const target = resolveTargetForChat(context, payload.flags ?? {});
-  const defenseType = context.targetContext?.defenseType || payload.flags?.swse?.workflowContext?.attack?.defense || context.targetDefense || 'reflex';
+  const defenseType = context.targetContext?.defenseType || payload.flags?.['foundryvtt-swse']?.workflowContext?.attack?.defense || context.targetDefense || 'reflex';
   const resolvedDefense = Number.isFinite(Number(context.dc)) ? Number(context.dc) : defenseValue(target, defenseType);
   const hiddenDefense = target && !canSeeDefense(target);
 
@@ -85,19 +85,19 @@ export function normalizeAttackChatPayload(payload = {}) {
           ? 'Miss'
           : (context.outcomeLabel || '');
 
-  const patchedWorkflow = foundry.utils.mergeObject({ ...(payload.flags?.swse?.workflowContext ?? {}) }, {
-    targetId: target?.id ?? payload.flags?.swse?.workflowContext?.targetId ?? null,
-    targetName: target?.name ?? payload.flags?.swse?.workflowContext?.targetName ?? '',
+  const patchedWorkflow = foundry.utils.mergeObject({ ...(payload.flags?.['foundryvtt-swse']?.workflowContext ?? {}) }, {
+    targetId: target?.id ?? payload.flags?.['foundryvtt-swse']?.workflowContext?.targetId ?? null,
+    targetName: target?.name ?? payload.flags?.['foundryvtt-swse']?.workflowContext?.targetName ?? '',
     isCritical,
     damage: {
-      ...(payload.flags?.swse?.workflowContext?.damage ?? {}),
+      ...(payload.flags?.['foundryvtt-swse']?.workflowContext?.damage ?? {}),
       hit: isHit,
       crit: isCritical,
       natural1: natural === 1,
       natural20: natural === 20
     },
     attack: {
-      ...(payload.flags?.swse?.workflowContext?.attack ?? {}),
+      ...(payload.flags?.['foundryvtt-swse']?.workflowContext?.attack ?? {}),
       defense: defenseType
     }
   }, { inplace: false, recursive: true });
@@ -126,8 +126,8 @@ export function normalizeAttackChatPayload(payload = {}) {
     context: patchedContext,
     flags: {
       ...(payload.flags ?? {}),
-      swse: {
-        ...(payload.flags?.swse ?? {}),
+      'foundryvtt-swse': {
+        ...(payload.flags?.['foundryvtt-swse'] ?? {}),
         workflowContext: patchedWorkflow
       }
     }

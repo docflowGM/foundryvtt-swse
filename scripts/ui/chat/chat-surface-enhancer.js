@@ -70,14 +70,14 @@ function hasPlainUpgradeableContent(root) {
 function shouldUpgradeDialogue(message, root) {
   if (!(root instanceof HTMLElement)) return false;
   if (!isDialogueStyle(message)) return false;
-  if (message?.flags?.swse?.dialogueCard || message?.flags?.swse?.holo || message?.flags?.swse?.holonetCard) return false;
+  if (message?.flags?.['foundryvtt-swse']?.dialogueCard || message?.flags?.['foundryvtt-swse']?.holo || message?.flags?.['foundryvtt-swse']?.holonetCard) return false;
   return hasPlainUpgradeableContent(root);
 }
 
 function shouldUpgradeOOC(message, root) {
   if (!(root instanceof HTMLElement)) return false;
   if (!isOOCStyle(message)) return false;
-  if (message?.flags?.swse?.dialogueCard || message?.flags?.swse?.oocCard || message?.flags?.swse?.holo || message?.flags?.swse?.holonetCard) return false;
+  if (message?.flags?.['foundryvtt-swse']?.dialogueCard || message?.flags?.['foundryvtt-swse']?.oocCard || message?.flags?.['foundryvtt-swse']?.holo || message?.flags?.['foundryvtt-swse']?.holonetCard) return false;
   return hasPlainUpgradeableContent(root);
 }
 

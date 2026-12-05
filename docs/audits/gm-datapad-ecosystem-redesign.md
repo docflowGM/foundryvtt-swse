@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** REVIEW LOG (holds verdicts and deferred tasks; never delete). Authoritative contract: B-GAL-galactic-profiles.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # GM Datapad Ecosystem Redesign — audit continuation
 
 Phase 0 through Ecosystem Redesign Phase 2 history (the Locations

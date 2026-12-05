@@ -72,13 +72,13 @@ export function applyChangesToCopy(source, changes) {
  * weapon row). A vehicle that is already invalid is not trapped: repairs remain possible.
  */
 /**
- * Does an Actor update touch flags.swse.vehicleEnvironment (its state or audit history) in ANY accepted shape?
- * Handles dotted keys at any depth, nested objects, parent-object updates (flags / flags.swse), and Foundry's
+ * Does an Actor update touch flags.foundryvtt-swse.vehicleEnvironment (its state or audit history) in ANY accepted shape?
+ * Handles dotted keys at any depth, nested objects, parent-object updates (flags / flags.foundryvtt-swse), and Foundry's
  * deletion (-=) and replacement (==) markers on any segment. Fail-closed: a parent deleted or replaced with a marker,
  * or any key that resolves to the environment path or beneath it, counts as touching it. A plain parent object merges,
  * so it touches only when it carries the next segment.
  */
-const ENV_PATH = ['flags', 'swse', 'vehicleEnvironment'];
+const ENV_PATH = ['flags', 'foundryvtt-swse', 'vehicleEnvironment'];
 const stripMarker = k => String(k).replace(/^(-=|==)/, '');
 const hasMarker = k => /^(-=|==)/.test(String(k));
 export function updateTouchesVehicleEnvironment(changes) {
@@ -103,7 +103,7 @@ export function updateTouchesVehicleEnvironment(changes) {
   return walk(changes, 0, false);
 }
 
-/** The vehicle operating environment is GM-adjudicated: only a GM user may change flags.swse.vehicleEnvironment. */
+/** The vehicle operating environment is GM-adjudicated: only a GM user may change flags.foundryvtt-swse.vehicleEnvironment. */
 export function guardVehicleEnvironment(actor, changes, _options, userId) {
   if (actor?.type !== 'vehicle') return undefined;
   if (!updateTouchesVehicleEnvironment(changes)) return undefined;
@@ -133,7 +133,7 @@ export function guardVehicleProvenance(actor, changes) {
 /* ------------------------------------------------------------------------------------------------------------------ */
 /* Shipyard-managed weapon Items are representations of sealed installations: their authority fields are not editable. */
 /* ------------------------------------------------------------------------------------------------------------------ */
-const PROTECTED_WEAPON_ITEM_PATHS = ['name', 'system.damage', 'system.vehicleMount', 'system.arc', 'flags.swse.vehicleInstalledWeapon', 'flags.swse.vehicleStockWeapon'];
+const PROTECTED_WEAPON_ITEM_PATHS = ['name', 'system.damage', 'system.vehicleMount', 'system.arc', 'flags.foundryvtt-swse.vehicleInstalledWeapon', 'flags.foundryvtt-swse.vehicleStockWeapon'];
 
 /** Every dotted path an update touches, with '-=' / '==' markers resolved to the key they act on. */
 function touchedPaths(changes, prefix = '', out = []) {

@@ -1425,7 +1425,8 @@ export class SWSEStore extends BaseSWSEAppV2 {
       btn.addEventListener('click', async () => {
         const item = this.itemsById.get(this.selectedProductId);
         if (!item || !this.actor) return;
-        const current = this.actor.getFlag('foundryvtt-swse', 'storeSavedForLater') || [];
+        // clone: never mutate the live flag array in place (Foundry diffing could then see no change)
+        const current = [...asArray(this.actor.getFlag('foundryvtt-swse', 'storeSavedForLater'))];
         const exists = current.some(entry => entry?.id === item.id);
         if (!exists) {
           current.push({
@@ -1775,7 +1776,7 @@ export class SWSEStore extends BaseSWSEAppV2 {
       add(storeI18n('SWSE.Store.Technical.Reflex'), sys.reflexDefense);
       add(storeI18n('SWSE.Store.Technical.Fortitude'), sys.fortitudeDefense);
       add(storeI18n('SWSE.Store.Technical.Will'), sys.willDefense);
-      add(storeI18n('SWSE.Store.Technical.Speed'), sys.speed || item.flags?.swse?.speedText || item.doc?.flags?.swse?.speedText);
+      add(storeI18n('SWSE.Store.Technical.Speed'), sys.speed || item.flags?.['foundryvtt-swse']?.speedText || item.doc?.flags?.['foundryvtt-swse']?.speedText);
       add(storeI18n('SWSE.Store.Technical.Perception'), sys.perception);
       const melee = Array.isArray(sys.attacks?.melee) ? sys.attacks.melee.map(a => `${a.name} ${a.damage ? `(${a.damage})` : ''}`.trim()).join(', ') : '';
       const ranged = Array.isArray(sys.attacks?.ranged) ? sys.attacks.ranged.map(a => `${a.name} ${a.damage ? `(${a.damage})` : ''}`.trim()).join(', ') : '';

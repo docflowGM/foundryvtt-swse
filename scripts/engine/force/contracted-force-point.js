@@ -117,7 +117,7 @@ export async function beginContractedForcePoint(actor, ref, context = {}, { labe
  * (never a client claim). Returns { id } usable as context.attackEvent, or null.
  */
 export function latestOwnAttackEvent(actor, { targetId = null, critical = false } = {}) {
-  const record = actor?.getFlag?.('swse', 'outgoingAttackEvents') ?? actor?.flags?.swse?.outgoingAttackEvents;
+  const record = actor?.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? actor?.flags?.['foundryvtt-swse']?.outgoingAttackEvents;
   const combat = globalThis.game?.combat;
   const events = Array.isArray(record?.events) ? record.events : [];
   for (let i = events.length - 1; i >= 0; i--) {
@@ -138,7 +138,7 @@ export function latestMeleeHitAgainst(actor) {
   let best = null;
   for (const attacker of attackers) {
     if (attacker.id === actor.id) continue;
-    const record = attacker.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker.flags?.swse?.outgoingAttackEvents;
+    const record = attacker.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker.flags?.['foundryvtt-swse']?.outgoingAttackEvents;
     for (const e of Array.isArray(record?.events) ? record.events : []) {
       if (e.defenderId !== actor.id || e.attackerId !== attacker.id || e.state !== 'pending' || e.hit !== true || e.attackType !== 'melee') continue;
       if (e.combatId !== combat.id || e.round !== combat.round) continue;

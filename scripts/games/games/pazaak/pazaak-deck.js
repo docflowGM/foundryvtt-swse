@@ -203,8 +203,22 @@ export function buildOpeningHand(sideDeckIds = []) {
     .map(cardId => ({ ...getPazaakSideCard(cardId), catalogId: cardId, instanceId: randomId('side'), source: 'side' }));
 }
 
+/**
+ * PZ-RD-009 (owner ruling 2026-11-29): an empty main deck is an INVALID state under the two-player rules (nine table slots per player
+ * cannot use up 40 cards). It is never repaired by silently building a replacement deck or discarding cards; it is an explicit error.
+ */
+export class PazaakDeckExhaustedError extends Error {
+  constructor(message = 'The Pazaak main deck is empty, which is an invalid state for a two-player match.', context = {}) {
+    super(message);
+    this.name = 'PazaakDeckExhaustedError';
+    this.code = 'PAZAAK_DECK_EXHAUSTED';
+    this.context = context;
+  }
+}
+
 export function drawMainCard(mainDeck = []) {
   const deck = Array.isArray(mainDeck) ? mainDeck.slice() : [];
-  const card = deck.shift() ?? buildPazaakMainDeck().shift();
+  if (!deck.length) throw new PazaakDeckExhaustedError();
+  const card = deck.shift();
   return { card, mainDeck: deck };
 }
