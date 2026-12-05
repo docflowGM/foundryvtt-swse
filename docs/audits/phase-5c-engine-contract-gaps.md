@@ -222,3 +222,58 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
   - The default `rollForcePoint` reason is `'boost'`, so adding a gate is not a safe drop-in: it would turn the common path to d6.
   - No caller that rolls Force Point dice for a non-qualifying adjustment was identified statically. The behavior is pinned and the
     certification is scoped. Follow-up: an owner-visible decision on which spend reasons qualify is needed before a gate can be added.
+
+## Resolution record — ECG-006 (owner ruling 2026-12-05; original entry above preserved unchanged)
+- **Ruling:** confirmed rules defect (Core Rulebook pp.85 and 146). A heroic character normally has one Second Wind per day; a nonheroic
+  character normally has none. The first Extra Second Wind selection gives a nonheroic character one use per day, and each further legal
+  selection adds one. The once-per-encounter limit is kept unless a separate rule explicitly changes it.
+
+  | Extra Second Wind selections | Heroic | Nonheroic |
+  | ---------------------------- | ------ | --------- |
+  | 0                            | 1      | 0         |
+  | 1                            | 2      | 1         |
+  | 2                            | 3      | 2         |
+  | 3                            | 4      | 3         |
+
+- **Approval:** APPROVED for a narrowly scoped correction by the **general architectural workstream**, which owns `SecondWindRules` and its
+  protected integration contracts. Heroic behavior is preserved.
+- **Requirements:**
+  1. Extend the existing Second Wind calculation with canonical heroic/nonheroic status.
+  2. Keep `calculateMaxUses`, `canUseSecondWind`, apply, reset and the progression preview consistent, derived from the same canonical
+     heroic-level information.
+  3. Do not decide heroic status from actor type alone: account for actual heroic levels and mixed heroic/nonheroic progression.
+  4. Keep the printed once-per-encounter rule.
+  5. Verify the optional web-enhancement mode separately. The ordinary feat's per-selection benefit must not be scaled by the alternate
+     base-use calculation.
+  6. Use the failure-first spec, expanded to the zero-feat nonheroic baseline and the relevant callers.
+  7. Advance the combat ratchet baseline only through the separately approved general-workstream procedure.
+- **Owner's two named limitations of the current `calculateMaxUses`:**
+  - It receives no heroic/nonheroic status.
+  - It enforces a minimum of one use, even for an actor that is not eligible.
+- **Spec expanded (feat workstream, 2026-12-05):** `tests/contract-gap-specs/ecg-006-extra-second-wind-nonheroic.spec.mjs` now covers:
+  - the full table above;
+  - mixed heroic/nonheroic progression on an `npc` actor (treated as heroic);
+  - a `character` actor with no heroic levels (treated as nonheroic);
+  - agreement between `canUseSecondWind` and the daily maximum;
+  - the encounter cap;
+  - web-enhancement heroic: base + 1 per selection.
+- **Unmet expectations today:**
+  - Nonheroic actors get 1 / 2 / 3 / 4 uses for 0–3 selections.
+  - A `character` actor with no heroic levels is treated as heroic, so `canUseSecondWind` allows its zero-selection Second Wind.
+  - Under the web-enhancement mode, one selection doubles the base (base 4 gives 8 instead of 5).
+  - Already satisfied: heroic counts, the mixed-progression profile, and `canUseSecondWind` for `npc` nonheroic actors.
+  - The guard `tests/feat-ecg006-spec-is-failure-first.test.mjs` pins the first unmet expectation (the nonheroic zero baseline).
+- **Status:** APPROVED — implementation pending (general workstream). Certification of Extra Second Wind stays PARTIAL (heroic, RAW base) until it lands.
+
+## Resource-family identity hardening (feat workstream, 2026-12-05, per owner review)
+- The non-repeatable dedupe in `MetaResourceFeatResolver` and `ForcePointFeatRules` now keys on the **canonical feat identityKey** through
+  the existing identity authority `scripts/utils/canonical-ability-identity.js` (new `canonicalFeatIdentity` and `distinctFeatInstances`).
+  No parallel identity registry was added.
+- Same-name feats from different publications stay distinct.
+- An item with no canonical identity (legacy or homebrew) falls back to its base name and is dropped when a canonical instance with the same
+  slug is present.
+- Covered in `tests/feat-m1c-resource-family.test.mjs`:
+  - a canonical record plus a legacy copy, in either order;
+  - two legacy copies;
+  - a synthetic second-publication identity;
+  - Force Boon: a canonical record plus a legacy copy.

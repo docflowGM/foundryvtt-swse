@@ -8,6 +8,7 @@
  * rows that have not been normalized yet.
  */
 
+import { distinctFeatInstances } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { modificationAttackRerollRules } from "/systems/foundryvtt-swse/scripts/engine/customization/modification-v2-runtime/modification-effects.js";
 import { isForcePowerItem } from "/systems/foundryvtt-swse/scripts/utils/item-classification.js";
@@ -102,15 +103,10 @@ function getForcePowerItems(actor) {
 
 // One contribution per feat identity for the non-repeatable resource families below (Force Boon, Toughness). A feat that cannot legally
 // be acquired twice (progression blocks the second selection as "Already owned") must not double its benefit when a duplicate record
-// reaches the resolver (owner ruling, Phase 5C review 3). Repeatable resource feats (Extra Second Wind) are NOT routed through this.
+// reaches the resolver (owner ruling, Phase 5C review 3). Identity = canonical feat identityKey (canonical-ability-identity.js), so
+// same-name feats from different publications stay distinct. Repeatable resource feats (Extra Second Wind) are NOT routed through this.
 function getDistinctFeatItems(actor) {
-  const seen = new Set();
-  return getActorFeatItems(actor).filter(item => {
-    const key = normalizeName(item?.name);
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  return distinctFeatInstances(getActorFeatItems(actor));
 }
 
 function getResourceRules(item, key) {

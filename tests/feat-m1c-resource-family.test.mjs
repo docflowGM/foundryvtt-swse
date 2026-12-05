@@ -75,6 +75,17 @@ assert.deepEqual([lvl.action, lvl.delta], ['adjust', 1], 'Toughness on level-up:
 const t = P.packFeat('Toughness').system.abilityMeta.modifiers;
 assert.ok(t.every((m) => m.target !== 'hp.max' || m.enabled === false), 'Toughness legacy flat hp.max modifier stays disabled (no double source)');
 
+// --- Identity for the dedupe: canonical feat identityKey (scripts/utils/canonical-ability-identity.js), not the display name.
+const withFeats = (feats, level = 4) => { const a = P.makeActor({ feats }); a.system.level = level; return a; };
+const legacy = (n) => { const f = P.packFeat(n); f.flags = {}; return f; };
+const otherPublication = (n) => { const f = P.packFeat(n); f.flags['foundryvtt-swse'].canonicalFeat = { ...f.flags['foundryvtt-swse'].canonicalFeat, identityKey: 'feat::synthetic-other-book::p1::' + n.toLowerCase().replace(/ /g, '-') }; return f; };
+assert.ok(P.packFeat('Toughness').flags['foundryvtt-swse'].canonicalFeat.identityKey.startsWith('feat::'), 'pack feats carry a canonical identityKey');
+assert.equal(M.getHitPointMaxBonus(withFeats([P.packFeat('Toughness'), legacy('Toughness')])), 4, 'canonical + legacy copy (no identity) of Toughness: counted once');
+assert.equal(M.getHitPointMaxBonus(withFeats([legacy('Toughness'), P.packFeat('Toughness')])), 4, 'legacy copy listed first: still counted once');
+assert.equal(M.getHitPointMaxBonus(withFeats([legacy('Toughness'), legacy('Toughness')])), 4, 'two legacy copies: base-name fallback counts once');
+assert.equal(M.getHitPointMaxBonus(withFeats([P.packFeat('Toughness'), otherPublication('Toughness')])), 8, 'same name, different canonical identity: distinct feats both count (synthetic fixture)');
+assert.equal(ForcePointsService.getMax(actor([], {}, 'Jedi')) + 3, (() => { const a = withFeats([P.packFeat('Force Boon'), legacy('Force Boon')]); a.items.push({ id: 'c1', type: 'class', name: 'Jedi', system: { level: 4 } }); return ForcePointsService.getMax(a); })(), 'Force Boon canonical + legacy copy: +3 once');
+
 // --- Repeatability guard: the per-identity dedupe in the FP-max and HP resolvers is only correct while every carrier is non-repeatable.
 const pack = fs.readFileSync(new URL('../packs/feats.db', import.meta.url), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 for (const r of pack) {

@@ -12705,7 +12705,7 @@
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "DEFECT_CONFIRMED",
-    "evidence": "Core Rulebook p.85: +1 Second Wind/day per selection, encounter cap kept, repeatable; nonheroic first selection grants 1/day. M1C: heroic 1/2/3 correct, cap kept; acquisition repeatability fixed (FeatEngine.repeatables). Nonheroic first selection yields 2: ECG-006, protected SecondWindRules"
+    "evidence": "Core Rulebook p.85: +1 Second Wind/day per selection, encounter cap kept, repeatable; nonheroic first selection grants 1/day. M1C: heroic 1/2/3 correct, cap kept; acquisition repeatability fixed (FeatEngine.repeatables). Nonheroic counts wrong (0/1/2/3 ruled; engine gives 1/2/3/4): ECG-006 APPROVED 2026-12-05 for the general workstream (protected SecondWindRules)"
    },
    "certification": {
     "rulesCorrectness": "FAIL",

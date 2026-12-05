@@ -4658,3 +4658,15 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation authority:** the owning V2 combat authority (CombatOptionResolver), through an approved contract extension owned by the
   general architectural workstream (ECG-004 stays open until then). No feat-specific arithmetic.
 - **Status:** RULED — implementation pending ECG-004. Failure-first spec: `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs`.
+
+## Owner ruling recorded — Extra Second Wind for nonheroic characters (2026-12-05; tracked as ECG-006)
+- **Rules domain:** feat / Second Wind · **Feature:** Extra Second Wind · **Source:** Saga Edition Core Rulebook p.85; Second Wind p.146.
+- **Ruling:** heroic characters normally have 1 Second Wind per day; nonheroic characters normally have 0. The first Extra Second Wind
+  selection gives a nonheroic character 1 per day, and each further selection adds 1.
+  - Heroic: 1 / 2 / 3 / 4 uses for 0 / 1 / 2 / 3 selections.
+  - Nonheroic: 0 / 1 / 2 / 3 uses for 0 / 1 / 2 / 3 selections.
+  - The once-per-encounter limit is kept.
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected `SecondWindRules`); see docs/audits/phase-5c-engine-contract-gaps.md ECG-006.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.

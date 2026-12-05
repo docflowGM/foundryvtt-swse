@@ -6,5 +6,5 @@ import { spawnSync } from 'node:child_process';
 const r = spawnSync(process.execPath, ['tests/contract-gap-specs/ecg-006-extra-second-wind-nonheroic.spec.mjs'], { encoding: 'utf8' });
 assert.notEqual(r.status, 0, 'ECG-006 spec unexpectedly passes: the change has landed; follow the steps in this file');
 assert.match(r.stderr, /AssertionError/, `spec fails by assertion, not by crash:\n${r.stderr.slice(0, 600)}`);
-assert.match(r.stderr, /nonheroic, first Extra Second Wind => 1/, 'spec fails at the nonheroic first selection');
+assert.match(r.stderr, /nonheroic, 0 Extra Second Wind => 0/, "spec fails at the nonheroic zero-selection baseline (first unmet expectation)");
 console.log('ECG-006 spec is failure-first OK');

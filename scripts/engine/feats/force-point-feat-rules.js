@@ -1,3 +1,4 @@
+import { distinctFeatInstances } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 
 function normalizeName(value) {
@@ -135,14 +136,12 @@ function isUseTheForceContext(context = {}) {
 export class ForcePointFeatRules {
   static getForcePointMaxBonus(actor) {
     let total = 0;
-    // One MAX_BONUS contribution per feat identity: Force Boon is not repeatable, so a duplicate record must not double it
+    // One MAX_BONUS contribution per canonical feat identity: Force Boon is not repeatable, so a duplicate record must not double it
     // (same rule as MetaResourceFeatResolver.getForcePointMaxBonus; ForcePointsService.getMax takes the larger of the two).
-    const countedFrom = new Map(); // feat identity -> the one item whose rules count
+    const counted = new Set(distinctFeatInstances(actorFeatItems(actor)).map((item) => item.id));
     for (const rule of collectResourceRules(actor, 'forcePoints')) {
       if (rule?.type !== 'MAX_BONUS') continue;
-      const identity = normalizeName(rule.sourceName);
-      if (!countedFrom.has(identity)) countedFrom.set(identity, rule.sourceId);
-      if (countedFrom.get(identity) !== rule.sourceId) continue;
+      if (!counted.has(rule.sourceId)) continue;
       const value = Number(rule.value ?? 0);
       if (Number.isFinite(value)) total += value;
     }
