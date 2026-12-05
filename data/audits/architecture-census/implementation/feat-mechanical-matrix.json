@@ -2675,7 +2675,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -3474,7 +3474,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -8593,7 +8593,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-010 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -27994,7 +27994,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -28025,7 +28025,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "feat-team-legacy-lifecycle.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29678,7 +29679,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-013 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-013 (secondary clause, deferred to its owning architecture). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -30797,7 +30798,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -30827,7 +30828,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "feat-team-legacy-lifecycle.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -39931,7 +39933,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -39962,7 +39964,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "feat-team-legacy-lifecycle.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -44175,7 +44178,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -44774,7 +44777,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -46238,7 +46241,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -46420,7 +46423,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-012 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-012 (secondary clause, deferred to its owning architecture). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -47784,6 +47787,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
+     "feat-team-legacy-lifecycle.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -48308,7 +48312,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-010 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {
@@ -48339,6 +48343,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
+     "feat-team-legacy-lifecycle.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -49352,7 +49357,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
+    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
     "problems": []
    },
    "certification": {

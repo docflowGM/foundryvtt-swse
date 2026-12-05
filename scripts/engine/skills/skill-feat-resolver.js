@@ -12,6 +12,7 @@ import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { canonicalFeatIdentity, canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
 
 const SKILL_ALIASES = Object.freeze({
   acrobatics: 'acrobatics',
@@ -269,13 +270,22 @@ export class SkillFeatResolver {
   static getSkillCheckBonuses(actor, skillKey, context = {}) {
     const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
     const bonuses = [];
+    // Lifecycle (Phase 5C): a feat identity that carries a TEAM_FEAT_SKILL_BONUS rule for this skill already includes the printed base +3, so a
+    // legacy embedded copy of the same feat (static +3 competence, pre-scaling shape) must not add it a second time.
+    const scaledTeam = this.collectTeamFeatSkillRules(actor, normalizedSkill);
+    const scaledTeamIdentities = new Set(scaledTeam.map(r => r.featIdentity));
+    const scaledTeamSlugs = new Set(scaledTeam.map(r => r.featSlug));
 
     for (const item of this.getSkillItems(actor)) {
       const rules = item?.system?.abilityMeta?.skillCheckBonuses;
       if (!Array.isArray(rules)) continue;
+      // An item without a canonical identity (pre-canonical legacy copy) is the same feat as a canonical instance with the same slug.
+      const supersededByTeamRule = item?.type === 'feat' && (scaledTeamIdentities.has(this.featIdentity(item))
+        || (!canonicalFeatIdentity(item) && scaledTeamSlugs.has(this.featSlug(item))));
 
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        if (supersededByTeamRule && rule.type === 'competence') continue;
         if (!this._ruleMatchesContext(rule, context, item)) continue;
 
         const value = this._resolveRuleValue(actor, rule);
@@ -304,14 +314,30 @@ export class SkillFeatResolver {
     };
   }
 
+  /** Feat identity for duplicate-grant control: the canonical identityKey, else the item name (legacy/homebrew copies). */
+  static featIdentity(item) {
+    return canonicalFeatIdentity(item) ?? `slug:${this.featSlug(item)}`;
+  }
+
+  static featSlug(item) {
+    return String(canonicalFeatSlug(item) ?? String(item?.name ?? '').replace(/\([^)]*\)/g, '')).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
   static collectTeamFeatSkillRules(actor, skillKey = null) {
     const rules = [];
+    const seen = new Set();
     for (const item of this.getSkillItems(actor)) {
       if (item?.type !== 'feat') continue;
+      const featIdentity = this.featIdentity(item);
       for (const rule of Array.isArray(item?.system?.abilityMeta?.rules) ? item.system.abilityMeta.rules : []) {
         if (rule?.type !== 'TEAM_FEAT_SKILL_BONUS') continue;
         if (skillKey && !this._ruleMatchesSkill(rule, skillKey)) continue;
-        rules.push({ ...rule, sourceId: item.id, sourceName: item.name });
+        // A non-repeatable feat counts once: duplicate embedded copies of the same identity grant the scaling bonus once.
+        const featSlug = this.featSlug(item);
+        const key = `${canonicalFeatIdentity(item) ? featIdentity : `slug:${featSlug}`}|${rule.id ?? ''}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rules.push({ ...rule, sourceId: item.id, sourceName: item.name, featIdentity, featSlug });
       }
     }
     return rules;

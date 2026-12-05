@@ -514,3 +514,29 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Required contract:** mounted state, a mount-attacked reaction trigger, and a defense-substitution input. This is cross-workstream (also
   needed by talents such as Bonded Mount).
 - **Decision authority:** project owner. **Resolution:** _pending_.
+
+## Resolution records — ECG-008 to ECG-013 (owner decisions 2026-12-05; original entries above preserved unchanged)
+- **ECG-008 — APPROVED** (general skill architecture). Only the highest applicable competence contribution applies (Skill Focus and team
+  feats). Preserve the derived calculation and other legitimate sources; no parallel skill engine; no special-casing of the 13 feat names.
+  - **Skill refactor addendum (same day):** this is a mandatory acceptance requirement for the upcoming V2 Skill Engine (see
+    `docs/audits/phase-5c-skill-feat-compatibility-contract.md`). A patch to the legacy `skills.js` is not required before the refactor.
+  - The 13 team feats stay PARTIALLY_CERTIFIED until it lands.
+- **ECG-009 — APPROVED** (general combat architecture). Narrow attack-context contract for whether the target occupies or is adjacent to the
+  attacker's fighting space:
+  - reuse existing attack-context and positioning authorities;
+  - keep player/GM-declared input distinct from verified token geometry;
+  - Point-Blank Range alone never activates Zero Range;
+  - keep its weapon restrictions and the ECG-004 non-stacking relationships.
+- **ECG-010 — DESIGN APPROVED; implementation needs contract review.** Base Take 10 restrictions and Stealth movement penalties must work
+  without the feats; source-backed failure-first cases and a minimal V2 contract proposal come first; no feat-specific skill calculations.
+  - **Under the skill refactor:** a V2 Skill Engine requirement (compatibility contract, capabilities 5 and 6).
+- **ECG-011 — DESIGN APPROVED; implementation needs contract review.** The base Aid Another action must resolve correctly before the
+  team-feat riders can be certified: eligibility, success, bonus, target association, and expiration or consumption. Medical Team's
+  healing rider stays distinct from ordinary check bonuses. Minimal architecture and tests come before any protected implementation.
+  - **Under the skill refactor:** the skill-check part is a V2 Skill Engine requirement (capability 7); the action part stays with the
+    action architecture.
+- **ECG-012 — DEFERRED to vehicle architecture.** No special collision system in the feat workstream. Vehicle architecture must first own an
+  Avoid Collision workflow that identifies the relevant pilots.
+- **ECG-013 — DEFERRED to mounted-combat architecture.** Mounted state, attack-triggered reactions and defense substitution need cross-domain
+  ownership. No talent changes and no separate mounted-combat authority in Phase 5C.
+- **Implementing commits:** _pending (owning workstreams)_.
