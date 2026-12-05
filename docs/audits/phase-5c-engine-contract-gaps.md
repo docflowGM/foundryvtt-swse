@@ -127,3 +127,52 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
 - **Impact:** the individual options are correct and pinned. Combined use is not certified. No change made.
 - ECG-004 owner note (2026-12-04): preliminary preference for non-stacking extra damage over mutual exclusion; not yet a ruling (see
   AUD-RQ-FEA-005). ECG-003 owner note: verify the published bonus-type and stacking semantics before any ModifierTypes change.
+
+## Resolution record — ECG-004 (owner ruling 2026-12-05; original entry preserved)
+- Rules meaning settled by AUD-RQ-FEA-005: in a non-stacking group, the greatest applicable extra-weapon-dice contribution applies. Penalties,
+  ammunition, aim, action costs and weapon-mode eligibility are unchanged; the feats are not made mutually exclusive.
+- **Owner:** the general architectural workstream implements an approved CombatOptionResolver contract extension (e.g. a declared non-stacking
+  group key read by the resolver). The feat workstream then declares the group on the canonical records.
+- **Spec:** `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs` (failure-first, outside the rolling runner) and its guard
+  `tests/feat-ecg004-spec-is-failure-first.test.mjs`.
+- **Status:** APPROVED — AWAITING GENERAL-WORKSTREAM IMPLEMENTATION.
+
+## Resolution record — ECG-003 (owner ruling 2026-12-05; original entry preserved)
+- **Approved direction:** preserve the printed `species` bonus descriptor by adding `species` as a typed modifier category (distinct from
+  `ModifierSource.SPECIES`). It goes through the general architectural workstream, subject to verifying how the canonical stacking authority
+  represents "same-descriptor bonuses do not stack" (dodge and qualifying circumstance bonuses excepted). The feat workstream does not touch
+  ModifierTypes or ModifierEngine.
+- **Sources confirmed by the owner:** Thick Skin (Rebellion Era Campaign Guide p.36): +2 species bonus to Fortitude, unconditional. Scion of Dorin
+  (p.35): +5 species bonus to Fortitude **against natural hazards only**. It must not be a permanent +5 Fortitude.
+- **Before integration:** audit every species-bonus consumer for double application or wrong stacking. Evidence:
+  `docs/audits/feat-ecg003-species-bonus-consumers.md`.
+- **Status:** APPROVED IN PRINCIPLE — AWAITING GENERAL-WORKSTREAM IMPLEMENTATION.
+
+## ECG-005 — Same-choice duplicates of a repeatable choice feat stack in calculation (Weapon Focus)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED for the protected consumer change (the rule itself was ruled 2026-12-05).
+  Execution/lifecycle defect; the Weapon Focus certification is limited to validly acquired, non-duplicate selections.
+- **Rule (owner ruling 2026-12-05, Core Rulebook p.89):** Weapon Focus repeats only for different weapons or groups, and the benefits do
+  not stack. Acquisition legality and calculation correctness are separate duties: a benefit that cannot be acquired twice must not be
+  applied twice when duplicate records reach the engine.
+- **Evidence (offline, real resolver + production middleware):**
+  - Two Weapon Focus (Pistols) records give +2. A data-driven record plus a legacy copy of the same choice also gives +2.
+  - Different selections are independent (correct).
+  - Acquisition rejects the duplicate (`FeatChoiceResolver.isDuplicateChoice`), but a GM grant, an import or unexpected item state bypasses it.
+- **Feat-side investigation (no sanctioned path):**
+  - `collectModifierRollBonuses` (protected) runs per item and adds a flat `attackBonus`. The fields it reads are enabled, predicates,
+    value, target, description, type and priority; none can deduplicate across items, and an untyped attack bonus is not routed through
+    typed stacking.
+  - Correcting it from the feat side would need one of three things, none of them allowed:
+    - **A new middleware registration:** forbidden by the ratchet.
+    - **Feat-specific arithmetic in an existing feat middleware (subtracting the excess):** forbidden; it is a feat-specific branch in combat math.
+    - **A normalization hook that disables duplicate items' modifiers:** this mutates actor data instead of fixing the contribution boundary, and it misses records that already exist.
+  - Changing global untyped stacking is excluded by the ruling.
+- **Proposed smallest consumer change (general workstream):** at the roll-path modifier reader, deduplicate contributions carrying
+  `attack.weapon-matches-selected-choice` by (canonical feat identity, canonical selected-choice key). The legacy
+  `ScopedCombatFeatResolver` Weapon Focus branch takes part in the same dedupe, so a data-driven record and a legacy copy of the same choice
+  give +1. Untyped stacking elsewhere is unchanged.
+- **Spec:** `tests/contract-gap-specs/ecg-005-weapon-focus-same-choice-non-stacking.spec.mjs` (failure-first) and its guard
+  `tests/feat-ecg005-spec-is-failure-first.test.mjs`.
+- **Audit candidates (not probed in this batch):** Skill Focus is the other repeatable choice feat with a numeric benefit (+5). It is read by a
+  different consumer (its shipped modifier has no target) and needs the same same-choice check before certification.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.

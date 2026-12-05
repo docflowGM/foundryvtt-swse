@@ -845,18 +845,18 @@
    "PARTIAL_UNCONSUMED_DECLARATION": 79
   },
   "byVerification": {
-   "CONSISTENT_WITH_PRINT": 12,
+   "CONSISTENT_WITH_PRINT": 11,
    "DEFECT_CODE_TRACED": 1,
-   "DEFECT_CONFIRMED": 1,
+   "DEFECT_CONFIRMED": 7,
    "DUPLICATE_HARMLESS": 1,
-   "RULES_QUESTION": 5,
-   "UNVERIFIED": 333
+   "RULES_QUESTION": 1,
+   "UNVERIFIED": 332
   },
   "certification": {
-   "rulesPassProvisional": 13,
+   "rulesPassProvisional": 12,
    "schemaFailStatic": 229,
    "schemaPassStatic": 116,
-   "executionFail": 2,
+   "executionFail": 8,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
@@ -5327,13 +5327,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "RULES_QUESTION",
-    "evidence": "Core Rulebook: -5 attack, +2 dice, autofire; pack rule matches alone. Combined with Rapid Shot gives -7/+3 dice (print: extra damage does not stack): AUD-RQ-FEA-005 / ECG-004; ammo and Str clauses FOUNDRY_TEST_REQUIRED"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "Core Rulebook: -5 attack, +2 dice, autofire; alone matches. Owner ruling AUD-RQ-FEA-005 (2026-12-05): only the greatest applicable extra-dice contribution in a non-stacking group applies; combined probes currently stack. Fix owned by the general workstream (ECG-004; spec tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs). Joint declaration with Rapid Shot needs attack-declaration/ammunition validation (not assumed legal)"
    },
    "certification": {
-    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
+    "rulesCorrectness": "FAIL",
     "schemaCompliance": "FAIL_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -8346,13 +8346,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "RULES_QUESTION",
-    "evidence": "Core Rulebook p.84: after aiming, +1 weapon die; alone matches once (M1C test, with production middleware). Non-stacking with Rapid Shot/Burst Fire not enforced: AUD-RQ-FEA-005 / ECG-004"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "Core Rulebook p.84: after aiming, +1 weapon die; alone matches. Owner ruling AUD-RQ-FEA-005 (2026-12-05): only the greatest applicable extra-dice contribution in a non-stacking group applies; combined probes currently stack. Fix owned by the general workstream (ECG-004; spec tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs)"
    },
    "certification": {
-    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
+    "rulesCorrectness": "FAIL",
     "schemaCompliance": "PASS_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -24138,13 +24138,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "UNVERIFIED",
-    "evidence": "no printed-text comparison or execution proof performed for this feat"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "Alone +1 weapon die (probe). Rapid Strike + Mighty Swing gives +2 dice. Owner ruling AUD-RQ-FEA-005 (2026-12-05): only the greatest applicable extra-dice contribution in a non-stacking group applies; combined probes currently stack. Fix owned by the general workstream (ECG-004; spec tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs). Swift-action cost not certified"
    },
    "certification": {
-    "rulesCorrectness": "UNVERIFIED",
+    "rulesCorrectness": "FAIL",
     "schemaCompliance": "FAIL_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -24189,7 +24189,7 @@
    "dispositionStatus": "PROPOSED",
    "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
-   "rulesVerification": "UNVERIFIED"
+   "rulesVerification": "PARTIAL_SEE_VERIFICATION"
   },
   {
    "canonicalId": "99b2114bb2fbc209",
@@ -29597,13 +29597,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "RULES_QUESTION",
-    "evidence": "Core Rulebook p.88: -2 attack, +1 die; alone matches (M1C test). Printed non-stacking with Deadeye/Burst Fire extra damage is not enforced (combined probes stack): AUD-RQ-FEA-005 / ECG-004. Str<13 and ammo clauses FOUNDRY_TEST_REQUIRED"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "Core Rulebook p.88: -2 attack, +1 die; alone matches. Owner ruling AUD-RQ-FEA-005 (2026-12-05): only the greatest applicable extra-dice contribution in a non-stacking group applies; combined probes currently stack. Fix owned by the general workstream (ECG-004; spec tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs). Str<13 and ammo clauses FOUNDRY_TEST_REQUIRED"
    },
    "certification": {
-    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
+    "rulesCorrectness": "FAIL",
     "schemaCompliance": "PASS_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -29712,13 +29712,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "RULES_QUESTION",
-    "evidence": "Core Rulebook p.88: -2 attack, +1 die; alone matches (M1C test). Printed non-stacking with Mighty Swing not enforced: AUD-RQ-FEA-005 / ECG-004"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "Core Rulebook p.88: -2 attack, +1 die; alone matches. Rapid Strike + Mighty Swing gives +2 dice. Owner ruling AUD-RQ-FEA-005 (2026-12-05): only the greatest applicable extra-dice contribution in a non-stacking group applies; combined probes currently stack. Fix owned by the general workstream (ECG-004; spec tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs)"
    },
    "certification": {
-    "rulesCorrectness": "DEFERRED_RULES_REVIEW",
+    "rulesCorrectness": "FAIL",
     "schemaCompliance": "PASS_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
@@ -41113,13 +41113,13 @@
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
-    "status": "CONSISTENT_WITH_PRINT",
-    "evidence": "Core Rulebook p.89: +1 attack with the chosen group; repeatable for different selections; same selection does not stack. M1C: single typed applicator (scoped fallback silent for data-driven records), different selections independent; same-selection duplicates rejected at acquisition by FeatChoiceResolver.isDuplicateChoice"
+    "status": "DEFECT_CONFIRMED",
+    "evidence": "Core Rulebook p.89: +1 attack with the chosen group; repeatable for different selections; benefits do not stack. M1C: legal selections correct (single typed applicator, independent groups, duplicate choice rejected at acquisition). Duplicate same-choice records reaching the engine give +2 (owner ruling 2026-12-05: must be +1): ECG-005, protected consumer change"
    },
    "certification": {
-    "rulesCorrectness": "PASS_PROVISIONAL_OCR",
+    "rulesCorrectness": "FAIL",
     "schemaCompliance": "PASS_STATIC",
-    "executionCorrectness": "UNVERIFIED",
+    "executionCorrectness": "FAIL",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"

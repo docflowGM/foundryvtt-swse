@@ -4643,3 +4643,18 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 The project owner's preliminary preference is option (b): the extra damage does not stack, and the attack options are not automatically
 mutually exclusive, because the printed wording is about the extra damage. The owner asked that the complete printed text and the
 action-economy implications be checked before this becomes an implementation ruling. Status remains `DEFERRED_RULES_REVIEW`; Resolution is blank.
+
+## Resolution record — AUD-RQ-FEA-005 (owner ruling 2026-12-05; original entry and owner note above preserved unchanged)
+- **Ruling (approved interpretation):** the printed non-stacking clauses apply to the **extra damage**, not to selecting or owning the
+  feats. When several otherwise-eligible effects in a mutually non-stacking group apply to one attack, **only the greatest applicable
+  extra-weapon-dice contribution** applies.
+  - Groups: Rapid Shot / Deadeye / Burst Fire (Core pp.82, 84, 88), and Rapid Strike / Mighty Swing.
+  - Examples: Rapid Shot + Deadeye gives +1 die (not +2); Rapid Shot + Burst Fire gives +2 dice (not +3); Rapid Strike + Mighty Swing gives
+    +1 die (not +2).
+- **Not waived:** attack penalties, ammunition expenditure, aiming requirements, action costs and weapon-mode restrictions each keep their own
+  eligibility checks. The feats are **not** made mutually exclusive.
+- **Also not assumed:** incompatible firing modes are not automatically permitted together. For example, Rapid Shot and Burst Fire describe
+  different ammunition behavior, so using both at once must be validated against the attack declaration and the ammunition rules.
+- **Implementation authority:** the owning V2 combat authority (CombatOptionResolver), through an approved contract extension owned by the
+  general architectural workstream (ECG-004 stays open until then). No feat-specific arithmetic.
+- **Status:** RULED — implementation pending ECG-004. Failure-first spec: `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs`.

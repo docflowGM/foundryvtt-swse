@@ -38,7 +38,7 @@ assert.deepEqual(roll(['Deadeye'], R, ['deadeye']), bR, 'Deadeye: requires aim')
 assert.deepEqual(roll(['Rapid Strike'], M, ['rapidStrike']), { atk: bM.atk - 2, dmg: '2d6 + 1d6 + 5' }, 'Rapid Strike alone: -2, +1 die');
 assert.deepEqual(roll(['Improved Disarm'], M, ['improvedDisarm'], { maneuver: 'disarm' }).atk, bM.atk + 5, 'Improved Disarm: +5 to disarm');
 assert.deepEqual(roll(['Improved Disarm'], M, ['improvedDisarm']).atk, bM.atk, 'Improved Disarm: only when disarming');
-assert.equal(roll(['Rapid Shot', 'Deadeye'], R, ['rapidShot', 'deadeye'], { aim: true }).dmg, '3d6 + 2d6 + 3', 'ECG-004 / AUD-RQ-FEA-005: Rapid Shot + Deadeye extra dice currently stack (print: they do not)');
+assert.equal(roll(['Rapid Shot', 'Deadeye'], R, ['rapidShot', 'deadeye'], { aim: true }).dmg, '3d6 + 2d6 + 3', 'DEFECT ECG-004 (ruling AUD-RQ-FEA-005: greatest extra dice only => +1d6): Rapid Shot + Deadeye currently stack');
 
 // The live normalization hook leaves the shipped records untouched (no second ATTACK_OPTION; execution model unchanged).
 const writes = [];

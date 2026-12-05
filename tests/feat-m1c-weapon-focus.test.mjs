@@ -34,6 +34,7 @@ const candidate = { ...wf(), id: 'new', name: 'Weapon Focus' };
 assert.equal(FeatChoiceResolver.getChoiceMeta(candidate)?.repeatable, true, 'shipped record is repeatable');
 assert.equal(FeatChoiceResolver.isDuplicateChoice(actor, candidate, 'Pistols'), true, 'a second Weapon Focus (Pistols) is rejected');
 assert.equal(FeatChoiceResolver.isDuplicateChoice(actor, candidate, 'Rifles'), false, 'a different selection is allowed');
-// Pinned: a FORCED duplicate (bypassing acquisition validation) is summed by the calculation.
+// DEFECT (ECG-005, owner ruling 2026-12-05: must be +1): a FORCED duplicate (bypassing acquisition validation) is summed by the calculation.
+// Pinned so the general-workstream fix is visible; the failure-first spec is tests/contract-gap-specs/ecg-005-weapon-focus-same-choice-non-stacking.spec.mjs.
 assert.equal(atk([wf('Pistols'), wf('Pistols')], pistol), base + 2, 'forced same-selection duplicate stacks in calculation (acquisition prevents it)');
 console.log('M1C Weapon Focus OK');

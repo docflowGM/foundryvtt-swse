@@ -168,7 +168,7 @@
       "expected": "+1 attack with the selected weapon group or exotic weapon, applied once; separate selections apply to their own groups (Core Rulebook p.89)",
       "test": "feat-m1c-weapon-focus.test.mjs",
       "certifiedIn": "M1C",
-      "scope": "same-selection non-stacking is enforced at acquisition (FeatChoiceResolver.isDuplicateChoice); a forced duplicate would stack in calculation",
+      "scope": "PARTIAL: validly acquired, non-duplicate selections only. Same-selection duplicates are rejected at acquisition (FeatChoiceResolver.isDuplicateChoice), but duplicate records reaching the engine still give +2: unresolved execution/lifecycle defect ECG-005 (owner ruling 2026-12-05)",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "choice selection in chargen/level-up, attack dialog roll in a live world, actor reload"
     }
