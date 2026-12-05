@@ -176,3 +176,49 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
 - **Audit candidates (not probed in this batch):** Skill Focus is the other repeatable choice feat with a numeric benefit (+5). It is read by a
   different consumer (its shipped modifier has no target) and needs the same same-choice check before certification.
 - **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-006 — Second Wind max-use calculation has no nonheroic input (Extra Second Wind) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/SecondWindRules.js`). Technical defect against an
+  established printed rule; no rules adjudication requested.
+- **Rule (Saga Edition Core Rulebook p.85, canonicalRulesShape):**
+  - +1 Second Wind per day per selection, and the once-per-encounter limit is kept.
+  - "A nonheroic character taking this feat for the first time gains one second wind per day."
+  - Repeatable; each selection adds another daily Second Wind.
+- **Evidence (offline, real resolver):**
+  - `MetaResourceFeatResolver.getSecondWindRules` returns `extraUseMultiplier` 1 per copy.
+  - `SecondWindRules.calculateMaxUses(conMod, fortClassBonus, featRules, hasToughAsNails)` returns base + base × multiplier. It has no
+    heroic or nonheroic input.
+  - Heroic results are correct: 1 / 2 / 3 uses for 0 / 1 / 2 copies; the encounter cap is retained; with the Tough as Nails talent the
+    result is 3.
+  - A nonheroic actor with one copy gets 2 uses; the printed rule gives 1. `canUseSecondWind` does let that actor use Second Wind once it
+    has the feat, which is correct.
+- **Why not feat-side:** the fix needs two things, and neither is allowed:
+  - **A heroic/nonheroic classification in the resolver.** `SecondWindRules.canUseSecondWind` already owns that classification, so this
+    would create a parallel predicate.
+  - **A new rule field meaning "the first selection grants eligibility only".** That would be a schema extension: a new contract.
+- **Proposed smallest change (general workstream):** let `calculateMaxUses` (or its three callers, through `readInputs`) know whether the
+  actor is nonheroic. For a nonheroic actor, the first `EXTRA_DAILY_USE_MULTIPLIER` selection grants one daily use and does not add one.
+  All three callers must agree: damage-condition-orchestration apply, damage-condition-orchestration reset, and the progression mannequin.
+- **Spec:** `tests/contract-gap-specs/ecg-006-extra-second-wind-nonheroic.spec.mjs` (failure-first; the expected values are the contract and
+  the call shape may follow the chosen fix site) plus its guard `tests/feat-ecg006-spec-is-failure-first.test.mjs`. The current behavior is
+  pinned in `tests/feat-m1c-resource-family.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## Resource family (M1C, 2026-12-05) — feat-side fixes and observations (not engine-contract gaps)
+- **Duplicate non-repeatable records:** Force Boon and Toughness are not repeatable. Progression blocks a second pick with "Already owned"
+  (`FeatEngine.repeatables`), but a duplicate record still doubled the benefit: +6 Force Points, and +2 HP per level.
+  - The feat-side resolvers are NOT protected: `MetaResourceFeatResolver.getForcePointMaxBonus` / `getHitPointMaxBonus` and
+    `ForcePointFeatRules.getForcePointMaxBonus`. They now count one contribution per feat identity. This applies the owner's
+    review-3 principle.
+  - A rolling test asserts that every pack carrier of a deduplicated rule type is non-repeatable.
+  - Runtime effect: an actor that already holds duplicate Toughness records gets a negative ledger delta on its next `ActorEngine.recomputeHP`.
+- **Extra Second Wind acquisition:** the feat is printed repeatable, but `FeatEngine.repeatables` omitted it, so the progression feat step
+  blocked a second selection as "Already owned". It is now added to the list, an established-rule fix.
+- **Strong in the Force context gate (observation):** the printed rule limits d8 Force Point dice to adjusting an attack roll, skill check or
+  ability check. The die-size path is not context-gated:
+  - `MetaResourceFeatResolver.getForcePointDieSize` ignores the context.
+  - The pack record carries no `appliesTo`.
+  - Both resolvers have a name fallback.
+  - The default `rollForcePoint` reason is `'boost'`, so adding a gate is not a safe drop-in: it would turn the common path to d6.
+  - No caller that rolls Force Point dice for a non-qualifying adjustment was identified statically. The behavior is pinned and the
+    certification is scoped. Follow-up: an owner-visible decision on which spend reasons qualify is needed before a gate can be added.

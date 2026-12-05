@@ -100,6 +100,19 @@ function getForcePowerItems(actor) {
   }
 }
 
+// One contribution per feat identity for the non-repeatable resource families below (Force Boon, Toughness). A feat that cannot legally
+// be acquired twice (progression blocks the second selection as "Already owned") must not double its benefit when a duplicate record
+// reaches the resolver (owner ruling, Phase 5C review 3). Repeatable resource feats (Extra Second Wind) are NOT routed through this.
+function getDistinctFeatItems(actor) {
+  const seen = new Set();
+  return getActorFeatItems(actor).filter(item => {
+    const key = normalizeName(item?.name);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 function getResourceRules(item, key) {
   const resourceRules = item?.system?.abilityMeta?.resourceRules;
   if (!resourceRules || typeof resourceRules !== 'object') return [];
@@ -124,7 +137,7 @@ export class MetaResourceFeatResolver {
 
   static getForcePointMaxBonus(actor) {
     let total = 0;
-    for (const item of getActorFeatItems(actor)) {
+    for (const item of getDistinctFeatItems(actor)) {
       const rules = getResourceRules(item, 'forcePoints');
       for (const rule of rules) {
         if (rule?.type !== 'MAX_BONUS') continue;
@@ -157,7 +170,7 @@ export class MetaResourceFeatResolver {
     let total = 0;
     const level = Math.max(1, Number(actor?.system?.level ?? actor?.system?.details?.level ?? actor?.system?.progression?.level ?? 1) || 1);
 
-    for (const item of getActorFeatItems(actor)) {
+    for (const item of getDistinctFeatItems(actor)) {
       const rules = getResourceRules(item, 'hitPoints');
       for (const rule of rules) {
         const value = Number(rule.value ?? 0);

@@ -76,4 +76,21 @@ assert.ok(fails({ ...ma, consumer: 'modifiers.engine' }).some((f) => /requires P
 const idId = [...canonical.values()].find((r) => r.displayName === 'Improved Defenses').canonicalId;
 assert.ok(fails({ ...ma, feat: 'Improved Defenses', canonicalId: idId }).some((f) => /requires PASSIVE\/STATE/.test(f)), 'MODIFIER record cannot claim the state reader');
 
+// Resource contracts: read-sets parsed from the resolvers the real authorities call (one consumer per authority, no generic resource engine).
+const rr = (n, k) => rec(n).resourceRules[k][0];
+assert.deepEqual(V.validateDeclaration(C, 'resource.forcePointMax', rr('Force Boon', 'forcePoints')), [], 'Force Boon MAX_BONUS conforms');
+assert.deepEqual(V.validateDeclaration(C, 'resource.forcePointDie', rr('Strong in the Force', 'forcePoints')), [], 'Strong in the Force DIE_SIZE conforms');
+assert.deepEqual(V.validateDeclaration(C, 'resource.secondWind', rr('Extra Second Wind', 'secondWind')), [], 'Extra Second Wind conforms');
+assert.deepEqual(V.validateDeclaration(C, 'resource.hitPointMax', rr('Toughness', 'hitPoints')), [], 'Toughness conforms');
+has(V.validateDeclaration(C, 'resource.forcePointMax', { type: 'DIE_SIZE', value: 8 }), /not read by every resource.forcePointMax resolver/);
+has(V.validateDeclaration(C, 'resource.forcePointMax', { type: 'MAX_BONUS', value: 3, perLevel: true }), /unsupported executable field "perLevel"/);
+has(V.validateDeclaration(C, 'resource.hitPointMax', { type: 'MAX_BONUS_PER_LEVEL', value: 'level' }), /finite number/);
+has(V.validateDeclaration(C, 'resource.unknown', { type: 'X' }), /unknown resource contract/);
+const fbId = [...canonical.values()].find((r) => r.displayName === 'Force Boon').canonicalId;
+const fb = { feat: 'Force Boon', canonicalId: fbId, carrier: 'resourceRules.forcePoints', selector: { type: 'MAX_BONUS' }, contract: 'resource.forcePointMax', consumer: 'resource.forcePointMax', expected: '+3 FP max', test: 'phase-5c-ratchet-feat-contracts.test.mjs', evidenceLevel: 'OFFLINE_TESTED', foundryTestRequired: 'live finalization' };
+assert.deepEqual(fails(fb), [], 'resource entry routed to its authority passes');
+assert.ok(fails({ ...fb, consumer: 'resource.forcePointDie', contract: 'resource.forcePointDie' }).some((f) => /not read by every resource.forcePointDie/.test(f)), 'MAX_BONUS cannot claim the die-size authority');
+assert.ok(fails({ ...fb, carrier: 'resourceRules.hitPoints' }).some((f) => /expected exactly one generated declaration|reads resourceRules.forcePoints/.test(f)), 'carrier must be the authority key');
+assert.ok(fails({ ...fb, contract: 'resource.secondWind' }).some((f) => /reads resourceRules.forcePoints under contract resource.forcePointMax/.test(f)), 'contract must equal the consumer');
+
 console.log(`phase-5c ratchet Layer B OK (report: ${JSON.stringify(V.reportAll(C, pack).conforming)} conforming of ${V.reportAll(C, pack).declarations} shipped declarations)`);

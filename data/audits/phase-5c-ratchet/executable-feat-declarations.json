@@ -171,6 +171,70 @@
       "scope": "PARTIAL: validly acquired, non-duplicate selections only. Same-selection duplicates are rejected at acquisition (FeatChoiceResolver.isDuplicateChoice), but duplicate records reaching the engine still give +2: unresolved execution/lifecycle defect ECG-005 (owner ruling 2026-12-05)",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "choice selection in chargen/level-up, attack dialog roll in a live world, actor reload"
+    },
+    {
+      "feat": "Force Boon",
+      "canonicalId": "53444cc061d81627",
+      "carrier": "resourceRules.forcePoints",
+      "selector": {
+        "type": "MAX_BONUS"
+      },
+      "contract": "resource.forcePointMax",
+      "consumer": "resource.forcePointMax",
+      "expected": "+3 to the Force Point maximum (the per-level allotment) at every level, counted once per feat identity; ForcePointsService.getMax and progression calculateMaxForcePointsForBuildPlan agree (Core Rulebook p.85)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Standard Force Point mode only (daily Force Points house-rule mode not certified). Not repeatable; a duplicate record contributes once.",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "chargen/level-up finalization writes system.forcePoints.max with +3; level-up recomputation; actor reload"
+    },
+    {
+      "feat": "Strong in the Force",
+      "canonicalId": "71892687abbed346",
+      "carrier": "resourceRules.forcePoints",
+      "selector": {
+        "type": "DIE_SIZE"
+      },
+      "contract": "resource.forcePointDie",
+      "consumer": "resource.forcePointDie",
+      "expected": "Force Point dice become d8 (dice count unchanged) when spending a Force Point to adjust an attack roll, skill check or ability check (Core Rulebook p.88)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "PARTIAL: attack/skill/ability and context-free spends only. The die-size path is not context-gated (a non-qualifying context also yields d8); no such caller was identified statically, so that behavior is pinned, not certified.",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "Force Point spend dialog on an attack roll and a skill check in a live world shows and rolls d8"
+    },
+    {
+      "feat": "Extra Second Wind",
+      "canonicalId": "4e57ee834c301ad8",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "EXTRA_DAILY_USE_MULTIPLIER"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "+1 Second Wind per day per selection for heroic characters; once-per-encounter limit retained; repeatable in progression (Core Rulebook p.85)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "PARTIAL: heroic characters, RAW base uses (web-enhancement house rule not certified). Nonheroic first selection yields 2 instead of 1: ENGINE_CONTRACT_GAP ECG-006 (protected SecondWindRules).",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "selecting the feat twice in level-up; system.secondWind max after rest/reset; encounter cap in a started combat"
+    },
+    {
+      "feat": "Toughness",
+      "canonicalId": "11db29efd899c438",
+      "carrier": "resourceRules.hitPoints",
+      "selector": {
+        "type": "MAX_BONUS_PER_LEVEL"
+      },
+      "contract": "resource.hitPointMax",
+      "consumer": "resource.hitPointMax",
+      "expected": "+1 maximum HP per character level, applied by the hp-accounting ledger delta on acquisition and +1 on each later level; counted once per feat identity (Core Rulebook p.88)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Not repeatable; a duplicate record contributes once. Legacy flat hp.max +5 modifier stays disabled.",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "ActorEngine.recomputeHP after acquiring the feat and after level-up in a live world; actor reload keeps the ledger"
     }
   ]
 }

@@ -23,8 +23,8 @@ export const REGISTRY_PATH = 'data/audits/phase-5c-ratchet/executable-feat-decla
 export const DISPLAY_FIELDS = new Set(['label', 'description', 'conditionSummary', 'metadataPhase', 'metadataNotes', 'status', 'priority', 'enabled', 'source', 'id', 'sourceName', 'summary', 'notes']);
 export const SCOPE_FIELDS = new Set(['mechanicsMode', 'applicationScope', 'staticSheetPolicy', 'requiresRuntimeContext', 'requiresSelectedChoice', 'predicateRequirements']);
 
-function functionBody(src, name) {
-  const i = src.indexOf(`function ${name}(`);
+function functionBody(src, name, prefix = 'function ') {
+  const i = src.indexOf(`${prefix}${name}(`);
   if (i < 0) return null;
   // skip the parameter list (default values such as `context = {}` contain braces)
   let k = src.indexOf('(', i); let parens = 0;
@@ -54,6 +54,27 @@ export async function loadContracts() {
   // ModifierEngine-path targets: the ModifierTypes patterns plus every target literal the engine/defense/derived readers reference.
   const engineReaders = ['scripts/engine/effects/modifiers/ModifierEngine.js', 'scripts/actors/derived/defense-calculator.js', 'scripts/actors/derived/derived-calculator.js'];
   const engineTargetLiterals = [...new Set(engineReaders.flatMap((f) => [...read(f).matchAll(/['"]((?:defense|skill|ability|hp|speed|initiative|bab|global)\.[A-Za-z][\w-]*)['"]/g)].map((m) => m[1])))].sort();
+  // Resource-rule read-sets (abilityMeta.resourceRules.<key>), parsed from the feat-side resolvers that the real resource authorities call.
+  // Each consumer = authority -> resolver method(s); the wiring call must exist in the authority source, the read-set is the rule types the
+  // method switches on and the rule fields it reads. No generic resource engine: one consumer per existing authority.
+  const metaSrc = read('scripts/engine/feats/meta-resource-feat-resolver.js');
+  const fpRulesSrc = read('scripts/engine/feats/force-point-feat-rules.js');
+  const RESOURCE_CONSUMERS = {
+    'resource.forcePointMax': { key: 'forcePoints', authority: ['scripts/engine/force/force-points-service.js', 'scripts/data/force-points.js'], call: 'getForcePointMaxBonus(', methods: [[metaSrc, 'getForcePointMaxBonus'], [fpRulesSrc, 'getForcePointMaxBonus']] },
+    'resource.forcePointDie': { key: 'forcePoints', authority: ['scripts/engine/force/force-points-service.js'], call: 'getForcePointDieSize(', methods: [[metaSrc, 'getForcePointDieSize'], [fpRulesSrc, 'getForcePointDieSize']] },
+    'resource.secondWind': { key: 'secondWind', authority: ['scripts/governance/actor-engine/damage-condition-orchestration.js', 'scripts/apps/progression-framework/shell/mannequin/mannequin-builder.js'], call: 'getSecondWindRules(', methods: [[metaSrc, 'getSecondWindRules']] },
+    'resource.hitPointMax': { key: 'hitPoints', authority: ['scripts/engine/HP/hp-accounting.js'], call: 'getHitPointMaxBonus(', methods: [[metaSrc, 'getHitPointMaxBonus']] }
+  };
+  const resourceReadSets = {};
+  for (const [consumer, spec] of Object.entries(RESOURCE_CONSUMERS)) {
+    for (const file of spec.authority) if (!read(file).includes(spec.call)) throw new Error(`${file} no longer calls ${spec.call} (resource contract source moved?)`);
+    const bodies = spec.methods.map(([src, name]) => { const b = functionBody(src, name, 'static '); if (!b) throw new Error(`resolver method ${name} not found`); return b; });
+    // Every method that reads the rule type must accept it (no type that only one of two summed readers understands).
+    const typeSets = bodies.map((b) => new Set([...b.matchAll(/rule\?\.type (?:!==|===) '([A-Z_]+)'|case '([A-Z_]+)':|\[((?:'[A-Z_]+',?\s*)+)\]\.includes\(rule\?\.type\)/g)].flatMap((m) => m[3] ? [...m[3].matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]) : [m[1] ?? m[2]])));
+    const types = [...typeSets[0]].filter((t) => typeSets.every((set) => set.has(t))).sort();
+    const fields = [...new Set(bodies.flatMap((b) => [...b.matchAll(/\brule\??\.(\w+)/g)].map((m) => m[1])))].sort();
+    resourceReadSets[consumer] = { key: spec.key, types, fields };
+  }
   const types = await import(pathToFileURL(path.join(ROOT, 'scripts/engine/effects/modifiers/ModifierTypes.js')).href);
   return {
     sources: { resolver: 'scripts/engine/combat/combat-option-resolver.js', rage: 'scripts/engine/species/rage-engine.js', types: 'scripts/engine/effects/modifiers/ModifierTypes.js' },
@@ -68,7 +89,12 @@ export async function loadContracts() {
     attackOptionControls,
     rageTypes,
     rageFields,
+    resourceReadSets,
     consumers: {
+      'resource.forcePointMax': 'ForcePointsService.getMax + calculateMaxForcePointsForBuildPlan <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointMaxBonus (one contribution per non-repeatable feat identity)',
+      'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
+      'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
+      'resource.hitPointMax': 'hp-accounting readHpContributions/planHpRecompute (ActorEngine.recomputeHP is the sole writer) <- MetaResourceFeatResolver.getHitPointMaxBonus',
       'modifiers.roll': 'CombatOptionResolver.collectModifierRollBonuses (combat-option-resolver.js)',
       'modifiers.engine': 'PassiveAdapter.handleModifier -> ModifierEngine._getPassiveModifiers / DefenseCalculator / DerivedCalculator',
       'modifiers.defenseState': 'DefenseCalculator._getDefenseSourceProfile (PASSIVE/STATE defense modifiers) -> _sumPassiveStateDefenseModifiers (totals; dodge stripped when flat-footed)',
@@ -117,6 +143,13 @@ export function validateDeclaration(C, contract, decl) {
     const allowed = new Set([...C.rageFields, ...DISPLAY_FIELDS]);
     for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by RageEngine)`);
     if ('value' in decl && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+  } else if (contract.startsWith('resource.')) {
+    const rs = C.resourceReadSets[contract];
+    if (!rs) return [`unknown resource contract "${contract}"`];
+    if (!rs.types.includes(decl.type)) problems.push(`resource rule type "${decl.type}" is not read by every ${contract} resolver (${rs.types.join('/')})`);
+    const allowed = new Set([...rs.fields, 'type', ...DISPLAY_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by the ${contract} resolver)`);
+    if ('value' in decl && !isNum(decl.value)) problems.push('rule.value must be a finite number');
   } else problems.push(`unknown contract "${contract}"`);
   return problems;
 }
@@ -130,7 +163,9 @@ export function loadCanonicalIds() {
 
 function selectEffect(record, entry) {
   const meta = record?.system?.abilityMeta ?? {};
-  const list = entry.carrier === 'modifiers' ? (meta.modifiers ?? []) : (meta.rules ?? []);
+  const list = entry.carrier === 'modifiers' ? (meta.modifiers ?? [])
+    : String(entry.carrier).startsWith('resourceRules.') ? (meta.resourceRules?.[entry.carrier.slice('resourceRules.'.length)] ?? [])
+      : (meta.rules ?? []);
   return list.filter((d) => Object.entries(entry.selector ?? {}).every(([k, v]) => JSON.stringify(d?.[k]) === JSON.stringify(v)));
 }
 
@@ -158,6 +193,7 @@ export function checkRegistry(C, registry, pack, canonical) {
     // Route check: the consumer must be the one that actually reads this record's execution model (no dual or dead routing).
     const sub = record.system?.subType; const model = record.system?.executionModel;
     if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);
+    if (entry.consumer.startsWith('resource.') && (entry.contract !== entry.consumer || entry.carrier !== `resourceRules.${C.resourceReadSets[entry.consumer]?.key}`)) failures.push(`${label}: ${entry.consumer} reads resourceRules.${C.resourceReadSets[entry.consumer]?.key} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer === 'modifiers.defenseState' && !(model === 'PASSIVE' && sub === 'STATE' && [].concat(matches[0].target).every((t) => String(t).startsWith('defense')))) failures.push(`${label}: modifiers.defenseState requires PASSIVE/STATE and a defense target (record is ${model}/${sub})`);
   }
   return failures;
