@@ -153,3 +153,7 @@ Each package lists: missing or broken functionality; existing V2 authority; what
 ## 4. What would make a package ready to start
 
 A package moves from "queued" to "ready" when its owner decision (docket) is answered and, where marked, its Foundry acceptance rows have recorded results. Until then the only authorized work is evidence, tests and documentation.
+
+## 5. Owner rulings applied (2026-12-05)
+
+All 24 decisions are POLICY SETTLED (see `h1-owner-decision-register.md`, which tracks implemented/tested/certified status separately). Corrections to this queue: P07 GM suggestion/insight rows are **retained dormant for Holopad** (D-15), not retired; P10 gains an approved `game.swse.rolls` facade and slash commands behind a contract (D-18); the vehicle import wizard is TODO only (D-19). Execution is phased: Phase 1 low-risk (D-23, D-07, D-22(B)/(C)), Phase 2 D-13(A) retirements, Phase 3 contracts (D-18, D-16 handoff, D-17), Phase 4 conditional (D-24, D-08).
