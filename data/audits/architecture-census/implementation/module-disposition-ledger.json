@@ -2576,7 +2576,7 @@
    ],
    "routingPackage": "PKG-E3",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2587,12 +2587,16 @@
    "review": {
     "purpose": "// ============================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C086 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer for either. Talent-tree access is live through engine/progression/talents/tree-authority.js; vehicle category auto-fill hooks (the registry's stated purpose) are not registered",
+    "uniqueBehaviorOrData": "a talent<->tree relationship table and canonical vehicle category definitions for preCreate auto-fill",
+    "supportingEvidence": "rule R-INTEGRATE-DATA-REGISTRIES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-DATA-REGISTRIES",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Compare against tree-authority and the vehicle creation path before wiring; the vehicle category list is data content the owner should confirm."
   },
   {
    "path": "scripts/data/talent-tree-metadata.js",
@@ -2655,7 +2659,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2666,12 +2670,16 @@
    "review": {
     "purpose": "Vehicle Category Registry Canonical vehicle category definitions and utilities. Used for: - PreCreate auto-fill hooks - Dynamic dropdown selectors - Category-based filtering - Category-based sheet tab visibility",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C087 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer for either. Talent-tree access is live through engine/progression/talents/tree-authority.js; vehicle category auto-fill hooks (the registry's stated purpose) are not registered",
+    "uniqueBehaviorOrData": "a talent<->tree relationship table and canonical vehicle category definitions for preCreate auto-fill",
+    "supportingEvidence": "rule R-INTEGRATE-DATA-REGISTRIES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-DATA-REGISTRIES",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Compare against tree-authority and the vehicle creation path before wiring; the vehicle category list is data content the owner should confirm."
   },
   {
    "path": "scripts/debug/actor-contract-inspector.js",
@@ -7043,7 +7051,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7054,12 +7062,16 @@
    "review": {
     "purpose": "Multiclass Policy Integration Applies MulticlassPolicy evaluation results to actor state. Handles slot creation, skill trainings, and history tracking. Called by feature dispatcher when class_level feature is processed.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C022 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the pair imports each other; nothing in the live class step or finalizer calls them (class eligibility is evaluateClassEligibility)",
+    "uniqueBehaviorOrData": "configurable multiclass policy with RAW (standard Saga) and ENHANCED (house-rule) modes, applying slot creation, skill trainings and history tracking",
+    "supportingEvidence": "rule R-HOLD-MULTICLASS-POLICY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-MULTICLASS-POLICY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Multiclass behavior (starting-class benefits, ENHANCED mode) is rules content; whether an ENHANCED mode should exist is a project-owner ruling. Not integrated."
   },
   {
    "path": "scripts/engine/progression/policies/multiclass-policy.js",
@@ -7078,7 +7090,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-D1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7089,12 +7101,16 @@
    "review": {
     "purpose": "MulticlassPolicy Engine Configurable policy layer for multiclass behavior. Supports RAW (standard Saga rules) and ENHANCED (houserule) modes. Policy injection point: Class-add flow in ProgressionEngine Does NOT modify BAB, Defense, DerivedC",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C022 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the pair imports each other; nothing in the live class step or finalizer calls them (class eligibility is evaluateClassEligibility)",
+    "uniqueBehaviorOrData": "configurable multiclass policy with RAW (standard Saga) and ENHANCED (house-rule) modes, applying slot creation, skill trainings and history tracking",
+    "supportingEvidence": "rule R-HOLD-MULTICLASS-POLICY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-MULTICLASS-POLICY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Multiclass behavior (starting-class benefits, ENHANCED mode) is rules content; whether an ENHANCED mode should exist is a project-owner ruling. Not integrated."
   },
   {
    "path": "scripts/engine/progression/prerequisites/prerequisite-normalizer.js",
@@ -8045,7 +8061,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -8056,12 +8072,16 @@
    "review": {
     "purpose": "EvidenceCardFactory - Phase 2F: Mentor Evidence Sources Generates structured evidence cards for mentor reasoning. Mentors cite evidence cards (not math) to explain suggestions. Evidence source types: - TalentTree: tree tags + description - ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C148 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/suggestion/gm/gm-suggestion-panel.js",
@@ -17480,7 +17500,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17491,12 +17511,16 @@
    "review": {
     "purpose": "Mentor Help Strings Central repository for all player-facing mentor system explanations. Used for tooltips, modals, help text, and documentation. Usage: MentorHelpStrings.getSystemDescription() MentorHelpStrings.getTopicDescription(\"who_am_",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C161 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/mentor/mentor-personalities.js",
@@ -17913,7 +17937,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -17924,12 +17948,16 @@
    "review": {
     "purpose": "Feat Stub Pack (fallback compendium) FALLBACK ONLY. When Foundry cannot be made to register the native `foundryvtt-swse.feats` LevelDB compendium (corrupted/skipped pack state), this module populates a separate, freshly-named compendium — `",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 1; settings registered: 0; component C168 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer; a fallback compendium populator for the native feats pack",
+    "uniqueBehaviorOrData": "last-resort stub compendium when the native feats LevelDB pack fails to register",
+    "supportingEvidence": "rule R-HOLD-FEAT-STUB-PACK; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-FEAT-STUB-PACK",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "CROSS_WORKSTREAM_DEPENDENCY: feats and their packs belong to the Phase 5C workstream; not touched here."
   },
   {
    "path": "scripts/rolls/defenses.js",
@@ -18396,7 +18424,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18407,12 +18435,15 @@
    "review": {
     "purpose": "ROW TRANSFORMER HELPERS Utility functions to help ensure row transformers follow the partial contract: - Idempotent (same input → same output) - Produce standardized row shape - Handle edge cases gracefully - Never reach into actor.system d",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C176 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer; RowTransformerHelpers holds contract-check helpers for row transformers (idempotence/shape), ui-formatters holds generic display formatters no surface calls",
+    "uniqueBehaviorOrData": "helpers only; no runtime behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-UI-HELPER-UTILS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-UI-HELPER-UTILS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/skills/skill-uses.js",
@@ -18797,7 +18828,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18808,12 +18839,15 @@
    "review": {
     "purpose": "============================================================================ UI FORMATTERS Consistent formatting functions for display across all UI surfaces ============================================================================",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C182 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer; RowTransformerHelpers holds contract-check helpers for row transformers (idempotence/shape), ui-formatters holds generic display formatters no surface calls",
+    "uniqueBehaviorOrData": "helpers only; no runtime behavior depends on them",
+    "supportingEvidence": "rule R-RETAIN-UI-HELPER-UTILS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-RETAIN-UI-HELPER-UTILS",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/utils/calc-conditions.js",
@@ -19414,11 +19448,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 217,
-  "INTEGRATE": 115,
+  "HOLD_FOR_RULES_REVIEW": 220,
+  "INTEGRATE": 119,
   "REPLACE": 35,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 67,
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 69,
   "RETIRE": 15,
-  "UNREVIEWED": 26
+  "UNREVIEWED": 17
  }
 }

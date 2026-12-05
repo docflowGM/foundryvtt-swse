@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 217 |
-| INTEGRATE | 115 |
+| HOLD_FOR_RULES_REVIEW | 220 |
+| INTEGRATE | 119 |
 | REPLACE | 35 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 67 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 69 |
 | RETIRE | 15 |
-| UNREVIEWED | 26 |
+| UNREVIEWED | 17 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -253,7 +253,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/rolls/force-powers.js`
 - `scripts/rolls/saves.js`
 
-### R-INTEGRATE-MENTOR-REFLECTION (9)
+### R-INTEGRATE-DATA-REGISTRIES (2)
+
+- `scripts/data/talent-relationship-registry.js`
+- `scripts/data/vehicle-category-registry.js`
+
+### R-INTEGRATE-MENTOR-REFLECTION (11)
 
 - `scripts/dialogue/runtime/emotionalRoutingMatrix.js`
 - `scripts/dialogue/runtime/getEncouragementLine.js`
@@ -263,6 +268,8 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/mentor/address-policy.js`
 - `scripts/engine/mentor/address-profiles.js`
 - `scripts/engine/mentor/mentor-interaction-orchestrator.js`
+- `scripts/engine/suggestion/EvidenceCardFactory.js`
+- `scripts/mentor/mentor-help-strings.js`
 - `scripts/mentor/mentor-reflective-dialog.js`
 
 ### R-INTEGRATE-STOCK-DROID-COMPARISON (1)
@@ -387,6 +394,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-HOLD-FORCE-IMMUTABILITY-HOOK (1)
 
 - `scripts/engine/progression/hooks/immutability-hook.js`
+
+### R-HOLD-MULTICLASS-POLICY (2)
+
+- `scripts/engine/progression/policies/multiclass-policy-integration.js`
+- `scripts/engine/progression/policies/multiclass-policy.js`
 
 ### R-REPLACED-BY-CANONICAL-TALENT-REGISTRY (6)
 
@@ -638,6 +650,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/migrations/json-backed-ids-migration.js`
 - `scripts/migrations/phase5-compendium-heal.js`
 
+### R-HOLD-FEAT-STUB-PACK (1)
+
+- `scripts/registries/feat-stub-pack.js`
+
 ### R-RETAIN-SKILLS-REFERENCE (1)
 
 - `scripts/rolls/skills-reference.js`
@@ -651,6 +667,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-REPLACED-BY-CONTEXT-PANEL-REGISTRY (1)
 
 - `scripts/sheets/v2/npc/PANEL_REGISTRY.js`
+
+### R-RETAIN-UI-HELPER-UTILS (2)
+
+- `scripts/sheets/v2/shared/RowTransformerHelpers.js`
+- `scripts/ui/utils/ui-formatters.js`
 
 ### R-HOLD-LEGACY-SKILL-USES (1)
 
@@ -668,30 +689,23 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-26 modules in 21 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+17 modules in 14 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
-| C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
+| C022 | 1 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
-| C086 | 1 | talents | R1 | - / - | `data/talent-relationship-registry.js` |
-| C087 | 1 | vehicles | R1 | - / - | `data/vehicle-category-registry.js` |
-| C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
-| C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
-| C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
-| C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
-| C182 | 1 | ui-shell | R1 | - / - | `ui/utils/ui-formatters.js` |
 | C184 | 1 | force | R2b | - / - | `utils/force-points.js` |
 
 ## Possible lost functionality: unwired modules with NO live equivalent found by probe

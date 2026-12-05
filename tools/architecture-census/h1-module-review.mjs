@@ -365,7 +365,7 @@ const CURATED = [
   {
     id: 'R-INTEGRATE-MENTOR-REFLECTION', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
     paths: [
-      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/analysis/trajectory-planning-engine.js', 'scripts/engine/mentor/address-engine.js',
+      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/analysis/trajectory-planning-engine.js', 'scripts/engine/suggestion/EvidenceCardFactory.js', 'scripts/mentor/mentor-help-strings.js', 'scripts/engine/mentor/address-engine.js',
       'scripts/engine/mentor/address-policy.js', 'scripts/engine/mentor/address-profiles.js',
       'scripts/dialogue/runtime/emotionalRoutingMatrix.js', 'scripts/dialogue/runtime/getEncouragementLine.js',
       'scripts/dialogue/runtime/getJudgmentOverlay.js', 'scripts/mentor/mentor-reflective-dialog.js'
@@ -557,6 +557,34 @@ const CURATED = [
     v2: 'nothing imports HouserulesConfig (houserules-config has no importer); menus and presets are reachable only through it, and house-rules-app only from a test. GM house-rule configuration is live through Foundry world settings',
     unique: 'grouped GM configuration forms with named presets for the house-rule settings',
     question: 'Should the GM get a grouped house-rule configuration surface beyond raw world settings? Placement is a UNIFIED_DIALOGUE_MIGRATION_CANDIDATE (inventory row 9); preset contents are rules content for the owner.'
+  },
+  {
+    id: 'R-HOLD-MULTICLASS-POLICY', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/progression/policies/multiclass-policy.js', 'scripts/engine/progression/policies/multiclass-policy-integration.js'],
+    v2: 'only the pair imports each other; nothing in the live class step or finalizer calls them (class eligibility is evaluateClassEligibility)',
+    unique: 'configurable multiclass policy with RAW (standard Saga) and ENHANCED (house-rule) modes, applying slot creation, skill trainings and history tracking',
+    question: 'Multiclass behavior (starting-class benefits, ENHANCED mode) is rules content; whether an ENHANCED mode should exist is a project-owner ruling. Not integrated.'
+  },
+  {
+    id: 'R-INTEGRATE-DATA-REGISTRIES', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/data/talent-relationship-registry.js', 'scripts/data/vehicle-category-registry.js'],
+    v2: 'no importer for either. Talent-tree access is live through engine/progression/talents/tree-authority.js; vehicle category auto-fill hooks (the registry\'s stated purpose) are not registered',
+    unique: 'a talent<->tree relationship table and canonical vehicle category definitions for preCreate auto-fill',
+    question: 'Compare against tree-authority and the vehicle creation path before wiring; the vehicle category list is data content the owner should confirm.'
+  },
+  {
+    id: 'R-HOLD-FEAT-STUB-PACK', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/registries/feat-stub-pack.js'],
+    v2: 'no importer; a fallback compendium populator for the native feats pack',
+    unique: 'last-resort stub compendium when the native feats LevelDB pack fails to register',
+    question: 'CROSS_WORKSTREAM_DEPENDENCY: feats and their packs belong to the Phase 5C workstream; not touched here.'
+  },
+  {
+    id: 'R-RETAIN-UI-HELPER-UTILS', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/sheets/v2/shared/RowTransformerHelpers.js', 'scripts/ui/utils/ui-formatters.js'],
+    v2: 'no importer; RowTransformerHelpers holds contract-check helpers for row transformers (idempotence/shape), ui-formatters holds generic display formatters no surface calls',
+    unique: 'helpers only; no runtime behavior depends on them',
+    question: null
   },
   {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
