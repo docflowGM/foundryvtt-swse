@@ -14,7 +14,7 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 // The previous correction's normalizeArmorEquipState() mutation ran ONLY
 // inside the patched DefenseCalculator.calculate() -- so for an armor/shield
 // item equipped via a legacy/alternate field shape (system.isEquipped,
-// system.readied, system.equippable.equipped, flags.swse.equipped instead
+// system.readied, system.equippable.equipped, flags.foundryvtt-swse.equipped instead
 // of the canonical system.equipped), the sequence on the actor's first
 // derived pass was:
 //

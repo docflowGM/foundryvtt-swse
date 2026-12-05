@@ -12,9 +12,8 @@ function intentEffect(actor, powerItem, { category, target = 'all', amount, labe
     duration,
     changes: [],
     flags: {
-      swse: { effectType },
-      'foundryvtt-swse': {
-        effectIntent: {
+      'foundryvtt-swse': { effectType,
+effectIntent: {
           category,
           target,
           operation: 'increase',
@@ -24,7 +23,7 @@ function intentEffect(actor, powerItem, { category, target = 'all', amount, labe
           scope: 'self',
           transfer: true
         }
-      }
+}
     }
   };
 }
@@ -59,9 +58,8 @@ function battleStrikeEffect(actor, powerItem, rollTotal) {
     duration: { type: 'turns', duration: 1 },
     changes: [],
     flags: {
-      swse: { effectType: 'nextAttackModifier' },
-      'foundryvtt-swse': {
-        forcePowerNextAttack: {
+      'foundryvtt-swse': { effectType: 'nextAttackModifier',
+forcePowerNextAttack: {
           attackBonus: 1,
           extraDamageFormula: extraDamage,
           bonusType: 'force',
@@ -69,7 +67,7 @@ function battleStrikeEffect(actor, powerItem, rollTotal) {
           sourcePowerId: powerItem.id,
           sourcePowerName: powerItem.name
         }
-      }
+}
     }
   }];
 }

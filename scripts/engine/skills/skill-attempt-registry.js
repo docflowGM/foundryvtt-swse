@@ -15,7 +15,7 @@
  * - record(actorId, skillKey, contextHash) → void
  * - clear(actorId, skillKey) → void
  *
- * Future: Persist to actor.flags.swse.skillAttempts
+ * Future: Persist to actor.flags.foundryvtt-swse.skillAttempts
  */
 
 export class SkillAttemptRegistry {
@@ -80,7 +80,7 @@ export class SkillAttemptRegistry {
       contextHash
     });
 
-    // planned: Persist to actor.flags.swse.skillAttempts for session recovery
+    // planned: Persist to actor.flags.foundryvtt-swse.skillAttempts for session recovery
   }
 
   /**

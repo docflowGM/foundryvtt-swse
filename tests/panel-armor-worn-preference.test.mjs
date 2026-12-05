@@ -30,7 +30,6 @@ test('only a shield equipped -> no worn armor is shown', () => {
 test('no equipped armor -> null', () => {
   assert.equal(builder([{ ...armor, system: { equipped: false } }]).buildArmorSummaryPanel().equippedArmor, null);
 });
-test('the runtime panel patches are gone', () => {
-  const src = fs.readFileSync('scripts/patches/armor-hydration-defense-hotfix.js', 'utf8');
-  assert.ok(!/proto\.buildArmorSummaryPanel\s*=|proto\.buildInventoryPanel\s*=/.test(src));
+test('the runtime panel patches are gone (E1: the whole hotfix module is retired)', () => {
+  assert.ok(!fs.existsSync('scripts/patches/armor-hydration-defense-hotfix.js'));
 });

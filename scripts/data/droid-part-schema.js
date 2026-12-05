@@ -797,7 +797,7 @@ export function getSelfDestructBurstSquares(size, { miniaturized = false } = {})
 }
 
 export function hydrateDroidPart(part = {}, options = {}) {
-  const def = getDroidPartDefinition(part.id ?? part.name ?? part.system?.droidPartId ?? part.flags?.swse?.droidPartId);
+  const def = getDroidPartDefinition(part.id ?? part.name ?? part.system?.droidPartId ?? part.flags?.['foundryvtt-swse']?.droidPartId);
   const id = normalizeDroidPartId(part.id ?? part.name ?? def?.id ?? 'droid-part');
   // Callers pass either an array (Garage / ModifierEngine) or a Set (the V2 droid
   // sheet resolver); both are an iterable of ids. `.map` on a Set threw, which

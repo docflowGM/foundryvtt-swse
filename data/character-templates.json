@@ -910,7 +910,7 @@
           },
           "effects": [],
           "flags": {
-            "swse": {
+            "foundryvtt-swse": {
               "id": "swse.talent.wealth",
               "wealthAutomation": "progression-grant-credits-v1"
             }

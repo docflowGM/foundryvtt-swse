@@ -182,7 +182,7 @@ assert.equal(getPublicationStatus(entry('Chiss')), PUBLICATION_STATUS.MULTIPLE_V
   await selectSpecies(actor, 'Chadra-Fan', 'chadra-fan-ur-2b-02', { strict: true });
   assert.equal(actor.system.speciesVariant.id, 'chadra-fan-ur-2b-02');
   assert.equal(actor.system.speciesVariant.sourceProfileId, 'UR-2B-02');
-  assert.equal(actor.flags.swse.speciesVariant.id, 'chadra-fan-ur-2b-02');
+  assert.equal(actor.flags['foundryvtt-swse'].speciesVariant.id, 'chadra-fan-ur-2b-02');
   const ur = speciesFootprint(actor);
   assert.equal(ur.racial.dex, 2); assert.ok(!ur.racial.cha);
 
@@ -190,8 +190,8 @@ assert.equal(getPublicationStatus(entry('Chiss')), PUBLICATION_STATUS.MULTIPLE_V
   assert.equal(actor.system.speciesVariant.id, 'chadra-fan-leg-2c-12');
   const leg = speciesFootprint(actor);
   assert.equal(leg.racial.cha, 2); assert.ok(!leg.racial.dex);
-  assert.ok(!Object.keys(actor.flags.swse.speciesTraits).includes('Heightened Awareness'), "UR-only trait revoked, not inherited");
-  assert.deepEqual(actor.flags.swse.speciesRerolls ?? [], [], 'UR reroll right revoked');
+  assert.ok(!Object.keys(actor.flags['foundryvtt-swse'].speciesTraits).includes('Heightened Awareness'), "UR-only trait revoked, not inherited");
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesRerolls ?? [], [], 'UR reroll right revoked');
 
   await selectSpecies(actor, 'Chadra-Fan', 'chadra-fan-ur-2b-02', { strict: true });
   assert.deepEqual(speciesFootprint(actor), ur, 'switching back restores exactly the first version');

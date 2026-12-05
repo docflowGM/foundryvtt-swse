@@ -2,6 +2,7 @@ import { ReasonFactory } from "/systems/foundryvtt-swse/scripts/engine/suggestio
 import { ClassDomainReasonEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/ClassDomainReasonEngine.js";
 import { resolveActorBAB } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/class-suggestion-utilities.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
+import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 
 async function loadJson(url) {
   if (url.protocol === 'file:') {
@@ -27,20 +28,9 @@ function candidateTags(suggestion) {
   return uniq(raw.map(normalizeTag));
 }
 function candidateName(suggestion) { return suggestion?.name || suggestion?.label || suggestion?.item?.name || 'This option'; }
-function getAbilityScore(actor, key) {
-  const candidates = [
-    actor?.system?.attributes?.[key]?.total,
-    actor?.system?.attributes?.[key]?.value,
-    actor?.system?.abilities?.[key]?.value,
-    actor?.system?.abilities?.[key]?.base,
-  ];
-  for (const candidate of candidates) {
-    const score = Number(candidate);
-    if (Number.isFinite(score) && score > 0) return score;
-  }
-  return 10;
-}
-function getAbilityMod(actor, key) { return Math.floor((getAbilityScore(actor, key) - 10) / 2); }
+// F-MEN-005: ability modifiers come from the canonical SchemaAdapters reader (derived data first, then the attributes block, abilities only as a last resort)
+// instead of a local copy of the path/fallback order and the score->modifier formula.
+function getAbilityMod(actor, key) { return SchemaAdapters.getAbilityMod(actor, key); }
 
 function templateText(key) { return SENTENCE_TEMPLATES?.[key] || REASON_TEXT_MAP?.[key] || null; }
 function addReason(bucket, key, strength = 0.8, domain = 'build', meta = {}) {

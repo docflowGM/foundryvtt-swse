@@ -35,9 +35,9 @@ const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const silent = async (fn) => { const e = console.error; const w = console.warn; console.error = () => {}; console.warn = () => {}; try { return await fn(); } finally { console.error = e; console.warn = w; } };
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
-const attacker = { id: 'a1', name: 'Shooter', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; }, items: col([]),
+const attacker = { id: 'a1', name: 'Shooter', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; }, items: col([]),
   system: { bab: 5, level: 6, attributes: { str: ab(2), dex: ab(3), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } } };
-const canon = (k) => ({ id: `w-${k}`, name: k, type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic' } });
+const canon = (k) => ({ id: `w-${k}`, name: k, type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic' } });
 const physicalOf = (k, ctx = {}) => R.physicalDamageTypesOf(rt.resolveCanonicalDamage(canon(k), ctx), ctx.damageType ?? null);
 
 {
@@ -90,7 +90,7 @@ try {
   const armor = { id: 'ar', name: 'Combat Jumpsuit', type: 'armor', system: { armorType: 'light', equipped: true }, flags: { 'foundryvtt-swse': { customization: { installedUpgrades: [
     { instanceId: 'i1', typedDefinitionId: 'kotor-accessory-armor-reinforcement::armor', domain: 'armor', state: 'installed', basis: 'DEVELOPMENT_GM_POLICY', provisional: true },
   ] } } } };
-  const target = { id: 't', name: 'Target', type: 'npc', flags: { swse: {} }, effects: [], items: col([armor]), getFlag() { return undefined; },
+  const target = { id: 't', name: 'Target', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([armor]), getFlag() { return undefined; },
     system: { size: 'medium', hp: { value: 40, max: 40 }, conditionTrack: { current: 0 }, derived: { damageThreshold: 30 } } };
   armor.actor = target;
   const hp = async (damageType, workflowContext) => (await silent(() => DamageResolutionEngine.resolveDamage({ actor: target, damage: 10, damageType, source: null, options: { workflowContext } }))).hpAfter;

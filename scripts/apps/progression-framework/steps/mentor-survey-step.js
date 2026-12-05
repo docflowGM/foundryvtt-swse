@@ -23,7 +23,7 @@ import { MulticlassSurveyController } from '/systems/foundryvtt-swse/scripts/men
 import { mergeIntoSessionValue } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/survey-controller.js';
 import { projectActorEvidence } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/actor-evidence.js';
 import { readLedger } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/intent-ledger.js';
-import { IdentityEngine } from '/systems/foundryvtt-swse/scripts/engine/prestige/identity-engine.js';
+import { IdentityEngine } from '/systems/foundryvtt-swse/scripts/engine/suggestion/identity/identity-engine.js';
 import { loadSurveyContent } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/content-loader.js';
 import { SESSION_SELECTION_KEY } from '/systems/foundryvtt-swse/scripts/mentor/mentor-survey-v2/contract.js';
 import { canUseEditorialPreview } from '/systems/foundryvtt-swse/scripts/settings/mentor-survey-preview.js';

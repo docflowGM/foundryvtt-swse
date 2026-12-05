@@ -1,7 +1,7 @@
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { isVehicleManagedWeaponItem } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { computeAttackBonus, computeDamageBonus, getCoverBonus, getConcealmentMissChance, checkConcealmentHit, getFlankingBonus, getEffectiveCritRange } from "/systems/foundryvtt-swse/scripts/combat/utils/combat-utils.js";
 import { SWSERoll } from "/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { DamageSystem } from "/systems/foundryvtt-swse/scripts/combat/damage-system.js";
 import { CombatEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/CombatEngine.js";
 import { isCanonicalHintedWeapon } from "/systems/foundryvtt-swse/scripts/combat/rolls/attacks.js";
@@ -209,12 +209,7 @@ export class SWSECombat {
 
     html += `</div>`;
 
-    await createChatMessage({
-      speaker: ChatMessage.getSpeaker({ actor: attacker }),
-      content: html,
-      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      rolls: [roll]
-    });
+    await SWSEChat.postHTML({ actor: attacker, content: html, rolls: [roll] });
   }
 
   static async _createDamageCard(result) {
@@ -240,11 +235,7 @@ export class SWSECombat {
 
     html += `</div>`;
 
-    await createChatMessage({
-      speaker: ChatMessage.getSpeaker({ actor: attacker }),
-      content: html,
-      rolls: [roll]
-    });
+    await SWSEChat.postHTML({ actor: attacker, content: html, rolls: [roll] });
   }
 
   static _checkFlanking(attackerToken, targetToken) {

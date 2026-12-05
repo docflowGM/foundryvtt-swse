@@ -105,7 +105,7 @@ function makeGoldenActor() {
     _stats: { modifiedTime: 42 }, // persisted revision R — never changes in this test
     items: [],
     effects: [],
-    flags: { swse: {} },
+    flags: { 'foundryvtt-swse': {} },
     system: {
       isDroid: false,
       // Pre-async state: system.level itself has not been threaded through

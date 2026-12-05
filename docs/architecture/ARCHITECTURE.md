@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** CONSTITUTIONAL DOCUMENT - partly stale. Authoritative contract: docs/architecture/v2-contracts/A-global-invariants.md (Level-A IDs) and DECISIONS.md AD-001..AD-016. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 > **2026-11-28 notice:** the verified end state of the V2 realignment is `docs/architecture/V2-REALIGNMENT-END-STATE.md`. Where this document disagrees with it for the listed authorities, that map describes the code.
 
 SWSE V2 ARCHITECTURE CONSTITUTION

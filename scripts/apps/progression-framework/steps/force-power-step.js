@@ -1076,7 +1076,7 @@ export class ForcePowerStep extends ProgressionStepPlugin {
       const candidates = [
         item.system?.abilities?.id,
         item.system?.slug,
-        item.flags?.swse?.progression?.selectionId,
+        item.flags?.['foundryvtt-swse']?.progression?.selectionId,
         item.id,
         item._id,
         item.name,

@@ -196,14 +196,13 @@ function getDefenseAbilitySubstitutionAdvisories(actor) {
 
 function patchCombatOptionResolver() {
   if (CombatOptionResolver.__swseDefenseAvoidanceRuntimePatched === true) return;
-  const original = CombatOptionResolver.collectAttackModifiers?.bind(CombatOptionResolver);
-  if (typeof original === 'function') {
-    CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, context = {}) {
-      const result = original(actor, weapon, context) ?? {};
+  {
+    CombatOptionResolver.registerAttackModifierMiddleware('defense-avoidance', (next, actor, weapon, context) => {
+      const result = next(actor, weapon, context) ?? {};
       try { applySelectedAttackAdvisoryBonuses(result, actor, context); }
       catch (err) { SWSELogger.warn('[DefenseAvoidanceRuntime] Failed to apply attack advisories', { error: err }); }
       return result;
-    };
+    });
   }
   CombatOptionResolver.getDefenseAvoidanceAttackAdvisories = getSelectableAttackAdvisories;
   CombatOptionResolver.resolveTumbleDefenseRiders = resolveTumbleDefenseRiders;

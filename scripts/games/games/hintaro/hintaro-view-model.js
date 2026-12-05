@@ -66,15 +66,19 @@ function dieVm(symbols = [], dieIndex = 0, evaluation = {}, sessionId = '', seat
   const tukar = dieSymbols.filter(symbol => symbol === 'tukar').length;
   const kulro = dieSymbols.filter(symbol => symbol === 'kulro').length;
   const cancelled = symbolVms.every(symbol => symbol.cancelled) && symbolVms.length > 0;
-  const tone = cancelled ? 'cancelled' : (tukar >= kulro ? 'tukar' : 'kulro');
+  const tone = cancelled ? 'cancelled' : (!dieSymbols.length ? 'blank' : (tukar >= kulro ? 'tukar' : 'kulro'));
   return {
     index: dieIndex,
     displayIndex: dieIndex + 1,
+    // presentation key: changes only when this cube shows a different roll (used by the client to animate fresh rolls, never read by rules)
+    rollId: `${seatId}:${dieIndex}`,
+    rollKey: dieSymbols.join('-'),
     symbols: symbolVms,
     tone,
     cancelled,
     sessionId,
     seatId,
+    isBlank: dieSymbols.length === 0,
     cssClass: `tone-${tone}${cancelled ? ' is-cancelled' : ''}`
   };
 }
@@ -130,26 +134,37 @@ function phaseLabel(phase = 'ready') {
   return labels[phase] || String(phase || 'Ready').toUpperCase();
 }
 
-function buildBettingVm(state, viewerSeatId, viewerCredits = 0) {
+/**
+ * Betting limits for the viewer. Engine costs (hintaro-engine applyBettingAction): bet = amount (>= minBet); call = toCall;
+ * raise = toCall + raiseBy (raiseBy >= minRaise). Flags are affordability-aware so the UI never offers an action the engine would
+ * refuse for lack of credits (HIN-12); the engine stays the final authority.
+ */
+export function buildBettingVm(state, viewerSeatId, viewerCredits = 0) {
   const betting = state.betting || {};
+  const credits = safeAmount(viewerCredits);
   const currentBet = safeAmount(betting.currentBet);
   const paid = safeAmount(betting.contributions?.[viewerSeatId]);
   const toCall = Math.max(0, currentBet - paid);
   const minBet = safeAmount(betting.minBet) || safeAmount(state.ante) || 1;
   const minRaise = safeAmount(betting.minRaise) || minBet;
-  const maxBet = Math.max(minBet, viewerCredits || minBet);
+  const maxBet = credits;                              // a bet costs its amount
+  const maxRaise = Math.max(0, credits - toCall);      // a raise costs toCall + raiseBy
+  const canBet = currentBet <= 0 && credits >= minBet;
+  const canRaise = currentBet > 0 && maxRaise >= minRaise;
   return {
     currentBet,
     minBet,
     minRaise,
     maxBet,
-    suggestedBet: Math.min(maxBet, Math.max(minBet, currentBet || minBet)),
-    suggestedRaise: Math.min(maxBet, Math.max(minRaise, toCall + minRaise)),
+    maxRaise,
+    suggestedBet: Math.min(Math.max(maxBet, 0), Math.max(minBet, currentBet || minBet)),
+    suggestedRaise: Math.min(maxRaise, Math.max(minRaise, minRaise)),
     toCall,
     canCheck: toCall <= 0,
-    canBet: currentBet <= 0,
-    canCall: toCall > 0,
-    canRaise: currentBet > 0
+    canBet,
+    canCall: toCall > 0 && credits >= toCall,
+    canRaise,
+    cannotAffordMessage: (currentBet <= 0 && !canBet) || (toCall > 0 && credits < toCall) ? `You have ${credits} table credits: not enough to ${toCall > 0 ? 'call' : 'bet'}. You can still drop.` : ''
   };
 }
 
@@ -191,7 +206,7 @@ function buildSeatVm({ seat, player, evaluation, aiProfile, isViewer, sessionId,
     lastAction: player.lastAction || 'Waiting.',
     symbols: symbolsVm(player.symbols, evaluation, sessionId, seat.seatId),
     dice: diceVm(player, evaluation, sessionId, seat.seatId),
-    hasSymbols: safeArray(player.symbols).length > 0,
+    hasSymbols: safeArray(player.symbols).length > 0 || safeArray(player.dice).length > 0,
     rankLabel: rank,
     totalClass: evaluation.canWin ? 'special' : 'bomb',
     modifiedLabel: `${evaluation.modified?.tukar ?? 0} Tukar / ${evaluation.modified?.kulro ?? 0} Kulro`,
@@ -239,11 +254,11 @@ export class HintaroViewModel {
     const viewerSeatVm = seatVms.find(seat => seat.isViewer) || seatVms[0] || null;
     const viewerEvaluation = viewerPlayer.evaluation || evaluateHintaroRoll(viewerPlayer.symbols || [], state.hintaroDie);
     const rankOrder = [
-      { label: 'Tukar to Kulro', description: 'Two Tukar and two Kulro after cancellations.', active: viewerEvaluation.rankLabel === 'Tukar to Kulro' },
-      { label: 'Quad Kulro', description: 'Four Kulro after cancellations.', active: viewerEvaluation.rankLabel === 'Quad Kulro' },
-      { label: 'Tukar Tukar', description: 'At least one Tukar pair.', active: viewerEvaluation.rankLabel === 'Tukar Tukar' },
-      { label: 'Kulro Kulro', description: 'At least one Kulro pair.', active: viewerEvaluation.rankLabel === 'Kulro Kulro' },
-      { label: 'No Rank', description: 'No scoring pattern remains after the Hintaro die cancels symbols.', active: viewerEvaluation.rankLabel === 'No Rank' }
+      { label: 'Tukar to Kulro', description: 'Exactly two Tukar and two Kulro after cancellations.', active: viewerEvaluation.rankLabel === 'Tukar to Kulro' },
+      { label: 'Quad Kulro', description: 'Exactly four Kulro (and no Tukar) after cancellations.', active: viewerEvaluation.rankLabel === 'Quad Kulro' },
+      { label: 'Tukar Tukar', description: 'Exactly two Tukar (and no Kulro) after cancellations.', active: viewerEvaluation.rankLabel === 'Tukar Tukar' },
+      { label: 'Kulro Kulro', description: 'Exactly two Kulro (and no Tukar) after cancellations.', active: viewerEvaluation.rankLabel === 'Kulro Kulro' },
+      { label: 'No Rank', description: 'Any other result cannot win, including extra symbols that match no pattern.', active: viewerEvaluation.rankLabel === 'No Rank' }
     ];
     const latestRound = safeArray(state.roundHistory)[0] || null;
     const hasShowdown = ['round-complete', 'complete'].includes(phase) && (Boolean(latestRound) || winnerSeatIds.length > 0);
@@ -295,7 +310,7 @@ export class HintaroViewModel {
         canRerollAct: canAct && phase === 'reroll',
         symbols: symbolsVm(viewerPlayer.symbols, viewerEvaluation, session.id, currentSeatId),
         dice: diceVm(viewerPlayer, viewerEvaluation, session.id, currentSeatId),
-        hasSymbols: safeArray(viewerPlayer.symbols).length > 0,
+        hasSymbols: safeArray(viewerPlayer.symbols).length > 0 || safeArray(viewerPlayer.dice).length > 0,
         rankLabel: viewerEvaluation.rankLabel || 'No Rank',
         modifiedLabel: `${viewerEvaluation.modified?.tukar ?? 0} Tukar / ${viewerEvaluation.modified?.kulro ?? 0} Kulro`,
         cancelledLabel: `${viewerEvaluation.cancelled?.tukar ?? 0} Tukar, ${viewerEvaluation.cancelled?.kulro ?? 0} Kulro cancelled`

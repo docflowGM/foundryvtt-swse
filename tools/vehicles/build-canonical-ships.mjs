@@ -62,7 +62,7 @@ export function toActor(r){
  set('vehicleHyperdriveLabel',f.hyperdriveAsPrinted??f.hyperdrive);
  const missing=['initiative','reflexDefense','flatFooted','fortitudeDefense','hp','damageThreshold'].filter(k=>sys[k]===undefined);sys.vehicleCanonicalMissingFields=missing;
  return {_id:r._id,name:r.name,type:'vehicle',img:'icons/svg/mystery-man.svg',system:sys,
-  flags:{swse:{canonicalPublication:{sourceEntryKey:r.sourceEntryKey,sourceBook:r.sourceBook,printedPage:r.printedPage,sourcePdfSha256:r.sourcePdfSha256,
+  flags:{'foundryvtt-swse':{canonicalPublication:{sourceEntryKey:r.sourceEntryKey,sourceBook:r.sourceBook,printedPage:r.printedPage,sourcePdfSha256:r.sourcePdfSha256,
   originalPrintedFacts:r.printedFacts,approvedEffectiveFacts:r.approvedEffectiveFacts??null,attackRows:r.approvedAttackGroups??r.sourceAttackGroups,
   sourceConflicts:r.sourceConflicts,missingFields:missing,physicalMountCertified:false,foundryStockAttackTrusted:false}}},
   effects:[],folder:null,sort:0,ownership:{default:0}};

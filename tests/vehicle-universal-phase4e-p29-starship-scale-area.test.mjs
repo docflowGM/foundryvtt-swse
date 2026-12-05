@@ -13,8 +13,8 @@ const { rollAttack } = await import('../scripts/combat/rolls/attacks.js');
 const { resolveDamageComposition, buildDamageFormula } = await import('../scripts/engine/combat/combat-roll-math.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const keyOf = d => d.flags.swse.canonicalPublication.sourceEntryKey;
-const recordOf = key => docs.find(d => keyOf(d) === key).flags.swse.universalVehicleSource.source;
+const keyOf = d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
+const recordOf = key => docs.find(d => keyOf(d) === key).flags['foundryvtt-swse'].universalVehicleSource.source;
 const UT = docs.map(keyOf).find(k => /unstable-terrain-artillery/.test(k));
 
 class Items extends Map {
@@ -34,7 +34,7 @@ async function armed(key) {
   await armStockWeaponsOnCreate(v, {}, 'u1');
   return v;
 }
-const stockItems = v => [...v.items.values()].filter(i => i.flags?.swse?.vehicleStockWeapon);
+const stockItems = v => [...v.items.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon);
 const tgt = (type, id = 'tgt') => ({ id, type, items: [], system: { size: 'medium', defenses: { reflex: { total: 15 } } }, getActiveTokens: () => [token(300, 0)] });
 const log = [];
 globalThis.ui = { notifications: { warn: m => log.push(String(m)), error: m => log.push('ERR ' + m), info() {} } };
@@ -101,7 +101,7 @@ test('RUNTIME: an ordinary-splash cannon fires at a vehicle in a vehicles-only e
 });
 
 test('COVERAGE: five ordinary-splash groups are executable at starship scale only; the only ammunition-limited ones are the two complete source-established launcher families', () => {
-  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
+  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
   const area = all.filter(x => x.g.area);
   assert.equal(area.length, 107);
   assert.equal(area.filter(x => x.g.executable).length, 5);

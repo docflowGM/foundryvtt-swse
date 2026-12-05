@@ -7,6 +7,7 @@
  */
 
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { TransactionEngine } from "/systems/foundryvtt-swse/scripts/engine/store/transaction-engine.js";
 import { mutateAndRepaint } from "/systems/foundryvtt-swse/scripts/ui/shell/mutate-and-repaint.js";
 import { traceLog } from "/systems/foundryvtt-swse/scripts/utils/mutation-trace.js";
 import { captureHydrationSnapshot, emitHydrationError, emitHydrationWarning, isHydrationSensitivePath, recordHydrationMutation } from "/systems/foundryvtt-swse/scripts/utils/hydration-diagnostics.js";
@@ -95,14 +96,14 @@ const FORM_FIELD_SCHEMA = {
   'system.skills.useTheForce.miscMod': 'number',
 
   // Biography metadata flags (player-editable dossier metadata)
-  'flags.swse.character.player': 'string',
-  'flags.swse.character.age': 'string',
-  'flags.swse.character.gender': 'string',
-  'flags.swse.character.height': 'string',
-  'flags.swse.character.weight': 'string',
-  'flags.swse.character.biography': 'string',
-  'flags.swse.character.campaignLog': 'string',
-  'flags.swse.character.profileSummary': 'string',
+  'flags.foundryvtt-swse.character.player': 'string',
+  'flags.foundryvtt-swse.character.age': 'string',
+  'flags.foundryvtt-swse.character.gender': 'string',
+  'flags.foundryvtt-swse.character.height': 'string',
+  'flags.foundryvtt-swse.character.weight': 'string',
+  'flags.foundryvtt-swse.character.biography': 'string',
+  'flags.foundryvtt-swse.character.campaignLog': 'string',
+  'flags.foundryvtt-swse.character.profileSummary': 'string',
 
   // Progression and Resources (PHASE 7: Canonical edit paths)
   'system.level': 'number',
@@ -212,6 +213,12 @@ function resolveExplicitFieldTarget(event) {
   return null;
 }
 
+import { applyGovernedCreditEdit } from "/systems/foundryvtt-swse/scripts/engine/store/gm-credit-edit.js";
+import { registerProgressionCreditRecovery } from "/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js";
+// The sheet is the surface that shows an unsettled progression credit grant (PENDING/FAILED resume once, INDETERMINATE is reported only): idempotent registration.
+registerProgressionCreditRecovery();
+export { applyGovernedCreditEdit };
+
 export function isDirectFieldMutationPath(fieldName) {
   if (!fieldName || typeof fieldName !== 'string') return false;
 
@@ -221,9 +228,12 @@ export function isDirectFieldMutationPath(fieldName) {
   // this allow-list, which let stale display mirrors overwrite unrelated actor
   // domains during repaint.
   if (fieldName === 'name') return true;
-  if (fieldName.startsWith('flags.swse.character.')) return true;
+  if (fieldName.startsWith('flags.foundryvtt-swse.character.')) return true;
   if (!fieldName.startsWith('system.')) return false;
   if (fieldName.startsWith('system.derived.')) return false;
+
+  // Credits are TransactionEngine-governed (owner ruling D-3): a sheet field never writes the balance directly.
+  if (fieldName === 'system.credits') return false;
 
   // system.hp.max is HP-engine owned. The visible max HP control is display-only
   // unless it goes through the explicit HP/recompute handler.
@@ -376,6 +386,14 @@ export async function handleFormSubmission(sheet, event) {
   const currentActor = game.actors.get(currentActorId);
   if (!currentActor) {
     console.error('[PERSISTENCE] Could not fetch fresh actor from world');
+    return;
+  }
+
+  if (explicitField?.name === 'system.credits') {
+    const outcome = await applyGovernedCreditEdit(currentActor, explicitField.value);
+    if (outcome.status === 'denied') ui?.notifications?.warn?.('Credits change through game actions (purchases, rewards, trades); ask your GM to adjust your balance.');
+    else if (outcome.status === 'failed') ui?.notifications?.error?.(`Credit adjustment failed: ${outcome.result?.error ?? 'unknown error'}`);
+    if (outcome.status !== 'adjusted') sheet?.render?.(false);   // restore the displayed balance
     return;
   }
 
@@ -598,7 +616,7 @@ export function sanitizeExpandedFormData(expanded) {
 
       // Strip unsafe flags
       if (path === 'flags') {
-        if (key !== 'swse' && key !== 'foundryvtt-swse') {
+        if (key !== 'foundryvtt-swse' && key !== 'foundryvtt-swse') {
           delete obj[key];
           continue;
         }
@@ -637,6 +655,12 @@ export function filterSSotProtectedFields(expanded) {
     // BLOCK: system.derived.* (engine-owned, calculated)
     if (key.startsWith('system.derived.')) {
       SWSELogger.debug(`[PERSISTENCE] Filtered protected field: ${key}`);
+      continue;
+    }
+
+    // BLOCK: system.credits (TransactionEngine is the only credit writer, D-3; see applyGovernedCreditEdit)
+    if (key === 'system.credits') {
+      SWSELogger.debug('[PERSISTENCE] Filtered protected field: system.credits');
       continue;
     }
 

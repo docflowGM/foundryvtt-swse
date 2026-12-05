@@ -72,7 +72,8 @@ export class LightsaberConstructionEngine {
         description: '<p>A standard attuned Kyber crystal. Its blade color is chosen by the builder and has no additional mechanical modifier.</p>',
         modifiers: []
       },
-      flags: { swse: { virtualBaseline: true }, 'foundryvtt-swse': { virtualBaseline: true } },
+      flags: { 'foundryvtt-swse': { virtualBaseline: true
+} },
       description: '<p>A standard attuned Kyber crystal. Its blade color is chosen by the builder and has no additional mechanical modifier.</p>',
       rarity: 'common',
       buildDcModifier: 0,
@@ -143,7 +144,7 @@ export class LightsaberConstructionEngine {
     if (!item) return false;
     const system = item.system || {};
     if (item.type === 'lightsaber' || system.type === 'lightsaber') return true;
-    if (item.flags?.swse?.isLightsaber || item.flags?.['foundryvtt-swse']?.isLightsaber) return true;
+    if (item.flags?.['foundryvtt-swse']?.isLightsaber || item.flags?.['foundryvtt-swse']?.isLightsaber) return true;
     if (system.lightsaber || system.chassisId || system.constructible === true) return true;
     if (String(item.type || '').toLowerCase() !== 'weapon') return false;
 
@@ -178,7 +179,7 @@ export class LightsaberConstructionEngine {
   }
 
   static hasSelfBuiltLightsaber(actor) {
-    return this.getOwnedLightsabers(actor).some(item => (item.flags?.["foundryvtt-swse"]?.builtBy ?? item.flags?.swse?.builtBy) === actor?.id);
+    return this.getOwnedLightsabers(actor).some(item => (item.flags?.["foundryvtt-swse"]?.builtBy ?? item.flags?.['foundryvtt-swse']?.builtBy) === actor?.id);
   }
 
   static getEligibility(actor) {
@@ -342,7 +343,7 @@ export class LightsaberConstructionEngine {
 
   static getEditState(item) {
     const canonical = item?.flags?.["foundryvtt-swse"] ?? {};
-    const legacy = item?.flags?.swse ?? {};
+    const legacy = item?.flags?.['foundryvtt-swse'] ?? {};
     const flags = { ...legacy, ...canonical };
     const cfg = flags.lightsaberConfig ?? {};
     // Extract saber state for edit mode rendering.
@@ -454,11 +455,11 @@ export class LightsaberConstructionEngine {
       'system.chassisId': resolvedChassisId,
       'system.modifiers': modifiers,
       'flags.foundryvtt-swse.bladeColor': config?.bladeColor || 'blue',
-      'flags.swse.bladeColor': config?.bladeColor || 'blue',
+      'flags.foundryvtt-swse.bladeColor': config?.bladeColor || 'blue',
       'flags.foundryvtt-swse.lightsaberStyle': config?.lightsaberStyle || config?.styleKey || 'auto',
-      'flags.swse.lightsaberStyle': config?.lightsaberStyle || config?.styleKey || 'auto',
+      'flags.foundryvtt-swse.lightsaberStyle': config?.lightsaberStyle || config?.styleKey || 'auto',
       'flags.foundryvtt-swse.chassisFinish': config?.chassisFinish || 'steel',
-      'flags.swse.chassisFinish': config?.chassisFinish || 'steel',
+      'flags.foundryvtt-swse.chassisFinish': config?.chassisFinish || 'steel',
       'system.visual.lightsaberStyle': config?.lightsaberStyle || config?.styleKey || 'auto',
       'system.visual.chassisFinish': config?.chassisFinish || 'steel',
       'flags.foundryvtt-swse.lightsaberConfig': {
@@ -469,7 +470,7 @@ export class LightsaberConstructionEngine {
         lightsaberStyle: config?.lightsaberStyle || config?.styleKey || 'auto',
         chassisFinish: config?.chassisFinish || 'steel'
       },
-      'flags.swse.lightsaberConfig': {
+      'flags.foundryvtt-swse.lightsaberConfig': {
         chassisId: resolvedChassisId,
         crystalId: crystal.id,
         accessoryIds: accessories.map(a => a.id),
@@ -878,25 +879,9 @@ export class LightsaberConstructionEngine {
             bladeColor: bladeColor || "blue",
             lightsaberStyle: lightsaberStyle || 'auto',
             chassisFinish: chassisFinish || 'steel'
-          }
-        },
-        swse: {
-          ...(baseData.flags?.swse || {}),
-          builtBy: builderId,
-          builtAt: builtAt,
-          attunedBy: null,
-          bladeColor: bladeColor || "blue",
-          lightsaberStyle: lightsaberStyle || 'auto',
-          chassisFinish: chassisFinish || 'steel',
-          lightsaberConfig: {
-            chassisId: chassis.system?.chassisId ?? null,
-            crystalId: crystal.id,
-            accessoryIds: accessories.map(a => a.id),
-            bladeColor: bladeColor || "blue",
-            lightsaberStyle: lightsaberStyle || 'auto',
-            chassisFinish: chassisFinish || 'steel'
-          }
-        }
+          },
+...(baseData.flags?.['foundryvtt-swse'] || {})
+}
       }
     };
 

@@ -13,8 +13,8 @@ const item = (type, name, extra = {}) => ({ type, name, id: `id-${name}`, system
 const actor = (items = [], skills = {}) => ({ items, system: { skills } });
 const rich = actor([
   item('class', 'Soldier', { system: { level: 3 } }), item('class', 'Scout', { system: { level: 1 } }),
-  item('feat', 'Point-Blank Shot', { flags: { swse: { canonicalFeat: { canonicalId: 'f1' } } } }),
-  item('feat', 'Weapon Focus'), item('talent', 'Battle Analysis', { flags: { swse: { id: 't1' } } }), item('talent', 'Harm\'s Way'),
+  item('feat', 'Point-Blank Shot', { flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'f1' } } } }),
+  item('feat', 'Weapon Focus'), item('talent', 'Battle Analysis', { flags: { 'foundryvtt-swse': { id: 't1' } } }), item('talent', 'Harm\'s Way'),
 ], { stealth: { trained: true }, climb: { trained: false }, perception: { trained: true } });
 const thin = actor([item('class', 'Noble', { system: { level: 1 } })]);
 

@@ -46,7 +46,7 @@ const customData = (approved = true) => {
     crewQuality: 'skilled', authority: approved ? { verified: true } : null, rules: { ...C.DEFAULT_CONSTRUCTION_RULES, designRounding: 'floor' } });
   const record = C.buildConstructionRecord({ designId: 'd1', name: 'Test Ship', frame, validation: v,
     authorship: { kind: 'rules-legal', designerActorId: 'a1', starshipDesigner: true, shipyardAidApprovedBy: 'gm1' }, crewQuality: 'skilled' });
-  if (!approved) return { name: 'Test Ship', type: 'vehicle', system: { hp: { value: 30, max: 30 } }, flags: { swse: { vehicleConstruction: record } } };
+  if (!approved) return { name: 'Test Ship', type: 'vehicle', system: { hp: { value: 30, max: 30 } }, flags: { 'foundryvtt-swse': { vehicleConstruction: record } } };
   return C.buildCustomVehicleActorData({ record, frame });
 };
 
@@ -77,7 +77,7 @@ t('published, custom-built, pending, unverified and invalid vehicles each render
   assert.match(built, /Crew Quality[^]*skilled/);
   const pendingHtml = render(H, PANEL, { view: buildVehicleSchemaViewModel(wrap(customData(false)), { epTable }) });
   assert.match(pendingHtml, /Awaiting GM approval/);
-  const bad = customData(true); bad.flags.swse.vehicleConstruction.totalCredits = 1;
+  const bad = customData(true); bad.flags['foundryvtt-swse'].vehicleConstruction.totalCredits = 1;
   const unverified = render(H, PANEL, { view: buildVehicleSchemaViewModel(wrap(bad), { epTable }) });
   assert.match(unverified, /CUSTOM_UNVERIFIED_RECORD/);
   assert.doesNotMatch(unverified, /Approved for construction/);
@@ -87,7 +87,7 @@ t('published, custom-built, pending, unverified and invalid vehicles each render
 
 t('invalid published provenance: the sheet context does not throw and renders a verification failure only', () => {
   const H = env();
-  const bad = structuredClone(XW); bad.flags.swse.universalVehicleSource.source.durability.hitPoints += 5;
+  const bad = structuredClone(XW); bad.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints += 5;
   const a = wrap(bad);
   const ctx = buildVehicleSheetContext(a, { editable: true, actor: a }, { epTable });
   assert.equal(ctx.vehicleSourceInvalid, true);

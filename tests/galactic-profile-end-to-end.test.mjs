@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSession } from './helpers/session-harness.mjs';
 import { installPackShim, installFetchShim } from './helpers/pack-shim.mjs';
+
+// D-3 (PKG-D2): the progression plan carries NO balance write; the exact final wallet is the compiled settlement's target balance (a plan with no settlement leaves the balance untouched: these fixtures start at 0).
+const finalBalance = (plan) => plan.creditSettlement ? plan.creditSettlement.targetBalance : 0;
 import { loadProfilesDoc, loadSchema } from './helpers/galactic-profile-fixtures.mjs';
 
 /**
@@ -45,12 +48,12 @@ test('apply → plan: exact wallet, class + V2 class-granted feats exactly once,
   assert.equal(res.ok, true, JSON.stringify(res.compiled?.blocked));
   const p = await plan(b);
   assert.equal(JSON.stringify(b.actor), before);
-  assert.equal(p.set['system.credits'], 625);
+  assert.equal(finalBalance(p), 625);
   assert.deepEqual(names(p, 'class'), ['Noble']);
   assert.ok(names(p, 'feat').includes('Weapon Proficiency (Pistols)') && names(p, 'feat').includes('Weapon Proficiency (Simple Weapons)'), 'V2 class grants present');
   assert.ok(names(p, 'feat').includes('Improved Defenses') && names(p, 'talent').includes('Born Leader'));
   for (const t of ['feat', 'talent', 'class']) assert.deepEqual(dupes(names(p, t)), [], `no duplicate ${t}`);
-  assert.equal(p.add.items.filter(i => i.flags?.swse?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
+  assert.equal(p.add.items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
   // V2 itself leaves the Human's second general feat to the player: the step is OPEN, not silently filled
   assert.deepEqual(getProfileApplication(b.session).open.map(o => o.stepId), ['general-feat']);
 });
@@ -77,7 +80,7 @@ test('re-applying the same profile is a no-op and compiles an identical plan', a
   const again = await GalacticProfileService.applyForShell(b.shell, 'noble_leader');
   assert.equal(again.changed, false);
   const c = await plan(b);
-  const sig = x => JSON.stringify({ c: x.set['system.credits'], i: x.add.items.map(i => [i.type, i.name, i.system?.quantity ?? null]) });
+  const sig = x => JSON.stringify({ c: finalBalance(x), i: x.add.items.map(i => [i.type, i.name, i.system?.quantity ?? null]) });
   assert.equal(sig(a), sig(c));
 });
 
@@ -89,7 +92,7 @@ test('switching between two unedited profiles yields exactly the plan of applyin
   assert.equal(sres.ok, true, JSON.stringify(sres.compiled?.blocked));
   const fresh = await boot('actor');
   await GalacticProfileService.applyForShell(fresh.shell, 'scoundrel_pistoleer');
-  const sig = x => JSON.stringify({ c: x.set['system.credits'], i: x.add.items.map(i => [i.type, i.name, i.system?.quantity ?? null]).sort() });
+  const sig = x => JSON.stringify({ c: finalBalance(x), i: x.add.items.map(i => [i.type, i.name, i.system?.quantity ?? null]).sort() });
   assert.equal(sig(await plan(sw)), sig(await plan(fresh)));
   assert.equal(getProfileApplication(sw.session).profileId, 'scoundrel_pistoleer');
 });
@@ -98,12 +101,12 @@ test('Wealth, zero balance and background credits never alter the authored final
   const wealth = byId('noble_leader'); wealth.choices.talents = [{ name: 'Wealth', sourceIds: ['wealth'] }]; wealth.choices.wallet.credits = 465;
   prime(wealth); let b = await boot('actor');
   assert.equal((await GalacticProfileService.applyForShell(b.shell, 'noble_leader')).ok, true);
-  assert.equal((await plan(b)).set['system.credits'], 465);
+  assert.equal(finalBalance(await plan(b)), 465);
   const zero = byId('noble_leader'); zero.choices.wallet.credits = 0;
   prime(zero); b = await boot('actor');
   await GalacticProfileService.applyForShell(b.shell, 'noble_leader');
   const p = await plan(b);
-  assert.equal(p.set['system.credits'], 0);
+  assert.equal(finalBalance(p), 0);
   assert.ok(p.add.items.length > 0);
 });
 
@@ -114,7 +117,7 @@ test('droid: applied through the service, the plan + adapter give exact class cr
   assert.equal(b.session.droidContext.creationMode, 'custom', 'the profile forces custom, never standard-model');
   const p = await plan(b);
   const final = await new DroidSubtypeAdapter().contributeMutationPlan(p, b.session, b.actor);
-  assert.equal(final.set['system.credits'], 875, 'class starting credits net of purchases, NOT + the 1000 construction budget');
+  assert.equal(finalBalance(final), 875, 'class starting credits net of purchases, NOT + the 1000 construction budget');
   assert.deepEqual(final.set['system.droidCredits'], { base: 1000, spent: 1000, remaining: 0, allowOverflow: false });
   assert.ok(Object.keys(final.set['system.installedSystems']).length >= 8);
   assert.equal(final.set['system.attributes.dex.base'], 15);
@@ -139,7 +142,7 @@ test('all eight droids: apply + plan + adapter agree with the authored final sco
     const authored = evidence[p.profileId].build.attributes.scores;
     for (const k of ['str', 'dex', 'int', 'wis', 'cha']) assert.equal(final.set[`system.attributes.${k}.base`] + (final.set[`system.attributes.${k}.racial`] ?? 0), authored[k], `${p.profileId} ${k}`);
     assert.equal(final.set['system.droidCredits'].spent, 1000);
-    assert.equal(final.set['system.credits'], evidence[p.profileId].build.startingPackage.wallet.credits);
+    assert.equal(finalBalance(final), evidence[p.profileId].build.startingPackage.wallet.credits);
     assert.deepEqual(dupes(names(final, 'feat')), [], p.profileId);
   }
 });
@@ -167,8 +170,8 @@ test('nonheroic: the NPC/nonheroic lane applies a profile into a real class item
   assert.equal(cls.system.isNonheroic, true);
   assert.equal(cls.system.level, 1, 'V-NH-1: first nonheroic class item is level 1, not the model\'s 0');
   assert.deepEqual(names(p, 'talent'), []);
-  assert.equal(p.set['system.credits'], 125);
-  assert.equal(p.add.items.filter(i => i.flags?.swse?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
+  assert.equal(finalBalance(p), 125);
+  assert.equal(p.add.items.filter(i => i.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'galactic-profile-equipment').length, 3);
   const adapted = await session.subtypeAdapter.contributeMutationPlan(p, session, actor);
   assert.equal(adapted.nonheroic?.isNonheroic, true);
   await assert.doesNotReject(session.subtypeAdapter.validateReadiness(session, actor));

@@ -297,7 +297,7 @@ export class MedicalSecretStep extends ProgressionStepPlugin {
 
   _computeLegalSecrets(actor) {
     const owned = new Set((actor?.items?.filter?.((item) => item?.type === 'feat') || [])
-      .filter((item) => item?.system?.tags?.includes?.('medical_secret') || item?.flags?.swse?.medicalSecret === true)
+      .filter((item) => item?.system?.tags?.includes?.('medical_secret') || item?.flags?.['foundryvtt-swse']?.medicalSecret === true)
       .map((item) => String(item.name || '').toLowerCase()));
 
     this._legalSecrets = this._allSecrets.filter((secret) => {

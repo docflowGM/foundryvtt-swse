@@ -262,7 +262,7 @@ export class CustomContentApprovalService {
       'system.customForceTraditions',
       'system.progression.customForceTraditions',
       `flags.${SYSTEM_ID}.customForceTraditions`,
-      'flags.swse.customForceTraditions'
+      'flags.foundryvtt-swse.customForceTraditions'
     ];
     for (const path of paths) {
       const current = foundry.utils.getProperty(actor, path);
@@ -281,7 +281,7 @@ export class CustomContentApprovalService {
       'system.customTalentTrees',
       'system.progression.customTalentTrees',
       `flags.${SYSTEM_ID}.customTalentTrees`,
-      'flags.swse.customTalentTrees'
+      'flags.foundryvtt-swse.customTalentTrees'
     ];
     for (const path of paths) {
       const current = foundry.utils.getProperty(actor, path);

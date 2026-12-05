@@ -124,7 +124,7 @@ function consolidate(A) {
     return {
       oldId: x.repoId, oldName: x.repoName, disposition: deriv ? 'IMPLEMENTATION_DERIVATIVE_MIGRATED_TO_CHOICE' : 'REMOVED_NONCANONICAL',
       parentCanonicalId: deriv ? x.parentCanonicalId : null, replacementCanonicalId: x.replacementCanonicalId ?? null,
-      choice: deriv ? { key: 'weaponProficiency', storagePath: 'flags.swse.choices.weaponProficiency', value: d.system.choiceMeta.value } : null,
+      choice: deriv ? { key: 'weaponProficiency', storagePath: 'flags.foundryvtt-swse.choices.weaponProficiency', value: d.system.choiceMeta.value } : null,
       phase0Classification: x.phase0Classification ?? null,
     };
   }).sort((a, b) => cmp(a.oldId, b.oldId));

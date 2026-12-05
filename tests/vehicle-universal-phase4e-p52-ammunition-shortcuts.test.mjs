@@ -32,14 +32,14 @@ const GM = { isGM: true, id: 'gm1' };
 class Items extends Map { [Symbol.iterator]() { return this.values(); } get contents() { return [...this.values()]; } filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); } }
 
 function launcherDoc() {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === ARC));
-  const src = d.flags.swse.universalVehicleSource.source;
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === ARC));
+  const src = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = src.armament.firingGroups.find(x => x.label === 'proton torpedoes');
   g.specialNotes = g.specialNotes.replace('"hardwareCount":"SOURCE_SILENT_CONFIRMED"', '"hardwareCount":1');
-  d.flags.swse.universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
+  d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
   return d;
 }
-const doc = launcherDoc(), record = doc.flags.swse.universalVehicleSource.source;
+const doc = launcherDoc(), record = doc.flags['foundryvtt-swse'].universalVehicleSource.source;
 const groups = () => assessStockWeaponGroups(record).groups;
 let seq = 0;
 function vehicle({ credits = 100000 } = {}) {
@@ -89,7 +89,7 @@ function setup(included = true) {
   return { v, owner, w, key: `stock:${w.id}` };
 }
 const setUser = (isGM, id = isGM ? 'gm1' : 'p1') => { Object.assign(globalThis.game.user, { isGM, id }); return globalThis.game.user; };
-const ledgerOf = w => w.flags.swse.vehicleAmmo;
+const ledgerOf = w => w.flags['foundryvtt-swse'].vehicleAmmo;
 
 
 globalThis.game.settings = { get: () => undefined };

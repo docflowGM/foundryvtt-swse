@@ -23,12 +23,12 @@ const h = installCoordinatorHarness(ActorEngine);
 
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const setPath = (obj, path, value) => { const parts = path.split('.'); let node = obj; for (let i = 0; i < parts.length - 1; i++) node = (node[parts[i]] ??= {}); node[parts.at(-1)] = value; };
-const saber = (id) => ({ id, name: 'Training Saber', type: 'weapon', system: { weight: 1.5, activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) }, flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } } });
+const saber = (id) => ({ id, name: 'Training Saber', type: 'weapon', system: { weight: 1.5, activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } } });
 const item = (id, name, type, system = {}) => ({ id, name, type, system: { weight: 1, equipped: false, ...system } });
 function follower() {
   const items = [item('tool', 'Utility Belt', 'equipment'), item('a1', 'Padded Armor', 'armor'), item('a2', 'Heavy Armor', 'armor'), item('sh', 'Energy Shield', 'armor', { shield: { isEnergyShield: true } }), saber('w1')];
   items.get = (id) => items.find((i) => i.id === id);
-  const a = { id: 'f1', type: 'npc', img: 'f.webp', items, system: { follower: true }, flags: { swse: { follower: { ownerActorId: 'pc' } } },
+  const a = { id: 'f1', type: 'npc', img: 'f.webp', items, system: { follower: true }, flags: { 'foundryvtt-swse': { follower: { ownerActorId: 'pc' } } },
     updateEmbeddedDocuments: async (_k, ups) => { for (const u of ups) { const it = items.get(u._id); for (const [p, v] of Object.entries(u)) if (p !== '_id') setPath(it, p, v); } } };
   for (const i of items) i.actor = a; return a;
 }

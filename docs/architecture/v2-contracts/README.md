@@ -56,3 +56,5 @@ Machine-readable: `data/audits/architecture-census/contracts/` (sidecars in `dom
 ## Approval
 
 Nothing here is approved until the owner says so. Recommended review order: Level A (especially `A-OPEN-01`: commit the owner standing instructions), the global contradiction register, then the domain contracts in the Phase 3 priority order given in `docs/audits/architecture-census/phase-2-reconciliation-report.md`.
+
+See also: [`DOCUMENT-INDEX.md`](DOCUMENT-INDEX.md) - status and authority of historical, evidence and constitutional documents.

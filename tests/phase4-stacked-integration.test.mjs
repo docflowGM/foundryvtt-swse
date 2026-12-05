@@ -73,7 +73,7 @@ assert.match(outcomeResolver, /export function resolveAttackOutcome/);
 
 // 6. Chat state: the Phase 3 authoritative/superseded/revision schema and
 // the Phase 4 sequenceId/attackInstanceId schema are written together, in
-// the same flags.swse block, for every attack regardless of domain.
+// the same flags.foundryvtt-swse block, for every attack regardless of domain.
 assert.match(rollAttackBody, /authoritative: true,\s*\n\s*superseded: false,\s*\n\s*supersededBy: null,\s*\n\s*revision: 0,\s*\n[\s\S]{0,400}sequenceId: rollOptions\.sequenceId \?\? null,/);
 
 // 7. Reroll supersession: the Phase 3 reroll handler is untouched by
@@ -82,7 +82,7 @@ assert.match(rollAttackBody, /authoritative: true,\s*\n\s*superseded: false,\s*\
 // attack rerolls inherit the same supersession guarantees as character
 // attacks without new reroll code paths.
 assert.doesNotMatch(resolverFeat, /resolveVehicleAttackBonus|resolveAbstractCrewAttackBonus|resolveAttackDomain/);
-assert.match(resolverFeat, /'flags\.swse\.superseded': true/);
+assert.match(resolverFeat, /'flags\.foundryvtt-swse\.superseded': true/);
 
 // 8. Damage action routing: the Phase 3 superseded-message guard and the
 // Phase 4 duplicate-application receipt guard both gate the SAME

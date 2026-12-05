@@ -23,7 +23,9 @@
  */
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+// F-ACT-001: late-bound ActorEngine. A static import here closes the 13-file derived-calculator/ModifierEngine/ActorEngine import cycle; every use is
+// inside an async method, so the module is resolved on first write instead (ES module cache: one load).
+const getActorEngine = async () => (await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js")).ActorEngine;
 
 export class MissingPrereqsTracker {
 
@@ -55,7 +57,7 @@ export class MissingPrereqsTracker {
       // Persist integrity metadata through ActorEngine without triggering a nested recompute.
       // This method is already running inside prerequisite integrity evaluation, so a normal
       // post-update recalc would immediately recurse back into the same integrity tracker.
-      await ActorEngine.updateActor(actor, {
+      await (await getActorEngine()).updateActor(actor, {
         'system.missingPrerequisites': newTracking
       }, {
         meta: { guardKey: 'prerequisite-integrity-tracking' },
@@ -152,7 +154,7 @@ export class MissingPrereqsTracker {
   static async clearTracking(actor) {
     if (!actor) return;
     try {
-      await ActorEngine.updateActor(actor, {
+      await (await getActorEngine()).updateActor(actor, {
         'system.missingPrerequisites': {}
       }, {
         meta: { guardKey: 'prerequisite-integrity-tracking' },

@@ -480,10 +480,9 @@ function getDistractingDroidActions(actor, context = {}) {
 
 function patchCombatOptionResolver() {
   if (CombatOptionResolver.__swseDroidCombatRuntimePatched === true) return;
-  const originalCollect = CombatOptionResolver.collectAttackModifiers?.bind(CombatOptionResolver);
-  if (typeof originalCollect === 'function') {
-    CombatOptionResolver.collectAttackModifiers = function patchedDroidCombatCollect(actor, weapon, options = {}) {
-      const result = originalCollect(actor, weapon, options) ?? {};
+  {
+    CombatOptionResolver.registerAttackModifierMiddleware('droid-combat', (next, actor, weapon, options) => {
+      const result = next(actor, weapon, options) ?? {};
       try {
         applyDisabler(result, actor, weapon, options);
         const focus = getDroidFocusBonuses(actor, options);
@@ -494,7 +493,7 @@ function patchCombatOptionResolver() {
         SWSELogger.warn('[DroidCombatRuntime] Failed to apply droid combat weapon/context rules', { error: err });
       }
       return result;
-    };
+    });
   }
   CombatOptionResolver.getAimActionRiders = getAimActionRiders;
   CombatOptionResolver.getUnarmedHitRiders = getUnarmedHitRiders;

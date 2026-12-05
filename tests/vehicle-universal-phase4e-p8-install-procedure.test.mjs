@@ -72,7 +72,7 @@ const cert = { status: 'MECHANIC_SPECIFIED', book: 'Starships of the Galaxy', pr
 const fixture = (id, over = {}) => ({ ...catalog.find(c => c.id === id), id: 'fixture-' + id, certification: cert, ...over });
 const plan = (key, entry, over = {}) => {
   const a = keyed(key);
-  return planVehicleInstallation({ record: a.flags.swse.universalVehicleSource.source, flags: a.flags, catalogEntry: entry, installId: 'i1',
+  return planVehicleInstallation({ record: a.flags['foundryvtt-swse'].universalVehicleSource.source, flags: a.flags, catalogEntry: entry, installId: 'i1',
     availableCredits: 10_000_000, rules: rulesWithTable, nonstandard: false, ...over });
 };
 
@@ -117,7 +117,7 @@ test('installability: a text-verified/PDF-reviewed row is still denied until its
   const r = plan('core-incom-t-65b-x-wing-starfighter', real);
   assert.deepEqual(r.reasons, ['MODIFICATION_EFFECT_NOT_IMPLEMENTED']);
   // ground vehicles have no published cost modifier -> refused with a precise reason
-  const speeder = actors.find(a => a.flags.swse.universalVehicleSource.source.classification.printedSize === 'Large');
+  const speeder = actors.find(a => a.flags['foundryvtt-swse'].universalVehicleSource.source.classification.printedSize === 'Large');
   if (speeder) assert.ok(plan(speeder.system.vehicleSourceEntryKey, fixture('shields-20')).reasons.includes('HULL_SIZE_HAS_NO_PUBLISHED_COST_MODIFIER'));
 });
 
@@ -130,7 +130,7 @@ test('a published vehicle rolls its printed Initiative with the size modifier al
   const xw = wrap(keyed('core-incom-t-65b-x-wing-starfighter'));
   assert.equal(formula(xw), '1d20 + 7');
   const cruiser = wrap(keyed('core-imperial-i-class-star-destroyer'));
-  assert.equal(formula(cruiser), `1d20 + ${cruiser.flags.swse.universalVehicleSource.source.abilities.initiativePrinted}`);
+  assert.equal(formula(cruiser), `1d20 + ${cruiser.flags['foundryvtt-swse'].universalVehicleSource.source.abilities.initiativePrinted}`);
 });
 
 test('a vehicle without printed Initiative still gets the published size modifier, including the Colossal subtypes (-10)', () => {
@@ -141,6 +141,6 @@ test('a vehicle without printed Initiative still gets the published size modifie
   assert.equal(formula(custom('Huge')), '1d20 + 1');
   // a claim that fails verification is refused instead of rolling a character-style value
   const broken = wrap(keyed('core-incom-t-65b-x-wing-starfighter'));
-  broken.flags.swse.universalVehicleSource.source.durability.hitPoints = 1;
+  broken.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints = 1;
   assert.throws(() => formula(broken), /UNIVERSAL_VEHICLE_SOURCE_INVALID/);
 });

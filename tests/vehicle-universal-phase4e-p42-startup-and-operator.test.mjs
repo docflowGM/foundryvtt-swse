@@ -42,24 +42,24 @@ test('HOOKS: each required hook registers exactly once on first call and never a
 
 test('HANDLERS: invalid creation and unauthorized ledger / provenance writes are cancelled; untouched and authorized updates pass', async () => {
   const { validateVehicleCreation, guardVehicleInstallationLedger } = await import('../scripts/actors/vehicle/vehicle-precreate-hooks.js');
-  const bad = { type: 'vehicle', flags: { swse: { universalVehicleSource: { source: { identity: {} }, recordDigest: 'nope' } } } };
+  const bad = { type: 'vehicle', flags: { 'foundryvtt-swse': { universalVehicleSource: { source: { identity: {} }, recordDigest: 'nope' } } } };
   assert.equal(validateVehicleCreation(bad, bad), false, 'a vehicle claiming a published source that fails verification is cancelled');
   const ok = actors[0];
   assert.notEqual(validateVehicleCreation(ok, ok), false, 'a verified canonical vehicle is accepted');
   // ledger writes
-  assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { 'flags.swse.vehicleInstallations': { forged: true } }), false);
+  assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { 'flags.foundryvtt-swse.vehicleInstallations': { forged: true } }), false);
   assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { name: 'renamed' }), undefined, 'an update that does not touch a guarded flag passes');
   const { authorizeLedgerWrite, clearLedgerWrite } = await import('../scripts/domain/vehicles/vehicle-installation-ledger.js');
   const next = { entries: [] };
   authorizeLedgerWrite('a1', next);
-  assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { 'flags.swse.vehicleInstallations': next }), undefined, 'the service-authorized write passes');
+  assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { 'flags.foundryvtt-swse.vehicleInstallations': next }), undefined, 'the service-authorized write passes');
   clearLedgerWrite('a1');
-  assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { 'flags.swse.vehicleInstallations': next }), false, 'the authorization is one-shot');
+  assert.equal(guardVehicleInstallationLedger({ id: 'a1' }, { 'flags.foundryvtt-swse.vehicleInstallations': next }), false, 'the authorization is one-shot');
 });
 
 class Items extends Map { [Symbol.iterator]() { return this.values(); } get contents() { return [...this.values()]; } filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); } get(id) { return super.get(id); } }
 function stockVehicle(key = 'core-incom-t-65b-x-wing-starfighter') {
-  const doc = actors.find(d => d.flags.swse.canonicalPublication.sourceEntryKey === key);
+  const doc = actors.find(d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key);
   const veh = Object.assign(structuredClone(doc), { id: 'sveh', isOwner: true, items: new Items(), getActiveTokens: () => [], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
   let n = 0;
@@ -67,7 +67,7 @@ function stockVehicle(key = 'core-incom-t-65b-x-wing-starfighter') {
   ActorEngine.deleteEmbeddedDocuments = async (_a, _n, ids) => { for (const id of ids) veh.items.delete(id); };
   return veh;
 }
-const stockItems = v => v.items.contents.filter(i => i.flags?.swse?.vehicleStockWeapon);
+const stockItems = v => v.items.contents.filter(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon);
 
 test('ARMING: creation arms only the eligible groups, repeats are idempotent, failure never throws, and Resync repairs a vehicle created before the hooks existed', async () => {
   world();
@@ -76,7 +76,7 @@ test('ARMING: creation arms only the eligible groups, repeats are idempotent, fa
   const { assessStockWeaponGroups, } = await import('../scripts/domain/vehicles/vehicle-stock-weapon-groups.js');
   const { executableModesOf } = await import('../scripts/domain/vehicles/vehicle-stock-weapon-items.js');
   const veh = stockVehicle();
-  const expected = assessStockWeaponGroups(veh.flags.swse.universalVehicleSource.source).groups.reduce((n, g) => n + executableModesOf(g).length, 0);
+  const expected = assessStockWeaponGroups(veh.flags['foundryvtt-swse'].universalVehicleSource.source).groups.reduce((n, g) => n + executableModesOf(g).length, 0);
   assert.ok(expected >= 1);
   // only the creating user arms
   await armStockWeaponsOnCreate(veh, {}, 'someone-else');
@@ -92,7 +92,7 @@ test('ARMING: creation arms only the eligible groups, repeats are idempotent, fa
   const r = await S.reconcileWeaponItems({ vehicle: legacy });
   assert.deepEqual([r.success, r.operational], [true, true], JSON.stringify(r));
   assert.equal(stockItems(legacy).length, expected);
-  assert.deepEqual(legacy.flags.swse.universalVehicleSource.source, veh.flags.swse.universalVehicleSource.source, 'the canonical source record is untouched');
+  assert.deepEqual(legacy.flags['foundryvtt-swse'].universalVehicleSource.source, veh.flags['foundryvtt-swse'].universalVehicleSource.source, 'the canonical source record is untouched');
   // a deleted Item is restored by Resync
   const victim = stockItems(legacy)[0]; legacy.items.delete(victim.id);
   assert.equal(stockItems(legacy).length, expected - 1);
@@ -122,7 +122,7 @@ test('OPERATOR: the autofire switch is paid by the station\'s named operator, by
   const paid = [];
   const realSpend = ActionEconomyConsumption.spend;
   ActionEconomyConsumption.spend = async (actor, type) => { paid.push([actor.id, type]); return { allowed: true, rollback: async () => {} }; };
-  const reset = async () => { vehicle.flags.swse.vehicleFireMode = {}; };
+  const reset = async () => { vehicle.flags['foundryvtt-swse'].vehicleFireMode = {}; };
   try {
     // generic crew (no assignment): the vehicle pays
     vehicle.system.crewPositions = {};
@@ -149,6 +149,6 @@ test('OPERATOR: the autofire switch is paid by the station\'s named operator, by
     vehicle.system.crewPositions = { pilot: { actorId: 'g1' } };
     ActionEconomyConsumption.spend = async () => ({ allowed: false });
     assert.equal((await VehicleFireModeService.setMode({ vehicle, weapon: dbl, mode: 'autofire' })).reason, 'FIRE_MODE_SWIFT_ACTION_UNAVAILABLE');
-    assert.notEqual(vehicle.flags.swse.vehicleFireMode?.[dbl.id], 'autofire');
+    assert.notEqual(vehicle.flags['foundryvtt-swse'].vehicleFireMode?.[dbl.id], 'autofire');
   } finally { ActionEconomyConsumption.spend = realSpend; globalThis.game.actors = realActors; vehicle.system.crewPositions = {}; }
 });

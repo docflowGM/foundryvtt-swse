@@ -10,7 +10,7 @@ import { resolveForceDiscipleIndomitable } from '/systems/foundryvtt-swse/script
 
 const array = value=>Array.isArray(value)?value:value==null?[]:[value];
 export function typedEffectContext(effect={}) {
-  const swse=effect?.flags?.swse??{};
+  const swse=effect?.flags?.['foundryvtt-swse']??{};
   const system=effect?.flags?.['foundryvtt-swse']??{};
   const direct=effect?.system??{};
   const descriptors=[

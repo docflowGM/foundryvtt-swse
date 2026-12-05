@@ -165,8 +165,8 @@ for (const [name, want] of Object.entries(CORE)) {
   const actor = makeActor();
   await selectSpecies(actor, name);
   assert.deepEqual(actor.items.map(i => `${i.type}:${i.name}`).sort(), want.items, `${name} materialized items`);
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesPassiveBonuses ?? {}), want.passives, `${name} materialized passives`);
-  assert.equal(!!actor.flags.swse.primitiveSpecies, !!want.primitive, `${name} primitive`);
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesPassiveBonuses ?? {}), want.passives, `${name} materialized passives`);
+  assert.equal(!!actor.flags['foundryvtt-swse'].primitiveSpecies, !!want.primitive, `${name} primitive`);
 }
 
 // ---- Yuuzhan Vong: Core base and Legacy Era snapshot never mix ----
@@ -181,21 +181,21 @@ for (const [name, want] of Object.entries(CORE)) {
 
   const actor = makeActor();
   await selectSpecies(actor, 'Yuuzhan Vong', legacy.id);
-  assert.equal(actor.flags.swse.primitiveSpecies, true);
-  assert.deepEqual(actor.flags.swse.suppressedClassProficiencies, legacy.suppressedClassProficiencies);
+  assert.equal(actor.flags['foundryvtt-swse'].primitiveSpecies, true);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].suppressedClassProficiencies, legacy.suppressedClassProficiencies);
   assert.equal(actor.system.speciesVariant.sourceProfileId, 'LEG-2C-07');
   // 'primitive' is the materializer's own marker for starting-proficiency suppression (used by prerequisites).
-  assert.deepEqual(actor.flags.swse.speciesTraitIds, ['force-immunity', 'technophobic', 'weapon-familiarity', 'primitive']);
-  assert.ok(!JSON.stringify(actor.flags.swse.speciesTraits).includes('Biotech'));
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesTraitIds, ['force-immunity', 'technophobic', 'weapon-familiarity', 'primitive']);
+  assert.ok(!JSON.stringify(actor.flags['foundryvtt-swse'].speciesTraits).includes('Biotech'));
 
   await selectSpecies(actor, 'Yuuzhan Vong');                 // Legacy -> Core: suppression must be revoked
-  assert.ok(!actor.flags.swse.primitiveSpecies);
-  assert.deepEqual(actor.flags.swse.suppressedClassProficiencies, []);
-  assert.deepEqual(actor.flags.swse.speciesTraitIds, ['force-immunity', 'technophobic', 'weapon-familiarity'], 'Legacy primitive marker revoked');
-  assert.ok(!('Primitive' in actor.flags.swse.speciesTraits), 'Legacy Primitive trait metadata revoked');
+  assert.ok(!actor.flags['foundryvtt-swse'].primitiveSpecies);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].suppressedClassProficiencies, []);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesTraitIds, ['force-immunity', 'technophobic', 'weapon-familiarity'], 'Legacy primitive marker revoked');
+  assert.ok(!('Primitive' in actor.flags['foundryvtt-swse'].speciesTraits), 'Legacy Primitive trait metadata revoked');
   assert.equal(actor.system.speciesVariant ?? null, null);
   await selectSpecies(actor, 'Yuuzhan Vong', legacy.id);      // and back
-  assert.equal(actor.flags.swse.primitiveSpecies, true);
+  assert.equal(actor.flags['foundryvtt-swse'].primitiveSpecies, true);
 }
 
 console.log('PASS: core species reconciliation');

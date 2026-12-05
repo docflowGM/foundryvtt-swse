@@ -164,7 +164,7 @@ export class FeatActionsMapper {
         disabled: false,
         duration: {},
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             type: 'feat-action',
             actionKey: actionKey,
             variableValue: variableValue
@@ -184,8 +184,8 @@ export class FeatActionsMapper {
    */
   static async removeActionEffects(actor, actionKey) {
     const effects = actor.effects.filter(e =>
-      e.flags?.swse?.type === 'feat-action' &&
-      e.flags?.swse?.actionKey === actionKey
+      e.flags?.['foundryvtt-swse']?.type === 'feat-action' &&
+      e.flags?.['foundryvtt-swse']?.actionKey === actionKey
     );
 
     if (effects.length > 0) {
@@ -205,8 +205,8 @@ export class FeatActionsMapper {
 
     // Check if effect already exists
     const existingEffect = actor.effects.find(e =>
-      e.flags?.swse?.type === 'feat-action' &&
-      e.flags?.swse?.actionKey === actionKey
+      e.flags?.['foundryvtt-swse']?.type === 'feat-action' &&
+      e.flags?.['foundryvtt-swse']?.actionKey === actionKey
     );
 
     if (existingEffect) {

@@ -48,25 +48,25 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -108,8 +108,8 @@ const corpus = JSON.parse(fs.readFileSync('data/canonical/weapons.json', 'utf8')
 const rec = (k) => corpus.identities.find((i) => i.identityKey === k);
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 const form = (identityKey, profileId = 'primary', extra = {}) => ({ weaponForm: { identityKey, profileId, ...extra } });
-const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
-const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
+const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
+const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
 const fx = (f) => Number(Function(`return ${String(f).replace(/^\s*1d20/, '0')}`)());
 const formulas = [];
 const origSafe = { RE: RollEngine.safeRoll, S: SWSERoll._safeRoll, W: globalThis.SWSE };
@@ -127,9 +127,9 @@ const reinstall = (opts) => { restoreHarness(); installHarness(opts); setRound(n
 installHarness(); setRound(null); stubRolls();
 AmmoSystem.consumeAmmunition = async (a, w, n) => ({ success: true, newAmmo: 50 - n, previousAmmo: 50 });
 const FS = FireStateStoreRef;
-const ewp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency', rename), flags: { swse: { ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency').flags.swse, choices: { weaponProficiency: choice } } } });
+const ewp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency', rename), flags: { 'foundryvtt-swse': { ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency').flags['foundryvtt-swse'], choices: { weaponProficiency: choice } } } });
 const swifts = () => spent.actions.filter((a) => a === 'swift').length;
-const state = (w) => w.flags?.swse?.fireState ?? {};
+const state = (w) => w.flags?.['foundryvtt-swse']?.fireState ?? {};
 const ask = (fn) => { const asked = []; rt.setSpecialPromptProvider(async (q) => { asked.push(q.id); return fn(q); }); return asked; };
 
 // ---- I-C-A pieces ------------------------------------------------------------------------------------------------------------------------
@@ -147,7 +147,7 @@ const rowOf = (key) => I_C_A_ROWS.find((r) => r.key === key);
 
 // a target with a REAL derived threshold (the stored value the engine must never modify)
 const mkT = ({ id = 't1', type = 'npc', dt = 25, hp = 40, reflex = 12, fort = 12, evasion = false, improved = false, droid = false } = {}) => ({
-  id, name: `Target ${id}`, type: droid ? 'droid' : type, flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, setFlag: async () => {},
+  id, name: `Target ${id}`, type: droid ? 'droid' : type, flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, setFlag: async () => {},
   ...(evasion ? { system: undefined } : {}),
   system: { size: 'medium', hp: { value: hp, max: hp }, conditionTrack: { current: 0 }, ...(evasion ? { evasion: true } : {}), ...(improved ? { improvedEvasion: true } : {}),
     derived: { damageThreshold: dt, speed: { total: 6 }, defenses: { reflex: { total: reflex }, fortitude: { total: fort }, will: { total: 10 } } } },
@@ -386,7 +386,7 @@ try {
   delegated.weaponPoison.length = 0; out = await applyFx(dart.special, dT, { attacker: DA, weapon: dw, hpBefore: 40, hpAfter: 40, message: mkMsg() });
   assert.equal(out.skipped[0].reason, 'no-damage-dealt'); assert.equal(delegated.weaponPoison.length, 0);
   // a poison SELECTED on the owned weapon (PoisonEngine coating) is delivered once, through the engine, only when damage is dealt
-  dw.flags.swse = { ...(dw.flags.swse ?? {}), appliedPoison: { poisonKey: 'paralytic-poison', delivery: 'contact', remainingTriggers: 1 } };
+  dw.flags['foundryvtt-swse'] = { ...(dw.flags['foundryvtt-swse'] ?? {}), appliedPoison: { poisonKey: 'paralytic-poison', delivery: 'contact', remainingTriggers: 1 } };
   PoisonEngine.applyWeaponPoisonFromAttack = async (a) => { delegated.weaponPoison.push(a); return { success: true, poison: { key: 'paralytic-poison' } }; };
   out = await applyFx(dart.special, dT, { attacker: DA, weapon: dw, hpBefore: 40, hpAfter: 30, message: mkMsg() });
   assert.equal(out.applied.length, 1); assert.equal(delegated.weaponPoison.at(-1).damage, 10); assert.equal(delegated.weaponPoison.at(-1).weapon, dw);
@@ -418,7 +418,7 @@ try {
 // ---- the real PoisonEngine behaviours the neural toxin relies on ----------------------------------------------------------------------------------
 {
   const def = OE.poisonDefinitionFromPersistentEffect(JSON.parse(fs.readFileSync('data/weapons/canonical-weapon-registry.json', 'utf8')).identities.find((i) => i.identityKey === 'weapon-neural-inhibitor').canonicalStats.attackProfiles[0].triggeredEffects[0], { key: 'neural', name: 'Neural' }).definition;
-  const actor = { id: 'p1', type: 'npc', effects: [], flags: { swse: {} }, system: { hp: { value: 20 }, conditionTrack: { current: 0 } } };
+  const actor = { id: 'p1', type: 'npc', effects: [], flags: { 'foundryvtt-swse': {} }, system: { hp: { value: 20 }, conditionTrack: { current: 0 } } };
   // 33: a persistent toxin that keeps attacking after a failure is tracked from the start
   assert.equal(PoisonEngine._shouldTrackInstance(def, { success: false }, false), true);
   // 34: a failed poison attack raises the NEXT attack by +1 (cumulative) and keeps the instance; success resets it
@@ -436,10 +436,10 @@ try {
   assert.equal(PoisonEngine._isUnconscious({ ...actor, system: { hp: { value: 0 }, conditionTrack: { current: 0 } } }), true);
   const cleared = []; const origClear = PoisonEngine.clearPoison; PoisonEngine.clearPoison = async (a, id, o) => { cleared.push([id, o.reason]); };
   const origRes = PoisonEngine.resolvePoisonAttack; let attacked = 0; PoisonEngine.resolvePoisonAttack = async () => { attacked += 1; return {}; };
-  const sleeper = { ...actor, flags: { swse: { activePoisons: [{ id: 'i1', poisonKey: 'neural', definition: def }] } }, system: { hp: { value: 0 }, conditionTrack: { current: 5 } } };
+  const sleeper = { ...actor, flags: { 'foundryvtt-swse': { activePoisons: [{ id: 'i1', poisonKey: 'neural', definition: def }] } }, system: { hp: { value: 0 }, conditionTrack: { current: 5 } } };
   await PoisonEngine.tickPoisons(sleeper, { trigger: 'startOfTurn' });
   assert.deepEqual(cleared, [['i1', 'target fell unconscious']]); assert.equal(attacked, 0);
-  const awake = { ...actor, flags: { swse: { activePoisons: [{ id: 'i2', poisonKey: 'neural', definition: def }] } } };
+  const awake = { ...actor, flags: { 'foundryvtt-swse': { activePoisons: [{ id: 'i2', poisonKey: 'neural', definition: def }] } } };
   await PoisonEngine.tickPoisons(awake, { trigger: 'startOfTurn' }); assert.equal(attacked, 1, 'an awake target is attacked again at the start of its turn');
   PoisonEngine.clearPoison = origClear; PoisonEngine.resolvePoisonAttack = origRes;
   // 36: a weapon-defined toxin carries its OWN definition on the instance (the registry does not know it) and cure metadata survives
@@ -488,7 +488,7 @@ try {
   assert.deepEqual([rec.fired, rec.payload.status, rec.requiresDamage], [true, 'prone', false]); assert.equal(rec.source.identityKey, 'weapon-concussion-rifle');
   const tgt = mkT({ id: 'cr1' }); let out = await applyFx(hit.special, tgt, { attacker: A, weapon: w, message: mkMsg() });
   assert.equal(out.applied.length, 1); const eff = tgt.effects.at(-1);
-  assert.deepEqual([eff.statuses.has('prone'), eff.flags.swse.condition, eff.flags['foundryvtt-swse'].effectIntent.duration], [true, 'prone', 'until-deactivated']);
+  assert.deepEqual([eff.statuses.has('prone'), eff.flags['foundryvtt-swse'].condition, eff.flags['foundryvtt-swse'].effectIntent.duration], [true, 'prone', 'until-deactivated']);
   // the same Prone status is never stacked on a target that already carries THIS effect
   const msgR = mkMsg(); delegated.effects.length = 0; await applyFx(hit.special, tgt, { attacker: A, weapon: w, message: msgR });
   assert.equal(delegated.effects.length, 0);
@@ -566,7 +566,7 @@ try {
   assert.equal(drec.applyCondition, 'target-killed-or-destroyed');
   const victim = mkT({ id: 'dv1', hp: 5 });
   out = await applyFx(dis.special, victim, { attacker: DA, weapon: dw, hpBefore: 5, hpAfter: 0, resolution: { dead: true, destroyed: false }, message: mkMsg() });
-  assert.equal(out.applied.length, 1); assert.equal(victim.effects.at(-1).flags.swse.condition, 'disintegrated'); assert.ok(victim.id, 'the actor itself is untouched (no deletion)');
+  assert.equal(out.applied.length, 1); assert.equal(victim.effects.at(-1).flags['foundryvtt-swse'].condition, 'disintegrated'); assert.ok(victim.id, 'the actor itself is untouched (no deletion)');
   const droidV = mkT({ id: 'dv2', droid: true, hp: 5 });
   out = await applyFx(dis.special, droidV, { attacker: DA, weapon: dw, hpBefore: 5, hpAfter: 0, resolution: { dead: false, destroyed: true }, message: mkMsg() }); assert.equal(out.applied.length, 1);
   out = await applyFx(dis.special, mkT({ id: 'dv3' }), { attacker: DA, weapon: dw, hpBefore: 20, hpAfter: 0, resolution: { dead: false, destroyed: false, unconscious: true }, message: mkMsg() });
@@ -666,7 +666,7 @@ try {
   const srec = spear.records.find((r) => r.kind === 'ct-rider'); assert.deepEqual([srec.steps, srec.persistent, srec.requiresDamage, srec.fired], [1, true, true, true]);
   delegated.ct.length = 0; const sT = mkT({ id: 'sp1' }); await applyFx(spear.special, sT, { message: mkMsg() }); assert.equal(delegated.ct.at(-1).step, 1);
   // 74: the stock droid / NPC flat-stat contract: a flat NPC (no derived threshold, no items) and a droid take the unchanged packet path; the new rules only add fields when declared
-  const flat = { id: 'f1', name: 'Flat', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), system: { hp: { value: 10, max: 10 }, conditionTrack: { current: 0 }, derived: {} } };
+  const flat = { id: 'f1', name: 'Flat', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), system: { hp: { value: 10, max: 10 }, conditionTrack: { current: 0 }, derived: {} } };
   const p0 = pkt('x', flat, { special: null, type: 'energy' }); assert.equal(p0.options.thresholdAdjustment, undefined); assert.equal(p0.flags.targetClass, undefined);
   // 75: dispositions: every residual key of the seam is classified; the deferrals name the later owner and the ledger rows say why
   const m = manifestICA.buildManifest(); assert.deepEqual(m.problems, [], m.problems.join('\n'));

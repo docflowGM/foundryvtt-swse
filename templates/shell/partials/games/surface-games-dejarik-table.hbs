@@ -28,6 +28,7 @@
         <input type="hidden" name="sessionId" value="{{vm.activeTable.dejarik.id}}">
         <input type="hidden" name="seatId" value="{{vm.activeTable.dejarik.currentSeatId}}">
         <button type="submit" class="swse-games-primary" {{#unless vm.activeTable.dejarik.draft.canDeploy}}disabled{{/unless}}>{{localize "SWSE.ShellUI.DeployToBoard"}}</button>
+        {{#if vm.activeTable.dejarik.draft.waitingForOpponent}}<small>Your team is locked in. Waiting for your opponent to deploy.</small>{{/if}}
       </form>
     </aside>
 
@@ -81,6 +82,13 @@
           <input type="hidden" name="sessionId" value="{{vm.activeTable.dejarik.id}}">
           <input type="hidden" name="seatId" value="{{vm.activeTable.dejarik.currentSeatId}}">
           <button type="submit" class="swse-games-ghost">{{localize "SWSE.ShellUI.EndTurn"}}</button>
+        </form>
+        {{/if}}
+        {{#if vm.activeTable.dejarik.canSurrender}}
+        <form data-games-action="dejarik-surrender">
+          <input type="hidden" name="sessionId" value="{{vm.activeTable.dejarik.id}}">
+          <input type="hidden" name="seatId" value="{{vm.activeTable.dejarik.currentSeatId}}">
+          <button type="submit" class="swse-games-ghost swse-games-ghost--danger">Surrender</button>
         </form>
         {{/if}}
       </div>
@@ -140,7 +148,7 @@
       <div class="swse-dejarik-board-help">
         <span>{{vm.activeTable.dejarik.message}}</span>
         {{#if vm.activeTable.dejarik.showPlaying}}<b>Active turn: {{vm.activeTable.dejarik.activeSeatLabel}}</b>{{/if}}
-        {{#if vm.activeTable.dejarik.showComplete}}<b>Winner: {{vm.activeTable.dejarik.winnerLabel}}</b>{{/if}}
+        {{#if vm.activeTable.dejarik.showComplete}}{{#if vm.activeTable.dejarik.isDraw}}<b>Draw{{#if vm.activeTable.dejarik.outcomeReason}} — {{vm.activeTable.dejarik.outcomeReason}}{{/if}}</b>{{else}}<b>Winner: {{vm.activeTable.dejarik.winnerLabel}}</b>{{/if}}{{/if}}
       </div>
     </section>
 

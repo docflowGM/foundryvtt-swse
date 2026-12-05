@@ -1,7 +1,7 @@
 /**
  * P6B custom-starship compatibility: the effective-statistics basis of a custom-constructed vehicle.
  *
- * A custom vehicle carries a digest-sealed construction record (flags.swse.vehicleConstruction) whose
+ * A custom vehicle carries a digest-sealed construction record (flags.foundryvtt-swse.vehicleConstruction) whose
  * installed systems were planned with the same planner and effects registry as published hulls. This module
  * turns that record into the record shape computeEffectiveStatistics reads, so certified effects apply to
  * custom ships through the one authority (getEffectiveVehicleDerived) instead of being shown but not applied.
@@ -41,6 +41,6 @@ export function resolveConstructionEffectiveSource(construction) {
     fieldStates: { 'defenses.shieldRating': 'explicit-zero' }
   };
   // Same sealed-entry verification as a published hull's ledger, against the construction key the planner used.
-  const { entries } = readCertifiedInstallations({ swse: { vehicleInstallations: construction.installedSystems ?? [] } }, key);
+  const { entries } = readCertifiedInstallations({ 'foundryvtt-swse': { vehicleInstallations: construction.installedSystems ?? [] } }, key);
   return { record, entries, construction };
 }

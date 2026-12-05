@@ -193,7 +193,7 @@ export async function handleCharacterChange(actor, changedPaths = []) {
       return { updated: false, reason: 'No relevant character changes' };
     }
 
-    const stored = actor.system.flags?.swse?.archetypeAffinity;
+    const stored = actor.system.flags?.['foundryvtt-swse']?.archetypeAffinity;
     const characterState = extractCharacterState(actor);
 
     // Check if recomputation is needed
@@ -366,7 +366,7 @@ export async function enhanceSuggestionsWithArchetype(suggestions, actor) {
  */
 export async function getPrestigePathRecommendations(actor) {
   try {
-    const buildGuidance = actor.system.flags?.swse?.buildGuidance;
+    const buildGuidance = actor.system.flags?.['foundryvtt-swse']?.buildGuidance;
 
     if (!buildGuidance) {
       // Trigger affinity calculation if not yet done

@@ -4,41 +4,41 @@
   "inputs": {
     "canonicalRegistry": {
       "file": "data/canonical/weapons.json",
-      "sha256_16": "deea5adcbbdf4de3",
+      "sha256_16": "2d05a89f84133c21",
       "identities": 203
     },
     "productionPacks": [
       {
         "file": "packs/weapons-exotic.db",
-        "sha256_16": "3b4e23668d153ff6"
+        "sha256_16": "d0a127a35335af38"
       },
       {
         "file": "packs/weapons-grenades.db",
-        "sha256_16": "2e98ee685e621b18"
+        "sha256_16": "26c86d2f16a60377"
       },
       {
         "file": "packs/weapons-heavy.db",
-        "sha256_16": "55598e3db35bcd1f"
+        "sha256_16": "ea31295f69073c7b"
       },
       {
         "file": "packs/weapons-lightsabers.db",
-        "sha256_16": "47293d5e7692b9a8"
+        "sha256_16": "79c868fb63ea199d"
       },
       {
         "file": "packs/weapons-pistols.db",
-        "sha256_16": "bcad403831ded5ec"
+        "sha256_16": "e4ffac1b8cba1975"
       },
       {
         "file": "packs/weapons-rifles.db",
-        "sha256_16": "55209870ae1461fb"
+        "sha256_16": "b34308691cb60453"
       },
       {
         "file": "packs/weapons-simple.db",
-        "sha256_16": "4a7c557abd0e81bf"
+        "sha256_16": "2bb2a6c13a14c6cd"
       },
       {
         "file": "packs/weapons.db",
-        "sha256_16": "d1cef21e79d53711"
+        "sha256_16": "8196e49ab032ab82"
       }
     ]
   },

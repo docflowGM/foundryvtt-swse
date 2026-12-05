@@ -174,7 +174,7 @@ export function targetText(context = {}) {
     for (const item of Array.from(target?.items ?? [])) {
       if (item?.name) itemNames.push(item.name);
       if (item?.system?.slug) itemNames.push(item.system.slug);
-      if (item?.flags?.swse?.id) itemNames.push(item.flags.swse.id);
+      if (item?.flags?.['foundryvtt-swse']?.id) itemNames.push(item.flags['foundryvtt-swse'].id);
     }
   } catch (_err) {}
   const fields = [target?.type, target?.name, system.species, system.species?.name, system.species?.value, system.details?.species, system.details?.creatureType, system.actorType, system.vehicleType, ...(Array.isArray(system.traits) ? system.traits : []), ...itemNames];
@@ -190,7 +190,7 @@ export function targetHasOwnedItem(context = {}, names = [], types = []) {
     return Array.from(target.items ?? []).some(item => {
       if (!item) return false;
       if (allowedTypes.length && !allowedTypes.includes(normalizeKey(item.type))) return false;
-      const itemText = [item.name, item.system?.slug, item.flags?.swse?.id].map(normalizeKey).join(" ");
+      const itemText = [item.name, item.system?.slug, item.flags?.['foundryvtt-swse']?.id].map(normalizeKey).join(" ");
       return wanted.some(value => itemText.includes(value));
     });
   } catch (_err) { return false; }

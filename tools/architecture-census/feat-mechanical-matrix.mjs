@@ -1,0 +1,269 @@
+// EVIDENCE ONLY — not an operational feat authority: nothing under scripts/, templates/ or the generator may read this tool's output (enforced by tests/feat-mechanical-matrix-current.test.mjs).
+// Phase 5C-M0: 353-feat mechanical authority and implementation matrix. READ-ONLY evidence generator: it changes no feat data, hook, or rule and makes
+// no rules ruling. Dispositions are PROPOSED by deterministic evidence rules and carry an evidence level; they are not certified decisions.
+//   node tools/architecture-census/feat-mechanical-matrix.mjs --write | --check
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildFeatNormalizationDiff, registeredHookModules } from '../../tests/helpers/feat-normalization-diff.mjs';
+import { registerFoundryPathLoader } from '../../tests/helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from '../../tests/helpers/foundry-shim/globals.mjs';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const OUT_JSON = `${root}/data/audits/architecture-census/implementation/feat-mechanical-matrix.json`;
+const OUT_MD = `${root}/docs/audits/feat-mechanical-matrix.md`;
+const META_ONLY = new Set(['mechanicsMode', 'applicationScope', 'staticSheetPolicy', 'requiresRuntimeContext', 'requiresSelectedChoice', 'conditionSummary', 'predicateRequirements', 'metadataPhase', 'metadataNotes', 'description', 'implementationStatus', 'executionModel', 'subType', 'status']);
+
+
+// Feats whose printed text was compared with the shipped declaration and runtime in this investigation (reference/sourcebooks OCR; PDF page confirmation owed).
+// Everything not listed is UNVERIFIED by design: no bulk source verification is claimed.
+const VERIFIED = {
+  'Power Attack': { status: 'DEFECT_CONFIRMED', evidence: 'Core Rulebook p.87: cap is BAB; pack max 5 + resolver clamp min(BAB,5) (tests/feat-mechanical-authority-trace.test.mjs #4)' },
+  'Melee Defense': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.86: up to -5, not above BAB; hook max 99 is skipped in production (trace #5)' },
+  'Improved Charge': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook p.85: non-straight charge, direction change; pack matches; divergent hook claim has no printed support and does not run' },
+  'Controlled Rage': { status: 'RULES_QUESTION', evidence: 'Force Unleashed p.33; activation consistent; end-of-rage timing representation = AUD-RQ-FEA-004 (DEFERRED_RULES_REVIEW)' },
+  'Extra Rage': { status: 'DEFECT_CONFIRMED', evidence: 'Core Rulebook p.85 certified shape (+1 use per selection); embedded copy carries two RAGE_USES_BONUS rules, RageEngine sums them (trace #1)' },
+  'Dreadful Rage': { status: 'DUPLICATE_HARMLESS', evidence: 'Core Rulebook p.84; duplicate override rule, engine takes max()' },
+  'Targeted Area': { status: 'DEFECT_CODE_TRACED', evidence: 'Unknown Regions (page to confirm): +5 to one selected target; roll-level +5 applies to all targets; per-target packet path has no producer (trace #3)' },
+  'Point-Blank Shot': { status: 'DEFECT_CONFIRMED', evidence: 'M1A runtime probe (real resolveDamageBonus on the shipped pack record): damage delta +2 within point-blank, printed +1; both CombatOptionResolver.collectModifierRollBonuses (typed pool) and ScopedCombatFeatResolver name-keyed branch apply it (the hasDataDrivenAttackModifier guard only checks attack, not damage); attack delta +1 (single)' },
+  'Rapid Shot': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 attack, +1 die; pack rule matches; stacking/ammo FOUNDRY_TEST_REQUIRED' },
+  'Rapid Strike': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 attack, +1 die; pack rule matches' },
+  'Burst Fire': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -5 attack, +2 dice, autofire; pack rule matches; ammo and Str clauses FOUNDRY_TEST_REQUIRED' },
+  'Dual Weapon Mastery II': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: -2 instead of -10 full-attack penalty; implemented name-keyed in scripts/combat/multi-attack.js getDualWeaponPenalty; hook rule DUAL_WEAPON_MASTERY_PENALTY has no reader' },
+  'Martial Arts II': { status: 'CONSISTENT_WITH_PRINT', evidence: 'Core Rulebook: one unarmed die step and +1 dodge Reflex; pack rule + modifier match; orphan hooks would duplicate if registered' },
+};
+const CARRIER_OWNER_HINT = { modifiers: 'ModifierEngine', skillCheckBonuses: 'SkillFeatResolver', skillRerolls: 'SkillFeatResolver', resourceRules: 'MetaResourceFeatResolver / resource adapters', actionRules: 'combat action eligibility / reaction engine', reactionRules: 'reaction engine', conditionalDefenseBonuses: 'ForceExecutor' };
+
+// ---- runtime source index (excludes feat normalization hooks and scripts/patches so a literal reader must be a real consumer) ----
+const files = [];
+(function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) walk(p); else if (e.name.endsWith('.js')) files.push(p); } })(`${root}/scripts`);
+const consumerText = files.filter((f) => !/normalization-hooks\.js$/.test(f) && !f.includes('/scripts/patches/')).map((f) => [path.relative(root, f), fs.readFileSync(f, 'utf8')]);
+const HANDLER_DIRS = ['scripts/engine/combat/', 'scripts/engine/feats/', 'scripts/engine/effects/', 'scripts/engine/force/', 'scripts/engine/abilities/', 'scripts/engine/actions/', 'scripts/engine/roll/', 'scripts/engine/skills/', 'scripts/governance/', 'scripts/rolls/', 'scripts/combat/'];
+const litCache = new Map();
+function consumersOf(lit) {
+  if (!lit) return [];
+  if (litCache.has(lit)) return litCache.get(lit);
+  const hit = consumerText.filter(([, t]) => t.includes(`'${lit}'`) || t.includes(`"${lit}"`) || t.includes(`\`${lit}\``) || new RegExp(`\\.${lit}\\b`).test(t)).map(([f]) => f).sort();
+  litCache.set(lit, hit); return hit;
+}
+const nameLit = (n) => String(n).replace(/'/g, "\\'");
+function namedConsumers(name) { // engine files (not hooks/patches) naming the feat literally
+  const lower = name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const re = [`'${nameLit(name)}'`, `"${name}"`, ...(lower.includes(' ') ? [`'${lower}'`, `"${lower}"`] : [])];
+  return consumerText.filter(([f, t]) => HANDLER_DIRS.some((d) => f.startsWith(d)) && re.some((r) => t.includes(r))).map(([f]) => f).sort();
+}
+
+
+// ---- engine-contract evidence: which fields of a declaration does the designated V2 consumer actually read, and which function reads it ----
+const DISPLAY_KEYS = new Set(['label', 'summary', 'description', 'source', 'note', 'notes', 'title', 'text', 'conditionSummary']);
+const CONTRACT_FILES = {
+  ATTACK_OPTION: ['scripts/engine/combat/combat-option-resolver.js', 'scripts/engine/combat/combat-roll-math.js', 'scripts/engine/combat/damage-packet-rules.js', 'scripts/engine/abilities/attack-option/', 'scripts/engine/roll/expression/', 'scripts/engine/feats/core-attack-option-runtime-patches.js', 'scripts/engine/feats/core-attack-option-action-economy.js', 'scripts/engine/feats/combat-feat-damage-rule-resolver.js'],
+  modifiers: ['scripts/engine/effects/modifiers/', 'scripts/engine/abilities/passive/', 'scripts/engine/combat/combat-option-resolver.js', 'scripts/actors/derived/'],
+};
+const CONTRACT_NAME = (carrier, type) => carrier === 'modifiers' ? 'abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)' : type === 'ATTACK_OPTION' ? 'CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)' : /^RAGE_/.test(type ?? '') ? 'RageEngine rule contract' : carrier === 'rules' ? `rule type ${type} (owner = its literal consumers)` : `${carrier} carrier (owner = its literal consumers)`;
+const filesByPrefix = (prefixes) => consumerText.filter(([f]) => prefixes.some((pre) => f === pre || f.startsWith(pre)));
+const readCache = new Map();
+function fieldReadable(key, fileSet) {
+  const ck = `${key}|${fileSet.map(([f]) => f).join(',')}`;
+  if (readCache.has(ck)) return readCache.get(ck);
+  const re = new RegExp(`(?:\\.|\\?\\.|'|"|\`|\\{\\s*|,\\s*)${key}\\b`);
+  const ok = fileSet.some(([, t]) => re.test(t));
+  readCache.set(ck, ok); return ok;
+}
+function enclosingFunction(file, literal) {
+  const t = consumerText.find(([f]) => f === file)?.[1]; if (!t) return null;
+  const i = Math.max(t.indexOf(`'${literal}'`), t.indexOf(`"${literal}"`), t.indexOf(`.${literal}`));
+  if (i < 0) return null;
+  const before = t.slice(0, i); let m; let last = null; const re = /(?:function\s+(\w+)|static\s+(?:async\s+)?(\w+)\s*\()/g;
+  while ((m = re.exec(before))) last = m[1] ?? m[2];
+  return last;
+}
+const testCorpus = fs.readdirSync(`${root}/tests`).filter((f) => /\.(mjs|js)$/.test(f)).map((f) => [f, fs.readFileSync(`${root}/tests/${f}`, 'utf8')]);
+
+// ---- production-faithful hook simulation: pack rules INTACT, registered hooks fire in registration order, each stamped update is applied to the item ----
+async function simulateProduction(packs, registeredOnly) {
+  globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+  registerFoundryPathLoader(); installFoundryShimGlobals();
+  globalThis.foundry.applications = globalThis.foundry.applications ?? {};
+  globalThis.foundry.applications.api = globalThis.foundry.applications.api ?? { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} };
+  globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+  const cbs = [];
+  globalThis.Hooks = { on: (ev, fn) => cbs.push({ ev, fn }), once: () => {}, callAll: () => {}, call: () => {} };
+  globalThis.game = { ...(globalThis.game ?? {}), user: { id: 'me', isGM: true }, actors: { get: () => null, contents: [] }, settings: { get: () => undefined } };
+  const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+  let item = null; let stamps = [];
+  const apply = (u) => { for (const [k, v] of Object.entries(u)) { if (!k.startsWith('system.')) continue; const parts = k.slice(7).split('.'); let o = item.system; while (parts.length > 1) { const p = parts.shift(); o[p] = o[p] && typeof o[p] === 'object' ? o[p] : {}; o = o[p]; } o[parts[0]] = JSON.parse(JSON.stringify(v)); } };
+  ActorEngine.updateEmbeddedDocuments = async (_a, _t, updates, o) => { for (const u of updates) { stamps.push({ src: o?.source ?? 'unknown', keys: Object.keys(u).filter((k) => k !== '_id') }); apply(u); } };
+  ActorEngine.updateActor = async () => {}; ActorEngine.updateActorFlags = async () => {};
+  const reg = registeredHookModules(root);
+  const mods = fs.readdirSync(`${root}/scripts/engine/feats`).filter((f) => /normalization-hooks\.js$/.test(f)).filter((f) => !registeredOnly || reg.registered.has(f)).sort();
+  for (const f of mods) { try { const m = await import(`/systems/foundryvtt-swse/scripts/engine/feats/${f}`); const r = m.default ?? Object.values(m).find((v) => typeof v === 'function' && /^register/.test(v.name)); if (typeof r === 'function') r(); } catch { /* unloadable hook module stamps nothing */ } }
+  const out = new Map();
+  for (const rec of packs) {
+    const system = JSON.parse(JSON.stringify(rec.system || {}));
+    const actor = { id: 'A', items: [], system: {}, update: async () => {}, updateEmbeddedDocuments: async () => {}, setFlag: async () => {}, getFlag: () => undefined };
+    item = { id: 'I1', _id: 'I1', name: rec.name, type: 'feat', actor, parent: actor, system, flags: {}, img: rec.img, getFlag() { return undefined; }, update: async (u) => { stamps.push({ src: 'item.update', keys: Object.keys(u) }); apply(u); } };
+    stamps = [];
+    for (const c of cbs.filter((x) => x.ev === 'createItem')) { try { await c.fn(item, {}, 'me'); } catch { /* ignore */ } }
+    out.set(rec._id, { rules: JSON.parse(JSON.stringify(item.system?.abilityMeta?.rules ?? [])), stampSources: [...new Set(stamps.map((s) => s.src))].sort(), stampedKeys: [...new Set(stamps.flatMap((s) => s.keys))].sort() });
+  }
+  return out;
+}
+
+
+// Per-module disposition: each normalization hook module fired ALONE against every feat, once with the pack's rules intact (what it would append in production) and
+// once with them withheld (what it would supply if the pack carried nothing). Registration comes from the same evidence helper the registration report uses.
+async function simulatePerModule(packs) {
+  const reg = registeredHookModules(root);
+  const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+  let item = null;
+  const apply = (u) => { for (const [k, v] of Object.entries(u)) { if (!k.startsWith('system.')) continue; const parts = k.slice(7).split('.'); let o = item.system; while (parts.length > 1) { const p = parts.shift(); o[p] = o[p] && typeof o[p] === 'object' ? o[p] : {}; o = o[p]; } o[parts[0]] = JSON.parse(JSON.stringify(v)); } };
+  ActorEngine.updateEmbeddedDocuments = async (_a, _t, updates) => { for (const u of updates) apply(u); };
+  const out = [];
+  for (const f of reg.hooks.filter((h) => /normalization-hooks\.js$/.test(h))) {
+    const cbs = [];
+    globalThis.Hooks = { on: (ev, fn) => cbs.push({ ev, fn }), once: () => {}, callAll: () => {}, call: () => {} };
+    let loadError = null;
+    try { const m = await import(`/systems/foundryvtt-swse/scripts/engine/feats/${f}`); const r = m.default ?? Object.values(m).find((v) => typeof v === 'function' && /^register/.test(v.name)); if (typeof r === 'function') r(); else loadError = 'no registrar'; } catch (e) { loadError = String(e.message).slice(0, 80); }
+    const run = async (rec, withhold) => {
+      const system = JSON.parse(JSON.stringify(rec.system || {}));
+      if (withhold && system.abilityMeta) delete system.abilityMeta.rules;
+      const actor = { id: 'A', items: [], system: {}, update: async () => {}, updateEmbeddedDocuments: async () => {}, setFlag: async () => {}, getFlag: () => undefined };
+      item = { id: 'I1', _id: 'I1', name: rec.name, type: 'feat', actor, parent: actor, system, flags: {}, img: rec.img, getFlag() { return undefined; }, update: async (u) => { apply(u); } };
+      const before = JSON.stringify(system.abilityMeta?.rules ?? []);
+      for (const c of cbs.filter((x) => x.ev === 'createItem')) { try { await c.fn(item, {}, 'me'); } catch { /* ignore */ } }
+      return JSON.stringify(item.system.abilityMeta?.rules ?? []) !== before;
+    };
+    const intact = []; const withheld = [];
+    for (const rec of packs) { if (await run(rec, false)) intact.push(rec.name); if (await run(rec, true)) withheld.push(rec.name); }
+    out.push({ module: f, registered: reg.registered.has(f), loadError, featsAppendedWithPackRulesIntact: intact.sort(), featsSuppliedIfPackRulesAbsent: withheld.sort() });
+  }
+  return out;
+}
+
+export async function buildMatrix() {
+  const canon = JSON.parse(fs.readFileSync(`${root}/data/canonical/feats.json`, 'utf8'));
+  const packs = fs.readFileSync(`${root}/packs/feats.db`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const packById = new Map(packs.map((p) => [p._id, p]));
+  const live = await simulateProduction(packs, true);
+  const modules = await simulatePerModule(packs);
+  const regAll = registeredHookModules(root);
+  const rows = [];
+  for (const id of canon.identities) {
+    const pub = id.certifiedPublications?.[0] ?? {};
+    const name = id.displayName;
+    const pack = packById.get(id.production?.id ?? id.canonicalId);
+    const am = pack?.system?.abilityMeta ?? {};
+    const inertModifier = (m) => m?.target === 'metadata' || m?.enabled === false || m?.mechanicsMode === 'metadata_only';
+    const carriers = Object.keys(am).filter((k) => !META_ONLY.has(k) && am[k] != null && (k === 'modifiers' ? (Array.isArray(am[k]) && am[k].some((m) => !inertModifier(m))) : Array.isArray(am[k]) ? am[k].length : typeof am[k] === 'object' ? Object.keys(am[k]).length : true));
+    const packRules = Array.isArray(am.rules) ? am.rules : [];
+    const sim = pack ? live.get(pack._id) : null;
+    const liveRules = sim?.rules ?? [];
+    const idKey = (r) => `${r?.type ?? '?'}::${String(r?.id ?? r?.option ?? r?.key ?? r?.name ?? '').toLowerCase()}`;
+    const keys = liveRules.map(idKey);
+    const duplicateRuleKeys = [...new Set(keys.filter((k, i) => keys.indexOf(k) !== i))];
+    const hookAdded = liveRules.length - packRules.length;
+    const typeSet = [...new Set(liveRules.map((r) => r?.type).filter(Boolean))].sort();
+    const typesWithoutLiteralConsumer = typeSet.filter((t) => consumersOf(t).length === 0);
+    const carrierConsumers = Object.fromEntries(carriers.map((c) => [c, consumersOf(c).length]));
+    const carriersWithoutConsumer = carriers.filter((c) => carrierConsumers[c] === 0);
+    const named = namedConsumers(name);
+    const structured = id.structure?.structuralStatus ?? null;
+    const hasAuto = (id.production?.automation && Object.keys(id.production.automation).length > 0) || (id.production?.effects?.length ?? 0) > 0;
+    let disposition; let basis;
+    const mechanical = carriers.length > 0 || liveRules.length > 0 || named.length > 0 || hasAuto;
+    if (!mechanical) { disposition = 'MANUAL'; basis = 'no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only'; }
+    else if (duplicateRuleKeys.length) { disposition = 'MERGE'; basis = `registered hook appends a rule that duplicates a pack rule key (${duplicateRuleKeys.join(', ')}); one authority must carry it`; }
+    else if (named.length && (hookAdded > 0 || typesWithoutLiteralConsumer.length)) { disposition = 'MERGE'; basis = `an engine handler keyed on the feat's name (${named.slice(0, 2).join(', ')}) is the working authority; the hook/pack rule type is redundant data with no literal reader`; }
+    else if (hookAdded > 0) { disposition = 'MIGRATE'; basis = `${hookAdded} rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition`; }
+    else if (typesWithoutLiteralConsumer.length || carriersWithoutConsumer.length) { disposition = 'IMPLEMENT'; basis = `declared but no literal runtime consumer found: ${[...typesWithoutLiteralConsumer, ...carriersWithoutConsumer].join(', ')} (static scan; generic dispatch unproven)`; }
+    else { disposition = 'KEEP'; basis = 'single pack-carried declaration with literal runtime consumers; no live hook competes'; }
+    const featsSuppliedByRegisteredHooks = new Set(modules.filter((h) => h.registered).flatMap((h) => h.featsSuppliedIfPackRulesAbsent));
+    const enrich = (carrier, rule, source) => {
+      const type = rule?.type ?? null; const rid = rule?.id ?? rule?.option ?? null;
+      const prefixes = CONTRACT_FILES[carrier === 'rules' && type === 'ATTACK_OPTION' ? 'ATTACK_OPTION' : carrier === 'modifiers' ? 'modifiers' : null];
+      const fileSet = prefixes ? filesByPrefix(prefixes) : consumersOf(type ?? carrier).map((f) => consumerText.find(([g]) => g === f)).filter(Boolean);
+      const keys = rule && typeof rule === 'object' && !Array.isArray(rule) ? Object.keys(rule).filter((k) => !DISPLAY_KEYS.has(k) && k !== 'type' && k !== 'id') : [];
+      const unreadFields = fileSet.length ? keys.filter((k) => !fieldReadable(k, fileSet)) : keys;
+      let owners = (type ? consumersOf(type) : consumersOf(carrier)).slice(0, 3);
+      let fn = owners[0] ? enclosingFunction(owners[0], type ?? carrier) : null;
+      if (carrier === 'rules' && type === 'ATTACK_OPTION') { owners = ['scripts/engine/combat/combat-option-resolver.js', 'scripts/engine/combat/combat-roll-math.js', 'scripts/engine/combat/damage-packet-rules.js']; fn = 'CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)'; }
+      if (carrier === 'modifiers') { const sub = `${pack?.system?.executionModel}/${pack?.system?.subType}`; if (sub === 'PASSIVE/MODIFIER') { owners = ['scripts/engine/abilities/passive/passive-adapter.js', 'scripts/engine/effects/modifiers/ModifierEngine.js']; fn = 'PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers'; } else if (sub === 'PASSIVE/STATE') { owners = ['scripts/engine/combat/combat-option-resolver.js', 'scripts/actors/derived/defense-calculator.js', 'scripts/actors/derived/derived-calculator.js']; fn = 'by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)'; } else { owners = []; fn = null; } }
+      return { effectId: `${id.canonicalId}:${carrier}:${type ?? 'carrier'}:${rid ?? '-'}`, carrier, type, id: rid, source, contract: CONTRACT_NAME(carrier, type), owners, consumerFunction: fn, ownerHint: CARRIER_OWNER_HINT[carrier] ?? null, fieldsDeclared: keys, fieldsUnreadByContract: unreadFields };
+    };
+    const effects = [
+      ...packRules.map((r) => enrich('rules', r, 'pack')),
+      ...liveRules.slice(packRules.length).map((r) => enrich('rules', r, 'registered-hook')),
+      ...carriers.filter((c) => c !== 'rules').map((c) => enrich(c, Array.isArray(am[c]) ? am[c].find((x) => c !== 'modifiers' || !inertModifier(x)) : am[c], 'pack')),
+    ];
+    const noReaderAnywhere = carriers.filter((c) => carrierConsumers[c] === 0);
+    let automationStatus;
+    if (!mechanical) automationStatus = id.certifiedPublications?.[0]?.content?.canonicalRulesShape?.length ? 'MANUAL_ADJUDICATED' : 'PREREQUISITE_OR_IDENTITY_ONLY';
+    else if (duplicateRuleKeys.length) automationStatus = 'DUPLICATED';
+    else if (noReaderAnywhere.length && noReaderAnywhere.length === carriers.length && !liveRules.length) automationStatus = 'INACTIVE_NO_READER';
+    else if (typesWithoutLiteralConsumer.length || noReaderAnywhere.length) automationStatus = 'PARTIAL_UNCONSUMED_DECLARATION';
+    else if (hookAdded > 0) automationStatus = 'HOOK_DEPENDENT';
+    else automationStatus = 'DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED';
+    const ver = VERIFIED[name] ?? { status: 'UNVERIFIED', evidence: 'no printed-text comparison or execution proof performed for this feat' };
+    const hasPackMechanics = carriers.length > 0;
+    rows.push({
+      canonicalId: id.canonicalId, name, book: pub.canonicalPublication?.source ?? id.primaryPublication?.source ?? null, page: pub.canonicalPublication?.page ?? id.primaryPublication?.page ?? null,
+      contentStatus: pub.content?.status ?? null, rulesShape: pub.content?.canonicalRulesShape ?? [],
+      structuralStatus: structured, certifiedAutomationRecord: !!hasAuto,
+      packCarriers: carriers, packRuleTypes: [...new Set(packRules.map((r) => r?.type).filter(Boolean))].sort(), packRuleCount: packRules.length,
+      liveHookModules: sim?.stampSources ?? [], liveRuleCount: liveRules.length, hookAddedRuleCount: hookAdded, duplicateRuleKeys,
+      typesWithoutLiteralConsumer, carriersWithoutConsumer, namedEngineConsumers: named,
+      prerequisites: pub.content?.canonicalPrerequisites ?? null, semanticTags: id.semantic?.finalTags ?? [], semanticCertified: id.semantic?.certified ?? null,
+      effects, automationStatus, verification: ver,
+      certification: (() => {
+        const bad = ['DEFECT_CONFIRMED', 'DEFECT_CODE_TRACED'].includes(ver.status);
+        const unread = effects.some((e) => e.fieldsUnreadByContract.length); const noConsumer = effects.some((e) => e.owners.length === 0);
+        const rules = ver.status === 'UNVERIFIED' ? 'UNVERIFIED' : bad ? 'FAIL' : ver.status === 'RULES_QUESTION' ? 'DEFERRED_RULES_REVIEW' : 'PASS_PROVISIONAL_OCR';
+        const schema = !mechanical ? 'N/A_MANUAL' : (unread || noConsumer) ? 'FAIL_STATIC' : 'PASS_STATIC';
+        const exec = bad ? 'FAIL' : 'UNVERIFIED';
+        const life = duplicateRuleKeys.length ? 'FAIL' : 'UNVERIFIED';
+        return { rulesCorrectness: rules, schemaCompliance: schema, executionCorrectness: exec, lifecycleCorrectness: life, MECHANICALLY_CERTIFIED: false, rule: 'requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census' };
+      })(),
+      engineContract: {
+        designatedExecutionAuthority: [...new Set(effects.map((e) => e.ownerHint ?? e.contract))].sort(),
+        everyEffectHasConsumer: effects.every((e) => e.owners.length > 0),
+        effectsWithUnreadFields: effects.filter((e) => e.fieldsUnreadByContract.length).map((e) => ({ effectId: e.effectId, unread: e.fieldsUnreadByContract })),
+        dualPathRisk: named.length > 0 && effects.some((e) => e.type && e.owners.length > 0 && !e.owners.every((f) => named.includes(f))) ? 'LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)' : (duplicateRuleKeys.length ? 'DUPLICATE_DECLARATION' : 'NONE_DETECTED'),
+        testsNamingFeat: testCorpus.filter(([, t]) => t.includes(name)).map(([f]) => f).slice(0, 4),
+        mechanicallyComplete: false,
+        completenessNote: 'false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat',
+      },
+      materialization: { chargenLevelupDragDropGmGrant: hasPackMechanics ? 'full pack system (declared carriers present)' : 'full pack system (no mechanical carrier)', npcStatblockImport: featsSuppliedByRegisteredHooks.has(name) ? 'description+choiceMeta only; carries ONLY registered-hook rules' : hasPackMechanics ? 'description+choiceMeta only; pack mechanics NOT carried (statblock-authority design suspected)' : 'description+choiceMeta only (no mechanics to lose)', parityAcrossPaths: hasPackMechanics || featsSuppliedByRegisteredHooks.has(name) ? 'DIVERGES_NPC_STATBLOCK' : 'EQUIVALENT' },
+      requiredTests: ['canonical identity/provenance stability', 'generator determinism', ...(hasPackMechanics || liveRules.length ? ['single-application (no duplicate carrier) test', 'acquisition-path parity test', `owner-engine behavior test (${[...new Set(effects.flatMap((e) => e.owners))].slice(0, 2).join(', ') || 'owner to be designated'})`] : ['manual/advisory status declared in canonical record']), ...(duplicateRuleKeys.length ? ['duplicate-rule regression pin'] : [])],
+      liveAcceptance: hasPackMechanics || liveRules.length ? 'Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission' : 'none beyond sheet display',
+      disposition, dispositionStatus: 'PROPOSED', dispositionBasis: basis, evidenceLevel: 'CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION', rulesVerification: ver.status === 'UNVERIFIED' ? 'UNVERIFIED' : 'PARTIAL_SEE_VERIFICATION'
+    });
+  }
+  rows.sort((a, b) => a.name.localeCompare(b.name));
+  const count = (f) => rows.filter(f).length;
+  const dispo = {}; for (const r of rows) dispo[r.disposition] = (dispo[r.disposition] ?? 0) + 1;
+  return { schema: 'feat-mechanical-matrix/1', generatedBy: 'tools/architecture-census/feat-mechanical-matrix.mjs', note: 'Proposed dispositions are evidence-derived, NOT certified rulings.', registeredHookModules: [...regAll.registered].sort(), hookModules: modules,
+    summary: { feats: rows.length, byDisposition: dispo, withAnyPackCarrier: count((r) => r.packCarriers.length), withPackRules: count((r) => r.packRuleCount), liveRuleBearing: count((r) => r.liveRuleCount), liveDuplicateRuleCarriers: count((r) => r.duplicateRuleKeys.length), hookAddsRules: count((r) => r.hookAddedRuleCount > 0), structuralCertified: count((r) => r.structuralStatus && r.structuralStatus !== 'PENDING_PHASE_1C'), withNamedEngineConsumer: count((r) => r.namedEngineConsumers.length), byAutomationStatus: Object.fromEntries([...new Set(rows.map((r) => r.automationStatus))].sort().map((k) => [k, count((r) => r.automationStatus === k)])), byVerification: Object.fromEntries([...new Set(rows.map((r) => r.verification.status))].sort().map((k) => [k, count((r) => r.verification.status === k)])), certification: { rulesPassProvisional: count((r) => r.certification.rulesCorrectness === 'PASS_PROVISIONAL_OCR'), schemaFailStatic: count((r) => r.certification.schemaCompliance === 'FAIL_STATIC'), schemaPassStatic: count((r) => r.certification.schemaCompliance === 'PASS_STATIC'), executionFail: count((r) => r.certification.executionCorrectness === 'FAIL'), lifecycleFail: count((r) => r.certification.lifecycleCorrectness === 'FAIL'), mechanicallyCertified: count((r) => r.certification.MECHANICALLY_CERTIFIED) }, engineContract: { effectsTotal: rows.reduce((n, r) => n + r.effects.length, 0), effectsWithUnreadFields: rows.reduce((n, r) => n + r.engineContract.effectsWithUnreadFields.length, 0), featsWithUnreadFields: count((r) => r.engineContract.effectsWithUnreadFields.length), featsWithoutAnyConsumerForSomeEffect: count((r) => !r.engineContract.everyEffectHasConsumer), featsWithDualPathRisk: count((r) => r.engineContract.dualPathRisk === 'LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)'), featsMechanicallyComplete: count((r) => r.engineContract.mechanicallyComplete), featsWithATestNamingThem: count((r) => r.engineContract.testsNamingFeat.length) }, paritySplit: { equivalent: count((r) => r.materialization.parityAcrossPaths === 'EQUIVALENT'), divergesNpcStatblock: count((r) => r.materialization.parityAcrossPaths !== 'EQUIVALENT') } }, rows };
+}
+
+function render(m) {
+  const L = ['# Feat mechanical authority matrix (Phase 5C-M0)', '', 'Generated by `tools/architecture-census/feat-mechanical-matrix.mjs --write`. Read-only evidence; **dispositions are proposals derived from code evidence, not certified rulings**, and no printed-rule verification is implied by a row (see `feat-mechanical-convergence-audit.md` for source-verified case studies).', '',
+    'Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all `abilityMeta` mechanical carriers, not only `rules`), then fires the **registered** normalization hooks in production order against a synthetic embedded copy with the pack rules left **intact** (the earlier diff report withheld them, which hid append/duplicate behavior), and statically scans the runtime for literal consumers (excluding hooks and patches).', '', '## Summary', '', '| Measure | Count |', '| --- | ---: |'];
+  const s = m.summary;
+  L.push(`| Canonical feats | ${s.feats} |`, `| With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | ${s.withAnyPackCarrier} |`, `| With pack \`abilityMeta.rules\` | ${s.withPackRules} |`, `| Embedded copy carries rules after registered hooks | ${s.liveRuleBearing} |`, `| Registered hook APPENDS rules to the pack's rules | ${s.hookAddsRules} |`, `| ...of which the embedded copy carries a duplicate rule key (type+id) | ${s.liveDuplicateRuleCarriers} |`, `| Structurally certified in canonical corpus (not PENDING_PHASE_1C) | ${s.structuralCertified} |`, `| Named literally by an engine consumer (outside hooks/patches/UI/progression) | ${s.withNamedEngineConsumer} |`, '');
+  L.push(`Engine-contract evidence: ${s.engineContract.effectsTotal} effect entries; ${s.engineContract.featsWithUnreadFields} feats declare at least one field the designated consumer never reads (\`fieldsUnreadByContract\`); ${s.engineContract.featsWithoutAnyConsumerForSomeEffect} feats have an effect with no literal consumer; ${s.engineContract.featsWithDualPathRisk} feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **${s.engineContract.featsMechanicallyComplete} feats are marked mechanically complete** (structure alone never certifies a feat; ${s.engineContract.featsWithATestNamingThem} are named by any test).`, '');
+  L.push(`Four-condition certification (rules / schema / execution / lifecycle): **${s.certification.mechanicallyCertified} feats MECHANICALLY_CERTIFIED**; schema static pass ${s.certification.schemaPassStatic}, schema static fail ${s.certification.schemaFailStatic} (declares a field its engine never reads, or no consumer); rules provisional pass ${s.certification.rulesPassProvisional}; execution fail ${s.certification.executionFail}; lifecycle fail ${s.certification.lifecycleFail}.`, '');
+  L.push('| Automation status | Feats |', '| --- | ---: |'); for (const [k, v] of Object.entries(s.byAutomationStatus)) L.push(`| ${k} | ${v} |`); L.push('', '| Verification status | Feats |', '| --- | ---: |'); for (const [k, v] of Object.entries(s.byVerification)) L.push(`| ${k} | ${v} |`); L.push('', `Acquisition parity: ${s.paritySplit.equivalent} feats equivalent across paths; ${s.paritySplit.divergesNpcStatblock} diverge on the NPC statblock path (effect-level entries, owners and required tests are in the JSON).`, '');
+  L.push('| Proposed disposition | Feats |', '| --- | ---: |'); for (const [k, v] of Object.entries(s.byDisposition).sort()) L.push(`| ${k} | ${v} |`);
+  L.push('', 'Disposition legend: **KEEP** single declaration with consumers; **MERGE** two live authorities for one rule key; **MIGRATE** hook-only live rule to move into the canonical definition; **IMPLEMENT** declared with no literal consumer; **MANUAL** no mechanical carrier (adjudicated). RETIRE applies to hook modules (see the registered/unregistered table in the audit), not to feats.', '', '## Normalization hook module disposition', '', 'Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded `abilityMeta.rules` differ after this module runs (appended or added); "Would supply if pack absent" = feats it would stamp if the pack carried no rules (e.g. a statblock-imported NPC feat that carries only a description).', '', '| Module | Registered | Changes rules, pack as shipped | Would supply if pack absent | Proposed disposition |', '| --- | --- | ---: | ---: | --- |', ...m.hookModules.map((h) => { const dsp = h.loadError ? `HOLD (module does not load offline: ${h.loadError})` : h.registered ? (h.featsAppendedWithPackRulesIntact.length ? 'MERGE/MIGRATE rules into the canonical definition, then retire' : 'REVIEW: registered but stamps no rules in this harness (non-rule fields or context-gated); classify its non-rule stamps before any retirement') : (h.featsSuppliedIfPackRulesAbsent.length ? 'HOLD: orphan; recover any unique mechanic via owner-approved IMPLEMENT/MIGRATE, never register as-is' : 'RETIRE candidate (orphan, stamps no rules) after parity review'); return `| ${h.module} | ${h.registered ? 'yes' : 'no'} | ${h.featsAppendedWithPackRulesIntact.length} | ${h.featsSuppliedIfPackRulesAbsent.length} | ${dsp} |`; }), '', '## Matrix', '', '| Feat | Book p. | Disposition | Carriers | Live hooks | Basis |', '| --- | --- | --- | --- | --- | --- |');
+  for (const r of m.rows) L.push(`| ${r.name} | ${String(r.book ?? '').replace('Saga Edition Core Rulebook', 'Core').replace(' Campaign Guide', '')} ${r.page ?? ''} | ${String(r.prerequisites ?? '').replace(/\|/g, '/')} | ${r.disposition} | ${r.automationStatus} | ${r.verification.status} | ${r.packCarriers.join(', ') || '-'} | ${r.engineContract.designatedExecutionAuthority.join('; ').replace(/\|/g, '/') || '-'} | ${r.engineContract.effectsWithUnreadFields.map((e) => e.unread.join(',')).join(' / ') || '-'} | ${r.liveHookModules.join(', ') || '-'} | ${r.materialization.parityAcrossPaths} | ${r.dispositionBasis} |`);
+  L.push('');
+  return L.join('\n');
+}
+
+if (process.argv[1] === new URL(import.meta.url).pathname) {
+  const m = await buildMatrix();
+  const json = JSON.stringify(m, null, 1) + '\n'; const md = render(m);
+  if (process.argv.includes('--write')) { fs.writeFileSync(OUT_JSON, json); fs.writeFileSync(OUT_MD, md); console.log('written', m.summary); }
+  else { const ok = fs.existsSync(OUT_JSON) && fs.readFileSync(OUT_JSON, 'utf8') === json && fs.readFileSync(OUT_MD, 'utf8') === md; if (!ok) { console.error('feat mechanical matrix out of date; run with --write'); process.exit(1); } console.log('feat mechanical matrix current', m.summary); }
+  process.exit(0);
+}

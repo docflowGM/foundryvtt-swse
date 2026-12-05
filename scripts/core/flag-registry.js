@@ -11,7 +11,7 @@
 export class FlagRegistry {
   static registerScope(configKey, scope) {
     // Register flag scope on CONFIG object (not metadata)
-    // Example: CONFIG.Actor.flags.swse = {}
+    // Example: CONFIG.Actor.flags.foundryvtt-swse = {}
     if (!CONFIG[configKey]) {
       CONFIG[configKey] = {};
     }

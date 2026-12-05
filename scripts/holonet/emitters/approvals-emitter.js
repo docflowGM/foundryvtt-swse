@@ -45,7 +45,7 @@ export class ApprovalsEmitter {
     const target = data.targetActor ?? data.actor ?? this._actorById(data.targetActorId ?? approval.draftActorId);
     const system = target?.system ?? {};
     const flags = target?.flags ?? {};
-    const swse = flags['foundryvtt-swse'] ?? flags.swse ?? {};
+    const swse = flags['foundryvtt-swse'] ?? flags['foundryvtt-swse'] ?? {};
     const store = swse.storeAcquisition ?? flags.storeAcquisition ?? {};
     const pending = swse.pendingApproval ?? flags.pendingApproval ?? {};
     const candidates = [

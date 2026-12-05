@@ -8,7 +8,7 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { HealingMechanics } from "/systems/foundryvtt-swse/scripts/houserules/houserule-healing.js";
 import { HealingRules } from "/systems/foundryvtt-swse/scripts/houserules/adapters/HealingRules.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 const NS = 'foundryvtt-swse';
 
@@ -125,11 +125,11 @@ export class HealingSkillIntegration {
             if (result?.success) {
               // Display success message
               const message = this.createHealingMessage(actor, targetActor, application, result);
-              createChatMessage(message);
+              SWSEChat.postHTML({ speaker: message.speaker, content: message.content });
             } else if (result) {
               // Display failure or partial result
               const message = this.createFailureMessage(actor, targetActor, application, result);
-              createChatMessage(message);
+              SWSEChat.postHTML({ speaker: message.speaker, content: message.content });
             }
           }
         },

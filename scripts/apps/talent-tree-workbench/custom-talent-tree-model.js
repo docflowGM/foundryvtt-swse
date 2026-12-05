@@ -13,7 +13,7 @@ export const CUSTOM_TALENT_TREE_MIRROR_PATHS = Object.freeze([
   'system.customTalentTrees',
   'system.progression.customTalentTrees',
   'flags.foundryvtt-swse.customTalentTrees',
-  'flags.swse.customTalentTrees'
+  'flags.foundryvtt-swse.customTalentTrees'
 ]);
 
 export function slugifyCustomTalentTree(value = '') {
@@ -63,7 +63,7 @@ export function getActorCustomTalentTrees(actor) {
     actor?.system?.customTalentTrees,
     actor?.system?.progression?.customTalentTrees,
     actor?.flags?.['foundryvtt-swse']?.customTalentTrees,
-    actor?.flags?.swse?.customTalentTrees
+    actor?.flags?.['foundryvtt-swse']?.customTalentTrees
   ];
   const out = [];
   const seen = new Set();

@@ -83,7 +83,7 @@ function buildHouseruleGrantedFeatEntries() {
       houseRuleGranted: true,
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         houseRuleGranted: true,
         ignorePrerequisites: true,
       },
@@ -104,7 +104,7 @@ function buildHouseruleGrantedTalentEntries() {
       houseRuleGranted: true,
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         houseRuleGranted: true,
         ignorePrerequisites: true,
       },

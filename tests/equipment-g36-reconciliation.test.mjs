@@ -20,8 +20,8 @@ const { installCoordinatorHarness, REC } = await import('./helpers/equipment-coo
 let n = 0;
 const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 const h = installCoordinatorHarness(ActorEngine);
-const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: { swse: {} } }; for (const i of items) i.actor = a; return a; };
-const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
+const mkActor = (items) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: 'a', type: 'character', items, system: { size: 'Medium' }, flags: { 'foundryvtt-swse': {} } }; for (const i of items) i.actor = a; return a; };
+const weapon = (id) => ({ id, name: 'Blade', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: { activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) } });
 const ready = () => ({ type: 'ready', itemId: 's', appendageIds: ['natural-arm-1'], grip: 'one-handed' });
 
 /** fenceFailAt: 1 journal-prepared, 2 item-write, 3 action-spend, 4 journal-finalize */
@@ -35,7 +35,7 @@ function world({ fenceFailAt = 0 } = {}) {
     spendMarkerPresent: async (_a, id) => { if (sw.markerThrows) throw new Error('marker unreadable'); return history.some((x) => x.metadata?.requestId === id); },
     fence: async () => { fenceCalls += 1; return sw.fenceFailAt === 0 || fenceCalls < sw.fenceFailAt; },
   };
-  const entry = (id) => actor.flags.swse.equipmentTxn.entries.find((e) => e.requestId === id);
+  const entry = (id) => actor.flags['foundryvtt-swse'].equipmentTxn.entries.find((e) => e.requestId === id);
   return { actor, deps, spends, sw, entry, posture: () => actor.items.get('s').system.weaponPosture };
 }
 const reconcile = (w, id, opts = {}) => InventoryEngine.reconcileWeaponRequest(w.actor, id, { ...opts, deps: w.deps });
@@ -136,10 +136,10 @@ const reconcile = (w, id, opts = {}) => InventoryEngine.reconcileWeaponRequest(w
   assert.equal((await C.reconcileEquipmentTransaction(w.actor, first.requestId, { context: C.GM_LOCAL_CONTEXT }, { ...w.deps, isGm: () => false })).status, 'REJECTED_NOT_GM');
   assert.equal((await reconcile(w, 'nope')).status, 'NOT_FOUND');
   await assert.rejects(() => reconcile(w, first.requestId, { resolution: 'replay' }), /resolution must be one of/);
-  const before = JSON.stringify(w.actor.flags.swse.equipmentTxn);
+  const before = JSON.stringify(w.actor.flags['foundryvtt-swse'].equipmentTxn);
   const wf = await C.reconcileEquipmentTransaction(w.actor, first.requestId, { context: C.GM_LOCAL_CONTEXT, resolution: 'compensate' }, { ...w.deps, writeJournal: async () => { throw new Error('disk'); } });
   assert.equal(wf.status, 'RECONCILE_WRITE_FAILED');
-  assert.equal(JSON.stringify(w.actor.flags.swse.equipmentTxn), before, 'a failed write leaves the journal evidence as it was');
+  assert.equal(JSON.stringify(w.actor.flags['foundryvtt-swse'].equipmentTxn), before, 'a failed write leaves the journal evidence as it was');
   ok('6: no context / non-GM / unknown id / unsupported resolution / journal write failure are reported, never silently applied');
 }
 console.log(`equipment-g36-reconciliation: ${n} checks ok`);

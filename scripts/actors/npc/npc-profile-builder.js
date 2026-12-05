@@ -154,8 +154,8 @@ export class NpcProfileBuilder {
     if (['follower', 'minion', 'privateer'].includes(npcKind)) {
       const ownerId =
         actor.system?.npcProfile?.owner?.actorId ||
-        actor?.flags?.swse?.follower?.ownerId ||
-        actor?.flags?.swse?.minion?.ownerId ||
+        actor?.flags?.['foundryvtt-swse']?.follower?.ownerId ||
+        actor?.flags?.['foundryvtt-swse']?.minion?.ownerId ||
         null;
 
       if (ownerId) {
@@ -408,14 +408,14 @@ export class NpcProfileBuilder {
    * @private
    */
   static _resolveOwnerData(actor) {
-    const kind = actor?.system?.npcProfile?.kind || actor?.flags?.swse?.minion?.kind || null;
+    const kind = actor?.system?.npcProfile?.kind || actor?.flags?.['foundryvtt-swse']?.minion?.kind || null;
     if (!actor || !['follower', 'minion', 'privateer'].includes(kind)) {
       return null;
     }
 
     const ownerId = actor.system?.npcProfile?.owner?.actorId
-      || actor?.flags?.swse?.follower?.ownerId
-      || actor?.flags?.swse?.minion?.ownerId
+      || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId
+      || actor?.flags?.['foundryvtt-swse']?.minion?.ownerId
       || null;
     if (!ownerId) {
       return null;
@@ -427,7 +427,7 @@ export class NpcProfileBuilder {
     }
 
     const grantingTalent = actor.system?.npcProfile?.owner?.talent;
-    const legacyTalent = actor.flags?.swse?.follower?.grantingTalent || actor.flags?.swse?.minion?.talentName || null;
+    const legacyTalent = actor.flags?.['foundryvtt-swse']?.follower?.grantingTalent || actor.flags?.['foundryvtt-swse']?.minion?.talentName || null;
 
     return {
       name: owner.name || 'Unknown Owner',
@@ -589,7 +589,7 @@ export class NpcProfileBuilder {
       provenance = 'NPC profile contract';
     } else {
       // Fall back to legacy follower flags
-      const legacyOwnerId = actor?.flags?.swse?.follower?.ownerId;
+      const legacyOwnerId = actor?.flags?.['foundryvtt-swse']?.follower?.ownerId;
       if (legacyOwnerId) {
         ownerActorId = legacyOwnerId;
         const owner = game.actors?.get(legacyOwnerId);
@@ -598,15 +598,15 @@ export class NpcProfileBuilder {
           isOwnerResolved = true;
           ownerHeroicLevel = getHeroicLevel(owner) || null;
         }
-        if (actor?.flags?.swse?.follower?.grantingTalent) {
-          grantingTalentName = actor.flags.swse.follower.grantingTalent;
+        if (actor?.flags?.['foundryvtt-swse']?.follower?.grantingTalent) {
+          grantingTalentName = actor.flags['foundryvtt-swse'].follower.grantingTalent;
         }
         provenance = 'Legacy follower flag';
       }
     }
 
     if (!ownerActorId) {
-      const minionOwnerId = actor?.flags?.swse?.minion?.ownerId;
+      const minionOwnerId = actor?.flags?.['foundryvtt-swse']?.minion?.ownerId;
       if (minionOwnerId) {
         ownerActorId = minionOwnerId;
         const owner = game.actors?.get(minionOwnerId);
@@ -615,7 +615,7 @@ export class NpcProfileBuilder {
           isOwnerResolved = true;
           ownerHeroicLevel = getHeroicLevel(owner) || null;
         }
-        grantingTalentName = actor?.flags?.swse?.minion?.talentName || actor.system?.npcProfile?.owner?.talent?.name || null;
+        grantingTalentName = actor?.flags?.['foundryvtt-swse']?.minion?.talentName || actor.system?.npcProfile?.owner?.talent?.name || null;
         provenance = 'Minion ownership flag';
       }
     }
@@ -807,14 +807,14 @@ export class NpcProfileBuilder {
   }
 
   static _getRawImport(actor) {
-    return actor?.flags?.swse?.import?.raw
+    return actor?.flags?.['foundryvtt-swse']?.import?.raw
       ?? actor?.flags?.['foundryvtt-swse']?.import?.raw
       ?? actor?.system?.import?.raw
       ?? null;
   }
 
   static _getRawBeastData(actor) {
-    return actor?.flags?.swse?.beastData
+    return actor?.flags?.['foundryvtt-swse']?.beastData
       ?? actor?.flags?.['foundryvtt-swse']?.beastData
       ?? actor?.system?.beastData
       ?? null;

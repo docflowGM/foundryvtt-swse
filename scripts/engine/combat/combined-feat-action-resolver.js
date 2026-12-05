@@ -42,10 +42,10 @@ function hasWeaponProficiencyForGroup(actor, group) {
   for (const item of actorItems(actor)) {
     if (String(item?.type ?? '').toLowerCase() !== 'feat') continue;
     if (String(item?.name ?? '').trim().toLowerCase() !== 'weapon proficiency') continue;
-    // Choice stored at flags.swse.choices.weaponProficiency
+    // Choice stored at flags.foundryvtt-swse.choices.weaponProficiency
     const raw = (
-      item?.flags?.swse?.choices?.weaponProficiency ??
-      item?.flags?.swse?.choices?.weapon_proficiency ??
+      item?.flags?.['foundryvtt-swse']?.choices?.weaponProficiency ??
+      item?.flags?.['foundryvtt-swse']?.choices?.weapon_proficiency ??
       item?.system?.selectedChoice ??
       ''
     );

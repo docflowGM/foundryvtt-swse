@@ -234,7 +234,7 @@ export const recurringEventId = (control, recurringId, { round, turn, point }) =
 
 /**
  * The persisted control record. State, controller, target, source weapon provenance, constraints and the cleanup contract.
- * Pure data: stored in the existing grapple-state ActiveEffect flag (`flags.swse.grappleState.control`) -- not a second state store.
+ * Pure data: stored in the existing grapple-state ActiveEffect flag (`flags.foundryvtt-swse.grappleState.control`) -- not a second state store.
  */
 export function controlRecord(declaration, { id, controllerId, targetId, state, weapon = null, profileId = null, workflowId = null, extra = {} } = {}) {
   return {

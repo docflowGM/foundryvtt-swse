@@ -80,7 +80,7 @@ check('10. C6: lastAbilityIncrease never overrides canonical history, and is onl
   assert.equal(comp(actorWith([], { lastAbilityIncrease: sys(4, { str: 1, dex: 1 }) })).classification, C.UNVERIFIABLE, 'other level: ignored');
 });
 check('11. house-rule / count changes re-evaluate WITHOUT rewriting records; Ignore is never evidence; the reader is read-only', () => {
-  const a = actorWith([manual(8, { con: 1 })]); a.flags.swse.reconciliationIgnored = [{ id: 'ability-increase-level-8' }];
+  const a = actorWith([manual(8, { con: 1 })]); a.flags['foundryvtt-swse'].reconciliationIgnored = [{ id: 'ability-increase-level-8' }];
   const frozen = JSON.stringify(a);
   assert.equal(comp(a, 8, { expectedCount: 2 }).classification, C.PARTIAL);
   assert.equal(comp(a, 8, { expectedCount: 1 }).classification, C.PLAYER_ATTESTED, 'entitlement changed: re-evaluated');

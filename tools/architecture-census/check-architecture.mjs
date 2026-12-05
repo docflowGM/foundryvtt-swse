@@ -42,6 +42,8 @@ run('probe-invariants.mjs', ['--census-dir', TMP]);
 
 const J = p => JSON.parse(fs.readFileSync(path.join(TMP, p), 'utf8'));
 const base = J('census-baseline.json');
+import { upwardPairs } from './layers.mjs';
+import { scanLegacyFlagRefs } from './flag-namespace.mjs';
 const probes = Object.fromEntries(J('contracts/invariant-probes.json').probes.map(p => [p.id, p]));
 
 // per-file (or per-edge) counts for each probe; a violation is "new" when its key's count rises
@@ -57,6 +59,8 @@ perKey['P-A08'] = countBy(probes['P-A08-writes-in-render-or-prepare'].sites, s =
 perKey['P-A09-prototype'] = countBy(probes['P-A09-compat-and-monkeypatch'].prototypePatches, s => s.path);
 perKey['P-A09-modules'] = countBy(probes['P-A09-compat-and-monkeypatch'].patchModules, s => s.path);
 perKey['P-A10'] = countBy(probes['P-A10-credit-writes-outside-transaction-engine'].sites, s => s.path);
+perKey['P-LAYER-up'] = upwardPairs(J('import-graph.json').domainEdges);
+perKey['P-FLAG-legacy'] = scanLegacyFlagRefs(ROOT);
 perKey['P-A16'] = countBy(probes['P-A16-module-caches'].sites.filter(s => !s.hasInvalidate), s => s.path);
 
 const reach = base.js.runtimeReachability;
@@ -69,6 +73,8 @@ const aggregate = {
   compatPatchModules: base.complexity.compatPatchModules,
   chatMessageCreateOutsideSwseChat: base.stateWrites.chatMessageCreateOutsideSwseChat,
   runtimeDirectDocumentWriteSites: base.stateWrites.runtimeDirectDocumentWriteSites,
+  upwardLayerEdges: Object.values(perKey['P-LAYER-up']).reduce((a, b) => a + b, 0),
+  legacyFlagNamespaceRefs: Object.values(perKey['P-FLAG-legacy']).reduce((a, b) => a + b, 0),
 };
 const current = { aggregate, perKey };
 
@@ -80,6 +86,14 @@ if (arg('--init')) {
 }
 
 const lim = JSON.parse(fs.readFileSync(LIMITS, 'utf8'));
+if (arg('--adopt-new')) { // seed limits for aggregates / probes that have no baseline yet; never touches an existing limit
+  let n = 0;
+  for (const [k, v] of Object.entries(aggregate)) if (lim.aggregate[k] === undefined) { lim.aggregate[k] = v; n++; }
+  for (const [probe, cur] of Object.entries(perKey)) if (lim.perKey[probe] === undefined) { lim.perKey[probe] = cur; n++; }
+  fs.writeFileSync(LIMITS, JSON.stringify(lim, null, 1) + '\n');
+  console.log(`adopted ${n} new baseline entr${n === 1 ? 'y' : 'ies'}`);
+  process.exit(0);
+}
 const regressions = []; const improvements = [];
 for (const [k, v] of Object.entries(aggregate)) {
   const l = lim.aggregate[k];

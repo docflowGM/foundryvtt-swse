@@ -149,7 +149,7 @@ for (const k of ['weapon-sniper-blaster-rifle', 'weapon-blaster-pistol', 'weapon
 }
 {
   const ghost = prod('weapon-sniper-blaster-rifle');
-  ghost.flags.swse.canonicalWeapon.identityKey = 'weapon-does-not-exist';
+  ghost.flags['foundryvtt-swse'].canonicalWeapon.identityKey = 'weapon-does-not-exist';
   const r = eng.canInstallUpgrade(ghost, 'cheater');
   assert.equal(r.allowed, false); assert.equal(r.reason, 'canonical_unresolved:identity_unresolvable');
   assert.equal(compat.canonicalWeaponStateOf(ghost).state, 'unresolved');
@@ -174,7 +174,7 @@ for (const k of ['weapon-sniper-blaster-rifle', 'weapon-blaster-pistol', 'weapon
 }
 {
   const ghost = prod('weapon-blaster-pistol');
-  ghost.flags.swse.canonicalWeapon.identityKey = 'weapon-does-not-exist';
+  ghost.flags['foundryvtt-swse'].canonicalWeapon.identityKey = 'weapon-does-not-exist';
   const actor = mkActor([ghost]);
   writes.length = 0;
   await assert.rejects(() => UpgradeService.applyUpgrade({ actor, itemId: ghost.id, upgradeId: 'cheater' }), /canonical_unresolved|not found or not applicable/);
@@ -311,7 +311,7 @@ for (const k of ['weapon-sniper-blaster-rifle', 'weapon-blaster-pistol', 'weapon
   const synth = new rt.WeaponAuthorityRegistry(data);
   rt.setSharedWeaponAuthorityRegistry(synth);
   try {
-    const mk = (identityKey, subtype) => { const it = prod('weapon-blaster-pistol'); it.flags.swse.canonicalWeapon.identityKey = identityKey; it.system.weaponSubtype = subtype; it.system.weaponType = subtype; return it; };
+    const mk = (identityKey, subtype) => { const it = prod('weapon-blaster-pistol'); it.flags['foundryvtt-swse'].canonicalWeapon.identityKey = identityKey; it.system.weaponSubtype = subtype; it.system.weaponType = subtype; return it; };
     const forged = mk('weapon-test-sonic-blaster', 'ranged_energy');
     assert.equal(compat.canonicalWeaponStateOf(forged).blaster, true);
     assert.equal(compat.canonicalWeaponStateOf(forged).rangedEnergy, false);

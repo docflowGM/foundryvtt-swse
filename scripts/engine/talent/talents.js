@@ -1812,7 +1812,7 @@ export function createTalentActiveEffect(talentName, icon = 'icons/svg/item-bag.
     disabled: false,
     duration: {},
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         source: 'talent',
         talentName: talentName
       }

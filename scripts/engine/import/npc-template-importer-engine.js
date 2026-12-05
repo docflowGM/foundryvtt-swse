@@ -11,7 +11,7 @@ import { hydrateImportedStatblockWeapon } from "/systems/foundryvtt-swse/scripts
 import { FeatRegistry } from "/systems/foundryvtt-swse/scripts/registries/feat-registry.js";
 
 
-const NPC_IMPORT_NAMESPACE = 'swse';
+const NPC_IMPORT_NAMESPACE = 'foundryvtt-swse';
 const NPC_LEGACY_IMPORT_NAMESPACE = 'foundryvtt-swse';
 
 function cleanText(value) {
@@ -179,7 +179,7 @@ export class NPCTemplateImporterEngine {
       newActorData.flags = mergeFlags(
         newActorData.flags,
         'beast',
-        newActorData.flags?.swse?.beastData || newActorData.flags?.['foundryvtt-swse']?.beastData || newActorData.system?.beastData || {},
+        newActorData.flags?.['foundryvtt-swse']?.beastData || newActorData.flags?.['foundryvtt-swse']?.beastData || newActorData.system?.beastData || {},
         {
           sourceType: 'compendium',
           pack: 'foundryvtt-swse.beasts',
@@ -588,7 +588,7 @@ export class NPCTemplateImporterEngine {
             playModeReference: true
           },
           flags: {
-            swse: { import: { sourceAuthority: 'statblock', raw: trimmed } }
+            'foundryvtt-swse': { import: { sourceAuthority: 'statblock', raw: trimmed } }
           }
         };
         weapons.push(await hydrateImportedStatblockWeapon(item, { ...context, raw: trimmed, weaponType: type }));
@@ -647,7 +647,7 @@ export class NPCTemplateImporterEngine {
         ...choiceFields
       },
       flags: {
-        swse: { import: { sourceAuthority: 'statblock', raw: featName } }
+        'foundryvtt-swse': { import: { sourceAuthority: 'statblock', raw: featName } }
       }
     };
   }
@@ -668,7 +668,7 @@ export class NPCTemplateImporterEngine {
         playModeReference: true
       },
       flags: {
-        swse: { import: { sourceAuthority: 'statblock', raw: talentName } }
+        'foundryvtt-swse': { import: { sourceAuthority: 'statblock', raw: talentName } }
       }
     };
   }
@@ -701,7 +701,7 @@ export class NPCTemplateImporterEngine {
         playModeReference: true
       },
       flags: {
-        swse: { import: { sourceAuthority: 'statblock', raw: powerName } }
+        'foundryvtt-swse': { import: { sourceAuthority: 'statblock', raw: powerName } }
       }
     };
   }
@@ -721,7 +721,7 @@ export class NPCTemplateImporterEngine {
         playModeReference: true
       },
       flags: {
-        swse: { import: { sourceAuthority: 'statblock', raw: gearName } }
+        'foundryvtt-swse': { import: { sourceAuthority: 'statblock', raw: gearName } }
       }
     };
   }

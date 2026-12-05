@@ -152,7 +152,7 @@ function appendWealthGrantLog(existing = {}, entry = {}) {
 }
 
 function withWealthProgressionHistory(actor, selections = {}, sessionState = {}) {
-  const raw = actor?.flags?.swse?.progressionHistory || actor?.getFlag?.('swse', 'progressionHistory') || {};
+  const raw = actor?.flags?.['foundryvtt-swse']?.progressionHistory || actor?.getFlag?.('foundryvtt-swse', 'progressionHistory') || {};
   const history = globalThis.foundry?.utils?.deepClone ? foundry.utils.deepClone(raw) : JSON.parse(JSON.stringify(raw || {}));
   const key = 'swse.talent.wealth';
   const mode = resolveWealthPayoutMode();
@@ -221,7 +221,7 @@ function getLevelupCharacterLevelKey(actor, selections = {}, sessionState = {}) 
 
 function computeLevelupWealthCreditGrant(actor, selections = {}, sessionState = {}, mode = resolveWealthPayoutMode()) {
   if (!hasWealthTalentSelection(selections) && !actorHasWealthTalent(actor)) return 0;
-  const history = actor?.flags?.swse?.progressionHistory || actor?.getFlag?.('swse', 'progressionHistory') || {};
+  const history = actor?.flags?.['foundryvtt-swse']?.progressionHistory || actor?.getFlag?.('foundryvtt-swse', 'progressionHistory') || {};
   const characterLevel = getLevelupCharacterLevelKey(actor, selections, sessionState);
   const grantedCharLevels = history?.['swse.talent.wealth']?.characterLevelsGranted || [];
   if (grantedCharLevels.map(Number).includes(characterLevel)) return 0;
@@ -230,7 +230,7 @@ function computeLevelupWealthCreditGrant(actor, selections = {}, sessionState = 
 }
 
 function withLevelupWealthProgressionHistory(actor, selections = {}, sessionState = {}, creditDelta = 0) {
-  const raw = actor?.flags?.swse?.progressionHistory || actor?.getFlag?.('swse', 'progressionHistory') || {};
+  const raw = actor?.flags?.['foundryvtt-swse']?.progressionHistory || actor?.getFlag?.('foundryvtt-swse', 'progressionHistory') || {};
   const history = globalThis.foundry?.utils?.deepClone ? foundry.utils.deepClone(raw) : JSON.parse(JSON.stringify(raw || {}));
   const key = 'swse.talent.wealth';
   const mode = resolveWealthPayoutMode();
@@ -312,8 +312,8 @@ function computeStartingCredits(classSelection = null, backgroundSelection = nul
 }
 
 function getChargenStoreState(actor) {
-  try { return actor?.getFlag?.('swse', 'chargenStore') || actor?.flags?.swse?.chargenStore || null; }
-  catch (_err) { return actor?.flags?.swse?.chargenStore || null; }
+  try { return actor?.getFlag?.('foundryvtt-swse', 'chargenStore') || actor?.flags?.['foundryvtt-swse']?.chargenStore || null; }
+  catch (_err) { return actor?.flags?.['foundryvtt-swse']?.chargenStore || null; }
 }
 
 function resolveFinalStartingCredits(actor, computedStartingCredits) {
@@ -425,7 +425,7 @@ export class ProgressionEconomyPlanBuilder {
     if (profileWallet !== null) set['system.credits'] = profileWallet;
     else if (Number.isFinite(startingCredits) && startingCredits > 0) set['system.credits'] = resolveFinalStartingCredits(actor, startingCredits);
     // The Wealth history is still recorded so level-up never re-grants level 1.
-    if (wealthBonus > 0) set['flags.swse.progressionHistory'] = withWealthProgressionHistory(actor, selections, sessionState);
+    if (wealthBonus > 0) set['flags.foundryvtt-swse.progressionHistory'] = withWealthProgressionHistory(actor, selections, sessionState);
 
     const startingLevel = Number(summary.startingLevel || 1) || 1;
     const startingForcePointMax = calculateMaxForcePointsForBuildPlan({
@@ -505,7 +505,7 @@ export class ProgressionEconomyPlanBuilder {
     // else in this finalizer, so this writes the published TOTAL of two points
     // (or one if the extra point is explicitly sacrificed for a GM vision).
     // ActorEngine applies this fragment atomically with the level-up plan.
-    const entitlement = planSet['flags.swse.levelUpEntitlementManifest'] ?? null;
+    const entitlement = planSet['flags.foundryvtt-swse.levelUpEntitlementManifest'] ?? null;
     const prophet = planForceDiscipleProphetAward({
       actor,
       manifest: entitlement,
@@ -537,7 +537,7 @@ export class ProgressionEconomyPlanBuilder {
         ? [...nonWealthSources, { label: 'Wealth Talent', amount: inferredCreditDelta, tone: 'wealth' }]
         : (rawCreditSources.length ? rawCreditSources : [{ label: 'Progression Credits', amount: inferredCreditDelta, tone: 'credits' }]);
       set['system.progression.lastCreditDelta'] = { amount: inferredCreditDelta, sources: creditSources, timestamp: new Date().toISOString() };
-      if (includesWealth) set['flags.swse.progressionHistory'] = withLevelupWealthProgressionHistory(actor, selections, sessionState, inferredCreditDelta);
+      if (includesWealth) set['flags.foundryvtt-swse.progressionHistory'] = withLevelupWealthProgressionHistory(actor, selections, sessionState, inferredCreditDelta);
     }
 
     return set;

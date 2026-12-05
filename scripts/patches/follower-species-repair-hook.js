@@ -10,7 +10,7 @@ function isFollowerNpc(actor) {
     actor?.system?.isFollower === true
     || actor?.system?.progression?.isFollower === true
     || profile.kind === 'follower'
-    || actor?.flags?.swse?.follower?.isFollower === true
+    || actor?.flags?.['foundryvtt-swse']?.follower?.isFollower === true
     || actor?.getFlag?.('foundryvtt-swse', 'isFollower') === true
   );
 }
@@ -20,12 +20,12 @@ function buildRepairMutation(actor) {
   const persistentChoices = {
     ...(progression.followerChoices || {}),
     speciesName: progression.followerChoices?.speciesName || actor.system?.race || actor.system?.species || null,
-    templateType: progression.followerChoices?.templateType || progression.followerTemplate || actor.flags?.swse?.follower?.templateType || null,
+    templateType: progression.followerChoices?.templateType || progression.followerTemplate || actor.flags?.['foundryvtt-swse']?.follower?.templateType || null,
   };
-  const templateType = persistentChoices.templateType || progression.followerTemplate || actor.flags?.swse?.follower?.templateType || null;
+  const templateType = persistentChoices.templateType || progression.followerTemplate || actor.flags?.['foundryvtt-swse']?.follower?.templateType || null;
   return {
     operation: 'update',
-    ownerActorId: actor.system?.npcProfile?.owner?.actorId || actor.flags?.swse?.follower?.ownerId || null,
+    ownerActorId: actor.system?.npcProfile?.owner?.actorId || actor.flags?.['foundryvtt-swse']?.follower?.ownerId || null,
     existingFollowerId: actor.id,
     speciesName: persistentChoices.speciesName,
     templateType,
@@ -41,8 +41,8 @@ function buildRepairMutation(actor) {
       movement: actor.system?.movement,
       defenses: null,
     },
-    grantingTalentName: actor.system?.npcProfile?.owner?.talent?.name || actor.flags?.swse?.follower?.grantingTalent || null,
-    grantingTalentItemId: actor.system?.npcProfile?.owner?.talent?.id || actor.flags?.swse?.follower?.grantingTalentItemId || null,
+    grantingTalentName: actor.system?.npcProfile?.owner?.talent?.name || actor.flags?.['foundryvtt-swse']?.follower?.grantingTalent || null,
+    grantingTalentItemId: actor.system?.npcProfile?.owner?.talent?.id || actor.flags?.['foundryvtt-swse']?.follower?.grantingTalentItemId || null,
   };
 }
 

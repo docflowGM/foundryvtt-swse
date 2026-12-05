@@ -50,6 +50,7 @@ test('onStepEnter runs the base step then constrains languages to the owner\'s',
 });
 test('the projection wrapper delegates to the live projection and the runtime patches are gone', () => {
   assert.equal(typeof FollowerSubtypeAdapter.prototype._contributeProjectionBase, 'function');
-  const hot = fs.readFileSync('scripts/patches/follower-progression-live-state-hotfix.js', 'utf8');
+  assert.ok(!fs.existsSync('scripts/patches/follower-progression-live-state-hotfix.js'), 'the live-state patch module is gone (hooks folded into follower-hooks.js)');
+  const hot = fs.readFileSync('scripts/infrastructure/hooks/follower-hooks.js', 'utf8');
   assert.ok(!/prototype\.(contributeProjection|onStepEnter|getStepData|_addCustomLanguage)\s*=/.test(hot));
 });

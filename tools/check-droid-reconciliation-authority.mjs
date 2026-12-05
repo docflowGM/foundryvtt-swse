@@ -17,7 +17,7 @@
  *      Actor prepare/render pipeline (context-builder.js, droid-actor.js,
  *      base-actor.js), which would make reconciliation happen
  *      automatically instead of requiring an explicit action.
- *   2. flags.swse.stockDroidReconciliation is assigned only by the
+ *   2. flags.foundryvtt-swse.stockDroidReconciliation is assigned only by the
  *      reconciliation service — no other file may write it directly.
  *   3. `mechanicalState.applyModifiers` is referenced only by the approved
  *      read/write sites (the reconciliation service, which writes it; the
@@ -93,7 +93,7 @@ const CUSTOMIZATION_ENGINE = path.join(ROOT, 'scripts/engine/customization/droid
 // structurally by tools/lib/droid-explicit-action-sites.mjs); the service file
 // itself is the definition site. No whole-file allowance exists for a sheet.
 
-// Files allowed to write flags.swse.stockDroidReconciliation.
+// Files allowed to write flags.foundryvtt-swse.stockDroidReconciliation.
 const RECONCILIATION_FLAG_WRITE_ALLOWLIST = new Set([RECONCILIATION_SERVICE]);
 
 // Files allowed to reference mechanicalState.applyModifiers at all.
@@ -160,12 +160,12 @@ function main() {
   }
 
   // Check 2: stockDroidReconciliation write authority.
-  const reconciliationFlagWritePattern = /'flags\.swse\.stockDroidReconciliation[.\w]*'\s*:|\.stockDroidReconciliation\s*=(?!=)/;
+  const reconciliationFlagWritePattern = /'flags\.foundryvtt-swse\.stockDroidReconciliation[.\w]*'\s*:|\.stockDroidReconciliation\s*=(?!=)/;
   for (const file of files) {
     if (RECONCILIATION_FLAG_WRITE_ALLOWLIST.has(file)) continue;
     const source = read(file);
     if (reconciliationFlagWritePattern.test(source)) {
-      violations.push({ check: '2: stockDroidReconciliation write authority', file: path.relative(ROOT, file), detail: 'assigns flags.swse.stockDroidReconciliation outside the reconciliation service' });
+      violations.push({ check: '2: stockDroidReconciliation write authority', file: path.relative(ROOT, file), detail: 'assigns flags.foundryvtt-swse.stockDroidReconciliation outside the reconciliation service' });
     }
   }
 

@@ -45,26 +45,6 @@ export function resetPazaakPlayerForSet(player = {}) {
   return next;
 }
 
-export function comparePazaakInitiativeDraws(draws = []) {
-  const normalized = (Array.isArray(draws) ? draws : [])
-    .map(draw => ({
-      seatId: draw?.seatId || null,
-      value: Number(draw?.value ?? draw?.card?.value ?? 0) || 0,
-      label: draw?.label || draw?.card?.label || String(draw?.value ?? draw?.card?.value ?? '')
-    }))
-    .filter(draw => draw.seatId && draw.value > 0);
-  if (!normalized.length) return { winnerSeatId: null, tied: true, highValue: 0, tiedSeatIds: [], draws: normalized };
-  const highValue = Math.max(...normalized.map(draw => draw.value));
-  const tiedSeatIds = normalized.filter(draw => draw.value === highValue).map(draw => draw.seatId);
-  return {
-    winnerSeatId: tiedSeatIds.length === 1 ? tiedSeatIds[0] : null,
-    tied: tiedSeatIds.length !== 1,
-    highValue,
-    tiedSeatIds,
-    draws: normalized
-  };
-}
-
 export function playableSideCardStatus(player = {}, sideCard = {}, choice = {}) {
   if (!sideCard?.instanceId) return { playable: false, reason: 'Missing side card.' };
   const tableCards = Array.isArray(player.tableCards) ? player.tableCards : [];
@@ -72,14 +52,16 @@ export function playableSideCardStatus(player = {}, sideCard = {}, choice = {}) 
   if (tableCards.length >= PAZAAK_TABLE_LIMIT) return { playable: false, reason: 'Your Pazaak table is already full.' };
   if (player.sideCardPlayedThisTurn) return { playable: false, reason: 'Only one side card can be played each turn.' };
   if (sideCard.type === 'tiebreaker' && player.tiebreakerUsed) return { playable: false, reason: 'Only one tiebreaker can be used in a set.' };
-  if (sideCard.type === 'double' && !tableCards.length) return { playable: false, reason: 'Double requires a card in play.' };
+  if (sideCard.type === 'double' && !tableCards.some(card => card?.source === 'main')) return { playable: false, reason: 'Double requires a dealt main-deck card.' };
   if ((sideCard.type === 'plusMinus' || sideCard.type === 'tiebreaker') && !['plus', 'minus'].includes(choice.sign)) {
     return { playable: false, reason: 'Choose + or - before playing this card.' };
   }
   if (sideCard.type === 'flip') {
+    // PZ-RD-006 (owner-approved): a Flip with no matching positive card is legal. It has no numeric effect, but it consumes the
+    // side card and occupies a table slot, so the view shows a warning before the player commits it.
     const values = new Set((Array.isArray(sideCard.values) ? sideCard.values : []).map(value => Math.abs(Number(value) || 0)));
     const hasTarget = tableCards.some(card => Number(card.value || 0) > 0 && values.has(Math.abs(Number(card.value || 0))));
-    if (!hasTarget) return { playable: false, reason: 'Flip requires a matching positive table card.' };
+    if (!hasTarget) return { playable: true, reason: '', warning: 'No matching positive card on your table: this Flip changes nothing but still uses the card and fills a slot.' };
   }
   if (sideCard.type === 'plusMinusRange') {
     const value = Number(choice.value || 0);
@@ -159,8 +141,11 @@ function applySideEffect(player, playedCard) {
   }
 
   if (playedCard.effect.type === 'double') {
+    // PZ-RD-007 (owner-approved): Double targets the most recently dealt MAIN-deck card (explicit `source: 'main'`), never a side card
+    // played after it.
     const table = player.tableCards || [];
-    const lastIndex = table.length - 1;
+    let lastIndex = -1;
+    for (let i = table.length - 1; i >= 0; i -= 1) { if (table[i]?.source === 'main') { lastIndex = i; break; } }
     if (lastIndex >= 0) {
       const last = table[lastIndex];
       const value = Number(last.value || 0);
@@ -215,11 +200,6 @@ export function comparePazaakSet(players = []) {
   const tied = scored.filter(entry => entry.score === tiedScore).map(entry => entry.player);
   const tiebreakers = tied.filter(player => player.tiebreakerUsed);
   if (tiebreakers.length === 1) return { winnerSeatId: tiebreakers[0].seatId, tied: false, reason: 'Tiebreaker card.' };
-  if (tiebreakers.length > 1) {
-    const ranked = tiebreakers
-      .map(player => ({ player, playedAt: Number(player.tiebreakerPlayedAt || 0) }))
-      .sort((a, b) => b.playedAt - a.playedAt);
-    if (ranked[0].playedAt > ranked[1].playedAt) return { winnerSeatId: ranked[0].player.seatId, tied: false, reason: 'Last tiebreaker card.' };
-  }
+  // PZ-RD-005 (owner-approved): two valid Tie Breakers with equal totals cancel; the set is a draw.
   return { winnerSeatId: null, tied: true, reason: 'Set tied.' };
 }

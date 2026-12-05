@@ -12,7 +12,7 @@ const SIZE_ORDER = ['Fine', 'Diminutive', 'Tiny', 'Small', 'Medium', 'Large', 'H
 
 export class SpeciesActivatedAbilityEngine {
   static async use(actor, item, options = {}) {
-    const abilityId = item?.flags?.swse?.speciesAbilityId || item?.flags?.swse?.abilityKey || item?.system?.speciesAbility?.id || item?.system?.specialAbility?.id || item?.slug || item?.name;
+    const abilityId = item?.flags?.['foundryvtt-swse']?.speciesAbilityId || item?.flags?.['foundryvtt-swse']?.abilityKey || item?.system?.speciesAbility?.id || item?.system?.specialAbility?.id || item?.slug || item?.name;
     const normalized = normalizeId(abilityId);
 
     switch (normalized) {
@@ -128,10 +128,10 @@ export class SpeciesActivatedAbilityEngine {
           durationRounds: 1,
           description: 'Does not threaten squares until the end of the Yarkora\'s next turn. Mind-Affecting effect.',
           changes: [
-            { key: 'flags.swse.conditions.confused', ...activeEffectChangeType('override'), value: true, priority: 20 },
-            { key: 'flags.swse.threatenedSquares.suppressed', ...activeEffectChangeType('override'), value: true, priority: 20 }
+            { key: 'flags.foundryvtt-swse.conditions.confused', ...activeEffectChangeType('override'), value: true, priority: 20 },
+            { key: 'flags.foundryvtt-swse.threatenedSquares.suppressed', ...activeEffectChangeType('override'), value: true, priority: 20 }
           ],
-          flags: { swse: { speciesAbility: 'confusion', mindAffecting: true, doesNotThreaten: true } }
+          flags: { 'foundryvtt-swse': { speciesAbility: 'confusion', mindAffecting: true, doesNotThreaten: true } }
         });
       }
       results.push(`<li>${escapeHtml(targetActor.name)}: Will ${will}; ${immune ? 'immune (Indomitable)' : success ? '<strong>confused</strong>' : 'resists'}.</li>`);
@@ -170,9 +170,9 @@ export class SpeciesActivatedAbilityEngine {
         durationRounds: 1,
         description: 'Moved -1 step on the Condition Track by Caamasi Pacifism. Mind-Affecting, language-dependent effect.',
         changes: [
-          { key: 'flags.swse.conditions.pacified', ...activeEffectChangeType('override'), value: true, priority: 20 }
+          { key: 'flags.foundryvtt-swse.conditions.pacified', ...activeEffectChangeType('override'), value: true, priority: 20 }
         ],
-        flags: { swse: { speciesAbility: 'pacifism', mindAffecting: true, languageDependent: true, nonPhysicalCondition: true } }
+        flags: { 'foundryvtt-swse': { speciesAbility: 'pacifism', mindAffecting: true, languageDependent: true, nonPhysicalCondition: true } }
       });
     }
     await SWSEChat.postHTML({ actor, content: `<h2>${escapeHtml(actor.name)} uses Pacifism</h2><p>Persuasion ${roll.total} vs ${escapeHtml(targetActor.name)}'s Will ${will}: ${immune ? 'immune (Indomitable); no Condition Track movement.' : success ? '<strong>success</strong>; target moves -1 step on the Condition Track.' : 'no effect'}.</p>` });
@@ -198,9 +198,9 @@ export class SpeciesActivatedAbilityEngine {
         durationRounds: 1,
         description: 'Moved -1 step on the Condition Track by Falleen Pheromones. This is an inhaled poison effect.',
         changes: [
-          { key: 'flags.swse.conditions.pheromoneInfluence', ...activeEffectChangeType('override'), value: true, priority: 20 }
+          { key: 'flags.foundryvtt-swse.conditions.pheromoneInfluence', ...activeEffectChangeType('override'), value: true, priority: 20 }
         ],
-        flags: { swse: { speciesAbility: 'pheromones', inhaledPoison: true, nonPhysicalCondition: true } }
+        flags: { 'foundryvtt-swse': { speciesAbility: 'pheromones', inhaledPoison: true, nonPhysicalCondition: true } }
       });
     } else {
       await createStatusEffect(targetActor, {
@@ -209,7 +209,7 @@ export class SpeciesActivatedAbilityEngine {
         durationSeconds: 24 * 60 * 60,
         description: 'Immune to this Falleen\'s Pheromones for 24 hours after resisting the effect.',
         changes: [],
-        flags: { swse: { speciesAbility: 'pheromones', immuneToSourceActor: actor.id } }
+        flags: { 'foundryvtt-swse': { speciesAbility: 'pheromones', immuneToSourceActor: actor.id } }
       });
     }
     await SWSEChat.postHTML({ actor, content: `<h2>${escapeHtml(actor.name)} uses Pheromones</h2><p>Special attack ${roll.total} vs ${escapeHtml(targetActor.name)}'s Fortitude ${fortitude}: ${success ? '<strong>success</strong>; target moves -1 step on the Condition Track.' : 'resisted; target is immune to this Falleen\'s Pheromones for 24 hours'}.</p>` });
@@ -233,10 +233,10 @@ export class SpeciesActivatedAbilityEngine {
         durationRounds: 1,
         description: '-5 penalty on the triggering attack roll from Clawdite Startle.',
         changes: [
-          { key: 'flags.swse.attackPenalty.nextAttack', ...activeEffectChangeType('override'), value: -5, priority: 30 },
-          { key: 'flags.swse.conditions.startled', ...activeEffectChangeType('override'), value: true, priority: 20 }
+          { key: 'flags.foundryvtt-swse.attackPenalty.nextAttack', ...activeEffectChangeType('override'), value: -5, priority: 30 },
+          { key: 'flags.foundryvtt-swse.conditions.startled', ...activeEffectChangeType('override'), value: true, priority: 20 }
         ],
-        flags: { swse: { speciesAbility: 'startle', reactionTrigger: 'attacked', attackPenalty: -5, expiresAfterAttack: true } }
+        flags: { 'foundryvtt-swse': { speciesAbility: 'startle', reactionTrigger: 'attacked', attackPenalty: -5, expiresAfterAttack: true } }
       });
     }
     await SWSEChat.postHTML({ actor, content: `<h2>${escapeHtml(actor.name)} uses Startle</h2><p>Reaction: Deception ${roll.total} vs ${escapeHtml(targetActor.name)}'s Will ${will}: ${success ? '<strong>success</strong>; triggering attack takes -5.' : 'no effect'}.</p>` });
@@ -304,9 +304,9 @@ export class SpeciesActivatedAbilityEngine {
       description: '+10 Species bonus to Deception checks made to disguise appearance.',
       changes: [
         { key: 'system.skills.deception.species', ...activeEffectChangeType('add'), value: 10, priority: 20 },
-        { key: 'flags.swse.shapeshift.active', ...activeEffectChangeType('override'), value: true, priority: 20 }
+        { key: 'flags.foundryvtt-swse.shapeshift.active', ...activeEffectChangeType('override'), value: true, priority: 20 }
       ],
-      flags: { swse: { speciesAbility: 'shapeshift', hasMetamorph, sizeMode } }
+      flags: { 'foundryvtt-swse': { speciesAbility: 'shapeshift', hasMetamorph, sizeMode } }
     }];
 
     const currentSize = String(actor.system?.traits?.size || actor.system?.size || 'Medium');
@@ -315,10 +315,10 @@ export class SpeciesActivatedAbilityEngine {
 
     for (const effect of effects) await createStatusEffect(actor, effect);
     await ActorEngine.updateActor(actor, {
-      'flags.swse.shapeshift.active': true,
-      'flags.swse.shapeshift.mode': sizeMode,
-      'flags.swse.shapeshift.rounds': rounds,
-      'flags.swse.shapeshift.hasMetamorph': hasMetamorph
+      'flags.foundryvtt-swse.shapeshift.active': true,
+      'flags.foundryvtt-swse.shapeshift.mode': sizeMode,
+      'flags.foundryvtt-swse.shapeshift.rounds': rounds,
+      'flags.foundryvtt-swse.shapeshift.hasMetamorph': hasMetamorph
     });
 
     await SWSEChat.postHTML({ actor, content: `<h2>${escapeHtml(actor.name)} shapeshifts</h2><p>Gains +10 Species bonus to Deception checks made to disguise appearance for ${rounds} round${rounds === 1 ? '' : 's'}.</p>${sizeEffect ? `<p><strong>Metamorph:</strong> ${escapeHtml(sizeEffect.description)}</p>` : ''}` });
@@ -332,8 +332,8 @@ export class SpeciesActivatedAbilityEngine {
     const baseSpeed = Number(actor.system?.derived?.speed?.base ?? actor.system?.speed ?? actor.system?.movement?.walk ?? 6) || 6;
     const speedBonus = Math.max(0, 8 - baseSpeed);
     const changes = [
-      { key: 'flags.swse.dexterityBasedChecks.speciesBonus', ...activeEffectChangeType('override'), value: 2, priority: 20 },
-      { key: 'flags.swse.dexterityBasedAttacks.speciesBonus', ...activeEffectChangeType('override'), value: 2, priority: 20 }
+      { key: 'flags.foundryvtt-swse.dexterityBasedChecks.speciesBonus', ...activeEffectChangeType('override'), value: 2, priority: 20 },
+      { key: 'flags.foundryvtt-swse.dexterityBasedAttacks.speciesBonus', ...activeEffectChangeType('override'), value: 2, priority: 20 }
     ];
     for (const skill of ['acrobatics', 'initiative', 'pilot', 'ride', 'stealth']) {
       changes.push({ key: `system.skills.${skill}.species`, ...activeEffectChangeType('add'), value: 2, priority: 20 });
@@ -349,11 +349,11 @@ export class SpeciesActivatedAbilityEngine {
       durationRounds: rounds,
       description: '+2 to Dexterity-based checks/attacks and base speed rises to 8 squares. Apply -1 persistent condition step when it expires.',
       changes,
-      flags: { swse: { speciesAbility: 'energy-surge', expirationConditionSteps: 1, persistentAfterEffect: true } }
+      flags: { 'foundryvtt-swse': { speciesAbility: 'energy-surge', expirationConditionSteps: 1, persistentAfterEffect: true } }
     });
     await ActorEngine.updateActor(actor, {
-      'flags.swse.energySurge.pendingPersistentCondition': true,
-      'flags.swse.energySurge.rounds': rounds
+      'flags.foundryvtt-swse.energySurge.pendingPersistentCondition': true,
+      'flags.foundryvtt-swse.energySurge.rounds': rounds
       // (a wall-clock `expiresAt` was removed: it had no reader, and a combat-round duration is tracked by the effect's durationRounds)
     });
 
@@ -369,7 +369,7 @@ export class SpeciesActivatedAbilityEngine {
       ui?.notifications?.warn?.('Select one living target for Natural Weapon Poison.');
       return { success: false, reason: 'No target selected' };
     }
-    const poisonKey = item?.system?.specialAbility?.poisonKey || item?.system?.speciesAbility?.poisonKey || item?.flags?.swse?.poisonKey || 'mantellian-savrip-natural-poison';
+    const poisonKey = item?.system?.specialAbility?.poisonKey || item?.system?.speciesAbility?.poisonKey || item?.flags?.['foundryvtt-swse']?.poisonKey || 'mantellian-savrip-natural-poison';
     return PoisonEngine.applyPoison({
       sourceActor: actor,
       targetActor,
@@ -381,10 +381,10 @@ export class SpeciesActivatedAbilityEngine {
   }
 
   static async useRoller(actor, item, options = {}) {
-    const active = !!actor.flags?.swse?.roller?.active;
+    const active = !!actor.flags?.['foundryvtt-swse']?.roller?.active;
     if (active) {
       await ActorEngine.updateActor(actor, {
-        'flags.swse.roller.active': false
+        'flags.foundryvtt-swse.roller.active': false
       });
       await SWSEChat.postHTML({ actor, content: `<h2>${escapeHtml(actor.name)} stops rolling</h2><p>Roller movement mode ends. Remove the Roller ActiveEffect if it remains on the actor.</p>` });
       return { success: true, abilityId: 'roller', active: false };
@@ -396,11 +396,11 @@ export class SpeciesActivatedAbilityEngine {
       changes: [
         { key: 'system.movement.walk', ...activeEffectChangeType('add'), value: 4, priority: 20 },
         { key: 'system.speed', ...activeEffectChangeType('add'), value: 4, priority: 20 },
-        { key: 'flags.swse.roller.actionRestrictions', ...activeEffectChangeType('override'), value: 'movement-only', priority: 20 }
+        { key: 'flags.foundryvtt-swse.roller.actionRestrictions', ...activeEffectChangeType('override'), value: 'movement-only', priority: 20 }
       ],
-      flags: { swse: { speciesAbility: 'roller', toggle: true } }
+      flags: { 'foundryvtt-swse': { speciesAbility: 'roller', toggle: true } }
     });
-    await ActorEngine.updateActor(actor, { 'flags.swse.roller.active': true });
+    await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.roller.active': true });
     await SWSEChat.postHTML({ actor, content: `<h2>${escapeHtml(actor.name)} uses Roller</h2><p>Base speed increases by 4 squares while rolled up; actions are restricted by the trait text.</p>` });
     return { success: true, abilityId: 'roller', active: true };
   }
@@ -449,10 +449,10 @@ async function createStatusEffect(actor, data = {}) {
     changes: Array.isArray(data.changes) ? data.changes : [],
     flags: {
       ...(data.flags || {}),
-      swse: {
-        ...(data.flags?.swse || {}),
+      'foundryvtt-swse': {
+        ...(data.flags?.['foundryvtt-swse'] || {}),
         description: data.description || data.name || 'Species effect',
-        source: data.source || data.flags?.swse?.source || 'species-ability'
+        source: data.source || data.flags?.['foundryvtt-swse']?.source || 'species-ability'
       }
     }
   };
@@ -497,9 +497,9 @@ function buildMetamorphEffect(currentSize, mode, rounds) {
         { key: 'system.damageThreshold.species', ...activeEffectChangeType('add'), value: 5, priority: 20 },
         { key: 'system.reach.species', ...activeEffectChangeType('add'), value: 1, priority: 20 }
       ] : []),
-      { key: 'flags.swse.metamorph.carryingCapacityMultiplier', ...activeEffectChangeType('override'), value: small ? 0.75 : 2, priority: 20 }
+      { key: 'flags.foundryvtt-swse.metamorph.carryingCapacityMultiplier', ...activeEffectChangeType('override'), value: small ? 0.75 : 2, priority: 20 }
     ],
-    flags: { swse: { speciesAbility: 'shapeshift', feat: 'Metamorph', size: newSize, reflex: small ? 1 : -1, stealth: small ? 5 : -5, damageThreshold: large ? 5 : 0, reach: large ? 1 : 0 } }
+    flags: { 'foundryvtt-swse': { speciesAbility: 'shapeshift', feat: 'Metamorph', size: newSize, reflex: small ? 1 : -1, stealth: small ? 5 : -5, damageThreshold: large ? 5 : 0, reach: large ? 1 : 0 } }
   };
 }
 

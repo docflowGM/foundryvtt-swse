@@ -56,7 +56,7 @@ const specialRulePoints = r => {
 };
 
 const records = [...buildUniversalVehiclePackSources().output.values()].flat()
-  .map(a => a.flags.swse.universalVehicleSource.source).sort((a, b) => a.identity.sourceEntryKey.localeCompare(b.identity.sourceEntryKey));
+  .map(a => a.flags['foundryvtt-swse'].universalVehicleSource.source).sort((a, b) => a.identity.sourceEntryKey.localeCompare(b.identity.sourceEntryKey));
 const entries = records.map(r => {
   const key = r.identity.sourceEntryKey;
   const special = specialRulePoints(r);

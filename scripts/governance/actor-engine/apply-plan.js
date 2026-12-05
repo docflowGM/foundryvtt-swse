@@ -5,6 +5,7 @@
  * (deleteEmbeddedDocuments / createEmbeddedDocuments / updateActor) and never persists on its own. No rules changes.
  */
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/core/logger.js";
+import { legacyPlanToMutationPlan } from "./plan-builders.js";
 
 export function preflightAdoptionPayloads(engine, mutationPlan) {
     const itemsToCreate = [];
@@ -86,50 +87,12 @@ export async function applyImpl(engine, actor, mutationPlan, options = {}) {
       // PHASE 1-4: Standard Mutations
       // ========================================
 
-      // ---- PHASE 1: Create Embedded Documents (non-adoption) ----
-      if (!isAdoption && mutationPlan.createEmbedded?.length > 0) {
-        const itemsToCreate = mutationPlan.createEmbedded.map(item => {
-          if (!item.type || !item.data) {
-            throw new Error('Invalid createEmbedded item: missing type or data');
-          }
-          return item.data;
-        });
-        await engine.createEmbeddedDocuments(actor, 'Item', itemsToCreate);
-      }
-
-      // ---- PHASE 2: Update Embedded Documents ----
-      if (mutationPlan.updateEmbedded?.length > 0) {
-        for (const update of mutationPlan.updateEmbedded) {
-          if (!update._id || !update.update) {
-            throw new Error('Invalid updateEmbedded: missing _id or update');
-          }
-        }
-        await engine.updateEmbeddedDocuments(actor, 'Item', mutationPlan.updateEmbedded);
-      }
-
-      // ---- PHASE 3: Delete Embedded Documents (non-adoption) ----
-      if (!isAdoption && mutationPlan.deleteEmbedded?.length > 0) {
-        const idsToDelete = mutationPlan.deleteEmbedded.map(item => {
-          if (!item._id) {
-            throw new Error('Invalid deleteEmbedded: missing _id');
-          }
-          return item._id;
-        });
-        await engine.deleteEmbeddedDocuments(actor, 'Item', idsToDelete);
-      }
-
-      // ---- PHASE 4: Update Actor System (non-adoption) ----
-      if (!isAdoption && mutationPlan.update && Object.keys(mutationPlan.update).length > 0) {
-        // Guard against derived writes
-        for (const path of Object.keys(mutationPlan.update)) {
-          if (path.startsWith('system.derived')) {
-            throw new Error(
-              `ARCHITECTURE VIOLATION: mutationPlan attempted to write to ${path}. ` +
-              'Derived fields are computed, not mutated.'
-            );
-          }
-        }
-        await engine.updateActor(actor, mutationPlan.update, options);
+      // ---- Non-adoption plans are executed by the canonical entry (PKG-A1 / F-ACT-003): the legacy shape is translated by
+      //      legacyPlanToMutationPlan() and applied through applyMutationPlan (strict order delete -> set -> update -> add, one recalc). ----
+      if (!isAdoption) {
+        const translated = legacyPlanToMutationPlan(mutationPlan);
+        const hasOps = Object.values(translated).some(bucket => Object.keys(bucket).length > 0);
+        if (hasOps) await engine.applyMutationPlan(actor, translated, { source: options?.source ?? 'ActorEngine.apply' });
       }
 
       if (isAdoption) {

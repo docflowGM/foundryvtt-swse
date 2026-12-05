@@ -48,23 +48,23 @@ addSnapshot('Bothan', { id: 'syn-iron-will-only', abilityMods: { dex: 2, con: -2
   const actor = makeActor();
   const base = makeActor();
   await selectSpecies(base, 'Bothan');
-  assert.ok(base.flags.swse.speciesPassiveBonuses.stealth, 'precondition: (injected) base Bothan has an extra Stealth passive');
+  assert.ok(base.flags['foundryvtt-swse'].speciesPassiveBonuses.stealth, 'precondition: (injected) base Bothan has an extra Stealth passive');
 
   await selectSpecies(actor, 'Bothan', 'syn-iron-will-only');
-  const passives = actor.flags.swse.speciesPassiveBonuses;
+  const passives = actor.flags['foundryvtt-swse'].speciesPassiveBonuses;
   assert.deepEqual(Object.keys(passives), ['will'], 'only the snapshot passive exists');
   assert.equal(passives.will[0].value, 2);
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(actor, 'will'), 2, 'snapshot defense is actually applied');
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(actor, 'reflex'), 0);
   assert.deepEqual(actor.system.attributes.dex.racial, 2);
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesTraits), ['Iron Will'], 'base Conditional Bonus Feat / Spy Network not inherited');
-  assert.equal(actor.flags.swse.speciesRerolls.length, 0, 'base reroll right not inherited');
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesTraits), ['Iron Will'], 'base Conditional Bonus Feat / Spy Network not inherited');
+  assert.equal(actor.flags['foundryvtt-swse'].speciesRerolls.length, 0, 'base reroll right not inherited');
 
   // snapshot -> base -> snapshot: passives follow the selected profile exactly, in both directions
   await selectSpecies(actor, 'Bothan');
-  assert.ok(actor.flags.swse.speciesPassiveBonuses.stealth && actor.flags.swse.speciesPassiveBonuses.will);
+  assert.ok(actor.flags['foundryvtt-swse'].speciesPassiveBonuses.stealth && actor.flags['foundryvtt-swse'].speciesPassiveBonuses.will);
   await selectSpecies(actor, 'Bothan', 'syn-iron-will-only');
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesPassiveBonuses), ['will']);
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesPassiveBonuses), ['will']);
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(actor, 'will'), 2);
 }
 
@@ -73,7 +73,7 @@ addSnapshot('Bothan', { id: 'syn-stealth-only', traits: [{ id: 'stealth', name: 
 {
   const actor = makeActor();
   await selectSpecies(actor, 'Bothan', 'syn-stealth-only');
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesPassiveBonuses), ['stealth']);
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesPassiveBonuses), ['stealth']);
   assert.equal(DefenseCalculator._collectSpeciesDefenseBonus(actor, 'will'), 0, 'base Iron Will does not leak into this publication');
 }
 
@@ -82,8 +82,8 @@ addSnapshot('Bothan', { id: 'syn-prose-only', traits: [{ id: 'iron-will', name: 
 {
   const actor = makeActor();
   await selectSpecies(actor, 'Bothan', 'syn-prose-only');
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesPassiveBonuses ?? {}), [], 'a snapshot trait without structured rules is displayed, not automated');
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesTraits), ['Iron Will'], 'but it is still listed');
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesPassiveBonuses ?? {}), [], 'a snapshot trait without structured rules is displayed, not automated');
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesTraits), ['Iron Will'], 'but it is still listed');
 }
 
 // ---- A conditional printed bonus stays conditional: prose like "versus radiation damage" never becomes unconditional ----
@@ -91,7 +91,7 @@ addSnapshot('Bothan', { id: 'syn-conditional', traits: [{ id: 'radiation-resista
 {
   const actor = makeActor();
   await selectSpecies(actor, 'Bothan', 'syn-conditional');
-  assert.deepEqual(Object.keys(actor.flags.swse.speciesPassiveBonuses ?? {}), []);
+  assert.deepEqual(Object.keys(actor.flags['foundryvtt-swse'].speciesPassiveBonuses ?? {}), []);
 }
 
 // ---- Natural weapons come only from the snapshot, and follow switches ----

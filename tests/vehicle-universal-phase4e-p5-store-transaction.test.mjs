@@ -6,7 +6,7 @@ import { buildUniversalVehiclePackSources } from '../tools/build-universal-vehic
 import * as E from '../scripts/domain/vehicles/vehicle-store-eligibility.js';
 
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
-const rec = key => actors.find(a => a.system.vehicleSourceEntryKey === key).flags.swse.universalVehicleSource.source;
+const rec = key => actors.find(a => a.system.vehicleSourceEntryKey === key).flags['foundryvtt-swse'].universalVehicleSource.source;
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 
 // ---------- D. authoritative merchant offer ----------
@@ -26,11 +26,11 @@ test('charge must equal the merchant (policy-applied) offer; cart value alone is
 test('new and used published prices; non-priced and unpublished-used stay blocked even with a merchant price', () => {
   const r = rec(XW);
   assert.equal(E.evaluateVehicleMerchantPurchase(r, { condition: 'used', merchantPrice: 65000, cartPrice: 65000 }).ok, true);
-  const nfs = actors.map(a => a.flags.swse.universalVehicleSource.source).find(x => x.economics?.priceNew?.status === 'not-for-sale');
+  const nfs = actors.map(a => a.flags['foundryvtt-swse'].universalVehicleSource.source).find(x => x.economics?.priceNew?.status === 'not-for-sale');
   assert.deepEqual(E.evaluateVehicleMerchantPurchase(nfs, { merchantPrice: 50000, cartPrice: 50000 }).reasons, ['NOT_FOR_SALE_PUBLISHED']);
-  const amb = actors.map(a => a.flags.swse.universalVehicleSource.source).find(x => x.economics?.priceNew?.status === 'ambiguous');
+  const amb = actors.map(a => a.flags['foundryvtt-swse'].universalVehicleSource.source).find(x => x.economics?.priceNew?.status === 'ambiguous');
   assert.deepEqual(E.evaluateVehicleMerchantPurchase(amb, { merchantPrice: 50000, cartPrice: 50000 }).reasons, ['PRICE_AMBIGUOUS_IN_SOURCE']);
-  const noUsed = actors.map(a => a.flags.swse.universalVehicleSource.source).find(x => x.economics?.priceNew?.status === 'priced' && x.economics?.priceUsed?.status !== 'priced');
+  const noUsed = actors.map(a => a.flags['foundryvtt-swse'].universalVehicleSource.source).find(x => x.economics?.priceNew?.status === 'priced' && x.economics?.priceUsed?.status !== 'priced');
   assert.deepEqual(E.evaluateVehicleMerchantPurchase(noUsed, { condition: 'used', merchantPrice: 10, cartPrice: 10 }).reasons, ['USED_PRICE_NOT_PUBLISHED']);
   const gm = E.evaluateVehicleMerchantPurchase(nfs, { merchantPrice: 70000, cartPrice: 70000,
     gmOffer: { authorizedByGM: true, price: 70000, userId: 'gm1', reason: 'Table ruling' } });

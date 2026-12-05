@@ -233,9 +233,8 @@ export class ForcePowerEffectsEngine {
       duration: duration || {},
       changes: [],
       flags: {
-        swse: { effectType: effectType || 'forcePowerIntent' },
-        'foundryvtt-swse': {
-          effectIntent: {
+        'foundryvtt-swse': { effectType: effectType || 'forcePowerIntent',
+effectIntent: {
             category,
             target,
             operation: 'increase',
@@ -245,7 +244,7 @@ export class ForcePowerEffectsEngine {
             scope: 'self',
             transfer: true
           }
-        }
+}
       }
     };
   }
@@ -299,7 +298,7 @@ export class ForcePowerEffectsEngine {
         }
       ],
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           effectType: 'shieldRating',
           shieldValue: srValue
         }
@@ -335,7 +334,7 @@ export class ForcePowerEffectsEngine {
       // system.derived.*" rule, so it has been removed.
       changes: [],
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           effectType: 'damageReduction',
           drValue: drValue,
           drType: 'energy'
@@ -460,7 +459,7 @@ export class ForcePowerEffectsEngine {
         }
       ],
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           effectType: 'damageReduction'
         }
       }
@@ -495,7 +494,7 @@ export class ForcePowerEffectsEngine {
       // deliberate behavior change deferred to a follow-up, not this slice.
       changes: [],
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           effectType: 'energyNegation',
           drValue: drValue
         }
@@ -558,7 +557,7 @@ export class ForcePowerEffectsEngine {
         changes: [
           { key: 'system.derived.insight', mode: 2, value: bonus.toString(), priority: 20 }
         ],
-        flags: { swse: { effectType: 'enhancement' } }
+        flags: { 'foundryvtt-swse': { effectType: 'enhancement' } }
       }];
     }
 
@@ -633,7 +632,7 @@ export class ForcePowerEffectsEngine {
         }
       ],
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           effectType: 'weaponEnhancement'
         }
       }
@@ -780,7 +779,7 @@ export class ForcePowerEffectsEngine {
       duration: duration,
       changes: [],
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           effectType: 'senseAbility',
           powerName: powerItem.name
         }

@@ -14,17 +14,17 @@ const effect = (name, flags = {}, system = {}) => ({ name, flags, system });
 
 test('only explicit descriptors classify; names and prose never do', () => {
   assert.equal(typedEffectContext(effect('Frightening rumors')).fearEffect, false);
-  assert.equal(typedEffectContext(effect('x', { swse: { mindAffecting: true } })).mindAffecting, true);
-  assert.equal(typedEffectContext(effect('x', { swse: { isMindAffecting: true } })).mindAffecting, true);
-  for (const k of ['fearEffect', 'isFear', 'fear']) assert.equal(typedEffectContext(effect('x', { swse: { [k]: true } })).fearEffect, true, k);
-  assert.ok(typedEffectContext(effect('x', { swse: { tags: 'fear,other' } })).effectTags.includes('fear'), 'comma-separated token');
-  assert.equal(typedEffectContext(effect('Not a descriptor', { swse: { note: 'Mind-Affecting fear' } })).mindAffecting, false);
+  assert.equal(typedEffectContext(effect('x', { 'foundryvtt-swse': { mindAffecting: true } })).mindAffecting, true);
+  assert.equal(typedEffectContext(effect('x', { 'foundryvtt-swse': { isMindAffecting: true } })).mindAffecting, true);
+  for (const k of ['fearEffect', 'isFear', 'fear']) assert.equal(typedEffectContext(effect('x', { 'foundryvtt-swse': { [k]: true } })).fearEffect, true, k);
+  assert.ok(typedEffectContext(effect('x', { 'foundryvtt-swse': { tags: 'fear,other' } })).effectTags.includes('fear'), 'comma-separated token');
+  assert.equal(typedEffectContext(effect('Not a descriptor', { 'foundryvtt-swse': { note: 'Mind-Affecting fear' } })).mindAffecting, false);
 });
 
 test('Force Disciple rejects typed Mind-Affecting effects; unrelated and prose-only effects pass', () => {
   const d = actor('Force Disciple');
-  const mind = effect('Dampen Presence', { swse: { mindAffecting: true, memorySuppressed: true } });
-  const neutral = effect('Might', { swse: { tags: ['enhancement'] } });
+  const mind = effect('Dampen Presence', { 'foundryvtt-swse': { mindAffecting: true, memorySuppressed: true } });
+  const neutral = effect('Might', { 'foundryvtt-swse': { tags: ['enhancement'] } });
   const named = effect('Mind-Affecting Wording');
   const g = filterForceClassImmuneActiveEffects(d, [mind, neutral, named]);
   assert.deepEqual(g.accepted, [neutral, named]); assert.equal(g.suppressed.length, 1);
@@ -33,8 +33,8 @@ test('Force Disciple rejects typed Mind-Affecting effects; unrelated and prose-o
 });
 
 test('Fearless: Jedi Master and Sith Lord at DSP >= Wisdom; suspended Sith Lord is not immune (boundary)', () => {
-  const fear = effect('Frightening Cleave', { swse: { fear: true } });
-  const mind = effect('Affect Mind', { swse: { descriptors: ['mind-affecting'] } });
+  const fear = effect('Frightening Cleave', { 'foundryvtt-swse': { fear: true } });
+  const mind = effect('Affect Mind', { 'foundryvtt-swse': { descriptors: ['mind-affecting'] } });
   for (const a of [actor('Jedi Master'), actor('Sith Lord', 12)]) {
     const g = filterForceClassImmuneActiveEffects(a, [fear, mind]);
     assert.deepEqual(g.accepted, [mind]); assert.equal(g.suppressed.length, 1);

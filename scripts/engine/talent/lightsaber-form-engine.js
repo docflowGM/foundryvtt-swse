@@ -5,7 +5,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 const ACTIVE_FORM_FLAG = 'activeLightsaberForm';
 const ACTIVE_EFFECT_FLAG = 'lightsaberFormStanceEffect';
 
@@ -67,7 +67,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Lightsaber Form</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { lightsaberForm: true, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { lightsaberForm: true, ...flags } } });
 }
 
 export const LIGHTSABER_FORMS = Object.freeze({
@@ -203,7 +203,7 @@ export class LightsaberFormEngine {
         ],
         disabled: false,
         duration: {},
-        flags: { swse: { [ACTIVE_EFFECT_FLAG]: true, activeLightsaberForm: 'niman', requiresLightsaber: true } }
+        flags: { 'foundryvtt-swse': { [ACTIVE_EFFECT_FLAG]: true, activeLightsaberForm: 'niman', requiresLightsaber: true } }
       }, { source: 'lightsaber-form-niman' });
     }
 

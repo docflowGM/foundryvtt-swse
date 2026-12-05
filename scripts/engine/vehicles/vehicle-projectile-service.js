@@ -1,21 +1,21 @@
 /**
  * Persistence of guided projectiles (Core, Missiles and Torpedoes; scripts/domain/vehicles/vehicle-guided-projectile.js).
  *
- * A projectile record lives on the LAUNCHING vehicle (flags.swse.guidedProjectiles.<id>), written only here through ActorEngine. It is
+ * A projectile record lives on the LAUNCHING vehicle (flags.foundryvtt-swse.guidedProjectiles.<id>), written only here through ActorEngine. It is
  * created by an aimed, guided LAUNCH that missed; its single follow-up attack and any interception update the same record; it is
  * never a second launch, so nothing in this file touches ammunition.
  */
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { PROJECTILE_FLAG, PROJECTILE_STATE, createProjectile, planFollowUp, resolveFollowUp, interceptProjectile } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-guided-projectile.js";
 
-const path = id => `flags.swse.${PROJECTILE_FLAG}.${id}`;
+const path = id => `flags.foundryvtt-swse.${PROJECTILE_FLAG}.${id}`;
 
 export class VehicleProjectileService {
-  static read(vehicle, projectileId) { return vehicle?.flags?.swse?.[PROJECTILE_FLAG]?.[projectileId] ?? null; }
+  static read(vehicle, projectileId) { return vehicle?.flags?.['foundryvtt-swse']?.[PROJECTILE_FLAG]?.[projectileId] ?? null; }
 
   /** Every projectile of this vehicle still waiting for its follow-up attack. */
   static awaiting(vehicle) {
-    return Object.values(vehicle?.flags?.swse?.[PROJECTILE_FLAG] ?? {}).filter(p => p?.state === PROJECTILE_STATE.AWAITING);
+    return Object.values(vehicle?.flags?.['foundryvtt-swse']?.[PROJECTILE_FLAG] ?? {}).filter(p => p?.state === PROJECTILE_STATE.AWAITING);
   }
 
   /** The aimed, guided launch missed: the projectile now exists. */

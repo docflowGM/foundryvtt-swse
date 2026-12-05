@@ -25,9 +25,9 @@ const row = (over = {}) => ({ id: 'fx', name: 'Fixture Plating', category: 'Defe
 const rules = { ...DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: makeUnusedEmplacementResolver(epTable), resolveNonstandard: () => ({ nonstandard: false, basis: 'TEST' }) };
 function withLedger(key, catalogEntry, mount = null) {
   const a = structuredClone(bySource(key));
-  const plan = planVehicleInstallation({ record: a.flags.swse.universalVehicleSource.source, flags: a.flags, catalogEntry, installId: 'i1', availableCredits: 1e9, rules, mount });
+  const plan = planVehicleInstallation({ record: a.flags['foundryvtt-swse'].universalVehicleSource.source, flags: a.flags, catalogEntry, installId: 'i1', availableCredits: 1e9, rules, mount });
   assert.equal(plan.ok, true, JSON.stringify(plan.reasons));
-  a.flags.swse.vehicleInstallations = plan.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = plan.nextLedger;
   return a;
 }
 const authority = { verified: true };
@@ -37,7 +37,7 @@ function customActor(approved = true) {
   const v = C.validateDesign({ designId: 'd1', name: 'Test Ship', frame, authorship: claims, crewQuality: 'skilled', authority: approved ? authority : null,
     rules: { ...C.DEFAULT_CONSTRUCTION_RULES, designRounding: 'floor' } });
   const record = C.buildConstructionRecord({ designId: 'd1', name: 'Test Ship', frame, validation: v, authorship: claims, crewQuality: 'skilled' });
-  return { record, frame, actorData: approved ? C.buildCustomVehicleActorData({ record, frame }) : { name: 'Test Ship', type: 'vehicle', system: { hp: { value: 30, max: 30 } }, flags: { swse: { vehicleConstruction: record } } } };
+  return { record, frame, actorData: approved ? C.buildCustomVehicleActorData({ record, frame }) : { name: 'Test Ship', type: 'vehicle', system: { hp: { value: 30, max: 30 } }, flags: { 'foundryvtt-swse': { vehicleConstruction: record } } } };
 }
 
 test('1 published X-wing, no installations: published identity, ledger empty, nothing fabricated', () => {
@@ -72,7 +72,7 @@ test('3 unknown EP is unresolved, not zero or one', () => {
 });
 
 test('4 ground vehicle: starship modification rules unsupported, no EP default', () => {
-  const ground = actors.find(a => !(a.flags.swse.universalVehicleSource.source.movement?.speedModes ?? []).some(s => s.scale === 'starship'));
+  const ground = actors.find(a => !(a.flags['foundryvtt-swse'].universalVehicleSource.source.movement?.speedModes ?? []).some(s => s.scale === 'starship'));
   const m = buildVehicleSchemaViewModel(wrap(ground), { epTable });
   assert.equal(m.ep.state, 'UNSUPPORTED');
   assert.equal(m.ep.total, null);
@@ -121,7 +121,7 @@ test('7 certified ledger: installed weapon without authorization is shown as not
   // an effect on a SOURCE_VERIFIED-only row is not automated
   const b = withLedger(XW, row({ certification: { status: 'MECHANIC_SPECIFIED', book: 'B', page: 1 } }));
   assert.equal(buildVehicleSchemaViewModel(wrap(b), { epTable }).installed.entries[0].effectStatus, 'EFFECT_CERTIFIED');
-  b.flags.swse.vehicleInstallations[0].certification.status = 'SOURCE_VERIFIED';
+  b.flags['foundryvtt-swse'].vehicleInstallations[0].certification.status = 'SOURCE_VERIFIED';
   // tampering with the sealed entry is ignored and counted
   const t = buildVehicleSchemaViewModel(wrap(b), { epTable });
   assert.equal(t.installed.count, 0);
@@ -148,7 +148,7 @@ test('8 damaged vehicle in the owner Asset Bay: HP from system.hp (never hull), 
   const owner = { id: 'owner1', name: 'Wedge', system: {}, getFlag: () => null };
   const vm = await AssetBaySurfaceService.buildViewModel(owner, { bayMode: 'shipyard', epTable });
   const card = vm.assets[0];
-  assert.match(card.status, new RegExp(`HP 10/${src.flags.swse.universalVehicleSource.source.durability.hitPoints}`));
+  assert.match(card.status, new RegExp(`HP 10/${src.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints}`));
   assert.doesNotMatch(card.status, /999|Hull/);
   assert.match(card.detail, /^Published/);
   assert.match(card.status, /No certified installations/);
@@ -161,7 +161,7 @@ test('8 damaged vehicle in the owner Asset Bay: HP from system.hp (never hull), 
 test('Asset Bay: custom-built vs published vs invalid published are distinguishable and never throw', async () => {
   const custom = wrap(customActor(true).actorData, { id: 'c1', uuid: 'Actor.c1' });
   custom.system.ownedByActorId = 'owner1';
-  const bad = structuredClone(bySource(XW)); bad.flags.swse.universalVehicleSource.source.durability.hitPoints += 5;
+  const bad = structuredClone(bySource(XW)); bad.flags['foundryvtt-swse'].universalVehicleSource.source.durability.hitPoints += 5;
   const invalid = wrap(bad, { id: 'b1', uuid: 'Actor.b1' }); invalid.system.ownedByActorId = 'owner1';
   globalThis.game = { user: { id: 'u1', isGM: false }, actors: { contents: [custom, invalid], get: id => ({ c1: custom, b1: invalid })[id] }, users: new Map() };
   const vm = await AssetBaySurfaceService.buildViewModel({ id: 'owner1', name: 'W', system: {}, getFlag: () => null }, { bayMode: 'shipyard', epTable });
@@ -182,7 +182,7 @@ test('9 published attack groups stay reference-only; installed list does not inc
 
 test('10 tampered construction record and tampered published source fail closed', () => {
   const { actorData } = customActor(true);
-  actorData.flags.swse.vehicleConstruction.totalCredits = 1;
+  actorData.flags['foundryvtt-swse'].vehicleConstruction.totalCredits = 1;
   const m = buildVehicleSchemaViewModel(wrap(actorData), { epTable });
   assert.equal(m.origin, VEHICLE_ORIGIN.CUSTOM_UNVERIFIED_RECORD);
   assert.equal(m.construction, null);

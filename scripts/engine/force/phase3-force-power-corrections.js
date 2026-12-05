@@ -91,9 +91,8 @@ function buildIntentEffect(actor, powerItem, outcome) {
     duration: { type: 'turns', duration: 1 },
     changes: [],
     flags: {
-      swse: { effectType: 'forcePowerIntent' },
-      'foundryvtt-swse': {
-        effectIntent: {
+      'foundryvtt-swse': { effectType: 'forcePowerIntent',
+effectIntent: {
           category: outcome.category,
           target: outcome.target,
           operation: 'increase',
@@ -103,7 +102,7 @@ function buildIntentEffect(actor, powerItem, outcome) {
           scope: 'self',
           transfer: true
         }
-      }
+}
     }
   };
 }

@@ -17,7 +17,7 @@ import { DROID_CALCULATION_MODE } from "/systems/foundryvtt-swse/scripts/actors/
 import { createActor } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 
 // PHASE 3 — Droid Stock-Statblock Authority: bump whenever the shape of
-// flags.swse.stockDroidImport changes, so DroidStatblockConversionService
+// flags.foundryvtt-swse.stockDroidImport changes, so DroidStatblockConversionService
 // and diagnostics can tell an old snapshot from a current one.
 const STOCK_IMPORT_SCHEMA_VERSION = 2;
 
@@ -111,7 +111,7 @@ function buildWeaponItemsFromAttacks(totals = {}) {
         description: `Published stock droid ${mode} attack.`
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           integrated: true,
           droidPartId: slug(name),
           // PHASE 3 — Droid Stock-Statblock Authority: structured stock
@@ -257,7 +257,7 @@ export class StockDroidImporterEngine {
         bar2: { attribute: 'defenses.reflex' }
       },
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           stockDroidImport: {
             // PHASE 3 — Droid Stock-Statblock Authority: bump
             // STOCK_IMPORT_SCHEMA_VERSION whenever this shape changes.

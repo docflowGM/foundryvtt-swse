@@ -10,7 +10,6 @@ import { loadCanonicalPrerequisiteIndex } from '/systems/foundryvtt-swse/scripts
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FeatureIndex } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/feature-index.js";
-import { ClassNormalizer } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/class-normalizer.js";
 import { ForceNormalizer } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/force-normalizer.js";
 import { StartingFeatureRegistrar } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/starting-feature-registrar.js";
 import { ProgressionStateNormalizer } from "/systems/foundryvtt-swse/scripts/engine/progression/engine/progression-state-normalizer.js";
@@ -300,12 +299,9 @@ export const SystemInitHooks = {
             }
 
             const classes = await ClassesRegistry.getAllDocuments();
-            let count = 0;
-
-            for (const classDoc of classes) {
-                ClassNormalizer.normalizeClassDoc(classDoc);
-                count++;
-            }
+            // F-CLS-003: the former per-document ClassNormalizer pass cloned each class and discarded the clone (no effect); normalization is
+            // owned by scripts/data/class-normalizer.js (ClassesDB) and runs when the registry loads.
+            const count = classes.length;
 
             SWSELogger.log(`Normalized ${count} class documents`);
 

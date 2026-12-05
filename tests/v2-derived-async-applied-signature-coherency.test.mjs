@@ -88,7 +88,7 @@ function makeFakeActor(id) {
   actor.items = [];
   actor.effects = [];
   actor.apps = {}; // no open sheets — isolates the test from render-queuing side effects
-  actor.flags = { swse: {} };
+  actor.flags = { 'foundryvtt-swse': {} };
   // Object.create(SWSEV2BaseActor.prototype) gives real prototype methods,
   // but SWSEActorBase.getFlag() calls super.getFlag() up into Foundry's real
   // Actor class, which this harness does not stub. Shadow it with a plain

@@ -122,10 +122,8 @@ function applySavageAttack(result, actor, _weapon, context) {
 
 function patchCombatOptionResolver() {
   if (CombatOptionResolver.__swseWeaponArmorRidersPatched === true) return;
-  const original = CombatOptionResolver.collectAttackModifiers?.bind(CombatOptionResolver);
-  if (typeof original !== 'function') return;
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, context = {}) {
-    const result = original(actor, weapon, context) ?? {};
+  CombatOptionResolver.registerAttackModifierMiddleware('weapon-armor-rider', (next, actor, weapon, context) => {
+    const result = next(actor, weapon, context) ?? {};
     try {
       applyImprovedRapidStrike(result, actor, weapon, context);
       applyCollateralDamage(result, actor, weapon, context);
@@ -136,7 +134,7 @@ function patchCombatOptionResolver() {
       SWSELogger.warn('[WeaponArmorRiderRuntime] Failed to apply rider feats', { error: err });
     }
     return result;
-  };
+  });
   CombatOptionResolver.__swseWeaponArmorRidersPatched = true;
 }
 

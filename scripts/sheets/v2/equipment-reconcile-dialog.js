@@ -28,7 +28,7 @@ const SPEND_TEXT = Object.freeze({ present: "recorded", absent: "not recorded", 
 
 /** Request ids of unresolved transactions covering this Item, oldest first. */
 export function unresolvedRequestIdsFor(actor, itemId) {
-  const journal = readJournal(actor?.flags?.swse?.equipmentTxn);
+  const journal = readJournal(actor?.flags?.['foundryvtt-swse']?.equipmentTxn);
   if (journal.status !== JOURNAL_STATUS.VALID) return [];
   return (unresolvedItemIds(journal.entries).get(itemId) ?? []).map((t) => t.requestId);
 }

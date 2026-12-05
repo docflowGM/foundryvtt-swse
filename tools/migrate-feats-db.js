@@ -60,7 +60,7 @@ function createSkillBonusEffect(skillName, bonus, featName) {
     duration: {},
     transfer: true,
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         type: "skill-bonus",
         skill: skillName,
         source: featName
@@ -88,7 +88,7 @@ function createDefenseBonusEffect(defense, bonus, featName) {
     duration: {},
     transfer: true,
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         type: "defense-bonus",
         defense: defense
       }
@@ -113,7 +113,7 @@ function createAttackBonusEffect(weaponGroup, bonus, featName) {
     duration: {},
     transfer: true,
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         type: "attack-bonus",
         weaponGroup: weaponGroup
       }
@@ -140,7 +140,7 @@ function createHitPointBonusEffect(bonus, perLevel, featName) {
     duration: {},
     transfer: true,
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         type: "hit-points",
         perLevel: perLevel
       }
@@ -259,7 +259,7 @@ function getAutomatedEffects(feat) {
       ],
       transfer: true,
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           type: "conditional",
           condition: "within 6 squares"
         }
@@ -280,7 +280,7 @@ function getAutomatedEffects(feat) {
       }],
       transfer: true,
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           type: "conditional",
           condition: "vs attacks of opportunity"
         }

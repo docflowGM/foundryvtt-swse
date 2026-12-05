@@ -80,7 +80,7 @@ function buildVirtualDroidPartWeapon(actor, itemId) {
     name: profile.name ?? part?.name ?? 'Droid Part',
     type: 'weapon',
     img: actor?.img ?? 'icons/svg/aura.svg',
-    flags: { swse: { virtual: true, droidPart: true, droidPartId: ruleId, selfDestruct: profile.selfDestruct === true } },
+    flags: { 'foundryvtt-swse': { virtual: true, droidPart: true, droidPartId: ruleId, selfDestruct: profile.selfDestruct === true } },
     system: {
       damage: damage || '1d6',
       damageType: profile.damageType ?? 'normal',

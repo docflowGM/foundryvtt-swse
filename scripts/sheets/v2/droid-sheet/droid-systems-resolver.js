@@ -59,10 +59,10 @@ function humanize(value) {
  *
  * Integration classification contract (scripts/domain/droids/droid-item-classification.js):
  *   Integrated weapon  = item.type in ('weapon', 'lightsaber')
- *                        AND (item.system.integrated === true OR flags.swse.integrated === true)
+ *                        AND (item.system.integrated === true OR flags.foundryvtt-swse.integrated === true)
  *   Integrated equip   = item.type NOT in ('weapon', 'lightsaber')
  *                        AND (item.type === 'integratedSystem' OR item.system.integrated === true
- *                             OR flags.swse.integrated === true OR the hydrated part resolves a category/slot)
+ *                             OR flags.foundryvtt-swse.integrated === true OR the hydrated part resolves a category/slot)
  *   Handheld weapon    = item.type === 'weapon' AND NOT integrated → inventory/combat only
  *   Standard armor     = item.type === 'armor'  AND NOT integrated → gear tab only
  *
@@ -203,7 +203,7 @@ export class DroidSystemsResolver {
       }
     }
     for (const item of this.items) {
-      add(item?.system?.droidPartId); add(item?.flags?.swse?.droidPartId); add(item?.name);
+      add(item?.system?.droidPartId); add(item?.flags?.['foundryvtt-swse']?.droidPartId); add(item?.name);
     }
     // Fold in canonical ids the normalized resolver found (e.g. entries that
     // exist only in system.installedSystems) so combo-modifier checks like
@@ -232,7 +232,7 @@ export class DroidSystemsResolver {
     for (const key of ['appendages', 'sensors', 'weapons', 'accessories', 'integratedSystems', 'processorEnhancements', 'locomotionSystems', 'secondaryLocomotion']) {
       for (const entry of Array.isArray(this.droidSystems[key]) ? this.droidSystems[key] : []) { add(entry?.id); add(entry?.name); }
     }
-    for (const item of this.items) { add(item?.system?.droidPartId); add(item?.flags?.swse?.droidPartId); add(item?.name); }
+    for (const item of this.items) { add(item?.system?.droidPartId); add(item?.flags?.['foundryvtt-swse']?.droidPartId); add(item?.name); }
 
     // A physical instance is known by its INSTANCE identity (two hands share a canonical id); only an instance-less record is known by part id.
     const knownInstances = new Set();
@@ -276,7 +276,7 @@ export class DroidSystemsResolver {
   }
 
   _isIntegratedEquipment(item) {
-    const part = this._hydrate({ id: item?.system?.droidPartId ?? item?.flags?.swse?.droidPartId ?? item?.name, name: item?.name });
+    const part = this._hydrate({ id: item?.system?.droidPartId ?? item?.flags?.['foundryvtt-swse']?.droidPartId ?? item?.name, name: item?.name });
     return isIntegratedEquipmentItem(item, { hasCategoryOrSlot: Boolean(part.category || part.slot) });
   }
 
@@ -308,7 +308,7 @@ export class DroidSystemsResolver {
 
   _fromActorItem(item) {
     const hydrated = this._hydrate({
-      id: item.system?.droidPartId ?? item.flags?.swse?.droidPartId ?? item.name,
+      id: item.system?.droidPartId ?? item.flags?.['foundryvtt-swse']?.droidPartId ?? item.name,
       name: item.name,
       description: item.system?.description,
       category: item.system?.category,
@@ -404,7 +404,7 @@ export class DroidSystemsResolver {
     const meta = REGION_META.armor;
     const builderArmor = this.droidSystems.armor ?? {};
     const hasBuilderArmor = Boolean(builderArmor.id || builderArmor.name);
-    const armorItems = this.items.filter(i => i.type === 'armor' && (i.system?.integrated === true || Boolean(i.flags?.swse?.integrated))).map(i => this._fromActorItem(i));
+    const armorItems = this.items.filter(i => i.type === 'armor' && (i.system?.integrated === true || Boolean(i.flags?.['foundryvtt-swse']?.integrated))).map(i => this._fromActorItem(i));
     const items = this._mergeDedupe([...(hasBuilderArmor ? [this._fromBuilder(builderArmor, { cost: computeDroidPartCost(this.actor, builderArmor), bonus: Number(builderArmor.bonus ?? 0), rating: builderArmor.rating ?? null })] : []), ...armorItems]);
     return { ...meta, items, isConfigured: items.length > 0, isDefault: false, isEmpty: items.length === 0, warning: null };
   }
@@ -413,7 +413,7 @@ export class DroidSystemsResolver {
     const meta = REGION_META.appendages;
     const builderAppendages = Array.isArray(this.droidSystems.appendages) ? this.droidSystems.appendages : [];
     const items = builderAppendages.map((a, index) => this._fromBuilder(a, { cost: computeDroidPartCost(this.actor, a), location: a.location ?? a.slot ?? null }));
-    const itemAppendages = this.items.filter(i => slug(i.system?.droidSystemType ?? i.system?.droidPartType ?? i.flags?.swse?.droidPartType ?? i.name).includes('appendage')).map(i => this._fromActorItem(i));
+    const itemAppendages = this.items.filter(i => slug(i.system?.droidSystemType ?? i.system?.droidPartType ?? i.flags?.['foundryvtt-swse']?.droidPartType ?? i.name).includes('appendage')).map(i => this._fromActorItem(i));
     const all = this._mergeDedupe([...items, ...itemAppendages]);
     const slots = this._buildAppendageSlots(all);
     return { ...meta, items: all, slots, allowsAdd: true, allowsReplace: true, unarmedAttack: buildUnarmedAttackContext(this.actor), isConfigured: all.length > 0, isDefault: all.length === 0, isEmpty: all.length === 0, warning: all.length === 0 ? 'No appendage is established by the installation evidence.' : null };

@@ -32,7 +32,7 @@ function actor(pack,key,id,{initiative=-5,shield=null}={}){
   if(shield!==null){sys.shieldRating=shield;sys.shields={value:shield,max:shield};}
   const raw={
     _id:id,name:key,type:'vehicle',system:sys,items:[],effects:[],
-    flags:{swse:{
+    flags:{'foundryvtt-swse':{
       canonicalPublication:{
         sourceEntryKey:key,sourceBook:book,printedPage:page,
         sourceCertification:'SOURCE_ONLY',
@@ -83,7 +83,7 @@ test('source-only attacks and published defenses cannot be falsified',()=>{
   const a=actor(p,'mock-two','0123456789abcdef',{shield:0});
   assert.equal(auditUniversalVehicleActor(a,{packName:p.name}).certified,true);
   a.system.initiative='+0';
-  a.flags.swse.canonicalPublication.foundryStockAttackTrusted=true;
+  a.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted=true;
   a.system.weapons=[{name:'fictional'}];
   const errors=auditUniversalVehicleActor(a,{packName:p.name}).errors.map(e=>e.code);
   assert.ok(errors.includes('INITIATIVE_DRIFT'));

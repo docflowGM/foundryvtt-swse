@@ -44,13 +44,13 @@ test('fail closed on duplicate levels, missing heroic-level authority, malformed
 test('finalization audit requires Enforcer resource ledger and rejects currency-only substitutes',()=>{
  const m={className:'Enforcer',classId:'Enforcer',classLevel:1,characterLevel:8,
   choices:{},classSkills:[],automaticClassFeatures:[]};
- const a={items:[],flags:{swse:{classFeatures:{enforcer:{resources:[]}}}},system:{
+ const a={items:[],flags:{'foundryvtt-swse':{classFeatures:{enforcer:{resources:[]}}}},system:{
   level:8,progression:{classLevels:[{classId:'Enforcer',level:1}]},forcePoints:{max:1,value:1},
   credits:{value:16000},
  }};
  const draft={draftSelections:{feats:[],talents:[]}};
  assert.ok(auditLevelUpActorAfterFinalization(a,m,draft).errors.some(x=>/Enforcer Resources/.test(x)));
- a.flags.swse.classFeatures.enforcer.resources=planEnforcerResourceEntitlement({
+ a.flags['foundryvtt-swse'].classFeatures.enforcer.resources=planEnforcerResourceEntitlement({
   existing:[],classLevel:1,heroicLevel:8,sessionId:'test'
  }).entries;
  assert.deepEqual(auditLevelUpActorAfterFinalization(a,m,draft).errors,[]);
@@ -61,5 +61,5 @@ test('Enforcer finalizer depends on existing class-level split, not an unverifie
  assert.match(source,/const split = getLevelSplit\(actor\)/);
  assert.match(source,/split\.totalLevel \+ 1 !== Number\(levelUpManifest\.characterLevel\)/);
  assert.match(source,/const heroicAfter = split\.heroicLevel \+ 1/);
- assert.match(source,/set\['flags\.swse\.classFeatures\.enforcer\.resources'\]/);
+ assert.match(source,/set\['flags\.foundryvtt-swse\.classFeatures\.enforcer\.resources'\]/);
 });

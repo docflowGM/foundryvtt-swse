@@ -487,7 +487,7 @@ export class FeatChoiceResolver {
   }
 
   static getActorChoiceState(actor) {
-    const flags = actor?.flags?.swse?.choices || {};
+    const flags = actor?.flags?.['foundryvtt-swse']?.choices || {};
     const systemChoices = actor?.system?.choices || actor?.system?.selectedChoices || {};
     return { ...systemChoices, ...flags };
   }
@@ -1285,7 +1285,7 @@ export class FeatChoiceResolver {
 
     for (const value of asArray(actor?.system?.force?.powers)) add(value, 'system.force.powers');
     for (const value of asArray(actor?.system?.forcePowers)) add(value, 'system.forcePowers');
-    for (const value of asArray(actor?.flags?.swse?.forcePowers)) add(value, 'flags.swse.forcePowers');
+    for (const value of asArray(actor?.flags?.['foundryvtt-swse']?.forcePowers)) add(value, 'flags.foundryvtt-swse.forcePowers');
     for (const item of asArray(actor?.items)) {
       if (String(item?.type || '').toLowerCase().includes('force') || item?.system?.isForcePower) {
         add(item, `item:${item.name}`);
@@ -1541,8 +1541,8 @@ export class FeatChoiceResolver {
     const patch = this._buildChoicePatchBase(itemOrFeat, selectedChoice) || {};
     if (hasValue(selectedChoice)) {
       setPropertySafe(patch, 'system.selectedChoice', selectedChoice);
-      setPropertySafe(patch, 'flags.swse.selectedChoice', selectedChoice);
-      setPropertySafe(patch, 'flags.swse.progression.selectedChoice', selectedChoice);
+      setPropertySafe(patch, 'flags.foundryvtt-swse.selectedChoice', selectedChoice);
+      setPropertySafe(patch, 'flags.foundryvtt-swse.progression.selectedChoice', selectedChoice);
     }
     return patch;
   }

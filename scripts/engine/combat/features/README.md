@@ -50,7 +50,7 @@ templates/actors/character/v2-concept/partials/panels/combat-features-panel.hbs
 The renderer lives at:
 
 ```text
-scripts/engine/combat/features/combat-feature-panel-renderer.js
+scripts/sheets/v2/character-sheet/combat-feature-panel-renderer.js
 ```
 
 The adapter keeps `availableActions` as a flat list for routers and also exposes `availableActionGroups` for the UI. Action groups are currently Swift, Move, Standard, Full-Round, Reaction, Free, Attack Options, and Other. Phase 3 renders this panel above the legacy combat actions panel for verification rather than deleting the legacy panel immediately.

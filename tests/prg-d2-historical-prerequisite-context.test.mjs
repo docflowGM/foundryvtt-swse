@@ -86,7 +86,7 @@ const babUnmet = (c, min) => PrerequisiteChecker._checkBabCondition({ type: 'bab
 }
 // 5. ACQUISITION TIME: later-acquired and provenance-less items are not credited for an earlier level; the present is evaluated with everything.
 {
-  const feat = (id, level) => ({ id, type: 'feat', name: id, flags: level ? { swse: { progression: { characterLevel: level } } } : {}, system: {} });
+  const feat = (id, level) => ({ id, type: 'feat', name: id, flags: level ? { 'foundryvtt-swse': { progression: { characterLevel: level } } } : {}, system: {} });
   const a = actor([cls('Soldier', 6), feat('early', 2), feat('late', 5), feat('legacy', 0)], { classLevelHistory: hist([2, 'Soldier', 2], [3, 'Soldier', 3], [4, 'Soldier', 4], [5, 'Soldier', 5], [6, 'Soldier', 6]) });
   const c = await ctx(a, 3);
   assert.deepEqual(c.items.filter((i) => i.type === 'feat').map((i) => i.name), ['early'], 'only the feat acquired by level 3 is credited');

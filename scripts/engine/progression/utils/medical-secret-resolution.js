@@ -19,7 +19,7 @@ function countExistingMedicalSecrets(actor) {
   const systemCount = Array.isArray(systemSecrets) ? systemSecrets.length : 0;
   const itemCount = actor?.items?.filter?.((item) => {
     const tags = item?.system?.tags || [];
-    return tags.includes?.('medical_secret') || item?.flags?.swse?.medicalSecret === true;
+    return tags.includes?.('medical_secret') || item?.flags?.['foundryvtt-swse']?.medicalSecret === true;
   })?.length || 0;
   return Math.max(systemCount, itemCount);
 }

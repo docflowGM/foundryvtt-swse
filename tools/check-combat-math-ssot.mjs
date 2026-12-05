@@ -8,8 +8,8 @@
  * resolveDamageBonus) remains the authority:
  *
  *   1. The roll path (scripts/combat/rolls/attacks.js) must call the resolvers.
- *   2. The breakdown/tooltip path (weapons-engine.js getAttackBonusBreakdown /
- *      getDamageBonusBreakdown) must call the resolvers.
+ *   2. The breakdown/tooltip path (ui/weapon-tooltip.js attackBreakdown /
+ *      damageBreakdown) must call the resolvers.
  *   3. The historical combat-utils computeAttackBonus / computeDamageBonus exports
  *      must remain compatibility wrappers that delegate to the same resolvers.
  *   4. Report files still importing the compatibility wrappers so migration debt
@@ -35,7 +35,8 @@ const STRICT = process.argv.includes('--strict');
 
 const CANONICAL = 'scripts/engine/combat/combat-roll-math.js';
 const ROLL_PATH = 'scripts/combat/rolls/attacks.js';
-const BREAKDOWN_PATH = 'scripts/engine/combat/weapons-engine.js';
+// F-ACT-001: the breakdown/tooltip path moved from weapons-engine.js (whose combat-roll-math import closed a static import cycle) to the tooltip, its only consumer.
+const BREAKDOWN_PATH = 'scripts/ui/weapon-tooltip.js';
 const LEGACY = 'scripts/combat/utils/combat-utils.js';
 
 function read(rel) {

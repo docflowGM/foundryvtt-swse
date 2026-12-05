@@ -40,7 +40,7 @@ const cls=(name,id)=>({type:'class',name,system:{classId:id,level:1}});
 const actor=(classes=[],dsp=0,pending=false,vision=false)=>({
  documentName:'Actor',type:'character',id:'actor-1',name:'Character',
  items:classes,system:{darkSide:{value:dsp},attributes:{wis:{base:12}}},
- flags:{swse:{forceDiscipleProphetAwards:vision?{'1':{visionRequested:true,pendingGmVision:true}}:{},classFeatures:{sithLord:{
+ flags:{'foundryvtt-swse':{forceDiscipleProphetAwards:vision?{'1':{visionRequested:true,pendingGmVision:true}}:{},classFeatures:{sithLord:{
    temptationEvents:pending?[{state:'pending-target-choice',receiptId:'spent'}]:[]
  }}}},
  testUserPermission(){return true;}
@@ -104,7 +104,7 @@ test('pending Prophet vision appears only to GM on a true Force Disciple with a 
  assert.equal(byName(controls(actor()),FORCE_CLASS_SHEET_ACTIONS.prophetVision).visible(),false);
  const spoof=actor([{type:'feat',name:'Force Disciple'}],0,false,true);
  assert.equal(byName(controls(spoof),FORCE_CLASS_SHEET_ACTIONS.prophetVision).visible(),false);
- disciple.flags.swse.forceDiscipleProphetAwards['1'].pendingGmVision=false;
+ disciple.flags['foundryvtt-swse'].forceDiscipleProphetAwards['1'].pendingGmVision=false;
  assert.equal(button.visible(),false);
 });
 

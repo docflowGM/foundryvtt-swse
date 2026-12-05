@@ -2,7 +2,7 @@
  * ARMOR UPGRADES DATA
  *
  * Available modifications for armor
- * Data-driven approach: upgrades persist in item.flags.swse.armorUpgrades[]
+ * Data-driven approach: upgrades persist in item.flags.foundryvtt-swse.armorUpgrades[]
  */
 
 export const ARMOR_UPGRADES = {

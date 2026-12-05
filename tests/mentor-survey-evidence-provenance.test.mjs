@@ -10,7 +10,7 @@ const { registerFoundryPathLoader } = await import(u('tests/helpers/foundry-shim
 const { installFoundryShimGlobals } = await import(u('tests/helpers/foundry-shim/globals.mjs'));
 registerFoundryPathLoader(); installFoundryShimGlobals({ game: { items: [] } });
 globalThis.fetch = async (url) => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(ROOT, String(url).replace('/systems/foundryvtt-swse/', '')), 'utf8')) });
-const { IdentityEngine } = await import(u('scripts/engine/prestige/identity-engine.js'));
+const { IdentityEngine } = await import(u('scripts/engine/suggestion/identity/identity-engine.js'));
 await IdentityEngine.initialize();
 
 const feat = (name, rules, over = {}) => ({ id: `id-${name}`, type: 'feat', name, system: { rules, ...(over.system || {}) }, flags: over.flags || {} });
@@ -19,7 +19,7 @@ const bias = (a) => IdentityEngine.computeObservedBehaviorBias(a).mechanicalBias
 const prov = (a) => IdentityEngine.computeObservedBehaviorBiasProvenance(a);
 
 test('SV-14/MC-19 an always-active, target-specific rule on an owned feat yields exact provenance: item id, type, canonical id, rule type', () => {
-  const a = actor([feat('Weapon Focus', [{ type: 'attackBonus', target: 'melee', value: 1 }], { flags: { swse: { canonicalFeat: { canonicalId: 'feat.wf' } } } })]);
+  const a = actor([feat('Weapon Focus', [{ type: 'attackBonus', target: 'melee', value: 1 }], { flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'feat.wf' } } } })]);
   assert.ok(bias(a).accuracy > 0, 'the existing scorer sees it');
   const p = prov(a);
   assert.deepEqual(p.items.accuracy, [{ itemId: 'id-Weapon Focus', type: 'feat', name: 'Weapon Focus', canonicalId: 'feat.wf', certified: true, ruleType: 'attackBonus', specificity: 'target' }]);

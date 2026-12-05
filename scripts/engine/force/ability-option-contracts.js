@@ -111,7 +111,7 @@ const DAY_SECONDS = 86400;
 /** Printed per-round / per-encounter / per-day limits, counted from this actor's own committed+finalized receipts. */
 export function checkContractLimit(actor, ref, limit) {
   if (!limit) return { valid: true };
-  const ledger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+  const ledger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
   const mine = (ledger.receipts ?? []).filter(r => r.abilitySourceRef === ref && ['committed', 'finalized'].includes(r.state));
   const now = combatKey();
   let used = [];
@@ -137,7 +137,7 @@ export function verifyAdjacentAllyEvent(actor, { talent, claim, user = globalThi
   if (!actor?.id || !claim?.id || !claim?.attackerId) return fail('A verified attack on an adjacent ally is required');
   if (user?.isGM !== true && actor.isOwner !== true) return fail('You do not control this defender');
   const attacker = globalThis.game?.actors?.get?.(claim.attackerId);
-  const record = attacker?.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker?.flags?.swse?.outgoingAttackEvents;
+  const record = attacker?.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker?.flags?.['foundryvtt-swse']?.outgoingAttackEvents;
   const event = Array.isArray(record?.events) ? record.events.find(e => e.id === claim.id) : null;
   if (!event) return fail('Unknown attack event');
   if (event.attackerId !== attacker.id) return fail('Attack event does not belong to that attacker');
@@ -147,7 +147,7 @@ export function verifyAdjacentAllyEvent(actor, { talent, claim, user = globalThi
   if (wanted && event.attackType !== wanted) return fail(`${talent} answers ${wanted} attacks, not ${event.attackType}`);
   const now = combatKey();
   if (event.combatId && (now.combatId !== event.combatId || now.round !== event.round)) return fail('Attack event has expired');
-  const consumed = actor.getFlag?.('swse', 'consumedAttackEvents') ?? actor.flags?.swse?.consumedAttackEvents;
+  const consumed = actor.getFlag?.('foundryvtt-swse', 'consumedAttackEvents') ?? actor.flags?.['foundryvtt-swse']?.consumedAttackEvents;
   if (Array.isArray(consumed?.ids) && consumed.ids.includes(event.id)) return fail('Attack event already consumed');
   const ally = globalThis.game?.actors?.get?.(event.defenderId);
   if (!ally || ally.id === actor.id) return fail('The protected ally could not be identified');
@@ -178,7 +178,7 @@ export function evaluateAbilityContract(actor, ref, context = {}) {
 
   if (contract.kind === 'own-hit' || contract.kind === 'own-critical') {
     const claim = context.attackEvent;
-    const record = actor.getFlag?.('swse', 'outgoingAttackEvents') ?? actor.flags?.swse?.outgoingAttackEvents;
+    const record = actor.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? actor.flags?.['foundryvtt-swse']?.outgoingAttackEvents;
     const event = claim?.id && Array.isArray(record?.events) ? record.events.find(e => e.id === claim.id) : null;
     if (!event || event.attackerId !== actor.id) return fail('A verified attack you made is required');
     if (event.state !== 'pending') return fail(`That attack event is ${event.state}`);

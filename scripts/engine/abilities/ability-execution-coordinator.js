@@ -45,7 +45,7 @@ export class AbilityExecutionCoordinator {
     const speciesState = JSON.stringify({
       race: actor?.system?.race ?? null,
       species: actor?.system?.species ?? null,
-      variant: actor?.system?.speciesVariant?.id ?? actor?.flags?.swse?.speciesVariant?.id ?? null,
+      variant: actor?.system?.speciesVariant?.id ?? actor?.flags?.['foundryvtt-swse']?.speciesVariant?.id ?? null,
       snapshot: actorUsesResolvedSnapshot(actor)
     });
 

@@ -18,11 +18,11 @@ export const SUITE_KINDS = Object.freeze({
   maneuver: Object.freeze({ itemTypes: Object.freeze(['maneuver']), label: 'starship maneuver', activationDomain: 'starship-maneuver.activation' })
 });
 
-const PENDING_PATH = 'flags.swse.pendingSuiteRegain';
-const pendingOf = (actor) => actor?.getFlag?.('swse', 'pendingSuiteRegain') ?? actor?.flags?.swse?.pendingSuiteRegain ?? {};
+const PENDING_PATH = 'flags.foundryvtt-swse.pendingSuiteRegain';
+const pendingOf = (actor) => actor?.getFlag?.('foundryvtt-swse', 'pendingSuiteRegain') ?? actor?.flags?.['foundryvtt-swse']?.pendingSuiteRegain ?? {};
 
 // A Temptation of the Dark Side power (FUCG p.85) "may not be recovered by any of the normal means": never regainable.
-export const isSpentInstance = (item) => item?.system?.discarded === true && !item?.flags?.swse?.temptation;
+export const isSpentInstance = (item) => item?.system?.discarded === true && !item?.flags?.['foundryvtt-swse']?.temptation;
 
 /** Rest length in MINUTES from a rest event; null when the event does not state a unit (never guessed). */
 export function restMinutes(event) {

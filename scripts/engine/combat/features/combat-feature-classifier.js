@@ -403,7 +403,7 @@ export function activeCombatFeatureEffects(actor) {
 }
 
 export function combatFeatureIdForEffect(effect) {
-  return canonicalCombatFeatureKey(effect?.name ?? effect?.label ?? effect?.flags?.swse?.featureId ?? effect?.flags?.['foundryvtt-swse']?.featureId ?? '');
+  return canonicalCombatFeatureKey(effect?.name ?? effect?.label ?? effect?.flags?.['foundryvtt-swse']?.featureId ?? effect?.flags?.['foundryvtt-swse']?.featureId ?? '');
 }
 
 export function isActiveCombatFeatureState(actor, featureId) {
@@ -411,9 +411,9 @@ export function isActiveCombatFeatureState(actor, featureId) {
   const flags = actor?.flags ?? {};
   const stateSources = [
     flags?.['foundryvtt-swse']?.combatFeatures?.activeStates?.[id],
-    flags?.swse?.combatFeatures?.activeStates?.[id],
+    flags?.['foundryvtt-swse']?.combatFeatures?.activeStates?.[id],
     flags?.['foundryvtt-swse']?.[id]?.active,
-    flags?.swse?.[id]?.active,
+    flags?.['foundryvtt-swse']?.[id]?.active,
     actor?.system?.combatFeatures?.activeStates?.[id],
     actor?.system?.states?.[id]?.active
   ];
@@ -421,7 +421,7 @@ export function isActiveCombatFeatureState(actor, featureId) {
   if (id === 'rage') {
     return actor?.system?.rage?.active === true
       || actor?.system?.species?.rage?.active === true
-      || flags?.swse?.rage?.active === true
+      || flags?.['foundryvtt-swse']?.rage?.active === true
       || flags?.['foundryvtt-swse']?.rage?.active === true;
   }
   return false;
@@ -501,7 +501,7 @@ export function classifyCombatFeatureEffect(effect) {
       sourceType: 'Active Effect',
       sourceItemId: null,
       effectId: effect?.id ?? null,
-      summary: cleanCombatFeatureText(effect?.description ?? effect?.flags?.swse?.summary ?? effect?.flags?.['foundryvtt-swse']?.summary ?? ''),
+      summary: cleanCombatFeatureText(effect?.description ?? effect?.flags?.['foundryvtt-swse']?.summary ?? effect?.flags?.['foundryvtt-swse']?.summary ?? ''),
       actionCost: null,
       timing: 'Active',
       durationLabel: effect?.duration?.rounds ? `${effect.duration.rounds} rounds` : null,

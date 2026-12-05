@@ -51,13 +51,13 @@ const makeActor = (id, fp = 3) => {
   const a = {
     id, name: id, type: 'character',
     system: { forcePoints: { value: fp, max: 5 }, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 5 } },
-    flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } },
+    flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } },
     getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
   };
   return a;
 };
 const ability = (cost) => ({ id: 'abil-1', name: 'Test Surge', system: { executionModel: 'ACTIVE', subType: 'EFFECT', abilityMeta: { cost, targeting: { targetType: 'SELF' }, effect: {} } } });
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 const reset = () => { order.length = 0; applied = []; recorded = 0; applyMode = 'ok'; };
 let n = 0;
 const ok = (label) => { n += 1; console.log(`  [${n}] ${label} OK`); };

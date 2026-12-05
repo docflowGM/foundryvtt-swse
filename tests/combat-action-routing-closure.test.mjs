@@ -35,7 +35,7 @@ const ATTACKS = await import('/systems/foundryvtt-swse/scripts/combat/rolls/atta
 globalThis.document = globalThis.document ?? { createElement: () => ({ set textContent(v) {}, get innerHTML() { return ''; } }) };
 
 const packRow = (name) => JSON.parse(fs.readFileSync('packs/combat-actions.db', 'utf8').split('\n').filter(Boolean).find((l) => JSON.parse(l).name === name));
-const effect = (key) => ({ id: `e-${key}`, name: key, flags: { swse: { combatAction: key } } });
+const effect = (key) => ({ id: `e-${key}`, name: key, flags: { 'foundryvtt-swse': { combatAction: key } } });
 const actorOf = (effects = []) => ({ id: 'a1', isOwner: true, name: 'T', flags: {}, effects: Object.assign([...effects], { get: (id) => effects.find((e) => e.id === id) }), items: Object.assign([], { get: () => null }), system: {} });
 
 const instrument = (mode, spendResult = { allowed: true, permitted: true, committed: true, rollback: async () => true }) => {
@@ -149,7 +149,7 @@ test('C3 a refused combination spends no action, no ammunition and rolls nothing
   AmmoSystem.spendForWorkflow = async () => { spends.push(['ammo']); return { success: true, spent: true }; };
   notes.warn.length = 0;
   try {
-    const weapon = { id: 'w', name: 'Blaster Pistol', type: 'weapon', system: { ammunition: { current: 10, max: 10 } }, flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } } } };
+    const weapon = { id: 'w', name: 'Blaster Pistol', type: 'weapon', system: { ammunition: { current: 10, max: 10 } }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' } } } };
     const actor = { id: 'a', name: 'T', type: 'character', flags: {}, effects: [], items: Object.assign([weapon], { get: () => weapon }), system: { bab: 5, level: 5, attributes: {}, skills: {} }, getFlag() {}, getRollData() { return {}; } };
     weapon.actor = actor;
     const out = await ATTACKS.rollAttack(actor, weapon, { packageType: MA.FULL_ATTACK_PACKAGES.DOUBLE_ATTACK, sequenceLength: 2, sequenceIndex: 0, combatOptions: { chargingFire: true }, suppressChat: true });
@@ -164,7 +164,7 @@ test('C4 the per-attack dialog of a multi-attack sequence never offers Charge', 
   const feat = (n) => { const d = JSON.parse(fs.readFileSync('packs/feats.db', 'utf8').split('\n').filter(Boolean).find((l) => JSON.parse(l).name === n)); return { id: `f-${n}`, type: 'feat', name: n, system: d.system, flags: {} }; };
   const items = [feat('Powerful Charge'), feat('Power Attack')]; items.get = () => null;
   const a = { ...actorOf(), items, system: { bab: 6, level: 6, attributes: {}, skills: {} } };
-  const sword = { id: 'w', name: 'x', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: {} };
+  const sword = { id: 'w', name: 'x', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: {} };
   const single = RC.deriveAttackModalState(a, sword, { melee: true, selection: {} });
   assert.equal(single.contexts.charge, true); assert.ok(single.options.some((o) => o.id === 'powerfulCharge'));
   const seq = RC.deriveAttackModalState(a, sword, { melee: true, selection: {}, sequence: true });

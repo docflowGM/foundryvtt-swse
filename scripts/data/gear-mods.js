@@ -5,7 +5,7 @@
  * CRITICAL: All options are structured and predefined
  * NO free-form or arbitrary editing allowed
  *
- * Gear mods persist in item.flags.swse.gearMods[]
+ * Gear mods persist in item.flags.foundryvtt-swse.gearMods[]
  */
 
 export const GEAR_MODS = {

@@ -34,7 +34,7 @@ const WEAPON_LIKE_ITEM_TYPES = new Set(['weapon', 'lightsaber']);
  */
 export function isIntegratedWeaponItem(item) {
   return WEAPON_LIKE_ITEM_TYPES.has(item?.type) &&
-    (item?.system?.integrated === true || Boolean(item?.flags?.swse?.integrated));
+    (item?.system?.integrated === true || Boolean(item?.flags?.['foundryvtt-swse']?.integrated));
 }
 
 /**
@@ -57,7 +57,7 @@ export function isIntegratedEquipmentItem(item, { hasCategoryOrSlot = false } = 
   if (WEAPON_LIKE_ITEM_TYPES.has(item?.type)) return false;
   return item?.type === 'integratedSystem' ||
     item?.system?.integrated === true ||
-    Boolean(item?.flags?.swse?.integrated) ||
+    Boolean(item?.flags?.['foundryvtt-swse']?.integrated) ||
     Boolean(hasCategoryOrSlot);
 }
 
@@ -102,7 +102,7 @@ export function matchesDroidPartTypeHint(item, keyword) {
   const hint = slug(
     item?.system?.droidSystemType ??
     item?.system?.droidPartType ??
-    item?.flags?.swse?.droidPartType ??
+    item?.flags?.['foundryvtt-swse']?.droidPartType ??
     item?.name
   );
   return hint.includes(slug(keyword));

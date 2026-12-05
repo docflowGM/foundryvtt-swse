@@ -138,7 +138,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: constitutional documents carry status banners pointing at A-global-invariants.md and DECISIONS.md AD-001..AD-016; full rewrite to Level-A IDs remains."
   },
   {
    "id": "F-X-004",
@@ -210,15 +210,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: status note added to the phase-0 census report (historical evidence kept); the census path rule/domain rename remains for the next census regeneration."
   },
   {
    "id": "F-GAL-009",
@@ -237,7 +239,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-MEN-014",
@@ -256,7 +258,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-PAT-006",
@@ -267,15 +269,20 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3N",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "28fef648b",
+    "bf938fc4a"
+   ],
+   "tests": [
+    "tests/forced-attack-option-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: probe classification fixed for one false-positive family: receivers named *Factory (ReasonFactory.create in five suggestion modules) contain the substring 'actor' and were counted as actor writes; they are now 'in-memory' (runtimeDirectDocumentWriteSites 161 -> 153). This is a measurement correction, NOT a code change. Remaining under this finding: Set.delete allow-list and the exact-clone replacement. || 2026-12-01: second half done: the exact 176-token clone of applyForcedAttackOption in combat-ui-behavior-hotfix.js is deleted and the hotfix imports the (now exported) combat-feature-handlers implementation; the Set.delete re-entrancy-guard false positives (PROCESSING_OWNERS, TRANSFERRING_FOLLOWERS, syncingActorIds) are classified in-memory by the census (SCREAMING_CASE / *Ids / *Set / *Map receivers). Measurement-only: runtimeDirectDocumentWriteSites 149 -> 144 mixes the earlier real removal of gear-templates writes with these 3 false positives; verified per key."
   },
   {
    "id": "F-PRG-010",
@@ -305,15 +312,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-ABL-007",
@@ -332,7 +341,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-ABL-009",
@@ -343,15 +352,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: ACTIVE-GUIDE.md's Force Point cost step corrected to ActorEngine.spendForcePoints / finalizeForcePointSpend; nothing deleted."
   },
   {
    "id": "F-ACT-014",
@@ -370,7 +381,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-CLS-006",
@@ -389,7 +400,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-CMB-012",
@@ -400,15 +411,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-DAT-004",
@@ -427,7 +440,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-DRD-006",
@@ -446,7 +459,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-FEA-014",
@@ -465,7 +478,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-FRC-012",
@@ -484,7 +497,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-GOV-007",
@@ -503,26 +516,28 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-HRL-005",
    "domain": "houserules",
    "severity": "info",
    "category": "documentation",
-   "title": "ENGINE-ARCHITECTURE §3 documents a non-existent HouseRuleService API",
+   "title": "ENGINE-ARCHITECTURE \u00a73 documents a non-existent HouseRuleService API",
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-MEN-013",
@@ -541,7 +556,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-MIG-004",
@@ -552,15 +567,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "cdb3dfd7c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: status note added at the top of the stale document pointing to the current B-* contract; nothing deleted."
   },
   {
    "id": "F-PRG-016",
@@ -579,7 +596,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-SET-002",
@@ -601,7 +618,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-SKL-007",
@@ -620,7 +637,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-STO-009",
@@ -631,15 +648,17 @@
    "auditStatus": "confirmed",
    "wave": 1,
    "plannedPhase": "3C",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: status notes added to the three transaction-integrity documents pointing at B-STO; certifications and open items (G17, L2/L3) preserved unchanged."
   },
   {
    "id": "F-TAL-013",
@@ -658,7 +677,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-H2: status banners added to the candidate documents and indexed in docs/architecture/v2-contracts/DOCUMENT-INDEX.md (no deletions). Documentation-only; no runtime behavior."
   },
   {
    "id": "F-ACT-015",
@@ -708,7 +727,7 @@
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard stack-inspecting wrapper (4 patch modules deleted). The remaining ~100 sites need per-domain folding with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC. | Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard wrapper, language/search-reset patches, armor worn-preference panel patches (5+ patch modules touched, 4 deleted). Attempted and REVERTED: folding the SpeciesRegistry._normalizeEntry canonicalStats fill — tests/eq-int-1-species-compatibility.test.mjs (baseline main@48d1da1) requires unpatched normalization and the fill changes species-sorcerer-of-rhand; whether the baseline or the production-patched output is authoritative is a data question for the owner. Remaining ~95 sites need per-domain folds with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC."
+   "notes": "Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard stack-inspecting wrapper (4 patch modules deleted). The remaining ~100 sites need per-domain folding with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC. | Removed so far: SWSEChat.postRoll wrapper, feat-chain FeatStep wrapper, finalizer force-knowledge and choice-resolution patches, force-suite render-guard wrapper, language/search-reset patches, armor worn-preference panel patches (5+ patch modules touched, 4 deleted). Attempted and REVERTED: folding the SpeciesRegistry._normalizeEntry canonicalStats fill \u2014 tests/eq-int-1-species-compatibility.test.mjs (baseline main@48d1da1) requires unpatched normalization and the fill changes species-sorcerer-of-rhand; whether the baseline or the production-patched output is authoritative is a data question for the owner. Remaining ~95 sites need per-domain folds with parity tests; prerequisite patches wait for 3N-PRQ, derived-calculator patch for 3N-DC."
   },
   {
    "id": "F-PRG-001",
@@ -735,7 +754,7 @@
     "tests/feat-step-chain-refresh.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Folded into class code: progression-feat-chain-hotfix (FeatStep.onItemCommitted), finalizer force-knowledge and choice-resolution patches (F-PRG-002). Remaining prototype/static patches: progression-choice-language-hotfix (ProgressionShell/LanguageStep/FollowerStepBase/TalentStep), canonical-ability-prerequisite-hotfix (PrerequisiteChecker; belongs to 3N-PRQ), feat-housekeeping-runtime-patches (FeatStep), follower hotfixes."
+   "notes": "Folded into class code: canonical-ability-prerequisite-hotfix into PrerequisiteChecker via data/prerequisite-score-ledger.js (PKG-E1; 400-case golden parity test), progression-feat-chain-hotfix (FeatStep.onItemCommitted), finalizer force-knowledge and choice-resolution patches (F-PRG-002). Remaining prototype/static patches: progression-choice-language-hotfix (now only the resolved Skill Focus preCreate/create guard hooks; the follower-talent repeatability patch of TalentRegistry/TalentStep is folded via TalentRegistry.registerEntryDecorator and a TalentStep branch, PKG-E1), feat-housekeeping-runtime-patches (FeatStep), follower hotfixes."
   },
   {
    "id": "F-ABL-004",
@@ -746,17 +765,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ROL F-ROL-002"
    ],
-   "commits": [],
+   "commits": [
+    "ee8662235"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: scripts/engine/rules/** (13 files, no importer, no dynamic/global/hook registration found) deleted; rollCriticalConfirmation was already removed under F-ROL-002 (tests/phase2-critical-confirmation-removal.test.mjs). CRITICAL_CONFIRM_BONUS rule-type enum entries in passive/execution rule files remain (retiring the type needs a separate check). Suite 953/953."
   },
   {
    "id": "F-ACT-007",
@@ -929,17 +950,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": true,
    "rulesQuestion": true,
    "requiredDecision": null,
    "dependencies": [
     "F-FRC-002"
    ],
-   "commits": [],
+   "commits": [
+    "24856e161"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: uncalled calculateMaxForcePoints, getForcePointBase, hasPrestigeForcePointBonus (which setFlag'd while calculating), updateActorForcePoints, initializeActorForcePoints, checksIfClassGrantsPrestigeBonus, debugForcePointCalculation deleted; only the build-plan calculation remains. Whether the base 6/7 persistence marker is still intended remains an owner question (hasPrestigeFPBonus/hasBase7FP flags are still READ by the build-plan calculation and ForcePointsService; nothing writes them now). Suite 954/954."
   },
   {
    "id": "F-GOV-002",
@@ -950,17 +973,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF"
    ],
-   "commits": [],
+   "commits": [
+    "0d369d304"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: deleted governance/sentinel/v2-comprehensive-audit.js (class C, superseded by the census). Evidence for each deleted file: census classifies it unreachable with static proof of no runtime path, zero tests import it, and a repo-wide text search (scripts, templates, helpers, tools, workflows, system.json, index.js; audit docs excluded) finds no reference to its file name or any other importer outside the deleted set; it registers nothing at load that anything depends on (it was never loaded). Remaining modules of the 55 are the UNIMPLEMENTED sentinel layers / integrity UI / audit-trail / export-marking set the register assigns to the owner (wire vs delete per cluster)."
   },
   {
    "id": "F-GOV-003",
@@ -1013,17 +1038,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-002 (drop-service)"
    ],
-   "commits": [],
+   "commits": [
+    "0d369d304"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: deleted the register's explicitly-named class-C bootstrap/utility files that pass the evidence check: core/phase5-init.js, core/utils-init.js (the game.swse.utils.math global it would have installed was NEVER installed, as nothing called it), bootstrap/holo-init.js (deprecated compat), utils/macro-functions.js, utils/string-utils.js, utils/character-utils.js, utils/dice-utils.js. Evidence for each deleted file: census classifies it unreachable with static proof of no runtime path, zero tests import it, and a repo-wide text search (scripts, templates, helpers, tools, workflows, system.json, index.js; audit docs excluded) finds no reference to its file name or any other importer outside the deleted set; it registers nothing at load that anything depends on (it was never loaded). NOT deleted: core/hardening-init.js (pinned by tests/sentinel-compendium-forensics-invariants.test.mjs as documented dead code), core/mutation-safety.js (live: document-api-v13 imports its validators), core/runtime-safety.js, infrastructure/hooks/index.js (referenced by system.json/workflows), utils/data-utils.js (live: actor-action-resolver), cluster (a) self-registering diagnostics and cluster (d) UNIMPLEMENTED integrations (owner wire-or-retire)."
   },
   {
    "id": "F-INF-002",
@@ -1034,17 +1061,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-001"
    ],
-   "commits": [],
+   "commits": [
+    "9dafae2af"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: hardening.js ensureNpcStatblockSnapshot/rollbackNpcToStatblockSnapshot and the ActorEngine import deleted (ratchet: filesInStaticCycles 17 -> 13, runtimeDirectDocumentWriteSites 165 -> 161). Remaining: core/mutation-safety.js write helpers (lock/snapshot/restore/safeMutate/audit) are reachable only through the orphan hardening-init.js (registerMutationSafety); they go with the F-INF-001 owner cluster decision."
   },
   {
    "id": "F-INF-005",
@@ -1055,19 +1084,23 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3B",
-   "status": "OWNER_DECISION_REQUIRED",
-   "ownerDecisionRequired": true,
+   "status": "OFFLINE_TESTED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
-   "requiredDecision": "Choose the canonical flag namespace (AD-008) after auditing saved-world data, and approve a controlled one-time migration, before retiring the redirect (also covers F-PAT-005).",
+   "requiredDecision": null,
    "dependencies": [
     "B-PAT F-PAT-005"
    ],
    "commits": [
-    "15ea0c7cc"
+    "7bc15e568"
    ],
-   "tests": [],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs",
+    "tests/suggestion-state-flag-scope-bridge.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "3B removed the Force Point pool's dependence on the scope redirect (it now has one stored location); the global Document.prototype redirect itself is untouched"
+   "notes": "Global Document.prototype flag-scope patch removed with its install call in index.js. See F-ACT-009 / F-PAT-005."
   },
   {
    "id": "F-MEN-009",
@@ -1127,20 +1160,24 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3B",
-   "status": "OWNER_DECISION_REQUIRED",
-   "ownerDecisionRequired": true,
+   "status": "OFFLINE_TESTED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
-   "requiredDecision": "See F-INF-005 (AD-008 namespace choice + migration approval).",
+   "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-009",
     "B-MIG"
    ],
    "commits": [
-    "15ea0c7cc"
+    "7bc15e568"
    ],
-   "tests": [],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs",
+    "tests/suggestion-state-flag-scope-bridge.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "same decision as F-INF-005"
+   "notes": "Document.prototype scope bridge (installSwseFlagScopeCompatibility) and the SWSEActorBase getFlag/setFlag/unsetFlag remap deleted; no caller passes the legacy scope (census 0). See F-ACT-009."
   },
   {
    "id": "F-PRG-005",
@@ -1151,7 +1188,7 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -1160,11 +1197,12 @@
    ],
    "commits": [
     "pending",
-    "b4c9fc9e6"
+    "b4c9fc9e6",
+    "0e4437564"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (needs a decision on whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable limit set to 471 with this cascade. progression-event-processor.js is now test-only (see F-STO-004 note). | see commit b4c9fc9e6 | Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (decide whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable/testOnly limits set to 471/180 for this cascade. progression-event-processor.js is now test-only (see F-STO-004)."
+   "notes": "Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (needs a decision on whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable limit set to 471 with this cascade. progression-event-processor.js is now test-only (see F-STO-004 note). | see commit b4c9fc9e6 | Deleted 10 modules of the legacy static ProgressionEngine stack and 5 unused imports. feature-dispatcher.js kept: tests/class-phase-6d-officer-improviser-unlocks.test.mjs asserts its share_talent_choice mapping (decide whether that test covers live behavior). Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) retained as possibly unwired mechanics; ratchet unreachable/testOnly limits set to 471/180 for this cascade. progression-event-processor.js is now test-only (see F-STO-004). || 2026-11-30: feature-dispatcher.js deleted. The blocking test only grepped the dispatcher's source text for the share_talent_choice mapping (it exercised no behaviour); the live entitlement path (manifest + finalization audit) stays asserted. Cascade orphans (force-technique-engine, suite-reselection-*, skill-engine/validator, multiclass-policy*) remain as possibly-unwired mechanics: an owner wire-or-retire decision (F-PRG-018 cluster), not a structural defect."
   },
   {
    "id": "F-PRG-018",
@@ -1283,17 +1321,20 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3A",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-X-001"
    ],
-   "commits": [],
+   "commits": [
+    "1c806c808",
+    "d24f11fe0"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Stylesheets: 23 files (161 KB) with zero references by file name or stem across scripts, templates, helpers, index.js, system.json, template.json, tests, tools and workflows were deleted; system.json parses and the ratchet is clean. NOT done: the other stylesheets the census listed are referenced by name (some may be loaded only conditionally and need runtime verification), the 43 unreferenced templates, and the 1.98 MB of assets (each needs the full exact-path/CSS url()/hbs src/dynamic-path check and a decision on dynamically loaded subsets). Not Foundry-tested. Templates: 7 tiny or paired-with-dead-CSS files with no reference by path, name or stem were deleted (d24f11fe0). Still candidates, deliberately NOT deleted because they look like unwired features rather than dead scraps and need owner intent: templates/apps/stock-droid-import-wizard.hbs (32 KB), apps/follower-inline-builder, apps/skill-modifier-breakdown, ui/weapon-damage-tooltip, droid v2 tabs/overview-tab, vehicle-shipyard-systems-panel."
   },
   {
    "id": "F-ABL-006",
@@ -1335,7 +1376,7 @@
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 1 statically-proven dead file(s); 4 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 1 statically-proven dead file(s); 4 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: swse-vehicle-handler, actor-creation-entry-dialog, hp-utils already gone; HydrationGuarantee.js deleted (no reference). ONLY hp-recompute-hooks.js remains: owner decision U-ACT-01 (wire vs delete); commit 5f3486b6c"
   },
   {
    "id": "F-CHT-003",
@@ -1365,15 +1406,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "9f326f63b"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted scripts/core/init.js (nothing imported it; its live duties moved to index.js earlier, and its two Handlebars helpers were relocated in afdc213f3) and the three sidebar diagnostics modules only it imported. hook-investigator.js is now referenced by nothing (still counted unreachable). Ratchet unreachable limit lowered. Not Foundry-tested."
   },
   {
    "id": "F-CMB-010",
@@ -1384,17 +1427,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "CR-CMB-01 doc update"
    ],
-   "commits": [],
+   "commits": [
+    "0d369d304"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: deleted massive-damage-engine.js (class C in the register). Evidence for each deleted file: census classifies it unreachable with static proof of no runtime path, zero tests import it, and a repo-wide text search (scripts, templates, helpers, tools, workflows, system.json, index.js; audit docs excluded) finds no reference to its file name or any other importer outside the deleted set; it registers nothing at load that anything depends on (it was never loaded). CombatMechanicsEngine is NOT deleted (scripts/validate-architecture.js still names it); the three adapters and the test-only groundwork remain the owner's wire-or-retire call."
   },
   {
    "id": "F-CUS-003",
@@ -1405,17 +1450,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "TX-14"
    ],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: the five CustomizationWorkflow apply* wrappers (no production caller) removed; previews/state reads remain. Remaining: the underlying install-remove/structural/template engine apply* methods are reached only by tests (weapon-phase-5d) and still charge via LedgerService + ActorEngine; deleting them needs those tests rewritten to previews, or TE routing (TI-N8 decision)."
   },
   {
    "id": "F-CUS-006",
@@ -1511,15 +1558,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ff5e3c296"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: GearTemplatesEngine's uncalled write methods (applyTemplate/removeTemplate: flag writes without charging) removed and the read-only rules moved from scripts/apps to scripts/engine/customization (workbench import updated); the workbench keeps committing templates through TransactionEngine. Suite green."
   },
   {
    "id": "F-FEA-012",
@@ -1592,15 +1641,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "f672967ae"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the four-file scripts/holonet/scripts tree (no importer anywhere, not in system.json, init.js imported a module that does not resolve). Ratchet unreachableRuntimeModules limit lowered 319 -> 315. Not Foundry-tested (nothing loaded these files)."
   },
   {
    "id": "F-HOL-007",
@@ -1611,17 +1662,18 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "7756c7d33"
+    "7756c7d33",
+    "5f3486b6c"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 3 statically-proven dead file(s); 3 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 3 statically-proven dead file(s); 3 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: all listed files are now gone (badge service/renderer earlier; delivery-state, contracts/index.js and holonet/index.js barrels deleted after proving no importer). Suite 952/952."
   },
   {
    "id": "F-INF-004",
@@ -1632,15 +1684,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "b804ccae6"
+   ],
+   "tests": [
+    "tests/startup-bootstrap-regression.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Removed index.js registerSettings() and its call. grep of scripts/templates/tests found no reader of swse.forcePointBonus/storeSettings/storeMarkup/storeDiscount/dataLoaded (live code reads the foundryvtt-swse namespace through SettingsHelper). The startup regression test now asserts the function is gone. Not Foundry-tested; a macro that read the old swse.* keys would no longer find them."
   },
   {
    "id": "F-MEN-010",
@@ -1651,15 +1707,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d3e91209f"
+   ],
+   "tests": [
+    "tests/mentor-survey-canonical-authority.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: SV-28 cross-check now reads the live runtime MENTORS table (engine/mentor/mentor-dialogues.data.js) instead of the unreachable mentor-personalities.js. That module is now referenced only by the unreachable mentor-suggestion-engine.js (cluster decision F-MEN-009)."
   },
   {
    "id": "F-MEN-012",
@@ -1750,15 +1810,17 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: dormant init(), its listeners and the chargen/level-up/actor-update language writers removed; static helpers kept (AttributeIncreaseHandler). Suite 954/954."
   },
   {
    "id": "F-PRG-023",
@@ -1769,17 +1831,19 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-PRG-008"
    ],
-   "commits": [],
+   "commits": [
+    "f2920eb2f"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the four live helper modules (chargen-shared, chargen-property-accessor, chargen-talent-tree-graph, levelup-shared) moved from the retired apps/chargen and apps/levelup directories into engine/progression/utils (all importers, tests and tools updated; ratchet OK). scripts/apps/chargen/ is now empty. Remaining: SWSENpcLevelUpEntry (apps/levelup/npc-levelup-entry.js) is a live chooser dialog used by progression-entry and the NPC sheet; moving it vs routing it to launchProgression is a UX decision (it is part of the entry-point dialog set), and the chargen-property-accessor snake_case dialect retires with its two remaining consumers (F-SKL-002 pin)."
   },
   {
    "id": "F-ROL-003",
@@ -1809,17 +1873,18 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "7756c7d33"
+    "7756c7d33",
+    "0e4437564"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 1 statically-proven dead file(s); 2 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 1 statically-proven dead file(s); 2 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: scripts/config/skills.js and engine/progression/skills/skill-resolver.js deleted (no importer, no exported-symbol consumer, no global/hook registration; grep over scripts, tests, templates, index.js). The other listed files were already gone."
   },
   {
    "id": "F-SPC-003",
@@ -1830,17 +1895,18 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3O",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "7756c7d33"
+    "7756c7d33",
+    "ecb5ccacb"
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Deleted 1 statically-proven dead file(s); 1 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section."
+   "notes": "Deleted 1 statically-proven dead file(s); 1 remain because each is still referenced (CSS/templates/tests/CI workflows/other modules) and needs reference removal first. See 3O ledger section. || 2026-11-30: SpeciesTraitEngine was already gone; the unreferenced scripts/species/index.js barrel deleted."
   },
   {
    "id": "F-STO-007",
@@ -1977,7 +2043,7 @@
    "auditStatus": "confirmed",
    "wave": 2,
    "plannedPhase": "3A",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -1985,7 +2051,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Not deleted: data/audits/weapon-v2-3gate-field-consumers.json cites tests/_scratch2.mjs as behavior-test evidence for 60+ ledger rows (tests/weapon-3gate-ledger.test.mjs fails if it moves). Deleting needs the ledger's evidence re-pointed to real suites first (separate item). || 2026-12-01 EVIDENCE-INTEGRITY DISCOVERY: tests/_scratch2.mjs is a console.log-only script (no assertions), yet data/audits/weapon-v2-3gate-field-consumers.json cites it as the behaviorTest for 63 DIRECT_CONSUMER rows (configurationStates, operatingModes, qualities consumers in weapon-runtime-resolver.js / weapon-descriptor.js). Deleting it would fail tests/weapon-3gate-ledger.test.mjs; keeping it leaves 63 rows whose 'behavior test' proves nothing. Correct fix = per-probe asserting tests (configurationStates, operatingModes, qualities) and re-pointing the rows, then deleting the scratch files; that is real verification work on the weapon authority, not cleanup, and each re-pointed row needs the assertion to match what that row claims. Not guessed at here; carried to the owner/reviewer report as a ledger-evidence weakness."
   },
   {
    "id": "F-MEN-015",
@@ -1996,15 +2062,17 @@
    "auditStatus": "suspected",
    "wave": 2,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ff5e3c296"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the shared survey stylesheet renamed l1-survey-step.css -> mentor-survey-step.css (system.json and its pinning test updated; manifest check passes). CSS class names (.prog-l1-survey-*) are shared with templates and were NOT renamed."
   },
   {
    "id": "F-ABL-001",
@@ -2051,7 +2119,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "lineage award routing unchanged (idempotency fixed under F-STO-004)"
+   "notes": "lineage award routing unchanged (idempotency fixed under F-STO-004) | PKG-B1 foundation (D-3): TransactionEngine.executeCreditAdjustment accepts an idempotencyKey recorded on the ledger entry in the same actor update as the credits (duplicates are no-ops, key reuse for a different request is refused, rolled-back attempts leave no key); tests/transaction-engine-idempotency.test.mjs. REMAINING (PKG-D2, needs PKG-D1): the two-stage finalization lifecycle (creditSettlement PENDING/COMPLETED/FAILED/INDETERMINATE) and routing GRANT_CREDITS / starting credits through it."
   },
   {
    "id": "F-CHT-001",
@@ -2071,11 +2139,16 @@
    ],
    "commits": [
     "3ad63f612",
-    "de30a7940"
+    "de30a7940",
+    "d3e91209f",
+    "287e5b744"
    ],
-   "tests": [],
+   "tests": [
+    "tests/chat-roll-cards-via-swse-chat.test.mjs",
+    "tests/chat-single-authority-callers.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). 47 callers still use the document-api-v13 createChatMessage wrapper (the probe's blind spot); migrating them is a mechanical but wide follow-up. | Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). createChatMessage-wrapper callers 47 -> 20: the remaining ones pass rolls/user/flavor/sound (not expressible through postHTML) or a prebuilt message object (roll-manager, houserule-healing). Chat-roll cards should move to SWSEChat.postRoll in a follow-up with roll-card parity tests."
+   "notes": "Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). 47 callers still use the document-api-v13 createChatMessage wrapper (the probe's blind spot); migrating them is a mechanical but wide follow-up. | Raw ChatMessage.create outside SWSEChat 74 -> 2 (damage-log-formatter, droid sheet). createChatMessage-wrapper callers 47 -> 20: the remaining ones pass rolls/user/flavor/sound (not expressible through postHTML) or a prebuilt message object (roll-manager, houserule-healing). Chat-roll cards should move to SWSEChat.postRoll in a follow-up with roll-card parity tests. || 2026-11-30: the last raw ChatMessage.create outside SWSEChat (vehicle-ammunition whisper) now uses SWSEChat.postHTML; raw sites: 0 (comments aside). Remaining: ~20 createChatMessage() wrapper callers (rolls/user/flavor/sound/prebuilt message objects) and the P-A05 probe extension to count the wrapper. || 2026-12-01: eleven roll-card posts (grappling x2, enhanced-combat-system x2, CombatUIAdapter x3, roll-config, enhanced-rolls x3) plus skill-feat-resolver, species-reroll-handler and grapple-feat-actions now post through SWSEChat.postHTML (which gained an optional `flavor`; `rolls` was added earlier); speaker comes from the actor exactly as before. Remaining wrapper callers: meta-resource-feat-resolver (CI reroll-supersession guard pins that file), houserule-healing-skill-integration (prebuilt message object), the dead skill-uses.js and utils/force-points.js (owner clusters). The P-A05 probe still does not count the wrapper; extending it adds a new ratchet key, left to the reconciliation pass. | PKG-F1 step: the remaining direct createChatMessage importers (meta-resource-feat-resolver reroll card, healing-skill houserule, skill-uses battlefield tactics, force-points) now post through SWSEChat.postHTML; two dead imports removed; tests/chat-single-authority-callers.test.mjs pins that no module outside SWSEChat imports the document-api wrapper. REMAINING: Sith/Lightsaber turn-event readers and the MetaResourceFeatResolver split (optional-size)."
   },
   {
    "id": "F-FRC-005",
@@ -2114,12 +2187,15 @@
    "dependencies": [
     "compat-patches domain"
    ],
-   "commits": [],
+   "commits": [
+    "e0dc9f38d"
+   ],
    "tests": [
-    "tests/follower-slot-lock.test.mjs"
+    "tests/follower-slot-lock.test.mjs",
+    "tests/follower-slot-manual-writes-serialized.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "followerSlots direct setFlag writers were rerouted through ActorEngine in 3D; this change adds a per-owner in-process FIFO lock (domain/followers/follower-slot-lock.js) around the createItem/deleteItem/progression reconcile, repeatable-entitlement repair and orphan-transfer read-modify-writes. Not yet locked: FollowerSlotService manual GM grant/revoke/transfer writes, minion-creator (user-driven, low concurrency). No cross-client guarantee claimed. Not Foundry-tested."
+   "notes": "followerSlots direct setFlag writers were rerouted through ActorEngine in 3D; this change adds a per-owner in-process FIFO lock (domain/followers/follower-slot-lock.js) around the createItem/deleteItem/progression reconcile, repeatable-entitlement repair and orphan-transfer read-modify-writes. Not yet locked: FollowerSlotService manual GM grant/revoke/transfer writes, minion-creator (user-driven, low concurrency). No cross-client guarantee claimed. Not Foundry-tested. || 2026-11-30: FollowerSlotService manual GM grant and revoke now run under the same per-owner FIFO lock (failing-before/passing-after: a concurrent grant+revoke over a slow write lost one update without the lock). STILL UNLOCKED, still partial: AlliesSurfaceService flag writes (reopen/assign/release/beast-slot, 5 sites), ally-assignment-service finalizedSlots write, FollowerSlotService reserve/release (own reread-and-verify protocol), minion-creator. Wrapping those means restructuring multi-step async flows around a non-reentrant lock (deadlock risk), so each needs its own pass."
   },
   {
    "id": "F-PAT-002",
@@ -2223,7 +2299,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3F",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": "None needed for the actor flag reroute. Remaining item writes: choose the governed owned-item flag helper (ActorEngine.updateOwnedItems vs a flag-specific helper).",
@@ -2231,13 +2307,15 @@
     "F-TAL-002 (cross-actor writes need a relay first)"
    ],
    "commits": [
-    "5f402f077"
+    "5f402f077",
+    "61dbd8534"
    ],
    "tests": [
-    "tests/actor-engine-flag-governance.test.mjs"
+    "tests/actor-engine-flag-governance.test.mjs",
+    "tests/talent-owned-item-state-governed.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "65 actor flag writes in 9 talent files now use ActorEngine.updateActorFlags/unsetActorFlag with recalc:false (old semantics). Remaining: 3 owned-item flag writes (force-adept weapon forceItem x2, TalentNormalizerEngine talentMeta) await the owned-item helper review (3I). F-TAL-002 (cross-actor GM relay) separate. Foundry acceptance NOT run."
+   "notes": "65 actor flag writes in 9 talent files now use ActorEngine.updateActorFlags/unsetActorFlag with recalc:false (old semantics). Remaining: 3 owned-item flag writes (force-adept weapon forceItem x2, TalentNormalizerEngine talentMeta) await the owned-item helper review (3I). F-TAL-002 (cross-actor GM relay) separate. Foundry acceptance NOT run. || 2026-11-30: the three remaining owned-item writes closed: Force Adept attune/empower weapon flags and power readiness go through the new engine/talent/owned-item-state.js (ActorEngine.updateOwnedItems for owned items, direct commented exception for unowned); the ensure-talentMeta createItem hook uses the same governed path for owned talents; TalentNormalizerEngine.apply is a manual maintenance utility over world/compendium items and carries an explicit exception comment. Cross-actor writes remain F-TAL-002 (GM relay design). POST_MERGE_FOUNDRY_ACCEPTANCE: Attune/Empower Weapon on an owned weapon changes the attack/damage roll; new owned talents get talentMeta."
   },
   {
    "id": "F-TAL-005",
@@ -2274,7 +2352,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OWNER_DECISION_REQUIRED",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": "Should direct sheet credit edits (Add/Subtract credits, raw system.credits fields) become TransactionEngine credit adjustments (ledgered, permission-checked), and may a player edit their own credits?",
@@ -2282,9 +2360,11 @@
     "B-STO store-economy"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/sheet-credit-field-governed.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "sheet credit edits unchanged"
+   "notes": "sheet credit edits unchanged | D-3: the character-sheet credit FIELD no longer writes the wallet: system.credits is excluded from the direct-field and bulk-submit paths; a GM edit becomes a TransactionEngine gm-credit-adjustment (delta, ledgered), a player edit is denied with a message (form.js applyGovernedCreditEdit). The add/remove-credits button already used the sheet-credit-adjustment context. REMAINING: the NPC sheet writable-path allowlists (npc-sheet-helpers.js) still contain system.credits; the raw system.credits inputs in four templates should render read-only for non-GMs (UX follow-up, verify post-merge)."
   },
   {
    "id": "F-VEH-002",
@@ -2337,15 +2417,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ba9769a37"
+   ],
+   "tests": [
+    "tests/actor-engine-move-embedded-atomic.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Confirmed: moveEmbeddedDocuments deleted from the source before creating on the target, so a failed create permanently lost the item. Now creates first, then deletes; if the source delete fails the created copies are rolled back (no duplication); a failed rollback is reported explicitly (a duplicate may exist). Callers (drop-service) unchanged. Offline test with failing-before evidence (order assertion); Foundry acceptance not run."
   },
   {
    "id": "F-CMB-001",
@@ -2381,17 +2465,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "ActorEngine API"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "f57882e7c"
+   ],
+   "tests": [
+    "tests/actor-engine-owned-item-effects.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Reviewed 3I: item-sheet ActiveEffect writes (create/update/delete/toggle, 6 sites in swse-item-sheet.js) target the item itself, which may be world-level or owned. Owned-item update now has ActorEngine.updateOwnedItemEffects (F-ABL-001); create/delete equivalents are an ActorEngine API addition that belongs with the 3N-AE gateway design, not a one-off now. No change made."
+   "notes": "Reviewed 3I: item-sheet ActiveEffect writes (create/update/delete/toggle, 6 sites in swse-item-sheet.js) target the item itself, which may be world-level or owned. Owned-item update now has ActorEngine.updateOwnedItemEffects (F-ABL-001); create/delete equivalents are an ActorEngine API addition that belongs with the 3N-AE gateway design, not a one-off now. No change made. || 2026-11-30: ActorEngine gained createOwnedItemEffects/deleteOwnedItemEffects (siblings of updateOwnedItemEffects: governed context, normalized data, actor recalculation); swse-item-sheet routes all six ActiveEffect writes through one private #writeItemEffects (owned item -> ActorEngine; unowned world item -> direct, commented exception). Effect-wizard draft flags remain direct item.setFlag/unsetFlag with an explicit exception comment (UI scratch state, no derived value). Item activation/token-light writes (lines ~2456-2600) are the separate F-EQP-005 owner question. Tested against the REAL ActorEngine (loaded by file URL, bypassing the shim fake). POST_MERGE_FOUNDRY_ACCEPTANCE: edit/toggle/delete an effect on an owned and an unowned item."
   },
   {
    "id": "F-FEA-005",
@@ -2412,7 +2500,7 @@
    ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Feat/talent actor flag writes route through ActorEngine (recalc:false). Retained direct writes: encounter-use-tracker and meta-resource-feat-resolver (ActorEngine imports them; importing back adds static cycles — internal to the authority) and owned-item flags (force-adept weapon flags, TalentNormalizerEngine item meta)."
+   "notes": "Feat/talent actor flag writes route through ActorEngine (recalc:false). Retained direct writes: encounter-use-tracker and meta-resource-feat-resolver (ActorEngine imports them; importing back adds static cycles \u2014 internal to the authority) and owned-item flags (force-adept weapon flags, TalentNormalizerEngine item meta)."
   },
   {
    "id": "F-FRC-006",
@@ -2470,7 +2558,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2478,9 +2566,11 @@
     "F-MEN-002"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/suggestion-state-flag-scope-bridge.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified: the 'swse' scope is a bridged alias on actors (SWSEActorBase getFlag/setFlag/unsetFlag map it to 'foundryvtt-swse'; reads are canonical-first with a legacy fallback), and SuggestionStateService only writes through ActorEngine.updateActorFlags -> actor.setFlag, so its state is stored under the canonical namespace. No storage defect; changing the constant would add no behavior and risk orphaning pre-bridge data. Cosmetic rename across the ~dozen modules using NS='swse' is left to the broader flag-namespace cleanup. Offline source-contract test only."
   },
   {
    "id": "F-MEN-004",
@@ -2516,7 +2606,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3H",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": true,
    "requiredDecision": null,
@@ -2526,7 +2616,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified at HEAD 9d03b278f: no minion module writes flags directly any more - MinionManager and MinionCreator write only through ActorEngine.updateActorFlags/unsetActorFlag/updateActor, under the canonical foundryvtt-swse scope (D-4). REMAINING: minionTacticalAbilities, minionTalentRegistry and minionTalentBenefits are written and read only inside MinionManager (no combat/sheet consumer): disposition INTEGRATE (apply the benefits in the owning engine) or RETIRE belongs to the PKG-H1 module-disposition review; the createItem reaction should sit under the follower-slot lock (PKG-E3)."
   },
   {
    "id": "F-NPC-005",
@@ -2560,15 +2650,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "bf938fc4a"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 re-check: the 'raw setFlag' half is stale: session-storage already writes through ActorEngine.updateActorFlags/unsetActorFlag with recalc:false. Remaining, both DESIGN not defects: (a) the dedupe key deliberately includes currentStepId (resume-at-step fidelity); dropping it changes recovery behaviour; (b) ChargenPersistence checkpoint vs SessionStorage session are two durability records with different consumers; merging them is the F-PRG-023 retired-chargen cleanup. No speculative change made."
   },
   {
    "id": "F-PRG-009",
@@ -2601,7 +2693,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2611,10 +2703,14 @@
     "equipment",
     "progression"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bf533c7de"
+   ],
+   "tests": [
+    "tests/skill-key-normalizer-dialects.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: alias-table equivalence test added (tests/skill-key-normalizer-dialects.test.mjs): the canonical space is canonicalizeSkillKey; the prerequisite registry agrees on every alias; the retired chargen accessor (snake_case, F-PRG-023) and the suggestion comparison helper (spaced, comparison-only) are PINNED as deliberate other dialects. Not merged: converging those emitters changes the key space their consumers index with (needs the consumers migrated first; chargen goes with F-PRG-023)."
   },
   {
    "id": "F-SPC-001",
@@ -2648,17 +2744,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-STO-001 (create/add rollback semantics)"
    ],
-   "commits": [],
+   "commits": [
+    "bf938fc4a"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Census (no code change): LedgerService.buildCreditDelta plans are built and then applied through ActorEngine.applyMutationPlan / merged mutation plans at: store/mutation-settlement.js (merged with the item plan and a transaction audit), upgrades/UpgradeService.js (unreachable unowned-Item branch only), crafting/lightsaber-construction-engine.js, crafting/modification-intent-builder.js, customization/structural-change-engine.js (x2), customization/install-remove-engine.js (x2). Each combines the credit change with item/actor changes in one plan, so routing them through TransactionEngine.executeCreditAdjustment means choosing, per site, between a two-step flow with compensation (the F-STO-001 rollback semantics this finding depends on) and extending the engine to accept a combined plan. Not changed: a blind reroute would split currently-atomic plans. Needs the F-STO-001 decision and per-site runtime validation. || 2026-12-01 re-check: genuinely depends on the F-STO-001 / F-HOL-002 owner decision (per-site choice between two-step TE flow with compensation and extending the engine to a combined plan; a blind reroute would split currently atomic plans). Moved from OPEN so the dependency is explicit."
   },
   {
    "id": "F-STO-003",
@@ -2705,7 +2803,7 @@
     "tests/progression-credit-grant-idempotency.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "GRANT_CREDITS (Lineage) idempotency fixed: credits + progressionHistory in one write. Remaining: grants/starting credits still bypass TransactionEngine (equipment-engine.setCredits, summary-step staging); legacy numeric-value branch of _grantCredits is not idempotent. Foundry acceptance NOT run. | GRANT_CREDITS idempotency fixed in progression-event-processor.js, but census now shows that module is test-only (its only importer was the deleted legacy ProgressionEngine stack): the fix guards code with no live runtime caller. Whether Lineage awards are wired elsewhere is part of the F-ABL-002 owner decision. TE-routing remains a decision."
+   "notes": "GRANT_CREDITS (Lineage) idempotency fixed: credits + progressionHistory in one write. Remaining: grants/starting credits still bypass TransactionEngine (equipment-engine.setCredits, summary-step staging); legacy numeric-value branch of _grantCredits is not idempotent. Foundry acceptance NOT run. | GRANT_CREDITS idempotency fixed in progression-event-processor.js, but census now shows that module is test-only (its only importer was the deleted legacy ProgressionEngine stack): the fix guards code with no live runtime caller. Whether Lineage awards are wired elsewhere is part of the F-ABL-002 owner decision. TE-routing remains a decision. | PKG-B1 foundation (D-3): TransactionEngine.executeCreditAdjustment accepts an idempotencyKey recorded on the ledger entry in the same actor update as the credits (duplicates are no-ops, key reuse for a different request is refused, rolled-back attempts leave no key); tests/transaction-engine-idempotency.test.mjs. REMAINING (PKG-D2, needs PKG-D1): the two-stage finalization lifecycle (creditSettlement PENDING/COMPLETED/FAILED/INDETERMINATE) and routing GRANT_CREDITS / starting credits through it."
   },
   {
    "id": "F-STO-005",
@@ -2716,15 +2814,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OWNER_DECISION_REQUIRED",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": "See F-UIS-001.",
    "dependencies": [],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/sheet-credit-field-governed.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "same decision as F-UIS-001"
+   "notes": "same decision as F-UIS-001 | D-3: the character-sheet credit FIELD no longer writes the wallet: system.credits is excluded from the direct-field and bulk-submit paths; a GM edit becomes a TransactionEngine gm-credit-adjustment (delta, ledgered), a player edit is denied with a message (form.js applyGovernedCreditEdit). The add/remove-credits button already used the sheet-credit-adjustment context. REMAINING: the NPC sheet writable-path allowlists (npc-sheet-helpers.js) still contain system.credits; the raw system.credits inputs in four templates should render read-only for non-GMs (UX follow-up, verify post-merge)."
   },
   {
    "id": "F-TAL-004",
@@ -2777,7 +2877,7 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3M",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -2785,11 +2885,14 @@
     "B-CHT chat"
    ],
    "commits": [
-    "3ad63f612"
+    "3ad63f612",
+    "d3e91209f"
    ],
-   "tests": [],
+   "tests": [
+    "tests/swse-chat-posthtml-rolls.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Sheet chat posts routed except the droid-part use card (carries rolls:[roll], which postHTML does not accept)."
+   "notes": "Sheet chat posts routed except the droid-part use card (carries rolls:[roll], which postHTML does not accept). || 2026-11-30: the droid-part use card (the last item) now posts via SWSEChat.postHTML with rolls; no raw ChatMessage.create remains in sheet/shell code."
   },
   {
    "id": "F-VEH-010",
@@ -2800,17 +2903,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT actor-core ability authority"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "c1b836f3c"
+   ],
+   "tests": [
+    "tests/starship-maneuver-wis-canonical-reader.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Reviewed 3J: the three raw-base Wisdom fallbacks are defensive for pre-derived actors; the audit's 'refuse/defer when derived is absent' changes behavior for fresh actors (maneuver grants at feat-add time). Needs a decision on the right fallback (total score vs refuse); not changed."
+   "notes": "Three actor-reading sites now use SchemaAdapters.getAbilityMod(actor,'wis') (derived mod first, then summed components). handleAbilityIncrease still compares the raw base values of the old/new ability SNAPSHOTS it is handed; not changed (snapshot semantics need the hook's payload shape, separate item). Offline only."
   },
   {
    "id": "F-MIG-002",
@@ -2865,17 +2972,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "c1b836f3c"
+   ],
+   "tests": [
+    "tests/class-force-v2-direct-fp-writer-classification.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the unimported deprecated batchActorUpdates/safeActorUpdate from actor-utils. Not done: moving applyActorUpdateAtomic into scripts/governance/actor-engine/ (the one importer is ActorEngine; relocation is a separate mechanical step) and the unreachable runtime-safety.js duplicate (owner-decision cluster). Offline only."
   },
   {
    "id": "F-ACT-010",
@@ -2886,17 +2997,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "force domain contract"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bb8ef7584"
+   ],
+   "tests": [
+    "tests/actor-regain-force-points-ledger.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "regainForcePoints now calls ActorEngine.gainForcePoints(this, regained) (typed ledger via ForcePointsService.calcGain) and only when something is regained; return shape unchanged. The test fails against the previous raw-path update. Not Foundry-tested."
   },
   {
    "id": "F-CLS-003",
@@ -2907,15 +3022,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: wrapper engine/class-normalizer.js deleted; the system-init pass that cloned and discarded each class doc removed (no effect). Remaining: scripts/engine/progression/utils/class-normalizer.js (normalizeClassData) still serves apps/chargen/chargen-shared.js (retired-chargen helper, see F-PRG-023) and returns a doc-shaped clone, not the canonical ClassModel, so rerouting it changes consumer shape; handled with F-PRG-023. step-normalizers.normalizeClass rename not done."
   },
   {
    "id": "F-CLS-004",
@@ -2926,15 +3043,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: scripts/engine/prestige moved to scripts/engine/suggestion/identity (git mv, all imports/tests/tools/docs updated; no behavior change). Suite 954/954."
   },
   {
    "id": "F-CMB-006",
@@ -2945,15 +3064,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "9a12c15b5"
+   ],
+   "tests": [
+    "tests/combat-tooltip-condition-penalty.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The shared leaf table scripts/utils/condition-track-penalty.js already existed and is used by seven modules; the combat stats tooltip's local copy now uses it too (identical values at every step, tested). NOT changed: ConditionEngine keeps its own table whose Helpless step is -999 (the shared table says 0), surfaced through HouseRuleConditionTrack.getTrackPenalties; unifying them changes behavior at the Helpless step, which is a condition-track rules question registered as CT-RD-001. scripts/core/constants.js CONDITION_PENALTIES (helpless -10) has no consumer found. || 2026-11-30 re-check: remaining work is exactly CT-RD-001 (Helpless step value) plus retiring scripts/core/constants.js CONDITION_PENALTIES. That constant has no in-repo consumer BUT is exposed to macros as SWSE.constants.CONDITION_PENALTIES (core/config.js), a class-E global compatibility surface, so it was NOT deleted; it also states Helpless -10, which disagrees with every live table, so its removal/value is part of the CT-RD-001 ruling. Genuine external blocker: owner rules decision."
   },
   {
    "id": "F-CMB-009",
@@ -2964,17 +3087,20 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3E",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "2232c171f"
+    "2232c171f",
+    "287e5b744"
    ],
-   "tests": [],
+   "tests": [
+    "tests/chat-roll-cards-via-swse-chat.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "10 of 11 combat engine chat sites routed through SWSEChat; damage-log-formatter keeps ChatMessage.create because it spreads caller-supplied message options."
+   "notes": "10 of 11 combat engine chat sites routed through SWSEChat; damage-log-formatter keeps ChatMessage.create because it spreads caller-supplied message options. || 2026-12-01: eleven roll-card posts (grappling x2, enhanced-combat-system x2, CombatUIAdapter x3, roll-config, enhanced-rolls x3) plus skill-feat-resolver, species-reroll-handler and grapple-feat-actions now post through SWSEChat.postHTML (which gained an optional `flavor`; `rolls` was added earlier); speaker comes from the actor exactly as before. Combat-engine raw/wrapper chat posts are now routed; POST_MERGE_FOUNDRY_ACCEPTANCE: grapple, full-attack, damage and skill-reroll cards render with rolls."
   },
   {
    "id": "F-CUS-004",
@@ -2985,15 +3111,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: lightsaber-router and the construction engine already write these flags through ActorEngine.updateActorFlags/unsetActorFlag (recalc:false); the register description is stale. Folding the cleanup into the construction plan not done (best-effort unset after commit is deliberate: failure there must not fail a completed build)."
   },
   {
    "id": "F-CUS-008",
@@ -3004,15 +3132,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: tech-specialist-modification-service already posts through SWSEChat.postHTML (line 428); no direct ChatMessage.create remains."
   },
   {
    "id": "F-DRD-003",
@@ -3023,17 +3153,21 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-CHT chat"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
+   "tests": [
+    "tests/swse-chat-posthtml-rolls.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: droid part use card posts via SWSEChat.postHTML (new optional rolls parameter, behaviour unchanged when absent)."
   },
   {
    "id": "F-FEA-011",
@@ -3044,15 +3178,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "3c46d27f3"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Rerouted galactic-profile-service to scripts/registries/feat-registry.js and deleted the 3-line alias scripts/engine/registries/feat-registry.js. Not done: feat-registry-ui.js (legacy C, owner confirmation) and documenting the progression facade as a view. Full suite 952/952."
   },
   {
    "id": "F-FEA-013",
@@ -3084,15 +3220,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3B",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "24856e161"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: verified chat already goes through SWSEChat.postHTML and state through ActorEngine.updateActorFlags; mechanics/state/data services moved from scripts/apps/force-alchemy to scripts/engine/force/alchemy (ratchet key renamed with the same limit, imports/tests/tools updated). Suite 954/954."
   },
   {
    "id": "F-GAL-003",
@@ -3185,15 +3323,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ea65cc99e"
+   ],
+   "tests": [
+    "tests/suggestion-normalize-text-tokens-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Five byte-equivalent copies (SuggestionEngine, PrestigeAffinityEngine, OpportunityCostAnalyzer, BuildCoherenceAnalyzer, SynergyEvaluator) now import the exported BuildThemes.normalizeTextTokens (a leaf module, no cycle). The sixth variant in data/prerequisite-checker.js also reads treeId/sourceId, so it is a different function and was left alone. Full local suite 945/945."
   },
   {
    "id": "F-NPC-006",
@@ -3270,15 +3412,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "c1519d94e"
+   ],
+   "tests": [
+    "tests/chargen-prompt-preference-user-flag.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: preference now stored in the user's flags (actor id map); legacy actor map honoured read-only; nothing written to the actor. POST_MERGE_FOUNDRY_ACCEPTANCE."
   },
   {
    "id": "F-PRG-014",
@@ -3312,17 +3458,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-SKL"
    ],
-   "commits": [],
+   "commits": [
+    "c1519d94e"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: both sites already read athleticsConsolidation through HouseRuleService.getBoolean (legacy-prereq-registry.js, skill-registry.js); no direct game.settings.get remains in those engines."
   },
   {
    "id": "F-SKL-004",
@@ -3358,15 +3506,19 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "0e4437564"
+   ],
+   "tests": [
+    "tests/skill-challenge-review-card-swse-chat.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: the GM review card posts through SWSEChat.postHTML (whisper to GMs, flags and speaker preserved)."
   },
   {
    "id": "F-SPC-004",
@@ -3377,15 +3529,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "3c46d27f3"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Removed the dead ActorEngine-absent branches (both already called ActorEngine, so they could only throw). No dedicated test; full suite 952/952. Not Foundry-tested."
   },
   {
    "id": "F-STO-006",
@@ -3396,15 +3550,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3C",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "5f3486b6c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: persistence already used ActorEngine.updateActorFlags; the remaining defect (saved-for-later array mutated in place after getFlag) fixed by cloning. Not Foundry-tested."
   },
   {
    "id": "F-TAL-010",
@@ -3436,15 +3592,17 @@
    "auditStatus": "confirmed",
    "wave": 3,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "18ef0b97f"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the deprecated install() alias of gmInstantInstall; grep of scripts/tests/tools/templates/macros found no caller and no global exposure. Vehicle tests still pass. Not Foundry-tested."
   },
   {
    "id": "F-CUS-005",
@@ -3455,15 +3613,19 @@
    "auditStatus": "suspected",
    "wave": 3,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ab5bab546"
+   ],
+   "tests": [
+    "tests/lightsaber-light-sync-hook.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The sync now runs from a single updateItem hook gated on userId === game.user.id (the originating client is the only writer) for relevant lightsaber changes; the old preUpdateItem + Hooks.once(\"updateItem\") pair could fire for an unrelated item or leak when an update was cancelled. Not Foundry-tested: confirm a token light turns on/off when a saber is activated by a player and by the GM."
   },
   {
    "id": "F-EQP-005",
@@ -3493,15 +3655,19 @@
    "auditStatus": "suspected",
    "wave": 3,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ff5e3c296"
+   ],
+   "tests": [
+    "tests/location-registry-writes-serialized.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: every registry read-modify-write (upsertLocation, deleteLocation, setPartyLocation, batch library import) now runs on one shared per-client queue (the former import-only queue generalized; importLibrarySeed delegates to the queued batch import). Failing-before/passing-after: three overlapping upserts lost two records without it. Claims no cross-tab / cross-GM locking (settings-backed storage cannot provide it); whether multi-GM editing is supported remains an owner question, and the storage-shape change (one setting array vs documents) is separate (F-HOL-008/F-GAM-006 family)."
   },
   {
    "id": "F-GAM-004",
@@ -3512,15 +3678,19 @@
    "auditStatus": "suspected",
    "wave": 3,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "852b1d0f2"
+   ],
+   "tests": [
+    "tests/game-settlement-idempotency.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Stored escrow status (not the caller snapshot) decides whether settleSession/settleTableCreditBalances/approvePendingSettlement may run; one settlement per session at a time. Fails 4/4 against the previous service. Not Foundry-tested."
   },
   {
    "id": "F-DRD-005",
@@ -3539,7 +3709,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-GAL-004",
@@ -3558,7 +3728,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-HRL-004",
@@ -3577,7 +3747,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-INF-007",
@@ -3598,7 +3768,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-NPC-009",
@@ -3617,7 +3787,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-UIS-012",
@@ -3636,7 +3806,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-VEH-012",
@@ -3825,17 +3995,22 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "combat domain turn event"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d65021026"
+   ],
+   "tests": [
+    "tests/master-advisor-turn-end-delivery.test.mjs",
+    "tests/combat-turn-listeners-responsible-gm.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Reviewed 3F: Master Advisor reads prior?.combatant from a combatTurn argument that Foundry's hook (combat, updateData, updateOptions) does not carry, so the grant likely never fires. The fix depends on whether combat.combatant is still the ENDING combatant when the hook fires in V13 (believed yes, unverified here). Needs the Foundry V13 hook order confirmed live before changing which actor is read; gated to the responsible GM already (this session)."
+   "notes": "Reviewed 3F: Master Advisor reads prior?.combatant from a combatTurn argument that Foundry's hook (combat, updateData, updateOptions) does not carry, so the grant likely never fires. The fix depends on whether combat.combatant is still the ENDING combatant when the hook fires in V13 (believed yes, unverified here). Needs the Foundry V13 hook order confirmed live before changing which actor is read; gated to the responsible GM already (this session). || 2026-12-01: the CERTAIN defect is fixed: Master Advisor's pending Force Point is delivered on updateCombat via combat.previous (new utils/combat-turn-actors.js, also adopted by force-power-hooks) after it was shown that the old combatTurn listener read prior.combatant/prior.actor from the { round, turn } argument and could never find an actor; the one-client gate test covers the new listener. STILL OPEN, needs Foundry v13 hook-timing facts that offline tests cannot establish: Sith Affliction and Lightsaber Block/Deflect reset still read combat.combatant (ending vs starting combatant at combatTurn time). These carry no offline-decidable defect; recorded for the post-merge acceptance phase."
   },
   {
    "id": "F-ACT-003",
@@ -3846,17 +4021,23 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "progression domain contract (finalize-integration.js)"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "19f130d40",
+    "ff73674dc"
+   ],
+   "tests": [
+    "tests/actor-engine-apply-adapter.test.mjs",
+    "tests/actor-engine-apply-delta-characterization.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "D-1 (AD-011): ActorEngine.applyDelta retired (zero callers, no documented public contract, parallel to applyMutationPlan); public-API inventory tool + CI guard added (tools/architecture-census/public-api-inventory.mjs; 226 surfaces, 153 undocumented, no new undocumented allowed). REMAINING: apply() (20+ sheet/drop callers, adoption/legacy plan shape) and applyProgression() become builder adapters into applyMutationPlan; needs per-caller equivalence tests (runtime-risky). | ff73674dc: apply() executes non-adoption plans through applyMutationPlan via legacyPlanToMutationPlan (per-shape equivalence tests; fixes dropped updateEmbedded field updates). REMAINING: applyProgression (zero production callers; its swseProgressionLevelUp/Applied Holonet hooks never fire) - INTEGRATE into the finalizer commit or RETIRE; adoption path (replaceSystem) retained as the identity-replacement procedure."
   },
   {
    "id": "F-CLS-001",
@@ -3867,17 +4048,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "SWSE-NPC-RD-002"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d120ea71c"
+   ],
+   "tests": [
+    "tests/nonheroic-class-skills-single-definition.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the loader's two empty Nonheroic classSkills literals now come from the single definition (getNonheroicClassSkills, content unchanged and still pending SWSE-NPC-RD-002). Deliberately NOT done: replacing the loader's fallback model with adaptClassForLoaderCompatibility(createNonheroicClassModel()): that adapter emits a different shape (babProgression 'nonheroic', no per-level bab) and would change BAB derivation for Nonheroic actors, which the finding's own text claimed was identical. No getClassData consumer reads classSkills."
   },
   {
    "id": "F-CLS-002",
@@ -3909,17 +4094,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "owner confirmation on macro use"
    ],
-   "commits": [],
+   "commits": [
+    "d120ea71c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 re-check: SWSERoll.rollAutofire/rollFullAttack are NOT dead: attack-dialog-combat-corrections-hotfix patches them and tests/equipment-e4c1-wp5-c2-attack-integrity.test.mjs exercises them; they are macro-reachable (SWSERoll global). Delete-or-delegate is the class-E macro-compat decision the finding itself names; folding them into rollAttack/FullAttackExecutor belongs with the patch-folding work (F-FEA-002/F-PAT-004)."
   },
   {
    "id": "F-CUS-002",
@@ -3951,7 +4138,7 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -3959,10 +4146,14 @@
     "B-ACT",
     "progression contract"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "4ab41465a"
+   ],
+   "tests": [
+    "tests/prerequisite-bab-canonical-reader.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Reviewed (no code change): getBaseAttackBonus takes the MAXIMUM over about a dozen mirror fields (system.bab.total/value, derived.*, combat.*) and over calculateBabFromClassState, and getTotalLevel trusts system.level. A stale or inflated mirror can therefore over-state BAB and let a prerequisite pass, which is the fail-closed concern. A fix needs one BAB authority (BABCalculator over the progression class-level ledger) and a decision on draft/mock-actor contexts, which the progression UIs rely on; changing it blind would alter prerequisite results during chargen/level-up. Left for the progression-contract work; historical-evaluation BAB (3N-PRG D2) is already authority-based. || 2026-12-01: BAB half done: the checker's getBaseAttackBonus read the MAX over twelve candidate paths (so a stale higher mirror such as system.bab beat the derived value); it now uses SchemaAdapters.getBAB (derived first, then legacy mirrors) and still takes the max with the class-state projection used for draft/mock actors. Failing-before/passing-after: derived 4 vs stale mirror 9 against a BAB +6 prerequisite. Full suite 974/974. LEVEL half NOT changed: getTotalLevel trusts system.level (maintained by the finalizer); swapping in the level-split reader changes draft/nonheroic level semantics for every prerequisite and needs its own evidence pass. POST_MERGE_FOUNDRY_ACCEPTANCE: BAB-gated feats/talents/prestige classes on an existing character."
   },
   {
    "id": "F-DRD-001",
@@ -4056,15 +4247,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3B",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "592428248",
+    "b89ca8959"
+   ],
+   "tests": [
+    "tests/dark-side-score-writer.test.mjs",
+    "tests/force-engine-dark-side-writer.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Partial: the two talent-module copies now share scripts/engine/darkside/dark-side-score-writer.js, and the poison engine and Force Alchemy resource-cost path now compute before+delta through DSPEngine.getNextValue (identical results, documented single authority). Remaining writers still build their own update because the DSP change is merged with other updates in one write: sith-lord-temptation-service (event steps), temptation-of-the-dark-side, force-suite, utils/force-points (two sites), the DSP click handler (sheet edit), the DSP migration, and the alchemy resource-cost update (combined with credits). Folding those into one writer needs per-site decisions about the combined updates and log entries, so the finding is not closed. || 2026-11-30: ForceEngine.gainDarkSidePoint (two live callers in ForceExecutor) now delegates to increaseDarkSideScore; the old inline copy also pushed onto the live system.dspLog array in place (fixed). Disposition of the remaining writers, each with a reason: sith-lord-temptation-service and the alchemy resource-cost path change the Dark Side Score in the SAME atomic write as other state (event resolution; credits) and compute before+delta through DSPEngine.getNextValue, so splitting them would break atomicity; the sheet click handler is an absolute owner/GM edit clamped by DSPEngine.getMax (different intent: set, not increase); dark-side-points-migration is one-time normalization; force-suite.js and utils/force-points.js are unreachable (F-FRC-010 owner cluster). Single arithmetic authority = DSPEngine; single increase writer = dark-side-score-writer."
   },
   {
    "id": "F-GAM-001",
@@ -4096,15 +4293,20 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "2195d7591"
+   ],
+   "tests": [
+    "tests/suggestion-ability-mod-canonical-reader.test.mjs",
+    "tests/suggestion-ability-ranking-stability.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Done: SuggestionReasonEngine (local score reader + formula removed) and shared-suggestion-utilities.extractAbilityModifiers (now delegates to SchemaAdapters.getAbilityMod, so derived modifiers win). Not done: force-rule-adapter, equipment/{equipment-use-evaluator,armor-scoring-engine,gear-suggestions,scoring/armor-benefit-simulator}, attribute-planner, AttributeIncreaseSuggestionEngine/Scorer, tag-signal-engine still read paths or project hypothetical scores locally; the projection sites (an increased score -> modifier) legitimately need the formula, the actor-reading sites should be moved one module at a time because advisory rankings can shift where fallbacks differed. Full local suite 948/948. Not Foundry-tested. Follow-up (2026-11-30): ranking-stability tests for temporary bonuses, enhancements, partial/NaN derived data and legacy-only actors; found and fixed findHighestAbility, which always returned 'str' (reduce without initial value; no production callers). Hypothetical-score projection sites deliberately left unconsolidated. Offline only."
   },
   {
    "id": "F-PRG-008",
@@ -4138,17 +4340,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": true,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-015"
    ],
-   "commits": [],
+   "commits": [
+    "ee8662235"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: dead calculateSkillModifier deleted. Remaining: UTF dialog base / custom skills totals (depends on F-ACT-015 duplicate passive effects in the derived pipeline; owner decision flag stays)."
   },
   {
    "id": "F-TAL-012",
@@ -4159,17 +4363,22 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-FRC-004"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "592428248"
+   ],
+   "tests": [
+    "tests/dark-side-score-writer.test.mjs",
+    "tests/dsp-engine-consolidation.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The force-adept and sith talent modules each carried a private increaseDarkSideScore (identical arithmetic, slightly different dspLog entries and no-op returns). Replaced by one shared governed writer, scripts/engine/darkside/dark-side-score-writer.js (DSPEngine.getValue/getNextValue for the arithmetic, ActorEngine.updateActor for the write, per-module guardKey kept). The sith log entries gain before/after/delta fields (additive). Offline test; Foundry acceptance not run."
   },
   {
    "id": "F-UIS-005",
@@ -4180,7 +4389,7 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3M",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4189,13 +4398,15 @@
     "B-ACT actor-core"
    ],
    "commits": [
-    "7d32d5e6f"
+    "7d32d5e6f",
+    "bf533c7de"
    ],
    "tests": [
-    "tests/second-wind-panel-authority.test.mjs"
+    "tests/second-wind-panel-authority.test.mjs",
+    "tests/defense-tooltip-derived-total-only.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Second Wind panel base healing now calls SecondWindRules.calculateHealingAmount. Not done: the defense tooltip still rebuilds a subtotal when derived total is falsy and picks the Fortitude ability by actor type; changing it to 'unavailable' alters visible output and belongs with the 3N-DC derived-defense contribution ledger (single source for tooltips). Healing-mode/multiplier/feat-rule display also depends on exposing SecondWindRules results in derived data (3N-DC)."
+   "notes": "Second Wind panel base healing now calls SecondWindRules.calculateHealingAmount. Not done: the defense tooltip still rebuilds a subtotal when derived total is falsy and picks the Fortitude ability by actor type; changing it to 'unavailable' alters visible output and belongs with the 3N-DC derived-defense contribution ledger (single source for tooltips). Healing-mode/multiplier/feat-rule display also depends on exposing SecondWindRules results in derived data (3N-DC). || 2026-12-01: second half done: the defense tooltip total is the canonical derived total only; absent derived total reports 'unavailable' (breakdown text and structure) instead of presenting a locally rebuilt subtotal. The Second Wind panel half was done earlier. POST_MERGE_FOUNDRY_ACCEPTANCE: hover a defense on a prepared and on an unprepared actor."
   },
   {
    "id": "F-UIS-006",
@@ -4206,17 +4417,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3M",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-PRG progression"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bf533c7de"
+   ],
+   "tests": [
+    "tests/entity-dialog-prereq-canonical-readers.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the entity dialog's evaluator stays pure but is now FED canonical readers by context-builder: SchemaAdapters.getAbilityScore for abilities and the actor prerequisite snapshot (the one the progression evaluator uses) for feats, talents, class levels, total level, BAB and skills; local readers remain only as fail-soft fallback and for proficiencies/descriptors (no canonical equivalent). The test shows the stale-mirror divergence (Dex 8 vs canonical 16) is gone. Clause-level evaluation (met/unmet/GM display) is still the dialog's own, by design: it supports GM-adjudicated clauses the progression evaluator has no shape for. POST_MERGE_FOUNDRY_ACCEPTANCE: open a feat/talent dialog from an actor and compare Met/Unmet with the progression step."
   },
   {
    "id": "F-VEH-003",
@@ -4246,17 +4461,23 @@
    "auditStatus": "suspected",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
-   "ownerDecisionRequired": true,
+   "status": "OFFLINE_TESTED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-MIG (data migration of flags)"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "7bc15e568"
+   ],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs",
+    "tests/suggestion-state-flag-scope-bridge.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Owner ruling D-4 (AD-014): foundryvtt-swse is the only SWSE flag namespace. AST codemod converted all reads/writes/update paths/literals in scripts, tests, tools and templates; packs and data renamed by exact key rename; P-FLAG-legacy ratchet limit 0. Collision found and fixed: the sheet no longer mirrors progression acquisition into flags.foundryvtt-swse.acquisition (Store acquisition reference). Live Foundry verification of flag-backed sheet fields is POST_MERGE_FOUNDRY_ACCEPTANCE."
   },
   {
    "id": "F-INF-006",
@@ -4267,17 +4488,19 @@
    "auditStatus": "suspected",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT"
    ],
-   "commits": [],
+   "commits": [
+    "d120ea71c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 traced: math-utils has one live consumer (EncumbranceEngine.calculateCarryingCapacity); everything else is exposed ONLY through the macro-facing global game.swse.utils.math (core/utils-init.js), a class-E compatibility surface, so unused functions were not deleted. The second half (SchemaAdapters falling back to null/unknown instead of recomputing, A-12) changes outputs for every consumer of ability/defense/BAB reads on unprepared actors and needs a policy decision. Both parts are macro-compat / policy, not offline-decidable defects."
   },
   {
    "id": "F-ABL-005",
@@ -4288,15 +4511,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": true,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ee8662235"
+   ],
+   "tests": [
+    "tests/derived-override-ability-mod-canonical-reader.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: _getAbilityMod now delegates to SchemaAdapters.getAbilityMod. HALF_LEVEL left as is: which level a generic HALF_LEVEL means is a rules question (finding itself says raise when a feature needs it); no data uses it. Offline only."
   },
   {
    "id": "F-ACT-006",
@@ -4307,17 +4534,21 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "combat domain contract"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "c1fc03b88"
+   ],
+   "tests": [
+    "tests/condition-track-penalty-single-table.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "single penalty table module; verified by the test and the ratchet"
   },
   {
    "id": "F-CMB-002",
@@ -4349,15 +4580,17 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "c1b836f3c"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Deleted the caller-less Str x 10 getCarryingCapacity/isOverEncumbered from the progression EquipmentEngine; EncumbranceEngine remains the size-aware authority. Full suite 952/952."
   },
   {
    "id": "F-GAL-008",
@@ -4368,15 +4601,20 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "e6da1bbbd"
+   ],
+   "tests": [
+    "tests/gm-generation-phase8d3a-production.test.mjs",
+    "tests/gm-generation-phase8d2-foundation.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The draft-level wrapper is now rerollPlanetDraftName; the name generator keeps rerollPlanetName. No production caller of either existed beyond tests. Offline only."
   },
   {
    "id": "F-INF-003",
@@ -4387,7 +4625,7 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4395,10 +4633,14 @@
     "B-HRL",
     "B-SET"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d65021026"
+   ],
+   "tests": [
+    "tests/settings-registered-once.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: dead duplicate registrations removed (darkSideMaxMultiplier, allowSuiteReselection, store.requireGMApproval, pendingCustomPurchases from houserule-settings.js: settings.js registers first and the has() guard skipped them; themePromptShown from ui-manager.js; uiTheme from theme-init.js, whose default is byte-identical to the live one). A static scan test now fails if any setting key is registered by more than one module or twice in one module (269 keys). POST_MERGE_FOUNDRY_ACCEPTANCE: world loads with all settings present; theme picker still runs once."
   },
   {
    "id": "F-SET-001",
@@ -4432,15 +4674,19 @@
    "auditStatus": "confirmed",
    "wave": 4,
    "plannedPhase": "3G",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "e6da1bbbd"
+   ],
+   "tests": [
+    "tests/shield-recharge-skill-dispatch-authority.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Engine class renamed SkillUseFeatEligibility (file path unchanged); the live registry stays scripts/utils/extra-skill-use-registry.js. game.swse.skills.ExtraSkillUseRegistry kept as a deprecated alias for macros. Offline only."
   },
   {
    "id": "F-HRL-003",
@@ -4451,17 +4697,21 @@
    "auditStatus": "suspected",
    "wave": 4,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF F-INF-003"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d65021026"
+   ],
+   "tests": [
+    "tests/houserule-defaults-parity.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: parity guard added: every house-rule default declared in houserule-settings.js registration, SETTINGS_DEFAULTS and the manifest agrees (435 comparisons, 0 differences today). Generating all three from the manifest remains the structural end state; the guard makes drift fail CI until then."
   },
   {
    "id": "F-FRC-001",
@@ -4499,7 +4749,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-FEA-001",
@@ -4579,7 +4829,7 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3F",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4587,9 +4837,11 @@
     "B-ACT F-ACT-001"
    ],
    "commits": [],
-   "tests": [],
+   "tests": [
+    "tests/modifier-engine-source-registry.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " | PKG-C2 step 1: collector order is now data (ModifierEngine.SOURCE_COLLECTORS, frozen, order pinned by test). Preserved defect candidate: the async vehicle-mods collector is not awaited, so legacy installedSystems modifiers never apply (published/custom hulls use the sealed installation authority) - needs an owner/evidence ruling before any change. REMAINING: move collector bodies beside their domains behind golden modifier snapshots; roll-config skill totals; SchemaAdapters fallbacks."
   },
   {
    "id": "F-ACT-001",
@@ -4600,7 +4852,7 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -4608,10 +4860,14 @@
     "B-ABL F-ABL-002",
     "combat domain contract"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "823b68d03"
+   ],
+   "tests": [
+    "tests/late-bound-actor-engine-writers.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: one loop closer removed (hardening.js no longer imports ActorEngine); cycle 17 -> 13 files. || 2026-11-30: the static import cycle is gone (census: staticImportCycles 0, filesInStaticCycles 0; ratchet limits lowered). Cutters: hardening.js lost its ActorEngine import (earlier), RageEngine/skill-state/MissingPrereqsTracker resolve ActorEngine late (dynamic import inside their async writers), and WeaponsEngine's two pass-through breakdown getters moved to ui/weapon-tooltip.js (their only consumer). Remaining graph facts: dynamic-import edges still form cycles in the all-edges graph (e.g. holonet/games/store, combat rolls); those are not static cycles and are tracked under F-X-002. Suite 956/956."
   },
   {
    "id": "F-ACT-013",
@@ -4728,17 +4984,21 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3B",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-FRC-008"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "d120ea71c"
+   ],
+   "tests": [
+    "tests/force-talent-actions-extraction.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the seven Force-talent action families (Force Flow state/natural-one/reset, Aversion, Illusion, Link, Telepathic Link, Suppress Force, Telepathic Influence; 414 lines) moved verbatim into engine/force/force-talent-actions.js and are installed back onto ForceExecutor as static methods, so every caller and macro is unchanged and `this` inside them is still ForceExecutor (force-executor.js 1728 -> 1324 lines). The new module does not import the executor. Existing eight force tests that exercise/read the executor pass unmodified. POST_MERGE_FOUNDRY_ACCEPTANCE: Illusion/Link/Suppress Force/Force Flow prompts still open and resolve."
   },
   {
    "id": "F-HOL-001",
@@ -4771,17 +5031,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3D",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-PAT F-PAT-003"
    ],
-   "commits": [],
+   "commits": [
+    "f2920eb2f"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: half done via F-PAT-003 (the hidden side-effect composition moved to the composition root). Remaining: replacing side-effect imports with explicit init calls needs each module refactored from register-at-evaluation to an exported register function (patches registering at module scope), and the per-domain listing of the ~500 raw Hooks.on sites as a census report. Not a defect fix; tracked as structural debt."
   },
   {
    "id": "F-MEN-006",
@@ -4817,17 +5079,24 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3H",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-PRG follower adapters"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "bc655bf14"
+   ],
+   "tests": [
+    "tests/follower-mutation-transaction.test.mjs",
+    "tools/check-follower-mutation-authority.mjs",
+    "tools/check-follower-slot-occupancy-authority.mjs",
+    "tests/ti4a-authority-inventory.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "The follower mutation transaction (a self-contained module with no imports) lived under apps/progression-framework/adapters although engine, domain and governance code import it. Moved to scripts/engine/followers/follower-mutation-transaction.js (git mv, history kept); all importers, the two follower authority tools and the ti4 authority-config path pin were updated; no compatibility wrapper left. Historical audit documents still cite the old path. Offline only; Foundry acceptance not run."
   },
   {
    "id": "F-PAT-003",
@@ -4838,17 +5107,21 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3N",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-INF"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "f2920eb2f"
+   ],
+   "tests": [
+    "tests/hotfix-layer-composed-in-index.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the hotfix layer (runtime-bugfix-hotfixes-init.js) is now composed in index.js, in the identical evaluation position (immediately before squad-actions-init), instead of as a side-effect import of the unrelated Squad Actions macro-menu module. The hook-level folding of the patches themselves is F-PAT-001/F-FEA-002 work."
   },
   {
    "id": "F-PRG-006",
@@ -4983,17 +5256,22 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3A",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": true,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-X-001"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ab8e950a1"
+   ],
+   "tests": [
+    "tests/architecture-layer-ratchet.test.mjs",
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Owner ruling D-21: the A-P1 layer model is adopted as a CI ratchet (tools/architecture-census/layers.mjs; P-LAYER-up, baseline 624 upward edges in 110 domain pairs, limits only go down). Remaining upward edges are debt to be removed package by package; the finding closes when the ratchet reaches an owner-accepted floor."
   },
   {
    "id": "F-ACT-011",
@@ -5093,15 +5371,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "336ae13e1"
+   ],
+   "tests": [
+    "tools/architecture-census/check-architecture.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Re-verified: the temptation service and the three dynamic dialog imports already go through DialogPort; CombatUIAdapter no longer imports a chat bridge. The remaining engine->UI edge was combat-feature-panel-renderer.js (a presentation module) which now lives in scripts/sheets/v2/character-sheet/ beside combat-feature-sheet-adapter.js; its only importer (patches/runtime-bugfix-hotfixes-init.js), a sheet comment and the features README were updated. grep finds no import of scripts/ui, scripts/apps or scripts/sheets (absolute or relative) under scripts/engine/combat. Ratchet limit lowered; full local suite 946/946. Not Foundry-tested: confirm the Combat Features panel still renders on the character sheet."
   },
   {
    "id": "F-EQP-002",
@@ -5112,15 +5394,17 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ecb5ccacb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-11-30: proficiency-resolver, talent-identity and ability-relations import canonicalFeatSlug from utils/canonical-ability-identity.js; a static+dynamic import reachability scan shows no weapon-runtime file reaches itself any more. Suite 955/955."
   },
   {
    "id": "F-FEA-009",
@@ -5194,19 +5478,20 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3D",
-   "status": "PARTIALLY_COMPLETE_BLOCKED",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
    "commits": [
-    "f7cda5ec1"
+    "f7cda5ec1",
+    "5f3486b6c"
    ],
    "tests": [
     "tests/sentinel-source-mapper-bounded-cache.test.mjs"
    ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "SentinelSourceMapper cache bounded. The 'duplicated CSS auditor' half is not addressed."
+   "notes": "SentinelSourceMapper cache bounded. The 'duplicated CSS auditor' half is not addressed. || 2026-11-30: duplicate scripts/core/css-auditor.js deleted (no importer anywhere); the sentinel copy is kept. Cache bound was done earlier."
   },
   {
    "id": "F-HOL-009",
@@ -5217,15 +5502,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "3aba394ca"
+   ],
+   "tests": [
+    "tests/holonet-storage-ui-port.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "holonet-storage.js now calls withShellDocumentMutationPort (scripts/utils/ui-ports.js, the existing A-07 port that ShellMutationGuard registers into) instead of importing the guard; with no guard registered the write simply runs. The A-07 ratchet limit was lowered. Full local suite 946/946. Not Foundry-tested (the guard only silences a dev warning)."
   },
   {
    "id": "F-MEN-007",
@@ -5236,7 +5525,7 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -5246,7 +5535,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Re-verified 2026-11-30 against the current tree: SuggestionService no longer imports ShellMutationGuard, BackgroundSuggestionEngine imports buildClassSkillKeySet from scripts/engine/progression/skills/skill-display.js (an engine module), and scripts/engine/mentor/aurebesh-translator.js no longer exists (live importers use scripts/ui/dialogue/aurebesh-translator.js). Nothing under scripts/engine/suggestion imports scripts/ui or scripts/apps."
   },
   {
    "id": "F-PRG-021",
@@ -5278,15 +5567,19 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3M",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "3392e2a33"
+   ],
+   "tests": [
+    "tests/sheet-render-context-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified the six functions (toActionStateLabel, buildActionPips, buildSheetActionEconomyContext, duplicateDataForContext, documentToTemplateData, sanitizeSheetRenderContext) were byte-identical in both sheets and referenced no module-level symbol, then moved them to scripts/sheets/v2/shared/sheet-render-context.js; both sheets import the two they use. ~428 duplicated lines removed. Full local suite 947/947. Not Foundry-tested: open a vehicle sheet and a character/droid/NPC sheet and confirm they render and the action-economy strip shows."
   },
   {
    "id": "F-VEH-005",
@@ -5318,17 +5611,21 @@
    "auditStatus": "confirmed",
    "wave": 5,
    "plannedPhase": "3J",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-UIS-002"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "3392e2a33"
+   ],
+   "tests": [
+    "tests/sheet-render-context-single-owner.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Verified the six functions (toActionStateLabel, buildActionPips, buildSheetActionEconomyContext, duplicateDataForContext, documentToTemplateData, sanitizeSheetRenderContext) were byte-identical in both sheets and referenced no module-level symbol, then moved them to scripts/sheets/v2/shared/sheet-render-context.js; both sheets import the two they use. ~428 duplicated lines removed. Full local suite 947/947. Not Foundry-tested: open a vehicle sheet and a character/droid/NPC sheet and confirm they render and the action-economy strip shows."
   },
   {
    "id": "F-CMB-011",
@@ -5339,17 +5636,21 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "F-CMB-007"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "ca3c795fb"
+   ],
+   "tests": [
+    "tests/combat-ui-hotfix-single-render-registration.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: ApplicationV2 fires render<ClassName> for each class in the chain AND renderApplicationV2, so the extra renderSWSEV2CharacterSheet / renderSWSEDialogV2 registrations made each repair run twice on those apps. Removed; each repair is registered once on renderApplicationV2 and exits on its first guard for every other app. Whether to scope them to specific sheet classes (or delete with F-CMB-007) is a design choice; no measurement of the remaining early-exit cost was possible offline. POST_MERGE_FOUNDRY_ACCEPTANCE: combat tab repairs and hidden-defense scrub still apply on the character sheet and roll dialog."
   },
   {
    "id": "F-EQP-006",
@@ -5360,7 +5661,7 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3I",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
@@ -5368,7 +5669,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 MEASURED (offline Node microbenchmark, 2000 calls each, shimmed items): EncumbranceEngine.calculateEncumbrance costs 4.2 us (20 items), 3.6 us (100 items), 9.6 us (400 items) per call, so the duplicate call per prepare adds under ~10-20 us even for a 400-item inventory. The finding's own rule was 'instrument; change only if measurable'. Not measurable at this scale, and a per-prepare cache would need an explicit invalidation key (items/equipped/quantity/size/Str) that costs more complexity than the work saved, so no change. Real Foundry item collections are slower than the shim array but the cost stays O(items); revisit only if live profiling shows prepare time dominated by it (post-merge acceptance)."
   },
   {
    "id": "F-GAL-006",
@@ -5379,15 +5680,17 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "VERIFIED_NO_CHANGE_NEEDED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01 MEASURED (offline Node, cold import of location-registry-service including the 139 KB seed catalog, 3 runs): 7.6, 8.0, 9.6 ms. One-time per client; the finding's own rule was 'if material'. Not material, so no restructuring. (A browser also fetches the 139 KB file once; a LAN/CDN cost, not a parse cost.) Revisit only if live startup profiling shows otherwise."
   },
   {
    "id": "F-GAM-006",
@@ -5398,15 +5701,19 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "98421a54b"
+   ],
+   "tests": [
+    "tests/game-session-store-writes-serialized.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: the finding's real defect was a lost-update race (one world-setting array, every mutation read-change-write). All GameSessionStore writes (upsert, update, delete, setAll; setSeatStatus/appendLog via update) now run on one per-client queue, with the updater executing inside the queue. Failing-before/passing-after: three overlapping upserts lost two sessions without it. NOT done by design: payload-size measurement and pruning finished sessions (a data-retention policy, owner/UX question) and cross-client locking (settings-backed storage cannot provide it). Disposition for the hypothesis part (payload size): needs a populated live world; recorded for post-merge acceptance."
   },
   {
    "id": "F-HOL-008",
@@ -5436,15 +5743,19 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3K",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "0eb20cb2b"
+   ],
+   "tests": [
+    "tests/suggestion-build-intent-cache-bound.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "SuggestionEngineCoordinator._buildIntentCache is now an LRU capped at BUILD_INTENT_CACHE_LIMIT (64); a hit refreshes recency; clearBuildIntentCache(actorId) unchanged. Not Foundry-tested (the coordinator itself is separately flagged as never initialized, F-MEN-002)."
   },
   {
    "id": "F-ROL-005",
@@ -5455,17 +5766,19 @@
    "auditStatus": "suspected",
    "wave": 5,
    "plannedPhase": "3E",
-   "status": "OPEN",
+   "status": "IMPLEMENTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT"
    ],
-   "commits": [],
+   "commits": [
+    "ca3c795fb"
+   ],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": " || 2026-12-01: investigation found the cache was dead state: TalentBonusCache.get()/set() have NO callers anywhere, so it was never populated, and its key embedded the item/effect count so invalidate() could not find the entry it meant to drop after a create or delete. The class and its four global createItem/deleteItem/updateItem/updateActor hooks (firing on every client for every change) were removed, with the unused exports/imports. Suite green."
   },
   {
    "id": "F-SPC-005",
@@ -5560,7 +5873,7 @@
    "commits": [],
    "tests": [],
    "foundryAcceptance": "NOT_RUN",
-   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A–3N; no change made."
+   "notes": "Phase 2 audit classified this as conformant / legitimate exception / false positive (evidence in the finding register at f734b4d). Not re-verified against current code in 3A\u20133N; no change made."
   },
   {
    "id": "F-GOV-001",
@@ -5679,15 +5992,21 @@
    "auditStatus": "confirmed",
    "wave": 6,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "PARTIALLY_COMPLETE_BLOCKED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "19f130d40",
+    "f1dc94607"
+   ],
+   "tests": [
+    "tests/holonet-emitter-change-diff.test.mjs",
+    "tests/holonet-emitter-owner-behavior.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Fixed: the droid/ship/follower emitters read flattened keys (changes['system.hp']) from Foundry's EXPANDED updateActor diff and never detected a change; they now read either shape through scripts/holonet/emitters/changed-path.js (a drop to 0 HP also counts now; droid actors are recognised by type as the calculators do). NOT fixed: the owner guards use fields nothing else writes (droid `system.ownedBy`, ship `system.attachedTo`; the real owner fields are system.ownedByActorId/ownedByActorName), so those two emitters can still return early at the owner check. Choosing the canonical owner relationship (and the HP schema for ships: system.hp vs system.hull, see HULL-HP) needs a decision/census; not guessed. Offline test only; Foundry acceptance not run. | D-22: droid/ship emitters read system.ownedByActorId only (no legacy fallback), behavior-tested through the real handlers. REMAINING: ship HP source (hp vs hull) and one-client listener gating."
   },
   {
    "id": "F-SPC-002",
@@ -5717,18 +6036,22 @@
    "severity": "medium",
    "category": "unimplemented",
    "title": "No sum-to-pot conservation check for player-pool cashouts",
-   "auditStatus": "suspected",
+   "auditStatus": "confirmed",
    "wave": 6,
    "plannedPhase": "3L",
-   "status": "OPEN",
+   "status": "OFFLINE_TESTED",
    "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "a6398cadc"
+   ],
+   "tests": [
+    "tests/game-escrow-cashout-conservation.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Confirmed: player-pool policy auto-approved any requested amount and settleTableCreditBalances never compared the total with the escrowed pot. Fix: player-pool cashouts whose total exceeds escrow.credits.pot are refused before any policy/payout (status payout-failed, refundable, nothing paid). Upper bound only (no equality rule invented); AI/GM-house sessions keep their GM-approval path. Offline L1 test with failing-before evidence; Foundry acceptance not run."
   },
   {
    "id": "F-MIG-003",
@@ -5739,17 +6062,21 @@
    "auditStatus": "confirmed",
    "wave": 6,
    "plannedPhase": "3D",
-   "status": "OPEN",
-   "ownerDecisionRequired": true,
+   "status": "SUPERSEDED",
+   "ownerDecisionRequired": false,
    "rulesQuestion": false,
    "requiredDecision": null,
    "dependencies": [
     "B-ACT F-ACT-009"
    ],
-   "commits": [],
-   "tests": [],
+   "commits": [
+    "7bc15e568"
+   ],
+   "tests": [
+    "tests/flag-namespace-canonical.test.mjs"
+   ],
    "foundryAcceptance": "NOT_RUN",
-   "notes": ""
+   "notes": "Owner ruling D-22 (clean V2 cutover): no existing worlds, so no flag-namespace migration and no migration registry are needed; packs/data were converted at source (D-4)."
   },
   {
    "id": "F-PRG-019",

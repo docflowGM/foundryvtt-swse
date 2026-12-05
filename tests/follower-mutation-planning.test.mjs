@@ -86,8 +86,8 @@ function makeFollowerMutation(overrides = {}) {
   assert.equal(preflight.actorData.system.isFollower, true);
   assert.equal(preflight.actorData.system.isDroid, false);
   assert.equal(preflight.actorData.system.hp.max, 22);
-  assert.equal(preflight.actorData.flags.swse.follower.ownerId, 'owner-1');
-  assert.equal(preflight.actorData.flags.swse.follower.templateType, 'aggressive');
+  assert.equal(preflight.actorData.flags['foundryvtt-swse'].follower.ownerId, 'owner-1');
+  assert.equal(preflight.actorData.flags['foundryvtt-swse'].follower.templateType, 'aggressive');
   assert.equal(preflight.isDroidFollower, false);
   assert.equal(preflight.fixedProfile, null);
 }
@@ -146,7 +146,7 @@ function makeFollowerMutation(overrides = {}) {
   assert.equal(preflight.actorData.system.race, 'Akk Dog');
   assert.equal(preflight.actorData.system.credits, 0);
   assert.equal(preflight.actorData.system.progression.noStartingCredits, true);
-  assert.equal(preflight.actorData.flags.swse.follower.fixedFollowerProfileId, 'akk-dog-follower');
+  assert.equal(preflight.actorData.flags['foundryvtt-swse'].follower.fixedFollowerProfileId, 'akk-dog-follower');
 }
 
 // --- A missing followerState.abilities is a preflight failure (throws),

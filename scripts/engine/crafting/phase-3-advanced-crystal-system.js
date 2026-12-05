@@ -60,7 +60,7 @@ export class Phase3CrystalSystem {
       await InventoryEngine.setActivated(actor, weapon.id, false, { free: true });
 
       // Optional: Cinematic flicker before light turns off
-      if (weapon.flags?.swse?.emitLight === true) {
+      if (weapon.flags?.['foundryvtt-swse']?.emitLight === true) {
         await LightsaberLightSync.flickerTokenLight(actor, 600);
       } else {
         // Sync light if not emitting (clean state)
@@ -280,7 +280,7 @@ export class Phase3CrystalSystem {
     // }
 
     // Priority 2: Actor flags
-    const flagAlignment = actor.flags?.swse?.alignment;
+    const flagAlignment = actor.flags?.['foundryvtt-swse']?.alignment;
     if (flagAlignment) return flagAlignment.toLowerCase();
 
     // Priority 3: Actor system property

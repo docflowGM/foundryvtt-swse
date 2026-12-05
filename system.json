@@ -100,7 +100,7 @@
     "styles/progression-framework/steps/species-step.css",
     "styles/progression-framework/steps/near-human-builder.css",
     "styles/progression-framework/steps/class-step.css",
-    "styles/progression-framework/steps/l1-survey-step.css",
+    "styles/progression-framework/steps/mentor-survey-step.css",
     "styles/progression-framework/steps/attribute-step.css",
     "styles/progression-framework/steps/attribute-mentor-dialog.css",
     "styles/progression-framework/steps/background-step.css",
@@ -150,6 +150,11 @@
     "styles/apps/gm-holopad-concept-phase2.css",
     "styles/system/atlas-surface.css",
     "styles/system/games-table-unification.css",
+    "styles/system/games-hintaro-table.css",
+    "styles/system/games-sabacc-table.css",
+    "styles/system/games-library-launcher.css",
+    "styles/system/games-pazaak-cards.css",
+    "styles/system/games-pazaak-arcade.css",
     "styles/system/transmission-alchemy-polish.css",
     "styles/system/concept-parity-hardening.css",
     "styles/system/holonet-consolidated.css",
@@ -330,7 +335,7 @@
       "path": "packs/talent-trees-homebrew",
       "system": "foundryvtt-swse",
       "flags": {
-        "swse": {
+        "foundryvtt-swse": {
           "noncanonical": true,
           "homebrew": true
         }
@@ -350,7 +355,7 @@
       "path": "packs/talents-homebrew",
       "system": "foundryvtt-swse",
       "flags": {
-        "swse": {
+        "foundryvtt-swse": {
           "noncanonical": true,
           "homebrew": true
         }

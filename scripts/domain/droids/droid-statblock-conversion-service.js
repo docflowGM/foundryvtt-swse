@@ -51,7 +51,7 @@ function itemsArray(actor) {
 }
 
 function stockAttackWeapons(actor) {
-  return itemsArray(actor).filter(item => item?.flags?.swse?.stockDroidAttack?.sourceStatblock === true);
+  return itemsArray(actor).filter(item => item?.flags?.['foundryvtt-swse']?.stockDroidAttack?.sourceStatblock === true);
 }
 
 /**
@@ -69,7 +69,7 @@ export async function inspectConversion(actor) {
     return { safeToConvert: false, error: 'Not a droid actor', calculationMode: resolution };
   }
 
-  const importState = actor.flags?.swse?.stockDroidImport ?? null;
+  const importState = actor.flags?.['foundryvtt-swse']?.stockDroidImport ?? null;
   const publishedTotals = importState?.publishedTotals ?? null;
 
   const installedResolution = resolveInstalledDroidComponents(actor, {
@@ -80,8 +80,8 @@ export async function inspectConversion(actor) {
   const stockWeapons = stockAttackWeapons(actor).map(item => ({
     id: item.id,
     name: item.name,
-    publishedAttackTotal: item.flags?.swse?.stockDroidAttack?.publishedAttackTotal ?? null,
-    mode: item.flags?.swse?.stockDroidAttack?.mode ?? null,
+    publishedAttackTotal: item.flags?.['foundryvtt-swse']?.stockDroidAttack?.publishedAttackTotal ?? null,
+    mode: item.flags?.['foundryvtt-swse']?.stockDroidAttack?.mode ?? null,
     canMapToOrdinaryWeapon: Boolean(item.system?.damage)
   }));
 
@@ -183,10 +183,10 @@ export async function convertToPlayableDerived(actor, options = {}) {
     const plan = {
       set: {
         'system.droidCalculationMode': DROID_CALCULATION_MODE.PLAYABLE_DERIVED,
-        'flags.swse.stockDroidImport.convertedAt': timestamp,
-        'flags.swse.stockDroidConversion.convertedAt': timestamp,
-        'flags.swse.stockDroidConversion.snapshotTimestamp': snapshot.timestamp,
-        'flags.swse.stockDroidConversion.sourceName': actor.flags?.swse?.stockDroidImport?.sourceName ?? null
+        'flags.foundryvtt-swse.stockDroidImport.convertedAt': timestamp,
+        'flags.foundryvtt-swse.stockDroidConversion.convertedAt': timestamp,
+        'flags.foundryvtt-swse.stockDroidConversion.snapshotTimestamp': snapshot.timestamp,
+        'flags.foundryvtt-swse.stockDroidConversion.sourceName': actor.flags?.['foundryvtt-swse']?.stockDroidImport?.sourceName ?? null
       }
     };
 
@@ -195,7 +195,7 @@ export async function convertToPlayableDerived(actor, options = {}) {
       plan.update = {
         items: stockWeapons.map(item => ({
           _id: item.id,
-          'flags.swse.stockDroidAttack.sourceStatblock': false
+          'flags.foundryvtt-swse.stockDroidAttack.sourceStatblock': false
         }))
       };
     }
@@ -246,7 +246,7 @@ export async function convertToPlayableDerived(actor, options = {}) {
  * too) — this was already a genuine full-actor restore, not a narrow
  * snapshot pointer, so no new rollback mechanism was needed. It confirmed
  * one real gap: `restoreFromSnapshot` never touched `actor.flags` at all,
- * so `flags.swse.stockDroidConversion`'s own record would otherwise keep
+ * so `flags.foundryvtt-swse.stockDroidConversion`'s own record would otherwise keep
  * showing a stale "converted at" timestamp for a droid that this call just
  * put back into stock-statblock mode — cosmetic only (resolveDroidCalculationMode()
  * never reads this flag; only `system.droidCalculationMode`, which IS
@@ -254,7 +254,7 @@ export async function convertToPlayableDerived(actor, options = {}) {
  *
  * PHASE 10 ADDENDUM (P1-7): snapshot restoration is now exact and
  * deletion-aware (see snapshot-service.js), which means restoring flags
- * to their pre-conversion state DELETES `flags.swse.stockDroidConversion`
+ * to their pre-conversion state DELETES `flags.foundryvtt-swse.stockDroidConversion`
  * entirely (it didn't exist before the conversion snapshot was taken).
  * Re-stamping only `rolledBackAt` afterward on a bare object would
  * therefore silently drop `snapshotTimestamp`, breaking a second,
@@ -275,17 +275,17 @@ export async function rollbackConversion(actor) {
   if (!canActOnConversion(actor)) {
     return { success: false, error: 'Only the GM or an owner may roll back this conversion.' };
   }
-  const snapshotTimestamp = actor.flags?.swse?.stockDroidConversion?.snapshotTimestamp;
+  const snapshotTimestamp = actor.flags?.['foundryvtt-swse']?.stockDroidConversion?.snapshotTimestamp;
   if (!Number.isFinite(snapshotTimestamp)) {
     return { success: false, error: 'No conversion snapshot found on this actor — nothing to roll back.' };
   }
-  // Deep-cloned: root restoration mutates `actor.flags.swse.stockDroidConversion`
+  // Deep-cloned: root restoration mutates `actor.flags.foundryvtt-swse.stockDroidConversion`
   // in place (deleting individual leaf keys off the live object) when the
-  // pre-conversion snapshot's `flags.swse` branch already existed with
+  // pre-conversion snapshot's `flags.foundryvtt-swse` branch already existed with
   // other content (e.g. `stockDroidImport`) — a bare reference here would
   // observe itself stripped down to `{}` by the time it's read below.
-  const previousConversionRecord = actor.flags?.swse?.stockDroidConversion
-    ? foundry.utils.deepClone(actor.flags.swse.stockDroidConversion)
+  const previousConversionRecord = actor.flags?.['foundryvtt-swse']?.stockDroidConversion
+    ? foundry.utils.deepClone(actor.flags['foundryvtt-swse'].stockDroidConversion)
     : null;
 
   try {
@@ -299,13 +299,13 @@ export async function rollbackConversion(actor) {
       return { success: false, error: restored.error || 'Conversion snapshot could not be found or restored, or the restore was not identity-exact.' };
     }
     // restoreSnapshotExact() restores flags to their pre-conversion state,
-    // which deletes `flags.swse.stockDroidConversion` outright — reapply
+    // which deletes `flags.foundryvtt-swse.stockDroidConversion` outright — reapply
     // the full previous record (not just a bare new key) with
     // `rolledBackAt` stamped on top so a subsequent rollback attempt can
     // still find `snapshotTimestamp` (see doc comment above).
     await ActorEngine.applyMutationPlan(actor, {
       set: {
-        'flags.swse.stockDroidConversion': {
+        'flags.foundryvtt-swse.stockDroidConversion': {
           ...(previousConversionRecord ?? {}),
           rolledBackAt: Date.now()
         }

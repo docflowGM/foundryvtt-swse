@@ -38,7 +38,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.6,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-turn-and-burn-withdraw',
@@ -67,7 +67,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.61,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-shield-surge',
@@ -96,7 +96,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.62,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-sensor-link',
@@ -125,7 +125,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.63,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-distracting-droid',
@@ -154,7 +154,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.64,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-logic-upgrade-skill-swap',
@@ -183,7 +183,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.65,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-erratic-target',
@@ -212,7 +212,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.66,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-shield-mastery-recharge',
@@ -241,7 +241,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.67,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   },
   {
     _id: 'droid-damage-conversion',
@@ -270,7 +270,7 @@ const DROID_COMBAT_ACTIONS = [
     folder: null,
     sort: 4.68,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, phase: 'droid-combat-feat-pass' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, phase: 'droid-combat-feat-pass' } }
   }
 ];
 

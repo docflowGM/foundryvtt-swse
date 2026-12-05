@@ -1,3 +1,5 @@
+import '../tools/lib/certified-talent-pack-view.mjs'; // D-4: certification test evaluates the certified legacy view of the talent packs
+process.env.NODE_OPTIONS = ((process.env.NODE_OPTIONS ?? '') + ' --import=' + new URL('../tools/lib/certified-talent-pack-view.mjs', import.meta.url).href).trim(); // child verifiers inherit it
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { checkDispositions } from '../tools/check-talent-phase-3d-dispositions.mjs';
@@ -35,7 +37,7 @@ test('Teräs Käsi Basics 222327492c484b4a merges into canonical 67bddb17ae2770f
   const r = rec('222327492c484b4a');
   assert.equal(r.finalDisposition, 'MERGE_DUPLICATE'); assert.equal(r.survivorId, '67bddb17ae2770f3');
   const surv = talents.find(t => t._id === '67bddb17ae2770f3');
-  assert.equal(surv.system.source, 'Threats of the Galaxy'); assert.equal(surv.flags.swse.id, 'swse.talent.teras_kasi_basics');
+  assert.equal(surv.system.source, 'Threats of the Galaxy'); assert.equal(surv.flags['foundryvtt-swse'].id, 'swse.talent.teras_kasi_basics');
   assert.equal(r.referencesToRepoint.actorPackEmbeddedItems.length, 2);
   assert.ok(r.referencesToRepoint.actorPackEmbeddedItems.every(x => x.replacementId === '67bddb17ae2770f3'));
 });

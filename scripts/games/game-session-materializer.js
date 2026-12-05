@@ -32,8 +32,10 @@ function applyGameSpecificInviteDefaults(session = {}) {
   const next = clone(session);
   next.metadata = { ...(next.metadata || {}) };
   if (next.gameId === 'sabacc') {
-    next.metadata.sabaccAnte ??= 10;
-    next.metadata.sabaccPotAnte ??= 5;
+    // The ORSL ruleset defaults to its printed antes (20 / 10); every other table keeps the house defaults.
+    const orslTable = next.metadata.sabaccVariant === 'corellian-spike-orsl-v1.1';
+    next.metadata.sabaccAnte ??= orslTable ? 20 : 10;
+    next.metadata.sabaccPotAnte ??= orslTable ? 10 : 5;
     next.metadata.sabaccHandLimit ??= 0;
     next.metadata.sabaccMarketEnabled ??= true;
     next.metadata.inviteSetup = 'galaxy-corellian-spike';

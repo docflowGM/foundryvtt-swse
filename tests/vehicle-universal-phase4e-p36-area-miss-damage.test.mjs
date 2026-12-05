@@ -18,7 +18,7 @@ class Items extends Map {
   filter(f) { return this.contents.filter(f); } find(f) { return this.contents.find(f); } map(f) { return this.contents.map(f); } some(f) { return this.contents.some(f); }
 }
 const defender = ({ hp = 200, sr = 0, dr = 0, dt = 99 } = {}) => ({
-  id: 'def', name: 'Defender', type: 'vehicle', flags: { swse: {} }, effects: [], items: new Items(), getFlag() { return undefined; }, setFlag: async () => {},
+  id: 'def', name: 'Defender', type: 'vehicle', flags: { 'foundryvtt-swse': {} }, effects: [], items: new Items(), getFlag() { return undefined; }, setFlag: async () => {},
   system: { size: 'medium', hp: { value: hp, max: 200 }, conditionTrack: { current: 0 }, ...(dr ? { damageReduction: dr } : {}),
     derived: { damageThreshold: dt, damage: { threshold: dt, reduction: dr }, hp: { value: hp, max: 200 }, shield: { current: sr, stored: false }, ...(dr ? { damageReduction: { value: dr, highestValue: dr } } : {}) } }
 });
@@ -36,7 +36,7 @@ test.after(() => { ActorEngine.updateActor = realUpdate; });
 async function launcherWorld() {
   world();
   const w = await install('proton-torpedo-launcher');
-  const installId = w.flags.swse.vehicleInstalledWeapon.installId;
+  const installId = w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId;
   const { vehicle, owner } = state();
   assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId, units: 3 })).success, true);
   await VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
@@ -84,11 +84,11 @@ test('SINGLE-TARGET WEAPONS are untouched: a missed laser cannon deals nothing',
 });
 
 test('STOCK: the executable splash groups follow the same rule; their single-target siblings do not', async () => {
-  const groups = actors.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.filter(g => g.executable && g.area).map(g => ({ key: d.flags.swse.canonicalPublication.sourceEntryKey, g })));
+  const groups = actors.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.filter(g => g.executable && g.area).map(g => ({ key: d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey, g })));
   assert.ok(groups.length >= 3, 'the executable ordinary-splash stock groups');
   const key = groups[0].key;
   world();                                    // (sets the globals the stock arming and attack paths read)
-  const doc = actors.find(d => d.flags.swse.canonicalPublication.sourceEntryKey === key);
+  const doc = actors.find(d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key);
   const veh = Object.assign(structuredClone(doc), { id: 'sveh', isOwner: true, items: new Items(), getActiveTokens: () => [tokenAt(0, 0)], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
   let n = 0;
@@ -100,8 +100,8 @@ test('STOCK: the executable splash groups follow the same rule; their single-tar
   ActorEngine.updateActor = async (actor, data) => { for (const [k, val] of Object.entries(data)) setP(actor, k, val); };
   globalThis.game.user.id = 'u1';
   await armStockWeaponsOnCreate(veh, {}, 'u1');
-  const split = veh.items.contents.filter(i => i.flags?.swse?.vehicleStockWeapon);
-  const splash = split.find(i => i.flags.swse.vehicleStockWeapon.groupKey === groups[0].g.groupKey);
+  const split = veh.items.contents.filter(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon);
+  const splash = split.find(i => i.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey === groups[0].g.groupKey);
   assert.ok(splash, 'the splash group is armed');
   const { rollAttack } = await import('../scripts/combat/rolls/attacks.js');
   const { RollEngine } = await import('../scripts/engine/roll-engine.js');
@@ -115,7 +115,7 @@ test('STOCK: the executable splash groups follow the same rule; their single-tar
   assert.equal(miss.isHit, false);
   const d = resolveDamageDisposition(miss.workflowContext);
   assert.deepEqual([d.damageAllowed, d.multiplier], [true, 0.5], `${groups[0].g.label}: half damage on a miss`);
-  const plain = split.find(i => !assessStockWeaponGroups(veh.flags.swse.universalVehicleSource.source).groups.find(g => g.groupKey === i.flags.swse.vehicleStockWeapon.groupKey)?.area);
+  const plain = split.find(i => !assessStockWeaponGroups(veh.flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(g => g.groupKey === i.flags['foundryvtt-swse'].vehicleStockWeapon.groupKey)?.area);
   if (plain) {
     const m2 = await roll(plain, 5);
     if (m2) assert.deepEqual([resolveDamageDisposition(m2.workflowContext).damageAllowed, resolveDamageDisposition(m2.workflowContext).multiplier], [false, 0], 'a single-target group: no damage on a miss');

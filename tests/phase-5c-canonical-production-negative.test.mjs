@@ -38,21 +38,21 @@ fails(F({ 'data/migrations/feat-canonical-aliases.json': jsonPretty((j) => { j.a
 fails(F({ 'data/migrations/feat-canonical-aliases.json': jsonPretty((j) => { j.aliases.pop(); }) }), /alias/, 'missing feat alias');
 // 17 semantic tag drift + identity stamp loss
 fails(F({ 'packs/feats.db': lineEdit((l) => { l[0].system.semanticTags = [...l[0].system.semanticTags, 'melee']; }) }), /semanticTags|differs/, 'feat semantic drift');
-fails(F({ 'packs/feats.db': lineEdit((l) => { delete l[0].flags.swse.canonicalFeat; }) }), /identity stamp|differs/, 'feat identity stamp lost');
+fails(F({ 'packs/feats.db': lineEdit((l) => { delete l[0].flags['foundryvtt-swse'].canonicalFeat; }) }), /identity stamp|differs/, 'feat identity stamp lost');
 // retired derivative id back in the pack
 fails(F({ 'packs/feats.db': lineEdit((l) => [...l, { ...l[0], _id: '2d680cc46a7972da' }]) }), /retired feat|unexpected/, 'retired feat id in pack');
 
 // 7-9 weapons: missing / unexpected / duplicate
 fails(verifyWeapons(mk({ [CANONICAL_WEAPONS]: json((j) => { j.identities.pop(); }) })).errors, /expected 203|missing|unexpected|differs/, 'missing weapon (corpus)');
-fails(W({ 'packs/weapons.db': lineEdit((l) => l.filter((d) => d._id !== l.find((x) => x.flags?.swse?.canonicalWeapon)._id)) }), /missing canonical weapon|differs/, 'missing weapon (pack)');
-fails(W({ 'packs/weapons.db': lineEdit((l) => [...l, { ...l.find((x) => x.flags?.swse?.canonicalWeapon), _id: 'weapon-unexpected-thing' }]) }), /unexpected weapon|differs/, 'unexpected weapon');
-fails(W({ 'packs/weapons.db': lineEdit((l) => [...l, l.find((x) => x.flags?.swse?.canonicalWeapon)]) }), /duplicate _id/, 'duplicate weapon');
+fails(W({ 'packs/weapons.db': lineEdit((l) => l.filter((d) => d._id !== l.find((x) => x.flags?.['foundryvtt-swse']?.canonicalWeapon)._id)) }), /missing canonical weapon|differs/, 'missing weapon (pack)');
+fails(W({ 'packs/weapons.db': lineEdit((l) => [...l, { ...l.find((x) => x.flags?.['foundryvtt-swse']?.canonicalWeapon), _id: 'weapon-unexpected-thing' }]) }), /unexpected weapon|differs/, 'unexpected weapon');
+fails(W({ 'packs/weapons.db': lineEdit((l) => [...l, l.find((x) => x.flags?.['foundryvtt-swse']?.canonicalWeapon)]) }), /duplicate _id/, 'duplicate weapon');
 // 10 non-deterministic weapon id
 fails(W({ [CANONICAL_WEAPONS]: json((j) => { j.identities[0].production.id = 'weapon-not-its-id'; }) }), /differs|missing|unexpected/, 'non-deterministic weapon id');
 // 11 hand-edited weapon pack, 16 compat projection disagreement / identity loss
-fails(W({ 'packs/weapons.db': lineEdit((l) => { const d = l.find((x) => x.flags?.swse?.canonicalWeapon); d.system.damage = '99d99'; }) }), /differs/, 'hand-edited weapon pack / compat projection');
-fails(W({ 'packs/weapons-rifles.db': lineEdit((l) => { delete l[0].flags.swse.canonicalWeapon; }) }), /differs/, 'category pack lost identity');
-fails(W({ 'packs/weapons.db': lineEdit((l) => { const d = l.find((x) => x.flags?.swse?.canonicalWeapon); d.flags.swse.canonicalWeapon.identityKey = 'weapon::wrong'; }) }), /identity stamp|differs/, 'weapon identity stamp changed');
+fails(W({ 'packs/weapons.db': lineEdit((l) => { const d = l.find((x) => x.flags?.['foundryvtt-swse']?.canonicalWeapon); d.system.damage = '99d99'; }) }), /differs/, 'hand-edited weapon pack / compat projection');
+fails(W({ 'packs/weapons-rifles.db': lineEdit((l) => { delete l[0].flags['foundryvtt-swse'].canonicalWeapon; }) }), /differs/, 'category pack lost identity');
+fails(W({ 'packs/weapons.db': lineEdit((l) => { const d = l.find((x) => x.flags?.['foundryvtt-swse']?.canonicalWeapon); d.flags['foundryvtt-swse'].canonicalWeapon.identityKey = 'weapon::wrong'; }) }), /identity stamp|differs/, 'weapon identity stamp changed');
 // 12 registry divergence, 18 registry semantic drift
 fails(W({ 'data/weapons/canonical-weapon-registry.json': json((j) => { j.identities[0].canonicalName = 'Tampered'; }) }), /registry/, 'registry divergence');
 fails(W({ 'data/weapons/canonical-weapon-registry.json': json((j) => { j.identities[0].semantic.tags.finalTags = ['melee']; }) }), /registry/, 'registry semantic drift');
@@ -72,7 +72,7 @@ const featDef = { _id: 'abc', name: 'Fake Feat', type: 'feat', system: { benefit
 assert.ok(domainClassGuardrailViolations('data/class-feats.json', JSON.stringify([featDef])).length, 'feat definitions under a domain class must fail');
 assert.ok(domainClassGuardrailViolations('data/vehicle-weapons.json', JSON.stringify({ weapons: [{ _id: 'w', type: 'weapon', system: { damage: '2d8' } }] })).length, 'weapon definitions under a domain class must fail');
 assert.ok(domainClassGuardrailViolations('data/x.json', JSON.stringify([{ identityKey: 'weapon::blaster', canonicalStats: {} }])).length, 'canonical-only fields must fail');
-assert.ok(domainClassGuardrailViolations('packs/x.db', JSON.stringify({ ...featDef, flags: { swse: { canonicalFeat: { canonicalId: 'abc' } } } })).length, 'a generated stamped document under a domain class must fail');
+assert.ok(domainClassGuardrailViolations('packs/x.db', JSON.stringify({ ...featDef, flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'abc' } } } })).length, 'a generated stamped document under a domain class must fail');
 assert.equal(domainClassGuardrailViolations('packs/npc.db', JSON.stringify({ _id: 'n', type: 'npc', items: [{ type: 'feat', system: {} }] })).length, 0, 'embedded references in actors are legitimate');
 assert.equal(domainClassGuardrailViolations('data/class-feat-list-bindings.json', JSON.stringify({ classes: { soldier: ['abc'] } })).length, 0);
 // 25-26 weapon-valued feat choices: a stale/unresolvable name and an ambiguous name both fail

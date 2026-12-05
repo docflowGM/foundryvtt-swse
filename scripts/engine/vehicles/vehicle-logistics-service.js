@@ -38,11 +38,11 @@ const exclusive = async (vehicle, work) => {
   try { return await work(); } finally { busy.delete(id); }
 };
 
-export const readLogistics = vehicle => vehicle?.flags?.swse?.[LOGISTICS_FLAG] ?? vehicle?.getFlag?.('swse', LOGISTICS_FLAG) ?? null;
+export const readLogistics = vehicle => vehicle?.flags?.['foundryvtt-swse']?.[LOGISTICS_FLAG] ?? vehicle?.getFlag?.('foundryvtt-swse', LOGISTICS_FLAG) ?? null;
 const stateOf = vehicle => { const s = readLogistics(vehicle); return s && L.validateLogistics(s).ok ? s : null; };
 async function write(vehicle, next) {
   authorizeFlagWrite(vehicle.id, LOGISTICS_FLAG, next);
-  try { await ActorEngine.updateActor(vehicle, { [`flags.swse.==${LOGISTICS_FLAG}`]: next }); } finally { clearLedgerWrite(vehicle.id); }
+  try { await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.==${LOGISTICS_FLAG}`]: next }); } finally { clearLedgerWrite(vehicle.id); }
 }
 
 /** The assigned crew ACTORS of a vehicle (synchronous lookup of the recorded crew assignments). */
@@ -132,8 +132,8 @@ export class VehicleLogisticsService {
       let tx;
       try {
         tx = await TransactionEngine.executeAssetCustomizationTransaction({
-          actor: ownerActor, assetActor: vehicle, cost: q.cost, resaleCredit: 0, assetMutationPlan: { set: { [`flags.swse.${LOGISTICS_FLAG}`]: next } },
-          verifyAsset: verifyStoredPaths({ [`flags.swse.${LOGISTICS_FLAG}`]: next }),
+          actor: ownerActor, assetActor: vehicle, cost: q.cost, resaleCredit: 0, assetMutationPlan: { set: { [`flags.foundryvtt-swse.${LOGISTICS_FLAG}`]: next } },
+          verifyAsset: verifyStoredPaths({ [`flags.foundryvtt-swse.${LOGISTICS_FLAG}`]: next }),
           reason: `Buy ${q.days} ${resource === 'fuel' ? 'fuel-day(s)' : 'day(s) of consumables'} for ${vehicle.name}`,
           audit: { kind: `vehicle-${resource}-purchase`, days: q.days, unitPrice: q.unitPrice, occupants: q.occupants ?? null, payerAuthorization: payerAuditRecord(vehicle, ownerActor) }
         });

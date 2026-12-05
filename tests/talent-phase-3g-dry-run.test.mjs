@@ -52,8 +52,8 @@ test('source rulings: four false conditions removed (container dropped), five re
   const sc = rd('data/audits/talent-phase-3g-source-corrections.json'); assert.equal(sc.entries.length, 4); assert.ok(sc.entries.every(e => e.verification.status === 'PDF_VERIFIED' && e.fields.join() === 'prerequisites'));
 });
 test('state-appropriate gate passes: the applied pack verifies exactly (or the dry-run is fresh pre-apply)', () => {
-  const st = spawnSync(process.execPath, ['tools/apply-talent-phase-3g.mjs', '--status'], { encoding: 'utf8' }); const state = (st.stdout + st.stderr).trim().split(' ').pop();
-  const r = spawnSync(process.execPath, ['tools/apply-talent-phase-3g.mjs', ...(state === 'POST_3G' ? ['--verify', '--exact'] : ['--check'])], { encoding: 'utf8' });
+  const st = spawnSync(process.execPath, ['--import', './tools/lib/certified-talent-pack-view.mjs', 'tools/apply-talent-phase-3g.mjs', '--status'], { encoding: 'utf8' }); const state = (st.stdout + st.stderr).trim().split(' ').pop();
+  const r = spawnSync(process.execPath, ['--import', './tools/lib/certified-talent-pack-view.mjs', 'tools/apply-talent-phase-3g.mjs', ...(state === 'POST_3G' ? ['--verify', '--exact'] : ['--check'])], { encoding: 'utf8' });
   assert.equal(r.status, 0, state + ' ' + r.stdout + r.stderr);
 });
 console.log(`talent-phase-3g-dry-run: ${n} checks passed`);

@@ -156,7 +156,6 @@ export async function postControlCard({ controller, target, record, weapon = nul
     }
     holder.push(btn('release', controller, target, 'Release'));
     const held = escapeOptionsFor(target).map((o) => btn('escape', target, controller, `Escape: ${o.label}`, { 'escape-mode': o.mode, 'action-cost': 'standard' }));
-    const { createChatMessage } = await import('/systems/foundryvtt-swse/scripts/core/document-api-v13.js');
     await SWSEChat.postHTML({ speaker: globalThis.ChatMessage?.getSpeaker?.({ actor: controller }) ?? {}, content: `<section class="swse-chat-card swse-weapon-control-card"><h3>${controller?.name ?? 'Wielder'} holds ${target?.name ?? 'the target'}</h3><div class="swse-chat-card__actions">${holder.join('\n')}${held.join('\n')}</div></section>` });
   } catch (_err) { /* the control itself is already in place */ }
 }
@@ -274,10 +273,10 @@ async function performEntitledManeuver(rec, decl, ctx) {
 // ------------------------------------------------------------------------------------------------------------------------------------------------
 
 async function patchControl(target, effect, patch) {
-  const flag = effect?.flags?.swse?.grappleState;
+  const flag = effect?.flags?.['foundryvtt-swse']?.grappleState;
   if (!flag?.control) return null;
   const control = { ...flag.control, ...patch };
-  await ActorEngine.updateEmbeddedDocuments(target, 'ActiveEffect', [{ _id: effect.id, 'flags.swse.grappleState.control': control }], { render: false });
+  await ActorEngine.updateEmbeddedDocuments(target, 'ActiveEffect', [{ _id: effect.id, 'flags.foundryvtt-swse.grappleState.control': control }], { render: false });
   return control;
 }
 

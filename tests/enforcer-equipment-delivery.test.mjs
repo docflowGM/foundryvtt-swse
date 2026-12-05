@@ -47,8 +47,8 @@ test('Enforcer equipment delivery uses source identities, published cost, availa
  assert.equal(plan.next[0].unusedValueCredits,0);
  assert.equal(plan.next[0].deliveredItems.length,2);
  assert.equal(ledger[0].status,'awaiting-equipment-selection');
- assert.equal(plan.add[0].flags.swse.enforcerResources.sourceId,'kit');
- assert.equal(plan.create[0].data.flags.swse.enforcerResources.sourceId,'speeder');
+ assert.equal(plan.add[0].flags['foundryvtt-swse'].enforcerResources.sourceId,'kit');
+ assert.equal(plan.create[0].data.flags['foundryvtt-swse'].enforcerResources.sourceId,'speeder');
 });
 
 test('Enforcer delivery denies unsupported equipment, unknown pricing, overspending, duplicate and replayed claims',()=>{

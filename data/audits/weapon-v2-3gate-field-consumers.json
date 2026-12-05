@@ -38188,7 +38188,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.flags.swse",
+      "fieldPath": "production.flags.foundryvtt-swse",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 13,
@@ -38203,7 +38203,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.flags.swse.attunedBy",
+      "fieldPath": "production.flags.foundryvtt-swse.attunedBy",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 13,
@@ -38218,7 +38218,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.flags.swse.builtAt",
+      "fieldPath": "production.flags.foundryvtt-swse.builtAt",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 13,
@@ -38233,7 +38233,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.flags.swse.builtBy",
+      "fieldPath": "production.flags.foundryvtt-swse.builtBy",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 13,
@@ -39058,7 +39058,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.mergedFrom[].flags.swse",
+      "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 2,
@@ -39073,7 +39073,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.mergedFrom[].flags.swse.attunedBy",
+      "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse.attunedBy",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 2,
@@ -39088,7 +39088,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.mergedFrom[].flags.swse.builtAt",
+      "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse.builtAt",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 2,
@@ -39103,7 +39103,7 @@
       "note": "role derived from the 5B classification [VALIDATION]; not an execution claim"
     },
     {
-      "fieldPath": "production.mergedFrom[].flags.swse.builtBy",
+      "fieldPath": "production.mergedFrom[].flags.foundryvtt-swse.builtBy",
       "namespace": "CANON",
       "ruleId": "canon.production.rest",
       "identityCount": 2,

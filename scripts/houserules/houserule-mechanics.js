@@ -335,7 +335,7 @@ export class HouseruleMechanics {
         const actor = game.actors.get(data.actorId);
         if (actor?.type === 'vehicle') {
           data.flags = foundry.utils.mergeObject(data.flags ?? {}, {
-            swse: { shipBasedInitiative: true }
+            'foundryvtt-swse': { shipBasedInitiative: true }
           });
         }
       } catch (err) {

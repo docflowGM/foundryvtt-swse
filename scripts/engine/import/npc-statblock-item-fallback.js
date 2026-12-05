@@ -246,7 +246,7 @@ export async function hydrateNpcWeaponFromStatblockFallback(itemData, { raw, act
   hydrated.system.tags = [...new Set([...(hydrated.system.tags ?? []), 'statblock', 'printed-override'])];
 
   hydrated.flags = foundry.utils.mergeObject(hydrated.flags ?? {}, {
-    swse: {
+    'foundryvtt-swse': {
       import: {
         sourceAuthority: 'statblock',
         raw,

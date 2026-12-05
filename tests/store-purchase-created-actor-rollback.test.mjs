@@ -111,14 +111,14 @@ const createdActors = () => [...world.values()].filter((a) => a.id !== 'buyer');
 // 4. Plans that create NO world actor keep the existing (non-transactional) path: no extra snapshot cost, unchanged failure reporting.
 {
   reset();
-  const itemOnly = { set: { 'flags.swse.note': 'x' } };
+  const itemOnly = { set: { 'flags.foundryvtt-swse.note': 'x' } };
   stage.failAdd = false;
   const r = await buy(itemOnly);
   assert.equal(r.success, true);
   assert.equal(stage.applyCalls.at(-1).transactional, false, 'item-only purchases do not request the transactional mode');
   assert.equal(stage.applyCalls.at(-1).creates, 0);
   reset(); stage.failAdd = true;
-  const r2 = await buy({ add: { items: [{ name: 'x' }] }, set: { 'flags.swse.note': 'x' } });
+  const r2 = await buy({ add: { items: [{ name: 'x' }] }, set: { 'flags.foundryvtt-swse.note': 'x' } });
   assert.equal(r2.success, false);
   assert.equal(r2.rolledBack, true, 'item-only failure is still rolled back through the purchaser snapshot');
   ok('purchases that create no world actor are unchanged (non-transactional apply, same rollback result)');

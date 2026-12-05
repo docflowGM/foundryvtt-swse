@@ -124,7 +124,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.375Z",
         "detectedPredicates": [
@@ -268,7 +268,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [],
@@ -425,7 +425,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [],
@@ -581,7 +581,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [],
@@ -736,7 +736,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [
@@ -896,7 +896,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [
@@ -1051,7 +1051,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [],
@@ -1208,7 +1208,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.376Z",
         "detectedPredicates": [],
@@ -1364,7 +1364,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [
@@ -1510,7 +1510,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [],
@@ -1655,7 +1655,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [],
@@ -1823,7 +1823,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [
@@ -2000,7 +2000,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [
@@ -2164,7 +2164,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [
@@ -2319,7 +2319,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [
@@ -2454,7 +2454,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.377Z",
         "detectedPredicates": [
@@ -2599,7 +2599,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [],
@@ -2731,7 +2731,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [],
@@ -2900,7 +2900,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [
@@ -3067,7 +3067,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [],
@@ -3223,7 +3223,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [],
@@ -3387,7 +3387,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [
@@ -3545,7 +3545,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [
@@ -3691,7 +3691,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.toughness",
         "featContentRefresh": {
           "source": "swse_feats.json",
@@ -3845,7 +3845,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [],
@@ -3998,7 +3998,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [
@@ -4140,7 +4140,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.378Z",
         "detectedPredicates": [
@@ -4298,7 +4298,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -4422,7 +4422,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -4578,7 +4578,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.skill_focus",
         "requiresImmediateChoice": true,
         "featContentRefresh": {
@@ -4765,7 +4765,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -4912,7 +4912,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -5066,7 +5066,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -5210,7 +5210,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -5389,7 +5389,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -5551,7 +5551,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -5736,7 +5736,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -5885,7 +5885,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -6072,7 +6072,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [
@@ -6232,7 +6232,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -6380,7 +6380,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -6556,7 +6556,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -6714,7 +6714,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.379Z",
         "detectedPredicates": [],
@@ -6885,7 +6885,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -7050,7 +7050,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -7193,7 +7193,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -7361,7 +7361,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -7508,7 +7508,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -7662,7 +7662,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -7805,7 +7805,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -7977,7 +7977,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -8118,7 +8118,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -8284,7 +8284,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -8443,7 +8443,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -8604,7 +8604,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -8751,7 +8751,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -8909,7 +8909,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -9061,7 +9061,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -9214,7 +9214,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -9372,7 +9372,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -9534,7 +9534,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -9683,7 +9683,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -9854,7 +9854,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -9997,7 +9997,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -10144,7 +10144,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -10286,7 +10286,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -10426,7 +10426,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -10589,7 +10589,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -10733,7 +10733,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -10865,7 +10865,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -11028,7 +11028,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -11183,7 +11183,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -11339,7 +11339,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [],
@@ -11502,7 +11502,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.380Z",
         "detectedPredicates": [
@@ -11649,7 +11649,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -11798,7 +11798,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -11957,7 +11957,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -12152,7 +12152,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -12303,7 +12303,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -12453,7 +12453,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -12598,7 +12598,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -12764,7 +12764,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -12919,7 +12919,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -13096,7 +13096,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -13256,7 +13256,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -13411,7 +13411,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -13557,7 +13557,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -13723,7 +13723,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -13861,7 +13861,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -14021,7 +14021,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -14204,7 +14204,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -14382,7 +14382,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -14535,7 +14535,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -14692,7 +14692,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -14852,7 +14852,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -15012,7 +15012,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.dodge",
         "featContentRefresh": {
           "source": "swse_feats.json",
@@ -15163,7 +15163,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -15300,7 +15300,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.keen_scent",
         "canonicalFeat": {
           "canonicalId": "46d70ac7db6872f6",
@@ -15446,7 +15446,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -15616,7 +15616,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -15769,7 +15769,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -15934,7 +15934,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -16093,7 +16093,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -16258,7 +16258,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -16412,7 +16412,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [
@@ -16566,7 +16566,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -16716,7 +16716,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.381Z",
         "detectedPredicates": [],
@@ -16883,7 +16883,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -17031,7 +17031,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -17182,7 +17182,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -17344,7 +17344,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -17521,7 +17521,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -17659,7 +17659,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -17835,7 +17835,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -17986,7 +17986,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -18139,7 +18139,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -18306,7 +18306,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -18468,7 +18468,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -18621,7 +18621,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -18769,7 +18769,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -18939,7 +18939,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -19103,7 +19103,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -19264,7 +19264,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.martial_arts_ii",
         "featContentRefresh": {
           "source": "swse_feats.json",
@@ -19420,7 +19420,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -19586,7 +19586,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -19752,7 +19752,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -19928,7 +19928,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -20104,7 +20104,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -20303,7 +20303,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -20479,7 +20479,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -20649,7 +20649,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -20814,7 +20814,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -20959,7 +20959,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -21129,7 +21129,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -21286,7 +21286,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -21429,7 +21429,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -21605,7 +21605,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -21765,7 +21765,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -21960,7 +21960,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -22125,7 +22125,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -22283,7 +22283,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -22435,7 +22435,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -22613,7 +22613,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [
@@ -22759,7 +22759,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -22915,7 +22915,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.382Z",
         "detectedPredicates": [],
@@ -23101,7 +23101,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -23264,7 +23264,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -23412,7 +23412,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -23567,7 +23567,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -23747,7 +23747,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -23905,7 +23905,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -24053,7 +24053,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -24196,7 +24196,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -24343,7 +24343,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -24475,7 +24475,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -24630,7 +24630,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -24781,7 +24781,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -24927,7 +24927,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -25074,7 +25074,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -25223,7 +25223,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -25391,7 +25391,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -25551,7 +25551,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -25719,7 +25719,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -25873,7 +25873,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -26046,7 +26046,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -26203,7 +26203,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -26362,7 +26362,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -26517,7 +26517,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -26681,7 +26681,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -26834,7 +26834,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -27007,7 +27007,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [
@@ -27170,7 +27170,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -27340,7 +27340,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -27494,7 +27494,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.383Z",
         "detectedPredicates": [],
@@ -27673,7 +27673,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -27865,7 +27865,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -28015,7 +28015,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -28179,7 +28179,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -28339,7 +28339,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -28483,7 +28483,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -28630,7 +28630,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -28800,7 +28800,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -28971,7 +28971,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -29104,7 +29104,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -29271,7 +29271,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -29433,7 +29433,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -29579,7 +29579,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -29730,7 +29730,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -29904,7 +29904,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -30038,7 +30038,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -30194,7 +30194,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.martial_arts_i",
         "featContentRefresh": {
           "source": "swse_feats.json",
@@ -30351,7 +30351,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -30522,7 +30522,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -30692,7 +30692,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -30843,7 +30843,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -31010,7 +31010,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [
@@ -31157,7 +31157,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -31316,7 +31316,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -31464,7 +31464,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -31621,7 +31621,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.improved_damage_threshold",
         "featContentRefresh": {
           "source": "swse_feats.json",
@@ -31779,7 +31779,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.martial_arts_iii",
         "featContentRefresh": {
           "source": "swse_feats.json",
@@ -31935,7 +31935,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -32098,7 +32098,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -32251,7 +32251,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.384Z",
         "detectedPredicates": [],
@@ -32423,7 +32423,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [
@@ -32584,7 +32584,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [
@@ -32737,7 +32737,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [],
@@ -32905,7 +32905,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [],
@@ -33082,7 +33082,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [],
@@ -33230,7 +33230,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [],
@@ -33404,7 +33404,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [
@@ -33579,7 +33579,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [],
@@ -33725,7 +33725,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [],
@@ -33891,7 +33891,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.385Z",
         "detectedPredicates": [
@@ -34041,7 +34041,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -34206,7 +34206,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -34382,7 +34382,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -34540,7 +34540,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -34698,7 +34698,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -34856,7 +34856,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -35011,7 +35011,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -35205,7 +35205,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -35364,7 +35364,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -35516,7 +35516,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -35673,7 +35673,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -35826,7 +35826,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -35964,7 +35964,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -36122,7 +36122,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -36274,7 +36274,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -36428,7 +36428,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -36579,7 +36579,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -36704,7 +36704,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -36868,7 +36868,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -37035,7 +37035,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -37207,7 +37207,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -37360,7 +37360,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -37495,7 +37495,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -37634,7 +37634,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -37808,7 +37808,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -37967,7 +37967,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -38125,7 +38125,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -38279,7 +38279,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -38448,7 +38448,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -38601,7 +38601,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -38772,7 +38772,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -38911,7 +38911,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -39063,7 +39063,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -39215,7 +39215,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -39364,7 +39364,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -39517,7 +39517,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -39683,7 +39683,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -39850,7 +39850,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -40020,7 +40020,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -40174,7 +40174,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [
@@ -40323,7 +40323,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.386Z",
         "detectedPredicates": [],
@@ -40485,7 +40485,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -40641,7 +40641,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -40807,7 +40807,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -40967,7 +40967,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -41086,7 +41086,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -41255,7 +41255,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -41424,7 +41424,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -41556,7 +41556,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -41697,7 +41697,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -41863,7 +41863,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -42036,7 +42036,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -42180,7 +42180,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -42282,7 +42282,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "canonicalFeat": {
           "canonicalId": "c352f81dde5c9dff",
           "identityKey": "feat::the-force-unleashed-campaign-guide::p35::recall",
@@ -42434,7 +42434,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -42597,7 +42597,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -42760,7 +42760,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -42928,7 +42928,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -43034,7 +43034,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "canonicalFeat": {
           "canonicalId": "c9c4130a55761330",
           "identityKey": "feat::scum-and-villainy::p24::staggering-attack",
@@ -43188,7 +43188,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -43344,7 +43344,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -43499,7 +43499,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -43667,7 +43667,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -43820,7 +43820,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -43987,7 +43987,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -44150,7 +44150,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -44322,7 +44322,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -44459,7 +44459,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -44607,7 +44607,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -44766,7 +44766,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -44908,7 +44908,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -45036,7 +45036,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -45177,7 +45177,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -45310,7 +45310,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.bothan_will",
         "canonicalFeat": {
           "canonicalId": "d40dea327376ec90",
@@ -45460,7 +45460,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [
@@ -45639,7 +45639,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -45795,7 +45795,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -45942,7 +45942,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.387Z",
         "detectedPredicates": [],
@@ -46104,7 +46104,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -46284,7 +46284,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -46445,7 +46445,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -46597,7 +46597,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.fast_swimmer",
         "canonicalFeat": {
           "canonicalId": "d874a33284de77e4",
@@ -46724,7 +46724,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -46890,7 +46890,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -47063,7 +47063,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -47209,7 +47209,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -47360,7 +47360,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -47499,7 +47499,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -47651,7 +47651,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -47796,7 +47796,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -47950,7 +47950,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -48070,7 +48070,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -48219,7 +48219,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -48371,7 +48371,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -48530,7 +48530,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -48682,7 +48682,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [
@@ -48857,7 +48857,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49017,7 +49017,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49171,7 +49171,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49321,7 +49321,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49463,7 +49463,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49613,7 +49613,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49765,7 +49765,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -49911,7 +49911,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -50057,7 +50057,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -50209,7 +50209,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -50361,7 +50361,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -50496,7 +50496,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.thick_skin",
         "canonicalFeat": {
           "canonicalId": "e97cc5c5128a55ce",
@@ -50639,7 +50639,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -50802,7 +50802,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -50948,7 +50948,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51100,7 +51100,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51252,7 +51252,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51397,7 +51397,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51546,7 +51546,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51681,7 +51681,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51816,7 +51816,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -51960,7 +51960,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.388Z",
         "detectedPredicates": [],
@@ -52112,7 +52112,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [
@@ -52299,7 +52299,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -52500,7 +52500,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [
@@ -52660,7 +52660,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -52828,7 +52828,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [
@@ -52974,7 +52974,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -53163,7 +53163,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -53341,7 +53341,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -53490,7 +53490,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -53620,7 +53620,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -53790,7 +53790,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.improved_defenses",
         "intrinsicNoChoice": true,
         "featContentRefresh": {
@@ -53941,7 +53941,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -54072,7 +54072,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -54222,7 +54222,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -54378,7 +54378,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -54539,7 +54539,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -54696,7 +54696,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -54868,7 +54868,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [
@@ -55023,7 +55023,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -55172,7 +55172,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "migratedToState": true,
         "migrationDate": "2026-03-08T18:22:17.389Z",
         "detectedPredicates": [],
@@ -55312,7 +55312,7 @@
       "default": 0
     },
     "flags": {
-      "swse": {
+      "foundryvtt-swse": {
         "id": "swse.feat.mobility",
         "featContentRefresh": {
           "source": "swse_feats.json",

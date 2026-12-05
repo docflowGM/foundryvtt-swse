@@ -159,7 +159,7 @@ export class CustomRollEngine {
       whisper: visibility.whisper,
       blind: visibility.blind,
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           rollType: 'custom-roll',
           customRoll: true,
           dc: targetDc,

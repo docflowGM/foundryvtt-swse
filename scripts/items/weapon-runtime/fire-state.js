@@ -76,7 +76,7 @@ const sameCombat = (state, clock) => !!clock && !!state && state.combatId === cl
 /**
  * Is the weapon mechanically ready to fire, and which actions must be paid first?
  * @param {Array} constraints  resolveTemporalConstraints()
- * @param {object|null} state  owned fire state (flags.swse.fireState)
+ * @param {object|null} state  owned fire state (flags.foundryvtt-swse.fireState)
  * @param {{combatId:string, round:number}|null} clock  active combat clock or null
  * @param {{wielderSize?:string, triggeredAbilities?:string[]}} [ctx]
  * @returns {{ready:boolean, blockers:Array, requiredActions:Array, notes:Array}}

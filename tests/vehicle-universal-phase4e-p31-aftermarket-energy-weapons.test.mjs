@@ -67,7 +67,7 @@ function world({ hull = 'fighter', credits = 200000 } = {}) {
   owner = { id: 'owner1', name: 'Owner', isOwner: true, system: { credits }, flags: {}, toObject() { return { system: this.system }; }, getFlag: () => [] };
   Object.assign(globalThis.game, { user: Object.assign(globalThis.game.user ?? {}, { id: 'gm1', isGM: true }), actors: { get: id => ({ owner1: owner, veh1: vehicle })[id], contents: [] }, users: new Map() });
   ActorEngine.applyMutationPlan = async (actor, plan) => {
-    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.swse\.(.+)$/.exec(k); if (m) src.flags.swse[m[1]] = structuredClone(v); }
+    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
   };
   const snaps = new Map();
@@ -82,7 +82,7 @@ const catalogOf = id => new Map([[id, catalogRow(id)]]);
 const key = hull => HULLS[hull];
 const jobs = hull => J.readJobs(src.flags, key(hull)).jobs;
 const ledger = hull => L.readCertifiedInstallations(src.flags, key(hull)).entries;
-const managed = () => items.contents.filter(i => i.flags?.swse?.vehicleInstalledWeapon);
+const managed = () => items.contents.filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon);
 
 /** The published procedure: pay (start), the GM logs the work time, the Mechanics check succeeds, the ledger is sealed and the Item exists. */
 async function buy(id, hull) {
@@ -158,7 +158,7 @@ for (const [id, damage, ep, credits, availability, hull, type] of ROWS) {
 
     // OWNED ITEM: created from the certified specification by the installation itself
     assert.equal(done.weaponItems.success, true, JSON.stringify(done.weaponItems));
-    const weapon = managed().find(i => i.flags.swse.vehicleInstalledWeapon.installId === entry.installId);
+    const weapon = managed().find(i => i.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId === entry.installId);
     assert.ok(weapon, 'the Item exists');
     assert.deepEqual([weapon.name, weapon.system.damage, weapon.system.vehicleMount.arc], [weapons.find(w => w.id === id).name, damage, 'omni']);
     assert.equal(classifyInstalledVehicleWeapon(vehicle, weapon).kind, 'CERTIFIED_INSTALLATION');
@@ -249,6 +249,6 @@ test('purchase integrity: insufficient credits, an uncertified mount and a chang
   const player = await S.startJob({ ownerActor: owner, vehicle, catalogId: 'ion-cannon-light', catalog: catalogOf('ion-cannon-light'), mount: GM_MOUNT });
   assert.ok(player.reasons.includes('WEAPON_MOUNT_UNCERTIFIED')); assert.equal(owner.system.credits, 200000);
   globalThis.game.user.isGM = true;
-  const bad = L.planVehicleInstallation({ record: src.flags.swse.universalVehicleSource.source, flags: { swse: {} }, catalogEntry: { ...catalogRow('ion-cannon-light'), damage: '3d10x2' }, installId: 'x', availableCredits: 1e9, rules, mount: S.normalizeMount(GM_MOUNT, { isGM: true, userId: 'gm1', now: 1 }).mount, nonstandard: false });
+  const bad = L.planVehicleInstallation({ record: src.flags['foundryvtt-swse'].universalVehicleSource.source, flags: { 'foundryvtt-swse': {} }, catalogEntry: { ...catalogRow('ion-cannon-light'), damage: '3d10x2' }, installId: 'x', availableCredits: 1e9, rules, mount: S.normalizeMount(GM_MOUNT, { isGM: true, userId: 'gm1', now: 1 }).mount, nonstandard: false });
   assert.ok(bad.reasons.includes('WEAPON_DAMAGE_DIFFERS_FROM_CERTIFIED_ROW'), 'dropping the printed Ion type from the catalog row is refused, not trusted');
 });

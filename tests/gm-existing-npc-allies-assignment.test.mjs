@@ -53,7 +53,7 @@ const SYSTEM_ID = 'foundryvtt-swse';
 const OK_DERIVATION = { applyFollowerDerivation: async () => true };
 
 function makeFakeActor(overrides = {}) {
-  const flags = { [SYSTEM_ID]: {}, swse: {}, ...(overrides.flags || {}) };
+  const flags = { [SYSTEM_ID]: {}, 'foundryvtt-swse': {}, ...(overrides.flags || {}) };
   const actor = {
     id: 'actor-1', name: 'Test Actor', type: 'npc', uuid: 'Actor.actor-1', isOwner: false,
     system: {}, img: 'icons/x.png', items: [], effects: [],
@@ -344,7 +344,7 @@ function slotsOf(owner) {
   const owner = makeFakeActor({ id: 'owner-1', type: 'character' });
   const npc = makeFakeActor({ id: 'npc-1', type: 'npc' });
   await AllyAssignmentService.assignAsAlly(owner, npc, { source: 'test' });
-  assert.equal(npc.flags.swse?.follower, undefined);
+  assert.equal(npc.flags['foundryvtt-swse']?.follower, undefined);
   assert.equal(npc.system.progression, undefined);
 }
 
@@ -426,8 +426,8 @@ function slotsOf(owner) {
   assert.equal(converted.system.isFollower, true);
   assert.equal(converted.system.progression.isFollower, true);
   assert.ok(converted.system.progression.followerChoices, 'canonical followerChoices must be present, not omitted');
-  assert.equal(converted.flags.swse.follower.isFollower, true);
-  assert.equal(converted.flags.swse.follower.convertedFromExistingNpc, true);
+  assert.equal(converted.flags['foundryvtt-swse'].follower.isFollower, true);
+  assert.equal(converted.flags['foundryvtt-swse'].follower.convertedFromExistingNpc, true);
 }
 
 // 31. The slot receives the target Actor id.
@@ -528,7 +528,7 @@ function slotsOf(owner) {
 // 37. A stock-statblock droid cannot bypass canonical conversion — Convert
 // to Follower is blocked outright rather than partially applied.
 {
-  const stockDroid = { type: 'droid', flags: { swse: { stockDroidImport: { importMode: 'statblock' } } }, system: {} };
+  const stockDroid = { type: 'droid', flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } }, system: {} };
   const gate = evaluateDroidConversionGate(stockDroid);
   assert.equal(gate.blocked, true);
   assert.match(gate.reason, /stock-statblock/);
@@ -536,7 +536,7 @@ function slotsOf(owner) {
   resetFakeActorEngine();
   asGM();
   const owner = makeFakeActor({ id: 'owner-1', type: 'character', flags: { [SYSTEM_ID]: { followerSlots: [{ id: 's1', dependentKind: 'follower', createdActorId: null, templateChoices: ['utility'] }] } } });
-  const droid = makeFakeActor({ id: 'droid-1', type: 'droid', flags: { swse: { stockDroidImport: { importMode: 'statblock' } } } });
+  const droid = makeFakeActor({ id: 'droid-1', type: 'droid', flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } } });
   await assert.rejects(() => AllyAssignmentService.convertToFollower(owner, droid, 's1', { source: 'test', ...OK_DERIVATION }), /stock-statblock/);
   assert.equal(fakeActorEngineCallLog.length, 0, 'a blocked stock-droid conversion must never reach ActorEngine');
 }
@@ -568,7 +568,7 @@ function slotsOf(owner) {
   const owner = makeFakeActor({ id: 'owner-1', type: 'character', flags: { [SYSTEM_ID]: { followerSlots: [{ id: 's1', dependentKind: 'follower', createdActorId: null, templateChoices: ['utility'] }] } } });
   const akkDogNamed = makeFakeActor({ id: 'beast-1', name: 'Akk Dog', type: 'npc', system: { npcProfile: { kind: 'beast' }, race: 'Akk Dog' } });
   const converted = await AllyAssignmentService.convertToFollower(owner, akkDogNamed, 's1', { source: 'test', ...OK_DERIVATION });
-  assert.equal(converted.flags.swse.follower.fixedFollowerProfileId, undefined);
+  assert.equal(converted.flags['foundryvtt-swse'].follower.fixedFollowerProfileId, undefined);
   assert.equal(converted.system.race, 'Akk Dog', 'species must be preserved, not replaced by a fixed profile');
 }
 
@@ -654,13 +654,13 @@ function slotsOf(owner) {
   assert.equal(npc.system.level, 3, 'unrelated pre-existing fields must survive the snapshot restore unchanged');
   assert.equal(npc.system.race, 'Human');
   // buildFlagRestorationPatch deletes each individual new leaf key
-  // (flags.swse.follower.-=isFollower, etc.) but — an inherent limitation
+  // (flags.foundryvtt-swse.follower.-=isFollower, etc.) but — an inherent limitation
   // of dot-path deletion — cannot remove the now-empty parent `follower`
   // object itself when the entire branch was new. This is benign: nothing
   // in the codebase treats an empty `{}` object as "is a follower" (every
   // check tests `isFollower === true`), only the actual leaf values matter.
-  assert.equal(Object.keys(npc.flags.swse.follower || {}).length, 0, 'no follower flag values may remain set after restore');
-  assert.notEqual(npc.flags.swse.follower?.isFollower, true);
+  assert.equal(Object.keys(npc.flags['foundryvtt-swse'].follower || {}).length, 0, 'no follower flag values may remain set after restore');
+  assert.notEqual(npc.flags['foundryvtt-swse'].follower?.isFollower, true);
 }
 
 // 54. Successful conversion produces canonical follower choices (from the
@@ -672,7 +672,7 @@ function slotsOf(owner) {
   const npc = makeFakeActor({ id: 'npc-1', type: 'npc' });
   const converted = await AllyAssignmentService.convertToFollower(owner, npc, 's1', { source: 'test', choices: { templateType: 'aggressive' }, ...OK_DERIVATION });
   assert.equal(converted.system.progression.followerTemplate, 'aggressive');
-  assert.equal(converted.flags.swse.follower.templateType, 'aggressive');
+  assert.equal(converted.flags['foundryvtt-swse'].follower.templateType, 'aggressive');
 }
 
 // 55. Successful conversion appears exactly once in Allies — ownedActors
@@ -821,7 +821,7 @@ function slotsOf(owner) {
   resetFakeActorEngine();
   asGM();
   const owner = makeFakeActor({ id: 'owner-1', type: 'character', flags: { [SYSTEM_ID]: { followerSlots: [{ id: 's1', dependentKind: 'follower', createdActorId: null, templateChoices: ['utility'] }] } } });
-  const stockDroid = makeFakeActor({ id: 'droid-2', type: 'droid', flags: { swse: { stockDroidImport: { importMode: 'statblock' } } } });
+  const stockDroid = makeFakeActor({ id: 'droid-2', type: 'droid', flags: { 'foundryvtt-swse': { stockDroidImport: { importMode: 'statblock' } } } });
   await assert.rejects(() => AllyAssignmentService.convertToFollower(owner, stockDroid, 's1', { source: 'test', ...OK_DERIVATION }), /stock-statblock/);
 }
 

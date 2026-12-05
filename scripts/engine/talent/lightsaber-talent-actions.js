@@ -17,7 +17,7 @@ import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsi
 // seam for the two roll collaborators (a test injects its own; production uses the real roll dialog and skill roll)
 export const LIGHTSABER_TALENT_IO = { showRollModifiersDialog, rollSkillCheck };
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 const BLOCK_DEFLECT_FLAG = 'blockDeflectUseState';
 
 function esc(value) {
@@ -103,7 +103,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Lightsaber Combat Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { lightsaberTalent: true, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { lightsaberTalent: true, ...flags } } });
 }
 
 // Phase 5D-I-C-C: a canonical weapon is a lightsaber by its structured group; the display-name test is the legacy fallback for a weapon with no canonical identity
@@ -235,7 +235,7 @@ async function settleForcePoint(actor, receipt, applied) {
 function protectableAttackEvents(actor, talent) {
   const found = [];
   for (const other of Array.from(game?.actors ?? [])) {
-    const events = other?.getFlag?.(NS, 'outgoingAttackEvents')?.events ?? other?.flags?.swse?.outgoingAttackEvents?.events ?? [];
+    const events = other?.getFlag?.(NS, 'outgoingAttackEvents')?.events ?? other?.flags?.['foundryvtt-swse']?.outgoingAttackEvents?.events ?? [];
     for (const event of events) {
       if (event.state !== 'pending') continue;
       const verdict = verifyAdjacentAllyEvent(actor, { talent, claim: { id: event.id, attackerId: other.id } });
@@ -489,7 +489,7 @@ export class LightsaberTalentActions {
       changes: [{ key: 'system.defenses.reflex.misc', mode: 2, value: String(bonus), priority: 20 }],
       disabled: false,
       duration: { rounds: 1, turns: 1 },
-      flags: { swse: { talentName: 'Lightsaber Defense', deflectionBonus: bonus, expiresStartOfSourceNextTurn: true, requiresActiveLightsaber: true, notFlatFooted: true } }
+      flags: { 'foundryvtt-swse': { talentName: 'Lightsaber Defense', deflectionBonus: bonus, expiresStartOfSourceNextTurn: true, requiresActiveLightsaber: true, notFlatFooted: true } }
     }, { source: 'lightsaber-defense' });
     const shotoMasterNote = hasTalent(actor, 'Shoto Master') ? '<p><strong>Shoto Master:</strong> this may be activated as a Free Action while wielding both a one-handed lightsaber and a light lightsaber/shoto.</p>' : '';
     await postCard(actor, 'Lightsaber Defense', `<p>${esc(actor.name)} gains a +${bonus} deflection bonus to Reflex Defense until the start of their next turn.</p><p>Requires a drawn and ignited lightsaber; the bonus does not apply while Flat-Footed or unaware.</p>${shotoMasterNote}`, { talentName: 'Lightsaber Defense', bonus, shotoMaster: hasTalent(actor, 'Shoto Master') });

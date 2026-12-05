@@ -166,7 +166,7 @@ export function projectVehicleActor(record,pack) {
     system,
     items:[],
     effects:[],
-    flags:{swse:{
+    flags:{'foundryvtt-swse':{
       canonicalPublication:{
         sourceEntryKey:sourceKey,
         sourceBook:record.publication.book,
@@ -208,7 +208,7 @@ export function buildUniversalVehiclePackSources(root=process.cwd()) {
     output.get(pack).push(doc);
   }
   assert(seen.size===429&&ids.size===429&&usedCategories.size===Object.keys(canonical.categoryCounts).length,'record and category coverage');
-  for(const pack of Object.keys(PACKS))output.get(pack).sort((a,b)=>compare(a.flags.swse.canonicalPublication.sourceEntryKey,b.flags.swse.canonicalPublication.sourceEntryKey));
+  for(const pack of Object.keys(PACKS))output.get(pack).sort((a,b)=>compare(a.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey,b.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey));
   const manifest={
     schema:'swse.vehicle.universal.phase4b.actor-source-manifest.v1',
     source:'data/canonical/vehicles/vehicles.json',

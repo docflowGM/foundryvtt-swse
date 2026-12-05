@@ -58,7 +58,7 @@ const lightPower = { type: 'force-power', name: 'Valor', system: { descriptors: 
   check('naming the exact owned copy removes exactly that copy (name match is only the fallback)');
 }
 {
-  const mk = (id, idx, session) => ({ id, type: 'maneuver', name: 'Attack Pattern Delta', system: {}, flags: { swse: { progression: { sourceSession: session, selectionId: 'apd', countIndex: idx } } } });
+  const mk = (id, idx, session) => ({ id, type: 'maneuver', name: 'Attack Pattern Delta', system: {}, flags: { 'foundryvtt-swse': { progression: { sourceSession: session, selectionId: 'apd', countIndex: idx } } } });
   const a = mkActor([mk('old', 0, 'S0'), mk('new0', 0, 'S1'), mk('new1', 1, 'S1')]);
   a.system.starshipManeuverSuite = { maneuvers: [], max: 0 };
   let written = null;
@@ -139,7 +139,7 @@ console.log(`ALL ${n} PASSED`);
   }, { sessionId: 'S9' });
   const surges = out.items.filter(i => i.type === 'force-power' && i.name === 'Surge');
   assert.equal(surges.length, 2, 'two NEW copies even though the actor already owns one');
-  assert.deepEqual(surges.map(i => i.flags.swse.progression.countIndex), [0, 1], 'each copy has its own identity');
+  assert.deepEqual(surges.map(i => i.flags['foundryvtt-swse'].progression.countIndex), [0, 1], 'each copy has its own identity');
   const maneuvers = out.items.filter(i => i.type === 'maneuver');
   assert.equal(maneuvers.length, 1, 'an already-owned maneuver can be added again');
   assert.equal(maneuvers[0].system.discarded, false); assert.equal('spent' in maneuvers[0].system, false);

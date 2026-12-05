@@ -86,7 +86,7 @@ export class ChargenShell extends ProgressionShell {
     }
 
     // Phase 2.7: Detect Beast profile (takes precedence over nonheroic)
-    const isBeastProfile = this.actor.flags?.swse?.beastData ||
+    const isBeastProfile = this.actor.flags?.['foundryvtt-swse']?.beastData ||
                           this.progressionSession?.beastContext?.isBeast ||
                           this.progressionSession?.nonheroicContext?.isBeast === true;
     if (isBeastProfile) {

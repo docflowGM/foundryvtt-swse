@@ -1,7 +1,7 @@
 /**
  * Force Point / Destiny Point ledger operations (3N-AE.4, extracted verbatim from ActorEngine).
  *
- * The ledgers stay single: Force Points use flags.swse.forcePointLedger, Destiny Points the separate flags.swse.destinyPointLedger. These
+ * The ledgers stay single: Force Points use flags.foundryvtt-swse.forcePointLedger, Destiny Points the separate flags.foundryvtt-swse.destinyPointLedger. These
  * functions receive the ActorEngine as `engine` and persist ONLY through engine.updateActor (the unchanged gateway); ActorEngine keeps every
  * public method name as a thin delegate. Per-actor queues and trigger outboxes moved with them (one definition each). No rules changes.
  */
@@ -51,7 +51,7 @@ async function withDestinyPointQueue(actor, operation) {
   }
 }
 
-const destinyLedgerOf = (actor) => actor.getFlag?.('swse', 'destinyPointLedger') ?? actor.flags?.swse?.destinyPointLedger ?? {};
+const destinyLedgerOf = (actor) => actor.getFlag?.('foundryvtt-swse', 'destinyPointLedger') ?? actor.flags?.['foundryvtt-swse']?.destinyPointLedger ?? {};
 
 export async function gainForcePoints(engine, actor, amount = 1) {
     try {
@@ -113,7 +113,7 @@ export async function spendForcePoints(engine, actor, amount = 1, context = {}) 
       const kept = sourceEntries.filter(entry => Number(entry.value ?? 0) > 0);
       const bonusAfter = kept.reduce((sum, entry) => sum + Number(entry.value), 0);
       const normalAfter = normal - decision.normalSpent;
-      const currentLedger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+      const currentLedger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
       const entries = Array.isArray(currentLedger.receipts) ? currentLedger.receipts : [];
       if (entries.some(entry => entry.requestId === requestId)) throw new Error('Duplicate Force Point transaction');
       const receiptId = globalThis.foundry?.utils?.randomID?.() || globalThis.crypto?.randomUUID?.();
@@ -143,7 +143,7 @@ export async function spendForcePoints(engine, actor, amount = 1, context = {}) 
       const ledger = { receipts: retained };
       const update = {
         'system.forcePoints.value': normalAfter,
-        'flags.swse.forcePointLedger': ledger
+        'flags.foundryvtt-swse.forcePointLedger': ledger
       };
       if (debit.length > 0) {
         Object.assign(update, bonusPoolUpdate(actor, {
@@ -165,7 +165,7 @@ export async function spendForcePoints(engine, actor, amount = 1, context = {}) 
   }
 
 export function listUnsettledForcePointReceipts(engine, actor, { inFlight = [] } = {}) {
-    const ledger = actor?.getFlag?.('swse', 'forcePointLedger') ?? actor?.flags?.swse?.forcePointLedger ?? {};
+    const ledger = actor?.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor?.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
     const skip = new Set(inFlight);
     return (Array.isArray(ledger.receipts) ? ledger.receipts : [])
       .filter(r => r?.state === 'committed' && !skip.has(r.receiptId))
@@ -181,7 +181,7 @@ export async function reconcileForcePointReceipt(engine, actor, receiptId, { dec
     if (!actor?.id || !receiptId) throw new Error('Identified actor and receipt id required');
     if (!['finalize', 'rollback'].includes(decision)) throw new Error("decision must be 'finalize' or 'rollback'");
     if (typeof reason !== 'string' || !reason.trim()) throw new Error('A written reason is required to reconcile a receipt');
-    const ledger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+    const ledger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
     const record = (Array.isArray(ledger.receipts) ? ledger.receipts : []).find(r => r.receiptId === receiptId && r.actorId === actor.id);
     if (!record) return { reconciled: false, reason: 'Receipt not found on this actor' };
     if (record.state !== 'committed') return { reconciled: false, reason: `Receipt is already ${record.state}`, state: record.state };
@@ -195,7 +195,7 @@ export async function reconcileForcePointReceipt(engine, actor, receiptId, { dec
 export async function rollbackForcePointSpend(engine, actor, spentReceipt, reconciliation = null) {
     if (!actor?.id || !spentReceipt?.receiptId) throw new Error('Identified actor and Force Point receipt required');
     return withForcePointQueue(actor, async () => {
-      const currentLedger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+      const currentLedger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
       const records = Array.isArray(currentLedger.receipts) ? currentLedger.receipts : [];
       const index = records.findIndex(entry => entry.receiptId === spentReceipt.receiptId && entry.actorId === actor.id);
       if (index < 0 || records[index].state !== 'committed') return { rolledBack: false, reason: 'Receipt missing or already compensated' };
@@ -229,7 +229,7 @@ export async function rollbackForcePointSpend(engine, actor, spentReceipt, recon
       const updatedRecords = records.map((r, i) => i === index ? { ...r, state: 'rolled-back', ...(reconciliation ? { reconciliation } : {}) } : r);
       const update = {
         'system.forcePoints.value': normal + normalRestored,
-        'flags.swse.forcePointLedger': { ...currentLedger, receipts: updatedRecords }
+        'flags.foundryvtt-swse.forcePointLedger': { ...currentLedger, receipts: updatedRecords }
       };
       if (own.bonusEntriesSpent?.length) {
         Object.assign(update, bonusPoolUpdate(actor, {
@@ -250,7 +250,7 @@ export async function finalizeForcePointSpend(engine, actor, spentReceipt, recon
     if (!actor?.id || !spentReceipt?.receiptId) throw new Error('Force Point finalization requires an actor and receipt');
     let firstFinalization = false;
     const outcome = await withForcePointQueue(actor, async () => {
-      const currentLedger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+      const currentLedger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
       const records = Array.isArray(currentLedger.receipts) ? currentLedger.receipts : [];
       const index = records.findIndex(r => r.receiptId === spentReceipt.receiptId && r.actorId === actor.id);
       if (index < 0) return { finalized: false, reason: 'Receipt not found' };
@@ -263,7 +263,7 @@ export async function finalizeForcePointSpend(engine, actor, spentReceipt, recon
         ? { state: 'pending', recordedAt: Date.now() }
         : undefined;
       const updatedRecords = records.map((r, i) => i === index ? { ...r, state: 'finalized', ...(trigger ? { trigger } : {}), ...(reconciliation ? { reconciliation } : {}) } : r);
-      await engine.updateActor(actor, { 'flags.swse.forcePointLedger': { ...currentLedger, receipts: updatedRecords } });
+      await engine.updateActor(actor, { 'flags.foundryvtt-swse.forcePointLedger': { ...currentLedger, receipts: updatedRecords } });
       firstFinalization = Boolean(trigger);
       return { finalized: true, receiptId: spentReceipt.receiptId };
     });
@@ -281,7 +281,7 @@ export async function dispatchForcePointTriggers(engine, actor, { receiptId = nu
     const consumers = forcePointTriggerConsumers();
     const report = { delivered: 0, pending: 0, invalid: 0 };
     if (!consumers.length) return report;
-    const ledger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+    const ledger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
     const rows = (Array.isArray(ledger.receipts) ? ledger.receipts : []).filter(r =>
       r.actorId === actor.id && r.state === 'finalized' && r.trigger?.state === 'pending'
       && (receiptId === null || r.receiptId === receiptId));
@@ -309,12 +309,12 @@ export async function dispatchForcePointTriggers(engine, actor, { receiptId = nu
 export async function ackForcePointTrigger(engine, actor, receiptId, outcome = 'delivered') {
     if (!actor?.id || !receiptId) throw new Error('ackForcePointTrigger requires an actor and receiptId');
     return withForcePointQueue(actor, async () => {
-      const currentLedger = actor.getFlag?.('swse', 'forcePointLedger') ?? actor.flags?.swse?.forcePointLedger ?? {};
+      const currentLedger = actor.getFlag?.('foundryvtt-swse', 'forcePointLedger') ?? actor.flags?.['foundryvtt-swse']?.forcePointLedger ?? {};
       const records = Array.isArray(currentLedger.receipts) ? currentLedger.receipts : [];
       const index = records.findIndex(r => r.receiptId === receiptId && r.actorId === actor.id);
       if (index < 0 || records[index].trigger?.state !== 'pending') return { acked: false };
       const updated = records.map((r, i) => i === index ? { ...r, trigger: { ...r.trigger, state: outcome, ackedAt: Date.now() } } : r);
-      await engine.updateActor(actor, { 'flags.swse.forcePointLedger': { ...currentLedger, receipts: updated } });
+      await engine.updateActor(actor, { 'flags.foundryvtt-swse.forcePointLedger': { ...currentLedger, receipts: updated } });
       return { acked: true, outcome };
     });
   }
@@ -358,7 +358,7 @@ export async function spendDestinyPoints(engine, actor, amount = 1, context = {}
         // The debit and its receipt are ONE write: there is never a spend without a receipt or a receipt without a spend.
         await engine.updateActor(actor, {
           'system.destinyPoints.value': newDP,
-          'flags.swse.destinyPointLedger': { receipts: retained }
+          'flags.foundryvtt-swse.destinyPointLedger': { receipts: retained }
         });
 
         SWSELogger.log(`Destiny points spent: ${actor.name} used ${actualSpent}DP (now: ${newDP})`, {
@@ -387,7 +387,7 @@ export async function rollbackDestinyPointSpend(engine, actor, spentReceipt) {
       const updated = records.map((r, i) => i === index ? { ...r, state: 'rolled-back' } : r);
       await engine.updateActor(actor, {
         'system.destinyPoints.value': current + own.spent,
-        'flags.swse.destinyPointLedger': { ...ledger, receipts: updated }
+        'flags.foundryvtt-swse.destinyPointLedger': { ...ledger, receipts: updated }
       });
       return { rolledBack: true, receiptId: own.receiptId, restored: own.spent };
     });
@@ -405,7 +405,7 @@ export async function finalizeDestinyPointSpend(engine, actor, spentReceipt) {
       if (records[index].state !== 'committed') return { finalized: false, reason: 'Receipt is not pending finalization' };
       const trigger = hasSpendTriggerConsumers('destiny') ? { state: 'pending', recordedAt: Date.now() } : undefined;
       const updated = records.map((r, i) => i === index ? { ...r, state: 'finalized', ...(trigger ? { trigger } : {}) } : r);
-      await engine.updateActor(actor, { 'flags.swse.destinyPointLedger': { ...ledger, receipts: updated } });
+      await engine.updateActor(actor, { 'flags.foundryvtt-swse.destinyPointLedger': { ...ledger, receipts: updated } });
       firstFinalization = Boolean(trigger);
       return { finalized: true, receiptId: spentReceipt.receiptId };
     });
@@ -453,7 +453,7 @@ export async function ackDestinyPointTrigger(engine, actor, receiptId, outcome =
       const index = records.findIndex(r => r.receiptId === receiptId && r.actorId === actor.id);
       if (index < 0 || records[index].trigger?.state !== 'pending') return { acked: false };
       const updated = records.map((r, i) => i === index ? { ...r, trigger: { ...r.trigger, state: outcome, ackedAt: Date.now() } } : r);
-      await engine.updateActor(actor, { 'flags.swse.destinyPointLedger': { ...ledger, receipts: updated } });
+      await engine.updateActor(actor, { 'flags.foundryvtt-swse.destinyPointLedger': { ...ledger, receipts: updated } });
       return { acked: true, outcome };
     });
   }

@@ -24,7 +24,7 @@ const setPath = (o, p, v) => { const parts = p.split('.'); let t = o; for (let i
 
 // ------------------------------------------------------------------------------------------------ 3.1 TX-11: the follower runner honors failure VALUES
 {
-  const { runFollowerMutationTransaction } = await import('/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js');
+  const { runFollowerMutationTransaction } = await import('/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js');
   const log = [];
   const step = (name, commitResult, rollbackResult = undefined) => ({ name, commit: async () => { log.push(`commit:${name}`); return commitResult; }, rollback: async () => { log.push(`rollback:${name}`); return rollbackResult; } });
   // a commit that RETURNS { ok:false } / { success:false } / false is a failed step; earlier steps are rolled back, later ones never run
@@ -49,7 +49,7 @@ const setPath = (o, p, v) => { const parts = p.split('.'); let t = o; for (let i
   const { AllyAssignmentService } = await import('/systems/foundryvtt-swse/scripts/engine/crew/ally-assignment-service.js');
   const { ActorEngine: FakeEngine, resetFakeActorEngine } = await import('./helpers/foundry-shim/fakes/actor-engine.fake.mjs');
   const SYS = 'foundryvtt-swse';
-  const mkActor = (o = {}) => { const a = { id: 'a1', name: 'A', type: 'npc', uuid: 'Actor.a1', isOwner: false, system: {}, img: 'x', items: [], effects: [], ownership: {}, ...o, flags: { [SYS]: {}, swse: {}, ...(o.flags || {}) }, getFlag(sc, k) { return this.flags?.[sc]?.[k]; }, toObject() { return JSON.parse(JSON.stringify({ system: a.system, name: a.name, flags: a.flags, items: a.items, effects: a.effects })); } }; return a; };
+  const mkActor = (o = {}) => { const a = { id: 'a1', name: 'A', type: 'npc', uuid: 'Actor.a1', isOwner: false, system: {}, img: 'x', items: [], effects: [], ownership: {}, ...o, flags: { [SYS]: {}, 'foundryvtt-swse': {}, ...(o.flags || {}) }, getFlag(sc, k) { return this.flags?.[sc]?.[k]; }, toObject() { return JSON.parse(JSON.stringify({ system: a.system, name: a.name, flags: a.flags, items: a.items, effects: a.effects })); } }; return a; };
   const asGM = () => installFoundryShimGlobals({ game: { user: { isGM: true, id: 'gm-1' }, actors: new Map(), users: [] }, CONST: { DOCUMENT_OWNERSHIP_LEVELS: { NONE: 0, LIMITED: 1, OBSERVER: 2, OWNER: 3 } } });
   const failRollbacks = (on) => { const real = FakeEngine.updateActor; FakeEngine.updateActor = async function (actor, data, options) { if (on && String(options?.source ?? '').endsWith(':rollback')) throw new Error('rollback write failed'); return real.call(FakeEngine, actor, data, options); }; return () => { FakeEngine.updateActor = real; }; };
   // assignAsAlly: the third step (ownership grant) fails because no player user exists; the two earlier steps roll back

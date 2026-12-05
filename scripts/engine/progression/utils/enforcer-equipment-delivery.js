@@ -45,7 +45,7 @@ export class EnforcerEquipmentDelivery {
     return withEnforcerResourcesActorLock(actor,async()=>{
       // Read the ledger only INSIDE the shared decision lock.
       const plan=planEnforcerEquipmentDeferral({entries:pendingEnforcerResources(actor),classLevel});
-      await ActorEngine.applyMutationPlan(actor,{set:{'flags.swse.classFeatures.enforcer.resources':plan.entries}},
+      await ActorEngine.applyMutationPlan(actor,{set:{'flags.foundryvtt-swse.classFeatures.enforcer.resources':plan.entries}},
         {source:'EnforcerEquipmentDelivery.defer',transactional:true});
       return plan.current;
     });
@@ -67,7 +67,7 @@ export class EnforcerEquipmentDelivery {
       ownerActor:actor,transactionContext:'enforcer-resources',source:'Enforcer Resources',
     }) : null;
     const set={
-      'flags.swse.classFeatures.enforcer.resources':plan.next,
+      'flags.foundryvtt-swse.classFeatures.enforcer.resources':plan.next,
       ...(links?.set||{}),
     };
     await ActorEngine.applyMutationPlan(actor,{

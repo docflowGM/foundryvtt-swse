@@ -18,7 +18,7 @@ globalThis.fetch = async url => {
   try { const body = readFileSync(path, 'utf8'); return { ok: true, json: async () => JSON.parse(body) }; } catch { return { ok: false }; }
 };
 let n = 0; globalThis.foundry.utils.randomID = () => `id${++n}`;
-const FLAG = 'flags.swse.vehicleDesignProposals';
+const FLAG = 'flags.foundryvtt-swse.vehicleDesignProposals';
 
 const feat = { type: 'feat', name: 'Starship Designer' };
 let designer, calls;
@@ -33,7 +33,7 @@ function world({ asGM = false, hasFeat = true, credits = 1_000_000, keep = false
     // the write must have been authorized for the guard
     assert.equal(L.isLedgerUpdateAllowed('d1', { [FLAG]: ctx.mutationPlan.set[FLAG] }), true, 'projects write authorized');
     calls.push(ctx);
-    designer.flags = { swse: { vehicleDesignProposals: structuredClone(ctx.mutationPlan.set[FLAG]) } };
+    designer.flags = { 'foundryvtt-swse': { vehicleDesignProposals: structuredClone(ctx.mutationPlan.set[FLAG]) } };
     if (ctx.cost) designer.system.credits -= ctx.cost;
     return { success: true, transactionId: 'tx' + calls.length };
   };
@@ -96,8 +96,8 @@ test('design check: refused before the design time (GM included); success after 
   assert.equal(r.outcome, 'SUCCESS'); assert.equal(r.total, 25);
   assert.equal(designer.system.credits, credits, 'no second charge');
   const spec = calls.at(-1).mutationPlan.create.actors[0];
-  assert.equal(spec.data.flags.swse.vehicleConstruction.approval.status, 'APPROVED');
-  assert.equal(spec.data.flags.swse.vehicleConstructionCompletion.mode, 'MECHANICS_CHECK');
+  assert.equal(spec.data.flags['foundryvtt-swse'].vehicleConstruction.approval.status, 'APPROVED');
+  assert.equal(spec.data.flags['foundryvtt-swse'].vehicleConstructionCompletion.mode, 'MECHANICS_CHECK');
   assert.equal(spec.data.system.ownedByActorId, 'd1');
   assert.deepEqual(spec.data.items, []); assert.deepEqual(spec.data.system.weapons, []);
   assert.equal(classifyVehicleActorSource({ ...spec.data, type: 'vehicle' }).kind, 'custom');
@@ -122,8 +122,8 @@ test('a failed design check stops automation (no published consequence); only a 
   const g = await S.gmCompleteConstruction({ designerActor: designer, designId: id, reason: 'second attempt at the table succeeded' });
   assert.equal(g.success, true);
   const spec = calls.at(-1).mutationPlan.create.actors[0];
-  assert.equal(spec.data.flags.swse.vehicleConstructionCompletion.mode, 'GM_ADJUDICATED');
-  assert.equal(spec.data.flags.swse.vehicleConstructionCompletion.reason, 'second attempt at the table succeeded');
+  assert.equal(spec.data.flags['foundryvtt-swse'].vehicleConstructionCompletion.mode, 'GM_ADJUDICATED');
+  assert.equal(spec.data.flags['foundryvtt-swse'].vehicleConstructionCompletion.reason, 'second attempt at the table succeeded');
 });
 
 test('GM may complete immediately with a reason; a player may not', async () => {
@@ -156,7 +156,7 @@ test('fail closed: authority lost, insufficient credits, tampered project, rejec
   world({ asGM: true, credits: 10, keep: true });
   assert.ok((await S.approveDesign({ designerActor: designer, designId: id })).reasons.includes('INSUFFICIENT_CREDITS'));
   // tamper with the stored project: it is ignored and blocks every action
-  designer.flags.swse.vehicleDesignProposals[0].frameId = 'battlecruiser';
+  designer.flags['foundryvtt-swse'].vehicleDesignProposals[0].frameId = 'battlecruiser';
   assert.deepEqual((await S.approveDesign({ designerActor: designer, designId: id })).reasons, ['PROJECT_STORE_CONTAINS_UNVERIFIED_ENTRIES']);
   // a funded project cannot be "rejected" (no refund rule)
   const id2 = await submitAndFund();

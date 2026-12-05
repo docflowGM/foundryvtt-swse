@@ -49,13 +49,13 @@ const { GrappleStateEngine } = await import(
 );
 
 function grabbedEffect(sourceId = 'attacker-1') {
-  return { flags: { swse: { grappleState: { state: 'grabbed', sourceId } } } };
+  return { flags: { 'foundryvtt-swse': { grappleState: { state: 'grabbed', sourceId } } } };
 }
 function grappledEffect(sourceId = 'attacker-1') {
-  return { flags: { swse: { grappleState: { state: 'grappled', sourceId } } } };
+  return { flags: { 'foundryvtt-swse': { grappleState: { state: 'grappled', sourceId } } } };
 }
 function pinnedEffect(sourceId = 'attacker-1') {
-  return { flags: { swse: { grappleState: { state: 'pinned', sourceId } } } };
+  return { flags: { 'foundryvtt-swse': { grappleState: { state: 'pinned', sourceId } } } };
 }
 
 function actorWithEffects(effects) {
@@ -157,7 +157,7 @@ console.log('  [5/6] the penalty is presence-based, not effect-count-based: two 
         derived: { bab: 7 },
         hp: { max: 50, value: 50 }
       },
-      flags: { swse: {} },
+      flags: { 'foundryvtt-swse': {} },
       getRollData: () => ({})
     };
   }
@@ -173,7 +173,7 @@ console.log('  [5/6] the penalty is presence-based, not effect-count-based: two 
     // (scripts/items/weapon-branch-resolver.js) reads is overridden so it
     // sees a normal (non-natural, non-light, non-unarmed) weapon, isolating
     // exactly the variable under test. The virtual unarmed weapon template
-    // also sets flags.swse.unarmed and system.isUnarmed, which the
+    // also sets flags.foundryvtt-swse.unarmed and system.isUnarmed, which the
     // canonical classifier reads directly (more thorough than the old
     // text-only classifier this test was originally written against) --
     // both must be cleared too, or this fixture is still an unarmed strike

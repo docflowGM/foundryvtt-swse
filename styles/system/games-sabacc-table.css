@@ -1,0 +1,83 @@
+/* Sabacc active table layout (S-01/02/05/06/07/09). Scoped to the Sabacc playmat so Pazaak / Hintaro / Dejarik are untouched.
+ * Contract: the playmat is a flex column filling the table body; the felt takes the remaining height and scrolls
+ * internally; the player dock (hand | actions | credits) is a normal flow child that is never clipped or overlaid. */
+.swse-games-table-frame--unified .swse-games-table-playmat--sabacc {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.swse-games-table-playmat--sabacc .swse-sabacc-banner { flex: 0 0 auto; }
+
+.swse-games-table-frame--unified .swse-games-table-playmat--sabacc .swse-sabacc-felt {
+  position: relative;
+  flex: 1 1 0;
+  height: auto;
+  min-height: 190px;
+  overflow: auto;
+}
+
+.swse-games-table-playmat--sabacc .swse-sabacc-seat {
+  width: clamp(170px, 26%, 230px);
+  max-width: 90%;
+}
+
+/* The opponent portrait is a small icon, never its intrinsic size. */
+.swse-games-table-playmat--sabacc .swse-sabacc-seat-card header img,
+.swse-games-table-playmat--sabacc .swse-sabacc-seat-avatar,
+.swse-games-table-playmat--sabacc .swse-sabacc-avatar-glyph {
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
+  flex: 0 0 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.swse-games-table-playmat--sabacc .swse-sabacc-seat-card header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.swse-games-table-playmat--sabacc .swse-sabacc-seat-card header strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swse-games-table-playmat--sabacc .swse-sabacc-seat-cards { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* The house-rule market and table message sit inside the felt and never cover the dock. */
+.swse-games-table-playmat--sabacc .swse-sabacc-market-dock { max-height: 70%; overflow: auto; }
+.swse-games-table-playmat--sabacc .swse-sabacc-table-message { position: absolute; left: 8px; bottom: 8px; transform: none; max-width: 46%; z-index: 3; }
+
+/* Player dock: hand | actions | credits. Always in flow; wraps instead of overflowing. */
+.swse-games-table-frame--unified .swse-games-table-playmat--sabacc .swse-sabacc-player-dock {
+  position: static;
+  flex: 0 0 auto;
+  max-height: 45%;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) minmax(90px, 0.5fr);
+  gap: 10px;
+  align-items: start;
+}
+.swse-games-table-playmat--sabacc .swse-sabacc-private-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.swse-games-table-playmat--sabacc .swse-sabacc-private-card-actions { display: flex; flex-wrap: wrap; gap: 4px; grid-column: 1 / -1; }
+.swse-games-table-playmat--sabacc .swse-sabacc-action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.swse-games-table-playmat--sabacc .swse-sabacc-action-row form { margin: 0; display: flex; gap: 6px; align-items: center; }
+.swse-games-table-playmat--sabacc .swse-sabacc-action-row input[type="number"] { width: 72px; }
+.swse-games-table-playmat--sabacc .swse-sabacc-action-row button { min-height: 36px; min-width: 64px; }
+
+/* The reference and log panels were hidden by the older table-mode rule; show them as a bounded scrolling strip. */
+.swse-games-table-frame--unified .swse-games-table-playmat--sabacc .swse-sabacc-lower-panels { display: block; flex: 0 0 auto; max-height: 18%; overflow: auto; }
+
+@media (max-width: 900px) {
+  .swse-games-table-frame--unified .swse-games-table-playmat--sabacc .swse-sabacc-player-dock { grid-template-columns: minmax(0, 1fr); }
+  .swse-games-table-playmat--sabacc .swse-sabacc-seat { position: static; transform: none; width: auto; margin: 6px; }
+  .swse-games-table-playmat--sabacc .swse-sabacc-table-oval { position: static; transform: none; width: auto; height: auto; min-width: 0; max-width: none; }
+  .swse-games-table-playmat--sabacc .swse-sabacc-market-dock,
+  .swse-games-table-playmat--sabacc .swse-sabacc-table-message { position: static; width: auto; max-width: none; }
+}
+
+/* S-09 results banner: payout line and final standings. */
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__payout,
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__folded { display: block; opacity: 0.85; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings li { display: inline-flex; gap: 6px; align-items: baseline; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings li.is-winner b::before { content: "\2605 "; }
+.swse-games-table-playmat--sabacc .swse-sabacc-banner__standings li.is-tied b::before { content: "= "; }

@@ -30,12 +30,12 @@ const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 let uid = 0;
 const feat = (name, extra = {}) => ({ id: `f${++uid}`, type: 'feat', name, flags: extra.flags ?? {}, system: { ...(extra.system ?? {}) } });
-const canonFeat = (slug) => ({ swse: { canonicalFeat: { identityKey: `feat::saga-edition-core-rulebook::p84::${slug}` } } });
+const canonFeat = (slug) => ({ 'foundryvtt-swse': { canonicalFeat: { identityKey: `feat::saga-edition-core-rulebook::p84::${slug}` } } });
 const choiceFeat = (slug, name, choice) => feat(name, { flags: canonFeat(slug), system: { slug, selectedChoice: choice } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)'];
-const canon = (k) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '3d6', damageType: 'energy', equipped: true, proficient: true } });
+const canon = (k) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '3d6', damageType: 'energy', equipped: true, proficient: true } });
 const makeActor = ({ feats = [], items = [] } = {}) => readyAllDirected({
-  id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+  id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
   items: col([...PROF.map((n) => ({ id: n, type: 'feat', name: n, flags: {}, system: {} })), ...feats, ...items]),
   system: { species: 'Human', size: 'Medium', bab: 6, level: 6, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 0, max: 0 } },
 });

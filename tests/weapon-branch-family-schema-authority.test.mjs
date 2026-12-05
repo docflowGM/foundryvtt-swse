@@ -543,7 +543,7 @@ const bluebolt = {
   ok('Batch 2B correction #2: a branch-only API/macro update cannot be silently overridden by stale family evidence');
 }
 
-// ─── 16. Batch 2B correction #2: weapon-branch-coherence-hotfix.js's real ──
+// ─── 16. Batch 2B correction #2: weapon-branch-write-hooks.js's real ──
 //         preCreateItem/preUpdateItem hooks, exercised through the actual
 //         Hooks.on registration path (not a reimplementation), had the same
 //         flatten-then-normalize defect as the item-sheet save path -- and,
@@ -557,8 +557,8 @@ const bluebolt = {
     Hooks: { on: (name, fn) => { handlers[name] = fn; }, once: () => {}, call: () => {}, callAll: () => {} }
   });
 
-  const { registerWeaponBranchCoherenceHotfix } = await import('/systems/foundryvtt-swse/scripts/patches/weapon-branch-coherence-hotfix.js');
-  const didRegister = registerWeaponBranchCoherenceHotfix();
+  const { registerWeaponBranchWriteHooks } = await import('/systems/foundryvtt-swse/scripts/items/weapon-branch-write-hooks.js');
+  const didRegister = registerWeaponBranchWriteHooks();
   assert.equal(didRegister, true, 'the hotfix must actually register its hooks in this fresh module instance');
   assert.equal(typeof handlers.preCreateItem, 'function', 'preCreateItem hook must be registered');
   assert.equal(typeof handlers.preUpdateItem, 'function', 'preUpdateItem hook must be registered');
@@ -576,7 +576,7 @@ const bluebolt = {
     assert.equal(data.system.meleeOrRanged, 'melee', 'the hook must persist the explicit branch-only update, not revert it');
     assert.notEqual(data.system.proficiency, 'pistols', 'the hook must not leave a stranded ranged-family proficiency after an explicit branch change');
   }
-  ok('weapon-branch-coherence-hotfix.js preUpdateItem: an explicit branch-only update is not overridden by stale family evidence');
+  ok('weapon-branch-write-hooks.js preUpdateItem: an explicit branch-only update is not overridden by stale family evidence');
 
   // 16b. preCreateItem: real pack-shaped materialization (the original
   //      Bluebolt root cause) is still corrected exactly as certified.
@@ -589,7 +589,7 @@ const bluebolt = {
     assert.ok(capturedFields, 'materializing a real pack-shaped ranged weapon must trigger a correction');
     assert.equal(capturedFields.meleeOrRanged, 'ranged', 'materialization must resolve branch from weaponCategory, not the schema-defaulted meleeOrRanged');
   }
-  ok('weapon-branch-coherence-hotfix.js preCreateItem: real pack-shaped materialization still self-corrects (Bluebolt root cause remains fixed)');
+  ok('weapon-branch-write-hooks.js preCreateItem: real pack-shaped materialization still self-corrects (Bluebolt root cause remains fixed)');
 
   // ─── 18. Batch 2B correction #3: preCreateItem attack-attribute/branch ───
   //         provenance. Foundry's DataModel construction merges `data` onto
@@ -602,7 +602,7 @@ const bluebolt = {
   //         default for explicit player input -- the same provenance class
   //         of defect as the original Bluebolt bug, now on attackAttribute
   //         instead of branch. Reuses this same hotfix module instance's
-  //         registered `handlers` (registerWeaponBranchCoherenceHotfix()'s
+  //         registered `handlers` (registerWeaponBranchWriteHooks()'s
   //         module-level singleton guard means it cannot be re-registered
   //         against a second, fresh capture within one process).
 

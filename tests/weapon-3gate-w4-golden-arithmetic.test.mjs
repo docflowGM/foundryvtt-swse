@@ -20,10 +20,10 @@ const { resolveDamageComposition, buildDamageFormula } = await import('/systems/
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (l) => { const a = [...l]; a.get = (id) => a.find((i) => i.id === id); return a; };
 // level 5 hero: half heroic level = floor(5/2) = 2
-const hero = (items, { str = 3, dex = 4 } = {}) => ({ id: 'a1', name: 'Hero', type: 'character', flags: { swse: {} }, effects: [], getFlag() {}, getRollData() { return {}; }, items: col(items),
+const hero = (items, { str = 3, dex = 4 } = {}) => ({ id: 'a1', name: 'Hero', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() {}, getRollData() { return {}; }, items: col(items),
   system: { bab: 5, level: 5, size: 'medium', attributes: { str: ab(str), dex: ab(dex), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } } });
-const weapon = (k, cat) => ({ id: `w-${k}`, name: 'Renamed', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, weaponCategory: cat } });
-const formulaOf = (A, w, profileId, ctx = {}) => buildDamageFormula(resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId }, ...ctx })).replace(/\s/g, '');
+const weapon = (k, cat) => ({ id: `w-${k}`, name: 'Renamed', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, weaponCategory: cat } });
+const formulaOf = (A, w, profileId, ctx = {}) => buildDamageFormula(resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId }, ...ctx })).replace(/\s/g, '');
 
 test('M-01: L5 hero, STR +3, one-handed ordinary non-light melee 2d8 (Vibrosword) -> 2d8 + 2 (half level) + 3 (STR)', () => {
   const w = weapon('weapon-vibrosword', 'melee'); const A = hero([w]);

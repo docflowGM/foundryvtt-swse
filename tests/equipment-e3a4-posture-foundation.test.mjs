@@ -55,7 +55,7 @@ for (const none of [undefined, null, {}, { posture: undefined }, { other: 1 }]) 
 ok('5: missing posture evidence never becomes READIED (or any posture)');
 
 // 6-7 legacy fields
-const legacyDoc = { system: { equipped: true, isEquipped: true, readied: true, active: true, activated: true, equippable: { equipped: true, active: true }, equipStatus: 'equipped', status: 'equipped', state: 'equipped' }, flags: { swse: { equipped: true } } };
+const legacyDoc = { system: { equipped: true, isEquipped: true, readied: true, active: true, activated: true, equippable: { equipped: true, active: true }, equipStatus: 'equipped', status: 'equipped', state: 'equipped' }, flags: { 'foundryvtt-swse': { equipped: true } } };
 {
   const r6 = projectEquipmentPosture({ equipped: true, isEquipped: true, readied: true, equippable: { equipped: true }, equipStatus: 'equipped', status: 'equipped', state: 'equipped' });
   assert.equal(r6.status, S.ABSENT); assert.equal(r6.posture, null);
@@ -95,7 +95,7 @@ const legacyDoc = { system: { equipped: true, isEquipped: true, readied: true, a
 }
 
 // 10-12 occupancy / grip / attack do not grant readiness
-const SABER = rt.shapeOfWeapon({ id: 'x', name: 'Renamed', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: {} }, {});
+const SABER = rt.shapeOfWeapon({ id: 'x', name: 'Renamed', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } }, system: {} }, {});
 const human = resolveEffectiveAnatomy({ actorType: 'character', speciesProfile: { name: 'Human' } });
 const occupancy = resolvePhysicalOccupancy({ anatomy: human, assignments: [{ itemId: 's', purpose: 'wield', appendageIds: ['natural-arm-1'] }] });
 const grip = resolveEquipmentGrips({ occupancy, wielderSize: 'Medium', weapons: [{ itemId: 's', shape: SABER, gripOption: 1 }] });

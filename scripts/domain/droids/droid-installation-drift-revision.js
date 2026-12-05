@@ -46,10 +46,10 @@ function toItemsArray(items) {
  */
 function droidPartItemIdentities(actor) {
   return toItemsArray(actor?.items)
-    .filter(item => item?.system?.droidPartId || item?.flags?.swse?.droidPartId || item?.system?.integrated === true || item?.flags?.swse?.integrated === true)
+    .filter(item => item?.system?.droidPartId || item?.flags?.['foundryvtt-swse']?.droidPartId || item?.system?.integrated === true || item?.flags?.['foundryvtt-swse']?.integrated === true)
     .map(item => ({
       id: item.id ?? item._id ?? null,
-      canonicalId: item.system?.droidPartId ?? item.flags?.swse?.droidPartId ?? null,
+      canonicalId: item.system?.droidPartId ?? item.flags?.['foundryvtt-swse']?.droidPartId ?? null,
       type: item.type ?? null
     }))
     .sort((a, b) => String(a.id).localeCompare(String(b.id)));

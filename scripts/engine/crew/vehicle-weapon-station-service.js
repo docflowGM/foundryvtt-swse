@@ -8,7 +8,8 @@
 
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { VehicleCrewAssignmentService } from "/systems/foundryvtt-swse/scripts/engine/crew/vehicle-crew-assignment-service.js";
-import { resolveWeaponOperatorStation } from "/systems/foundryvtt-swse/scripts/actors/vehicle/weapon-station-mapping.js";
+import { resolveWeaponOperatorStation, stationCanOperateMount } from "/systems/foundryvtt-swse/scripts/actors/vehicle/weapon-station-mapping.js";
+import { sealedOperatorRoleForWeapon } from "/systems/foundryvtt-swse/scripts/actors/vehicle/sealed-operator-role.js";
 import { recordMutationReceipt } from "/systems/foundryvtt-swse/scripts/engine/crew/vehicle-crew-diagnostics-log.js";
 
 function structuredResult({ ok, stationKey = null, mutationReceipt = null, error = null }) {
@@ -34,7 +35,8 @@ export class VehicleWeaponStationService {
     return resolveWeaponOperatorStation({
       stations,
       role: mount?.crewRole || 'gunner',
-      explicitStationKey: mount?.explicitOperatorStation || null
+      explicitStationKey: mount?.explicitOperatorStation || null,
+      certifiedOperatorRole: mount?.certifiedOperatorRole ?? null
     });
   }
 
@@ -55,6 +57,14 @@ export class VehicleWeaponStationService {
       const match = stations.find((station) => station.storageKey === stationKey);
       if (!match) {
         const error = `"${stationKey}" is not a valid crew station on ${vehicle?.name || 'this vehicle'}.`;
+        ui?.notifications?.error?.(error);
+        return structuredResult({ ok: false, error });
+      }
+      // VC-10: the same predicate the sheet selector and the attack preflight use. A certified mount can only be mapped to its sealed role.
+      const owned = mount?.source === 'item' ? vehicle?.items?.get?.(mount.id) : null;
+      const sealedRole = owned ? sealedOperatorRoleForWeapon(vehicle, owned) : null;
+      if (!stationCanOperateMount(match, sealedRole)) {
+        const error = `${mount?.name || 'This weapon'}'s certified mount is operated from the ${sealedRole} station only.`;
         ui?.notifications?.error?.(error);
         return structuredResult({ ok: false, error });
       }

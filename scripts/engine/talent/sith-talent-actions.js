@@ -9,8 +9,9 @@ import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-
 import { getTalentAbilityMod as abilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
+import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -89,7 +90,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Sith Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { sithTalent: true, talentName: title, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { sithTalent: true, talentName: title, ...flags } } });
 }
 
 async function chooseTargetActor(title, fallbackLabel = 'target') {
@@ -190,22 +191,6 @@ function skillTotal(actor, key) {
     if (Number.isFinite(Number(value))) return Number(value);
   }
   return 0;
-}
-
-function forcePointLog(actor, reason) {
-  return Array.isArray(actor?.system?.dspLog) ? [...actor.system.dspLog, { round: game?.combat?.round || 0, reason, timestamp: Date.now() }] : [{ round: game?.combat?.round || 0, reason, timestamp: Date.now() }];
-}
-
-async function increaseDarkSideScore(actor, amount = 1, reason = 'Dark Side talent use') {
-  const delta = Math.max(0, Number(amount) || 0);
-  if (!actor || delta <= 0) return { before: 0, after: 0, delta: 0 };
-  const before = DSPEngine.getValue(actor);
-  const after = DSPEngine.getNextValue(actor, delta);
-  await ActorEngine.updateActor(actor, {
-    'system.darkSide.value': after,
-    'system.dspLog': forcePointLog(actor, reason)
-  }, { meta: { guardKey: 'sith-talent-dark-side-score' } });
-  return { before, after, delta };
 }
 
 function isLightSidePower(power) {
@@ -498,7 +483,7 @@ export class SithTalentActions {
     if (!powerId) return null;
     const power = spent.find(p => p.id === powerId);
     const targetFp = Number(target?.system?.forcePoints?.value ?? 0) || 0;
-    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: power.id, 'system.discarded': false, 'flags.swse.lastRecoverySource': 'drain-force' }], { source: 'drain-force', render: false });
+    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: power.id, 'system.discarded': false, 'flags.foundryvtt-swse.lastRecoverySource': 'drain-force' }], { source: 'drain-force', render: false });
     await ActorEngine.updateActor(target, { 'system.forcePoints.value': Math.max(0, targetFp - 1) }, { source: 'drain-force' });
     await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.drainForce', { encounterId: enc, used: true, recoveredPowerId: power.id, recoveredPowerName: power.name, targetActorId: target.id, usedAt: Date.now() }, { recalc: false });
     return postCard(actor, 'Drain Force', `<p>${esc(actor.name)} reacts after damaging Force-sensitive <strong>${esc(target.name)}</strong>.</p><p><strong>Recovered Force Power:</strong> ${esc(power.name)}.</p><p><strong>${esc(target.name)} Force Points:</strong> ${targetFp} → ${Math.max(0, targetFp - 1)}.</p>`, { targetActorId: target.id, recoveredPowerId: power.id });
@@ -540,7 +525,7 @@ export class SithTalentActions {
       title: 'Sith Alchemy',
       content: '<p>Sith Alchemy crafting automation is deferred until the item/transformation UI exists.</p><p>If the character has just completed an Alchemical Transformation, record the required <strong>+1 Dark Side Score</strong> on the character sheet now?</p>'
     });
-    if (record) dsp = await increaseDarkSideScore(actor, 1, 'Sith Alchemy transformation');
+    if (record) dsp = await increaseDarkSideScore(actor, 1, 'Sith Alchemy transformation', { guardKey: 'sith-talent-dark-side-score' });
     return postCard(actor, 'Sith Alchemy', `<p>Sith Alchemy description and prerequisites are cleaned up, but full Sith Alchemy crafting/transformation automation is intentionally deferred because it needs dedicated item, talisman, armor, weapon, mutation, and trait UI.</p><p>Resolve Sith Amulet, Sith Armor, Sith Talisman, and Sith Weapon creation with the GM until that UI exists.</p>${dsp ? `<p><strong>Dark Side Score:</strong> ${dsp.before} → ${dsp.after}.</p>` : '<p>No Dark Side Score increase was recorded from this card.</p>'}`, { talentName: 'Sith Alchemy', implementationDeferred: true, requiresDedicatedUi: true, darkSideScoreDelta: dsp?.delta ?? 0 });
   }
 
@@ -550,7 +535,7 @@ export class SithTalentActions {
       title: 'Sith Alchemy Specialist',
       content: '<p>Sith Alchemy Specialist trait automation is deferred until the item/trait UI exists.</p><p>If the character has just applied a Sith Alchemy Specialist trait, record the required <strong>+1 Dark Side Score</strong> on the character sheet now?</p>'
     });
-    if (record) dsp = await increaseDarkSideScore(actor, 1, 'Sith Alchemy Specialist trait');
+    if (record) dsp = await increaseDarkSideScore(actor, 1, 'Sith Alchemy Specialist trait', { guardKey: 'sith-talent-dark-side-score' });
     return postCard(actor, 'Sith Alchemy Specialist', `<p>Sith Alchemy Specialist is data-cleaned and surfaced as a manual crafting card. Full trait application is deferred until the Sith Alchemy item/trait UI exists.</p><p>Record the selected object, selected trait, 1 hour work, and Force Point spend with the GM.</p>${dsp ? `<p><strong>Dark Side Score:</strong> ${dsp.before} → ${dsp.after}.</p>` : '<p>No Dark Side Score increase was recorded from this card.</p>'}`, { talentName: 'Sith Alchemy Specialist', implementationDeferred: true, requiresDedicatedUi: true, darkSideScoreDelta: dsp?.delta ?? 0 });
   }
 
@@ -718,7 +703,7 @@ export class SithTalentActions {
       return postCard(actor, 'Stolen Form', `<p>Recorded <strong>${esc(selected)}</strong> as a Stolen Form selection, but the talent document could not be loaded. Add it manually if needed.</p>`, { talentName: selected, manual: true });
     }
     const data = doc.toObject();
-    data.flags = foundry.utils.mergeObject(data.flags ?? {}, { swse: { grantedBy: 'Stolen Form', stolenFormSelection: true, originalTalentId: doc.id, selectedAt: Date.now() } }, { inplace: false, recursive: true });
+    data.flags = foundry.utils.mergeObject(data.flags ?? {}, { 'foundryvtt-swse': { grantedBy: 'Stolen Form', stolenFormSelection: true, originalTalentId: doc.id, selectedAt: Date.now() } }, { inplace: false, recursive: true });
     data.system = foundry.utils.mergeObject(data.system ?? {}, { grantedBy: 'Stolen Form', sourceTalent: 'Stolen Form' }, { inplace: false, recursive: true });
     const created = await ActorEngine.createEmbeddedDocuments(actor, 'Item', [data], { source: 'stolen-form' });
     await ActorEngine.updateActorFlags(actor, NS, `stolenForm.${slug(selected)}`, { talentName: selected, itemId: created?.[0]?.id ?? null, recordedAt: Date.now() }, { recalc: false });

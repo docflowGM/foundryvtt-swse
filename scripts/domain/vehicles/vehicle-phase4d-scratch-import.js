@@ -13,13 +13,13 @@
 import { auditUniversalVehicleActor } from './vehicle-phase4d-runtime-audit.js';
 
 export function assessUniversalVehicleWorldImport(world, source) {
-  const original=source?.flags?.swse?.universalVehicleSource?.source;
-  const stored=world?.flags?.swse?.universalVehicleSource?.source;
+  const original=source?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source;
+  const stored=world?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source;
   const system=world?.system??{};
   const failures=[];
   if(!original?.identity?.sourceEntryKey)failures.push('SOURCE_MISSING');
   else if(stored?.identity?.sourceEntryKey!==original.identity.sourceEntryKey ||
-      world?.flags?.swse?.canonicalPublication?.sourceEntryKey!==original.identity.sourceEntryKey)
+      world?.flags?.['foundryvtt-swse']?.canonicalPublication?.sourceEntryKey!==original.identity.sourceEntryKey)
     failures.push('SOURCE_IDENTITY_LOST');
   if(system.initiative!==original?.abilities?.initiativePrinted)failures.push('NUMERIC_INITIATIVE_LOST');
   if(system.hp?.max!==original?.durability?.hitPoints)failures.push('HULL_LOST');
@@ -35,7 +35,7 @@ export function assessUniversalVehicleWorldImport(world, source) {
   if(!Array.isArray(system.weapons)||system.weapons.length!==0 ||
      Number(world?.items?.size ?? world?.items?.length ?? 0)!==0)
     failures.push('UNAUTHORIZED_INSTALLED_WEAPONS');
-  if(world?.flags?.swse?.canonicalPublication?.foundryStockAttackTrusted!==false)
+  if(world?.flags?.['foundryvtt-swse']?.canonicalPublication?.foundryStockAttackTrusted!==false)
     failures.push('STOCK_ATTACK_TRUST_PROMOTED');
   return {valid:failures.length===0,failures,sourceKey:original?.identity?.sourceEntryKey??null};
 }
@@ -75,7 +75,7 @@ export async function runUniversalVehicleScratchImport({
     created=await actors.create({
       name:'[SWSE PHASE4D SCRATCH] '+sourceKey,
       type:'vehicle',system:{},
-      flags:{swse:{vehiclePhase4dScratch:{sourceKey}}}
+      flags:{'foundryvtt-swse':{vehiclePhase4dScratch:{sourceKey}}}
     });
     if(!created?.id)throw new Error('VEHICLE_PHASE4D_SCRATCH_CREATION_FAILED');
     actorId=created.id;

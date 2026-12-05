@@ -62,6 +62,11 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+/** The Nonheroic class-skill list (single definition; its CONTENT is pending SWSE-NPC-RD-002 and is not changed here). Returns a fresh copy. */
+export function getNonheroicClassSkills() {
+  return [...NONHEROIC_CLASS_SKILLS];
+}
+
 export function isNonheroicClassRef(ref) {
   const candidates = typeof ref === 'object'
     ? [

@@ -132,7 +132,7 @@ export function normalizeTalent(rawTalent, treeMap = null) {
         img: rawTalent.img || 'icons/svg/item-bag.svg',
 
         // Flags (for system extensions)
-        flags: rawTalent.flags?.swse || {}
+        flags: rawTalent.flags?.['foundryvtt-swse'] || {}
 
         // DEPRECATED FIELDS (intentionally ignored)
         // - sys.class: Class eligibility is derived from tree, not stored here

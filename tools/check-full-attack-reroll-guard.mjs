@@ -7,7 +7,7 @@
  * Static check for rolling-system alignment invariants added in Phase 5
  * (docs/audits/rolling-system-alignment-phase-5.md):
  *
- *   1. Only full-attack-message-state.js writes 'flags.swse.attacks' on a
+ *   1. Only full-attack-message-state.js writes 'flags.foundryvtt-swse.attacks' on a
  *      ChatMessage — no other file bypasses the state service to mutate a
  *      combined Full Attack card's per-attack revision state directly.
  *   2. The full-attack reroll handler (meta-resource-feat-resolver.js)
@@ -58,14 +58,14 @@ function walk(dir, out = []) {
 
 const problems = [];
 
-// Invariant 1: only the state service writes 'flags.swse.attacks'.
-const ATTACKS_FLAG_WRITE_PATTERN = /'flags\.swse\.attacks'/;
+// Invariant 1: only the state service writes 'flags.foundryvtt-swse.attacks'.
+const ATTACKS_FLAG_WRITE_PATTERN = /'flags\.foundryvtt-swse\.attacks'/;
 for (const file of walk(SCRIPTS)) {
   const rel = path.relative(ROOT, file).replaceAll(path.sep, '/');
   if (rel === STATE_SERVICE_FILE) continue;
   const text = fs.readFileSync(file, 'utf8');
   if (ATTACKS_FLAG_WRITE_PATTERN.test(text)) {
-    problems.push(`${rel}: writes 'flags.swse.attacks' directly, bypassing full-attack-message-state.js — the state service must be the only writer of combined-card attack-revision state.`);
+    problems.push(`${rel}: writes 'flags.foundryvtt-swse.attacks' directly, bypassing full-attack-message-state.js — the state service must be the only writer of combined-card attack-revision state.`);
   }
 }
 

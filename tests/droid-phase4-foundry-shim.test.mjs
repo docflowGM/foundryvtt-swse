@@ -59,7 +59,7 @@ function stockDroidFixture(overrides = {}) {
       ...overrides.system
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         stockDroidImport: {
           schemaVersion: 2,
           sourceId: 'test-source',
@@ -80,7 +80,7 @@ function stockDroidFixture(overrides = {}) {
       ...overrides.flags
     },
     items: overrides.items ?? [
-      { id: 'w1', _id: 'w1', name: 'Integrated Blaster', system: { integrated: true, attackBonus: 9 }, flags: { swse: { integrated: true, stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'melee', sourceStatblock: true } } } }
+      { id: 'w1', _id: 'w1', name: 'Integrated Blaster', system: { integrated: true, attackBonus: 9 }, flags: { 'foundryvtt-swse': { integrated: true, stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'melee', sourceStatblock: true } } } }
     ],
     isOwner: overrides.isOwner ?? true
   });
@@ -113,8 +113,8 @@ function stockDroidFixture(overrides = {}) {
   assert.equal(result.success, true);
   assert.equal(resolveDroidCalculationMode(actor).mode, DROID_CALCULATION_MODE.PLAYABLE_DERIVED);
   // Stock attack contract neutralized, not deleted.
-  assert.equal(actor.items[0].flags.swse.stockDroidAttack.sourceStatblock, false);
-  assert.equal(actor.items[0].flags.swse.stockDroidAttack.publishedAttackTotal, 9, 'published total kept as history');
+  assert.equal(actor.items[0].flags['foundryvtt-swse'].stockDroidAttack.sourceStatblock, false);
+  assert.equal(actor.items[0].flags['foundryvtt-swse'].stockDroidAttack.publishedAttackTotal, 9, 'published total kept as history');
 }
 
 // ── Test 44: ActorEngine mutation-plan shape is correct ─────────────────────
@@ -139,10 +139,10 @@ function stockDroidFixture(overrides = {}) {
   const rb1 = await rollbackConversion(actor);
   assert.equal(rb1.success, true);
   assert.equal(resolveDroidCalculationMode(actor).mode, DROID_CALCULATION_MODE.STOCK_STATBLOCK);
-  assert.equal(actor.items[0].flags.swse.stockDroidAttack.sourceStatblock, true);
+  assert.equal(actor.items[0].flags['foundryvtt-swse'].stockDroidAttack.sourceStatblock, true);
   assert.equal(actor.items.length, 1);
   // rolledBackAt stamp fixes the confirmed stale-flags gap (see rollbackConversion's doc comment).
-  assert.equal(typeof actor.flags.swse.stockDroidConversion.rolledBackAt, 'number');
+  assert.equal(typeof actor.flags['foundryvtt-swse'].stockDroidConversion.rolledBackAt, 'number');
 
   const rb2 = await rollbackConversion(actor);
   assert.equal(rb2.success, true);
@@ -213,7 +213,7 @@ function stockDroidFixture(overrides = {}) {
   const rolledBack = await rollbackReconciliation(actor);
   assert.equal(rolledBack.success, true);
   assert.equal(actor.system.installedSystems['improved-sensor-package'], undefined, 'ledger entry reverted');
-  assert.equal(typeof actor.flags.swse.stockDroidReconciliation.rolledBackAt, 'number');
+  assert.equal(typeof actor.flags['foundryvtt-swse'].stockDroidReconciliation.rolledBackAt, 'number');
 }
 
 // ── Test 27: repeated reconciliation is idempotent ─────────────────────────
@@ -264,7 +264,7 @@ function stockDroidFixture(overrides = {}) {
       }
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         stockDroidImport: {
           schemaVersion: 2, sourceId: 'x', sourceName: 'Ambiguous Test Droid', importMode: 'statblock', importedAt: 1,
           publishedTotals: { droidSystems: { sensors: [], accessories: [{ name: 'processor', sourceText: 'processor' }] } }

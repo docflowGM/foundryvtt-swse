@@ -25,7 +25,7 @@ const { fake: ActorEngine, restore } = await graftRealForcePointMethods(writer);
 
 const mk = (id, fp = 3) => ({ id, name: id, type: 'character',
   system: { forcePoints: { value: fp, max: 5 }, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 5 } },
-  flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; } });
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; } });
 let flagSets = 0; let flagMode = 'ok';   // ok | reject-not-applied | reject-applied
 const mkVehicle = (over = {}) => {
   const v = { type: 'vehicle', name: 'Ship', flags: {}, system: { hull: { value: 0 }, crewPositions: { pilot: 'p2', engineer: 'e1' } }, ...over };
@@ -38,7 +38,7 @@ const mkVehicle = (over = {}) => {
   };
   return v;
 };
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 // Real HouseRuleService against a stubbed world-settings API (no isEnabled stub): the live setting is re-read at every spend.
 const world = new Map();

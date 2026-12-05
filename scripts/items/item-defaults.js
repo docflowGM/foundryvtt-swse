@@ -708,7 +708,7 @@ export function sanitizeItemSheetUpdate(item, submittedData = {}, form = null) {
   // choice and is recorded as an explicit override (a projected/generated attackAttribute is not).
   if (itemType === 'weapon') {
     const overrideFlags = attackAbilityOverrideFlagsFor(currentSystem.attackAttribute, submittedSystem.attackAttribute);
-    if (overrideFlags) update.flags = { ...(update.flags ?? {}), swse: { ...(update.flags?.swse ?? {}), ...overrideFlags.swse } };
+    if (overrideFlags) update.flags = { ...(update.flags ?? {}), 'foundryvtt-swse': { ...(update.flags?.['foundryvtt-swse'] ?? {}), ...overrideFlags['foundryvtt-swse'] } };
   }
 
   return update;

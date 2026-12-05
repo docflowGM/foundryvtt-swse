@@ -40,12 +40,12 @@ assert.equal(step._computeWealthCreditGrant({ name: 'Noble' }, { class: { name: 
 
 // level-up: preview == builder, and a level already granted is not granted twice
 {
-  const actor = { id: 'a', items: [{ type: 'class', name: 'Noble', system: { classId: 'noble', level: 2 } }, { type: 'talent', name: 'Wealth' }], system: { level: 2 }, flags: { swse: { progressionHistory: {} } } };
+  const actor = { id: 'a', items: [{ type: 'class', name: 'Noble', system: { classId: 'noble', level: 2 } }, { type: 'talent', name: 'Wealth' }], system: { level: 2 }, flags: { 'foundryvtt-swse': { progressionHistory: {} } } };
   const selections = { class: { name: 'Noble' } };
   const direct = ProgressionEconomyPlanBuilder.computeLevelupWealthGrant(actor, selections, { mode: 'levelup', targetLevel: 3 });
   assert.equal(direct, 15000, 'Noble 2 -> 3 with Wealth: lineage levels after level-up x 5,000');
   assert.equal(step._computeLevelupWealthCreditGrant(actor, selections, { name: 'Noble' }, { targetLevel: 3 }), direct, 'preview equals builder');
-  const granted = { ...actor, flags: { swse: { progressionHistory: { 'swse.talent.wealth': { characterLevelsGranted: [3] } } } } };
+  const granted = { ...actor, flags: { 'foundryvtt-swse': { progressionHistory: { 'swse.talent.wealth': { characterLevelsGranted: [3] } } } } };
   assert.equal(ProgressionEconomyPlanBuilder.computeLevelupWealthGrant(granted, selections, { mode: 'levelup', targetLevel: 3 }), 0, 'no duplicate grant for the same character level');
 }
 // one implementation: the finalizer and the summary step carry no copy of the rule

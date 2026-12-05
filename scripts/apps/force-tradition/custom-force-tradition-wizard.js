@@ -100,7 +100,7 @@ function existingCustomTraditions(actor) {
     actor?.system?.customForceTraditions,
     actor?.system?.progression?.customForceTraditions,
     actor?.flags?.['foundryvtt-swse']?.customForceTraditions,
-    actor?.flags?.swse?.customForceTraditions
+    actor?.flags?.['foundryvtt-swse']?.customForceTraditions
   ];
   const out = [];
   const seen = new Set();
@@ -379,7 +379,7 @@ export async function openCustomForceTraditionWizard(actor, { renderSheet = null
     ...asArray(actor?.system?.forceTraditions),
     ...asArray(actor?.system?.progression?.forceTraditions),
     ...asArray(actor?.flags?.['foundryvtt-swse']?.forceTraditions),
-    ...asArray(actor?.flags?.swse?.forceTraditions),
+    ...asArray(actor?.flags?.['foundryvtt-swse']?.forceTraditions),
   ].map(value => typeof value === 'object' ? (value.value || value.id || value.name) : value).filter(Boolean);
   const memberships = Array.from(new Set([...currentMemberships, savedTradition.value]));
 
@@ -390,8 +390,8 @@ export async function openCustomForceTraditionWizard(actor, { renderSheet = null
     'system.progression.forceTraditions': memberships,
     'flags.foundryvtt-swse.customForceTraditions': customTraditions,
     'flags.foundryvtt-swse.forceTraditions': memberships,
-    'flags.swse.customForceTraditions': customTraditions,
-    'flags.swse.forceTraditions': memberships,
+    'flags.foundryvtt-swse.customForceTraditions': customTraditions,
+    'flags.foundryvtt-swse.forceTraditions': memberships,
   }, {
     meta: { guardKey: `custom-force-tradition-${savedTradition.id}` },
     source: 'custom-force-tradition-wizard'

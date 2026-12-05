@@ -52,6 +52,18 @@ export class MinionManager {
     }
   };
 
+  /**
+   * PKG-E3 (F-NPC-002): the owner-side minion flags are written in ONE governed ActorEngine write (they used to be one write per flag). The flags themselves are
+   * unchanged: whether they are needed at all is a pending owner question (AUD-RQ-18, DEFERRED_RULES_REVIEW), so nothing is deleted here.
+   */
+  static async _writeOwnerFlags(owner, { abilities, registry }, source) {
+    const set = {};
+    if (abilities !== undefined) set['flags.foundryvtt-swse.minionTacticalAbilities'] = abilities;
+    if (registry !== undefined) set['flags.foundryvtt-swse.minionTalentRegistry'] = registry;
+    if (!Object.keys(set).length) return;
+    await ActorEngine.applyMutationPlan(owner, { set }, { validate: false, rederive: false, source });
+  }
+
   static isMinionTalent(talentName) {
     return !!this.MINION_TALENTS[talentName];
   }
@@ -81,24 +93,20 @@ export class MinionManager {
     const config = this.MINION_TALENTS[talent?.name];
     if (!owner || !config) return;
 
-    const flags = owner.getFlag('foundryvtt-swse', 'minionTacticalAbilities') || [];
-    if (!flags.includes(talent.name)) {
-      flags.push(talent.name);
-      await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTacticalAbilities', flags, { recalc: false });
-    }
-
-    const registry = owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {};
+    const flags = [...(owner.getFlag('foundryvtt-swse', 'minionTacticalAbilities') || [])];
+    if (!flags.includes(talent.name)) flags.push(talent.name);
+    const registry = { ...(owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {}) };
     registry[talent.name] = {
       benefit: config.benefit,
       description: config.description,
       talentItemId: talent.id,
       updatedAt: Date.now()
     };
-    await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTalentRegistry', registry, { recalc: false });
+    await this._writeOwnerFlags(owner, { abilities: flags, registry }, 'MinionManager.applyTalent');
 
     const minions = options.targetMinion ? [options.targetMinion] : MinionCreator.getMinions(owner);
     for (const minion of minions) {
-      await ActorEngine.updateActorFlags(minion, 'swse', `minionTalentBenefits.${talent.name}`, {
+      await ActorEngine.updateActorFlags(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, {
         ownerId: owner.id,
         talentItemId: talent.id,
         benefit: config.benefit
@@ -114,32 +122,29 @@ export class MinionManager {
     if (!owner || !this.isMinionTalent(talent?.name)) return;
 
     const abilities = owner.getFlag('foundryvtt-swse', 'minionTacticalAbilities') || [];
-    await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTacticalAbilities', abilities.filter(name => name !== talent.name), { recalc: false });
-
-    const registry = owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {};
+    const registry = { ...(owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {}) };
     delete registry[talent.name];
-    await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTalentRegistry', registry, { recalc: false });
+    await this._writeOwnerFlags(owner, { abilities: abilities.filter(name => name !== talent.name), registry }, 'MinionManager.removeTalent');
 
     for (const minion of MinionCreator.getMinions(owner)) {
-      await ActorEngine.unsetActorFlag(minion, 'swse', `minionTalentBenefits.${talent.name}`, { recalc: false });
+      await ActorEngine.unsetActorFlag(minion, 'foundryvtt-swse', `minionTalentBenefits.${talent.name}`, { recalc: false });
     }
   }
 
   static async _removeStaleFlags(owner, ownedNames) {
     const abilities = owner.getFlag('foundryvtt-swse', 'minionTacticalAbilities') || [];
     const next = abilities.filter(name => !this.isMinionTalent(name) || ownedNames.has(name));
-    if (next.length !== abilities.length) {
-      await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTacticalAbilities', next, { recalc: false });
-    }
-
-    const registry = owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {};
-    let changed = false;
+    const registry = { ...(owner.getFlag('foundryvtt-swse', 'minionTalentRegistry') || {}) };
+    let registryChanged = false;
     for (const key of Object.keys(registry)) {
       if (this.isMinionTalent(key) && !ownedNames.has(key)) {
         delete registry[key];
-        changed = true;
+        registryChanged = true;
       }
     }
-    if (changed) await ActorEngine.updateActorFlags(owner, 'foundryvtt-swse', 'minionTalentRegistry', registry, { recalc: false });
+    await this._writeOwnerFlags(owner, {
+      abilities: next.length !== abilities.length ? next : undefined,
+      registry: registryChanged ? registry : undefined
+    }, 'MinionManager.removeStaleFlags');
   }
 }

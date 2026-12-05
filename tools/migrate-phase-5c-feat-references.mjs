@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Phase 5C one-time (idempotent) feat reference migration. Retired feat ids come ONLY from data/canonical/feats.json:
 //   - the 6 implementation derivatives -> canonical Weapon Proficiency (ecc2471ac96ec2d4) + explicit choice
-//     (embedded actor items keep their display name; their sourceId points at the canonical feat and flags.swse.choices.weaponProficiency
+//     (embedded actor items keep their display name; their sourceId points at the canonical feat and flags.foundryvtt-swse.choices.weaponProficiency
 //      carries the group; class feat id lists are remapped and de-duplicated)
 //   - the 33 noncanonical records -> references removed
 // `--check` reports dangling retired ids outside the alias map / audits / docs and exits non-zero if any remain.
@@ -62,7 +62,7 @@ function migratePack(name) {
         if (!t) { stats.embeddedDropped++; continue; }
         const choice = RET.get(m[2]).choice;
         it.flags.core.sourceId = `${m[1]}${t}`;
-        it.flags.swse = { ...(it.flags.swse ?? {}), choices: { ...(it.flags.swse?.choices ?? {}), weaponProficiency: { group: choice.value } } };
+        it.flags['foundryvtt-swse'] = { ...(it.flags['foundryvtt-swse'] ?? {}), choices: { ...(it.flags['foundryvtt-swse']?.choices ?? {}), weaponProficiency: { group: choice.value } } };
         stats.embeddedMigrated++;
       }
       items.push(it);

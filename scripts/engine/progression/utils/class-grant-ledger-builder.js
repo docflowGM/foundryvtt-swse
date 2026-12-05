@@ -266,15 +266,15 @@ function getPrimitiveSuppressionProfile(pendingState = {}, actor = null) {
   const explicit = [
     ...(Array.isArray(rules.suppressedClassProficiencies) ? rules.suppressedClassProficiencies : []),
     ...(Array.isArray(pendingState.suppressedClassProficiencies) ? pendingState.suppressedClassProficiencies : []),
-    ...(Array.isArray(actor?.flags?.swse?.suppressedClassProficiencies) ? actor.flags.swse.suppressedClassProficiencies : []),
+    ...(Array.isArray(actor?.flags?.['foundryvtt-swse']?.suppressedClassProficiencies) ? actor.flags['foundryvtt-swse'].suppressedClassProficiencies : []),
   ];
 
   const traitIds = [
     ...(Array.isArray(context?.traits) ? context.traits.map(t => t?.id || t?.name) : []),
-    ...(Array.isArray(actor?.flags?.swse?.speciesTraitIds) ? actor.flags.swse.speciesTraitIds : []),
+    ...(Array.isArray(actor?.flags?.['foundryvtt-swse']?.speciesTraitIds) ? actor.flags['foundryvtt-swse'].speciesTraitIds : []),
   ].map(value => String(value || '').toLowerCase());
 
-  const isPrimitive = !!(rules.primitive || pendingState.primitiveSpecies || actor?.flags?.swse?.primitiveSpecies || traitIds.includes('primitive'));
+  const isPrimitive = !!(rules.primitive || pendingState.primitiveSpecies || actor?.flags?.['foundryvtt-swse']?.primitiveSpecies || traitIds.includes('primitive'));
   if (isPrimitive && explicit.length === 0) {
     explicit.push(
       'Weapon Proficiency (Heavy Weapons)',

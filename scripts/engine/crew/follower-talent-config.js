@@ -129,7 +129,7 @@ function _resolveTreeId(context = null) {
   return context.treeId
     || context.talentTreeId
     || context.system?.treeId
-    || context.flags?.swse?.treeId
+    || context.flags?.['foundryvtt-swse']?.treeId
     || null;
 }
 
@@ -147,4 +147,23 @@ export function getFollowerFixedProfile(nameOrConfig, context = null) {
     ? getFollowerTalentConfig(nameOrConfig, context)
     : nameOrConfig;
   return cfg?.fixedFollowerProfile || null;
+}
+
+/** PKG-E1: annotate a registry entry for a follower-granting talent (repeatable up to its config max). Registered on TalentRegistry by initializeFollowerHooks(). */
+export function decorateFollowerTalentEntry(entry) {
+  if (!entry) return entry;
+  const cfg = getFollowerTalentConfig(entry.name, entry);
+  if (!cfg) return entry;
+
+  entry.system ??= {};
+  entry.system.followerGrantingTalent = true;
+  entry.system.followerMaxCount = Number(cfg.maxCount ?? 0);
+  if (cfg.repeatable === true || Number(cfg.maxCount ?? 0) > 1) {
+    entry.repeatable = true;
+    entry.system.repeatable = true;
+    entry.system.canRepeat = true;
+    entry.system.allowDuplicates = true;
+  }
+  if (!entry.description && cfg.description) entry.description = cfg.description;
+  return entry;
 }

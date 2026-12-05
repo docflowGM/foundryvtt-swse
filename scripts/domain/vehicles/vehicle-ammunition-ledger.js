@@ -181,7 +181,7 @@ export function validateLedger(ledger, family) {
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // AFTERMARKET launchers (WE-L1). The installation itself is sealed in the installation ledger; its ammunition ledger is kept on the
-// VEHICLE under a guarded flag keyed by installId (flags.swse.vehicleAmmunition), so it outlives the owned Item, can be written in the
+// VEHICLE under a guarded flag keyed by installId (flags.foundryvtt-swse.vehicleAmmunition), so it outlives the owned Item, can be written in the
 // same transaction as the credits that paid for it, and cannot be refilled by deleting the Item. Nothing printed in a source gives a
 // payload for an aftermarket launcher: its payload is exactly what was BOUGHT (the sum of paid purchases), and ammunition bought
 // arrives in RESERVE; moving it into the launcher is the GM reload operation (V-P6C-06: no reload action cost is invented).

@@ -18,7 +18,7 @@ test('PARSE: printed seats and printed automated operators; anything else is not
 
 test('CORPUS: every group with an alternative or automated operator carries it; none is guessed', () => {
   let alt = 0, auto = 0;
-  for (const d of actors) for (const g of assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups) {
+  for (const d of actors) for (const g of assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups) {
     if (g.operatorStations) { alt++; assert.ok(g.operatorStations.length > 1 && g.operatorStations[0] === g.operator, g.groupKey); }
     if (g.automatedOperator) { auto++; assert.equal(g.operator, 'gunner'); assert.equal(g.battery, undefined); }
   }

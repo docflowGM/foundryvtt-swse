@@ -4,7 +4,7 @@ import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
 // Phase 5D-I-D-B5 -- stock configuration (hasFoldingStock, retractableStockOptional). Every weapon is a PRODUCTION PACK RECORD under a deliberately WRONG name.
-// Stock position is OWNED state (flags.swse.fireState.stock) written through the existing FireStateStore.setStockState; extending / folding is the
+// Stock position is OWNED state (flags.foundryvtt-swse.fireState.stock) written through the existing FireStateStore.setStockState; extending / folding is the
 // published Move action paid through the action economy; the canonical definition is never mutated.
 
 globalThis.window = globalThis.window || {};
@@ -33,7 +33,7 @@ const prod = (k, name = 'Zxq Renamed Thing') => { const d = packs.get(idOf(k)); 
 const setPath = (o, path, v) => { const ks = path.split('.'); let t = o; for (const k of ks.slice(0, -1)) t = (t[k] ??= {}); t[ks.at(-1)] = v; };
 const mkActor = (items) => {
   const col = [...items]; col.get = (id) => col.find((i) => i.id === id);
-  const actor = { id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, items: col, system: {}, getFlag() { return undefined; } };
+  const actor = { id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, items: col, system: {}, getFlag() { return undefined; } };
   for (const w of items) w.actor = actor;
   return actor;
 };
@@ -42,7 +42,7 @@ let writes = 0;
 ActorEngine.updateOwnedItems = async (actor, updates) => { for (const u of updates) { const item = actor.items.get(u._id); for (const [k, v] of Object.entries(u)) if (k !== '_id') setPath(item, k, v); writes += 1; } return updates.map((u) => actor.items.get(u._id)).filter(Boolean); };   // resolves with the documents it changed, as Foundry does
 ActionEconomyConsumption.spend = async (actor, type) => { spent.push(type); return { allowed: true, committed: true, rollback: async () => { spent.pop(); } }; };
 const reset = () => { spent.length = 0; writes = 0; };
-const stockOf = (w) => w.flags?.swse?.fireState?.stock;
+const stockOf = (w) => w.flags?.['foundryvtt-swse']?.fireState?.stock;
 
 // 1. the carried facts really are what the ledger says
 {

@@ -88,7 +88,7 @@ const FOLLOWER_MUTATION_SERVICE_FILES = [
   'scripts/apps/follower-creator.js',
   'scripts/apps/follower-manager.js',
   'scripts/apps/progression-framework/follower-shell.js',
-  'scripts/apps/progression-framework/adapters/follower-mutation-transaction.js',
+  'scripts/engine/followers/follower-mutation-transaction.js',
   'scripts/apps/progression-framework/adapters/follower-deriver.js',
   'scripts/apps/progression-framework/adapters/follower-advancer.js',
   'scripts/apps/progression-framework/adapters/follower-session-seeder.js'

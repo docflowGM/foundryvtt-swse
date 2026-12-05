@@ -13,7 +13,7 @@ const stock = { _id: 'npc-r2', name: 'R2 Unit', type: 'droid', system: { HP: 10,
 const plan = DroidFactory.buildMutationPlan({ droidActor: stock, name: 'Bought R2' });
 const data = plan.create.actors[0].data;
 assert.equal(data.system.droidCalculationMode, 'stock-statblock', 'purchased stock droid is in stock-statblock mode');
-assert.equal(data.flags?.swse?.stockDroidImport?.importMode, 'statblock');
+assert.equal(data.flags?.['foundryvtt-swse']?.stockDroidImport?.importMode, 'statblock');
 assert.equal(data._id, undefined);
 
 const original = StockDroidNormalizer.normalizeStockDroidRecord;

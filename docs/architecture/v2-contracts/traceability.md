@@ -46,7 +46,7 @@ Level A invariants trace to probes (see `A-global-invariants.md`). Domain requir
 | R-CLS-06 | `classes` | `scripts/engine/progression/utils/nonheroic-class-model.js :: NONHEROIC_CLASS_MODEL` | reachable-static | 0 | 2 | 371 |
 | R-CLS-07 ⚠ | `classes` | `scripts/data/prestige-prerequisites.js :: PRESTIGE_PREREQUISITES` | reachable-static | 0 | 0 | 364 |
 | R-CLS-08 ⚠ | `classes` | `scripts/data/class-tag-metadata.js :: CLASS_TAG_METADATA` | reachable-static | 0 | 0 | 371 |
-| R-CLS-09 | `classes` | `scripts/engine/prestige/identity-engine.js :: IdentityEngine` | reachable-static | 0 | 3 | 55 |
+| R-CLS-09 | `classes` | `scripts/engine/suggestion/identity/identity-engine.js :: IdentityEngine` | reachable-static | 0 | 3 | 55 |
 | R-CMB-01 | `combat` | `scripts/combat/rolls/attacks.js :: rollAttack` | reachable-static | 1 | 52 | 353 |
 | R-CMB-02 | `combat` | `scripts/engine/combat/combat-roll-math.js :: resolveAttackBonus` | reachable-static | 0 | 42 | 353 |
 | R-CMB-03 | `combat` | `scripts/engine/combat/combat-roll-math.js :: resolveDamageBonus/resolveCriticalMultiplier` | reachable-static | 0 | 42 | 353 |
@@ -124,7 +124,7 @@ Level A invariants trace to probes (see `A-global-invariants.md`). Domain requir
 | R-FRC-09 | `force` | `scripts/engine/force/force-executor.js :: ForceExecutor.executeForcePower` | reachable-static | 1 | 4 | 353 |
 | R-FRC-10 ⚠ | `force` | `scripts/infrastructure/hooks/force-power-hooks.js :: (module)` | reachable-static | 0 | 0 | 0 |
 | R-FRC-11 ⚠ | `force` | `scripts/engine/registries/force-registry.js :: ForceRegistry` | reachable-static | 0 | 0 | 364 |
-| R-FRC-12 | `force` | `scripts/apps/force-alchemy/force-alchemy-mechanics-service.js :: applyResourceCosts` | reachable-static | 1 | 2 | 8 |
+| R-FRC-12 | `force` | `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js :: applyResourceCosts` | reachable-static | 1 | 2 | 8 |
 | R-FRC-13 ⚠ | `force` | `scripts/apps/force-tradition/force-tradition-picker.js :: registerForceTraditionPickerHooks` | reachable-static | 0 | 0 | 0 |
 | R-FRC-14 | `force` | `scripts/engine/force/force-power-resolution-schema.js :: getForcePowerResolution` | test-only-import | 1 | 1 | 1 |
 | R-FRC-15 ⚠ | `force` | `scripts/engine/force/force-suite-runtime-repairs.js :: registerForceSuiteRuntimeRepairs` | reachable-static | 0 | 0 | 0 |

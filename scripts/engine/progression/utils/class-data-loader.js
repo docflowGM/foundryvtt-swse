@@ -15,6 +15,7 @@
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { normalizeClass } from "/systems/foundryvtt-swse/scripts/data/class-normalizer.js";
 import { adaptClassForLoaderCompatibility } from "/systems/foundryvtt-swse/scripts/data/adapters/ClassModelAdapters.js";
+import { getNonheroicClassSkills } from "/systems/foundryvtt-swse/scripts/engine/progression/utils/nonheroic-class-model.js";
 import { ClassesRegistry } from "/systems/foundryvtt-swse/scripts/engine/registries/classes-registry.js";
 
 /** @type {Map<string, Object>|null} */
@@ -45,7 +46,7 @@ function _buildNonheroicClassFallback() {
     hitDie: 4,
     babProgression: 'slow',
     trainedSkills: 1,
-    classSkills: [],
+    classSkills: getNonheroicClassSkills(),
     defenses: { fortitude: 0, reflex: 0, will: 0 },
     forceSensitive: false,
     grantsForcePoints: false,
@@ -60,7 +61,7 @@ function _buildNonheroicClassFallback() {
       hitDie: 4,
       babProgression: 'slow',
       trainedSkills: 1,
-      classSkills: [],
+      classSkills: getNonheroicClassSkills(),
       defenses: { fortitude: 0, reflex: 0, will: 0 },
       forceSensitive: false,
       grantsForcePoints: false,

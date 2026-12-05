@@ -6,7 +6,7 @@ import { buildUniversalVehiclePackSources } from '../tools/build-universal-vehic
 import { getPublishedDerivedBase, getEffectiveVehicleDerived, claimsPublishedSource } from '../scripts/domain/vehicles/vehicle-published-derived.js';
 
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 const byKey = key => actors.find(a => a.system.vehicleSourceEntryKey === key);
 
@@ -61,7 +61,7 @@ test('a damaged vehicle recomputes the same printed totals (no drift across repe
 
 test('unverifiable record (digest mismatch) is ignored; legacy fields apply', () => {
   const a = structuredClone(byKey(XW));
-  a.flags.swse.universalVehicleSource.source.durability.damageThreshold = 999;
+  a.flags['foundryvtt-swse'].universalVehicleSource.source.durability.damageThreshold = 999;
   assert.equal(getPublishedDerivedBase(a), null);
   const d = derive(a);
   assert.equal(d.damageThreshold, a.system.damageThreshold);

@@ -26,9 +26,9 @@ const rerollBody = resolver.slice(
   resolver.indexOf('static async resolveAttackRerollButton('),
   resolver.indexOf('static getTemporaryDefenseRules(')
 );
-assert.match(rerollBody, /'flags\.swse\.authoritative': false/);
-assert.match(rerollBody, /'flags\.swse\.superseded': true/);
-assert.match(rerollBody, /'flags\.swse\.supersededBy': newMessage\.id/);
+assert.match(rerollBody, /'flags\.foundryvtt-swse\.authoritative': false/);
+assert.match(rerollBody, /'flags\.foundryvtt-swse\.superseded': true/);
+assert.match(rerollBody, /'flags\.foundryvtt-swse\.supersededBy': newMessage\.id/);
 assert.match(rerollBody, /revision,\s*\n\s*authoritative: true/, 'The new reroll message must itself be stamped authoritative with an incremented revision.');
 
 // 3. Updating the original message is best-effort: if it throws, the
@@ -45,7 +45,7 @@ assert.match(rerollBody, /return \{ actor, message, newMessage, sourceName, orig
 // refuse to act on a superseded attack message rather than silently
 // applying stale hit/critical/damage data.
 assert.match(bridge, /function isAttackMessageSuperseded\(message\)/);
-assert.match(bridge, /message\?\.getFlag\?\.\('swse', 'superseded'\) === true/);
+assert.match(bridge, /message\?\.getFlag\?\.\('foundryvtt-swse', 'superseded'\) === true/);
 const guardCalls = (bridge.match(/if \(isAttackMessageSuperseded\(message\)\) \{\s*\n\s*warnSupersededDamageAttempt\(message\);\s*\n\s*return;\s*\n\s*\}/g) || []).length;
 assert.equal(guardCalls, 3, 'Expected the superseded guard in all three damage-action handlers (combat damage, legacy damage, apply damage).');
 

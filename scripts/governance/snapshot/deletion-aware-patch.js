@@ -5,7 +5,7 @@
  *
  * Pure, dependency-free generalization of the flatten-then-diff pattern
  * already established by
- * scripts/apps/progression-framework/adapters/follower-mutation-transaction.js's
+ * scripts/engine/followers/follower-mutation-transaction.js's
  * `buildFlagRestorationPatch()` (which is itself left untouched — this
  * module exists so snapshot restoration doesn't reimplement a second,
  * possibly-conflicting version of the same flatten/diff logic).

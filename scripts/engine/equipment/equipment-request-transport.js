@@ -1,8 +1,8 @@
 /**
  * Equipment request transport (WP3-B) — chat-message adapter, NOT INSTALLED BY THE SYSTEM.
  *
- * Player -> GM: the player creates a ChatMessage whispered to the GMs carrying the request envelope (flags.swse.equipmentRequest).
- * GM -> player: the executor whispers a reply (flags.swse.equipmentRequestReply) with the request id and outcome summary.
+ * Player -> GM: the player creates a ChatMessage whispered to the GMs carrying the request envelope (flags.foundryvtt-swse.equipmentRequest).
+ * GM -> player: the executor whispers a reply (flags.foundryvtt-swse.equipmentRequestReply) with the request id and outcome summary.
  *
  * The sender is taken from the message as the SERVER stored it on creation (message.author) and must equal the creation hook's userId; the
  * envelope itself never names a user. Only the creation event is handled (an edited message is never re-read), so the executor acts on the creation
@@ -32,7 +32,7 @@ export function senderFromCreatedMessage(message, hookUserId) {
  * Even an authenticated reply is advisory: the caller must confirm the outcome against authoritative actor state.
  */
 export function replyFromCreatedMessage(message, hookUserId, isGmUser) {
-  const reply = message?.flags?.swse?.[REPLY_FLAG];
+  const reply = message?.flags?.['foundryvtt-swse']?.[REPLY_FLAG];
   if (!reply || typeof reply !== 'object') return null;
   const authorId = message?.author?.id ?? null;
   if (!authorId || !hookUserId || authorId !== hookUserId) return null;
@@ -50,7 +50,7 @@ const HANDLED_MAX = 512;
 export function createRequestMessageHandler(deps) {
   const handled = new Set(); // bounded per-client delivery guard; durable duplicate protection is the coordinator journal
   return async (message, _options, hookUserId) => {
-    const envelope = message?.flags?.swse?.[REQUEST_FLAG];
+    const envelope = message?.flags?.['foundryvtt-swse']?.[REQUEST_FLAG];
     if (!envelope || envelope.kind !== ENVELOPE_KIND) return null;
     if (handled.has(message.id)) return null; // one delivery per created message on this client
     handled.add(message.id);
@@ -63,7 +63,7 @@ export function createRequestMessageHandler(deps) {
         await deps.createMessage?.({
           content: `<p>Equipment request ${String(result.requestId ?? '')}: ${result.outcome?.status ?? result.status}</p>`,
           whisper: [sender.userId],
-          flags: { swse: { [REPLY_FLAG]: { requestId: result.requestId ?? null, routeStatus: result.status, status: result.outcome?.status ?? null, verified: result.outcome?.verified === true, finalized: result.outcome?.finalized === true } } },
+          flags: { 'foundryvtt-swse': { [REPLY_FLAG]: { requestId: result.requestId ?? null, routeStatus: result.status, status: result.outcome?.status ?? null, verified: result.outcome?.verified === true, finalized: result.outcome?.finalized === true } } },
         });
       } catch (err) {
         logEquipmentEvent('reply-failed', { requestId: result.requestId ?? null, error: err?.message ?? String(err) });
@@ -85,7 +85,7 @@ export async function sendEquipmentRequest(envelope, deps) {
     unsubscribe = deps.onReply((r) => { if (r?.authenticated === true && r?.requestId === envelope.requestId) resolve(r); }) ?? (() => {});
   });
   try {
-    await deps.createMessage({ content: '<p>Equipment request</p>', whisper: deps.gmUserIds(), flags: { swse: { [REQUEST_FLAG]: envelope } } });
+    await deps.createMessage({ content: '<p>Equipment request</p>', whisper: deps.gmUserIds(), flags: { 'foundryvtt-swse': { [REQUEST_FLAG]: envelope } } });
   } catch (err) {
     unsubscribe();
     return { status: 'SEND_FAILED', requestId: envelope.requestId, message: err?.message ?? String(err) };

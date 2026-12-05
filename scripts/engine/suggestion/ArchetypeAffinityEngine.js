@@ -396,7 +396,7 @@ export function explainSuggestionBatch(suggestions, archetypeAffinity, archetype
 
 /**
  * Creates a persistable affinity snapshot
- * Storage: actor.flags.swse.archetypeAffinity
+ * Storage: actor.flags.foundryvtt-swse.archetypeAffinity
  * @param {Object} characterState
  * @param {Object} archetypeAffinity
  * @param {string} engineVersion
@@ -551,7 +551,7 @@ function buildPrestigeExplanation(archetypeName, affinity, prestigeOptions, arch
 
 /**
  * Exports Foundry-ready integration contract
- * Storage: actor.flags.swse.buildGuidance
+ * Storage: actor.flags.foundryvtt-swse.buildGuidance
  * @param {Object} archetypeAffinity
  * @param {Array<Object>} prestigeHints
  * @returns {Object} Foundry payload
@@ -582,7 +582,7 @@ export function exportFoundryContract(archetypeAffinity, prestigeHints) {
 export async function initializeActorAffinity(actor) {
   try {
     // Check if already initialized (read-only check)
-    const existing = actor.flags?.swse?.archetypeAffinity;
+    const existing = actor.flags?.['foundryvtt-swse']?.archetypeAffinity;
     if (existing) {
       return; // Already initialized
     }
@@ -597,7 +597,7 @@ export async function initializeActorAffinity(actor) {
 
     // Route through ActorEngine (single mutation)
     await ActorEngine.updateActor(actor, {
-      'flags.swse.archetypeAffinity': affinityData
+      'flags.foundryvtt-swse.archetypeAffinity': affinityData
     });
 
     SWSELogger.log('[ArchetypeAffinityEngine] Initialized affinity for', actor.name);
@@ -608,7 +608,7 @@ export async function initializeActorAffinity(actor) {
 
 /**
  * Calculate and cache affinity for an actor
- * Stores at actor.flags.swse.archetypeAffinity
+ * Stores at actor.flags.foundryvtt-swse.archetypeAffinity
  * @param {Actor} actor
  * @returns {Promise<Object>} Updated affinity object
  */
@@ -636,8 +636,8 @@ export async function recalculateActorAffinity(actor) {
 
     // Update actor flags
     await ActorEngine.updateActor(actor, {
-      'flags.swse.archetypeAffinity': snapshot,
-      'flags.swse.buildGuidance': buildGuidance
+      'flags.foundryvtt-swse.archetypeAffinity': snapshot,
+      'flags.foundryvtt-swse.buildGuidance': buildGuidance
     });
 
     SWSELogger.log(`[ArchetypeAffinityEngine] Recalculated affinity for ${actor.name}`);
@@ -658,7 +658,7 @@ export async function getActorAffinity(actor) {
   try {
     await initializeActorAffinity(actor);
 
-    const stored = actor.flags.swse.archetypeAffinity;
+    const stored = actor.flags['foundryvtt-swse'].archetypeAffinity;
     const characterState = extractCharacterState(actor);
 
     const needsRecompute = affinityNeedsRecompute(stored, characterState);

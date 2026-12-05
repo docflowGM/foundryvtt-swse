@@ -105,10 +105,10 @@ export function forcePointMaxAdapter(actor) {
 export function speciesGrantIntegrityAdapter(actor) {
   const base = { domain: 'species', id: 'species-grant-integrity', label: 'Species grants', authority: 'species/species-grant-reconciliation.js manifest' };
   if (actor?.type !== 'character') return result({ ...base, status: DOMAIN_STATUS.NOT_APPLICABLE, reason: 'actor-type' });
-  const manifest = actor?.flags?.swse?.speciesGrantManifest;
+  const manifest = actor?.flags?.['foundryvtt-swse']?.speciesGrantManifest;
   if (!manifest || typeof manifest !== 'object' || !manifest.grantKey) return result({ ...base, reason: 'no-species-manifest' });
   const stale = Array.from(actor?.items ?? []).filter(item => {
-    const swse = item?.flags?.swse;
+    const swse = item?.flags?.['foundryvtt-swse'];
     return swse?.speciesGranted === true && swse?.speciesGrantKey && swse.speciesGrantKey !== manifest.grantKey;
   });
   if (!stale.length) return result({ ...base, status: DOMAIN_STATUS.VALID });
@@ -144,7 +144,7 @@ export function carriedWeightEvidenceAdapter(actor) {
  * authorized Store construction path does not).
  *
  *   NOT_APPLICABLE : stock-statblock droids (explicit calculation mode) and stock droids converted to playable (the conversion service
- *                    wrote `flags.swse.stockDroidImport` / `stockDroidConversion`). An explicit `playable-derived` mode ALONE is not
+ *                    wrote `flags.foundryvtt-swse.stockDroidImport` / `stockDroidConversion`). An explicit `playable-derived` mode ALONE is not
  *                    evidence of a stock import - a custom droid carries it too.
  *   UNVERIFIABLE   : no build record, a build that is not FINALIZED, or a finalized build whose governing requirements cannot be
  *                    established from its provenance (only Store-constructed droids carry a provenance marker today).
@@ -158,11 +158,11 @@ export function droidConstructionAdapter(actor) {
   const base = { domain: 'droid', id: 'droid-construction', label: 'Droid construction', authority: 'domain/droids/droid-build-quote.js quoteDroidBuild' };
   if (actor?.type !== 'droid') return result({ ...base, status: DOMAIN_STATUS.NOT_APPLICABLE, reason: 'actor-type' });
   if (resolveDroidCalculationMode(actor).mode === DROID_CALCULATION_MODE.STOCK_STATBLOCK) return result({ ...base, status: DOMAIN_STATUS.NOT_APPLICABLE, reason: 'stock-statblock' });
-  if (actor?.flags?.swse?.stockDroidImport || actor?.flags?.swse?.stockDroidConversion) return result({ ...base, status: DOMAIN_STATUS.NOT_APPLICABLE, reason: 'converted-stock-droid' });
+  if (actor?.flags?.['foundryvtt-swse']?.stockDroidImport || actor?.flags?.['foundryvtt-swse']?.stockDroidConversion) return result({ ...base, status: DOMAIN_STATUS.NOT_APPLICABLE, reason: 'converted-stock-droid' });
   const systems = actor?.system?.droidSystems;
   if (!systems || typeof systems !== 'object') return result({ ...base, reason: 'no-build-record' });
   if (systems.stateMode !== 'FINALIZED') return result({ ...base, reason: 'build-not-finalized' });
-  const storeBuilt = actor?.system?.storeAcquisition?.source === STORE_DROID_APPROVAL_KIND || !!actor?.flags?.swse?.storeDroidConstruction;
+  const storeBuilt = actor?.system?.storeAcquisition?.source === STORE_DROID_APPROVAL_KIND || !!actor?.flags?.['foundryvtt-swse']?.storeDroidConstruction;
   if (!storeBuilt) return result({ ...base, reason: 'governing-requirements-not-established' });
 
   let quote;

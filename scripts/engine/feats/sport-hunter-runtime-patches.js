@@ -137,18 +137,15 @@ function applySportHunter(result, actor, weapon, context = {}) {
 
 function patchCombatOptionResolver() {
   if (CombatOptionResolver.__swseSportHunterPatched === true) return;
-  const original = CombatOptionResolver.collectAttackModifiers?.bind(CombatOptionResolver);
-  if (typeof original !== 'function') return;
-
-  CombatOptionResolver.collectAttackModifiers = function patchedSportHunterCollectAttackModifiers(actor, weapon, options = {}) {
-    const result = original(actor, weapon, options) ?? {};
+  CombatOptionResolver.registerAttackModifierMiddleware('sport-hunter', (next, actor, weapon, options) => {
+    const result = next(actor, weapon, options) ?? {};
     try {
       return applySportHunter(result, actor, weapon, options);
     } catch (err) {
       SWSELogger.warn('[SportHunterRuntime] Failed to apply Sport Hunter weapon mutators', { error: err });
       return result;
     }
-  };
+  });
 
   CombatOptionResolver.__swseSportHunterPatched = true;
 }

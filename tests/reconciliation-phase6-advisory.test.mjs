@@ -34,9 +34,9 @@ for (const line of fs.readFileSync(path.join(ROOT, 'packs/classes.db'), 'utf8').
 ClassesDB.isBuilt = true;
 
 let seq = 0;
-const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { swse: {} } });
+const cls = (name, level) => ({ id: `c${++seq}`, type: 'class', name, system: { level, classId: name.toLowerCase() }, flags: { 'foundryvtt-swse': {} } });
 const man = (name, level, extra = {}) => settleDerived({
-  id: `a${++seq}`, name: 'Manual', type: 'character', flags: { swse: {} }, _stats: { modifiedTime: 1 },
+  id: `a${++seq}`, name: 'Manual', type: 'character', flags: { 'foundryvtt-swse': {} }, _stats: { modifiedTime: 1 },
   items: [cls(name, level)],
   system: { level, hp: {}, progression: { classLevels: [{ class: name, classId: name.toLowerCase(), level }] }, ...extra },
 });
@@ -72,7 +72,7 @@ await check('1b. a legitimate permanent BAB modifier is NOT a discrepancy (deriv
 
 await check('2. manual build with no provenance/certification and correct mechanics: no findings, no !', () => {
   const actor = man('Soldier', 1, { derived: { bab: 1, babAdjustment: 0, defenses: { fortitude: { classBonus: 2 }, reflex: { classBonus: 1 }, will: { classBonus: 0 } } }, hp: {} });
-  actor.items.push({ id: 'f1', type: 'feat', name: 'Toughness', system: {}, flags: { swse: {} } }, { id: 't1', type: 'talent', name: 'Armor Specialization', system: {}, flags: { swse: {} } });
+  actor.items.push({ id: 'f1', type: 'feat', name: 'Toughness', system: {}, flags: { 'foundryvtt-swse': {} } }, { id: 't1', type: 'talent', name: 'Armor Specialization', system: {}, flags: { 'foundryvtt-swse': {} } });
   const s = sheet(actor);
   assert.equal(s.validation.findings.length, 0);
   assert.equal(s.validation.playerActionable, false);
@@ -83,9 +83,9 @@ await check('3. Ignore: suppresses ONLY that warning, persists, changes nothing 
   const before = sheet(actor);
   assert.ok(before.validation.findings.some(f => f.id === 'slot:soldier-1-class-talent-1'));
   const babFinding = find(actor, 'slot:soldier-1-class-talent-1');
-  actor.flags.swse.reconciliationIgnored = F.addIgnored(F.readIgnored(actor), babFinding, { userId: 'u1', userName: 'Pat' });
-  actor.flags.swse.reconciliationIgnored = F.addIgnored(F.readIgnored(actor), babFinding, { userId: 'u1' });
-  assert.equal(actor.flags.swse.reconciliationIgnored.length, 1, 'ignoring twice is idempotent');
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored(F.readIgnored(actor), babFinding, { userId: 'u1', userName: 'Pat' });
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored(F.readIgnored(actor), babFinding, { userId: 'u1' });
+  assert.equal(actor.flags['foundryvtt-swse'].reconciliationIgnored.length, 1, 'ignoring twice is idempotent');
   const after = sheet(actor);
   assert.ok(!after.validation.findings.some(f => f.id === 'slot:soldier-1-class-talent-1'));
   assert.equal(after.validation.ignored.length, 1);
@@ -100,7 +100,7 @@ await check('3. Ignore: suppresses ONLY that warning, persists, changes nothing 
 await check('4. Ignore all => header ! disappears; material change => NEW finding reappears; old record is stale', () => {
   const actor = man('Soldier', 4, { derived: { bab: 2, babAdjustment: 0 } });
   let all = F.buildFindings(ProgressionReconciler.safeReconcileActor(actor, { output: 'report', fresh: true }));
-  for (const f of all) actor.flags.swse.reconciliationIgnored = F.addIgnored(F.readIgnored(actor), f, {});
+  for (const f of all) actor.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored(F.readIgnored(actor), f, {});
   let s = sheet(actor);
   assert.equal(s.validation.findings.length, 0);
   assert.equal(s.validation.playerActionable, false, 'every finding ignored => hidden');
@@ -112,20 +112,20 @@ await check('4. Ignore all => header ! disappears; material change => NEW findin
   assert.ok(s.validation.findings.length > 0 && s.validation.findings.every(f => !ignoredIds.has(f.id)), 'the NEW finding reappears; the old ones stay ignored');
   assert.equal(s.validation.playerActionable, true);
   // an ignore record whose discrepancy no longer exists is reported stale and can be cleared
-  actor.flags.swse.reconciliationIgnored = [...F.readIgnored(actor), { id: 'slot:gone-1', code: 'MISSING_CLASS_TALENT' }];
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = [...F.readIgnored(actor), { id: 'slot:gone-1', code: 'MISSING_CLASS_TALENT' }];
   s = sheet(actor);
   assert.ok(s.validation.staleIgnored.some(r => r.id === 'slot:gone-1'), 'the stale ignore record is reported');
-  actor.flags.swse.reconciliationIgnored = F.removeIgnored(F.readIgnored(actor), s.validation.staleIgnored.map(r => r.id));
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.removeIgnored(F.readIgnored(actor), s.validation.staleIgnored.map(r => r.id));
   assert.ok(!sheet(actor).validation.staleIgnored.length);
 });
 
 await check('5. Restore returns the warning; restore is idempotent', () => {
   const actor = man('Soldier', 4, { derived: { bab: 2, babAdjustment: 0 } });
   const f = find(actor, 'slot:soldier-1-class-talent-1');
-  actor.flags.swse.reconciliationIgnored = F.addIgnored([], f, {});
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored([], f, {});
   assert.ok(!sheet(actor).validation.findings.some(x => x.id === f.id));
-  actor.flags.swse.reconciliationIgnored = F.removeIgnored(F.readIgnored(actor), f.id);
-  actor.flags.swse.reconciliationIgnored = F.removeIgnored(F.readIgnored(actor), f.id);
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.removeIgnored(F.readIgnored(actor), f.id);
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.removeIgnored(F.readIgnored(actor), f.id);
   assert.ok(sheet(actor).validation.findings.some(x => x.id === f.id));
 });
 
@@ -133,7 +133,7 @@ await check('6. memo: an ignore/restore flag change is honoured on the very next
   const actor = man('Soldier', 4, { derived: { bab: 2, babAdjustment: 0 } });
   assert.ok(ProgressionReconciler.safeReconcileActor(actor, { output: 'sheet' }).validation.findings.some(f => f.id === 'slot:soldier-1-class-talent-1'));
   const f = find(actor, 'slot:soldier-1-class-talent-1');
-  actor.flags.swse.reconciliationIgnored = F.addIgnored([], f, {});
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored([], f, {});
   actor._stats.modifiedTime = 2;
   assert.ok(!ProgressionReconciler.safeReconcileActor(actor, { output: 'sheet' }).validation.findings.some(x => x.id === f.id));
 });
@@ -189,7 +189,7 @@ await check('10. HP discrepancy is review + ignore only: no Resolve is offered (
   assert.match(hp.explanation, /Review your hit points/);
   const res = await resolveFinding({ actor, findingId: hp.id, deps: resolverDeps(actor, []) });
   assert.equal(res.status, 'unsupported', 'even a forced Resolve cannot recompute HP');
-  actor.flags.swse.reconciliationIgnored = F.addIgnored([], hp, {});
+  actor.flags['foundryvtt-swse'].reconciliationIgnored = F.addIgnored([], hp, {});
   assert.ok(!sheet(actor).validation.findings.some(f => f.id === hp.id));
 });
 
@@ -223,7 +223,7 @@ await check('12. rapid double click is absorbed by the in-flight guard', async (
 await check('13. advisory acquisition (default): proven problems never block; they come back as advisories; strict is opt-in', () => {
   AbilityEngine.evaluateAcquisition = () => ({ legal: false, missingPrereqs: ['BAB +5'], unresolved: [] });
   const actor = man('Soldier', 1);
-  actor.items.push({ id: 'f1', type: 'feat', name: 'A', system: { acquisition: { sourceSession: 'S', slotType: 'general', characterLevel: 1 } }, flags: { swse: { progression: { sourceSession: 'S', slotType: 'general' } } } });
+  actor.items.push({ id: 'f1', type: 'feat', name: 'A', system: { acquisition: { sourceSession: 'S', slotType: 'general', characterLevel: 1 } }, flags: { 'foundryvtt-swse': { progression: { sourceSession: 'S', slotType: 'general' } } } });
   const item = { id: 'd', type: 'feat', name: 'Dodge', system: {}, flags: {} };
   const v = acq.validateAcquisition({ actor, item, isGM: false });
   assert.equal(v.decision, 'allow');

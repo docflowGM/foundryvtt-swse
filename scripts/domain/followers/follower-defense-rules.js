@@ -10,7 +10,7 @@ function finite(value, fallback = 0) {
 
 export function followerTemplateType(actor) {
   const raw = String(
-    actor?.flags?.swse?.follower?.templateType
+    actor?.flags?.['foundryvtt-swse']?.follower?.templateType
     || actor?.system?.progression?.followerTemplateType
     || actor?.system?.progression?.followerTemplate
     || actor?.system?.followerType

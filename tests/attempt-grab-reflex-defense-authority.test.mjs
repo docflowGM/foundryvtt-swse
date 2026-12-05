@@ -100,7 +100,7 @@ function makeActor(name, { str = 14, dex = 10, derivedReflex } = {}) {
   return {
     id: name.toLowerCase(), name, type: 'character', items: [],
     system,
-    flags: { swse: {} },
+    flags: { 'foundryvtt-swse': {} },
     getRollData: () => ({})
   };
 }

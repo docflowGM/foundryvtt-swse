@@ -12,7 +12,7 @@ import {
   isLightWeaponForActor as canonicalIsLightWeaponForActor
 } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
 
-const GRAPPLE_FLAG_SCOPE = 'swse';
+const GRAPPLE_FLAG_SCOPE = 'foundryvtt-swse';
 const GRAPPLE_FLAG_KEY = 'grappleState';
 
 function actorId(actor) {
@@ -187,7 +187,7 @@ function findActorItem(actor, id) {
 
 function itemPropertyTags(item) {
   const system = item?.system ?? {};
-  const flags = item?.flags?.swse ?? {};
+  const flags = item?.flags?.['foundryvtt-swse'] ?? {};
   return normalizeList([
     item?.name,
     item?.type,
@@ -240,11 +240,11 @@ function classifyGrappledAttack(actor, action = {}) {
   const explicitLegal = action.ruleData?.grappleLegalAttack === true
     || action.grappleLegalAttack === true
     || item?.system?.grappleLegalAttack === true
-    || item?.flags?.swse?.grappleLegalAttack === true;
+    || item?.flags?.['foundryvtt-swse']?.grappleLegalAttack === true;
   const explicitIllegal = action.ruleData?.grappleLegalAttack === false
     || action.grappleLegalAttack === false
     || item?.system?.grappleLegalAttack === false
-    || item?.flags?.swse?.grappleLegalAttack === false;
+    || item?.flags?.['foundryvtt-swse']?.grappleLegalAttack === false;
 
   if (explicitLegal) {
     return { legal: true, known: true, label: 'Grapple attack legal', reason: 'This attack is explicitly marked as legal while Grappled.' };
@@ -298,7 +298,7 @@ function buildEffectData(actor, state, sourceActor = null, options = {}) {
     changes: config.changes,
     description: `<p>${escapeHTML(description)}</p>${sourceName ? `<p><strong>Source:</strong> ${escapeHTML(sourceName)}</p>` : ''}`,
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         grapple: config.state,
         [GRAPPLE_FLAG_KEY]: {
           state: config.state,

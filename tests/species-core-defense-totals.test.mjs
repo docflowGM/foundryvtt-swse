@@ -3,7 +3,7 @@ import { makeActor, selectSpecies, computeDefenses, SpeciesRegistry } from './he
 
 // Final defense totals through the production pipeline (ability registration + DerivedCalculator.computeAll).
 // A species defense contribution reaches the total by exactly ONE of two paths:
-//   flagBonus     - ledger flags (flags.swse.speciesPassiveBonuses) read by DefenseCalculator
+//   flagBonus     - ledger flags (flags.foundryvtt-swse.speciesPassiveBonuses) read by DefenseCalculator
 //   modifierBonus - the passive adapter's ModifierEngine adjustment
 // Never both, and never a bonus the Core Species Traits do not print.
 
@@ -106,7 +106,7 @@ for (const name of CORE) {
 // ---- The ability-registration cache key must change with the selected publication ----
 {
   const { AbilityExecutionCoordinator } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/ability-execution-coordinator.js');
-  const sig = system => AbilityExecutionCoordinator._actorAbilityRegistrationSignature({ id: 'a', type: 'character', items: [], system, flags: { swse: {} } });
+  const sig = system => AbilityExecutionCoordinator._actorAbilityRegistrationSignature({ id: 'a', type: 'character', items: [], system, flags: { 'foundryvtt-swse': {} } });
   const plain = sig({ race: "Twi'lek", species: "Twi'lek" });
   const snapshot = sig({ race: "Twi'lek", species: "Twi'lek", speciesVariant: { id: 'v1', completeSnapshot: true } });
   const other = sig({ race: "Twi'lek", species: "Twi'lek", speciesVariant: { id: 'v2', completeSnapshot: true } });

@@ -23,11 +23,11 @@ const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 const rules = { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 4 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
 const GM_MOUNT = Svc.normalizeMount({ mountKey: 'nose', arc: 'forward', operatorRole: 'pilot', reason: 'Nose hardpoint fitted at Mos Eisley' }, { isGM: true, userId: 'gm1', now: 1 }).mount;
-const recOf = a => a.flags.swse.universalVehicleSource.source;
+const recOf = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const token = (x, y) => ({ center: { x, y }, document: { rotation: 0 } });
 
 function ship() {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === XW));
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === XW));
   return Object.assign(d, { id: 'veh1', isOwner: true, items: new (class extends Map { [Symbol.iterator]() { return this.values(); } })(), getActiveTokens: () => [token(0, 0)], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
 }
@@ -35,7 +35,7 @@ const plan = (a, id, mount = GM_MOUNT, installId = 'w1') => L.planVehicleInstall
 function armed() {
   const a = ship(); const p = plan(a, 'laser-cannon-light');
   assert.equal(p.ok, true, (p.reasons ?? []).join());
-  a.flags.swse.vehicleInstallations = p.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger;
   const item = { id: 'item1', ...buildInstalledWeaponItemData(p.entry) };
   item.actor = a; a.items.set(item.id, item);
   return { vehicle: a, weapon: item, entry: p.entry };
@@ -86,10 +86,10 @@ test('installation: GM-certified mount + certified row -> executable sealed entr
   // a GM mount does not certify an uncertified weapon row; a configuration is bought only WITH a weapon
   assert.ok(plan(a, 'autoblaster').reasons.includes('WEAPON_OPTION_REQUIRES_A_BASE_WEAPON'));
   // capital hulls accept weapons now: the Core -20 is applied at attack time (p24)
-  const capital = structuredClone(docs.find(d => d.flags.swse.universalVehicleSource.source.classification.printedSize === 'Colossal (frigate)'));
-  assert.equal(L.planVehicleInstallation({ record: capital.flags.swse.universalVehicleSource.source, flags: capital.flags, catalogEntry: row('laser-cannon-light'), installId: 'c1', availableCredits: 1e9, rules, mount: GM_MOUNT, nonstandard: false }).ok, true);
+  const capital = structuredClone(docs.find(d => d.flags['foundryvtt-swse'].universalVehicleSource.source.classification.printedSize === 'Colossal (frigate)'));
+  assert.equal(L.planVehicleInstallation({ record: capital.flags['foundryvtt-swse'].universalVehicleSource.source, flags: capital.flags, catalogEntry: row('laser-cannon-light'), installId: 'c1', availableCredits: 1e9, rules, mount: GM_MOUNT, nonstandard: false }).ok, true);
   // cost, EP, mount uniqueness and duplicate ids
-  a.flags.swse.vehicleInstallations = ok.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = ok.nextLedger;
   assert.ok(plan(a, 'laser-cannon-light', GM_MOUNT, 'w2').reasons.includes('WEAPON_MOUNT_KEY_IN_USE'));
   assert.ok(L.planVehicleInstallation({ record: recOf(a), flags: a.flags, catalogEntry: row('laser-cannon-light'), installId: 'w3', availableCredits: 100, rules, mount: { ...GM_MOUNT, mountKey: 'wing' }, nonstandard: false }).reasons.includes('INSUFFICIENT_CREDITS'));
   const tight = { ...rules, resolveEpBudget: () => ({ state: 'known', total: 1 }) };
@@ -98,7 +98,7 @@ test('installation: GM-certified mount + certified row -> executable sealed entr
   assert.deepEqual([over.entry.quote.shortfall, over.entry.priceCredits, over.entry.quote.mechanicsDC], [1, 1800, 26]);
   assert.ok(L.planVehicleInstallation({ record: recOf(a), flags: a.flags, catalogEntry: row('laser-cannon-light'), installId: 'w4', availableCredits: 1e9, rules: { ...tight, allowEpShortfall: false }, mount: { ...GM_MOUNT, mountKey: 'wing' }, nonstandard: false }).reasons.includes('EP_EXCEEDED'));
   // a changed catalog damage string is not silently trusted
-  assert.ok(L.planVehicleInstallation({ record: recOf(a), flags: { swse: {} }, catalogEntry: { ...row('laser-cannon-light'), damage: '9d10x2' }, installId: 'w5', availableCredits: 1e9, rules, mount: GM_MOUNT, nonstandard: false }).reasons.includes('WEAPON_DAMAGE_DIFFERS_FROM_CERTIFIED_ROW'));
+  assert.ok(L.planVehicleInstallation({ record: recOf(a), flags: { 'foundryvtt-swse': {} }, catalogEntry: { ...row('laser-cannon-light'), damage: '9d10x2' }, installId: 'w5', availableCredits: 1e9, rules, mount: GM_MOUNT, nonstandard: false }).reasons.includes('WEAPON_DAMAGE_DIFFERS_FROM_CERTIFIED_ROW'));
 });
 
 test('owned Item: created from the certified spec for an executable entry; removed when the installation is gone', async () => {
@@ -113,7 +113,7 @@ test('owned Item: created from the certified spec for an executable entry; remov
   assert.equal(buildInstalledWeaponItemData({ ...entry, executable: false }), null);
   // the service applies the plan through ActorEngine
   const calls = [];
-  const a = ship(); a.flags.swse.vehicleInstallations = [entry];
+  const a = ship(); a.flags['foundryvtt-swse'].vehicleInstallations = [entry];
   a.items = new (class extends Map { [Symbol.iterator]() { return this.values(); } })();   // iterates documents like Foundry
   ActorEngine.createEmbeddedDocuments = async (actor, name, d) => { calls.push(['create', name, d.length]); d.forEach((x, i) => a.items.set('n' + i, { id: 'n' + i, ...structuredClone(x), actor: a })); };
   ActorEngine.deleteEmbeddedDocuments = async (actor, name, ids) => { calls.push(['delete', name, ids]); };
@@ -148,11 +148,11 @@ test('attack: the installed laser cannon fires through the existing preflight an
 
 test('removal or invalidation revokes execution', async () => {
   let { vehicle, weapon } = armed();
-  vehicle.flags.swse.vehicleInstallations = L.planVehicleUninstall({ record: recOf(vehicle), flags: vehicle.flags, installId: 'w1' }).nextLedger;
+  vehicle.flags['foundryvtt-swse'].vehicleInstallations = L.planVehicleUninstall({ record: recOf(vehicle), flags: vehicle.flags, installId: 'w1' }).nextLedger;
   assert.equal(classifyInstalledVehicleWeapon(vehicle, weapon).reason, 'SOURCE_BACKED_WEAPON_WITHOUT_CERTIFIED_INSTALLATION');
   assert.equal((await fire(vehicle, weapon)).blocked, true);
   ({ vehicle, weapon } = armed());
-  vehicle.flags.swse.vehicleInstallations[0].mount.arc = 'aft';            // tampered sealed entry
+  vehicle.flags['foundryvtt-swse'].vehicleInstallations[0].mount.arc = 'aft';            // tampered sealed entry
   assert.equal((await fire(vehicle, weapon)).blocked, true);
   ({ vehicle, weapon } = armed());
   weapon.system.vehicleMount.crewRole = 'gunner';                          // Item edited away from the sealed mount
@@ -163,7 +163,7 @@ test('the heavy laser cannon uses the same path: 2 EP, 6,000 credits, 5d10 x 2',
   const a = ship(); const p = plan(a, 'laser-cannon-heavy');
   assert.equal(p.ok, true, (p.reasons ?? []).join());
   assert.deepEqual([p.entry.epCost, p.entry.priceCredits, p.entry.executable], [2, 6000, true]);
-  a.flags.swse.vehicleInstallations = p.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger;
   const item = { id: 'h1', ...buildInstalledWeaponItemData(p.entry), actor: a }; a.items.set(item.id, item);
   assert.equal(buildDamageFormula(resolveDamageComposition(a, item, { weapon: item })), '(5d10) * 2');
   assert.equal(classifyInstalledVehicleWeapon(a, item).kind, 'CERTIFIED_INSTALLATION');
@@ -189,7 +189,7 @@ test('Shipyard UI: a GM is asked for the mount of a weapon; a player cannot supp
   const owner = { id: 'o1', type: 'character' };
   const mk = isGM => ({ service, notify: { info() {}, warn() {} }, askReason: async () => 'refit', game: { user: { isGM, character: owner }, actors: { get: () => owner, contents: [owner] } },
     askMount: async () => ({ mountKey: 'nose', arc: 'forward', operatorRole: 'pilot', reason: 'refit' }) });
-  const vehicle = { id: 'veh1', isOwner: true, system: { ownerActorId: 'o1' }, flags: { swse: { vehicleOwner: { actorId: 'o1' } } } };
+  const vehicle = { id: 'veh1', isOwner: true, system: { ownerActorId: 'o1' }, flags: { 'foundryvtt-swse': { vehicleOwner: { actorId: 'o1' } } } };
   const gm = mk(true), player = mk(false);
   await runShipyardAction({ action: 'start-job', catalogId: 'laser-cannon-light', vehicle }, gm);
   await runShipyardAction({ action: 'start-job', catalogId: 'laser-cannon-light', vehicle }, player);

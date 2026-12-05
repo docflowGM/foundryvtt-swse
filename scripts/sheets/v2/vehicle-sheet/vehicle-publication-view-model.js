@@ -98,8 +98,8 @@ function movementView(modes) {
 export function buildVehiclePublicationViewModel(actor, projection = getVehicleRuntimeProjection(actor)) {
   if (projection?.kind !== 'canonical') return null;
   const { source, published, current, installed } = projection;
-  const record = actor?.flags?.swse?.universalVehicleSource?.source
-    ?? (typeof actor?.toObject === 'function' ? actor.toObject().flags?.swse?.universalVehicleSource?.source : null) ?? {};
+  const record = actor?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source
+    ?? (typeof actor?.toObject === 'function' ? actor.toObject().flags?.['foundryvtt-swse']?.universalVehicleSource?.source : null) ?? {};
   const defenses = record.defenses ?? {};
   const known = (v) => finite(v) ? { value: v, display: String(v), known: true }
     : { value: null, display: SOURCE_UNKNOWN, known: false };

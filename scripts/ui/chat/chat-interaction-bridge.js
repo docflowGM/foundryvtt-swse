@@ -99,7 +99,7 @@ function buildVirtualDroidPartWeapon(actor, itemId) {
     name: profile.name ?? part.name ?? 'Droid Part',
     type: 'weapon',
     img: actor?.img ?? 'icons/svg/aura.svg',
-    flags: { swse: { virtual: true, droidPart: true, droidPartId: ruleId, selfDestruct: profile.selfDestruct === true } },
+    flags: { 'foundryvtt-swse': { virtual: true, droidPart: true, droidPartId: ruleId, selfDestruct: profile.selfDestruct === true } },
     system: {
       damage: damage || '1d6',
       damageType: profile.damageType ?? 'normal',
@@ -213,7 +213,7 @@ async function handleCombatDamageRollButton(event, button, message) {
 
 /**
  * Phase 3 rolling-system alignment: a successful attack reroll marks the
- * original attack message `flags.swse.superseded = true` (see
+ * original attack message `flags.foundryvtt-swse.superseded = true` (see
  * meta-resource-feat-resolver.js resolveAttackRerollButton). Damage actions
  * on that original, now-stale card must not silently apply damage from
  * before the reroll — the reroll's own message is authoritative instead.
@@ -248,7 +248,7 @@ function warnStaleFullAttackRow() {
 
 function isAttackMessageSuperseded(message) {
   try {
-    return message?.getFlag?.('swse', 'superseded') === true;
+    return message?.getFlag?.('foundryvtt-swse', 'superseded') === true;
   } catch (_err) {
     return false;
   }
@@ -256,7 +256,7 @@ function isAttackMessageSuperseded(message) {
 
 function warnSupersededDamageAttempt(message) {
   const supersededBy = (() => {
-    try { return message?.getFlag?.('swse', 'supersededBy') ?? null; } catch (_err) { return null; }
+    try { return message?.getFlag?.('foundryvtt-swse', 'supersededBy') ?? null; } catch (_err) { return null; }
   })();
   console.warn('[SWSE Chat] Damage action blocked: attack message has been superseded by a reroll.', { messageId: message?.id, supersededBy });
   ui?.notifications?.warn?.('This attack was superseded by a reroll. Use the newer reroll message to roll or apply damage.');
@@ -277,7 +277,7 @@ function damageApplicationReceiptKey(weaponKey, targetId) {
 
 function findDamageApplicationReceipt(message, key) {
   try {
-    const receipts = message?.getFlag?.('swse', 'damageApplications');
+    const receipts = message?.getFlag?.('foundryvtt-swse', 'damageApplications');
     return Array.isArray(receipts) ? receipts.find(r => r?.key === key) ?? null : null;
   } catch (_err) {
     return null;
@@ -286,9 +286,9 @@ function findDamageApplicationReceipt(message, key) {
 
 async function recordDamageApplicationReceipt(message, key, receipt) {
   try {
-    const existing = message?.getFlag?.('swse', 'damageApplications');
+    const existing = message?.getFlag?.('foundryvtt-swse', 'damageApplications');
     const receipts = Array.isArray(existing) ? existing : [];
-    await message?.setFlag?.('swse', 'damageApplications', [...receipts, { key, ...receipt }]);
+    await message?.setFlag?.('foundryvtt-swse', 'damageApplications', [...receipts, { key, ...receipt }]);
   } catch (err) {
     // Best-effort: a failed receipt write must never undo the damage that
     // was already applied to the actor — it only means a future duplicate

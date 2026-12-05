@@ -195,7 +195,7 @@ async function _postCombinedCard(actor, sequence, results, target, sequenceId = 
 
   const content = renderFullAttackCardContent(actor, target, sequence.packageType, attackEntries, sequence.breakdown, reactionContextsByAttackInstanceId);
 
-  await SWSEChat.postHTML({ actor, content, flags: { swse: {
+  await SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': {
       schemaVersion: FULL_ATTACK_SCHEMA_VERSION,
       fullAttack: true,
       packageType: sequence.packageType,

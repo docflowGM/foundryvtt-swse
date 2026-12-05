@@ -23,14 +23,14 @@ const overlay = load('certification').rows;
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
 const XW = 'core-incom-t-65b-x-wing-starfighter', ARC = 'core-arc-170-starfighter';
 const rules = { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 40 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) };
-const actorOf = key => { const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === key)); return Object.assign(d, { id: 'v1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } }); };
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const actorOf = key => { const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === key)); return Object.assign(d, { id: 'v1', isOwner: true, items: [], toObject() { const { toObject, ...r } = this; return structuredClone(r); } }); };
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 function install(a, id, installId) {
   const p = L.planVehicleInstallation({ record: rec(a), flags: a.flags, catalogEntry: { ...catalog.find(c => c.id === id), certification: overlay[id] }, installId, availableCredits: 1e9, rules, nonstandard: false });
   assert.equal(p.ok, true, (p.reasons ?? []).join());
-  a.flags.swse.vehicleInstallations = p.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger;
 }
-const remove = (a, installId) => { a.flags.swse.vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; };
+const remove = (a, installId) => { a.flags['foundryvtt-swse'].vehicleInstallations = L.planVehicleUninstall({ record: rec(a), flags: a.flags, installId }).nextLedger; };
 const builder = (() => {
   const code = readFileSync('scripts/actors/v2/vehicle-derived-builder.js', 'utf8').replace(/^import[\s\S]*?;\s*$/gm, '').replace(/^export\s+\{[^}]*\};?/gm, '').replace(/\bexport\s+/g, '');
   const ctx = { getPublishedDerivedBase, getEffectiveVehicleDerived, claimsPublishedSource };
@@ -38,22 +38,22 @@ const builder = (() => {
   return ctx.build;
 })();
 const derive = a => { builder(a, a.system); return a.system.derived; };
-const setEnv = (a, state) => { a.flags.swse.vehicleEnvironment = O.planEnvironmentChange(a, { state, user: { id: 'gm', isGM: true }, at: 1 }).update['flags.swse.vehicleEnvironment']; };
+const setEnv = (a, state) => { a.flags['foundryvtt-swse'].vehicleEnvironment = O.planEnvironmentChange(a, { state, user: { id: 'gm', isGM: true }, at: 1 }).update['flags.foundryvtt-swse.vehicleEnvironment']; };
 
 test('environment: unknown by default; only an explicit GM-set flag counts; audited; non-GM writes refused', () => {
   const a = actorOf(ARC);
   assert.equal(O.readVehicleEnvironment(a), 'unknown');
-  a.flags.swse.vehicleEnvironment = { state: 'Atmosphere?' };
+  a.flags['foundryvtt-swse'].vehicleEnvironment = { state: 'Atmosphere?' };
   assert.equal(O.readVehicleEnvironment(a), 'unknown', 'only exact states are accepted');
   assert.deepEqual(O.planEnvironmentChange(a, { state: 'atmosphere', user: { isGM: false } }).reasons, ['GM_REQUIRED']);
   assert.deepEqual(O.planEnvironmentChange(a, { state: 'water', user: { isGM: true } }).reasons, ['ENVIRONMENT_STATE_INVALID']);
   setEnv(a, 'atmosphere'); setEnv(a, 'space');
   assert.equal(O.readVehicleEnvironment(a), 'space');
-  assert.deepEqual(a.flags.swse.vehicleEnvironment.history.map(h => h.state), ['atmosphere', 'space']);
+  assert.deepEqual(a.flags['foundryvtt-swse'].vehicleEnvironment.history.map(h => h.state), ['atmosphere', 'space']);
   globalThis.game = { user: { id: 'p', isGM: false }, users: { get: id => ({ gm: { isGM: true }, p: { isGM: false } })[id] } };
-  assert.equal(guardVehicleEnvironment(a, { 'flags.swse.vehicleEnvironment': { state: 'atmosphere' } }, {}, 'p'), false);
-  assert.equal(guardVehicleEnvironment(a, { flags: { swse: { vehicleEnvironment: { state: 'atmosphere' } } } }, {}, 'p'), false);
-  assert.equal(guardVehicleEnvironment(a, { 'flags.swse.vehicleEnvironment': { state: 'atmosphere' } }, {}, 'gm'), undefined);
+  assert.equal(guardVehicleEnvironment(a, { 'flags.foundryvtt-swse.vehicleEnvironment': { state: 'atmosphere' } }, {}, 'p'), false);
+  assert.equal(guardVehicleEnvironment(a, { flags: { 'foundryvtt-swse': { vehicleEnvironment: { state: 'atmosphere' } } } }, {}, 'p'), false);
+  assert.equal(guardVehicleEnvironment(a, { 'flags.foundryvtt-swse.vehicleEnvironment': { state: 'atmosphere' } }, {}, 'gm'), undefined);
   assert.equal(guardVehicleEnvironment(a, { 'system.hp.value': 3 }, {}, 'p'), undefined);
 });
 
@@ -155,18 +155,18 @@ test('review 1: the GM-only environment guard holds for every accepted update sh
   const a = actorOf(ARC);
   const verdict = (changes, userId) => (handlers.some(h => h(a, structuredClone(changes), {}, userId) === false) ? 'DENIED' : 'ALLOWED');
   const touching = [
-    { 'flags.swse.vehicleEnvironment': { state: 'atmosphere' } },
-    { 'flags.swse.vehicleEnvironment.state': 'atmosphere' },
-    { 'flags.swse.vehicleEnvironment.history': [] },
-    { 'flags.swse.-=vehicleEnvironment': null },
-    { 'flags.swse.==vehicleEnvironment': { state: 'space' } },
-    { flags: { swse: { vehicleEnvironment: { state: 'atmosphere' } } } },
-    { flags: { swse: { '-=vehicleEnvironment': null } } },
-    { flags: { swse: { '==vehicleEnvironment': {} } } },
-    { 'flags.swse': { vehicleEnvironment: { state: 'atmosphere' } } },   // parent-object update
-    { flags: { swse: { vehicleEnvironment: { history: [] } } } },        // audit history
-    { 'flags.-=swse': null }, { flags: { '-=swse': null } }, { flags: { '==swse': {} } }, { '-=flags': null },
-    { 'flags.swse': null }, { flags: null }
+    { 'flags.foundryvtt-swse.vehicleEnvironment': { state: 'atmosphere' } },
+    { 'flags.foundryvtt-swse.vehicleEnvironment.state': 'atmosphere' },
+    { 'flags.foundryvtt-swse.vehicleEnvironment.history': [] },
+    { 'flags.foundryvtt-swse.-=vehicleEnvironment': null },
+    { 'flags.foundryvtt-swse.==vehicleEnvironment': { state: 'space' } },
+    { flags: { 'foundryvtt-swse': { vehicleEnvironment: { state: 'atmosphere' } } } },
+    { flags: { 'foundryvtt-swse': { '-=vehicleEnvironment': null } } },
+    { flags: { 'foundryvtt-swse': { '==vehicleEnvironment': {} } } },
+    { 'flags.foundryvtt-swse': { vehicleEnvironment: { state: 'atmosphere' } } },   // parent-object update
+    { flags: { 'foundryvtt-swse': { vehicleEnvironment: { history: [] } } } },        // audit history
+    { 'flags.-=foundryvtt-swse': null }, { flags: { '-=foundryvtt-swse': null } }, { flags: { '==foundryvtt-swse': {} } }, { '-=flags': null },
+    { 'flags.foundryvtt-swse': null }, { flags: null }
   ];
   const plainGmOk = [touching[0], touching[1], touching[5], touching[8]];
   for (const c of plainGmOk) assert.equal(verdict(c, 'gm'), 'ALLOWED', 'GM through the full hook chain: ' + JSON.stringify(c));
@@ -179,16 +179,16 @@ test('review 1: the GM-only environment guard holds for every accepted update sh
     assert.equal(verdict(c, 'nobody'), 'DENIED', 'unknown user fails closed: ' + JSON.stringify(c));
   }
   // mixed with another guarded flag: the player is denied by the environment guard; a GM is still stopped by the ledger guard
-  const mixed = { flags: { swse: { vehicleInstallations: [], vehicleEnvironment: { state: 'space' } } } };
+  const mixed = { flags: { 'foundryvtt-swse': { vehicleInstallations: [], vehicleEnvironment: { state: 'space' } } } };
   assert.equal(updateTouchesVehicleEnvironment(mixed), true);
   assert.equal(verdict(mixed, 'p'), 'DENIED');
   assert.equal(handlers.map(h => h(a, structuredClone(mixed), {}, 'gm')).includes(false), true, 'ledger guard still applies to a GM');
   const unrelated = [
-    { 'system.hp.value': 5 }, { name: 'x' }, { 'flags.swse.vehicleInstallations': undefined }, { flags: { swse: { other: 1 } } }, { 'flags.swse': { other: 1 } },
-    { 'flags.other.vehicleEnvironment': 1 }, { flags: { foundryvtt: { vehicleEnvironment: 1 } } }, { 'flags.swse.vehicleEnvironmentX': 1 }
+    { 'system.hp.value': 5 }, { name: 'x' }, { 'flags.foundryvtt-swse.vehicleInstallations': undefined }, { flags: { 'foundryvtt-swse': { other: 1 } } }, { 'flags.foundryvtt-swse': { other: 1 } },
+    { 'flags.other.vehicleEnvironment': 1 }, { flags: { foundryvtt: { vehicleEnvironment: 1 } } }, { 'flags.foundryvtt-swse.vehicleEnvironmentX': 1 }
   ];
   for (const c of unrelated) assert.equal(updateTouchesVehicleEnvironment(c), false, JSON.stringify(c));
-  assert.equal(handlers.some(h => h({ type: 'character' }, { 'flags.swse.vehicleEnvironment': {} }, {}, 'p') === false), false, 'non-vehicle Actors are not governed');
+  assert.equal(handlers.some(h => h({ type: 'character' }, { 'flags.foundryvtt-swse.vehicleEnvironment': {} }, {}, 'p') === false), false, 'non-vehicle Actors are not governed');
 });
 
 test('review 2: an assigned pilot that cannot be resolved fails explicitly and never falls back to the generic crew', async () => {

@@ -1,3 +1,4 @@
+import { applyForcedAttackOption } from "/systems/foundryvtt-swse/scripts/engine/combat/features/combat-feature-handlers.js";
 import { SWSEChat } from '/systems/foundryvtt-swse/scripts/chat/swse-chat.js';
 import { rollAttack } from '/systems/foundryvtt-swse/scripts/combat/rolls/attacks.js';
 import { getReadiedWeaponSelection } from '/systems/foundryvtt-swse/scripts/combat/multi-attack.js';
@@ -212,7 +213,7 @@ function actorHasUnlock(actor, aliases = []) {
       item?.name,
       item?.system?.slug,
       item?.system?.key,
-      item?.flags?.swse?.slug,
+      item?.flags?.['foundryvtt-swse']?.slug,
       item?.flags?.['foundryvtt-swse']?.slug
     ].map(normalize).filter(Boolean);
     if (candidates.some(candidate => wanted.has(candidate))) return true;
@@ -321,35 +322,7 @@ function equippedWeaponForSpec(actor, spec = {}) {
   return weapons.find(weapon => weaponBranch(weapon) === spec.requiresWeaponBranch) ?? weapons[0] ?? null;
 }
 
-function hasMeaningfulOptionValue(value) {
-  if (value === undefined || value === null || value === false || value === '') return false;
-  if (value === 'off' || value === 'false') return false;
-  const n = Number(value);
-  if (Number.isFinite(n) && n === 0) return false;
-  return true;
-}
-
-function applyForcedAttackOption(options = {}, spec = {}) {
-  const combatOptions = { ...(options.combatOptions ?? {}) };
-  const attackOptions = { ...(options.attackOptions ?? {}) };
-
-  for (const [key, value] of Object.entries(spec.combatOptions ?? {})) {
-    if (!hasMeaningfulOptionValue(combatOptions[key])) combatOptions[key] = value;
-  }
-  for (const [key, value] of Object.entries(spec.attackOptions ?? {})) {
-    if (!hasMeaningfulOptionValue(attackOptions[key])) attackOptions[key] = value;
-  }
-
-  return {
-    ...options,
-    combatOptions,
-    attackOptions,
-    attackMode: spec.attackMode ?? options.attackMode,
-    actionId: spec.actionId ?? options.actionId,
-    actionName: spec.label ?? options.actionName,
-    rollNote: [options.rollNote, spec.note].filter(Boolean).join(' | ')
-  };
-}
+// F-PAT-006: applyForcedAttackOption (an exact 176-token clone of the combat-feature handler) is imported from its owner instead of duplicated here.
 
 async function executeCombatOptionAttackFromElement(element, spec) {
   const actor = actorFromElement(element);
@@ -420,10 +393,11 @@ export function registerCombatUiBehaviorHotfixes() {
   if (registered) return false;
   registered = true;
   installCombatActionDelegate();
-  Hooks.on('renderSWSEV2CharacterSheet', repairCombatTabWeaponDisplay);
+  // F-CMB-011: ApplicationV2 fires render<ClassName> for every class in the instance's chain AND renderApplicationV2, so the class-specific
+  // registrations (renderSWSEV2CharacterSheet, renderSWSEDialogV2) made each repair run twice per render of those apps. One registration each;
+  // both repairs exit on their first guard (no combat-tab root / GM user / no target grid) for every other app.
   Hooks.on('renderApplicationV2', repairCombatTabWeaponDisplay);
   Hooks.on('renderApplicationV2', scrubHiddenDefensesInRollDialog);
-  Hooks.on('renderSWSEDialogV2', scrubHiddenDefensesInRollDialog);
   return true;
 }
 

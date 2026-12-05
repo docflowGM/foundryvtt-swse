@@ -26,7 +26,7 @@ import { TransactionEngine } from "/systems/foundryvtt-swse/scripts/engine/store
 import { StoreAcquisitionService } from "/systems/foundryvtt-swse/scripts/engine/store/acquisition-service.js";
 import { VehicleInstallationService } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-installation-service.js";
 
-export const DESIGN_PROPOSALS_FLAG_PATH = `flags.swse.${VEHICLE_DESIGN_PROJECTS_FLAG}`;
+export const DESIGN_PROPOSALS_FLAG_PATH = `flags.foundryvtt-swse.${VEHICLE_DESIGN_PROJECTS_FLAG}`;
 export { PROJECT_STATUS, describeProject };
 
 const hasFeat = actor => Array.from(actor?.items ?? []).some(i => i?.type === 'feat' && /^starship designer$/i.test(String(i.name ?? '').trim()));
@@ -47,7 +47,7 @@ export class CustomVehicleConstructionService {
   }
 
   static #raw(actor) {
-    const raw = actor?.flags?.swse?.[VEHICLE_DESIGN_PROJECTS_FLAG] ?? actor?.getFlag?.('swse', VEHICLE_DESIGN_PROJECTS_FLAG);
+    const raw = actor?.flags?.['foundryvtt-swse']?.[VEHICLE_DESIGN_PROJECTS_FLAG] ?? actor?.getFlag?.('foundryvtt-swse', VEHICLE_DESIGN_PROJECTS_FLAG);
     return Array.isArray(raw) ? raw : [];
   }
   /** Verified projects only (tampered ones are ignored and block new writes). */
@@ -163,7 +163,7 @@ export class CustomVehicleConstructionService {
   /** The delivered Actor: from the sealed approved record, with how construction was completed. */
   static #deliverySpec(designerActor, project) {
     const data = buildCustomVehicleActorData({ record: project.record, frame: project.frameSnapshot });
-    data.flags.swse.vehicleConstructionCompletion = { ...project.completion, designId: project.designId };
+    data.flags['foundryvtt-swse'].vehicleConstructionCompletion = { ...project.completion, designId: project.designId };
     return StoreAcquisitionService.prepareCreateActorSpec({ type: 'vehicle', temporaryId: `custom-${project.designId}`, data },
       { ownerActor: designerActor, source: 'vehicle-construction', transactionContext: 'store-purchase', transactionId: project.designId });
   }

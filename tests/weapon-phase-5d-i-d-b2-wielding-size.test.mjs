@@ -49,26 +49,26 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = (o = {}) => readyAllDirected(makeActorRaw(o));
 const makeActorRaw = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { species: 'Human', bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -103,8 +103,8 @@ const corpus = JSON.parse(fs.readFileSync('data/canonical/weapons.json', 'utf8')
 const rec = (k) => corpus.identities.find((i) => i.identityKey === k);
 const withAmmo = (k, max = 100, system = {}) => canon(k, { ammunition: { current: max, max }, ...system });
 const form = (identityKey, profileId = 'primary', extra = {}) => ({ weaponForm: { identityKey, profileId, ...extra } });
-const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
-const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
+const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
+const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
 const fx = (f) => Number(Function(`return ${String(f).replace(/^\s*1d20/, '0')}`)());
 const formulas = [];
 const origSafe = { RE: RollEngine.safeRoll, S: SWSERoll._safeRoll, W: globalThis.SWSE };
@@ -144,11 +144,11 @@ const OS = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/o
 const { weaponMatchesText } = await import('/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js');
 const { DualWieldCombatShapeResolver: DW } = await import('/systems/foundryvtt-swse/scripts/engine/combat/dual-wield-combat-shape-resolver.js');
 // the coordinator-owned grip (`wielded`) comes from the readiness fixture and is not part of the operating state these assertions are about (E4-C1 WP5)
-const readState = (w) => { const f = w.flags?.swse?.fireState; if (!f) return null; const { wielded, ...rest } = f; return Object.keys(rest).every((k) => k === 'v') ? null : rest; };
+const readState = (w) => { const f = w.flags?.['foundryvtt-swse']?.fireState; if (!f) return null; const { wielded, ...rest } = f; return Object.keys(rest).every((k) => k === 'v') ? null : rest; };
 const shapeOf = (w) => rt.shapeOfWeapon(w, {});
 const notesOf = (A, w, opt = {}) => FireStateStoreRef.previewReadiness(A, w, rt.resolveAttackWeaponRuntime(w, opt), opt).notes.map((n) => n.note);
 const isLight = (A, w, ctx = {}) => weaponMatchesText(w, ['light'], { actor: A, wielderSize: A.system.size, abilityKey: 'weapon-finesse', ...ctx });
-const ewp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency', rename), flags: { swse: { ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency').flags.swse, choices: { weaponProficiency: choice } } } });
+const ewp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency', rename), flags: { 'foundryvtt-swse': { ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency').flags['foundryvtt-swse'], choices: { weaponProficiency: choice } } } });
 const AF = { autofire: true, attackMode: 'autofire' };
 const used = () => spent.rolls + spent.ammo + spent.actions.length;
 const S = FireStateStoreRef;
@@ -217,7 +217,7 @@ try {
   assert.equal(isLight(A, lf), true, 'the owned choice');
   assert.equal(DW.resolve(A, { primaryWeapon: owned('weapon-blaster-pistol'), offhandWeapon: lf }).offHand.isLightWeapon, true, 'the dual-wield classifier agrees');
   assert.equal((await S.setSizeTreatment(A, lf, null)).ok, true); assert.equal(isLight(A, lf), false);
-  axe.flags = { ...axe.flags, swse: { ...axe.flags.swse, fireState: { v: 1, sizeTreatment: 'Small', mounted: true } } };
+  axe.flags = { ...axe.flags, 'foundryvtt-swse': { ...axe.flags['foundryvtt-swse'], fireState: { v: 1, sizeTreatment: 'Small', mounted: true } } };
   assert.equal(isLight(A, axe), false, 'forged state without a record rule is ignored');
   assert.equal(isLight(A, gaunt), true); assert.equal(isLight(A, knuck), true);
   assert.equal(isLight(makeActor({ items: [gaunt], size: 'small' }), gaunt), true);
@@ -258,9 +258,9 @@ try {
   }
   reset(); assert.equal(await attack(small, vs, {}), null);
   // a genuine installation: a vehicle-type actor that owns this very weapon Item
-  { const vw = owned('weapon-vibrosword'); const V = { id: 'veh1', name: 'Hull', type: 'vehicle', flags: { swse: {} }, items: col([vw]), system: { size: 'huge' } }; vw.actor = V;
+  { const vw = owned('weapon-vibrosword'); const V = { id: 'veh1', name: 'Hull', type: 'vehicle', flags: { 'foundryvtt-swse': {} }, items: col([vw]), system: { size: 'huge' } }; vw.actor = V;
     reset(); await attack(small, vw, { vehicleActor: V }); assert.equal(notes.warn.concat(notes.error).some((m) => /wielding: too large|wielding: requires two hands/.test(m)), false, 'a verified vehicle installation is not gated by the personal size class');
-    const other = owned('weapon-vibrosword'); const V2 = { id: 'veh2', type: 'vehicle', flags: { swse: {} }, items: col([]), system: {} };
+    const other = owned('weapon-vibrosword'); const V2 = { id: 'veh2', type: 'vehicle', flags: { 'foundryvtt-swse': {} }, items: col([]), system: {} };
     reset(); assert.equal(await attack(small, other, { vehicleActor: V2 }), null, 'a vehicle that does not own the weapon is no installation'); }
   // tripod: the E-Web missile launcher (Huge) and the flame cannon (Large).
   // E4-C1 WP5-C1: whether a weapon is on a tripod is OWNED state (`mounted`), and it is a precondition of READIED for a heavy weapon (the grip resolver
@@ -306,7 +306,7 @@ try {
   assert.equal(await profileOf(P, d1), 'melee'); assert.equal(rt.resolveCanonicalDamage(d1, { weaponForm: { identityKey: 'unmapped::Darkstick', profileId: 'melee' } }).base, '1d6');
   assert.equal(await profileOf(P, d1, { profileId: 'melee-grouped' }), null, 'the grouped profile cannot be selected'); assert.equal(used(), 0);
   // a forged / foreign stored group is no different
-  { const [a, b] = mk(2); const NP = makeActor({ items: [a, b] }); a.flags = { ...a.flags, swse: { ...a.flags.swse, fireState: { v: 1, heldTogetherIds: [b.id] } } };
+  { const [a, b] = mk(2); const NP = makeActor({ items: [a, b] }); a.flags = { ...a.flags, 'foundryvtt-swse': { ...a.flags['foundryvtt-swse'], fireState: { v: 1, heldTogetherIds: [b.id] } } };
     assert.equal(await profileOf(NP, a), 'melee'); assert.equal(await profileOf(NP, a, { profileId: 'melee-grouped' }), null);
     const thief = makeActor({ items: [], feats: [prof()] }); thief.id = 'a9'; const [m] = mk(1); thief.items.push(m); m.actor = thief;
     assert.equal(S.heldGroupOf(thief, a).reason, 'primary-not-owned'); }

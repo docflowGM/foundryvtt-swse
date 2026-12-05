@@ -56,10 +56,10 @@ ActorEngine.deleteEmbeddedDocuments = async (actor, name, ids) => { for (const i
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const PROF = [{ id: 'pf0', type: 'feat', name: 'Weapon Proficiency (Pistols)', flags: {}, system: {} }];
 const items = [...PROF]; items.get = (id) => items.find((i) => i.id === id); items.filter = Array.prototype.filter.bind(items);
-const actor = { id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], items, getFlag() { return undefined; }, getRollData() { return {}; },
+const actor = { id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], items, getFlag() { return undefined; }, getRollData() { return {}; },
   system: { species: 'Human', size: 'Medium', bab: 6, level: 6, attributes: { str: ab(0), dex: ab(3), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols'] } };
 for (const i of items) i.actor = actor;
-const target = { id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: Object.assign([], { get: () => null }), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } };
+const target = { id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: Object.assign([], { get: () => null }), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } };
 const attack = quiet((w) => A_.rollAttack(actor, w, { suppressChat: true, target }));
 const quietSync = (fn) => (...a) => { const l = console.log; const w = console.warn; const e = console.error; console.log = console.warn = console.error = () => {}; try { return fn(...a); } finally { console.log = l; console.warn = w; console.error = e; } };
 const view = quietSync(() => { const vm = buildConceptSheetViewModel({ actor, inventoryPanel: new PanelContextBuilder(actor, { isEditable: true }).buildInventoryPanel() }); for (const g of vm.gear.groups) for (const e of g.entries) if (e.id === 'bp') return e.weaponReadiness; return null; });
@@ -68,7 +68,7 @@ const sheet = Object.create(SWSEV2CharacterLikeSheet.prototype, { actor: { value
 
 {
   // acquire: the blaster arrives with the WP1 creation default (STOWED, empty occupancy); no action is spent
-  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'bp', name: 'Blaster Pistol', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { ammunition: { current: 2, max: 2 } } }]);
+  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'bp', name: 'Blaster Pistol', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { ammunition: { current: 2, max: 2 } } }]);
   const w = actor.items.get('bp');
   assert.ok(w); assert.equal(w.system.weaponPosture, 'STOWED'); assert.equal(isWeaponReadied(actor, 'bp'), false);
   const v = view(); assert.equal(v.drawn, false); assert.equal(v.drawStowLabel, 'Draw');
@@ -120,7 +120,7 @@ const sheet = Object.create(SWSEV2CharacterLikeSheet.prototype, { actor: { value
 }
 {
   // a weapon whose draw did not finish cannot be removed until a GM resolves it
-  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'bp2', name: 'Blaster Pistol', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { ammunition: { current: 2, max: 2 } } }]);
+  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'bp2', name: 'Blaster Pistol', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { ammunition: { current: 2, max: 2 } } }]);
   let calls = 0;
   const fenced = await InventoryEngine.setWeaponReadied(actor, 'bp2', true, { appendageIds: ['natural-arm-1'], grip: 'one-handed', deps: { fence: async () => (++calls < 3) } });
   assert.equal(fenced.status, 'EXECUTOR_FENCED');
@@ -132,7 +132,7 @@ const sheet = Object.create(SWSEV2CharacterLikeSheet.prototype, { actor: { value
 {
   // R2: a weapon with NO posture record (created before the WP1 default; legacy equipped marker) is shown as "Not set up / Set up", never as
   // Stow; its click only records it as stowed after the user confirms (no draw, no action); declining writes nothing
-  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'lg', name: 'Old Blaster', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { equipped: true } }], { raw: true });
+  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'lg', name: 'Old Blaster', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { equipped: true } }], { raw: true });
   const rowOf = quietSync((id) => { const vm = buildConceptSheetViewModel({ actor, inventoryPanel: new PanelContextBuilder(actor, { isEditable: true }).buildInventoryPanel() }); for (const g of vm.gear.groups) for (const e of g.entries) if (e.id === id) return e.weaponReadiness; return null; });
   let v = rowOf('lg');
   assert.equal(v.needsSetup, true); assert.equal(v.drawn, false); assert.equal(v.stateLabel, 'Not set up'); assert.equal(v.drawStowLabel, 'Set up'); assert.equal(v.canDrawAndIgnite, false);
@@ -151,23 +151,23 @@ const sheet = Object.create(SWSEV2CharacterLikeSheet.prototype, { actor: { value
 }
 {
   // R1: a malformed equipment journal blocks weapon removal through InventoryEngine.removeItem; other items are still removable
-  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'bp3', name: 'Blaster Pistol', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: {} }, { _id: 'med', name: 'Medpac', type: 'equipment', system: {} }]);
-  const saved = actor.flags.swse.equipmentTxn;
-  actor.flags.swse.equipmentTxn = { schemaVersion: 1, entries: 'garbage' };
+  await ActorEngine.createEmbeddedDocuments(actor, 'Item', [{ _id: 'bp3', name: 'Blaster Pistol', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: {} }, { _id: 'med', name: 'Medpac', type: 'equipment', system: {} }]);
+  const saved = actor.flags['foundryvtt-swse'].equipmentTxn;
+  actor.flags['foundryvtt-swse'].equipmentTxn = { schemaVersion: 1, entries: 'garbage' };
   const refused = await InventoryEngine.removeItem(actor, 'bp3');
   assert.equal(refused.reason, 'equipment-journal-unreadable'); assert.ok(actor.items.get('bp3'), 'the weapon stays');
   assert.ok(notes.warn.some((m) => /journal is unreadable/.test(m)));
   await InventoryEngine.removeItem(actor, 'med'); assert.equal(actor.items.get('med'), undefined, 'a non-weapon item is still removable');
-  actor.flags.swse.equipmentTxn = saved;
+  actor.flags['foundryvtt-swse'].equipmentTxn = saved;
   await InventoryEngine.removeItem(actor, 'bp3'); assert.equal(actor.items.get('bp3'), undefined, 'with a readable journal and nothing pending, removal works');
   ok('8: an unreadable journal blocks removing weapons (this route only); valid-journal and non-weapon removals still work');
 }
 {
   // clean break: the attacks-panel rescue lists only READY weapons; an activated-but-stowed saber or a legacy `equipped: true` weapon is not an attack
   await ActorEngine.createEmbeddedDocuments(actor, 'Item', [
-    { _id: 'sab', name: 'Lightsaber', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.SABER_KEY } } }, system: { activated: true, active: true, damage: '2d8' } },
-    { _id: 'old', name: 'Old Blaster', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { equipped: true, damage: '3d6' } },
-    { _id: 'rdy', name: 'Blaster Pistol', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { damage: '3d6' } },
+    { _id: 'sab', name: 'Lightsaber', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.SABER_KEY } } }, system: { activated: true, active: true, damage: '2d8' } },
+    { _id: 'old', name: 'Old Blaster', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { equipped: true, damage: '3d6' } },
+    { _id: 'rdy', name: 'Blaster Pistol', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: F.PISTOL_KEY } } }, system: { damage: '3d6' } },
   ]);
   assert.equal((await InventoryEngine.setWeaponReadied(actor, 'rdy', true, { appendageIds: ['natural-arm-2'], grip: 'one-handed' })).status, 'COMMITTED');
   const listed = quietSync(() => SWSEV2CharacterLikeSheet.prototype._buildAttacksFallback.call({}, actor, {}))().map((a) => a.weaponId).filter((id) => ['sab', 'old', 'rdy'].includes(id));

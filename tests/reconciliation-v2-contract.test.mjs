@@ -31,7 +31,7 @@ for (const line of fs.readFileSync(path.join(ROOT, 'packs/classes.db'), 'utf8').
 ClassesDB.isBuilt = true;
 
 let seq = 0;
-const item = (type, name, system = {}, flags = {}) => ({ id: `i${++seq}`, type, name, system, flags: { swse: flags } });
+const item = (type, name, system = {}, flags = {}) => ({ id: `i${++seq}`, type, name, system, flags: { 'foundryvtt-swse': flags } });
 const cls = (name, level) => item('class', name, { level, classId: name.toLowerCase().replace(/\s+/g, '_') });
 const row = (name, level) => ({ class: name, classId: name.toLowerCase().replace(/\s+/g, '_'), level });
 function actor({ level, ledger, items = [], hpMax, hist, abilityHist, type = 'character', derived, stamp }) {

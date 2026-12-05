@@ -36,7 +36,7 @@ export class CombatExecutor {
   static async executeAttack(actor, actionKey, options = {}) {
     try {
       // Get action data
-      const actionData = actor.flags?.swse?.combatActions?.[actionKey];
+      const actionData = actor.flags?.['foundryvtt-swse']?.combatActions?.[actionKey];
       if (!actionData) {
         throw new Error(`Action not found: ${actionKey}`);
       }

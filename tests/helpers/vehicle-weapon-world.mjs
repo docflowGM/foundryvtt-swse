@@ -42,7 +42,7 @@ export function world({ hull = 'fighter', credits = 500000 } = {}) {
   owner = { id: 'owner1', name: 'Owner', isOwner: true, system: { credits }, flags: {}, toObject() { return { system: this.system }; }, getFlag: () => [] };
   Object.assign(globalThis.game, { user: Object.assign(globalThis.game.user ?? {}, { id: 'gm1', isGM: true }), actors: { get: id => ({ owner1: owner, veh1: vehicle })[id], contents: [] }, users: new Map(), combat: null });
   ActorEngine.applyMutationPlan = async (actor, plan) => {
-    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.swse\.(.+)$/.exec(k); if (m) src.flags.swse[m[1]] = structuredClone(v); }
+    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
   };
   const snaps = new Map();
@@ -64,7 +64,7 @@ export const catalogOf = (id, optionId = null) => new Map([[id, catalogRow(id)],
 export async function install(id, optionId = null, mountKey = 'turret-1') {
   const r = await S.gmInstantInstall({ ownerActor: owner, vehicle, catalogId: id, optionId, catalog: catalogOf(id, optionId), reason: 'refit', mount: { ...GM_MOUNT, mountKey } });
   assert.equal(r.success, true, JSON.stringify(r));
-  return [...items.values()].filter(i => i.flags?.swse?.vehicleInstalledWeapon).at(-1);
+  return [...items.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon).at(-1);
 }
 export const log = [];
 globalThis.ui = { notifications: { warn: m => log.push(String(m)), error: m => log.push('ERR ' + m), info() {} } };

@@ -1,3 +1,4 @@
+import { previousCombatantActor, turnAdvanced } from "/systems/foundryvtt-swse/scripts/utils/combat-turn-actors.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 /**
  * Force Power Hooks
@@ -35,7 +36,7 @@ function isProgressionManagedForceMutation(itemOrActor, options = {}) {
   }
 
   const flags = itemOrActor?.flags || {};
-  const progressionFlag = flags?.swse?.progression
+  const progressionFlag = flags?.['foundryvtt-swse']?.progression
     || flags?.['foundryvtt-swse']?.progression
     || itemOrActor?.system?.progressionSource
     || itemOrActor?.system?.source === 'progression';
@@ -130,12 +131,11 @@ export function initializeForcePowerHooks() {
   // Natural 20 on a Force Power / starship maneuver activation check: regain at the END of that actor's turn.
   Hooks.on('updateCombat', async (combat, changed, options, userId) => {
     if (!isResponsibleGM()) return;
-    if (changed?.turn === undefined && changed?.round === undefined) return;
+    if (!turnAdvanced(changed)) return;
     await SuiteInstanceRecovery.regainAtEndOfTurn(combat);
     // The previous combatant's turn just ended: their unmaintained Force power instances lapse.
-    const prev = combat?.previous;
-    const prevActor = prev?.combatantId ? (combat.combatants?.get?.(prev.combatantId)?.actor ?? null) : null;
-    if (prevActor) await ForcePowerMaintenance.lapseUnmaintained(prevActor, { combat, round: prev.round });
+    const prevActor = previousCombatantActor(combat);
+    if (prevActor) await ForcePowerMaintenance.lapseUnmaintained(prevActor, { combat, round: combat.previous.round });
   });
 
   // Damage taken while maintaining: prompt the concentration check for each named instance (posted where it was applied).

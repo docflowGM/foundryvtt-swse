@@ -12,7 +12,7 @@
 //     Compendium.foundryvtt-swse.talents.Item.<_id>
 // The older source-link form already present on Phase-3D actor snapshots (`Compendium.foundryvtt-swse.talents.<_id>`)
 // names the SAME talent and is accepted wherever a UUID is read. Names and slugs are never part of authoritative equality;
-// `flags.swse.id` is compatibility evidence only (not total, not unique).
+// `flags.foundryvtt-swse.id` is compatibility evidence only (not total, not unique).
 //
 // Nothing outside this module may build or parse these strings.
 // ============================================
@@ -43,9 +43,9 @@ export function sameTalentUuid(a, b) {
   return !!x && x === y;
 }
 
-/** `flags.swse.id` — compatibility evidence only. */
+/** `flags.foundryvtt-swse.id` — compatibility evidence only. */
 export function swseTalentIdOf(entry) {
-  return entry?.flags?.swse?.id || entry?.system?.flags?.swse?.id || null;
+  return entry?.flags?.['foundryvtt-swse']?.id || entry?.system?.flags?.['foundryvtt-swse']?.id || null;
 }
 
 /**

@@ -36,7 +36,7 @@ function collectFollowerSignals(actor) {
   const evidence = [];
   if (actor?.system?.isFollower === true) evidence.push({ source: 'system.isFollower', value: true });
   if (actor?.system?.progression?.isFollower === true) evidence.push({ source: 'system.progression.isFollower', value: true });
-  if (actor?.flags?.swse?.follower?.isFollower === true) evidence.push({ source: 'flags.swse.follower.isFollower', value: true });
+  if (actor?.flags?.['foundryvtt-swse']?.follower?.isFollower === true) evidence.push({ source: 'flags.foundryvtt-swse.follower.isFollower', value: true });
   if (actor?.system?.npcProfile?.kind === 'follower') evidence.push({ source: 'system.npcProfile.kind', value: 'follower' });
   return evidence;
 }

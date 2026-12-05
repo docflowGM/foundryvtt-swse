@@ -1,6 +1,6 @@
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { ForcePointsService } from "/systems/foundryvtt-swse/scripts/engine/force/force-points-service.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
@@ -67,7 +67,7 @@ export class ForcePointsUtil {
       diceCount
     });
 
-    await createChatMessage({
+    await SWSEChat.postHTML({
       speaker: ChatMessage.getSpeaker({ actor }),
       content: messageContent,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,

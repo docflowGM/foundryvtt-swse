@@ -58,7 +58,7 @@ const SPEND_LEDGERS={
 export function verifyFinalizedSpendReceipt(target,event){
  const spec=SPEND_LEDGERS[event?.resource];
  if(!spec)return {ok:false,reason:'unsupported-resource'};
- const ledger=target?.getFlag?.('swse',spec.flag)??target?.flags?.swse?.[spec.flag];
+ const ledger=target?.getFlag?.('foundryvtt-swse',spec.flag)??target?.flags?.['foundryvtt-swse']?.[spec.flag];
  const rows=Array.isArray(ledger?.receipts)?ledger.receipts:[];
  const receipt=rows.find(r=>r.receiptId===event?.receiptId&&r.actorId===target?.id);
  if(!receipt)return {ok:false,reason:'receipt-not-in-actor-ledger'};
@@ -262,7 +262,7 @@ export class SithLordTemptationService {
   static async reconcileSpendTriggers(){
     const out={actors:0,delivered:0};
     const pendingIn=(actor,flag)=>{
-      const ledger=actor?.getFlag?.('swse',flag)??actor?.flags?.swse?.[flag];
+      const ledger=actor?.getFlag?.('foundryvtt-swse',flag)??actor?.flags?.['foundryvtt-swse']?.[flag];
       return Array.isArray(ledger?.receipts)&&ledger.receipts.some(r=>r.state==='finalized'&&r.trigger?.state==='pending');
     };
     for(const actor of Array.from(globalThis.game?.actors??[])){

@@ -4,7 +4,7 @@ import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
 // Transaction & Progression SSOT: progression is DRAFT-ONLY until final confirmation. Entering (or cancelling out of) the chargen summary's "store"
-// must not write the actor's wallet, flags or items. The old staging wrote `system.credits` and `flags.swse.chargenStore` on the actor before
+// must not write the actor's wallet, flags or items. The old staging wrote `system.credits` and `flags.foundryvtt-swse.chargenStore` on the actor before
 // confirmation; shopping is now deferred until the character exists (the normal store), so a cancelled creation leaves the actor and wallet unchanged.
 for (const l of ['log', 'info', 'debug', 'warn']) console[l] = () => {};
 registerFoundryPathLoader(); installFoundryShimGlobals();
@@ -38,5 +38,5 @@ try {
 } finally { Object.assign(ActorEngine, { updateActor: saved.updateActor, applyMutationPlan: saved.applyMutationPlan }); }
 
 const src = fs.readFileSync('scripts/apps/progression-framework/steps/summary-step.js', 'utf8');
-assert.doesNotMatch(src, /_stageStartingCreditsForStore|chargen-store-starting-credits|'flags\.swse\.chargenStore'/, 'the pre-confirmation staging path is gone');
+assert.doesNotMatch(src, /_stageStartingCreditsForStore|chargen-store-starting-credits|'flags\.foundryvtt-swse\.chargenStore'/, 'the pre-confirmation staging path is gone');
 process.stdout.write('chargen-store-no-prefinalization-write: ok\n');

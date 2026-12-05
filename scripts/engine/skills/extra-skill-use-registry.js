@@ -63,7 +63,7 @@ const BASE_EXTRA_SKILL_USES = [
   { id: 'treat-injury.install-bio-implant', key: 'install-bio-implant', skill: 'treatInjury', name: 'Install Bio-Implant', actionCost: '1 hour', trainedOnly: true, dc: 20, tags: ['medical', 'treat-injury', 'surgery', 'bio-implant'] }
 ];
 
-export class ExtraSkillUseRegistry {
+export class SkillUseFeatEligibility {
   static _uses = new Map();
   static _registered = false;
 
@@ -132,6 +132,6 @@ export class ExtraSkillUseRegistry {
   }
 }
 
-ExtraSkillUseRegistry.registerDefaults();
+SkillUseFeatEligibility.registerDefaults();
 
-export default ExtraSkillUseRegistry;
+export default SkillUseFeatEligibility;

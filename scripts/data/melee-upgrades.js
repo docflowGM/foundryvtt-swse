@@ -2,7 +2,7 @@
  * MELEE WEAPON UPGRADES DATA
  *
  * Available modifications for melee weapons (non-lightsaber)
- * Data-driven approach: upgrades persist in item.flags.swse.meleeUpgrades[]
+ * Data-driven approach: upgrades persist in item.flags.foundryvtt-swse.meleeUpgrades[]
  */
 
 export const MELEE_UPGRADES = {

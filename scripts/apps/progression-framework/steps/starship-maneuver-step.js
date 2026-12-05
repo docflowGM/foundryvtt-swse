@@ -783,7 +783,7 @@ export class StarshipManeuverStep extends ProgressionStepPlugin {
 
     for (const item of items) {
       if (suiteIds.size && !suiteIds.has(String(item.id || item._id)) && !suiteIds.has(String(item.name || ''))) continue;
-      const candidates = [item.system?.slug, item.flags?.swse?.progression?.selectionId, item.id, item._id, item.name];
+      const candidates = [item.system?.slug, item.flags?.['foundryvtt-swse']?.progression?.selectionId, item.id, item._id, item.name];
       const resolved = candidates.map((candidate) => this._resolveManeuver(candidate)).find(Boolean);
       const id = this._normalizeManeuverId(resolved || item.name || item.id);
       counts.set(id, (counts.get(id) || 0) + 1);

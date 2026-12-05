@@ -315,7 +315,7 @@ function collectPending({ mode, selections, plan, readinessError, isDroid, compi
     }
   }
   if (mode === 'levelup' && plan?.set) {
-    const manifest = plan.set['flags.swse.levelUpEntitlementManifest'] || null;
+    const manifest = plan.set['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null;
     const writesAbility = Object.keys(plan.set).some(key => /^system\.attributes\.[a-z]{3}\.base$/.test(key));
     if (manifest?.abilityIncreases?.required === true && !writesAbility) {
       pending.push({ part: 'abilityIncreases', reason: 'this level grants ability increases that are not allocated', affects: ['defenses', 'damageThreshold', 'grapple', 'maxHp', 'secondWind'] });

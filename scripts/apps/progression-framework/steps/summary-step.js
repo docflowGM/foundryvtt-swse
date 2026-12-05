@@ -20,7 +20,7 @@ import { buildLevelUpEventContext } from '/systems/foundryvtt-swse/scripts/engin
 import { buildClassSkillKeySet, buildSkillDisplay, normalizeSkillKey } from '/systems/foundryvtt-swse/scripts/engine/progression/skills/skill-display.js';
 import { HPGeneratorEngine } from '/systems/foundryvtt-swse/scripts/engine/HP/HPGeneratorEngine.js';
 import { RollEngine } from '/systems/foundryvtt-swse/scripts/engine/roll-engine.js';
-import { resolveLevelUpHitDie } from '/systems/foundryvtt-swse/scripts/apps/levelup/levelup-shared.js';
+import { resolveLevelUpHitDie } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/levelup-shared.js';
 
 export class SummaryStep extends ProgressionStepPlugin {
   constructor(descriptor) {
@@ -1686,7 +1686,7 @@ export class SummaryStep extends ProgressionStepPlugin {
 
   async _generateRandomName(actor) {
     try {
-      const { getRandomName } = await import('/systems/foundryvtt-swse/scripts/apps/chargen/chargen-shared.js');
+      const { getRandomName } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-shared.js');
       if (typeof getRandomName === 'function') return await getRandomName(actor);
     } catch (err) {
       swseLogger.warn('[SummaryStep] Failed to load shared random name generator:', err);
@@ -1696,7 +1696,7 @@ export class SummaryStep extends ProgressionStepPlugin {
 
   async _generateRandomDroidName(actor) {
     try {
-      const { getRandomDroidName } = await import('/systems/foundryvtt-swse/scripts/apps/chargen/chargen-shared.js');
+      const { getRandomDroidName } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-shared.js');
       if (typeof getRandomDroidName === 'function') return await getRandomDroidName(actor);
     } catch (err) {
       swseLogger.warn('[SummaryStep] Failed to load shared random droid-name generator:', err);

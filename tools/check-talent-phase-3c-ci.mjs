@@ -40,7 +40,9 @@
  */
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+// D-4: the historical certification verifiers evaluate the certified legacy view of the talent packs (see tools/lib/certified-talent-pack-view.mjs).
+import './lib/certified-talent-pack-view.mjs';
 import { detectPackState } from './apply-talent-phase-3c.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -231,6 +233,7 @@ const battery = {
   ],
   POST_12_FINAL_STATE: [
     ['Phase 12 final ontology adjudication post-state verification (exact; 1,187 / 1,187 certified, 181 / 181 vocabulary used)', 'tools/apply-talent-phase-12-final-ontology.mjs', '--verify', '--exact'],
+    ['D-4 flag namespace (real bytes canonical; certified legacy view intact)', 'tools/check-talent-flag-namespace-d4.mjs'],
     ['Phase 12-2 existing-tag semantics still intact (later-state mode)', 'tools/apply-talent-phase-12-2-tags.mjs', '--verify'],
     ['Phase 12-1 orphan semantic tags still intact', 'tools/apply-talent-phase-12-1-tags.mjs', '--verify'],
     ['Phase 11-2C bespoke cleanup still intact', 'tools/apply-talent-phase-11-2c.mjs', '--verify'],
@@ -262,7 +265,7 @@ if (state === 'UNKNOWN_STATE') {
 let failed = 0;
 for (const [label, script, ...args] of battery[state]) {
   console.log(`\n[talent-phase-3c-ci] ==> ${label}`);
-  const r = spawnSync(process.execPath, [path.join(ROOT, script), ...args], { cwd: ROOT, stdio: 'inherit' });
+  const r = spawnSync(process.execPath, ['--import', pathToFileURL(path.join(ROOT, 'tools/lib/certified-talent-pack-view.mjs')).href, path.join(ROOT, script), ...args], { cwd: ROOT, stdio: 'inherit' });
   if (r.status !== 0) { failed++; console.error(`[talent-phase-3c-ci] FAIL: ${label} (exit ${r.status})`); }
 }
 if (failed) process.exit(1);

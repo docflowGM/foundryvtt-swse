@@ -20,7 +20,7 @@ import { resolveForceCardSummary } from "/systems/foundryvtt-swse/scripts/engine
 import { CANONICAL_SKILL_DEFS, canonicalizeSkillKey, normalizeSkillMap } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 import { isClassFeatureItem } from "/systems/foundryvtt-swse/scripts/utils/item-classification.js";
 import { ProgressionReconciler } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js";
-import { getForceAlchemyLaunchForTalentName, getForceAlchemyRite } from "/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-data.js";
+import { getForceAlchemyLaunchForTalentName, getForceAlchemyRite } from "/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-data.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 function toSignedClass(value) {
   const n = Number(value) || 0;
@@ -132,7 +132,7 @@ function hasForceSensitivityAccess(context = {}, identity = {}) {
     return !!text && (text.includes('force sensitive') || text.includes('force sensitivity') || text.includes('force training')) && !text.includes('non force sensitive');
   };
 
-  const speciesVariant = system.speciesVariant || actor.flags?.swse?.speciesVariant;
+  const speciesVariant = system.speciesVariant || actor.flags?.['foundryvtt-swse']?.speciesVariant;
   if (speciesVariant) {
     if (isForcePositiveText(speciesVariant.label || speciesVariant.name || speciesVariant.id)) return true;
     const variantSpecial = Array.isArray(speciesVariant.special) ? speciesVariant.special : [];
@@ -356,7 +356,7 @@ function buildCombatStatusStrip(context, combat) {
 /** Request ids of unresolved equipment transactions covering this Item (read-only; a malformed journal yields none here). */
 function unresolvedEquipmentRequestIds(actor, itemId) {
   try {
-    const journal = readJournal(actor?.flags?.swse?.equipmentTxn);
+    const journal = readJournal(actor?.flags?.['foundryvtt-swse']?.equipmentTxn);
     if (journal.status !== JOURNAL_STATUS.VALID) return [];
     return (unresolvedItemIds(journal.entries).get(itemId) ?? []).map((t) => t.requestId);
   } catch (_err) { return []; }
@@ -405,9 +405,9 @@ function buildWeaponReadinessView(item, actor) {
 }
 
 function readOwnedWeaponFireState(weapon) {
-  const direct = weapon?.flags?.swse?.fireState;
+  const direct = weapon?.flags?.['foundryvtt-swse']?.fireState;
   if (direct) return direct;
-  try { return weapon?.getFlag?.('swse', 'fireState') ?? null; } catch (_err) { return null; }
+  try { return weapon?.getFlag?.('foundryvtt-swse', 'fireState') ?? null; } catch (_err) { return null; }
 }
 
 /** Current / available configuration of a canonical weapon (null when it has fewer than two). Never throws into sheet rendering. */
@@ -974,10 +974,10 @@ function actorClassFeatureRows(actor = {}) {
   const items = Array.from(actor?.items ?? []);
 
   for (const item of items.filter(isClassFeatureItem)) {
-    const sourceText = normalizeText(item.system?.source || item.system?.sourcebook || item.flags?.swse?.sourceClass || 'Class Feature');
+    const sourceText = normalizeText(item.system?.source || item.system?.sourcebook || item.flags?.['foundryvtt-swse']?.sourceClass || 'Class Feature');
     const parsed = parseClassSource(sourceText);
-    const sourceClass = normalizeText(item.system?.sourceClass || item.system?.className || item.flags?.swse?.sourceClass || parsed.sourceClass || 'Class Feature');
-    const classLevel = Number(item.system?.classLevel ?? item.flags?.swse?.progression?.classLevel ?? parsed.classLevel ?? 0) || 0;
+    const sourceClass = normalizeText(item.system?.sourceClass || item.system?.className || item.flags?.['foundryvtt-swse']?.sourceClass || parsed.sourceClass || 'Class Feature');
+    const classLevel = Number(item.system?.classLevel ?? item.flags?.['foundryvtt-swse']?.progression?.classLevel ?? parsed.classLevel ?? 0) || 0;
     const type = featureType(item.system || {});
     const label = classLevel > 0 ? `${sourceClass} ${classLevel}` : sourceText;
     rows.push({
@@ -1528,7 +1528,7 @@ export function buildForceTab(context) {
   const forceTradition = String(
     actor?.system?.forceTradition
     ?? actor?.system?.progression?.forceTradition
-    ?? actor?.flags?.swse?.forceTradition
+    ?? actor?.flags?.['foundryvtt-swse']?.forceTradition
     ?? ''
   ).trim();
 
@@ -1813,7 +1813,7 @@ export function buildActorEquipmentWorkspace(actor, { inventoryPanel = null, att
 export function buildConceptSheetViewModel(context = {}) {
   const actor = context.actor ?? {};
   const isDroidActor = context.isDroidActor === true || actor?.type === 'droid' || actor?.system?.isDroid === true;
-  const flags = actor?.flags?.swse?.character ?? {};
+  const flags = actor?.flags?.['foundryvtt-swse']?.character ?? {};
   const identity = context.biographyPanel?.identity ?? {};
   const droidDegreeLabel = context.droid?.degree?.label || actor?.system?.droidSystems?.degree || actor?.system?.droidDegree || '';
   const droidChassisLabel = actor?.system?.droidSystems?.chassis?.name || actor?.system?.droidModel || actor?.system?.droidType || identity.species || 'Droid Chassis';

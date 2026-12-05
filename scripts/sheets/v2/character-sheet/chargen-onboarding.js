@@ -13,7 +13,6 @@ import { launchProgression } from "/systems/foundryvtt-swse/scripts/apps/progres
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
 import { ThemeResolutionService } from "/systems/foundryvtt-swse/scripts/ui/theme/theme-resolution-service.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 
 const FLAG_SCOPE = 'foundryvtt-swse';
 const FLAG_DISABLED_USERS = 'datapad.registrationPromptDisabledUsers';
@@ -82,15 +81,23 @@ export function shouldPromptForDatapadRegistration(actor, { user = game?.user } 
   return level <= 1 || placeholderName || noUsableScores;
 }
 
-async function getDisabledPromptUsers(actor) {
-  const users = actor.getFlag?.(FLAG_SCOPE, FLAG_DISABLED_USERS) ?? {};
-  return users && typeof users === 'object' ? { ...users } : {};
+// F-PRG-013: the "do not show this prompt again" choice is a per-USER preference, so it lives in the user's own flags (a map of actor id -> time),
+// not on the actor. A legacy per-user map still stored on the actor by earlier builds is honoured read-only, so an earlier "No" keeps working.
+const USER_FLAG_KEY = 'datapad.registrationPromptDisabledActors';
+
+export function isPromptDisabledForUser(actor, user) {
+  const own = user?.getFlag?.(FLAG_SCOPE, USER_FLAG_KEY);
+  if (own && typeof own === 'object' && own[actor?.id]) return true;
+  const legacy = actor?.getFlag?.(FLAG_SCOPE, FLAG_DISABLED_USERS);
+  return Boolean(legacy && typeof legacy === 'object' && legacy[user?.id]);
 }
 
-async function setPromptDisabledForUser(actor, userId) {
-  const users = await getDisabledPromptUsers(actor);
-  users[userId] = Date.now();
-  await ActorEngine.updateActorFlags(actor, FLAG_SCOPE, FLAG_DISABLED_USERS, users, { recalc: false });
+export async function setPromptDisabledForUser(actor, user) {
+  if (!actor?.id || !user?.setFlag) return;
+  const current = user.getFlag?.(FLAG_SCOPE, USER_FLAG_KEY);
+  const map = current && typeof current === 'object' ? { ...current } : {};
+  map[actor.id] = Date.now();
+  await user.setFlag(FLAG_SCOPE, USER_FLAG_KEY, map);
 }
 
 function buildDatapadRegistrationContent(actor) {
@@ -156,8 +163,7 @@ export async function maybePromptForDatapadRegistration(sheet) {
   const actorUserKey = getActorUserKey(actor, user.id);
   if (getSessionSuppressionSet().has(actorUserKey)) return;
 
-  const disabledUsers = await getDisabledPromptUsers(actor);
-  if (disabledUsers?.[user.id]) return;
+  if (isPromptDisabledForUser(actor, user)) return;
 
   const lock = getPromptLock();
   if (lock.active) return;
@@ -176,7 +182,7 @@ export async function maybePromptForDatapadRegistration(sheet) {
     if (choice === 'no') {
       // "No" is permanent for this user/actor pair. This prevents the prompt
       // from returning after canvas reloads or future sheet renders.
-      await setPromptDisabledForUser(actor, user.id);
+      await setPromptDisabledForUser(actor, user);
     }
 
     // Closing the prompt suppresses only this browser session.
@@ -212,8 +218,7 @@ async function promptForActorFromCanvas(actor, { source = 'canvas' } = {}) {
   const actorUserKey = getActorUserKey(actor, user.id);
   if (getSessionSuppressionSet().has(actorUserKey)) return false;
 
-  const disabledUsers = await getDisabledPromptUsers(actor);
-  if (disabledUsers?.[user.id]) return false;
+  if (isPromptDisabledForUser(actor, user)) return false;
 
   const lock = getPromptLock();
   if (lock.active) return false;
@@ -229,7 +234,7 @@ async function promptForActorFromCanvas(actor, { source = 'canvas' } = {}) {
     }
 
     if (choice === 'no') {
-      await setPromptDisabledForUser(actor, user.id);
+      await setPromptDisabledForUser(actor, user);
     }
     getSessionSuppressionSet().add(actorUserKey);
     return true;

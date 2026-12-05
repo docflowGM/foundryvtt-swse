@@ -170,7 +170,7 @@ export class DefenseTooltip {
       title: `${data.label} Defense`,
       definition: defenseMap[defenseKey] || 'Defense calculation.',
       rows: rows,
-      total: data.totalValue,
+      total: data.totalValue ?? 'unavailable',
       metadata: {
         concept: glossaryKeyMap[defenseKey]
       }
@@ -213,7 +213,7 @@ export class DefenseTooltip {
     }
 
     lines.push('');
-    lines.push(`Final Defense: ${data.totalValue}`);
+    lines.push(`Final Defense: ${data.totalValue ?? 'unavailable (not yet derived)'}`);
 
     return lines.join('\n');
   }
@@ -258,8 +258,9 @@ export class DefenseTooltip {
     const modifierTarget = `defense.${defenseInfo.key}`;
     const modifiers = this.getModifiersForTarget(actor, modifierTarget);
 
-    // Get total from canonical derived defenses when available.
-    const totalValue = defense.total || subtotal;
+    // F-UIS-005: the total is the canonical derived total ONLY. The terms above are shown as breakdown rows, but a locally rebuilt subtotal is never
+    // presented as the defense value; when the derived total is absent the tooltip says so instead of inventing one.
+    const totalValue = Number.isFinite(Number(defense.total)) && defense.total !== null && defense.total !== '' ? Number(defense.total) : null;
 
     return {
       label: defenseInfo.label,

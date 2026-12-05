@@ -32,7 +32,7 @@ export async function buildCensus() {
   let forms = 0;
   for (const rec of registryData.identities) {
     const key = rec.identityKey;
-    const weapon = { id: `w-${key}`, name: 'x', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: key } } }, system: {} };
+    const weapon = { id: `w-${key}`, name: 'x', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: key } } }, system: {} };
     const offered = rt.buildAttackForms(weapon);
     for (const f of offered.forms) {
       for (const payloadId of (offered.payloads.length ? offered.payloads.map((p) => p.payloadId) : [null])) {

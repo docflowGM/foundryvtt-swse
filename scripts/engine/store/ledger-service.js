@@ -28,9 +28,9 @@ export class LedgerService {
 
     let chargenStore = null;
     try {
-      chargenStore = actor?.getFlag?.('swse', 'chargenStore') || actor?.flags?.swse?.chargenStore || null;
+      chargenStore = actor?.getFlag?.('foundryvtt-swse', 'chargenStore') || actor?.flags?.['foundryvtt-swse']?.chargenStore || null;
     } catch (_err) {
-      chargenStore = actor?.flags?.swse?.chargenStore || null;
+      chargenStore = actor?.flags?.['foundryvtt-swse']?.chargenStore || null;
     }
 
     if (chargenStore?.initialized) {

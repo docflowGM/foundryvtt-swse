@@ -25,7 +25,7 @@ import { ProgressionRules } from '../../../engine/progression/ProgressionRules.j
 import { AurebeshTranslator } from '../../../ui/dialogue/aurebesh-translator.js';
 import { getStepGuidance, handleAskMentor } from './mentor-step-integration.js';
 import { swseLogger } from '../../../utils/logger.js';
-import { resolveLevelUpHitDie } from '../../../apps/levelup/levelup-shared.js';
+import { resolveLevelUpHitDie } from '../../../engine/progression/utils/levelup-shared.js';
 
 export class ConfirmStep extends ProgressionStepPlugin {
   constructor(descriptor) {
@@ -473,7 +473,7 @@ export class ConfirmStep extends ProgressionStepPlugin {
       }
 
       // Calculate HP using existing authority
-      const { calculateHPGain } = await import('../../../apps/levelup/levelup-shared.js');
+      const { calculateHPGain } = await import('../../../engine/progression/utils/levelup-shared.js');
       const hitDie = this._extractHitDie(classData);
       const hpGain = calculateHPGain(classData, actor, newLevel);
 
@@ -509,7 +509,7 @@ export class ConfirmStep extends ProgressionStepPlugin {
       const classData = actor.system.class?.primary;
 
       // Roll d{hitDie}
-      const { calculateHPGain } = await import('../../../apps/levelup/levelup-shared.js');
+      const { calculateHPGain } = await import('../../../engine/progression/utils/levelup-shared.js');
       const hitDie = this._extractHitDie(classData);
       const hpGain = calculateHPGain(classData, actor, newLevel);
 

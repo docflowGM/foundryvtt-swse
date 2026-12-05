@@ -51,10 +51,10 @@ ok('4 referenced talents resolve to unique canonical corpus identities');
 // ---- 2: owned-item identity -------------------------------------------------------------------------------------------------
 const SIANG = rt.WEAPON_TALENT_IDENTITIES['Siang Lance Mastery'];
 assert.equal(rt.canonicalTalentIdentityOf({ type: 'talent', name: 'Siang Lance Mastery' }), SIANG, 'unique name joins');
-assert.equal(rt.canonicalTalentIdentityOf({ type: 'talent', name: 'Renamed', flags: { swse: { canonicalTalent: { identityKey: SIANG } } } }), SIANG, 'the stamp decides, whatever the title');
+assert.equal(rt.canonicalTalentIdentityOf({ type: 'talent', name: 'Renamed', flags: { 'foundryvtt-swse': { canonicalTalent: { identityKey: SIANG } } } }), SIANG, 'the stamp decides, whatever the title');
 assert.equal(rt.canonicalTalentIdentityOf({ type: 'feat', name: 'Siang Lance Mastery' }), null, 'a feat never impersonates the talent');
 assert.equal(rt.canonicalTalentIdentityOf({ type: 'talent', name: 'Siang Lance Mastery Deluxe' }), null);
-assert.equal(rt.canonicalTalentIdentityOf({ type: 'talent', name: 'Other', flags: { swse: { id: 'swse.talent.other' } } }), null, 'another stable id is not guessed into a weapon talent');
+assert.equal(rt.canonicalTalentIdentityOf({ type: 'talent', name: 'Other', flags: { 'foundryvtt-swse': { id: 'swse.talent.other' } } }), null, 'another stable id is not guessed into a weapon talent');
 ok('talent identity: stamp > unique name; feat / near-name / other id never match');
 
 // ---- 3: Siang Lance Mastery +1 through the real attack path ---------------------------------------------------------------
@@ -71,7 +71,7 @@ function makeActor({ feats = [], talents = [] } = {}) {
     items: items(all), effects: [], getFlag() { return undefined; },
   };
 }
-const canon = (identityKey) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey } } }, system: {} });
+const canon = (identityKey) => ({ id: `w-${identityKey}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey } } }, system: {} });
 const atk = (actor, weapon, ctx = {}) => resolveAttackBonus(actor, weapon, null, ctx);
 const lance = canon('weapon-siang-lance');
 const RIFLES = 'Weapon Proficiency (Rifles)';
@@ -95,7 +95,7 @@ const EXOTIC = 'Exotic Weapon Proficiency (Siang Lance)';
   ok('Siang Lance Mastery: +1 also with Exotic Weapon Proficiency');
 
   // by stamp, whatever the item title
-  const stamped = atk(makeActor({ feats: [RIFLES], talents: [{ name: 'Lance Thing', flags: { swse: { canonicalTalent: { identityKey: SIANG } } } }] }), lance, { profileId: 'ranged' });
+  const stamped = atk(makeActor({ feats: [RIFLES], talents: [{ name: 'Lance Thing', flags: { 'foundryvtt-swse': { canonicalTalent: { identityKey: SIANG } } } }] }), lance, { profileId: 'ranged' });
   assert.equal(stamped.total, withTalent.total, 'the stamp gives the same result as the name');
   const feat = atk(makeActor({ feats: [RIFLES, 'Siang Lance Mastery'] }), lance, { profileId: 'ranged' });
   assert.equal(feat.total, base.total, 'a same-named FEAT is not the talent (still nonproficient)');

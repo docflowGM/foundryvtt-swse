@@ -305,11 +305,11 @@ function normalizeNameKey(value) {
 }
 
 function itemProgressionMeta(item = {}) {
-  return item?.flags?.swse?.progression || item?.system?.progression || {};
+  return item?.flags?.['foundryvtt-swse']?.progression || item?.system?.progression || {};
 }
 
 function itemAcquisitionMeta(item = {}) {
-  return item?.system?.acquisition || item?.flags?.swse?.acquisition || itemProgressionMeta(item) || {};
+  return item?.system?.acquisition || itemProgressionMeta(item) || {};
 }
 
 function isAutomaticProgressionItem(item = {}) {
@@ -318,7 +318,7 @@ function isAutomaticProgressionItem(item = {}) {
   const sourceType = normalizeSourceToken(item?.system?.sourceType);
   const featureType = normalizeSourceToken(item?.system?.progressionFeatureType || item?.system?.featureType);
   if (item?.system?.autoGranted) return true;
-  if (item?.flags?.swse?.classGranted && (selectionKey === 'class-auto-grants' || item?.system?.autoGranted)) return true;
+  if (item?.flags?.['foundryvtt-swse']?.classGranted && (selectionKey === 'class-auto-grants' || item?.system?.autoGranted)) return true;
   if (selectionKey === 'class-auto-grants' || selectionKey === 'species-auto-grants' || selectionKey === 'class-starter-equipment') return true;
   if (selectionKey === 'class-automatic-feature' || sourceType === 'class-feature' || featureType === 'class-feature') return true;
   if (item?.system?.multiclassStartingFeat) return true;
@@ -330,7 +330,7 @@ function itemSlotType(item = {}) {
   const acq = itemAcquisitionMeta(item);
   return normalizeSourceToken(
     item?.system?.slotType
-    || item?.flags?.swse?.slotType
+    || item?.flags?.['foundryvtt-swse']?.slotType
     || meta?.slotType
     || acq?.slotType
     || item?.system?.levelupGrantKind
@@ -345,7 +345,7 @@ function itemSourceToken(item = {}) {
   return normalizeSourceToken(
     item?.system?.source
     || item?.system?.sourceType
-    || item?.flags?.swse?.source
+    || item?.flags?.['foundryvtt-swse']?.source
     || meta?.source
     || acq?.source
     || acq?.sourceType
@@ -360,8 +360,8 @@ function itemClassId(item = {}) {
     || acq?.sourceClassId
     || item?.system?.classId
     || item?.system?.sourceClassId
-    || item?.flags?.swse?.sourceClassId
-    || item?.flags?.swse?.classId
+    || item?.flags?.['foundryvtt-swse']?.sourceClassId
+    || item?.flags?.['foundryvtt-swse']?.classId
   );
 }
 
@@ -372,8 +372,8 @@ function itemClassName(item = {}) {
     || acq?.sourceClass
     || item?.system?.className
     || item?.system?.sourceClass
-    || item?.flags?.swse?.sourceClass
-    || item?.flags?.swse?.className
+    || item?.flags?.['foundryvtt-swse']?.sourceClass
+    || item?.flags?.['foundryvtt-swse']?.className
   ).toLowerCase();
 }
 
@@ -385,7 +385,7 @@ function itemClassLevel(item = {}) {
     || acq?.grantedClassLevel
     || item?.system?.classLevel
     || item?.system?.grantedClassLevel
-    || item?.flags?.swse?.classLevel
+    || item?.flags?.['foundryvtt-swse']?.classLevel
   );
 }
 
@@ -1327,15 +1327,15 @@ export class ProgressionReconciler {
     if (heroicLevel <= 0) return 0;
     const requiredAtLevelOne = Math.max(0, Number(
       actor?.system?.featsRequired
-      ?? actor?.flags?.swse?.speciesFeatsRequired
+      ?? actor?.flags?.['foundryvtt-swse']?.speciesFeatsRequired
       ?? actor?.system?.speciesFeatsRequired
       ?? 0
     ) || 0);
     if (requiredAtLevelOne > 1) return requiredAtLevelOne - 1;
-    const speciesKey = normalizeNameKey(actor?.system?.species || actor?.system?.race || actor?.flags?.swse?.species || '');
+    const speciesKey = normalizeNameKey(actor?.system?.species || actor?.system?.race || actor?.flags?.['foundryvtt-swse']?.species || '');
     const traitIds = [
-      ...(Array.isArray(actor?.flags?.swse?.speciesTraitIds) ? actor.flags.swse.speciesTraitIds : []),
-      ...Object.keys(actor?.flags?.swse?.speciesTraits || {}),
+      ...(Array.isArray(actor?.flags?.['foundryvtt-swse']?.speciesTraitIds) ? actor.flags['foundryvtt-swse'].speciesTraitIds : []),
+      ...Object.keys(actor?.flags?.['foundryvtt-swse']?.speciesTraits || {}),
     ].map(normalizeNameKey);
     if (speciesKey === 'human' || traitIds.includes('bonusfeat')) return 1;
     return 0;
@@ -1511,7 +1511,7 @@ export class ProgressionReconciler {
       item?.id,
       item?._id,
       itemProgressionMeta(item)?.selectionId,
-      item?.flags?.swse?.id,
+      item?.flags?.['foundryvtt-swse']?.id,
       item?.system?.slug,
     ].map(value => String(value || '').trim()).filter(Boolean));
     const nameKey = normalizeNameKey(item?.name);

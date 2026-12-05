@@ -31,7 +31,7 @@ const mark = (over = {}) => ({
   id: 'sith:enc1:2:5', sourceActorId: 'sith', sourceCombatantId: 'cb-sith', targetActorId: 'tgt',
   encounterId: 'enc1', createdRound: 2, createdTurn: 5, state: 'active', ...over
 });
-const target = (marks) => ({ id: 'tgt', flags: { swse: { classFeatures: { sithLord: { temptation: marks } } } } });
+const target = (marks) => ({ id: 'tgt', flags: { 'foundryvtt-swse': { classFeatures: { sithLord: { temptation: marks } } } } });
 const combat = (over = {}) => ({ id: 'enc1', started: true, round: 2, turn: 1, combatant: { id: 'cb-x' }, ...over });
 
 // ---- 1. wall-clock time never advances a game duration ---------------------------------------------------------
@@ -39,12 +39,12 @@ const combat = (over = {}) => ({ id: 'enc1', started: true, round: 2, turn: 1, c
   const t = target([mark()]);
   const c = combat();
   const before = temptationMarksActiveAt(t, c).map((m) => m.id);
-  const serenity = { flags: { swse: { classFeatures: { jediMaster: { serenity: { phase: 'prepared', encounterId: 'enc1', exitRound: 1, eligibleRound: 2, consumed: false } } } } } };
+  const serenity = { flags: { 'foundryvtt-swse': { classFeatures: { jediMaster: { serenity: { phase: 'prepared', encounterId: 'enc1', exitRound: 1, eligibleRound: 2, consumed: false } } } } } };
   const serBefore = serenityNatural20Eligible(serenity, { id: 'enc1', started: true, round: 2 }, 'combat.attack', '1d20 + 8');
   assert.equal(serBefore, true);
   setClock(1_000_000);
   const regimen = buildRegimenEntitlement({ regimenName: "Vo'ren's Third Cadence", tierFloor: 33, grantId: 'g1', worldTime: 1_000_000 });
-  const stored = { flags: { swse: { regimenEntitlement: regimen.entitlement } } };
+  const stored = { flags: { 'foundryvtt-swse': { regimenEntitlement: regimen.entitlement } } };
   assert.equal(evaluateRegimenEntitlement(stored, { talent: 'block' }).valid, true);
 
   withWallClockJump(DAYS(30), () => {
@@ -61,7 +61,7 @@ const combat = (over = {}) => ({ id: 'enc1', started: true, round: 2, turn: 1, c
   const t0 = 5_000_000;
   const e = buildRegimenEntitlement({ regimenName: 'Sparring Practice', tierFloor: 23, grantId: 'g2', worldTime: t0 });
   assert.equal(e.entitlement.expiresWorldTime, t0 + REGIMEN_DURATION_SECONDS, 'the printed 24 hours is recorded in canonical game-time units');
-  const stored = { flags: { swse: { regimenEntitlement: e.entitlement } } };
+  const stored = { flags: { 'foundryvtt-swse': { regimenEntitlement: e.entitlement } } };
   const at = (w) => evaluateRegimenEntitlement(stored, { talent: 'block', worldTime: w }).valid;
   assert.equal(at(t0), true, 'valid at completion');
   assert.equal(at(t0 + 3600), true, 'valid after the GM advances 1 hour');
@@ -81,7 +81,7 @@ const combat = (over = {}) => ({ id: 'enc1', started: true, round: 2, turn: 1, c
   setClock(undefined);
   assert.equal(worldTimeNow(), null, 'no world clock is reported as null, never as wall-clock time');
   assert.equal(buildRegimenEntitlement({ regimenName: 'Sparring Practice', tierFloor: 23, grantId: 'g3', worldTime: null }), null, 'no clock => no entitlement is granted');
-  const stored = { flags: { swse: { regimenEntitlement: { grantId: 'g', regimenKey: 'sparringpractice', tierFloor: 23, talents: ['block'], noncounting: true, offTurn: false, completedWorldTime: 100, expiresWorldTime: 100 + REGIMEN_DURATION_SECONDS } } } };
+  const stored = { flags: { 'foundryvtt-swse': { regimenEntitlement: { grantId: 'g', regimenKey: 'sparringpractice', tierFloor: 23, talents: ['block'], noncounting: true, offTurn: false, completedWorldTime: 100, expiresWorldTime: 100 + REGIMEN_DURATION_SECONDS } } } };
   withWallClockJump(DAYS(400), () => assert.equal(evaluateRegimenEntitlement(stored, { talent: 'block' }).valid, false, 'with no clock the entitlement is not honoured, and wall-clock time is not consulted'));
   ok('a missing campaign clock grants nothing and never falls back to real time');
 }
@@ -101,7 +101,7 @@ const combat = (over = {}) => ({ id: 'enc1', started: true, round: 2, turn: 1, c
   // a mark from another encounter is stale
   assert.equal(expireTemptationEntries(target([mark({ encounterId: 'old' })]), combat(), {}).entries[0].state, 'expired');
   // expired marks never come back from a later combat event and never qualify a spend
-  const gone = { ...t, flags: { swse: { classFeatures: { sithLord: { temptation: ended.entries } } } } };
+  const gone = { ...t, flags: { 'foundryvtt-swse': { classFeatures: { sithLord: { temptation: ended.entries } } } } };
   assert.equal(expireTemptationEntries(gone, combat({ round: 3, turn: 5, combatant: { id: 'cb-sith' } }), { nextTurn: true }).changed, false, 'expiry is idempotent');
   assert.deepEqual(temptationMarksActiveAt(gone, combat({ round: 3, turn: 1 })), [], 'an expired mark never qualifies a new spend');
   assert.equal(hasCurrentCombat(combat({ started: false })), false, 'no started combat => no combat-event expiry context');

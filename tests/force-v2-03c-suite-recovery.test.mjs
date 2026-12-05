@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -70,11 +70,11 @@ try {
     const run = async (domain, d20) => { globalThis.__d20 = d20; const a = mkActor([]); globalThis.game.combat = combatWith([a]); const r = await RollCore.execute({ actor: a, domain, baseBonus: 5, rollOptions: { baseDice: '1d20' }, rollData: {}, context: {} }); return { a, r }; };
     const power20 = await run('force-power.activation', 20);
     assert.equal(power20.r.success, true, JSON.stringify(power20.r));
-    assert.deepEqual(Object.keys(power20.a.flags.swse.pendingSuiteRegain), ['force-power']);
+    assert.deepEqual(Object.keys(power20.a.flags['foundryvtt-swse'].pendingSuiteRegain), ['force-power']);
     assert.equal(power20.a.system.forcePoints.value, 3, 'no Force Point is awarded');
-    assert.deepEqual(Object.keys((await run('starship-maneuver.activation', 20)).a.flags.swse.pendingSuiteRegain), ['maneuver']);
-    for (const d of ['skill.useTheForce', 'skill.pilot', 'force-talent.target-sense']) assert.equal((await run(d, 20)).a.flags.swse.pendingSuiteRegain, undefined, `${d}: not an activation check`);
-    assert.equal((await run('force-power.activation', 19)).a.flags.swse.pendingSuiteRegain, undefined);
+    assert.deepEqual(Object.keys((await run('starship-maneuver.activation', 20)).a.flags['foundryvtt-swse'].pendingSuiteRegain), ['maneuver']);
+    for (const d of ['skill.useTheForce', 'skill.pilot', 'force-talent.target-sense']) assert.equal((await run(d, 20)).a.flags['foundryvtt-swse'].pendingSuiteRegain, undefined, `${d}: not an activation check`);
+    assert.equal((await run('force-power.activation', 19)).a.flags['foundryvtt-swse'].pendingSuiteRegain, undefined);
     check('RollCore: natural 20 on a Force Power activation records the Force suite regain; on a maneuver Pilot activation the maneuver suite; nothing else');
   }
   {
@@ -145,12 +145,12 @@ try {
     a.items[0].name = a.items[1].name = a.items[2].name = 'Move Object';
     a.items.push({ id: 'legacy', name: 'Legacy', type: 'force-power', system: { spent: true } });
     embeddedCalls.length = 0;
-    await ActorEngine.updateActor(a, { 'flags.swse.pendingSuiteRegain': { 'force-power': { combatId: null } } });
+    await ActorEngine.updateActor(a, { 'flags.foundryvtt-swse.pendingSuiteRegain': { 'force-power': { combatId: null } } });
     const r = await SuiteInstanceRecovery.regainAllSpent(a, 'force-power', { proof: { kind: 'natural-20' } });
     assert.equal(r.recovered, 3, 'three separate copies of the same Power are three instances');
     assert.equal(a.items[3].system.spent, true, 'the legacy `spent` field is not a state authority and is not rewritten');
     assert.ok(embeddedCalls.every(c => c.type === 'Item'), 'only owned instances change; maintained effects are untouched');
-    assert.equal(a.flags.swse.pendingSuiteRegain, null);
+    assert.equal(a.flags['foundryvtt-swse'].pendingSuiteRegain, null);
     // Paid recovery: exactly one selected instance, validated before debit.
     const b = mkActor([inst('x1', 'force-power', true), inst('x2', 'force-power', true), inst('x3', 'force-power', false)], 'b');
     const bad = await ForceExecutor.recoverForcePowers(b, ['x3']);
@@ -171,8 +171,8 @@ try {
     assert.equal(await StarshipManeuverSuite.regainOwnedManeuver(pilot, 'm1'), true);
     assert.deepEqual(states(pilot), [false, true, false]);
     assert.equal(pilot.system.forcePoints.value, 2);
-    assert.equal(pilot.flags.swse.forcePointLedger.receipts[0].state, 'finalized');
-    await assert.rejects(() => ActorEngine.spendForcePoints(pilot, 1, { useKind: 'recover-one-maneuver', targetItemInstanceId: 'm1', requestId: pilot.flags.swse.forcePointLedger.receipts[0].requestId }), /already been used|Duplicate|ready|owned spent/i, 'replay of the same request is refused');
+    assert.equal(pilot.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'finalized');
+    await assert.rejects(() => ActorEngine.spendForcePoints(pilot, 1, { useKind: 'recover-one-maneuver', targetItemInstanceId: 'm1', requestId: pilot.flags['foundryvtt-swse'].forcePointLedger.receipts[0].requestId }), /already been used|Duplicate|ready|owned spent/i, 'replay of the same request is refused');
     check('maneuver paid recovery: one selected spent instance by FP reaction (off turn, no Force Readiness), invalid selection free, receipt finalized, replay refused');
   }
   {

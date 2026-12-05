@@ -55,7 +55,7 @@ export function targetIsDeniedDexForDamage(context = {}) {
     || context.combatContext?.attack?.targetFlatFooted === true
     || target?.system?.condition?.flatFooted === true
     || target?.system?.conditions?.flatFooted === true
-    || target?.flags?.swse?.flatFooted === true
+    || target?.flags?.['foundryvtt-swse']?.flatFooted === true
     || target?.flags?.['foundryvtt-swse']?.flatFooted === true;
 }
 

@@ -58,7 +58,7 @@ function mkFollower() {
   const f = {
     id: 'follower1', name: 'Old Name', img: 'f.png', type: 'npc',
     system: { level: 2, race: 'Human', credits: 10, progression: {} },
-    flags: { swse: { follower: { ownerId: 'owner1', templateType: 'aggressive' } }, [PROTECTED]: { snapshots: [{ id: 'ring-1' }] } },
+    flags: { 'foundryvtt-swse': { follower: { ownerId: 'owner1', templateType: 'aggressive' } }, [PROTECTED]: { snapshots: [{ id: 'ring-1' }] } },
     ownership: { default: 0 }, prototypeToken: { name: 'Old Name' },
     items: [{ _id: 'feat1', name: 'Weapon Proficiency (Simple Weapons)', type: 'feat', system: {}, flags: {} }],
     effects: [],
@@ -100,7 +100,7 @@ const writeCalls = () => fakeActorEngineCallLog.filter((c) => ['updateActor', 'c
 /** Mid-update damage on the follower: stage-local writes plus a flag key the failed update newly introduced. */
 const damage = (f) => {
   f.system.level = 5; f.system.credits = 0; f.system.progression.followerTemplate = 'aggressive'; f.system.added = 'x';
-  f.flags['foundryvtt-swse'].isDroid = true; f.flags.swse.follower.templateType = 'defensive';
+  f.flags['foundryvtt-swse'].isDroid = true; f.flags['foundryvtt-swse'].follower.templateType = 'defensive';
   f.items.push({ _id: 'featNew', name: 'New Feat', type: 'feat', system: {}, flags: {} });
 };
 async function run(follower, mut = mutation(), report = {}) {

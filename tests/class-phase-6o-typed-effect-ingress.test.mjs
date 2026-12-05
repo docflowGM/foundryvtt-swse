@@ -15,7 +15,7 @@ const classDoc=name=>({type:'class',name,system:{classId:pack.find(x=>x.name===n
 const target=(name,score=12)=>({name,items:[classDoc(name)],system:{
   darkSide:{value:score},attributes:{wis:{base:12}}
 }});
-const effect=(name,tags)=>({name,flags:{swse:{effectTags:tags}}});
+const effect=(name,tags)=>({name,flags:{'foundryvtt-swse':{effectTags:tags}}});
 
 test('every explicitly Fear-tagged effect is rejected on Jedi Master and active Sith Lord',()=>{
  for(const name of ['Jedi Master','Sith Lord']){
@@ -50,8 +50,8 @@ test('Indomitable blocks explicitly Mind-Affecting; no inference from names or t
 
 test('mixed incoming batch is filtered, preserving unchanged eligible effect references',()=>{
  const who=target('Force Disciple');
- const permitted={name:'Shield',flags:{swse:{tags:['defense']}}};
- const denied={name:'Compulsion',flags:{swse:{effectTags:['mind_affecting']}}};
+ const permitted={name:'Shield',flags:{'foundryvtt-swse':{tags:['defense']}}};
+ const denied={name:'Compulsion',flags:{'foundryvtt-swse':{effectTags:['mind_affecting']}}};
  const data=[permitted,denied];
  const plan=filterForceClassImmuneActiveEffects(who,data);
  assert.deepEqual(plan.accepted,[permitted]);

@@ -36,7 +36,7 @@ const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id 
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((name, i) => ({ id: `pf${i}`, type: 'feat', name, flags: {}, system: {} }));
 const makeActor = (weapons, extra = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...weapons]),
     system: { species: 'Human', size: 'Medium', bab: 6, level: 6, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'simple', 'advanced-melee'] },
     ...extra,
@@ -44,7 +44,7 @@ const makeActor = (weapons, extra = {}) => {
   for (const w of weapons) w.actor = actor;
   return actor;
 };
-const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = () => ({ id: 't1', name: 'Dummy', type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 
 // ---- counters: every expenditure / roll / write / message ------------------------------------------------------------------------------------
 const c = { ammo: 0, rolls: 0, chat: 0, econ: 0, itemWrites: 0 };
@@ -88,7 +88,7 @@ const unready = (w) => { Object.assign(w.system, REC('STOWED', null, [])); };
   assert.equal(Unarmed.isGenuineVirtualUnarmed(a, virt), true);
   assert.equal(A_.checkAttackSourceReadiness(a, virt).path, 'virtual-unarmed');
   // fabricated markers on a fresh object
-  const forged = { id: 'swse-virtual-unarmed', name: 'Unarmed Strike', type: 'weapon', flags: { swse: { virtual: true, unarmed: true } }, system: { damage: '9d99', isUnarmed: true } };
+  const forged = { id: 'swse-virtual-unarmed', name: 'Unarmed Strike', type: 'weapon', flags: { 'foundryvtt-swse': { virtual: true, unarmed: true } }, system: { damage: '9d99', isUnarmed: true } };
   assert.equal(A_.checkAttackSourceReadiness(a, forged).ok, false, 'caller-supplied virtual/unarmed markers prove nothing');
   zero(); assert.equal(await A_.rollAttack(a, forged, opts), null); noEffect();
   // a copy of the genuine record (serialized, cloned, spread) is not the helper's record
@@ -96,13 +96,13 @@ const unready = (w) => { Object.assign(w.system, REC('STOWED', null, [])); };
   // altered damage record on the genuine object
   const tampered = Unarmed.buildVirtualUnarmedWeapon(a); tampered.system.damage = '9d99';
   assert.equal(A_.checkAttackSourceReadiness(a, tampered).ok, false, 'an edited damage record is refused');
-  const flagged = Unarmed.buildVirtualUnarmedWeapon(a); flagged.flags.swse.martialArtsStep = 5;
+  const flagged = Unarmed.buildVirtualUnarmedWeapon(a); flagged.flags['foundryvtt-swse'].martialArtsStep = 5;
   assert.equal(A_.checkAttackSourceReadiness(a, flagged).ok, false, 'an edited flag record is refused');
   // cross-actor reuse
   assert.equal(A_.checkAttackSourceReadiness(b, virt).ok, false, 'a strike built for one actor cannot be used by another');
   zero(); assert.equal(await A_.rollAttack(b, virt, opts), null); noEffect();
   // an owned Item can still not claim the exception
-  const owned = pistol('own2', { flags: { swse: { virtual: true, unarmed: true } }, posture: 'STOWED', purpose: null, appendageIds: [], wielded: null }); const c2 = makeActor([owned]);
+  const owned = pistol('own2', { flags: { 'foundryvtt-swse': { virtual: true, unarmed: true } }, posture: 'STOWED', purpose: null, appendageIds: [], wielded: null }); const c2 = makeActor([owned]);
   assert.equal(A_.checkAttackSourceReadiness(c2, owned).ok, false);
   // legitimate variants built by the authority stay eligible and unchanged
   const grab = Unarmed.buildVirtualUnarmedWeapon(a, { name: 'Unarmed Grab', id: 'swse-virtual-unarmed-grab' });
@@ -110,15 +110,15 @@ const unready = (w) => { Object.assign(w.system, REC('STOWED', null, [])); };
   const plainDamage = Unarmed.buildVirtualUnarmedWeapon(a).system.damage;
   const slammer = Unarmed.buildVirtualUnarmedWeapon(a, { variant: 'slammer' });
   assert.equal(slammer.system.attackOptions.slammer, true); assert.equal(A_.checkAttackSourceReadiness(a, slammer).ok, true, 'the Slammer strike is authenticated, not cloned');
-  assert.equal(slammer.system.damage, plainDamage, 'without Crush the Slammer strike has the ordinary unarmed damage'); assert.equal(slammer.flags.swse.slammerCrushExtraDie, undefined);
+  assert.equal(slammer.system.damage, plainDamage, 'without Crush the Slammer strike has the ordinary unarmed damage'); assert.equal(slammer.flags['foundryvtt-swse'].slammerCrushExtraDie, undefined);
   zero(); assert.ok(await A_.rollAttack(a, virt, opts), 'the genuine strike still rolls'); assert.ok(c.rolls >= 1);
   ok('R2: virtual unarmed is authenticated through the unarmed helper: forged markers, copies, edited damage and cross-actor reuse are refused; genuine variants (grab, Slammer/Crush) stay eligible');
 }
 
 // ------------------------------------------------------------------------------------------------ R3 vehicle routing honesty
 {
-  const veh = { id: 'veh1', type: 'vehicle', name: 'Ship', items: col([]), system: {}, flags: { swse: {} } };
-  const gun = { id: 'gun1', type: 'weapon', name: 'Turbolaser', flags: { swse: {} }, system: {} }; veh.items.push(gun); gun.actor = veh;
+  const veh = { id: 'veh1', type: 'vehicle', name: 'Ship', items: col([]), system: {}, flags: { 'foundryvtt-swse': {} } };
+  const gun = { id: 'gun1', type: 'weapon', name: 'Turbolaser', flags: { 'foundryvtt-swse': {} }, system: {} }; veh.items.push(gun); gun.actor = veh;
   const gunner = makeActor([]); gunner.id = 'gunner';
   const abs = A_.checkAttackSourceReadiness(veh, gun, { abstractCrewQuality: 'average' });
   assert.equal(abs.path, 'vehicle-routed-weapon'); assert.equal(abs.certification, 'routing-only', 'routing evidence is never reported as an installation certification');
@@ -126,11 +126,11 @@ const unready = (w) => { Object.assign(w.system, REC('STOWED', null, [])); };
   assert.equal(crew.path, 'vehicle-routed-weapon'); assert.equal(crew.certification, 'routing-only');
   assert.ok(![abs.path, crew.path, abs.certification, crew.certification].some((v) => /installation/.test(v)), 'no result claims an installation');
   // look-alike weapon sharing the id of the vehicle-owned Item
-  const twin = { ...gun, flags: { swse: {} }, system: {} };
+  const twin = { ...gun, flags: { 'foundryvtt-swse': {} }, system: {} };
   assert.equal(A_.checkAttackSourceReadiness(gunner, twin, { vehicleActor: veh }).ok, false, 'a look-alike of the vehicle-owned weapon is not routed');
   // a vehicle context that is the firing actor itself, or a gunner that is a vehicle, is not a gunner route
   assert.equal(A_.checkAttackSourceReadiness(veh, gun, { vehicleActor: veh }).ok, false, 'a vehicle cannot be its own gunner');
-  const gv = { id: 'veh2', type: 'vehicle', name: 'Other', items: col([]), system: {}, flags: { swse: {} } };
+  const gv = { id: 'veh2', type: 'vehicle', name: 'Other', items: col([]), system: {}, flags: { 'foundryvtt-swse': {} } };
   assert.equal(A_.checkAttackSourceReadiness(gv, gun, { vehicleActor: veh }).ok, false, 'a vehicle-type firing actor is not a gunner');
   // the vehicle does not own the weapon the gunner holds; the weapon is the gunner's own Item and judged by hand readiness
   const own = pistol('g1', { posture: 'STOWED', purpose: null, appendageIds: [], wielded: null }); const g2 = makeActor([own]);
@@ -203,17 +203,17 @@ const blade = (id) => F.readiedWeapon(id, { key: 'weapon-vibroblade', wielded: '
       const first = await FS.setStockState(a, w, 'extended', { free: true }); assert.equal(first.ok, true); assert.equal(first.persistence, 'persisted');
       const again = await FS.setStockState(a, w, 'extended', { free: true }); assert.equal(again.ok, true); assert.equal(again.persistence, 'unchanged', 'an already-stored state is unchanged, not a failure and not a write'); }
     ActorEngine.updateOwnedItems = async () => { throw new Error('write rejected'); };
-    { const w = blade('s2'); const a = makeActor([w]); const before = JSON.stringify(w.flags.swse.fireState ?? null);
+    { const w = blade('s2'); const a = makeActor([w]); const before = JSON.stringify(w.flags['foundryvtt-swse'].fireState ?? null);
       const r = await FS.setStockState(a, w, 'extended', { free: true });
       assert.equal(r.ok, false); assert.equal(r.reason, 'persist-failed'); assert.equal(r.persistence, 'failed'); assert.notEqual(r.state?.stock, 'extended', 'a failed write never reports the requested state');
-      assert.equal(JSON.stringify(w.flags.swse.fireState ?? null), before); }
+      assert.equal(JSON.stringify(w.flags['foundryvtt-swse'].fireState ?? null), before); }
     // every best-effort setter reports the failure
     { const w = F.readiedWeapon('s3', { key: 'weapon-micro-grenade-launcher', wielded: 'one-handed', appendageIds: ['natural-arm-1'] }); const a = makeActor([w]);
       const m = await FS.setMounted(a, w, true); assert.equal(m.ok, false); assert.equal(m.reason, 'persist-failed');
       const l = await FS.setLoadedPayload(a, w, 'weapon-frag-grenade'); assert.equal(l.ok, false); assert.equal(l.reason, 'persist-failed'); }
     // clearReload
-    { const w = blade('s4'); w.flags.swse.fireState = { v: 1, wielded: 'one-handed', needsReload: true }; const a = makeActor([w]);
-      const r = await FS.clearReload(a, w); assert.equal(r.outcome, 'failed'); assert.equal(r.persisted, false); assert.equal(w.flags.swse.fireState.needsReload, true, 'the awaiting-reload fact is still stored');
+    { const w = blade('s4'); w.flags['foundryvtt-swse'].fireState = { v: 1, wielded: 'one-handed', needsReload: true }; const a = makeActor([w]);
+      const r = await FS.clearReload(a, w); assert.equal(r.outcome, 'failed'); assert.equal(r.persisted, false); assert.equal(w.flags['foundryvtt-swse'].fireState.needsReload, true, 'the awaiting-reload fact is still stored');
       assert.equal(await FS.clearReload(a, blade('s4b')), null, 'nothing awaiting a reload: null'); }
     // action expenditure before a failed write is given back
     { let rb = 0; ActionEconomyConsumption.spend = async () => { c.econ += 1; return { allowed: true, committed: true, rollback: async () => { rb += 1; } }; };
@@ -224,7 +224,7 @@ const blade = (id) => F.readiedWeapon(id, { key: 'weapon-vibroblade', wielded: '
     { const w = F.readiedWeapon('s6', { key: 'weapon-black-powder-pistol', wielded: 'one-handed', appendageIds: ['natural-arm-1'] }); const a = makeActor([w]);
       const rt = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js'); const runtime = rt.resolveAttackWeaponRuntime(w, {});
       const r = await FS.commitFired(a, w, runtime, {}, []);
-      assert.equal(r.bestEffort, true); assert.equal(r.outcome, 'failed'); assert.equal(r.persisted, false); assert.ok(!w.flags.swse.fireState?.needsReload, 'the Item does not claim the shot was recorded');
+      assert.equal(r.bestEffort, true); assert.equal(r.outcome, 'failed'); assert.equal(r.persisted, false); assert.ok(!w.flags['foundryvtt-swse'].fireState?.needsReload, 'the Item does not claim the shot was recorded');
       zero(); const notePre = notes.error.length;
       assert.ok(await A_.rollAttack(a, w, opts), 'the attack itself still resolved (best-effort tolerance is established behavior)'); assert.ok(notes.error.length === notePre); }
   } finally { console.warn = warn; ActorEngine.updateOwnedItems = origUpdate; }

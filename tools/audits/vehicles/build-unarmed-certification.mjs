@@ -31,8 +31,8 @@ const MANUAL_REVIEW = {
 };
 const rows = [];
 for (const v of coverage.vehicles.filter(x => !(x.groups ?? []).length)) {
-  const d = docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === v.sourceEntryKey);
-  const rec = d.flags.swse.universalVehicleSource.source;
+  const d = docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === v.sourceEntryKey);
+  const rec = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const { book, page, printedTitle, printedTypeLine } = rec.publication ?? {};
   const { file, blocks } = locateStatblocks(book, printedTitle);
   let status = 'UNRESOLVED', evidence = null;

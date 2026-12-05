@@ -3,7 +3,7 @@ import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
 // Finding F-STO-004 (V2 realignment Phase 3C): GRANT_CREDITS (Lineage level multiplier) wrote the credits in one ActorEngine.updateActor call and
-// the idempotency record (flags.swse.progressionHistory) in a SECOND call. If the second write failed, the credits were already granted but the
+// the idempotency record (flags.foundryvtt-swse.progressionHistory) in a SECOND call. If the second write failed, the credits were already granted but the
 // level was not recorded as granted, so the next run granted the same levels again.
 //
 // This test runs the real ProgressionEventProcessor._grantCredits against a model of ActorEngine.updateActor with failure injection on the write
@@ -30,11 +30,11 @@ const setPath = (o, p, v) => { const parts = p.split('.'); let t = o; for (let i
 
 const MULT = 1000, LEVEL = 3;
 ProgressionEventProcessor._computeLineageEligibleLevel = () => LEVEL;
-const ability = { id: 'ab1', name: 'Lineage', type: 'talent', flags: { swse: { id: 'lineage-wealth' } }, system: {} };
+const ability = { id: 'ab1', name: 'Lineage', type: 'talent', flags: { 'foundryvtt-swse': { id: 'lineage-wealth' } }, system: {} };
 const effect = { type: 'GRANT_CREDITS', amount: { type: 'LINEAGE_LEVEL_MULTIPLIER', multiplier: MULT } };
 
 let actor; const writes = []; let failWriteWithKey = null;
-const mk = () => ({ id: 'a1', name: 'Heir', system: { credits: 500 }, flags: { swse: {} }, items: [],
+const mk = () => ({ id: 'a1', name: 'Heir', system: { credits: 500 }, flags: { 'foundryvtt-swse': {} }, items: [],
   getFlag(s, k) { return this.flags?.[s]?.[k]; } });
 const reset = () => { actor = mk(); writes.length = 0; failWriteWithKey = null; };
 ActorEngine.updateActor = async (a, update) => {
@@ -47,7 +47,7 @@ const grant = () => ProgressionEventProcessor._grantCredits(actor, ability, effe
 
 // 1. REPRODUCTION: failure on the write that records the grant, then retry. The total granted must be exactly one grant, never two.
 {
-  reset(); failWriteWithKey = 'flags.swse.progressionHistory';
+  reset(); failWriteWithKey = 'flags.foundryvtt-swse.progressionHistory';
   await grant().catch(() => {});                       // first attempt: the history write is rejected
   failWriteWithKey = null;
   await grant();                                       // retry
@@ -59,9 +59,9 @@ const grant = () => ProgressionEventProcessor._grantCredits(actor, ability, effe
 {
   reset();
   await grant();
-  const carrying = writes.filter((keys) => keys.includes('system.credits') || keys.includes('flags.swse.progressionHistory'));
+  const carrying = writes.filter((keys) => keys.includes('system.credits') || keys.includes('flags.foundryvtt-swse.progressionHistory'));
   assert.equal(carrying.length, 1, 'one updateActor call carries both the credits and the idempotency record');
-  assert.ok(carrying[0].includes('system.credits') && carrying[0].includes('flags.swse.progressionHistory'));
+  assert.ok(carrying[0].includes('system.credits') && carrying[0].includes('flags.foundryvtt-swse.progressionHistory'));
   assert.equal(actor.system.credits, 500 + MULT * LEVEL);
   ok('credits and idempotency record are written together');
 }

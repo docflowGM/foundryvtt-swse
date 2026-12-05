@@ -1,7 +1,7 @@
 /**
  * Owner-constrained follower language selection (V2 realignment 3N, finding F-PAT-001/F-NPC-007).
  *
- * Formerly installed at runtime on FollowerLanguageStep.prototype by scripts/patches/follower-progression-live-state-hotfix.js. The logic is moved
+ * Formerly installed at runtime on FollowerLanguageStep.prototype by scripts/patches/follower-hooks.js (registerFollowerLiveStateReconciliation). The logic is moved
  * verbatim; FollowerLanguageStep.onStepEnter / getStepData / _addCustomLanguage now call these directly.
  */
 import { deriveFollowerStateForApply, getFollowerDerivationContext } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-deriver.js';

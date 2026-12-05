@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** HISTORICAL EVIDENCE (runtime homes may be unregistered). Authoritative contract: B-FEA-feats.md, B-CMB-combat.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Combat Feat Runtime Architecture
 
 Phase 2 of the Combat Feat Runtime Mechanics Audit. Documents the real, current combat execution graph and the actual authorities for each mechanic area, traced from `index.js` outward — not from what a file's name or comments imply.

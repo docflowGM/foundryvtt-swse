@@ -30,15 +30,15 @@ const ok = (label) => { step += 1; console.log(`  [${step}] ${label} OK`); };
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 const actor = (feats = []) => ({
-  id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+  id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
   items: col(feats.map((f, i) => (typeof f === 'string' ? { id: `f${i}`, type: 'feat', name: f, system: {} } : { id: `f${i}`, type: 'feat', system: {}, ...f }))),
   system: { bab: 5, level: 6, attributes: { str: ab(3), dex: ab(5), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } },
 });
 // production-like items: weapon-level MELEE classification, projected attackAttribute 'str'
-const item = (k, proficiency) => ({ id: `w-${k}`, name: 'Renamed', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { weaponCategory: 'melee', proficiency, attackAttribute: 'str', damage: '9d9', damageType: 'sonic' } });
+const item = (k, proficiency) => ({ id: `w-${k}`, name: 'Renamed', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { weaponCategory: 'melee', proficiency, attackAttribute: 'str', damage: '9d9', damageType: 'sonic' } });
 const DARK = 'unmapped::Darkstick', PIKE = 'unmapped::Static Pike';
 const darkItem = () => item(DARK, 'exotic'), pikeItem = () => item(PIKE, 'advanced-melee');
-const exoticFeat = (k) => ({ name: 'Weapon Proficiency', flags: { swse: { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: k } } } } });
+const exoticFeat = (k) => ({ name: 'Weapon Proficiency', flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: k } } } } });
 const darkActor = () => actor([exoticFeat(DARK)]);
 const pikeActor = () => actor(['Weapon Proficiency (Advanced Melee Weapons)']);
 const corpus = JSON.parse(fs.readFileSync(new URL('../data/canonical/weapons.json', import.meta.url), 'utf8'));

@@ -352,7 +352,7 @@ import { ownedSizeStateOf } from '/systems/foundryvtt-swse/scripts/items/weapon-
 // Attack-ability provenance (Phase 5D-B). Production/canonical weapons carry a PROJECTED system.attackAttribute (generated
 // from the item's branch; the projection vocabulary is only str/dex) that is not player intent. For a canonical weapon with a
 // selected profile the ability is therefore resolved as:
-//   1. flags.swse.attackAbilityOverride  (written only by genuine player edits: item sheet / weapon config dialog)
+//   1. flags.foundryvtt-swse.attackAbilityOverride  (written only by genuine player edits: item sheet / weapon config dialog)
 //   2. a stored system.attackAttribute outside the projection vocabulary (con/int/wis/cha can only be a player choice --
 //      keeps e.g. Noble Fencing Style 'cha' setups working)
 //   3. the selected profile's branch default (ranged -> DEX, melee -> STR)
@@ -476,11 +476,11 @@ function mapWeaponUpgradeBonusType(bonusType) {
 // this must gate BOTH the generic self-built +1 and every crystal
 // ATTACK_BONUS/CONDITIONAL_ATTACK record, not just the generic +1 as prior
 // rounds had it. Resolves both the current and legacy flag scopes (the
-// construction engine writes both `flags.swse` and `flags['foundryvtt-swse']`
+// construction engine writes both `flags.foundryvtt-swse` and `flags['foundryvtt-swse']`
 // symmetrically today, but older actor data may carry only one).
 function isSelfBuiltLightsaberAttunedToActor(actor, weapon) {
   if (!actor || !weapon) return false;
-  const currentFlags = weapon.flags?.swse ?? {};
+  const currentFlags = weapon.flags?.['foundryvtt-swse'] ?? {};
   const legacyFlags = weapon.flags?.['foundryvtt-swse'] ?? {};
   const builtBy = currentFlags.builtBy ?? legacyFlags.builtBy ?? null;
   const attunedBy = currentFlags.attunedBy ?? legacyFlags.attunedBy ?? null;
@@ -635,7 +635,7 @@ export function getWeaponAttunementAndUpgradeModifiers(actor, weapon, { targetAc
   // so the best available provenance is the crystal id construction
   // recorded on the weapon itself -- resolved to a real name when the
   // crystal is still a resolvable Item, generic otherwise.
-  const crystalId = weapon.flags?.swse?.lightsaberConfig?.crystalId
+  const crystalId = weapon.flags?.['foundryvtt-swse']?.lightsaberConfig?.crystalId
     ?? weapon.flags?.['foundryvtt-swse']?.lightsaberConfig?.crystalId
     ?? null;
   const crystalLabel = (crystalId && actor.items?.get?.(crystalId)?.name) || 'Crystal';

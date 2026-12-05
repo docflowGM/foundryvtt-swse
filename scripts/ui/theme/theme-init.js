@@ -10,20 +10,7 @@
 
 import { ThemeManager } from './ThemeManager.js';
 
-const NS = 'foundryvtt-swse';
-
-Hooks.once('init', () => {
-  if (!game.settings.settings.has(`${NS}.uiTheme`)) {
-    game.settings.register(NS, 'uiTheme', {
-      name: 'Deprecated UI Theme Compatibility Settings',
-      hint: 'Legacy adapter object. Palettes are resolved through sheetTheme and the actor-sheet theme registry.',
-      scope: 'client',
-      config: false,
-      type: Object,
-      default: ThemeManager.defaults
-    });
-  }
-});
+// F-INF-003: the hidden uiTheme compatibility setting is registered once, in scripts/core/settings.js (identical default; this duplicate was removed).
 
 Hooks.once('ready', () => {
   ThemeManager.loadFromSettings();

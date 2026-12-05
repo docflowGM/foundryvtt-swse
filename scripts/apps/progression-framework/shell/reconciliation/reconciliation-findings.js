@@ -12,11 +12,11 @@
  * levels up and the expected BAB changes, the discrepancy is a NEW finding and legitimately
  * reappears; if nothing changed it stays suppressed.
  *
- * Ignoring a finding only records it in `flags.swse.reconciliationIgnored`. It never changes
+ * Ignoring a finding only records it in `flags.foundryvtt-swse.reconciliationIgnored`. It never changes
  * statistics or items. Resolving is a separate, controlled action (reconciliation-resolvers.js).
  */
 
-export const IGNORE_FLAG_PATH = 'flags.swse.reconciliationIgnored';
+export const IGNORE_FLAG_PATH = 'flags.foundryvtt-swse.reconciliationIgnored';
 export const MAX_IGNORED = 200;
 
 const SLOT_GROUPS = Object.freeze([
@@ -163,7 +163,7 @@ export function buildOptionalActions(report) {
 }
 
 export function readIgnored(actor) {
-  const raw = actor?.flags?.swse?.reconciliationIgnored;
+  const raw = actor?.flags?.['foundryvtt-swse']?.reconciliationIgnored;
   return Array.isArray(raw) ? raw.filter(r => r && typeof r.id === 'string') : [];
 }
 

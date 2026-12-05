@@ -74,7 +74,7 @@ function normalizeSlug(value = '') {
 function itemEffectId(item) {
   const system = item?.system ?? {};
   const flags = item?.flags ?? {};
-  const swseFlags = flags.swse ?? flags[SYSTEM_ID] ?? {};
+  const swseFlags = flags['foundryvtt-swse'] ?? flags[SYSTEM_ID] ?? {};
   const candidates = [
     system.implantEffectId,
     system.implantRules?.effectId,

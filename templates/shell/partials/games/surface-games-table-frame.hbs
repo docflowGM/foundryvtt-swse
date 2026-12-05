@@ -24,13 +24,13 @@
         {{/if}}
 
         {{#if vm.activeTable.isPazaak}}
-          {{#if vm.activeTable.pazaak.canForfeit}}
+          {{#if vm.activeTable.pazaak.canForfeit}}{{#unless vm.activeTable.pazaak.showPlaying}}
           <form data-games-action="pazaak-forfeit">
             <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">
             <input type="hidden" name="seatId" value="{{vm.activeTable.pazaak.currentSeatId}}">
             <button type="submit" class="swse-games-ghost swse-games-ghost--danger">{{localize "SWSE.ShellUI.Forfeit"}}</button>
           </form>
-          {{/if}}
+          {{/unless}}{{/if}}
           {{#if vm.activeTable.pazaak.canCancel}}
           <form data-games-action="pazaak-cancel-session">
             <input type="hidden" name="sessionId" value="{{vm.activeTable.pazaak.id}}">

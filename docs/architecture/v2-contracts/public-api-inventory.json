@@ -1,0 +1,1996 @@
+{
+ "schema": "swse.public-api-inventory/1",
+ "note": "documented = named in dynamic-runtime-entrypoints.md or a v2 contract. Undocumented surfaces are INTERNAL-EXPOSED candidates (D-1): document them as public contracts or stop exposing them.",
+ "total": 226,
+ "documented": 73,
+ "undocumented": [
+  "game.swse.classFeatures",
+  "game.swse.combat.aidAnother.actions",
+  "game.swse.combat.aidAnother.collectRiders",
+  "game.swse.combat.aidAnother.renderCard",
+  "game.swse.combat.secondWind.riderRuntime",
+  "game.swse.CombinedFullAttackPlanner",
+  "game.swse.ConditionTrackFeatActions",
+  "game.swse.CoreCombatReactionFeatActions",
+  "game.swse.DualWieldCombatShapeResolver",
+  "game.swse.feats.getActionSpeedMutations",
+  "game.swse.feats.getAimActionRiders",
+  "game.swse.feats.getAimingAccuracyDamageRiders",
+  "game.swse.feats.getDefenseAbilitySubstitutionAdvisories",
+  "game.swse.feats.getDefenseAvoidanceAttackAdvisories",
+  "game.swse.feats.getDistractingDroidActions",
+  "game.swse.feats.getDroidFocusBonuses",
+  "game.swse.feats.getDroidMovementRiders",
+  "game.swse.feats.getDroidSensorActions",
+  "game.swse.feats.getDroidShieldRiders",
+  "game.swse.feats.getDroidSkillSwapActions",
+  "game.swse.feats.getDroidSpecialAttackActions",
+  "game.swse.feats.getDroidThresholdRiders",
+  "game.swse.feats.getLeaderOfDroidsPolicy",
+  "game.swse.feats.getReturnFireReactions",
+  "game.swse.feats.getSpecialAreaAttackActions",
+  "game.swse.feats.getUnarmedHitRiders",
+  "game.swse.feats.resolveActionComposition",
+  "game.swse.feats.resolveActionCost",
+  "game.swse.feats.resolveAreaDamageRiders",
+  "game.swse.feats.resolveAreaTemplateMutations",
+  "game.swse.feats.resolveAutofireShapeMutations",
+  "game.swse.feats.resolveAutofireTargetDefenseRiders",
+  "game.swse.feats.resolveFightDefensivelyRiders",
+  "game.swse.feats.resolveGrenadeDamageRiders",
+  "game.swse.feats.resolveMovingTargetRiders",
+  "game.swse.feats.resolveTumbleDefenseRiders",
+  "game.swse.feats.spendReturnFire",
+  "game.swse.ForcePointFeatActions",
+  "game.swse.forcePointReceipts",
+  "game.swse.forcePowerMaintenance",
+  "game.swse.GrappleExpandedRuntime",
+  "game.swse.GrappleFeatActions",
+  "game.swse.houserules",
+  "game.swse.houserules.audit",
+  "game.swse.implants.ImplantEffectRules",
+  "game.swse.implants.ImplantRules",
+  "game.swse.migrations",
+  "game.swse.openEntityCreateBrowser",
+  "game.swse.poisonEngineHooksRegistered",
+  "game.swse.recurringDamageEngineHooksRegistered",
+  "game.swse.skills.ExtraSkillUseRegistry",
+  "game.swse.skills.rebellionSpeciesSkillFeatRuntime",
+  "game.swse.skills.SkillFeatRuleResolver",
+  "game.swse.skills.skillFeatRuntime",
+  "game.swse.skills.SkillUseFeatEligibility",
+  "game.swse.skills.teamFeatRuntime",
+  "game.swse.SWSE",
+  "game.swse.temptation",
+  "game.swse.utils.SkillUseFilter",
+  "globalThis.__swseDatapadRegistrationOnboardingInitialized",
+  "globalThis._swseManifestPresetsCache",
+  "globalThis.fetch",
+  "globalThis.SWSE_DEBUG",
+  "globalThis.SWSE_DEBUG_COMPENDIUM_NATIVE_ONLY",
+  "globalThis.SWSE_DEBUG_LOGGING",
+  "globalThis.SWSE_DEBUG_MUTATION_TRACE",
+  "globalThis.SWSE_DEV_MODE",
+  "globalThis.SWSE_ICON_DIAG",
+  "globalThis.SWSE_ICON_DIAG_NO_FALLBACK",
+  "globalThis.SWSE_ICON_DIAG_STOP",
+  "globalThis.SWSE_LAST_HYDRATION_MUTATION",
+  "globalThis.SWSEFactionRegistryService",
+  "globalThis.telekineticPowerRepeatAction",
+  "SWSE-global.__consularTalentActionsRegistered",
+  "SWSE-global.__jediPrestigeTalentActionsRegistered",
+  "SWSE-global.__lightsaberTalentActionsRegistered",
+  "SWSE-global.__sentinelTalentActionsRegistered",
+  "SWSE-global.__sithTalentActionsRegistered",
+  "SWSE-global.ArmorTalentActions",
+  "SWSE-global.ChatInteractionBridge",
+  "SWSE-global.CombinedFullAttackPlanner",
+  "SWSE-global.ConditionTrackFeatActions",
+  "SWSE-global.consolelog",
+  "SWSE-global.CoreCombatReactionFeatActions",
+  "SWSE-global.customContentApprovals",
+  "SWSE-global.customTalentTreeOverlay",
+  "SWSE-global.DualWieldCombatShapeResolver",
+  "SWSE-global.EntityCreateBrowser",
+  "SWSE-global.FeatEffectApplier",
+  "SWSE-global.FeatEffectRegistry",
+  "SWSE-global.FeatRegistry",
+  "SWSE-global.ForceAdeptTalentActions",
+  "SWSE-global.ForceAlchemyWorkbenchApp",
+  "SWSE-global.ForcePointFeatActions",
+  "SWSE-global.ForceTrainingEntitlementRuntime",
+  "SWSE-global.GrappleExpandedRuntime",
+  "SWSE-global.GrappleFeatActions",
+  "SWSE-global.GrappleLegalityEngine",
+  "SWSE-global.GrappleStateEngine",
+  "SWSE-global.Grappling",
+  "SWSE-global.GuardianSpiritActions",
+  "SWSE-global.hydrateAllNpcDamage",
+  "SWSE-global.hydrateNpcDamage",
+  "SWSE-global.iconDiag",
+  "SWSE-global.macros",
+  "SWSE-global.MentorSelectorWindow",
+  "SWSE-global.openCustomTalentEffectWizard",
+  "SWSE-global.openCustomTalentTreeWorkbench",
+  "SWSE-global.openEntityCreateBrowser",
+  "SWSE-global.openForceAlchemyWorkbench",
+  "SWSE-global.openForceTraditionPicker",
+  "SWSE-global.RecurringDamageEngine",
+  "SWSE-global.resetDiscoveryTour",
+  "SWSE-global.sentinel",
+  "SWSE-global.strictV2",
+  "SWSE-global.talents",
+  "SWSE-global.TelekineticProdigyRuntime",
+  "SWSE-global.usage",
+  "SWSE-global.VehicleCrewAssignmentService",
+  "window.__SWSE_CONTRACT_INITIALIZED__",
+  "window.__SWSE_RENDER_TRACKING__",
+  "window.__SWSE_SHEET_DIAGNOSTIC__",
+  "window.__swseErrorsSeen",
+  "window._progressionClickSequence",
+  "window._progressionCurrentStep",
+  "window._progressionDebugEnabled",
+  "window._progressionFocusedItem",
+  "window._progressionMentorSpeak",
+  "window._progressionMentorState",
+  "window._progressionRenderCycle",
+  "window.ActorRepairEngine",
+  "window.compendiumV2Migration",
+  "window.DestinyEffects",
+  "window.DestinySpendingDialog",
+  "window.draggable",
+  "window.MENTOR_DATA",
+  "window.MigrationIntegrityAdapter",
+  "window.onerror",
+  "window.resizable",
+  "window.SWSE_DEBUG_COMPENDIUMS",
+  "window.SWSE_SHEET_DIAG",
+  "window.SWSEDiagnostics",
+  "window.SWSEFeatures",
+  "window.SWSEFirstRun",
+  "window.SWSEMutations",
+  "window.swseProgressionRailResizer",
+  "window.SWSESafety",
+  "window.SWSEShellResponsive",
+  "window.SWSETooltips",
+  "window.SWSETracing",
+  "window.SWSEValidation",
+  "window.SWSEVersion",
+  "window.verifySuggestions"
+ ],
+ "surfaces": [
+  {
+   "surface": "CONFIG.SWSE",
+   "key": "debug",
+   "sites": [
+    "scripts/debug/phase-9-runtime-matrix.js:20"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "CONFIG.SWSE",
+   "key": "diagonalMovement",
+   "sites": [
+    "scripts/houserules/houserule-mechanics.js:119"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "CONFIG.SWSE",
+   "key": "openCustomizationWorkbench",
+   "sites": [
+    "scripts/apps/customization/item-customization-router.js:171"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "CONFIG.SWSE",
+   "key": "openItemCustomization",
+   "sites": [
+    "scripts/apps/customization/item-customization-router.js:170"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "ActiveEffectsManager",
+   "sites": [
+    "scripts/combat/active-effects-manager.js:428"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "ActorEngine",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "classFeatures",
+   "sites": [
+    "index.js:137",
+    "scripts/infrastructure/hooks/combat-hooks.js:139"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "combat.aidAnother.actions",
+   "sites": [
+    "scripts/engine/combat/aid-another-action-adapter.js:286"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "combat.aidAnother.collectRiders",
+   "sites": [
+    "scripts/engine/combat/aid-another-action-adapter.js:287"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "combat.aidAnother.renderCard",
+   "sites": [
+    "scripts/engine/combat/aid-another-action-adapter.js:288"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "combat.secondWind.riderRuntime",
+   "sites": [
+    "scripts/engine/feats/second-wind-rider-runtime-patches.js:353"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "CombatStatusResolver",
+   "sites": [
+    "scripts/combat/combat-status.js:214"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "CombinedFullAttackPlanner",
+   "sites": [
+    "scripts/engine/feats/dual-wield-runtime-patches.js:22"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "ConditionTrackFeatActions",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "CoreCombatReactionFeatActions",
+   "sites": [
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:438"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "data",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "DualWieldCombatShapeResolver",
+   "sites": [
+    "scripts/engine/feats/dual-wield-runtime-patches.js:21"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "EntityCreateBrowser",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getActionSpeedMutations",
+   "sites": [
+    "scripts/engine/feats/action-speed-runtime-patches.js:186"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getAimActionRiders",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:520"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getAimingAccuracyDamageRiders",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:523"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDefenseAbilitySubstitutionAdvisories",
+   "sites": [
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:226"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDefenseAvoidanceAttackAdvisories",
+   "sites": [
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:222"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDistractingDroidActions",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:531"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidFocusBonuses",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:530"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidMovementRiders",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:524"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidSensorActions",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:526"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidShieldRiders",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:525"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidSkillSwapActions",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:527"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidSpecialAttackActions",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:522"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getDroidThresholdRiders",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:528"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getLeaderOfDroidsPolicy",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:529"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getReturnFireReactions",
+   "sites": [
+    "scripts/engine/feats/return-fire-runtime-patches.js:191"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getSpecialAreaAttackActions",
+   "sites": [
+    "scripts/engine/feats/area-explosives-runtime-patches.js:307"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.getUnarmedHitRiders",
+   "sites": [
+    "scripts/engine/feats/droid-combat-runtime-patches.js:521"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveActionComposition",
+   "sites": [
+    "scripts/engine/feats/action-speed-runtime-patches.js:185"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveActionCost",
+   "sites": [
+    "scripts/engine/feats/action-speed-runtime-patches.js:184"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveAreaDamageRiders",
+   "sites": [
+    "scripts/engine/feats/area-explosives-runtime-patches.js:304"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveAreaTemplateMutations",
+   "sites": [
+    "scripts/engine/feats/area-explosives-runtime-patches.js:303"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveAutofireShapeMutations",
+   "sites": [
+    "scripts/engine/feats/area-explosives-runtime-patches.js:302"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveAutofireTargetDefenseRiders",
+   "sites": [
+    "scripts/engine/feats/area-explosives-runtime-patches.js:305"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveFightDefensivelyRiders",
+   "sites": [
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:225"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveGrenadeDamageRiders",
+   "sites": [
+    "scripts/engine/feats/area-explosives-runtime-patches.js:306"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveMovingTargetRiders",
+   "sites": [
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:224"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.resolveTumbleDefenseRiders",
+   "sites": [
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:223"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "feats.spendReturnFire",
+   "sites": [
+    "scripts/engine/feats/return-fire-runtime-patches.js:192"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "ForcePointFeatActions",
+   "sites": [
+    "scripts/engine/feats/force-point-feat-actions.js:221"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "forcePointReceipts",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "forcePowerMaintenance",
+   "sites": [
+    "scripts/infrastructure/hooks/force-power-hooks.js:52"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "games",
+   "sites": [
+    "scripts/games/game-init.js:26"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "GrappleExpandedRuntime",
+   "sites": [
+    "scripts/engine/feats/grapple-expanded-runtime-patches.js:136"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "GrappleFeatActions",
+   "sites": [
+    "scripts/engine/feats/grapple-feat-actions.js:384"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "hardening",
+   "sites": [
+    "scripts/core/hardening-init.js:120"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "holonet",
+   "sites": [
+    "scripts/holonet/integration/holonet-init.js:282"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "houserules",
+   "sites": [
+    "scripts/houserules/houserules-config.js:177"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "houserules.audit",
+   "sites": [
+    "scripts/houserules/houserules-config.js:178"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "implants.ImplantEffectRules",
+   "sites": [
+    "scripts/engine/implants/ImplantEffectRules.js:227"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "implants.ImplantRules",
+   "sites": [
+    "scripts/engine/implants/ImplantRules.js:203"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "inspector",
+   "sites": [
+    "scripts/utils/reason-inspector.js:252"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "layoutDebug",
+   "sites": [
+    "scripts/debug/layout-debug.js:28"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "migrations",
+   "sites": [
+    "scripts/engine/vehicles/vehicle-errata-migration-service.js:185"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "openEntityCreateBrowser",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "openForceAlchemyWorkbench",
+   "sites": [
+    "index.js:137",
+    "scripts/apps/force-alchemy/force-alchemy-workbench-app.js:487"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "openStore",
+   "sites": [
+    "index.js:299"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "poisonEngine",
+   "sites": [
+    "scripts/engine/poison/poison-engine.js:17"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "poisonEngineHooksRegistered",
+   "sites": [
+    "scripts/engine/poison/poison-engine.js:34"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "recurringDamageEngine",
+   "sites": [
+    "scripts/engine/combat/recurring-damage-engine.js:137"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "recurringDamageEngineHooksRegistered",
+   "sites": [
+    "scripts/engine/combat/recurring-damage-engine.js:152"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "repairForcePowerAbilityMeta",
+   "sites": [
+    "index.js:300"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "RollEngine",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "rolls",
+   "sites": [
+    "scripts/core/rolls-init.js:24"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "showStatus",
+   "sites": [
+    "scripts/core/hardening-init.js:368"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "skills.ExtraSkillUseRegistry",
+   "sites": [
+    "scripts/engine/skills/skill-feat-rule-resolver.js:263"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "skills.rebellionSpeciesSkillFeatRuntime",
+   "sites": [
+    "scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js:221"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "skills.SkillFeatRuleResolver",
+   "sites": [
+    "scripts/engine/skills/skill-feat-rule-resolver.js:261"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "skills.skillFeatRuntime",
+   "sites": [
+    "scripts/engine/feats/skill-feat-runtime-patches.js:475"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "skills.SkillUseFeatEligibility",
+   "sites": [
+    "scripts/engine/skills/skill-feat-rule-resolver.js:262"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "skills.teamFeatRuntime",
+   "sites": [
+    "scripts/engine/feats/team-feat-runtime-patches.js:178"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "suggestions",
+   "sites": [
+    "scripts/engine/suggestion/SuggestionEngineCoordinator.js:90"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "SWSE",
+   "sites": [
+    "index.js:137"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "temptation",
+   "sites": [
+    "scripts/infrastructure/hooks/force-power-hooks.js:51"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "game.swse",
+   "key": "toggleLayoutDebug",
+   "sites": [
+    "scripts/debug/layout-debug.js:29"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "ui",
+   "sites": [
+    "scripts/ui/mobile-mode-manager.js:23"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "ui.mobileMode",
+   "sites": [
+    "scripts/ui/mobile-mode-manager.js:110"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "utils",
+   "sites": [
+    "scripts/utils/skill-use-filter.js:559"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "game.swse",
+   "key": "utils.SkillUseFilter",
+   "sites": [
+    "scripts/utils/skill-use-filter.js:560"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "__swseCombatWorkflowRegistry",
+   "sites": [
+    "scripts/engine/combat/workflow/combat-workflow-registry.js:31"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "__swseDatapadRegistrationOnboardingInitialized",
+   "sites": [
+    "scripts/sheets/v2/character-sheet/chargen-onboarding.js:262"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "_swseManifestPresetsCache",
+   "sites": [
+    "scripts/houserules/houserules-config.js:184"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "fetch",
+   "sites": [
+    "scripts/patches/runtime-bugfix-hotfixes.js:314"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "HouseRuleService",
+   "sites": [
+    "scripts/engine/system/HouseRuleService.js:250"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SentinelAppV2Auditor",
+   "sites": [
+    "scripts/governance/sentinel/appv2-auditor.js:529"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SentinelTabDiagnostics",
+   "sites": [
+    "scripts/governance/sentinel/tab-diagnostics.js:511"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "swse",
+   "sites": [
+    "scripts/core/hardening-init.js:149"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_DEBUG",
+   "sites": [
+    "scripts/core/sidebar-icon-instrumentation.js:222"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_DEBUG_COMPENDIUM_NATIVE_ONLY",
+   "sites": [
+    "scripts/core/compendium-directory-click-repair.js:559",
+    "scripts/governance/sentinel/sentinel-compendium-forensics.js:359"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_DEBUG_LOGGING",
+   "sites": [
+    "scripts/engine/system/HouseRuleService.js:21",
+    "scripts/utils/logger.js:15"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_DEBUG_MUTATION_TRACE",
+   "sites": [
+    "scripts/utils/mutation-trace.js:7"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_DEV_MODE",
+   "sites": [
+    "scripts/dev/ssot-detection.js:13",
+    "scripts/dev/ssot-detection.js:8"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_ICON_DIAG",
+   "sites": [
+    "scripts/core/sidebar-icon-fallback.js:13",
+    "scripts/core/sidebar-icon-fallback.js:272",
+    "scripts/core/sidebar-icon-fallback.js:273",
+    "scripts/core/sidebar-icon-fallback.js:36"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_ICON_DIAG_NO_FALLBACK",
+   "sites": [
+    "scripts/core/sidebar-icon-diagnostics.js:8"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_ICON_DIAG_STOP",
+   "sites": [
+    "scripts/core/sidebar-icon-fallback.js:150"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_LAST_HYDRATION_MUTATION",
+   "sites": [
+    "scripts/utils/hydration-diagnostics.js:133"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSE_UPKEEP",
+   "sites": [
+    "scripts/automation/upkeep.js:6"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSEChatEventBridge",
+   "sites": [
+    "scripts/ui/chat/chat-event-bridge.js:26"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSEDialogV2",
+   "sites": [
+    "scripts/apps/dialogs/swse-dialog-v2.js:230"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSEDiscovery",
+   "sites": [
+    "scripts/ui/discovery/index.js:54"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSEFactionJobBridgeService",
+   "sites": [
+    "scripts/ui/shell/gm/FactionJobBridgeService.js:648"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSEFactionRegistryService",
+   "sites": [
+    "scripts/allies/faction-registry-service.js:1547"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSEGrappling",
+   "sites": [
+    "scripts/combat/systems/grappling-system.js:262"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSELocationRegistryService",
+   "sites": [
+    "scripts/locations/location-registry-service.js:1218"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "SWSETalentNormalizer",
+   "sites": [
+    "scripts/engine/talent/TalentNormalizerEngine.js:201"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "globalThis",
+   "key": "telekineticPowerRepeatAction",
+   "sites": [
+    "scripts/engine/force/force-suite-runtime-repairs.js:105"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "__consularTalentActionsRegistered",
+   "sites": [
+    "scripts/engine/talent/consular-talent-actions.js:995"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "__jediPrestigeTalentActionsRegistered",
+   "sites": [
+    "scripts/engine/talent/jedi-prestige-talent-actions.js:460"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "__lightsaberTalentActionsRegistered",
+   "sites": [
+    "scripts/engine/talent/lightsaber-talent-actions.js:736"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "__sentinelTalentActionsRegistered",
+   "sites": [
+    "scripts/engine/talent/sentinel-talent-actions.js:615"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "__sithTalentActionsRegistered",
+   "sites": [
+    "scripts/engine/talent/sith-talent-actions.js:779"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ActorEngine",
+   "sites": [
+    "index.js:163"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ArmorTalentActions",
+   "sites": [
+    "scripts/engine/talent/armor-talent-actions.js:140"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ChatInteractionBridge",
+   "sites": [
+    "scripts/ui/chat/chat-interaction-bridge.js:833"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "CombinedFullAttackPlanner",
+   "sites": [
+    "scripts/engine/feats/dual-wield-runtime-patches.js:19"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ConditionTrackFeatActions",
+   "sites": [
+    "index.js:164"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "consolelog",
+   "sites": [
+    "scripts/core/hardening-init.js:148"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "CoreCombatReactionFeatActions",
+   "sites": [
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js:437"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "customContentApprovals",
+   "sites": [
+    "scripts/apps/talent-tree-workbench/custom-content-gm-approval-integration.js:119"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "customTalentTreeOverlay",
+   "sites": [
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-progression-overlay.js:334"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "debug",
+   "sites": [
+    "scripts/governance/sentinel/sentinel-debug-api.js:248"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "DualWieldCombatShapeResolver",
+   "sites": [
+    "scripts/engine/feats/dual-wield-runtime-patches.js:18"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "EntityCreateBrowser",
+   "sites": [
+    "index.js:166"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "FeatEffectApplier",
+   "sites": [
+    "index.js:265"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "FeatEffectRegistry",
+   "sites": [
+    "index.js:264"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "FeatRegistry",
+   "sites": [
+    "index.js:263"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ForceAdeptTalentActions",
+   "sites": [
+    "scripts/engine/talent/force-adept-talent-actions.js:699"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ForceAlchemyWorkbenchApp",
+   "sites": [
+    "scripts/apps/force-alchemy/force-alchemy-workbench-app.js:490"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ForcePointFeatActions",
+   "sites": [
+    "scripts/engine/feats/force-point-feat-actions.js:220"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "ForceTrainingEntitlementRuntime",
+   "sites": [
+    "scripts/engine/feats/force-training-entitlement-runtime-patches.js:158"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "GrappleExpandedRuntime",
+   "sites": [
+    "scripts/engine/feats/grapple-expanded-runtime-patches.js:131"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "GrappleFeatActions",
+   "sites": [
+    "scripts/engine/feats/grapple-feat-actions.js:383"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "GrappleLegalityEngine",
+   "sites": [
+    "scripts/combat/systems/grappling-system.js:261"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "GrappleStateEngine",
+   "sites": [
+    "scripts/combat/systems/grappling-system.js:260"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "Grappling",
+   "sites": [
+    "scripts/combat/systems/grappling-system.js:259"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "GuardianSpiritActions",
+   "sites": [
+    "scripts/engine/talent/guardian-spirit-actions.js:253"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "hydrateAllNpcDamage",
+   "sites": [
+    "scripts/engine/import/npc-damage-hydration-hooks.js:238"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "hydrateNpcDamage",
+   "sites": [
+    "scripts/engine/import/npc-damage-hydration-hooks.js:237"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "iconDiag",
+   "sites": [
+    "scripts/core/sidebar-icon-fallback.js:271"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "macros",
+   "sites": [
+    "scripts/talents/minion-actions-init.js:18",
+    "scripts/talents/squad-actions-init.js:24"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "MentorSelectorWindow",
+   "sites": [
+    "scripts/engine/mentor/mentor-selector.js:138"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "openCustomTalentEffectWizard",
+   "sites": [
+    "scripts/apps/talent-tree-workbench/custom-talent-effect-wizard-integration.js:213"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "openCustomTalentTreeWorkbench",
+   "sites": [
+    "scripts/apps/talent-tree-workbench/custom-talent-tree-workbench-hooks.js:53"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "openEntityCreateBrowser",
+   "sites": [
+    "index.js:167"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "openForceAlchemyWorkbench",
+   "sites": [
+    "scripts/apps/force-alchemy/force-alchemy-workbench-app.js:489"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "openForceTraditionPicker",
+   "sites": [
+    "scripts/apps/force-tradition/force-tradition-picker.js:406"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "RecurringDamageEngine",
+   "sites": [
+    "scripts/engine/combat/recurring-damage-engine.js:139"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "resetDiscoveryTour",
+   "sites": [
+    "scripts/ui/discovery/index.js:72"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "RollEngine",
+   "sites": [
+    "index.js:165"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "sentinel",
+   "sites": [
+    "scripts/governance/sentinel/sentinel-init.js:52"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "strictV2",
+   "sites": [
+    "scripts/governance/sentinel/migration-auditor.js:321",
+    "scripts/governance/sentinel/migration-auditor.js:323",
+    "scripts/governance/sentinel/migration-auditor.js:332",
+    "scripts/governance/sentinel/migration-auditor.js:37"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "talents",
+   "sites": [
+    "scripts/talents/minion-actions-init.js:15",
+    "scripts/talents/squad-actions-init.js:21"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "TelekineticProdigyRuntime",
+   "sites": [
+    "scripts/engine/progression/engine/telekinetic-prodigy-runtime-patches.js:162"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "usage",
+   "sites": [
+    "scripts/maintenance/usage-tracker.js:100"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "SWSE-global",
+   "key": "VehicleCrewAssignmentService",
+   "sites": [
+    "scripts/engine/crew/vehicle-crew-assignment-service.js:457"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "__SWSE_COMBAT_SENTINEL__",
+   "sites": [
+    "scripts/governance/sentinel/layers/combat-layer.js:30"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "__SWSE_CONTRACT_INITIALIZED__",
+   "sites": [
+    "scripts/contracts/runtime-contract.js:240"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "__SWSE_RENDER_TRACKING__",
+   "sites": [
+    "scripts/contracts/runtime-contract.js:135"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "__SWSE_SHEET_DIAGNOSTIC__",
+   "sites": [
+    "scripts/core/forensic-sheet-diagnostic.js:260"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "__swseErrorsSeen",
+   "sites": [
+    "scripts/core/runtime-safety.js:145"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionClickSequence",
+   "sites": [
+    "scripts/apps/progression-framework/debug/progression-debug-capture.js:37"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionCurrentStep",
+   "sites": [
+    "scripts/apps/progression-framework/debug/progression-debug-capture.js:70"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionDebugEnabled",
+   "sites": [
+    "scripts/apps/progression-framework/shell/progression-shell.js:251"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionFocusedItem",
+   "sites": [
+    "scripts/apps/progression-framework/debug/progression-debug-capture.js:71"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionMentorSpeak",
+   "sites": [
+    "scripts/apps/progression-framework/debug/progression-debug-capture.js:39"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionMentorState",
+   "sites": [
+    "scripts/apps/progression-framework/debug/progression-debug-capture.js:72"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "_progressionRenderCycle",
+   "sites": [
+    "scripts/apps/progression-framework/debug/progression-debug-capture.js:38"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "ActorEngineEnforcementGates",
+   "sites": [
+    "scripts/governance/enforcement/actor-engine-enforcement-gates.js:179"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "ActorRepairEngine",
+   "sites": [
+    "scripts/engine/repair/actor-repair-engine.js:305"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "AuditTrail",
+   "sites": [
+    "scripts/governance/audit/audit-trail.js:300"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "Batch1Validation",
+   "sites": [
+    "scripts/governance/mutation/batch-1-validation.js:383",
+    "scripts/governance/sentinel/sentinel-registry.js:93"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "CombatActionsMapper",
+   "sites": [
+    "scripts/combat/utils/combat-actions-mapper.js:526"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "compendiumV2Migration",
+   "sites": [
+    "scripts/maintenance/migrate-compendium-to-v2-ids.js:371"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "DamageEngineTest",
+   "sites": [
+    "scripts/engine/combat/damage-engine-test.js:393"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "DestinyEffects",
+   "sites": [
+    "scripts/utils/destiny-effects.js:222"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "DestinySpendingDialog",
+   "sites": [
+    "scripts/apps/destiny-spending-dialog.js:131"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "draggable",
+   "sites": [
+    "scripts/apps/dialogs/swse-dialog-v2.js:172"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "DriftDetector",
+   "sites": [
+    "scripts/engine/integrity/drift-detector.js:173"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "EnforcementPolicy",
+   "sites": [
+    "scripts/governance/enforcement/enforcement-policy.js:252",
+    "scripts/governance/governance-integration.js:68"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "ExportMarking",
+   "sites": [
+    "scripts/governance/export/export-marking.js:163"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "GovernanceIntegration",
+   "sites": [
+    "scripts/governance/governance-integration.js:345"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "GovernanceSystem",
+   "sites": [
+    "scripts/governance/governance-system.js:240"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "IntegrityDashboard",
+   "sites": [
+    "scripts/governance/ui/integrity-dashboard.js:313"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "MENTOR_DATA",
+   "sites": [
+    "scripts/engine/mentor/mentor-selector.js:78"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "MigrationIntegrityAdapter",
+   "sites": [
+    "scripts/core/migration-integrity-adapter.js:210"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "onerror",
+   "sites": [
+    "scripts/governance/mutation/batch-1-validation.js:117",
+    "scripts/governance/mutation/batch-1-validation.js:97",
+    "scripts/governance/sentinel/layers/promises-layer.js:48",
+    "scripts/governance/sentinel/sentry.js:204"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "openCustomizationWorkbench",
+   "sites": [
+    "scripts/apps/customization/item-customization-router.js:173"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "openItemCustomization",
+   "sites": [
+    "scripts/apps/customization/item-customization-router.js:172"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "PHASE_9_RESULTS",
+   "sites": [
+    "scripts/debug/phase-9-runtime-matrix.js:299"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "PreflightValidator",
+   "sites": [
+    "scripts/governance/enforcement/preflight-validator.js:390"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "PrerequisiteIntegrityTests",
+   "sites": [
+    "scripts/governance/integrity/prerequisite-integrity-tests.js:215"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "RepairPanel",
+   "sites": [
+    "scripts/ui/repair/repair-panel.js:336"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "resizable",
+   "sites": [
+    "scripts/apps/dialogs/swse-dialog-v2.js:171"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "runPhase9Matrix",
+   "sites": [
+    "scripts/debug/phase-9-runtime-matrix.js:309"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SentinelSovereigntyEnforcement",
+   "sites": [
+    "scripts/governance/sentinel/sovereignty-enforcement.js:347"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SeverityClassifier",
+   "sites": [
+    "scripts/governance/integrity/severity-classifier.js:231"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSE",
+   "sites": [
+    "scripts/engine/mentor/mentor-selector.js:137",
+    "scripts/governance/sentinel/migration-auditor.js:320",
+    "scripts/governance/sentinel/migration-auditor.js:331",
+    "scripts/maintenance/usage-tracker.js:99",
+    "scripts/talents/minion-actions-init.js:14",
+    "scripts/talents/squad-actions-init.js:20"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSE_AppV2_Audit",
+   "sites": [
+    "scripts/governance/sentinel/appv2-audit-runner.js:112"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSE_DEBUG_COMPENDIUMS",
+   "sites": [
+    "scripts/core/compendium-diagnostics.js:14"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSE_SHEET_DIAG",
+   "sites": [
+    "scripts/sheets/v2/character-sheet-diagnostics.js:704"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSECombat",
+   "sites": [
+    "scripts/combat/systems/enhanced-combat-system.js:269"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSEDamage",
+   "sites": [
+    "scripts/combat/damage-system.js:317"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSEDiagnostics",
+   "sites": [
+    "scripts/core/v1-api-scanner.js:213"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSEFeatures",
+   "sites": [
+    "scripts/core/feature-flags.js:281"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSEFirstRun",
+   "sites": [
+    "scripts/core/first-run-experience.js:259"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSEHooks",
+   "sites": [
+    "scripts/infrastructure/hooks/hooks-registry.js:321"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSEMutations",
+   "sites": [
+    "scripts/core/mutation-safety.js:254"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "swseProgressionRailResizer",
+   "sites": [
+    "scripts/apps/progression-framework/shell/progression-rail-resizer.js:367"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSERoll",
+   "sites": [
+    "scripts/combat/rolls/enhanced-rolls.js:2102"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "SWSESafety",
+   "sites": [
+    "scripts/core/runtime-safety.js:273"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSEShellResponsive",
+   "sites": [
+    "scripts/ui/shell/shell-responsive-observer.js:316"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSETooltips",
+   "sites": [
+    "scripts/core/tooltip-discovery.js:378"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSETracing",
+   "sites": [
+    "scripts/core/correlation-id.js:192"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSEValidation",
+   "sites": [
+    "scripts/core/schema-validator.js:326"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "SWSEVersion",
+   "sites": [
+    "scripts/core/version-adapter.js:145"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "title",
+   "sites": [
+    "scripts/apps/custom-roll/custom-roll-dialog.js:62",
+    "scripts/apps/store/store-main.js:152",
+    "scripts/apps/store/store-splash.js:472"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "verifySuggestions",
+   "sites": [
+    "scripts/utils/verify-suggestions.js:107"
+   ],
+   "documented": false
+  },
+  {
+   "surface": "window",
+   "key": "WorldDataLoader",
+   "sites": [
+    "scripts/core/world-data-loader.js:484"
+   ],
+   "documented": true
+  },
+  {
+   "surface": "window",
+   "key": "WorldIntegritySweep",
+   "sites": [
+    "scripts/engine/integrity/world-integrity-sweep.js:267"
+   ],
+   "documented": true
+  }
+ ]
+}

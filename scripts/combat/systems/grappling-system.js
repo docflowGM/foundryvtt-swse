@@ -8,7 +8,6 @@
 
 import { publishedVehicleGrappleBonus } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-weapon-damage.js";
 import { SWSERoll } from '../rolls/enhanced-rolls.js';
-import { createChatMessage } from '../../core/document-api-v13.js';
 import { SchemaAdapters } from '../../utils/schema-adapters.js';
 import { ActorAbilityBridge } from '../../adapters/ActorAbilityBridge.js';
 import MetaResourceFeatResolver from '/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js';
@@ -963,11 +962,7 @@ export class SWSEGrappling {
         </div>
       </section>
     `;
-    await createChatMessage({
-      speaker: ChatMessage.getSpeaker({ actor: attacker }),
-      content: html,
-      rolls: damage?.roll ? [damage.roll] : []
-    });
+    await SWSEChat.postHTML({ actor: attacker, content: html, rolls: damage?.roll ? [damage.roll] : [] });
   }
 
   static async _createGrabMessage(data) {
@@ -996,11 +991,7 @@ export class SWSEGrappling {
       </section>
     `;
 
-    await createChatMessage({
-      speaker: ChatMessage.getSpeaker({ actor: attacker }),
-      content: html,
-      rolls: roll ? [roll] : []
-    });
+    await SWSEChat.postHTML({ actor: attacker, content: html, rolls: roll ? [roll] : [] });
   }
 
   static async _createGrappleCheckMessage(result) {

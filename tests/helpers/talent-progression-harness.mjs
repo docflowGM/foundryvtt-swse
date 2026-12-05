@@ -51,11 +51,11 @@ let seq = 0;
 export function actorOf(classLevels = {}, { feats = [] } = {}) {
   const items = Object.entries(classLevels).map(([name, level]) => ({
     id: `c${++seq}`, type: 'class', name,
-    system: { level, classId: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }, flags: { swse: {} },
+    system: { level, classId: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }, flags: { 'foundryvtt-swse': {} },
   }));
-  for (const name of feats) items.push({ id: `f${++seq}`, type: 'feat', name, system: {}, flags: { swse: {} } });
+  for (const name of feats) items.push({ id: `f${++seq}`, type: 'feat', name, system: {}, flags: { 'foundryvtt-swse': {} } });
   const level = Object.values(classLevels).reduce((sum, n) => sum + n, 0);
-  return { id: `a${++seq}`, name: 'Hero', type: 'character', flags: { swse: {} }, items, system: { level } };
+  return { id: `a${++seq}`, name: 'Hero', type: 'character', flags: { 'foundryvtt-swse': {} }, items, system: { level } };
 }
 
 /** Progression session that is advancing (or creating) the actor in `className`. */

@@ -172,7 +172,7 @@ export class NameStep extends ProgressionStepPlugin {
   async _generateRandomName(actor) {
     try {
       // Import and use shared data-driven random name generator
-      const { getRandomName } = await import('/systems/foundryvtt-swse/scripts/apps/chargen/chargen-shared.js');
+      const { getRandomName } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-shared.js');
       if (typeof getRandomName === 'function') {
         return await getRandomName(actor);
       }
@@ -185,7 +185,7 @@ export class NameStep extends ProgressionStepPlugin {
   async _generateRandomDroidName(actor) {
     try {
       // Import and use shared data-driven droid designation generator
-      const { getRandomDroidName } = await import('/systems/foundryvtt-swse/scripts/apps/chargen/chargen-shared.js');
+      const { getRandomDroidName } = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-shared.js');
       if (typeof getRandomDroidName === 'function') {
         return await getRandomDroidName(actor);
       }

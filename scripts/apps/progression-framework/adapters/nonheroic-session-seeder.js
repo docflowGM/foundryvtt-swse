@@ -19,7 +19,7 @@ export const NonheroicProfile = Object.freeze({
 function isMinionActor(actor) {
   return actor?.system?.isMinion === true
     || actor?.system?.progression?.isMinion === true
-    || actor?.flags?.swse?.minion?.isMinion === true
+    || actor?.flags?.['foundryvtt-swse']?.minion?.isMinion === true
     || actor?.getFlag?.('foundryvtt-swse', 'isMinion') === true
     || actor?.system?.npcProfile?.kind === 'minion'
     || actor?.system?.npcProfile?.kind === 'privateer';
@@ -28,7 +28,7 @@ function isMinionActor(actor) {
 function hasNonheroicSubtype(actor) {
   return actor?.system?.swse?.progressionSubtype === 'nonheroic'
     || actor?.system?.progressionSubtype === 'nonheroic'
-    || actor?.flags?.swse?.progressionSubtype === 'nonheroic'
+    || actor?.flags?.['foundryvtt-swse']?.progressionSubtype === 'nonheroic'
     || actor?.system?.npcProfile?.legalProfile === 'nonheroic'
     || actor?.system?.npcProfile?.kind === 'nonheroic';
 }
@@ -64,7 +64,7 @@ export async function seedNonheroicSession(session, actor, mode) {
         };
       });
 
-    const hasBeastMetadata = !!actor.flags?.swse?.beastData
+    const hasBeastMetadata = !!actor.flags?.['foundryvtt-swse']?.beastData
       || actor?.system?.npcProfile?.kind === 'beast'
       || actor?.system?.npcProfile?.kind === 'mount'
       || actor?.system?.npcProfile?.legalProfile === 'beast'
@@ -119,7 +119,7 @@ export async function seedNonheroicSession(session, actor, mode) {
       isBeast: profile === NonheroicProfile.BEAST,
       isMinion: profile === NonheroicProfile.MINION,
       isImplicit: implicitNonheroic,
-      beastData: actor.flags?.swse?.beastData || null,
+      beastData: actor.flags?.['foundryvtt-swse']?.beastData || null,
       manualLevelUpAllowed: profile !== NonheroicProfile.MINION,
     };
 

@@ -15,6 +15,7 @@
  * Key principle: The graph shows structure. The details panel explains meaning.
  */
 
+import { getFollowerTalentConfig } from '/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js';
 import { pendingSourceFields } from '/systems/foundryvtt-swse/scripts/data/talent-source-identity.js';
 import { ProgressionStepPlugin } from './step-plugin-base.js';
 import { TalentTreeDB } from '/systems/foundryvtt-swse/scripts/data/talent-tree-db.js';
@@ -27,7 +28,7 @@ import { FeatChoiceDialog } from '/systems/foundryvtt-swse/scripts/apps/choices/
 import { SuggestionService } from '/systems/foundryvtt-swse/scripts/engine/suggestion/SuggestionService.js';
 import { SuggestionContextBuilder } from '/systems/foundryvtt-swse/scripts/engine/progression/suggestion/suggestion-context-builder.js';
 import { buildSuggestionDetailExplanation } from '/systems/foundryvtt-swse/scripts/engine/suggestion/suggestion-detail-explanation.js';
-import { buildDependencyGraph } from '/systems/foundryvtt-swse/scripts/apps/chargen/chargen-talent-tree-graph.js';
+import { buildDependencyGraph } from '/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-talent-tree-graph.js';
 import { renderProgressionTalentTree } from './talent-tree-progression-renderer.js';
 import { buildTalentTreeMentorRead } from './talent-tree-mentor-commentary.js';
 import { getStepGuidance, handleAskMentor, handleAskMentorWithPicker } from './mentor-step-integration.js';
@@ -176,6 +177,14 @@ function firstDisplayText(...values) {
     if (text && text !== '[object Object]') return text;
   }
   return '';
+}
+
+function normalizeFollowerTalentToken(value) {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '');
 }
 
 function isRepeatableTalentEntry(talent = {}) {
@@ -1776,8 +1785,8 @@ export class TalentStep extends ProgressionStepPlugin {
       ...(Array.isArray(talent?.system?.actualTalentsToGrant) ? talent.system.actualTalentsToGrant : []),
       ...(Array.isArray(talent?.system?.grantsTalents) ? talent.system.grantsTalents : []),
       ...(Array.isArray(talent?.system?.equivalentTalents) ? talent.system.equivalentTalents : []),
-      ...(Array.isArray(talent?.flags?.swse?.actualTalentsToGrant) ? talent.flags.swse.actualTalentsToGrant : []),
-      ...(Array.isArray(talent?.flags?.swse?.grantsTalents) ? talent.flags.swse.grantsTalents : []),
+      ...(Array.isArray(talent?.flags?.['foundryvtt-swse']?.actualTalentsToGrant) ? talent.flags['foundryvtt-swse'].actualTalentsToGrant : []),
+      ...(Array.isArray(talent?.flags?.['foundryvtt-swse']?.grantsTalents) ? talent.flags['foundryvtt-swse'].grantsTalents : []),
     ];
     rawKeys.push(...grants);
     const normalized = rawKeys
@@ -1790,7 +1799,7 @@ export class TalentStep extends ProgressionStepPlugin {
       || talent?.system?.isBlockDeflectCombined === true
       || talent?.system?.flags?.isBlockDeflectCombined === true
       || talent?._data?.isBlockDeflectCombined === true
-      || talent?.flags?.swse?.isBlockDeflectCombined === true
+      || talent?.flags?.['foundryvtt-swse']?.isBlockDeflectCombined === true
       || (keySet.has('block') && keySet.has('deflect'));
     if (isBlockDeflectCombined) {
       keySet.add('block');
@@ -1823,6 +1832,25 @@ export class TalentStep extends ProgressionStepPlugin {
   }
 
   _isTalentAlreadyTakenElsewhere(talent, shell) {
+    // PKG-E1: follower-granting talents are repeatable up to their configured maximum (formerly a runtime patch of this method).
+    const followerCfg = getFollowerTalentConfig(talent?.name, talent);
+    if (followerCfg && (followerCfg.repeatable === true || Number(followerCfg.maxCount ?? 0) > 1)) {
+      const target = normalizeFollowerTalentToken(talent?.name);
+      const actorCount = Array.from(shell?.actor?.items || [])
+        .filter(item => item?.type === 'talent' && normalizeFollowerTalentToken(item?.name) === target)
+        .length;
+      const pendingCount = this._getCommittedTalentSelections(shell)
+        .filter(selection => !this._entryMatchesCurrentSlot(selection))
+        .filter(selection => normalizeFollowerTalentToken(selection?.name) === target)
+        .length;
+      const currentCount = actorCount + pendingCount;
+      const max = Number(followerCfg.maxCount ?? 0);
+      if (max > 0 && currentCount >= max) {
+        ui?.notifications?.warn?.(`${talent.name} may be selected no more than ${max} times.`);
+        return true;
+      }
+      return false;
+    }
     if (isRepeatableTalentEntry(talent)) return false;
     const keys = this._getTalentIdentityKeys(talent);
     if (!keys.length) return false;
@@ -2148,7 +2176,7 @@ export class TalentStep extends ProgressionStepPlugin {
       talent.system?.slug,
       talent.system?.key,
       talent.system?.id,
-      talent.flags?.swse?.id,
+      talent.flags?.['foundryvtt-swse']?.id,
     ].filter(Boolean);
   }
 

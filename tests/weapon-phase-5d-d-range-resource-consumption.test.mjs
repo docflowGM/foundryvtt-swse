@@ -41,7 +41,7 @@ const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 function makeActor({ feats = [], type = 'character' } = {}) {
   return {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col(feats.map((f, i) => ({ id: `f${i}`, type: 'feat', name: f, system: {} }))),
     system: { bab: 5, level: 6, attributes: { str: ab(3), dex: ab(4), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } },
   };
@@ -51,7 +51,7 @@ const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'We
 const A = () => makeActor({ feats: PROF });
 let updates = 0;
 function canon(k, { pool = null, system = {}, flags = {} } = {}) {
-  const w = { id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k }, ...flags } },
+  const w = { id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k }, ...flags } },
     system: { damage: '9d9', damageType: 'sonic', weaponCategory: 'ranged', ...system } };
   if (pool) {
     w.system.ammunition = { type: pool.type ?? 'power-pack', current: pool.current, max: pool.max ?? Math.max(pool.current, 10) };
@@ -200,7 +200,7 @@ const census = { identities: 0, forms: 0, refusedForms: [], range: {}, resource:
 
   // melee form of a ranged weapon spends nothing; its ranged form spends the default
   const lance = () => canon('weapon-siang-lance', { pool: { current: 10, max: 10 }, system: { proficiency: 'exotic' } });
-  const lA = makeActor({ feats: [{ name: 'Weapon Proficiency', flags: { swse: { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: 'weapon-siang-lance' } } } } }, ...PROF.map((n) => n)].map((f) => (typeof f === 'string' ? f : f.name)) });
+  const lA = makeActor({ feats: [{ name: 'Weapon Proficiency', flags: { 'foundryvtt-swse': { choices: { weaponProficiency: { group: 'exotic', weaponIdentity: 'weapon-siang-lance' } } } } }, ...PROF.map((n) => n)].map((f) => (typeof f === 'string' ? f : f.name)) });
   const l1 = lance(); updates = 0; assert.ok(await attack(lA, l1, { profileId: 'bayonet-aao', attackOfOpportunity: true })); // 5D-I-B: the bayonet profile is the attack-of-opportunity choice (its structured choice requirement)
   void 0; assert.equal(updates, 0, 'bayonet (melee) form spends no ammunition');
   const l2 = lance(); assert.ok(await attack(lA, l2, { profileId: 'ranged' })); assert.equal(l2.system.ammunition.current, 9);
