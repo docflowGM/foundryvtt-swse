@@ -1,0 +1,258 @@
+#!/usr/bin/env node
+// Phase 5C ratchet — Layer B: feat declarations must conform to the EXISTING V2 execution contracts.
+//
+// Contract vocabularies are derived from the real reader source and the real ModifierTypes module at run time — never from an
+// independently invented schema:
+//   * abilityMeta.modifiers (roll path): targets = "attack"/"attack.bonus" + DAMAGE_TARGET_ALIASES literal in
+//     combat-option-resolver.js; predicates = the `case` labels of modifierAppliesToWeaponRoll (an unknown predicate makes the
+//     reader skip the modifier); an attack target is read only with "attack.weapon-matches-selected-choice".
+//   * abilityMeta.modifiers (ModifierEngine path): targets accepted by ModifierTypes.VALID_TARGET_PATTERNS; types = ModifierType.
+//   * ATTACK_OPTION rules: fields = every option/merged/rule/raw property CombatOptionResolver reads; control ∈ the control literals CombatOptionResolver compares.
+//   * RAGE_* rules: types compared by RageEngine (`rule.type === "RAGE_…"`), fields = every `rule.<field>` RageEngine reads.
+// Strict validation applies to every declaration listed in data/audits/phase-5c-ratchet/executable-feat-declarations.json
+// (declarations the feat workstream has certified as executable). All other feats are reported, not failed.
+//
+// Usage: node tools/phase-5c-ratchet/feat-contract-validator.mjs --check | --report
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+export const REGISTRY_PATH = 'data/audits/phase-5c-ratchet/executable-feat-declarations.json';
+export const DISPLAY_FIELDS = new Set(['label', 'description', 'conditionSummary', 'metadataPhase', 'metadataNotes', 'status', 'priority', 'enabled', 'source', 'id', 'sourceName', 'summary', 'notes']);
+export const SCOPE_FIELDS = new Set(['mechanicsMode', 'applicationScope', 'staticSheetPolicy', 'requiresRuntimeContext', 'requiresSelectedChoice', 'predicateRequirements']);
+
+function functionBody(src, name, prefix = 'function ') {
+  const i = src.indexOf(`${prefix}${name}(`);
+  if (i < 0) return null;
+  // skip the parameter list (default values such as `context = {}` contain braces)
+  let k = src.indexOf('(', i); let parens = 0;
+  for (; k < src.length; k += 1) { if (src[k] === '(') parens += 1; else if (src[k] === ')') { parens -= 1; if (parens === 0) break; } }
+  let depth = 0; let started = false;
+  for (let j = src.indexOf('{', k); j < src.length; j += 1) {
+    if (src[j] === '{') { depth += 1; started = true; } else if (src[j] === '}') { depth -= 1; if (started && depth === 0) return src.slice(i, j + 1); }
+  }
+  return null;
+}
+
+export async function loadContracts() {
+  const resolver = read('scripts/engine/combat/combat-option-resolver.js');
+  const rage = read('scripts/engine/species/rage-engine.js');
+  const aliasMatch = resolver.match(/const DAMAGE_TARGET_ALIASES = new Set\(\[([^\]]*)\]\)/);
+  if (!aliasMatch) throw new Error('DAMAGE_TARGET_ALIASES literal not found in combat-option-resolver.js (contract source moved?)');
+  const damageTargets = [...aliasMatch[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const appliesBody = functionBody(resolver, 'modifierAppliesToWeaponRoll');
+  const collectBody = functionBody(resolver, 'collectModifierRollBonuses');
+  if (!appliesBody || !collectBody) throw new Error('roll-path modifier readers not found in combat-option-resolver.js');
+  const rollPredicates = [...appliesBody.matchAll(/case "([^"]+)":/g)].map((m) => m[1]);
+  const rollModifierFields = [...new Set([...`${appliesBody}${collectBody}`.matchAll(/\bmodifier\.(\w+)/g)].map((m) => m[1]))];
+  const attackOptionFields = [...new Set([...resolver.matchAll(/\b(?:option|merged|rule|raw)\.([a-zA-Z_]\w*)/g)].map((m) => m[1]))];
+  const attackOptionControls = [...new Set([...resolver.matchAll(/control(?: ===|:) "([a-z]+)"/g)].map((m) => m[1]))].sort();
+  const rageTypes = [...new Set([...rage.matchAll(/rule\.type === "(RAGE_[A-Z_]+)"/g)].map((m) => m[1]))];
+  const rageFields = [...new Set([...rage.matchAll(/\brule\.(\w+)/g)].map((m) => m[1]))];
+  // ModifierEngine-path targets: the ModifierTypes patterns plus every target literal the engine/defense/derived readers reference.
+  const engineReaders = ['scripts/engine/effects/modifiers/ModifierEngine.js', 'scripts/actors/derived/defense-calculator.js', 'scripts/actors/derived/derived-calculator.js'];
+  const engineTargetLiterals = [...new Set(engineReaders.flatMap((f) => [...read(f).matchAll(/['"]((?:defense|skill|ability|hp|speed|initiative|bab|global)\.[A-Za-z][\w-]*)['"]/g)].map((m) => m[1])))].sort();
+  // Resource-rule read-sets (abilityMeta.resourceRules.<key>), parsed from the feat-side resolvers that the real resource authorities call.
+  // Each consumer = authority -> resolver method(s); the wiring call must exist in the authority source, the read-set is the rule types the
+  // method switches on and the rule fields it reads. No generic resource engine: one consumer per existing authority.
+  const metaSrc = read('scripts/engine/feats/meta-resource-feat-resolver.js');
+  const fpRulesSrc = read('scripts/engine/feats/force-point-feat-rules.js');
+  const RESOURCE_CONSUMERS = {
+    'resource.forcePointMax': { key: 'forcePoints', authority: ['scripts/engine/force/force-points-service.js', 'scripts/data/force-points.js'], call: 'getForcePointMaxBonus(', methods: [[metaSrc, 'getForcePointMaxBonus'], [fpRulesSrc, 'getForcePointMaxBonus']] },
+    'resource.forcePointDie': { key: 'forcePoints', authority: ['scripts/engine/force/force-points-service.js'], call: 'getForcePointDieSize(', methods: [[metaSrc, 'getForcePointDieSize'], [fpRulesSrc, 'getForcePointDieSize']] },
+    'resource.secondWind': { key: 'secondWind', authority: ['scripts/governance/actor-engine/damage-condition-orchestration.js', 'scripts/apps/progression-framework/shell/mannequin/mannequin-builder.js'], call: 'getSecondWindRules(', methods: [[metaSrc, 'getSecondWindRules']] },
+    'resource.hitPointMax': { key: 'hitPoints', authority: ['scripts/engine/HP/hp-accounting.js'], call: 'getHitPointMaxBonus(', methods: [[metaSrc, 'getHitPointMaxBonus']] }
+  };
+  const resourceReadSets = {};
+  for (const [consumer, spec] of Object.entries(RESOURCE_CONSUMERS)) {
+    for (const file of spec.authority) if (!read(file).includes(spec.call)) throw new Error(`${file} no longer calls ${spec.call} (resource contract source moved?)`);
+    const bodies = spec.methods.map(([src, name]) => { const b = functionBody(src, name, 'static '); if (!b) throw new Error(`resolver method ${name} not found`); return b; });
+    // Every method that reads the rule type must accept it (no type that only one of two summed readers understands).
+    const typeSets = bodies.map((b) => new Set([...b.matchAll(/rule\?\.type (?:!==|===) '([A-Z_]+)'|case '([A-Z_]+)':|\[((?:'[A-Z_]+',?\s*)+)\]\.includes\(rule\?\.type\)/g)].flatMap((m) => m[3] ? [...m[3].matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]) : [m[1] ?? m[2]])));
+    const types = [...typeSets[0]].filter((t) => typeSets.every((set) => set.has(t))).sort();
+    const fields = [...new Set(bodies.flatMap((b) => [...b.matchAll(/\brule\??\.(\w+)/g)].map((m) => m[1])))].sort();
+    resourceReadSets[consumer] = { key: spec.key, types, fields };
+  }
+  // Skill contracts: abilityMeta carriers read by SkillFeatResolver (whose output the protected skill roll adds / offers). Field read-sets
+  // parsed from the reader methods. (Team Feat TEAM_FEAT_SKILL_BONUS scaling has no registered reader: its wrapper is unregistered.)
+  const skillSrc = read('scripts/engine/skills/skill-feat-resolver.js');
+  const rollSrc = read('scripts/rolls/skills.js');
+  for (const call of ['SkillFeatResolver.getSkillCheckBonuses(', 'SkillFeatResolver.buildRerollChatOptions(']) if (!rollSrc.includes(call)) throw new Error(`scripts/rolls/skills.js no longer calls ${call} (skill contract source moved?)`);
+  const fieldsOf = (src, names, prefix = 'static ', re = /\brule\.(\w+)/g) => [...new Set(names.flatMap((n) => { const b = functionBody(src, n, prefix); if (!b) throw new Error(`reader ${n} not found`); return [...b.matchAll(re)].map((m) => m[1]); }))].sort();
+  const matchFields = fieldsOf(skillSrc, ['_ruleMatchesSkill', '_ruleMatchesContext', '_resolveRuleValue']);
+  const valueFormulas = [...(functionBody(skillSrc, '_resolveRuleValue', 'static ') ?? '').matchAll(/case '([A-Za-z]+)':/g)].map((m) => m[1]);
+  const skillContracts = {
+    'skill.checkBonus': { carrier: 'skillCheckBonuses', fields: [...new Set([...matchFields, ...fieldsOf(skillSrc, ['getSkillCheckBonuses'])])].sort(), valueFormulas },
+    'skill.reroll': { carrier: 'skillRerolls', fields: [...new Set([...matchFields, ...fieldsOf(skillSrc, ['getSkillRerollOptions'])])].sort() },
+    'skill.rerollUpgrade': { carrier: 'skillRerollOutcomeUpgrades', fields: [...new Set([...fieldsOf(skillSrc, ['_ruleMatchesSkill']), 'outcome'])].sort() }
+  };
+  const types = await import(pathToFileURL(path.join(ROOT, 'scripts/engine/effects/modifiers/ModifierTypes.js')).href);
+  return {
+    sources: { resolver: 'scripts/engine/combat/combat-option-resolver.js', rage: 'scripts/engine/species/rage-engine.js', types: 'scripts/engine/effects/modifiers/ModifierTypes.js' },
+    modifierTypes: Object.values(types.ModifierType),
+    targetPatterns: Object.values(types.VALID_TARGET_PATTERNS),
+    engineTargetLiterals,
+    rollAttackTargets: ['attack', 'attack.bonus'],
+    rollDamageTargets: damageTargets,
+    rollPredicates,
+    rollModifierFields,
+    attackOptionFields,
+    attackOptionControls,
+    rageTypes,
+    rageFields,
+    resourceReadSets,
+    skillContracts,
+    consumers: {
+      'skill.checkBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses (abilityMeta.skillCheckBonuses)',
+      'skill.reroll': 'scripts/rolls/skills.js buildRerollChatOptions <- SkillFeatResolver.getSkillRerollOptions (abilityMeta.skillRerolls)',
+      'skill.rerollUpgrade': 'SkillFeatResolver.getSkillRerollOptions outcome upgrade (abilityMeta.skillRerollOutcomeUpgrades; never grants a reroll)',
+      'resource.forcePointMax': 'ForcePointsService.getMax + calculateMaxForcePointsForBuildPlan <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointMaxBonus (one contribution per non-repeatable feat identity)',
+      'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
+      'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
+      'resource.hitPointMax': 'hp-accounting readHpContributions/planHpRecompute (ActorEngine.recomputeHP is the sole writer) <- MetaResourceFeatResolver.getHitPointMaxBonus',
+      'modifiers.roll': 'CombatOptionResolver.collectModifierRollBonuses (combat-option-resolver.js)',
+      'modifiers.engine': 'PassiveAdapter.handleModifier -> ModifierEngine._getPassiveModifiers / DefenseCalculator / DerivedCalculator',
+      'modifiers.defenseState': 'DefenseCalculator._getDefenseSourceProfile (PASSIVE/STATE defense modifiers) -> _sumPassiveStateDefenseModifiers (totals; dodge stripped when flat-footed)',
+      ATTACK_OPTION: 'CombatOptionResolver._getAvailableAttackOptionsBase -> hydrateOption -> _collectAttackModifiersBase',
+      RAGE: 'RageEngine (rage-engine.js)'
+    }
+  };
+}
+
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const NUMERIC_OPTION_FIELDS = new Set(['min', 'max', 'maximum', 'minimum', 'step', 'attackModifier', 'damageModifier', 'damageExtraWeaponDice', 'damageDiceStepBonus', 'defenseModifier', 'extraDice', 'ammoCost', 'ammunitionCost', 'criticalThreatMin', 'criticalThreatNaturalMin', 'criticalMultiplierMin', 'critMultiplierMin', 'criticalDamageDieStepBonus', 'attackAbilityBonus', 'damageAbilityBonus', 'value']);
+
+// Validate ONE declaration against the contract it claims. Returns a list of problems (empty = conforms).
+export function validateDeclaration(C, contract, decl) {
+  const problems = [];
+  if (!decl || typeof decl !== 'object') return ['declaration is not an object'];
+  if (contract === 'modifiers') {
+    const targets = Array.isArray(decl.target) ? decl.target : [decl.target];
+    if (!targets.length || targets.some((t) => typeof t !== 'string' || !t)) problems.push('modifier.target missing');
+    if (!isNum(decl.value)) problems.push('modifier.value must be a finite number');
+    if (!C.modifierTypes.includes(decl.type)) problems.push(`modifier.type "${decl.type}" is not a ModifierType`);
+    const preds = Array.isArray(decl.predicates) ? decl.predicates : [];
+    for (const t of targets) {
+      const roll = C.rollAttackTargets.includes(t) || C.rollDamageTargets.includes(t);
+      if (roll) {
+        for (const p of preds) if (!C.rollPredicates.includes(p)) problems.push(`predicate "${p}" is not evaluated by modifierAppliesToWeaponRoll (reader would skip the modifier)`);
+        if (C.rollAttackTargets.includes(t) && !preds.includes('attack.weapon-matches-selected-choice')) problems.push(`attack target "${t}" without "attack.weapon-matches-selected-choice" is skipped by collectModifierRollBonuses; executable only through a subtype-routed reader proven by a registry test`);
+      } else if (C.targetPatterns.some((re) => re.test(t)) || C.engineTargetLiterals.includes(t)) {
+        if (preds.length) problems.push(`predicates on ModifierEngine target "${t}" have no proven reader in this validator; declare via an approved contract`);
+      } else problems.push(`target "${t}" is accepted by no V2 reader (roll-path aliases, ModifierTypes.VALID_TARGET_PATTERNS, or a target literal read by ModifierEngine/DefenseCalculator/DerivedCalculator)`);
+    }
+    const allowed = new Set([...C.rollModifierFields, 'target', 'value', 'type', 'predicates', ...DISPLAY_FIELDS, ...SCOPE_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}"`);
+  } else if (contract === 'ATTACK_OPTION') {
+    if (decl.type !== 'ATTACK_OPTION') problems.push('rule.type must be ATTACK_OPTION');
+    if (!(decl.option ?? decl.id)) problems.push('ATTACK_OPTION needs option or id');
+    const control = decl.control ?? decl.inputType ?? 'toggle';
+    if (!C.attackOptionControls.includes(control)) problems.push(`control "${control}" is not handled by CombatOptionResolver (${C.attackOptionControls.join('/')})`);
+    const allowed = new Set([...C.attackOptionFields, 'type', ...DISPLAY_FIELDS]);
+    for (const [k, v] of Object.entries(decl)) {
+      if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by CombatOptionResolver)`);
+      else if (NUMERIC_OPTION_FIELDS.has(k) && v !== undefined && !isNum(v)) problems.push(`field "${k}" must be a finite number (non-numeric values are undocumented sentinels)`);
+    }
+  } else if (contract === 'RAGE') {
+    if (!C.rageTypes.includes(decl.type)) problems.push(`rule.type "${decl.type}" is not read by RageEngine`);
+    const allowed = new Set([...C.rageFields, ...DISPLAY_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by RageEngine)`);
+    if ('value' in decl && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+  } else if (contract.startsWith('skill.')) {
+    const sc = C.skillContracts[contract];
+    if (!sc) return [`unknown skill contract "${contract}"`];
+    const allowed = new Set([...sc.fields, ...DISPLAY_FIELDS, ...SCOPE_FIELDS, 'featName']);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by the ${contract} reader)`);
+    if (contract === 'skill.checkBonus') {
+      if (decl.valueFormula !== undefined && !sc.valueFormulas.includes(decl.valueFormula)) problems.push(`valueFormula "${decl.valueFormula}" is not handled by _resolveRuleValue (${sc.valueFormulas.join('/')})`);
+      if (decl.valueFormula === undefined && !isNum(decl.value)) problems.push('skill bonus needs a finite value or a handled valueFormula');
+    }
+    if ('value' in decl && contract !== 'skill.checkBonus' && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+  } else if (contract.startsWith('resource.')) {
+    const rs = C.resourceReadSets[contract];
+    if (!rs) return [`unknown resource contract "${contract}"`];
+    if (!rs.types.includes(decl.type)) problems.push(`resource rule type "${decl.type}" is not read by every ${contract} resolver (${rs.types.join('/')})`);
+    const allowed = new Set([...rs.fields, 'type', ...DISPLAY_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by the ${contract} resolver)`);
+    if ('value' in decl && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+  } else problems.push(`unknown contract "${contract}"`);
+  return problems;
+}
+
+export function loadPack() { return read('packs/feats.db').split('\n').filter(Boolean).map((l) => JSON.parse(l)); }
+export function loadCanonicalIds() {
+  const c = JSON.parse(read('data/canonical/feats.json'));
+  const list = Array.isArray(c) ? c : (c.identities ?? c.feats ?? c.records ?? Object.values(c).find(Array.isArray) ?? []);
+  return new Map(list.map((r) => [r.canonicalId ?? r.id, r]));
+}
+
+function selectEffect(record, entry) {
+  const meta = record?.system?.abilityMeta ?? {};
+  const list = entry.carrier === 'modifiers' ? (meta.modifiers ?? [])
+    : String(entry.carrier).startsWith('resourceRules.') ? (meta.resourceRules?.[entry.carrier.slice('resourceRules.'.length)] ?? [])
+      : entry.carrier === 'rules' ? (meta.rules ?? [])
+        : (Array.isArray(meta[entry.carrier]) ? meta[entry.carrier] : []);
+  return list.filter((d) => Object.entries(entry.selector ?? {}).every(([k, v]) => JSON.stringify(d?.[k]) === JSON.stringify(v)));
+}
+
+// Strict check of the certified-executable registry. Each entry: { feat, canonicalId, carrier, selector, contract, consumer, expected }.
+export const EVIDENCE_LEVELS = Object.freeze(['OFFLINE_TESTED', 'FOUNDRY_TESTED']);
+export function checkRegistry(C, registry, pack, canonical) {
+  const failures = [];
+  const keys = new Set();
+  for (const entry of registry.entries ?? []) {
+    const label = `${entry.feat} [${entry.contract}] ${JSON.stringify(entry.selector)}`;
+    const key = `${entry.canonicalId}|${entry.carrier}|${JSON.stringify(entry.selector)}`;
+    if (keys.has(key)) failures.push(`${label}: duplicate registry entry`); keys.add(key);
+    if (entry.evidenceLevel !== undefined && !EVIDENCE_LEVELS.includes(entry.evidenceLevel)) failures.push(`${label}: evidenceLevel must be one of ${EVIDENCE_LEVELS.join(', ')}`);
+    if (entry.evidenceLevel === 'OFFLINE_TESTED' && !entry.foundryTestRequired) failures.push(`${label}: OFFLINE_TESTED certification must state foundryTestRequired (what live runtime evidence is still owed)`);
+    for (const f of ['feat', 'canonicalId', 'carrier', 'selector', 'contract', 'consumer', 'expected', 'test', 'evidenceLevel']) if (entry[f] === undefined || entry[f] === '') failures.push(`${label}: registry entry missing "${f}"`);
+    if (!C.consumers[entry.consumer]) failures.push(`${label}: consumer "${entry.consumer}" is not an identified V2 consumer`);
+    if (canonical && !canonical.has(entry.canonicalId)) failures.push(`${label}: canonicalId not in data/canonical/feats.json`);
+    else if (canonical && canonical.get(entry.canonicalId)?.displayName !== entry.feat) failures.push(`${label}: canonicalId names a different feat (${canonical.get(entry.canonicalId)?.displayName})`);
+    if (entry.test && !fs.existsSync(path.join(ROOT, 'tests', entry.test))) failures.push(`${label}: regression test tests/${entry.test} missing`);
+    const record = pack.find((r) => r.name === entry.feat);
+    if (!record) { failures.push(`${label}: no generated pack record`); continue; }
+    const matches = selectEffect(record, entry);
+    if (matches.length !== 1) { failures.push(`${label}: expected exactly one generated declaration, found ${matches.length}`); continue; }
+    for (const p of validateDeclaration(C, entry.contract, matches[0])) failures.push(`${label}: ${p}`);
+    // Route check: the consumer must be the one that actually reads this record's execution model (no dual or dead routing).
+    const sub = record.system?.subType; const model = record.system?.executionModel;
+    if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);
+    if (entry.consumer.startsWith('skill.') && (entry.contract !== entry.consumer || entry.carrier !== C.skillContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.skillContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
+    if (entry.consumer.startsWith('resource.') && (entry.contract !== entry.consumer || entry.carrier !== `resourceRules.${C.resourceReadSets[entry.consumer]?.key}`)) failures.push(`${label}: ${entry.consumer} reads resourceRules.${C.resourceReadSets[entry.consumer]?.key} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
+    if (entry.consumer === 'modifiers.defenseState' && !(model === 'PASSIVE' && sub === 'STATE' && [].concat(matches[0].target).every((t) => String(t).startsWith('defense')))) failures.push(`${label}: modifiers.defenseState requires PASSIVE/STATE and a defense target (record is ${model}/${sub})`);
+  }
+  return failures;
+}
+
+export function reportAll(C, pack) {
+  const summary = { feats: pack.length, declarations: 0, conforming: 0, nonConforming: 0, byProblem: {} };
+  for (const r of pack) {
+    const meta = r.system?.abilityMeta ?? {};
+    const decls = [...(meta.modifiers ?? []).map((d) => ['modifiers', d]), ...(meta.rules ?? []).filter((d) => d?.type === 'ATTACK_OPTION').map((d) => ['ATTACK_OPTION', d]), ...(meta.rules ?? []).filter((d) => String(d?.type ?? '').startsWith('RAGE_')).map((d) => ['RAGE', d])];
+    for (const [c, d] of decls) {
+      summary.declarations += 1;
+      const p = validateDeclaration(C, c, d);
+      if (p.length) { summary.nonConforming += 1; for (const x of p) { const k = x.replace(/"[^"]*"/g, '"…"'); summary.byProblem[k] = (summary.byProblem[k] ?? 0) + 1; } } else summary.conforming += 1;
+    }
+  }
+  return summary;
+}
+
+async function main(argv) {
+  const C = await loadContracts();
+  const pack = loadPack();
+  if (argv.includes('--report')) { console.log(JSON.stringify(reportAll(C, pack), null, 1)); return 0; }
+  const registry = JSON.parse(read(REGISTRY_PATH));
+  const failures = checkRegistry(C, registry, pack, loadCanonicalIds());
+  console.log(`phase-5c feat contract validator: ${registry.entries.length} certified-executable declaration(s); contracts from ${Object.values(C.sources).join(', ')}`);
+  for (const f of failures) console.log(`  FAIL ${f}`);
+  if (failures.length) return 1;
+  console.log('  OK: every certified-executable declaration conforms to its V2 contract and has an identified consumer and test');
+  return 0;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(await main(process.argv.slice(2)));

@@ -4615,3 +4615,58 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 - **Options:** none source-supported beyond the printed text; no interpretation is preferred. **Recommended ruling:** none.
 - **Implementation impact:** blocks changing `RAGE_ACTION_MODE` semantics or retiring the duplicate hook rule in the rage normalization hook only as far as the representation changes; the dormant duplicate hook rule (`activation: swift`) is separately an authority-consolidation item.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-005 — Rapid Shot / Deadeye / Burst Fire: "extra damage does not stack" (registered 2026-12-04)
+- **Decision ID:** AUD-RQ-FEA-005 · **Rules domain:** feats / attack options · **Features:** Rapid Shot, Deadeye, Burst Fire (and the Rapid
+  Strike / Mighty Swing pair worded the same way)
+- **Source:** Saga Edition Core Rulebook: Rapid Shot p.88, Deadeye p.84, Burst Fire (Core feat entry), Rapid Strike p.88. Certified shapes are in
+  `data/canonical/feats.json`.
+- **Evidence (paraphrased):** Rapid Shot and Deadeye each say their extra damage does not stack with each other's or with Burst Fire's extra
+  damage. Rapid Strike says it does not stack with Mighty Swing's extra damage.
+- **Confirmed behavior (offline, real CombatOptionResolver + combat-roll-math, pistol 3d6):**
+  - Each option alone matches print: Rapid Shot -2 and +1d6, Deadeye +1d6 after aiming, Burst Fire -5 and +2d6.
+  - Combined, everything stacks: Rapid Shot + Deadeye gives -2 and +2d6; Rapid Shot + Burst Fire gives -7 and +3d6.
+- **Unresolved question:** what "does not stack" means when both are chosen:
+  - Is the combination simply not selectable?
+  - Or can both be used, with all attack penalties applying but only one feat's extra damage (and if so, which one)?
+  - Separately, the attack resolver has no field to express exclusivity; that is engine contract gap ECG-004.
+- **Options (from the printed wording only):**
+  - (a) The options are mutually exclusive on one attack.
+  - (b) All selected penalties apply and only the largest extra-damage contribution applies.
+
+  **Recommended ruling:** none.
+- **Implementation impact:** Rapid Shot, Deadeye, Burst Fire, Rapid Strike and Mighty Swing stay uncertified for combined use. Their individual
+  behavior is pinned by `tests/feat-m1c-core-attack-options.test.mjs`.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### Owner note on AUD-RQ-FEA-005 (2026-12-04, NOT a ruling; status unchanged)
+The project owner's preliminary preference is option (b): the extra damage does not stack, and the attack options are not automatically
+mutually exclusive, because the printed wording is about the extra damage. The owner asked that the complete printed text and the
+action-economy implications be checked before this becomes an implementation ruling. Status remains `DEFERRED_RULES_REVIEW`; Resolution is blank.
+
+## Resolution record — AUD-RQ-FEA-005 (owner ruling 2026-12-05; original entry and owner note above preserved unchanged)
+- **Ruling (approved interpretation):** the printed non-stacking clauses apply to the **extra damage**, not to selecting or owning the
+  feats. When several otherwise-eligible effects in a mutually non-stacking group apply to one attack, **only the greatest applicable
+  extra-weapon-dice contribution** applies.
+  - Groups: Rapid Shot / Deadeye / Burst Fire (Core pp.82, 84, 88), and Rapid Strike / Mighty Swing.
+  - Examples: Rapid Shot + Deadeye gives +1 die (not +2); Rapid Shot + Burst Fire gives +2 dice (not +3); Rapid Strike + Mighty Swing gives
+    +1 die (not +2).
+- **Not waived:** attack penalties, ammunition expenditure, aiming requirements, action costs and weapon-mode restrictions each keep their own
+  eligibility checks. The feats are **not** made mutually exclusive.
+- **Also not assumed:** incompatible firing modes are not automatically permitted together. For example, Rapid Shot and Burst Fire describe
+  different ammunition behavior, so using both at once must be validated against the attack declaration and the ammunition rules.
+- **Implementation authority:** the owning V2 combat authority (CombatOptionResolver), through an approved contract extension owned by the
+  general architectural workstream (ECG-004 stays open until then). No feat-specific arithmetic.
+- **Status:** RULED — implementation pending ECG-004. Failure-first spec: `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs`.
+
+## Owner ruling recorded — Extra Second Wind for nonheroic characters (2026-12-05; tracked as ECG-006)
+- **Rules domain:** feat / Second Wind · **Feature:** Extra Second Wind · **Source:** Saga Edition Core Rulebook p.85; Second Wind p.146.
+- **Ruling:** heroic characters normally have 1 Second Wind per day; nonheroic characters normally have 0. The first Extra Second Wind
+  selection gives a nonheroic character 1 per day, and each further selection adds 1.
+  - Heroic: 1 / 2 / 3 / 4 uses for 0 / 1 / 2 / 3 selections.
+  - Nonheroic: 0 / 1 / 2 / 3 uses for 0 / 1 / 2 / 3 selections.
+  - The once-per-encounter limit is kept.
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected `SecondWindRules`); see docs/audits/phase-5c-engine-contract-gaps.md ECG-006.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.

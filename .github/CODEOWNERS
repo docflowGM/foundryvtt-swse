@@ -1,0 +1,45 @@
+# Phase 5C immutable V2 combat contract ratchet — required reviewers (owner ruling 2026-12-04).
+#
+# CODEOWNERS alone does NOT enforce approval. It only requests review. Approval is enforced only when the
+# target branch has a branch-protection rule or ruleset with "Require a pull request before merging" +
+# "Require review from Code Owners" (and preferably "Dismiss stale approvals" and "Require approval of the most
+# recent reviewable push"). See docs/audits/phase-5c-immutable-combat-contract-ratchet.md, "Required repository settings".
+#
+# Sole-maintainer note: GitHub does not let a PR author approve their own PR. If the owner is the only reviewer, do not enable
+# "Require review from Code Owners" (it would block every PR); use the status-check + owner-only label/merge mode documented in
+# docs/audits/phase-5c-immutable-combat-contract-ratchet.md, where this file only routes review requests.
+#
+# The repository owner is listed as the general architectural authority. Replace or extend it with the general
+# architectural workstream's reviewer/team handle if that authority is delegated. GitHub reads this file from the
+# base branch of a pull request, so it takes effect for PRs into a branch only once it exists on that branch.
+
+# Ratchet governance: manifest, goldens, registry, checker, validator, helper and tests
+/data/audits/phase-5c-ratchet/                        @docflowGM
+/tools/phase-5c-ratchet/                              @docflowGM
+/tests/helpers/phase-5c-combat-invariants.mjs         @docflowGM
+/tests/phase-5c-ratchet-*.test.mjs                    @docflowGM
+
+# Engine-contract gap register and the protected-baseline record
+/docs/audits/phase-5c-engine-contract-gaps.md         @docflowGM
+/docs/audits/phase-5c-immutable-combat-contract-ratchet.md @docflowGM
+
+# The CI step that runs the ratchet, and this file
+/.github/workflows/rolling-system-validation.yml      @docflowGM
+/.github/CODEOWNERS                                   @docflowGM
+
+# Protected V2 combat authorities (mirror of PROTECTED_GLOBS in tools/phase-5c-ratchet/protected-contracts.mjs)
+/scripts/engine/combat/                               @docflowGM
+/scripts/engine/effects/modifiers/                    @docflowGM
+/scripts/engine/abilities/passive/                    @docflowGM
+/scripts/engine/abilities/attack-option/              @docflowGM
+/scripts/engine/abilities/ability-execution-coordinator.js @docflowGM
+/scripts/engine/abilities/AbilityExecutionRouter.js   @docflowGM
+/scripts/actors/derived/defense-calculator.js         @docflowGM
+/scripts/actors/derived/derived-calculator.js         @docflowGM
+/scripts/items/weapon-runtime/                        @docflowGM
+/scripts/items/weapon-branch-resolver.js              @docflowGM
+/scripts/combat/                                      @docflowGM
+/scripts/rolls/                                       @docflowGM
+/scripts/engine/roll-engine.js                        @docflowGM
+/scripts/ui/chat/chat-interaction-bridge.js           @docflowGM
+/scripts/governance/actor-engine/                     @docflowGM

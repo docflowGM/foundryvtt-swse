@@ -7,7 +7,7 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 // wiring) -- FIRST deliverable per explicit reviewer instruction: prove
 // the groundwork ActionAvailabilityEngine can truthfully reproduce the
 // live CombatOptionResolver's presentation decision for every one of the
-// 134 real ATTACK_OPTION records (packs/feats.db + packs/talents.db) -- was 136 until Phase 5C removed two certified-noncanonical feat records (Saber Throw, Improved Grapple)
+// 133 real ATTACK_OPTION records (packs/feats.db + packs/talents.db; 134 until Phase 5C batch 2a removed Advantageous Attack's invented option, ECG-007) -- was 136 until Phase 5C removed two certified-noncanonical feat records (Saber Throw, Improved Grapple)
 // BEFORE any production replacement is attempted -- so a silent drop or
 // behavior change would be caught here, not discovered live.
 //
@@ -71,7 +71,7 @@ function collectRecords(relPath, itemType) {
 }
 
 const records = [...collectRecords('packs/feats.db', 'feat'), ...collectRecords('packs/talents.db', 'talent')];
-assert.equal(records.length, 134, `expected the certified 134 real ATTACK_OPTION records (feats.db + talents.db); found ${records.length} -- pack content changed since this reconciliation was written`);
+assert.equal(records.length, 133, `expected the certified 133 real ATTACK_OPTION records (feats.db + talents.db); found ${records.length} -- pack content changed since this reconciliation was written`);
 
 // Phase 5C identity closeout: the 136 -> 134 change is legitimate only if both lost ATTACK_OPTION records came solely from certified
 // noncanonical feat records that were removed from production (verified against the pre-cutover pack: the ONLY two records whose
@@ -83,7 +83,16 @@ assert.equal(records.length, 134, `expected the certified 134 real ATTACK_OPTION
     assert.equal(retired.get(id)?.disposition, 'REMOVED_NONCANONICAL', `${id} must be a certified-noncanonical removal`);
   }
   assert.equal(records.filter((r) => retired.has(r.sourceItem._id)).length, 0, 'no production ATTACK_OPTION definition may originate from a removed noncanonical feat record');
-  assert.equal(records.length, 134);
+  assert.equal(records.length, 133);
+}
+// Phase 5C batch 2a: 134 -> 133 is legitimate only because Advantageous Attack's ATTACK_OPTION was an invented benefit (+heroic level to the
+// ATTACK roll vs a slower target; the print adds full heroic level to DAMAGE vs an enemy that has not acted). It was removed and the printed
+// benefit registered as ECG-007 (docs/audits/phase-5c-engine-contract-gaps.md). No other record was lost.
+{
+  const adv = records.filter((r) => String(r.sourceItem?.name) === 'Advantageous Attack');
+  assert.equal(adv.length, 0, 'Advantageous Attack has no ATTACK_OPTION until ECG-007 lands');
+  const gapDoc = readFileSync(new URL('../docs/audits/phase-5c-engine-contract-gaps.md', import.meta.url), 'utf8');
+  assert.match(gapDoc, /## ECG-007 .*Advantageous Attack/, 'the removal is backed by the ECG-007 registration');
 }
 
 function asArray(v) { return v === undefined || v === null ? [] : Array.isArray(v) ? v : [v]; }
@@ -178,7 +187,7 @@ const EXPECTED_UNSUPPORTED_IDS = new Set(['overwhelmingAttack', 'criticalStrike'
 const EXPECTED_RANGE_OR_FLAG_PROBE_GAP_IDS = new Set([
   'zeroRange', 'justiceSeeker', 'separatistMilitaryTraining', 'anointedHunterThrownMove',
   'floodOfFire', 'crossfire', 'deadlySniper', 'trenchWarrior', 'aimingAccuracy',
-  'sportHunterSlugthrowerPistolPointBlank', 'steadyingPosition', 'advantageousAttack',
+  'sportHunterSlugthrowerPistolPointBlank', 'steadyingPosition',
   'autofireAssault', 'hobblingStrike', 'momentumStrike', 'pistoleerHoldOut',
   'bowcasterMarksman', 'primeShot', 'cornered', 'artilleryShot',
   'weapon-shift-ranged-as-melee', 'hailfire-pistol-autofire', 'starship-raider',

@@ -1,0 +1,1100 @@
+{
+  "schema": "phase-5c-executable-feat-declarations/1",
+  "note": "Declarations the Phase 5C feat workstream has certified as executable. Each entry is validated strictly by tools/phase-5c-ratchet/feat-contract-validator.mjs against the live V2 contract. Ratchet-governed: entries are added with the feat correction that certifies them and its regression test. Certification is per declared effect, not per feat. evidenceLevel OFFLINE_TESTED means the real V2 calculation was executed offline on the generated record; it does not cover acquisition paths, item updates, actor reload or live Foundry hook timing (foundryTestRequired).",
+  "entries": [
+    {
+      "feat": "Point-Blank Shot",
+      "canonicalId": "05459ac4d439f229",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "damage.ranged"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.roll",
+      "expected": "+1 untyped damage on ranged attacks within point-blank range, applied once by the typed damage pool (Core Rulebook feat entry)",
+      "test": "feat-m1b-point-blank-shot.test.mjs",
+      "certifiedIn": "M1B-1",
+      "scope": "damage only; attack +1 is name-keyed pending ECG-002",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Extra Rage",
+      "canonicalId": "c01f64239af7705d",
+      "carrier": "rules",
+      "selector": {
+        "type": "RAGE_USES_BONUS"
+      },
+      "contract": "RAGE",
+      "consumer": "RAGE",
+      "expected": "+1 daily Rage use per selection; one contribution per item instance; separate selections stack (Core Rulebook p.85; approved ruling)",
+      "test": "feat-m1b-extra-rage.test.mjs",
+      "certifiedIn": "M1B-2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "live createItem/updateItem hook timing; acquisition via chargen, level-up, drag-drop, GM grant; actor reload"
+    },
+    {
+      "feat": "Improved Defenses",
+      "canonicalId": "f8e2a30390d870e7",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.engine",
+      "expected": "+1 untyped Reflex Defense, applied once (Core Rulebook p.85)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Improved Defenses",
+      "canonicalId": "f8e2a30390d870e7",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.fortitude"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.engine",
+      "expected": "+1 untyped Fortitude Defense, applied once (Core Rulebook p.85)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Improved Defenses",
+      "canonicalId": "f8e2a30390d870e7",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.will"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.engine",
+      "expected": "+1 untyped Will Defense, applied once (Core Rulebook p.85)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Martial Arts I",
+      "canonicalId": "92f927c92ded9fcf",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.defenseState",
+      "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Martial Arts II",
+      "canonicalId": "5bedd71f0eead6b9",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.defenseState",
+      "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Martial Arts III",
+      "canonicalId": "97dbebe63aa6af79",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "defense.reflex"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.defenseState",
+      "expected": "+1 dodge Reflex Defense, applied once, stacking with the other Martial Arts feats, lost when flat-footed (Core Rulebook p.86; flat-footed dodge loss per the v2 math-integrity ledger)",
+      "test": "feat-m1c-passive-defense-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Reflex dodge only; unarmed die step and unarmed AoO behavior not certified here",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "sheet render and derived-data refresh after acquisition, item update and actor reload"
+    },
+    {
+      "feat": "Careful Shot",
+      "canonicalId": "62fdf44c56b24507",
+      "carrier": "rules",
+      "selector": {
+        "option": "carefulShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 ranged attack when aiming and selected; nothing otherwise (Core Rulebook p.82)",
+      "test": "feat-m1c-core-attack-options.test.mjs",
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Powerful Charge",
+      "canonicalId": "e73873cdc77a6451",
+      "carrier": "rules",
+      "selector": {
+        "option": "powerfulCharge"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 melee attack and +1/2 level damage when charging and selected (Core Rulebook p.87)",
+      "test": "feat-m1c-core-attack-options.test.mjs",
+      "certifiedIn": "M1C",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Weapon Focus",
+      "canonicalId": "c41814601364b643",
+      "carrier": "modifiers",
+      "selector": {
+        "target": "attack.bonus"
+      },
+      "contract": "modifiers",
+      "consumer": "modifiers.roll",
+      "expected": "+1 attack with the selected weapon group or exotic weapon, applied once; separate selections apply to their own groups (Core Rulebook p.89)",
+      "test": "feat-m1c-weapon-focus.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "PARTIAL: validly acquired, non-duplicate selections only. Same-selection duplicates are rejected at acquisition (FeatChoiceResolver.isDuplicateChoice), but duplicate records reaching the engine still give +2: unresolved execution/lifecycle defect ECG-005 (owner ruling 2026-12-05)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "choice selection in chargen/level-up, attack dialog roll in a live world, actor reload"
+    },
+    {
+      "feat": "Force Boon",
+      "canonicalId": "53444cc061d81627",
+      "carrier": "resourceRules.forcePoints",
+      "selector": {
+        "type": "MAX_BONUS"
+      },
+      "contract": "resource.forcePointMax",
+      "consumer": "resource.forcePointMax",
+      "expected": "+3 to the Force Point maximum (the per-level allotment) at every level, counted once per feat identity; ForcePointsService.getMax and progression calculateMaxForcePointsForBuildPlan agree (Core Rulebook p.85)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Standard Force Point mode only (daily Force Points house-rule mode not certified). Not repeatable; a duplicate record contributes once.",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "chargen/level-up finalization writes system.forcePoints.max with +3; level-up recomputation; actor reload"
+    },
+    {
+      "feat": "Strong in the Force",
+      "canonicalId": "71892687abbed346",
+      "carrier": "resourceRules.forcePoints",
+      "selector": {
+        "type": "DIE_SIZE"
+      },
+      "contract": "resource.forcePointDie",
+      "consumer": "resource.forcePointDie",
+      "expected": "Force Point dice become d8 (dice count unchanged) when spending a Force Point to adjust an attack roll, skill check or ability check (Core Rulebook p.88)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "PARTIAL: attack/skill/ability and context-free spends only. The die-size path is not context-gated (a non-qualifying context also yields d8); no such caller was identified statically, so that behavior is pinned, not certified.",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "Force Point spend dialog on an attack roll and a skill check in a live world shows and rolls d8"
+    },
+    {
+      "feat": "Extra Second Wind",
+      "canonicalId": "4e57ee834c301ad8",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "EXTRA_DAILY_USE_MULTIPLIER"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "+1 Second Wind per day per selection for heroic characters; once-per-encounter limit retained; repeatable in progression (Core Rulebook p.85)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "PARTIAL: heroic characters, RAW base uses (web-enhancement house rule not certified). Nonheroic first selection yields 2 instead of 1: ENGINE_CONTRACT_GAP ECG-006 (protected SecondWindRules).",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "selecting the feat twice in level-up; system.secondWind max after rest/reset; encounter cap in a started combat"
+    },
+    {
+      "feat": "Toughness",
+      "canonicalId": "11db29efd899c438",
+      "carrier": "resourceRules.hitPoints",
+      "selector": {
+        "type": "MAX_BONUS_PER_LEVEL"
+      },
+      "contract": "resource.hitPointMax",
+      "consumer": "resource.hitPointMax",
+      "expected": "+1 maximum HP per character level, applied by the hp-accounting ledger delta on acquisition and +1 on each later level; counted once per feat identity (Core Rulebook p.88)",
+      "test": "feat-m1c-resource-family.test.mjs",
+      "certifiedIn": "M1C",
+      "scope": "Not repeatable; a duplicate record contributes once. Legacy flat hp.max +5 modifier stays disabled.",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "ActorEngine.recomputeHP after acquiring the feat and after level-up in a live world; actor reload keeps the ledger"
+    },
+    {
+      "feat": "Wary Sentries",
+      "canonicalId": "0053d97632b02e4a",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "wary-sentries"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Perception (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Mounted Regiment",
+      "canonicalId": "0e9aa3d941f4eb80",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "mounted-regiment"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Ride (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Ascension Specialists",
+      "canonicalId": "125c328c4573890a",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "ascension-specialists"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Climb (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Technical Experts",
+      "canonicalId": "18779d9a72b47a12",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "technical-experts"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Mechanics (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Medical Team",
+      "canonicalId": "1d27dfb8ce491836",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "medical-team"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Treat Injury (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Aquatic Specialists",
+      "canonicalId": "55483fd350b3ba28",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "aquatic-specialists"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Swim (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Unhindered Approach",
+      "canonicalId": "72183c573d1cc44e",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "unhindered-approach"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Jump (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Nimble Team",
+      "canonicalId": "752b00692fa5376b",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "nimble-team"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Acrobatics (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Covert Operatives",
+      "canonicalId": "75daa55c22ffed5e",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "covert-operatives"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Stealth (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Slicer Team",
+      "canonicalId": "77c897590b4000f6",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "slicer-team"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Use Computer (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Unified Squadron",
+      "canonicalId": "b1970c18996d44dd",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "unified-squadron"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Pilot (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Tireless Squad",
+      "canonicalId": "b648515a5e8dd612",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "tireless-squad"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Endurance (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Wilderness Specialists",
+      "canonicalId": "daf0594fbb48e61e",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "wilderness-specialists"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Survival (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Veteran Spacer",
+      "canonicalId": "423c5fffe7abe449",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "veteran-spacer"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "correction": "B1: +2 on every Use Computer check (unread \"context\" field) corrected to +5 gated to the Astrogate application",
+      "expected": "+5 to Use Computer checks to Astrogate aboard a starship (Rebellion Era Campaign Guide p.36)",
+      "scope": "Value and gating only; the species bonus TYPE is ECG-003 (skill bonuses are summed untyped).",
+      "foundryTestRequired": "Use Computer > Astrogate roll in a live world shows +5; other Use Computer uses do not"
+    },
+    {
+      "feat": "Disarming Charm",
+      "canonicalId": "9567c9e2fe8416e6",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "disarming-charm-deception"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+2 circumstance to Deception against a target whose attitude you improved (Rebellion Era Campaign Guide p.31)",
+      "scope": "Requires the roll context flag targetAttitudeImprovedByYou; the 24-hour duration and target tracking are player/GM-declared.",
+      "foundryTestRequired": "skill roll with the context flag set from the roll dialog"
+    },
+    {
+      "feat": "Disarming Charm",
+      "canonicalId": "9567c9e2fe8416e6",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "disarming-charm-persuasion"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+2 circumstance to Persuasion against a target whose attitude you improved (Rebellion Era Campaign Guide p.31)",
+      "scope": "Requires the roll context flag targetAttitudeImprovedByYou; the 24-hour duration and target tracking are player/GM-declared.",
+      "foundryTestRequired": "skill roll with the context flag set from the roll dialog"
+    },
+    {
+      "feat": "Master of Disguise",
+      "canonicalId": "b531781f373c3031",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "masterOfDisguise.disguiseForgery"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+5 on Deception to create a deceptive appearance or forged document (Galaxy of Intrigue p.28)",
+      "scope": "PARTIAL: the +5 only; the reduced rush penalty (-2 instead of -10) is not certified.",
+      "foundryTestRequired": "Deception > Deceptive Appearance roll in a live world"
+    },
+    {
+      "feat": "Powerful Rage",
+      "canonicalId": "e9d1e9099a3e4ecc",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "powerful-rage-strength-skills"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+4 on Strength-based skill checks (Climb, Jump, Swim) while raging (Force Unleashed p.34)",
+      "scope": "PARTIAL: skill checks only; the +4 on Strength ability checks is not certified. Raging is a roll context flag.",
+      "foundryTestRequired": "Climb roll while raging in a live world"
+    },
+    {
+      "feat": "Focused Rage",
+      "canonicalId": "c2da9691c1bb9742",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "focused-rage-patience-penalty"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "-5 on skills requiring patience and concentration while raging (Force Unleashed p.33)",
+      "scope": "PARTIAL: the -5 only; permission to use those skills while raging (RAGE_ALLOW_PATIENCE_SKILLS) is not certified. Raging and requiresPatience are roll context flags.",
+      "foundryTestRequired": "patience skill roll while raging in a live world"
+    },
+    {
+      "feat": "Pall of the Dark Side",
+      "canonicalId": "8d164553709dd068",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "pall-dark-side-resist-detection"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+ half Dark Side Score (minimum +1) to Use the Force checks to resist Sense Force detection (Clone Wars Campaign Guide p.31)",
+      "scope": "Requires the Sense Force application and the resistDetection context flag on the defending roll.",
+      "foundryTestRequired": "opposed Sense Force detection in a live world"
+    },
+    {
+      "feat": "Dreadful Countenance",
+      "canonicalId": "2e5ada2de01fff4d",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "dreadful-countenance-persuasion-fear-reroll"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "reroll Persuasion checks to activate a fear effect; must accept the reroll (Behind the Threat: The Sith, Part 2)",
+      "scope": "Applies to skill uses whose label names fear/intimidate.",
+      "foundryTestRequired": "chat reroll button on a fear Persuasion/Use the Force roll"
+    },
+    {
+      "feat": "Dreadful Countenance",
+      "canonicalId": "2e5ada2de01fff4d",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "dreadful-countenance-utf-fear-reroll"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "reroll Use the Force checks to activate a fear effect; must accept the reroll (Behind the Threat: The Sith, Part 2)",
+      "scope": "Applies to skill uses whose label names fear/intimidate.",
+      "foundryTestRequired": "chat reroll button on a fear Persuasion/Use the Force roll"
+    },
+    {
+      "feat": "Perfect Intuition",
+      "canonicalId": "5a2ba2f28bc5ee01",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Initiative check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) and the Initiative roll path are not upgraded yet.",
+      "foundryTestRequired": "Initiative roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Perfect Swimmer",
+      "canonicalId": "70c842436bbb6330",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Swim check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Swim roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Flawless Pilot",
+      "canonicalId": "87969fb8b12ff507",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Pilot check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Pilot roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Hunter's Instincts",
+      "canonicalId": "d2e86b15327ae544",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Perception check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Perception roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Forest Stalker",
+      "canonicalId": "febbb0f05c8a0883",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Stealth check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Stealth roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Conditioning",
+      "canonicalId": "0ac76f1c0c1677cb",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "conditioning"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "reroll Climb, Jump, Swim and Endurance checks; the reroll result must be accepted",
+      "scope": "PARTIAL: the reroll only; any trained-only restriction in the printed feat is not enforced (no skill-trained gate field in the reroll contract) and other clauses are not certified.",
+      "foundryTestRequired": "chat reroll button on a Climb roll in a live world"
+    },
+    {
+      "feat": "Mind of Reason",
+      "canonicalId": "987bdca14576cf2f",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "mindOfReason.wisdomForIntSkills"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "optionally use the Wisdom modifier instead of the Intelligence modifier on all Intelligence-based skill checks (Knowledge, Mechanics, Use Computer): applied as the positive Wis-over-Int delta (Rebellion Era Campaign Guide p.34)",
+      "scope": "Skill checks routed through the skill roll; the delta is summed untyped with other skill feat bonuses.",
+      "foundryTestRequired": "Mechanics roll for a Cerean with Wis > Int in a live world"
+    },
+    {
+      "feat": "Aiming Accuracy",
+      "canonicalId": "80805c30ea6dd11e",
+      "carrier": "rules",
+      "selector": {
+        "id": "aimingAccuracy"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+5 on the next attack after a full-round Aim (Scavenger's Guide to Droids)",
+      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Attack Combo (Melee)",
+      "canonicalId": "5f479944307731d1",
+      "carrier": "rules",
+      "selector": {
+        "id": "attackComboMelee"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage on further melee/unarmed attacks after two consecutive hits on one target (Legacy Era Campaign Guide)",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Attack Combo (Ranged)",
+      "canonicalId": "b573d4f48af37b42",
+      "carrier": "rules",
+      "selector": {
+        "id": "attackComboRanged"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage on further ranged attacks after two consecutive ranged hits on one target (Legacy Era Campaign Guide)",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Attack Combo (Fire and Strike)",
+      "canonicalId": "52f1a7f7eb33a1f4",
+      "carrier": "rules",
+      "selector": {
+        "id": "attackComboFireAndStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage on further ranged, melee or unarmed attacks after two consecutive hits on one target (Legacy Era Campaign Guide)",
+      "scope": "The two-hit trigger and duration are player-declared (toggle).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Cornered",
+      "canonicalId": "e8e6b74907471ad5",
+      "carrier": "rules",
+      "selector": {
+        "id": "cornered"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 attack while threatened and unable to Withdraw (Scum and Villainy)",
+      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Cunning Attack",
+      "canonicalId": "8d1747eda25693b0",
+      "carrier": "rules",
+      "selector": {
+        "id": "cunningAttack"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 attack vs a flat-footed target or one denied its Dexterity bonus to Reflex (Force Unleashed Campaign Guide)",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: gate changed from flat-footed only to the denied-Dexterity gate (which includes flat-footed)"
+    },
+    {
+      "feat": "Droid Hunter",
+      "canonicalId": "5d17898fc9652370",
+      "carrier": "rules",
+      "selector": {
+        "excludesDamageType": [
+          "ion"
+        ]
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 damage vs droid enemies with a non-ion weapon (Clone Wars Campaign Guide)",
+      "scope": "Proficiency is not checked by the option.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Droid Hunter",
+      "canonicalId": "5d17898fc9652370",
+      "carrier": "rules",
+      "selector": {
+        "requiresDamageType": [
+          "ion"
+        ]
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+4 damage vs droid enemies with an ion weapon (Clone Wars Campaign Guide)",
+      "scope": "Proficiency is not checked by the option.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Far Shot",
+      "canonicalId": "b5a8d5899e02139c",
+      "carrier": "rules",
+      "selector": {
+        "option": "farShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "ranged range category one less: Short 0, Medium -2, Long -5 (Core Rulebook)",
+      "scope": "PARTIAL: the base benefit only; the KotOR combined-feat clause is not certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Justice Seeker",
+      "canonicalId": "3595086bb17d4303",
+      "carrier": "rules",
+      "selector": {
+        "option": "justiceSeeker"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 damage vs a target that damaged an ally since the end of your last turn (Rebellion Era Campaign Guide)",
+      "scope": "The condition is declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Mandalorian Training",
+      "canonicalId": "6723270208549f73",
+      "carrier": "rules",
+      "selector": {
+        "id": "mandalorianTrainingChargingFire"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 on the ranged attack at the end of a Charge made with Charging Fire (Knights of the Old Republic Campaign Guide)",
+      "scope": "PARTIAL: the attack bonus only; the +2 morale bonus to Will Defense is not declared or certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Opportunistic Shooter",
+      "canonicalId": "4595bed5d4117164",
+      "carrier": "rules",
+      "selector": {
+        "option": "opportunisticShooter"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 on ranged Attacks of Opportunity (Galaxy at War)",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Prime Shot",
+      "canonicalId": "dec7203bc81176dc",
+      "carrier": "rules",
+      "selector": {
+        "id": "primeShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on a ranged attack when no ally is closer to the target and it is at Short Range or closer (Rebellion Era Campaign Guide)",
+      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: added the printed Short-Range-or-closer gate"
+    },
+    {
+      "feat": "Separatist Military Training",
+      "canonicalId": "477b62d36e012719",
+      "carrier": "rules",
+      "selector": {
+        "option": "separatistMilitaryTraining"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on one attack while adjacent to an ally (Clone Wars Campaign Guide)",
+      "scope": "Adjacency is declared by context; \"one attack\" is the toggle.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Swarm",
+      "canonicalId": "643c54c206ed5f64",
+      "carrier": "rules",
+      "selector": {
+        "option": "swarm"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on melee attacks per allied character adjacent to the target (Force Unleashed Campaign Guide)",
+      "scope": "Ally count is supplied by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: removed an invented +8 cap (no printed maximum)"
+    },
+    {
+      "feat": "Trench Warrior",
+      "canonicalId": "7d8366d0481d76e2",
+      "carrier": "rules",
+      "selector": {
+        "option": "trenchWarrior"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 circumstance on attacks vs a target you have cover from while adjacent to that cover (Clone Wars Campaign Guide)",
+      "scope": "The cover condition is declared by context.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Zero Range",
+      "canonicalId": "0dbd1d12c0b99725",
+      "carrier": "rules",
+      "selector": {
+        "option": "zeroRange"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 attack and +1 die of damage vs a target within or adjacent to your Fighting Space; not with Heavy or Vehicle Weapons (Legacy Era Campaign Guide)",
+      "scope": "PARTIAL: adjacency is declared (toggle, gated to Point-Blank Range); the non-stacking clause with Burst Fire / Rapid Shot is ECG-004; the no-vehicle-combat clause is not certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+      "correction": "B2a: excluded Heavy and Vehicle Weapons (printed)"
+    },
+    {
+      "feat": "Bowcaster Marksman",
+      "canonicalId": "db82e1df17c3110b",
+      "carrier": "rules",
+      "selector": {
+        "option": "bowcasterMarksman"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "damage bonus equal to the Force Point amount added to a bowcaster attack (Rebellion Era Campaign Guide)",
+      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Sport Hunter",
+      "canonicalId": "8778b4271420f789",
+      "carrier": "rules",
+      "selector": {
+        "id": "sportHunterSlugthrowerPistolPointBlank"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage with a slugthrower pistol at Point-Blank Range (Galaxy at War)",
+      "scope": "PARTIAL: slugthrower rifle (d8 -> d12) and sporting blaster pistol (reroll 1s) clauses are not certified.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Sport Hunter",
+      "canonicalId": "8778b4271420f789",
+      "carrier": "rules",
+      "selector": {
+        "id": "sportHunterSportingBlasterRifleAim"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 attack with a sporting blaster rifle after Aiming (Galaxy at War)",
+      "scope": "PARTIAL: see the slugthrower pistol entry.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "K'tara Training",
+      "canonicalId": "1dfbddf5f1aa57c3",
+      "carrier": "rules",
+      "selector": {
+        "id": "ktaraFlatFootedStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 die of damage vs a flat-footed enemy on one unarmed attack (Galaxy at War)",
+      "scope": "PARTIAL: the once-per-encounter mute strike is not certified (unread oncePer field).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Hijkata Training",
+      "canonicalId": "6dcb59b199dba6a1",
+      "carrier": "rules",
+      "selector": {
+        "id": "hijkataCounterattack"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "the unarmed counter Attack of Opportunity is made at -5 (Galaxy at War)",
+      "scope": "PARTIAL: the trigger (adjacent enemy damages you) is declared; the once-per-encounter attack penalty rider is surfaced as a manual target-effect note (CombatTargetEffectAdapter executes only condition-track shifts).",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Tae-Jitsu Training",
+      "canonicalId": "6b6a0dc594ad4e3c",
+      "carrier": "rules",
+      "selector": {
+        "id": "taeJitsuCritical"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "unarmed critical hit damage die +1 step (Galaxy at War)",
+      "scope": "PARTIAL: the d12 maximum is not exercised; the primary-adversary Dodge designation is a manual target effect.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Improved Disarm",
+      "canonicalId": "ce473e52f90b160a",
+      "carrier": "rules",
+      "selector": {
+        "option": "improvedDisarm"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+5 on the melee attack roll to Disarm (Core Rulebook)",
+      "scope": "PARTIAL: \"no free attack on a failed Disarm\" (suppresses flag) has no consumer.",
+      "test": "feat-b2a-attack-options.test.mjs",
+      "certifiedIn": "B2a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    }
+  ]
+}

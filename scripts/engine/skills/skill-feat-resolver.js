@@ -324,7 +324,21 @@ export class SkillFeatResolver {
       }
     }
 
+    // "Whenever you reroll <skill>, always keep the better result" (skillRerollOutcomeUpgrades): upgrades a reroll the actor already has;
+    // it never grants one. Applies to the reroll options offered here.
+    const upgrade = this._rerollOutcomeUpgrade(actor, normalizedSkill);
+    if (upgrade) for (const option of options) if (option.outcome !== 'keepBetter') { option.outcome = 'keepBetter'; option.outcomeUpgradedBy = upgrade; }
+
     return options;
+  }
+
+  static _rerollOutcomeUpgrade(actor, skillKey) {
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.skillRerollOutcomeUpgrades;
+      if (!Array.isArray(rules)) continue;
+      if (rules.some(rule => this._ruleMatchesSkill(rule, skillKey) && this._normalizeOutcome(rule.outcome) === 'keepBetter')) return item.name;
+    }
+    return null;
   }
 
   static resolveSkillUseSubstitution(actor, skillUse = {}, currentSkillKey = null, context = {}) {

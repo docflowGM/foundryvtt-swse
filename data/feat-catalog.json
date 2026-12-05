@@ -3339,7 +3339,11 @@
             ],
             "attackModifier": 1,
             "damageExtraWeaponDice": 1,
-            "summary": "Against an adjacent/same-space target, gain +1 attack and +1 weapon die of damage."
+            "summary": "Against a target within or adjacent to your Fighting Space (declared; gated to Point-Blank Range), gain +1 attack and +1 weapon die of damage. Not with Heavy Weapons or Vehicle Weapons.",
+            "excludesWeaponGroups": [
+              "heavy",
+              "vehicle"
+            ]
           }
         ]
       },
@@ -13800,10 +13804,12 @@
             "skillKeys": [
               "useComputer"
             ],
-            "value": 2,
-            "type": "untyped",
-            "context": "astrogate",
-            "description": "Veteran Spacer: +2 to Use Computer checks for Astrogate."
+            "value": 5,
+            "type": "species",
+            "applications": [
+              "Astrogate"
+            ],
+            "description": "Veteran Spacer: +5 species bonus to Use Computer checks made to Astrogate aboard a starship."
           }
         ],
         "mechanicsMode": "passive",
@@ -18715,15 +18721,6 @@
             "outcome": "keepBetter",
             "description": "Whenever you reroll initiative, keep the better result."
           }
-        ],
-        "skillRerolls": [
-          {
-            "id": "perfect-intuition",
-            "skillKey": "initiative",
-            "outcome": "keepBetter",
-            "label": "Perfect Intuition",
-            "description": "Perfect Intuition: reroll initiative and keep the better result."
-          }
         ]
       },
       "grantsActions": [],
@@ -19137,7 +19134,7 @@
       "source": "Saga Edition Core Rulebook",
       "slug": "martial-arts-ii",
       "featType": "general",
-      "subType": "MODIFIER",
+      "subType": "STATE",
       "prerequisites": "Martial Arts I, Base Attack Bonus +3.",
       "prerequisite": "Martial Arts I, Base Attack Bonus +3.",
       "prerequisitesText": "Martial Arts I, Base Attack Bonus +3.",
@@ -21713,7 +21710,6 @@
             "control": "passive",
             "requiresAttackType": "melee",
             "attackModifierFormula": "context.adjacentAlliesToTarget",
-            "maxContextValue": 8,
             "summary": "Gain +1 melee attack per allied character adjacent to your target when adjacentAlliesToTarget is supplied."
           }
         ],
@@ -23998,15 +23994,6 @@
             "skillKey": "swim",
             "outcome": "keepBetter",
             "description": "Whenever you reroll swim, keep the better result."
-          }
-        ],
-        "skillRerolls": [
-          {
-            "id": "perfect-swimmer",
-            "skillKey": "swim",
-            "outcome": "keepBetter",
-            "label": "Perfect Swimmer",
-            "description": "Perfect Swimmer: reroll swim and keep the better result."
           }
         ]
       },
@@ -27960,15 +27947,6 @@
             "outcome": "keepBetter",
             "description": "Whenever you reroll pilot, keep the better result."
           }
-        ],
-        "skillRerolls": [
-          {
-            "id": "flawless-pilot",
-            "skillKey": "pilot",
-            "outcome": "keepBetter",
-            "label": "Flawless Pilot",
-            "description": "Flawless Pilot: reroll pilot and keep the better result."
-          }
         ]
       },
       "grantsActions": [],
@@ -29529,9 +29507,9 @@
             "id": "cunningAttack",
             "label": "Cunning Attack",
             "control": "passive",
-            "requiresTargetFlatFooted": true,
             "attackModifier": 2,
-            "summary": "Gain +2 attack against flat-footed targets."
+            "summary": "Gain +2 attack against a flat-footed target or one denied its Dexterity bonus to Reflex Defense.",
+            "requiresTargetDeniedDexBonus": true
           }
         ],
         "implementationStatus": "cunningAttack_attack_option_phase13"
@@ -30072,7 +30050,7 @@
       "source": "Saga Edition Core Rulebook",
       "slug": "martial-arts-i",
       "featType": "general",
-      "subType": "MODIFIER",
+      "subType": "STATE",
       "prerequisites": "None",
       "prerequisite": "None",
       "prerequisitesText": "None",
@@ -31652,7 +31630,7 @@
       "source": "Saga Edition Core Rulebook",
       "slug": "martial-arts-iii",
       "featType": "general",
-      "subType": "MODIFIER",
+      "subType": "STATE",
       "prerequisites": "Martial Arts I, Martial Arts II, Base Attack Bonus +6",
       "prerequisite": "Martial Arts I, Martial Arts II, Base Attack Bonus +6",
       "prerequisitesText": "Martial Arts I, Martial Arts II, Base Attack Bonus +6",
@@ -33668,19 +33646,7 @@
         "metadataNotes": "Phase 13 converts clear remaining manual/scaffold feats into skill bonuses, attack options, action/resource metadata, or safer non-static rider metadata.",
         "executionModel": "PASSIVE",
         "subType": "RULE",
-        "rules": [
-          {
-            "type": "ATTACK_OPTION",
-            "id": "advantageousAttack",
-            "label": "Advantageous Attack",
-            "control": "passive",
-            "requiresContextFlags": [
-              "targetSpeedLower"
-            ],
-            "attackModifierFormula": "heroicLevel",
-            "summary": "When the target is slower than you, add your heroic level to the attack roll."
-          }
-        ],
+        "rules": [],
         "implementationStatus": "advantageousAttack_attack_option_phase13"
       },
       "grantsActions": [],
@@ -40902,15 +40868,6 @@
         "executionModel": "PASSIVE",
         "subType": "RULE",
         "implementationStatus": "skill_reroll_resource_rider_metadata_phase14",
-        "skillRerolls": [
-          {
-            "id": "instinctivePerception.perception",
-            "skillKey": "perception",
-            "outcome": "keepBetter",
-            "oncePer": "encounter",
-            "description": "Reroll Perception and keep the better result."
-          }
-        ],
         "resourceRules": {
           "forcePoints": [
             {
@@ -44971,17 +44928,6 @@
       "abilityMeta": {
         "status": "skill_reroll_phase8",
         "description": "Hunter's Instincts: reroll Perception checks and keep the better result.",
-        "skillRerolls": [
-          {
-            "id": "hunters-instincts",
-            "skillKeys": [
-              "perception"
-            ],
-            "outcome": "keepBetter",
-            "label": "Hunter's Instincts",
-            "description": "Hunter's Instincts: reroll Perception checks and keep the better result."
-          }
-        ],
         "mechanicsMode": "conditional",
         "applicationScope": "reroll_or_resource_context",
         "staticSheetPolicy": "manual_or_contextual_only",
@@ -44990,7 +44936,16 @@
         "conditionSummary": "Rerolls/resources are not static sheet modifiers and require a check/encounter/resource context.",
         "predicateRequirements": [],
         "metadataPhase": "phase3-static-vs-context",
-        "metadataNotes": "Phase 3 classification separates true static sheet bonuses from roll/target/action/choice-specific mechanics."
+        "metadataNotes": "Phase 3 classification separates true static sheet bonuses from roll/target/action/choice-specific mechanics.",
+        "skillRerollOutcomeUpgrades": [
+          {
+            "id": "hunters-instincts",
+            "skillKey": "perception",
+            "outcome": "keepBetter",
+            "label": "Hunter's Instincts",
+            "description": "Hunter's Instincts: whenever you reroll a Perception check, keep the better result."
+          }
+        ]
       },
       "grantsActions": [],
       "grantsBonuses": {
@@ -48322,7 +48277,11 @@
               "attackerCloserThanAllies"
             ],
             "attackModifier": 1,
-            "summary": "Gain +1 ranged attack when you are closer to the target than your allies."
+            "summary": "Gain +1 circumstance bonus on a ranged attack when no ally is closer to the target than you and the target is at Short Range or closer.",
+            "requiresRangeBand": [
+              "point-blank",
+              "short"
+            ]
           }
         ],
         "implementationStatus": "primeShot_attack_option_phase13"
@@ -55116,15 +55075,6 @@
             "skillKey": "stealth",
             "outcome": "keepBetter",
             "description": "Whenever you reroll stealth, keep the better result."
-          }
-        ],
-        "skillRerolls": [
-          {
-            "id": "forest-stalker",
-            "skillKey": "stealth",
-            "outcome": "keepBetter",
-            "label": "Forest Stalker",
-            "description": "Forest Stalker: reroll stealth and keep the better result."
           }
         ]
       },

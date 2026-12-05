@@ -20,7 +20,7 @@ const ADVISORY_CARRIERS = new Set(['gmManaged', 'conditionNotes', 'ruleNotes', '
 
 // Executed in tests/feat-v2-contract-probes.test.mjs (real resolvers against the shipped pack record). Everything else is STATIC.
 const RUNTIME = {
-  'Point-Blank Shot': { class: 'DUPLICATE_OR_REDUNDANT', note: 'damage delta +2 (printed +1): CombatOptionResolver typed pool and ScopedCombatFeatResolver both apply; attack delta +1 single (attack.bonus without selected-choice predicate is skipped by collectModifierRollBonuses, so the name-keyed branch is the only attack applier)' },
+  'Point-Blank Shot': { class: 'ALIGNED', note: 'M1B-1: damage delta +1 (single applicator: typed pool; ScopedCombatFeatResolver defers for data-driven records, was +2 in M1A); attack delta +1 applied only by the name-keyed branch because collectModifierRollBonuses skips attack.bonus without the selected-choice predicate (ECG-002: typed attack declaration unread)' },
   'Dodge': { class: 'ALIGNED', note: 'PASSIVE/MODIFIER registers defense.reflex +1 untyped through PassiveAdapter -> ModifierEngine._getPassiveModifiers (registration probed; defense aggregation not probed). Typing: declared untyped, printed bonus kind not adjudicated here' },
   'Martial Arts I': { class: 'ALIGNED', note: 'registers defense.reflex +1 dodge via PassiveAdapter -> ModifierEngine (registration probed)' },
   'Martial Arts II': { class: 'ALIGNED', note: 'as Martial Arts I (registration probed); die step is a separate UNARMED_DAMAGE_STEP effect' },
