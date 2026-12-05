@@ -17,10 +17,9 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 73 |
 | RETIRE | 15 |
 
-### R-COMPAT-WRAPPER (2)
+### R-COMPAT-WRAPPER (1)
 
 - `scripts/apps/customization/unified-customization-workbench.js`
-- `scripts/apps/progression-framework/registries/progression-node-registry.js`
 
 ### R-INTEGRATE-MANUAL-DAMAGE-APP (1)
 
@@ -92,6 +91,17 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/validation/content-validator.js`
 - `scripts/governance/mutation/batch-1-validation.js`
 - `scripts/mentor/mentor-decision-logger.js`
+
+### R-RETIRED-EXECUTED (8)
+
+- `scripts/apps/progression-framework/registries/progression-node-registry.js`
+- `scripts/automation/upkeep.js`
+- `scripts/engine/analysis/index.js`
+- `scripts/engine/combat/subsystems/vehicle/index.js`
+- `scripts/infrastructure/hooks/index.js`
+- `scripts/mentor/translation-presets.js`
+- `scripts/ui/theme/theme-init.js`
+- `scripts/utils/calc-conditions.js`
 
 ### R-REPLACED-BY-PROGRESSION-ENTRY (1)
 
@@ -209,10 +219,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/apps/xp-calculator.js`
 
-### R-NOOP-STUB (1)
-
-- `scripts/automation/upkeep.js`
-
 ### R-INTEGRATE-CHAT-COMMANDS (1)
 
 - `scripts/chat/chat-commands.js`
@@ -310,19 +316,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/engine/abilities/AbilityExecutionRouter.js`
 
-### R-DEPRECATED-SUPERSEDED (3)
+### R-DEPRECATED-SUPERSEDED (2)
 
 - `scripts/engine/abilities/passive/rule-types.js`
 - `scripts/houserules/houserule-condition-track.js`
-- `scripts/ui/theme/theme-init.js`
-
-### R-UNIMPORTED-BARREL (5)
-
-- `scripts/engine/analysis/index.js`
-- `scripts/engine/combat/subsystems/vehicle/index.js`
-- `scripts/engine/customization/index.js`
-- `scripts/infrastructure/hooks/index.js`
-- `scripts/mentor/translation-presets.js`
 
 ### R-HOLD-CHARGEN-RULES-ENGINE (1)
 
@@ -339,6 +336,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-REPLACED-BY-CUSTOMIZATION-WORKFLOW (1)
 
 - `scripts/engine/crafting/modification-intent-builder.js`
+
+### R-UNIMPORTED-BARREL (1)
+
+- `scripts/engine/customization/index.js`
 
 ### R-HOLD-MODIFIER-STACKING-EXTENSIONS (3)
 
@@ -438,10 +439,9 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/talents/slot-validator.js`
 - `scripts/engine/progression/talents/tree-unlock-manager.js`
 
-### R-DUPLICATE-OF-LIVE (2)
+### R-DUPLICATE-OF-LIVE (1)
 
 - `scripts/engine/progression/xp-constants.js`
-- `scripts/utils/calc-conditions.js`
 
 ### R-INTEGRATE-ACTOR-REPAIR-ENGINE (1)
 

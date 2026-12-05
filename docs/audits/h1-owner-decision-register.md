@@ -18,7 +18,7 @@ Status vocabulary: `POLICY SETTLED` (ruled) · `IMPLEMENTED` (code/data change c
 | D-10 | Canonical multiclass; no ENHANCED/legacy follower steps | SETTLED | no | no | no | no | BLOCKED(source + V2 entitlement audit) | |
 | D-11 | Resolve the 31 by domain, integrity first | SETTLED | no | no | no | n/a | domain audits | |
 | D-12 | ModifierEngine only; dormant extensions stay dormant | SETTLED | n/a | n/a | n/a | no | Phase 5C coordination | |
-| D-13 | Phased family retirement of 49 candidates | SETTLED | no | no | no | n/a | CONDITIONAL(macro/template check, parity); species trio after D-21; mentor family after D-16; vehicle normalizers held for D-19 | |
+| D-13 | Phased family retirement of 49 candidates | SETTLED | slice 1: 8 files | slice 1 (`d13a-retired-legacy-surfaces`) | no | n/a | IN PROGRESS(slice 1 done; rest CONDITIONAL on macro/template check, parity); species trio after D-21; mentor family after D-16; vehicle normalizers held for D-19 | |
 | D-14 | No new blocking; read-only guidance | SETTLED | n/a | n/a | n/a | n/a | UI coordination | |
 | D-15 | Retain GM tactical producer/monitors dormant for Holopad | SETTLED | n/a | n/a | n/a | n/a | do not retire, do not wire | |
 | D-16 | Mentor selection + full narrative reflection in unified UI | SETTLED | no | no | no | n/a | OTHER WORKSTREAM (contract handoff only here) | |
@@ -27,7 +27,7 @@ Status vocabulary: `POLICY SETTLED` (ruled) · `IMPLEMENTED` (code/data change c
 | D-19 | Future import of vehicles from another game/JSON | SETTLED | TODO_ONLY | | | | do not implement | |
 | D-20 | Retain 150 generators as advisory library | SETTLED | n/a | n/a | n/a | n/a | content review before consumption | |
 | D-21 | Species drop applies canonical species with confirmation/rollback | SETTLED | no | no | no | no | OTHER WORKSTREAM (species) | |
-| D-22 | S-1: (a) customization retirements after live parity; (b) emitters; (c) docs/tools | SETTLED | no | no | no | n/a | (a) live Foundry; (b) REVIEWED, nothing to integrate; (c) Phase 1 | |
+| D-22 | S-1: (a) customization retirements after live parity; (b) emitters; (c) docs/tools | SETTLED | no | no | no | n/a | (a) live Foundry; (b) REVIEWED, nothing to integrate; (c) REVIEWED, nothing to commit | |
 | D-23 | One Spent / Discarded control on `system.discarded` | SETTLED | yes | yes | no | n/a | see commit | pending |
 | D-24 | HP-only registrar after Foundry evidence | SETTLED | no | no | no | n/a | BLOCKED(live HP acceptance) | |
 
@@ -76,3 +76,13 @@ Together with D-01..D-24 this makes 27 settled owner-level decisions. Each is PO
 Intersections: D-07 (restriction setting via HouseRuleService), D-09, D-13 (old species handlers retire only after behavior is preserved), D-18, D-21, D-22 (S-1 protection unchanged), D-24. D-01..D-24 and their qualifications are unchanged. The sourcebook rules questions (R-1..R-9 where unresolved) are separate and remain open.
 
 Queue dependency update: B1 (Party Fund), B2 (Holonet settlements) and F4 (species replacement) have established policy and are no longer owner-decision blockers. Each still needs a scoped implementation slice, an authorization, its listed tests, and live Foundry acceptance.
+
+## D-22(C) notes (2026-12-05)
+
+The untracked realignment files in the primary checkout were compared with HEAD (`dbce650c6` and later). The five `v2-realignment-*.md` docs, `generate-replanned-queue.mjs`, `validate-replanned-queue.mjs`, `realignment-plan-input.json` and `replanned-queue.json` are byte-identical to the committed copies. The primary's `module-disposition-ledger.json` is an older skeleton with all 475 rows UNREVIEWED; HEAD's ledger carries the completed H1 classification. Result: no relevant, current, uncommitted artifact exists, so nothing was committed and newer decisions were not overwritten. The primary checkout is untouched; the untracked copies are duplicates the owner may delete.
+
+## D-13(A) slice 1 notes (2026-12-05)
+
+Deleted 8 files after the D-2 check (no static, dynamic or template importer; no test, `system.json`, macro or global use; behavior is a live authority or nothing): `apps/progression-framework/registries/progression-node-registry.js` (shim; canonical is the engine copy), `automation/upkeep.js` (empty handler), `ui/theme/theme-init.js`, `mentor/translation-presets.js` (re-export stub; consumers use `ui/dialogue/`), `utils/calc-conditions.js` (duplicate of `condition-track-penalty.js`), and the barrels `engine/analysis/index.js`, `engine/combat/subsystems/vehicle/index.js`, `infrastructure/hooks/index.js`. The stale pointer comment in `helpers/handlebars/swse-helpers.js` now names the live module. The ledger keeps these rows under rule `R-RETIRED-EXECUTED` (P13). The ratchet baseline was lowered.
+
+Held, with reasons: `engine/abilities/passive/rule-types.js` (deprecated, no importer, but the Phase 5C feat mechanical matrix and crosswalk evidence read it; regenerating them would edit Phase 5C-owned artifacts, so it waits for that workstream); `apps/customization/unified-customization-workbench.js` (re-exported by the S-1-staged barrel, D-22(A)); `engine/progression/xp-constants.js` (imported by `apps/xp-calculator.js`, needs a reroute); `houserules/houserule-condition-track.js` (imported by the dormant hub chain, which is held); `mentor/mentor-personalities.js` and `mentor-suggestion-data.js` (imported by the suggestion engine; mentor functionality is reserved for D-16); `engine/customization/index.js` (its integration guides still document it). Foundry check outstanding: confirm no world macro imports a retired path.

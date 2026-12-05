@@ -796,6 +796,17 @@ const curatedByPath = new Map(CURATED.flatMap((g) => g.members.map((p) => [p, g]
 // ---- rules ------------------------------------------------------------------------------------------------------------------------------------------------
 const RULES = [
   {
+    // D-13(A): a retirement that was verified and executed. The file is gone, so no content rule can run; the row stays in the ledger as the record.
+    id: 'R-RETIRED-EXECUTED',
+    when: (r) => !fs.existsSync(r.path),
+    out: () => ({
+      proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
+      v2: 'a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)',
+      unique: 'none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)',
+      question: null
+    })
+  },
+  {
     id: 'R-ACTIVE-AUTHORITY',
     when: (r) => live.has(r.path),
     out: () => ({

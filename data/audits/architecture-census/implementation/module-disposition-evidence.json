@@ -427,8 +427,8 @@
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
-   "deprecatedHeader": true,
-   "reexportOnly": true
+   "deprecatedHeader": false,
+   "reexportOnly": false
   },
   "scripts/apps/progression-framework/rollout/legacy-entry-point-manager.js": {
    "component": "C061",
@@ -891,12 +891,8 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [],
-   "hooks": [
-    "updateCombat"
-   ],
-   "globals": [
-    "SWSE_UPKEEP"
-   ],
+   "hooks": [],
+   "globals": [],
    "settingsRegistered": 0,
    "documentMutations": 0,
    "deadHooks": [],
@@ -2221,7 +2217,7 @@
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
    "deprecatedHeader": false,
-   "reexportOnly": true
+   "reexportOnly": false
   },
   "scripts/engine/analysis/mentor-dialogue-audit.js": {
    "component": "C012",
@@ -2465,7 +2461,7 @@
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
    "deprecatedHeader": false,
-   "reexportOnly": true
+   "reexportOnly": false
   },
   "scripts/engine/crafting/modification-intent-builder.js": {
    "component": "C099",
@@ -10563,7 +10559,7 @@
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
    "deprecatedHeader": false,
-   "reexportOnly": true
+   "reexportOnly": false
   },
   "scripts/infrastructure/hooks/talent-effects-hooks.js": {
    "component": "C024",
@@ -10842,7 +10838,7 @@
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
    "deprecatedHeader": false,
-   "reexportOnly": true
+   "reexportOnly": false
   },
   "scripts/migration/armor-system-migration-v4.js": {
    "component": "C165",
@@ -11363,9 +11359,7 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [],
-   "hooks": [
-    "ready"
-   ],
+   "hooks": [],
    "globals": [],
    "settingsRegistered": 0,
    "documentMutations": 0,
@@ -11448,9 +11442,7 @@
    "liveImporters": [],
    "testImporters": 0,
    "toolImporters": 0,
-   "runtimeStringRefs": [
-    "helpers/handlebars/swse-helpers.js"
-   ],
+   "runtimeStringRefs": [],
    "hooks": [],
    "globals": [],
    "settingsRegistered": 0,

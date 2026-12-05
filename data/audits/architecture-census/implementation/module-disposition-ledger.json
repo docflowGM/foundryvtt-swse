@@ -716,16 +716,15 @@
    "review": {
     "purpose": "DEPRECATED COMPATIBILITY SHIM The canonical PROGRESSION_NODE_REGISTRY has been moved to: scripts/engine/progression/registries/progression-node-registry.js This file re-exports all definitions for backward compatibility with legacy apps-lay",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 4; hooks: 0; globals: 0; settings registered: 0; component C060 (1 modules)",
-    "v2Equivalent": "delegates to the module named in its own header (header and sub-40-line body read by the rule)",
-    "uniqueBehaviorOrData": "none: the file only re-exports or delegates; no unique data or behavior (D-2 completeness check recorded by rule)",
-    "supportingEvidence": "rule R-COMPAT-WRAPPER; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-COMPAT-WRAPPER",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no world macro/module imports it (needs a Foundry-world check) before any deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/apps/progression-framework/rollout/legacy-entry-point-manager.js",
@@ -1482,17 +1481,16 @@
    ],
    "review": {
     "purpose": "// scripts/automation/upkeep.js",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 1; settings registered: 0; component C068 (1 modules)",
-    "v2Equivalent": "n/a (no behavior to replace)",
-    "uniqueBehaviorOrData": "none: init() registers an updateCombat hook whose body contains only the comment \"iterate combatants and apply upkeep\"; it performs no upkeep",
-    "supportingEvidence": "rule R-NOOP-STUB; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C068 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-NOOP-STUB",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no macro calls SWSE_UPKEEP before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/chat/chat-commands.js",
@@ -3789,16 +3787,15 @@
    "review": {
     "purpose": "SWSE Phase 3.0-A Analysis Engine Exports: - ArchetypeTrendRegistry: Derives structural expectation patterns - BuildAnalysisEngine: Evaluates actors against those expectations - Phase3TrendAudit: Audit report and consolidation recommendation",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 4; hooks: 0; globals: 0; settings registered: 0; component C012 (5 modules)",
-    "v2Equivalent": "the modules it re-exports are importable directly",
-    "uniqueBehaviorOrData": "none: a re-export barrel with no importer holds no behavior or data",
-    "supportingEvidence": "rule R-UNIMPORTED-BARREL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-UNIMPORTED-BARREL",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no external macro imports the barrel before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/analysis/mentor-dialogue-audit.js",
@@ -4215,16 +4212,15 @@
    "review": {
     "purpose": "Vehicle Combat Subsystem Index Exports all vehicle-specific combat mechanics integrated into engine domain.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 4; hooks: 0; globals: 0; settings registered: 0; component C098 (1 modules)",
-    "v2Equivalent": "the modules it re-exports are importable directly",
-    "uniqueBehaviorOrData": "none: a re-export barrel with no importer holds no behavior or data",
-    "supportingEvidence": "rule R-UNIMPORTED-BARREL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-UNIMPORTED-BARREL",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no external macro imports the barrel before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/crafting/modification-intent-builder.js",
@@ -17354,16 +17350,15 @@
    "review": {
     "purpose": "SWSE Hooks Module Central exports for all hook-related functionality @module hooks @description This module provides centralized hook management for the SWSE system. All hooks are registered through the HooksRegistry with priority control. ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 4; hooks: 0; globals: 0; settings registered: 0; component C013 (4 modules)",
-    "v2Equivalent": "the modules it re-exports are importable directly",
-    "uniqueBehaviorOrData": "none: a re-export barrel with no importer holds no behavior or data",
-    "supportingEvidence": "rule R-UNIMPORTED-BARREL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-UNIMPORTED-BARREL",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no external macro imports the barrel before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/infrastructure/hooks/talent-effects-hooks.js",
@@ -17833,16 +17828,15 @@
    "review": {
     "purpose": "Translation Presets - Contract Restoration Stub Re-exports the actual implementation from scripts/ui/dialogue/ This file exists to satisfy v2 import contracts. The real implementation is in scripts/ui/dialogue/translation-presets.js and is ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 3; hooks: 0; globals: 0; settings registered: 0; component C164 (1 modules)",
-    "v2Equivalent": "the modules it re-exports are importable directly",
-    "uniqueBehaviorOrData": "none: a re-export barrel with no importer holds no behavior or data",
-    "supportingEvidence": "rule R-UNIMPORTED-BARREL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-UNIMPORTED-BARREL",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no external macro imports the barrel before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/migration/armor-system-migration-v4.js",
@@ -18761,17 +18755,16 @@
    ],
    "review": {
     "purpose": "============================================================================ THEME INITIALIZATION — LEGACY ADAPTER ============================================================================ DEPRECATED AS A SETTINGS OWNER. registerSystemSe",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C181 (1 modules)",
-    "v2Equivalent": "its header declares it a LEGACY ADAPTER; UIManager.init (index.js) runs applyThemeAndMotion on 'ready', which calls ThemeResolutionService.applyToRoot, and applyToRoot falls back to the same legacy uiTheme object (applyLegacyDisplayControls) when no settings are passed, so the 'ready' re-application is redundant",
-    "uniqueBehaviorOrData": "none: the only behavior is ThemeManager.loadFromSettings() on ready; the live boot path produces the same root theme/motion/display-control state",
-    "supportingEvidence": "rule R-DEPRECATED-SUPERSEDED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C181 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-DEPRECATED-SUPERSEDED",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no module imports theme-init before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/ui/utils/RenderLifecycle.js",
@@ -18917,17 +18910,16 @@
    ],
    "review": {
     "purpose": "Condition Track Effects — canonical numeric adapter",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C183 (1 modules)",
-    "v2Equivalent": "conditionTrackPenaltyForStep (live, used by defense-calculator, base-actor, combat-utils, tooltip) is the canonical penalty; the module only assigned ad-hoc actor.conditionPenalty/isHelpless/isUnconscious/isDisabled properties, and no live code reads any of them",
-    "uniqueBehaviorOrData": "none: writes transient properties with no reader anywhere in scripts/",
-    "supportingEvidence": "rule R-DUPLICATE-OF-LIVE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C183 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-DUPLICATE-OF-LIVE",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
-   "executionAuthorized": false,
-   "ownerQuestion": "Confirm no world macro reads actor.conditionPenalty/isHelpless before deletion; deletion is never performed by this tool."
+   "executionAuthorized": false
   },
   {
    "path": "scripts/utils/compendium-loader.js",
