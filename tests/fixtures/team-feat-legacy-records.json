@@ -1,0 +1,606 @@
+{
+ "note": "Team Feat embedded-record shape shipped before adbd7bfa6 (packs/feats.db @ b32919e31), abilityMeta subset. Lifecycle fixture for tests/feat-team-legacy-lifecycle.test.mjs.",
+ "records": [
+  {
+   "_id": "0053d97632b02e4a",
+   "name": "Wary Sentries",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.375Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.wary_sentries",
+     "canonicalFeat": {
+      "canonicalId": "0053d97632b02e4a",
+      "identityKey": "feat::galaxy-at-war::p30::wary-sentries",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "wary-sentries",
+       "skillKey": "perception",
+       "type": "competence",
+       "featName": "Wary Sentries",
+       "description": "Wary Sentries: +3 competence bonus to perception checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "TAKE_10_ALLOWED",
+       "skillKey": "perception",
+       "evenWhenThreatenedOrRushed": true,
+       "description": "May Take 10 on Perception checks even when threatened or rushed.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "0e9aa3d941f4eb80",
+   "name": "Mounted Regiment",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.378Z",
+     "detectedPredicates": [
+      "defense.reflex",
+      "proximity.count-allies-within-12",
+      "turn.once-per-round"
+     ],
+     "id": "swse.feat.mounted_regiment",
+     "canonicalFeat": {
+      "canonicalId": "0e9aa3d941f4eb80",
+      "identityKey": "feat::galaxy-at-war::p29::mounted-regiment",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "mounted-regiment",
+       "skillKey": "ride",
+       "type": "competence",
+       "featName": "Mounted Regiment",
+       "description": "Mounted Regiment: +3 competence bonus to ride checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "MOUNT_DEFENSE_RIDE_CHECK_REACTION",
+       "skillKey": "ride",
+       "trigger": "mountAttacked",
+       "description": "Once per round as a reaction to mount being attacked, make Ride check; if check exceeds mount Reflex Defense, use check result as mount Reflex Defense.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "125c328c4573890a",
+   "name": "Ascension Specialists",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.378Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.ascension_specialists",
+     "canonicalFeat": {
+      "canonicalId": "125c328c4573890a",
+      "identityKey": "feat::galaxy-at-war::p28::ascension-specialists",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "ascension-specialists",
+       "skillKey": "climb",
+       "type": "competence",
+       "featName": "Ascension Specialists",
+       "description": "Ascension Specialists: +3 competence bonus to climb checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "SKILL_MOVEMENT_RATE",
+       "skillKey": "climb",
+       "moveActionSpeedFraction": 0.5,
+       "fullRoundSpeedFraction": 1,
+       "description": "Climb at half speed as a move action or full speed as a full-round action.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "18779d9a72b47a12",
+   "name": "Technical Experts",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.379Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.technical_experts",
+     "canonicalFeat": {
+      "canonicalId": "18779d9a72b47a12",
+      "identityKey": "feat::galaxy-at-war::p29::technical-experts",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "technical-experts",
+       "skillKey": "mechanics",
+       "type": "competence",
+       "featName": "Technical Experts",
+       "description": "Technical Experts: +3 competence bonus to mechanics checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "AID_ANOTHER_BONUS_OVERRIDE",
+       "skillKey": "mechanics",
+       "bonus": 4,
+       "requiresAllyHasFeat": true,
+       "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Mechanics.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "1d27dfb8ce491836",
+   "name": "Medical Team",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.379Z",
+     "detectedPredicates": [
+      "attack.when-hit",
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.medical_team",
+     "canonicalFeat": {
+      "canonicalId": "1d27dfb8ce491836",
+      "identityKey": "feat::galaxy-at-war::p29::medical-team",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "medical-team",
+       "skillKey": "treatInjury",
+       "type": "competence",
+       "featName": "Medical Team",
+       "description": "Medical Team: +3 competence bonus to treatInjury checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "AID_ANOTHER_HEALING_BONUS",
+       "skillKey": "treatInjury",
+       "extraHealing": 4,
+       "requiresAllyHasFeat": true,
+       "description": "Aid Another on Treat Injury to restore HP grants +4 extra HP restored when assisting an ally with this feat.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "55483fd350b3ba28",
+   "name": "Aquatic Specialists",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.382Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.aquatic_specialists",
+     "canonicalFeat": {
+      "canonicalId": "55483fd350b3ba28",
+      "identityKey": "feat::galaxy-at-war::p28::aquatic-specialists",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "aquatic-specialists",
+       "skillKey": "swim",
+       "type": "competence",
+       "featName": "Aquatic Specialists",
+       "description": "Aquatic Specialists: +3 competence bonus to swim checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "SKILL_MOVEMENT_RATE",
+       "skillKey": "swim",
+       "moveActionSpeedFraction": 0.5,
+       "fullRoundSpeedFraction": 1,
+       "description": "Swim at half speed as a move action or full speed as a full-round action.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "72183c573d1cc44e",
+   "name": "Unhindered Approach",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.383Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.unhindered_approach",
+     "canonicalFeat": {
+      "canonicalId": "72183c573d1cc44e",
+      "identityKey": "feat::galaxy-at-war::p30::unhindered-approach",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "unhindered-approach",
+       "skillKey": "jump",
+       "type": "competence",
+       "featName": "Unhindered Approach",
+       "description": "Unhindered Approach: +3 competence bonus to jump checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "SKILL_DISTANCE_BONUS",
+       "skillKey": "jump",
+       "extraSquares": 1,
+       "description": "Add 1 square to total jump distance.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "752b00692fa5376b",
+   "name": "Nimble Team",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.383Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.nimble_team",
+     "canonicalFeat": {
+      "canonicalId": "752b00692fa5376b",
+      "identityKey": "feat::galaxy-at-war::p29::nimble-team",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "nimble-team",
+       "skillKey": "acrobatics",
+       "type": "competence",
+       "featName": "Nimble Team",
+       "description": "Nimble Team: +3 competence bonus to acrobatics checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "TUMBLE_EXTRA_DISTANCE",
+       "skillKey": "acrobatics",
+       "extraSquares": 1,
+       "description": "When using Acrobatics to Tumble, Tumble 1 extra square.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "75daa55c22ffed5e",
+   "name": "Covert Operatives",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.383Z",
+     "detectedPredicates": [
+      "movement.while-moving",
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.covert_operatives",
+     "canonicalFeat": {
+      "canonicalId": "75daa55c22ffed5e",
+      "identityKey": "feat::galaxy-at-war::p28::covert-operatives",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "covert-operatives",
+       "skillKey": "stealth",
+       "type": "competence",
+       "featName": "Covert Operatives",
+       "description": "Covert Operatives: +3 competence bonus to stealth checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "SKILL_PENALTY_REDUCTION",
+       "skillKey": "stealth",
+       "applications": [
+        "moving more than speed",
+        "moving more than twice speed"
+       ],
+       "reduction": 2,
+       "description": "Reduce Stealth movement penalties by 2 when moving more than speed or twice speed.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "77c897590b4000f6",
+   "name": "Slicer Team",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.383Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.slicer_team",
+     "canonicalFeat": {
+      "canonicalId": "77c897590b4000f6",
+      "identityKey": "feat::galaxy-at-war::p29::slicer-team",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "slicer-team",
+       "skillKey": "useComputer",
+       "type": "competence",
+       "featName": "Slicer Team",
+       "description": "Slicer Team: +3 competence bonus to useComputer checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "AID_ANOTHER_BONUS_OVERRIDE",
+       "skillKey": "useComputer",
+       "bonus": 4,
+       "requiresAllyHasFeat": true,
+       "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Use Computer.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "b1970c18996d44dd",
+   "name": "Unified Squadron",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.386Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.unified_squadron",
+     "canonicalFeat": {
+      "canonicalId": "b1970c18996d44dd",
+      "identityKey": "feat::galaxy-at-war::p30::unified-squadron",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "unified-squadron",
+       "skillKey": "pilot",
+       "type": "competence",
+       "featName": "Unified Squadron",
+       "description": "Unified Squadron: +3 competence bonus to pilot checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "AUTO_SUCCEED_SKILL_USE",
+       "skillKey": "pilot",
+       "application": "Avoid Collision",
+       "requiresAlliedVehiclePilotHasFeat": true,
+       "description": "Automatically succeed to Avoid Collision with vehicles piloted by allies who also have this feat.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "b648515a5e8dd612",
+   "name": "Tireless Squad",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.386Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.tireless_squad",
+     "canonicalFeat": {
+      "canonicalId": "b648515a5e8dd612",
+      "identityKey": "feat::galaxy-at-war::p30::tireless-squad",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "tireless-squad",
+       "skillKey": "endurance",
+       "type": "competence",
+       "featName": "Tireless Squad",
+       "description": "Tireless Squad: +3 competence bonus to endurance checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "AID_ANOTHER_BONUS_OVERRIDE",
+       "skillKey": "endurance",
+       "bonus": 4,
+       "requiresAllyHasFeat": true,
+       "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Endurance.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  },
+  {
+   "_id": "daf0594fbb48e61e",
+   "name": "Wilderness Specialists",
+   "type": "feat",
+   "flags": {
+    "foundryvtt-swse": {
+     "migratedToState": true,
+     "migrationDate": "2026-03-08T18:22:17.388Z",
+     "detectedPredicates": [
+      "proximity.count-allies-within-12"
+     ],
+     "id": "swse.feat.wilderness_specialists",
+     "canonicalFeat": {
+      "canonicalId": "daf0594fbb48e61e",
+      "identityKey": "feat::galaxy-at-war::p30::wilderness-specialists",
+      "corpusVersion": "5C.1"
+     }
+    }
+   },
+   "system": {
+    "abilityMeta": {
+     "skillCheckBonuses": [
+      {
+       "id": "wilderness-specialists",
+       "skillKey": "survival",
+       "type": "competence",
+       "featName": "Wilderness Specialists",
+       "description": "Wilderness Specialists: +3 competence bonus to survival checks. Nearby-ally scaling is manual/table-managed.",
+       "value": 3
+      }
+     ],
+     "teamworkRules": [
+      {
+       "type": "AID_ANOTHER_BONUS_OVERRIDE",
+       "skillKey": "survival",
+       "bonus": 4,
+       "requiresAllyHasFeat": true,
+       "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Survival.",
+       "automation": "manual",
+       "manualResolution": true
+      }
+     ],
+     "rules": []
+    }
+   }
+  }
+ ]
+}

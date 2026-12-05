@@ -7,17 +7,17 @@ A hook module is **registered** when another runtime file under `scripts/` (or `
 | Measure | All 44 hook modules fired | Registered modules only |
 | --- | ---: | ---: |
 | Hook modules fired | 44 | 18 |
-| Feats whose hook rules differ from the pack | 93 | 40 |
-| Feats where the hook is the only source of rules | 115 | 23 |
+| Feats whose hook rules differ from the pack | 106 | 40 |
+| Feats where the hook is the only source of rules | 102 | 23 |
 | Feats where a hook stamps other fields but no rules | 76 | 92 |
 
-Of the 93 differing feats, **40** still differ when only registered hooks fire (live divergence) and **53** differ only because of orphan hooks (no runtime effect today; the pack data is the only runtime representation of those feats).
+Of the 106 differing feats, **40** still differ when only registered hooks fire (live divergence) and **66** differ only because of orphan hooks (no runtime effect today; the pack data is the only runtime representation of those feats).
 
 | Semantic class (second pass) | Live (registered hooks) | Orphan-hook only |
 | --- | ---: | ---: |
 | CANONICALLY_RESOLVED | 1 | 0 |
 | MECHANICAL_CONFLICT | 5 | 9 |
-| RUNTIME_CONSUMER_CONFLICT | 21 | 38 |
+| RUNTIME_CONSUMER_CONFLICT | 21 | 51 |
 | SEMANTICALLY_EQUIVALENT | 5 | 0 |
 | SOURCE_VERIFICATION_REQUIRED | 8 | 6 |
 
@@ -120,10 +120,13 @@ Of the 93 differing feats, **40** still differ when only registered hooks fire (
 - Acrobatic Strike — RUNTIME_CONSUMER_CONFLICT
 - Angled Throw — MECHANICAL_CONFLICT
 - Anointed Hunter — RUNTIME_CONSUMER_CONFLICT
+- Aquatic Specialists — RUNTIME_CONSUMER_CONFLICT
+- Ascension Specialists — RUNTIME_CONSUMER_CONFLICT
 - Autofire Assault — MECHANICAL_CONFLICT
 - Autofire Sweep — MECHANICAL_CONFLICT
 - Blaster Barrage — RUNTIME_CONSUMER_CONFLICT
 - Collateral Damage — RUNTIME_CONSUMER_CONFLICT
+- Covert Operatives — RUNTIME_CONSUMER_CONFLICT
 - Critical Strike — SOURCE_VERIFICATION_REQUIRED
 - Crossfire — RUNTIME_CONSUMER_CONFLICT
 - Deadly Sniper — MECHANICAL_CONFLICT
@@ -149,8 +152,11 @@ Of the 93 differing feats, **40** still differ when only registered hooks fire (
 - Martial Arts II — SOURCE_VERIFICATION_REQUIRED
 - Martial Arts III — SOURCE_VERIFICATION_REQUIRED
 - Master Tracker — RUNTIME_CONSUMER_CONFLICT
+- Medical Team — RUNTIME_CONSUMER_CONFLICT
 - Momentum Strike — MECHANICAL_CONFLICT
+- Mounted Regiment — RUNTIME_CONSUMER_CONFLICT
 - Nature Specialist — RUNTIME_CONSUMER_CONFLICT
+- Nimble Team — RUNTIME_CONSUMER_CONFLICT
 - Overwhelming Attack — SOURCE_VERIFICATION_REQUIRED
 - Power Blast — SOURCE_VERIFICATION_REQUIRED
 - Prime Shot — RUNTIME_CONSUMER_CONFLICT
@@ -158,20 +164,27 @@ Of the 93 differing feats, **40** still differ when only registered hooks fire (
 - Returning Bug — RUNTIME_CONSUMER_CONFLICT
 - Separatist Military Training — RUNTIME_CONSUMER_CONFLICT
 - Sharp Senses — RUNTIME_CONSUMER_CONFLICT
+- Slicer Team — RUNTIME_CONSUMER_CONFLICT
 - Sport Hunter — RUNTIME_CONSUMER_CONFLICT
 - Staggering Attack — RUNTIME_CONSUMER_CONFLICT
 - Stava Training — RUNTIME_CONSUMER_CONFLICT
 - Sure Climber — RUNTIME_CONSUMER_CONFLICT
 - Tae-Jitsu Training — RUNTIME_CONSUMER_CONFLICT
+- Technical Experts — RUNTIME_CONSUMER_CONFLICT
 - Teräs Käsi Training — RUNTIME_CONSUMER_CONFLICT
+- Tireless Squad — RUNTIME_CONSUMER_CONFLICT
 - Triple Crit — MECHANICAL_CONFLICT
+- Unhindered Approach — RUNTIME_CONSUMER_CONFLICT
+- Unified Squadron — RUNTIME_CONSUMER_CONFLICT
+- Wary Sentries — RUNTIME_CONSUMER_CONFLICT
 - Weapon Finesse — MECHANICAL_CONFLICT
 - Wicked Strike — RUNTIME_CONSUMER_CONFLICT
+- Wilderness Specialists — RUNTIME_CONSUMER_CONFLICT
 - Wookiee Grip — RUNTIME_CONSUMER_CONFLICT
 - Wrruushi Training — RUNTIME_CONSUMER_CONFLICT
 - Zero Range — RUNTIME_CONSUMER_CONFLICT
 
-## Hook-only feats: 23 live, 92 orphan-only
+## Hook-only feats: 23 live, 79 orphan-only
 
 Live (a registered hook is the only rule source): Combat Reflexes, Damage Conversion, Deft Charge, Distracting Droid, Droid Focus, Droid Shield Mastery, Dual Weapon Mastery I, Dual Weapon Mastery II, Dual Weapon Mastery III, Erratic Target, Fleet-Footed, Frightening Cleave, Impulsive Flight, Ion Shielding, Leader of Droids, Logic Upgrade: Skill Swap, Mobility, Multi-Targeting, Opportunistic Retreat, Sensor Link, Shield Surge, Tactical Advantage, Turn and Burn
 

@@ -4615,3 +4615,134 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 - **Options:** none source-supported beyond the printed text; no interpretation is preferred. **Recommended ruling:** none.
 - **Implementation impact:** blocks changing `RAGE_ACTION_MODE` semantics or retiring the duplicate hook rule in the rage normalization hook only as far as the representation changes; the dormant duplicate hook rule (`activation: swift`) is separately an authority-consolidation item.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-005 — Rapid Shot / Deadeye / Burst Fire: "extra damage does not stack" (registered 2026-12-04)
+- **Decision ID:** AUD-RQ-FEA-005 · **Rules domain:** feats / attack options · **Features:** Rapid Shot, Deadeye, Burst Fire (and the Rapid
+  Strike / Mighty Swing pair worded the same way)
+- **Source:** Saga Edition Core Rulebook: Rapid Shot p.88, Deadeye p.84, Burst Fire (Core feat entry), Rapid Strike p.88. Certified shapes are in
+  `data/canonical/feats.json`.
+- **Evidence (paraphrased):** Rapid Shot and Deadeye each say their extra damage does not stack with each other's or with Burst Fire's extra
+  damage. Rapid Strike says it does not stack with Mighty Swing's extra damage.
+- **Confirmed behavior (offline, real CombatOptionResolver + combat-roll-math, pistol 3d6):**
+  - Each option alone matches print: Rapid Shot -2 and +1d6, Deadeye +1d6 after aiming, Burst Fire -5 and +2d6.
+  - Combined, everything stacks: Rapid Shot + Deadeye gives -2 and +2d6; Rapid Shot + Burst Fire gives -7 and +3d6.
+- **Unresolved question:** what "does not stack" means when both are chosen:
+  - Is the combination simply not selectable?
+  - Or can both be used, with all attack penalties applying but only one feat's extra damage (and if so, which one)?
+  - Separately, the attack resolver has no field to express exclusivity; that is engine contract gap ECG-004.
+- **Options (from the printed wording only):**
+  - (a) The options are mutually exclusive on one attack.
+  - (b) All selected penalties apply and only the largest extra-damage contribution applies.
+
+  **Recommended ruling:** none.
+- **Implementation impact:** Rapid Shot, Deadeye, Burst Fire, Rapid Strike and Mighty Swing stay uncertified for combined use. Their individual
+  behavior is pinned by `tests/feat-m1c-core-attack-options.test.mjs`.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### Owner note on AUD-RQ-FEA-005 (2026-12-04, NOT a ruling; status unchanged)
+The project owner's preliminary preference is option (b): the extra damage does not stack, and the attack options are not automatically
+mutually exclusive, because the printed wording is about the extra damage. The owner asked that the complete printed text and the
+action-economy implications be checked before this becomes an implementation ruling. Status remains `DEFERRED_RULES_REVIEW`; Resolution is blank.
+
+## Resolution record — AUD-RQ-FEA-005 (owner ruling 2026-12-05; original entry and owner note above preserved unchanged)
+- **Ruling (approved interpretation):** the printed non-stacking clauses apply to the **extra damage**, not to selecting or owning the
+  feats. When several otherwise-eligible effects in a mutually non-stacking group apply to one attack, **only the greatest applicable
+  extra-weapon-dice contribution** applies.
+  - Groups: Rapid Shot / Deadeye / Burst Fire (Core pp.82, 84, 88), and Rapid Strike / Mighty Swing.
+  - Examples: Rapid Shot + Deadeye gives +1 die (not +2); Rapid Shot + Burst Fire gives +2 dice (not +3); Rapid Strike + Mighty Swing gives
+    +1 die (not +2).
+- **Not waived:** attack penalties, ammunition expenditure, aiming requirements, action costs and weapon-mode restrictions each keep their own
+  eligibility checks. The feats are **not** made mutually exclusive.
+- **Also not assumed:** incompatible firing modes are not automatically permitted together. For example, Rapid Shot and Burst Fire describe
+  different ammunition behavior, so using both at once must be validated against the attack declaration and the ammunition rules.
+- **Implementation authority:** the owning V2 combat authority (CombatOptionResolver), through an approved contract extension owned by the
+  general architectural workstream (ECG-004 stays open until then). No feat-specific arithmetic.
+- **Status:** RULED — implementation pending ECG-004. Failure-first spec: `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs`.
+
+## Owner ruling recorded — Extra Second Wind for nonheroic characters (2026-12-05; tracked as ECG-006)
+- **Rules domain:** feat / Second Wind · **Feature:** Extra Second Wind · **Source:** Saga Edition Core Rulebook p.85; Second Wind p.146.
+- **Ruling:** heroic characters normally have 1 Second Wind per day; nonheroic characters normally have 0. The first Extra Second Wind
+  selection gives a nonheroic character 1 per day, and each further selection adds 1.
+  - Heroic: 1 / 2 / 3 / 4 uses for 0 / 1 / 2 / 3 selections.
+  - Nonheroic: 0 / 1 / 2 / 3 uses for 0 / 1 / 2 / 3 selections.
+  - The once-per-encounter limit is kept.
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected `SecondWindRules`); see docs/audits/phase-5c-engine-contract-gaps.md ECG-006.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.
+
+## Resolution record — AUD-RQ-FEA-003 expansion EXP-1 (owner ruling 2026-12-05; original entry and 2026-12-03 resolution above preserved unchanged)
+- **Decision:** the owner approved expanding the reconciliation population with the 13 Galaxy at War Team Feats. Their shared scaling
+  mechanic is source-backed: +3 competence, +1 per other ally with the same feat within 12 squares, maximum +7, evaluated at the time of the
+  check.
+- **Counts:** before, 93 differing feats (historical baseline, unchanged and not rewritten); added, 13; after, 106.
+- **Added identities:** Aquatic Specialists, Ascension Specialists, Covert Operatives, Medical Team, Mounted Regiment, Nimble Team,
+  Slicer Team, Technical Experts, Tireless Squad, Unhindered Approach, Unified Squadron, Wary Sentries, Wilderness Specialists.
+- **Conditions in the ruling:**
+  - Declarative implementation through the existing skill-roll authority: no parallel skill engine and no circular import.
+  - No double +3.
+  - Normal competence stacking with Skill Focus. It needs a protected skill-roll change and is registered as ECG-008.
+  - The ally count reaches the authoritative calculation; player-declared counts are kept separate from positional verification.
+  - Each feat's secondary benefit is a separate effect with its own certification or blocker.
+- **Implementation (feat workstream):**
+  - The canonical records carry `TEAM_FEAT_SKILL_BONUS`, read by `SkillFeatResolver.getSkillCheckBonuses`.
+  - The population is pinned in `tests/helpers/feat-normalization-population.mjs` (EXP-1), and the generated reports state baseline + EXP-1.
+  - The ally count is player-declared, and that source is marked on every bonus. Positional verification is not automated.
+  - Each secondary clause was traced individually (ENGINE_CONTRACT_GAP ECG-010 to ECG-013, or AUTOMATABLE_NOT_IMPLEMENTED); none is counted
+    complete.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2a follow-up commit on PR #1191.
+
+## Owner ruling recorded — Advantageous Attack full heroic level (2026-12-05; tracked as ECG-007)
+- **Rules domain:** feat / damage · **Feature:** Advantageous Attack · **Source:** The Force Unleashed Campaign Guide (pack source text).
+- **Ruling:**
+  - Extra damage = heroicLevel - floor(heroicLevel / 2). The full heroic level replaces the normal half; it is never added on top.
+  - Heroic level comes from the canonical heroic-level authority.
+  - "Has not yet acted" comes from authoritative combat-turn state, not initiative.
+  - Exclusions are preserved (for example, vehicle weapons).
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected); see docs/audits/phase-5c-engine-contract-gaps.md ECG-007.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.
+
+## AUD-RQ-FEA-006 — Staggering Attack (Scum and Villainy): which extra dice can be forgone (registered 2026-12-05)
+- **Decision ID:** AUD-RQ-FEA-006 · **Rules domain:** feats · **Feature:** Staggering Attack (canonical `c9c4130a55761330`).
+- **Source:** Scum and Villainy p.24.
+- **Evidence (paraphrased):** whenever you would deal additional damage from a feat that grants one or more extra dice, you may forgo it and
+  move the target 2 squares per die sacrificed; this movement does not provoke attacks of opportunity. The printed prerequisite is "Sneak
+  Attack talent, Rapid Shot, or Rapid Strike".
+- **Confirmed behavior:** feat-granted extra dice (for example Rapid Shot / Rapid Strike) may be traded for 2 squares of non-provoking forced
+  movement each.
+- **Unresolved question:** the Benefit says "from a feat", but the prerequisite admits the Sneak Attack **talent**. Can Sneak Attack dice be
+  forgone? (Phase 4-B research: preserve the tension; do not silently broaden.)
+- **Options (source-supported):** (a) only feat-granted dice, as the Benefit is worded; (b) feat-granted dice and Sneak Attack dice, as the
+  prerequisite implies. **Recommended ruling:** none.
+- **Implementation impact:** blocks the exact eligibility set of the ECG-014 part C declaration for this feat. Nothing executes today; the
+  record keeps `manual:benefit` only.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-007 — Opportunistic Trickery: duration "for the following round" (registered 2026-12-05)
+- **Decision ID:** AUD-RQ-FEA-007 · **Rules domain:** feats · **Feature:** Opportunistic Trickery (canonical `8cf12d528b0d0478`).
+- **Source:** Galaxy of Intrigue p.28.
+- **Evidence (paraphrased):** once per turn, when an opponent provokes an attack of opportunity from you, you may sacrifice that attack to
+  reduce the opponent's Reflex Defense by 2 "for the following round". Improved Opportunistic Trickery (same page) prints −5 "until the end
+  of its next turn".
+- **Confirmed behavior:** the penalty value (−2), the trigger (a provoked AoO, sacrificed, once per turn) and the target (the provoking
+  opponent).
+- **Unresolved question:** which turn boundary ends "the following round". The timed-effect authority (EffectIntent) expires on a named
+  actor's start or end of turn, and the printed phrase names neither.
+- **Options:** none source-supported beyond the printed phrase. The canonical record currently carries `duration: "followingRound"`, which
+  no consumer reads. **Recommended ruling:** none.
+- **Implementation impact:** blocks the expiry of the ECG-014 part B/D declaration for this feat only. The improved feat's duration is
+  printed explicitly and is not affected.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Owner policy recorded — Hybrid Tabletop Adjudication Policy (2026-12-05)
+- **Scope:** all V2 work. Players and GMs establish situational facts; V2 authorities execute the mechanical consequences. Categories:
+  AUTO, DECLARED_CONTEXT, MANUAL_RESOLUTION. Standing text: `CLAUDE.md`. Gap reassessment:
+  `docs/audits/phase-5c-engine-contract-gaps.md` ("Owner policy — Hybrid Tabletop Adjudication").
+- **Effect on earlier records (preserved unchanged above):**
+  - The ECG-007 ruling's "has not yet acted comes from authoritative combat-turn state" is now joined by the owner statement that an
+    explicit declaration is acceptable and tracker verification is optional.
+  - The precedence between the two is open as architecture question HP-Q1 in the gap doc. This is not a rules question, and no
+    interpretation was chosen.
+- **No SWSE rule was changed or interpreted by this record.**

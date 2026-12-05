@@ -1508,9 +1508,9 @@
     ]
   },
   "legacyRuleManifest": {
-    "records": 45,
+    "records": 46,
     "byGroup": {
-      "A": 39,
+      "A": 40,
       "B": 3,
       "C": 3,
       "D": 0
@@ -2597,6 +2597,27 @@
         "mechanic": "WEAPON_DAMAGE_BONUS",
         "group": "B",
         "why": "ability record has no canonical identity (no flags.foundryvtt-swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one",
+        "canonicalWeapons": {
+          "before": 16,
+          "after": 16,
+          "lost": [],
+          "gained": []
+        }
+      },
+      {
+        "abilityType": "feat",
+        "ability": "Zero Range",
+        "abilityIdentity": "swse.feat.zero_range",
+        "canonicalIdentityAvailable": true,
+        "ruleType": "ATTACK_OPTION",
+        "field": "excludesWeaponGroups",
+        "scope": [
+          "heavy",
+          "vehicle"
+        ],
+        "mechanic": "ATTACK_OPTION",
+        "group": "A",
+        "why": "canonical ability identity + structured weapon descriptor/relations",
         "canonicalWeapons": {
           "before": 16,
           "after": 16,

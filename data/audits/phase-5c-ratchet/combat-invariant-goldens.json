@@ -1,0 +1,258 @@
+{
+  "schema": "phase-5c-combat-invariant-goldens/1",
+  "baselineCommit": "325c5ee8f298f5bf1959f5a70637c70fa6ef61eb",
+  "note": "Frozen outputs of the protected V2 combat engines (tests/helpers/phase-5c-combat-invariants.mjs) at the reviewed baseline. Ratchet-governed: the feat workstream may not change these values; a combat behavior change needs a separately approved baseline update.",
+  "classificationLegend": {
+    "PRESERVED_BASELINE_BEHAVIOR": "Freezes the protected engines' output at the reviewed baseline to detect drift. NOT a rules-correctness certification.",
+    "SOURCE_CITED_CORRECT": "Value confirmed against a cited published source or an approved project ruling (requires sourceOrRuling).",
+    "KNOWN_DEFECT": "Value is a confirmed defect, frozen only so that its correction is explicit (requires defectRef). An approved, source-backed correction updates it through goldenUpdates with failure-first evidence."
+  },
+  "invariants": {
+    "attackNoFeatRanged": 7,
+    "attackNoFeatMelee": 7,
+    "damageBonusNoFeatMelee": 4,
+    "damageBonusNoFeatRanged": 2,
+    "damageFormulaNoFeatMelee": "2d6 + 4",
+    "extraWeaponDice": " + 1d6",
+    "dieStepUp": "2d8",
+    "dieStepDown": "2d4",
+    "rapidShotAttack": 5,
+    "rapidShotFormula": "3d6 + 1d6 + 2",
+    "martialArtsIIUnarmedFormula": "1d6 + 4",
+    "criticalMultiplierMelee": 2,
+    "criticalMultiplierRanged": 2,
+    "stackCompetenceHighestOnly": 3,
+    "stackDodgeStacks": 2,
+    "stackUntypedStacks": 3,
+    "stackCircumstanceSameSource": 2,
+    "stackCircumstanceDifferentSource": 4,
+    "stackForceHighestOnly": 4,
+    "defensePassiveRegistered": [
+      "defense.reflex:competence:2",
+      "defense.reflex:dodge:1",
+      "defense.reflex:dodge:1"
+    ],
+    "defensePassiveReflexTotal": 4,
+    "targetedAreaSelected": {
+      "amount": 25,
+      "targetedAreaApplied": true,
+      "evasionNegated": false
+    },
+    "targetedAreaReapplyRefused": {
+      "amount": 25,
+      "targetedAreaApplied": true,
+      "evasionNegated": false
+    },
+    "targetedAreaOtherTarget": {
+      "amount": 20,
+      "targetedAreaApplied": false,
+      "evasionNegated": false
+    },
+    "targetedAreaThenImprovedEvasionHit": {
+      "amount": 12,
+      "targetedAreaApplied": true,
+      "evasionNegated": false
+    },
+    "areaMissImprovedEvasion": {
+      "amount": 0,
+      "targetedAreaApplied": false,
+      "evasionNegated": true
+    },
+    "areaMissNoEvasionPacketRulesOnly": {
+      "amount": 20,
+      "targetedAreaApplied": false,
+      "evasionNegated": false
+    },
+    "attackOptionDedupeById": 1,
+    "actionTurnStart": {
+      "remaining": {
+        "standard": 1,
+        "move": 1,
+        "swift": 1
+      },
+      "degraded": {
+        "standard": 0,
+        "move": 0,
+        "swift": 0
+      },
+      "fullRoundUsed": false
+    },
+    "actionCosts": {
+      "standard": {
+        "standard": 1
+      },
+      "move": {
+        "move": 1
+      },
+      "swift": {
+        "swift": 1
+      },
+      "full-round": {
+        "fullRound": true,
+        "standard": 1,
+        "move": 1,
+        "swift": 1
+      },
+      "free": {},
+      "reaction": {}
+    },
+    "actionAfterStandard": {
+      "allowed": true,
+      "turnState": {
+        "remaining": {
+          "standard": 0,
+          "move": 1,
+          "swift": 1
+        },
+        "degraded": {
+          "standard": 0,
+          "move": 0,
+          "swift": 0
+        },
+        "fullRoundUsed": false
+      },
+      "violations": [],
+      "consumed": {
+        "standard": 1,
+        "move": 0,
+        "swift": 0
+      }
+    },
+    "actionAfterFullRound": {
+      "allowed": true,
+      "turnState": {
+        "remaining": {
+          "standard": 0,
+          "move": 0,
+          "swift": 0
+        },
+        "degraded": {
+          "standard": 0,
+          "move": 0,
+          "swift": 0
+        },
+        "fullRoundUsed": true
+      },
+      "violations": [],
+      "consumed": {
+        "standard": 1,
+        "move": 1,
+        "swift": 1
+      }
+    },
+    "rageBaseUses": 1,
+    "rageDurationCon0": 5
+  },
+  "classification": {
+    "attackNoFeatRanged": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "attackNoFeatMelee": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "damageBonusNoFeatMelee": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "damageBonusNoFeatRanged": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "damageFormulaNoFeatMelee": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "extraWeaponDice": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "dieStepUp": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "dieStepDown": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "rapidShotAttack": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "rapidShotFormula": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "martialArtsIIUnarmedFormula": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "criticalMultiplierMelee": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR",
+      "note": "Standing project note: SWSE has no D&D-style critical confirmation (multiplier only). The multiplier value itself is preserved baseline behavior, not certified here."
+    },
+    "criticalMultiplierRanged": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR",
+      "note": "Standing project note: SWSE has no D&D-style critical confirmation (multiplier only). The multiplier value itself is preserved baseline behavior, not certified here."
+    },
+    "stackCompetenceHighestOnly": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "stackDodgeStacks": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "stackUntypedStacks": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "stackCircumstanceSameSource": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "stackCircumstanceDifferentSource": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "stackForceHighestOnly": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "defensePassiveRegistered": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "defensePassiveReflexTotal": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "targetedAreaSelected": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR",
+      "note": "Targeted Area is SOURCE_VERIFICATION_REQUIRED (docs/audits/feat-normalization-owner-decisions.md; Unknown Regions p.28). Frozen to detect drift, not certified."
+    },
+    "targetedAreaReapplyRefused": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR",
+      "note": "Targeted Area is SOURCE_VERIFICATION_REQUIRED (docs/audits/feat-normalization-owner-decisions.md; Unknown Regions p.28). Frozen to detect drift, not certified."
+    },
+    "targetedAreaOtherTarget": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR",
+      "note": "Targeted Area is SOURCE_VERIFICATION_REQUIRED (docs/audits/feat-normalization-owner-decisions.md; Unknown Regions p.28). Frozen to detect drift, not certified."
+    },
+    "targetedAreaThenImprovedEvasionHit": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR",
+      "note": "Targeted Area is SOURCE_VERIFICATION_REQUIRED (docs/audits/feat-normalization-owner-decisions.md; Unknown Regions p.28). Frozen to detect drift, not certified."
+    },
+    "areaMissImprovedEvasion": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "areaMissNoEvasionPacketRulesOnly": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "attackOptionDedupeById": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "actionTurnStart": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "actionCosts": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "actionAfterStandard": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "actionAfterFullRound": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "rageBaseUses": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    },
+    "rageDurationCon0": {
+      "status": "PRESERVED_BASELINE_BEHAVIOR"
+    }
+  },
+  "goldenUpdates": [],
+  "goldenUpdatePolicy": "Append-only. A changed invariant value requires a record {invariant, from, to, approvalRef, approvedBy, sourceOrRuling, failureFirstTest}; from/to must equal the base and head values exactly and failureFirstTest must exist. Enforced by tools/phase-5c-ratchet/protected-contracts.mjs (goldenUpdateProblems) and by the Layer C test."
+}

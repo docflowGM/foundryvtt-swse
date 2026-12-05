@@ -158,10 +158,12 @@ export class RageEngine {
     if (!this.hasRageTrait(actor)) return 0;
     let uses = RAGE_BASE_USES;
     for (const item of getRuleItems(actor)) {
-      for (const rule of getRules(item)) {
-        if (rule.type === "RAGE_USES_BONUS") uses += Number(rule.value ?? 0) || 0;
-      }
-      if (itemName(item) === "extra rage" && !getRules(item).some(rule => rule.type === "RAGE_USES_BONUS")) uses += 1;
+      // Phase 5C-M1B-2a: one item instance contributes one RAGE_USES_BONUS (approved ruling: +1 per legitimate selection, no
+      // duplicate contribution within one instance). Repeated rules on the same item (pack rule + legacy hook append already
+      // stamped on world data) are the same effect, so the item's single largest value is counted; separate items still stack.
+      const values = getRules(item).filter(rule => rule.type === "RAGE_USES_BONUS").map(rule => Number(rule.value ?? 0) || 0);
+      if (values.length) uses += Math.max(...values);
+      else if (itemName(item) === "extra rage") uses += 1;
     }
     return Math.max(0, uses);
   }

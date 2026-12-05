@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildFeatNormalizationDiff } from './helpers/feat-normalization-diff.mjs';
+import { checkPopulation } from './helpers/feat-normalization-population.mjs';
 import { classifyFeat, loadRuntimeConsumerText, consumerPattern, hookOnlyCoverage, renderSemanticMarkdown, renderOwnerDecisionMarkdown } from './helpers/feat-semantic-reconcile.mjs';
 // PKG-E2 / F-FEA-003 second pass: semantic reconciliation of the 93 differing feats (owner ruling on AUD-RQ-FEA-003). Classifies and cites; never changes a
 // representation or decides a rule. `--write` regenerates the two reports under docs/audits/.
@@ -21,7 +22,8 @@ for (const [f, md] of docs) {
   assert.equal(fs.readFileSync(p, 'utf8'), md, `docs/audits/${f} is stale: run node tests/feat-semantic-reconciliation.test.mjs --write`);
 }
 const n = (c) => results.filter((r) => r.cls === c).length;
-assert.equal(results.length, 93, 'every raw difference is classified exactly once');
+assert.equal(results.length, rep.diverge.length, 'every raw difference is classified exactly once');
+checkPopulation(assert, results.map((r) => r.name), 'semantic reconciliation');
 assert.ok(results.every((r) => r.canonicalId), 'every differing feat has a certified canonical identity');
 // Ceilings measured on the committed tree; they may only go down as the owner resolves questions.
 assert.ok(n('MECHANICAL_CONFLICT') + n('SOURCE_VERIFICATION_REQUIRED') <= 28, 'open mechanical questions may only decrease');

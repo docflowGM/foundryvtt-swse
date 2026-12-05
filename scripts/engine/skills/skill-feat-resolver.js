@@ -12,6 +12,7 @@ import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { canonicalFeatIdentity, canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
 
 const SKILL_ALIASES = Object.freeze({
   acrobatics: 'acrobatics',
@@ -269,13 +270,22 @@ export class SkillFeatResolver {
   static getSkillCheckBonuses(actor, skillKey, context = {}) {
     const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
     const bonuses = [];
+    // Lifecycle (Phase 5C): a feat identity that carries a TEAM_FEAT_SKILL_BONUS rule for this skill already includes the printed base +3, so a
+    // legacy embedded copy of the same feat (static +3 competence, pre-scaling shape) must not add it a second time.
+    const scaledTeam = this.collectTeamFeatSkillRules(actor, normalizedSkill);
+    const scaledTeamIdentities = new Set(scaledTeam.map(r => r.featIdentity));
+    const scaledTeamSlugs = new Set(scaledTeam.map(r => r.featSlug));
 
     for (const item of this.getSkillItems(actor)) {
       const rules = item?.system?.abilityMeta?.skillCheckBonuses;
       if (!Array.isArray(rules)) continue;
+      // An item without a canonical identity (pre-canonical legacy copy) is the same feat as a canonical instance with the same slug.
+      const supersededByTeamRule = item?.type === 'feat' && (scaledTeamIdentities.has(this.featIdentity(item))
+        || (!canonicalFeatIdentity(item) && scaledTeamSlugs.has(this.featSlug(item))));
 
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        if (supersededByTeamRule && rule.type === 'competence') continue;
         if (!this._ruleMatchesContext(rule, context, item)) continue;
 
         const value = this._resolveRuleValue(actor, rule);
@@ -293,10 +303,75 @@ export class SkillFeatResolver {
       }
     }
 
+    // Galaxy at War Team Feats (TEAM_FEAT_SKILL_BONUS rules): +baseValue, +perMatchingAllyWithinRange per other ally within rangeSquares who
+    // has the same feat, capped at maxValue. The ally count is player-declared through the skill roll's prompt (TeamFeatRuntime); it is not
+    // positionally verified.
+    for (const bonus of this.buildTeamFeatBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
+
     return {
       total: bonuses.reduce((sum, bonus) => sum + Number(bonus.value || 0), 0),
       bonuses
     };
+  }
+
+  /** Feat identity for duplicate-grant control: the canonical identityKey, else the item name (legacy/homebrew copies). */
+  static featIdentity(item) {
+    return canonicalFeatIdentity(item) ?? `slug:${this.featSlug(item)}`;
+  }
+
+  static featSlug(item) {
+    return String(canonicalFeatSlug(item) ?? String(item?.name ?? '').replace(/\([^)]*\)/g, '')).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
+  static collectTeamFeatSkillRules(actor, skillKey = null) {
+    const rules = [];
+    const seen = new Set();
+    for (const item of this.getSkillItems(actor)) {
+      if (item?.type !== 'feat') continue;
+      const featIdentity = this.featIdentity(item);
+      for (const rule of Array.isArray(item?.system?.abilityMeta?.rules) ? item.system.abilityMeta.rules : []) {
+        if (rule?.type !== 'TEAM_FEAT_SKILL_BONUS') continue;
+        if (skillKey && !this._ruleMatchesSkill(rule, skillKey)) continue;
+        // A non-repeatable feat counts once: duplicate embedded copies of the same identity grant the scaling bonus once.
+        const featSlug = this.featSlug(item);
+        const key = `${canonicalFeatIdentity(item) ? featIdentity : `slug:${featSlug}`}|${rule.id ?? ''}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rules.push({ ...rule, sourceId: item.id, sourceName: item.name, featIdentity, featSlug });
+      }
+    }
+    return rules;
+  }
+
+  /** Keys under which a team rule's declared ally count is stored; the roll prompt writes with these same keys. */
+  static teamFeatCountKeys(rule) {
+    return [rule.id, rule.sourceId, rule.sourceName, rule.label].map(compactKey).filter(Boolean);
+  }
+
+  static teamFeatAllyCount(rule, context = {}) {
+    const counts = context.teamFeatAllyCounts ?? {};
+    for (const key of this.teamFeatCountKeys(rule)) {
+      if (Object.prototype.hasOwnProperty.call(counts, key)) return Math.max(0, Math.floor(Number(counts[key]) || 0));
+    }
+    return Math.max(0, Math.floor(Number(context.teamFeatAllyCount) || 0));
+  }
+
+  static buildTeamFeatBonuses(actor, skillKey, context = {}) {
+    return this.collectTeamFeatSkillRules(actor, skillKey).map(rule => {
+      const allyCount = this.teamFeatAllyCount(rule, context);
+      const value = Math.min(Number(rule.maxValue), Number(rule.baseValue) + allyCount * Number(rule.perMatchingAllyWithinRange));
+      return {
+        id: rule.id,
+        sourceId: rule.sourceId,
+        sourceName: rule.sourceName,
+        type: rule.bonusType,
+        value,
+        allyCount,
+        allyCountSource: 'player-declared',
+        description: `${rule.sourceName}: +${value} ${rule.bonusType} (${allyCount} matching allies within ${rule.rangeSquares} squares, declared)`,
+        rule
+      };
+    });
   }
 
   static getSkillRerollOptions(actor, skillKey, context = {}) {
@@ -324,7 +399,21 @@ export class SkillFeatResolver {
       }
     }
 
+    // "Whenever you reroll <skill>, always keep the better result" (skillRerollOutcomeUpgrades): upgrades a reroll the actor already has;
+    // it never grants one. Applies to the reroll options offered here.
+    const upgrade = this._rerollOutcomeUpgrade(actor, normalizedSkill);
+    if (upgrade) for (const option of options) if (option.outcome !== 'keepBetter') { option.outcome = 'keepBetter'; option.outcomeUpgradedBy = upgrade; }
+
     return options;
+  }
+
+  static _rerollOutcomeUpgrade(actor, skillKey) {
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.skillRerollOutcomeUpgrades;
+      if (!Array.isArray(rules)) continue;
+      if (rules.some(rule => this._ruleMatchesSkill(rule, skillKey) && this._normalizeOutcome(rule.outcome) === 'keepBetter')) return item.name;
+    }
+    return null;
   }
 
   static resolveSkillUseSubstitution(actor, skillUse = {}, currentSkillKey = null, context = {}) {

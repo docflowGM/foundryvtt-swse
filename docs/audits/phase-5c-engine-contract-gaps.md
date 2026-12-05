@@ -1,0 +1,667 @@
+# Phase 5C — Engine contract gaps (append-only register)
+
+Owner directive (2026-12-04, immutable V2 combat contract ratchet §7): when a published feat needs behavior an existing V2 contract cannot
+express, the feat workstream documents the gap and **stops that mechanic** until the owner approves the smallest extension to the owning
+domain (coordinated with the general architectural workstream). No sentinels, hidden flags, invented predicates or arbitrary constants.
+Status of every open entry: `ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED`. Resolutions are appended below the original entry, never
+overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this register is for engine-contract capability only.
+
+## ECG-002 — Point-Blank Shot: typed attack contribution has no sanctioned reader (registered 2026-12-04)
+- **Feat / source:** Point-Blank Shot, Core Rulebook (feat entry): +1 attack and +1 damage with ranged attacks against targets within point-blank range.
+- **Owning contract:** roll-path modifier reader `collectModifierRollBonuses` (`combat-option-resolver.js`, protected).
+- **What the contract can express:** a roll-path attack modifier (`attack` / `attack.bonus`) is applied only when it carries the predicate
+  `attack.weapon-matches-selected-choice` (Weapon Focus shape). PBS's attack modifier is not a selected-choice bonus, so the reader skips it. The
+  only other reader, the PASSIVE/STATE attack loop in `resolveAttackBonus`, is retired (requires `allowLegacyStateAttackBonus`, set by no shipped
+  feat); reviving it is forbidden by ratchet §6.6. Adding the selected-choice predicate would be an invented predicate.
+- **Current execution:** the attack +1 is applied once, by the name-keyed `ScopedCombatFeatResolver` branch (feat-side). Result is correct; the
+  representation is not typed. The damage +1 is typed and applied by the pool (M1B-1).
+- **Smallest proposed extension (for approval, not implemented):** let `collectModifierRollBonuses` read roll-path attack modifiers whose predicates
+  are all evaluated by `modifierAppliesToWeaponRoll` (not only the selected-choice shape), emitting them as typed `attackContributions`, after which
+  the PBS name-keyed attack fallback is gated exactly like its damage branch. Risk: 102 shipped attack modifiers lack the selected-choice predicate
+  (validator report); each would start applying, so this needs a per-feat duplicate-application audit first.
+- **Status:** `ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED`. PBS attack stays name-keyed until then; PBS is not certified for attack.
+
+## ECG-001 — Power Attack: attack-option slider bounded by base attack bonus (registered 2026-12-04)
+- **Feat / source:** Power Attack, Saga Edition Core Rulebook p.87 (OCR in `reference/sourcebooks`; printed-page confirmation owed). Approved
+  ruling (M1 spec §0): the penalty you choose may not exceed your base attack bonus; two-handed scaling, duration and the no-bonus-damage-versus-
+  objects/vehicles clause are kept.
+- **Owning contract:** `CombatOptionResolver` `ATTACK_OPTION` slider (`combat-option-resolver.js` `hydrateOption`), a protected file.
+- **What the contract can express:** a slider maximum is `min(BAB, Number(max ?? maximum ?? 5))`, and when no `max` is declared the resolver
+  default `DEFAULT_ATTACK_OPTIONS.powerAttack.max = 5` is merged in. A finite `max` is therefore always a fixed cap.
+- **Why no feat-side projection is faithful:** "up to BAB" with no fixed cap needs either (a) a non-numeric `max` (for example `"BAB"`), which
+  only works because `Number("BAB")` is `NaN` and the resolver falls back to BAB on a non-finite value — an undocumented sentinel, rejected
+  by the ratchet validator; (b) an arbitrary large constant (`99`, as the orphan hook uses), forbidden; or (c) `max: 20` as the highest BAB,
+  which is a rules assumption about level caps that the feat workstream may not make. Removing `max` from the pack row does not help: the
+  resolver default of 5 is merged in.
+- **Existing consumers checked:** `core-attack-option-runtime-patches.js` applies the two-handed and object/vehicle clauses as middleware (baseline
+  debt, frozen); it does not touch the slider bound. No other reader understands a BAB bound (`maxBound` is read by nothing).
+- **Smallest proposed extension (for approval, not implemented):** in `hydrateOption`, accept a declared numeric-free bound
+  `maxBound: "baseAttackBonus"` (sole allowed value) meaning `max = BAB`, and drop the published value 5 from `DEFAULT_ATTACK_OPTIONS.powerAttack`
+  so the cap comes only from the feat declaration. Melee Defense keeps its declared `max: 5` (≤ BAB). Regression tests: BAB 12 → 12; BAB 3 → 3;
+  Melee Defense BAB 12 → 5; unknown `maxBound` value rejected; no slider anywhere gains an implicit 5. Compatibility: Power Blast (`max 99`) is
+  unaffected; the change touches one protected function and one default, so it needs a ratchet baseline update by the general workstream.
+- **Executable evidence:** `tests/feat-m1b-power-attack-contract-gap.test.mjs` runs the real resolver: shipped record BAB 12 → 5; no declared max → 5;
+  `max: "BAB"` → 12 only via the NaN fallback; `max: 99` → 12; `maxBound` ignored → 5. Layer B rejects the sentinel and `maxBound`.
+- **Current behavior (unchanged):** BAB 12 character is offered a slider capped at 5. **Status:** `ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED`.
+
+## Resolution record — ECG-001 (owner ruling 2026-12-04; original entry above preserved unchanged)
+- **Ruling: APPROVED.** The smallest targeted CombatOptionResolver extension supporting a BAB-dependent maximum, through an explicit, validated
+  contract such as `maxBound: "baseAttackBonus"`, interpreted directly by the consumer. No NaN sentinels, undocumented fallbacks or arbitrary
+  numeric maximums.
+- **Ownership:** the general architectural workstream implements the protected change. The feat workstream supplies the failure-first specification
+  (`tests/contract-gap-specs/ecg-001-power-attack-max-bound.spec.mjs`, run outside the rolling suite until the change lands) covering Power Attack,
+  Melee Defense, the other attack-option sliders and every affected default.
+- **Baseline:** the ratchet baseline advances only after that correction passes, through the reviewed baseline-update path.
+- **Feat-side follow-up once available:** declare `maxBound` on the canonical Power Attack record, add `maxBound` to Layer B through the resolver's own
+  read-set, certify the declaration, flip `tests/feat-m1b-power-attack-contract-gap.test.mjs` and authority-trace pin #4.
+- **Status:** APPROVED — AWAITING GENERAL-WORKSTREAM IMPLEMENTATION. Power Attack remains NOT implemented (cap 5 at BAB ≥ 5).
+
+## Resolution record — ECG-002 (owner ruling 2026-12-04; original entry above preserved unchanged)
+- **Ruling: APPROVED IN PRINCIPLE, IMPLEMENTATION GATED.** The canonical typed attack contribution should become authoritative for Point-Blank Shot.
+  Do not broadly enable previously unread attack modifiers without a complete effect-level audit; then propose the smallest safe consumer change through
+  the general architectural workstream using the existing predicate and modifier machinery, with coverage of the affected declarations and proof of no
+  duplicate bonuses. The name-keyed PBS attack path may remain only while it is the sole correct execution path.
+- **Audit (complete, evidence only):** `docs/audits/feat-ecg002-attack-modifier-audit.md` (tool + JSON + pin test). Scope: all 131 shipped modifiers on
+  `attack`/`attack.bonus` without the selected-choice predicate, across every pack, because the roll path reads every actor item. 128 are `enabled:false`
+  and 2 carry predicates `modifierAppliesToWeaponRoll` does not evaluate; all 130 stay skipped under the proposed extension. Exactly one would start
+  applying, Point-Blank Shot, and the real resolver shows it would duplicate the name-keyed +1. This corrects the earlier "102 might begin applying".
+- **Smallest safe consumer change (proposal for the general workstream):** in `collectModifierRollBonuses`, read an enabled, non-zero roll-path attack
+  modifier whose predicates are all evaluated by `modifierAppliesToWeaponRoll` (unknown predicates keep the existing default of false), emitting it as a
+  typed `attackContributions` entry (so it stacks through the existing pass in `resolveAttackBonus`) rather than as the flat `attackBonus`. In the same
+  change (or immediately after, before release) the feat workstream gates the PBS name-keyed attack branch exactly like its damage branch. Proof
+  obligations: the audit pin (one WOULD_APPLY row) still holds; PBS attack delta stays +1 within point-blank, 0 outside, 0 for melee; Layer C goldens
+  unchanged; Weapon Focus (selected-choice) unchanged.
+- **Status:** AUDIT COMPLETE — AWAITING GENERAL-WORKSTREAM CONSUMER CHANGE. PBS attack is mechanically correct (+1, single applicator) through the
+  historical name-keyed path; typed-authority convergence is NOT achieved.
+
+## Related owner rulings recorded 2026-12-04
+- **RageEngine:** protect its public mechanical contract and resource invariants once the Extra Rage correction (M1B-2a) is accepted: one
+  contribution per legitimate selection, no duplicate within an instance, no new Rage calculator. Until acceptance it stays in
+  `outOfScopeAuthorities`; adding it to the protected inventory is a reviewed baseline update, not a feat-branch edit.
+- **Ratchet governance:** CODEOWNERS recommendations plus required-review protections; enforcement must not depend exclusively on branch names;
+  protected-baseline changes require explicit review by the general architectural authority; goldens must distinguish correct invariants from
+  preserved existing behavior, and an approved, source-backed correction may update a golden with failure-first evidence.
+
+## Status — implementation correctness vs. architectural convergence (tracked separately)
+| Package | Mechanical correctness (offline) | Architectural convergence | Blocker |
+| --- | --- | --- | --- |
+| M1B-1 PBS damage | IMPLEMENTED, OFFLINE_TESTED (+1, single applicator) | CONVERGED (typed damage pool is sole applicator for data-driven records) | — |
+| M1B-1 PBS attack | CORRECT (+1 via historical name-keyed path) | NOT CONVERGED | ECG-002 |
+| M1B-2a Extra Rage | IMPLEMENTED, OFFLINE_TESTED (+1 per selection) | CONVERGED (declared RAGE_USES_BONUS read by RageEngine); FOUNDRY_TEST_REQUIRED for hook timing | — |
+| M1B-2b Power Attack | **NOT IMPLEMENTED** (slider capped at 5 for BAB > 5) | NOT CONVERGED | ECG-001 |
+
+## ECG-001 specification delivered (2026-12-04)
+- `tests/contract-gap-specs/ecg-001-power-attack-max-bound.spec.mjs`: failure-first spec for the general workstream. It covers Power Attack
+  with `maxBound` (BAB 1–20, BAB 0 disabled, value clamping), the Power Attack default (no implicit 5), unknown bound values (never widen),
+  unaffected sliders (Melee Defense declared/default 5, Power Blast) and the feat-side Layer B follow-up.
+- `tests/feat-ecg001-spec-is-failure-first.test.mjs` (rolling suite) pins that the spec fails today, exactly at "Power Attack maxBound:
+  BAB 12 => 12".
+- Observation only (no ruling requested or implied): Power Blast ships `max: 99`, the arbitrary-constant form Layer B rejects for new
+  certifications. It is outside ECG-001, and the spec pins its current behavior. Its printed cap has not been assessed in this workstream.
+
+## ECG-003 — "species" bonus type has no ModifierType (Thick Skin; Scion of Dorin)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (raised 2026-12-04, M1C). No data or engine change made.
+- **Feature / source:** Thick Skin, Rebellion Era Campaign Guide p.36. The certified shape in `data/canonical/feats.json` is "+2 species bonus
+  to Fortitude Defense" (Trandoshan prerequisite). Scion of Dorin also ships a `type: "species"` Fortitude modifier (+5); it was not
+  source-reviewed in this batch.
+- **Confirmed behavior (offline, real engines):** Thick Skin gives exactly +2 Fortitude, once, through PassiveAdapter → ModifierEngine →
+  DefenseCalculator (`tests/feat-m1c-passive-defense-family.test.mjs`). The value and target match the printed rule.
+- **Gap:** `ModifierType` (protected `ModifierTypes.js`) has no `species` member; `species` exists only as a `ModifierSource`. Thick Skin
+  therefore ships `untyped` (stacks with everything). Scion of Dorin ships the non-vocabulary `species`, which `getStackingRule` treats as the
+  `'stack'` fallback, so it behaves the same. Layer B already rejects Scion of Dorin's declaration ("not a ModifierType").
+- **Why blocked:** typing the bonus faithfully needs a new ModifierType and a stacking rule. Both are protected V2 contract changes, and the
+  stacking semantics of species bonuses are a rules question this workstream may not settle.
+- **Options (no recommendation):** (a) leave both untyped/stacking (current behavior); (b) add `ModifierType.SPECIES` with a stacking rule the
+  owner specifies, then retype both records feat-side.
+- **Impact:** Thick Skin is not added to the certified registry; it is mechanically correct in value but not certified for bonus type.
+  Behavior differs only when an actor has two species-typed bonuses to the same defense.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+## ECG-004 — Attack options have no exclusivity / non-stacking contract (Rapid Shot, Deadeye, Burst Fire, Rapid Strike, Mighty Swing)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (raised 2026-12-04, M1C). Its rules meaning is AUD-RQ-FEA-005 (DEFERRED_RULES_REVIEW).
+- **Evidence:** `CombatOptionResolver` sums every selected option's `attackModifier`, `damageDiceStepBonus` and `damageExtraWeaponDice`. Its
+  attack-option read-set has no field for exclusion or for highest-only extra damage. Probes: Rapid Shot + Deadeye gives +2d6, and Rapid
+  Shot + Burst Fire gives -7 and +3d6. Print says the extra damage does not stack.
+- **Why blocked:** any declaration would need a field the resolver does not read (Layer B rejects it), and the intended semantics need a
+  rules ruling first.
+- **Impact:** the individual options are correct and pinned. Combined use is not certified. No change made.
+- ECG-004 owner note (2026-12-04): preliminary preference for non-stacking extra damage over mutual exclusion; not yet a ruling (see
+  AUD-RQ-FEA-005). ECG-003 owner note: verify the published bonus-type and stacking semantics before any ModifierTypes change.
+
+## Resolution record — ECG-004 (owner ruling 2026-12-05; original entry preserved)
+- Rules meaning settled by AUD-RQ-FEA-005: in a non-stacking group, the greatest applicable extra-weapon-dice contribution applies. Penalties,
+  ammunition, aim, action costs and weapon-mode eligibility are unchanged; the feats are not made mutually exclusive.
+- **Owner:** the general architectural workstream implements an approved CombatOptionResolver contract extension (e.g. a declared non-stacking
+  group key read by the resolver). The feat workstream then declares the group on the canonical records.
+- **Spec:** `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs` (failure-first, outside the rolling runner) and its guard
+  `tests/feat-ecg004-spec-is-failure-first.test.mjs`.
+- **Status:** APPROVED — AWAITING GENERAL-WORKSTREAM IMPLEMENTATION.
+
+## Resolution record — ECG-003 (owner ruling 2026-12-05; original entry preserved)
+- **Approved direction:** preserve the printed `species` bonus descriptor by adding `species` as a typed modifier category (distinct from
+  `ModifierSource.SPECIES`). It goes through the general architectural workstream, subject to verifying how the canonical stacking authority
+  represents "same-descriptor bonuses do not stack" (dodge and qualifying circumstance bonuses excepted). The feat workstream does not touch
+  ModifierTypes or ModifierEngine.
+- **Sources confirmed by the owner:** Thick Skin (Rebellion Era Campaign Guide p.36): +2 species bonus to Fortitude, unconditional. Scion of Dorin
+  (p.35): +5 species bonus to Fortitude **against natural hazards only**. It must not be a permanent +5 Fortitude.
+- **Before integration:** audit every species-bonus consumer for double application or wrong stacking. Evidence:
+  `docs/audits/feat-ecg003-species-bonus-consumers.md`.
+- **Status:** APPROVED IN PRINCIPLE — AWAITING GENERAL-WORKSTREAM IMPLEMENTATION.
+
+## ECG-005 — Same-choice duplicates of a repeatable choice feat stack in calculation (Weapon Focus)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED for the protected consumer change (the rule itself was ruled 2026-12-05).
+  Execution/lifecycle defect; the Weapon Focus certification is limited to validly acquired, non-duplicate selections.
+- **Rule (owner ruling 2026-12-05, Core Rulebook p.89):** Weapon Focus repeats only for different weapons or groups, and the benefits do
+  not stack. Acquisition legality and calculation correctness are separate duties: a benefit that cannot be acquired twice must not be
+  applied twice when duplicate records reach the engine.
+- **Evidence (offline, real resolver + production middleware):**
+  - Two Weapon Focus (Pistols) records give +2. A data-driven record plus a legacy copy of the same choice also gives +2.
+  - Different selections are independent (correct).
+  - Acquisition rejects the duplicate (`FeatChoiceResolver.isDuplicateChoice`), but a GM grant, an import or unexpected item state bypasses it.
+- **Feat-side investigation (no sanctioned path):**
+  - `collectModifierRollBonuses` (protected) runs per item and adds a flat `attackBonus`. The fields it reads are enabled, predicates,
+    value, target, description, type and priority; none can deduplicate across items, and an untyped attack bonus is not routed through
+    typed stacking.
+  - Correcting it from the feat side would need one of three things, none of them allowed:
+    - **A new middleware registration:** forbidden by the ratchet.
+    - **Feat-specific arithmetic in an existing feat middleware (subtracting the excess):** forbidden; it is a feat-specific branch in combat math.
+    - **A normalization hook that disables duplicate items' modifiers:** this mutates actor data instead of fixing the contribution boundary, and it misses records that already exist.
+  - Changing global untyped stacking is excluded by the ruling.
+- **Proposed smallest consumer change (general workstream):** at the roll-path modifier reader, deduplicate contributions carrying
+  `attack.weapon-matches-selected-choice` by (canonical feat identity, canonical selected-choice key). The legacy
+  `ScopedCombatFeatResolver` Weapon Focus branch takes part in the same dedupe, so a data-driven record and a legacy copy of the same choice
+  give +1. Untyped stacking elsewhere is unchanged.
+- **Spec:** `tests/contract-gap-specs/ecg-005-weapon-focus-same-choice-non-stacking.spec.mjs` (failure-first) and its guard
+  `tests/feat-ecg005-spec-is-failure-first.test.mjs`.
+- **Audit candidates (not probed in this batch):** Skill Focus is the other repeatable choice feat with a numeric benefit (+5). It is read by a
+  different consumer (its shipped modifier has no target) and needs the same same-choice check before certification.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-006 — Second Wind max-use calculation has no nonheroic input (Extra Second Wind) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/SecondWindRules.js`). Technical defect against an
+  established printed rule; no rules adjudication requested.
+- **Rule (Saga Edition Core Rulebook p.85, canonicalRulesShape):**
+  - +1 Second Wind per day per selection, and the once-per-encounter limit is kept.
+  - "A nonheroic character taking this feat for the first time gains one second wind per day."
+  - Repeatable; each selection adds another daily Second Wind.
+- **Evidence (offline, real resolver):**
+  - `MetaResourceFeatResolver.getSecondWindRules` returns `extraUseMultiplier` 1 per copy.
+  - `SecondWindRules.calculateMaxUses(conMod, fortClassBonus, featRules, hasToughAsNails)` returns base + base × multiplier. It has no
+    heroic or nonheroic input.
+  - Heroic results are correct: 1 / 2 / 3 uses for 0 / 1 / 2 copies; the encounter cap is retained; with the Tough as Nails talent the
+    result is 3.
+  - A nonheroic actor with one copy gets 2 uses; the printed rule gives 1. `canUseSecondWind` does let that actor use Second Wind once it
+    has the feat, which is correct.
+- **Why not feat-side:** the fix needs two things, and neither is allowed:
+  - **A heroic/nonheroic classification in the resolver.** `SecondWindRules.canUseSecondWind` already owns that classification, so this
+    would create a parallel predicate.
+  - **A new rule field meaning "the first selection grants eligibility only".** That would be a schema extension: a new contract.
+- **Proposed smallest change (general workstream):** let `calculateMaxUses` (or its three callers, through `readInputs`) know whether the
+  actor is nonheroic. For a nonheroic actor, the first `EXTRA_DAILY_USE_MULTIPLIER` selection grants one daily use and does not add one.
+  All three callers must agree: damage-condition-orchestration apply, damage-condition-orchestration reset, and the progression mannequin.
+- **Spec:** `tests/contract-gap-specs/ecg-006-extra-second-wind-nonheroic.spec.mjs` (failure-first; the expected values are the contract and
+  the call shape may follow the chosen fix site) plus its guard `tests/feat-ecg006-spec-is-failure-first.test.mjs`. The current behavior is
+  pinned in `tests/feat-m1c-resource-family.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## Resource family (M1C, 2026-12-05) — feat-side fixes and observations (not engine-contract gaps)
+- **Duplicate non-repeatable records:** Force Boon and Toughness are not repeatable. Progression blocks a second pick with "Already owned"
+  (`FeatEngine.repeatables`), but a duplicate record still doubled the benefit: +6 Force Points, and +2 HP per level.
+  - The feat-side resolvers are NOT protected: `MetaResourceFeatResolver.getForcePointMaxBonus` / `getHitPointMaxBonus` and
+    `ForcePointFeatRules.getForcePointMaxBonus`. They now count one contribution per feat identity. This applies the owner's
+    review-3 principle.
+  - A rolling test asserts that every pack carrier of a deduplicated rule type is non-repeatable.
+  - Runtime effect: an actor that already holds duplicate Toughness records gets a negative ledger delta on its next `ActorEngine.recomputeHP`.
+- **Extra Second Wind acquisition:** the feat is printed repeatable, but `FeatEngine.repeatables` omitted it, so the progression feat step
+  blocked a second selection as "Already owned". It is now added to the list, an established-rule fix.
+- **Strong in the Force context gate (observation):** the printed rule limits d8 Force Point dice to adjusting an attack roll, skill check or
+  ability check. The die-size path is not context-gated:
+  - `MetaResourceFeatResolver.getForcePointDieSize` ignores the context.
+  - The pack record carries no `appliesTo`.
+  - Both resolvers have a name fallback.
+  - The default `rollForcePoint` reason is `'boost'`, so adding a gate is not a safe drop-in: it would turn the common path to d6.
+  - No caller that rolls Force Point dice for a non-qualifying adjustment was identified statically. The behavior is pinned and the
+    certification is scoped. Follow-up: an owner-visible decision on which spend reasons qualify is needed before a gate can be added.
+
+## Resolution record — ECG-006 (owner ruling 2026-12-05; original entry above preserved unchanged)
+- **Ruling:** confirmed rules defect (Core Rulebook pp.85 and 146). A heroic character normally has one Second Wind per day; a nonheroic
+  character normally has none. The first Extra Second Wind selection gives a nonheroic character one use per day, and each further legal
+  selection adds one. The once-per-encounter limit is kept unless a separate rule explicitly changes it.
+
+  | Extra Second Wind selections | Heroic | Nonheroic |
+  | ---------------------------- | ------ | --------- |
+  | 0                            | 1      | 0         |
+  | 1                            | 2      | 1         |
+  | 2                            | 3      | 2         |
+  | 3                            | 4      | 3         |
+
+- **Approval:** APPROVED for a narrowly scoped correction by the **general architectural workstream**, which owns `SecondWindRules` and its
+  protected integration contracts. Heroic behavior is preserved.
+- **Requirements:**
+  1. Extend the existing Second Wind calculation with canonical heroic/nonheroic status.
+  2. Keep `calculateMaxUses`, `canUseSecondWind`, apply, reset and the progression preview consistent, derived from the same canonical
+     heroic-level information.
+  3. Do not decide heroic status from actor type alone: account for actual heroic levels and mixed heroic/nonheroic progression.
+  4. Keep the printed once-per-encounter rule.
+  5. Verify the optional web-enhancement mode separately. The ordinary feat's per-selection benefit must not be scaled by the alternate
+     base-use calculation.
+  6. Use the failure-first spec, expanded to the zero-feat nonheroic baseline and the relevant callers.
+  7. Advance the combat ratchet baseline only through the separately approved general-workstream procedure.
+- **Owner's two named limitations of the current `calculateMaxUses`:**
+  - It receives no heroic/nonheroic status.
+  - It enforces a minimum of one use, even for an actor that is not eligible.
+- **Spec expanded (feat workstream, 2026-12-05):** `tests/contract-gap-specs/ecg-006-extra-second-wind-nonheroic.spec.mjs` now covers:
+  - the full table above;
+  - mixed heroic/nonheroic progression on an `npc` actor (treated as heroic);
+  - a `character` actor with no heroic levels (treated as nonheroic);
+  - agreement between `canUseSecondWind` and the daily maximum;
+  - the encounter cap;
+  - web-enhancement heroic: base + 1 per selection.
+- **Unmet expectations today:**
+  - Nonheroic actors get 1 / 2 / 3 / 4 uses for 0–3 selections.
+  - A `character` actor with no heroic levels is treated as heroic, so `canUseSecondWind` allows its zero-selection Second Wind.
+  - Under the web-enhancement mode, one selection doubles the base (base 4 gives 8 instead of 5).
+  - Already satisfied: heroic counts, the mixed-progression profile, and `canUseSecondWind` for `npc` nonheroic actors.
+  - The guard `tests/feat-ecg006-spec-is-failure-first.test.mjs` pins the first unmet expectation (the nonheroic zero baseline).
+- **Status:** APPROVED — implementation pending (general workstream). Certification of Extra Second Wind stays PARTIAL (heroic, RAW base) until it lands.
+
+## Resource-family identity hardening (feat workstream, 2026-12-05, per owner review)
+- The non-repeatable dedupe in `MetaResourceFeatResolver` and `ForcePointFeatRules` now keys on the **canonical feat identityKey** through
+  the existing identity authority `scripts/utils/canonical-ability-identity.js` (new `canonicalFeatIdentity` and `distinctFeatInstances`).
+  No parallel identity registry was added.
+- Same-name feats from different publications stay distinct.
+- An item with no canonical identity (legacy or homebrew) falls back to its base name and is dropped when a canonical instance with the same
+  slug is present.
+- Covered in `tests/feat-m1c-resource-family.test.mjs`:
+  - a canonical record plus a legacy copy, in either order;
+  - two legacy copies;
+  - a synthetic second-publication identity;
+  - Force Boon: a canonical record plus a legacy copy.
+
+## Skill family (batch 1, 2026-12-05) — feat-side fixes and observations (not engine-contract gaps)
+
+Authority: `SkillFeatResolver` (`scripts/engine/skills/skill-feat-resolver.js`, not protected). The protected skill roll
+(`scripts/rolls/skills.js` lines 249/294) adds `getSkillCheckBonuses().total` to the check and offers `buildRerollChatOptions` buttons.
+Layer B now parses four skill contracts from those readers (`skill.checkBonus`, `skill.reroll`, `skill.rerollUpgrade`, `skill.teamBonus`).
+
+Feat-side corrections (Lane B, no protected file touched):
+- **Team feats (13, Galaxy at War): unchanged; only the static +3 is certified (PARTIAL).** The skill roll prompts for an ally count
+  (`TeamFeatRuntime.promptForTeamFeatAllyCounts`), but nothing turns that count into a bonus. The wrapper that would sum the scaled bonus
+  (`patchSkillCheckBonuses`) is never registered, and the shipped records carry no `TEAM_FEAT_SKILL_BONUS` rule; their data says "nearby-ally
+  scaling is manual/table-managed". **Blocked (Lane C), two coupled reasons:**
+  (a) adding the rule to the 13 pack records grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population from 93 to 106, because
+  `team-feat-normalization-hooks.js` is an orphan hook holding a different shape, and three tests pin that population as "may only go down
+  by owner ruling";
+  (b) folding the bonus into `SkillFeatResolver` creates a static import cycle (`team-feat-runtime-patches.js` imports the resolver), which
+  the architecture gate rejects (limit 0).
+  Owner decision needed on (a); (b) is then an engineering choice (move the team helpers, or register the existing wrapper).
+- **Veteran Spacer.** +2 on every Use Computer check (its "context" field is read by nothing) became +5, gated to the Astrogate application.
+- **Keep-better feats (Perfect Intuition, Perfect Swimmer, Flawless Pilot, Hunter's Instincts, Forest Stalker).** Each granted a free reroll
+  on every check; the printed benefit only improves a reroll the character already has. `skillRerollOutcomeUpgrades` previously had no
+  reader. It is now read by `getSkillRerollOptions`, and the free `skillRerolls` were removed.
+- **Instinctive Perception.** Also granted a free Perception reroll; removed. Its temporary-Force-Point rider still has no consumer
+  (convergence ledger next action).
+
+Observation, not registered as a gap: skill feat bonuses are summed untyped by the protected skill roll, so typed stacking (competence,
+circumstance) is not applied between skill sources. No certified batch-1 feat currently overlaps another source of the same type on the same
+skill, so no certified result is wrong today. The species-type case is already ECG-003. If a future batch certifies two same-type sources
+on one skill, register a gap then.
+
+## ECG-007 — Attack options cannot add "full heroic level instead of half" to damage (Advantageous Attack) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/combat-option-resolver.js`). Technical gap
+  against an established printed rule; no rules adjudication requested.
+- **Rule (The Force Unleashed Campaign Guide, Advantageous Attack; pack source text):** "When you make a successful attack against an enemy
+  who has not yet acted in combat, you add your full Heroic Level to damage rolls. Normal: Typically you add only one-half your Heroic
+  Level to damage rolls."
+- **Evidence (offline, real resolver):**
+  - The shipped option added `attackModifierFormula: "heroicLevel"` to the ATTACK roll when the target is slower. Wrong roll, wrong
+    condition, invented benefit. Batch 2a removed it (Lane B), so the feat is currently inert.
+  - The `damageModifierFormula` values the resolver handles are `value`, `halfLevel`, `halfLevelMinusOne`, `level`/`heroicLevel` (all
+    `actorLevel()`, which is total character level), and `context.*`. None yields heroicLevel - floor(heroicLevel/2), and none reads
+    heroic level from the authority the damage path uses (`level-split.js` `getHeroicLevel` / `getHalfHeroicLevel`).
+- **Why not feat-side:** composing two options (+level, -half) is impossible because passive values are fixed at +1, and the level basis
+  would still be total character level. A new formula is a contract extension.
+- **Proposed smallest change (general workstream):** one formula (for example `heroicLevelOverHalf`) in the resolver's damage formula
+  branch, computed from `getHeroicLevel` / `getHalfHeroicLevel` and contributing nothing where `getHalfLevelDamageBonus` contributes nothing
+  (vehicle weapons, excluded damage). Then the feat workstream re-declares Advantageous Attack with `requiresContextFlags:
+  ["targetHasNotActed"]`.
+- **Spec:** `tests/contract-gap-specs/ecg-007-full-heroic-level-damage.spec.mjs` (failure-first: heroic 6 => +3, heroic 5 => +3, nothing
+  when the target has acted, no attack bonus) and its guard `tests/feat-ecg007-spec-is-failure-first.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## Attack-option family, batch 2a (2026-12-05) — feat-side fixes and observations (not engine-contract gaps)
+
+Authority: `CombatOptionResolver` (protected) plus the seven registered feat middlewares that wrap it, executed offline in
+`tests/feat-b2a-attack-options.test.mjs`. The attack-dialog combat-corrections hotfix also wraps the resolver but needs a DOM, so every
+registry entry carries a live-Foundry requirement. Weapon-kind gates were exercised with canonical registry weapons.
+
+Lane B corrections (canonical data only):
+- **Cunning Attack:** gate changed from flat-footed only to the denied-Dexterity gate, which includes flat-footed (printed "or").
+- **Prime Shot:** added the printed "Short Range or closer" gate.
+- **Zero Range:** excluded Heavy and Vehicle Weapons (printed). Adjacency stays a declared toggle gated to Point-Blank Range, because no
+  producer emits an "adjacent" range band.
+- **Swarm:** removed an invented +8 cap.
+- **Advantageous Attack:** removed the invented attack bonus (ECG-007).
+Prime Shot and Zero Range are in the AUD-RQ-FEA-003 population as runtime-consumer conflicts (the hook rule type is not consumed), not as
+owner questions. The edits implement the printed text with consumed fields; the population stays at 93 and its classification is unchanged.
+
+Observations:
+- **On-hit target effects.** `CombatTargetEffectAdapter` executes only condition-track shifts; every other `targetEffectsOnHit` type
+  (forced movement, conditions, defense penalties, concealment, follow-up attacks) is surfaced as a manual note by design. Options whose
+  benefit is such an effect are reviewed in batch 2b as manual target effects, not certified as automated.
+- **Precise Shot.** The no-penalty behavior comes from a feat-name check in protected `combat-roll-math.js` (`shootingIntoMeleePenalty`).
+  The option's `suppresses` flag is unread. It is correct offline, but the authority is name-keyed; converging it needs a protected change.
+- **Pistoleer.** The hold-out clause is split between the registered pistoleer middleware (text match on the weapon name) and an option
+  whose weapon text never matches canonical identities. The results are inconsistent; it is set aside for a dedicated pass.
+- **Anointed Hunter.** No effect even with a thrown canonical weapon (vibrodagger with the thrown quality): the ranged + "thrown" weapon
+  gate does not recognize a thrown melee weapon. Not certified; next action recorded.
+
+## Resolution record — ECG-007 (owner ruling 2026-12-05; original entry above preserved unchanged)
+- **Decision:** APPROVED for the general workstream (protected `combat-option-resolver.js` / damage path). The feat workstream does not
+  implement it; it restores the Advantageous Attack declaration after the contract lands.
+- **Ruling:** extra damage = `heroicLevel - floor(heroicLevel / 2)`. It replaces the normal half with the full heroic level; it is never added
+  on top of the full level. Heroic level comes from the canonical authority (`scripts/actors/derived/level-split.js`); nonheroic levels never
+  count. "Has not yet acted" comes from authoritative combat-turn state (round and turn order), not from initiative values. Existing
+  exclusions are preserved (no contribution where `getHalfLevelDamageBonus` contributes none, e.g. vehicle weapons).
+- **Supersedes, in the original proposal:** the suggested `requiresContextFlags: ["targetHasNotActed"]` re-declaration. A caller-supplied
+  flag is not combat-turn state; the spec now asserts that such a flag cannot override it.
+- **Spec expanded (feat workstream, 2026-12-05):** `tests/contract-gap-specs/ecg-007-full-heroic-level-damage.spec.mjs` now covers heroic 1/5/6;
+  heroic 5 + nonheroic 4 (=> +3, never total level 9); target already acted this round; round 2; turn order versus a contradictory initiative
+  value; a caller flag that cannot override turn state; the vehicle-weapon exclusion; and no attack-roll bonus. Its fixtures pass today. It
+  still fails first at "heroic 6, target has not acted => +3 damage" (guard: `tests/feat-ecg007-spec-is-failure-first.test.mjs`).
+- **Engineering observation for the implementer (not a rules question):** two divergent "has acted" computations exist today.
+  - `class-target-observation.js` `targetHasActed` uses round plus `combat.turns` order.
+  - `damage-timing-rider-adapter.js` `hasActedThisEncounter` falls back to comparing `combatant.initiative` with `combat.turn`.
+  The ruling requires turn-order state; consolidating on one authority is the general workstream's call.
+- **The spec does not assert:** behavior with no active combat (the printed text says "in combat").
+- **Implementing commit:** _pending (general workstream)_.
+
+## Team Feats — owner-approved scaling (AUD-RQ-FEA-003/EXP-1, 2026-12-05; supersedes the batch-1 static +3 note, which is preserved above)
+- **Before:** each of the 13 Galaxy at War team feats shipped a static `skillCheckBonuses` +3. It was certified PARTIAL in B1, and the +1 per
+  ally / +7 maximum scaling was blocked by the frozen AUD-RQ-FEA-003 population.
+- **After:**
+  - Each record carries exactly one `TEAM_FEAT_SKILL_BONUS` rule: base 3, +1 per matching ally within 12 squares, maximum 7, competence. The
+    static +3 is deleted, so there is no double +3.
+  - The rule is read at check time by `SkillFeatResolver.getSkillCheckBonuses -> buildTeamFeatBonuses`, the existing skill-roll authority.
+    No wrapper is installed.
+  - `team-feat-runtime-patches.js` delegates to the resolver (one import direction, no cycle) and its ally-count prompt writes counts under
+    `SkillFeatResolver.teamFeatCountKeys`.
+  - The ally count is **player-declared** (`allyCountSource: 'player-declared'`); positional 12-square / ally-has-feat verification is not
+    automated.
+- **Population:** the 93-record baseline is preserved. The 13 are recorded as expansion EXP-1, making 106, and the counts and identities are
+  pinned in `tests/helpers/feat-normalization-population.mjs`.
+- **Layer B:** contract `skill.teamBonus` (carrier `rules`, type `TEAM_FEAT_SKILL_BONUS`); its read-set is parsed from the resolver's team
+  methods.
+- **Registry:** the 13 B1 entries were re-pointed from `skill.checkBonus` to `skill.teamBonus` and stay PARTIAL. Remaining scope: the
+  player-declared count, ECG-008, and the secondary clause.
+- **Secondary clauses (`teamworkRules`):** each was traced individually to its V2 authority; none is counted complete. All are
+  deterministic, so none is MANUAL_BY_RULE (owner correction 2026-12-05).
+  - ENGINE_CONTRACT_GAP:
+    - Aid Another overrides (Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists) and Medical Team's extra healing:
+      ECG-011.
+    - Wary Sentries (Take 10 when threatened/rushed) and Covert Operatives (Stealth movement penalty): ECG-010.
+    - Unified Squadron (Avoid Collision): ECG-012.
+    - Mounted Regiment (mount Reflex reaction): ECG-013.
+  - AUTOMATABLE_NOT_IMPLEMENTED: the four movement clauses (Ascension Specialists, Aquatic Specialists, Unhindered Approach, Nimble Team).
+    No protected change is needed, but no movement consumer exists.
+
+## ECG-008 — Skill roll sums feat competence bonuses with Skill Focus untyped (Team Feats) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/rolls/skills.js`; also protected `derived-calculator.js`,
+  which owns the Skill Focus row). The owner has already ruled the behavior ("enforce normal competence-bonus stacking with Skill Focus"), so
+  no rules adjudication is requested.
+- **Rules evidence:**
+  - Team feats: +3 competence, +1 per ally, maximum +7 (Galaxy at War).
+  - Skill Focus: +5 competence (Saga Edition Core Rulebook p.88; `data/canonical/feats.json`).
+  - Competence bonuses do not stack: `ModifierTypes` competence is `highestOnly`.
+- **Gap:**
+  - `skills.js` adds `SkillFeatResolver.getSkillCheckBonuses().total` untyped on top of `derivedSkill.total`.
+  - That derived total already contains Skill Focus as an untyped `focus` breakdown row.
+  - So Skill Focus +5 and Wary Sentries +3 give +8, where the highest competence (+5) should apply; with four allies, +7 and +5 give +12
+    instead of +7.
+  - Not feat-side: neither the resolver nor the pack can see the derived Skill Focus contribution, and suppressing the team bonus in the
+    resolver would duplicate Skill Focus detection.
+- **Proposed smallest change (general workstream):** the skill roll resolves typed feat skill bonuses against the derived breakdown, treating
+  Skill Focus as competence and keeping only the highest competence. The resolver already returns `type` on every bonus.
+- **Spec:** `tests/contract-gap-specs/ecg-008-team-competence-vs-skill-focus.spec.mjs`. It drives the real `rollSkill` offline, take 10, with
+  the derived row as DerivedCalculator emits it.
+  - Fixtures pass: base 18, Skill Focus alone 23, team alone 21.
+  - It fails first at "Skill Focus +5 and team +3 (no allies) => only +5 competence applies" (26 vs 23).
+  - Guard: `tests/feat-ecg008-spec-is-failure-first.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-009 — No attack-option context for "target within or adjacent to your fighting space" (Zero Range) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. This is a context contract: protected `attacks.js` must produce the fact and
+  protected `combat-option-resolver.js` must gate on it. The owner ruled that Point-Blank Range is insufficient.
+- **Rule (Legacy Era Campaign Guide p.37):** "When firing a ranged weapon at a target within or adjacent to your fighting space, gain +1 on
+  the attack roll and +1 die of damage on a hit."
+- **Investigation (existing fields):**
+  - `attacks.js` accepts `rollOptions.adjacent` / `rollOptions.distance === 'adjacent'`. It uses them for weapon conditional damage, through
+    `combat-roll-math` `context.adjacent`, and for the passive-defense question.
+  - No producer sets them for an ordinary attack: the attack dialog does not ask, and no token-geometry authority computes adjacency.
+  - `CombatOptionResolver` has no gate reading them.
+  - No range band named `adjacent` or `same-space` is ever produced. Zero Range's `requiresRangeBand: ["adjacent","same-space","point-blank"]`
+    therefore passes on Point-Blank alone. This is the batch-2a state, kept PARTIAL by the owner.
+  - `requiresContextFlags: ["adjacent"]` would read `context.adjacent`, but it would be inert without a producer. It also does not express
+    "within your fighting space". So no feat-side change is made.
+- **Required contract:**
+  1. A producer of "target within or adjacent to the attacker's fighting space" for the attack context. It may be player/GM-stated or
+     positional, and those two sources stay distinguishable.
+  2. A resolver gate that reads it.
+  The field name and the representation of "within" are the general workstream's call.
+- **Spec:** `tests/contract-gap-specs/ecg-009-attack-option-adjacency-context.spec.mjs`.
+  - It fails first at "Point-Blank Range without adjacency => no Zero Range bonus".
+  - It also asserts: stated not adjacent => nothing; adjacent => +1 attack and +1 die.
+  - Heavy/vehicle exclusions are asserted with canonical weapons in `feat-b2a-attack-options`.
+  - Guard: `tests/feat-ecg009-spec-is-failure-first.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-004 addendum — Zero Range non-stacking (owner review 2026-12-05; ECG-004 entry and resolution above preserved)
+- **Exact printed relationship:** it comes from Zero Range's own text (Legacy Era Campaign Guide p.37): "Does not stack with the extra
+  damage from Burst Fire or Rapid Shot."
+  - Only those two pairings are added to the spec: Zero Range + Rapid Shot => +1 die (not +2), with both attack modifiers kept; Zero Range +
+    Burst Fire => +2 dice (not +3).
+  - Rapid Shot and Burst Fire print nothing about Zero Range.
+  - Zero Range + Deadeye is not printed and is not asserted.
+- **Heavy, vehicle and starship-combat exclusions:** preserved. Heavy and vehicle are tested; starship combat is not certified.
+- **Spec:** `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs` (still fails first at its original expectation).
+
+## Team-feat secondary clauses — engine gaps (registered 2026-12-05, owner correction: deterministic rules are not "manual")
+Each clause is a separate effect from the team feat's primary skill bonus. The bonus stays PARTIALLY_CERTIFIED (player-declared ally count;
+ECG-008). No protected file was changed. These gaps have no failure-first spec yet: there is no execution surface to assert against, and
+inventing one would be designing the contract. Specs follow the contract the general workstream proposes.
+
+### ECG-010 — The skill roll models no situational state for Take 10 eligibility or Stealth movement penalties (Wary Sentries, Covert Operatives)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/rolls/skills.js`, `scripts/rolls/roll-config.js`).
+- **Rules:**
+  - Wary Sentries (Galaxy at War): you may Take 10 on Perception even when threatened or rushed.
+  - Covert Operatives (Galaxy at War): reduce Stealth penalties for moving more than your speed or twice your speed by 2.
+- **Evidence:**
+  - `roll-config.js` `getTake10State` offers Take 10 on every non-attack, non-Force roll. Its note only says "available when the character
+    is not threatened or distracted".
+  - `skills.js` accepts `take10` unconditionally.
+  - `SkillFeatRuleResolver` collects `skill-take-10-override` rules into `take10Overrides`, but nothing reads them.
+  - The skill roll has no Stealth movement input, so the base penalty these feats modify is never applied.
+- **Required contract:** the skill roll must receive the situational state (threatened/rushed; Stealth movement band), apply the base
+  restriction or penalty, and honor typed overrides. The feat workstream then declares the two clauses against that contract.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+### ECG-011 — Aid Another has no execution path (Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists, Medical Team)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/aid-another-action-adapter.js`).
+- **Rules (Galaxy at War):** when you aid an ally who also has the feat, Aid Another grants +4 instead of +2 on the named skill. Medical Team
+  instead adds +4 extra hit points restored on an aided Treat Injury check.
+- **Evidence:** `runCombatAction` for Aid Another only posts a card: a static "+2", the `ruleData` JSON, and a list of rider labels from
+  `collectAidAnotherRiders`. There is no aid roll, no DC 10 check, no bonus delivered to the ally's next check, and no healing link. So the
+  base +2 is not automated either, and a feat-side rider would be display-only.
+- **Required contract:** an Aid Another resolution that rolls the aid check, delivers the (overridable) bonus to the aided ally's check, and
+  reads typed riders. Medical Team additionally needs the aided Treat Injury healing amount.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+### ECG-012 — No Avoid Collision resolution (Unified Squadron)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/subsystems/vehicle/vehicle-collisions.js`).
+- **Rule (Galaxy at War):** you automatically succeed on Avoid Collision checks against vehicles piloted by allies who also have the feat.
+- **Evidence:** Avoid Collision exists only as an `extra-skill-use-registry` listing (`pilot.avoid-collision`, reaction). `VehicleCollisions`
+  implements ramming and collision damage only, so there is no avoid-collision check to auto-succeed.
+- **Required contract:** an Avoid Collision resolution that identifies the other vehicle's pilot and accepts an automatic-success rider.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+### ECG-013 — No mounted state or mount-attacked reaction (Mounted Regiment)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected DefenseCalculator / attack path).
+- **Rule (Galaxy at War):** once per round, as a reaction when your mount is attacked, make a Ride check. If it exceeds the mount's Reflex
+  Defense, use the check result as the mount's Reflex Defense.
+- **Evidence:** no V2 authority owns rider/mount state. The Bonded Mount talent action states its mounted benefits "remain GM/player
+  adjudicated until the mount/rider UI owns mounted state". No reaction trigger exists for an attack against another creature, and the
+  defense substitution belongs to the protected defense path.
+- **Required contract:** mounted state, a mount-attacked reaction trigger, and a defense-substitution input. This is cross-workstream (also
+  needed by talents such as Bonded Mount).
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+## Resolution records — ECG-008 to ECG-013 (owner decisions 2026-12-05; original entries above preserved unchanged)
+- **ECG-008 — APPROVED** (general skill architecture). Only the highest applicable competence contribution applies (Skill Focus and team
+  feats). Preserve the derived calculation and other legitimate sources; no parallel skill engine; no special-casing of the 13 feat names.
+  - **Skill refactor addendum (same day):** this is a mandatory acceptance requirement for the upcoming V2 Skill Engine (see
+    `docs/audits/phase-5c-skill-feat-compatibility-contract.md`). A patch to the legacy `skills.js` is not required before the refactor.
+  - The 13 team feats stay PARTIALLY_CERTIFIED until it lands.
+- **ECG-009 — APPROVED** (general combat architecture). Narrow attack-context contract for whether the target occupies or is adjacent to the
+  attacker's fighting space:
+  - reuse existing attack-context and positioning authorities;
+  - keep player/GM-declared input distinct from verified token geometry;
+  - Point-Blank Range alone never activates Zero Range;
+  - keep its weapon restrictions and the ECG-004 non-stacking relationships.
+- **ECG-010 — DESIGN APPROVED; implementation needs contract review.** Base Take 10 restrictions and Stealth movement penalties must work
+  without the feats; source-backed failure-first cases and a minimal V2 contract proposal come first; no feat-specific skill calculations.
+  - **Under the skill refactor:** a V2 Skill Engine requirement (compatibility contract, capabilities 5 and 6).
+- **ECG-011 — DESIGN APPROVED; implementation needs contract review.** The base Aid Another action must resolve correctly before the
+  team-feat riders can be certified: eligibility, success, bonus, target association, and expiration or consumption. Medical Team's
+  healing rider stays distinct from ordinary check bonuses. Minimal architecture and tests come before any protected implementation.
+  - **Under the skill refactor:** the skill-check part is a V2 Skill Engine requirement (capability 7); the action part stays with the
+    action architecture.
+- **ECG-012 — DEFERRED to vehicle architecture.** No special collision system in the feat workstream. Vehicle architecture must first own an
+  Avoid Collision workflow that identifies the relevant pilots.
+- **ECG-013 — DEFERRED to mounted-combat architecture.** Mounted state, attack-triggered reactions and defense substitution need cross-domain
+  ownership. No talent changes and no separate mounted-combat authority in Phase 5C.
+- **Implementing commits:** _pending (owning workstreams)_.
+
+## ECG-014 — Feat on-hit effects cannot reach the on-hit execution surfaces (attack-option batch 2b) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected files: `attacks.js`, `combat-target-effect-adapter.js`,
+  `combat-option-resolver.js`. One shared gap, not per-feat handlers. No feat-specific branch is proposed.
+- **Investigation (real resolver and adapter, `tests/helpers/feat-v2-probes.mjs`):**
+  - `CombatOptionResolver.collectAttackModifiers` collects feat `targetEffectsOnHit` correctly. The attack-roll parts of these options
+    execute today: for example the Staggering Attack −2 / −5 attack penalty.
+  - `attacks.js` passes those effects to `CombatTargetEffectAdapter`. `buildPlans` executes only condition-track shift types. Every other
+    type becomes `unsupported-target-effect … Resolve manually until a dedicated handler exists`. **None of the 18 batch-2b on-hit effects is
+    a condition-track shift, so none executes.** A chat note is display, not execution.
+  - The canonical special-mechanics families that DO execute are fed only from the weapon (`attacks.js`:
+    `prepareCanonicalSpecialMechanics(weapon, …)`):
+    - `status-effect` → `outcome-effects` → `ActorEngine.createActiveEffects`, with EffectIntent turn-owned expiry (vocabulary: skill-penalty,
+      speed-set, conditions);
+    - `threshold-adjustment` → damage options `thresholdAdjustment` → `ThresholdEngine.evaluateThreshold`;
+    - `grab-grapple` → the grapple state machine.
+  - Hook-side duplicates (`AREA_DAMAGE_RIDER`, `AUTOFIRE_TARGET_DEFENSE_RIDER`, `GRENADE_DAMAGE_RIDER`, `UNARMED_HIT_RIDER`,
+    `SPECIAL_UNARMED_ATTACK_ACTION`, `RANGED_DAMAGE_RIDER`):
+    - readers are attached to `CombatOptionResolver` / `game.swse.feats` by `area-explosives-runtime-patches.js` and
+      `droid-combat-runtime-patches.js`, but **no call site invokes them** (repo-wide grep, 2026-12-05);
+    - `RANGED_DAMAGE_RIDER` has no reader at all;
+    - the semantic reconciliation's `BOTH_CONSUMED` label for these feats therefore means "a reader exists", not "executes";
+    - not changed: AUD-RQ-FEA-003 forbids overwriting either representation.
+- **Parts:**
+  - **A — routing to an existing executing family** (spec exists):
+    - Staggering Attack (Galaxy at War p.26) target skill penalty → `status-effect` skill-penalty;
+    - Teräs Käsi Training (GaW p.28) DT −5 for this attack → `threshold-adjustment`;
+    - Stava Training (GaW p.27) free Grab after a successful unarmed charge → `grab-grapple` initiate.
+  - **B — timed target/relational modifiers missing from every vocabulary.** Feats:
+    - Mechanical Martial Arts (Scavenger's Guide p.24): −5 melee attack and damage;
+    - Opportunistic Trickery and Improved Opportunistic Trickery (Galaxy of Intrigue p.28): Reflex −2 / −5;
+    - Blaster Barrage (Force Unleashed CG p.32): allies +2 circumstance on autofire against the target;
+    - Flash and Clear (Clone Wars CG p.29): attacker gains concealment against the target;
+    - Wrruushi Training (GaW p.28): target loses equipment bonus to Fortitude until encounter end.
+
+    - Wrruushi Training `hitRiderRules` (GaW p.28): once per round on a successful unarmed attack, the attacker gains bonus HP equal to
+      the Constitution modifier until encounter end (attacker-owned on-hit rider; no reader).
+
+    These need new effect vocabulary, including target-relative effects owned by a third party (ally or attacker) and attacker-owned riders.
+  - **C — forced movement from an attack result.** Feats:
+    - Bantha Herder (GaW p.22): compare to Will, push 1 square;
+    - Forceful Blast (GaW p.23): compare to Fortitude, push 1 square;
+    - Staggering Attack (Scum and Villainy p.24): forgo extra dice, 2 squares per die.
+
+    No forced-movement executor exists in the attack pipeline.
+  - **D — attack-chained actions.** Feats:
+    - Echani Training (KOTOR CG p.33): free-action unarmed attack vs Fortitude to knock prone, with size modifiers;
+    - Halt (Unknown Regions p.26): same roll vs Grapple to halt movement and knock prone, and loss of remaining actions if it also exceeds DT;
+    - (Improved) Opportunistic Trickery: the AoO is **sacrificed**, not rolled. The current `targetEffectsOnHit` carrier is the wrong trigger,
+      recorded in the review and not changed (no consumer either way).
+
+    These need an action/reaction chaining contract. Prone has no single setter even for weapons (`status-condition` is DEFER).
+  - **E — damage-outcome and attack-resolution mutations.** Feats:
+    - Destructive Force (GaW p.22): 1 die to adjacent targets when an object or vehicle is destroyed with damage at or above DT;
+    - Slammer (Scavenger's Guide p.25): persistent condition on exceeding DT, removable by 8 hours rest or DC 20 Treat Injury;
+    - Flood of Fire (Clone Wars CG p.29): area targets lose dodge/deflection to Reflex against this attack.
+
+    The weapon `attack-resolution` family offers only an alternate defense.
+- **Spec:** `tests/contract-gap-specs/ecg-014-feat-on-hit-effect-routing.spec.mjs`, covering part A only.
+  - It fails first at "Staggering Attack skill penalty is executable, not a manual note".
+  - It then asserts the Teräs Käsi `thresholdAdjustment` of −5.
+  - Guard: `tests/feat-ecg014-spec-is-failure-first.test.mjs`.
+  - Parts B–E get specs once the general workstream defines their vocabulary. Writing one now would be designing the contract.
+- **Rules questions raised while classifying (register):**
+  - AUD-RQ-FEA-006: Staggering Attack (S&V) and Sneak Attack extra dice.
+  - AUD-RQ-FEA-007: Opportunistic Trickery "for the following round" duration.
+  - Both block implementation only.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-015 — Grab/Grapple size category has no feat input (Stava Training) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected: `scripts/engine/combat/combat-stat-rules.js`
+  (`getGrappleSizeModifier`, the only grapple arithmetic), `scripts/actors/derived/derived-calculator.js`, `grappling-system.js`.
+- **Rule (Stava Training, Galaxy at War p.27, paraphrased from Phase 4-B research):** count as one size category larger for Grab target-size
+  limits and, if able to make grapple attacks, for the grapple size modifier.
+- **Investigation:**
+  - Canonical declaration `rules[GRAPPLE_SIZE_CATEGORY_BONUS] {value: 1}`. Repo-wide grep finds no reader.
+  - `getGrappleSizeModifier(actorOrSize)` reads only the actor's own size. No modifier input exists, and the Grab size-limit check has none.
+  - Stava is the only feat declaring this (grep of every `abilityMeta` carrier, 2026-12-05).
+- **Required contract:** an effective-size-for-grapple input (the size category used for Grab limits and the grapple size modifier), fed by
+  declared effects. The general workstream owns the name.
+- **Spec:** none yet. There is no input to assert against, and inventing one would be designing the contract. The declaration is portable as
+  is.
+- **Not declared (recorded):** Teräs Käsi Training's printed Special (with Teräs Käsi Basics, one size larger for unarmed damage) has no
+  canonical declaration. Batch 2c reviews it with the unread fields.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## Owner policy — Hybrid Tabletop Adjudication (2026-12-05) and reassessment of ECG-007 to ECG-015 (original entries above preserved unchanged)
+- **Policy:** players and GMs establish situational facts; V2 authorities execute their mechanical consequences. Categories: AUTO /
+  DECLARED_CONTEXT / MANUAL_RESOLUTION. The full text is in `CLAUDE.md`.
+  - Retain a gap only where the engine cannot execute an agreed numerical or state-changing consequence the project intends to support.
+  - Never retain one solely because Foundry cannot verify a circumstance the table can declare.
+- **Ledger:** `MANUAL_BY_RULE` (unused) is renamed `MANUAL_RESOLUTION`. It now requires a note, the accepted `workflow` and `authorizedBy`
+  (the owner policy or decision), so a defect cannot be silently relabelled. There is an optional per-effect `adjudication` annotation.
+- **Applied directly:** only reclassifications the owner named, or that follow from the gap-retention rule with no missing numeric
+  consequence. Everything else is listed under "Proposed, awaiting owner designation" and is unchanged.
+
+| Gap | Before | Reassessment | Result |
+| --- | --- | --- | --- |
+| ECG-007 Advantageous Attack | Formula missing; "has not acted" must come from combat-turn state | Owner: an explicit target-has-not-acted declaration is acceptable; tracker verification is optional. The **formula** (`heroicLevel − floor(heroicLevel/2)` from `level-split.js`) is still a numeric consequence the resolver cannot compute | **Retained, narrowed to the formula.** Context becomes DECLARED_CONTEXT (tracker = optional suggestion). The spec's assertion "a caller flag cannot override turn state" and the no-combat case are **not changed**: they encode the earlier ruling and conflict with the policy → question **HP-Q1** |
+| ECG-008 competence stacking | Untyped sum | Pure math | **Retained, unchanged** |
+| ECG-009 Zero Range adjacency | Needed a producer of the within/adjacent fact plus a resolver gate | Owner: a declared within-or-adjacent condition is acceptable; geometry is optional. Canvas-free today: the attack dialog's **Range Band** select is player-chosen (`roll-config.js`, "Custom / GM" included), and selecting the Zero Range option is the declaration. Both are needed (probe: no band ⇒ nothing; Point-Blank band + option ⇒ +1 attack, +1 die; Short ⇒ nothing) | **Withdrawn (resolved by policy).** Zero Range = DECLARED_CONTEXT. The ECG-009 spec and guard are retired: their premise "option selected but not adjacent" contradicts the declaration model. ECG-004 non-stacking still applies; starship-combat exclusion still not certified |
+| Team-feat ally count (EXP-1) | PARTIAL: count player-declared | Owner: player-declared qualifying-ally count is an acceptable primary input | **Declared count accepted.** Registry scopes reworded; still PARTIAL only for ECG-008 |
+| ECG-010 Wary Sentries (Take 10) | Base threatened/rushed restriction not modeled | The skill dialog always offers Take 10; threatened/rushed is a table-declared circumstance; nothing numeric is missing | **Take 10 part withdrawn.** Wary Sentries secondary clause = MANUAL_RESOLUTION. A declared threatened/rushed input is an optional V2 Skill Engine enhancement (R-6) |
+| ECG-010 Covert Operatives (Stealth movement) | Base Stealth movement penalty not applied | Movement can be declared, but the base penalty and the −2 reduction are numeric consequences | **Retained, narrowed** to "declared movement band → base penalty → typed reduction" (V2 Skill Engine R-6). Whether the project intends to support it is **HP-Q2** |
+| ECG-011 Aid Another riders | No aid lifecycle | No automated cross-actor lifecycle needed. A declared "aided by an ally (with the same team feat)" input on the aided check suffices. The +2/+4 amount and Medical Team's +4 HP are numeric | **Retained, narrowed** to the declared aid input and typed amount (V2 Skill Engine R-11). Design approval and contract review requirement unchanged |
+| ECG-012 Unified Squadron | No Avoid Collision resolution | Owner: GM-confirmed eligibility and manual collision resolution are acceptable | **Withdrawn.** MANUAL_RESOLUTION. Recording the success in Foundry is optional |
+| ECG-013 Mounted Regiment | No mounted state or reaction trigger | Owner: player/GM-triggered reaction with a supplied Ride check is acceptable | **Withdrawn.** MANUAL_RESOLUTION. A declared target-defense override in the attack path is an optional enhancement |
+| ECG-014 A routing (Staggering, Teräs Käsi, Stava grab) | Feats cannot reach executing families | Numeric/state consequences already supported for weapons | **Retained** |
+| ECG-014 B timed modifiers | No vocabulary | State-changing consequences (target modifiers, ally bonus, concealment, equipment-bonus removal, bonus HP) | **Retained** |
+| ECG-014 C forced movement (Bantha Herder, Forceful Blast) | No executor | Owner: the GM/player determines the destination; no token movement required | **Withdrawn for movement.** MANUAL_RESOLUTION (subject to part F). Staggering Attack (S&V) stays on AUD-RQ-FEA-006: forgoing extra dice is a damage-math consequence |
+| ECG-014 D chained actions / E outcome mutations | — | Echani follow-up, Halt, Opportunistic Trickery sacrifice and Destructive Force adjacency are table-resolvable. Slammer persistent CT and Flood of Fire defense mutation are numeric/state | **D and Destructive Force: proposed MANUAL_RESOLUTION (HP-D1), unchanged until designated. Slammer and Flood of Fire: retained.** Halt also awaits source verification |
+| **ECG-014 F (new)** manual-resolution instructions | — | For MANUAL_RESOLUTION on-hit effects the adapter prints `unsupported target effect type "<type>". Resolve manually until a dedicated handler exists`. That is not a clear player/GM instruction and labels intentional manual mechanics as defects (policy: "required action is clear", "no false claim") | **New retained requirement** (protected `combat-target-effect-adapter.js`): render the declared effect `description` as the table instruction for manual effects. Until then those effects are accepted workflows with this limitation |
+| ECG-015 grapple size | No feat input | Grapple size modifier is numeric. The Grab size limit can be table-declared | **Retained** for the grapple modifier |
+
+- **Open owner questions (architecture, not SWSE rules):**
+  - **HP-Q1 — precedence when verified state and a declaration disagree** (ECG-007 is the first case). Options: (a) verified state wins over
+    a player declaration while a GM confirmation wins over both; (b) verified state only prefills the declaration and the submitted
+    declaration is final; (c) verified state wins whenever present. The policy text ("optional suggestions … GM authority") is compatible
+    with (a) and (b). It conflicts with the earlier ECG-007 ruling line kept in its spec. No recommendation is made.
+  - **HP-Q2 — Stealth movement penalties:** should the V2 Skill Engine support them through a declared movement band (ECG-010 retained), or
+    should they be designated MANUAL_RESOLUTION (ECG-010 withdrawn)?
+- **Proposed, awaiting owner designation (HP-D1):** MANUAL_RESOLUTION for Echani Training's follow-up attack, Halt (after source
+  verification), the Opportunistic Trickery sacrifice step (its Reflex penalty stays part B), and Destructive Force's adjacent damage (table
+  identifies adjacent targets and rolls one die). These remain ENGINE_CONTRACT_GAP in the ledger until designated.
+- **Specs:** ECG-009 spec and guard deleted (requirement withdrawn by the owner). ECG-007, ECG-008, ECG-014 and the ECG-004 spec are unchanged.

@@ -19,6 +19,17 @@ function hasRageRule(item, source) {
   return getExistingRules(item).some(rule => String(rule?.type ?? '').startsWith('RAGE_') && normalizeName(rule?.source ?? '') === wanted);
 }
 
+// Phase 5C-M1B-2a: the compendium Extra Rage record ships its RAGE_USES_BONUS rule without a `source`, so the source-keyed guard
+// above never matched and this hook appended a second copy. For Extra Rage the guard is the rule type: any existing
+// RAGE_USES_BONUS means the effect is already declared. Controlled Rage (AUD-RQ-FEA-004) and Dreadful Rage keep the source guard
+// until their consolidation is ruled on.
+const TYPE_GUARDED_FEATS = new Map([['extra rage', 'RAGE_USES_BONUS']]);
+function hasDeclaredRageEffect(item) {
+  const guardedType = TYPE_GUARDED_FEATS.get(normalizeName(item?.name));
+  if (guardedType) return getExistingRules(item).some(rule => rule?.type === guardedType);
+  return hasRageRule(item, item?.name);
+}
+
 function rageRulesForFeat(name) {
   const normalized = normalizeName(name);
   if (normalized === 'extra rage') {
@@ -60,7 +71,7 @@ async function normalizeRageFeat(item, options = {}) {
 
   const rules = rageRulesForFeat(item.name);
   if (!rules) return false;
-  if (hasRageRule(item, item.name)) return false;
+  if (hasDeclaredRageEffect(item)) return false;
 
   try {
     await ActorEngine.updateEmbeddedDocuments(item.actor, 'Item', [{
