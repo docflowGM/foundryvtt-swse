@@ -232,3 +232,7 @@ INTEGRATE (owner-gated): `damage-app` (manual damage/heal dialog, broken templat
 ## Twenty-fifth addendum — H1 eleventh pass (UNREVIEWED 122 → 119)
 
 Legacy Force suite trio (`force-suite`, `force-enhancement-dialog`, `force-enhancement-detector`) HOLD_FOR_RULES_REVIEW: live sheet/ForceExecutor cover use and recovery (with proof), but Technique/Secret use-time selection has no verified live equivalent. Counts: RETIRE 15, REPLACE 23, INTEGRATE 63, HOLD 194, DEV 61, UNREVIEWED 119. e33d9f727 Rolling was cancelled (superseded by 804e411c0), not passed.
+
+## Twenty-sixth addendum — H1 twelfth pass (UNREVIEWED 119 → 117; RETIRE 15, REPLACE 24, INTEGRATE 63, HOLD 195, DEV 61)
+
+`skills/skill-uses.js` HOLD_FOR_RULES_REVIEW (hard-coded skill applications vs the data-driven registry); `components/combat-action-bar.js` REPLACE (low confidence). Counts: see ledger report; nothing deleted.

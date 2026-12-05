@@ -259,6 +259,20 @@ const CURATED = [
     question: 'How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision.'
   },
   {
+    id: 'R-HOLD-LEGACY-SKILL-USES', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/skills/skill-uses.js'], replacement: 'scripts/engine/skills/extra-skill-use-registry.js',
+    v2: 'nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check',
+    unique: 'about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set',
+    question: 'Which skill applications in the hard-coded classes are authoritative and missing from the extraskilluses data and registry? Compare application by application before any wiring or retirement; no DC or action cost from this file is to be used without a source check.'
+  },
+  {
+    id: 'R-REPLACED-BY-COMBAT-ACTIONS-PANEL', proposed: 'REPLACE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/components/combat-action-bar.js'], replacement: 'scripts/engine/combat/features/combat-feature-handlers.js',
+    v2: 'CombatActionBar has no caller. The live sheet renders the grouped combat-actions panel and executes actions through swse-v2-use-action and the combat feature handlers (Second Wind routes through ActorEngine.applySecondWind there); action-economy and stance state live in the combat-feature services',
+    unique: 'a self-contained quick-action bar (attack, full attack, fight defensively, total defense, move, charge, aid another, Second Wind, Edge of Exhaustion, end turn) with its own economy indicators',
+    question: 'Confirm per action that the live combat panel and handlers cover each quick action before retiring (fight defensively, total defense, charge and aid another have not yet been compared one by one). Retirement is the Action Palette family and needs the usual macro check.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

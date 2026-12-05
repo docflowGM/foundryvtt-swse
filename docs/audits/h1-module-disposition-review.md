@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 194 |
+| HOLD_FOR_RULES_REVIEW | 195 |
 | INTEGRATE | 63 |
-| REPLACE | 23 |
+| REPLACE | 24 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 119 |
+| UNREVIEWED | 117 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,11 +32,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (9)
+### R-NO-LIVE-EQUIVALENT (8)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/combat/combat-automation.js`
-- `scripts/components/combat-action-bar.js`
 - `scripts/components/condition-track.js`
 - `scripts/core/effect-sanitizer.js`
 - `scripts/core/error-handler.js`
@@ -189,6 +188,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-INTEGRATE-CHAT-COMMANDS (1)
 
 - `scripts/chat/chat-commands.js`
+
+### R-REPLACED-BY-COMBAT-ACTIONS-PANEL (1)
+
+- `scripts/components/combat-action-bar.js`
 
 ### R-HOLD-LEGACY-FORCE-SUITE (3)
 
@@ -474,6 +477,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/sheets/v2/npc/PANEL_REGISTRY.js`
 
+### R-HOLD-LEGACY-SKILL-USES (1)
+
+- `scripts/skills/skill-uses.js`
+
 ### R-INTEGRATE-COSMETIC-SERVICES (2)
 
 - `scripts/ui/cursor-authority.js`
@@ -481,7 +488,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-119 modules in 73 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+117 modules in 71 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -522,7 +529,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C066 | 1 | progression | R1 | - / - | `apps/progression-framework/steps/follower-steps/follower-human-bonus-step.js` |
 | C067 | 1 | progression | R2b | - / - | `apps/progression-framework/steps/name-step.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
-| C071 | 1 | combat | R1 | - / - | `components/combat-action-bar.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
 | C076 | 1 | infrastructure | R3 | - / SWSETracing | `core/correlation-id.js` |
 | C077 | 1 | abilities-effects | R2 | preCreateItem, preUpdateItem, preCreateActor, preUpdateActor / - | `core/effect-sanitizer.js` |
@@ -554,7 +560,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
 | C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
-| C177 | 1 | skills | R2b | - / - | `skills/skill-uses.js` |
 | C182 | 1 | ui-shell | R1 | - / - | `ui/utils/ui-formatters.js` |
 | C184 | 1 | force | R2b | - / - | `utils/force-points.js` |
 | C185 | 1 | infrastructure | R2 | - / - | `utils/hook-performance.js` |
@@ -565,7 +570,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
-- `scripts/components/combat-action-bar.js` (R1) — Modernized Combat Action Bar - Modular action definitions - Clean template rendering using foundry.js utilitie
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
 - `scripts/core/effect-sanitizer.js` (R2) — Effect Sanitizer Sanitizes ActiveEffect data to ensure compatibility with Foundry v13+ Removes invalid effect 
 - `scripts/core/error-handler.js` (R2) — Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge er

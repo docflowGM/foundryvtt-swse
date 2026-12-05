@@ -1548,7 +1548,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1559,14 +1559,16 @@
    "review": {
     "purpose": "Modernized Combat Action Bar - Modular action definitions - Clean template rendering using foundry.js utilities - Centralized action economy and effect logic - Refresh-safe (no hook stacking) - UI separated into template + CSS",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C071 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "CombatActionBar has no caller. The live sheet renders the grouped combat-actions panel and executes actions through swse-v2-use-action and the combat feature handlers (Second Wind routes through ActorEngine.applySecondWind there); action-economy and stance state live in the combat-feature services",
+    "uniqueBehaviorOrData": "a self-contained quick-action bar (attack, full attack, fight defensively, total defense, move, charge, aid another, Second Wind, Edge of Exhaustion, end turn) with its own economy indicators",
+    "supportingEvidence": "rule R-REPLACED-BY-COMBAT-ACTIONS-PANEL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-REPLACED-BY-COMBAT-ACTIONS-PANEL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Confirm per action that the live combat panel and handlers cover each quick action before retiring (fight defensively, total defense, charge and aid another have not yet been compared one by one). Retirement is the Action Palette family and needs the usual macro check."
   },
   {
    "path": "scripts/components/condition-track.js",
@@ -18119,7 +18121,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18130,12 +18132,16 @@
    "review": {
     "purpose": "Consolidated Skill Uses System Implements all Star Wars Saga Edition skill applications for: - Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride Each skill is implemented as its own class for modularity while keeping everythin",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C177 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check",
+    "uniqueBehaviorOrData": "about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set",
+    "supportingEvidence": "rule R-HOLD-LEGACY-SKILL-USES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-HOLD-LEGACY-SKILL-USES",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Which skill applications in the hard-coded classes are authoritative and missing from the extraskilluses data and registry? Compare application by application before any wiring or retirement; no DC or action cost from this file is to be used without a source check."
   },
   {
    "path": "scripts/species/species-languages.js",
@@ -19079,11 +19085,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 194,
+  "HOLD_FOR_RULES_REVIEW": 195,
   "INTEGRATE": 63,
-  "REPLACE": 23,
+  "REPLACE": 24,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 119
+  "UNREVIEWED": 117
  }
 }
