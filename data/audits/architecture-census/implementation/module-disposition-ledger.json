@@ -66,7 +66,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -77,14 +77,16 @@
    "review": {
     "purpose": "DamageApp — ApplicationV2 Migration",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C047 (1 modules)",
-    "v2Equivalent": "candidate live modules: scripts/engine/combat/unarmed-attack-helper.js, scripts/engine/feats/meta-resource-feat-resolver.js, scripts/engine/rolls/swse-roll-engine.js (probe /DamageApp|damage-app/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "none from retention"
+    "v2Equivalent": "no live code opens DamageApp; its own template path is wrong (modules/foundryvtt-swse/templates/apps/damage-app.hbs instead of systems/...), so it could not render even if launched. The authority it calls (DamageEngine.applyDamage/getHPStatus/getDamageThreshold) is live",
+    "uniqueBehaviorOrData": "manual damage dialog for an actor: damage input, apply/half/double, bypass-DT toggle, heal and restore-temp, with a threshold/HP readout (source tagged manual-damage-app)",
+    "supportingEvidence": "rule R-INTEGRATE-MANUAL-DAMAGE-APP; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-INTEGRATE-MANUAL-DAMAGE-APP",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should a GM/player manual damage-and-heal control exist on a live surface (GM workspace or sheet)? If so it should call DamageEngine directly through a presenter; the legacy class is not to be revived and its broken template path confirms it has not been usable."
   },
   {
    "path": "scripts/apps/destiny-spending-dialog.js",
@@ -252,7 +254,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -263,14 +265,16 @@
    "review": {
     "purpose": "ModifierInspectorApp — ApplicationV2 Migration System-wide modifier transparency and debugging",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C050 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "ModifierInspectorApp reads ModifierEngine.getAllModifiers/aggregateAll (live) but nothing opens it; the sheets expose per-skill breakdowns only through other panels",
+    "uniqueBehaviorOrData": "a system-wide modifier transparency view (all modifier sources and aggregates for an actor, filterable by source)",
+    "supportingEvidence": "rule R-INTEGRATE-MODIFIER-INSPECTOR; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-MODIFIER-INSPECTOR",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should modifier transparency ship as a GM/dev inspector or a sheet panel? The data comes from ModifierEngine; only a surface decision is needed."
   },
   {
    "path": "scripts/apps/proficiency-selection-dialog.js",
@@ -18027,7 +18031,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "REPLACE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18038,12 +18042,15 @@
    "review": {
     "purpose": "scripts/sheets/v2/npc/PANEL_REGISTRY.js NPC Panel Registry Single source of truth defining all NPC sheet panels Metadata: required/optional keys, builder names, template paths, validators, assertions",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 2; hooks: 0; globals: 0; settings registered: 0; component C175 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the live NPC sheet (npc-actor-sheet.js) extends the shared character-like sheet and renders through context/PANEL_REGISTRY.js; the NPC-only registry points at templates/v2/npc/panels/*, which no live script renders",
+    "uniqueBehaviorOrData": "none: a parallel NPC panel registry for an NPC template set the live sheet does not use",
+    "supportingEvidence": "rule R-REPLACED-BY-CONTEXT-PANEL-REGISTRY; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-REPLACED-BY-CONTEXT-PANEL-REGISTRY",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/sheets/v2/shared/RowTransformerHelpers.js",
@@ -18274,7 +18281,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18285,14 +18292,16 @@
    "review": {
     "purpose": "cursor-authority.js Enforces SWSE cursor pack across all UI surfaces including the main board/canvas. Handles two cursor control layers: 1. CSS layer — declarative cursor rules for static UI elements 2. JS layer — reactive cursor updates wh",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 5; globals: 0; settings registered: 0; component C180 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "EnergyShieldVisualService.registerAutoShieldHooks() and CursorAuthority.initialize() have no live caller; cursors are only applied by the declarative styles/ui/swse-cursors.css, energy shields have no token aura",
+    "uniqueBehaviorOrData": "cosmetic layers: a token energy-shield aura driven by item state, and a reactive cursor layer for canvas tools",
+    "supportingEvidence": "rule R-INTEGRATE-COSMETIC-SERVICES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-COSMETIC-SERVICES",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED: both touch the canvas/DOM. Decide whether the cosmetics ship; if so register from the single hotfix/runtime registration point after a Foundry check of canvas behavior."
   },
   {
    "path": "scripts/ui/repair/repair-panel.js",
@@ -19034,7 +19043,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-G1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -19045,22 +19054,24 @@
    "review": {
     "purpose": "ENERGY SHIELD VISUAL SERVICE Renders visual energy shield auras around tokens when shields are active. Pure cosmetic layer - weapon state drives visuals, never vice versa. Features: - Translucent spherical field around token - Subtle animat",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C188 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "EnergyShieldVisualService.registerAutoShieldHooks() and CursorAuthority.initialize() have no live caller; cursors are only applied by the declarative styles/ui/swse-cursors.css, energy shields have no token aura",
+    "uniqueBehaviorOrData": "cosmetic layers: a token energy-shield aura driven by item state, and a reactive cursor layer for canvas tools",
+    "supportingEvidence": "rule R-INTEGRATE-COSMETIC-SERVICES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-COSMETIC-SERVICES",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED: both touch the canvas/DOM. Decide whether the cosmetics ship; if so register from the single hotfix/runtime registration point after a Foundry check of canvas behavior."
   }
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 191,
-  "INTEGRATE": 59,
-  "REPLACE": 22,
+  "INTEGRATE": 63,
+  "REPLACE": 23,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 61,
   "RETIRE": 15,
-  "UNREVIEWED": 127
+  "UNREVIEWED": 122
  }
 }

@@ -224,6 +224,34 @@ const CURATED = [
     question: 'Is rename-only the intended live behavior for a species item dropped on a sheet, or should the drop route into the species-application pipeline (species overhaul workstream, PR #1037)? A rules-bearing species application is not decided here; the legacy DropHandler species path is the only evidence of the older behavior.'
   },
   {
+    id: 'R-INTEGRATE-MANUAL-DAMAGE-APP', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/apps/damage-app.js'], replacement: 'scripts/engine/combat/damage-engine.js',
+    v2: 'no live code opens DamageApp; its own template path is wrong (modules/foundryvtt-swse/templates/apps/damage-app.hbs instead of systems/...), so it could not render even if launched. The authority it calls (DamageEngine.applyDamage/getHPStatus/getDamageThreshold) is live',
+    unique: 'manual damage dialog for an actor: damage input, apply/half/double, bypass-DT toggle, heal and restore-temp, with a threshold/HP readout (source tagged manual-damage-app)',
+    question: 'Should a GM/player manual damage-and-heal control exist on a live surface (GM workspace or sheet)? If so it should call DamageEngine directly through a presenter; the legacy class is not to be revived and its broken template path confirms it has not been usable.'
+  },
+  {
+    id: 'R-INTEGRATE-MODIFIER-INSPECTOR', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/apps/modifier-inspector-app.js'], replacement: 'scripts/engine/effects/modifiers/ModifierEngine.js',
+    v2: 'ModifierInspectorApp reads ModifierEngine.getAllModifiers/aggregateAll (live) but nothing opens it; the sheets expose per-skill breakdowns only through other panels',
+    unique: 'a system-wide modifier transparency view (all modifier sources and aggregates for an actor, filterable by source)',
+    question: 'Should modifier transparency ship as a GM/dev inspector or a sheet panel? The data comes from ModifierEngine; only a surface decision is needed.'
+  },
+  {
+    id: 'R-INTEGRATE-COSMETIC-SERVICES', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/visual/energy-shield-visual-service.js', 'scripts/ui/cursor-authority.js'],
+    v2: 'EnergyShieldVisualService.registerAutoShieldHooks() and CursorAuthority.initialize() have no live caller; cursors are only applied by the declarative styles/ui/swse-cursors.css, energy shields have no token aura',
+    unique: 'cosmetic layers: a token energy-shield aura driven by item state, and a reactive cursor layer for canvas tools',
+    question: 'LIVE_FOUNDRY_REQUIRED: both touch the canvas/DOM. Decide whether the cosmetics ship; if so register from the single hotfix/runtime registration point after a Foundry check of canvas behavior.'
+  },
+  {
+    id: 'R-REPLACED-BY-CONTEXT-PANEL-REGISTRY', proposed: 'REPLACE', confidence: 'MEDIUM', ownerDecision: false,
+    paths: ['scripts/sheets/v2/npc/PANEL_REGISTRY.js'], replacement: 'scripts/sheets/v2/context/PANEL_REGISTRY.js',
+    v2: 'the live NPC sheet (npc-actor-sheet.js) extends the shared character-like sheet and renders through context/PANEL_REGISTRY.js; the NPC-only registry points at templates/v2/npc/panels/*, which no live script renders',
+    unique: 'none: a parallel NPC panel registry for an NPC template set the live sheet does not use',
+    question: ''
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

@@ -224,3 +224,7 @@ New small inventory `docs/audits/unified-dialogue-integration-inventory.md` (11 
 ## Twenty-third addendum — H1 ninth pass (UNREVIEWED 130 → 127)
 
 Drag-drop cluster (`drop-handler`, `drop-service`, `character-sheet/drop-ui`) REPLACE by `DropResolutionEngine` (live `_onDrop`). Open species-drop question recorded (OWNER_DECISION_REQUIRED, species overhaul workstream); `proficiency-selection-dialog` left UNREVIEWED as CROSS_WORKSTREAM_DEPENDENCY (Phase 5C). Counts: RETIRE 15, REPLACE 22, INTEGRATE 59, HOLD 191, DEV 61, UNREVIEWED 127.
+
+## Twenty-fourth addendum — H1 tenth pass (UNREVIEWED 127 → 122)
+
+INTEGRATE (owner-gated): `damage-app` (manual damage/heal dialog, broken template path, DamageEngine live), `modifier-inspector-app`, cosmetic `energy-shield-visual-service` and `cursor-authority` (LIVE_FOUNDRY_REQUIRED). REPLACE: `sheets/v2/npc/PANEL_REGISTRY` (context registry is live). Counts: RETIRE 15, REPLACE 23, INTEGRATE 63, HOLD 191, DEV 61, UNREVIEWED 122. Next: `skill-uses` vs `extra-skill-use-registry`, `combat-action-bar`, force-suite/force-enhancement chain, `second-wind-rider-runtime-patches` (feat territory, cross-workstream).

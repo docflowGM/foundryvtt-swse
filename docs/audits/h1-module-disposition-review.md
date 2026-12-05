@@ -11,24 +11,20 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 191 |
-| INTEGRATE | 59 |
-| REPLACE | 22 |
+| INTEGRATE | 63 |
+| REPLACE | 23 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 61 |
 | RETIRE | 15 |
-| UNREVIEWED | 127 |
+| UNREVIEWED | 122 |
 
 ### R-COMPAT-WRAPPER (2)
 
 - `scripts/apps/customization/unified-customization-workbench.js`
 - `scripts/apps/progression-framework/registries/progression-node-registry.js`
 
-### R-LIVE-EQUIVALENT-CANDIDATE (5)
+### R-INTEGRATE-MANUAL-DAMAGE-APP (1)
 
 - `scripts/apps/damage-app.js`
-- `scripts/engine/abilities/AbilityExecutionRouter.js`
-- `scripts/engine/chargen/CharacterGenerationEngine.js`
-- `scripts/houserules/houserule-flanking.js`
-- `scripts/houserules/houserule-healing.js`
 
 ### R-HOLD-DESTINY-EFFECTS (3)
 
@@ -36,10 +32,9 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (12)
+### R-NO-LIVE-EQUIVALENT (9)
 
 - `scripts/apps/house-rules-app.js`
-- `scripts/apps/modifier-inspector-app.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/combat-action-bar.js`
 - `scripts/components/condition-track.js`
@@ -48,8 +43,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/core/flag-registry.js`
 - `scripts/engine/progression/hooks/immutability-hook.js`
 - `scripts/export/swse-export-model.js`
-- `scripts/ui/cursor-authority.js`
-- `scripts/visual/energy-shield-visual-service.js`
 
 ### R-REPLACED-BY-MENTOR-RAIL (6)
 
@@ -59,6 +52,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/mentor/mentor-suggestion-engine.js`
 - `scripts/mentor/mentor-suggestion-json-loader.js`
 - `scripts/utils/typing-animation.js`
+
+### R-INTEGRATE-MODIFIER-INSPECTOR (1)
+
+- `scripts/apps/modifier-inspector-app.js`
 
 ### R-INTEGRATE-PROGRESSION-CONTENT (17)
 
@@ -198,6 +195,13 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/drag-drop/drop-handler.js`
 - `scripts/services/drop-service.js`
 - `scripts/sheets/v2/character-sheet/drop-ui.js`
+
+### R-LIVE-EQUIVALENT-CANDIDATE (4)
+
+- `scripts/engine/abilities/AbilityExecutionRouter.js`
+- `scripts/engine/chargen/CharacterGenerationEngine.js`
+- `scripts/houserules/houserule-flanking.js`
+- `scripts/houserules/houserule-healing.js`
 
 ### R-DEPRECATED-SUPERSEDED (3)
 
@@ -460,9 +464,18 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/sheets/v2/character-sheet/combat-ui.js`
 - `scripts/sheets/v2/character-sheet/inventory-ui.js`
 
+### R-REPLACED-BY-CONTEXT-PANEL-REGISTRY (1)
+
+- `scripts/sheets/v2/npc/PANEL_REGISTRY.js`
+
+### R-INTEGRATE-COSMETIC-SERVICES (2)
+
+- `scripts/ui/cursor-authority.js`
+- `scripts/visual/energy-shield-visual-service.js`
+
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-127 modules in 79 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+122 modules in 74 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -495,9 +508,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C034 | 1 | vehicles | R1 | - / - | `engine/import/vehicle-weapon-import-normalizer.js` |
 | C038 | 1 | governance | R3 | - / AuditTrail | `engine/integrity/drift-detector.js` |
 | C041 | 1 | progression | R1 | - / - | `engine/progression/engine/tools/prestige-readiness.js` |
-| C047 | 1 | combat | R2b | - / - | `apps/damage-app.js` |
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
-| C050 | 1 | abilities-effects | R1 | - / - | `apps/modifier-inspector-app.js` |
 | C061 | 1 | progression | R1 | - / - | `apps/progression-framework/rollout/legacy-entry-point-manager.js` |
 | C062 | 1 | progression | R1 | - / - | `apps/progression-framework/shell/build-analysis-integration.js` |
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
@@ -537,21 +548,17 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C167 | 1 | migration | R2b | - / - | `migrations/phase5-compendium-heal.js` |
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
 | C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
-| C175 | 1 | npc-followers | R2b | - / - | `sheets/v2/npc/PANEL_REGISTRY.js` |
 | C176 | 1 | ui-shell | R1 | - / - | `sheets/v2/shared/RowTransformerHelpers.js` |
 | C177 | 1 | skills | R2b | - / - | `skills/skill-uses.js` |
-| C180 | 1 | ui-shell | R2 | ready, canvasReady, init / - | `ui/cursor-authority.js` |
 | C182 | 1 | ui-shell | R1 | - / - | `ui/utils/ui-formatters.js` |
 | C184 | 1 | force | R2b | - / - | `utils/force-points.js` |
 | C185 | 1 | infrastructure | R2 | - / - | `utils/hook-performance.js` |
-| C188 | 1 | ui-shell | R2 | updateItem, deleteItem / - | `visual/energy-shield-visual-service.js` |
 
 ## Possible lost functionality: unwired modules with NO live equivalent found by probe
 
 These are the D-2 priority items. A probe is a reproducible regex for the module's distinguishing hook/identifier searched in every module reachable from `index.js`; zero hits means no live module registers or references that behavior. It is not proof of loss (a differently-named V2 mechanism may cover it), only the cheapest conclusive evidence, so none is proposed for retirement.
 
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
-- `scripts/apps/modifier-inspector-app.js` (R1) — ModifierInspectorApp — ApplicationV2 Migration System-wide modifier transparency and debugging
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/combat-action-bar.js` (R1) — Modernized Combat Action Bar - Modular action definitions - Clean template rendering using foundry.js utilitie
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
@@ -560,12 +567,9 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/core/flag-registry.js` (R2) — FlagRegistry — Centralized flag scope registration Ensures all document classes have the system flag scope reg
 - `scripts/engine/progression/hooks/immutability-hook.js` (R2) — immutability-hook.js Enforce immutability rules for Force power items Rules: - Force Sensitivity-granted power
 - `scripts/export/swse-export-model.js` (R1) — Build a semantic, PDF-agnostic export model from a SWSE Actor. This is the authoritative representation of cha
-- `scripts/ui/cursor-authority.js` (R2) — cursor-authority.js Enforces SWSE cursor pack across all UI surfaces including the main board/canvas. Handles 
-- `scripts/visual/energy-shield-visual-service.js` (R2) — ENERGY SHIELD VISUAL SERVICE Renders visual energy shield auras around tokens when shields are active. Pure co
 
 ## Live-equivalent candidates (behavior comparison still required)
 
-- `scripts/apps/damage-app.js` → `scripts/engine/combat/unarmed-attack-helper.js`, `scripts/engine/feats/meta-resource-feat-resolver.js`, `scripts/engine/rolls/swse-roll-engine.js`
 - `scripts/engine/abilities/AbilityExecutionRouter.js` → `scripts/engine/abilities/ActivationLimitEngine.js`, `scripts/engine/abilities/force-power/force-power-adapter.js`
 - `scripts/engine/chargen/CharacterGenerationEngine.js` → `scripts/governance/mutation/mutation-boundary-service.js`
 - `scripts/houserules/houserule-flanking.js` → `scripts/utils/settings-defaults.js`, `scripts/combat/utils/combat-utils.js`, `scripts/ui/shell/gm/GMHouseRulesSurfaceService.js`
