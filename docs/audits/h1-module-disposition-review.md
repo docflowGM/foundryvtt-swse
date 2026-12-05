@@ -10,12 +10,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 | Disposition | Modules |
 | --- | ---: |
-| HOLD_FOR_RULES_REVIEW | 209 |
-| INTEGRATE | 84 |
+| HOLD_FOR_RULES_REVIEW | 210 |
+| INTEGRATE | 89 |
 | REPLACE | 35 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 66 |
 | RETIRE | 15 |
-| UNREVIEWED | 66 |
+| UNREVIEWED | 60 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,13 +32,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (5)
+### R-NO-LIVE-EQUIVALENT (4)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/condition-track.js`
 - `scripts/core/error-handler.js`
-- `scripts/export/swse-export-model.js`
 
 ### R-REPLACED-BY-MENTOR-RAIL (6)
 
@@ -230,16 +229,21 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/core/hooks-emitter.js`
 
-### R-INTEGRATE-MENTOR-REFLECTION (8)
+### R-INTEGRATE-MENTOR-REFLECTION (9)
 
 - `scripts/dialogue/runtime/emotionalRoutingMatrix.js`
 - `scripts/dialogue/runtime/getEncouragementLine.js`
 - `scripts/dialogue/runtime/getJudgmentOverlay.js`
+- `scripts/engine/analysis/trajectory-planning-engine.js`
 - `scripts/engine/mentor/address-engine.js`
 - `scripts/engine/mentor/address-policy.js`
 - `scripts/engine/mentor/address-profiles.js`
 - `scripts/engine/mentor/mentor-interaction-orchestrator.js`
 - `scripts/mentor/mentor-reflective-dialog.js`
+
+### R-INTEGRATE-STOCK-DROID-COMPARISON (1)
+
+- `scripts/domain/droids/stock-droid-comparison-utility.js`
 
 ### R-REPLACED-BY-DROP-RESOLUTION-ENGINE (3)
 
@@ -265,11 +269,9 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/index.js`
 - `scripts/mentor/translation-presets.js`
 
-### R-LIVE-EQUIVALENT-CANDIDATE (3)
+### R-HOLD-CHARGEN-RULES-ENGINE (1)
 
 - `scripts/engine/chargen/CharacterGenerationEngine.js`
-- `scripts/houserules/houserule-flanking.js`
-- `scripts/houserules/houserule-healing.js`
 
 ### R-INTEGRATE-AID-ANOTHER-ADAPTER (1)
 
@@ -344,6 +346,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/engine/manual-step-processor.js`
 - `scripts/engine/progression/ProgressionCompiler.js`
 
+### R-INTEGRATE-STARTING-EQUIPMENT-GRANTS (1)
+
+- `scripts/engine/progression/engine/equipment-engine.js`
+
 ### R-REPLACED-BY-CLASS-STEP-AVAILABILITY (1)
 
 - `scripts/engine/progression/engine/tools/prestige-readiness.js`
@@ -377,6 +383,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/progression/xp-constants.js`
 - `scripts/utils/calc-conditions.js`
 
+### R-INTEGRATE-ACTOR-REPAIR-ENGINE (1)
+
+- `scripts/engine/repair/actor-repair-engine.js`
+
 ### R-REPLACED-BY-BUILD-INTENT-AFFINITY (3)
 
 - `scripts/engine/suggestion/ArchetypeAffinityEngine.js`
@@ -406,6 +416,10 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/talent/TalentNormalizerEngine.js`
 - `scripts/engine/talent/talents.js`
 - `scripts/infrastructure/hooks/talent-effects-hooks.js`
+
+### R-INTEGRATE-CHARACTER-EXPORT-MODEL (1)
+
+- `scripts/export/swse-export-model.js`
 
 ### R-F4-GENERATION-HOLD (150)
 
@@ -560,6 +574,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/generation/reward-package.js`
 - `scripts/generation/ship-names/ship-name-generator.js`
 
+### R-LIVE-EQUIVALENT-CANDIDATE (2)
+
+- `scripts/houserules/houserule-flanking.js`
+- `scripts/houserules/houserule-healing.js`
+
 ### R-REPLACED-BY-ACTOR-SIDEBAR-LAUNCHERS (1)
 
 - `scripts/infrastructure/hooks/directory-hooks.js`
@@ -604,7 +623,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-66 modules in 38 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+60 modules in 33 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
@@ -616,13 +635,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
 | C021 | 2 | mentor-suggestion | R2b | - / - | `engine/mentor/index.js` |
-| C023 | 2 | governance | R3 | - / ActorRepairEngine, IntegrityDashboard | `ui/repair/repair-panel.js` |
-| C006 | 1 | mentor-suggestion | R1 | - / - | `engine/mentor/mentor-interaction-orchestrator.js` |
 | C009 | 1 | ui-shell | R1 | - / - | `drag-drop/drop-handler.js` |
 | C011 | 1 | infrastructure | R4 | - / - | `engine/actions/actor-action-resolver.js` |
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
+| C023 | 1 | governance | R3 | - / IntegrityDashboard | `ui/repair/repair-panel.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
-| C028 | 1 | progression | R4 | - / - | `apps/progression-framework/steps/confirm-step.js` |
 | C030 | 1 | infrastructure | R3 | ready / MigrationIntegrityAdapter | `core/migration-integrity-adapter.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
 | C038 | 1 | governance | R3 | - / AuditTrail | `engine/integrity/drift-detector.js` |
@@ -635,11 +652,8 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C082 | 1 | infrastructure | R3 | - / SWSEValidation | `core/schema-validator.js` |
 | C086 | 1 | talents | R1 | - / - | `data/talent-relationship-registry.js` |
 | C087 | 1 | vehicles | R1 | - / - | `data/vehicle-category-registry.js` |
-| C089 | 1 | droids | R1 | - / - | `domain/droids/stock-droid-comparison-utility.js` |
-| C093 | 1 | progression | R2b | - / - | `engine/chargen/CharacterGenerationEngine.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
 | C149 | 1 | mentor-suggestion | R2 | swse:classSelected, swse:talentSelected, swse:featSelected, swse:levelUp:committed / - | `engine/suggestion/MentorSystem.js` |
-| C150 | 1 | infrastructure | R1 | - / - | `export/swse-export-model.js` |
 | C161 | 1 | mentor-suggestion | R2 | ready / - | `mentor/mentor-help-strings.js` |
 | C168 | 1 | feats | R3 | preCreateItem / SWSE_DEBUG_COMPENDIUMS | `registries/feat-stub-pack.js` |
 | C169 | 1 | rolls | R2b | - / - | `rolls/skills-reference.js` |
@@ -655,11 +669,9 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
 - `scripts/core/error-handler.js` (R2) — Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge er
-- `scripts/export/swse-export-model.js` (R1) — Build a semantic, PDF-agnostic export model from a SWSE Actor. This is the authoritative representation of cha
 
 ## Live-equivalent candidates (behavior comparison still required)
 
-- `scripts/engine/chargen/CharacterGenerationEngine.js` → `scripts/governance/mutation/mutation-boundary-service.js`
 - `scripts/houserules/houserule-flanking.js` → `scripts/utils/settings-defaults.js`, `scripts/combat/utils/combat-utils.js`, `scripts/ui/shell/gm/GMHouseRulesSurfaceService.js`
 - `scripts/houserules/houserule-healing.js` → `scripts/holonet/subsystems/gm-combat-recovery-service.js`, `scripts/houserules/houserule-recovery.js`, `scripts/houserules/adapters/HealingRules.js`
 

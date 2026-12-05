@@ -3088,7 +3088,7 @@
    ],
    "routingPackage": "PKG-F2",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -3099,12 +3099,16 @@
    "review": {
     "purpose": "Stock Droid Comparison Utility Compares original stock statblock values against current actor state. Produces a structured diff for display and audit trails.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C089 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "no importer; no live panel shows a stock-vs-current diff for droids",
+    "uniqueBehaviorOrData": "structured diff of a published stock statblock snapshot against the current droid actor for display and audit trails",
+    "supportingEvidence": "rule R-INTEGRATE-STOCK-DROID-COMPARISON; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-STOCK-DROID-COMPARISON",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Which surface (droid builder summary, GM workspace, sheet) should show the stock comparison is a UX placement decision; the utility is pure and read-only."
   },
   {
    "path": "scripts/domain/vehicles/vehicle-cp23-pack-provenance-probe.js",
@@ -3899,7 +3903,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-C1",
    "reviewPriority": "HIGH (R1 uncited untested pool)",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -3910,12 +3914,16 @@
    "review": {
     "purpose": "TRAJECTORY PLANNING ENGINE Generates deterministic, goal-aware trajectory of next strategic steps. This is advisory only — does NOT simulate full paths or mutate state. Core responsibility: \"Given current build and declared intent, what are",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C006 (8 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "the orchestrator and its address/overlay helpers form one chain with no live entry: MentorInteractionOrchestrator is imported by nothing. Live mentor advisory is the ProgressionShell MentorRail, mentor-recommendation-controller and mentor-judgment-engine, which cover Selection Mode (level-up/chargen guidance); the orchestrator adds Reflection Mode (character-sheet review via BuildAnalysisEngine) and Hybrid Mode (choice evaluation in build context), plus form-of-address resolution (nickname or literal name by severity) and a deterministic emotional routing matrix",
+    "uniqueBehaviorOrData": "mentor reflection/hybrid advisory modes with nickname-versus-literal address policy and judgment overlays; no live surface offers mentor commentary on an existing character sheet",
+    "supportingEvidence": "rule R-INTEGRATE-MENTOR-REFLECTION; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-MENTOR-REFLECTION",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Should the mentor offer reflection/review commentary outside progression (sheet or Holopad), using the live judgment engine and rail as the presentation seam? If yes the orchestrator chain and MentorReflectiveDialog are the existing implementation candidates (dialogue-inventory candidate); if no, they are Selection-Mode duplicates to retire with owner approval."
   },
   {
    "path": "scripts/engine/chargen/CharacterGenerationEngine.js",
@@ -3934,7 +3942,7 @@
    ],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "HOLD_FOR_RULES_REVIEW",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -3945,14 +3953,16 @@
    "review": {
     "purpose": "CharacterGenerationEngine Owns: Ability score method gating, starting wealth rules, droid construction rules, initial feat/talent gating Delegates to: HPGeneratorEngine, ProgressionEngine, ActorEngine Never owns: Formulas, HP calculation, m",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C093 (1 modules)",
-    "v2Equivalent": "candidate live modules: scripts/governance/mutation/mutation-boundary-service.js (probe /CharacterGenerationEngine/); a behavior comparison is still required",
-    "uniqueBehaviorOrData": "unverified",
-    "supportingEvidence": "rule R-LIVE-EQUIVALENT-CANDIDATE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "none from retention"
+    "v2Equivalent": "no importer (mutation-boundary-service and validate-architecture mention it only in comments/tier maps). Live chargen runs through ChargenShell, ProgressionContentAuthority and the finalizer",
+    "uniqueBehaviorOrData": "ability-score method gating, starting-wealth rules, droid construction rules and initial feat/talent gating read from HouseRuleService, returned as a plan",
+    "supportingEvidence": "rule R-HOLD-CHARGEN-RULES-ENGINE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Compare behavior with the candidate; if equivalent the module can be proposed for REPLACE/RETIRE.",
-   "dispositionRule": "R-LIVE-EQUIVALENT-CANDIDATE"
+   "dispositionRule": "R-HOLD-CHARGEN-RULES-ENGINE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Ability-score methods, starting wealth and droid construction rules are rules content (and a parallel chargen authority). The project owner decides whether any of these gates belongs in the shell steps; not revived here."
   },
   {
    "path": "scripts/engine/combat/aid-another-action-adapter.js",
@@ -6584,7 +6594,7 @@
    ],
    "routingPackage": "PKG-D1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -6595,12 +6605,16 @@
    "review": {
     "purpose": "Equipment Engine Centralized system for managing character equipment and starting credits. Handles: - Starting credits from class/background - Class starting equipment packs - Background starting equipment - Species automatic equipment - Pr",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C028 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "only the unrouted confirm-step.js (itself INTEGRATE) and tests import it. Starting credits are live through ProgressionContentAuthority.getStartingCredits + progression-economy-plan-builder; no live path grants class/background starting equipment items",
+    "uniqueBehaviorOrData": "class/background starting-equipment lookup and weapon/armor/gear grants at chargen finish, plus starting-credit helpers",
+    "supportingEvidence": "rule R-INTEGRATE-STARTING-EQUIPMENT-GRANTS; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-STARTING-EQUIPMENT-GRANTS",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Whether chargen should grant starting equipment, and which source defines it, is rules content for the project owner. The module writes credits directly (setCredits/addCredits), which bypasses TransactionEngine, so any integration must reuse only the lookup/grant parts through ActorEngine and the finalizer plan, never its credit writers."
   },
   {
    "path": "scripts/engine/progression/engine/feature-normalizer.js",
@@ -7581,7 +7595,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -7592,12 +7606,16 @@
    "review": {
     "purpose": "PHASE 5C-3: Actor Repair Engine Analyze violations and propose repairs (analysis only). Does NOT: - Mutate actors - Call ActorEngine - Interpret prerequisite schema - Bypass registries Returns: - Deterministic repair proposals - Actionable ",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C023 (3 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "referenced only by the dev-only repair panel; the engine is analysis-only (no ActorEngine call, no mutation) and returns deterministic proposals. Execution would go through the existing GM approval operations",
+    "uniqueBehaviorOrData": "deterministic repair proposals for integrity violations (see unified-dialogue inventory row 11)",
+    "supportingEvidence": "rule R-INTEGRATE-ACTOR-REPAIR-ENGINE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-ACTOR-REPAIR-ENGINE",
+   "dispositionConfidence": "MEDIUM",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "GM-facing placement and which existing GM operation executes an approved proposal are owner decisions; UNIFIED_DIALOGUE_MIGRATION_CANDIDATE."
   },
   {
    "path": "scripts/engine/roll/expression/compose-roll.js",
@@ -8507,7 +8525,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -8518,14 +8536,16 @@
    "review": {
     "purpose": "Build a semantic, PDF-agnostic export model from a SWSE Actor. This is the authoritative representation of character data for export.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C150 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "buildExportModel has no runtime caller (only tests read its source); no live export/print action exists",
+    "uniqueBehaviorOrData": "semantic PDF-agnostic export model of an actor (the stated authoritative export representation)",
+    "supportingEvidence": "rule R-INTEGRATE-CHARACTER-EXPORT-MODEL; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-CHARACTER-EXPORT-MODEL",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "Is a character export/print feature wanted, and from which surface? The model is read-only; no PDF generator exists to consume it."
   },
   {
    "path": "scripts/generation/data/cargo-concepts.js",
@@ -19267,11 +19287,11 @@
   }
  ],
  "reviewSummary": {
-  "HOLD_FOR_RULES_REVIEW": 209,
-  "INTEGRATE": 84,
+  "HOLD_FOR_RULES_REVIEW": 210,
+  "INTEGRATE": 89,
   "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 66,
   "RETIRE": 15,
-  "UNREVIEWED": 66
+  "UNREVIEWED": 60
  }
 }

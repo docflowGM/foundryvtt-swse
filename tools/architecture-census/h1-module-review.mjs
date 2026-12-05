@@ -365,7 +365,7 @@ const CURATED = [
   {
     id: 'R-INTEGRATE-MENTOR-REFLECTION', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
     paths: [
-      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/mentor/address-engine.js',
+      'scripts/engine/mentor/mentor-interaction-orchestrator.js', 'scripts/engine/analysis/trajectory-planning-engine.js', 'scripts/engine/mentor/address-engine.js',
       'scripts/engine/mentor/address-policy.js', 'scripts/engine/mentor/address-profiles.js',
       'scripts/dialogue/runtime/emotionalRoutingMatrix.js', 'scripts/dialogue/runtime/getEncouragementLine.js',
       'scripts/dialogue/runtime/getJudgmentOverlay.js', 'scripts/mentor/mentor-reflective-dialog.js'
@@ -459,6 +459,41 @@ const CURATED = [
     v2: 'only the chain itself imports these (ProgressionCompiler is named by manual-step-processor and one characterization test; feature-normalizer imports engine-helpers). The live commit path is ProgressionShell session draft -> progression-finalizer plan -> ActorEngine.applyMutationPlan',
     unique: 'a second selection->delta compiler (compileStep/compile) with its own feature normalization and intent building, i.e. a parallel progression decision layer',
     question: 'Generator-path decision: is the compiler/generator route to be revived or retired in favor of the finalizer? Reviving would create a parallel progression authority, so it is not done here; the finalizer remains the single commit path.'
+  },
+  {
+    id: 'R-INTEGRATE-STARTING-EQUIPMENT-GRANTS', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/engine/progression/engine/equipment-engine.js'],
+    v2: 'only the unrouted confirm-step.js (itself INTEGRATE) and tests import it. Starting credits are live through ProgressionContentAuthority.getStartingCredits + progression-economy-plan-builder; no live path grants class/background starting equipment items',
+    unique: 'class/background starting-equipment lookup and weapon/armor/gear grants at chargen finish, plus starting-credit helpers',
+    question: 'Whether chargen should grant starting equipment, and which source defines it, is rules content for the project owner. The module writes credits directly (setCredits/addCredits), which bypasses TransactionEngine, so any integration must reuse only the lookup/grant parts through ActorEngine and the finalizer plan, never its credit writers.'
+  },
+  {
+    id: 'R-HOLD-CHARGEN-RULES-ENGINE', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/chargen/CharacterGenerationEngine.js'],
+    v2: 'no importer (mutation-boundary-service and validate-architecture mention it only in comments/tier maps). Live chargen runs through ChargenShell, ProgressionContentAuthority and the finalizer',
+    unique: 'ability-score method gating, starting-wealth rules, droid construction rules and initial feat/talent gating read from HouseRuleService, returned as a plan',
+    question: 'Ability-score methods, starting wealth and droid construction rules are rules content (and a parallel chargen authority). The project owner decides whether any of these gates belongs in the shell steps; not revived here.'
+  },
+  {
+    id: 'R-INTEGRATE-STOCK-DROID-COMPARISON', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/domain/droids/stock-droid-comparison-utility.js'],
+    v2: 'no importer; no live panel shows a stock-vs-current diff for droids',
+    unique: 'structured diff of a published stock statblock snapshot against the current droid actor for display and audit trails',
+    question: 'Which surface (droid builder summary, GM workspace, sheet) should show the stock comparison is a UX placement decision; the utility is pure and read-only.'
+  },
+  {
+    id: 'R-INTEGRATE-ACTOR-REPAIR-ENGINE', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
+    paths: ['scripts/engine/repair/actor-repair-engine.js'],
+    v2: 'referenced only by the dev-only repair panel; the engine is analysis-only (no ActorEngine call, no mutation) and returns deterministic proposals. Execution would go through the existing GM approval operations',
+    unique: 'deterministic repair proposals for integrity violations (see unified-dialogue inventory row 11)',
+    question: 'GM-facing placement and which existing GM operation executes an approved proposal are owner decisions; UNIFIED_DIALOGUE_MIGRATION_CANDIDATE.'
+  },
+  {
+    id: 'R-INTEGRATE-CHARACTER-EXPORT-MODEL', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: ['scripts/export/swse-export-model.js'],
+    v2: 'buildExportModel has no runtime caller (only tests read its source); no live export/print action exists',
+    unique: 'semantic PDF-agnostic export model of an actor (the stated authoritative export representation)',
+    question: 'Is a character export/print feature wanted, and from which surface? The model is read-only; no PDF generator exists to consume it.'
   },
   {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
