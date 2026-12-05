@@ -75,6 +75,19 @@ export async function loadContracts() {
     const fields = [...new Set(bodies.flatMap((b) => [...b.matchAll(/\brule\??\.(\w+)/g)].map((m) => m[1])))].sort();
     resourceReadSets[consumer] = { key: spec.key, types, fields };
   }
+  // Skill contracts: abilityMeta carriers read by SkillFeatResolver (whose output the protected skill roll adds / offers). Field read-sets
+  // parsed from the reader methods. (Team Feat TEAM_FEAT_SKILL_BONUS scaling has no registered reader: its wrapper is unregistered.)
+  const skillSrc = read('scripts/engine/skills/skill-feat-resolver.js');
+  const rollSrc = read('scripts/rolls/skills.js');
+  for (const call of ['SkillFeatResolver.getSkillCheckBonuses(', 'SkillFeatResolver.buildRerollChatOptions(']) if (!rollSrc.includes(call)) throw new Error(`scripts/rolls/skills.js no longer calls ${call} (skill contract source moved?)`);
+  const fieldsOf = (src, names, prefix = 'static ', re = /\brule\.(\w+)/g) => [...new Set(names.flatMap((n) => { const b = functionBody(src, n, prefix); if (!b) throw new Error(`reader ${n} not found`); return [...b.matchAll(re)].map((m) => m[1]); }))].sort();
+  const matchFields = fieldsOf(skillSrc, ['_ruleMatchesSkill', '_ruleMatchesContext', '_resolveRuleValue']);
+  const valueFormulas = [...(functionBody(skillSrc, '_resolveRuleValue', 'static ') ?? '').matchAll(/case '([A-Za-z]+)':/g)].map((m) => m[1]);
+  const skillContracts = {
+    'skill.checkBonus': { carrier: 'skillCheckBonuses', fields: [...new Set([...matchFields, ...fieldsOf(skillSrc, ['getSkillCheckBonuses'])])].sort(), valueFormulas },
+    'skill.reroll': { carrier: 'skillRerolls', fields: [...new Set([...matchFields, ...fieldsOf(skillSrc, ['getSkillRerollOptions'])])].sort() },
+    'skill.rerollUpgrade': { carrier: 'skillRerollOutcomeUpgrades', fields: [...new Set([...fieldsOf(skillSrc, ['_ruleMatchesSkill']), 'outcome'])].sort() }
+  };
   const types = await import(pathToFileURL(path.join(ROOT, 'scripts/engine/effects/modifiers/ModifierTypes.js')).href);
   return {
     sources: { resolver: 'scripts/engine/combat/combat-option-resolver.js', rage: 'scripts/engine/species/rage-engine.js', types: 'scripts/engine/effects/modifiers/ModifierTypes.js' },
@@ -90,7 +103,11 @@ export async function loadContracts() {
     rageTypes,
     rageFields,
     resourceReadSets,
+    skillContracts,
     consumers: {
+      'skill.checkBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses (abilityMeta.skillCheckBonuses)',
+      'skill.reroll': 'scripts/rolls/skills.js buildRerollChatOptions <- SkillFeatResolver.getSkillRerollOptions (abilityMeta.skillRerolls)',
+      'skill.rerollUpgrade': 'SkillFeatResolver.getSkillRerollOptions outcome upgrade (abilityMeta.skillRerollOutcomeUpgrades; never grants a reroll)',
       'resource.forcePointMax': 'ForcePointsService.getMax + calculateMaxForcePointsForBuildPlan <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointMaxBonus (one contribution per non-repeatable feat identity)',
       'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
       'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
@@ -143,6 +160,16 @@ export function validateDeclaration(C, contract, decl) {
     const allowed = new Set([...C.rageFields, ...DISPLAY_FIELDS]);
     for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by RageEngine)`);
     if ('value' in decl && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+  } else if (contract.startsWith('skill.')) {
+    const sc = C.skillContracts[contract];
+    if (!sc) return [`unknown skill contract "${contract}"`];
+    const allowed = new Set([...sc.fields, ...DISPLAY_FIELDS, ...SCOPE_FIELDS, 'featName']);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by the ${contract} reader)`);
+    if (contract === 'skill.checkBonus') {
+      if (decl.valueFormula !== undefined && !sc.valueFormulas.includes(decl.valueFormula)) problems.push(`valueFormula "${decl.valueFormula}" is not handled by _resolveRuleValue (${sc.valueFormulas.join('/')})`);
+      if (decl.valueFormula === undefined && !isNum(decl.value)) problems.push('skill bonus needs a finite value or a handled valueFormula');
+    }
+    if ('value' in decl && contract !== 'skill.checkBonus' && !isNum(decl.value)) problems.push('rule.value must be a finite number');
   } else if (contract.startsWith('resource.')) {
     const rs = C.resourceReadSets[contract];
     if (!rs) return [`unknown resource contract "${contract}"`];
@@ -165,7 +192,8 @@ function selectEffect(record, entry) {
   const meta = record?.system?.abilityMeta ?? {};
   const list = entry.carrier === 'modifiers' ? (meta.modifiers ?? [])
     : String(entry.carrier).startsWith('resourceRules.') ? (meta.resourceRules?.[entry.carrier.slice('resourceRules.'.length)] ?? [])
-      : (meta.rules ?? []);
+      : entry.carrier === 'rules' ? (meta.rules ?? [])
+        : (Array.isArray(meta[entry.carrier]) ? meta[entry.carrier] : []);
   return list.filter((d) => Object.entries(entry.selector ?? {}).every(([k, v]) => JSON.stringify(d?.[k]) === JSON.stringify(v)));
 }
 
@@ -193,6 +221,7 @@ export function checkRegistry(C, registry, pack, canonical) {
     // Route check: the consumer must be the one that actually reads this record's execution model (no dual or dead routing).
     const sub = record.system?.subType; const model = record.system?.executionModel;
     if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);
+    if (entry.consumer.startsWith('skill.') && (entry.contract !== entry.consumer || entry.carrier !== C.skillContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.skillContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer.startsWith('resource.') && (entry.contract !== entry.consumer || entry.carrier !== `resourceRules.${C.resourceReadSets[entry.consumer]?.key}`)) failures.push(`${label}: ${entry.consumer} reads resourceRules.${C.resourceReadSets[entry.consumer]?.key} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer === 'modifiers.defenseState' && !(model === 'PASSIVE' && sub === 'STATE' && [].concat(matches[0].target).every((t) => String(t).startsWith('defense')))) failures.push(`${label}: modifiers.defenseState requires PASSIVE/STATE and a defense target (record is ${model}/${sub})`);
   }

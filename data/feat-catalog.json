@@ -13800,10 +13800,12 @@
             "skillKeys": [
               "useComputer"
             ],
-            "value": 2,
-            "type": "untyped",
-            "context": "astrogate",
-            "description": "Veteran Spacer: +2 to Use Computer checks for Astrogate."
+            "value": 5,
+            "type": "species",
+            "applications": [
+              "Astrogate"
+            ],
+            "description": "Veteran Spacer: +5 species bonus to Use Computer checks made to Astrogate aboard a starship."
           }
         ],
         "mechanicsMode": "passive",
@@ -18714,15 +18716,6 @@
             "skillKey": "initiative",
             "outcome": "keepBetter",
             "description": "Whenever you reroll initiative, keep the better result."
-          }
-        ],
-        "skillRerolls": [
-          {
-            "id": "perfect-intuition",
-            "skillKey": "initiative",
-            "outcome": "keepBetter",
-            "label": "Perfect Intuition",
-            "description": "Perfect Intuition: reroll initiative and keep the better result."
           }
         ]
       },
@@ -23999,15 +23992,6 @@
             "outcome": "keepBetter",
             "description": "Whenever you reroll swim, keep the better result."
           }
-        ],
-        "skillRerolls": [
-          {
-            "id": "perfect-swimmer",
-            "skillKey": "swim",
-            "outcome": "keepBetter",
-            "label": "Perfect Swimmer",
-            "description": "Perfect Swimmer: reroll swim and keep the better result."
-          }
         ]
       },
       "grantsActions": [],
@@ -27959,15 +27943,6 @@
             "skillKey": "pilot",
             "outcome": "keepBetter",
             "description": "Whenever you reroll pilot, keep the better result."
-          }
-        ],
-        "skillRerolls": [
-          {
-            "id": "flawless-pilot",
-            "skillKey": "pilot",
-            "outcome": "keepBetter",
-            "label": "Flawless Pilot",
-            "description": "Flawless Pilot: reroll pilot and keep the better result."
           }
         ]
       },
@@ -40902,15 +40877,6 @@
         "executionModel": "PASSIVE",
         "subType": "RULE",
         "implementationStatus": "skill_reroll_resource_rider_metadata_phase14",
-        "skillRerolls": [
-          {
-            "id": "instinctivePerception.perception",
-            "skillKey": "perception",
-            "outcome": "keepBetter",
-            "oncePer": "encounter",
-            "description": "Reroll Perception and keep the better result."
-          }
-        ],
         "resourceRules": {
           "forcePoints": [
             {
@@ -44971,17 +44937,6 @@
       "abilityMeta": {
         "status": "skill_reroll_phase8",
         "description": "Hunter's Instincts: reroll Perception checks and keep the better result.",
-        "skillRerolls": [
-          {
-            "id": "hunters-instincts",
-            "skillKeys": [
-              "perception"
-            ],
-            "outcome": "keepBetter",
-            "label": "Hunter's Instincts",
-            "description": "Hunter's Instincts: reroll Perception checks and keep the better result."
-          }
-        ],
         "mechanicsMode": "conditional",
         "applicationScope": "reroll_or_resource_context",
         "staticSheetPolicy": "manual_or_contextual_only",
@@ -44990,7 +44945,16 @@
         "conditionSummary": "Rerolls/resources are not static sheet modifiers and require a check/encounter/resource context.",
         "predicateRequirements": [],
         "metadataPhase": "phase3-static-vs-context",
-        "metadataNotes": "Phase 3 classification separates true static sheet bonuses from roll/target/action/choice-specific mechanics."
+        "metadataNotes": "Phase 3 classification separates true static sheet bonuses from roll/target/action/choice-specific mechanics.",
+        "skillRerollOutcomeUpgrades": [
+          {
+            "id": "hunters-instincts",
+            "skillKey": "perception",
+            "outcome": "keepBetter",
+            "label": "Hunter's Instincts",
+            "description": "Hunter's Instincts: whenever you reroll a Perception check, keep the better result."
+          }
+        ]
       },
       "grantsActions": [],
       "grantsBonuses": {
@@ -55116,15 +55080,6 @@
             "skillKey": "stealth",
             "outcome": "keepBetter",
             "description": "Whenever you reroll stealth, keep the better result."
-          }
-        ],
-        "skillRerolls": [
-          {
-            "id": "forest-stalker",
-            "skillKey": "stealth",
-            "outcome": "keepBetter",
-            "label": "Forest Stalker",
-            "description": "Forest Stalker: reroll stealth and keep the better result."
           }
         ]
       },

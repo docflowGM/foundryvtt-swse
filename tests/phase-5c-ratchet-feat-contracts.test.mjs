@@ -93,4 +93,23 @@ assert.ok(fails({ ...fb, consumer: 'resource.forcePointDie', contract: 'resource
 assert.ok(fails({ ...fb, carrier: 'resourceRules.hitPoints' }).some((f) => /expected exactly one generated declaration|reads resourceRules.forcePoints/.test(f)), 'carrier must be the authority key');
 assert.ok(fails({ ...fb, contract: 'resource.secondWind' }).some((f) => /reads resourceRules.forcePoints under contract resource.forcePointMax/.test(f)), 'contract must equal the consumer');
 
+// Skill contracts (batch 1): read-sets parsed from SkillFeatResolver; the protected skill roll (scripts/rolls/skills.js) must still call it.
+assert.deepEqual(Object.keys(C.skillContracts).sort(), ['skill.checkBonus', 'skill.reroll', 'skill.rerollUpgrade'], 'no team-bonus contract: TEAM_FEAT_SKILL_BONUS has no registered reader');
+assert.ok(C.skillContracts['skill.checkBonus'].valueFormulas.includes('abilityDelta'), 'abilityDelta formula parsed from _resolveRuleValue');
+const sk = (n, carrier, pred) => rec(n)[carrier].find(pred);
+assert.deepEqual(V.validateDeclaration(C, 'skill.checkBonus', sk('Veteran Spacer', 'skillCheckBonuses', () => true)), [], 'Veteran Spacer conforms');
+assert.deepEqual(V.validateDeclaration(C, 'skill.checkBonus', sk('Mind of Reason', 'skillCheckBonuses', () => true)), [], 'Mind of Reason abilityDelta conforms');
+assert.deepEqual(V.validateDeclaration(C, 'skill.reroll', sk('Conditioning', 'skillRerolls', () => true)), [], 'Conditioning reroll conforms');
+assert.deepEqual(V.validateDeclaration(C, 'skill.rerollUpgrade', sk('Perfect Swimmer', 'skillRerollOutcomeUpgrades', () => true)), [], 'Perfect Swimmer upgrade conforms');
+assert.deepEqual(V.validateDeclaration(C, 'skill.checkBonus', sk('Wary Sentries', 'skillCheckBonuses', () => true)), [], 'Wary Sentries static +3 conforms');
+has(V.validateDeclaration(C, 'skill.checkBonus', { skillKeys: ['pilot'], value: 2, context: 'starship' }), /unsupported executable field "context"/);
+has(V.validateDeclaration(C, 'skill.checkBonus', { skillKeys: ['pilot'], valueFormula: 'halfLevelPlusCha' }), /not handled by _resolveRuleValue/);
+has(V.validateDeclaration(C, 'skill.checkBonus', { skillKeys: ['pilot'] }), /finite value or a handled valueFormula/);
+has(V.validateDeclaration(C, 'skill.reroll', { skillKeys: ['pilot'], outcome: 'keepBetter', value: 'x' }), /finite number/);
+has(V.validateDeclaration(C, 'skill.nothing', {}), /unknown skill contract/);
+const vsId = [...canonical.values()].find((r) => r.displayName === 'Veteran Spacer').canonicalId;
+const vs = { feat: 'Veteran Spacer', canonicalId: vsId, carrier: 'skillCheckBonuses', selector: { id: 'veteran-spacer' }, contract: 'skill.checkBonus', consumer: 'skill.checkBonus', expected: '+5 Astrogate', test: 'feat-m1c-skill-family.test.mjs', evidenceLevel: 'OFFLINE_TESTED', foundryTestRequired: 'live roll' };
+assert.deepEqual(fails(vs), [], 'skill entry routed to its authority passes');
+assert.ok(fails({ ...vs, consumer: 'skill.reroll', contract: 'skill.reroll' }).some((f) => /reads abilityMeta.skillRerolls/.test(f)), 'a bonus cannot claim the reroll consumer');
+
 console.log(`phase-5c ratchet Layer B OK (report: ${JSON.stringify(V.reportAll(C, pack).conforming)} conforming of ${V.reportAll(C, pack).declarations} shipped declarations)`);

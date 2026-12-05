@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 474,
+    "effects": 469,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 187,
+      "CONTRACT_EXTENSION_REQUIRED": 183,
       "ADAPTER_REQUIRED": 62,
-      "ALIGNED": 186,
+      "ALIGNED": 185,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 8
     },
     "byEvidence": {
-      "STATIC": 469,
+      "STATIC": 464,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -2429,24 +2429,7 @@
       "carrier": "skillRerollOutcomeUpgrades",
       "type": null,
       "contract": "skillRerollOutcomeUpgrades carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "skillKey",
-        "outcome"
-      ],
-      "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
-      "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
-    },
-    {
-      "effectId": "87969fb8b12ff507:skillRerolls:carrier:flawless-pilot",
-      "feat": "Flawless Pilot",
-      "canonicalId": "87969fb8b12ff507",
-      "carrier": "skillRerolls",
-      "type": null,
-      "contract": "skillRerolls carrier (owner = its literal consumers)",
-      "consumerFunction": "getSkillRerollOptions",
+      "consumerFunction": "_rerollOutcomeUpgrade",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -2710,24 +2693,7 @@
       "carrier": "skillRerollOutcomeUpgrades",
       "type": null,
       "contract": "skillRerollOutcomeUpgrades carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "skillKey",
-        "outcome"
-      ],
-      "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
-      "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
-    },
-    {
-      "effectId": "febbb0f05c8a0883:skillRerolls:carrier:forest-stalker",
-      "feat": "Forest Stalker",
-      "canonicalId": "febbb0f05c8a0883",
-      "carrier": "skillRerolls",
-      "type": null,
-      "contract": "skillRerolls carrier (owner = its literal consumers)",
-      "consumerFunction": "getSkillRerollOptions",
+      "consumerFunction": "_rerollOutcomeUpgrade",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -3112,13 +3078,13 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "d2e86b15327ae544:skillRerolls:carrier:hunters-instincts",
+      "effectId": "d2e86b15327ae544:skillRerollOutcomeUpgrades:carrier:hunters-instincts",
       "feat": "Hunter's Instincts",
       "canonicalId": "d2e86b15327ae544",
-      "carrier": "skillRerolls",
+      "carrier": "skillRerollOutcomeUpgrades",
       "type": null,
-      "contract": "skillRerolls carrier (owner = its literal consumers)",
-      "consumerFunction": "getSkillRerollOptions",
+      "contract": "skillRerollOutcomeUpgrades carrier (owner = its literal consumers)",
+      "consumerFunction": "_rerollOutcomeUpgrade",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -3616,20 +3582,6 @@
       "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
-    },
-    {
-      "effectId": "bf71e5f4171547ef:skillRerolls:carrier:instinctivePerception.perception",
-      "feat": "Instinctive Perception",
-      "canonicalId": "bf71e5f4171547ef",
-      "carrier": "skillRerolls",
-      "type": null,
-      "contract": "skillRerolls carrier (owner = its literal consumers)",
-      "consumerFunction": "getSkillRerollOptions",
-      "mechanicalFieldsUnread": [],
-      "scopeMetadataUnread": [],
-      "class": "ALIGNED",
-      "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "bf71e5f4171547ef:resourceRules:carrier:-",
@@ -4837,24 +4789,7 @@
       "carrier": "skillRerollOutcomeUpgrades",
       "type": null,
       "contract": "skillRerollOutcomeUpgrades carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "skillKey",
-        "outcome"
-      ],
-      "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
-      "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
-    },
-    {
-      "effectId": "5a2ba2f28bc5ee01:skillRerolls:carrier:perfect-intuition",
-      "feat": "Perfect Intuition",
-      "canonicalId": "5a2ba2f28bc5ee01",
-      "carrier": "skillRerolls",
-      "type": null,
-      "contract": "skillRerolls carrier (owner = its literal consumers)",
-      "consumerFunction": "getSkillRerollOptions",
+      "consumerFunction": "_rerollOutcomeUpgrade",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -4868,24 +4803,7 @@
       "carrier": "skillRerollOutcomeUpgrades",
       "type": null,
       "contract": "skillRerollOutcomeUpgrades carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "skillKey",
-        "outcome"
-      ],
-      "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
-      "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
-    },
-    {
-      "effectId": "70c842436bbb6330:skillRerolls:carrier:perfect-swimmer",
-      "feat": "Perfect Swimmer",
-      "canonicalId": "70c842436bbb6330",
-      "carrier": "skillRerolls",
-      "type": null,
-      "contract": "skillRerolls carrier (owner = its literal consumers)",
-      "consumerFunction": "getSkillRerollOptions",
+      "consumerFunction": "_rerollOutcomeUpgrade",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -7249,13 +7167,13 @@
       "basis": "reader exists but does not read declared field(s): phase10Special"
     },
     {
-      "effectId": "423c5fffe7abe449:skillCheckBonuses:untyped:veteran-spacer",
+      "effectId": "423c5fffe7abe449:skillCheckBonuses:species:veteran-spacer",
       "feat": "Veteran Spacer",
       "canonicalId": "423c5fffe7abe449",
       "carrier": "skillCheckBonuses",
-      "type": "untyped",
+      "type": "species",
       "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
-      "consumerFunction": "_removeTokenStatus",
+      "consumerFunction": "_normalizeDefenseKey",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",

@@ -277,3 +277,32 @@ overwritten. Rules questions stay in `swse-rules-decisions-pending.md`; this reg
   - two legacy copies;
   - a synthetic second-publication identity;
   - Force Boon: a canonical record plus a legacy copy.
+
+## Skill family (batch 1, 2026-12-05) — feat-side fixes and observations (not engine-contract gaps)
+
+Authority: `SkillFeatResolver` (`scripts/engine/skills/skill-feat-resolver.js`, not protected). The protected skill roll
+(`scripts/rolls/skills.js` lines 249/294) adds `getSkillCheckBonuses().total` to the check and offers `buildRerollChatOptions` buttons.
+Layer B now parses four skill contracts from those readers (`skill.checkBonus`, `skill.reroll`, `skill.rerollUpgrade`, `skill.teamBonus`).
+
+Feat-side corrections (Lane B, no protected file touched):
+- **Team feats (13, Galaxy at War): unchanged; only the static +3 is certified (PARTIAL).** The skill roll prompts for an ally count
+  (`TeamFeatRuntime.promptForTeamFeatAllyCounts`), but nothing turns that count into a bonus. The wrapper that would sum the scaled bonus
+  (`patchSkillCheckBonuses`) is never registered, and the shipped records carry no `TEAM_FEAT_SKILL_BONUS` rule; their data says "nearby-ally
+  scaling is manual/table-managed". **Blocked (Lane C), two coupled reasons:**
+  (a) adding the rule to the 13 pack records grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population from 93 to 106, because
+  `team-feat-normalization-hooks.js` is an orphan hook holding a different shape, and three tests pin that population as "may only go down
+  by owner ruling";
+  (b) folding the bonus into `SkillFeatResolver` creates a static import cycle (`team-feat-runtime-patches.js` imports the resolver), which
+  the architecture gate rejects (limit 0).
+  Owner decision needed on (a); (b) is then an engineering choice (move the team helpers, or register the existing wrapper).
+- **Veteran Spacer.** +2 on every Use Computer check (its "context" field is read by nothing) became +5, gated to the Astrogate application.
+- **Keep-better feats (Perfect Intuition, Perfect Swimmer, Flawless Pilot, Hunter's Instincts, Forest Stalker).** Each granted a free reroll
+  on every check; the printed benefit only improves a reroll the character already has. `skillRerollOutcomeUpgrades` previously had no
+  reader. It is now read by `getSkillRerollOptions`, and the free `skillRerolls` were removed.
+- **Instinctive Perception.** Also granted a free Perception reroll; removed. Its temporary-Force-Point rider still has no consumer
+  (convergence ledger next action).
+
+Observation, not registered as a gap: skill feat bonuses are summed untyped by the protected skill roll, so typed stacking (competence,
+circumstance) is not applied between skill sources. No certified batch-1 feat currently overlaps another source of the same type on the same
+skill, so no certified result is wrong today. The species-type case is already ECG-003. If a future batch certifies two same-type sources
+on one skill, register a gap then.

@@ -235,6 +235,476 @@
       "scope": "Not repeatable; a duplicate record contributes once. Legacy flat hp.max +5 modifier stays disabled.",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "ActorEngine.recomputeHP after acquiring the feat and after level-up in a live world; actor reload keeps the ledger"
+    },
+    {
+      "feat": "Wary Sentries",
+      "canonicalId": "0053d97632b02e4a",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "wary-sentries"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Perception (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Mounted Regiment",
+      "canonicalId": "0e9aa3d941f4eb80",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "mounted-regiment"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Ride (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Ascension Specialists",
+      "canonicalId": "125c328c4573890a",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "ascension-specialists"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Climb (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Technical Experts",
+      "canonicalId": "18779d9a72b47a12",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "technical-experts"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Mechanics (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Medical Team",
+      "canonicalId": "1d27dfb8ce491836",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "medical-team"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Treat Injury (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Aquatic Specialists",
+      "canonicalId": "55483fd350b3ba28",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "aquatic-specialists"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Swim (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Unhindered Approach",
+      "canonicalId": "72183c573d1cc44e",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "unhindered-approach"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Jump (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Nimble Team",
+      "canonicalId": "752b00692fa5376b",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "nimble-team"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Acrobatics (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Covert Operatives",
+      "canonicalId": "75daa55c22ffed5e",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "covert-operatives"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Stealth (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Slicer Team",
+      "canonicalId": "77c897590b4000f6",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "slicer-team"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Use Computer (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Unified Squadron",
+      "canonicalId": "b1970c18996d44dd",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "unified-squadron"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Pilot (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Tireless Squad",
+      "canonicalId": "b648515a5e8dd612",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "tireless-squad"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Endurance (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Wilderness Specialists",
+      "canonicalId": "daf0594fbb48e61e",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "wilderness-specialists"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+3 competence on Survival (Galaxy at War)",
+      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
+      "foundryTestRequired": "skill roll in a live world shows +3"
+    },
+    {
+      "feat": "Veteran Spacer",
+      "canonicalId": "423c5fffe7abe449",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "veteran-spacer"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "correction": "B1: +2 on every Use Computer check (unread \"context\" field) corrected to +5 gated to the Astrogate application",
+      "expected": "+5 to Use Computer checks to Astrogate aboard a starship (Rebellion Era Campaign Guide p.36)",
+      "scope": "Value and gating only; the species bonus TYPE is ECG-003 (skill bonuses are summed untyped).",
+      "foundryTestRequired": "Use Computer > Astrogate roll in a live world shows +5; other Use Computer uses do not"
+    },
+    {
+      "feat": "Disarming Charm",
+      "canonicalId": "9567c9e2fe8416e6",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "disarming-charm-deception"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+2 circumstance to Deception against a target whose attitude you improved (Rebellion Era Campaign Guide p.31)",
+      "scope": "Requires the roll context flag targetAttitudeImprovedByYou; the 24-hour duration and target tracking are player/GM-declared.",
+      "foundryTestRequired": "skill roll with the context flag set from the roll dialog"
+    },
+    {
+      "feat": "Disarming Charm",
+      "canonicalId": "9567c9e2fe8416e6",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "disarming-charm-persuasion"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+2 circumstance to Persuasion against a target whose attitude you improved (Rebellion Era Campaign Guide p.31)",
+      "scope": "Requires the roll context flag targetAttitudeImprovedByYou; the 24-hour duration and target tracking are player/GM-declared.",
+      "foundryTestRequired": "skill roll with the context flag set from the roll dialog"
+    },
+    {
+      "feat": "Master of Disguise",
+      "canonicalId": "b531781f373c3031",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "masterOfDisguise.disguiseForgery"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+5 on Deception to create a deceptive appearance or forged document (Galaxy of Intrigue p.28)",
+      "scope": "PARTIAL: the +5 only; the reduced rush penalty (-2 instead of -10) is not certified.",
+      "foundryTestRequired": "Deception > Deceptive Appearance roll in a live world"
+    },
+    {
+      "feat": "Powerful Rage",
+      "canonicalId": "e9d1e9099a3e4ecc",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "powerful-rage-strength-skills"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+4 on Strength-based skill checks (Climb, Jump, Swim) while raging (Force Unleashed p.34)",
+      "scope": "PARTIAL: skill checks only; the +4 on Strength ability checks is not certified. Raging is a roll context flag.",
+      "foundryTestRequired": "Climb roll while raging in a live world"
+    },
+    {
+      "feat": "Focused Rage",
+      "canonicalId": "c2da9691c1bb9742",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "focused-rage-patience-penalty"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "-5 on skills requiring patience and concentration while raging (Force Unleashed p.33)",
+      "scope": "PARTIAL: the -5 only; permission to use those skills while raging (RAGE_ALLOW_PATIENCE_SKILLS) is not certified. Raging and requiresPatience are roll context flags.",
+      "foundryTestRequired": "patience skill roll while raging in a live world"
+    },
+    {
+      "feat": "Pall of the Dark Side",
+      "canonicalId": "8d164553709dd068",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "pall-dark-side-resist-detection"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "+ half Dark Side Score (minimum +1) to Use the Force checks to resist Sense Force detection (Clone Wars Campaign Guide p.31)",
+      "scope": "Requires the Sense Force application and the resistDetection context flag on the defending roll.",
+      "foundryTestRequired": "opposed Sense Force detection in a live world"
+    },
+    {
+      "feat": "Dreadful Countenance",
+      "canonicalId": "2e5ada2de01fff4d",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "dreadful-countenance-persuasion-fear-reroll"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "reroll Persuasion checks to activate a fear effect; must accept the reroll (Behind the Threat: The Sith, Part 2)",
+      "scope": "Applies to skill uses whose label names fear/intimidate.",
+      "foundryTestRequired": "chat reroll button on a fear Persuasion/Use the Force roll"
+    },
+    {
+      "feat": "Dreadful Countenance",
+      "canonicalId": "2e5ada2de01fff4d",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "dreadful-countenance-utf-fear-reroll"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "reroll Use the Force checks to activate a fear effect; must accept the reroll (Behind the Threat: The Sith, Part 2)",
+      "scope": "Applies to skill uses whose label names fear/intimidate.",
+      "foundryTestRequired": "chat reroll button on a fear Persuasion/Use the Force roll"
+    },
+    {
+      "feat": "Perfect Intuition",
+      "canonicalId": "5a2ba2f28bc5ee01",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Initiative check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) and the Initiative roll path are not upgraded yet.",
+      "foundryTestRequired": "Initiative roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Perfect Swimmer",
+      "canonicalId": "70c842436bbb6330",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Swim check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Swim roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Flawless Pilot",
+      "canonicalId": "87969fb8b12ff507",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Pilot check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Pilot roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Hunter's Instincts",
+      "canonicalId": "d2e86b15327ae544",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Perception check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Perception roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Forest Stalker",
+      "canonicalId": "febbb0f05c8a0883",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerollOutcomeUpgrades",
+      "selector": {
+        "outcome": "keepBetter"
+      },
+      "contract": "skill.rerollUpgrade",
+      "consumer": "skill.rerollUpgrade",
+      "correction": "B1: the feat granted a free keep-better reroll on every check; it now only upgrades an existing reroll (skillRerolls removed; upgrade read by SkillFeatResolver)",
+      "expected": "whenever you reroll a Stealth check, keep the better result; grants no reroll by itself (Rebellion Era Campaign Guide)",
+      "scope": "PARTIAL: upgrades rerolls offered through SkillFeatResolver; rerolls granted by other systems (talents, Force powers, equipment) are not upgraded yet.",
+      "foundryTestRequired": "Stealth roll with another reroll source in a live world shows \"Keep better result\""
+    },
+    {
+      "feat": "Conditioning",
+      "canonicalId": "0ac76f1c0c1677cb",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "conditioning"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "reroll Climb, Jump, Swim and Endurance checks; the reroll result must be accepted",
+      "scope": "PARTIAL: the reroll only; any trained-only restriction in the printed feat is not enforced (no skill-trained gate field in the reroll contract) and other clauses are not certified.",
+      "foundryTestRequired": "chat reroll button on a Climb roll in a live world"
+    },
+    {
+      "feat": "Mind of Reason",
+      "canonicalId": "987bdca14576cf2f",
+      "test": "feat-m1c-skill-family.test.mjs",
+      "certifiedIn": "B1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillCheckBonuses",
+      "selector": {
+        "id": "mindOfReason.wisdomForIntSkills"
+      },
+      "contract": "skill.checkBonus",
+      "consumer": "skill.checkBonus",
+      "expected": "optionally use the Wisdom modifier instead of the Intelligence modifier on all Intelligence-based skill checks (Knowledge, Mechanics, Use Computer): applied as the positive Wis-over-Int delta (Rebellion Era Campaign Guide p.34)",
+      "scope": "Skill checks routed through the skill roll; the delta is summed untyped with other skill feat bonuses.",
+      "foundryTestRequired": "Mechanics roll for a Cerean with Wis > Int in a live world"
     }
   ]
 }

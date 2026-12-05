@@ -152,6 +152,85 @@ async function simulatePerModule(packs) {
   return out;
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// Phase 5C convergence ledger (owner addendum 2026-12-05). Derived, never hand-maintained per effect:
+//   certified effects  <- data/audits/phase-5c-ratchet/executable-feat-declarations.json (the certified-executable registry, Layer B)
+//   blockers / corrections / Foundry requirements <- data/audits/phase-5c-ratchet/feat-convergence-review.json (review input)
+// Effect keys: modifiers:<target> | rules:<type>:<id|option|-> | hook:<type>:<id|-> | resourceRules.<key>:<type> | <carrier> | manual:benefit
+// A review key ending in '*' matches every derived key with that prefix that is not otherwise certified.
+export const CONVERGENCE_STATUSES = Object.freeze(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED', 'DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED']);
+const REVIEW_EFFECT_STATUSES = new Set(['DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'FOUNDRY_TEST_REQUIRED']);
+const REGISTRY = JSON.parse(fs.readFileSync(`${root}/data/audits/phase-5c-ratchet/executable-feat-declarations.json`, 'utf8'));
+const REVIEW_PATH = `${root}/data/audits/phase-5c-ratchet/feat-convergence-review.json`;
+const REVIEW = fs.existsSync(REVIEW_PATH) ? JSON.parse(fs.readFileSync(REVIEW_PATH, 'utf8')) : { feats: {} };
+const GAP_DOC = fs.readFileSync(`${root}/docs/audits/phase-5c-engine-contract-gaps.md`, 'utf8');
+const RULES_DOC = fs.readFileSync(`${root}/docs/audits/swse-rules-decisions-pending.md`, 'utf8');
+const modKey = (m) => `modifiers:${[].concat(m?.target ?? '?').join('+')}`;
+const ruleKey = (r, prefix = 'rules') => `${prefix}:${r?.type ?? '?'}:${r?.id ?? r?.option ?? '-'}`;
+function convergenceEffectKeys(am, liveRules, packRules, inert) {
+  const keys = [];
+  for (const m of Array.isArray(am.modifiers) ? am.modifiers : []) if (!inert(m)) keys.push(modKey(m));
+  for (const r of packRules) keys.push(ruleKey(r));
+  for (const r of liveRules.slice(packRules.length)) keys.push(ruleKey(r, 'hook'));
+  for (const [k, list] of Object.entries(am.resourceRules ?? {})) for (const r of Array.isArray(list) ? list : []) keys.push(`resourceRules.${k}:${r?.type ?? '?'}`);
+  for (const c of Object.keys(am)) {
+    if (META_ONLY.has(c) || ['modifiers', 'rules', 'resourceRules'].includes(c) || am[c] == null) continue;
+    if (Array.isArray(am[c]) ? am[c].length : typeof am[c] === 'object' ? Object.keys(am[c]).length : false) keys.push(c);
+  }
+  return [...new Set(keys)];
+}
+function registryKey(e) {
+  const sel = e.selector ?? {};
+  if (e.carrier === 'modifiers') return `modifiers:${[].concat(sel.target ?? '?').join('+')}`;
+  if (e.carrier === 'rules') return `rules:${sel.type ?? (sel.option ? 'ATTACK_OPTION' : '?')}:${sel.option ?? sel.id ?? '-'}`;
+  if (String(e.carrier).startsWith('resourceRules.')) return `${e.carrier}:${sel.type ?? '?'}`;
+  return e.carrier;
+}
+export function buildConvergence(canonicalId, name, derivedKeys) {
+  const review = REVIEW.feats?.[canonicalId] ?? null;
+  const problems = [];
+  if (review && review.name !== name) problems.push(`review record ${canonicalId} names "${review.name}", canonical feat is "${name}"`);
+  const certified = (REGISTRY.entries ?? []).filter((e) => e.canonicalId === canonicalId);
+  const keys = derivedKeys.length ? [...derivedKeys] : ['manual:benefit'];
+  // A registry selector for rules may omit the option/id (e.g. {type: RAGE_USES_BONUS}); match it to the derived key by type prefix.
+  const certFor = (key) => certified.find((e) => { const rk = registryKey(e); return rk === key || (rk.endsWith(':-') && key.startsWith(rk.slice(0, -1))); });
+  for (const e of certified) if (!keys.some((k) => certFor(k) === e)) keys.push(registryKey(e)); // certified effect outside the pack carriers
+  for (const k of Object.keys(review?.effects ?? {})) if (!k.endsWith('*') && !keys.includes(k)) {
+    if (review.effects[k].extra === true) keys.push(k); else problems.push(`${name}: review effect "${k}" matches no derived effect (mark extra:true for an effect outside the pack carriers)`);
+  }
+  const effects = keys.map((key) => {
+    const e = certFor(key);
+    if (e) {
+      const partial = /^PARTIAL/i.test(e.scope ?? '');
+      const corrected = (review?.corrected ?? []).includes(key);
+      return { key, status: partial ? 'PARTIALLY_CERTIFIED' : corrected ? 'CORRECTED_AND_TESTED' : 'CERTIFIED_OFFLINE', evidence: e.test, scope: e.scope ?? null, foundryTestRequired: e.foundryTestRequired ?? null, gaps: review?.effects?.[key]?.gaps ?? [], rules: review?.effects?.[key]?.rules ?? [] };
+    }
+    const rv = review?.effects?.[key] ?? Object.entries(review?.effects ?? {}).find(([k]) => k.endsWith('*') && key.startsWith(k.slice(0, -1)))?.[1];
+    if (rv) {
+      if (!REVIEW_EFFECT_STATUSES.has(rv.status)) problems.push(`${name}: review effect "${key}" status "${rv.status}" is not a blocker status (${[...REVIEW_EFFECT_STATUSES].join('/')}); certification comes only from the registry`);
+      for (const g of rv.gaps ?? []) if (!GAP_DOC.includes(`## ${g} `)) problems.push(`${name}: gap ${g} not registered in docs/audits/phase-5c-engine-contract-gaps.md`);
+      for (const q of rv.rules ?? []) if (!RULES_DOC.includes(q)) problems.push(`${name}: rules question ${q} not in docs/audits/swse-rules-decisions-pending.md`);
+      return { key, status: rv.status, evidence: rv.evidence ?? null, note: rv.note ?? null, gaps: rv.gaps ?? [], rules: rv.rules ?? [] };
+    }
+    return { key, status: 'UNREVIEWED', gaps: [], rules: [] };
+  });
+  const st = effects.map((e) => e.status);
+  const done = (x) => x === 'CERTIFIED_OFFLINE' || x === 'CORRECTED_AND_TESTED';
+  let status;
+  if (st.every(done)) status = st.includes('CORRECTED_AND_TESTED') ? 'CORRECTED_AND_TESTED' : 'CERTIFIED_OFFLINE';
+  else if (st.some((x) => done(x) || x === 'PARTIALLY_CERTIFIED')) status = 'PARTIALLY_CERTIFIED';
+  else status = ['RULES_DECISION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'DATA_MIGRATION_REQUIRED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED'].find((x) => st.includes(x));
+  const reviewed = status !== 'UNREVIEWED' || !!review;
+  return {
+    status, reviewed, family: review?.family ?? null, effects,
+    gaps: [...new Set(effects.flatMap((e) => e.gaps))].sort(), rulesQuestions: [...new Set(effects.flatMap((e) => e.rules))].sort(),
+    foundryTestsRequired: [...new Set([...effects.map((e) => e.foundryTestRequired).filter(Boolean), ...(review?.foundryTests ?? [])])],
+    nextAction: review?.nextAction ?? (status === 'UNREVIEWED' ? 'review: verify printed rule, trace consumer, probe with the real V2 engine' : null),
+    problems
+  };
+}
+
 export async function buildMatrix() {
   const canon = JSON.parse(fs.readFileSync(`${root}/data/canonical/feats.json`, 'utf8'));
   const packs = fs.readFileSync(`${root}/packs/feats.db`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -226,6 +305,7 @@ export async function buildMatrix() {
       typesWithoutLiteralConsumer, carriersWithoutConsumer, namedEngineConsumers: named,
       prerequisites: pub.content?.canonicalPrerequisites ?? null, semanticTags: id.semantic?.finalTags ?? [], semanticCertified: id.semantic?.certified ?? null,
       effects, automationStatus, verification: ver,
+      convergence: buildConvergence(id.canonicalId, name, convergenceEffectKeys(am, liveRules, packRules, inertModifier)),
       certification: (() => {
         const bad = ['DEFECT_CONFIRMED', 'DEFECT_CODE_TRACED'].includes(ver.status);
         const unread = effects.some((e) => e.fieldsUnreadByContract.length); const noConsumer = effects.some((e) => e.owners.length === 0);
@@ -254,13 +334,25 @@ export async function buildMatrix() {
   const count = (f) => rows.filter(f).length;
   const dispo = {}; for (const r of rows) dispo[r.disposition] = (dispo[r.disposition] ?? 0) + 1;
   return { schema: 'feat-mechanical-matrix/1', generatedBy: 'tools/architecture-census/feat-mechanical-matrix.mjs', note: 'Proposed dispositions are evidence-derived, NOT certified rulings.', registeredHookModules: [...regAll.registered].sort(), hookModules: modules,
-    summary: { feats: rows.length, byDisposition: dispo, withAnyPackCarrier: count((r) => r.packCarriers.length), withPackRules: count((r) => r.packRuleCount), liveRuleBearing: count((r) => r.liveRuleCount), liveDuplicateRuleCarriers: count((r) => r.duplicateRuleKeys.length), hookAddsRules: count((r) => r.hookAddedRuleCount > 0), structuralCertified: count((r) => r.structuralStatus && r.structuralStatus !== 'PENDING_PHASE_1C'), withNamedEngineConsumer: count((r) => r.namedEngineConsumers.length), byAutomationStatus: Object.fromEntries([...new Set(rows.map((r) => r.automationStatus))].sort().map((k) => [k, count((r) => r.automationStatus === k)])), byVerification: Object.fromEntries([...new Set(rows.map((r) => r.verification.status))].sort().map((k) => [k, count((r) => r.verification.status === k)])), certification: { rulesPassProvisional: count((r) => r.certification.rulesCorrectness === 'PASS_PROVISIONAL_OCR'), schemaFailStatic: count((r) => r.certification.schemaCompliance === 'FAIL_STATIC'), schemaPassStatic: count((r) => r.certification.schemaCompliance === 'PASS_STATIC'), executionFail: count((r) => r.certification.executionCorrectness === 'FAIL'), lifecycleFail: count((r) => r.certification.lifecycleCorrectness === 'FAIL'), mechanicallyCertified: count((r) => r.certification.MECHANICALLY_CERTIFIED) }, engineContract: { effectsTotal: rows.reduce((n, r) => n + r.effects.length, 0), effectsWithUnreadFields: rows.reduce((n, r) => n + r.engineContract.effectsWithUnreadFields.length, 0), featsWithUnreadFields: count((r) => r.engineContract.effectsWithUnreadFields.length), featsWithoutAnyConsumerForSomeEffect: count((r) => !r.engineContract.everyEffectHasConsumer), featsWithDualPathRisk: count((r) => r.engineContract.dualPathRisk === 'LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)'), featsMechanicallyComplete: count((r) => r.engineContract.mechanicallyComplete), featsWithATestNamingThem: count((r) => r.engineContract.testsNamingFeat.length) }, paritySplit: { equivalent: count((r) => r.materialization.parityAcrossPaths === 'EQUIVALENT'), divergesNpcStatblock: count((r) => r.materialization.parityAcrossPaths !== 'EQUIVALENT') } }, rows };
+    summary: { feats: rows.length, convergence: (() => {
+      const by = {}; const eff = {}; for (const r of rows) { by[r.convergence.status] = (by[r.convergence.status] ?? 0) + 1; for (const e of r.convergence.effects) eff[e.status] = (eff[e.status] ?? 0) + 1; }
+      return { byFeatStatus: Object.fromEntries(CONVERGENCE_STATUSES.filter((k) => by[k]).map((k) => [k, by[k]])), byEffectStatus: Object.fromEntries(CONVERGENCE_STATUSES.filter((k) => eff[k]).map((k) => [k, eff[k]])),
+        reviewedFeats: rows.filter((r) => r.convergence.reviewed).length, unreviewedFeats: rows.filter((r) => !r.convergence.reviewed).length,
+        effects: rows.reduce((n, r) => n + r.convergence.effects.length, 0), openGaps: [...new Set(rows.flatMap((r) => r.convergence.gaps))].sort(), openRulesQuestions: [...new Set(rows.flatMap((r) => r.convergence.rulesQuestions))].sort(),
+        problems: rows.flatMap((r) => r.convergence.problems) };
+    })(), byDisposition: dispo, withAnyPackCarrier: count((r) => r.packCarriers.length), withPackRules: count((r) => r.packRuleCount), liveRuleBearing: count((r) => r.liveRuleCount), liveDuplicateRuleCarriers: count((r) => r.duplicateRuleKeys.length), hookAddsRules: count((r) => r.hookAddedRuleCount > 0), structuralCertified: count((r) => r.structuralStatus && r.structuralStatus !== 'PENDING_PHASE_1C'), withNamedEngineConsumer: count((r) => r.namedEngineConsumers.length), byAutomationStatus: Object.fromEntries([...new Set(rows.map((r) => r.automationStatus))].sort().map((k) => [k, count((r) => r.automationStatus === k)])), byVerification: Object.fromEntries([...new Set(rows.map((r) => r.verification.status))].sort().map((k) => [k, count((r) => r.verification.status === k)])), certification: { rulesPassProvisional: count((r) => r.certification.rulesCorrectness === 'PASS_PROVISIONAL_OCR'), schemaFailStatic: count((r) => r.certification.schemaCompliance === 'FAIL_STATIC'), schemaPassStatic: count((r) => r.certification.schemaCompliance === 'PASS_STATIC'), executionFail: count((r) => r.certification.executionCorrectness === 'FAIL'), lifecycleFail: count((r) => r.certification.lifecycleCorrectness === 'FAIL'), mechanicallyCertified: count((r) => r.certification.MECHANICALLY_CERTIFIED) }, engineContract: { effectsTotal: rows.reduce((n, r) => n + r.effects.length, 0), effectsWithUnreadFields: rows.reduce((n, r) => n + r.engineContract.effectsWithUnreadFields.length, 0), featsWithUnreadFields: count((r) => r.engineContract.effectsWithUnreadFields.length), featsWithoutAnyConsumerForSomeEffect: count((r) => !r.engineContract.everyEffectHasConsumer), featsWithDualPathRisk: count((r) => r.engineContract.dualPathRisk === 'LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)'), featsMechanicallyComplete: count((r) => r.engineContract.mechanicallyComplete), featsWithATestNamingThem: count((r) => r.engineContract.testsNamingFeat.length) }, paritySplit: { equivalent: count((r) => r.materialization.parityAcrossPaths === 'EQUIVALENT'), divergesNpcStatblock: count((r) => r.materialization.parityAcrossPaths !== 'EQUIVALENT') } }, rows };
 }
 
 function render(m) {
   const L = ['# Feat mechanical authority matrix (Phase 5C-M0)', '', 'Generated by `tools/architecture-census/feat-mechanical-matrix.mjs --write`. Read-only evidence; **dispositions are proposals derived from code evidence, not certified rulings**, and no printed-rule verification is implied by a row (see `feat-mechanical-convergence-audit.md` for source-verified case studies).', '',
     'Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all `abilityMeta` mechanical carriers, not only `rules`), then fires the **registered** normalization hooks in production order against a synthetic embedded copy with the pack rules left **intact** (the earlier diff report withheld them, which hid append/duplicate behavior), and statically scans the runtime for literal consumers (excluding hooks and patches).', '', '## Summary', '', '| Measure | Count |', '| --- | ---: |'];
   const s = m.summary;
+  const cv = s.convergence;
+  L.push('## Phase 5C convergence ledger', '', 'Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.', '',
+    `Reviewed feats: **${cv.reviewedFeats}** of ${s.feats} (unreviewed ${cv.unreviewedFeats}); convergence effects: ${cv.effects}. Open engine-contract gaps: ${cv.openGaps.join(', ') || 'none'}. Open rules questions: ${cv.openRulesQuestions.join(', ') || 'none'}.`, '',
+    '| Feat status | Feats |', '| --- | ---: |', ...Object.entries(cv.byFeatStatus).map(([k, v]) => `| ${k} | ${v} |`), '', '| Effect status | Effects |', '| --- | ---: |', ...Object.entries(cv.byEffectStatus).map(([k, v]) => `| ${k} | ${v} |`), '',
+    '| Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |', '| --- | --- | --- | --- | --- | --- | --- |',
+    ...m.rows.filter((r) => r.convergence.reviewed).map((r) => `| ${r.name} | ${r.convergence.status} | ${r.convergence.family ?? ''} | ${r.convergence.effects.map((e) => `${e.key}=${e.status}`).join('; ').replace(/\|/g, '/')} | ${r.convergence.gaps.join(', ')} | ${r.convergence.rulesQuestions.join(', ')} | ${String(r.convergence.nextAction ?? '').replace(/\|/g, '/')} |`), '');
   L.push(`| Canonical feats | ${s.feats} |`, `| With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | ${s.withAnyPackCarrier} |`, `| With pack \`abilityMeta.rules\` | ${s.withPackRules} |`, `| Embedded copy carries rules after registered hooks | ${s.liveRuleBearing} |`, `| Registered hook APPENDS rules to the pack's rules | ${s.hookAddsRules} |`, `| ...of which the embedded copy carries a duplicate rule key (type+id) | ${s.liveDuplicateRuleCarriers} |`, `| Structurally certified in canonical corpus (not PENDING_PHASE_1C) | ${s.structuralCertified} |`, `| Named literally by an engine consumer (outside hooks/patches/UI/progression) | ${s.withNamedEngineConsumer} |`, '');
   L.push(`Engine-contract evidence: ${s.engineContract.effectsTotal} effect entries; ${s.engineContract.featsWithUnreadFields} feats declare at least one field the designated consumer never reads (\`fieldsUnreadByContract\`); ${s.engineContract.featsWithoutAnyConsumerForSomeEffect} feats have an effect with no literal consumer; ${s.engineContract.featsWithDualPathRisk} feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **${s.engineContract.featsMechanicallyComplete} feats are marked mechanically complete** (structure alone never certifies a feat; ${s.engineContract.featsWithATestNamingThem} are named by any test).`, '');
   L.push(`Four-condition certification (rules / schema / execution / lifecycle): **${s.certification.mechanicallyCertified} feats MECHANICALLY_CERTIFIED**; schema static pass ${s.certification.schemaPassStatic}, schema static fail ${s.certification.schemaFailStatic} (declares a field its engine never reads, or no consumer); rules provisional pass ${s.certification.rulesPassProvisional}; execution fail ${s.certification.executionFail}; lifecycle fail ${s.certification.lifecycleFail}.`, '');
@@ -274,6 +366,7 @@ function render(m) {
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const m = await buildMatrix();
+  if (m.summary.convergence.problems.length) { console.error('convergence review problems:\n  ' + m.summary.convergence.problems.join('\n  ')); process.exit(1); }
   const json = JSON.stringify(m, null, 1) + '\n'; const md = render(m);
   if (process.argv.includes('--write')) { fs.writeFileSync(OUT_JSON, json); fs.writeFileSync(OUT_MD, md); console.log('written', m.summary); }
   else { const ok = fs.existsSync(OUT_JSON) && fs.readFileSync(OUT_JSON, 'utf8') === json && fs.readFileSync(OUT_MD, 'utf8') === md; if (!ok) { console.error('feat mechanical matrix out of date; run with --write'); process.exit(1); } console.log('feat mechanical matrix current', m.summary); }
