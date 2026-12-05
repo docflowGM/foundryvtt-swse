@@ -59,3 +59,21 @@ Secondary consequence of the same missing registration: **item rule normalizatio
 ## 6. Status
 
 `SOURCE_VERIFIED`; the claim "no automatic recompute on CON, `hp.bonus`, Toughness or class-item changes" is a **static finding** pending the live check. Not applied: registration. Decision type: runtime-risk (no rules content; the accounting itself is an existing owner decision, see `hp-accounting.js`).
+
+## 7. HP-only isolation (proposal; nothing registered, `featureRuleNormalizationPatch` untouched)
+
+Characterization is pinned by `tests/hp-recompute-hooks-characterization.test.mjs` (real planner and real `recomputeHP`; listeners exercised in isolation, nothing enabled in the system): gates (recursion `guardKey`, originating client), trigger set (level, `attributes.con`, `abilities.con`, `hp.bonus`; class, Toughness and `resourceRules.hitPoints` items), idempotence (a verified delta applies once, a repeat writes nothing), the in-flight skip, and the coupling.
+
+**Coupling (verified).** `HPRecomputeHooks._handleItemChange` runs `featureRuleNormalizationPatch` (feat/talent rule patches) before the HP check, on create and update, through `ActorEngine.updateEmbeddedDocuments`. The test pins that creating a bare Toughness item issues a normalization patch as well as an HP recompute. Feat normalization belongs to Phase 5C and must not be activated by an HP fix.
+
+**Proposed boundary (not applied).** Give `_handleItemChange` a `normalize` option (default preserves today's behavior) and add an `HPRecomputeHooks.initializeHpOnly()` that registers the same four listeners with `normalize: false`; `GovernanceIntegration.initialize()` keeps calling the full `initialize()`. Equivalent alternative: move the HP trigger set into its own module and leave `hp-recompute-hooks.js` as the normalization consumer. Either way, one writer (`ActorEngine.recomputeHP`), one ledger, no new mutation path. Requires editing `hp-recompute-hooks.js` only; no feat file.
+
+**In-flight guard — new static finding that changes the proposal.** `ActorEngine.updateActor` marks the actor in flight (`actor-engine.js:461`) and clears it in a `finally` (`:560`) after `await applyActorUpdateAtomic(...)` (`:~519`). Foundry's `updateActor` hook fires inside that awaited document update. Every sheet and GM edit is routed through `ActorEngine.updateActor`, so for a CON, level or `hp.bonus` edit the listener's `isActorMutationInFlight(actor.id)` check is already true when it runs, and the recompute is skipped with a debug log and **no retry**. (Item create/delete paths do not set the in-flight mark: the only mark site is `updateActor`, so the item listeners are not affected in the same way.) Registering the existing actor listener unchanged would therefore most likely not recompute on engine-routed CON/level/bonus edits. This is an inference from source ordering; the Foundry procedure below confirms it. A correct HP-only design must re-run the recompute once the in-flight mark clears (or move the trigger to a point after `_clearActorMutationInFlight`), without re-entering the finalizer or double-applying (the ledger makes a repeat a no-op, which is what makes a deferred retry safe).
+
+**Interactions to review in the isolated design.** Progression finalizer (writes max and ledger in one plan; a post-clear recompute sees `unchanged`); NPC/follower/minion creators (own `isRecomputeHPCall` writes, no class history on statblock NPCs so `planHpRecompute` returns `preserve`); multi-client (originating-user gate already present; a deferred retry must keep it); `createItem` ordering relative to the class history the planner requires.
+
+**Extra Foundry acceptance steps for the isolated design.**
+9. With the existing (coupled) hooks NOT registered, edit CON by 2 on the sheet, then run `await game.actors.get(id).update({'system.attributes.con.base': X})` directly (not through ActorEngine) and compare `hp.max`: a direct update that recomputes while the sheet path does not confirms the in-flight skip.
+10. With a candidate HP-only registration, repeat step 3 through the sheet; expect exactly one recompute (ledger updated, `hp.max` +delta once) and no feat-rule normalization patches on item create (`system.abilityMeta` of a bare Toughness item unchanged by the hook).
+
+Status: `DESIGN_PROPOSED`; live mutation changes gated on the Foundry evidence and review.
