@@ -4670,3 +4670,36 @@ action-economy implications be checked before this becomes an implementation rul
   recorded here so the rules history is complete.
 - **Implementation:** general architectural workstream (protected `SecondWindRules`); see docs/audits/phase-5c-engine-contract-gaps.md ECG-006.
 - **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.
+
+## Resolution record — AUD-RQ-FEA-003 expansion EXP-1 (owner ruling 2026-12-05; original entry and 2026-12-03 resolution above preserved unchanged)
+- **Decision:** the owner approved expanding the reconciliation population with the 13 Galaxy at War Team Feats. Their shared scaling
+  mechanic is source-backed: +3 competence, +1 per other ally with the same feat within 12 squares, maximum +7, evaluated at the time of the
+  check.
+- **Counts:** before, 93 differing feats (historical baseline, unchanged and not rewritten); added, 13; after, 106.
+- **Added identities:** Aquatic Specialists, Ascension Specialists, Covert Operatives, Medical Team, Mounted Regiment, Nimble Team,
+  Slicer Team, Technical Experts, Tireless Squad, Unhindered Approach, Unified Squadron, Wary Sentries, Wilderness Specialists.
+- **Conditions in the ruling:**
+  - Declarative implementation through the existing skill-roll authority: no parallel skill engine and no circular import.
+  - No double +3.
+  - Normal competence stacking with Skill Focus. It needs a protected skill-roll change and is registered as ECG-008.
+  - The ally count reaches the authoritative calculation; player-declared counts are kept separate from positional verification.
+  - Each feat's secondary benefit is a separate effect with its own certification or blocker.
+- **Implementation (feat workstream):**
+  - The canonical records carry `TEAM_FEAT_SKILL_BONUS`, read by `SkillFeatResolver.getSkillCheckBonuses`.
+  - The population is pinned in `tests/helpers/feat-normalization-population.mjs` (EXP-1), and the generated reports state baseline + EXP-1.
+  - The ally count is player-declared, and that source is marked on every bonus. Positional verification is not automated.
+  - Each secondary clause was traced individually (ENGINE_CONTRACT_GAP ECG-010 to ECG-013, or AUTOMATABLE_NOT_IMPLEMENTED); none is counted
+    complete.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2a follow-up commit on PR #1191.
+
+## Owner ruling recorded — Advantageous Attack full heroic level (2026-12-05; tracked as ECG-007)
+- **Rules domain:** feat / damage · **Feature:** Advantageous Attack · **Source:** The Force Unleashed Campaign Guide (pack source text).
+- **Ruling:**
+  - Extra damage = heroicLevel - floor(heroicLevel / 2). The full heroic level replaces the normal half; it is never added on top.
+  - Heroic level comes from the canonical heroic-level authority.
+  - "Has not yet acted" comes from authoritative combat-turn state, not initiative.
+  - Exclusions are preserved (for example, vehicle weapons).
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected); see docs/audits/phase-5c-engine-contract-gaps.md ECG-007.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.

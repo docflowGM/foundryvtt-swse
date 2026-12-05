@@ -76,7 +76,8 @@ export async function loadContracts() {
     resourceReadSets[consumer] = { key: spec.key, types, fields };
   }
   // Skill contracts: abilityMeta carriers read by SkillFeatResolver (whose output the protected skill roll adds / offers). Field read-sets
-  // parsed from the reader methods. (Team Feat TEAM_FEAT_SKILL_BONUS scaling has no registered reader: its wrapper is unregistered.)
+  // parsed from the reader methods. Team Feat scaling (TEAM_FEAT_SKILL_BONUS in abilityMeta.rules) is read by the same resolver's team methods
+  // (AUD-RQ-FEA-003/EXP-1); getSkillCheckBonuses must still append buildTeamFeatBonuses.
   const skillSrc = read('scripts/engine/skills/skill-feat-resolver.js');
   const rollSrc = read('scripts/rolls/skills.js');
   for (const call of ['SkillFeatResolver.getSkillCheckBonuses(', 'SkillFeatResolver.buildRerollChatOptions(']) if (!rollSrc.includes(call)) throw new Error(`scripts/rolls/skills.js no longer calls ${call} (skill contract source moved?)`);
@@ -86,8 +87,11 @@ export async function loadContracts() {
   const skillContracts = {
     'skill.checkBonus': { carrier: 'skillCheckBonuses', fields: [...new Set([...matchFields, ...fieldsOf(skillSrc, ['getSkillCheckBonuses'])])].sort(), valueFormulas },
     'skill.reroll': { carrier: 'skillRerolls', fields: [...new Set([...matchFields, ...fieldsOf(skillSrc, ['getSkillRerollOptions'])])].sort() },
-    'skill.rerollUpgrade': { carrier: 'skillRerollOutcomeUpgrades', fields: [...new Set([...fieldsOf(skillSrc, ['_ruleMatchesSkill']), 'outcome'])].sort() }
+    'skill.rerollUpgrade': { carrier: 'skillRerollOutcomeUpgrades', fields: [...new Set([...fieldsOf(skillSrc, ['_ruleMatchesSkill']), 'outcome'])].sort() },
+    'skill.teamBonus': { carrier: 'rules', ruleType: 'TEAM_FEAT_SKILL_BONUS', fields: [...new Set(['type', ...fieldsOf(skillSrc, ['_ruleMatchesSkill', 'collectTeamFeatSkillRules', 'teamFeatCountKeys', 'buildTeamFeatBonuses'])])].filter((f) => !['sourceId', 'sourceName'].includes(f)).sort() }
   };
+  if (!/static getSkillCheckBonuses[\s\S]*?this\.buildTeamFeatBonuses\(/.test(skillSrc)) throw new Error('getSkillCheckBonuses no longer appends buildTeamFeatBonuses (skill.teamBonus contract source moved?)');
+  if (!/rule\?\.type !== 'TEAM_FEAT_SKILL_BONUS'/.test(functionBody(skillSrc, 'collectTeamFeatSkillRules', 'static ') ?? '')) throw new Error('collectTeamFeatSkillRules no longer selects TEAM_FEAT_SKILL_BONUS');
   const types = await import(pathToFileURL(path.join(ROOT, 'scripts/engine/effects/modifiers/ModifierTypes.js')).href);
   return {
     sources: { resolver: 'scripts/engine/combat/combat-option-resolver.js', rage: 'scripts/engine/species/rage-engine.js', types: 'scripts/engine/effects/modifiers/ModifierTypes.js' },
@@ -108,6 +112,7 @@ export async function loadContracts() {
       'skill.checkBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses (abilityMeta.skillCheckBonuses)',
       'skill.reroll': 'scripts/rolls/skills.js buildRerollChatOptions <- SkillFeatResolver.getSkillRerollOptions (abilityMeta.skillRerolls)',
       'skill.rerollUpgrade': 'SkillFeatResolver.getSkillRerollOptions outcome upgrade (abilityMeta.skillRerollOutcomeUpgrades; never grants a reroll)',
+      'skill.teamBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses -> buildTeamFeatBonuses (abilityMeta.rules TEAM_FEAT_SKILL_BONUS; ally count player-declared via the roll prompt)',
       'resource.forcePointMax': 'ForcePointsService.getMax + calculateMaxForcePointsForBuildPlan <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointMaxBonus (one contribution per non-repeatable feat identity)',
       'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
       'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
@@ -170,6 +175,11 @@ export function validateDeclaration(C, contract, decl) {
       if (decl.valueFormula === undefined && !isNum(decl.value)) problems.push('skill bonus needs a finite value or a handled valueFormula');
     }
     if ('value' in decl && contract !== 'skill.checkBonus' && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+    if (contract === 'skill.teamBonus') {
+      if (decl.type !== sc.ruleType) problems.push(`rule.type "${decl.type}" is not ${sc.ruleType}`);
+      for (const f of ['baseValue', 'perMatchingAllyWithinRange', 'maxValue', 'rangeSquares']) if (!isNum(decl[f])) problems.push(`team rule field "${f}" must be a finite number`);
+      if (!C.modifierTypes.includes(decl.bonusType)) problems.push(`bonusType "${decl.bonusType}" is not a ModifierType`);
+    }
   } else if (contract.startsWith('resource.')) {
     const rs = C.resourceReadSets[contract];
     if (!rs) return [`unknown resource contract "${contract}"`];
@@ -232,7 +242,7 @@ export function reportAll(C, pack) {
   const summary = { feats: pack.length, declarations: 0, conforming: 0, nonConforming: 0, byProblem: {} };
   for (const r of pack) {
     const meta = r.system?.abilityMeta ?? {};
-    const decls = [...(meta.modifiers ?? []).map((d) => ['modifiers', d]), ...(meta.rules ?? []).filter((d) => d?.type === 'ATTACK_OPTION').map((d) => ['ATTACK_OPTION', d]), ...(meta.rules ?? []).filter((d) => String(d?.type ?? '').startsWith('RAGE_')).map((d) => ['RAGE', d])];
+    const decls = [...(meta.modifiers ?? []).map((d) => ['modifiers', d]), ...(meta.rules ?? []).filter((d) => d?.type === 'ATTACK_OPTION').map((d) => ['ATTACK_OPTION', d]), ...(meta.rules ?? []).filter((d) => String(d?.type ?? '').startsWith('RAGE_')).map((d) => ['RAGE', d]), ...(meta.rules ?? []).filter((d) => d?.type === 'TEAM_FEAT_SKILL_BONUS').map((d) => ['skill.teamBonus', d])];
     for (const [c, d] of decls) {
       summary.declarations += 1;
       const p = validateDeclaration(C, c, d);

@@ -36,4 +36,13 @@ assert.equal(roll(['Mighty Swing'], M, ['mightySwing']).dmg, '2d6 + 1d6 + 5');
 assert.equal(roll(['Rapid Strike'], M, ['rapidStrike']).dmg, '2d6 + 1d6 + 5');
 // Not in a non-stacking group: unaffected (Deadeye aim-gated die with no other group member).
 assert.equal(roll(['Deadeye'], R, ['deadeye']).dmg, '3d6 + 3', 'eligibility gates unchanged (Deadeye needs aim)');
+// Zero Range (Legacy Era Campaign Guide p.37), added per owner review 2026-12-05. Exact printed relationship, from Zero Range's own text:
+// "Does not stack with the extra damage from Burst Fire or Rapid Shot." Only those two pairings are asserted (Rapid Shot / Burst Fire print
+// nothing about Zero Range; Zero Range + Deadeye is not printed and is not asserted). Attack modifiers are not waived. Heavy / vehicle /
+// starship exclusions are preserved and asserted elsewhere (feat-b2a-attack-options). Adjacency gating is ECG-009 (stated here as context).
+const zr = { rangeBand: 'point-blank', adjacent: true };
+assert.equal(roll(['Zero Range', 'Rapid Shot'], R, ['zeroRange', 'rapidShot'], zr).dmg, '3d6 + 1d6 + 3', 'Zero Range + Rapid Shot => +1 die (not +2)');
+assert.equal(roll(['Zero Range', 'Rapid Shot'], R, ['zeroRange', 'rapidShot'], zr).atk, roll([], R, [], zr).atk + 1 - 2, 'Zero Range +1 and Rapid Shot -2 both still apply');
+assert.equal(roll(['Zero Range', 'Burst Fire'], R, ['zeroRange', 'burstFire'], { ...zr, ...auto }).dmg, '3d6 + 2d6 + 3', 'Zero Range + Burst Fire => +2 dice (greatest; not +3)');
+assert.equal(roll(['Zero Range'], R, ['zeroRange'], zr).dmg, '3d6 + 1d6 + 3', 'Zero Range alone unchanged');
 console.log('ECG-004 extra-damage non-stacking specification satisfied');

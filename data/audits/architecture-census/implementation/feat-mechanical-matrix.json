@@ -835,9 +835,10 @@
     "CERTIFIED_OFFLINE": 26,
     "CORRECTED_AND_TESTED": 8,
     "PARTIALLY_CERTIFIED": 34,
-    "ENGINE_CONTRACT_GAP": 10,
+    "ENGINE_CONTRACT_GAP": 19,
     "RULES_DECISION_REQUIRED": 25,
-    "UNREVIEWED": 364
+    "AUTOMATABLE_NOT_IMPLEMENTED": 4,
+    "UNREVIEWED": 351
    },
    "reviewedFeats": 97,
    "unreviewedFeats": 256,
@@ -849,7 +850,13 @@
     "ECG-004",
     "ECG-005",
     "ECG-006",
-    "ECG-007"
+    "ECG-007",
+    "ECG-008",
+    "ECG-009",
+    "ECG-010",
+    "ECG-011",
+    "ECG-012",
+    "ECG-013"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-003",
@@ -865,8 +872,8 @@
    "MIGRATE": 20
   },
   "withAnyPackCarrier": 340,
-  "withPackRules": 126,
-  "liveRuleBearing": 149,
+  "withPackRules": 139,
+  "liveRuleBearing": 162,
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 45,
   "structuralCertified": 9,
@@ -1803,7 +1810,7 @@
       "key": "manual:benefit",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "B2a removed the invented +heroic-level attack bonus; the printed full-heroic-level damage needs a new option formula",
+      "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration.",
       "gaps": [
        "ECG-007"
       ],
@@ -1815,7 +1822,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "owner: ECG-007",
+    "nextAction": "General workstream: implement approved ECG-007; then feat workstream re-declares Advantageous Attack and moves the spec into the rolling suite.",
     "problems": []
    },
    "certification": {
@@ -2554,13 +2561,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -2582,23 +2591,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "55483fd350b3ba28:skillCheckBonuses:competence:aquatic-specialists",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "aquatic-specialists",
+     "effectId": "55483fd350b3ba28:rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "aquatic-specialists-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -2639,27 +2649,33 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Deterministic (swim at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
       "gaps": [],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -2672,7 +2688,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -2705,7 +2721,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -3344,13 +3360,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -3372,23 +3390,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "125c328c4573890a:skillCheckBonuses:competence:ascension-specialists",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "ascension-specialists",
+     "effectId": "125c328c4573890a:rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "ascension-specialists-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -3429,27 +3448,33 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Deterministic (climb at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
       "gaps": [],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -3462,7 +3487,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -3495,7 +3520,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -8453,13 +8478,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -8479,23 +8506,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "75daa55c22ffed5e:skillCheckBonuses:competence:covert-operatives",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "covert-operatives",
+     "effectId": "75daa55c22ffed5e:rules:TEAM_FEAT_SKILL_BONUS:covert-operatives-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "covert-operatives-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -8536,27 +8564,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:covert-operatives-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (Stealth movement penalty reduced by 2 when moving more than speed / twice speed). The base Stealth movement penalty itself has no input in the protected skill roll, so there is nothing to reduce. Needs a skill-roll situational-state contract.",
+      "gaps": [
+       "ECG-010"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-010"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-010 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -8569,7 +8606,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -8602,7 +8639,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -27840,13 +27877,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -27868,23 +27907,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "1d27dfb8ce491836:skillCheckBonuses:competence:medical-team",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "medical-team",
+     "effectId": "1d27dfb8ce491836:rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "medical-team-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -27925,27 +27965,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (+4 extra HP restored when aiding an ally with the feat on Treat Injury). Blocked like the Aid Another overrides: no Aid Another execution path (ECG-011), and no aid-to-healing link.",
+      "gaps": [
+       "ECG-011"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-011"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -27958,7 +28007,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -27991,7 +28040,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -29513,13 +29562,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -29542,23 +29593,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "0e9aa3d941f4eb80:skillCheckBonuses:competence:mounted-regiment",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "mounted-regiment",
+     "effectId": "0e9aa3d941f4eb80:rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "mounted-regiment-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -29597,27 +29649,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (once per round, reaction when the mount is attacked: Ride check result becomes the mount Reflex Defense if higher). No V2 authority owns mounted state (Bonded Mount in sith-talent-actions says the same); the defense substitution belongs to protected DefenseCalculator and needs a mount-attacked reaction trigger.",
+      "gaps": [
+       "ECG-013"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-013"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-013 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -29630,7 +29691,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -29662,7 +29723,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -30627,13 +30688,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -30652,23 +30715,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "752b00692fa5376b:skillCheckBonuses:competence:nimble-team",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "nimble-team",
+     "effectId": "752b00692fa5376b:rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "nimble-team-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -30707,27 +30771,33 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Deterministic (tumble 1 extra square). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
       "gaps": [],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -30740,7 +30810,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -30772,7 +30842,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -39744,13 +39814,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -39772,23 +39844,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "77c897590b4000f6:skillCheckBonuses:competence:slicer-team",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "slicer-team",
+     "effectId": "77c897590b4000f6:rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "slicer-team-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -39829,27 +39902,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists.",
+      "gaps": [
+       "ECG-011"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-011"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -39862,7 +39944,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -39895,7 +39977,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -43977,13 +44059,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -44004,23 +44088,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "18779d9a72b47a12:skillCheckBonuses:competence:technical-experts",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "technical-experts",
+     "effectId": "18779d9a72b47a12:rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "technical-experts-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -44061,27 +44146,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists.",
+      "gaps": [
+       "ECG-011"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-011"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -44094,7 +44188,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -44127,7 +44221,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -44564,13 +44658,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -44591,23 +44687,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "b648515a5e8dd612:skillCheckBonuses:competence:tireless-squad",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "tireless-squad",
+     "effectId": "b648515a5e8dd612:rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "tireless-squad-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -44648,27 +44745,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists.",
+      "gaps": [
+       "ECG-011"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-011"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -44681,7 +44787,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -44714,7 +44820,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -46023,13 +46129,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -46048,23 +46156,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "72183c573d1cc44e:skillCheckBonuses:competence:unhindered-approach",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "unhindered-approach",
+     "effectId": "72183c573d1cc44e:rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "unhindered-approach-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -46103,27 +46212,33 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Deterministic (+1 square to total jump distance). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
       "gaps": [],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); secondary clause AUTOMATABLE_NOT_IMPLEMENTED (needs a movement/skill-use consumer). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -46136,7 +46251,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -46168,7 +46283,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -46191,13 +46306,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -46216,23 +46333,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "b1970c18996d44dd:skillCheckBonuses:competence:unified-squadron",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "unified-squadron",
+     "effectId": "b1970c18996d44dd:rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "unified-squadron-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -46273,27 +46391,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (automatic success on Avoid Collision against vehicles piloted by allies with the feat). Avoid Collision is only a registry listing (extra-skill-use-registry); protected vehicle-collisions.js resolves ramming only — no avoid-collision resolution to succeed automatically.",
+      "gaps": [
+       "ECG-012"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-012"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-012 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -46306,7 +46433,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -46339,7 +46466,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -48069,13 +48196,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -48094,23 +48223,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "0053d97632b02e4a:skillCheckBonuses:competence:wary-sentries",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "wary-sentries",
+     "effectId": "0053d97632b02e4a:rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "wary-sentries-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -48149,27 +48279,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (Take 10 on Perception even when threatened or rushed). The base restriction is not modeled: protected roll-config.js / skills.js always offer Take 10 outside attack/Force rolls, and SkillFeatRuleResolver collects take10Overrides that nothing reads. Needs a skill-roll situational-state contract.",
+      "gaps": [
+       "ECG-010"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-010"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-010 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -48182,7 +48321,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -48215,7 +48354,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -49098,13 +49237,15 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "skillCheckBonuses",
-    "teamworkRules"
+    "teamworkRules",
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "TEAM_FEAT_SKILL_BONUS"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
@@ -49124,23 +49265,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "daf0594fbb48e61e:skillCheckBonuses:competence:wilderness-specialists",
-     "carrier": "skillCheckBonuses",
-     "type": "competence",
-     "id": "wilderness-specialists",
+     "effectId": "daf0594fbb48e61e:rules:TEAM_FEAT_SKILL_BONUS:wilderness-specialists-team-skill-bonus",
+     "carrier": "rules",
+     "type": "TEAM_FEAT_SKILL_BONUS",
+     "id": "wilderness-specialists-team-skill-bonus",
      "source": "pack",
-     "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
+     "contract": "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/systems/grappling-system.js",
-      "scripts/data/background-events.js",
-      "scripts/engine/abilities/passive/passive-adapter.js"
+      "scripts/engine/skills/skill-feat-resolver.js"
      ],
-     "consumerFunction": "collectContextualGrappleModifiers",
-     "ownerHint": "SkillFeatResolver",
+     "consumerFunction": "collectTeamFeatSkillRules",
+     "ownerHint": null,
      "fieldsDeclared": [
-      "skillKey",
-      "featName",
-      "value"
+      "skillKeys",
+      "bonusType",
+      "baseValue",
+      "perMatchingAllyWithinRange",
+      "rangeSquares",
+      "maxValue"
      ],
      "fieldsUnreadByContract": []
     },
@@ -49181,27 +49323,36 @@
     "family": "skill-team",
     "effects": [
      {
-      "key": "skillCheckBonuses",
+      "key": "rules:TEAM_FEAT_SKILL_BONUS:wilderness-specialists-team-skill-bonus",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-m1c-skill-family.test.mjs",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3",
-      "gaps": [],
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
+      "gaps": [
+       "ECG-008"
+      ],
       "rules": []
      },
      {
       "key": "teamworkRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists.",
+      "gaps": [
+       "ECG-011"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-008",
+     "ECG-011"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "skill roll in a live world shows +3"
+     "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "BLOCKED (Lane C): automating the printed +1 per matching ally (max +7) needs a TEAM_FEAT_SKILL_BONUS pack rule, which grows the owner-frozen AUD-RQ-FEA-003 pack-vs-hook population (93; orphan team-feat-normalization-hooks.js). Owner decision required; then the teamworkRules secondary clause",
+    "nextAction": "Lane C: ECG-008 (primary bonus competence stacking; protected skills.js); ECG-011 (secondary clause). FOUNDRY_TEST: ally-count prompt in a live skill roll. Ally count is player-declared; positional verification not automated.",
     "problems": []
    },
    "certification": {
@@ -49214,7 +49365,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "SkillFeatResolver",
+     "rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers)",
      "teamworkRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -49247,7 +49398,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/systems/grappling-system.js, scripts/data/background-events.js)"
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -49862,16 +50013,22 @@
       "evidence": "feat-b2a-attack-options.test.mjs",
       "scope": "PARTIAL: adjacency is declared (toggle, gated to Point-Blank Range); the non-stacking clause with Burst Fire / Rapid Shot is ECG-004; the no-vehicle-combat clause is not certified.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-004",
+       "ECG-009"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-004",
+     "ECG-009"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
     ],
-    "nextAction": null,
+    "nextAction": "Lane C: ECG-009 (adjacency context contract) then re-declare against the new gate; ECG-004 non-stacking. Starship-combat exclusion not certified.",
     "problems": []
    },
    "certification": {
@@ -49890,7 +50047,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-ecg009-spec-is-failure-first.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

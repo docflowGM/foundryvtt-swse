@@ -293,10 +293,59 @@ export class SkillFeatResolver {
       }
     }
 
+    // Galaxy at War Team Feats (TEAM_FEAT_SKILL_BONUS rules): +baseValue, +perMatchingAllyWithinRange per other ally within rangeSquares who
+    // has the same feat, capped at maxValue. The ally count is player-declared through the skill roll's prompt (TeamFeatRuntime); it is not
+    // positionally verified.
+    for (const bonus of this.buildTeamFeatBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
+
     return {
       total: bonuses.reduce((sum, bonus) => sum + Number(bonus.value || 0), 0),
       bonuses
     };
+  }
+
+  static collectTeamFeatSkillRules(actor, skillKey = null) {
+    const rules = [];
+    for (const item of this.getSkillItems(actor)) {
+      if (item?.type !== 'feat') continue;
+      for (const rule of Array.isArray(item?.system?.abilityMeta?.rules) ? item.system.abilityMeta.rules : []) {
+        if (rule?.type !== 'TEAM_FEAT_SKILL_BONUS') continue;
+        if (skillKey && !this._ruleMatchesSkill(rule, skillKey)) continue;
+        rules.push({ ...rule, sourceId: item.id, sourceName: item.name });
+      }
+    }
+    return rules;
+  }
+
+  /** Keys under which a team rule's declared ally count is stored; the roll prompt writes with these same keys. */
+  static teamFeatCountKeys(rule) {
+    return [rule.id, rule.sourceId, rule.sourceName, rule.label].map(compactKey).filter(Boolean);
+  }
+
+  static teamFeatAllyCount(rule, context = {}) {
+    const counts = context.teamFeatAllyCounts ?? {};
+    for (const key of this.teamFeatCountKeys(rule)) {
+      if (Object.prototype.hasOwnProperty.call(counts, key)) return Math.max(0, Math.floor(Number(counts[key]) || 0));
+    }
+    return Math.max(0, Math.floor(Number(context.teamFeatAllyCount) || 0));
+  }
+
+  static buildTeamFeatBonuses(actor, skillKey, context = {}) {
+    return this.collectTeamFeatSkillRules(actor, skillKey).map(rule => {
+      const allyCount = this.teamFeatAllyCount(rule, context);
+      const value = Math.min(Number(rule.maxValue), Number(rule.baseValue) + allyCount * Number(rule.perMatchingAllyWithinRange));
+      return {
+        id: rule.id,
+        sourceId: rule.sourceId,
+        sourceName: rule.sourceName,
+        type: rule.bonusType,
+        value,
+        allyCount,
+        allyCountSource: 'player-declared',
+        description: `${rule.sourceName}: +${value} ${rule.bonusType} (${allyCount} matching allies within ${rule.rangeSquares} squares, declared)`,
+        rule
+      };
+    });
   }
 
   static getSkillRerollOptions(actor, skillKey, context = {}) {

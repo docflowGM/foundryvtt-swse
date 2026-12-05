@@ -159,8 +159,13 @@ async function simulatePerModule(packs) {
 //   blockers / corrections / Foundry requirements <- data/audits/phase-5c-ratchet/feat-convergence-review.json (review input)
 // Effect keys: modifiers:<target> | rules:<type>:<id|option|-> | hook:<type>:<id|-> | resourceRules.<key>:<type> | <carrier> | manual:benefit
 // A review key ending in '*' matches every derived key with that prefix that is not otherwise certified.
-export const CONVERGENCE_STATUSES = Object.freeze(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED', 'DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED']);
-const REVIEW_EFFECT_STATUSES = new Set(['DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'FOUNDRY_TEST_REQUIRED']);
+// Owner batch-2 directive and correction (2026-12-05): an effect is (1) automated through a V2 engine (registry certification);
+// (2) MANUAL_BY_RULE — ONLY when the mechanic genuinely needs external (GM/table) adjudication or the owner designated it manual; a tabletop
+// rule with no Foundry implementation is NOT manual; needs a note saying why; displayed text is never counted complete; (3)
+// AUTOMATABLE_NOT_IMPLEMENTED — deterministic, executable without a protected change, but no runtime consumer exists yet; (4)
+// ENGINE_CONTRACT_GAP — automation needs an extension to a protected execution authority; or (5) RULES_DECISION_REQUIRED.
+export const CONVERGENCE_STATUSES = Object.freeze(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED', 'DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_BY_RULE', 'UNREVIEWED']);
+const REVIEW_EFFECT_STATUSES = new Set(['DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_BY_RULE']);
 const REGISTRY = JSON.parse(fs.readFileSync(`${root}/data/audits/phase-5c-ratchet/executable-feat-declarations.json`, 'utf8'));
 const REVIEW_PATH = `${root}/data/audits/phase-5c-ratchet/feat-convergence-review.json`;
 const REVIEW = fs.existsSync(REVIEW_PATH) ? JSON.parse(fs.readFileSync(REVIEW_PATH, 'utf8')) : { feats: {} };
@@ -213,6 +218,7 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [])
     const rv = review?.effects?.[key] ?? Object.entries(review?.effects ?? {}).find(([k]) => k.endsWith('*') && key.startsWith(k.slice(0, -1)))?.[1];
     if (rv) {
       if (!REVIEW_EFFECT_STATUSES.has(rv.status)) problems.push(`${name}: review effect "${key}" status "${rv.status}" is not a blocker status (${[...REVIEW_EFFECT_STATUSES].join('/')}); certification comes only from the registry`);
+      if ((rv.status === 'MANUAL_BY_RULE' || rv.status === 'AUTOMATABLE_NOT_IMPLEMENTED') && !String(rv.note ?? '').trim()) problems.push(`${name}: review effect "${key}" is ${rv.status} without a note (say which adjudication the rule requires / which authority could execute it)`);
       for (const g of rv.gaps ?? []) if (!GAP_DOC.includes(`## ${g} `)) problems.push(`${name}: gap ${g} not registered in docs/audits/phase-5c-engine-contract-gaps.md`);
       for (const q of rv.rules ?? []) if (!RULES_DOC.includes(q)) problems.push(`${name}: rules question ${q} not in docs/audits/swse-rules-decisions-pending.md`);
       return { key, status: rv.status, evidence: rv.evidence ?? null, note: rv.note ?? null, gaps: rv.gaps ?? [], rules: rv.rules ?? [] };
@@ -224,7 +230,7 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [])
   let status;
   if (st.every(done)) status = st.includes('CORRECTED_AND_TESTED') ? 'CORRECTED_AND_TESTED' : 'CERTIFIED_OFFLINE';
   else if (st.some((x) => done(x) || x === 'PARTIALLY_CERTIFIED')) status = 'PARTIALLY_CERTIFIED';
-  else status = ['RULES_DECISION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'DATA_MIGRATION_REQUIRED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED'].find((x) => st.includes(x));
+  else status = ['RULES_DECISION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'DATA_MIGRATION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED', 'MANUAL_BY_RULE'].find((x) => st.includes(x));
   const reviewed = status !== 'UNREVIEWED' || !!review;
   return {
     status, reviewed, family: review?.family ?? null, effects,

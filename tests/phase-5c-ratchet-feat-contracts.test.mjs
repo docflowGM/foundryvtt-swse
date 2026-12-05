@@ -94,14 +94,22 @@ assert.ok(fails({ ...fb, carrier: 'resourceRules.hitPoints' }).some((f) => /expe
 assert.ok(fails({ ...fb, contract: 'resource.secondWind' }).some((f) => /reads resourceRules.forcePoints under contract resource.forcePointMax/.test(f)), 'contract must equal the consumer');
 
 // Skill contracts (batch 1): read-sets parsed from SkillFeatResolver; the protected skill roll (scripts/rolls/skills.js) must still call it.
-assert.deepEqual(Object.keys(C.skillContracts).sort(), ['skill.checkBonus', 'skill.reroll', 'skill.rerollUpgrade'], 'no team-bonus contract: TEAM_FEAT_SKILL_BONUS has no registered reader');
+assert.deepEqual(Object.keys(C.skillContracts).sort(), ['skill.checkBonus', 'skill.reroll', 'skill.rerollUpgrade', 'skill.teamBonus'], 'skill contracts incl. team scaling (AUD-RQ-FEA-003/EXP-1)');
+assert.equal(C.skillContracts['skill.teamBonus'].carrier, 'rules');
+for (const f of ['baseValue', 'perMatchingAllyWithinRange', 'maxValue', 'bonusType', 'skillKeys']) assert.ok(C.skillContracts['skill.teamBonus'].fields.includes(f), `team field ${f} parsed from the resolver`);
+assert.ok(!C.skillContracts['skill.teamBonus'].fields.includes('sourceName'), 'resolver-stamped fields are not declaration fields');
 assert.ok(C.skillContracts['skill.checkBonus'].valueFormulas.includes('abilityDelta'), 'abilityDelta formula parsed from _resolveRuleValue');
 const sk = (n, carrier, pred) => rec(n)[carrier].find(pred);
 assert.deepEqual(V.validateDeclaration(C, 'skill.checkBonus', sk('Veteran Spacer', 'skillCheckBonuses', () => true)), [], 'Veteran Spacer conforms');
 assert.deepEqual(V.validateDeclaration(C, 'skill.checkBonus', sk('Mind of Reason', 'skillCheckBonuses', () => true)), [], 'Mind of Reason abilityDelta conforms');
 assert.deepEqual(V.validateDeclaration(C, 'skill.reroll', sk('Conditioning', 'skillRerolls', () => true)), [], 'Conditioning reroll conforms');
 assert.deepEqual(V.validateDeclaration(C, 'skill.rerollUpgrade', sk('Perfect Swimmer', 'skillRerollOutcomeUpgrades', () => true)), [], 'Perfect Swimmer upgrade conforms');
-assert.deepEqual(V.validateDeclaration(C, 'skill.checkBonus', sk('Wary Sentries', 'skillCheckBonuses', () => true)), [], 'Wary Sentries static +3 conforms');
+assert.equal((rec('Wary Sentries').skillCheckBonuses ?? []).length, 0, 'Wary Sentries: static +3 removed (no double +3)');
+const ws = rec('Wary Sentries').rules.find((r) => r.type === 'TEAM_FEAT_SKILL_BONUS');
+assert.deepEqual(V.validateDeclaration(C, 'skill.teamBonus', ws), [], 'Wary Sentries team scaling conforms');
+has(V.validateDeclaration(C, 'skill.teamBonus', { ...ws, maxValue: 'seven' }), /"maxValue" must be a finite number/);
+has(V.validateDeclaration(C, 'skill.teamBonus', { ...ws, bonusType: 'teamwork' }), /not a ModifierType/);
+has(V.validateDeclaration(C, 'skill.teamBonus', { ...ws, verifyPosition: true }), /unsupported executable field "verifyPosition"/);
 has(V.validateDeclaration(C, 'skill.checkBonus', { skillKeys: ['pilot'], value: 2, context: 'starship' }), /unsupported executable field "context"/);
 has(V.validateDeclaration(C, 'skill.checkBonus', { skillKeys: ['pilot'], valueFormula: 'halfLevelPlusCha' }), /not handled by _resolveRuleValue/);
 has(V.validateDeclaration(C, 'skill.checkBonus', { skillKeys: ['pilot'] }), /finite value or a handled valueFormula/);

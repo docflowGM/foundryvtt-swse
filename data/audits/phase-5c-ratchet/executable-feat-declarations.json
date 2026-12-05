@@ -240,209 +240,209 @@
       "feat": "Wary Sentries",
       "canonicalId": "0053d97632b02e4a",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "wary-sentries"
+        "id": "wary-sentries-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Perception (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Perception, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Mounted Regiment",
       "canonicalId": "0e9aa3d941f4eb80",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "mounted-regiment"
+        "id": "mounted-regiment-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Ride (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Ride, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Ascension Specialists",
       "canonicalId": "125c328c4573890a",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "ascension-specialists"
+        "id": "ascension-specialists-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Climb (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Climb, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Technical Experts",
       "canonicalId": "18779d9a72b47a12",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "technical-experts"
+        "id": "technical-experts-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Mechanics (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Mechanics, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Medical Team",
       "canonicalId": "1d27dfb8ce491836",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "medical-team"
+        "id": "medical-team-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Treat Injury (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Treat Injury, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Aquatic Specialists",
       "canonicalId": "55483fd350b3ba28",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "aquatic-specialists"
+        "id": "aquatic-specialists-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Swim (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Swim, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Unhindered Approach",
       "canonicalId": "72183c573d1cc44e",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "unhindered-approach"
+        "id": "unhindered-approach-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Jump (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Jump, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Nimble Team",
       "canonicalId": "752b00692fa5376b",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "nimble-team"
+        "id": "nimble-team-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Acrobatics (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Acrobatics, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Covert Operatives",
       "canonicalId": "75daa55c22ffed5e",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "covert-operatives"
+        "id": "covert-operatives-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Stealth (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Stealth, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Slicer Team",
       "canonicalId": "77c897590b4000f6",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "slicer-team"
+        "id": "slicer-team-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Use Computer (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Use Computer, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Unified Squadron",
       "canonicalId": "b1970c18996d44dd",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "unified-squadron"
+        "id": "unified-squadron-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Pilot (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Pilot, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Tireless Squad",
       "canonicalId": "b648515a5e8dd612",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "tireless-squad"
+        "id": "tireless-squad-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Endurance (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Endurance, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Wilderness Specialists",
       "canonicalId": "daf0594fbb48e61e",
       "test": "feat-m1c-skill-family.test.mjs",
-      "certifiedIn": "B1",
+      "certifiedIn": "B1 (team scaling: B2a-owner, AUD-RQ-FEA-003/EXP-1)",
       "evidenceLevel": "OFFLINE_TESTED",
-      "carrier": "skillCheckBonuses",
+      "carrier": "rules",
       "selector": {
-        "id": "wilderness-specialists"
+        "id": "wilderness-specialists-team-skill-bonus"
       },
-      "contract": "skill.checkBonus",
-      "consumer": "skill.checkBonus",
-      "expected": "+3 competence on Survival (Galaxy at War)",
-      "scope": "PARTIAL: the +3 base only. The printed +1 per matching ally within 12 squares (maximum +7) is manual per the shipped data; automating it is blocked (AUD-RQ-FEA-003 frozen pack-vs-hook population). The secondary clause (teamworkRules) is not certified. Competence typed stacking is not applied by the skill roll (untyped sum).",
-      "foundryTestRequired": "skill roll in a live world shows +3"
+      "contract": "skill.teamBonus",
+      "consumer": "skill.teamBonus",
+      "expected": "+3 competence on Survival, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
+      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
       "feat": "Veteran Spacer",

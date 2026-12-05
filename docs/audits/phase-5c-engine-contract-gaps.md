@@ -355,3 +355,162 @@ Observations:
   whose weapon text never matches canonical identities. The results are inconsistent; it is set aside for a dedicated pass.
 - **Anointed Hunter.** No effect even with a thrown canonical weapon (vibrodagger with the thrown quality): the ranged + "thrown" weapon
   gate does not recognize a thrown melee weapon. Not certified; next action recorded.
+
+## Resolution record — ECG-007 (owner ruling 2026-12-05; original entry above preserved unchanged)
+- **Decision:** APPROVED for the general workstream (protected `combat-option-resolver.js` / damage path). The feat workstream does not
+  implement it; it restores the Advantageous Attack declaration after the contract lands.
+- **Ruling:** extra damage = `heroicLevel - floor(heroicLevel / 2)`. It replaces the normal half with the full heroic level; it is never added
+  on top of the full level. Heroic level comes from the canonical authority (`scripts/actors/derived/level-split.js`); nonheroic levels never
+  count. "Has not yet acted" comes from authoritative combat-turn state (round and turn order), not from initiative values. Existing
+  exclusions are preserved (no contribution where `getHalfLevelDamageBonus` contributes none, e.g. vehicle weapons).
+- **Supersedes, in the original proposal:** the suggested `requiresContextFlags: ["targetHasNotActed"]` re-declaration. A caller-supplied
+  flag is not combat-turn state; the spec now asserts that such a flag cannot override it.
+- **Spec expanded (feat workstream, 2026-12-05):** `tests/contract-gap-specs/ecg-007-full-heroic-level-damage.spec.mjs` now covers heroic 1/5/6;
+  heroic 5 + nonheroic 4 (=> +3, never total level 9); target already acted this round; round 2; turn order versus a contradictory initiative
+  value; a caller flag that cannot override turn state; the vehicle-weapon exclusion; and no attack-roll bonus. Its fixtures pass today. It
+  still fails first at "heroic 6, target has not acted => +3 damage" (guard: `tests/feat-ecg007-spec-is-failure-first.test.mjs`).
+- **Engineering observation for the implementer (not a rules question):** two divergent "has acted" computations exist today.
+  - `class-target-observation.js` `targetHasActed` uses round plus `combat.turns` order.
+  - `damage-timing-rider-adapter.js` `hasActedThisEncounter` falls back to comparing `combatant.initiative` with `combat.turn`.
+  The ruling requires turn-order state; consolidating on one authority is the general workstream's call.
+- **The spec does not assert:** behavior with no active combat (the printed text says "in combat").
+- **Implementing commit:** _pending (general workstream)_.
+
+## Team Feats — owner-approved scaling (AUD-RQ-FEA-003/EXP-1, 2026-12-05; supersedes the batch-1 static +3 note, which is preserved above)
+- **Before:** each of the 13 Galaxy at War team feats shipped a static `skillCheckBonuses` +3. It was certified PARTIAL in B1, and the +1 per
+  ally / +7 maximum scaling was blocked by the frozen AUD-RQ-FEA-003 population.
+- **After:**
+  - Each record carries exactly one `TEAM_FEAT_SKILL_BONUS` rule: base 3, +1 per matching ally within 12 squares, maximum 7, competence. The
+    static +3 is deleted, so there is no double +3.
+  - The rule is read at check time by `SkillFeatResolver.getSkillCheckBonuses -> buildTeamFeatBonuses`, the existing skill-roll authority.
+    No wrapper is installed.
+  - `team-feat-runtime-patches.js` delegates to the resolver (one import direction, no cycle) and its ally-count prompt writes counts under
+    `SkillFeatResolver.teamFeatCountKeys`.
+  - The ally count is **player-declared** (`allyCountSource: 'player-declared'`); positional 12-square / ally-has-feat verification is not
+    automated.
+- **Population:** the 93-record baseline is preserved. The 13 are recorded as expansion EXP-1, making 106, and the counts and identities are
+  pinned in `tests/helpers/feat-normalization-population.mjs`.
+- **Layer B:** contract `skill.teamBonus` (carrier `rules`, type `TEAM_FEAT_SKILL_BONUS`); its read-set is parsed from the resolver's team
+  methods.
+- **Registry:** the 13 B1 entries were re-pointed from `skill.checkBonus` to `skill.teamBonus` and stay PARTIAL. Remaining scope: the
+  player-declared count, ECG-008, and the secondary clause.
+- **Secondary clauses (`teamworkRules`):** each was traced individually to its V2 authority; none is counted complete. All are
+  deterministic, so none is MANUAL_BY_RULE (owner correction 2026-12-05).
+  - ENGINE_CONTRACT_GAP:
+    - Aid Another overrides (Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists) and Medical Team's extra healing:
+      ECG-011.
+    - Wary Sentries (Take 10 when threatened/rushed) and Covert Operatives (Stealth movement penalty): ECG-010.
+    - Unified Squadron (Avoid Collision): ECG-012.
+    - Mounted Regiment (mount Reflex reaction): ECG-013.
+  - AUTOMATABLE_NOT_IMPLEMENTED: the four movement clauses (Ascension Specialists, Aquatic Specialists, Unhindered Approach, Nimble Team).
+    No protected change is needed, but no movement consumer exists.
+
+## ECG-008 — Skill roll sums feat competence bonuses with Skill Focus untyped (Team Feats) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/rolls/skills.js`; also protected `derived-calculator.js`,
+  which owns the Skill Focus row). The owner has already ruled the behavior ("enforce normal competence-bonus stacking with Skill Focus"), so
+  no rules adjudication is requested.
+- **Rules evidence:**
+  - Team feats: +3 competence, +1 per ally, maximum +7 (Galaxy at War).
+  - Skill Focus: +5 competence (Saga Edition Core Rulebook p.88; `data/canonical/feats.json`).
+  - Competence bonuses do not stack: `ModifierTypes` competence is `highestOnly`.
+- **Gap:**
+  - `skills.js` adds `SkillFeatResolver.getSkillCheckBonuses().total` untyped on top of `derivedSkill.total`.
+  - That derived total already contains Skill Focus as an untyped `focus` breakdown row.
+  - So Skill Focus +5 and Wary Sentries +3 give +8, where the highest competence (+5) should apply; with four allies, +7 and +5 give +12
+    instead of +7.
+  - Not feat-side: neither the resolver nor the pack can see the derived Skill Focus contribution, and suppressing the team bonus in the
+    resolver would duplicate Skill Focus detection.
+- **Proposed smallest change (general workstream):** the skill roll resolves typed feat skill bonuses against the derived breakdown, treating
+  Skill Focus as competence and keeping only the highest competence. The resolver already returns `type` on every bonus.
+- **Spec:** `tests/contract-gap-specs/ecg-008-team-competence-vs-skill-focus.spec.mjs`. It drives the real `rollSkill` offline, take 10, with
+  the derived row as DerivedCalculator emits it.
+  - Fixtures pass: base 18, Skill Focus alone 23, team alone 21.
+  - It fails first at "Skill Focus +5 and team +3 (no allies) => only +5 competence applies" (26 vs 23).
+  - Guard: `tests/feat-ecg008-spec-is-failure-first.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-009 — No attack-option context for "target within or adjacent to your fighting space" (Zero Range) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. This is a context contract: protected `attacks.js` must produce the fact and
+  protected `combat-option-resolver.js` must gate on it. The owner ruled that Point-Blank Range is insufficient.
+- **Rule (Legacy Era Campaign Guide p.37):** "When firing a ranged weapon at a target within or adjacent to your fighting space, gain +1 on
+  the attack roll and +1 die of damage on a hit."
+- **Investigation (existing fields):**
+  - `attacks.js` accepts `rollOptions.adjacent` / `rollOptions.distance === 'adjacent'`. It uses them for weapon conditional damage, through
+    `combat-roll-math` `context.adjacent`, and for the passive-defense question.
+  - No producer sets them for an ordinary attack: the attack dialog does not ask, and no token-geometry authority computes adjacency.
+  - `CombatOptionResolver` has no gate reading them.
+  - No range band named `adjacent` or `same-space` is ever produced. Zero Range's `requiresRangeBand: ["adjacent","same-space","point-blank"]`
+    therefore passes on Point-Blank alone. This is the batch-2a state, kept PARTIAL by the owner.
+  - `requiresContextFlags: ["adjacent"]` would read `context.adjacent`, but it would be inert without a producer. It also does not express
+    "within your fighting space". So no feat-side change is made.
+- **Required contract:**
+  1. A producer of "target within or adjacent to the attacker's fighting space" for the attack context. It may be player/GM-stated or
+     positional, and those two sources stay distinguishable.
+  2. A resolver gate that reads it.
+  The field name and the representation of "within" are the general workstream's call.
+- **Spec:** `tests/contract-gap-specs/ecg-009-attack-option-adjacency-context.spec.mjs`.
+  - It fails first at "Point-Blank Range without adjacency => no Zero Range bonus".
+  - It also asserts: stated not adjacent => nothing; adjacent => +1 attack and +1 die.
+  - Heavy/vehicle exclusions are asserted with canonical weapons in `feat-b2a-attack-options`.
+  - Guard: `tests/feat-ecg009-spec-is-failure-first.test.mjs`.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-004 addendum — Zero Range non-stacking (owner review 2026-12-05; ECG-004 entry and resolution above preserved)
+- **Exact printed relationship:** it comes from Zero Range's own text (Legacy Era Campaign Guide p.37): "Does not stack with the extra
+  damage from Burst Fire or Rapid Shot."
+  - Only those two pairings are added to the spec: Zero Range + Rapid Shot => +1 die (not +2), with both attack modifiers kept; Zero Range +
+    Burst Fire => +2 dice (not +3).
+  - Rapid Shot and Burst Fire print nothing about Zero Range.
+  - Zero Range + Deadeye is not printed and is not asserted.
+- **Heavy, vehicle and starship-combat exclusions:** preserved. Heavy and vehicle are tested; starship combat is not certified.
+- **Spec:** `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs` (still fails first at its original expectation).
+
+## Team-feat secondary clauses — engine gaps (registered 2026-12-05, owner correction: deterministic rules are not "manual")
+Each clause is a separate effect from the team feat's primary skill bonus. The bonus stays PARTIALLY_CERTIFIED (player-declared ally count;
+ECG-008). No protected file was changed. These gaps have no failure-first spec yet: there is no execution surface to assert against, and
+inventing one would be designing the contract. Specs follow the contract the general workstream proposes.
+
+### ECG-010 — The skill roll models no situational state for Take 10 eligibility or Stealth movement penalties (Wary Sentries, Covert Operatives)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/rolls/skills.js`, `scripts/rolls/roll-config.js`).
+- **Rules:**
+  - Wary Sentries (Galaxy at War): you may Take 10 on Perception even when threatened or rushed.
+  - Covert Operatives (Galaxy at War): reduce Stealth penalties for moving more than your speed or twice your speed by 2.
+- **Evidence:**
+  - `roll-config.js` `getTake10State` offers Take 10 on every non-attack, non-Force roll. Its note only says "available when the character
+    is not threatened or distracted".
+  - `skills.js` accepts `take10` unconditionally.
+  - `SkillFeatRuleResolver` collects `skill-take-10-override` rules into `take10Overrides`, but nothing reads them.
+  - The skill roll has no Stealth movement input, so the base penalty these feats modify is never applied.
+- **Required contract:** the skill roll must receive the situational state (threatened/rushed; Stealth movement band), apply the base
+  restriction or penalty, and honor typed overrides. The feat workstream then declares the two clauses against that contract.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+### ECG-011 — Aid Another has no execution path (Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists, Medical Team)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/aid-another-action-adapter.js`).
+- **Rules (Galaxy at War):** when you aid an ally who also has the feat, Aid Another grants +4 instead of +2 on the named skill. Medical Team
+  instead adds +4 extra hit points restored on an aided Treat Injury check.
+- **Evidence:** `runCombatAction` for Aid Another only posts a card: a static "+2", the `ruleData` JSON, and a list of rider labels from
+  `collectAidAnotherRiders`. There is no aid roll, no DC 10 check, no bonus delivered to the ally's next check, and no healing link. So the
+  base +2 is not automated either, and a feat-side rider would be display-only.
+- **Required contract:** an Aid Another resolution that rolls the aid check, delivers the (overridable) bonus to the aided ally's check, and
+  reads typed riders. Medical Team additionally needs the aided Treat Injury healing amount.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+### ECG-012 — No Avoid Collision resolution (Unified Squadron)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected `scripts/engine/combat/subsystems/vehicle/vehicle-collisions.js`).
+- **Rule (Galaxy at War):** you automatically succeed on Avoid Collision checks against vehicles piloted by allies who also have the feat.
+- **Evidence:** Avoid Collision exists only as an `extra-skill-use-registry` listing (`pilot.avoid-collision`, reaction). `VehicleCollisions`
+  implements ramming and collision damage only, so there is no avoid-collision check to auto-succeed.
+- **Required contract:** an Avoid Collision resolution that identifies the other vehicle's pilot and accepts an automatic-success rider.
+- **Decision authority:** project owner. **Resolution:** _pending_.
+
+### ECG-013 — No mounted state or mount-attacked reaction (Mounted Regiment)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (protected DefenseCalculator / attack path).
+- **Rule (Galaxy at War):** once per round, as a reaction when your mount is attacked, make a Ride check. If it exceeds the mount's Reflex
+  Defense, use the check result as the mount's Reflex Defense.
+- **Evidence:** no V2 authority owns rider/mount state. The Bonded Mount talent action states its mounted benefits "remain GM/player
+  adjudicated until the mount/rider UI owns mounted state". No reaction trigger exists for an attack against another creature, and the
+  defense substitution belongs to the protected defense path.
+- **Required contract:** mounted state, a mount-attacked reaction trigger, and a defense-substitution input. This is cross-workstream (also
+  needed by talents such as Bonded Mount).
+- **Decision authority:** project owner. **Resolution:** _pending_.

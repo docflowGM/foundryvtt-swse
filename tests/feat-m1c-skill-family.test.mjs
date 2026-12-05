@@ -12,21 +12,41 @@ const actor = (...feats) => P.makeActor({ feats: feats.map((f) => (typeof f === 
 const bonus = (a, skill, ctx = {}) => S.getSkillCheckBonuses(a, skill, ctx);
 const use = (application) => ({ skillUse: { application } });
 
-// --- Galaxy at War Team Feats: +3 competence (Galaxy at War). The printed +1 per matching ally within 12 squares (maximum +7) is NOT automated:
-// the shipped data marks it manual/table-managed. Automating it needs a TEAM_FEAT_SKILL_BONUS pack rule, which would enter the owner-frozen
-// AUD-RQ-FEA-003 pack-vs-hook population (team-feat-normalization-hooks.js is an orphan hook) — Lane C, see the convergence review.
+// --- Galaxy at War Team Feats (owner-approved scaling, AUD-RQ-FEA-003/EXP-1): +3 competence, +1 per other ally with the same feat within
+// 12 squares, maximum +7, evaluated at check time from a TEAM_FEAT_SKILL_BONUS rule read by SkillFeatResolver (no static +3 copy, so no
+// double +3). The ally count is PLAYER-DECLARED (roll prompt) — positional verification is not automated. Competence stacking with Skill
+// Focus is NOT applied by the protected skill roll (untyped sum) — ECG-008. The secondary teamworkRules clause is not certified here.
 const TEAM = [['Wary Sentries', 'perception'], ['Mounted Regiment', 'ride'], ['Ascension Specialists', 'climb'], ['Technical Experts', 'mechanics'], ['Medical Team', 'treatInjury'],
   ['Aquatic Specialists', 'swim'], ['Unhindered Approach', 'jump'], ['Nimble Team', 'acrobatics'], ['Covert Operatives', 'stealth'], ['Slicer Team', 'useComputer'],
   ['Unified Squadron', 'pilot'], ['Tireless Squad', 'endurance'], ['Wilderness Specialists', 'survival']];
 for (const [name, skill] of TEAM) {
   const a = actor(name);
   const solo = bonus(a, skill);
-  assert.equal(solo.total, 3, `${name}: +3 on ${skill}`);
-  assert.equal(solo.bonuses.length, 1, `${name}: exactly one bonus entry`);
+  assert.equal(solo.total, 3, `${name}: +3 on ${skill} with no declared allies`);
+  assert.equal(solo.bonuses.length, 1, `${name}: exactly one bonus entry (no static +3 alongside the scaling rule)`);
   assert.equal(solo.bonuses[0].type, 'competence', `${name}: competence bonus`);
-  // The ally-count prompt in the skill roll has no TEAM_FEAT_SKILL_BONUS rule to act on, so an ally count adds nothing.
-  assert.equal(bonus(a, skill, { teamFeatAllyCount: 4 }).total, 3, `${name}: ally scaling not automated (manual per shipped data)`);
-  assert.equal(bonus(a, skill === 'perception' ? 'deception' : 'perception').total, 0, `${name}: no bonus on another skill`);
+  assert.equal(solo.bonuses[0].allyCountSource, 'player-declared', `${name}: ally count is declared, not positionally verified`);
+  assert.equal(bonus(a, skill, { teamFeatAllyCount: 2 }).total, 5, `${name}: +1 per declared ally`);
+  assert.equal(bonus(a, skill, { teamFeatAllyCount: 4 }).total, 7, `${name}: four allies reach the +7 maximum`);
+  assert.equal(bonus(a, skill, { teamFeatAllyCount: 9 }).total, 7, `${name}: capped at +7`);
+  assert.equal(bonus(a, skill, { teamFeatAllyCount: -3 }).total, 3, `${name}: a negative count is treated as zero`);
+  // Per-rule counts written by the roll prompt use SkillFeatResolver.teamFeatCountKeys and take precedence over the generic count.
+  const [rule] = S.collectTeamFeatSkillRules(a, skill);
+  const key = S.teamFeatCountKeys(rule)[0];
+  assert.equal(bonus(a, skill, { teamFeatAllyCounts: { [key]: 1 }, teamFeatAllyCount: 4 }).total, 4, `${name}: per-rule declared count wins`);
+  assert.equal(bonus(a, skill === 'perception' ? 'deception' : 'perception', { teamFeatAllyCount: 4 }).total, 0, `${name}: no bonus on another skill`);
+}
+// Two different team feats on one actor apply only on their own skills.
+{
+  const two = actor('Wary Sentries', 'Slicer Team');
+  assert.equal(bonus(two, 'perception', { teamFeatAllyCount: 1 }).bonuses.length, 1, 'only the Perception team feat applies to Perception');
+}
+// The skill roll's ally prompt and the resolver share one key function (team-feat-runtime-patches delegates; no wrapper on getSkillCheckBonuses).
+{
+  const fs = await import('node:fs');
+  const rt = fs.readFileSync(new URL('../scripts/engine/feats/team-feat-runtime-patches.js', import.meta.url), 'utf8');
+  assert.ok(rt.includes('SkillFeatResolver.teamFeatCountKeys('), 'prompt writes counts with the resolver key function');
+  assert.ok(!/SkillFeatResolver\.getSkillCheckBonuses\s*=/.test(rt), 'no monkey-patch of getSkillCheckBonuses');
 }
 
 // --- Veteran Spacer (Rebellion Era Campaign Guide p.36): +5 to Use Computer checks to Astrogate aboard a starship (species type: ECG-003).
