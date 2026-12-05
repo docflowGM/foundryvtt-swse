@@ -24,6 +24,7 @@ import registerStoreSheetHooks from "/systems/foundryvtt-swse/scripts/infrastruc
 import registerMentorSheetHooks from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/mentor-sheet-hooks.js";
 import registerActorSidebarControls from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/actor-sidebar-controls.js";
 import registerCustomRollSidebarControl from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/custom-roll-sidebar-control.js";
+import { registerSwseCommands } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import registerGMContactCanvasDropHooks from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/gm-contact-canvas-drop-hooks.js";
 import { registerChatInteractionBridge } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-interaction-bridge.js";
 import { registerHolonetChatCards } from "/systems/foundryvtt-swse/scripts/chat/holonet-chat-card.js";
@@ -75,6 +76,9 @@ export function registerUIHooks() {
 
     // Chat sidebar custom roll launcher
     registerCustomRollSidebarControl();
+
+    // /swse command registry (single registration layer; idempotent)
+    registerSwseCommands();
 
     SWSELogger.log('SWSE | UI hooks initialized');
 }
