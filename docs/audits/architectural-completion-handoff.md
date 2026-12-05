@@ -280,3 +280,7 @@ Seven previously unreviewed modules triaged by reference scan (no importer in `s
 ## Addendum 37 — H1 twenty-third pass (macro rolls namespace)
 
 `e7a6890d6` pushed (twenty-second pass). Six modules classified, nothing exposed or registered: `core/rolls-init`, `rolls/{defenses,dice,saves,force-powers}` → INTEGRATE, LOW, owner decision (macro-global policy for `game.swse.rolls`; `rollForcePower` overlaps the live ForceExecutor flow and must not be exposed beside it); `rolls/skills-reference` → RETAIN_AS_DEVELOPMENT_EVIDENCE (reference text; the live roller is `rolls/skills.js`). Counts: RETIRE 15, REPLACE 35, INTEGRATE 94, HOLD 210, RETAIN 67, UNREVIEWED 54.
+
+## Addendum 38 — H1 twenty-fourth pass (core hardening suite)
+
+`670d9d7ee` pushed (twenty-third pass). The eight-module core hardening suite (`hardening-init`, `runtime-safety`, `feature-flags`, `first-run-experience`, `tooltip-discovery`, `schema-validator`, `error-handler`, `migration-integrity-adapter`) → INTEGRATE, LOW, owner decision + LIVE_FOUNDRY_REQUIRED: `initializeHardeningSystem()` has no caller, so none of it loads; which startup checks should run cannot be decided statically. First-run/tooltip UI added as dialogue inventory row 12. Counts: RETIRE 15, REPLACE 35, INTEGRATE 102, HOLD 210, RETAIN 67, UNREVIEWED 46.

@@ -513,6 +513,17 @@ const CURATED = [
     question: null
   },
   {
+    id: 'R-INTEGRATE-CORE-HARDENING-SUITE', proposed: 'INTEGRATE', confidence: 'LOW', ownerDecision: true,
+    paths: [
+      'scripts/core/hardening-init.js', 'scripts/core/runtime-safety.js', 'scripts/core/feature-flags.js',
+      'scripts/core/first-run-experience.js', 'scripts/core/tooltip-discovery.js', 'scripts/core/schema-validator.js',
+      'scripts/core/error-handler.js', 'scripts/core/migration-integrity-adapter.js'
+    ],
+    v2: 'initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported',
+    unique: 'a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard',
+    question: 'LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here.'
+  },
+  {
     id: 'R-INTEGRATE-MENTOR-OVERRIDE-UI', proposed: 'INTEGRATE', confidence: 'MEDIUM', ownerDecision: true,
     paths: ['scripts/engine/mentor/mentor-selector.js'], replacement: 'scripts/engine/mentor/mentor-resolver.js',
     v2: "live mentor-resolver.js reads the actor flag foundryvtt-swse.mentorOverride and setMentorOverride (live, mentor-dialogues.js) writes it via ActorEngine, but the only UI that calls setMentorOverride is MentorSelectorWindow, which is not reachable and is exposed only as window.SWSE.MentorSelectorWindow; no live control lets a player change their mentor",

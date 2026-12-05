@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | HOLD_FOR_RULES_REVIEW | 210 |
-| INTEGRATE | 94 |
+| INTEGRATE | 102 |
 | REPLACE | 35 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 67 |
 | RETIRE | 15 |
-| UNREVIEWED | 54 |
+| UNREVIEWED | 46 |
 
 ### R-COMPAT-WRAPPER (2)
 
@@ -32,12 +32,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/destiny-hooks.js`
 - `scripts/utils/destiny-effects.js`
 
-### R-NO-LIVE-EQUIVALENT (4)
+### R-NO-LIVE-EQUIVALENT (3)
 
 - `scripts/apps/house-rules-app.js`
 - `scripts/combat/combat-automation.js`
 - `scripts/components/condition-track.js`
-- `scripts/core/error-handler.js`
 
 ### R-REPLACED-BY-MENTOR-RAIL (6)
 
@@ -224,6 +223,17 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/core/effect-sanitizer.js`
 - `scripts/core/flag-registry.js`
 - `scripts/core/sheet-stabilizer.js`
+
+### R-INTEGRATE-CORE-HARDENING-SUITE (8)
+
+- `scripts/core/error-handler.js`
+- `scripts/core/feature-flags.js`
+- `scripts/core/first-run-experience.js`
+- `scripts/core/hardening-init.js`
+- `scripts/core/migration-integrity-adapter.js`
+- `scripts/core/runtime-safety.js`
+- `scripts/core/schema-validator.js`
+- `scripts/core/tooltip-discovery.js`
 
 ### R-INTEGRATE-PHASE5-EXTENSION-HOOKS (1)
 
@@ -635,13 +645,12 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 ## Review queue (UNREVIEWED: functionality comparison or product decision required)
 
-54 modules in 31 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
+46 modules in 27 import components. For each, the question is: *is the behavior provided by a V2 equivalent (name it), or is it an unwired feature that would be lost?*
 
 | Component | Modules | Domain | Class | Hooks / globals | Roots |
 | --- | ---: | --- | --- | --- | --- |
 | C005 | 7 | houserules | R2/R1 | renderApplicationV2, preRollAttack, rollSkill, preRollDamage / - | `houserules/houserule-mechanics.js` |
 | C007 | 7 | governance | R3/R1 | ready, createActor, deleteActor, exportActor / ActorEngineEnforcementGates, ExportMarking, EnforcementPolicy | `governance/governance-integration.js` |
-| C008 | 5 | infrastructure | R3 | canvasReady, ready, init / SWSEFeatures, SWSEFirstRun, SWSE | `core/hardening-init.js` |
 | C022 | 3 | progression | R1 | - / - | `engine/progression/policies/multiclass-policy-integration.js` |
 | C025 | 3 | houserules | R1/R3 | ready / _swseManifestPresetsCache, game.swse.houserules | `houserules/houserules-config.js` |
 | C026 | 3 | infrastructure | R4 | - / - | `utils/template-id-mapper.js` |
@@ -651,7 +660,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C016 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/ArchetypeEngineHooks.js` |
 | C023 | 1 | governance | R3 | - / IntegrityDashboard | `ui/repair/repair-panel.js` |
 | C027 | 1 | force | R1 | - / - | `engine/feats/second-wind-rider-runtime-patches.js` |
-| C030 | 1 | infrastructure | R3 | ready / MigrationIntegrityAdapter | `core/migration-integrity-adapter.js` |
 | C031 | 1 | talents | R4 | - / - | `engine/progression/prerequisites/prerequisite-normalizer.js` |
 | C038 | 1 | governance | R3 | - / AuditTrail | `engine/integrity/drift-detector.js` |
 | C048 | 1 | houserules | R1 | - / - | `apps/house-rules-app.js` |
@@ -659,8 +667,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | C063 | 1 | progression | R3 | - / swseProgressionRailResizer | `apps/progression-framework/shell/progression-rail-resizer.js` |
 | C070 | 1 | combat | R2 | combatTurn, combatStart, combatEnd / - | `combat/combat-automation.js` |
 | C072 | 1 | combat | R2b | - / - | `components/condition-track.js` |
-| C078 | 1 | infrastructure | R2 | error / - | `core/error-handler.js` |
-| C082 | 1 | infrastructure | R3 | - / SWSEValidation | `core/schema-validator.js` |
 | C086 | 1 | talents | R1 | - / - | `data/talent-relationship-registry.js` |
 | C087 | 1 | vehicles | R1 | - / - | `data/vehicle-category-registry.js` |
 | C148 | 1 | mentor-suggestion | R1 | - / - | `engine/suggestion/EvidenceCardFactory.js` |
@@ -678,7 +684,6 @@ These are the D-2 priority items. A probe is a reproducible regex for the module
 - `scripts/apps/house-rules-app.js` (R1) — House Rules Configuration Datapad A holo-cyber themed interface for managing SWSE house rules Organized by cat
 - `scripts/combat/combat-automation.js` (R2) — SWSE Combat Automation (v13+) - Clean, modern hook registration - Uses refactored SWSEActorBase condition & da
 - `scripts/components/condition-track.js` (R2b) — SWSE Condition Track Sheet Component (Updated for RAW + New CT System) - Correct CT penalties - Persistent con
-- `scripts/core/error-handler.js` (R2) — Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge er
 
 ## Live-equivalent candidates (behavior comparison still required)
 

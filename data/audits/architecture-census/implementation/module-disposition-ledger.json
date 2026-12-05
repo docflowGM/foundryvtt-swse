@@ -1891,7 +1891,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1902,14 +1902,16 @@
    "review": {
     "purpose": "Error Handler Provides graceful error handling and recovery mechanisms Enhanced with detailed Foundry/Forge error logging",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 0; settings registered: 0; component C078 (1 modules)",
-    "v2Equivalent": "NONE FOUND by probe (no live module contains the distinguishing hook/identifier)",
-    "uniqueBehaviorOrData": "POSSIBLE LOST FUNCTIONALITY: unwired behavior with no detected live equivalent; do not retire (D-2)",
-    "supportingEvidence": "rule R-NO-LIVE-EQUIVALENT; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true,
-   "ownerQuestion": "Is this behavior still wanted? If yes it needs wiring; if superseded, name the V2 equivalent.",
-   "dispositionRule": "R-NO-LIVE-EQUIVALENT"
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/feature-flags.js",
@@ -1937,7 +1939,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1948,12 +1950,16 @@
    "review": {
     "purpose": "Feature Flags & Labels - Phase 6 Trust & Safety Provides a system for marking features as: - Recommended: Core, well-tested features - Advanced: Powerful features requiring expertise - Experimental: New or unstable features Usage: getFeatur",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 1; component C008 (6 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/first-run-experience.js",
@@ -1978,7 +1984,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -1989,12 +1995,16 @@
    "review": {
     "purpose": "First-Run Experience - GM Onboarding ApplicationV2-safe implementation",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 1; settings registered: 1; component C008 (6 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/flag-registry.js",
@@ -2095,7 +2105,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2106,12 +2116,16 @@
    "review": {
     "purpose": "Foundry VTT SWSE v13 Hardening - Central Initialization Loads and registers all hardening utilities: - Runtime safety validation - Mutation safety tracking - v1 API detection - Safe document APIs - Consolidated global accessors Call this fr",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 4; globals: 4; settings registered: 0; component C008 (6 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/hooks-emitter.js",
@@ -2176,7 +2190,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2187,12 +2201,16 @@
    "review": {
     "purpose": "PHASE 5C-2: Migration Integrity Adapter Ensures system upgrades never silently corrupt actors. On system ready: - Check if system version changed - If changed: run WorldIntegritySweep - If violations found: notify GM - Provide link to repai",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 1; globals: 1; settings registered: 0; component C030 (2 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/rolls-init.js",
@@ -2260,7 +2278,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2271,12 +2289,16 @@
    "review": {
     "purpose": "Runtime Safety Module - v13 hardening Provides fail-fast validation, async boundary guards, and centralized error handling. Prevents cascading failures and makes bugs easier to diagnose.",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 2; settings registered: 0; component C008 (6 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/schema-validator.js",
@@ -2301,7 +2323,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2312,12 +2334,16 @@
    "review": {
     "purpose": "Runtime Schema Validation - Phase 5 Data Contracts Validates actor/item data shapes against expected schemas. Only active in dev mode (debugMode setting). Logs violations without crashing production. Usage: validateActorSchema(actor, 'chara",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 0; component C082 (1 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/sheet-stabilizer.js",
@@ -2422,7 +2448,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "UNREVIEWED",
+   "disposition": "INTEGRATE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -2433,12 +2459,16 @@
    "review": {
     "purpose": "Tooltip Discovery System - Phase 6 First-Run Enhancement Progressive disclosure tooltips with: - Enhanced first-view content (references welcome concepts) - Suggested tooltips after welcome - Discovery tracking - Smart highlights for key UI",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 1; settings registered: 1; component C008 (6 modules)",
-    "v2Equivalent": null,
-    "uniqueBehaviorOrData": null,
-    "supportingEvidence": "static reachability: NOT LIVE; no rule conclusive",
-    "regressionRisk": "UNASSESSED (functionality comparison required)"
+    "v2Equivalent": "initializeHardeningSystem()/registerHardeningHooks() have no caller, so the suite (core-data validation, safety diagnostics, feature flags/labels, GM first-run onboarding, tooltip discovery) never loads; schema-validator, error-handler and migration-integrity-adapter are standalone and unimported",
+    "uniqueBehaviorOrData": "a central startup-hardening pass, dev-mode schema validation, a GM first-run welcome/tooltip experience and a migration-integrity guard",
+    "supportingEvidence": "rule R-INTEGRATE-CORE-HARDENING-SUITE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "requires owner decision before any change"
    },
-   "reviewQueue": true
+   "dispositionRule": "R-INTEGRATE-CORE-HARDENING-SUITE",
+   "dispositionConfidence": "LOW",
+   "ownerDecisionRequired": true,
+   "executionAuthorized": false,
+   "ownerQuestion": "LIVE_FOUNDRY_REQUIRED and owner decision: the pieces overlap diagnostics already in the governance layer and the first-run experience is player/GM-facing UI (UNIFIED_DIALOGUE_MIGRATION_CANDIDATE). Which, if any, startup checks should run is not decidable statically; nothing is registered here."
   },
   {
    "path": "scripts/core/v1-api-scanner.js",
@@ -19311,10 +19341,10 @@
  ],
  "reviewSummary": {
   "HOLD_FOR_RULES_REVIEW": 210,
-  "INTEGRATE": 94,
+  "INTEGRATE": 102,
   "REPLACE": 35,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 67,
   "RETIRE": 15,
-  "UNREVIEWED": 54
+  "UNREVIEWED": 46
  }
 }
