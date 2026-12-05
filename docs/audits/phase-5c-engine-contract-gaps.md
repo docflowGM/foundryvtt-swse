@@ -540,3 +540,128 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **ECG-013 — DEFERRED to mounted-combat architecture.** Mounted state, attack-triggered reactions and defense substitution need cross-domain
   ownership. No talent changes and no separate mounted-combat authority in Phase 5C.
 - **Implementing commits:** _pending (owning workstreams)_.
+
+## ECG-014 — Feat on-hit effects cannot reach the on-hit execution surfaces (attack-option batch 2b) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected files: `attacks.js`, `combat-target-effect-adapter.js`,
+  `combat-option-resolver.js`. One shared gap, not per-feat handlers. No feat-specific branch is proposed.
+- **Investigation (real resolver and adapter, `tests/helpers/feat-v2-probes.mjs`):**
+  - `CombatOptionResolver.collectAttackModifiers` collects feat `targetEffectsOnHit` correctly. The attack-roll parts of these options
+    execute today: for example the Staggering Attack −2 / −5 attack penalty.
+  - `attacks.js` passes those effects to `CombatTargetEffectAdapter`. `buildPlans` executes only condition-track shift types. Every other
+    type becomes `unsupported-target-effect … Resolve manually until a dedicated handler exists`. **None of the 18 batch-2b on-hit effects is
+    a condition-track shift, so none executes.** A chat note is display, not execution.
+  - The canonical special-mechanics families that DO execute are fed only from the weapon (`attacks.js`:
+    `prepareCanonicalSpecialMechanics(weapon, …)`):
+    - `status-effect` → `outcome-effects` → `ActorEngine.createActiveEffects`, with EffectIntent turn-owned expiry (vocabulary: skill-penalty,
+      speed-set, conditions);
+    - `threshold-adjustment` → damage options `thresholdAdjustment` → `ThresholdEngine.evaluateThreshold`;
+    - `grab-grapple` → the grapple state machine.
+  - Hook-side duplicates (`AREA_DAMAGE_RIDER`, `AUTOFIRE_TARGET_DEFENSE_RIDER`, `GRENADE_DAMAGE_RIDER`, `UNARMED_HIT_RIDER`,
+    `SPECIAL_UNARMED_ATTACK_ACTION`, `RANGED_DAMAGE_RIDER`):
+    - readers are attached to `CombatOptionResolver` / `game.swse.feats` by `area-explosives-runtime-patches.js` and
+      `droid-combat-runtime-patches.js`, but **no call site invokes them** (repo-wide grep, 2026-12-05);
+    - `RANGED_DAMAGE_RIDER` has no reader at all;
+    - the semantic reconciliation's `BOTH_CONSUMED` label for these feats therefore means "a reader exists", not "executes";
+    - not changed: AUD-RQ-FEA-003 forbids overwriting either representation.
+- **Parts:**
+  - **A — routing to an existing executing family** (spec exists):
+    - Staggering Attack (Galaxy at War p.26) target skill penalty → `status-effect` skill-penalty;
+    - Teräs Käsi Training (GaW p.28) DT −5 for this attack → `threshold-adjustment`;
+    - Stava Training (GaW p.27) free Grab after a successful unarmed charge → `grab-grapple` initiate.
+  - **B — timed target/relational modifiers missing from every vocabulary.** Feats:
+    - Mechanical Martial Arts (Scavenger's Guide p.24): −5 melee attack and damage;
+    - Opportunistic Trickery and Improved Opportunistic Trickery (Galaxy of Intrigue p.28): Reflex −2 / −5;
+    - Blaster Barrage (Force Unleashed CG p.32): allies +2 circumstance on autofire against the target;
+    - Flash and Clear (Clone Wars CG p.29): attacker gains concealment against the target;
+    - Wrruushi Training (GaW p.28): target loses equipment bonus to Fortitude until encounter end.
+
+    - Wrruushi Training `hitRiderRules` (GaW p.28): once per round on a successful unarmed attack, the attacker gains bonus HP equal to
+      the Constitution modifier until encounter end (attacker-owned on-hit rider; no reader).
+
+    These need new effect vocabulary, including target-relative effects owned by a third party (ally or attacker) and attacker-owned riders.
+  - **C — forced movement from an attack result.** Feats:
+    - Bantha Herder (GaW p.22): compare to Will, push 1 square;
+    - Forceful Blast (GaW p.23): compare to Fortitude, push 1 square;
+    - Staggering Attack (Scum and Villainy p.24): forgo extra dice, 2 squares per die.
+
+    No forced-movement executor exists in the attack pipeline.
+  - **D — attack-chained actions.** Feats:
+    - Echani Training (KOTOR CG p.33): free-action unarmed attack vs Fortitude to knock prone, with size modifiers;
+    - Halt (Unknown Regions p.26): same roll vs Grapple to halt movement and knock prone, and loss of remaining actions if it also exceeds DT;
+    - (Improved) Opportunistic Trickery: the AoO is **sacrificed**, not rolled. The current `targetEffectsOnHit` carrier is the wrong trigger,
+      recorded in the review and not changed (no consumer either way).
+
+    These need an action/reaction chaining contract. Prone has no single setter even for weapons (`status-condition` is DEFER).
+  - **E — damage-outcome and attack-resolution mutations.** Feats:
+    - Destructive Force (GaW p.22): 1 die to adjacent targets when an object or vehicle is destroyed with damage at or above DT;
+    - Slammer (Scavenger's Guide p.25): persistent condition on exceeding DT, removable by 8 hours rest or DC 20 Treat Injury;
+    - Flood of Fire (Clone Wars CG p.29): area targets lose dodge/deflection to Reflex against this attack.
+
+    The weapon `attack-resolution` family offers only an alternate defense.
+- **Spec:** `tests/contract-gap-specs/ecg-014-feat-on-hit-effect-routing.spec.mjs`, covering part A only.
+  - It fails first at "Staggering Attack skill penalty is executable, not a manual note".
+  - It then asserts the Teräs Käsi `thresholdAdjustment` of −5.
+  - Guard: `tests/feat-ecg014-spec-is-failure-first.test.mjs`.
+  - Parts B–E get specs once the general workstream defines their vocabulary. Writing one now would be designing the contract.
+- **Rules questions raised while classifying (register):**
+  - AUD-RQ-FEA-006: Staggering Attack (S&V) and Sneak Attack extra dice.
+  - AUD-RQ-FEA-007: Opportunistic Trickery "for the following round" duration.
+  - Both block implementation only.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## ECG-015 — Grab/Grapple size category has no feat input (Stava Training) (registered 2026-12-05)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected: `scripts/engine/combat/combat-stat-rules.js`
+  (`getGrappleSizeModifier`, the only grapple arithmetic), `scripts/actors/derived/derived-calculator.js`, `grappling-system.js`.
+- **Rule (Stava Training, Galaxy at War p.27, paraphrased from Phase 4-B research):** count as one size category larger for Grab target-size
+  limits and, if able to make grapple attacks, for the grapple size modifier.
+- **Investigation:**
+  - Canonical declaration `rules[GRAPPLE_SIZE_CATEGORY_BONUS] {value: 1}`. Repo-wide grep finds no reader.
+  - `getGrappleSizeModifier(actorOrSize)` reads only the actor's own size. No modifier input exists, and the Grab size-limit check has none.
+  - Stava is the only feat declaring this (grep of every `abilityMeta` carrier, 2026-12-05).
+- **Required contract:** an effective-size-for-grapple input (the size category used for Grab limits and the grapple size modifier), fed by
+  declared effects. The general workstream owns the name.
+- **Spec:** none yet. There is no input to assert against, and inventing one would be designing the contract. The declaration is portable as
+  is.
+- **Not declared (recorded):** Teräs Käsi Training's printed Special (with Teräs Käsi Basics, one size larger for unarmed damage) has no
+  canonical declaration. Batch 2c reviews it with the unread fields.
+- **Decision authority:** project owner (protected change). **Resolution:** _pending_.
+
+## Owner policy — Hybrid Tabletop Adjudication (2026-12-05) and reassessment of ECG-007 to ECG-015 (original entries above preserved unchanged)
+- **Policy:** players and GMs establish situational facts; V2 authorities execute their mechanical consequences. Categories: AUTO /
+  DECLARED_CONTEXT / MANUAL_RESOLUTION. The full text is in `CLAUDE.md`.
+  - Retain a gap only where the engine cannot execute an agreed numerical or state-changing consequence the project intends to support.
+  - Never retain one solely because Foundry cannot verify a circumstance the table can declare.
+- **Ledger:** `MANUAL_BY_RULE` (unused) is renamed `MANUAL_RESOLUTION`. It now requires a note, the accepted `workflow` and `authorizedBy`
+  (the owner policy or decision), so a defect cannot be silently relabelled. There is an optional per-effect `adjudication` annotation.
+- **Applied directly:** only reclassifications the owner named, or that follow from the gap-retention rule with no missing numeric
+  consequence. Everything else is listed under "Proposed, awaiting owner designation" and is unchanged.
+
+| Gap | Before | Reassessment | Result |
+| --- | --- | --- | --- |
+| ECG-007 Advantageous Attack | Formula missing; "has not acted" must come from combat-turn state | Owner: an explicit target-has-not-acted declaration is acceptable; tracker verification is optional. The **formula** (`heroicLevel − floor(heroicLevel/2)` from `level-split.js`) is still a numeric consequence the resolver cannot compute | **Retained, narrowed to the formula.** Context becomes DECLARED_CONTEXT (tracker = optional suggestion). The spec's assertion "a caller flag cannot override turn state" and the no-combat case are **not changed**: they encode the earlier ruling and conflict with the policy → question **HP-Q1** |
+| ECG-008 competence stacking | Untyped sum | Pure math | **Retained, unchanged** |
+| ECG-009 Zero Range adjacency | Needed a producer of the within/adjacent fact plus a resolver gate | Owner: a declared within-or-adjacent condition is acceptable; geometry is optional. Canvas-free today: the attack dialog's **Range Band** select is player-chosen (`roll-config.js`, "Custom / GM" included), and selecting the Zero Range option is the declaration. Both are needed (probe: no band ⇒ nothing; Point-Blank band + option ⇒ +1 attack, +1 die; Short ⇒ nothing) | **Withdrawn (resolved by policy).** Zero Range = DECLARED_CONTEXT. The ECG-009 spec and guard are retired: their premise "option selected but not adjacent" contradicts the declaration model. ECG-004 non-stacking still applies; starship-combat exclusion still not certified |
+| Team-feat ally count (EXP-1) | PARTIAL: count player-declared | Owner: player-declared qualifying-ally count is an acceptable primary input | **Declared count accepted.** Registry scopes reworded; still PARTIAL only for ECG-008 |
+| ECG-010 Wary Sentries (Take 10) | Base threatened/rushed restriction not modeled | The skill dialog always offers Take 10; threatened/rushed is a table-declared circumstance; nothing numeric is missing | **Take 10 part withdrawn.** Wary Sentries secondary clause = MANUAL_RESOLUTION. A declared threatened/rushed input is an optional V2 Skill Engine enhancement (R-6) |
+| ECG-010 Covert Operatives (Stealth movement) | Base Stealth movement penalty not applied | Movement can be declared, but the base penalty and the −2 reduction are numeric consequences | **Retained, narrowed** to "declared movement band → base penalty → typed reduction" (V2 Skill Engine R-6). Whether the project intends to support it is **HP-Q2** |
+| ECG-011 Aid Another riders | No aid lifecycle | No automated cross-actor lifecycle needed. A declared "aided by an ally (with the same team feat)" input on the aided check suffices. The +2/+4 amount and Medical Team's +4 HP are numeric | **Retained, narrowed** to the declared aid input and typed amount (V2 Skill Engine R-11). Design approval and contract review requirement unchanged |
+| ECG-012 Unified Squadron | No Avoid Collision resolution | Owner: GM-confirmed eligibility and manual collision resolution are acceptable | **Withdrawn.** MANUAL_RESOLUTION. Recording the success in Foundry is optional |
+| ECG-013 Mounted Regiment | No mounted state or reaction trigger | Owner: player/GM-triggered reaction with a supplied Ride check is acceptable | **Withdrawn.** MANUAL_RESOLUTION. A declared target-defense override in the attack path is an optional enhancement |
+| ECG-014 A routing (Staggering, Teräs Käsi, Stava grab) | Feats cannot reach executing families | Numeric/state consequences already supported for weapons | **Retained** |
+| ECG-014 B timed modifiers | No vocabulary | State-changing consequences (target modifiers, ally bonus, concealment, equipment-bonus removal, bonus HP) | **Retained** |
+| ECG-014 C forced movement (Bantha Herder, Forceful Blast) | No executor | Owner: the GM/player determines the destination; no token movement required | **Withdrawn for movement.** MANUAL_RESOLUTION (subject to part F). Staggering Attack (S&V) stays on AUD-RQ-FEA-006: forgoing extra dice is a damage-math consequence |
+| ECG-014 D chained actions / E outcome mutations | — | Echani follow-up, Halt, Opportunistic Trickery sacrifice and Destructive Force adjacency are table-resolvable. Slammer persistent CT and Flood of Fire defense mutation are numeric/state | **D and Destructive Force: proposed MANUAL_RESOLUTION (HP-D1), unchanged until designated. Slammer and Flood of Fire: retained.** Halt also awaits source verification |
+| **ECG-014 F (new)** manual-resolution instructions | — | For MANUAL_RESOLUTION on-hit effects the adapter prints `unsupported target effect type "<type>". Resolve manually until a dedicated handler exists`. That is not a clear player/GM instruction and labels intentional manual mechanics as defects (policy: "required action is clear", "no false claim") | **New retained requirement** (protected `combat-target-effect-adapter.js`): render the declared effect `description` as the table instruction for manual effects. Until then those effects are accepted workflows with this limitation |
+| ECG-015 grapple size | No feat input | Grapple size modifier is numeric. The Grab size limit can be table-declared | **Retained** for the grapple modifier |
+
+- **Open owner questions (architecture, not SWSE rules):**
+  - **HP-Q1 — precedence when verified state and a declaration disagree** (ECG-007 is the first case). Options: (a) verified state wins over
+    a player declaration while a GM confirmation wins over both; (b) verified state only prefills the declaration and the submitted
+    declaration is final; (c) verified state wins whenever present. The policy text ("optional suggestions … GM authority") is compatible
+    with (a) and (b). It conflicts with the earlier ECG-007 ruling line kept in its spec. No recommendation is made.
+  - **HP-Q2 — Stealth movement penalties:** should the V2 Skill Engine support them through a declared movement band (ECG-010 retained), or
+    should they be designated MANUAL_RESOLUTION (ECG-010 withdrawn)?
+- **Proposed, awaiting owner designation (HP-D1):** MANUAL_RESOLUTION for Echani Training's follow-up attack, Halt (after source
+  verification), the Opportunistic Trickery sacrifice step (its Reflex penalty stays part B), and Destructive Force's adjacent damage (table
+  identifies adjacent targets and rolls one die). These remain ENGINE_CONTRACT_GAP in the ledger until designated.
+- **Specs:** ECG-009 spec and guard deleted (requirement withdrawn by the owner). ECG-007, ECG-008, ECG-014 and the ECG-004 spec are unchanged.

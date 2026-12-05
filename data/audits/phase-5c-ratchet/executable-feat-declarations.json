@@ -249,7 +249,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Perception, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -265,7 +265,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Ride, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -281,7 +281,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Climb, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -297,7 +297,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Mechanics, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -313,7 +313,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Treat Injury, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -329,7 +329,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Swim, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -345,7 +345,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Jump, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -361,7 +361,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Acrobatics, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -377,7 +377,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Stealth, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -393,7 +393,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Use Computer, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -409,7 +409,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Pilot, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -425,7 +425,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Endurance, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -441,7 +441,7 @@
       "contract": "skill.teamBonus",
       "consumer": "skill.teamBonus",
       "expected": "+3 competence on Survival, +1 per declared matching ally within 12 squares, maximum +7 (Galaxy at War)",
-      "scope": "PARTIAL: the scaling bonus is computed at check time from the ally count the player declares in the skill-roll prompt (positional verification of 12 squares / matching feat is not automated). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is not certified.",
+      "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     },
     {
@@ -977,7 +977,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+1 attack and +1 die of damage vs a target within or adjacent to your Fighting Space; not with Heavy or Vehicle Weapons (Legacy Era Campaign Guide)",
-      "scope": "PARTIAL: adjacency is declared (toggle, gated to Point-Blank Range); the non-stacking clause with Burst Fire / Rapid Shot is ECG-004; the no-vehicle-combat clause is not certified.",
+      "scope": "PARTIAL: DECLARED_CONTEXT — selecting the option declares the target is within or adjacent to your fighting space (owner hybrid policy 2026-12-05); the range band is the player-chosen dialog band or token distance; no canvas required. Non-stacking with Burst Fire / Rapid Shot extra damage is ECG-004; the no-vehicle-combat clause is not certified.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -1095,6 +1095,38 @@
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+    },
+    {
+      "feat": "Staggering Attack",
+      "canonicalId": "192923f60db38831",
+      "carrier": "rules",
+      "selector": {
+        "option": "staggeringAttackMinor"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "-2 on a melee attack when selected; nothing otherwise (Galaxy at War p.26)",
+      "scope": "PARTIAL: attack penalty only. The on-hit -2 skill-check penalty to the target is forwarded to the attack result but not executed (ECG-014 part A).",
+      "test": "feat-b2b-on-hit-attack-options.test.mjs",
+      "certifiedIn": "B2b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option selection and chat roll in a live world; actor reload"
+    },
+    {
+      "feat": "Staggering Attack",
+      "canonicalId": "192923f60db38831",
+      "carrier": "rules",
+      "selector": {
+        "option": "staggeringAttackMajor"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "-5 on a melee attack when selected; nothing otherwise (Galaxy at War p.26)",
+      "scope": "PARTIAL: attack penalty only. The on-hit -5 skill-check penalty to the target is forwarded to the attack result but not executed (ECG-014 part A).",
+      "test": "feat-b2b-on-hit-attack-options.test.mjs",
+      "certifiedIn": "B2b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option selection and chat roll in a live world; actor reload"
     }
   ]
 }

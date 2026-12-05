@@ -254,3 +254,28 @@ New acceptance cases the engine must add. Each is failure-first until delivered.
   it once R-5 exists.
 - Bonus-type vocabulary for `feat` / `rage` / `species` labels used in current declarations. Each row is verified against its printed source
   before re-typing. No type is changed in Phase 5C.
+
+## 11. Hybrid Tabletop Adjudication Policy — Skill Engine requirements (owner, 2026-12-05)
+
+The policy text is in `CLAUDE.md`. For the Skill Engine it means:
+
+- **Facts come from either source.** The engine accepts situational facts established automatically *or* declared by a player/GM, and
+  records each fact's source (`verified` / `player-declared` / `gm-confirmed`) on the roll (extends R-8). No canvas, token, target actor
+  or combat tracker is ever required to apply a skill feat.
+- **Declared inputs needed by current feat declarations:**
+  - qualifying-ally count (13 team feats; accepted primary input);
+  - threatened / rushed / distracted (Take 10/20 permissions: Wary Sentries, Quick Skill, Feat of Strength; R-6);
+  - Stealth movement band (Covert Operatives; open question HP-Q2);
+  - "aided by an ally (with the same team feat)" (ECG-011, narrowed: no cross-actor lifecycle required; R-11);
+  - context gates already declared through `requiresContextFlags` (Pall of the Dark Side `resistDetection`, rage state).
+- **Verified state is optional:** it may only suggest or prefill. Precedence when verified and declared facts disagree is open owner
+  question HP-Q1.
+- **No double application:** when a fact is both verified and declared, the benefit is applied once (same rule as the R-10 identity dedupe).
+- **Deterministic math stays automated:** once facts are set, typed stacking (ECG-008), scaled team bonuses, substitutions (Mind of Reason),
+  rerolls/upgrades and resource costs are computed by the engine. They are never left to the table.
+- **MANUAL_RESOLUTION** is acceptable for table-resolved outcomes (for example Unified Squadron's automatic Avoid Collision success,
+  Mounted Regiment's Ride-as-Reflex reaction). The engine must not claim to enforce them, and their player/GM action must be stated.
+- **Acceptance cases added:**
+  1. A declared ally count with no tokens gives the same result as a verified count.
+  2. Take 10 offered with no combat tracker; the threatened restriction is applied only when declared (once R-6 lands).
+  3. A declared plus verified identical fact is applied once.

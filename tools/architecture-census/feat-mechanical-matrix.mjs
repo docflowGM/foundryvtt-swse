@@ -160,12 +160,17 @@ async function simulatePerModule(packs) {
 // Effect keys: modifiers:<target> | rules:<type>:<id|option|-> | hook:<type>:<id|-> | resourceRules.<key>:<type> | <carrier> | manual:benefit
 // A review key ending in '*' matches every derived key with that prefix that is not otherwise certified.
 // Owner batch-2 directive and correction (2026-12-05): an effect is (1) automated through a V2 engine (registry certification);
-// (2) MANUAL_BY_RULE — ONLY when the mechanic genuinely needs external (GM/table) adjudication or the owner designated it manual; a tabletop
-// rule with no Foundry implementation is NOT manual; needs a note saying why; displayed text is never counted complete; (3)
+// (2) MANUAL_RESOLUTION (renamed from MANUAL_BY_RULE under the owner's Hybrid Tabletop Adjudication Policy, 2026-12-05; CLAUDE.md) — an
+// intentional table-resolved outcome. Needs a note, the accepted `workflow` (the player/GM action), and `authorizedBy` (the owner policy or
+// decision that designates it), so an unresolved defect can never be silently relabelled manual; displayed text is never counted
+// complete; (3)
 // AUTOMATABLE_NOT_IMPLEMENTED — deterministic, executable without a protected change, but no runtime consumer exists yet; (4)
 // ENGINE_CONTRACT_GAP — automation needs an extension to a protected execution authority; or (5) RULES_DECISION_REQUIRED.
-export const CONVERGENCE_STATUSES = Object.freeze(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED', 'DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_BY_RULE', 'UNREVIEWED']);
-const REVIEW_EFFECT_STATUSES = new Set(['DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_BY_RULE']);
+// Optional per-effect `adjudication` (same policy): AUTO | DECLARED_CONTEXT | MANUAL_RESOLUTION — who establishes the circumstances. It
+// annotates; it never certifies (certification comes only from the registry).
+export const CONVERGENCE_STATUSES = Object.freeze(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED', 'DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_RESOLUTION', 'UNREVIEWED']);
+const ADJUDICATION = new Set(['AUTO', 'DECLARED_CONTEXT', 'MANUAL_RESOLUTION']);
+const REVIEW_EFFECT_STATUSES = new Set(['DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_RESOLUTION']);
 const REGISTRY = JSON.parse(fs.readFileSync(`${root}/data/audits/phase-5c-ratchet/executable-feat-declarations.json`, 'utf8'));
 const REVIEW_PATH = `${root}/data/audits/phase-5c-ratchet/feat-convergence-review.json`;
 const REVIEW = fs.existsSync(REVIEW_PATH) ? JSON.parse(fs.readFileSync(REVIEW_PATH, 'utf8')) : { feats: {} };
@@ -205,6 +210,7 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [])
   // A registry selector for rules may omit the option/id (e.g. {type: RAGE_USES_BONUS}); match it to the derived key by type prefix.
   const certFor = (key) => certified.find((e) => { const rk = registryKey(e, packRules); return rk === key || (rk.endsWith(':-') && key.startsWith(rk.slice(0, -1))); });
   for (const e of certified) if (!keys.some((k) => certFor(k) === e)) keys.push(registryKey(e, packRules)); // certified effect outside the pack carriers
+  for (const [k, v] of Object.entries(review?.effects ?? {})) if (v?.adjudication && !ADJUDICATION.has(v.adjudication)) problems.push(`${name}: review effect "${k}" adjudication "${v.adjudication}" is not one of ${[...ADJUDICATION].join('/')}`);
   for (const k of Object.keys(review?.effects ?? {})) if (!k.endsWith('*') && !keys.includes(k)) {
     if (review.effects[k].extra === true) keys.push(k); else problems.push(`${name}: review effect "${k}" matches no derived effect (mark extra:true for an effect outside the pack carriers)`);
   }
@@ -213,15 +219,16 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [])
     if (e) {
       const partial = /^PARTIAL/i.test(e.scope ?? '');
       const corrected = (review?.corrected ?? []).includes(key);
-      return { key, status: partial ? 'PARTIALLY_CERTIFIED' : corrected ? 'CORRECTED_AND_TESTED' : 'CERTIFIED_OFFLINE', evidence: e.test, scope: e.scope ?? null, foundryTestRequired: e.foundryTestRequired ?? null, gaps: review?.effects?.[key]?.gaps ?? [], rules: review?.effects?.[key]?.rules ?? [] };
+      return { key, status: partial ? 'PARTIALLY_CERTIFIED' : corrected ? 'CORRECTED_AND_TESTED' : 'CERTIFIED_OFFLINE', evidence: e.test, scope: e.scope ?? null, foundryTestRequired: e.foundryTestRequired ?? null, gaps: review?.effects?.[key]?.gaps ?? [], rules: review?.effects?.[key]?.rules ?? [], ...(review?.effects?.[key]?.adjudication ? { adjudication: review.effects[key].adjudication } : {}) };
     }
     const rv = review?.effects?.[key] ?? Object.entries(review?.effects ?? {}).find(([k]) => k.endsWith('*') && key.startsWith(k.slice(0, -1)))?.[1];
     if (rv) {
       if (!REVIEW_EFFECT_STATUSES.has(rv.status)) problems.push(`${name}: review effect "${key}" status "${rv.status}" is not a blocker status (${[...REVIEW_EFFECT_STATUSES].join('/')}); certification comes only from the registry`);
-      if ((rv.status === 'MANUAL_BY_RULE' || rv.status === 'AUTOMATABLE_NOT_IMPLEMENTED') && !String(rv.note ?? '').trim()) problems.push(`${name}: review effect "${key}" is ${rv.status} without a note (say which adjudication the rule requires / which authority could execute it)`);
+      if ((rv.status === 'MANUAL_RESOLUTION' || rv.status === 'AUTOMATABLE_NOT_IMPLEMENTED') && !String(rv.note ?? '').trim()) problems.push(`${name}: review effect "${key}" is ${rv.status} without a note (say which adjudication the rule requires / which authority could execute it)`);
+      if (rv.status === 'MANUAL_RESOLUTION' && (!String(rv.workflow ?? '').trim() || !String(rv.authorizedBy ?? '').trim())) problems.push(`${name}: review effect "${key}" is MANUAL_RESOLUTION without a documented workflow and authorizedBy (owner policy/decision)`);
       for (const g of rv.gaps ?? []) if (!GAP_DOC.includes(`## ${g} `)) problems.push(`${name}: gap ${g} not registered in docs/audits/phase-5c-engine-contract-gaps.md`);
       for (const q of rv.rules ?? []) if (!RULES_DOC.includes(q)) problems.push(`${name}: rules question ${q} not in docs/audits/swse-rules-decisions-pending.md`);
-      return { key, status: rv.status, evidence: rv.evidence ?? null, note: rv.note ?? null, gaps: rv.gaps ?? [], rules: rv.rules ?? [] };
+      return { key, status: rv.status, evidence: rv.evidence ?? null, note: rv.note ?? null, gaps: rv.gaps ?? [], rules: rv.rules ?? [], ...(rv.adjudication ? { adjudication: rv.adjudication } : {}), ...(rv.workflow ? { workflow: rv.workflow } : {}) };
     }
     return { key, status: 'UNREVIEWED', gaps: [], rules: [] };
   });
@@ -230,7 +237,7 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [])
   let status;
   if (st.every(done)) status = st.includes('CORRECTED_AND_TESTED') ? 'CORRECTED_AND_TESTED' : 'CERTIFIED_OFFLINE';
   else if (st.some((x) => done(x) || x === 'PARTIALLY_CERTIFIED')) status = 'PARTIALLY_CERTIFIED';
-  else status = ['RULES_DECISION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'DATA_MIGRATION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED', 'MANUAL_BY_RULE'].find((x) => st.includes(x));
+  else status = ['RULES_DECISION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'DATA_MIGRATION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED', 'MANUAL_RESOLUTION'].find((x) => st.includes(x));
   const reviewed = status !== 'UNREVIEWED' || !!review;
   return {
     status, reviewed, family: review?.family ?? null, effects,

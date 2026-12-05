@@ -639,53 +639,58 @@
     "0053d97632b02e4a": {
       "name": "Wary Sentries",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-010"
-          ],
-          "note": "Deterministic (Take 10 on Perception even when threatened or rushed). The base restriction is not modeled: protected roll-config.js / skills.js always offer Take 10 outside attack/Force rolls, and SkillFeatRuleResolver collects take10Overrides that nothing reads. Needs a skill-roll situational-state contract."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Take 10 on Perception even when threatened or rushed (Galaxy at War). The skill dialog always offers Take 10; threatened/rushed is a circumstance the table declares and no numeric consequence is missing, so the ECG-010 Take 10 part is withdrawn under the gap-retention rule.",
+          "workflow": "When threatened or rushed, the table enforces the normal Take 10 restriction; a character with Wary Sentries may still choose Take 10 in the skill dialog for Perception.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "gaps": []
         }
       }
     },
     "0e9aa3d941f4eb80": {
       "name": "Mounted Regiment",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-013 (secondary clause, deferred to its owning architecture). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-013"
-          ],
-          "note": "Deterministic (once per round, reaction when the mount is attacked: Ride check result becomes the mount Reflex Defense if higher). No V2 authority owns mounted state (Bonded Mount in sith-talent-actions says the same); the defense substitution belongs to protected DefenseCalculator and needs a mount-attacked reaction trigger."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per round, reaction when your mount is attacked: Ride check; if it exceeds the mount Reflex Defense, the check result is the mount Reflex Defense (Galaxy at War). Owner: player/GM-triggered reaction with a supplied Ride check is acceptable; ECG-013 withdrawn.",
+          "workflow": "When the mount is attacked, the rider rolls Ride through the normal skill roll (once per round); if the result exceeds the mount Reflex Defense, the GM uses it as the mount Reflex Defense against that attack. The attack path does not consume it automatically (optional future: declared target-defense override).",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "gaps": []
         }
       }
     },
     "125c328c4573890a": {
       "name": "Ascension Specialists",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
@@ -696,53 +701,56 @@
     "18779d9a72b47a12": {
       "name": "Technical Experts",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-011"
           ],
-          "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
       }
     },
     "1d27dfb8ce491836": {
       "name": "Medical Team",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-011"
           ],
-          "note": "Deterministic (+4 extra HP restored when aiding an ally with the feat on Treat Injury). Blocked like the Aid Another overrides: no Aid Another execution path (ECG-011), and no aid-to-healing link."
+          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (Medical Team: +4 extra HP on the declared aided Treat Injury healing, distinct from any check bonus) (V2 Skill Engine R-11). Deterministic (+4 extra HP restored when aiding an ally with the feat on Treat Injury). Blocked like the Aid Another overrides: no Aid Another execution path (ECG-011), and no aid-to-healing link."
         }
       }
     },
     "55483fd350b3ba28": {
       "name": "Aquatic Specialists",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
@@ -753,13 +761,14 @@
     "72183c573d1cc44e": {
       "name": "Unhindered Approach",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
@@ -770,13 +779,14 @@
     "752b00692fa5376b": {
       "name": "Nimble Team",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
@@ -787,100 +797,106 @@
     "75daa55c22ffed5e": {
       "name": "Covert Operatives",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:covert-operatives-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-010"
           ],
-          "note": "Deterministic (Stealth movement penalty reduced by 2 when moving more than speed / twice speed). The base Stealth movement penalty itself has no input in the protected skill roll, so there is nothing to reduce. Needs a skill-roll situational-state contract."
+          "note": "ECG-010 retained, narrowed by the hybrid policy: the movement band can be declared, but the base Stealth movement penalty and this typed -2 reduction are numeric consequences the skill roll does not apply. Whether the project supports them (vs MANUAL_RESOLUTION) is owner question HP-Q2."
         }
       }
     },
     "77c897590b4000f6": {
       "name": "Slicer Team",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-011"
           ],
-          "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
       }
     },
     "b1970c18996d44dd": {
       "name": "Unified Squadron",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-012 (secondary clause, deferred to its owning architecture). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-012"
-          ],
-          "note": "Deterministic (automatic success on Avoid Collision against vehicles piloted by allies with the feat). Avoid Collision is only a registry listing (extra-skill-use-registry); protected vehicle-collisions.js resolves ramming only — no avoid-collision resolution to succeed automatically."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Automatic success on Avoid Collision against vehicles piloted by allies who also have the feat (Galaxy at War). Owner: GM-confirmed eligibility and manual collision resolution are acceptable; ECG-012 withdrawn.",
+          "workflow": "The GM confirms the other vehicle is piloted by an ally with Unified Squadron; the pilot succeeds on the Avoid Collision check without rolling. Recording the success in Foundry is optional.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "gaps": []
         }
       }
     },
     "b648515a5e8dd612": {
       "name": "Tireless Squad",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-011"
           ],
-          "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
       }
     },
     "daf0594fbb48e61e": {
       "name": "Wilderness Specialists",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared.",
+      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:wilderness-specialists-team-skill-bonus": {
           "gaps": [
             "ECG-008"
           ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared; competence vs Skill Focus stacking is ECG-008 (protected skills.js)."
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-011"
           ],
-          "note": "Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
       }
     },
@@ -1005,13 +1021,13 @@
       "effects": {
         "rules:ATTACK_OPTION:zeroRange": {
           "gaps": [
-            "ECG-004",
-            "ECG-009"
+            "ECG-004"
           ],
-          "note": "Owner 2026-12-05: stays PARTIAL. Adjacency/within-space gate needs a context contract (ECG-009); non-stacking with Rapid Shot / Burst Fire extra damage added to ECG-004; heavy/vehicle exclusions preserved."
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "Hybrid policy: selecting the option declares the target is within or adjacent to your fighting space; the range band comes from the attack dialog (player-chosen) or token distance — no canvas required. ECG-009 withdrawn by the owner policy. Non-stacking with Rapid Shot / Burst Fire extra damage is ECG-004; heavy/vehicle exclusions preserved."
         }
       },
-      "nextAction": "Lane C: ECG-009 (adjacency context contract) then re-declare against the new gate; ECG-004 non-stacking. Starship-combat exclusion not certified."
+      "nextAction": "Lane C: ECG-004 non-stacking. Starship-combat exclusion not certified. FOUNDRY_TEST: dialog option + Range Band select in a live world."
     },
     "643c54c206ed5f64": {
       "name": "Swarm",
@@ -1110,7 +1126,8 @@
           "gaps": [
             "ECG-007"
           ],
-          "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration."
+          "note": "Owner APPROVED ECG-007 (2026-12-05): extra damage = heroicLevel - floor(heroicLevel/2) from the canonical heroic-level authority; eligibility from combat-turn state; exclusions preserved. General workstream implements; the feat workstream then restores the declaration. Hybrid policy: ECG-007 retained, narrowed to the full-heroic-level formula; the target-has-not-acted condition becomes DECLARED_CONTEXT (tracker optional). Precedence between verified turn state and a declaration is owner question HP-Q1; the spec is unchanged.",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "nextAction": "General workstream: implement approved ECG-007; then feat workstream re-declares Advantageous Attack and moves the spec into the rolling suite."
@@ -1134,6 +1151,323 @@
       "name": "Heavy Hitter",
       "family": "attack-option",
       "nextAction": "needs a canonical weapon-emplacement/system fixture; context.attackMarginDividedBy5 formula unverified"
+    },
+    "982b00394a73719e": {
+      "name": "Bantha Herder",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:banthaHerder": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Forced movement (ECG-014 part C) withdrawn by the owner hybrid policy: the GM/player determines the destination; no token movement is required. Compare attack to Will, push Large-or-smaller target 1 square (Galaxy at War p.22). No forced-movement executor; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Instruction text limitation: the attack card shows the generic \"unsupported target effect … resolve manually\" note, not the declared description (ECG-014 part F).",
+          "workflow": "When the attack damages an eligible Large-or-smaller target, compare the attack total to the target's Will Defense; on success the player moves the target 1 square in any direction as a free action (not a grabbed/grappled target, not into a solid object or another creature's fighting space). Applies to each eligible target damaged.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "gaps": [
+            "ECG-014"
+          ]
+        },
+        "hook:RANGED_DAMAGE_RIDER:banthaHerder": {
+          "status": "MANUAL_RESOLUTION",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Hook RANGED_DAMAGE_RIDER has no reader at all (grep 2026-12-05). Not overwritten (AUD-RQ-FEA-003).",
+          "adjudication": "MANUAL_RESOLUTION",
+          "workflow": "Same table workflow as the pack declaration (duplicate representation, AUD-RQ-FEA-003).",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)"
+        }
+      },
+      "nextAction": "Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). PREREQUISITE_ERROR content status is owned by the prerequisite census, not this batch."
+    },
+    "50903195fbb5d090": {
+      "name": "Blaster Barrage",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:blasterBarrage": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part B. Allies +2 circumstance on autofire vs the damaged target until your next turn (Force Unleashed CG p.32): third-party relational modifier, no vocabulary; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part B."
+    },
+    "42dc0158ce091479": {
+      "name": "Destructive Force",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:destructiveForce": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part E. 1 weapon die to all adjacent targets when an object/vehicle is destroyed by damage at or above DT (Galaxy at War p.22): damage-outcome rider; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part E."
+    },
+    "f362e5a4ad0a98bd": {
+      "name": "Echani Training",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:echaniSingleUnarmedStrike": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part D. On-hit clause: once per encounter, free unarmed attack vs Fortitude to knock prone with size modifiers (KOTOR CG p.33); no attack-chaining contract, prone has no setter; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The single-unarmed-attack Strength damage clause is reviewed in batch 2c (unread fields), not certified here. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part D; batch 2c for the damage clause."
+    },
+    "a16af4c63582b44a": {
+      "name": "Flash and Clear",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:flashAndClear": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part B. Attacker gains concealment vs the damaged target until your next turn (Clone Wars CG p.29); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only."
+        },
+        "hook:AREA_DAMAGE_RIDER:flashAndClear": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Hook-stamped AREA_DAMAGE_RIDER has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part B."
+    },
+    "6335692284f98ec6": {
+      "name": "Flood of Fire",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:floodOfFire": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part E. Autofire area targets lose dodge/deflection to Reflex vs this attack (Clone Wars CG p.29): attack-resolution mutation, weapon family offers alternate defense only; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only."
+        },
+        "hook:AUTOFIRE_TARGET_DEFENSE_RIDER:floodOfFire": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Hook-stamped AUTOFIRE_TARGET_DEFENSE_RIDER has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part E. PREREQUISITE_ERROR owned by the prerequisite census."
+    },
+    "c2538c3a906700ae": {
+      "name": "Forceful Blast",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:forcefulBlast": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Forced movement (ECG-014 part C) withdrawn by the owner hybrid policy: the GM/player determines the destination; no token movement is required. Grenade damage: compare attack to Fortitude, push Large-or-smaller target 1 square in any direction (Galaxy at War p.23). The PACK declaration omits the Fortitude comparison and size limit and says \"away\"; the hook rule matches print. Neither is overwritten (AUD-RQ-FEA-003: neither representation overwritten automatically) — the chat note shown from the pack declaration understates the rule; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Instruction text limitation: the attack card shows the generic \"unsupported target effect … resolve manually\" note, not the declared description (ECG-014 part F).",
+          "workflow": "When the attack damages an eligible Large-or-smaller target, compare the attack total to the target's Fortitude Defense; on success the player moves the target 1 square in any direction as a free action (not a grabbed/grappled target, not into a solid object or another creature's fighting space). Applies to each eligible target damaged.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "gaps": [
+            "ECG-014"
+          ]
+        },
+        "hook:GRENADE_DAMAGE_RIDER:forcefulBlast": {
+          "status": "MANUAL_RESOLUTION",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Hook-stamped GRENADE_DAMAGE_RIDER has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003).",
+          "adjudication": "MANUAL_RESOLUTION",
+          "workflow": "Same table workflow as the pack declaration (duplicate representation, AUD-RQ-FEA-003).",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)"
+        }
+      },
+      "nextAction": "Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). pack-vs-hook representation under AUD-RQ-FEA-003 reconciliation. PREREQUISITE_ERROR owned by the prerequisite census."
+    },
+    "89c5695c7435b733": {
+      "name": "Halt",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:halt": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part D. Same AoO roll vs Grapple to halt movement and knock prone; loses remaining actions if it also exceeds DT. Printed text is NOT in the local Phase 4-B research: SOURCE_VERIFIED pending, declaration not certified; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1)."
+        }
+      },
+      "nextAction": "Source verification (Unknown Regions p.26) then ECG-014 part D."
+    },
+    "bb7a952715116e00": {
+      "name": "Improved Opportunistic Trickery",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:improvedOpportunisticTrickery": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part B. Sacrifice a provoked AoO: target Reflex -5 until end of its next turn (Galaxy of Intrigue p.28). Trigger is mis-modeled: the AoO is sacrificed, not rolled, so an on-hit carrier never fires as printed (part D); recorded, not changed (no consumer either way); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 parts B and D (AoO substitution + timed defense modifier)."
+    },
+    "8cf12d528b0d0478": {
+      "name": "Opportunistic Trickery",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:opportunisticTrickery": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-007"
+          ],
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Sacrifice a provoked AoO: target Reflex -2 \"for the following round\" (Galaxy of Intrigue p.28). Expiry boundary is AUD-RQ-FEA-007; execution is ECG-014 parts B and D (trigger mis-modeled as on-hit; not changed); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1)."
+        }
+      },
+      "nextAction": "owner: AUD-RQ-FEA-007; then ECG-014 parts B/D."
+    },
+    "b9d4eb946079b555": {
+      "name": "Mechanical Martial Arts",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:mechanicalMartialArts": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part B. Damaged target -5 melee attack and damage until the start of your next turn (Scavenger's Guide p.24); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only."
+        },
+        "hook:UNARMED_HIT_RIDER:mechanicalMartialArtsOrganicMeleePenalty": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Hook-stamped UNARMED_HIT_RIDER (organic AoO duration clause) has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part B."
+    },
+    "9c9e98a70538855c": {
+      "name": "Slammer",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:slammer": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part E. On-hit clause: persistent condition if the attack exceeds DT, removable by 8 hours rest or DC 20 Treat Injury (Scavenger's Guide p.25); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The standard-action slam and doubled Strength damage are reviewed in batch 2c."
+        },
+        "hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Hook-stamped SPECIAL_UNARMED_ATTACK_ACTION has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part E; batch 2c for the action/damage clauses."
+    },
+    "192923f60db38831": {
+      "name": "Staggering Attack",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:staggeringAttackMinor": {
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Attack penalty -2 certified offline (registry B2b, PARTIAL). On-hit -2 skill penalty forwarded but not executed: ECG-014 part A (existing status-effect skill-penalty family unreachable from feats)."
+        },
+        "rules:ATTACK_OPTION:staggeringAttackMajor": {
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Attack penalty -5 certified offline (registry B2b, PARTIAL). On-hit -5 skill penalty: ECG-014 part A."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part A (spec tests/contract-gap-specs/ecg-014-feat-on-hit-effect-routing.spec.mjs). FOUNDRY_TEST: dialog selection."
+    },
+    "c9c4130a55761330": {
+      "name": "Staggering Attack",
+      "family": "attack-option",
+      "effects": {
+        "manual:benefit": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-006"
+          ],
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Scum and Villainy p.24: forgo feat-granted extra dice, 2 squares of non-provoking forced movement per die. Whether Sneak Attack dice qualify is AUD-RQ-FEA-006; execution is ECG-014 part C. No machine declaration exists yet (manual:benefit only); none is invented before the ruling."
+        }
+      },
+      "nextAction": "owner: AUD-RQ-FEA-006; then declare against ECG-014 part C."
+    },
+    "836f80dd762cf155": {
+      "name": "Stava Training",
+      "family": "attack-option",
+      "effects": {
+        "rules:GRAPPLE_SIZE_CATEGORY_BONUS:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-015"
+          ],
+          "note": "One size category larger for Grab limits and grapple size modifier (Galaxy at War p.27). No reader; protected getGrappleSizeModifier reads actor size only."
+        },
+        "rules:ATTACK_OPTION:stavaTrainingChargeGrab": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part A. Free Grab after a successful unarmed charge attack: the grab-grapple family executes for weapons but feats cannot reach it; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Light/no-armor clause not declared (batch 2c)."
+        }
+      },
+      "nextAction": "Lane C: ECG-015 and ECG-014 part A."
+    },
+    "b0feacaeae4860e9": {
+      "name": "Teräs Käsi Training",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:terasKasiThreshold": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part A. DT -5 for this successful unarmed attack (Galaxy at War p.28): the threshold-adjustment family (damage options thresholdAdjustment -> ThresholdEngine) executes for weapons but feats cannot reach it; oncePer \"round\" is reviewed in batch 2c; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part A (spec). Batch 2c: oncePer, undeclared size Special (see ECG-015 note)."
+    },
+    "1d0291d930abda15": {
+      "name": "Wrruushi Training",
+      "family": "attack-option",
+      "effects": {
+        "rules:ATTACK_OPTION:wrruushiFortitudeStrike": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part B. On-hit clause: target loses equipment bonus to Fortitude until encounter end (Galaxy at War p.28); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The vs-Fortitude attack (targetDefenseType, read by attacks.js) and oncePer encounter are reviewed in batch 2c."
+        },
+        "hitRiderRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider."
+        }
+      },
+      "nextAction": "Lane C: ECG-014 part B; batch 2c for the Fortitude attack and usage limits."
     }
   }
 }

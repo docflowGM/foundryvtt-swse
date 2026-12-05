@@ -82,4 +82,48 @@ Only an explicit ruling from the project owner, or an already documented and app
 
 ---
 
+## SWSE V2 — Hybrid Tabletop Adjudication Policy (owner direction, 2026-12-05)
+
+**Applies to:** Phase 5C and every later V2 refactor (Skill Engine included). SWSE supports mixed digital and physical play: with or without
+a canvas, tokens, combat tracker, targeted actors or automated positioning.
+
+**Core principle:** players and GMs establish situational facts. V2 authorities execute the mechanical consequences of those facts.
+
+Implementation categories:
+1. **AUTO** — the engine has reliable inputs and calculates or executes the mechanic.
+2. **DECLARED_CONTEXT** — a player or GM supplies or confirms the circumstances, then the engine calculates or executes the effect.
+3. **MANUAL_RESOLUTION** — resolved at the table when reliable automatic execution is unnecessary, inappropriate or impractical. This is an
+   intentional design outcome, not automatically an engine defect.
+
+Requirements:
+- Never require a canvas, token, target actor or active combat tracker merely to use a feat.
+- Allow situational conditions to be declared when reliable game-state data is unavailable. Prefer optional suggestions from existing state
+  over mandatory verification.
+- Preserve GM authority to adjudicate exceptional situations.
+- Make each condition's source explicit: verified, player-declared or GM-confirmed.
+- Prevent duplicate application when automated and declared contexts coexist.
+- Keep enforcing deterministic mechanics: typed stacking, numerical bonuses, damage calculations, resource costs.
+- Do not build substantial geometry, timing or simulation infrastructure solely to automate situational prerequisites.
+
+Engine gaps:
+- Retain an engine gap where the engine cannot correctly execute an agreed numerical or state-changing consequence that the project intends
+  to support.
+- Do not retain a gap solely because Foundry cannot independently verify a circumstance the table can declare.
+
+Certification: a mechanic implemented with declared context or intentional manual resolution can count as correctly implemented when all of
+these hold:
+- the printed rules are represented accurately;
+- the required player/GM action is clear;
+- every automated calculation is correct;
+- the system does not falsely claim automated enforcement;
+- offline tests cover the calculation or the declared-context handling;
+- the required live Foundry tests are recorded and completed before final certification.
+
+Intentional manual operation stays distinct from missing implementation. Never silently reclassify an unresolved defect as manual: record
+the accepted workflow, its limitations and the owner authority for it.
+
+**Objective:** a faithful SWSE rules assistant, not a mandatory simulation of the entire tabletop environment.
+
+---
+
 Related: the species source research (Phase 4-B audit) is local-only material and is not committed; see `docs/audits/swse-rules-decisions-pending.md` for open rulings.

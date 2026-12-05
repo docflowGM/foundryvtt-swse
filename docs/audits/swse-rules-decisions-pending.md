@@ -4703,3 +4703,46 @@ action-economy implications be checked before this becomes an implementation rul
   recorded here so the rules history is complete.
 - **Implementation:** general architectural workstream (protected); see docs/audits/phase-5c-engine-contract-gaps.md ECG-007.
 - **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.
+
+## AUD-RQ-FEA-006 — Staggering Attack (Scum and Villainy): which extra dice can be forgone (registered 2026-12-05)
+- **Decision ID:** AUD-RQ-FEA-006 · **Rules domain:** feats · **Feature:** Staggering Attack (canonical `c9c4130a55761330`).
+- **Source:** Scum and Villainy p.24.
+- **Evidence (paraphrased):** whenever you would deal additional damage from a feat that grants one or more extra dice, you may forgo it and
+  move the target 2 squares per die sacrificed; this movement does not provoke attacks of opportunity. The printed prerequisite is "Sneak
+  Attack talent, Rapid Shot, or Rapid Strike".
+- **Confirmed behavior:** feat-granted extra dice (for example Rapid Shot / Rapid Strike) may be traded for 2 squares of non-provoking forced
+  movement each.
+- **Unresolved question:** the Benefit says "from a feat", but the prerequisite admits the Sneak Attack **talent**. Can Sneak Attack dice be
+  forgone? (Phase 4-B research: preserve the tension; do not silently broaden.)
+- **Options (source-supported):** (a) only feat-granted dice, as the Benefit is worded; (b) feat-granted dice and Sneak Attack dice, as the
+  prerequisite implies. **Recommended ruling:** none.
+- **Implementation impact:** blocks the exact eligibility set of the ECG-014 part C declaration for this feat. Nothing executes today; the
+  record keeps `manual:benefit` only.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-007 — Opportunistic Trickery: duration "for the following round" (registered 2026-12-05)
+- **Decision ID:** AUD-RQ-FEA-007 · **Rules domain:** feats · **Feature:** Opportunistic Trickery (canonical `8cf12d528b0d0478`).
+- **Source:** Galaxy of Intrigue p.28.
+- **Evidence (paraphrased):** once per turn, when an opponent provokes an attack of opportunity from you, you may sacrifice that attack to
+  reduce the opponent's Reflex Defense by 2 "for the following round". Improved Opportunistic Trickery (same page) prints −5 "until the end
+  of its next turn".
+- **Confirmed behavior:** the penalty value (−2), the trigger (a provoked AoO, sacrificed, once per turn) and the target (the provoking
+  opponent).
+- **Unresolved question:** which turn boundary ends "the following round". The timed-effect authority (EffectIntent) expires on a named
+  actor's start or end of turn, and the printed phrase names neither.
+- **Options:** none source-supported beyond the printed phrase. The canonical record currently carries `duration: "followingRound"`, which
+  no consumer reads. **Recommended ruling:** none.
+- **Implementation impact:** blocks the expiry of the ECG-014 part B/D declaration for this feat only. The improved feat's duration is
+  printed explicitly and is not affected.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Owner policy recorded — Hybrid Tabletop Adjudication Policy (2026-12-05)
+- **Scope:** all V2 work. Players and GMs establish situational facts; V2 authorities execute the mechanical consequences. Categories:
+  AUTO, DECLARED_CONTEXT, MANUAL_RESOLUTION. Standing text: `CLAUDE.md`. Gap reassessment:
+  `docs/audits/phase-5c-engine-contract-gaps.md` ("Owner policy — Hybrid Tabletop Adjudication").
+- **Effect on earlier records (preserved unchanged above):**
+  - The ECG-007 ruling's "has not yet acted comes from authoritative combat-turn state" is now joined by the owner statement that an
+    explicit declaration is acceptable and tracker verification is optional.
+  - The precedence between the two is open as architecture question HP-Q1 in the gap doc. This is not a rules question, and no
+    interpretation was chosen.
+- **No SWSE rule was changed or interpreted by this record.**
