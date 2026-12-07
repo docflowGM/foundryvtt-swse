@@ -13,6 +13,8 @@ import { getActorSheetMotionStyle, buildActorSheetMotionStyle } from "/systems/f
 import { CustomRollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll/custom-roll-engine.js";
 import { buildGuidedFormula } from "/systems/foundryvtt-swse/scripts/engine/roll/dice-formula.js";
 import { DiceChallengeSession } from "/systems/foundryvtt-swse/scripts/engine/roll/dice-challenge-session.js";
+import { getCommandRollers } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
+import { launchMechanicalRoll, skillOptionsFor, ABILITY_OPTIONS } from "/systems/foundryvtt-swse/scripts/apps/custom-roll/mechanical-launch.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 function playerUiI18n(key, data = {}) {
@@ -81,6 +83,7 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
       defaultRollMode: CustomRollEngine.getDefaultRollMode(),
       guidedDice: [4, 6, 8, 10, 12, 20, 100],
       challenge: this.#challengeContext(),
+      mechanical: { skills: skillOptionsFor(actor), abilities: ABILITY_OPTIONS },
       themeKey,
       motionStyle,
       themeStyleInline: buildActorSheetThemeStyle(themeKey),
@@ -100,6 +103,7 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
     });
     this.onRoot('change', 'input[name="rollSource"]', () => this.#syncRollSource());
     this.onRoot('input', '[data-swse-custom-roll-form]', () => this.#updatePreview());
+    this.onRoot('click', '[data-action="launch-mechanical"]', (event) => { event.preventDefault(); this.#launchMechanical(event.target.closest('[data-action]')?.dataset?.kind); });
     this.onRoot('click', '[data-action="build-guided"]', (event) => { event.preventDefault(); this.#applyGuided(); });
     this.onRoot('click', '[data-action="finish-challenge"]', (event) => { event.preventDefault(); this.#finishChallenge(); });
     this.onRoot('click', '[data-action="cancel-pending"]', (event) => { event.preventDefault(); this.#resetForm(); });
@@ -212,6 +216,18 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
     } finally {
       this.#busy = false;
       if (this.#challenge) this.render(); // restore the active challenge state (running total, history, locked visibility)
+    }
+  }
+
+  /** Category launcher: hand the default actor to the canonical roll workflow (its own pre-roll dialog); this app rolls nothing itself. */
+  async #launchMechanical(kind) {
+    const select = this.element?.querySelector?.(`[data-mechanical-key="${kind}"]`);
+    try {
+      const out = await launchMechanicalRoll({ kind, key: select?.value ?? null, actor: CustomRollEngine.getDefaultActor(), user: game.user, rollers: getCommandRollers() });
+      if (out.status !== 'ok' && out.status !== 'cancelled') ui?.notifications?.warn?.(out.message ?? 'That roll is not available.');
+    } catch (err) {
+      SWSELogger.error('[CustomRollDialog] Mechanical roll failed:', err);
+      ui?.notifications?.error?.(err?.message ?? playerUiI18n('SWSE.PlayerUI.CustomRoll.Failed'));
     }
   }
 

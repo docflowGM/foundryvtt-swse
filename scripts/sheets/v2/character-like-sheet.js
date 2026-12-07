@@ -6512,28 +6512,8 @@ const forcePoints = [];
       }
     }
 
-    let rollOptions = { ...options };
-    if (options?.showDialog !== false && options?.skipModifierDialog !== true) {
-      const modResult = await showRollModifiersDialog({
-        title: 'Roll Initiative',
-        rollType: 'initiative',
-        actor: this.actor,
-        showCover: false,
-        showConcealment: false,
-        showForcePoint: true,
-        sourceElement: options?.sourceElement ?? null,
-        companionSource: options?.companionSource ?? options?.sourceElement ?? null,
-        sheet: this
-      });
-      if (modResult === null) return null;
-      rollOptions = {
-        ...rollOptions,
-        ...modResult,
-        useForce: modResult.useForcePoint === true
-      };
-    }
-
-    return await CombatExecutor.executeInitiative(this.actor, { mode: "roll", ...rollOptions });
+    // One shared workflow (dialog, then a single execute) with /swse initiative; the sheet only adds its own context.
+    return await CombatExecutor.executeInitiativeWithDialog(this.actor, { ...options, sheet: this });
   }
 
   async _runCanonicalSkillCheck(skillKey, options = {}) {

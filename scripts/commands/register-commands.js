@@ -19,6 +19,7 @@ export function registerCommandLauncher(name, open) { LAUNCHERS[name] = open; }
 // Roll runners are bound by the rolls owner for the same reason: each opens the canonical pre-roll dialog before any dice are rolled.
 const ROLLERS = {};
 export function registerCommandRoller(name, run) { ROLLERS[name] = run; }
+export const getCommandRollers = () => ROLLERS; // read by the Dice Console category launchers
 
 async function run(line) {
   const result = await dispatchCommand(line, {

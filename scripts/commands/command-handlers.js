@@ -58,10 +58,10 @@ function rollHandler(rollerName, resolveKey, noun) {
       if (typeof runner !== 'function') throw new Error('The roll system is not available in this session.');
       const results = [];
       for (const actor of actors) {
-        const key = resolveKey(actor, args);
+        const key = resolveKey ? resolveKey(actor, args) : true;
         if (!key) throw new Error(`Unknown ${noun} "${args[noun] ?? ''}" for ${actor.name}.`);
-        const out = await runner(actor, key);
-        results.push({ actorId: actor.id, [noun]: key, cancelled: out?.cancelled === true });
+        const out = await runner(actor, key === true ? undefined : key);
+        results.push({ actorId: actor.id, ...(noun ? { [noun]: key } : {}), cancelled: out?.cancelled === true });
       }
       return { results };
     }
@@ -75,6 +75,7 @@ export const COMMAND_HANDLERS = Object.freeze({
   'player.help': helpHandler('player'),
   'gm.help': helpHandler('gm'),
 
+  'player.initiative': rollHandler('initiative', null, null),
   'player.roll.skill': rollHandler('skill', (a, args) => matchKey(a.system?.skills, args.skill), 'skill'),
 
   'player.roll.ability': rollHandler('ability', (a, args) => matchKey({ ...(a.system?.abilities ?? {}), ...(a.system?.attributes ?? {}), ...(a.system?.derived?.attributes ?? {}) }, args.ability), 'ability'),

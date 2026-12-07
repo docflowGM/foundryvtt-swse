@@ -90,6 +90,22 @@
       <button type="button" class="swse-custom-roll-button secondary" data-action="build-guided">{{localize 'SWSE.PlayerUI.CustomRoll.BuildFormula'}}</button>
     </details>
 
+    <details class="swse-custom-roll-mechanical">
+      <summary>{{localize 'SWSE.PlayerUI.CustomRoll.MechanicalRolls'}}</summary>
+      <p class="swse-custom-roll-hint">{{localize 'SWSE.PlayerUI.CustomRoll.MechanicalHint'}}</p>
+      <div class="swse-custom-roll-mechanical__row">
+        <button type="button" class="swse-custom-roll-button secondary" data-action="launch-mechanical" data-kind="initiative" {{#unless hasActor}}disabled{{/unless}}>{{localize 'SWSE.PlayerUI.CustomRoll.Initiative'}}</button>
+      </div>
+      <div class="swse-custom-roll-mechanical__row">
+        <select data-mechanical-key="skill" aria-label="{{localize 'SWSE.PlayerUI.CustomRoll.Skill'}}">{{#each mechanical.skills}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+        <button type="button" class="swse-custom-roll-button secondary" data-action="launch-mechanical" data-kind="skill" {{#unless mechanical.skills.length}}disabled{{/unless}}>{{localize 'SWSE.PlayerUI.CustomRoll.Skill'}}</button>
+      </div>
+      <div class="swse-custom-roll-mechanical__row">
+        <select data-mechanical-key="ability" aria-label="{{localize 'SWSE.PlayerUI.CustomRoll.Ability'}}">{{#each mechanical.abilities}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+        <button type="button" class="swse-custom-roll-button secondary" data-action="launch-mechanical" data-kind="ability" {{#unless hasActor}}disabled{{/unless}}>{{localize 'SWSE.PlayerUI.CustomRoll.Ability'}}</button>
+      </div>
+    </details>
+
     <p class="swse-custom-roll-preview" data-formula-preview aria-live="polite">
       <span>{{localize 'SWSE.PlayerUI.CustomRoll.Effective'}}:</span> <code data-formula-preview-text>—</code>
     </p>

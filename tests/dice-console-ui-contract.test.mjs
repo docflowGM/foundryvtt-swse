@@ -29,4 +29,13 @@ assert.match(launcher, /icon: 'swse-d20-icon'/); assert.match(launcher, /label: 
 assert.ok(fs.existsSync('assets/icons/swse-d20.svg')); assert.match(css, /assets\/icons\/swse-d20\.svg/); assert.match(css, /\.swse-d20-icon[\s\S]*?currentColor/);
 assert.match(css, /focus-visible/, 'keyboard focus is visible');
 assert.doesNotMatch(css.slice(css.indexOf('swse-d20-icon')), /@keyframes|animation:/, 'the launcher adds no motion');
+// category launchers: the console only delegates to the canonical runners (no calculation or dice of its own)
+{
+  const tpl = fs.readFileSync('templates/apps/custom-roll/custom-roll-dialog.hbs', 'utf8');
+  for (const kind of ['initiative', 'skill', 'ability']) assert.match(tpl, new RegExp(`data-action="launch-mechanical" data-kind="${kind}"`), `${kind} launcher button`);
+  const dlg = fs.readFileSync('scripts/apps/custom-roll/custom-roll-dialog.js', 'utf8');
+  assert.match(dlg, /launchMechanicalRoll\(/); assert.match(dlg, /getCommandRollers\(\)/);
+  const lang = JSON.parse(fs.readFileSync('lang/en.json', 'utf8')).SWSE.PlayerUI.CustomRoll;
+  for (const k of ['MechanicalRolls', 'MechanicalHint', 'Initiative', 'Skill', 'Ability']) assert.ok(lang[k], `CustomRoll.${k} string`);
+}
 console.log('dice-console-ui-contract OK');
