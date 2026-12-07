@@ -824,43 +824,43 @@
   "feats": 353,
   "convergence": {
    "byFeatStatus": {
-    "CERTIFIED_OFFLINE": 20,
+    "CERTIFIED_OFFLINE": 22,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 55,
+    "PARTIALLY_CERTIFIED": 57,
     "DATA_MIGRATION_REQUIRED": 4,
     "ENGINE_CONTRACT_GAP": 35,
-    "RULES_DECISION_REQUIRED": 20,
+    "RULES_DECISION_REQUIRED": 19,
     "AUTOMATABLE_NOT_IMPLEMENTED": 1,
-    "MANUAL_RESOLUTION": 18,
-    "UNREVIEWED": 193
+    "MANUAL_RESOLUTION": 19,
+    "UNREVIEWED": 189
    },
    "byEffectStatus": {
-    "CERTIFIED_OFFLINE": 31,
+    "CERTIFIED_OFFLINE": 34,
     "CORRECTED_AND_TESTED": 8,
-    "PARTIALLY_CERTIFIED": 51,
-    "DATA_MIGRATION_REQUIRED": 6,
+    "PARTIALLY_CERTIFIED": 52,
+    "DATA_MIGRATION_REQUIRED": 7,
     "ENGINE_CONTRACT_GAP": 64,
-    "RULES_DECISION_REQUIRED": 26,
+    "RULES_DECISION_REQUIRED": 25,
     "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 38,
-    "UNREVIEWED": 242
+    "MANUAL_RESOLUTION": 39,
+    "UNREVIEWED": 237
    },
    "rulesCoverage": {
-    "COMPLETE_AUTO": 21,
+    "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 3,
-    "COMPLETE_MANUAL": 12,
-    "PARTIAL": 64,
-    "BLOCKED": 60,
-    "NOT_ASSESSED": 193
+    "COMPLETE_MANUAL": 13,
+    "PARTIAL": 66,
+    "BLOCKED": 59,
+    "NOT_ASSESSED": 189
    },
-   "rulesCoverageComplete": 36,
+   "rulesCoverageComplete": 39,
    "effectResolution": {
-    "AUTOMATED": 33,
+    "AUTOMATED": 36,
     "DECLARED_CONTEXT": 2,
-    "MANUAL_RESOLUTION": 30,
-    "UNRESOLVED": 165,
-    "NOT_ASSESSED": 242
+    "MANUAL_RESOLUTION": 31,
+    "UNRESOLVED": 166,
+    "NOT_ASSESSED": 237
    },
    "manualEffectsFailingStandards": [
     "Deft Charge hook:ATTACK_OPTION:deftCharge: noFalseAutomation/noConflictingCode",
@@ -872,8 +872,8 @@
     "Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
     "Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode"
    ],
-   "reviewedFeats": 163,
-   "unreviewedFeats": 190,
+   "reviewedFeats": 167,
+   "unreviewedFeats": 186,
    "effects": 472,
    "openGaps": [
     "ECG-001",
@@ -893,7 +893,8 @@
     "ECG-018",
     "ECG-019",
     "ECG-020",
-    "ECG-021"
+    "ECG-021",
+    "ECG-022"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -953,7 +954,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 181,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 185
+   "featsWithATestNamingThem": 187
   },
   "paritySplit": {
    "equivalent": 13,
@@ -16997,28 +16998,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "resource-damage-threshold",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.damageThreshold:USE_WILL_AS_BASE",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4b-damage-threshold.test.mjs",
+      "scope": "COMPLETE: the printed \"may use\" is an option that only ever benefits the character, so the resolver takes the better defense.",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST",
     "problems": []
    },
    "certification": {
@@ -17036,7 +17043,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4b-damage-threshold.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -20206,28 +20215,45 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "resource-damage",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b4b-damage-ct-rules.test.mjs",
+      "scope": "PARTIAL: the engine does not check that the damage came from an attack (non-attack damage over the threshold also uses the protection); an encounter is a started combat (outside the tracker the protection is player/GM-applied).",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload",
+      "gaps": [
+       "ECG-022"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "acceptedPart": "AUTOMATED",
+       "openItems": [
+        "ECG-022"
+       ],
+       "remainderStandardsMissing": [
+        "remainderResolution"
+       ]
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-022"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    ],
+    "nextAction": "ECG-022 part A (general workstream).",
     "problems": []
    },
    "certification": {
@@ -20245,7 +20271,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4b-damage-ct-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23713,28 +23741,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "resource-damage-threshold",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_PARTIAL_MISSING_REPEATABILITY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.damageThreshold:FLAT_BONUS",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4b-damage-threshold.test.mjs",
+      "scope": "COMPLETE for the printed benefit.",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST: second selection in level-up; sheet DT.",
     "problems": []
    },
    "certification": {
@@ -23755,8 +23789,8 @@
     "testsNamingFeat": [
      "damage-threshold-authority.test.mjs",
      "damage-threshold-single-authority.test.mjs",
-     "species-conditional-feat-lifecycle.test.mjs",
-     "species-conditional-feat-requirements.test.mjs"
+     "feat-b4b-damage-threshold.test.mjs",
+     "species-conditional-feat-lifecycle.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -26265,37 +26299,46 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "resource-damage",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Hook-normalized duplicate (DroidCombatFeatNormalization). Collected only by getDroidThresholdRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07); applies nothing. The pack carrier stays intact on hook-normalized actors, so the benefit executes once. Classified as cleanup pending the owner's policy on unread duplicate carriers (asked 2026-12-07).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      },
      {
       "key": "resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4b-damage-ct-rules.test.mjs",
+      "scope": "COMPLETE for the printed benefit on the pack carrier; the hook-normalized duplicate (ION_DAMAGE_THRESHOLD_RIDER) is unread.",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    ],
+    "nextAction": "Owner policy on unread duplicates; cleanup migration.",
     "problems": []
    },
    "certification": {
@@ -26315,6 +26358,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b4b-damage-ct-rules.test.mjs",
      "talent-feat-phase3-final-adjudication.test.mjs",
      "vehicle-universal-phase4e-p27-ion-damage.test.mjs"
     ],
@@ -39023,7 +39067,7 @@
       "key": "resourceRules.secondWind:DELAYED_HEALING_ON_USE",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "Rebellion Era Campaign Guide p.34; canonical description DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (whether the once-per-day delayed healing is optional is not in the local research: owner printed-source verification needed). Execution: applySecondWindImpl still applies the full immediate healing and records delayedSecondWindHealing, which nothing consumes (grep 2026-12-07; pinned in the test), so neither 'no immediate HP' nor '5 HP at the end of each turn' executes (ECG-021 part B). The unregistered second-wind-rider-runtime-patches.js would suppress the healing by replacing ActorEngine.applySecondWind (monkey-patch), so it cannot simply be registered. The live SpeciesOriginFeatNormalization hook writes speciesOriginRules metadata only.",
+      "note": "Owner-verified Rebellion Era Campaign Guide p.35 (PDF p.36), 2026-12-07; the canonical record says p.34 (page discrepancy recorded for the census, not changed here). Once per day, when catching a Second Wind, the Trandoshan MAY choose no immediate healing and instead 5 HP at the end of each of its turns until fully healed or the encounter ends (whichever first). The choice is optional. DEFECT (ECG-021 part B): applySecondWindImpl always applies the full immediate healing and also records delayedSecondWindHealing (no consumer), so it neither offers the choice nor replaces the healing; it must never grant both. Failure-first spec: tests/contract-gap-specs/ecg-021-regenerative-healing-choice.spec.mjs (choice, replacement, schedule, once per day), guarded by tests/feat-ecg021-spec-is-failure-first.test.mjs. Per-turn delivery and termination may be player/GM-tracked (hybrid policy) once the choice replaces the immediate healing correctly.",
       "gaps": [
        "ECG-021"
       ],
@@ -39039,7 +39083,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Owner source verification (REGC p.34); ECG-021 part B.",
+    "nextAction": "ECG-021 part B (general workstream; spec ready).",
     "problems": []
    },
    "certification": {
@@ -39058,7 +39102,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b4-second-wind-family.test.mjs"
+     "feat-b4-second-wind-family.test.mjs",
+     "feat-ecg021-spec-is-failure-first.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -39622,26 +39667,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "RULES_DECISION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "resource-second-wind",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE",
-      "status": "RULES_DECISION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Scum and Villainy p.24, SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED: the detailed Benefit grants a move action that must be used immediately; the book's table summarizes it as a bonus swift action. The resolver follows the Benefit (grantMoveActionOnUse) and applySecondWindImpl writes system.actions.moveAction + 1, a field no action-economy reader consumes (grep 2026-12-07; pinned in the test). The owner's Benefit-over-table rulings (AUD-RQ-FEA-009 Slammer, AUD-RQ-FEA-011 Pinpoint Accuracy) name those feats only, so this one is asked separately. Once ruled, the action itself is table-tracked (HP-Q4 class).",
+      "note": "Scum and Villainy p.24, owner-verified. The resolver already follows the Benefit (grantMoveActionOnUse); applySecondWindImpl writes system.actions.moveAction + 1, which no action-economy reader consumes and no UI presents (grep 2026-12-07; pinned in tests/feat-b4-second-wind-family.test.mjs). Cleanup candidate: that inert write.",
       "gaps": [],
       "rules": [
        "AUD-RQ-FEA-012"
       ],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you catch your Second Wind, you immediately gain one move action, which you must use immediately. It is a move action, not a swift action, and it cannot be saved for later. Track it yourself.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "RULES_DECISION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -39650,7 +39696,7 @@
      "AUD-RQ-FEA-012"
     ],
     "foundryTestsRequired": [],
-    "nextAction": "owner: AUD-RQ-FEA-012.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-012). Cleanup: the inert moveAction write.",
     "problems": []
    },
    "certification": {
@@ -41025,7 +41071,7 @@
      "elite-droid-talent-tree-hydration.test.mjs",
      "feat-b2a-attack-options.test.mjs",
      "feat-b2c-attack-option-fields.test.mjs",
-     "gm-locations-truthful-ui-contract.test.mjs"
+     "feat-b4b-damage-ct-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

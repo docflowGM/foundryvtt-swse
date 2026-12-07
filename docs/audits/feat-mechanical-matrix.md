@@ -12,24 +12,24 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **36** of 353.
+Complete (rules coverage): **39** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
-| COMPLETE_AUTO | 21 |
+| COMPLETE_AUTO | 23 |
 | COMPLETE_HYBRID | 3 |
-| COMPLETE_MANUAL | 12 |
-| PARTIAL | 64 |
-| BLOCKED | 60 |
-| NOT_ASSESSED | 193 |
+| COMPLETE_MANUAL | 13 |
+| PARTIAL | 66 |
+| BLOCKED | 59 |
+| NOT_ASSESSED | 189 |
 
 | Effect resolution | Effects |
 | --- | ---: |
-| AUTOMATED | 33 |
+| AUTOMATED | 36 |
 | DECLARED_CONTEXT | 2 |
-| MANUAL_RESOLUTION | 30 |
-| UNRESOLVED | 165 |
-| NOT_ASSESSED | 242 |
+| MANUAL_RESOLUTION | 31 |
+| UNRESOLVED | 166 |
+| NOT_ASSESSED | 237 |
 
 Manual effects held back by a missing standard: 8.
 
@@ -93,6 +93,7 @@ Manual effects held back by a missing standard: 8.
 | Extra Second Wind | PARTIAL | DESCRIPTION_PARTIAL_MISSING_SPECIAL | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=UNRESOLVED(accepted AUTOMATED) |
 | Far Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:farShot=UNRESOLVED(accepted AUTOMATED) |
 | Fast Surge | COMPLETE_HYBRID | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:ACTION_COST=AUTOMATED+manual remainder |
+| Fight Through Pain | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.damageThreshold:USE_WILL_AS_BASE=AUTOMATED |
 | Flash and Clear | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:flashAndClear=UNRESOLVED; hook:AREA_DAMAGE_RIDER:flashAndClear=UNRESOLVED |
 | Flawless Pilot | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
 | Flèche | COMPLETE_HYBRID | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:fleche=DECLARED_CONTEXT+manual remainder |
@@ -104,6 +105,7 @@ Manual effects held back by a missing standard: 8.
 | Forceful Blast | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION |
 | Forceful Recovery | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE=UNRESOLVED(accepted AUTOMATED) |
 | Forest Stalker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Galactic Alliance Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=UNRESOLVED(accepted AUTOMATED) |
 | Grazing Shot | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION |
 | Great Cleave | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:EXTRA_ATTACK_LIMIT_OVERRIDE:-=UNRESOLVED |
 | Halt | COMPLETE_MANUAL | none | rules:ATTACK_OPTION:halt=MANUAL_RESOLUTION |
@@ -114,10 +116,12 @@ Manual effects held back by a missing standard: 8.
 | Impetuous Move | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=UNRESOLVED |
 | Improved Bantha Rush | PARTIAL | SUMMARY_ERROR | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=UNRESOLVED |
 | Improved Charge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedCharge=UNRESOLVED |
+| Improved Damage Threshold | COMPLETE_AUTO | DESCRIPTION_PARTIAL_MISSING_REPEATABILITY | resourceRules.damageThreshold:FLAT_BONUS=AUTOMATED |
 | Improved Defenses | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.fortitude=AUTOMATED; modifiers:defense.reflex=AUTOMATED; modifiers:defense.will=AUTOMATED |
 | Improved Disarm | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedDisarm=UNRESOLVED(accepted AUTOMATED) |
 | Improved Opportunistic Trickery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedOpportunisticTrickery=UNRESOLVED |
 | Improved Rapid Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedRapidStrike=UNRESOLVED |
+| Ion Shielding | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT=UNRESOLVED; resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP=AUTOMATED |
 | Justice Seeker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:justiceSeeker=UNRESOLVED(accepted AUTOMATED) |
 | K'tara Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:ktaraFlatFootedStrike=UNRESOLVED(accepted DECLARED_CONTEXT); rules:ATTACK_OPTION:ktaraMuteStrike=UNRESOLVED(accepted DECLARED_CONTEXT) |
 | K'thri Training | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:kthriSwiftUnarmedAttack=DECLARED_CONTEXT+manual remainder; riderRules=MANUAL_RESOLUTION |
@@ -160,7 +164,7 @@ Manual effects held back by a missing standard: 8.
 | Rebel Military Training | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:rebelMilitaryTraining=UNRESOLVED |
 | Recovering Surge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=AUTOMATED |
 | Regenerative Healing | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.secondWind:DELAYED_HEALING_ON_USE=UNRESOLVED |
-| Resurgence | BLOCKED | SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=UNRESOLVED |
+| Resurgence | COMPLETE_MANUAL | SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION |
 | Resurgent Vitality | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=AUTOMATED |
 | Riflemaster | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED(accepted AUTOMATED); hook:BRACE_AUTOFIRE_ALLOWED:-=UNRESOLVED; hook:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED; hook:EFFECTIVE_WEAPON_SIZE:-=UNRESOLVED; weaponPropertyRules=UNRESOLVED |
 | Running Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:runningAttack=UNRESOLVED |
@@ -209,32 +213,32 @@ Manual effects held back by a missing standard: 8.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **163** of 353 (unreviewed 190); convergence effects: 472. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **167** of 353 (unreviewed 186); convergence effects: 472. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 20 |
+| CERTIFIED_OFFLINE | 22 |
 | CORRECTED_AND_TESTED | 7 |
-| PARTIALLY_CERTIFIED | 55 |
+| PARTIALLY_CERTIFIED | 57 |
 | DATA_MIGRATION_REQUIRED | 4 |
 | ENGINE_CONTRACT_GAP | 35 |
-| RULES_DECISION_REQUIRED | 20 |
+| RULES_DECISION_REQUIRED | 19 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 1 |
-| MANUAL_RESOLUTION | 18 |
-| UNREVIEWED | 193 |
+| MANUAL_RESOLUTION | 19 |
+| UNREVIEWED | 189 |
 
 | Effect status | Effects |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 31 |
+| CERTIFIED_OFFLINE | 34 |
 | CORRECTED_AND_TESTED | 8 |
-| PARTIALLY_CERTIFIED | 51 |
-| DATA_MIGRATION_REQUIRED | 6 |
+| PARTIALLY_CERTIFIED | 52 |
+| DATA_MIGRATION_REQUIRED | 7 |
 | ENGINE_CONTRACT_GAP | 64 |
-| RULES_DECISION_REQUIRED | 26 |
+| RULES_DECISION_REQUIRED | 25 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 1 |
-| MANUAL_RESOLUTION | 38 |
-| UNREVIEWED | 242 |
+| MANUAL_RESOLUTION | 39 |
+| UNREVIEWED | 237 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -288,6 +292,7 @@ Reviewed feats: **163** of 353 (unreviewed 190); convergence effects: 472. Open 
 | Extra Second Wind | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED | ECG-006 |  | general workstream: ECG-006 (approved 2026-12-05) |
 | Far Shot | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:farShot=PARTIALLY_CERTIFIED |  |  | KotOR combined-feat clause not declared |
 | Fast Surge | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:ACTION_COST=PARTIALLY_CERTIFIED |  |  | FOUNDRY_TEST |
+| Fight Through Pain | CERTIFIED_OFFLINE | resource-damage-threshold | resourceRules.damageThreshold:USE_WILL_AS_BASE=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
 | Flash and Clear | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:flashAndClear=ENGINE_CONTRACT_GAP; hook:AREA_DAMAGE_RIDER:flashAndClear=ENGINE_CONTRACT_GAP | ECG-014 |  | Lane C: ECG-014 part B. |
 | Flawless Pilot | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
 | Flèche | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:fleche=PARTIALLY_CERTIFIED |  |  | FOUNDRY_TEST: charge declaration in the attack dialog. |
@@ -299,6 +304,7 @@ Reviewed feats: **163** of 353 (unreviewed 190); convergence effects: 472. Open 
 | Forceful Blast | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). pack-vs-hook representation under AUD-RQ-FEA-003 reconciliation. PREREQUISITE_ERROR owned by the prerequisite census. |
 | Forceful Recovery | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE=PARTIALLY_CERTIFIED |  |  | FOUNDRY_TEST: Force tab recovery after a Second Wind. |
 | Forest Stalker | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
+| Galactic Alliance Military Training | PARTIALLY_CERTIFIED | resource-damage | resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=PARTIALLY_CERTIFIED | ECG-022 |  | ECG-022 part A (general workstream). |
 | Grazing Shot | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION | ECG-014 |  | MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card. |
 | Great Cleave | RULES_DECISION_REQUIRED | extra-attack | rules:EXTRA_ATTACK_LIMIT_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Halt | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:halt=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. |
@@ -309,11 +315,13 @@ Reviewed feats: **163** of 353 (unreviewed 190); convergence effects: 472. Open 
 | Impetuous Move | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=ENGINE_CONTRACT_GAP | ECG-021 |  | ECG-021 part A (selection input; UI refactor or general workstream). |
 | Improved Bantha Rush | DATA_MIGRATION_REQUIRED | rider-effect | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=DATA_MIGRATION_REQUIRED |  |  | Portable-declaration pass. |
 | Improved Charge | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:improvedCharge=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Improved Damage Threshold | CERTIFIED_OFFLINE | resource-damage-threshold | resourceRules.damageThreshold:FLAT_BONUS=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST: second selection in level-up; sheet DT. |
 | Improved Defenses | CERTIFIED_OFFLINE | passive-defense-modifier | modifiers:defense.fortitude=CERTIFIED_OFFLINE; modifiers:defense.reflex=CERTIFIED_OFFLINE; modifiers:defense.will=CERTIFIED_OFFLINE |  |  |  |
 | Improved Disarm | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:improvedDisarm=PARTIALLY_CERTIFIED |  |  | "no free attack on a failed Disarm" (suppresses.failedDisarmCounterattack) has no consumer |
 | Improved Opportunistic Trickery | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:improvedOpportunisticTrickery=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. |
 | Improved Rapid Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:improvedRapidStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Instinctive Perception | UNREVIEWED | skill-reroll | resourceRules.forcePoints:TEMPORARY_FORCE_POINT_ON_REROLL_LOWER=UNREVIEWED |  |  | B1 removed the free Perception reroll it wrongly granted; the temporary Force Point rider (resourceRules.forcePoints) has no consumer — review in the resource batch |
+| Ion Shielding | PARTIALLY_CERTIFIED | resource-damage | hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT=DATA_MIGRATION_REQUIRED; resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP=CERTIFIED_OFFLINE |  |  | Owner policy on unread duplicates; cleanup migration. |
 | Justice Seeker | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:justiceSeeker=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | K'tara Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:ktaraFlatFootedStrike=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:ktaraMuteStrike=PARTIALLY_CERTIFIED | ECG-014 |  | Owner source verification (Galaxy at War p.27); ECG-014 for the mute condition. K'tara Expertise is undeclared. |
 | K'thri Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:kthriSwiftUnarmedAttack=PARTIALLY_CERTIFIED; riderRules=MANUAL_RESOLUTION |  |  | FOUNDRY_TEST: attack dialog (swift attack option). K'thri Expertise is a talent (not this workstream). |
@@ -356,8 +364,8 @@ Reviewed feats: **163** of 353 (unreviewed 190); convergence effects: 472. Open 
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rebel Military Training | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:rebelMilitaryTraining=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A. |
 | Recovering Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
-| Regenerative Healing | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:DELAYED_HEALING_ON_USE=ENGINE_CONTRACT_GAP | ECG-021 |  | Owner source verification (REGC p.34); ECG-021 part B. |
-| Resurgence | RULES_DECISION_REQUIRED | resource-second-wind | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-012 | owner: AUD-RQ-FEA-012. |
+| Regenerative Healing | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:DELAYED_HEALING_ON_USE=ENGINE_CONTRACT_GAP | ECG-021 |  | ECG-021 part B (general workstream; spec ready). |
+| Resurgence | MANUAL_RESOLUTION | resource-second-wind | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION |  | AUD-RQ-FEA-012 | Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-012). Cleanup: the inert moveAction write. |
 | Resurgent Vitality | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values. |
 | Riflemaster | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:BRACE_AUTOFIRE_ALLOWED:-=ENGINE_CONTRACT_GAP; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=DATA_MIGRATION_REQUIRED; hook:EFFECTIVE_WEAPON_SIZE:-=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-018, ECG-019 |  | ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll. |
 | Running Attack | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:runningAttack=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
@@ -411,7 +419,7 @@ Reviewed feats: **163** of 353 (unreviewed 190); convergence effects: 472. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 472 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 185 are named by any test).
+Engine-contract evidence: 472 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 187 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 119, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 

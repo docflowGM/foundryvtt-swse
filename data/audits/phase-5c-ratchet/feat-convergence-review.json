@@ -2493,7 +2493,8 @@
           }
         }
       },
-      "nextAction": "FOUNDRY_TEST"
+      "nextAction": "FOUNDRY_TEST",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "a12f6fd51e121a30": {
       "name": "Vitality Surge",
@@ -2505,7 +2506,8 @@
           "note": "Rebellion Era Campaign Guide p.30 (text matches). Certified (registry B4a) through ActorEngine.applySecondWind / SecondWindRules (feat-b4-second-wind-family.test.mjs)."
         }
       },
-      "nextAction": "FOUNDRY_TEST"
+      "nextAction": "FOUNDRY_TEST",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "fa8a56961708bbdc": {
       "name": "Unstoppable Combatant",
@@ -2517,7 +2519,8 @@
           "note": "Rebellion Era Campaign Guide p.30 (text matches). Certified (registry B4a) through ActorEngine.applySecondWind / SecondWindRules (feat-b4-second-wind-family.test.mjs)."
         }
       },
-      "nextAction": "FOUNDRY_TEST"
+      "nextAction": "FOUNDRY_TEST",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "5ba03b04f0f1c7d7": {
       "name": "Recovering Surge",
@@ -2529,7 +2532,8 @@
           "note": "Rebellion Era Campaign Guide p.30 (text matches). Certified (registry B4a) through ActorEngine.applySecondWind / SecondWindRules (feat-b4-second-wind-family.test.mjs)."
         }
       },
-      "nextAction": "FOUNDRY_TEST"
+      "nextAction": "FOUNDRY_TEST",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "47f21e32233bb910": {
       "name": "Resurgent Vitality",
@@ -2541,7 +2545,8 @@
           "note": "Rebellion Era Campaign Guide p.35. Certified (registry B4a): extra healing max(2, 2 x Con modifier) added in applySecondWindImpl (feat-b4-second-wind-family.test.mjs). The live SpeciesOriginFeatNormalization hook writes speciesOriginRules metadata only and leaves resourceRules.secondWind untouched. Latent legacy-only discrepancy (not reachable for pack items, which carry resourceRules): hp-recompute-hooks.js resourceRulePatchForFeat would stamp multiplier 1 / minimum 0 on a bare legacy item. Canonical description is summary-only; the expected values are the certified canonical rules shape."
         }
       },
-      "nextAction": "FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values."
+      "nextAction": "FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values.",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "627b92fefdc552d2": {
       "name": "Forceful Recovery",
@@ -2553,21 +2558,29 @@
           "note": "Galaxy of Intrigue p.27 (text matches). Certified offline (registry B4a, PARTIAL): applySecondWindImpl records forcefulRecoveryPending; the Force tab (concept-context.js, force-tab.hbs) lists expended powers and recovers the chosen one through MetaResourceFeatResolver.recoverForcefulRecoveryPower. The power choice is the player's (declared at the table, presented by the sheet)."
         }
       },
-      "nextAction": "FOUNDRY_TEST: Force tab recovery after a Second Wind."
+      "nextAction": "FOUNDRY_TEST: Force tab recovery after a Second Wind.",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "005e922d0430d86b": {
       "name": "Resurgence",
       "family": "resource-second-wind",
       "effects": {
         "resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE": {
-          "status": "RULES_DECISION_REQUIRED",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "rules": [
             "AUD-RQ-FEA-012"
           ],
-          "note": "Scum and Villainy p.24, SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED: the detailed Benefit grants a move action that must be used immediately; the book's table summarizes it as a bonus swift action. The resolver follows the Benefit (grantMoveActionOnUse) and applySecondWindImpl writes system.actions.moveAction + 1, a field no action-economy reader consumes (grep 2026-12-07; pinned in the test). The owner's Benefit-over-table rulings (AUD-RQ-FEA-009 Slammer, AUD-RQ-FEA-011 Pinpoint Accuracy) name those feats only, so this one is asked separately. Once ruled, the action itself is table-tracked (HP-Q4 class)."
+          "authorizedBy": "Owner ruling AUD-RQ-FEA-012 2026-12-07 (full Benefit governs: a move action used immediately; no swift action; cannot be saved); action expenditure player/GM-tracked (HP-Q4 class)",
+          "note": "Scum and Villainy p.24, owner-verified. The resolver already follows the Benefit (grantMoveActionOnUse); applySecondWindImpl writes system.actions.moveAction + 1, which no action-economy reader consumes and no UI presents (grep 2026-12-07; pinned in tests/feat-b4-second-wind-family.test.mjs). Cleanup candidate: that inert write.",
+          "workflow": "When you catch your Second Wind, you immediately gain one move action, which you must use immediately. It is a move action, not a swift action, and it cannot be saved for later. Track it yourself.",
+          "noFalseAutomation": "Nothing presents the move action as granted or tracked: grantedMoveAction is returned but no caller or template displays it, and system.actions.moveAction is read by nothing.",
+          "noConflictingCode": "No action-economy authority consumes system.actions.moveAction or grants a swift action for this feat (grep 2026-12-07).",
+          "sourceVerification": "Owner-verified Scum and Villainy p.24 (AUD-RQ-FEA-012 resolution, 2026-12-07): the full Benefit prints a move action; the summary table's swift action does not govern."
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-012."
+      "nextAction": "Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-012). Cleanup: the inert moveAction write.",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "f401ac70ee67def1": {
       "name": "Impetuous Move",
@@ -2581,7 +2594,8 @@
           "note": "Scum and Villainy p.23 (text matches). The rule is read (halfHealingForMovement) and applySecondWindImpl halves the healing when options.impetuousMove is true (tested), but no production caller (character-like-sheet.js, combat-action-bar.js, combat-feature-handlers.js) can pass the selection, so choosing Impetuous Move still heals in full: a calculation consequence with no input (ECG-021 part A). The half-speed move without provoking is positional and table-adjudicated (Hybrid Tabletop Adjudication Policy) once the selection exists."
         }
       },
-      "nextAction": "ECG-021 part A (selection input; UI refactor or general workstream)."
+      "nextAction": "ECG-021 part A (selection input; UI refactor or general workstream).",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
     },
     "be1346b0cfb5ea78": {
       "name": "Regenerative Healing",
@@ -2592,10 +2606,69 @@
           "gaps": [
             "ECG-021"
           ],
-          "note": "Rebellion Era Campaign Guide p.34; canonical description DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (whether the once-per-day delayed healing is optional is not in the local research: owner printed-source verification needed). Execution: applySecondWindImpl still applies the full immediate healing and records delayedSecondWindHealing, which nothing consumes (grep 2026-12-07; pinned in the test), so neither 'no immediate HP' nor '5 HP at the end of each turn' executes (ECG-021 part B). The unregistered second-wind-rider-runtime-patches.js would suppress the healing by replacing ActorEngine.applySecondWind (monkey-patch), so it cannot simply be registered. The live SpeciesOriginFeatNormalization hook writes speciesOriginRules metadata only."
+          "note": "Owner-verified Rebellion Era Campaign Guide p.35 (PDF p.36), 2026-12-07; the canonical record says p.34 (page discrepancy recorded for the census, not changed here). Once per day, when catching a Second Wind, the Trandoshan MAY choose no immediate healing and instead 5 HP at the end of each of its turns until fully healed or the encounter ends (whichever first). The choice is optional. DEFECT (ECG-021 part B): applySecondWindImpl always applies the full immediate healing and also records delayedSecondWindHealing (no consumer), so it neither offers the choice nor replaces the healing; it must never grant both. Failure-first spec: tests/contract-gap-specs/ecg-021-regenerative-healing-choice.spec.mjs (choice, replacement, schedule, once per day), guarded by tests/feat-ecg021-spec-is-failure-first.test.mjs. Per-turn delivery and termination may be player/GM-tracked (hybrid policy) once the choice replaces the immediate healing correctly."
         }
       },
-      "nextAction": "Owner source verification (REGC p.34); ECG-021 part B."
+      "nextAction": "ECG-021 part B (general workstream; spec ready).",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)"
+    },
+    "96666de28ba99b64": {
+      "name": "Improved Damage Threshold",
+      "family": "resource-damage-threshold",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)",
+      "effects": {
+        "resourceRules.damageThreshold:FLAT_BONUS": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Core p.86. Certified (registry B4b) through DerivedCalculator (feat-b4b-damage-threshold.test.mjs). DEFECT FIXED 2026-12-07: the printed rule is repeatable (effects stack) but FeatEngine.repeatables omitted it, so progression refused a second selection; added (same pattern as Extra Second Wind, batch M1C). The live DefenseAvoidanceFeatNormalization hook leaves resourceRules.damageThreshold intact. Canonical description lacks the repeatability clause (DESCRIPTION_PARTIAL_MISSING_REPEATABILITY; description reconciliation, no mechanical effect)."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST: second selection in level-up; sheet DT."
+    },
+    "a51721a36b699c7c": {
+      "name": "Fight Through Pain",
+      "family": "resource-damage-threshold",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)",
+      "effects": {
+        "resourceRules.damageThreshold:USE_WILL_AS_BASE": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Galaxy at War p.23 (text matches). Certified (registry B4b) through DerivedCalculator (feat-b4b-damage-threshold.test.mjs)."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST"
+    },
+    "03593bdccdd70fa2": {
+      "name": "Galactic Alliance Military Training",
+      "family": "resource-damage",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)",
+      "effects": {
+        "resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER": {
+          "gaps": [
+            "ECG-022"
+          ],
+          "adjudication": "AUTO",
+          "note": "Legacy Era Campaign Guide p.36 (text matches). Certified offline (registry B4b, PARTIAL) through DamageResolutionEngine.resolveDamage (feat-b4b-damage-ct-rules.test.mjs). DEFECT (ECG-022 part A, protected engine): the printed trigger is an ATTACK exceeding the threshold, but the engine applies (and spends) the protection on any damage over the threshold; the engine's own isAttackContext helper is not consulted here."
+        }
+      },
+      "nextAction": "ECG-022 part A (general workstream)."
+    },
+    "43a4b873d9a9984d": {
+      "name": "Ion Shielding",
+      "family": "resource-damage",
+      "equipmentCompatibility": "NOT_APPLICABLE (Phase 2 equipment check 2026-12-07: no armor, weapon, wielding or equipment dependency in the printed rule)",
+      "effects": {
+        "resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Scavenger's Guide to Droids p.22 (text matches). Certified (registry B4b) through DamageResolutionEngine.resolveDamage (feat-b4b-damage-ct-rules.test.mjs)."
+        },
+        "hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Hook-normalized duplicate (DroidCombatFeatNormalization). Collected only by getDroidThresholdRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07); applies nothing. The pack carrier stays intact on hook-normalized actors, so the benefit executes once. Classified as cleanup pending the owner's policy on unread duplicate carriers (asked 2026-12-07)."
+        }
+      },
+      "nextAction": "Owner policy on unread duplicates; cleanup migration."
     }
   }
 }

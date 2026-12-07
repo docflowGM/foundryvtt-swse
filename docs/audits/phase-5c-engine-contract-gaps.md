@@ -1085,3 +1085,29 @@ inventing one would be designing the contract. Specs follow the contract the gen
   - Owner source verification is needed for the printed text: is the delayed healing optional? The canonical description is summary-only.
 - **Not part of this gap:** the movement in part A and Resurgence's bonus move action are table-tracked once their inputs and rulings exist.
 - **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED.
+
+## ECG-021 part B — update: owner source verification and failure-first spec (2026-12-07; the ECG-021 entry above is preserved unchanged)
+- **Owner verification:** Rebellion Era Campaign Guide p.35 (PDF p.36). The delayed healing is OPTIONAL and once per day. Taking it
+  replaces the immediate healing with 5 HP at the end of each turn until full HP or the end of the encounter. It must never grant both.
+- **Spec:** `tests/contract-gap-specs/ecg-021-regenerative-healing-choice.spec.mjs` uses the real ActorEngine and the selection key
+  `options.regenerativeHealing === true`. It asserts:
+  - not chosen: full immediate healing and no delayed schedule;
+  - chosen: no immediate healing, and a schedule of 5 per turn that runs until full HP or the end of the encounter;
+  - a second choice the same day: normal healing.
+- **Guard:** `tests/feat-ecg021-spec-is-failure-first.test.mjs` pins the current failure ("not chosen: no delayed-healing schedule is
+  recorded").
+- **Not required:** per-turn delivery and its end may stay player/GM-tracked once the choice replaces the immediate healing correctly.
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED (unchanged).
+
+## ECG-022 — Galactic Alliance Military Training: the protection triggers on non-attack damage (batch 4b) (registered 2026-12-07)
+- **Authority:** `DamageResolutionEngine.resolveDamage` (`scripts/engine/combat/damage-resolution-engine.js`, protected), in the
+  `preventFirstThresholdExceedance` branch.
+- **Part A:**
+  - **Printed rule (Legacy Era Campaign Guide p.36):** the first time in an encounter that an ATTACK exceeds the character's damage
+    threshold, the character does not move down the condition track.
+  - **Defect:** the branch sets the shift to 0 and spends the once-per-encounter flag on ANY damage over the threshold, without consulting
+    the engine's own `isAttackContext(options)` (used by the neighbouring Stay Up and Quick Comeback branches). Non-attack damage (for
+    example, a hazard) can therefore consume the protection before the first attack.
+  - **Needed:** gate the branch on the attack context. This is a one-line change in a protected file, so the general workstream owns it.
+- **Not part of this gap:** an "encounter" is a started combat. Outside the tracker, the protection is applied by the player or GM.
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED.

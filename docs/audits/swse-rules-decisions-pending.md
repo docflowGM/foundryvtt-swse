@@ -4999,3 +4999,37 @@ action-economy implications be checked before this becomes an implementation rul
       `tests/feat-b4-second-wind-family.test.mjs`).
   - Once ruled, the action is table-tracked (HP-Q4 class) and Resurgence can be certified as manual or hybrid. Nothing was changed.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Resolution records — Second Wind rulings and equipment-compatibility policy (owner decisions 2026-12-07; all entries above preserved unchanged)
+
+### AUD-RQ-FEA-012 Resurgence — RESOLVED (owner, 2026-12-07)
+- **Ruling:** the full Benefit governs. Catching a Second Wind grants a move action, which must be used immediately. It is not a swift
+  action and cannot be saved.
+- **Implementation:** MANUAL_RESOLUTION (HP-Q4 class; the player or GM tracks the action). The resolver already follows the Benefit. The
+  inert `system.actions.moveAction` write stays recorded as a cleanup candidate, and nothing presents it as tracked.
+- **Implementing commit:** the batch 4b commit on PR #1191.
+
+### Regenerative Healing — printed source verified; optional choice confirmed (owner, 2026-12-07)
+- **Source:** owner-verified, Rebellion Era Campaign Guide p.35 (PDF p.36).
+- **Ruling:** once per day, when catching a Second Wind, the Trandoshan may decline the immediate healing. It then regains 5 HP at the end
+  of each of its turns, until fully healed or the encounter ends. The choice is optional, and it must never grant both kinds of healing.
+- **Page discrepancy (recorded for the census, not changed here):** the canonical record cites p.34; the owner-verified page is p.35.
+- **Implementation:** ECG-021 part B is retained, with the failure-first spec
+  `tests/contract-gap-specs/ecg-021-regenerative-healing-choice.spec.mjs`. The player or GM may track the per-turn delivery and its end,
+  but the immediate healing must be correct when the choice is taken.
+
+### Policy — two-phase equipment compatibility (owner directive, 2026-12-07)
+- **Phase 1:** freeze the reviewed population and audit each feat for armor, weapon-identity, grip/wielding and equipment dependencies.
+  Trace each dependency to its V2 authority (`armor-data-resolver.js`, `armor-usage-resolver.js`, `scripts/items/weapon-runtime/`,
+  `scripts/engine/equipment/`) and classify it as INTEGRATED, MANUAL_CONTEXT_ACCEPTED, INTEGRATION_DEFECT, DEFERRED_DEPENDENCY or
+  NOT_APPLICABLE. These are compatibility findings, not certification statuses. Correct a COMPLETE status only through the derivation, and
+  only when a defect is found.
+- **Phase 2:** every newly reviewed feat gets the equipment check as part of normal review:
+  1. identify the printed conditions;
+  2. locate the authority;
+  3. confirm the declaration uses that authority or an established adapter;
+  4. test qualifying and disqualifying states;
+  5. check for duplicates and legacy item behavior;
+  6. record table adjudication separately from missing code.
+- **Prohibited:** broad data rewrites, new or temporary equipment authorities, name-keyed exceptions, and unauthorized migrations.
+  Non-equipment feats are not delayed for equipment work.

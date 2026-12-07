@@ -63,14 +63,16 @@ export async function loadContracts() {
     'resource.forcePointMax': { key: 'forcePoints', authority: ['scripts/engine/force/force-points-service.js', 'scripts/data/force-points.js'], call: 'getForcePointMaxBonus(', methods: [[metaSrc, 'getForcePointMaxBonus'], [fpRulesSrc, 'getForcePointMaxBonus']] },
     'resource.forcePointDie': { key: 'forcePoints', authority: ['scripts/engine/force/force-points-service.js'], call: 'getForcePointDieSize(', methods: [[metaSrc, 'getForcePointDieSize'], [fpRulesSrc, 'getForcePointDieSize']] },
     'resource.secondWind': { key: 'secondWind', authority: ['scripts/governance/actor-engine/damage-condition-orchestration.js', 'scripts/apps/progression-framework/shell/mannequin/mannequin-builder.js'], call: 'getSecondWindRules(', methods: [[metaSrc, 'getSecondWindRules']] },
-    'resource.hitPointMax': { key: 'hitPoints', authority: ['scripts/engine/HP/hp-accounting.js'], call: 'getHitPointMaxBonus(', methods: [[metaSrc, 'getHitPointMaxBonus']] }
+    'resource.hitPointMax': { key: 'hitPoints', authority: ['scripts/engine/HP/hp-accounting.js'], call: 'getHitPointMaxBonus(', methods: [[metaSrc, 'getHitPointMaxBonus']] },
+    'resource.damageThreshold': { key: 'damageThreshold', authority: ['scripts/actors/derived/derived-calculator.js'], call: 'getDamageThresholdRules(', methods: [[metaSrc, 'getDamageThresholdRules']] },
+    'resource.damage': { key: 'damage', authority: ['scripts/engine/combat/damage-resolution-engine.js'], call: 'getDamageRules(', methods: [[metaSrc, 'getDamageRules']] }
   };
   const resourceReadSets = {};
   for (const [consumer, spec] of Object.entries(RESOURCE_CONSUMERS)) {
     for (const file of spec.authority) if (!read(file).includes(spec.call)) throw new Error(`${file} no longer calls ${spec.call} (resource contract source moved?)`);
     const bodies = spec.methods.map(([src, name]) => { const b = functionBody(src, name, 'static '); if (!b) throw new Error(`resolver method ${name} not found`); return b; });
     // Every method that reads the rule type must accept it (no type that only one of two summed readers understands).
-    const typeSets = bodies.map((b) => new Set([...b.matchAll(/rule\?\.type (?:!==|===) '([A-Z_]+)'|case '([A-Z_]+)':|\[((?:'[A-Z_]+',?\s*)+)\]\.includes\(rule\?\.type\)/g)].flatMap((m) => m[3] ? [...m[3].matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]) : [m[1] ?? m[2]])));
+    const typeSets = bodies.map((b) => new Set([...b.matchAll(/rule\?\.type (?:!==|===) '([A-Z0-9_]+)'|case '([A-Z0-9_]+)':|\[((?:'[A-Z0-9_]+',?\s*)+)\]\.includes\(rule\?\.type\)/g)].flatMap((m) => m[3] ? [...m[3].matchAll(/'([A-Z0-9_]+)'/g)].map((x) => x[1]) : [m[1] ?? m[2]])));
     const types = [...typeSets[0]].filter((t) => typeSets.every((set) => set.has(t))).sort();
     const fields = [...new Set(bodies.flatMap((b) => [...b.matchAll(/\brule\??\.(\w+)/g)].map((m) => m[1])))].sort();
     resourceReadSets[consumer] = { key: spec.key, types, fields };
@@ -137,6 +139,8 @@ export async function loadContracts() {
       'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
       'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
       'resource.hitPointMax': 'hp-accounting readHpContributions/planHpRecompute (ActorEngine.recomputeHP is the sole writer) <- MetaResourceFeatResolver.getHitPointMaxBonus',
+      'resource.damageThreshold': 'DerivedCalculator.computeAll system.derived.damageThreshold (the single DT authority ThresholdEngine consumes) <- MetaResourceFeatResolver.getDamageThresholdRules',
+      'resource.damage': 'DamageResolutionEngine.resolveDamage threshold condition-track shift <- MetaResourceFeatResolver.getDamageRules',
       'modifiers.roll': 'CombatOptionResolver.collectModifierRollBonuses (combat-option-resolver.js)',
       'modifiers.engine': 'PassiveAdapter.handleModifier -> ModifierEngine._getPassiveModifiers / DefenseCalculator / DerivedCalculator',
       'modifiers.defenseState': 'DefenseCalculator._getDefenseSourceProfile (PASSIVE/STATE defense modifiers) -> _sumPassiveStateDefenseModifiers (totals; dodge stripped when flat-footed)',

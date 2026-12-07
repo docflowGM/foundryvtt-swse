@@ -38,7 +38,9 @@ export const FeatEngine = {
         'attack combo (ranged)',
         'attack combo (fire and strike)',
         // Core Rulebook p.85: "You can take this feat multiple times" (canonicalRulesShape: each selection adds another daily Second Wind).
-        'extra second wind'
+        'extra second wind',
+        // Core Rulebook p.86 (canonicalRulesShape): Improved Damage Threshold is repeatable and its effects stack (+5 each time).
+        'improved damage threshold'
     ],
 
     /**

@@ -1447,6 +1447,70 @@
       "certifiedIn": "B4a",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    },
+    {
+      "feat": "Improved Damage Threshold",
+      "canonicalId": "96666de28ba99b64",
+      "carrier": "resourceRules.damageThreshold",
+      "selector": {
+        "type": "FLAT_BONUS"
+      },
+      "contract": "resource.damageThreshold",
+      "consumer": "resource.damageThreshold",
+      "expected": "+5 Damage Threshold per selection, stacking (DerivedCalculator system.derived.damageThreshold); repeatable in progression (FeatEngine.repeatables) (Core Rulebook p.86)",
+      "scope": "COMPLETE for the printed benefit.",
+      "test": "feat-b4b-damage-threshold.test.mjs",
+      "certifiedIn": "B4b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    },
+    {
+      "feat": "Fight Through Pain",
+      "canonicalId": "a51721a36b699c7c",
+      "carrier": "resourceRules.damageThreshold",
+      "selector": {
+        "type": "USE_WILL_AS_BASE"
+      },
+      "contract": "resource.damageThreshold",
+      "consumer": "resource.damageThreshold",
+      "expected": "Damage Threshold uses Will Defense instead of Fortitude Defense when Will is higher; Fortitude is kept otherwise (Galaxy at War p.23)",
+      "scope": "COMPLETE: the printed \"may use\" is an option that only ever benefits the character, so the resolver takes the better defense.",
+      "test": "feat-b4b-damage-threshold.test.mjs",
+      "certifiedIn": "B4b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    },
+    {
+      "feat": "Galactic Alliance Military Training",
+      "canonicalId": "03593bdccdd70fa2",
+      "carrier": "resourceRules.damage",
+      "selector": {
+        "type": "PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER"
+      },
+      "contract": "resource.damage",
+      "consumer": "resource.damage",
+      "expected": "The first damage over the threshold in a started combat moves no condition step; later ones move normally; a new combat resets it (Legacy Era Campaign Guide p.36)",
+      "scope": "PARTIAL: the engine does not check that the damage came from an attack (non-attack damage over the threshold also uses the protection); an encounter is a started combat (outside the tracker the protection is player/GM-applied).",
+      "test": "feat-b4b-damage-ct-rules.test.mjs",
+      "certifiedIn": "B4b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    },
+    {
+      "feat": "Ion Shielding",
+      "canonicalId": "43a4b873d9a9984d",
+      "carrier": "resourceRules.damage",
+      "selector": {
+        "type": "CAP_ION_DAMAGE_CT_TO_1_STEP"
+      },
+      "contract": "resource.damage",
+      "consumer": "resource.damage",
+      "expected": "Ion damage at or over the threshold moves only 1 condition step instead of 2; other damage unaffected (Scavenger's Guide to Droids p.22)",
+      "scope": "COMPLETE for the printed benefit on the pack carrier; the hook-normalized duplicate (ION_DAMAGE_THRESHOLD_RIDER) is unread.",
+      "test": "feat-b4b-damage-ct-rules.test.mjs",
+      "certifiedIn": "B4b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
     }
   ]
 }
