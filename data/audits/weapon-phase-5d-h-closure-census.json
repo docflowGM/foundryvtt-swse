@@ -1508,10 +1508,10 @@
     ]
   },
   "legacyRuleManifest": {
-    "records": 46,
+    "records": 45,
     "byGroup": {
       "A": 40,
-      "B": 3,
+      "B": 2,
       "C": 3,
       "D": 0
     },
@@ -1971,44 +1971,6 @@
             "weapon-vibroblade",
             "weapon-vibrodagger"
           ]
-        }
-      },
-      {
-        "abilityType": "feat",
-        "ability": "Knife Trick",
-        "abilityIdentity": "swse.feat.knife_trick",
-        "canonicalIdentityAvailable": true,
-        "ruleType": "ATTACK_OPTION",
-        "field": "requiresWeaponText",
-        "scope": [
-          "knife",
-          "dagger",
-          "blade",
-          "concealed"
-        ],
-        "mechanic": "ATTACK_OPTION",
-        "group": "B",
-        "why": "the printed scope is a concealed weapon (knife/dagger/blade are kind words); there is no structured concealability selector, so only the exact Knife identity matches -> DATA_COMPLETENESS",
-        "canonicalWeapons": {
-          "before": 15,
-          "after": 1,
-          "lost": [
-            "unmapped::Datadagger",
-            "unmapped::Dire Vibroblade",
-            "unmapped::Double Vibroblade",
-            "unmapped::Double-Bladed Sword",
-            "unmapped::Felucian Skullblade",
-            "unmapped::Fire Blade",
-            "unmapped::Survival Knife",
-            "unmapped::Tehkla Blade",
-            "unmapped::Vibroblade, Double",
-            "weapon-concealed-dart-launcher",
-            "weapon-discblade",
-            "weapon-vibroblade",
-            "weapon-vibrodagger",
-            "weapon-wookiee-ryyk-blade"
-          ],
-          "gained": []
         }
       },
       {

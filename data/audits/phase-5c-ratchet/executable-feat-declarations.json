@@ -1335,6 +1335,118 @@
       "certifiedIn": "B3a-owner (HP-Q3)",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "K'thri Training",
+      "canonicalId": "b00e0a883da4edda",
+      "carrier": "rules",
+      "selector": {
+        "option": "kthriSwiftUnarmedAttack"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "The swift-action unarmed attack deals base unarmed damage only, with no Strength or heroic-level bonus (suppressDamageAbilityAndLevel / damageMode baseOnly); offered only for unarmed attacks (Galaxy at War p.27)",
+      "scope": "PARTIAL: the swift-action expenditure is tracked by the player/GM (owner HP-Q4, 2026-12-07) and the once-per-round limit likewise (owner HP-Q3); both stay declared (actionCost swift, oncePer round) and nothing enforces them. The light/no-armor requirement is confirmed at the table. The once-per-encounter half damage on a miss is a separate manual effect (riderRules).",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B4-owner (HP-Q4)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Fast Surge",
+      "canonicalId": "05d8053002347946",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "ACTION_COST"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "In combat, Second Wind no longer requires an available swift action (freeAction; SecondWindRules.canUseSecondWind) (Rebellion Era Campaign Guide p.29)",
+      "scope": "PARTIAL: \"on your turn\" is trackable timing, player/GM-tracked (owner rules-coverage policy 2026-12-07). The system spends no action for Second Wind, so the free-action expenditure itself is table-tracked.",
+      "test": "feat-b4-second-wind-family.test.mjs",
+      "certifiedIn": "B4a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    },
+    {
+      "feat": "Vitality Surge",
+      "canonicalId": "a12f6fd51e121a30",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "ALLOW_ABOVE_HALF_HP"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "Second Wind is allowed above one-half maximum HP; healing still capped at maximum HP (Rebellion Era Campaign Guide p.30)",
+      "scope": "COMPLETE for the printed benefit.",
+      "test": "feat-b4-second-wind-family.test.mjs",
+      "certifiedIn": "B4a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    },
+    {
+      "feat": "Unstoppable Combatant",
+      "canonicalId": "fa8a56961708bbdc",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "IGNORE_ENCOUNTER_CAP"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "Second Wind may be caught more than once in the same encounter (ignoreEncounterCap); daily uses still apply (Rebellion Era Campaign Guide p.30)",
+      "scope": "COMPLETE for the printed benefit.",
+      "test": "feat-b4-second-wind-family.test.mjs",
+      "certifiedIn": "B4a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    },
+    {
+      "feat": "Recovering Surge",
+      "canonicalId": "5ba03b04f0f1c7d7",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "CONDITION_RECOVERY_ON_USE"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "Each Second Wind also moves +1 step on the condition track, never past the top (Rebellion Era Campaign Guide p.30)",
+      "scope": "COMPLETE for the printed benefit (the Improved Second Wind house rule adds its own step separately).",
+      "test": "feat-b4-second-wind-family.test.mjs",
+      "certifiedIn": "B4a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    },
+    {
+      "feat": "Resurgent Vitality",
+      "canonicalId": "47f21e32233bb910",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "EXTRA_HEALING_CON_MOD_MULTIPLIER"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "Second Wind heals additional HP equal to twice the Constitution bonus, minimum 2 (Rebellion Era Campaign Guide p.35)",
+      "scope": "COMPLETE for the printed benefit as stated by the certified canonical rules shape (the player-facing description is summary-only).",
+      "test": "feat-b4-second-wind-family.test.mjs",
+      "certifiedIn": "B4a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    },
+    {
+      "feat": "Forceful Recovery",
+      "canonicalId": "627b92fefdc552d2",
+      "carrier": "resourceRules.secondWind",
+      "selector": {
+        "type": "REGAIN_FORCE_POWER_ON_USE"
+      },
+      "contract": "resource.secondWind",
+      "consumer": "resource.secondWind",
+      "expected": "Each Second Wind records a pending Forceful Recovery, which the Force tab presents with the expended powers to recover (Galaxy of Intrigue p.27)",
+      "scope": "PARTIAL offline: the player's choice and the recovery button (MetaResourceFeatResolver.recoverForcefulRecoveryPower via the Force tab) need the live sheet.",
+      "test": "feat-b4-second-wind-family.test.mjs",
+      "certifiedIn": "B4a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
     }
   ]
 }

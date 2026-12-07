@@ -23,7 +23,7 @@ for (const r of m.rows) {
     if (e.resolution.category !== 'MANUAL_RESOLUTION') assert.ok(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED'].includes(e.status), `${r.name} ${e.key}: automated/declared only with registry certification`);
   }
   if (cv.rulesCoverage === 'COMPLETE_MANUAL') assert.ok(cv.effects.every((e) => e.resolution.category === 'MANUAL_RESOLUTION'));
-  if (cv.rulesCoverage === 'COMPLETE_AUTO') assert.ok(cv.effects.every((e) => e.resolution.category === 'AUTOMATED'));
+  if (cv.rulesCoverage === 'COMPLETE_AUTO') assert.ok(cv.effects.every((e) => e.resolution.category === 'AUTOMATED' && !e.resolution.remainder), `${r.name}: COMPLETE_AUTO has only fully automated effects (no manual remainder)`);
 }
 assert.equal(complete, m.summary.convergence.rulesCoverageComplete, 'summary count matches the rows');
 // A manual effect missing any standard is not accepted.

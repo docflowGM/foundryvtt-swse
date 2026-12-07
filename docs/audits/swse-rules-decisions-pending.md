@@ -4907,3 +4907,95 @@ action-economy implications be checked before this becomes an implementation rul
     `tests/feat-manual-resolution-standards.test.mjs`: no numeric field the resolver applies, and on-hit effects produce zero executable
     plans.
 - **No SWSE rule was changed or interpreted by this record.**
+
+## Resolution records — Phase 5C Rules Coverage Review (owner decisions 2026-12-07; all entries above preserved unchanged)
+
+### AUD-RQ-FEA-010 — RESOLVED (owner ruling, explicit interpretation)
+- **Decision (project owner, 2026-12-07):** Crush and Throw use ordinary unarmed attack damage, including the normal one-half heroic level
+  contribution, from the canonical heroic-level authority and the existing unarmed damage calculation.
+  - Crush keeps its comparison with claw damage. Throw keeps its specific maneuver consequences.
+  - No duplicate half-level contribution.
+- **Basis recorded by the owner:**
+  - This is an explicit interpretation of the Core Rulebook damage and grapple provisions, not a printed sequence.
+  - The general melee damage formula includes one-half heroic level, and unarmed attacks are melee attacks.
+  - Crush and Throw refer to unarmed damage.
+- **Implementation authority:** the general architectural workstream. The grapple damage path, `SWSEGrappling._rollAndApplyGrappleDamage`
+  in `scripts/combat/systems/grappling-system.js`, is protected, and the feat workstream did not change it.
+- **Feat-workstream record:**
+  - ECG-020 part E: failure-first spec `tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs`, guarded by
+    `tests/feat-ecg020-spec-is-failure-first.test.mjs`.
+  - Crush and Throw review entries updated.
+- **Implementing commit:** (feat-workstream record only; the protected change is pending in the general workstream).
+
+### AUD-RQ-FEA-011 — RESOLVED (owner ruling)
+- **Decision (project owner, 2026-12-07):** for Pinpoint Accuracy (Scavenger's Guide to Droids p.24), the full Benefit is authoritative
+  over the abbreviated summary table.
+  - When Aiming Accuracy is used, the damaged target cannot take the Recover action until the end of its next turn.
+  - No automatic -1 condition-track step is added because of the table.
+- **Discrepancy preserved:** the canonical record keeps SOURCE_INTERNAL_CONFLICT, and this register keeps the original question.
+- **Implementation:**
+  - The Recover restriction is MANUAL_RESOLUTION; the owner approved manual tracking where no V2 authority applies it correctly.
+  - A dormant Recover-block path (`damage-resolution-engine.js`, `condition-track-feat-actions.js`) implements the same Benefit reading,
+    but the shipped record never reaches it: the carrier is absent and its normalization hook is unregistered.
+  - That path is recorded as an automation candidate. Nothing applies a condition-track step.
+- **Implementing commit:** the Phase 5C commit that records this entry.
+
+### HP-Q3 coverage of attack-of-opportunity capacity (Combat Reflexes) — CONFIRMED (owner, 2026-12-07)
+- The player/GM tracks the number of attacks of opportunity available per round and determines whether an attack is provoked.
+- Combat Reflexes (Core p.83) grants additional attacks of opportunity by the printed Dexterity-modifier rule and permits them while
+  flat-footed.
+- No automatic counter is required for Phase 5C. The printed restrictions are preserved, and the review states that the number is not
+  automatically enforced.
+
+### HP-Q4 — K'thri Training action expenditure — RESOLVED (owner, 2026-12-07)
+- **Decision:** player/GM tracking of the swift-action expenditure and usage limits is permitted. The action expenditure must be
+  declared accurately; no automatic action tracker is required.
+- **Owner source verification:** the printed rule is in Galaxy at War p.27:
+  - once per round, a swift-action unarmed attack with no Strength or heroic-level damage additions;
+  - once per encounter, half damage on a missed unarmed attack;
+  - light or no armor required;
+  - a reference to K'thri Expertise.
+- **Implementation:**
+  - The player-facing benefit, special, source and page are reconciled.
+  - Layer B accepts `actionCost` only as a player/GM-tracked action expenditure with an HP-Q4 citation.
+  - Registry entry B4-owner.
+  - The half damage on a miss is MANUAL_RESOLUTION (roll the normal damage of that attack, deal half, round down).
+  - K'thri Expertise (a talent) is not implemented or modified.
+
+### Knife Trick — printed source verified; manual resolution approved (owner, 2026-12-07)
+- **Source:** the owner located the printed feat in Scum and Villainy p.23 and the official errata.
+  - Prerequisites: Lightning Draw and trained Stealth.
+  - Benefit: draw a successfully concealed weapon when making an attack of opportunity.
+  - Errata: a concealed weapon lets its owner threaten squares as though armed with a melee weapon, and states the consequence of not
+    drawing it.
+  - Qualification is successful concealment, not weapon-name keywords.
+- **Data reconciliation:** the declaration's `requiresWeaponText` knife/dagger/blade/concealed gate was removed. It withheld the benefit
+  from successfully concealed weapons of other names. Both effects are MANUAL_RESOLUTION.
+- **Prerequisite discrepancy (recorded for the prerequisite census, not changed here):**
+  - The record lists "Lightning Draw, Quick Draw, Trained in Stealth"; the printed prerequisite is Lightning Draw and trained Stealth
+    (Quick Draw is inherited through Lightning Draw).
+  - `prerequisitesStructured` carries only the Stealth condition.
+
+### ECG-019 Riflemaster single application — RESOLVED for the tested states (owner, 2026-12-07)
+- The pack-state and hook-normalized-state tests establish one damage die-size step in each lifecycle state, including a die below the
+  cap that would reveal double application. The suspected duplicate application is closed for those states.
+- The dual representation stays DATA_MIGRATION_REQUIRED until a canonical migration is designed and tested; no emergency migration.
+- Riflemaster's other effects remain independently classified.
+
+## AUD-RQ-FEA-012 — Resurgence: Benefit (move action) vs summary table (swift action) (Scum and Villainy) (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-012 · **Rules domain:** feats / Second Wind · **Feature:** Resurgence (canonical `005e922d0430d86b`, Scum and
+  Villainy p.24)
+- **Evidence (canonical census, SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED):** the detailed Benefit gives a move action when you catch
+  your Second Wind, which must be used immediately. The book's summary table instead describes a bonus swift action.
+- **Confirmed behavior:** the feat grants an extra action when you catch a Second Wind, to be used immediately.
+- **Unresolved question:** which action is granted, the move action (Benefit) or the swift action (table)?
+  - The owner's Benefit-over-table rulings name Slammer (AUD-RQ-FEA-009) and Pinpoint Accuracy (AUD-RQ-FEA-011) only, so they are not
+    extended here without the owner's say.
+- **Options:** (a) the Benefit governs (move action); (b) the table governs (swift action). **Recommended ruling:** none.
+- **Implementation impact:**
+  - Current state:
+    - The resolver already follows the Benefit (`grantMoveActionOnUse`).
+    - `applySecondWindImpl` writes `system.actions.moveAction + 1`, which no action-economy reader consumes (pinned in
+      `tests/feat-b4-second-wind-family.test.mjs`).
+  - Once ruled, the action is table-tracked (HP-Q4 class) and Resurgence can be certified as manual or hybrid. Nothing was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

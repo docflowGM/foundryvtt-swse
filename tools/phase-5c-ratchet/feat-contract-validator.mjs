@@ -155,8 +155,12 @@ const ABILITY_BONUS_FIELDS = new Set(['attackAbilityBonus', 'damageAbilityBonus'
 // Owner decision HP-Q3 (2026-12-07): once-per-turn/round/encounter limits are tracked by the player or GM; no automatic enforcement is
 // required. `oncePer` is therefore accepted as a PLAYER/GM-TRACKED LIMIT declaration (never executed by CombatOptionResolver) when it names a
 // known period, and checkRegistry requires a certified entry whose declaration carries it to cite HP-Q3 in its scope, so a manual limit is
-// never presented as automated. Action costs and resource expenditures are NOT covered by HP-Q3 and stay unsupported.
+// never presented as automated. Resource expenditures are NOT covered and stay unsupported.
 export const PLAYER_TRACKED_LIMIT_PERIODS = Object.freeze(['turn', 'round', 'encounter', 'day']);
+// Owner decision HP-Q4 (2026-12-07, K'thri Training): a declared action cost is tracked by the player or GM; no automatic action tracker is
+// required. `actionCost` is accepted as a PLAYER/GM-TRACKED ACTION EXPENDITURE (never executed by CombatOptionResolver) when it names a
+// standard SWSE action type, and checkRegistry requires a certified entry whose declaration carries it to cite HP-Q4 in its scope.
+export const PLAYER_TRACKED_ACTION_COSTS = Object.freeze(['free', 'swift', 'move', 'standard', 'fullRound', 'reaction']);
 const ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 function abilityBonusProblems(k, v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return [`field "${k}" must be an object {ability, multiplier, minimum} (read as one by CombatOptionResolver)`];
@@ -210,6 +214,7 @@ export function validateDeclaration(C, contract, decl) {
     const allowed = new Set([...C.attackOptionFields, 'type', ...DISPLAY_FIELDS]);
     for (const [k, v] of Object.entries(decl)) {
       if (k === 'oncePer') { if (!PLAYER_TRACKED_LIMIT_PERIODS.includes(v)) problems.push(`field "oncePer" "${v}" is not a player-tracked limit period (${PLAYER_TRACKED_LIMIT_PERIODS.join('/')})`); continue; }
+      if (k === 'actionCost') { if (!PLAYER_TRACKED_ACTION_COSTS.includes(v)) problems.push(`field "actionCost" "${v}" is not a player-tracked action type (${PLAYER_TRACKED_ACTION_COSTS.join('/')})`); continue; }
       if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by CombatOptionResolver)`);
       else if (NUMERIC_OPTION_FIELDS.has(k) && v !== undefined && !isNum(v)) problems.push(`field "${k}" must be a finite number (non-numeric values are undocumented sentinels)`);
       else if (ABILITY_BONUS_FIELDS.has(k) && v !== undefined) problems.push(...abilityBonusProblems(k, v));
@@ -293,6 +298,7 @@ export function checkRegistry(C, registry, pack, canonical) {
     if (matches.length !== 1) { failures.push(`${label}: expected exactly one generated declaration, found ${matches.length}`); continue; }
     for (const p of validateDeclaration(C, entry.contract, matches[0])) failures.push(`${label}: ${p}`);
     if (matches[0]?.oncePer !== undefined && !/HP-Q3/.test(String(entry.scope ?? ''))) failures.push(`${label}: declaration carries a player/GM-tracked limit (oncePer "${matches[0].oncePer}"); the entry scope must say it is tracked manually (cite HP-Q3)`);
+    if (matches[0]?.actionCost !== undefined && !/HP-Q4/.test(String(entry.scope ?? ''))) failures.push(`${label}: declaration carries a player/GM-tracked action cost (actionCost "${matches[0].actionCost}"); the entry scope must say it is tracked manually (cite HP-Q4)`);
     // Route check: the consumer must be the one that actually reads this record's execution model (no dual or dead routing).
     const sub = record.system?.subType; const model = record.system?.executionModel;
     if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);

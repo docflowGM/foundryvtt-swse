@@ -1749,20 +1749,29 @@
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:kthriSwiftUnarmedAttack": {
-          "status": "ENGINE_CONTRACT_GAP",
           "gaps": [],
-          "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries actionCost \"swift\", which Layer B still rejects (HP-Q3 covers usage limits, not action costs; possible owner question HP-Q4). Once per round is player/GM-tracked (HP-Q3); the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
-          "adjudication": "DECLARED_CONTEXT"
+          "note": "Galaxy at War p.27. Certified offline (registry B4-owner, PARTIAL): base unarmed damage only (suppressDamageAbilityAndLevel / damageMode baseOnly), unarmed attacks only (tests/feat-b2c-attack-option-fields.test.mjs). Owner HP-Q4 (2026-12-07): the declared swift-action cost is player/GM-tracked; Layer B accepts actionCost only with an HP-Q4 citation. Once per round is player/GM-tracked (HP-Q3). The light/no-armor requirement is confirmed at the table. The unarmed-style normalization hook (unarmed-style-feat-normalization-hooks.js) that would restate these rules is not registered, so the pack declaration is the only live carrier.",
+          "adjudication": "DECLARED_CONTEXT",
+          "remainderResolution": {
+            "workflow": "Spend a swift action for this attack, and use it at most once per round; track both yourself. Use it only while wearing light armor or no armor. Choose one enemy within your reach.",
+            "authorizedBy": "Owner HP-Q4 decision 2026-12-07 (action expenditure player/GM-tracked); Owner HP-Q3 decision 2026-12-07 (once per round)",
+            "noFalseAutomation": "The option does not spend an action, count uses or check armor, and its summary says the player/GM tracks them (actionCost and oncePer are unread by CombatOptionResolver).",
+            "noConflictingCode": "No action tracker or usage counter reads actionCost/oncePer for this option (grep 2026-12-07); the unregistered unarmed-style hook adds nothing at runtime.",
+            "sourceVerification": "Owner-verified Galaxy at War p.27 (Phase 5C Rules Coverage Review 2026-12-07): swift-action unarmed attack once per round with no Strength or heroic-level damage; once per encounter half damage on a missed unarmed attack; light or no armor; Special references the K'thri Expertise talent. The player-facing benefit, special, source and page were reconciled to it 2026-12-07 (canonical status DESCRIPTION_INCOMPLETE_SUMMARY_ONLY predates that verification)."
+          }
         },
         "riderRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-014"
-          ],
-          "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence (still needs an executor) plus a once-per-encounter limit that is player/GM-tracked (HP-Q3). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner HP-Q4 decision 2026-12-07 (K'thri Training may be completed through player/GM tracking provided numerical consequences are handled correctly); Owner HP-Q3 decision 2026-12-07 (once per encounter)",
+          "note": "Galaxy at War p.27. HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07); the hit/miss outcome and the damage roll stay at the table. Previously ECG-014: withdrawn as a blocker for this feat under the rules-coverage policy (the half-damage procedure is a table calculation on a normal damage roll, with nothing in code computing a different number).",
+          "workflow": "Once per encounter, when one of your unarmed attacks misses, roll that attack's damage normally and deal half of it to the target (round down). Track the once-per-encounter use yourself. Light armor or no armor is required.",
+          "noFalseAutomation": "Nothing presents miss damage as applied: the rider has no reader and the attack card offers no automatic half-damage application for it.",
+          "noConflictingCode": "No miss-damage handler reads this rider (the area-attack halfDamageOnMiss path in attacks.js keys on area shape, not on this feat).",
+          "sourceVerification": "Owner-verified Galaxy at War p.27 (Phase 5C Rules Coverage Review 2026-12-07): swift-action unarmed attack once per round with no Strength or heroic-level damage; once per encounter half damage on a missed unarmed attack; light or no armor; Special references the K'thri Expertise talent. The player-facing benefit, special, source and page were reconciled to it 2026-12-07 (canonical status DESCRIPTION_INCOMPLETE_SUMMARY_ONLY predates that verification)."
         }
       },
-      "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q4 (declared action costs); damage-on-miss contract. K'thri Expertise undeclared."
+      "nextAction": "FOUNDRY_TEST: attack dialog (swift attack option). K'thri Expertise is a talent (not this workstream)."
     },
     "3a847230d573a623": {
       "name": "Melee Defense",
@@ -1952,15 +1961,27 @@
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:knifeTrick": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. HP-D2 approves manual resolution, but the owner requires the complete Knife Trick text to be verified against the printed Scum and Villainy page before the workflow is certified. The printed page is not available in this repository or the local research (searched 2026-12-07), so no workflow is certified; status is unchanged. Draft instruction from the canonical (errata-applied) text, NOT certified: with a concealed weapon you threaten squares as if armed with a melee weapon; when you can make an attack of opportunity you may draw a successfully concealed weapon and make a single attack with it; if you do not draw it you cannot make the attack of opportunity unless otherwise able."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner HP-D2 decision 2026-12-07 (manual resolution); owner approval of manual resolution after printed-source verification (Phase 5C Rules Coverage Review 2026-12-07)",
+          "note": "Scum and Villainy p.23 (errata applied). DATA RECONCILED 2026-12-07: the declaration's requiresWeaponText knife/dagger/blade/concealed gate keyed the option on weapon names, which the errata does not support (qualification is successful concealment); it was removed so the option no longer withholds the benefit from a successfully concealed weapon of another name. Concealment is confirmed at the table (Stealth). Prerequisite note for the prerequisite census (not changed here): the record lists Lightning Draw, Quick Draw, Trained in Stealth; the printed prerequisite is Lightning Draw and trained Stealth (Quick Draw inherited through Lightning Draw), and prerequisitesStructured carries only the Stealth condition.",
+          "workflow": "When you can make an attack of opportunity, you may draw a weapon you have successfully concealed on your person and make a single attack against the target with it. If you choose not to draw the concealed weapon and attack with it, you cannot make the attack of opportunity unless you would otherwise normally be able to do so.",
+          "noFalseAutomation": "The option is passive and offered only in an attack-of-opportunity context; it declares no numeric field and changes no attack or damage number (tests/feat-manual-resolution-standards.test.mjs). Drawing the weapon is not automated.",
+          "noConflictingCode": "The weapon-name gate that contradicted the errata was removed; no other handler reads knifeTrick (grep 2026-12-07).",
+          "sourceVerification": "Owner-verified Scum and Villainy p.23 with official errata (Phase 5C Rules Coverage Review 2026-12-07). Canonical status CANONICAL_ERRATA_APPLIED."
         },
         "rules:THREATEN_WITH_CONCEALED_WEAPON:-": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. HP-D2 manual resolution approved; workflow certification waits for printed-source verification (see knifeTrick)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner HP-D2 decision 2026-12-07 (manual resolution); owner approval of manual resolution after printed-source verification (Phase 5C Rules Coverage Review 2026-12-07)",
+          "note": "Errata clause. No reader (grep 2026-12-07); threatened squares are a table determination in this system (AoO provocation is table-confirmed under the Hybrid Tabletop Adjudication Policy).",
+          "workflow": "If you have a concealed weapon, you threaten squares as though armed with a melee weapon.",
+          "noFalseAutomation": "No threat-area code reads this rule, and nothing claims to apply it.",
+          "noConflictingCode": "No threatened-square computation exists that would contradict the errata (grep 2026-12-07).",
+          "sourceVerification": "Owner-verified Scum and Villainy p.23 with official errata (Phase 5C Rules Coverage Review 2026-12-07). Canonical status CANONICAL_ERRATA_APPLIED."
         }
       },
-      "nextAction": "Owner/printed-source verification of Scum and Villainy p.23 (complete text), then certify the HP-D2 workflow."
+      "nextAction": "Accepted MANUAL_RESOLUTION (owner, 2026-12-07). Prerequisite text reconciliation belongs to the prerequisite census."
     },
     "4330126d10dccd71": {
       "name": "Maniacal Charge",
@@ -2001,7 +2022,7 @@
           "gaps": [
             "ECG-019"
           ],
-          "note": "CORRECTED 2026-12-07 (ECG-019 part E correction note): the Riflemaster hook REPLACES the pack rules on a hook-normalized actor, so each real actor state carries exactly one die-size step (tests/feat-b3a-weapon-rules.test.mjs, both states). The earlier \"latent duplicate\" reading appended the hook rules to the pack rules, which no production path does. Remaining work is the dual representation (pack vs hook), not double application. The both-state test pins single application below the d12 cap (a d8 in scope rolls 3d10, not 3d12); whether this closes the owner's ECG-019 single-application condition for Riflemaster is reported for owner confirmation, not self-approved."
+          "note": "Owner decision 2026-12-07 (Phase 5C Rules Coverage Review): the pack-state and hook-normalized-state tests (tests/feat-b3a-weapon-rules.test.mjs, d8 below the d12 cap) establish one die-size step in each lifecycle state; the previously suspected duplicate application is RESOLVED for those states. The dual representation (pack vs hook) stays DATA_MIGRATION_REQUIRED until a canonical migration is designed and tested; no emergency migration. Other Riflemaster effects are classified independently."
         },
         "hook:EFFECTIVE_WEAPON_SIZE:-": {
           "status": "ENGINE_CONTRACT_GAP",
@@ -2222,7 +2243,7 @@
             "AUD-RQ-FEA-010"
           ],
           "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
-          "note": "Core p.88. EXECUTES in part through SWSEGrappling.throwGrappledOpponent (identity-gated): one bludgeoning damage application and the grapple is released. DEFECT: the target is not set Prone (ECG-020 part B, failure-first spec). The damage amount (die + Str, no half level) is AUD-RQ-FEA-010. The engine runs Throw as its own opposed maneuver; the print makes it a rider of a successful Trip, which has the same opposed check, so no numeric difference was found. The pack GRAPPLE_RIDER is unread."
+          "note": "Core p.88. EXECUTES in part through SWSEGrappling.throwGrappledOpponent (identity-gated): one bludgeoning damage application and the grapple is released. DEFECT: the target is not set Prone (ECG-020 part B, failure-first spec). DEFECT: damage is die + Str with no half heroic level; owner ruling AUD-RQ-FEA-010 (2026-12-07) requires ordinary unarmed damage including one-half heroic level once (ECG-020 part E, failure-first spec tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs; general workstream implements). The engine runs Throw as its own opposed maneuver; the print makes it a rider of a successful Trip, which has the same opposed check, so no numeric difference was found. The pack GRAPPLE_RIDER is unread."
         },
         "manual:throwLandingSquare": {
           "extra": true,
@@ -2235,7 +2256,7 @@
           "noConflictingCode": "No handler moves the token. (The missing Prone is ECG-020 part B, a separate effect.)"
         }
       },
-      "nextAction": "ECG-020 part B; AUD-RQ-FEA-010."
+      "nextAction": "ECG-020 part B; ECG-020 part E (AUD-RQ-FEA-010 ruled)."
     },
     "7bc21d4a74b95be5": {
       "name": "Crush",
@@ -2250,10 +2271,10 @@
             "AUD-RQ-FEA-010"
           ],
           "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
-          "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). Damage amount (die + Str, no half level) is AUD-RQ-FEA-010. \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread."
+          "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). DEFECT: damage is die + Str with no half heroic level; owner ruling AUD-RQ-FEA-010 (2026-12-07) requires ordinary unarmed damage including one-half heroic level once (ECG-020 part E, failure-first spec tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs; general workstream implements). \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread."
         }
       },
-      "nextAction": "ECG-020 part D; AUD-RQ-FEA-010."
+      "nextAction": "ECG-020 part D; ECG-020 part E (AUD-RQ-FEA-010 ruled)."
     },
     "fc1e5f0a2367debb": {
       "name": "Bantha Rush",
@@ -2405,39 +2426,176 @@
         "hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-": {
           "status": "MANUAL_RESOLUTION",
           "adjudication": "MANUAL_RESOLUTION",
-          "authorizedBy": "Owner HP-Q3 decision 2026-12-07 (docs/audits/phase-5c-engine-contract-gaps.md, resolution records): per-turn/round/encounter limits are player/GM-tracked; Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (AoO provocation is table-confirmed)",
-          "note": "Core p.83 (text matches). The AoO action is manual/guided in this system (core-combat-reaction-runtime-patches.js action text). CoreCombatReactionFeatActions.getAttacksOfOpportunityPerRound (1 + Dex, min 1) and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07); nothing enforces either count. Recorded under HP-Q3 (per-round count) for owner correction; see HP-D3 note.",
-          "workflow": "You may make additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself.",
+          "authorizedBy": "Owner HP-Q3 decision 2026-12-07, confirmed for attack-of-opportunity capacity in the Phase 5C Rules Coverage Review 2026-12-07 (player/GM tracks the number of AoOs per round and whether an attack is provoked); Owner Hybrid Tabletop Adjudication Policy 2026-12-05",
+          "note": "Core p.83 (text matches). The AoO action is manual/guided in this system (core-combat-reaction-runtime-patches.js action text). CoreCombatReactionFeatActions.getAttacksOfOpportunityPerRound (1 + Dex, min 1) and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07); the number is NOT automatically enforced (owner: no dedicated counter required for Phase 5C).",
+          "workflow": "You may make a number of additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself; the system does not enforce it.",
           "noFalseAutomation": "The AoO action text states the Combat Reflexes rule as guidance; it applies nothing. getAttacksOfOpportunityPerRound and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07).",
           "noConflictingCode": "No AoO counter enforces a different limit, so the table count is not overridden (grep 2026-12-07)."
         },
         "reactionRules": {
-          "status": "DATA_MIGRATION_REQUIRED",
-          "note": "Pack ATTACKS_OF_OPPORTUNITY_PER_ROUND_BONUS has no reader; duplicate representation of the hook rule (AUD-RQ-FEA-003)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner HP-Q3 decision 2026-12-07, confirmed for attack-of-opportunity capacity in the Phase 5C Rules Coverage Review 2026-12-07 (player/GM tracks the number of AoOs per round and whether an attack is provoked); Owner Hybrid Tabletop Adjudication Policy 2026-12-05",
+          "note": "Pack ATTACKS_OF_OPPORTUNITY_PER_ROUND_BONUS has no reader: a duplicate representation of the same benefit (AUD-RQ-FEA-003), retained as cleanup, not a rules gap. Unlike Riflemaster's dual representation (both execute), this carrier executes nothing, so the manual workflow governs both.",
+          "workflow": "You may make a number of additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself; the system does not enforce it.",
+          "noFalseAutomation": "The carrier has no reader and applies nothing.",
+          "noConflictingCode": "No AoO counter reads it or enforces a different limit (grep 2026-12-07)."
         }
       },
-      "nextAction": "Owner confirmation that HP-Q3 covers AoO capacity."
+      "nextAction": "Accepted MANUAL_RESOLUTION (HP-Q3 confirmed). Cleanup: retire the unread pack carrier in a canonical migration."
     },
     "47c92eae6c1a0b84": {
       "name": "Pinpoint Accuracy",
       "family": "rider-effect",
       "effects": {
         "rules:RIDER_EFFECT:-": {
-          "status": "RULES_DECISION_REQUIRED",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "rules": [
             "AUD-RQ-FEA-011"
           ],
-          "note": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT (Benefit: target cannot Recover; summary table: -1 condition step). RIDER_EFFECT has no reader."
+          "authorizedBy": "Owner ruling AUD-RQ-FEA-011 2026-12-07 (the full Benefit governs; no condition-track step from the summary table); manual tracking of the Recover restriction approved where no V2 authority applies it correctly",
+          "note": "RIDER_EFFECT has no reader. Automation candidate (not a blocker): route the Benefit to the existing Recover-block path (carrier migration plus proof that Aiming Accuracy context reaches damage application, and a turn-accurate expiry; the dormant flag expires by round).",
+          "workflow": "When you use Aiming Accuracy and damage the target, the target cannot take the Recover action until the end of its next turn. Track this yourself. Do not move the target down the condition track because of this feat.",
+          "noFalseAutomation": "The rider applies nothing and nothing presents the Recover restriction as enforced for this record.",
+          "noConflictingCode": "No code applies a condition-track step for this feat (grep 2026-12-07). A dormant Recover-block path implements the same Benefit reading and is not reached: damage-resolution-engine.js reads resourceRules.conditionTrack PREVENT_TARGET_RECOVER_AFTER_AIMING_ACCURACY_DAMAGE (the shipped record does not carry it; condition-track-feat-normalization-hooks.js, which would add it, is not registered), and no production caller is shown to put Aiming Accuracy context on the damage options. condition-track-feat-actions.js blocks Recover only when that flag is set.",
+          "sourceVerification": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT resolved by owner ruling AUD-RQ-FEA-011 (2026-12-07): the full Benefit governs; the discrepancy is preserved in the canonical record and the register."
         },
         "hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock": {
-          "status": "RULES_DECISION_REQUIRED",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "rules": [
             "AUD-RQ-FEA-011"
           ],
-          "note": "Benefit reading, collected by getAimingAccuracyDamageRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07). Nothing executes either reading."
+          "authorizedBy": "Owner ruling AUD-RQ-FEA-011 2026-12-07 (the full Benefit governs; no condition-track step from the summary table); manual tracking of the Recover restriction approved where no V2 authority applies it correctly",
+          "note": "Hook-normalized state (DroidCombatFeatNormalization). Benefit reading, collected by getAimingAccuracyDamageRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07). Same manual workflow as the pack rider.",
+          "workflow": "When you use Aiming Accuracy and damage the target, the target cannot take the Recover action until the end of its next turn. Track this yourself. Do not move the target down the condition track because of this feat.",
+          "noFalseAutomation": "getAimingAccuracyDamageRiders has no call site, so the hook rule applies nothing.",
+          "noConflictingCode": "No code applies a condition-track step for this feat (grep 2026-12-07). A dormant Recover-block path implements the same Benefit reading and is not reached: damage-resolution-engine.js reads resourceRules.conditionTrack PREVENT_TARGET_RECOVER_AFTER_AIMING_ACCURACY_DAMAGE (the shipped record does not carry it; condition-track-feat-normalization-hooks.js, which would add it, is not registered), and no production caller is shown to put Aiming Accuracy context on the damage options. condition-track-feat-actions.js blocks Recover only when that flag is set.",
+          "sourceVerification": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT resolved by owner ruling AUD-RQ-FEA-011 (2026-12-07): the full Benefit governs; the discrepancy is preserved in the canonical record and the register."
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-011."
+      "nextAction": "Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-011). Automation candidate: existing Recover-block path (see note)."
+    },
+    "05d8053002347946": {
+      "name": "Fast Surge",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:ACTION_COST": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Rebellion Era Campaign Guide p.29 (text matches). Certified (registry B4a): freeAction removes the swift-action availability gate in SecondWindRules.canUseSecondWind.",
+          "remainderResolution": {
+            "workflow": "Catch your Second Wind as a free action on your turn; track the timing yourself.",
+            "authorizedBy": "Owner rules-coverage policy 2026-12-07 (trackable timing is player/GM-tracked; CLAUDE.md)",
+            "noFalseAutomation": "The system spends no action for Second Wind with or without the feat, and claims no turn check.",
+            "noConflictingCode": "No action tracker consumes an action for Second Wind (applySecondWindImpl writes HP, uses and condition only)."
+          }
+        }
+      },
+      "nextAction": "FOUNDRY_TEST"
+    },
+    "a12f6fd51e121a30": {
+      "name": "Vitality Surge",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:ALLOW_ABOVE_HALF_HP": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Rebellion Era Campaign Guide p.30 (text matches). Certified (registry B4a) through ActorEngine.applySecondWind / SecondWindRules (feat-b4-second-wind-family.test.mjs)."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST"
+    },
+    "fa8a56961708bbdc": {
+      "name": "Unstoppable Combatant",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:IGNORE_ENCOUNTER_CAP": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Rebellion Era Campaign Guide p.30 (text matches). Certified (registry B4a) through ActorEngine.applySecondWind / SecondWindRules (feat-b4-second-wind-family.test.mjs)."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST"
+    },
+    "5ba03b04f0f1c7d7": {
+      "name": "Recovering Surge",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:CONDITION_RECOVERY_ON_USE": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Rebellion Era Campaign Guide p.30 (text matches). Certified (registry B4a) through ActorEngine.applySecondWind / SecondWindRules (feat-b4-second-wind-family.test.mjs)."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST"
+    },
+    "47f21e32233bb910": {
+      "name": "Resurgent Vitality",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Rebellion Era Campaign Guide p.35. Certified (registry B4a): extra healing max(2, 2 x Con modifier) added in applySecondWindImpl (feat-b4-second-wind-family.test.mjs). The live SpeciesOriginFeatNormalization hook writes speciesOriginRules metadata only and leaves resourceRules.secondWind untouched. Latent legacy-only discrepancy (not reachable for pack items, which carry resourceRules): hp-recompute-hooks.js resourceRulePatchForFeat would stamp multiplier 1 / minimum 0 on a bare legacy item. Canonical description is summary-only; the expected values are the certified canonical rules shape."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values."
+    },
+    "627b92fefdc552d2": {
+      "name": "Forceful Recovery",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE": {
+          "gaps": [],
+          "adjudication": "AUTO",
+          "note": "Galaxy of Intrigue p.27 (text matches). Certified offline (registry B4a, PARTIAL): applySecondWindImpl records forcefulRecoveryPending; the Force tab (concept-context.js, force-tab.hbs) lists expended powers and recovers the chosen one through MetaResourceFeatResolver.recoverForcefulRecoveryPower. The power choice is the player's (declared at the table, presented by the sheet)."
+        }
+      },
+      "nextAction": "FOUNDRY_TEST: Force tab recovery after a Second Wind."
+    },
+    "005e922d0430d86b": {
+      "name": "Resurgence",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-012"
+          ],
+          "note": "Scum and Villainy p.24, SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED: the detailed Benefit grants a move action that must be used immediately; the book's table summarizes it as a bonus swift action. The resolver follows the Benefit (grantMoveActionOnUse) and applySecondWindImpl writes system.actions.moveAction + 1, a field no action-economy reader consumes (grep 2026-12-07; pinned in the test). The owner's Benefit-over-table rulings (AUD-RQ-FEA-009 Slammer, AUD-RQ-FEA-011 Pinpoint Accuracy) name those feats only, so this one is asked separately. Once ruled, the action itself is table-tracked (HP-Q4 class)."
+        }
+      },
+      "nextAction": "owner: AUD-RQ-FEA-012."
+    },
+    "f401ac70ee67def1": {
+      "name": "Impetuous Move",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-021"
+          ],
+          "note": "Scum and Villainy p.23 (text matches). The rule is read (halfHealingForMovement) and applySecondWindImpl halves the healing when options.impetuousMove is true (tested), but no production caller (character-like-sheet.js, combat-action-bar.js, combat-feature-handlers.js) can pass the selection, so choosing Impetuous Move still heals in full: a calculation consequence with no input (ECG-021 part A). The half-speed move without provoking is positional and table-adjudicated (Hybrid Tabletop Adjudication Policy) once the selection exists."
+        }
+      },
+      "nextAction": "ECG-021 part A (selection input; UI refactor or general workstream)."
+    },
+    "be1346b0cfb5ea78": {
+      "name": "Regenerative Healing",
+      "family": "resource-second-wind",
+      "effects": {
+        "resourceRules.secondWind:DELAYED_HEALING_ON_USE": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-021"
+          ],
+          "note": "Rebellion Era Campaign Guide p.34; canonical description DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (whether the once-per-day delayed healing is optional is not in the local research: owner printed-source verification needed). Execution: applySecondWindImpl still applies the full immediate healing and records delayedSecondWindHealing, which nothing consumes (grep 2026-12-07; pinned in the test), so neither 'no immediate HP' nor '5 HP at the end of each turn' executes (ECG-021 part B). The unregistered second-wind-rider-runtime-patches.js would suppress the healing by replacing ActorEngine.applySecondWind (monkey-patch), so it cannot simply be registered. The live SpeciesOriginFeatNormalization hook writes speciesOriginRules metadata only."
+        }
+      },
+      "nextAction": "Owner source verification (REGC p.34); ECG-021 part B."
     }
   }
 }

@@ -824,43 +824,43 @@
   "feats": 353,
   "convergence": {
    "byFeatStatus": {
-    "CERTIFIED_OFFLINE": 16,
+    "CERTIFIED_OFFLINE": 20,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 52,
-    "DATA_MIGRATION_REQUIRED": 5,
-    "ENGINE_CONTRACT_GAP": 34,
+    "PARTIALLY_CERTIFIED": 55,
+    "DATA_MIGRATION_REQUIRED": 4,
+    "ENGINE_CONTRACT_GAP": 35,
     "RULES_DECISION_REQUIRED": 20,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 2,
-    "MANUAL_RESOLUTION": 15,
-    "UNREVIEWED": 202
+    "AUTOMATABLE_NOT_IMPLEMENTED": 1,
+    "MANUAL_RESOLUTION": 18,
+    "UNREVIEWED": 193
    },
    "byEffectStatus": {
-    "CERTIFIED_OFFLINE": 27,
+    "CERTIFIED_OFFLINE": 31,
     "CORRECTED_AND_TESTED": 8,
-    "PARTIALLY_CERTIFIED": 48,
-    "DATA_MIGRATION_REQUIRED": 7,
+    "PARTIALLY_CERTIFIED": 51,
+    "DATA_MIGRATION_REQUIRED": 6,
     "ENGINE_CONTRACT_GAP": 64,
-    "RULES_DECISION_REQUIRED": 27,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 7,
+    "RULES_DECISION_REQUIRED": 26,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 251
+    "MANUAL_RESOLUTION": 38,
+    "UNREVIEWED": 242
    },
    "rulesCoverage": {
-    "COMPLETE_AUTO": 17,
-    "COMPLETE_HYBRID": 1,
-    "COMPLETE_MANUAL": 9,
+    "COMPLETE_AUTO": 21,
+    "COMPLETE_HYBRID": 3,
+    "COMPLETE_MANUAL": 12,
     "PARTIAL": 64,
     "BLOCKED": 60,
-    "NOT_ASSESSED": 202
+    "NOT_ASSESSED": 193
    },
-   "rulesCoverageComplete": 27,
+   "rulesCoverageComplete": 36,
    "effectResolution": {
-    "AUTOMATED": 28,
-    "DECLARED_CONTEXT": 1,
-    "MANUAL_RESOLUTION": 24,
-    "UNRESOLVED": 168,
-    "NOT_ASSESSED": 251
+    "AUTOMATED": 33,
+    "DECLARED_CONTEXT": 2,
+    "MANUAL_RESOLUTION": 30,
+    "UNRESOLVED": 165,
+    "NOT_ASSESSED": 242
    },
    "manualEffectsFailingStandards": [
     "Deft Charge hook:ATTACK_OPTION:deftCharge: noFalseAutomation/noConflictingCode",
@@ -872,8 +872,8 @@
     "Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
     "Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode"
    ],
-   "reviewedFeats": 154,
-   "unreviewedFeats": 199,
+   "reviewedFeats": 163,
+   "unreviewedFeats": 190,
    "effects": 472,
    "openGaps": [
     "ECG-001",
@@ -892,12 +892,14 @@
     "ECG-017",
     "ECG-018",
     "ECG-019",
-    "ECG-020"
+    "ECG-020",
+    "ECG-021"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
     "AUD-RQ-FEA-010",
-    "AUD-RQ-FEA-011"
+    "AUD-RQ-FEA-011",
+    "AUD-RQ-FEA-012"
    ],
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
@@ -951,7 +953,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 181,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 176
+   "featsWithATestNamingThem": 185
   },
   "paritySplit": {
    "equivalent": 13,
@@ -8021,10 +8023,10 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "reaction-rule",
-    "rulesCoverage": "PARTIAL",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -8033,32 +8035,33 @@
       "key": "hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-",
       "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Core p.83 (text matches). The AoO action is manual/guided in this system (core-combat-reaction-runtime-patches.js action text). CoreCombatReactionFeatActions.getAttacksOfOpportunityPerRound (1 + Dex, min 1) and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07); nothing enforces either count. Recorded under HP-Q3 (per-round count) for owner correction; see HP-D3 note.",
+      "note": "Core p.83 (text matches). The AoO action is manual/guided in this system (core-combat-reaction-runtime-patches.js action text). CoreCombatReactionFeatActions.getAttacksOfOpportunityPerRound (1 + Dex, min 1) and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07); the number is NOT automatically enforced (owner: no dedicated counter required for Phase 5C).",
       "gaps": [],
       "rules": [],
       "adjudication": "MANUAL_RESOLUTION",
-      "workflow": "You may make additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself.",
+      "workflow": "You may make a number of additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself; the system does not enforce it.",
       "resolution": {
        "category": "MANUAL_RESOLUTION"
       }
      },
      {
       "key": "reactionRules",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Pack ATTACKS_OF_OPPORTUNITY_PER_ROUND_BONUS has no reader; duplicate representation of the hook rule (AUD-RQ-FEA-003).",
+      "note": "Pack ATTACKS_OF_OPPORTUNITY_PER_ROUND_BONUS has no reader: a duplicate representation of the same benefit (AUD-RQ-FEA-003), retained as cleanup, not a rules gap. Unlike Riflemaster's dual representation (both execute), this carrier executes nothing, so the manual workflow governs both.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "You may make a number of additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself; the system does not enforce it.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Owner confirmation that HP-Q3 covers AoO capacity.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (HP-Q3 confirmed). Cleanup: retire the unread pack carrier in a canonical migration.",
     "problems": []
    },
    "certification": {
@@ -9729,7 +9732,7 @@
       "key": "rules:GRAPPLE_RIDER:-",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
-      "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). Damage amount (die + Str, no half level) is AUD-RQ-FEA-010. \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread.",
+      "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). DEFECT: damage is die + Str with no half heroic level; owner ruling AUD-RQ-FEA-010 (2026-12-07) requires ordinary unarmed damage including one-half heroic level once (ECG-020 part E, failure-first spec tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs; general workstream implements). \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread.",
       "gaps": [
        "ECG-020"
       ],
@@ -9749,7 +9752,7 @@
      "AUD-RQ-FEA-010"
     ],
     "foundryTestsRequired": [],
-    "nextAction": "ECG-020 part D; AUD-RQ-FEA-010.",
+    "nextAction": "ECG-020 part D; ECG-020 part E (AUD-RQ-FEA-010 ruled).",
     "problems": []
    },
    "certification": {
@@ -16454,28 +16457,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "COMPLETE_HYBRID",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:ACTION_COST",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b4-second-wind-family.test.mjs",
+      "scope": "PARTIAL: \"on your turn\" is trackable timing, player/GM-tracked (owner rules-coverage policy 2026-12-07). The system spends no action for Second Wind, so the free-action expenditure itself is table-tracked.",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED",
+       "remainder": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST",
     "problems": []
    },
    "certification": {
@@ -16493,7 +16503,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -19315,28 +19327,39 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b4-second-wind-family.test.mjs",
+      "scope": "PARTIAL offline: the player's choice and the recovery button (MetaResourceFeatResolver.recoverForcefulRecoveryPower via the Force tab) need the live sheet.",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "acceptedPart": "AUTOMATED",
+       "openItems": [],
+       "remainderStandardsMissing": [
+        "remainderResolution"
+       ]
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST: Force tab recovery after a Second Wind.",
     "problems": []
    },
    "certification": {
@@ -19354,7 +19377,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23083,28 +23108,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Scum and Villainy p.23 (text matches). The rule is read (halfHealingForMovement) and applySecondWindImpl halves the healing when options.impetuousMove is true (tested), but no production caller (character-like-sheet.js, combat-action-bar.js, combat-feature-handlers.js) can pass the selection, so choosing Impetuous Move still heals in full: a calculation consequence with no input (ECG-021 part A). The half-speed move without provoking is positional and table-adjudicated (Hybrid Tabletop Adjudication Policy) once the selection exists.",
+      "gaps": [
+       "ECG-021"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-021"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-021 part A (selection input; UI refactor or general workstream).",
     "problems": []
    },
    "certification": {
@@ -23122,7 +23154,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -27024,48 +27058,48 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_HYBRID",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:kthriSwiftUnarmedAttack",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries actionCost \"swift\", which Layer B still rejects (HP-Q3 covers usage limits, not action costs; possible owner question HP-Q4). Once per round is player/GM-tracked (HP-Q3); the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the swift-action expenditure is tracked by the player/GM (owner HP-Q4, 2026-12-07) and the once-per-round limit likewise (owner HP-Q3); both stay declared (actionCost swift, oncePer round) and nothing enforces them. The light/no-armor requirement is confirmed at the table. The once-per-encounter half damage on a miss is a separate manual effect (riderRules).",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
       "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "category": "DECLARED_CONTEXT",
+       "remainder": "MANUAL_RESOLUTION"
       }
      },
      {
       "key": "riderRules",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence (still needs an executor) plus a once-per-encounter limit that is player/GM-tracked (HP-Q3). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
-      "gaps": [
-       "ECG-014"
-      ],
+      "note": "Galaxy at War p.27. HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07); the hit/miss outcome and the damage roll stay at the table. Previously ECG-014: withdrawn as a blocker for this feat under the rules-coverage policy (the half-damage procedure is a table calculation on a normal damage roll, with nothing in code computing a different number).",
+      "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Once per encounter, when one of your unarmed attacks misses, roll that attack's damage normally and deal half of it to the target (round down). Track the once-per-encounter use yourself. Light armor or no armor is required.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "ENGINE_CONTRACT_GAP"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
-    "gaps": [
-     "ECG-014"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q4 (declared action costs); damage-on-miss contract. K'thri Expertise undeclared.",
+    "foundryTestsRequired": [
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST: attack dialog (swift attack option). K'thri Expertise is a talent (not this workstream).",
     "problems": []
    },
    "certification": {
@@ -27099,7 +27133,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2c-attack-option-fields.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -27341,8 +27376,7 @@
      "fieldsDeclared": [
       "option",
       "control",
-      "requiresOpportunityAttack",
-      "requiresWeaponText"
+      "requiresOpportunityAttack"
      ],
      "fieldsUnreadByContract": []
     }
@@ -27353,43 +27387,45 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_ERRATA_APPLIED",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:THREATEN_WITH_CONCEALED_WEAPON:-",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. HP-D2 manual resolution approved; workflow certification waits for printed-source verification (see knifeTrick).",
+      "note": "Errata clause. No reader (grep 2026-12-07); threatened squares are a table determination in this system (AoO provocation is table-confirmed under the Hybrid Tabletop Adjudication Policy).",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "If you have a concealed weapon, you threaten squares as though armed with a melee weapon.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      },
      {
       "key": "rules:ATTACK_OPTION:knifeTrick",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. HP-D2 approves manual resolution, but the owner requires the complete Knife Trick text to be verified against the printed Scum and Villainy page before the workflow is certified. The printed page is not available in this repository or the local research (searched 2026-12-07), so no workflow is certified; status is unchanged. Draft instruction from the canonical (errata-applied) text, NOT certified: with a concealed weapon you threaten squares as if armed with a melee weapon; when you can make an attack of opportunity you may draw a successfully concealed weapon and make a single attack with it; if you do not draw it you cannot make the attack of opportunity unless otherwise able.",
+      "note": "Scum and Villainy p.23 (errata applied). DATA RECONCILED 2026-12-07: the declaration's requiresWeaponText knife/dagger/blade/concealed gate keyed the option on weapon names, which the errata does not support (qualification is successful concealment); it was removed so the option no longer withholds the benefit from a successfully concealed weapon of another name. Concealment is confirmed at the table (Stealth). Prerequisite note for the prerequisite census (not changed here): the record lists Lightning Draw, Quick Draw, Trained in Stealth; the printed prerequisite is Lightning Draw and trained Stealth (Quick Draw inherited through Lightning Draw), and prerequisitesStructured carries only the Stealth condition.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you can make an attack of opportunity, you may draw a weapon you have successfully concealed on your person and make a single attack against the target with it. If you choose not to draw the concealed weapon and attack with it, you cannot make the attack of opportunity unless you would otherwise normally be able to do so.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Owner/printed-source verification of Scum and Villainy p.23 (complete text), then certify the HP-D2 workflow.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (owner, 2026-12-07). Prerequisite text reconciliation belongs to the prerequisite census.",
     "problems": []
    },
    "certification": {
@@ -27408,7 +27444,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-manual-resolution-standards.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -35020,40 +35058,42 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "RULES_DECISION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "rider-effect",
-    "rulesCoverage": "BLOCKED",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "RULES_DECISION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT (Benefit: target cannot Recover; summary table: -1 condition step). RIDER_EFFECT has no reader.",
+      "note": "RIDER_EFFECT has no reader. Automation candidate (not a blocker): route the Benefit to the existing Recover-block path (carrier migration plus proof that Aiming Accuracy context reaches damage application, and a turn-accurate expiry; the dormant flag expires by round).",
       "gaps": [],
       "rules": [
        "AUD-RQ-FEA-011"
       ],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you use Aiming Accuracy and damage the target, the target cannot take the Recover action until the end of its next turn. Track this yourself. Do not move the target down the condition track because of this feat.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "RULES_DECISION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      },
      {
       "key": "hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock",
-      "status": "RULES_DECISION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Benefit reading, collected by getAimingAccuracyDamageRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07). Nothing executes either reading.",
+      "note": "Hook-normalized state (DroidCombatFeatNormalization). Benefit reading, collected by getAimingAccuracyDamageRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07). Same manual workflow as the pack rider.",
       "gaps": [],
       "rules": [
        "AUD-RQ-FEA-011"
       ],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you use Aiming Accuracy and damage the target, the target cannot take the Recover action until the end of its next turn. Track this yourself. Do not move the target down the condition track because of this feat.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "RULES_DECISION_REQUIRED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -35062,7 +35102,7 @@
      "AUD-RQ-FEA-011"
     ],
     "foundryTestsRequired": [],
-    "nextAction": "owner: AUD-RQ-FEA-011.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-011). Automation candidate: existing Recover-block path (see note).",
     "problems": []
    },
    "certification": {
@@ -38742,28 +38782,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:CONDITION_RECOVERY_ON_USE",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4-second-wind-family.test.mjs",
+      "scope": "COMPLETE for the printed benefit (the Improved Second Wind house rule adds its own step separately).",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST",
     "problems": []
    },
    "certification": {
@@ -38781,7 +38827,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -38963,28 +39011,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:DELAYED_HEALING_ON_USE",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Rebellion Era Campaign Guide p.34; canonical description DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (whether the once-per-day delayed healing is optional is not in the local research: owner printed-source verification needed). Execution: applySecondWindImpl still applies the full immediate healing and records delayedSecondWindHealing, which nothing consumes (grep 2026-12-07; pinned in the test), so neither 'no immediate HP' nor '5 HP at the end of each turn' executes (ECG-021 part B). The unregistered second-wind-rider-runtime-patches.js would suppress the healing by replacing ActorEngine.applySecondWind (monkey-patch), so it cannot simply be registered. The live SpeciesOriginFeatNormalization hook writes speciesOriginRules metadata only.",
+      "gaps": [
+       "ECG-021"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-021"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Owner source verification (REGC p.34); ECG-021 part B.",
     "problems": []
    },
    "certification": {
@@ -39002,7 +39057,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -39565,28 +39622,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Scum and Villainy p.24, SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED: the detailed Benefit grants a move action that must be used immediately; the book's table summarizes it as a bonus swift action. The resolver follows the Benefit (grantMoveActionOnUse) and applySecondWindImpl writes system.actions.moveAction + 1, a field no action-economy reader consumes (grep 2026-12-07; pinned in the test). The owner's Benefit-over-table rulings (AUD-RQ-FEA-009 Slammer, AUD-RQ-FEA-011 Pinpoint Accuracy) name those feats only, so this one is asked separately. Once ruled, the action itself is table-tracked (HP-Q4 class).",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-012"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-012"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: AUD-RQ-FEA-012.",
     "problems": []
    },
    "certification": {
@@ -39605,6 +39669,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs",
      "talent-feat-pass3b-2a-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -39692,28 +39757,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4-second-wind-family.test.mjs",
+      "scope": "COMPLETE for the printed benefit as stated by the certified canonical rules shape (the player-facing description is summary-only).",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values.",
     "problems": []
    },
    "certification": {
@@ -39731,7 +39802,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -40226,7 +40299,7 @@
       "key": "hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
       "status": "DATA_MIGRATION_REQUIRED",
       "evidence": null,
-      "note": "CORRECTED 2026-12-07 (ECG-019 part E correction note): the Riflemaster hook REPLACES the pack rules on a hook-normalized actor, so each real actor state carries exactly one die-size step (tests/feat-b3a-weapon-rules.test.mjs, both states). The earlier \"latent duplicate\" reading appended the hook rules to the pack rules, which no production path does. Remaining work is the dual representation (pack vs hook), not double application. The both-state test pins single application below the d12 cap (a d8 in scope rolls 3d10, not 3d12); whether this closes the owner's ECG-019 single-application condition for Riflemaster is reported for owner confirmation, not self-approved.",
+      "note": "Owner decision 2026-12-07 (Phase 5C Rules Coverage Review): the pack-state and hook-normalized-state tests (tests/feat-b3a-weapon-rules.test.mjs, d8 below the d12 cap) establish one die-size step in each lifecycle state; the previously suspected duplicate application is RESOLVED for those states. The dual representation (pack vs hook) stays DATA_MIGRATION_REQUIRED until a canonical migration is designed and tested; no emergency migration. Other Riflemaster effects are classified independently.",
       "gaps": [
        "ECG-019"
       ],
@@ -48638,7 +48711,7 @@
       "key": "rules:GRAPPLE_RIDER:-",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
-      "note": "Core p.88. EXECUTES in part through SWSEGrappling.throwGrappledOpponent (identity-gated): one bludgeoning damage application and the grapple is released. DEFECT: the target is not set Prone (ECG-020 part B, failure-first spec). The damage amount (die + Str, no half level) is AUD-RQ-FEA-010. The engine runs Throw as its own opposed maneuver; the print makes it a rider of a successful Trip, which has the same opposed check, so no numeric difference was found. The pack GRAPPLE_RIDER is unread.",
+      "note": "Core p.88. EXECUTES in part through SWSEGrappling.throwGrappledOpponent (identity-gated): one bludgeoning damage application and the grapple is released. DEFECT: the target is not set Prone (ECG-020 part B, failure-first spec). DEFECT: damage is die + Str with no half heroic level; owner ruling AUD-RQ-FEA-010 (2026-12-07) requires ordinary unarmed damage including one-half heroic level once (ECG-020 part E, failure-first spec tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs; general workstream implements). The engine runs Throw as its own opposed maneuver; the print makes it a rider of a successful Trip, which has the same opposed check, so no numeric difference was found. The pack GRAPPLE_RIDER is unread.",
       "gaps": [
        "ECG-020"
       ],
@@ -48671,7 +48744,7 @@
      "AUD-RQ-FEA-010"
     ],
     "foundryTestsRequired": [],
-    "nextAction": "ECG-020 part B; AUD-RQ-FEA-010.",
+    "nextAction": "ECG-020 part B; ECG-020 part E (AUD-RQ-FEA-010 ruled).",
     "problems": []
    },
    "certification": {
@@ -50955,28 +51028,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:IGNORE_ENCOUNTER_CAP",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4-second-wind-family.test.mjs",
+      "scope": "COMPLETE for the printed benefit.",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST",
     "problems": []
    },
    "certification": {
@@ -50994,7 +51073,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52229,28 +52310,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
+    "family": "resource-second-wind",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.secondWind:ALLOW_ABOVE_HALF_HP",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b4-second-wind-family.test.mjs",
+      "scope": "COMPLETE for the printed benefit.",
+      "foundryTestRequired": "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload",
       "gaps": [],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "catching a Second Wind from the sheet and the combat action bar in a live world (started combat); actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST",
     "problems": []
    },
    "certification": {
@@ -52268,7 +52355,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b4-second-wind-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

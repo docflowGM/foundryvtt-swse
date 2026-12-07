@@ -272,7 +272,8 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [],
   let rulesCoverage;
   if (!reviewed || cats.every((c) => c === 'NOT_ASSESSED')) rulesCoverage = 'NOT_ASSESSED';
   else if (cats.some((c) => c === 'UNRESOLVED' || c === 'NOT_ASSESSED') || featOpenItems.length) rulesCoverage = effects.some(accepted) ? 'PARTIAL' : 'BLOCKED';
-  else if (cats.every((c) => c === 'AUTOMATED')) rulesCoverage = 'COMPLETE_AUTO';
+  // An automated effect whose remainder is resolved manually is hybrid, not fully automated.
+  else if (cats.every((c) => c === 'AUTOMATED') && !effects.some((e) => e.resolution.remainder)) rulesCoverage = 'COMPLETE_AUTO';
   else if (cats.every((c) => c === 'MANUAL_RESOLUTION')) rulesCoverage = 'COMPLETE_MANUAL';
   else rulesCoverage = 'COMPLETE_HYBRID';
   return {

@@ -20626,13 +20626,7 @@
             "label": "Knife Trick",
             "control": "passive",
             "requiresOpportunityAttack": true,
-            "requiresWeaponText": [
-              "knife",
-              "dagger",
-              "blade",
-              "concealed"
-            ],
-            "summary": "Draw a successfully concealed weapon and make the Attack of Opportunity with it."
+            "summary": "When you can make an attack of opportunity, draw a weapon you have successfully concealed on your person and make a single attack against the target. Concealment is confirmed at the table (no weapon-name restriction; Scum and Villainy p.23 with errata)."
           }
         ]
       },
@@ -20778,7 +20772,6 @@
           "secondWind": [
             {
               "type": "REGAIN_FORCE_POWER_ON_USE",
-              "count": 1,
               "description": "Regain one expended Force power when you catch a Second Wind."
             }
           ]
@@ -37109,11 +37102,11 @@
       "prerequisites": "Dual Weapon Mastery I, Martial Arts I",
       "prerequisite": "Dual Weapon Mastery I, Martial Arts I",
       "prerequisitesText": "Dual Weapon Mastery I\n,\nMartial Arts I",
-      "benefit": "Make swift Unarmed attacks. Deal half damage on misses.",
+      "benefit": "Once per round, you can spend a Swift Action to make a single Unarmed Attack against one enemy within Reach, dealing your base Unarmed damage with no bonus to the damage roll from your Strength or Heroic Level.\n\nOnce per encounter, when you make an Unarmed Attack that misses the target, you deal half damage to the target.\n\nYou must be wearing Light Armor or no Armor to gain the benefits of this Feat.",
       "effect": "Once per round, you can spend a\nSwift Action\nto make a single\nUnarmed Attack\nagainst one enemy within\nReach\n, dealing your base\nUnarmed\ndamage with no bonus to the damage roll from your\nStrength\nor Heroic Level.\n\nOnce per encounter, when you make an\nUnarmed Attack\nthat misses the target, you deal half damage to the target.\n\nYou must be wearing\nLight Armor\nor no Armor to gain the benefits of this\nFeat\n.",
       "normalText": "",
-      "special": "",
-      "shortSummary": "Make swift Unarmed attacks.",
+      "special": "If you have the K'thri Expertise Talent, once per encounter when making a Full Attack, you can reroll one of your Unarmed attack rolls; however, you must accept the result of the reroll, even if it is worse. You must be wearing Light Armor or no Armor to gain this special benefit.",
+      "shortSummary": "In light or no armor: once per round, a swift-action unarmed attack for base unarmed damage; once per encounter, half damage on a missed unarmed attack.",
       "sourcebook": "Galaxy at War",
       "page": 27,
       "tags": [
@@ -37178,7 +37171,7 @@
             "actionCost": "swift",
             "suppressDamageAbilityAndLevel": true,
             "damageMode": "baseOnly",
-            "summary": "Once per round, spend a swift action to make one unarmed attack using base unarmed damage only."
+            "summary": "Once per round, spend a swift action to make one unarmed attack against an enemy within reach using base unarmed damage only (no Strength or heroic-level bonus). Light or no armor required. The swift action and the once-per-round limit are tracked by the player/GM (owner HP-Q3/HP-Q4)."
           }
         ],
         "riderRules": [

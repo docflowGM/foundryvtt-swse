@@ -1038,3 +1038,50 @@ inventing one would be designing the contract. Specs follow the contract the gen
   - No protected file was modified.
   - No failure-first spec was weakened or removed.
   - The census guard and the ratchet are unchanged.
+
+## Resolution records — Phase 5C Rules Coverage Review (owner decisions 2026-12-07; all entries above preserved unchanged)
+- **HP-Q4 (K'thri Training):** declared action costs are player/GM-tracked.
+  - `tools/phase-5c-ratchet/feat-contract-validator.mjs` accepts `actionCost` when it names a standard action type
+    (free/swift/move/standard/fullRound/reaction).
+  - The registry entry must cite HP-Q4, as for HP-Q3 with `oncePer`.
+  - Resource expenditures remain unsupported.
+- **ECG-014 (K'thri half damage on a miss):** withdrawn as a blocker for K'thri Training under the rules-coverage policy.
+  - The half-damage procedure is a table calculation on a normal damage roll, and no code computes a different number.
+  - ECG-014's other parts are unchanged.
+- **ECG-019 part E (Riflemaster):** the single-application tests are accepted by the owner, so the duplicate-application defect is closed
+  for the tested states.
+  - The dual representation remains DATA_MIGRATION_REQUIRED (cleanup; no emergency migration).
+  - Parts A/B/C are unchanged.
+- **HP-D3:** Combat Reflexes AoO capacity is now confirmed by the owner under HP-Q3. HP-D3 was already resolved by policy.
+
+## ECG-020 part E — Grapple damage omits one-half heroic level (owner ruling AUD-RQ-FEA-010) (registered 2026-12-07)
+- **Authority:** `SWSEGrappling._rollAndApplyGrappleDamage` (`scripts/combat/systems/grappling-system.js`, protected). It rolls the
+  virtual unarmed die + Strength modifier.
+- **Ruled behavior (owner, 2026-12-07; explicit interpretation of the Core Rulebook):**
+  - Crush and Throw deal ordinary unarmed attack damage, including one-half heroic level once, from the canonical heroic-level authority
+    and the existing unarmed damage calculation.
+  - Crush's claw comparison (part D) and Throw's consequences (part B) stay separate.
+- **Failure-first spec:** `tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs`. It fails today with formula "1d4 + 2"
+  where Strength 2 + half heroic level 4 is expected. The guard is `tests/feat-ecg020-spec-is-failure-first.test.mjs`.
+- **Owner:** general architectural workstream. **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED for the protected change.
+
+## ECG-021 — Second Wind feat choices with no input or executor (batch 4a) (registered 2026-12-07)
+- **Authority:** `applySecondWindImpl` (`scripts/governance/actor-engine/damage-condition-orchestration.js`), called by
+  `ActorEngine.applySecondWind` from `character-like-sheet.js`, `combat-action-bar.js` and `combat-feature-handlers.js`.
+- **Part A — Impetuous Move (Scum and Villainy p.23).**
+  - The printed choice is half the normal healing plus an immediate half-speed move that does not provoke.
+  - `applySecondWindImpl` halves the healing only when `options.impetuousMove === true` (tested). No production caller can pass that
+    selection, so a player who chooses Impetuous Move is healed in full.
+  - This is a numeric consequence with no input, so it is not table-adjudicable.
+  - Needed: a Second Wind choice input carried to the call. Owner: UI refactor, or the general workstream.
+- **Part B — Regenerative Healing (Rebellion Era Campaign Guide p.34).**
+  - The certified rules shape: once per day, no immediate HP; instead 5 HP at the end of each of your turns until full HP or the end of the
+    encounter.
+  - `applySecondWindImpl` still applies the full immediate healing and records `delayedSecondWindHealing`, which nothing consumes. Neither
+    clause executes.
+  - The unregistered `scripts/engine/feats/second-wind-rider-runtime-patches.js` would implement both parts by REPLACING
+    `ActorEngine.applySecondWind` and `SecondWindRules.calculateHealingAmount` at runtime. That is monkey-patching, so it cannot be
+    registered as is.
+  - Owner source verification is needed for the printed text: is the delayed healing optional? The canonical description is summary-only.
+- **Not part of this gap:** the movement in part A and Resurgence's bonus move action are table-tracked once their inputs and rulings exist.
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED.

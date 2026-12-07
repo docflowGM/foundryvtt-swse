@@ -47,12 +47,18 @@ has(V.validateDeclaration(C, 'modifiers', { ...base, damageBonusFormula: 'BAB' }
   // HP-Q3: oncePer is a player/GM-tracked limit (accepted with a known period, never executed); the registry entry must cite HP-Q3.
   assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec('Flèche').rules.find((r) => r.type === 'ATTACK_OPTION')), [], 'Flèche (oncePer encounter) conforms as a player-tracked limit');
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, oncePer: 'fortnight' }), /"oncePer" "fortnight" is not a player-tracked limit period/);
-  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, actionCost: 'swift' }), /unsupported executable field "actionCost"/);
+  // HP-Q4 (owner, 2026-12-07): actionCost is a player/GM-tracked action expenditure when it names a standard action type (was rejected
+  // before the ruling); unknown action types are still rejected, and the registry entry must cite HP-Q4.
+  assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, actionCost: 'swift' }), [], 'actionCost swift conforms as a player-tracked action cost');
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, actionCost: 'luxury' }), /"actionCost" "luxury" is not a player-tracked action type/);
   {
     const reg = JSON.parse(fs.readFileSync('data/audits/phase-5c-ratchet/executable-feat-declarations.json', 'utf8'));
     const fl = reg.entries.find((e) => e.feat === 'Flèche');
     const bad = V.checkRegistry(C, { entries: [{ ...fl, scope: 'PARTIAL: limit unmentioned' }] }, V.loadPack(), V.loadCanonicalIds());
     has(bad, /player\/GM-tracked limit.*cite HP-Q3/);
+    const kt = reg.entries.find((e) => e.feat === "K'thri Training");
+    const badKt = V.checkRegistry(C, { entries: [{ ...kt, scope: kt.scope.replace(/HP-Q4/g, 'owner') }] }, V.loadPack(), V.loadCanonicalIds());
+    has(badKt, /player\/GM-tracked action cost.*cite HP-Q4/);
   }
   const wr = { type: 'WEAPON_DAMAGE_DIE_STEP', value: 1, weaponGroups: ['simple'] };
   assert.deepEqual(V.validateDeclaration(C, 'weapon.rule', { type: 'ATTACK_ABILITY_BONUS', ability: 'str', weaponGroups: ['thrown'] }), [], 'ATTACK_ABILITY_BONUS with scope conforms');

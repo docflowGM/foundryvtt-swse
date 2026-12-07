@@ -68,6 +68,11 @@ const HEAVY = P.ranged({ weaponGroup: 'heavy weapons' }); const VEH = P.ranged({
   const a = actor(['K\'thri Training'], { str: 2 });
   assert.equal(dmg(a, U, {}), '1d4 + 5', 'fixture: 1d4 + Str 2 + half level 3');
   assert.equal(dmg(a, U, opts('kthriSwiftUnarmedAttack')), '1d4', 'K\'thri swift attack: base unarmed damage only');
+  assert.equal(avail(a, M, opts('kthriSwiftUnarmedAttack'), 'kthriSwiftUnarmedAttack'), false, 'K\'thri swift attack: unarmed attacks only');
+  // HP-Q4/HP-Q3 (owner, 2026-12-07): the swift action and once-per-round limit are declared for the player/GM and never executed.
+  const o = P.packFeat('K\'thri Training').system.abilityMeta.rules.find((r) => r.option === 'kthriSwiftUnarmedAttack');
+  assert.equal(o.actionCost, 'swift'); assert.equal(o.oncePer, 'round');
+  assert.equal(dmg(a, U, opts('kthriSwiftUnarmedAttack')), dmg(a, U, opts('kthriSwiftUnarmedAttack')), 'selecting twice changes nothing (no tracker)');
 }
 // K'tara Training (Galaxy at War p.27) mute strike: the follow-up unarmed attack targets Fortitude, only vs a target denied Dex to Reflex.
 // The mute condition itself does not execute (ECG-014). The flat-footed +1 die clause is certified in batch 2a.
