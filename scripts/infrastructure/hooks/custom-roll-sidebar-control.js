@@ -6,7 +6,8 @@
  */
 
 import { HooksRegistry } from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/hooks-registry.js";
-import { registerCommandLauncher } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
+import { registerCommandLauncher, registerCommandRoller } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
+import { rollSkillWithConfig } from "/systems/foundryvtt-swse/scripts/rolls/skills.js";
 import { CustomRollDialog } from "/systems/foundryvtt-swse/scripts/apps/custom-roll/custom-roll-dialog.js";
 
 function isChatSidebarApp(app) {
@@ -22,6 +23,7 @@ function isChatSidebarApp(app) {
 
 export function registerCustomRollSidebarControl() {
   registerCommandLauncher('dice-console', () => CustomRollDialog.open()); // /dice
+  registerCommandRoller('skill', async (actor, key) => ({ cancelled: (await rollSkillWithConfig(actor, key)) === null })); // /swse roll skill
   HooksRegistry.register('getHeaderControlsApplicationV2', (app, controls) => {
     if (!isChatSidebarApp(app) || !Array.isArray(controls)) return;
     if (controls.some(control => control?.action === 'swse-custom-roll')) return;

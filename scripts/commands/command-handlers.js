@@ -45,11 +45,37 @@ function readOnly(build) {
   };
 }
 
+/**
+ * Roll commands never roll here: they hand the actor to a runner injected by the rolls owner (ctx.rollers), which opens the canonical
+ * pre-roll dialog first. A cancelled dialog returns { cancelled: true } and nothing is rolled, spent or posted.
+ */
+function rollHandler(rollerName, resolveKey, noun) {
+  return {
+    availability: AVAILABILITY.AVAILABLE,
+    preRoll: true,
+    async run({ args, actors, ctx }) {
+      const runner = ctx?.rollers?.[rollerName];
+      if (typeof runner !== 'function') throw new Error('The roll system is not available in this session.');
+      const results = [];
+      for (const actor of actors) {
+        const key = resolveKey(actor, args);
+        if (!key) throw new Error(`Unknown ${noun} "${args[noun] ?? ''}" for ${actor.name}.`);
+        const out = await runner(actor, key);
+        results.push({ actorId: actor.id, [noun]: key, cancelled: out?.cancelled === true });
+      }
+      return { results };
+    }
+  };
+}
+const matchKey = (table, wanted) => Object.keys(table ?? {}).find((k) => k.toLowerCase() === String(wanted ?? '').toLowerCase()) ?? null;
+
 const itemsOf = (actor, types) => [...(actor.items ?? [])].filter((i) => types.includes(i.type));
 
 export const COMMAND_HANDLERS = Object.freeze({
   'player.help': helpHandler('player'),
   'gm.help': helpHandler('gm'),
+
+  'player.roll.skill': rollHandler('skill', (a, args) => matchKey(a.system?.skills, args.skill), 'skill'),
 
   'player.status': readOnly((a) => {
     const hp = { value: num(a.system?.hp?.value), max: num(a.system?.hp?.max) };

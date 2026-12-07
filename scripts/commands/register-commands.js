@@ -16,11 +16,16 @@ async function whisperToSelf(content) {
 const LAUNCHERS = {};
 export function registerCommandLauncher(name, open) { LAUNCHERS[name] = open; }
 
+// Roll runners are bound by the rolls owner for the same reason: each opens the canonical pre-roll dialog before any dice are rolled.
+const ROLLERS = {};
+export function registerCommandRoller(name, run) { ROLLERS[name] = run; }
+
 async function run(line) {
   const result = await dispatchCommand(line, {
     user: game.user,
     providers: defaultProviders(),
     launchers: LAUNCHERS,
+    rollers: ROLLERS,
     reply: ({ html }) => whisperToSelf(html),
     confirm: async (preview) => foundry.applications.api.DialogV2.confirm({
       window: { title: 'Confirm SWSE command' },

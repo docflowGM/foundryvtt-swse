@@ -421,7 +421,8 @@ export const rollSkillCheck = rollSkill;
 // F-ROL-001: the caller-less local skill-total formula calculateSkillModifier was deleted; skill totals come from derived data (system.derived.skills).
 export async function rollSkillWithConfig(actor, skillKey, options = {}) {
   try {
-    return await showRollModifiersDialog({
+    // The dialog only collects options (null = cancelled); the roll happens once, here, on confirm.
+    const chosen = await showRollModifiersDialog({
       actor,
       rollType: 'skill',
       skillKey,
@@ -433,12 +434,13 @@ export async function rollSkillWithConfig(actor, skillKey, options = {}) {
         take20: false,
         customModifier: 0,
         ...options
-      },
-      onRoll: (rollOptions) => rollSkill(actor, skillKey, rollOptions)
+      }
     });
+    if (chosen === null || chosen === undefined) return null;
+    return await rollSkill(actor, skillKey, { ...chosen, customModifier: Number(chosen.customModifier || 0), useForcePoint: chosen.useForcePoint === true });
   } catch (error) {
     swseLogger.error('Failed to open skill roll config', error);
-    return null;
+    throw error; // a failure must not read as a cancelled dialog
   }
 }
 
