@@ -33,6 +33,13 @@ assert.deepEqual(V.validateDeclaration(C, 'modifiers', rec('Point-Blank Shot').m
 const has = (problems, re) => assert.ok(problems.some((p) => re.test(p)), `expected ${re} in ${JSON.stringify(problems)}`);
 const base = { target: 'damage.ranged', value: 1, type: 'untyped', predicates: ['attack.with-ranged'] };
 has(V.validateDeclaration(C, 'modifiers', { ...base, damageBonusFormula: 'BAB' }), /unsupported executable field "damageBonusFormula"/);
+// Ability-bonus fields are objects to CombatOptionResolver (B2b): the exact structure is enforced; a bare number is rejected.
+{ const opt = { type: 'ATTACK_OPTION', id: 'x', control: 'toggle' };
+  assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec('Echani Training').rules.find((r) => r.type === 'ATTACK_OPTION')), [], 'Echani damageAbilityBonus object conforms');
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: 2 }), /damageAbilityBonus" must be an object/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, attackAbilityBonus: { ability: 'luck' } }), /attackAbilityBonus.ability" "luck" is not an ability key/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: { ability: 'str', multiplier: 'double' } }), /damageAbilityBonus.multiplier" must be a finite number/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: { ability: 'str', bonusType: 'x' } }), /damageAbilityBonus.bonusType" is not read/); }
 has(V.validateDeclaration(C, 'modifiers', { ...base, type: 'luck' }), /not a ModifierType/);
 has(V.validateDeclaration(C, 'modifiers', { ...base, predicates: ['target.is-flanked'] }), /not evaluated by modifierAppliesToWeaponRoll/);
 has(V.validateDeclaration(C, 'modifiers', { ...base, target: 'attack.bonus' }), /skipped by collectModifierRollBonuses/);

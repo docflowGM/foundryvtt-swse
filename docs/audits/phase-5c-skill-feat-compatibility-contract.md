@@ -279,3 +279,11 @@ The policy text is in `CLAUDE.md`. For the Skill Engine it means:
   1. A declared ally count with no tokens gives the same result as a verified count.
   2. Take 10 offered with no combat tracker; the threatened restriction is applied only when declared (once R-6 lands).
   3. A declared plus verified identical fact is applied once.
+
+### 11.1 Owner decisions (2026-12-07)
+- **HP-Q1 (Option B):** verified state (tracker, tokens) only prefills a contextual fact. The submitted player/GM declaration is
+  authoritative, subject to GM override, and provenance is recorded. The same rule governs skill facts (threatened/rushed, ally count,
+  movement band).
+- **HP-Q2:** the V2 Skill Engine accepts a **declared Stealth movement circumstance** and applies the published movement penalty plus
+  qualifying feat adjustments (Covert Operatives −2), with no canvas or token verification. This supersedes "open question HP-Q2" in
+  section 11 and is a required Skill Engine capability (R-6). Not implemented in the legacy `SkillFeatResolver`.

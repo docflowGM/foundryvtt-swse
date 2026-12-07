@@ -826,25 +826,25 @@
    "byFeatStatus": {
     "CERTIFIED_OFFLINE": 16,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 40,
-    "ENGINE_CONTRACT_GAP": 21,
-    "RULES_DECISION_REQUIRED": 21,
-    "MANUAL_RESOLUTION": 2,
+    "PARTIALLY_CERTIFIED": 41,
+    "ENGINE_CONTRACT_GAP": 18,
+    "RULES_DECISION_REQUIRED": 19,
+    "MANUAL_RESOLUTION": 6,
     "UNREVIEWED": 246
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 26,
     "CORRECTED_AND_TESTED": 8,
-    "PARTIALLY_CERTIFIED": 36,
-    "ENGINE_CONTRACT_GAP": 34,
-    "RULES_DECISION_REQUIRED": 27,
+    "PARTIALLY_CERTIFIED": 37,
+    "ENGINE_CONTRACT_GAP": 31,
+    "RULES_DECISION_REQUIRED": 25,
     "AUTOMATABLE_NOT_IMPLEMENTED": 4,
-    "MANUAL_RESOLUTION": 7,
+    "MANUAL_RESOLUTION": 12,
     "UNREVIEWED": 325
    },
    "reviewedFeats": 114,
    "unreviewedFeats": 239,
-   "effects": 467,
+   "effects": 468,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -863,7 +863,8 @@
     "AUD-RQ-FEA-003",
     "AUD-RQ-FEA-004",
     "AUD-RQ-FEA-006",
-    "AUD-RQ-FEA-007"
+    "AUD-RQ-FEA-007",
+    "AUD-RQ-FEA-008"
    ],
    "problems": []
   },
@@ -8605,11 +8606,12 @@
       "key": "teamworkRules",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "ECG-010 retained, narrowed by the hybrid policy: the movement band can be declared, but the base Stealth movement penalty and this typed -2 reduction are numeric consequences the skill roll does not apply. Whether the project supports them (vs MANUAL_RESOLUTION) is owner question HP-Q2.",
+      "note": "ECG-010 retained for this part only, as a V2 Skill Engine requirement. HP-Q2 decided 2026-12-07: the Skill Engine accepts a declared Stealth movement circumstance and applies the published movement penalty and this -2 reduction (Skill Engine TODO §11.1). Not implemented in the legacy SkillFeatResolver.",
       "gaps": [
        "ECG-010"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
     "gaps": [
@@ -10799,19 +10801,21 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:destructiveForce",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "ECG-014 part E. 1 weapon die to all adjacent targets when an object/vehicle is destroyed by damage at or above DT (Galaxy at War p.22): damage-outcome rider; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1).",
+      "note": "Galaxy at War p.22. Declaration discrepancy recorded, not overwritten: the pack effect says \"1 weapon die\" where the print says \"1 die of damage (of the same type)\"; manual play follows the printed text. Presentation: the attack card still shows the generic \"unsupported target effect … resolve manually\" note instead of these instructions (ECG-014 part F, deferred to the UI refactor); the canonical description is the authoritative instruction.",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you deal damage to an object or vehicle that equals or exceeds its Damage Threshold and reduces it to 0 hit points, you deal 1 die of damage (of the same type as the damage used in the attack) to all targets, including allies, adjacent to the vehicle or object."
      }
     ],
     "gaps": [
@@ -10819,7 +10823,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Lane C: ECG-014 part E.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); declaration die wording correction for the portable-declaration pass; ECG-014 part F presentation.",
     "problems": []
    },
    "certification": {
@@ -13875,27 +13879,47 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:echaniSingleUnarmedStrike",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "ECG-014 part D. On-hit clause: once per encounter, free unarmed attack vs Fortitude to knock prone with size modifiers (KOTOR CG p.33); no attack-chaining contract, prone has no setter; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The single-unarmed-attack Strength damage clause is reviewed in batch 2c (unread fields), not certified here. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1).",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2b-on-hit-attack-options.test.mjs",
+      "scope": "PARTIAL: DECLARED_CONTEXT single-unarmed-attack clause certified for Strength modifier >= 0; a negative Strength modifier is AUD-RQ-FEA-008. The once-per-encounter follow-up attack vs Fortitude (knock prone) is owner-approved MANUAL_RESOLUTION (HP-D1).",
+      "foundryTestRequired": "attack dialog option selection and unarmed damage roll in a live world; actor reload",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [
+       "AUD-RQ-FEA-008"
+      ],
+      "adjudication": "DECLARED_CONTEXT"
+     },
+     {
+      "key": "manual:echaniFollowUpTrip",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Follow-up unarmed attack to knock prone (KOTOR CG p.33). Declaration discrepancy recorded, not overwritten (AUD-RQ-FEA-003): the pack FOLLOW_UP_ATTACK omits the size limit and the size/stability Fortitude bonuses; the hook `unarmed-style` representation is separate. Presentation: the attack card still shows the generic \"unsupported target effect … resolve manually\" note instead of these instructions (ECG-014 part F, deferred to the UI refactor); the canonical description is the authoritative instruction.",
+      "gaps": [
+       "ECG-014"
+      ],
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Once per encounter, when you deal damage to a target with an unarmed attack, you may make an immediate unarmed attack against the target's Fortitude Defense as a free action; if it succeeds, the target is knocked prone in its current square, provided it is no more than one size larger than you. Special: the target gains a bonus to Fortitude Defense against being knocked prone by size (Large +5, Huge +10, Gargantuan +20, Colossal +50); unusually stable creatures (such as those with four legs) gain +5 as well."
      }
     ],
     "gaps": [
      "ECG-014"
     ],
-    "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "Lane C: ECG-014 part D; batch 2c for the damage clause.",
+    "rulesQuestions": [
+     "AUD-RQ-FEA-008"
+    ],
+    "foundryTestsRequired": [
+     "attack dialog option selection and unarmed damage roll in a live world; actor reload"
+    ],
+    "nextAction": "Strength clause PARTIAL (AUD-RQ-FEA-008 negative Strength). Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle.",
     "problems": []
    },
    "certification": {
@@ -13914,7 +13938,9 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b2b-on-hit-attack-options.test.mjs",
      "feat-tags-semantic-authority.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs",
      "talent-feat-pass3b-2b-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -19850,19 +19876,21 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:halt",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "ECG-014 part D. Same AoO roll vs Grapple to halt movement and knock prone; loses remaining actions if it also exceeds DT. Printed text is NOT in the local Phase 4-B research: SOURCE_VERIFIED pending, declaration not certified; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1).",
+      "note": "Unknown Regions p.26 (source verified by the owner 2026-12-07). Declaration discrepancy recorded, not overwritten (AUD-RQ-FEA-003): the pack option omits the one-size-larger limit and the Charge clause. Presentation: the attack card still shows the generic \"unsupported target effect … resolve manually\" note instead of these instructions (ECG-014 part F, deferred to the UI refactor); the canonical description is the authoritative instruction.",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "If you hit with an attack of opportunity while wielding a weapon you have Weapon Focus in, against an enemy up to one size larger than you, compare the same die roll against the target's Grapple check. If it succeeds, the target immediately halts all movement and falls prone in its current square; it can spend any remaining actions normally. If your attack exceeds the target's Damage Threshold, the target loses any remaining actions and ends its turn immediately. Apply damage normally regardless of the results of this feat. Special: if the target is using the Charge action when moving past you, its Charge ends if you knock it prone, and it cannot Charge again this turn."
      }
     ],
     "gaps": [
@@ -19870,7 +19898,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Source verification (Unknown Regions p.26) then ECG-014 part D.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation.",
     "problems": []
    },
    "certification": {
@@ -22312,19 +22340,21 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:improvedOpportunisticTrickery",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "ECG-014 part B. Sacrifice a provoked AoO: target Reflex -5 until end of its next turn (Galaxy of Intrigue p.28). Trigger is mis-modeled: the AoO is sacrificed, not rolled, so an on-hit carrier never fires as printed (part D); recorded, not changed (no consumer either way); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1).",
+      "note": "Galaxy of Intrigue p.28. Declaration discrepancy recorded, not overwritten: the pack models the sacrificed AoO as an on-hit effect and omits once-per-turn; no hook exists. The correct carrier is an AoO-substitution declaration (correction requirement for the portable-declaration pass).  Presentation: the attack card still shows the generic \"unsupported target effect … resolve manually\" note instead of these instructions (ECG-014 part F, deferred to the UI refactor); the canonical description is the authoritative instruction.",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Whenever an opponent provokes an attack of opportunity from you, once per turn you can sacrifice the attack to reduce the target's Reflex Defense by 5 until the end of the target's next turn."
      }
     ],
     "gaps": [
@@ -22332,7 +22362,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Lane C: ECG-014 parts B and D (AoO substitution + timed defense modifier).",
+    "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation.",
     "problems": []
    },
    "certification": {
@@ -31430,21 +31460,23 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "RULES_DECISION_REQUIRED",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:opportunisticTrickery",
-      "status": "RULES_DECISION_REQUIRED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Sacrifice a provoked AoO: target Reflex -2 \"for the following round\" (Galaxy of Intrigue p.28). Expiry boundary is AUD-RQ-FEA-007; execution is ECG-014 parts B and D (trigger mis-modeled as on-hit; not changed); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Hybrid policy: proposed MANUAL_RESOLUTION for the table-resolvable step, awaiting owner designation (HP-D1).",
+      "note": "Galaxy of Intrigue p.28. Declaration discrepancy recorded, not overwritten: the pack models the sacrificed AoO as an on-hit effect and omits once-per-turn; no hook exists. The correct carrier is an AoO-substitution declaration (correction requirement for the portable-declaration pass). Duration: owner accepted GM adjudication (AUD-RQ-FEA-007 resolution record); no automated expiry boundary is represented. Presentation: the attack card still shows the generic \"unsupported target effect … resolve manually\" note instead of these instructions (ECG-014 part F, deferred to the UI refactor); the canonical description is the authoritative instruction.",
       "gaps": [
        "ECG-014"
       ],
       "rules": [
        "AUD-RQ-FEA-007"
-      ]
+      ],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Whenever an opponent provokes an attack of opportunity from you, once per turn you can sacrifice that attack to reduce the target's Reflex Defense by 2 for the following round (the GM adjudicates exactly when the penalty ends; AUD-RQ-FEA-007)."
      }
     ],
     "gaps": [
@@ -31454,7 +31486,7 @@
      "AUD-RQ-FEA-007"
     ],
     "foundryTestsRequired": [],
-    "nextAction": "owner: AUD-RQ-FEA-007; then ECG-014 parts B/D.",
+    "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); AUD-RQ-FEA-007 manual duration accepted (optional future automation); ECG-014 part F presentation.",
     "problems": []
    },
    "certification": {
@@ -41238,21 +41270,22 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "RULES_DECISION_REQUIRED",
+    "status": "ENGINE_CONTRACT_GAP",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "manual:benefit",
-      "status": "RULES_DECISION_REQUIRED",
+      "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "Scum and Villainy p.24: forgo feat-granted extra dice, 2 squares of non-provoking forced movement per die. Whether Sneak Attack dice qualify is AUD-RQ-FEA-006; execution is ECG-014 part C. No machine declaration exists yet (manual:benefit only); none is invented before the ruling.",
+      "note": "Scum and Villainy p.24. AUD-RQ-FEA-006 RESOLVED 2026-12-07: only feat-granted extra dice qualify; stated in the canonical Benefit and tested (tests/feat-b2b-on-hit-attack-options.test.mjs). No machine rule yet: owner question EXP-2 (census population expansion) and ECG-014 part C vocabulary. Numeric remainder ECG-014 part C: removing the declared forgone dice from damage has no executor. The forced movement (2 squares per die, no AoO) is MANUAL_RESOLUTION under the hybrid policy.",
       "gaps": [
        "ECG-014"
       ],
       "rules": [
        "AUD-RQ-FEA-006"
-      ]
+      ],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
     "gaps": [
@@ -41262,7 +41295,7 @@
      "AUD-RQ-FEA-006"
     ],
     "foundryTestsRequired": [],
-    "nextAction": "owner: AUD-RQ-FEA-006; then declare against ECG-014 part C.",
+    "nextAction": "owner: EXP-2 (machine declaration / population expansion); ECG-014 part C numeric remainder. Movement manual. Orphan hook must not be registered as is (sneakAttack trigger).",
     "problems": []
    },
    "certification": {

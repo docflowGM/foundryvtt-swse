@@ -42,4 +42,39 @@ const zr = (extra) => { const a = P.makeActor({ feats: [P.packFeat('Zero Range')
 assert.equal(zr({ rangeBand: 'point-blank' }), '3d6 + 1d6 + 3', 'Zero Range declared at Point-Blank band (no canvas) => +1 die');
 assert.equal(zr({ rangeBand: 'short' }), '3d6 + 3', 'Zero Range at Short band => nothing (band gate enforced)');
 assert.equal(zr({}), '3d6 + 3', 'Zero Range with no band supplied => nothing (the band is a required declared fact; the dialog always supplies one)');
+
+// AUD-RQ-FEA-006 (owner ruling 2026-12-07; Scum and Villainy p.24): Staggering Attack (S&V) may forgo only FEAT-granted extra damage dice;
+// Sneak Attack talent dice do not qualify (a prerequisite does not expand the Benefit). The Galaxy at War feat of the same name is a distinct
+// identity and must not carry this rule. Execution: forced movement is MANUAL_RESOLUTION (owner hybrid policy); removing the forgone dice from
+// damage is ECG-014 part C. These assertions certify the canonical (player-facing) declaration only. No machine rule is declared: a typed
+// forgo-extra-dice rule would expand the AUD-RQ-FEA-003 pack-vs-hook population (owner EXP authorization required) and ECG-014 part C has
+// no vocabulary for it yet. Until both exist the pack must not carry one, and in particular none that names the Sneak Attack talent.
+{
+  const docs = (await import('node:fs')).readFileSync(new URL('../packs/feats.db', import.meta.url), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+  const snv = docs.find((d) => d._id === 'c9c4130a55761330'); const gaw = docs.find((d) => d._id === '192923f60db38831');
+  assert.equal(snv.name, 'Staggering Attack'); assert.equal(snv.system.source, 'Scum and Villainy'); assert.equal(snv.system.page, 24);
+  assert.equal(gaw.name, 'Staggering Attack'); assert.equal(gaw.system.source, 'Galaxy at War');
+  assert.notEqual(snv.system.slug, gaw.system.slug, 'same-name feats keep distinct slugs');
+  assert.equal((snv.system.abilityMeta?.rules ?? []).length, 0, 'S&V carries no machine rule until EXP authorization and ECG-014 part C vocabulary exist');
+  assert.ok(!JSON.stringify(snv.system.abilityMeta ?? {}).includes('sneakAttack'), 'no Sneak Attack talent source is declared eligible');
+  assert.match(snv.system.benefit, /Only extra dice granted by a feat qualify/, 'Benefit: feat-granted dice only');
+  assert.match(snv.system.benefit, /Sneak Attack talent cannot be sacrificed/, 'player-facing Benefit states the ruling');
+  assert.ok(!/preserve this source tension/.test(snv.system.benefit + snv.system.description), 'research note no longer leaks into player text');
+  assert.equal(snv.system.prerequisites, 'Sneak Attack talent, Rapid Shot, or Rapid Strike.', 'printed prerequisite unchanged');
+  assert.ok(!(gaw.system.abilityMeta.rules ?? []).some((x) => /FORGO|sacrific/i.test(JSON.stringify(x))), 'Galaxy at War Staggering Attack does not carry the S&V rule');
+  assert.deepEqual(gaw.system.abilityMeta.rules.map((x) => x.option), ['staggeringAttackMinor', 'staggeringAttackMajor'], 'GaW options unchanged');
+}
+
+// Echani Training (KOTOR CG p.33) single-unarmed-attack clause: DECLARED_CONTEXT (selecting the option declares "only one unarmed attack this
+// turn"); double the Strength damage bonus, minimum +1. Certified for Strength modifier >= 0 only; a negative modifier is AUD-RQ-FEA-008.
+{
+  const U = { ...P.melee({ unarmed: true, proficiency: 'unarmed', damage: '1d4' }), id: 'unarmed', name: 'Unarmed' };
+  const d = (str, feats, on) => { const a = P.makeActor({ str, feats: feats.map((n) => P.packFeat(n)) }); a.system.level = 6; a.system.heroicLevel = 6;
+    return P.math.buildDamageFormula(P.math.resolveDamageComposition(a, U, sel(on ? 'echaniSingleUnarmedStrike' : null))); };
+  assert.equal(d(2, [], false), '1d4 + 5', 'fixture: unarmed 1d4 + Str 2 + half heroic 3');
+  assert.equal(d(2, ['Echani Training'], true), '1d4 + 7', 'Echani: Str +2 doubled => +4');
+  assert.equal(d(3, ['Echani Training'], true), '1d4 + 9', 'Echani: Str +3 doubled => +6');
+  assert.equal(d(0, ['Echani Training'], true), '1d4 + 4', 'Echani: Str +0 => minimum +1');
+  assert.equal(d(2, ['Echani Training'], false), '1d4 + 5', 'Echani not declared => no extra damage');
+}
 console.log('feat-b2b-on-hit-attack-options OK');

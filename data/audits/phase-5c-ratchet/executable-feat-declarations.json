@@ -1127,6 +1127,22 @@
       "certifiedIn": "B2b",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "attack dialog option selection and chat roll in a live world; actor reload"
+    },
+    {
+      "feat": "Echani Training",
+      "canonicalId": "f362e5a4ad0a98bd",
+      "carrier": "rules",
+      "selector": {
+        "id": "echaniSingleUnarmedStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "When you make only one unarmed attack this turn (declared by selecting the option), double the Strength damage bonus to unarmed attacks, minimum +1 (Knights of the Old Republic Campaign Guide p.33)",
+      "scope": "PARTIAL: DECLARED_CONTEXT single-unarmed-attack clause certified for Strength modifier >= 0; a negative Strength modifier is AUD-RQ-FEA-008. The once-per-encounter follow-up attack vs Fortitude (knock prone) is owner-approved MANUAL_RESOLUTION (HP-D1).",
+      "test": "feat-b2b-on-hit-attack-options.test.mjs",
+      "certifiedIn": "B2b",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog option selection and unarmed damage roll in a live world; actor reload"
     }
   ]
 }

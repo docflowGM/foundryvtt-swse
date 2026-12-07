@@ -4746,3 +4746,45 @@ action-economy implications be checked before this becomes an implementation rul
   - The precedence between the two is open as architecture question HP-Q1 in the gap doc. This is not a rules question, and no
     interpretation was chosen.
 - **No SWSE rule was changed or interpreted by this record.**
+
+## Resolution record — AUD-RQ-FEA-006 (owner ruling 2026-12-07; original entry above preserved unchanged)
+- **Ruling:** Sneak Attack talent dice do not qualify. The Benefit (Scum and Villainy p.24, verified by the owner) names extra damage dice
+  granted **by a feat**. A prerequisite does not expand the Benefit's qualifying sources. Eligible dice must come from qualifying
+  feat-granted extra damage.
+- **Implementation:**
+  - Canonical record `c9c4130a55761330` is now captured in `production.legacySystemCapture` (the generated system with corrected text).
+  - **No machine rule is declared yet.** A typed forgo-extra-dice rule would add this record to the AUD-RQ-FEA-003 pack-vs-hook differing
+    population. The census guard pins that population at baseline 93 plus authorized expansions (EXP-1), and widening it needs an owner
+    expansion decision. The rule vocabulary also belongs to the ECG-014 part C contract, which does not exist yet. See the EXP-2 question
+    in the gap doc resolution records.
+  - Its player-facing Benefit states the ruling, replacing the research note that had leaked into it ("preserve this source tension").
+  - The printed prerequisite is unchanged.
+  - The Galaxy at War record `192923f60db38831` is untouched and keeps its distinct identity and slug.
+  - Regression coverage: `tests/feat-b2b-on-hit-attack-options.test.mjs`.
+  - The orphan hook `weapon-armor-rider-normalization-hooks.js` lists `sneakAttack` as a trigger and matches every feat named "Staggering
+    Attack". It is not registered (no runtime effect), but **must not be registered as is**. Correction requirement recorded; under
+    AUD-RQ-FEA-003 governance, not overwritten.
+- **Execution:** forced movement is MANUAL_RESOLUTION under the owner's hybrid policy. Removing the forgone dice from damage is a numeric
+  consequence tracked as ECG-014 part C. Until it executes, the player-facing Benefit is the authoritative instruction.
+- **Implementing commit:** this Phase 5C batch (see PR #1191 history).
+
+## Resolution record — AUD-RQ-FEA-007 (owner decision 2026-12-07; original entry above preserved unchanged)
+- **Decision:** manual duration accepted. The GM adjudicates when the −2 Reflex Defense penalty expires during manual play. No precise
+  automated expiry boundary is invented or represented as source-certified.
+- **Status of the underlying question:** retained as an **optional future automation requirement**, not a blocker. Opportunistic Trickery
+  (sacrificed AoO, once per turn, −2 Reflex) is owner-approved MANUAL_RESOLUTION (HP-D1).
+
+## AUD-RQ-FEA-008 — Echani Training: "double the Strength damage bonus (minimum +1)" with a negative Strength modifier (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-008 · **Rules domain:** feats · **Feature:** Echani Training (canonical `f362e5a4ad0a98bd`).
+- **Source:** Knights of the Old Republic Campaign Guide p.33.
+- **Evidence (paraphrased from the canonical text):** when you make only one unarmed attack this turn, you double the damage bonus your
+  Strength modifier provides to unarmed attacks (minimum +1).
+- **Confirmed behavior:**
+  - Strength +2 → +4 total; Strength +0 → +1 total (the minimum). Both are certified offline.
+  - Today's engine result with Strength −1 is a total Strength contribution of 0: −1 base plus a +1 option contribution.
+- **Unresolved question:** with a negative Strength modifier there is no "bonus" to double. Does the minimum +1 make the total Strength
+  contribution +1, or does it only bound the added amount?
+- **Options:** (a) total Strength damage contribution becomes +1 (the doubled bonus has a floor of +1); (b) the option adds max(+1, Strength
+  modifier), so the total is 0 at −1. **Recommended ruling:** none.
+- **Implementation impact:** certification is limited to Strength modifier ≥ 0 (registry scope). No code or data was changed for this case.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

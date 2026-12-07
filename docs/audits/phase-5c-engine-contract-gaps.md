@@ -665,3 +665,49 @@ inventing one would be designing the contract. Specs follow the contract the gen
   verification), the Opportunistic Trickery sacrifice step (its Reflex penalty stays part B), and Destructive Force's adjacent damage (table
   identifies adjacent targets and rolls one die). These remain ENGINE_CONTRACT_GAP in the ledger until designated.
 - **Specs:** ECG-009 spec and guard deleted (requirement withdrawn by the owner). ECG-007, ECG-008, ECG-014 and the ECG-004 spec are unchanged.
+
+## Resolution records — HP-Q1, HP-Q2, HP-D1 (owner decisions 2026-12-07; policy section and entries above preserved unchanged)
+- **HP-Q1 — Option B approved.**
+  - Combat-tracker state is advisory and may prefill. The submitted player/GM declaration is authoritative for the resolution, subject to GM
+    override. A declaration is never rejected for disagreeing with inferred turn state. Provenance is preserved.
+  - `tests/contract-gap-specs/ecg-007-full-heroic-level-damage.spec.mjs` is rewritten accordingly:
+    - the numeric rows are kept (heroic 1/5/6; heroic 5 + nonheroic 4; vehicle exclusion; no attack bonus);
+    - eligibility comes by declaration with no combat;
+    - the declaration overrides the tracker in both directions;
+    - a GM-confirmed declaration decides;
+    - prefill applies when nothing is submitted (turn order, not initiative);
+    - an agreeing tracker plus declaration gives +3 once, never +6.
+  - It still fails first at "heroic 6, target has not acted (declared) => +3 damage" (guard updated). ECG-007 stays retained for the formula.
+- **HP-Q2 — declared movement band.** The V2 Skill Engine accepts a declared Stealth movement circumstance and applies the published penalty
+  and qualifying feat adjustments (Covert Operatives). No canvas or token verification. Recorded in the Skill Engine Refactor Integration
+  TODO; nothing implemented in the legacy resolver. ECG-010 stays a Skill Engine requirement for this part only.
+- **HP-D1 — manual resolution approved** for Echani Training's follow-up unarmed attack, Halt (AoO interruption and secondary effects;
+  owner-verified Unknown Regions p.26), Opportunistic Trickery and Improved Opportunistic Trickery (sacrificed AoO and the timed Reflex
+  penalty), and Destructive Force's adjacent damage.
+  - **Instructions verified (2026-12-07):** each canonical description matches the printed rule and carries every clause the owner listed.
+    - Echani: once per encounter, vs Fortitude, at most one size larger, Large/Huge/Gargantuan/Colossal +5/+10/+20/+50, stable +5.
+    - Halt: Weapon Focus weapon, up to one size larger, same die roll vs Grapple, halt and prone, actions kept unless DT is exceeded, damage
+      applies normally, Charge ended.
+    - Opportunistic Trickery / Improved: sacrificed AoO, once per turn, −2 "for the following round" / −5 until end of the target's next
+      turn.
+    - Destructive Force: object or vehicle, damage ≥ DT and reduced to 0 HP, 1 die of the attack's damage type, all adjacent targets
+      including allies.
+  - **Machine-declaration discrepancies (recorded; not overwritten):**
+    - Echani `FOLLOW_UP_ATTACK` lacks the size limit and the size/stability Fortitude bonuses (pack-vs-hook, AUD-RQ-FEA-003).
+    - Halt's option lacks the size limit and the Charge clause (AUD-RQ-FEA-003).
+    - Opportunistic Trickery and Improved model the sacrificed AoO as an on-hit effect and omit once-per-turn. They have no hook; the
+      correct carrier is an AoO-substitution declaration, a correction requirement for the portable-declaration pass.
+    - Destructive Force's effect says "1 weapon die" where the print says "1 die of damage (of the same type)". Manual play follows the
+      printed text.
+    - Forceful Blast's pack option omits the Fortitude comparison and size limit (already recorded).
+  - **ECG-014 part F** (clear manual instructions on the attack card instead of the generic note) stays a presentation requirement, deferred
+    to the UI refactor per the owner. Manual resolution is the execution method; the canonical description is the authoritative instruction.
+- **ECG-014 part C remainder:** for Staggering Attack (S&V), removing the forgone feat dice from damage is a numeric consequence (declared
+  number of dice forgone). The movement itself is manual.
+- **Owner question EXP-2 (open; not self-approved):** should Staggering Attack (S&V, `c9c4130a55761330`) receive a typed machine declaration
+  (forgone feat-granted dice; 2 squares per die; no AoO)?
+  - Adding one moves a second "Staggering Attack" identity into the AUD-RQ-FEA-003 differing population. The orphan hook
+    `weapon-armor-rider-normalization-hooks.js` stamps by name, so 93 would become 94.
+  - The census guard (`tests/helpers/feat-normalization-population.mjs`) admits that only through an owner-authorized expansion naming the
+    identity.
+  - Until then the ruling lives in the canonical Benefit text, with regression coverage, and the ledger effect stays `manual:benefit`.
