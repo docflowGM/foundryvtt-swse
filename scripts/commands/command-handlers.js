@@ -112,6 +112,18 @@ export const COMMAND_HANDLERS = Object.freeze({
     return { title: 'Conditions', lines: [`Condition track step ${step}`], data: { conditionStep: step } };
   }),
 
+  // Launcher: opens the canonical progression (ProgressionShell via launchProgression, bound by the progression owner).
+  // The command writes nothing; the shell commits through the progression finalizer.
+  'player.levelup': {
+    availability: AVAILABILITY.LAUNCHER,
+    async run({ actors, ctx }) {
+      const open = ctx?.launchers?.levelup;
+      if (typeof open !== 'function') throw new Error('Level-up is not available in this session.');
+      await open({ actor: actors[0] });
+      return { opened: actors[0].id };
+    }
+  },
+
   // Launcher: opens the actor's own sheet. Foundry document API only; ownership was enforced by the dispatcher.
   'player.sheet': {
     availability: AVAILABILITY.LAUNCHER,

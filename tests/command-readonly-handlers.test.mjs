@@ -41,5 +41,4 @@ assert.equal(o.r.status, 'ok'); assert.equal(luke.sheet.rendered, before + 1);
 assert.equal((await run('/swse sheet @id:' + han.id)).r.status, 'denied'); assert.equal(han.sheet.rendered, 0);
 // unbound commands stay unavailable
 assert.equal((await run('/swse pay 5 @id:' + luke.id)).r.status, 'unavailable');
-assert.equal((await run('/swse levelup @id:' + luke.id)).r.status, 'unavailable');
 console.log('command-readonly-handlers OK');

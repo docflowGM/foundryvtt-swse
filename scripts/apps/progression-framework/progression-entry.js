@@ -15,6 +15,7 @@
  * - Splash does NOT mutate actor data
  */
 
+import { registerCommandLauncher } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { computeCenteredPosition } from "/systems/foundryvtt-swse/scripts/utils/sheet-position.js";
 import { ProgressionDocumentTargetPolicy } from "./policies/progression-document-target-policy.js";
@@ -447,6 +448,9 @@ export async function launchProgression(actor, options = {}) {
     ShellRouter.notifySurfaceClosed(actor.id);
   }
 }
+
+// /swse levelup: the command layer imports no application, so the progression owner binds its own entry point.
+registerCommandLauncher('levelup', ({ actor }) => launchProgression(actor));
 
 /**
  * Launch follower progression for an owner actor.
