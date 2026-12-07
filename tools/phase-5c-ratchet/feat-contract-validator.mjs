@@ -127,7 +127,7 @@ export async function loadContracts() {
 }
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
-const NUMERIC_OPTION_FIELDS = new Set(['min', 'max', 'maximum', 'minimum', 'step', 'attackModifier', 'damageModifier', 'damageExtraWeaponDice', 'damageDiceStepBonus', 'defenseModifier', 'extraDice', 'ammoCost', 'ammunitionCost', 'criticalThreatMin', 'criticalThreatNaturalMin', 'criticalMultiplierMin', 'critMultiplierMin', 'criticalDamageDieStepBonus', 'value']);
+const NUMERIC_OPTION_FIELDS = new Set(['min', 'max', 'maximum', 'minimum', 'step', 'attackModifier', 'damageModifier', 'damageExtraWeaponDice', 'damageDiceStepBonus', 'extraDice', 'ammoCost', 'ammunitionCost', 'criticalThreatMin', 'criticalThreatNaturalMin', 'criticalMultiplierMin', 'critMultiplierMin', 'criticalDamageDieStepBonus', 'value']);
 // attackAbilityBonus / damageAbilityBonus are OBJECTS to CombatOptionResolver._collectAttackModifiersBase ({ability|key, multiplier, minimum};
 // ability sliced to 3 letters, default 'str'). A bare number would silently compute as Strength x1, so the exact structure is enforced.
 const ABILITY_BONUS_FIELDS = new Set(['attackAbilityBonus', 'damageAbilityBonus']);
@@ -139,6 +139,19 @@ function abilityBonusProblems(k, v) {
   const ab = v.ability ?? v.key;
   if (ab !== undefined && !ABILITY_KEYS.includes(String(ab).toLowerCase().slice(0, 3))) p.push(`field "${k}.ability" "${ab}" is not an ability key`);
   for (const n of ['multiplier', 'minimum']) if (v[n] !== undefined && !isNum(v[n])) p.push(`field "${k}.${n}" must be a finite number`);
+  return p;
+}
+
+// defenseModifier is an OBJECT to CombatOptionResolver._collectAttackModifiersBase: it is spread into result.defenseModifiers with
+// value = defenseModifier.value ?? the selected option value. valueFormula 'value' restates that default; any other formula is not read.
+// NOTE: result.defenseModifiers has no downstream consumer (ECG-016 part A) — conformance here means "forwarded intact", not "applied".
+function defenseModifierProblems(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return ['field "defenseModifier" must be an object {target, type, value|valueFormula, duration} (spread by CombatOptionResolver)'];
+  const p = [];
+  for (const key of Object.keys(v)) if (!['target', 'type', 'value', 'valueFormula', 'duration'].includes(key)) p.push(`field "defenseModifier.${key}" is not part of the forwarded defense modifier`);
+  if (typeof v.target !== 'string' || !v.target) p.push('field "defenseModifier.target" must be a non-empty string');
+  if (v.value !== undefined && !isNum(v.value)) p.push('field "defenseModifier.value" must be a finite number');
+  if (v.valueFormula !== undefined && v.valueFormula !== 'value') p.push(`field "defenseModifier.valueFormula" "${v.valueFormula}" is not read (only the selected value is used when value is absent)`);
   return p;
 }
 
@@ -173,6 +186,7 @@ export function validateDeclaration(C, contract, decl) {
       if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by CombatOptionResolver)`);
       else if (NUMERIC_OPTION_FIELDS.has(k) && v !== undefined && !isNum(v)) problems.push(`field "${k}" must be a finite number (non-numeric values are undocumented sentinels)`);
       else if (ABILITY_BONUS_FIELDS.has(k) && v !== undefined) problems.push(...abilityBonusProblems(k, v));
+      else if (k === 'defenseModifier' && v !== undefined) problems.push(...defenseModifierProblems(v));
     }
   } else if (contract === 'RAGE') {
     if (!C.rageTypes.includes(decl.type)) problems.push(`rule.type "${decl.type}" is not read by RageEngine`);

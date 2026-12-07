@@ -47,6 +47,15 @@ function hasPistoleerRule(actor, ruleType) {
   });
 }
 
+// Phase 5C (duplicate-application guard): the Pistoleer pack record declares the hold-out opening shot as the ATTACK_OPTION
+// "pistoleerHoldOut" (+2), which CombatOptionResolver applies. When that declaration is present, this middleware must not add a second
+// +2. Legacy embedded copies without the declaration keep the middleware bonus.
+function actorDeclaresHoldOutOption(actor) {
+  return actorItems(actor).some(item => item?.type === 'feat'
+    && item?.system?.disabled !== true
+    && (item?.system?.abilityMeta?.rules ?? []).some(rule => rule?.type === 'ATTACK_OPTION' && (rule.option ?? rule.id) === 'pistoleerHoldOut'));
+}
+
 function isPistolAttack(weapon, context = {}) {
   const explicit = normalizeKey(context.attackType ?? context.rangeType ?? context.weaponType ?? '');
   if (explicit && explicit !== 'ranged') return false;
@@ -124,7 +133,7 @@ function applyPistoleer(result, actor, weapon, context = {}) {
     result.flags.inaccurateSuppressed = true;
   }
 
-  if (text.includes('hold-out-blaster-pistol') && targetHasNotActed(context)) {
+  if (text.includes('hold-out-blaster-pistol') && targetHasNotActed(context) && !actorDeclaresHoldOutOption(actor)) {
     addAttackBonus(result, 2, 'Pistoleer: Hold-Out Blaster Opening Shot');
   }
 

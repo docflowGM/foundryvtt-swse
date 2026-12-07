@@ -4788,3 +4788,18 @@ action-economy implications be checked before this becomes an implementation rul
   modifier), so the total is 0 at −1. **Recommended ruling:** none.
 - **Implementation impact:** certification is limited to Strength modifier ≥ 0 (registry scope). No code or data was changed for this case.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-009 — Slammer: "double your Strength bonus" with a negative Strength modifier (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-009 · **Rules domain:** feats · **Feature:** Slammer (canonical `9c9e98a70538855c`).
+- **Source:** Scavenger's Guide to Droids p.25.
+- **Evidence (paraphrased from the canonical text):** on a successful slam you deal unarmed damage with double your Strength bonus. No
+  minimum is printed.
+- **Confirmed behavior:** Str +2 → +4 total; Str +3 → +6; Str +0 → +0. All are certified offline.
+- **Current engine result with Str −1:** a total Strength contribution of −1. The declaration adds max(0, Str), so a penalty is not
+  doubled.
+- **Unresolved question:** with a negative modifier there is no "bonus" to double. Is the penalty doubled (−2), applied once (−1), or
+  replaced by 0?
+- **Options:** (a) double the modifier whatever its sign; (b) apply the penalty once, no doubling; (c) treat a negative modifier as no
+  Strength contribution. **Recommended ruling:** none. Related: AUD-RQ-FEA-008 (Echani Training, which prints "minimum +1").
+- **Implementation impact:** certification is limited to Strength modifier ≥ 0 (registry scope). No code or data was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

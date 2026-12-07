@@ -711,3 +711,132 @@ inventing one would be designing the contract. Specs follow the contract the gen
   - The census guard (`tests/helpers/feat-normalization-population.mjs`) admits that only through an owner-authorized expansion naming the
     identity.
   - Until then the ruling lives in the canonical Benefit text, with regression coverage, and the ledger effect stays `manual:benefit`.
+
+## ECG-016 — Attack options: attacker-side defense modifiers are never applied; usage limits are never enforced (batch 2c) (registered 2026-12-07)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected files: `combat-option-resolver.js`, `attacks.js`. One shared
+  contract, not per-feat handlers.
+- **Part A — attacker's own timed defense modifier.**
+  - `CombatOptionResolver._collectAttackModifiersBase` spreads each selected option's `defenseModifier` into
+    `collectAttackModifiers().defenseModifiers`. Repo-wide grep on 2026-12-07 found no reader of that array: no ActiveEffect, no
+    `ModifierEngine` input, no `DefenseCalculator` input. The modifier is forwarded, never applied.
+  - Feats affected (printed values):
+    - Melee Defense (Core p.86): +N dodge Reflex until the start of your next turn.
+    - Sniper Shot (KOTOR CG p.35): −5 Reflex until the beginning of your next turn.
+    - Tool Frenzy (Scavenger's Guide p.25): −2 Reflex until the end of your next turn.
+    - Rebel Military Training (Rebellion Era CG p.30): +2 dodge Reflex until the start of your next turn.
+  - **Charging Fire (Core p.82)** declares −2 Reflex, but the printed text calls it the normal Charge penalty ("as with a normal Charge").
+    When part A lands, the general Charge authority must own that penalty, or the feat's restatement must be marked as such, so it is
+    never applied twice (hybrid policy: no duplicate application).
+  - These are deterministic numbers (dodge typing included), so the gap is retained under the hybrid policy. Existing executing family
+    for comparison: `status-effect` → `ActorEngine.createActiveEffects` with EffectIntent turn-owned expiry. Its vocabulary has no defense
+    modifier.
+  - Evidence: `tests/feat-b2c-attack-option-fields.test.mjs` asserts the forwarding (not execution).
+- **Part B — usage limits (`oncePer`) on attack options.**
+  - The resolver never reads `oncePer`; the option stays selectable on every attack. Elsewhere, reactions enforce encounter limits in
+    `reaction-rule-adapter.js`, and `ability-combat-action-resolver.js` only displays "Once per X".
+  - Feats affected:
+    - Flèche (Galaxy of Intrigue p.27): once per encounter.
+    - K'thri Training (GaW p.27): once per round; its half-damage miss is once per encounter.
+    - Teräs Käsi Training (GaW p.28): once per round.
+    - Wrruushi Training (GaW p.28): once per encounter; the bonus HP is once per round.
+    - K'tara Training (GaW p.27): the mute strike is once per encounter; the flat-footed die is on one unarmed attack per turn
+      (undeclared).
+  - Layer B rejects these declarations because `oncePer` is not read. Their executing numeric parts are therefore recorded with test
+    evidence in the review and not registry-certified. The ratchet is not loosened.
+- **Owner question HP-Q3 (open).** The hybrid policy says to keep enforcing "resource costs" and not to build "substantial … timing …
+  infrastructure". Should attack-option usage limits be:
+  - AUTO-enforced (per-encounter or per-round use state), or
+  - player/GM-tracked (MANUAL_RESOLUTION, with the limit shown on the option)?
+
+  No recommendation is made.
+
+## ECG-017 — Slider attack options apply the unclamped submitted value (registered 2026-12-07)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected file: `combat-option-resolver.js`.
+- **Defect:**
+  - `hydrateOption` computes `max = min(BAB, declared max)` and a clamped `value` (the ECG-001 spec asserts these).
+  - `_collectAttackModifiersBase` applies `selectedValue(options, id)`, the raw submitted number.
+  - The attack dialog renders `<input type="number" max=…>`, and an HTML `max` does not constrain a submitted value.
+- **Measured** (real resolver, 2026-12-07):
+  - Melee Defense at BAB 2 with 5 selected → attack −5 and Reflex +5 forwarded (print: may not exceed BAB → −2 / +2).
+  - BAB 12 with 9 selected → −9 (print cap 5).
+  - Power Attack at BAB 2 with 5 selected → −5 attack.
+- **Rules authority:** printed caps (Core p.87 Power Attack, p.86 Melee Defense). No ruling needed; this is a technical defect against
+  established behavior. The fix belongs to the protected-file owner.
+- **Specification:** `tests/contract-gap-specs/ecg-017-slider-selection-clamp.spec.mjs`. It fails first at "Melee Defense BAB 2, select
+  5 => -2 (clamped to BAB)". The guard is `tests/feat-ecg017-spec-is-failure-first.test.mjs`.
+
+## Owner proposal HP-D2 — manual resolution for attack-chained follow-ups (batch 2c; awaiting owner designation, not self-approved)
+- Proposed MANUAL_RESOLUTION, following the HP-D1 pattern:
+  - **Crossfire** (Force Unleashed CG p.33): on a miss against a target with soft cover, roll the same weapon and bonus against the
+    soft-cover provider, once per round.
+  - **Grazing Shot** (Galaxy of Intrigue p.27): a second roll against a target within 6 squares; on a hit, split one damage roll equally;
+    on a miss, no damage to either target.
+  - **Wicked Strike** (Scum and Villainy p.25, errata): after Rapid Strike damage, once per turn, a second attack at −2 against another
+    target within reach for half the original damage.
+- Each instruction is complete in the canonical record (`CANONICAL_TEXT_MATCHES_RULE` / `CANONICAL_ERRATA_APPLIED`).
+- The numeric consequences are table arithmetic on rolled values: the half or split damage. They stay ECG-014 part D until the owner
+  decides.
+- Area extents use the same pattern but are recorded under the existing hybrid policy (geometry): Artillery Shot +2 squares, Spray Shot
+  1 square, Strafe 1×4 line and the jetpack special. The area hooks are themselves flagged `advisoryOnly` / `canvasAutomation`, and their
+  readers have no call site.
+
+## ECG-018 — Attack dialog cannot declare context flags; declared `suppresses` flags and attack-margin inputs have no reader (batch 2c) (registered 2026-12-07)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected files: `roll-config.js`, `combat-option-resolver.js`,
+  `combat-roll-math.js`.
+- **Part A — no declaration surface for `requiresContextFlags`** (hybrid policy: "allow situational conditions to be declared").
+  - `CombatOptionResolver.getAttackOptionsWithState` builds the dialog's option list with a discovery probe. The probe forces only
+    aim / charge / autofire / point-blank true and never satisfies `requiresContextFlags`, so an option gated on a context flag is
+    neither discovered nor selectable.
+  - The attack dialog (`roll-config.js`) has no input that sets `contextFlags` or any of these flag keys (grep 2026-12-07). Firing into
+    melee likewise has no input: `combat-roll-math.js` reads `context.firingIntoMelee`, but nothing in the dialog supplies it.
+  - Offline, the resolver math is correct when a caller supplies the flag (tests pass the flag directly); live, the option is
+    unreachable.
+  - Feats gated on a context flag (16):
+    - Justice Seeker, Separatist Military Training, Anointed Hunter, Flood of Fire, Crossfire, Deadly Sniper, Trench Warrior and Aiming
+      Accuracy;
+    - Steadying Position, Autofire Assault, Hobbling Strike, Momentum Strike, Pistoleer, Bowcaster Marksman, Prime Shot and Cornered.
+  - **Effect on earlier certifications (recorded, not silently reclassified):** seven B2a registry entries certify offline math whose
+    declared fact cannot currently be entered live. They are Aiming Accuracy, Cornered, Justice Seeker, Prime Shot, Separatist Military
+    Training, Trench Warrior and Bowcaster Marksman. Their offline status stands. Each now carries ECG-018 and a scope note, and their
+    live Foundry tests will fail until part A lands. Presentation belongs to the UI refactor; the declaration contract (which flags,
+    provenance) belongs to the protected-file owner.
+- **Part B — declared `suppresses` flags are unread except cover.** `CombatEngine` reads only `suppresses.coverBonus` / `suppresses.cover`.
+  - **Precise Shot** (Core p.87) executes through the name-keyed `actorHasFeatNamed(actor, 'Precise Shot')` in
+    `combat-roll-math.js#shootingIntoMeleePenalty`, not through its declared `suppresses: ["firingIntoMeleePenalty"]`. Correct behavior,
+    not converged; the same class as ECG-002 (Point-Blank Shot).
+  - **Sniper** (Core p.88) executes through `sniper-runtime-patches.js` attack-modifier middleware, keyed by name or by a hook-stamped
+    `IGNORE_SOFT_COVER` rule: +cover bonus to attack when soft cover is in context. It is not executed through its declared
+    `suppresses: ["softCoverFromCreature"]`. The soft-cover context has no dialog input either (part A).
+  - Sniper's design is an offset. `CombatEngine` adds `options.coverBonus` to the defense, and the middleware adds the same amount to the
+    attack, so the net is zero only when both see the same cover bonus. With a bare `softCover` flag and no `coverBonus`, the middleware
+    defaults to +5 and no defense bonus is added, a net +5 gain. Today this is unreachable live because soft cover cannot be declared;
+    it is a correction requirement for whoever lands part A (ignore the cover rather than offset it, or guarantee a single source).
+    Offline evidence: `tests/feat-b2c-attack-option-fields.test.mjs`.
+  - **Charging Fire** `suppresses: ["chargeAttackBonus"]` is unread. The behavior is correct because the dialog applies the Charge +2 to
+    melee only.
+- **Part C — attack-result inputs and typed option bonuses.**
+  - **Heavy Hitter** (Unknown Regions p.26) declares `damageModifierFormula: "context.attackMarginDividedBy5"`. No code supplies
+    `attackMarginDividedBy5` (grep 2026-12-07), so the +1 damage per 5 points over Reflex never applies. Its on-hit attack and speed
+    suppression is ECG-014 part B.
+  - **Anointed Hunter** (Clone Wars CG p.28) prints a **competence** +1. Attack-option contributions enter the attack total untyped
+    (breakdown type "attack"), so competence stacking is not enforced against another competence attack bonus. This is the same
+    observation recorded for Prime Shot and Bowcaster Marksman in B2a.
+- No recommendation is made on presentation; the numeric consequences are deterministic, so the gap is retained.
+
+## Governance blocker — protected baseline vs. the moved base branch (recorded 2026-12-07; not self-resolved)
+- PR #1191 CI runs on the merge ref (head + `refactor/coordinated-backlog-completion`). The base gained two commits that change protected
+  files:
+  - `699d62436` modifies `scripts/rolls/skills.js` ("Commands: bind /swse roll skill through the canonical pre-roll dialog");
+  - `1cf96ed1c` removes `scripts/engine/combat/subsystems/vehicle/index.js` ("D-13(A) slice 1: retire 8 verified-dead legacy modules").
+- `tests/phase-5c-ratchet-protected-contracts.test.mjs` therefore reports PROTECTED_FILE_MODIFIED / PROTECTED_FILE_REMOVED on the merge
+  ref, first seen on head `d9ed7fead` (merge `ccf7c7c`). The branch itself modifies no protected file; the local head-only run passes.
+- The manifest `data/audits/phase-5c-ratchet/protected-combat-contracts.json` is a governance file that cannot change inside the feat
+  workstream. Re-baselining onto the new base (or approving these two upstream changes) is an owner decision. Nothing was re-baselined,
+  excepted or weakened here.
+- **HP-D2 addendum (2026-12-07).** Knife Trick (Scum and Villainy p.23, errata) is also proposed for MANUAL_RESOLUTION: it threatens
+  squares while holding a successfully concealed weapon, and draws that weapon for the attack of opportunity. These are action and threat
+  permissions with no numeric consequence; currently AUTOMATABLE_NOT_IMPLEMENTED.
+- **Pistoleer duplicate application corrected (2026-12-07).** The hold-out opening shot measured +4 because the declared ATTACK_OPTION
+  `pistoleerHoldOut` (+2, resolver) and the registered pistoleer middleware (+2) both applied. The fix is a guard in the non-protected
+  `scripts/engine/feats/pistoleer-runtime-patches.js`: the middleware skips its bonus when the declaration is present. The frozen middleware
+  registration is unchanged, and legacy copies without the declaration keep the middleware +2. Test: `tests/feat-b2c-attack-option-fields.test.mjs`.

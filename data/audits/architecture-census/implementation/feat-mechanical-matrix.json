@@ -826,24 +826,26 @@
    "byFeatStatus": {
     "CERTIFIED_OFFLINE": 16,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 41,
-    "ENGINE_CONTRACT_GAP": 18,
+    "PARTIALLY_CERTIFIED": 46,
+    "ENGINE_CONTRACT_GAP": 30,
     "RULES_DECISION_REQUIRED": 19,
-    "MANUAL_RESOLUTION": 6,
-    "UNREVIEWED": 246
+    "AUTOMATABLE_NOT_IMPLEMENTED": 1,
+    "MANUAL_RESOLUTION": 9,
+    "UNREVIEWED": 225
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 26,
     "CORRECTED_AND_TESTED": 8,
-    "PARTIALLY_CERTIFIED": 37,
-    "ENGINE_CONTRACT_GAP": 31,
+    "PARTIALLY_CERTIFIED": 42,
+    "DATA_MIGRATION_REQUIRED": 1,
+    "ENGINE_CONTRACT_GAP": 49,
     "RULES_DECISION_REQUIRED": 25,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 4,
-    "MANUAL_RESOLUTION": 12,
-    "UNREVIEWED": 325
+    "AUTOMATABLE_NOT_IMPLEMENTED": 6,
+    "MANUAL_RESOLUTION": 18,
+    "UNREVIEWED": 293
    },
-   "reviewedFeats": 114,
-   "unreviewedFeats": 239,
+   "reviewedFeats": 131,
+   "unreviewedFeats": 222,
    "effects": 468,
    "openGaps": [
     "ECG-001",
@@ -857,14 +859,18 @@
     "ECG-010",
     "ECG-011",
     "ECG-014",
-    "ECG-015"
+    "ECG-015",
+    "ECG-016",
+    "ECG-017",
+    "ECG-018"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-003",
     "AUD-RQ-FEA-004",
     "AUD-RQ-FEA-006",
     "AUD-RQ-FEA-007",
-    "AUD-RQ-FEA-008"
+    "AUD-RQ-FEA-008",
+    "AUD-RQ-FEA-009"
    ],
    "problems": []
   },
@@ -913,7 +919,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 181,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 155
+   "featsWithATestNamingThem": 168
   },
   "paritySplit": {
    "equivalent": 13,
@@ -2086,9 +2092,11 @@
       "key": "rules:ATTACK_OPTION:aimingAccuracy",
       "status": "CERTIFIED_OFFLINE",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context.",
+      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      },
      {
@@ -2098,7 +2106,9 @@
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -2497,21 +2507,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:anointedHunterThrownMove",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the printed competence type is untyped in the attack total (ECG-018 part C). The movement is DECLARED_CONTEXT, but the attack dialog has no input for this flag yet (ECG-018 part A), so the option is not reachable live.",
+      "foundryTestRequired": "attack dialog declaration of the movement flag (blocked by ECG-018 part A) and chat roll in a live world",
+      "gaps": [
+       "ECG-018"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "no effect with a thrown canonical weapon: the ranged + \"thrown\" gate does not recognize a thrown melee weapon",
+    "foundryTestsRequired": [
+     "attack dialog declaration of the movement flag (blocked by ECG-018 part A) and chat roll in a live world"
+    ],
+    "nextAction": "ECG-018 parts A and C. FOUNDRY_TEST after part A.",
     "problems": []
    },
    "certification": {
@@ -2529,7 +2549,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -3276,27 +3298,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:artilleryShot",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Clone Wars CG p.28. The availability gates execute (proficient burst/splash weapon text; range band beyond point-blank, player-declared in the dialog); areaBonusSquares is unread. PREREQUISITE_ERROR content status is owned by the prerequisite census.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When attacking with a proficient Burst or Splash weapon against a target beyond Point-Blank Range, the player may add two squares adjacent to the normal burst radius or splash area; the table determines which creatures are in the enlarged area."
      },
      {
       "key": "hook:AREA_ATTACK_TEMPLATE_MUTATION:artilleryShot",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Hook AREA_ATTACK_TEMPLATE_MUTATION is advisory by design (advisoryOnly/canvasAutomation flags); its reader in area-explosives-runtime-patches.js has no call site (ECG-014 investigation). Duplicate representation, not overwritten (AUD-RQ-FEA-003).",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Same table workflow as the pack declaration."
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry). PREREQUISITE_ERROR owned by the prerequisite census.",
     "problems": []
    },
    "certification": {
@@ -5802,13 +5832,17 @@
       "key": "rules:ATTACK_OPTION:bowcasterMarksman",
       "status": "CERTIFIED_OFFLINE",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total.",
+      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -6734,21 +6768,28 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:chargingFire",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.82. Permission to end a Charge with a ranged attack: the option is available with a declared charge. No charge attack bonus: the attack dialog applies the universal Charge +2 to melee only (roll-config.js), so a ranged charge never receives it; the suppresses.chargeAttackBonus flag itself is unread. The declared -2 Reflex is the normal Charge penalty restated by the feat (\"as with a normal Charge\"); it is forwarded, never applied (ECG-016 part A), and must not become a second application when part A lands.",
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-016"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2.",
     "problems": []
    },
    "certification": {
@@ -8423,9 +8464,11 @@
       "key": "rules:ATTACK_OPTION:cornered",
       "status": "CERTIFIED_OFFLINE",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context.",
+      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      },
      {
@@ -8435,7 +8478,9 @@
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -8874,21 +8919,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:crossfire",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Force Unleashed CG p.33. Attack-chained follow-up (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2). The soft-cover fact is player-declared (requiresContextFlags).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-D2.",
     "problems": []
    },
    "certification": {
@@ -8913,7 +8964,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -16137,21 +16190,28 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:fleche",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy of Intrigue p.27. EXECUTES: with a declared charge, the attack result carries criticalThreatNaturalMin 17, read by attacks.js (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries the unread oncePer \"encounter\" (Layer B rejects it); the once-per-encounter limit is not enforced (ECG-016 part B, owner question HP-Q3).",
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-016"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-Q3 (usage limits); then certify.",
     "problems": []
    },
    "certification": {
@@ -16177,6 +16237,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs",
      "progression-search.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -19344,21 +19405,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:grazingShot",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy of Intrigue p.27. Attack-chained second roll with split or no damage (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-D2.",
     "problems": []
    },
    "certification": {
@@ -19383,7 +19450,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -20125,21 +20194,29 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "ENGINE_CONTRACT_GAP",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:heavyHitter",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Unknown Regions p.26 (no certified canonical content record). +1 damage per 5 points over Reflex: damageModifierFormula \"context.attackMarginDividedBy5\" is supplied by no code (ECG-018 part C; tests/feat-b2c-attack-option-fields.test.mjs pins no extra damage). On exceeding DT, the target cannot attack and loses 2 squares of speed (1 at starship scale) on its next turn: on-hit effect, ECG-014 part B.",
+      "gaps": [
+       "ECG-018",
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014",
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "needs a canonical weapon-emplacement/system fixture; context.attackMarginDividedBy5 formula unverified",
+    "nextAction": "ECG-018 part C (attack-margin input); ECG-014 part B.",
     "problems": []
    },
    "certification": {
@@ -20158,6 +20235,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs",
      "feat-choice-persistence-and-scoped-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -24700,13 +24778,17 @@
       "key": "rules:ATTACK_OPTION:justiceSeeker",
       "status": "CERTIFIED_OFFLINE",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "The condition is declared by context.",
+      "scope": "The condition is declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -24862,22 +24944,33 @@
       "evidence": "feat-b2a-attack-options.test.mjs",
       "scope": "PARTIAL: the once-per-encounter mute strike is not certified (unread oncePer field).",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
-      "rules": []
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "rules:ATTACK_OPTION:ktaraMuteStrike",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "EXECUTES: the follow-up unarmed attack targets Fortitude and is gated on a declared target denied Dex (tests/feat-b2c-attack-option-fields.test.mjs). The mute condition does not execute (ECG-014). Once per encounter is unenforced (ECG-016 part B; oncePer blocks registry certification). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "gaps": [
+       "ECG-014",
+       "ECG-016"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014",
+     "ECG-016"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
     ],
-    "nextAction": "batch 2c: ktaraMuteStrike carries the unread oncePer field",
+    "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q3; ECG-014 for the mute condition. K'tara Expertise is undeclared.",
     "problems": []
    },
    "certification": {
@@ -24903,7 +24996,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-b2c-attack-option-fields.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -25026,27 +25120,38 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:kthriSwiftUnarmedAttack",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: oncePer and actionCost are unread. Once per round is unenforced (ECG-016 part B); the swift action is DECLARED_CONTEXT; the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence plus a once-per-encounter limit. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "gaps": [
+       "ECG-016"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-016"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q3; damage-on-miss contract. K'thri Expertise undeclared.",
     "problems": []
    },
    "certification": {
@@ -25079,7 +25184,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25323,19 +25430,23 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:THREATEN_WITH_CONCEALED_WEAPON:-",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. Proposed MANUAL_RESOLUTION with HP-D2.",
       "gaps": [],
       "rules": []
      },
      {
       "key": "rules:ATTACK_OPTION:knifeTrick",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. Proposed MANUAL_RESOLUTION with HP-D2 (awaiting owner designation).",
       "gaps": [],
       "rules": []
      }
@@ -25343,7 +25454,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-D2 (manual designation).",
     "problems": []
    },
    "certification": {
@@ -26830,27 +26941,38 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:maniacalCharge",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Unknown Regions p.27 (no certified canonical content record; printed text not in the local research). targetDefenseType \"reflexDeniedDex\" is forwarded, but attacks.js normalizeDefenseKey maps it to plain Reflex, so the target keeps its Dex bonus (tests/feat-b2c-attack-option-fields.test.mjs): ECG-014 part E numeric remainder. The declaration also omits the precondition: the Persuasion (Intimidate) check must succeed first (the flag stands for a player-declared success).",
+      "gaps": [
+       "ECG-014"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "CHARGE_INTIMIDATE_RIDER has no reader (grep 2026-12-07). The free-action Persuasion check is table-rolled. Its consequences are: passed enemies cannot make AoOs against you (a permission); the target loses its Dex bonus and is flat-footed until the start of your next turn (numeric, ECG-014 part E). Special: incompatible with Intimidator (not enforced).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Owner source verification (Unknown Regions p.27); ECG-014 part E.",
     "problems": []
    },
    "certification": {
@@ -26882,7 +27004,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -28273,27 +28397,38 @@
     "evidence": "Core Rulebook p.86: up to -5, not above BAB; hook max 99 is skipped in production (trace #5)"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:meleeDefense",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.86. EXECUTES: slider N => attack -N; slider bound min(BAB, 5) (tests/feat-b2c-attack-option-fields.test.mjs). Not executed: the +N dodge Reflex until your next turn (forwarded only, ECG-016 part A). Defect: a submitted value above the bound is applied unclamped (ECG-017, failure-first spec). Not registry-certified: the declaration carries the unread \"resource\" field (the BAB clamp comes from control \"slider\", not from \"resource\"). Standard-action melee attack is DECLARED_CONTEXT.",
+      "gaps": [
+       "ECG-016",
+       "ECG-017"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "conditions",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Legacy attack_option_phase7 metadata (WEAPON_CATEGORY MELEE) with no feat reader; the live gate is requiresAttackType \"melee\" (tested). Stale representation for the portable-declaration pass; not removed here.",
       "gaps": [],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-016",
+     "ECG-017"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-016 part A; ECG-017; drop the unread resource field in the portable-declaration pass, then certify.",
     "problems": []
    },
    "certification": {
@@ -28314,6 +28449,8 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "action-authority-presentation-reconciliation.test.mjs",
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-ecg017-spec-is-failure-first.test.mjs",
      "feat-mechanical-authority-trace.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -32600,27 +32737,41 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:WEAPON_PROPERTY_OVERRIDE:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Behavior correct through the pistoleer middleware (tests/feat-b2c-attack-option-fields.test.mjs): Blaster Pistol is Accurate (short-range penalty removed), Heavy Blaster Pistol loses Inaccurate, Hold-Out is unaffected. The resolver's WEAPON_PROPERTY_OVERRIDE case reads property/key/flag, not the pack's addProperty/removeProperty (ECG-018 part B, convergence). PREREQUISITE_ERROR is owned by the prerequisite census.",
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      },
      {
       "key": "rules:ATTACK_OPTION:pistoleerHoldOut",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: \"target has not yet acted\" is DECLARED_CONTEXT (HP-Q1: the declaration is authoritative) but has no attack-dialog input yet (ECG-018 part A). Duplicate application with the pistoleer middleware is fixed (guard in pistoleer-runtime-patches.js; legacy copies keep the middleware +2).",
+      "foundryTestRequired": "declaration of the not-yet-acted target (blocked by ECG-018 part A); chat roll in a live world with the pistoleer middleware registered",
+      "gaps": [
+       "ECG-018"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "dedicated pass: hold-out clause split between pistoleer middleware (weapon-name text) and an option whose weapon text misses canonical identities; inconsistent results",
+    "foundryTestsRequired": [
+     "declaration of the not-yet-acted target (blocked by ECG-018 part A); chat roll in a live world with the pistoleer middleware registered"
+    ],
+    "nextAction": "ECG-018 parts A and B. FOUNDRY_TEST: live roll with the middleware.",
     "problems": []
    },
    "certification": {
@@ -32653,7 +32804,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-b2c-attack-option-fields.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -33704,21 +33856,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "ENGINE_CONTRACT_GAP",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:preciseShot",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.87. Behavior correct (tests/feat-b2c-attack-option-fields.test.mjs): the -5 firing-into-melee penalty is removed through the name-keyed actorHasFeatNamed check in combat-roll-math; the declared suppresses flag is unread (ECG-018 part B; the same class as ECG-002). The firing-into-melee fact has no live dialog input (ECG-018 part A).",
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "behavior correct offline via a feat-name check in protected combat-roll-math (shootingIntoMeleePenalty); the option suppresses flag is unread. Converging needs a protected change",
+    "nextAction": "ECG-018 parts A and B (convergence).",
     "problems": []
    },
    "certification": {
@@ -33740,7 +33898,7 @@
      "action-authority-presentation-reconciliation.test.mjs",
      "attack-bonus-math-integrity.test.mjs",
      "combat-feat-attack-modifier-regression.test.mjs",
-     "species-conditional-feat-lifecycle.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -33948,13 +34106,17 @@
       "key": "rules:ATTACK_OPTION:primeShot",
       "status": "CORRECTED_AND_TESTED",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total.",
+      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -35544,21 +35706,28 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:rebelMilitaryTraining",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Rebellion Era CG p.30. The gate executes (available only with Running Attack declared; tests/feat-b2c-attack-option-fields.test.mjs). The +2 dodge Reflex until your next turn is forwarded, never applied (ECG-016 part A). \"Moved both before and after\" is DECLARED_CONTEXT.",
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-016"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-016 part A.",
     "problems": []
    },
    "certification": {
@@ -35576,7 +35745,10 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -37389,7 +37561,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -37734,8 +37908,8 @@
     "testsNamingFeat": [
      "elite-droid-talent-tree-hydration.test.mjs",
      "feat-b2a-attack-options.test.mjs",
-     "gm-locations-truthful-ui-contract.test.mjs",
-     "ship-combat-action-recharge-shields-data-authority.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "gm-locations-truthful-ui-contract.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -38128,13 +38302,17 @@
       "key": "rules:ATTACK_OPTION:separatistMilitaryTraining",
       "status": "CERTIFIED_OFFLINE",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "Adjacency is declared by context; \"one attack\" is the toggle.",
+      "scope": "Adjacency is declared by context; \"one attack\" is the toggle. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -39868,19 +40046,23 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:slammer",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "ECG-014 part E. On-hit clause: persistent condition if the attack exceeds DT, removable by 8 hours rest or DC 20 Treat Injury (Scavenger's Guide p.25); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The standard-action slam and doubled Strength damage are reviewed in batch 2c.",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: Strength modifier >= 0 only (a negative modifier is AUD-RQ-FEA-009). The persistent condition on exceeding DT is ECG-014 part E; the Crush +1 die Special is undeclared; the standard action is DECLARED_CONTEXT.",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [
+       "AUD-RQ-FEA-009"
+      ],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack",
@@ -39896,9 +40078,13 @@
     "gaps": [
      "ECG-014"
     ],
-    "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "Lane C: ECG-014 part E; batch 2c for the action/damage clauses.",
+    "rulesQuestions": [
+     "AUD-RQ-FEA-009"
+    ],
+    "foundryTestsRequired": [
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    ],
+    "nextAction": "AUD-RQ-FEA-009; ECG-014 part E; declare the Crush Special.",
     "problems": []
    },
    "certification": {
@@ -39928,8 +40114,8 @@
     "testsNamingFeat": [
      "equipment-e4c1-wp5-c2-attack-integrity.test.mjs",
      "equipment-e4c1-wp5-c3-trust-boundaries.test.mjs",
-     "feat-tags-pass2-owner-adjudication.test.mjs",
-     "talent-feat-pass3a-skill-convergence.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-tags-pass2-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -40352,21 +40538,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:sniper",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.88. Executes through the sniper-runtime-patches.js middleware (name- or IGNORE_SOFT_COVER-keyed): +cover bonus to the attack with soft cover (tests/feat-b2c-attack-option-fields.test.mjs). The declared suppresses flag is unread (ECG-018 part B). The offset is correct only when the same cover bonus enters the defense (options.coverBonus); a bare softCover flag gives a net +5 (correction requirement). Soft cover has no live dialog input (ECG-018 part A).",
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-018 parts A and B.",
     "problems": []
    },
    "certification": {
@@ -40388,7 +40580,7 @@
      "action-authority-136-record-reconciliation.test.mjs",
      "combat-action-identity.test.mjs",
      "feat-b2a-attack-options.test.mjs",
-     "talent-feat-pass3b-2a-owner-adjudication.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -40478,21 +40670,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:sniperShot",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the -5 Reflex Defense is forwarded but not applied (ECG-016 part A). \"Only ranged weapons wielded\" and the persistence until your next turn are DECLARED_CONTEXT (select the option for each qualifying attack).",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-016"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    ],
+    "nextAction": "ECG-016 part A. FOUNDRY_TEST: dialog selection.",
     "problems": []
    },
    "certification": {
@@ -40510,7 +40712,10 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -40979,27 +41184,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:sprayShot",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Clone Wars CG p.31. autofireAreaSquares is unread; nothing numeric changes (the autofire attack math is unchanged; tested).",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "With a weapon set on Autofire, the player may reduce the targeted area to 1 square; the table determines the affected target."
      },
      {
       "key": "hook:AUTOFIRE_SHAPE_MUTATION:sprayShot",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Hook AUTOFIRE_SHAPE_MUTATION is advisory by design (advisoryOnly/canvasAutomation flags); its reader in area-explosives-runtime-patches.js has no call site (ECG-014 investigation). Duplicate representation, not overwritten (AUD-RQ-FEA-003).",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Same table workflow as the pack declaration."
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry).",
     "problems": []
    },
    "certification": {
@@ -41032,7 +41245,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -42123,27 +42338,38 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:steadyingPosition",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy at War p.26. Prone and Aim are DECLARED_CONTEXT (gates execute). The target losing its Dex bonus to Reflex is a numeric attack-resolution mutation (targetDefenseFlags unread; tested: no change) — ECG-014 part E, the same class as Flood of Fire.",
+      "gaps": [
+       "ECG-014"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "hook:AIM_RANGED_ATTACK_RIDER:steadyingPosition",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Hook AIM_RANGED_ATTACK_RIDER has no reader (grep 2026-12-07). Duplicate representation, not overwritten (AUD-RQ-FEA-003).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-014 part E.",
     "problems": []
    },
    "certification": {
@@ -42180,7 +42406,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -42296,27 +42524,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:strafe",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Force Unleashed CG p.35 (content status SOURCE_INTERNAL_CONFLICT_AND_SUMMARY_ERROR, owned by the source census). areaShape \"line1x4\" from a feat option is not read into the attack area; nothing numeric changes (tested).",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When making an Autofire attack, the player may attack a line 1 square wide and 4 squares long instead of the 2x2 area; with a jet pack, all squares flown over. The table determines the affected targets."
      },
      {
       "key": "hook:AUTOFIRE_SHAPE_MUTATION:strafe",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Hook AUTOFIRE_SHAPE_MUTATION is advisory by design (advisoryOnly/canvasAutomation flags); its reader in area-explosives-runtime-patches.js has no call site (ECG-014 investigation). Duplicate representation, not overwritten (AUD-RQ-FEA-003).",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Same table workflow as the pack declaration."
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry); the source-conflict status is owned by the source census.",
     "problems": []
    },
    "certification": {
@@ -42349,7 +42585,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -44499,19 +44737,21 @@
       "key": "rules:ATTACK_OPTION:terasKasiThreshold",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "ECG-014 part A. DT -5 for this successful unarmed attack (Galaxy at War p.28): the threshold-adjustment family (damage options thresholdAdjustment -> ThresholdEngine) executes for weapons but feats cannot reach it; oncePer \"round\" is reviewed in batch 2c; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only.",
+      "note": "ECG-014 part A (spec): DT -5 for this successful unarmed attack (Galaxy at War p.28); the threshold-adjustment family executes for weapons, but feats cannot reach it. Once per round is unenforced (ECG-016 part B). The size Special (one size larger for unarmed damage with Teräs Käsi Basics) is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
       "gaps": [
-       "ECG-014"
+       "ECG-014",
+       "ECG-016"
       ],
       "rules": []
      }
     ],
     "gaps": [
-     "ECG-014"
+     "ECG-014",
+     "ECG-016"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Lane C: ECG-014 part A (spec). Batch 2c: oncePer, undeclared size Special (see ECG-015 note).",
+    "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A; HP-Q3.",
     "problems": []
    },
    "certification": {
@@ -45132,27 +45372,42 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:toolFrenzy",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the -2 Reflex Defense until end of next turn is forwarded but not applied (ECG-016 part A). Standard action and highest-rated appendage die are DECLARED_CONTEXT (the player attacks with that appendage).",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
+      "gaps": [
+       "ECG-016"
+      ],
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "hook:SPECIAL_UNARMED_ATTACK_ACTION:toolFrenzyAppendageAttack",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Hook SPECIAL_UNARMED_ATTACK_ACTION has a reader attached by droid-combat-runtime-patches.js but no call site (ECG-014 investigation). Duplicate representation, not overwritten (AUD-RQ-FEA-003).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014",
+     "ECG-016"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    ],
+    "nextAction": "ECG-016 part A.",
     "problems": []
    },
    "certification": {
@@ -45180,7 +45435,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -45531,13 +45789,17 @@
       "key": "rules:ATTACK_OPTION:trenchWarrior",
       "status": "CERTIFIED_OFFLINE",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "The cover condition is declared by context.",
+      "scope": "The cover condition is declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [],
+      "gaps": [
+       "ECG-018"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
@@ -49232,21 +49494,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:wickedStrike",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Scum and Villainy p.25 (errata applied). The gate executes (requires Rapid Strike selected; tested). The second attack at -2 for half damage is attack-chained (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-D2.",
     "problems": []
    },
    "certification": {
@@ -49274,6 +49542,7 @@
     "testsNamingFeat": [
      "class-bonus-feat-wicked-strike-authority.test.mjs",
      "class-force-v2-legacy-talent-retirement.test.mjs",
+     "feat-b2c-attack-option-fields.test.mjs",
      "force-v2-03b-talent-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -50070,9 +50339,10 @@
       "key": "rules:ATTACK_OPTION:wrruushiFortitudeStrike",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "ECG-014 part B. On-hit clause: target loses equipment bonus to Fortitude until encounter end (Galaxy at War p.28); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The vs-Fortitude attack (targetDefenseType, read by attacks.js) and oncePer encounter are reviewed in batch 2c.",
+      "note": "ECG-014 part B. On-hit clause: target loses equipment bonus to Fortitude until encounter end (Galaxy at War p.28); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The vs-Fortitude attack (targetDefenseType, read by attacks.js) and oncePer encounter are reviewed in batch 2c. Batch 2c: EXECUTES — the attack targets Fortitude (targetDefenseType, read by attacks.js resolvedDefenseType; tests/feat-b2c-attack-option-fields.test.mjs). Once per encounter is unenforced (ECG-016 part B; oncePer blocks registry certification). Light/no armor is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
       "gaps": [
-       "ECG-014"
+       "ECG-014",
+       "ECG-016"
       ],
       "rules": []
      },
@@ -50080,7 +50350,7 @@
       "key": "hitRiderRules",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider.",
+      "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider. Once per round is unenforced (ECG-016 part B).",
       "gaps": [
        "ECG-014"
       ],
@@ -50088,11 +50358,12 @@
      }
     ],
     "gaps": [
-     "ECG-014"
+     "ECG-014",
+     "ECG-016"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Lane C: ECG-014 part B; batch 2c for the Fortitude attack and usage limits.",
+    "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B; HP-Q3. Wrruushi Expertise undeclared.",
     "problems": []
    },
    "certification": {
@@ -50126,7 +50397,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b2c-attack-option-fields.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

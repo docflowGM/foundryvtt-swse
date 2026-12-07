@@ -39,7 +39,14 @@ has(V.validateDeclaration(C, 'modifiers', { ...base, damageBonusFormula: 'BAB' }
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: 2 }), /damageAbilityBonus" must be an object/);
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, attackAbilityBonus: { ability: 'luck' } }), /attackAbilityBonus.ability" "luck" is not an ability key/);
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: { ability: 'str', multiplier: 'double' } }), /damageAbilityBonus.multiplier" must be a finite number/);
-  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: { ability: 'str', bonusType: 'x' } }), /damageAbilityBonus.bonusType" is not read/); }
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: { ability: 'str', bonusType: 'x' } }), /damageAbilityBonus.bonusType" is not read/);
+  // defenseModifier is an object spread by the resolver (forwarded only: ECG-016 part A), not a number.
+  for (const n of ['Sniper Shot', 'Tool Frenzy', 'Rebel Military Training']) assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec(n).rules.find((r) => r.type === 'ATTACK_OPTION')), [], `${n} defenseModifier object conforms`);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: -5 }), /defenseModifier" must be an object/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: { type: 'dodge', value: 2 } }), /defenseModifier.target" must be a non-empty string/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: { target: 'defense.reflex', value: 'two' } }), /defenseModifier.value" must be a finite number/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: { target: 'defense.reflex', valueFormula: 'halfLevel' } }), /defenseModifier.valueFormula" "halfLevel" is not read/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: { target: 'defense.reflex', value: 2, stacking: 'x' } }), /defenseModifier.stacking" is not part/); }
 has(V.validateDeclaration(C, 'modifiers', { ...base, type: 'luck' }), /not a ModifierType/);
 has(V.validateDeclaration(C, 'modifiers', { ...base, predicates: ['target.is-flanked'] }), /not evaluated by modifierAppliesToWeaponRoll/);
 has(V.validateDeclaration(C, 'modifiers', { ...base, target: 'attack.bonus' }), /skipped by collectModifierRollBonuses/);

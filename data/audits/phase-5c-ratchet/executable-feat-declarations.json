@@ -716,7 +716,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+5 on the next attack after a full-round Aim (Scavenger's Guide to Droids)",
-      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context.",
+      "scope": "Full-round Aim, the following-round timing and line of sight are declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -780,7 +780,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+2 attack while threatened and unable to Withdraw (Scum and Villainy)",
-      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context.",
+      "scope": "Threatened/cannot-Withdraw and \"against opponents that threaten you\" are declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -864,7 +864,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+2 damage vs a target that damaged an ally since the end of your last turn (Rebellion Era Campaign Guide)",
-      "scope": "The condition is declared by context.",
+      "scope": "The condition is declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -911,7 +911,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+1 circumstance on a ranged attack when no ally is closer to the target and it is at Short Range or closer (Rebellion Era Campaign Guide)",
-      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total.",
+      "scope": "The no-closer-ally condition is declared by context; the bonus is untyped in the attack total. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -928,7 +928,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+1 circumstance on one attack while adjacent to an ally (Clone Wars Campaign Guide)",
-      "scope": "Adjacency is declared by context; \"one attack\" is the toggle.",
+      "scope": "Adjacency is declared by context; \"one attack\" is the toggle. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -961,7 +961,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+1 circumstance on attacks vs a target you have cover from while adjacent to that cover (Clone Wars Campaign Guide)",
-      "scope": "The cover condition is declared by context.",
+      "scope": "The cover condition is declared by context. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -994,7 +994,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "damage bonus equal to the Force Point amount added to a bowcaster attack (Rebellion Era Campaign Guide)",
-      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total.",
+      "scope": "The Force Point amount is supplied by context; the competence type is untyped in the damage total. Live (2026-12-07): the attack dialog has no input for this context flag, so the option is not discoverable live (ECG-018 part A); offline math unchanged.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -1143,6 +1143,86 @@
       "certifiedIn": "B2b",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "attack dialog option selection and unarmed damage roll in a live world; actor reload"
+    },
+    {
+      "feat": "Sniper Shot",
+      "canonicalId": "94fc90a53d747f84",
+      "carrier": "rules",
+      "selector": {
+        "option": "sniperShot"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 ranged attack when selected; unavailable for heavy and vehicle weapons and melee (KOTOR CG p.35)",
+      "scope": "PARTIAL: the -5 Reflex Defense is forwarded but not applied (ECG-016 part A). \"Only ranged weapons wielded\" and the persistence until your next turn are DECLARED_CONTEXT (select the option for each qualifying attack).",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B2c",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Tool Frenzy",
+      "canonicalId": "203f7fa521105d0b",
+      "carrier": "rules",
+      "selector": {
+        "option": "toolFrenzy"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 on the unarmed/appendage melee attack; unavailable with true weapons (Scavenger's Guide p.25)",
+      "scope": "PARTIAL: the -2 Reflex Defense until end of next turn is forwarded but not applied (ECG-016 part A). Standard action and highest-rated appendage die are DECLARED_CONTEXT (the player attacks with that appendage).",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B2c",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Slammer",
+      "canonicalId": "9c9e98a70538855c",
+      "carrier": "rules",
+      "selector": {
+        "id": "slammer"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "Unarmed damage with double the Strength bonus (Str +2 => +4 total) (Scavenger's Guide p.25)",
+      "scope": "PARTIAL: Strength modifier >= 0 only (a negative modifier is AUD-RQ-FEA-009). The persistent condition on exceeding DT is ECG-014 part E; the Crush +1 die Special is undeclared; the standard action is DECLARED_CONTEXT.",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B2c",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Anointed Hunter",
+      "canonicalId": "4dc36deda6faf597",
+      "carrier": "rules",
+      "selector": {
+        "id": "anointedHunterThrownMove"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+1 on thrown-weapon attacks after a declared move of at least 2 squares; nothing otherwise (Clone Wars CG p.28)",
+      "scope": "PARTIAL: the printed competence type is untyped in the attack total (ECG-018 part C). The movement is DECLARED_CONTEXT, but the attack dialog has no input for this flag yet (ECG-018 part A), so the option is not reachable live.",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B2c",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog declaration of the movement flag (blocked by ECG-018 part A) and chat roll in a live world"
+    },
+    {
+      "feat": "Pistoleer",
+      "canonicalId": "da2e6fb7a11b3d63",
+      "carrier": "rules",
+      "selector": {
+        "option": "pistoleerHoldOut"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "+2 with a Hold-Out Blaster against a target that has not yet acted, applied exactly once (Galaxy at War p.25)",
+      "scope": "PARTIAL: \"target has not yet acted\" is DECLARED_CONTEXT (HP-Q1: the declaration is authoritative) but has no attack-dialog input yet (ECG-018 part A). Duplicate application with the pistoleer middleware is fixed (guard in pistoleer-runtime-patches.js; legacy copies keep the middleware +2).",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B2c",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "declaration of the not-yet-acted target (blocked by ECG-018 part A); chat roll in a live world with the pistoleer middleware registered"
     }
   ]
 }
