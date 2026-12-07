@@ -20,4 +20,17 @@ assert.equal(r.ok, true); assert.deepEqual(r.actors.map((a) => a.name), ['Hero',
 const src = fs.readFileSync('scripts/ui/shell/gm/utils/gm-party-roster-service.js', 'utf8');
 assert.match(src, /registerPartyRosterProvider\(\(\) => GMPartyRosterService\.getPartyActors\(\)\)/);
 assert.doesNotMatch(fs.readFileSync('scripts/commands/command-target-resolver.js', 'utf8'), /users \?\? \[\]\)\.filter/);
+// startup registration: the roster module (which registers the @party resolver at load) must be statically reachable from index.js,
+// otherwise @party would refuse in every session.
+{
+  const seen = new Set(); const stack = ['index.js']; const re = /(?:from\s*|import\s*\(\s*|import\s+)["'](\/systems\/foundryvtt-swse\/[^"']+|\.{1,2}\/[^"']+)["']/g;
+  while (stack.length) {
+    const f = stack.pop(); if (seen.has(f) || !fs.existsSync(f)) continue; seen.add(f);
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(re)) {
+      let p = m[1].startsWith('/systems/foundryvtt-swse/') ? m[1].slice('/systems/foundryvtt-swse/'.length) : new URL(m[1], `file:///${f}`).pathname.slice(1);
+      if (p.endsWith('.js') && !seen.has(p)) stack.push(p);
+    }
+  }
+  assert.ok(seen.has('scripts/ui/shell/gm/utils/gm-party-roster-service.js'), 'the party roster authority must load at startup so it can register the @party resolver');
+}
 console.log('command-party-roster OK');

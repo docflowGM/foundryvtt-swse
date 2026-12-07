@@ -57,3 +57,34 @@ Pending, honestly: the category launchers must each delegate to a verified canon
 5. Repeat the challenge as public, GM roll, blind GM roll and self roll with a second client: hidden rounds and the summary stay hidden from the other client; the visibility selector is locked.
 6. Reload mid-challenge, then reopen the Dice Console: the unfinished challenge (history, running total, locked visibility) is rebuilt from the posted cards of this user, and a finished challenge is not resurrected.
 7. Reduced-motion and no-motion settings: the dialog and launcher show no animation.
+
+## Mechanical category launchers (closeout audit)
+
+The Dice Console exposes a category only when a canonical, actor-parameterised pre-roll workflow exists outside any sheet instance. The console never calculates a modifier or rolls dice for these; it hands the default actor to the same runner `/swse` uses (`scripts/apps/custom-roll/mechanical-launch.js`). Mechanical rolls are not Dice Challenge rounds.
+
+| Category | Status | Canonical destination / blocker |
+|---|---|---|
+| Initiative | EXPOSED | `CombatExecutor.executeInitiativeWithDialog` (pre-roll dialog, then one `executeInitiative`); the character sheet now calls the same function |
+| Skill | EXPOSED | `rollSkillWithConfig` (pre-roll dialog, then one `rollSkill`) |
+| Ability | EXPOSED | `SWSERoll.rollAbility` with `showDialog: true` |
+| Attack / full attack | NOT EXPOSED | The canonical entry is `_runCanonicalAttackWithPreroll` on the character sheet instance: it also runs ammunition preflight and `_applyActionEconomy` (combat turn economy). Exposing it means either duplicating that economy logic or refactoring a runtime-risky path; neither is part of this closeout. Players reach it from the sheet's combat tab; `/swse sheet` opens the sheet. |
+| Force power / Use the Force | NOT EXPOSED | The canonical path is `promptForcePowerRollOptions` then `ForceExecutor.executeForcePower`, driven by the sheet's power card (power selection and Force Point spend are sheet-bound). Needs a shared actor-level entry first. |
+| Defense | NOT EXPOSED | Defenses are derived values (`/swse defenses` reports them); no defense roll workflow exists. |
+| Vehicle / starship | NOT EXPOSED | Vehicle rolls are bound to the vehicle sheet (`roll-ability`, `roll-weapon`); no actor-level entry exists. |
+
+A category moves to EXPOSED only after its destination has an actor-level entry that is tested for cancel (nothing rolled, spent or posted) and confirm (rolled once). Foundry acceptance for the three exposed launchers: open the console, choose a category, confirm the pre-roll dialog opens for the current actor, cancel it and check that no chat card, Force Point change or round counter results, then confirm once and check exactly one card.
+
+## Roll presentation audit (closeout)
+
+Path audited: Dice Console / mechanical runner → `SWSEChat.postRoll` → `SWSERollEngine.buildHoloRollData` → `templates/chat/holo-roll.hbs`.
+
+| Item | Result |
+|---|---|
+| Single poster | All Dice Console rolls post through `SWSEChat.postRoll` and `holo-roll.hbs`; no second card renderer. |
+| Category from label (fixed) | `_categorizeResult` had no entry for `rollType: 'custom-roll'`, so a player-typed label such as "Sneak attack" or "Force lightning" fell into the label heuristic and got attack/force chrome. `custom-roll` now maps to the neutral `roll` shell. Test: `tests/custom-roll-card-presentation.test.mjs`. |
+| Kept / dropped dice (fixed) | Only kept dice were listed, so a keep/drop formula showed the formula and three values with no sign of the dropped die. Dropped dice now appear as a struck-through "Dropped" part. Exploded dice are expected to appear because every active result is listed; this is checked offline against the parts builder only, not against a live exploding roll. |
+| Visibility | Whisper/blind/self derive from one resolver (`CustomRollEngine.resolveChatVisibility`) shared with the challenge summary; covered by `custom-roll-engine-challenge.test.mjs`. |
+| Publication failure | A failed post keeps the rolled round, flags it unpublished and warns; nothing is rerolled. **Recovery guarantee:** an unpublished round lives only in the open session; it has no chat card, so it does NOT survive an application reload. There is no retry-publish action. |
+| Flash animation | No roll-flash animation exists in the chat presentation: nothing in the chat scripts, template or `chat-card-v2.css` owns one. `AnimationEngine.animateRollResult` is used only by the combat executor. Adding a flash is a new feature, not a convergence fix, and is listed as P3. |
+| Natural 1 styling | The failure styling for a natural 1 on any d20 is a rules-presentation question, registered as `AUD-ROLL-PRES-001` and not changed. |
+| Foundry-only checks (pending) | Card rendering for keep/drop and exploding formulas, the dropped-dice strikethrough, whisper/blind recipients, and that exactly one card is created per roll. |

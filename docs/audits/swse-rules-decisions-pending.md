@@ -4615,3 +4615,13 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 - **Options:** none source-supported beyond the printed text; no interpretation is preferred. **Recommended ruling:** none.
 - **Implementation impact:** blocks changing `RAGE_ACTION_MODE` semantics or retiring the duplicate hook rule in the rage normalization hook only as far as the representation changes; the dormant duplicate hook rule (`activation: swift`) is separately an authority-consolidation item.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-ROLL-PRES-001 — Natural 1 "failure" styling on generic and non-attack d20 rolls (registered 2026-12-07)
+- **Decision ID:** AUD-ROLL-PRES-001 · **Rules domain:** roll presentation (chat card state) · **Feature:** holo roll card `isFumble` / `isNat1` styling
+- **Source:** not verified in this audit (no rulebook page was read); this is a presentation question found in `SWSERollEngine.buildHoloRollData`, not a mechanics change.
+- **Evidence (paraphrased):** the card marks a natural 1 on any d20 term as the failure state when the roll has no DC outcome (`isFumble = d20.result === 1`, any category), while a natural 20 is styled as a critical only for attack-category rolls. So a plain Dice Console `1d20`, a skill check or an ability check showing a natural 1 is styled as a failure even when no check was made against a DC.
+- **Confirmed behavior:** attack-category natural 20 styling and DC-based success/failure outcomes are unchanged. This audit changed neither.
+- **Unresolved question:** should natural-1 failure styling apply only to the roll types where a natural 1 has a published effect, or remain for every d20 roll? Which roll types those are is a rules question for the project owner.
+- **Options:** none source-supported in this audit. **Recommended ruling:** none.
+- **Implementation impact:** blocks any change to `isFumble` / the `part--nat1` styling for non-attack rolls. Nothing was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

@@ -29,6 +29,13 @@ assert.match(launcher, /icon: 'swse-d20-icon'/); assert.match(launcher, /label: 
 assert.ok(fs.existsSync('assets/icons/swse-d20.svg')); assert.match(css, /assets\/icons\/swse-d20\.svg/); assert.match(css, /\.swse-d20-icon[\s\S]*?currentColor/);
 assert.match(css, /focus-visible/, 'keyboard focus is visible');
 assert.doesNotMatch(css.slice(css.indexOf('swse-d20-icon')), /@keyframes|animation:/, 'the launcher adds no motion');
+// the documented EXPOSED set equals the launcher code's set
+{
+  const { MECHANICAL_KINDS } = await import('../scripts/apps/custom-roll/mechanical-launch.js');
+  const doc = fs.readFileSync('docs/audits/dice-console-contract.md', 'utf8');
+  const exposed = [...doc.matchAll(/^\| (Initiative|Skill|Ability|Attack[^|]*|Force[^|]*|Defense|Vehicle[^|]*) \| (EXPOSED|NOT EXPOSED) \|/gm)].filter((m) => m[2] === 'EXPOSED').map((m) => m[1].toLowerCase());
+  assert.deepEqual(exposed.sort(), [...MECHANICAL_KINDS].sort(), 'docs/audits/dice-console-contract.md EXPOSED categories must match MECHANICAL_KINDS');
+}
 // category launchers: the console only delegates to the canonical runners (no calculation or dice of its own)
 {
   const tpl = fs.readFileSync('templates/apps/custom-roll/custom-roll-dialog.hbs', 'utf8');
