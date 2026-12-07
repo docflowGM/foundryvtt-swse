@@ -4625,3 +4625,42 @@ Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registr
 - **Options:** none source-supported in this audit. **Recommended ruling:** none.
 - **Implementation impact:** blocks any change to `isFumble` / the `part--nat1` styling for non-attack rolls. Nothing was changed.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Skill Engine Stage A — rules questions (registered 2026-12-07; all entries above preserved unchanged)
+
+Source: `docs/audits/skill-engine-v2-stage-a-architecture.md`. These came up while tracing the skill path. They are recorded, not decided,
+and nothing was changed for them.
+
+### AUD-RQ-SKL-001 — Take 10 with Use the Force
+- **Rules domain:** skills / Take 10 · **Feature:** Use the Force checks in Take 10 mode · **Source:** Core Rulebook skill chapter (Take 10;
+  Use the Force). The exact page has not been recorded in the repository.
+- **Evidence:** `getTake10State` (`scripts/rolls/roll-config.js`) labels Take 10 "usually unavailable for active Force power use in combat"
+  and marks it unavailable for the `useTheForce` skill key. It cites no source.
+- **Confirmed behavior:** the general rule (Take 10 is unavailable when threatened or distracted) is shown as a note only.
+- **Unresolved question:** which Use the Force applications may be taken 10, and under what circumstances?
+- **Options:** none recorded from source text (source not available in the repository). **Recommended ruling:** none.
+- **Implementation impact:** step 3 (Take 10 legality) of the Skill Engine. The dialog's current behavior is unchanged until ruled.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-SKL-002 — Vehicle Reflex Defense and a pilot value
+- **Rules domain:** vehicles / defenses · **Feature:** vehicle Reflex Defense · **Source:** Core Rulebook vehicle chapter (page not recorded
+  in the repository).
+- **Evidence:** `computeVehicleReflexDefense` (`scripts/engine/combat/vehicles/utils/vehicle-calculations.js:75`) adds
+  `system.skills.pilot.total` of the vehicle actor. The vehicle actor template has no skills block, so the value is always 0.
+- **Confirmed behavior:** none established from source in this audit.
+- **Unresolved question:** does vehicle Reflex Defense include a value from the pilot (and which: skill, level or other), or not?
+- **Options:** none recorded from source text. **Recommended ruling:** none.
+- **Implementation impact:** excluded from Skill Engine spec S3. The vehicle workstream owns it.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-SKL-003 — Knowledge: one skill or separate fields
+- **Rules domain:** skills / identity · **Feature:** Knowledge · **Source:** Core Rulebook skill chapter (page not recorded in the
+  repository).
+- **Evidence:** `data/skills.json` has seven Knowledge entries (Bureaucracy, Galactic Lore, Life Sciences, Physical Sciences, Social
+  Sciences, Tactics, Technology), while `packs/skills.db` has one "Knowledge" record (25 vs 19 identities).
+- **Confirmed behavior:** both representations exist in the repository.
+- **Unresolved question:** is each Knowledge field a separate skill identity (separately trained and focused), as the data file models it,
+  or one skill as the pack models it?
+- **Options:** (a) separate field identities; (b) a single identity. **Recommended ruling:** none.
+- **Implementation impact:** the Skill Engine's canonical skill identity set (request step 1) and Skill Focus / training scope.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
