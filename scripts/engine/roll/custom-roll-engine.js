@@ -168,6 +168,9 @@ export class CustomRollEngine {
       visibility: challenge.session.visibility, round: challengeRound.round, requestId: challengeRound.requestId, formula
     } } : {};
 
+    // The dice have run and the round is recorded. A failed post must neither throw away that result nor trigger another roll: the round is
+    // kept and reported as unpublished (no chat card exists, so it cannot be recovered from chat after a reload).
+    let publishError = null;
     const posted = await SWSEChat.postRoll({
       roll,
       actor: rollingActor,
@@ -200,8 +203,9 @@ export class CustomRollEngine {
         formula,
         ...(challengeRound ? { challengeRound: challengeRound.round, challengeTotal: challengeRound.cumulative, challengeTitle: challenge.session.title } : {})
       }
-    });
+    }).catch((err) => { if (!challengeRound) throw err; publishError = err?.message ?? String(err); return null; });
     if (challengeRound && posted?.id) challenge.session.attachMessage(challengeRound.requestId, posted.id);
+    if (challengeRound && !posted?.id && !publishError) publishError = 'The chat message was not created.';
 
     return {
       roll,
@@ -211,7 +215,7 @@ export class CustomRollEngine {
       passed,
       outcomeLabel,
       rollMode: visibility.rollMode,
-      challenge: challengeRound ? { round: challengeRound.round, total: challenge.session.total } : null
+      challenge: challengeRound ? { round: challengeRound.round, total: challenge.session.total, published: !publishError, ...(publishError ? { publishError } : {}) } : null
     };
   }
 
@@ -225,7 +229,9 @@ export class CustomRollEngine {
     const rows = summary.rounds.map((r) => `<tr><td>${r.round}</td><td>${esc(r.formula)}</td><td>${r.total}</td><td>${r.cumulative}</td></tr>`).join('');
     const content = `<div class="swse-dice-challenge-summary"><h3>${esc(summary.title)} — ${summary.rounds.length} round${summary.rounds.length === 1 ? '' : 's'}</h3>`
       + `<table><thead><tr><th>#</th><th>Roll</th><th>Total</th><th>Running</th></tr></thead><tbody>${rows}</tbody></table>`
-      + `<p class="swse-dice-challenge-summary__total"><strong>Challenge total: ${summary.total}</strong></p></div>`;
+      + `<p class="swse-dice-challenge-summary__total"><strong>Challenge total: ${summary.total}</strong></p>`
+      + (summary.unpublished.length ? `<p class="swse-dice-challenge-summary__note">Round${summary.unpublished.length === 1 ? '' : 's'} ${summary.unpublished.join(', ')} ${summary.unpublished.length === 1 ? 'was' : 'were'} rolled but ${summary.unpublished.length === 1 ? 'its chat card was' : 'their chat cards were'} not posted; ${summary.unpublished.length === 1 ? 'it is' : 'they are'} counted in the total.</p>` : '')
+      + '</div>';
     const visibility = this.resolveChatVisibility(summary.visibility);
     await SWSEChat.postHTML({
       content, actor, speaker: getActorSpeaker(actor), whisper: visibility.whisper, blind: visibility.blind,

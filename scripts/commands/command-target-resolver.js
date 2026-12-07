@@ -4,10 +4,15 @@
  */
 const uniqueById = (list) => [...new Map(list.filter(Boolean).map((a) => [a.id, a])).values()];
 
+// @party is owned by the GM party roster (GMPartyRosterService: player-linked characters plus GM include/exclude flags). That owner
+// registers its resolver here; until it does, @party refuses rather than guessing from user characters.
+let partyRoster = null;
+export function registerPartyRosterProvider(fn) { partyRoster = fn; }
+
 export const defaultProviders = () => ({
   selected: () => (globalThis.canvas?.tokens?.controlled ?? []).map((t) => t.actor).filter(Boolean),
   target: () => [...(globalThis.game?.user?.targets ?? [])].map((t) => t.actor).filter(Boolean),
-  party: () => (globalThis.game?.users ?? []).filter((u) => !u.isGM && u.character).map((u) => u.character),
+  party: () => (typeof partyRoster === 'function' ? partyRoster() : null),
   scene: () => (globalThis.canvas?.tokens?.placeables ?? []).map((t) => t.actor).filter(Boolean),
   vehicle: () => (globalThis.canvas?.tokens?.controlled ?? []).map((t) => t.actor).filter((a) => a?.type === 'vehicle'),
   player: () => (globalThis.game?.user?.character ? [globalThis.game.user.character] : []),
@@ -33,6 +38,8 @@ export function resolveTargets(refs, def, providers = defaultProviders()) {
     } else {
       const provider = providers[ref.kind];
       let found; try { found = provider ? provider() : []; } catch { found = []; }
+      if (ref.kind === 'party' && found == null) return { ok: false, message: '@party: the GM party roster is not available in this session.' };
+      found = found ?? [];
       if (!found.length) return { ok: false, message: `@${ref.kind} resolved to no actors${ref.kind === 'selected' || ref.kind === 'scene' || ref.kind === 'vehicle' ? ' (is a scene active and a token controlled?)' : ''}.` };
       actors.push(...found);
     }

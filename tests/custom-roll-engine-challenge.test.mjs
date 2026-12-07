@@ -48,19 +48,28 @@ assert.deepEqual(session.rounds.map((r) => r.messageId), ['m1', 'm2', 'm3'], 'ro
 // double submission: no second dice execution, no second card
 const dup = await CustomRollEngine.execute({ rollSource: 'die', die: 'd20', challenge: { session, requestId: 'q3' } });
 assert.equal(dup.duplicate, true); assert.equal(rolled.length, 3); assert.equal(posted.length, 3); assert.equal(session.total, 32);
-// failed chat render: the dice ran exactly once and the round is kept; a retry with the same request does not roll again
+// failed chat render: the dice ran exactly once, the round stays counted and is flagged UNPUBLISHED (no card exists, so it cannot be
+// recovered from chat after a reload); the failure is reported, never swallowed, and nothing is ever rerolled to repair it
 nextTotals = [5]; postFails = true;
-await assert.rejects(CustomRollEngine.execute({ rollSource: 'die', die: 'd6', challenge: { session, requestId: 'q4' } }), /render failed/);
+const lost = await CustomRollEngine.execute({ rollSource: 'die', die: 'd6', challenge: { session, requestId: 'q4' } });
+assert.equal(lost.challenge.published, false); assert.match(lost.challenge.publishError, /render failed/);
 assert.equal(rolled.length, 4); assert.equal(session.roundCount, 4); assert.equal(session.total, 37);
+assert.deepEqual(session.unpublishedRounds, [4]); assert.equal(session.summary().unpublished[0], 4);
 postFails = false;
 assert.equal((await CustomRollEngine.execute({ rollSource: 'die', die: 'd6', challenge: { session, requestId: 'q4' } })).duplicate, true); assert.equal(rolled.length, 4);
+assert.deepEqual(session.unpublishedRounds, [4], 'a duplicate submit neither rerolls nor silently marks the round published');
+// a poster that returns no message id is also unpublished
+const realPost = SWSEChat.postRoll; SWSEChat.postRoll = async () => null;
+nextTotals = [2]; const noId = await CustomRollEngine.execute({ rollSource: 'die', die: 'd6', challenge: { session, requestId: 'q4b' } });
+assert.equal(noId.challenge.published, false); assert.deepEqual(session.unpublishedRounds, [4, 5]);
+SWSEChat.postRoll = realPost;
 // invalid formula never rolls and never adds a round
 await assert.rejects(CustomRollEngine.execute({ rollSource: 'formula', customFormula: 'bad ;', challenge: { session, requestId: 'q5' } }), /not dice syntax/);
-assert.equal(rolled.length, 4); assert.equal(session.roundCount, 4);
+assert.equal(rolled.length, 5); assert.equal(session.roundCount, 5);
 // finish publishes a cumulative summary at the session visibility, and a finished session takes no more rounds
 const summary = await CustomRollEngine.finishChallenge(session);
-assert.equal(summary.total, 37); assert.equal(html.length, 1); assert.deepEqual(html[0].whisper, ['gm1']);
-assert.match(html[0].content, /Challenge total: 37/); assert.equal(html[0].flags['foundryvtt-swse'].diceChallengeSummary.id, 'c1');
+assert.equal(summary.total, 39); assert.equal(html.length, 1); assert.deepEqual(html[0].whisper, ['gm1']);
+assert.match(html[0].content, /Challenge total: 39/); assert.match(html[0].content, /Rounds 4, 5 were rolled but their chat cards were not posted/); assert.equal(html[0].flags['foundryvtt-swse'].diceChallengeSummary.id, 'c1');
 await assert.rejects(CustomRollEngine.execute({ rollSource: 'die', die: 'd6', challenge: { session, requestId: 'q6' } }), /finished/);
 // self roll summary is private to the user, blind stays blind
 const priv = new DiceChallengeSession({ id: 'c2', userId: 'u1', visibility: 'selfroll' }); priv.addRound({ roll: { total: 3 }, requestId: 'a' });

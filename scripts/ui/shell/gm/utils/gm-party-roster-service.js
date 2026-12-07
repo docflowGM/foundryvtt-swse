@@ -8,6 +8,8 @@
  * making player ownership the only source of truth.
  */
 
+import { registerPartyRosterProvider } from '/systems/foundryvtt-swse/scripts/commands/command-target-resolver.js';
+
 const SYSTEM_ID = 'foundryvtt-swse';
 const PARTY_FLAG = 'gmPartyMember';
 const MANAGED_TYPES = new Set(['character', 'npc', 'droid', 'vehicle', 'beast']);
@@ -174,3 +176,6 @@ export class GMPartyRosterService {
     };
   }
 }
+
+// /swse @party: the command layer asks this authority for membership instead of re-deriving it.
+registerPartyRosterProvider(() => GMPartyRosterService.getPartyActors());

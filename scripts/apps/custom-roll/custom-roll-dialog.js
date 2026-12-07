@@ -191,7 +191,7 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
         }
         challenge = { session: this.#challenge, requestId: foundry.utils.randomID() };
       }
-      await CustomRollEngine.execute({
+      const outcome = await CustomRollEngine.execute({
         challenge,
         actor: CustomRollEngine.getDefaultActor(),
         rollSource: data.rollSource,
@@ -202,6 +202,10 @@ export class CustomRollDialog extends BaseSWSEAppV2 {
         rollMode: data.rollMode,
         label: data.label || playerUiI18n('SWSE.PlayerUI.CustomRoll.DefaultLabel')
       });
+      // The round was rolled and counted but its chat card failed: say so plainly. Nothing is rerolled to repair it.
+      if (outcome?.challenge?.published === false) {
+        ui?.notifications?.warn?.(`Round ${outcome.challenge.round} was rolled and counted (${outcome.roll?.total}), but its chat card could not be posted: ${outcome.challenge.publishError}`);
+      }
     } catch (err) {
       SWSELogger.error('[CustomRollDialog] Custom roll failed:', err);
       ui?.notifications?.error?.(err?.message ?? playerUiI18n('SWSE.PlayerUI.CustomRoll.Failed'));

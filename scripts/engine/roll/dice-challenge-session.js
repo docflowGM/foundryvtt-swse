@@ -27,6 +27,8 @@ export class DiceChallengeSession {
   get title() { return this.#title; }
   get rounds() { return [...this.#rounds]; }
   get roundCount() { return this.#rounds.length; }
+  /** Round numbers whose chat card was never posted: counted in the total but not recoverable from chat after a reload. */
+  get unpublishedRounds() { return this.#rounds.filter((r) => !r.messageId).map((r) => r.round); }
   get total() { return this.#rounds.reduce((sum, r) => sum + r.total, 0); }
 
   /**
@@ -66,7 +68,7 @@ export class DiceChallengeSession {
   cancel() { if (this.#state === CHALLENGE_STATES.ACTIVE) this.#state = CHALLENGE_STATES.CANCELLED; }
 
   summary() {
-    return { id: this.#id, title: this.#title, userId: this.#userId, actorId: this.#actorId, visibility: this.#visibility, state: this.#state, rounds: this.rounds, total: this.total };
+    return { id: this.#id, title: this.#title, userId: this.#userId, actorId: this.#actorId, visibility: this.#visibility, state: this.#state, rounds: this.rounds, total: this.total, unpublished: this.unpublishedRounds };
   }
 
   /** Serializable committed state (round records only). */
