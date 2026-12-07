@@ -37,6 +37,7 @@ import {
   generateFullAttackCard
 } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
+import { registerCommandRoller } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
@@ -2100,6 +2101,10 @@ if (!callPreRollHook(ROLL_HOOKS.PRE_INITIATIVE, context)) {
 
 // Expose globally for macros
 window.SWSERoll = SWSERoll;
+
+// /swse roll ability: the command layer imports no roll module, so the roll owner binds its own runner. The pre-roll dialog is forced on;
+// rollAbility returns null for a cancelled dialog (a failure also returns null, after warning the user).
+registerCommandRoller('ability', async (actor, key) => ({ cancelled: (await SWSERoll.rollAbility(actor, key, { showDialog: true })) === null }));
 
 // Export roll history and config for external use
 export { RollHistory, ROLL_HOOKS };

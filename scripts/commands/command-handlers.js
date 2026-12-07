@@ -77,6 +77,8 @@ export const COMMAND_HANDLERS = Object.freeze({
 
   'player.roll.skill': rollHandler('skill', (a, args) => matchKey(a.system?.skills, args.skill), 'skill'),
 
+  'player.roll.ability': rollHandler('ability', (a, args) => matchKey({ ...(a.system?.abilities ?? {}), ...(a.system?.attributes ?? {}), ...(a.system?.derived?.attributes ?? {}) }, args.ability), 'ability'),
+
   'player.status': readOnly((a) => {
     const hp = { value: num(a.system?.hp?.value), max: num(a.system?.hp?.max) };
     const step = num(a.system?.conditionTrack?.current);
