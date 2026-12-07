@@ -1010,3 +1010,31 @@ inventing one would be designing the contract. Specs follow the contract the gen
   - The system's AoO action is already manual/guided, and the capacity helpers in the feat patch have no call site (grep 2026-12-07).
   - Owner correction is welcome if HP-Q3 was not meant to cover AoO capacity.
 - No recommendation is made.
+
+## Owner policy — Rules coverage, not automation (2026-12-07): reassessment of open gaps (all entries above preserved unchanged)
+- **Policy:** `CLAUDE.md`, section "Rules coverage, not automation". Gaps must not be created solely for:
+  - table-adjudicable positioning or line of sight;
+  - player-trackable timing or once-per limits;
+  - additional attacks resolvable through normal attack procedures;
+  - GM-determined movement or target selection;
+  - narrative circumstances.
+
+  Calculation and state defects remain gaps.
+- **Reassessment:**
+
+| Gap / part | Reason it was retained | Under this policy | Result |
+| --- | --- | --- | --- |
+| ECG-014 part D (attack-chained follow-ups: `followupAttack` unread) | No executor for chained attacks | Additional attacks resolvable through normal attack procedures | **Withdrawn as a blocker.** Each chained follow-up is certified per effect as MANUAL_RESOLUTION once it meets the five standards. Recorded so far: Crossfire, Grazing Shot, Wicked Strike (HP-D2), Echani (HP-D1), Cleave and Collateral Damage |
+| HP-D3 proposal (Cleave, Collateral Damage) | Awaited owner designation | Covered by the policy's "additional attacks" clause | **Resolved by policy.** Both are MANUAL_RESOLUTION with recorded standards evidence |
+| ECG-020 part C (Pin "until the start of your next turn" not expired) | Printed duration, no expiry | Encounter timing the table can track | **Reclassified as table-tracked timing.** The GM releases the Pinned state at the start of the pinner's next turn. Not a blocker. Note: while the state persists, its Dex loss to Reflex keeps applying, so the release must be performed |
+| ECG-020 parts A, B (Trip leaves the grapple standing; Throw never sets Prone) | The automated maneuver produces a state that contradicts the printed result | State-change defects in an automated path (also a "conflicting code" failure) | **Retained.** Failure-first spec unchanged |
+| ECG-020 part D (Crush ignores claw damage) | Numeric | Calculation defect | **Retained** |
+| ECG-016 part A (attacker-side defense modifiers forwarded, never applied) | Numeric | "A penalty that never applies" | **Retained** |
+| ECG-017, ECG-019 | Numeric / single application | Calculation defects | **Retained** (owner priority unchanged) |
+| ECG-018 part A (no dialog input for context flags) | Inaccessible declaration control | Interface need for the UI refactor; owner: inaccessible live controls are never complete | **Retained as an interface need.** Documented, not implemented |
+| ECG-008, ECG-011 (typed stacking, aid amounts) | Numeric | Calculation | **Retained** |
+
+- **Not changed by this reassessment:**
+  - No protected file was modified.
+  - No failure-first spec was weakened or removed.
+  - The census guard and the ratchet are unchanged.

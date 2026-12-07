@@ -8,6 +8,194 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 | Measure | Count |
 | --- | ---: |
+## Rules coverage (owner certification model, 2026-12-07)
+
+Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
+
+Complete (rules coverage): **27** of 353.
+
+| Feat rules coverage | Feats |
+| --- | ---: |
+| COMPLETE_AUTO | 17 |
+| COMPLETE_HYBRID | 1 |
+| COMPLETE_MANUAL | 9 |
+| PARTIAL | 64 |
+| BLOCKED | 60 |
+| NOT_ASSESSED | 202 |
+
+| Effect resolution | Effects |
+| --- | ---: |
+| AUTOMATED | 28 |
+| DECLARED_CONTEXT | 1 |
+| MANUAL_RESOLUTION | 24 |
+| UNRESOLVED | 168 |
+| NOT_ASSESSED | 251 |
+
+Manual effects held back by a missing standard: 8.
+
+- Deft Charge hook:ATTACK_OPTION:deftCharge: noFalseAutomation/noConflictingCode
+- Improved Opportunistic Trickery rules:ATTACK_OPTION:improvedOpportunisticTrickery: noConflictingCode
+- Mounted Regiment teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode
+- Opportunistic Trickery rules:ATTACK_OPTION:opportunisticTrickery: noConflictingCode
+- Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy
+- Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy
+- Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode
+- Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode
+
+| Feat | Rules coverage | Source status | Effects (resolution) |
+| --- | --- | --- | --- |
+| Acrobatic Strike | BLOCKED | CANONICAL_ERRATA_MATCHES_RULE | rules:RIDER_EFFECT:-=UNRESOLVED |
+| Advantageous Attack | BLOCKED | SUMMARY_ERROR_RUNTIME_MECHANICS_ERROR | manual:benefit=UNRESOLVED |
+| Aiming Accuracy | PARTIAL | DESCRIPTION_ERROR | rules:ATTACK_OPTION:aimingAccuracy=UNRESOLVED(accepted AUTOMATED); hook:AIM_ACTION_VARIANT:aimingAccuracyFullRoundAim=NOT_ASSESSED |
+| Angled Throw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:angledThrow=UNRESOLVED |
+| Anointed Hunter | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:anointedHunterThrownMove=UNRESOLVED(accepted DECLARED_CONTEXT) |
+| Aquatic Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Artillery Shot | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:artilleryShot=MANUAL_RESOLUTION; hook:AREA_ATTACK_TEMPLATE_MUTATION:artilleryShot=MANUAL_RESOLUTION |
+| Ascension Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Attack Combo (Fire and Strike) | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:attackComboFireAndStrike=AUTOMATED |
+| Attack Combo (Melee) | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:attackComboMelee=AUTOMATED |
+| Attack Combo (Ranged) | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:attackComboRanged=AUTOMATED |
+| Autofire Assault | BLOCKED | DESCRIPTION_PARTIAL_MISSING_SPECIAL_RESTRICTIONS | rules:ATTACK_OPTION:autofireAssault=UNRESOLVED |
+| Autofire Sweep | BLOCKED | DESCRIPTION_PARTIAL_MISSING_SPECIAL_RESTRICTIONS | rules:ATTACK_OPTION:autofireSweep=UNRESOLVED |
+| Bantha Herder | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:banthaHerder=MANUAL_RESOLUTION; hook:RANGED_DAMAGE_RIDER:banthaHerder=MANUAL_RESOLUTION |
+| Bantha Rush | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:banthaRush=UNRESOLVED |
+| Battering Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:RIDER_EFFECT:-=UNRESOLVED |
+| Blaster Barrage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:blasterBarrage=UNRESOLVED |
+| Bowcaster Marksman | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:bowcasterMarksman=UNRESOLVED(accepted AUTOMATED) |
+| Burst Fire | BLOCKED | PREREQUISITE_AND_ERRATA_SPECIAL_RESTORE | rules:ATTACK_OPTION:burstFire=UNRESOLVED |
+| Careful Shot | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:carefulShot=AUTOMATED |
+| Charging Fire | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:chargingFire=UNRESOLVED |
+| Cleave | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |
+| Collateral Damage | COMPLETE_MANUAL | CANONICAL_ERRATA_APPLIED | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |
+| Combat Reflexes | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-=MANUAL_RESOLUTION; reactionRules=UNRESOLVED |
+| Conditioning | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | skillRerolls=UNRESOLVED(accepted AUTOMATED) |
+| Controlled Rage | BLOCKED | SUMMARY_ERROR | rules:RAGE_ACTION_MODE:-=UNRESOLVED; hook:RAGE_ACTION_MODE:-=UNRESOLVED |
+| Cornered | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:cornered=UNRESOLVED(accepted AUTOMATED); hook:ATTACK_ADVISORY_OPTION:cornered=NOT_ASSESSED |
+| Covert Operatives | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:covert-operatives-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Critical Strike | BLOCKED | DESCRIPTION_ERROR_PREREQUISITES | rules:ATTACK_OPTION:criticalStrike=UNRESOLVED |
+| Crossfire | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:crossfire=MANUAL_RESOLUTION |
+| Crush | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:GRAPPLE_RIDER:-=UNRESOLVED |
+| Cunning Attack | COMPLETE_AUTO | SUMMARY_PARTIAL | rules:ATTACK_OPTION:cunningAttack=AUTOMATED |
+| Deadeye | BLOCKED | CANONICAL_BASE_TEXT_PRESENT_NONSTACKING_REQUIRED | rules:ATTACK_OPTION:deadeye=UNRESOLVED |
+| Deadly Sniper | BLOCKED | SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED | rules:ATTACK_OPTION:deadlySniper=UNRESOLVED |
+| Deft Charge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:ATTACK_OPTION:deftCharge=UNRESOLVED; actionRules=UNRESOLVED |
+| Destructive Force | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:destructiveForce=MANUAL_RESOLUTION |
+| Disabler | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED(accepted AUTOMATED); hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius=MANUAL_RESOLUTION; hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8=UNRESOLVED; hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate=UNRESOLVED; weaponPropertyRules=UNRESOLVED |
+| Disarming Charm | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED; skillCheckBonuses=AUTOMATED |
+| Dreadful Countenance | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE | skillRerolls=AUTOMATED; skillRerolls=AUTOMATED |
+| Dreadful Rage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=UNRESOLVED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=UNRESOLVED |
+| Droid Hunter | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:droidHunterDamage=AUTOMATED; rules:ATTACK_OPTION:droidHunterIonDamage=AUTOMATED |
+| Dual Weapon Mastery I | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DUAL_WEAPON_MASTERY_PENALTY:-=UNRESOLVED; multiAttackRules=UNRESOLVED |
+| Dual Weapon Mastery II | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DUAL_WEAPON_MASTERY_PENALTY:-=UNRESOLVED; multiAttackRules=UNRESOLVED |
+| Dual Weapon Mastery III | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DUAL_WEAPON_MASTERY_PENALTY:-=UNRESOLVED; multiAttackRules=UNRESOLVED |
+| Echani Training | PARTIAL | CANONICAL_BASE_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:echaniSingleUnarmedStrike=UNRESOLVED(accepted DECLARED_CONTEXT); manual:echaniFollowUpTrip=MANUAL_RESOLUTION |
+| Extra Rage | COMPLETE_AUTO | DESCRIPTION_PARTIAL_MISSING_REPEATABILITY | rules:RAGE_USES_BONUS:-=AUTOMATED |
+| Extra Second Wind | PARTIAL | DESCRIPTION_PARTIAL_MISSING_SPECIAL | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=UNRESOLVED(accepted AUTOMATED) |
+| Far Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:farShot=UNRESOLVED(accepted AUTOMATED) |
+| Flash and Clear | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:flashAndClear=UNRESOLVED; hook:AREA_DAMAGE_RIDER:flashAndClear=UNRESOLVED |
+| Flawless Pilot | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Flèche | COMPLETE_HYBRID | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:fleche=DECLARED_CONTEXT+manual remainder |
+| Flood of Fire | BLOCKED | PREREQUISITE_ERROR | rules:ATTACK_OPTION:floodOfFire=UNRESOLVED; hook:AUTOFIRE_TARGET_DEFENSE_RIDER:floodOfFire=UNRESOLVED |
+| Flurry | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:flurry=UNRESOLVED |
+| Focused Rage | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:RAGE_ALLOW_PATIENCE_SKILLS:-=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
+| Follow Through | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |
+| Force Boon | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.forcePoints:MAX_BONUS=AUTOMATED |
+| Forceful Blast | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION |
+| Forest Stalker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Grazing Shot | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION |
+| Great Cleave | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:EXTRA_ATTACK_LIMIT_OVERRIDE:-=UNRESOLVED |
+| Halt | COMPLETE_MANUAL | none | rules:ATTACK_OPTION:halt=MANUAL_RESOLUTION |
+| Heavy Hitter | BLOCKED | none | rules:ATTACK_OPTION:heavyHitter=UNRESOLVED |
+| Hijkata Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:hijkataCounterattack=UNRESOLVED(accepted AUTOMATED) |
+| Hobbling Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:hobblingStrike=UNRESOLVED |
+| Hunter's Instincts | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Improved Bantha Rush | PARTIAL | SUMMARY_ERROR | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=UNRESOLVED |
+| Improved Charge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedCharge=UNRESOLVED |
+| Improved Defenses | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.fortitude=AUTOMATED; modifiers:defense.reflex=AUTOMATED; modifiers:defense.will=AUTOMATED |
+| Improved Disarm | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedDisarm=UNRESOLVED(accepted AUTOMATED) |
+| Improved Opportunistic Trickery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedOpportunisticTrickery=UNRESOLVED |
+| Improved Rapid Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedRapidStrike=UNRESOLVED |
+| Justice Seeker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:justiceSeeker=UNRESOLVED(accepted AUTOMATED) |
+| K'tara Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:ktaraFlatFootedStrike=UNRESOLVED(accepted DECLARED_CONTEXT); rules:ATTACK_OPTION:ktaraMuteStrike=UNRESOLVED(accepted DECLARED_CONTEXT) |
+| K'thri Training | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:kthriSwiftUnarmedAttack=UNRESOLVED; riderRules=UNRESOLVED |
+| Knife Trick | BLOCKED | CANONICAL_ERRATA_APPLIED | rules:THREATEN_WITH_CONCEALED_WEAPON:-=UNRESOLVED; rules:ATTACK_OPTION:knifeTrick=UNRESOLVED |
+| Long Haft Strike | BLOCKED | DESCRIPTION_ERROR_CONTAMINATED_WITH_HOMEBREW | rules:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED |
+| Mandalorian Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:mandalorianTrainingChargingFire=UNRESOLVED(accepted AUTOMATED) |
+| Maniacal Charge | BLOCKED | none | rules:ATTACK_OPTION:maniacalCharge=UNRESOLVED; actionRules=UNRESOLVED |
+| Martial Arts I | PARTIAL | CANONICAL_FEAT_TEXT_PLUS_CROSS_RULE_INTERACTION | modifiers:defense.reflex=AUTOMATED; rules:UNARMED_DAMAGE_STEP:-=UNRESOLVED; rules:UNARMED_DOES_NOT_PROVOKE_AOO:-=NOT_ASSESSED |
+| Martial Arts II | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=AUTOMATED; rules:UNARMED_DAMAGE_STEP:-=UNRESOLVED |
+| Martial Arts III | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=AUTOMATED; rules:UNARMED_DAMAGE_STEP:-=UNRESOLVED |
+| Master of Disguise | PARTIAL | DESCRIPTION_ERROR | skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
+| Mechanical Martial Arts | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:mechanicalMartialArts=UNRESOLVED; hook:UNARMED_HIT_RIDER:mechanicalMartialArtsOrganicMeleePenalty=UNRESOLVED |
+| Medical Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Melee Defense | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:meleeDefense=UNRESOLVED; conditions=UNRESOLVED |
+| Mighty Swing | BLOCKED | CANONICAL_BASE_TEXT_PRESENT_NONSTACKING_REQUIRED | rules:ATTACK_OPTION:mightySwing=UNRESOLVED |
+| Mighty Throw | PARTIAL | SUMMARY_PARTIAL | rules:ATTACK_OPTION:mightyThrow=UNRESOLVED(accepted AUTOMATED); rules:RANGE_EXTENSION_NOTE:-=MANUAL_RESOLUTION |
+| Mind of Reason | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
+| Momentum Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:momentumStrike=UNRESOLVED |
+| Mounted Regiment | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Nimble Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Opportunistic Shooter | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:opportunisticShooter=AUTOMATED |
+| Opportunistic Trickery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:opportunisticTrickery=UNRESOLVED |
+| Overwhelming Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:overwhelmingAttack=UNRESOLVED |
+| Pall of the Dark Side | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | skillCheckBonuses=AUTOMATED |
+| Perfect Intuition | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Perfect Swimmer | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Pin | BLOCKED | CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED | rules:GRAPPLE_RIDER:-=UNRESOLVED |
+| Pinpoint Accuracy | BLOCKED | SOURCE_INTERNAL_CONFLICT | rules:RIDER_EFFECT:-=UNRESOLVED; hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock=UNRESOLVED |
+| Pistoleer | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED; rules:ATTACK_OPTION:pistoleerHoldOut=UNRESOLVED(accepted DECLARED_CONTEXT); hook:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED |
+| Point-Blank Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:attack.bonus=UNRESOLVED; modifiers:damage.ranged=AUTOMATED |
+| Power Attack | BLOCKED | DESCRIPTION_PARTIAL_MISSING_SPECIAL | rules:ATTACK_OPTION:powerAttack=UNRESOLVED |
+| Power Blast | BLOCKED | SOURCE_INTERNAL_CONFLICT | rules:ATTACK_OPTION:powerBlast=UNRESOLVED |
+| Powerful Charge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:powerfulCharge=AUTOMATED |
+| Powerful Rage | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:RAGE_STRENGTH_SKILL_BONUS:-=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
+| Precise Shot | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:preciseShot=UNRESOLVED |
+| Prime Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:primeShot=UNRESOLVED(accepted AUTOMATED) |
+| Primitive Warrior | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:WEAPON_DAMAGE_DIE_STEP:-=AUTOMATED; conditionNotes=UNRESOLVED |
+| Rapid Shot | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidShot=UNRESOLVED |
+| Rapid Strike | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidStrike=UNRESOLVED |
+| Rebel Military Training | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:rebelMilitaryTraining=UNRESOLVED |
+| Riflemaster | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED(accepted AUTOMATED); hook:BRACE_AUTOFIRE_ALLOWED:-=UNRESOLVED; hook:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED; hook:EFFECTIVE_WEAPON_SIZE:-=UNRESOLVED; weaponPropertyRules=UNRESOLVED |
+| Running Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:runningAttack=UNRESOLVED |
+| Scion of Dorin | BLOCKED | SUMMARY_ERROR_AND_DESCRIPTION_INCOMPLETE | modifiers:defense.fortitude=UNRESOLVED |
+| Separatist Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:separatistMilitaryTraining=UNRESOLVED(accepted AUTOMATED) |
+| Slammer | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:slammer=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=UNRESOLVED |
+| Slicer Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Sniper | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:sniper=UNRESOLVED; hook:IGNORE_SOFT_COVER:-=UNRESOLVED |
+| Sniper Shot | PARTIAL | PREREQUISITE_LINE_ERROR | rules:ATTACK_OPTION:sniperShot=UNRESOLVED(accepted DECLARED_CONTEXT) |
+| Sport Hunter | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=NOT_ASSESSED; rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank=UNRESOLVED(accepted AUTOMATED); rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim=UNRESOLVED(accepted AUTOMATED); rules:WEAPON_DAMAGE_DICE_REROLL:sportHunterSportingBlasterPistolRerollOnes=NOT_ASSESSED |
+| Spray Shot | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:sprayShot=MANUAL_RESOLUTION; hook:AUTOFIRE_SHAPE_MUTATION:sprayShot=MANUAL_RESOLUTION |
+| Staggering Attack | PARTIAL | PREREQUISITE_AND_SUMMARY_ERROR | rules:ATTACK_OPTION:staggeringAttackMinor=UNRESOLVED(accepted AUTOMATED); rules:ATTACK_OPTION:staggeringAttackMajor=UNRESOLVED(accepted AUTOMATED) |
+| Staggering Attack | BLOCKED | MISSING_CANONICAL_REPO_RECORD_SOURCE_WORDING_TENSION | manual:benefit=UNRESOLVED |
+| Stava Training | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:GRAPPLE_SIZE_CATEGORY_BONUS:-=UNRESOLVED; rules:ATTACK_OPTION:stavaTrainingChargeGrab=UNRESOLVED |
+| Steadying Position | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:steadyingPosition=UNRESOLVED; hook:AIM_RANGED_ATTACK_RIDER:steadyingPosition=UNRESOLVED |
+| Strafe | BLOCKED | SOURCE_INTERNAL_CONFLICT_AND_SUMMARY_ERROR | rules:ATTACK_OPTION:strafe=UNRESOLVED; hook:AUTOFIRE_SHAPE_MUTATION:strafe=UNRESOLVED |
+| Strong in the Force | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.forcePoints:DIE_SIZE=UNRESOLVED(accepted AUTOMATED) |
+| Swarm | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:swarm=AUTOMATED |
+| Tae-Jitsu Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:taeJitsuCritical=UNRESOLVED(accepted AUTOMATED) |
+| Targeted Area | BLOCKED | none | rules:ATTACK_OPTION:targetedArea=UNRESOLVED; hook:ATTACK_OPTION:targetedArea=UNRESOLVED |
+| Technical Experts | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Teräs Käsi Training | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:terasKasiThreshold=UNRESOLVED |
+| Thick Skin | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | modifiers:defense.fortitude=UNRESOLVED |
+| Throw | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:GRAPPLE_RIDER:-=UNRESOLVED; manual:throwLandingSquare=MANUAL_RESOLUTION |
+| Tireless Squad | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Tool Frenzy | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:toolFrenzy=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:toolFrenzyAppendageAttack=UNRESOLVED |
+| Toughness | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.hitPoints:MAX_BONUS_PER_LEVEL=AUTOMATED |
+| Trench Warrior | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:trenchWarrior=UNRESOLVED(accepted AUTOMATED) |
+| Trip | BLOCKED | CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED | rules:GRAPPLE_RIDER:-=UNRESOLVED |
+| Triple Crit | BLOCKED | PREREQUISITE_AND_SPECIAL_RESTORE | rules:WEAPON_CRITICAL_MULTIPLIER_MIN:triple_crit_critical_x3=UNRESOLVED |
+| Unhindered Approach | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Unified Squadron | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Veteran Spacer | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
+| Wary Sentries | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Weapon Finesse | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_ABILITY_SUBSTITUTION:-=UNRESOLVED |
+| Weapon Focus | PARTIAL | CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED | modifiers:attack.bonus=UNRESOLVED(accepted AUTOMATED) |
+| Wicked Strike | COMPLETE_MANUAL | CANONICAL_ERRATA_APPLIED | rules:ATTACK_OPTION:wickedStrike=MANUAL_RESOLUTION |
+| Wilderness Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:wilderness-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Wookiee Grip | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:WEAPON_HANDLING_OVERRIDE:-=UNRESOLVED |
+| Wrruushi Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:wrruushiFortitudeStrike=UNRESOLVED(accepted DECLARED_CONTEXT); hitRiderRules=UNRESOLVED |
+| Zero Range | PARTIAL | DESCRIPTION_PARTIAL_MISSING_RESTRICTIONS | rules:ATTACK_OPTION:zeroRange=UNRESOLVED(accepted DECLARED_CONTEXT) |
+
 ## Phase 5C convergence ledger
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
@@ -20,10 +208,10 @@ Reviewed feats: **154** of 353 (unreviewed 199); convergence effects: 472. Open 
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 5 |
-| ENGINE_CONTRACT_GAP | 36 |
+| ENGINE_CONTRACT_GAP | 34 |
 | RULES_DECISION_REQUIRED | 20 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 2 |
-| MANUAL_RESOLUTION | 13 |
+| MANUAL_RESOLUTION | 15 |
 | UNREVIEWED | 202 |
 
 | Effect status | Effects |
@@ -32,11 +220,11 @@ Reviewed feats: **154** of 353 (unreviewed 199); convergence effects: 472. Open 
 | CORRECTED_AND_TESTED | 8 |
 | PARTIALLY_CERTIFIED | 48 |
 | DATA_MIGRATION_REQUIRED | 7 |
-| ENGINE_CONTRACT_GAP | 66 |
+| ENGINE_CONTRACT_GAP | 64 |
 | RULES_DECISION_REQUIRED | 27 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 7 |
 | FOUNDRY_TEST_REQUIRED | 1 |
-| MANUAL_RESOLUTION | 30 |
+| MANUAL_RESOLUTION | 32 |
 | UNREVIEWED | 251 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
@@ -62,8 +250,8 @@ Reviewed feats: **154** of 353 (unreviewed 199); convergence effects: 472. Open 
 | Burst Fire | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:burstFire=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Careful Shot | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:carefulShot=CERTIFIED_OFFLINE |  |  |  |
 | Charging Fire | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:chargingFire=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2. |
-| Cleave | ENGINE_CONTRACT_GAP | rider-effect | rules:EXTRA_ATTACK:-=ENGINE_CONTRACT_GAP; synergyNotes=MANUAL_RESOLUTION | ECG-014 |  | owner: HP-D3. |
-| Collateral Damage | ENGINE_CONTRACT_GAP | rider-effect | rules:RIDER_EFFECT:-=ENGINE_CONTRACT_GAP | ECG-014 |  | owner: HP-D3. |
+| Cleave | MANUAL_RESOLUTION | rider-effect | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |  |  | none (manual). |
+| Collateral Damage | MANUAL_RESOLUTION | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |  |  | none (manual). |
 | Combat Reflexes | DATA_MIGRATION_REQUIRED | reaction-rule | hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-=MANUAL_RESOLUTION; reactionRules=DATA_MIGRATION_REQUIRED |  |  | Owner confirmation that HP-Q3 covers AoO capacity. |
 | Conditioning | PARTIALLY_CERTIFIED | skill-reroll | skillRerolls=PARTIALLY_CERTIFIED |  |  | printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract |
 | Controlled Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ACTION_MODE:-=RULES_DECISION_REQUIRED; hook:RAGE_ACTION_MODE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-004 | owner: AUD-RQ-FEA-004 |
@@ -141,7 +329,7 @@ Reviewed feats: **154** of 353 (unreviewed 199); convergence effects: 472. Open 
 | Pall of the Dark Side | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Perfect Intuition | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
 | Perfect Swimmer | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
-| Pin | ENGINE_CONTRACT_GAP | grapple-rider | rules:GRAPPLE_RIDER:-=ENGINE_CONTRACT_GAP | ECG-020 |  | ECG-020 part C (pin expiry); converge the declaration. FOUNDRY_TEST: pin from the grapple card. |
+| Pin | ENGINE_CONTRACT_GAP | grapple-rider | rules:GRAPPLE_RIDER:-=ENGINE_CONTRACT_GAP | ECG-020 |  | Layer B grapple-maneuver contract (certify the measured execution); converge the declaration. FOUNDRY_TEST: pin from the grapple card. |
 | Pinpoint Accuracy | RULES_DECISION_REQUIRED | rider-effect | rules:RIDER_EFFECT:-=RULES_DECISION_REQUIRED; hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-011 | owner: AUD-RQ-FEA-011. |
 | Pistoleer | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; rules:ATTACK_OPTION:pistoleerHoldOut=PARTIALLY_CERTIFIED; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B. FOUNDRY_TEST: live roll with the middleware. |
 | Point-Blank Shot | PARTIALLY_CERTIFIED | conditional-attack-damage-modifier | modifiers:attack.bonus=ENGINE_CONTRACT_GAP; modifiers:damage.ranged=CORRECTED_AND_TESTED | ECG-002 |  | general workstream: ECG-002 |
@@ -205,7 +393,7 @@ Reviewed feats: **154** of 353 (unreviewed 199); convergence effects: 472. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 472 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 169 are named by any test).
+Engine-contract evidence: 472 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 176 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 119, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 

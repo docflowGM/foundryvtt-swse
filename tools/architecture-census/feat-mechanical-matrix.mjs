@@ -144,6 +144,29 @@ async function simulatePerModule(packs) {
 export const CONVERGENCE_STATUSES = Object.freeze(['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED', 'DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_RESOLUTION', 'UNREVIEWED']);
 const ADJUDICATION = new Set(['AUTO', 'DECLARED_CONTEXT', 'MANUAL_RESOLUTION']);
 const REVIEW_EFFECT_STATUSES = new Set(['DATA_MIGRATION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'RULES_DECISION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'MANUAL_RESOLUTION']);
+// Owner rules-coverage certification model (2026-12-07, CLAUDE.md "Rules coverage, not automation"). Each effect is classified by HOW the
+// published rule is satisfied: AUTOMATED (registry-certified execution), DECLARED_CONTEXT (registry-certified, the table establishes
+// eligibility), MANUAL_RESOLUTION (the table performs it with the published rule), or UNRESOLVED (missing, incorrect, unverified, or
+// lacking evidence). The first three are valid implementations. A feat status is DERIVED from its effects, never assigned:
+// COMPLETE_AUTO / COMPLETE_HYBRID / COMPLETE_MANUAL / PARTIAL / BLOCKED (NOT_ASSESSED = no review yet). Live Foundry validation is a
+// separate evidence dimension and never changes these statuses.
+export const RESOLUTION_CATEGORIES = Object.freeze(['AUTOMATED', 'DECLARED_CONTEXT', 'MANUAL_RESOLUTION', 'UNRESOLVED', 'NOT_ASSESSED']);
+export const RULES_COVERAGE_STATUSES = Object.freeze(['COMPLETE_AUTO', 'COMPLETE_HYBRID', 'COMPLETE_MANUAL', 'PARTIAL', 'BLOCKED', 'NOT_ASSESSED']);
+// Standard 1 (canonical accuracy): the canonical record's source status says the complete published Benefit (with errata) is present and
+// matches the rule. Any other status needs an explicit `sourceVerification` (owner reference) on the review effect.
+// The four statuses below are census classes whose finding concerns only the prerequisite line or the short summary while the detailed
+// Benefit is faithful (e.g. Improved Bantha Rush, Mighty Throw: "Detailed description is faithful"). A PREREQUISITE_* class still holds the
+// FEAT at PARTIAL (featOpenItems) until the prerequisite census reconciles it. Every other class (incomplete description, source conflict, description error, ...) needs `sourceVerification`.
+export const SOURCE_VERIFIED_STATUSES = Object.freeze(['CANONICAL_TEXT_MATCHES_RULE', 'CANONICAL_ERRATA_MATCHES_RULE', 'CANONICAL_ERRATA_APPLIED', 'CANONICAL_BASE_TEXT_MATCHES_RULE',
+  'PREREQUISITE_ERROR', 'PREREQUISITE_LINE_ERROR', 'SUMMARY_ERROR', 'SUMMARY_PARTIAL']);
+const MANUAL_STANDARDS = [
+  ['canonicalAccuracy', (rv, src) => SOURCE_VERIFIED_STATUSES.includes(src) || !!String(rv.sourceVerification ?? '').trim()],
+  ['explicitResolution', (rv) => !!String(rv.workflow ?? '').trim()],
+  ['noFalseAutomation', (rv) => !!String(rv.noFalseAutomation ?? '').trim()],
+  ['noConflictingCode', (rv) => !!String(rv.noConflictingCode ?? '').trim()],
+  ['recordedAuthority', (rv) => !!String(rv.authorizedBy ?? '').trim()]
+];
+export const manualStandardsMissing = (rv, sourceStatus) => MANUAL_STANDARDS.filter(([, ok]) => !ok(rv ?? {}, sourceStatus)).map(([k]) => k);
 const REGISTRY = JSON.parse(fs.readFileSync(`${root}/data/audits/phase-5c-ratchet/executable-feat-declarations.json`, 'utf8'));
 const REVIEW_PATH = `${root}/data/audits/phase-5c-ratchet/feat-convergence-review.json`;
 const REVIEW = fs.existsSync(REVIEW_PATH) ? JSON.parse(fs.readFileSync(REVIEW_PATH, 'utf8')) : { feats: {} };
@@ -180,7 +203,7 @@ function registryKey(e, packRules = []) {
   if (String(e.carrier).startsWith('resourceRules.')) return `${e.carrier}:${sel.type ?? '?'}`;
   return e.carrier;
 }
-export function buildConvergence(canonicalId, name, derivedKeys, packRules = []) {
+export function buildConvergence(canonicalId, name, derivedKeys, packRules = [], sourceStatus = null) {
   const review = REVIEW.feats?.[canonicalId] ?? null;
   const problems = [];
   if (review && review.name !== name) problems.push(`review record ${canonicalId} names "${review.name}", canonical feat is "${name}"`);
@@ -218,8 +241,42 @@ export function buildConvergence(canonicalId, name, derivedKeys, packRules = [])
   else if (st.some((x) => done(x) || x === 'PARTIALLY_CERTIFIED')) status = 'PARTIALLY_CERTIFIED';
   else status = ['RULES_DECISION_REQUIRED', 'ENGINE_CONTRACT_GAP', 'DATA_MIGRATION_REQUIRED', 'AUTOMATABLE_NOT_IMPLEMENTED', 'FOUNDRY_TEST_REQUIRED', 'UNREVIEWED', 'MANUAL_RESOLUTION'].find((x) => st.includes(x));
   const reviewed = status !== 'UNREVIEWED' || !!review;
+  // Rules coverage (owner model). A certified effect with remaining PARTIAL scope is accepted only for its certified part unless the review
+  // records how the remainder is resolved (`remainderResolution`, held to the same manual standards); gaps/rules on the effect keep it open.
+  for (const e of effects) {
+    const rv = review?.effects?.[e.key] ?? {};
+    if (e.status === 'UNREVIEWED') { e.resolution = { category: 'NOT_ASSESSED' }; continue; }
+    if (['CERTIFIED_OFFLINE', 'CORRECTED_AND_TESTED', 'PARTIALLY_CERTIFIED'].includes(e.status)) {
+      const base = e.adjudication === 'DECLARED_CONTEXT' ? 'DECLARED_CONTEXT' : 'AUTOMATED';
+      const open = [...e.gaps, ...e.rules];
+      if (e.status !== 'PARTIALLY_CERTIFIED' && !open.length) { e.resolution = { category: base }; continue; }
+      const rem = rv.remainderResolution;
+      const missing = rem ? manualStandardsMissing(rem, sourceStatus) : ['remainderResolution'];
+      e.resolution = (!open.length && !missing.length)
+        ? { category: base, remainder: 'MANUAL_RESOLUTION' }
+        : { category: 'UNRESOLVED', acceptedPart: base, openItems: open, ...(missing.length ? { remainderStandardsMissing: missing } : {}) };
+      continue;
+    }
+    if (e.status === 'MANUAL_RESOLUTION') {
+      const missing = manualStandardsMissing(rv, sourceStatus);
+      e.resolution = missing.length ? { category: 'UNRESOLVED', manualStandardsMissing: missing } : { category: 'MANUAL_RESOLUTION' };
+      continue;
+    }
+    e.resolution = { category: 'UNRESOLVED', blocker: e.status };
+  }
+  const cats = effects.map((e) => e.resolution.category);
+  const accepted = (e) => ['AUTOMATED', 'DECLARED_CONTEXT', 'MANUAL_RESOLUTION'].includes(e.resolution.category) || !!e.resolution.acceptedPart;
+  // A feat whose census class is a prerequisite error is not complete until the prerequisite census reconciles the production prerequisite
+  // (the Benefit may be fully covered; the feat's published rule includes its prerequisites).
+  const featOpenItems = /^PREREQUISITE/.test(String(sourceStatus ?? '')) ? ['PREREQUISITE_UNRECONCILED (prerequisite census)'] : [];
+  let rulesCoverage;
+  if (!reviewed || cats.every((c) => c === 'NOT_ASSESSED')) rulesCoverage = 'NOT_ASSESSED';
+  else if (cats.some((c) => c === 'UNRESOLVED' || c === 'NOT_ASSESSED') || featOpenItems.length) rulesCoverage = effects.some(accepted) ? 'PARTIAL' : 'BLOCKED';
+  else if (cats.every((c) => c === 'AUTOMATED')) rulesCoverage = 'COMPLETE_AUTO';
+  else if (cats.every((c) => c === 'MANUAL_RESOLUTION')) rulesCoverage = 'COMPLETE_MANUAL';
+  else rulesCoverage = 'COMPLETE_HYBRID';
   return {
-    status, reviewed, family: review?.family ?? null, effects,
+    status, reviewed, family: review?.family ?? null, rulesCoverage, featOpenItems, sourceStatus, liveFoundryValidation: 'NOT_PERFORMED', effects,
     gaps: [...new Set(effects.flatMap((e) => e.gaps))].sort(), rulesQuestions: [...new Set(effects.flatMap((e) => e.rules))].sort(),
     foundryTestsRequired: [...new Set([...effects.map((e) => e.foundryTestRequired).filter(Boolean), ...(review?.foundryTests ?? [])])],
     nextAction: review?.nextAction ?? (status === 'UNREVIEWED' ? 'review: verify printed rule, trace consumer, probe with the real V2 engine' : null),
@@ -302,7 +359,7 @@ export async function buildMatrix() {
       typesWithoutLiteralConsumer, carriersWithoutConsumer, namedEngineConsumers: named,
       prerequisites: pub.content?.canonicalPrerequisites ?? null, semanticTags: id.semantic?.finalTags ?? [], semanticCertified: id.semantic?.certified ?? null,
       effects, automationStatus, verification: ver,
-      convergence: buildConvergence(id.canonicalId, name, convergenceEffectKeys(am, liveRules, packRules, inertModifier), packRules),
+      convergence: buildConvergence(id.canonicalId, name, convergenceEffectKeys(am, liveRules, packRules, inertModifier), packRules, pub.content?.status ?? null),
       certification: (() => {
         const bad = ['DEFECT_CONFIRMED', 'DEFECT_CODE_TRACED'].includes(ver.status);
         const unread = effects.some((e) => e.fieldsUnreadByContract.length); const noConsumer = effects.some((e) => e.owners.length === 0);
@@ -334,6 +391,10 @@ export async function buildMatrix() {
     summary: { feats: rows.length, convergence: (() => {
       const by = {}; const eff = {}; for (const r of rows) { by[r.convergence.status] = (by[r.convergence.status] ?? 0) + 1; for (const e of r.convergence.effects) eff[e.status] = (eff[e.status] ?? 0) + 1; }
       return { byFeatStatus: Object.fromEntries(CONVERGENCE_STATUSES.filter((k) => by[k]).map((k) => [k, by[k]])), byEffectStatus: Object.fromEntries(CONVERGENCE_STATUSES.filter((k) => eff[k]).map((k) => [k, eff[k]])),
+        rulesCoverage: Object.fromEntries(RULES_COVERAGE_STATUSES.map((k) => [k, rows.filter((r) => r.convergence.rulesCoverage === k).length])),
+        rulesCoverageComplete: rows.filter((r) => String(r.convergence.rulesCoverage).startsWith('COMPLETE_')).length,
+        effectResolution: Object.fromEntries(RESOLUTION_CATEGORIES.map((k) => [k, rows.reduce((n, r) => n + r.convergence.effects.filter((e) => e.resolution.category === k).length, 0)])),
+        manualEffectsFailingStandards: rows.flatMap((r) => r.convergence.effects.filter((e) => e.resolution.manualStandardsMissing).map((e) => `${r.name} ${e.key}: ${e.resolution.manualStandardsMissing.join('/')}`)),
         reviewedFeats: rows.filter((r) => r.convergence.reviewed).length, unreviewedFeats: rows.filter((r) => !r.convergence.reviewed).length,
         effects: rows.reduce((n, r) => n + r.convergence.effects.length, 0), openGaps: [...new Set(rows.flatMap((r) => r.convergence.gaps))].sort(), openRulesQuestions: [...new Set(rows.flatMap((r) => r.convergence.rulesQuestions))].filter((id) => !RESOLVED_RULES.has(id)).sort(), resolvedRulesQuestionsReferenced: [...new Set(rows.flatMap((r) => r.convergence.rulesQuestions))].filter((id) => RESOLVED_RULES.has(id)).sort(),
         problems: rows.flatMap((r) => r.convergence.problems) };
@@ -345,6 +406,13 @@ function render(m) {
     'Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all `abilityMeta` mechanical carriers, not only `rules`), then fires the **registered** normalization hooks in production order against a synthetic embedded copy with the pack rules left **intact** (the earlier diff report withheld them, which hid append/duplicate behavior), and statically scans the runtime for literal consumers (excluding hooks and patches).', '', '## Summary', '', '| Measure | Count |', '| --- | ---: |'];
   const s = m.summary;
   const cv = s.convergence;
+  L.push('## Rules coverage (owner certification model, 2026-12-07)', '', 'Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).', '',
+    `Complete (rules coverage): **${cv.rulesCoverageComplete}** of ${s.feats}.`, '',
+    '| Feat rules coverage | Feats |', '| --- | ---: |', ...Object.entries(cv.rulesCoverage).map(([k, v]) => `| ${k} | ${v} |`), '',
+    '| Effect resolution | Effects |', '| --- | ---: |', ...Object.entries(cv.effectResolution).map(([k, v]) => `| ${k} | ${v} |`), '',
+    `Manual effects held back by a missing standard: ${cv.manualEffectsFailingStandards.length}.`, '', ...cv.manualEffectsFailingStandards.map((x) => `- ${x.replace(/\|/g, '/')}`), '',
+    '| Feat | Rules coverage | Source status | Effects (resolution) |', '| --- | --- | --- | --- |',
+    ...m.rows.filter((r) => r.convergence.rulesCoverage !== 'NOT_ASSESSED').map((r) => `| ${r.name} | ${r.convergence.rulesCoverage} | ${r.convergence.sourceStatus ?? 'none'} | ${r.convergence.effects.map((e) => `${e.key}=${e.resolution.category}${e.resolution.acceptedPart ? `(accepted ${e.resolution.acceptedPart})` : ''}${e.resolution.remainder ? '+manual remainder' : ''}`).join('; ').replace(/\|/g, '/')} |`), '');
   L.push('## Phase 5C convergence ledger', '', 'Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.', '',
     `Reviewed feats: **${cv.reviewedFeats}** of ${s.feats} (unreviewed ${cv.unreviewedFeats}); convergence effects: ${cv.effects}. Open engine-contract gaps: ${cv.openGaps.join(', ') || 'none'}. Open rules questions: ${cv.openRulesQuestions.join(', ') || 'none'}; resolved questions still cited by review entries: ${cv.resolvedRulesQuestionsReferenced.join(', ') || 'none'}.`, '',
     '| Feat status | Feats |', '| --- | ---: |', ...Object.entries(cv.byFeatStatus).map(([k, v]) => `| ${k} | ${v} |`), '', '| Effect status | Effects |', '| --- | ---: |', ...Object.entries(cv.byEffectStatus).map(([k, v]) => `| ${k} | ${v} |`), '',

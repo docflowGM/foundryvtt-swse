@@ -4887,3 +4887,23 @@ action-economy implications be checked before this becomes an implementation rul
   - The pack `RIDER_EFFECT` is unread.
   - Nothing executes either reading, and nothing was changed.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Owner policy recorded — Rules coverage, not automation; feat certification model (2026-12-07)
+- **Scope:** all V2 feat work, and the final 353-feat audit. Standing text: `CLAUDE.md`, section "Rules coverage, not automation".
+- **Model:**
+  - Effect categories: Automated, Declared context, Manual resolution, Unresolved. Only Unresolved is unfinished work.
+  - Feat statuses: COMPLETE_AUTO, COMPLETE_HYBRID, COMPLETE_MANUAL, PARTIAL, BLOCKED. They are derived from effect-level findings and
+    are never assigned by hand.
+  - A manual effect must meet five standards: canonical accuracy, explicit resolution, no false automation, no conflicting code, and
+    recorded authority.
+  - Live Foundry validation is a separate dimension.
+- **Implementation (feat workstream):**
+  - `tools/architecture-census/feat-mechanical-matrix.mjs` derives each effect's `resolution` and each feat's `rulesCoverage`. The review
+    file cannot set either (guard: `tests/feat-rules-coverage-model.test.mjs`).
+  - Standard 1 is computed from the canonical census status. The prerequisite-only and summary-only classes count for the Benefit, but a
+    PREREQUISITE_* class holds the feat at PARTIAL until the prerequisite census reconciles it. Any other class needs a recorded
+    `sourceVerification`.
+  - Standards 3 and 4 need recorded evidence. The manual attack options are measured by
+    `tests/feat-manual-resolution-standards.test.mjs`: no numeric field the resolver applies, and on-hit effects produce zero executable
+    plans.
+- **No SWSE rule was changed or interpreted by this record.**
