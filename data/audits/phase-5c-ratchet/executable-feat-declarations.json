@@ -1042,7 +1042,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "+1 die of damage vs a flat-footed enemy on one unarmed attack (Galaxy at War)",
-      "scope": "PARTIAL: the once-per-encounter mute strike is not certified (unread oncePer field).",
+      "scope": "PARTIAL: the \"one unarmed attack during your turn\" limit is tracked by the player/GM (owner HP-Q3); it is stated in the option summary but not declared as a structured limit. The mute strike is a separate entry.",
       "test": "feat-b2a-attack-options.test.mjs",
       "certifiedIn": "B2a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -1138,7 +1138,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "When you make only one unarmed attack this turn (declared by selecting the option), double the Strength damage bonus to unarmed attacks, minimum +1 (Knights of the Old Republic Campaign Guide p.33)",
-      "scope": "PARTIAL: DECLARED_CONTEXT single-unarmed-attack clause certified for Strength modifier >= 0; a negative Strength modifier is AUD-RQ-FEA-008. The once-per-encounter follow-up attack vs Fortitude (knock prone) is owner-approved MANUAL_RESOLUTION (HP-D1).",
+      "scope": "PARTIAL: DECLARED_CONTEXT single-unarmed-attack clause. AUD-RQ-FEA-008 resolved (owner 2026-12-07): the feat's Strength-derived contribution is at least +1 and a negative penalty is not doubled (tested at Str -2/-1/0/+2/+3). The once-per-encounter follow-up attack vs Fortitude (knock prone) is owner-approved MANUAL_RESOLUTION (HP-D1).",
       "test": "feat-b2b-on-hit-attack-options.test.mjs",
       "certifiedIn": "B2b",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -1186,7 +1186,7 @@
       "contract": "ATTACK_OPTION",
       "consumer": "ATTACK_OPTION",
       "expected": "Unarmed damage with double the Strength bonus (Str +2 => +4 total) (Scavenger's Guide p.25)",
-      "scope": "PARTIAL: Strength modifier >= 0 only (a negative modifier is AUD-RQ-FEA-009). The persistent condition on exceeding DT is ECG-014 part E; the Crush +1 die Special is undeclared; the standard action is DECLARED_CONTEXT.",
+      "scope": "PARTIAL: AUD-RQ-FEA-009 resolved (owner 2026-12-07): a positive Strength bonus is doubled; a negative modifier applies once (tested at Str -3/-1/0/+2/+3). Printed-source discrepancy recorded: Scavenger's Guide p.23 summary table says triple, the full p.25 Benefit (authority) says double. The persistent condition on exceeding DT is ECG-014 part E; the Crush +1 die Special is undeclared; the standard action is DECLARED_CONTEXT.",
       "test": "feat-b2c-attack-option-fields.test.mjs",
       "certifiedIn": "B2c",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -1234,7 +1234,7 @@
       "contract": "weapon.rule",
       "consumer": "weapon.rule",
       "expected": "Heavy Blaster Rifle damage dice d10 -> d12 (a die-size step, not an extra die); other rifles untouched (Galaxy at War p.25)",
-      "scope": "PARTIAL: Heavy Blaster Rifle branch only. Live actors also carry a hook-appended duplicate step (riflemaster-normalization-hooks.js); the canonical 3d10 result is still d12 only because the die ladder caps at d12 (latent duplicate, ECG-019 part E). Blaster Rifle Accurate executes through the riflemaster middleware (ECG-018 part B / ECG-019 part A); Blaster Carbine brace and Light Repeating Blaster size publish flags without a certified consumer (ECG-019 parts B/C).",
+      "scope": "PARTIAL: Heavy Blaster Rifle branch only. Exactly one die-size step in both live actor states (pack state: this declaration; hook-normalized state: the hook REPLACES the pack rules with its own single step) — tested with a d8 in scope (d8 -> d10), so the d12 cap does not mask anything. Blaster Rifle Accurate executes through the riflemaster middleware (ECG-018 part B / ECG-019 part A); Blaster Carbine brace and Light Repeating Blaster size publish flags without a certified consumer (ECG-019 parts B/C).",
       "test": "feat-b3a-weapon-rules.test.mjs",
       "certifiedIn": "B3a",
       "evidenceLevel": "OFFLINE_TESTED",
@@ -1277,16 +1277,64 @@
       "canonicalId": "99b2114bb2fbc209",
       "carrier": "rules",
       "selector": {
-        "type": "ATTACK_ABILITY_BONUS"
+        "id": "mightyThrow"
       },
-      "contract": "weapon.rule",
-      "consumer": "weapon.rule",
-      "expected": "Strength modifier added (in addition to Dexterity) to ranged attacks with thrown weapons and grenades; not with other ranged weapons (The Force Unleashed CG p.33)",
-      "scope": "PARTIAL: attack clause only. The range-category extension is DECLARED_CONTEXT (the player selects the range band in the attack dialog). Certified for a Strength modifier >= +1 (prerequisite Strength 13); a modifier reduced below zero after acquisition is not certified (the resolver adds it as is; same open question class as AUD-RQ-FEA-008/009).",
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "Strength modifier added (in addition to Dexterity) to ranged attacks with thrown weapons and grenades; a negative modifier adds nothing (owner ruling 2026-12-07); not with other weapons (The Force Unleashed CG p.33)",
+      "scope": "PARTIAL: attack clause only (passive option, attackAbilityBonus minimum 0; tested at Str -2/-1/0/+1/+3). The range-category extension is DECLARED_CONTEXT: the player selects the range band in the attack dialog; it never reduces range.",
       "test": "feat-b3a-weapon-rules.test.mjs",
-      "certifiedIn": "B3a",
+      "certifiedIn": "B3a (declaration corrected after owner review 2026-12-07)",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Flèche",
+      "canonicalId": "29173ea2d8416eea",
+      "carrier": "rules",
+      "selector": {
+        "id": "fleche"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "While charging, a natural attack roll of 17-20 is a critical hit (criticalThreatNaturalMin 17, read by attacks.js); unavailable without a declared charge (Galaxy of Intrigue p.27)",
+      "scope": "PARTIAL: the once-per-encounter limit is tracked by the player/GM (owner HP-Q3, 2026-12-07); the declaration keeps it (oncePer encounter) and nothing enforces it. The charge is DECLARED_CONTEXT.",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B3a-owner (HP-Q3)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "K'tara Training",
+      "canonicalId": "1dfbddf5f1aa57c3",
+      "carrier": "rules",
+      "selector": {
+        "id": "ktaraMuteStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "The follow-up unarmed attack targets Fortitude; available only against a declared target denied its Dexterity bonus to Reflex (Galaxy at War p.27)",
+      "scope": "PARTIAL: the mute condition does not execute (ECG-014). The once-per-encounter limit is tracked by the player/GM (owner HP-Q3). Canonical text is a Galaxy at War stub (DESCRIPTION_INCOMPLETE; canonical accuracy measure).",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B3a-owner (HP-Q3)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Wrruushi Training",
+      "canonicalId": "1d0291d930abda15",
+      "carrier": "rules",
+      "selector": {
+        "id": "wrruushiFortitudeStrike"
+      },
+      "contract": "ATTACK_OPTION",
+      "consumer": "ATTACK_OPTION",
+      "expected": "The unarmed attack targets Fortitude instead of Reflex when selected (attacks.js resolvedDefenseType) (Galaxy at War p.28)",
+      "scope": "PARTIAL: the on-hit loss of the target's equipment bonus to Fortitude does not execute (ECG-014 part B). The once-per-encounter limit is tracked by the player/GM (owner HP-Q3). Canonical text is a Galaxy at War stub (DESCRIPTION_INCOMPLETE).",
+      "test": "feat-b2c-attack-option-fields.test.mjs",
+      "certifiedIn": "B3a-owner (HP-Q3)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
     }
   ]
 }

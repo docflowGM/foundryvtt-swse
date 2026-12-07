@@ -66,7 +66,8 @@ assert.equal(zr({}), '3d6 + 3', 'Zero Range with no band supplied => nothing (th
 }
 
 // Echani Training (KOTOR CG p.33) single-unarmed-attack clause: DECLARED_CONTEXT (selecting the option declares "only one unarmed attack this
-// turn"); double the Strength damage bonus, minimum +1. Certified for Strength modifier >= 0 only; a negative modifier is AUD-RQ-FEA-008.
+// turn"); double the Strength damage bonus, minimum +1. AUD-RQ-FEA-008 resolved (owner 2026-12-07): the feat's own Strength-derived contribution
+// is at least +1 and a negative penalty is never doubled (it stays in the base damage once); the attack's final minimum damage is separate.
 {
   const U = { ...P.melee({ unarmed: true, proficiency: 'unarmed', damage: '1d4' }), id: 'unarmed', name: 'Unarmed' };
   const d = (str, feats, on) => { const a = P.makeActor({ str, feats: feats.map((n) => P.packFeat(n)) }); a.system.level = 6; a.system.heroicLevel = 6;
@@ -76,5 +77,9 @@ assert.equal(zr({}), '3d6 + 3', 'Zero Range with no band supplied => nothing (th
   assert.equal(d(3, ['Echani Training'], true), '1d4 + 9', 'Echani: Str +3 doubled => +6');
   assert.equal(d(0, ['Echani Training'], true), '1d4 + 4', 'Echani: Str +0 => minimum +1');
   assert.equal(d(2, ['Echani Training'], false), '1d4 + 5', 'Echani not declared => no extra damage');
+  // AUD-RQ-FEA-008: negative Strength => base penalty once, feat contribution +1
+  assert.equal(d(-1, [], false), '1d4 + 2', 'fixture: Str -1 penalty in base damage once');
+  assert.equal(d(-1, ['Echani Training'], true), '1d4 + 3', 'Echani Str -1: feat contributes the printed minimum +1 (penalty not doubled)');
+  assert.equal(d(-2, ['Echani Training'], true), '1d4 + 2', 'Echani Str -2: feat contributes +1 (penalty not doubled)');
 }
 console.log('feat-b2b-on-hit-attack-options OK');

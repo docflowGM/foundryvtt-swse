@@ -43,8 +43,20 @@ has(V.validateDeclaration(C, 'modifiers', { ...base, damageBonusFormula: 'BAB' }
   // defenseModifier is an object spread by the resolver (forwarded only: ECG-016 part A), not a number.
   for (const n of ['Sniper Shot', 'Tool Frenzy', 'Rebel Military Training']) assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec(n).rules.find((r) => r.type === 'ATTACK_OPTION')), [], `${n} defenseModifier object conforms`);
   // weapon.rule: typed weapon rules read by collectWeaponRuleModifiers (read-set parsed per case from the resolver source).
-  for (const [n, t] of [['Riflemaster', 'WEAPON_DAMAGE_DIE_SIZE_STEP'], ['Disabler', 'WEAPON_DAMAGE_DIE_SIZE_STEP'], ['Primitive Warrior', 'WEAPON_DAMAGE_DIE_STEP'], ['Mighty Throw', 'ATTACK_ABILITY_BONUS']]) assert.deepEqual(V.validateDeclaration(C, 'weapon.rule', rec(n).rules.find((r) => r.type === t)), [], `${n} ${t} conforms to weapon.rule`);
+  for (const [n, t] of [['Riflemaster', 'WEAPON_DAMAGE_DIE_SIZE_STEP'], ['Disabler', 'WEAPON_DAMAGE_DIE_SIZE_STEP'], ['Primitive Warrior', 'WEAPON_DAMAGE_DIE_STEP']]) assert.deepEqual(V.validateDeclaration(C, 'weapon.rule', rec(n).rules.find((r) => r.type === t)), [], `${n} ${t} conforms to weapon.rule`);
+  // HP-Q3: oncePer is a player/GM-tracked limit (accepted with a known period, never executed); the registry entry must cite HP-Q3.
+  assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec('Flèche').rules.find((r) => r.type === 'ATTACK_OPTION')), [], 'Flèche (oncePer encounter) conforms as a player-tracked limit');
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, oncePer: 'fortnight' }), /"oncePer" "fortnight" is not a player-tracked limit period/);
+  has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, actionCost: 'swift' }), /unsupported executable field "actionCost"/);
+  {
+    const reg = JSON.parse(fs.readFileSync('data/audits/phase-5c-ratchet/executable-feat-declarations.json', 'utf8'));
+    const fl = reg.entries.find((e) => e.feat === 'Flèche');
+    const bad = V.checkRegistry(C, { entries: [{ ...fl, scope: 'PARTIAL: limit unmentioned' }] }, V.loadPack(), V.loadCanonicalIds());
+    has(bad, /player\/GM-tracked limit.*cite HP-Q3/);
+  }
   const wr = { type: 'WEAPON_DAMAGE_DIE_STEP', value: 1, weaponGroups: ['simple'] };
+  assert.deepEqual(V.validateDeclaration(C, 'weapon.rule', { type: 'ATTACK_ABILITY_BONUS', ability: 'str', weaponGroups: ['thrown'] }), [], 'ATTACK_ABILITY_BONUS with scope conforms');
+  assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec('Mighty Throw').rules.find((r) => r.type === 'ATTACK_OPTION')), [], 'Mighty Throw passive option (attackAbilityBonus minimum 0) conforms');
   has(V.validateDeclaration(C, 'weapon.rule', { ...wr, type: 'WEAPON_PROPERTY_OVERRIDE' }), /not a certifiable numeric weapon rule/);
   has(V.validateDeclaration(C, 'weapon.rule', { ...wr, addProperty: 'double-weapon' }), /unsupported executable field "addProperty"/);
   has(V.validateDeclaration(C, 'weapon.rule', { ...wr, value: 0 }), /finite non-zero value/);

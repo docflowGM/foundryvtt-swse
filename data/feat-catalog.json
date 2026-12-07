@@ -32403,13 +32403,20 @@
         "description": "Mighty Throw: thrown-weapon attacks add Strength modifier; range extension recorded as rule metadata.",
         "rules": [
           {
-            "type": "ATTACK_ABILITY_BONUS",
-            "weaponGroups": [
+            "type": "ATTACK_OPTION",
+            "id": "mightyThrow",
+            "label": "Mighty Throw",
+            "control": "passive",
+            "requiresAttackType": "ranged",
+            "requiresWeaponGroups": [
               "thrown",
               "grenade"
             ],
-            "ability": "str",
-            "description": "Add Strength modifier to ranged attacks with thrown weapons and grenades."
+            "attackAbilityBonus": {
+              "ability": "str",
+              "minimum": 0
+            },
+            "description": "Add Strength modifier (in addition to Dexterity) to ranged attacks with thrown weapons, including grenades. A Strength penalty is never added (owner ruling 2026-12-07)."
           },
           {
             "type": "RANGE_EXTENSION_NOTE",

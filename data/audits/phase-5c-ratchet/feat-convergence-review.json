@@ -1156,22 +1156,19 @@
     "1dfbddf5f1aa57c3": {
       "name": "K'tara Training",
       "family": "attack-option",
-      "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q3; ECG-014 for the mute condition. K'tara Expertise is undeclared.",
+      "nextAction": "Owner source verification (Galaxy at War p.27); ECG-014 for the mute condition. K'tara Expertise is undeclared.",
       "effects": {
         "rules:ATTACK_OPTION:ktaraFlatFootedStrike": {
-          "gaps": [
-            "ECG-016"
-          ],
+          "gaps": [],
           "adjudication": "DECLARED_CONTEXT",
-          "note": "Certified in B2a (+1 die vs a declared flat-footed target). The \"one unarmed attack during your turn\" limit is not declared or enforced (ECG-016 part B)."
+          "note": "Certified in B2a (+1 die vs a declared flat-footed target). The \"one unarmed attack during your turn\" limit is player/GM-tracked (HP-Q3); not declared as a machine limit and not enforced."
         },
         "rules:ATTACK_OPTION:ktaraMuteStrike": {
-          "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
-            "ECG-014",
-            "ECG-016"
+            "ECG-014"
           ],
-          "note": "EXECUTES: the follow-up unarmed attack targets Fortitude and is gated on a declared target denied Dex (tests/feat-b2c-attack-option-fields.test.mjs). The mute condition does not execute (ECG-014). Once per encounter is unenforced (ECG-016 part B; oncePer blocks registry certification). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
+          "note": "Certified offline (registry B3a-owner, PARTIAL): the follow-up unarmed attack targets Fortitude and is gated on a declared target denied Dex. The mute condition does not execute (ECG-014). Owner HP-Q3 decision 2026-12-07: once-per-turn/round/encounter limits are player/GM-tracked; the limit is preserved in data and instructions and is not claimed as enforced. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): no manual instruction can be source-verified yet.",
+          "adjudication": "DECLARED_CONTEXT"
         }
       }
     },
@@ -1230,7 +1227,7 @@
             "ECG-018"
           ],
           "adjudication": "DECLARED_CONTEXT",
-          "note": "Certified offline (registry B2c, PARTIAL). CORRECTED: the pistoleer middleware used to add a second +2 on top of this option (+4 total, measured 2026-12-07); a guard now skips the middleware bonus when the option is declared (legacy copies keep it). The not-yet-acted fact has no live dialog input (ECG-018 part A). The declaration summary says \"until that target attacks\"; the print says \"acts\". The engine uses only the per-attack declared flag, so the wording has no numeric effect (recorded, not overwritten)."
+          "note": "Certified offline (registry B2c, PARTIAL). CORRECTED: the pistoleer middleware used to add a second +2 on top of this option (+4 total, measured 2026-12-07); a guard now skips the middleware bonus when the option is declared (legacy copies keep it). The not-yet-acted fact has no live dialog input (ECG-018 part A). The declaration summary says \"until that target attacks\"; the print says \"acts\". The engine uses only the per-attack declared flag, so the wording has no numeric effect (recorded, not overwritten). Hook-state correction 2026-12-07: the earlier fix covered only the pack state; the hook-normalized state is now also +2 only against a target that has not acted, 0 otherwise."
         },
         "rules:WEAPON_PROPERTY_OVERRIDE:-": {
           "status": "ENGINE_CONTRACT_GAP",
@@ -1238,6 +1235,13 @@
             "ECG-018"
           ],
           "note": "Behavior correct through the pistoleer middleware (tests/feat-b2c-attack-option-fields.test.mjs): Blaster Pistol is Accurate (short-range penalty removed), Heavy Blaster Pistol loses Inaccurate, Hold-Out is unaffected. The resolver's WEAPON_PROPERTY_OVERRIDE case reads property/key/flag, not the pack's addProperty/removeProperty (ECG-018 part B, convergence). PREREQUISITE_ERROR is owned by the prerequisite census."
+        },
+        "hook:WEAPON_PROPERTY_OVERRIDE:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-018"
+          ],
+          "note": "On a hook-normalized actor the pistoleer hook REPLACES the pack rules with two WEAPON_PROPERTY_OVERRIDE rules (Blaster Pistol accurate; Heavy Blaster Pistol not inaccurate). Same behavior and executor as the pack entry above (the pistoleer middleware); dual representation (AUD-RQ-FEA-003), single application in each state. CORRECTED 2026-12-07: the hook used to also stamp an ungated hold-out WEAPON_ATTACK_BONUS, which gave +2 against a target that had acted and +4 with the option declared; the hook no longer stamps it and rewrites stale copies (tests/feat-b3a-weapon-rules.test.mjs, both actor states)."
         }
       },
       "corrected": [
@@ -1339,11 +1343,9 @@
           "gaps": [
             "ECG-014"
           ],
-          "rules": [
-            "AUD-RQ-FEA-008"
-          ],
+          "rules": [],
           "adjudication": "DECLARED_CONTEXT",
-          "note": "Strength damage clause certified offline for Strength modifier >= 0 (registry B2b, PARTIAL); the player declares the single-unarmed-attack turn in the attack dialog. Negative Strength is AUD-RQ-FEA-008. The follow-up attack is the separate manual effect below."
+          "note": "Strength damage clause certified offline (registry B2b, PARTIAL) for negative, zero and positive Strength under the AUD-RQ-FEA-008 ruling: the feat's Strength-derived contribution is at least +1 and a negative penalty is not doubled; the attack's final minimum damage is separate. The player declares the single-unarmed-attack turn in the attack dialog. The follow-up attack is the separate manual effect below."
         },
         "manual:echaniFollowUpTrip": {
           "extra": true,
@@ -1357,7 +1359,7 @@
           "workflow": "Once per encounter, when you deal damage to a target with an unarmed attack, you may make an immediate unarmed attack against the target's Fortitude Defense as a free action; if it succeeds, the target is knocked prone in its current square, provided it is no more than one size larger than you. Special: the target gains a bonus to Fortitude Defense against being knocked prone by size (Large +5, Huge +10, Gargantuan +20, Colossal +50); unusually stable creatures (such as those with four legs) gain +5 as well."
         }
       },
-      "nextAction": "Strength clause PARTIAL (AUD-RQ-FEA-008 negative Strength). Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle."
+      "nextAction": "Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle."
     },
     "a16af4c63582b44a": {
       "name": "Flash and Clear",
@@ -1511,11 +1513,9 @@
           "gaps": [
             "ECG-014"
           ],
-          "rules": [
-            "AUD-RQ-FEA-009"
-          ],
+          "rules": [],
           "adjudication": "DECLARED_CONTEXT",
-          "note": "Double Strength bonus certified for Str >= 0 (registry B2c, PARTIAL); negative Strength is AUD-RQ-FEA-009. The persistent condition on exceeding DT is ECG-014 part E (unchanged). The Crush +1 die Special is undeclared (data gap for the portable-declaration pass)."
+          "note": "Double Strength bonus certified offline (registry B2c, PARTIAL) for negative, zero and positive Strength under the AUD-RQ-FEA-009 ruling: a positive bonus is doubled; a negative modifier applies once (option adds 0). Source discrepancy recorded: the Scavenger's Guide to Droids p.23 summary table says triple, the p.25 Benefit says double; the full Benefit is the authority. The persistent condition on exceeding DT is ECG-014 part E (unchanged). The Crush +1 die Special is undeclared."
         },
         "hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack": {
           "status": "ENGINE_CONTRACT_GAP",
@@ -1525,7 +1525,7 @@
           "note": "Hook-stamped SPECIAL_UNARMED_ATTACK_ACTION has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "AUD-RQ-FEA-009; ECG-014 part E; declare the Crush Special."
+      "nextAction": "ECG-014 part E; declare the Crush Special."
     },
     "192923f60db38831": {
       "name": "Staggering Attack",
@@ -1592,35 +1592,33 @@
         "rules:ATTACK_OPTION:terasKasiThreshold": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
-            "ECG-014",
-            "ECG-016"
+            "ECG-014"
           ],
-          "note": "ECG-014 part A (spec): DT -5 for this successful unarmed attack (Galaxy at War p.28); the threshold-adjustment family executes for weapons, but feats cannot reach it. Once per round is unenforced (ECG-016 part B). The size Special (one size larger for unarmed damage with Teräs Käsi Basics) is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
+          "note": "ECG-014 part A (spec): DT -5 for this successful unarmed attack (Galaxy at War p.28); the threshold-adjustment family executes for weapons, but feats cannot reach it. Once per round is player/GM-tracked (HP-Q3); not enforced. The size Special (one size larger for unarmed damage with Teräs Käsi Basics) is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
         }
       },
-      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A; HP-Q3."
+      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A."
     },
     "1d0291d930abda15": {
       "name": "Wrruushi Training",
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:wrruushiFortitudeStrike": {
-          "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
-            "ECG-014",
-            "ECG-016"
+            "ECG-014"
           ],
-          "note": "ECG-014 part B. On-hit clause: target loses equipment bonus to Fortitude until encounter end (Galaxy at War p.28); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The vs-Fortitude attack (targetDefenseType, read by attacks.js) and oncePer encounter are reviewed in batch 2c. Batch 2c: EXECUTES — the attack targets Fortitude (targetDefenseType, read by attacks.js resolvedDefenseType; tests/feat-b2c-attack-option-fields.test.mjs). Once per encounter is unenforced (ECG-016 part B; oncePer blocks registry certification). Light/no armor is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
+          "note": "Certified offline (registry B3a-owner, PARTIAL): the attack targets Fortitude (targetDefenseType, read by attacks.js). The on-hit loss of the equipment bonus to Fortitude (Galaxy at War p.28) executes only as a chat \"resolve manually\" note (ECG-014 part B). Owner HP-Q3 decision 2026-12-07: once-per-turn/round/encounter limits are player/GM-tracked; the limit is preserved in data and instructions and is not claimed as enforced. Light/no armor is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY: no manual instruction can be source-verified yet.",
+          "adjudication": "DECLARED_CONTEXT"
         },
         "hitRiderRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-014"
           ],
-          "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider. Once per round is unenforced (ECG-016 part B)."
+          "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider. Once per round is player/GM-tracked (HP-Q3); the bonus hit points themselves are a numeric effect that still needs an executor (ECG-014)."
         }
       },
-      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B; HP-Q3. Wrruushi Expertise undeclared."
+      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B. Wrruushi Expertise undeclared."
     },
     "fb64065b4a779cd8": {
       "name": "Artillery Shot",
@@ -1663,43 +1661,46 @@
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:crossfire": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "gaps": [
             "ECG-014"
           ],
-          "note": "Force Unleashed CG p.33. Attack-chained follow-up (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2). The soft-cover fact is player-declared (requiresContextFlags)."
+          "authorizedBy": "Owner HP-D2 decision 2026-12-07 (docs/audits/phase-5c-engine-contract-gaps.md, resolution records)",
+          "note": "Force Unleashed CG p.33 (canonical text matches the rule). The follow-up attack is attack-chained (followupAttack unread; ECG-014 part D) and is resolved manually as a normal attack. The soft-cover fact is player-declared (requiresContextFlags). Once per round is player/GM-tracked (HP-Q3); not enforced.",
+          "workflow": "When you miss a target with a ranged attack and that target has soft cover provided by another character, creature or droid, you may immediately make an attack against the character, creature or droid providing the soft cover, using the same weapon and the same attack bonus. Roll it as a normal attack: normal penalties, damage, conditions and limits apply. Once per round (track it yourself)."
         }
       },
-      "nextAction": "owner: HP-D2."
+      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: second attack rolled from the sheet."
     },
     "29173ea2d8416eea": {
       "name": "Flèche",
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:fleche": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-016"
-          ],
-          "note": "Galaxy of Intrigue p.27. EXECUTES: with a declared charge, the attack result carries criticalThreatNaturalMin 17, read by attacks.js (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries the unread oncePer \"encounter\" (Layer B rejects it); the once-per-encounter limit is not enforced (ECG-016 part B, owner question HP-Q3).",
-          "adjudication": "DECLARED_CONTEXT"
+          "gaps": [],
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "Galaxy of Intrigue p.27. Certified offline (registry B3a-owner, PARTIAL): with a declared charge the attack result carries criticalThreatNaturalMin 17 (read by attacks.js). Owner HP-Q3 decision 2026-12-07: once-per-turn/round/encounter limits are player/GM-tracked; the limit is preserved in data and instructions and is not claimed as enforced. The declaration keeps oncePer \"encounter\"."
         }
       },
-      "nextAction": "owner: HP-Q3 (usage limits); then certify."
+      "nextAction": "FOUNDRY_TEST: charge declaration in the attack dialog."
     },
     "1228a537592ad145": {
       "name": "Grazing Shot",
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:grazingShot": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "gaps": [
             "ECG-014"
           ],
-          "note": "Galaxy of Intrigue p.27. Attack-chained second roll with split or no damage (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2)."
+          "authorizedBy": "Owner HP-D2 decision 2026-12-07 (docs/audits/phase-5c-engine-contract-gaps.md, resolution records)",
+          "note": "Galaxy of Intrigue p.27 (canonical text matches the rule). The second roll and the shared damage roll are attack-chained (followupAttack unread; ECG-014 part D) and are resolved manually.",
+          "workflow": "After you make a successful ranged attack against a single target, you may make a second attack roll against another target in your line of sight within 6 squares of the original target. If the second attack succeeds, make one damage roll and divide the damage equally between the two targets. If it fails, neither target takes damage. Normal attack penalties, conditions and limits apply."
         }
       },
-      "nextAction": "owner: HP-D2."
+      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card."
     },
     "b00e0a883da4edda": {
       "name": "K'thri Training",
@@ -1707,21 +1708,19 @@
       "effects": {
         "rules:ATTACK_OPTION:kthriSwiftUnarmedAttack": {
           "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-016"
-          ],
-          "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: oncePer and actionCost are unread. Once per round is unenforced (ECG-016 part B); the swift action is DECLARED_CONTEXT; the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+          "gaps": [],
+          "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries actionCost \"swift\", which Layer B still rejects (HP-Q3 covers usage limits, not action costs; possible owner question HP-Q4). Once per round is player/GM-tracked (HP-Q3); the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "riderRules": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
-            "ECG-016"
+            "ECG-014"
           ],
-          "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence plus a once-per-encounter limit. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
+          "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence (still needs an executor) plus a once-per-encounter limit that is player/GM-tracked (HP-Q3). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
         }
       },
-      "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q3; damage-on-miss contract. K'thri Expertise undeclared."
+      "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q4 (declared action costs); damage-on-miss contract. K'thri Expertise undeclared."
     },
     "3a847230d573a623": {
       "name": "Melee Defense",
@@ -1862,14 +1861,17 @@
       "family": "attack-option",
       "effects": {
         "rules:ATTACK_OPTION:wickedStrike": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
           "gaps": [
             "ECG-014"
           ],
-          "note": "Scum and Villainy p.25 (errata applied). The gate executes (requires Rapid Strike selected; tested). The second attack at -2 for half damage is attack-chained (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2)."
+          "authorizedBy": "Owner HP-D2 decision 2026-12-07 (docs/audits/phase-5c-engine-contract-gaps.md, resolution records)",
+          "note": "Scum and Villainy p.25 (errata applied). The gate executes (requires Rapid Strike selected; tested). The second attack is attack-chained (followupAttack unread; ECG-014 part D) and is resolved manually. Once per turn is player/GM-tracked (HP-Q3); not enforced.",
+          "workflow": "When you damage a target with a single, non-area attack using Rapid Strike, you may, once per turn on your turn, make a second attack at a -2 penalty against a second target within your reach. If it hits, deal half the damage of the original attack. Normal attack penalties, conditions and limits apply; track the once-per-turn limit yourself."
         }
       },
-      "nextAction": "owner: HP-D2."
+      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: half-damage application."
     },
     "56367f3943ee8c17": {
       "name": "Sniper",
@@ -1881,6 +1883,13 @@
             "ECG-018"
           ],
           "note": "Core p.88. Executes through the sniper-runtime-patches.js middleware (name- or IGNORE_SOFT_COVER-keyed): +cover bonus to the attack with soft cover (tests/feat-b2c-attack-option-fields.test.mjs). The declared suppresses flag is unread (ECG-018 part B). The offset is correct only when the same cover bonus enters the defense (options.coverBonus); a bare softCover flag gives a net +5 (correction requirement). Soft cover has no live dialog input (ECG-018 part A)."
+        },
+        "hook:IGNORE_SOFT_COVER:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-018"
+          ],
+          "note": "On a hook-normalized actor the sniper hook REPLACES the pack ATTACK_OPTION with IGNORE_SOFT_COVER; the sniper middleware keys on either form (name or IGNORE_SOFT_COVER with source Sniper), so the executor and the correction requirement above are the same in both states. Dual representation (AUD-RQ-FEA-003); ECG-018 parts A and B unchanged."
         }
       },
       "nextAction": "ECG-018 parts A and B."
@@ -1891,14 +1900,14 @@
       "effects": {
         "rules:ATTACK_OPTION:knifeTrick": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. Proposed MANUAL_RESOLUTION with HP-D2 (awaiting owner designation)."
+          "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. HP-D2 approves manual resolution, but the owner requires the complete Knife Trick text to be verified against the printed Scum and Villainy page before the workflow is certified. The printed page is not available in this repository or the local research (searched 2026-12-07), so no workflow is certified; status is unchanged. Draft instruction from the canonical (errata-applied) text, NOT certified: with a concealed weapon you threaten squares as if armed with a melee weapon; when you can make an attack of opportunity you may draw a successfully concealed weapon and make a single attack with it; if you do not draw it you cannot make the attack of opportunity unless otherwise able."
         },
         "rules:THREATEN_WITH_CONCEALED_WEAPON:-": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. Proposed MANUAL_RESOLUTION with HP-D2."
+          "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. HP-D2 manual resolution approved; workflow certification waits for printed-source verification (see knifeTrick)."
         }
       },
-      "nextAction": "owner: HP-D2 (manual designation)."
+      "nextAction": "Owner/printed-source verification of Scum and Villainy p.23 (complete text), then certify the HP-D2 workflow."
     },
     "4330126d10dccd71": {
       "name": "Maniacal Charge",
@@ -1935,11 +1944,11 @@
           "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency (\"with which you are proficient\") is not checked by the middleware."
         },
         "hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "DATA_MIGRATION_REQUIRED",
           "gaps": [
             "ECG-019"
           ],
-          "note": "Duplicate of the certified pack step: on live actors both apply (damageDieStepIncreases 2); the canonical Heavy Blaster Rifle (3d10) still rolls d12 only because the die ladder caps at d12. Latent duplicate, not overwritten (AUD-RQ-FEA-003 representation; ECG-019 part E)."
+          "note": "CORRECTED 2026-12-07 (ECG-019 part E correction note): the Riflemaster hook REPLACES the pack rules on a hook-normalized actor, so each real actor state carries exactly one die-size step (tests/feat-b3a-weapon-rules.test.mjs, both states). The earlier \"latent duplicate\" reading appended the hook rules to the pack rules, which no production path does. Remaining work is the dual representation (pack vs hook), not double application. The both-state test pins single application below the d12 cap (a d8 in scope rolls 3d10, not 3d12); whether this closes the owner's ECG-019 single-application condition for Riflemaster is reported for owner confirmation, not self-approved."
         },
         "hook:EFFECTIVE_WEAPON_SIZE:-": {
           "status": "ENGINE_CONTRACT_GAP",
@@ -1954,6 +1963,13 @@
             "ECG-019"
           ],
           "note": "Pack TREAT_AS_ACCURATE carrier has no reader (duplicate representation of the Blaster Rifle branch; ECG-019 part A). The Blaster Carbine autofire-Brace branch publishes braceAutofireAllowed, which nothing reads (ECG-019 part B)."
+        },
+        "hook:BRACE_AUTOFIRE_ALLOWED:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Blaster Carbine branch. The resolver BRACE_AUTOFIRE_ALLOWED case and the riflemaster middleware set braceAutofireAllowed, which nothing reads (ECG-019 part B). Hook-normalized state only; the pack carries the same branch in weaponPropertyRules."
         }
       },
       "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
@@ -2105,6 +2121,247 @@
         }
       },
       "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
+    },
+    "c238f3f722689a3a": {
+      "name": "Pin",
+      "family": "grapple-rider",
+      "effects": {
+        "rules:GRAPPLE_RIDER:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+          "note": "Core p.87. EXECUTES through SWSEGrappling.attemptPin (identity-gated): winning the opposed check sets the pinned state; DefenseCalculator removes a positive Dex bonus from Reflex while pinned; action denial reads the pinned state. The pack GRAPPLE_RIDER is unread (ECG-020, convergence). \"Until the start of your next turn\" is not expired: the pinned state has duration {} (ECG-020 part C). Special \"cannot use Pin and Trip in the same round\" is player/GM-tracked (HP-Q3)."
+        }
+      },
+      "nextAction": "ECG-020 part C (pin expiry); converge the declaration. FOUNDRY_TEST: pin from the grapple card."
+    },
+    "a8511e47656ef4dd": {
+      "name": "Trip",
+      "family": "grapple-rider",
+      "effects": {
+        "rules:GRAPPLE_RIDER:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+          "note": "Core p.88. EXECUTES in part through SWSEGrappling.tripGrappledOpponent (identity-gated): winning the opposed check sets Prone. DEFECT: the grapple is not ended (\"no longer considered Grappled\"; ECG-020 part A, failure-first spec ecg-020-grapple-feat-outcomes). The prone attack/defense modifiers belong to the Prone condition authority (not re-verified in this batch). Special \"cannot use Pin and Trip in the same round\" is player/GM-tracked (HP-Q3). The pack GRAPPLE_RIDER is unread."
+        }
+      },
+      "nextAction": "ECG-020 part A (protected grapple authority)."
+    },
+    "3eed0b4f1227cf91": {
+      "name": "Throw",
+      "family": "grapple-rider",
+      "effects": {
+        "rules:GRAPPLE_RIDER:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "rules": [
+            "AUD-RQ-FEA-010"
+          ],
+          "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+          "note": "Core p.88. EXECUTES in part through SWSEGrappling.throwGrappledOpponent (identity-gated): one bludgeoning damage application and the grapple is released. DEFECT: the target is not set Prone (ECG-020 part B, failure-first spec). The damage amount (die + Str, no half level) is AUD-RQ-FEA-010. The engine runs Throw as its own opposed maneuver; the print makes it a rider of a successful Trip, which has the same opposed check, so no numeric difference was found. The pack GRAPPLE_RIDER is unread."
+        },
+        "manual:throwLandingSquare": {
+          "extra": true,
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md): forced movement and positioning are table determinations; no token movement required",
+          "note": "Landing position is positional. The engine chat card already says the GM moves the target.",
+          "workflow": "Place the thrown opponent Prone in any unoccupied square you choose up to 1 square beyond your reach."
+        }
+      },
+      "nextAction": "ECG-020 part B; AUD-RQ-FEA-010."
+    },
+    "7bc21d4a74b95be5": {
+      "name": "Crush",
+      "family": "grapple-rider",
+      "effects": {
+        "rules:GRAPPLE_RIDER:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "rules": [
+            "AUD-RQ-FEA-010"
+          ],
+          "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+          "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). Damage amount (die + Str, no half level) is AUD-RQ-FEA-010. \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread."
+        }
+      },
+      "nextAction": "ECG-020 part D; AUD-RQ-FEA-010."
+    },
+    "fc1e5f0a2367debb": {
+      "name": "Bantha Rush",
+      "family": "rider-effect",
+      "effects": {
+        "rules:RIDER_EFFECT:-": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md): forced movement and positioning are table determinations; no token movement required",
+          "note": "Core p.82 (canonical text matches the rule). Forced movement with no numeric consequence; RIDER_EFFECT has no reader. The size limit and the grabbed/grappled exclusion are table-checked.",
+          "workflow": "After a successful melee attack against an opponent no more than one size category larger than you, you may move it 1 square in any direction as a free action. You cannot Bantha Rush a Grabbed or Grappled opponent, or move it into a solid object or another creature's fighting space."
+        },
+        "hook:ATTACK_OPTION:banthaRush": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Hook-normalized state only (CoreAttackOptions.normalization appends it). Selecting it in the attack dialog marks the attack as a Bantha Rush maneuver (core-attack-option-action-economy.js); targetPushSquares and actionEconomy are unread. Dual representation of the same benefit (AUD-RQ-FEA-003); the movement itself is the manual effect above."
+        }
+      },
+      "nextAction": "Portable-declaration pass (dual representation)."
+    },
+    "34bc0c5808778bf5": {
+      "name": "Improved Bantha Rush",
+      "family": "rider-effect",
+      "effects": {
+        "rules:BANTHA_RUSH_PUSH_DISTANCE:-": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md): forced movement and positioning are table determinations; no token movement required",
+          "note": "Force Unleashed CG p.33 (canonical accuracy SUMMARY_ERROR: the summary is wrong, the Benefit text is used). The distance is a positional amount, so no numeric executor is needed: the valueFormula max(2, floor(Str/2) + 1) has no reader but matches the Benefit (1 base square + half Strength modifier rounded down, minimum 2 squares total).",
+          "workflow": "When you Bantha Rush, push the opponent 1 square plus additional squares equal to half your Strength modifier (round down), for a minimum of 2 squares in total."
+        },
+        "hook:ATTACK_OPTION:improvedBanthaRush": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Hook-normalized state only; enhances/targetPushSquares/actionEconomy are unread. Dual representation (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Portable-declaration pass."
+    },
+    "01dee6f32bbd8f85": {
+      "name": "Battering Attack",
+      "family": "rider-effect",
+      "effects": {
+        "rules:RIDER_EFFECT:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Galaxy at War p.22 (text matches). Knocking the target Prone when Bantha Rush moves it is a state-changing consequence: the Prone executor exists (CombatStatusResolver) but no feat rider reaches it (ECG-014 class). Whether the move succeeded is table-declared (the movement is manual). The grapple hook's GRAPPLE_ADVISORY_RIDER on this feat is a different, advisory shape with no reader."
+        }
+      },
+      "nextAction": "ECG-014 on-hit routing (prone)."
+    },
+    "225c535ebc74e54a": {
+      "name": "Deft Charge",
+      "family": "action-rule",
+      "effects": {
+        "hook:ATTACK_OPTION:deftCharge": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "note": "Rebellion Era CG p.28 (text matches). Action permission with no numeric consequence: the turn is not ended by the system, so the player simply takes the extra swift/reaction/free actions. The hook option marks the attack as a charge (core-attack-option-action-economy.js); movementRider/chargeMovementRider/actionEconomy are unread.",
+          "workflow": "After you Charge, you may still take swift actions, reactions and free actions before your turn ends."
+        },
+        "actionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Pack ACTIONS_AFTER_CHARGE (allowedActions) has no reader; duplicate representation of the permission above (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Portable-declaration pass."
+    },
+    "f2cbe2ac10195858": {
+      "name": "Follow Through",
+      "family": "rider-effect",
+      "effects": {
+        "rules:RIDER_EFFECT:-": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md): forced movement and positioning are table determinations; no token movement required",
+          "note": "Jedi Academy Training Manual p.23 (text matches). Movement with no numeric consequence; once per turn is player/GM-tracked (HP-Q3). RIDER_EFFECT has no reader.",
+          "workflow": "When your melee attack reduces an opponent to 0 hit points, you may immediately move up to your speed (once per turn). If you have Cleave, you may make this move before the Cleave extra attack."
+        }
+      },
+      "nextAction": "none (manual)."
+    },
+    "419a502e59264382": {
+      "name": "Acrobatic Strike",
+      "family": "rider-effect",
+      "effects": {
+        "rules:RIDER_EFFECT:-": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "note": "Core p.82 (errata matches). +2 competence on your next attack against that foe this turn after a successful Tumble past its AoO. The trigger is table-declarable; the +2 is numeric. RIDER_EFFECT has no reader. A declared ATTACK_OPTION (requiresContextFlags, competence) would carry it, but context flags have no dialog input (ECG-018 part A), and competence stacking is ECG-008. Not migrated in this batch."
+        }
+      },
+      "nextAction": "Migrate to a declared attack option once ECG-018 part A lands."
+    },
+    "4cc4f4afdcf6e4f8": {
+      "name": "Collateral Damage",
+      "family": "rider-effect",
+      "effects": {
+        "rules:RIDER_EFFECT:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Scum and Villainy p.21 (errata applied). Attack-chained second attack at -2 for half damage after Rapid Shot damage; RIDER_EFFECT has no reader (ECG-014 part D). Proposed MANUAL_RESOLUTION as HP-D3 (awaiting owner designation; the ranged twin of Wicked Strike). Once per turn would be player/GM-tracked (HP-Q3)."
+        }
+      },
+      "nextAction": "owner: HP-D3."
+    },
+    "32d1cd4b09ec0d3b": {
+      "name": "Cleave",
+      "family": "rider-effect",
+      "effects": {
+        "rules:EXTRA_ATTACK:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-014"
+          ],
+          "note": "Core p.83 (text matches). A \"Cleave Available\" chat prompt is posted when a target drops (core-combat-reaction-runtime-patches.js); the extra attack is rolled manually. The pack EXTRA_ATTACK is unread (ECG-014 part D). Proposed MANUAL_RESOLUTION as HP-D3 (awaiting owner designation). Once per round would be player/GM-tracked (HP-Q3)."
+        },
+        "synergyNotes": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+          "note": "Display-only cross-reference (gmManaged) to a related feat; no mechanical content of its own.",
+          "workflow": "Read the referenced feat; the cross-reference changes nothing by itself."
+        }
+      },
+      "nextAction": "owner: HP-D3."
+    },
+    "7146640744fdf052": {
+      "name": "Combat Reflexes",
+      "family": "reaction-rule",
+      "effects": {
+        "hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner HP-Q3 decision 2026-12-07 (docs/audits/phase-5c-engine-contract-gaps.md, resolution records): per-turn/round/encounter limits are player/GM-tracked; Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (AoO provocation is table-confirmed)",
+          "note": "Core p.83 (text matches). The AoO action is manual/guided in this system (core-combat-reaction-runtime-patches.js action text). CoreCombatReactionFeatActions.getAttacksOfOpportunityPerRound (1 + Dex, min 1) and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07); nothing enforces either count. Recorded under HP-Q3 (per-round count) for owner correction; see HP-D3 note.",
+          "workflow": "You may make additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself."
+        },
+        "reactionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Pack ATTACKS_OF_OPPORTUNITY_PER_ROUND_BONUS has no reader; duplicate representation of the hook rule (AUD-RQ-FEA-003)."
+        }
+      },
+      "nextAction": "Owner confirmation that HP-Q3 covers AoO capacity."
+    },
+    "47c92eae6c1a0b84": {
+      "name": "Pinpoint Accuracy",
+      "family": "rider-effect",
+      "effects": {
+        "rules:RIDER_EFFECT:-": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-011"
+          ],
+          "note": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT (Benefit: target cannot Recover; summary table: -1 condition step). RIDER_EFFECT has no reader."
+        },
+        "hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-011"
+          ],
+          "note": "Benefit reading, collected by getAimingAccuracyDamageRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07). Nothing executes either reading."
+        }
+      },
+      "nextAction": "owner: AUD-RQ-FEA-011."
     }
   }
 }

@@ -874,3 +874,139 @@ inventing one would be designing the contract. Specs follow the contract the gen
   - Long Haft Strike's double-weapon mode executes through the weapon relation `UNLOCKS_DOUBLE_WEAPON_MODE` (weapon workstream, canonical
     identity). Its unread feat declaration is DATA_MIGRATION_REQUIRED.
 - No recommendation is made on design. Parts A–D are deterministic consequences, so the gap is retained.
+
+## Resolution records — batches 2c and 3a owner review (owner decisions 2026-12-07; all entries above preserved unchanged)
+
+### HP-Q3 — attack-option usage limits are player/GM-tracked
+- **Decision:** once-per-turn, once-per-round and once-per-encounter limits are player/GM-tracked. Preserve the limits accurately in data and
+  instructions. Do not claim enforcement. Numeric effects and genuine resource expenditures must still be applied correctly.
+- **Effect on ECG-016 part B:** the enforcement requirement is withdrawn. Part B is retained only as a record that the resolver does not
+  enforce `oncePer`. That is now the intended behavior, not a gap. Part A (attacker-side defense modifiers) is unchanged and still open.
+- **Implementation (feat workstream, Layer B validator — feat-owned tooling, not a protected engine file):**
+  - `oncePer` is accepted on an `ATTACK_OPTION` when it names a known period (`turn`, `round`, `encounter`, `day`).
+  - A registry entry whose selected declaration carries `oncePer` must cite HP-Q3 in its scope. This keeps an unenforced limit from being
+    presented as enforced.
+  - `actionCost` and `resource` are still rejected. HP-Q3 covers usage limits, not action costs or resource expenditure.
+- **Certified under HP-Q3 (PARTIAL, registry `B3a-owner (HP-Q3)`):** Flèche, K'tara Training (mute strike) and Wrruushi Training
+  (Fortitude strike), for their executing numeric parts.
+  - K'tara's flat-footed scope now cites HP-Q3.
+  - K'thri Training stays uncertified: its declaration carries `actionCost: "swift"`.
+- **Possible owner question HP-Q4 (not self-approved, no recommendation):** may a declared action cost be accepted on the same
+  player/GM-tracked basis? The hybrid policy says resource costs keep being enforced, so this is not inferred from HP-Q3.
+
+### HP-D2 — manual resolution for attack-chained follow-ups
+- **Decision:** manual resolution is approved for Crossfire, Grazing Shot, Wicked Strike and Knife Trick. Follow-up attacks use normal
+  mechanics: attack penalties, damage division, conditions and limits.
+- **Implementation:**
+  - Crossfire, Grazing Shot and Wicked Strike are MANUAL_RESOLUTION in the review, each with a workflow from its canonical text and
+    `authorizedBy` citing this record.
+  - Their limits are player/GM-tracked under HP-Q3.
+  - ECG-014 part D (`followupAttack` has no reader) is kept as the reference for any future automation.
+- **Knife Trick is not certified.** The owner requires its complete text to be verified against the printed source (Scum and Villainy
+  p.23) before its workflow is certified. The printed page is not in the repository or the local research (searched 2026-12-07). The
+  review keeps its prior status, carries a draft instruction marked NOT certified, and names the verification as the next action.
+
+### Baseline reconciliation — authorization recorded; not executed by this workstream
+- **Decision:** a narrowly scoped protected-baseline reconciliation is approved for exactly two base commits:
+  - `699d62436` (`scripts/rolls/skills.js`);
+  - `1cf96ed1c` (removal of `scripts/engine/combat/subsystems/vehicle/index.js`).
+- **Who performs it:** the general architectural authority, through the documented governance process. "The feat workstream must not
+  silently re-baseline itself."
+- **Constraints:** preserve the original baseline evidence. No global waivers, no test weakening, no blanket exceptions and no
+  golden-outcome changes.
+- **Feat workstream action:** none. The protected manifest and `tests/phase-5c-ratchet-protected-contracts.test.mjs` are untouched. That
+  test keeps failing on exactly these two files until the architecture owner reconciles the baseline.
+- **PR #1191** stays unmerged until exact-head and merge-context CI are green.
+
+### ECG-017 and ECG-019 — priority
+- **ECG-017:** stays a high-priority protected engine fix. Clamp at the application boundary and test the applied numbers. The
+  failure-first spec `tests/contract-gap-specs/ecg-017-slider-selection-clamp.spec.mjs` is unchanged. The fix belongs to the
+  protected-file owner.
+- **ECG-019:** preserve single application even when a die cap hides duplicates. Do not certify Riflemaster's die step until the duplicate
+  is addressed. See the part E correction note below.
+
+### Correction note — ECG-019 part E (2026-12-07; the part E text above is preserved unchanged)
+- **The part E statement was wrong.** It said that on live actors Riflemaster carries both the pack and a hook-appended
+  `WEAPON_DAMAGE_DIE_SIZE_STEP`, with both applied.
+- **The measurement error:** the batch 3a evidence appended the hook's rules to the pack rules. The Riflemaster hook **replaces** the
+  rules array instead; Pistoleer and Sniper do the same, while Disabler and Droid Combat append.
+- **What each real actor state carries:**
+  - Pack state (feat embedded at actor creation; no hook fires): the pack step only.
+  - Hook-normalized state: the hook step only.
+  - Either way, exactly one die-size step.
+- **Evidence now:**
+  - `tests/helpers/feat-live-simulation.mjs` is the single production simulation, shared by the census ledger and the tests. It applies
+    the hook's update, so append and replace are both modeled.
+  - `tests/feat-b3a-weapon-rules.test.mjs` asserts one step in both states. A d8 weapon in scope rolls `3d10 + 3`, not d12, so a die cap
+    cannot hide a duplicate.
+  - The census ledger (`feat-mechanical-matrix.mjs`) is now replace-aware: `packRulesReplacedLive` and hook-written keys.
+- **What remains is dual representation, not double application:**
+  - The hook entry is DATA_MIGRATION_REQUIRED.
+  - Disabler's `damageDieSizeSet` has no reader, so the Ion Pistol steps once, as part E said.
+- **Owner confirmation requested:** whether this closes the ECG-019 single-application condition for Riflemaster's die step. It is not
+  self-approved. The registry entry for the pack-state step is unchanged from batch 3a.
+
+### Correction note — Pistoleer hook-normalized state (2026-12-07)
+- **Defect (technical, against the printed value):** the batch 2c fix (+4 → +2) covered only the pack state. On a hook-normalized actor,
+  the pistoleer hook also stamped an ungated hold-out `WEAPON_ATTACK_BONUS` (+2).
+  - Result before the fix: +2 against a target that had already acted, and +4 against one that had not with the option declared.
+  - Printed value: +2 against a target that has not yet acted, otherwise 0.
+- **Fix:** `scripts/engine/feats/pistoleer-normalization-hooks.js`. This is a feat-owned module, not protected, and its middleware
+  registration is unchanged.
+  - The hook no longer stamps the ungated rule. The opening shot is executed by the middleware and the declared option, as in the pack
+    state.
+  - An item that still carries the stale rule is rewritten when the hook next runs.
+- **Census effect:** disclosed, not silent.
+  - The population is unchanged (106; Pistoleer was already a member).
+  - Pistoleer's hook rule count goes 3 → 2; the semantic classes go BOTH_CONSUMED 27 → 26 and RULE_COUNT_ONLY 14 → 15.
+  - The reports were regenerated; the guard and its counts are unchanged.
+- **Tests:** `tests/feat-b3a-weapon-rules.test.mjs` covers both states, including the stale-rule rewrite.
+
+## ECG-020 — Grapple feats: printed outcomes that the grapple authority does not execute; declarations unread (batch 3b) (registered 2026-12-07)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Protected files: `scripts/combat/systems/grappling-system.js`,
+  `scripts/engine/combat/grapple-state-engine.js`.
+- **How it executes today:** Pin, Trip, Throw and Crush are maneuvers of the protected grapple authority (`SWSEGrappling`). They are gated
+  by feat identity (`swseActorHasFeatExact`, `_hasFeat`). The pack `GRAPPLE_RIDER` declarations have no reader, and neither do the
+  hook's `grappleRules` `UNLOCK_GRAPPLE_MANEUVER` entries for these four feats: correct gating, not converged (the ECG-002 class).
+- **Measured** on the real maneuvers (`tests/feat-b3b-grapple-riders.test.mjs`, harness `tests/helpers/grapple-maneuver-harness.mjs`):
+  - Pin: pinned state applied; Dex loss to Reflex applied by `DefenseCalculator`.
+  - Trip: Prone applied.
+  - Throw: one bludgeoning damage application, and the grapple is released.
+  - Crush: one damage application against a Pinned target, refused otherwise.
+- **Part A — Trip does not end the grapple.** Core p.88: the opponent "falls Prone in its space and is no longer considered Grappled".
+  `tripGrappledOpponent` sets Prone and never calls `GrappleStateEngine.clearPair`.
+- **Part B — Throw does not knock the target prone.** Core p.88: the opponent "falls Prone in any unoccupied space you desire up to 1
+  square beyond your reach". `throwGrappledOpponent` applies damage and releases the grapple, but never sets Prone. The landing square is
+  a table determination (hybrid policy) and is not part of this gap.
+- **Part C — the Pin duration is not expired.** Core p.87: Pinned "until the start of your next turn". The pinned state is created with
+  `duration: {}`, and no turn-start expiry exists, so it lasts until an escape or release. The turn-owned expiry family (EffectIntent)
+  exists but is not reached. The duration is printed, so this is a deterministic consequence.
+- **Part D — Crush ignores claw damage.** Core p.83: "your Unarmed damage or claw damage, whichever is greater".
+  `_rollAndApplyGrappleDamage` uses the virtual unarmed weapon only, with no comparison against a natural claw. Throw's "Unarmed attack
+  damage" has no claw clause.
+- **Not gaps:**
+  - "You cannot use the Pin and Trip feats during the same round" (Pin/Trip Special) is a usage limit, player/GM-tracked under HP-Q3.
+  - Crush is offered whenever the target is Pinned rather than only "immediately" after a successful Pin. That is a timing limit tracked
+    the same way. Both are recorded in the review notes.
+- **Rules question, not decided here:** whether grapple damage ("equal to your Unarmed damage") includes one-half heroic level. The engine
+  rolls the unarmed die plus Strength only. See AUD-RQ-FEA-010.
+- **Specification:** `tests/contract-gap-specs/ecg-020-grapple-feat-outcomes.spec.mjs` covers parts A and B. It fails first at
+  "Trip => defender no longer Grappled". The guard is `tests/feat-ecg020-spec-is-failure-first.test.mjs`. Parts C and D need a design
+  decision (expiry owner, natural-weapon source) and have no spec yet.
+
+## Owner proposal HP-D3 — manual resolution for more attack-chained follow-ups and AoO capacity (batch 3b; awaiting owner designation, not self-approved)
+- Proposed MANUAL_RESOLUTION on the HP-D2 pattern. Each instruction is complete in the canonical record
+  (`CANONICAL_TEXT_MATCHES_RULE` / `CANONICAL_ERRATA_APPLIED`).
+  - **Cleave** (Core p.83): on reducing an opponent to 0 HP, one immediate extra melee attack against another opponent within reach, with
+    the same weapon and attack bonus, once per round. Today `core-combat-reaction-runtime-patches.js` posts a "Cleave Available" chat
+    prompt when a target drops; the pack `EXTRA_ATTACK` declaration is unread.
+  - **Collateral Damage** (Scum and Villainy p.21, errata): after Rapid Shot damage from a single non-area attack, once per turn on your
+    turn, a second attack at −2 against a second target within 2 squares of the first; on a hit, half the original damage. This is the
+    ranged twin of Wicked Strike, which HP-D2 covers.
+- **Combat Reflexes** (Core p.83) is recorded in the review as MANUAL_RESOLUTION under HP-Q3 and the hybrid policy, not under this
+  proposal:
+  - additional Attacks of Opportunity per round equal to the Dexterity modifier (a per-round count);
+  - Attacks of Opportunity while flat-footed (a table-declared permission).
+  - The system's AoO action is already manual/guided, and the capacity helpers in the feat patch have no call site (grep 2026-12-07).
+  - Owner correction is welcome if HP-Q3 was not meant to cover AoO capacity.
+- No recommendation is made.

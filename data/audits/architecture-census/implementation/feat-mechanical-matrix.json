@@ -826,29 +826,29 @@
    "byFeatStatus": {
     "CERTIFIED_OFFLINE": 16,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 50,
-    "DATA_MIGRATION_REQUIRED": 1,
-    "ENGINE_CONTRACT_GAP": 34,
-    "RULES_DECISION_REQUIRED": 19,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 1,
-    "MANUAL_RESOLUTION": 9,
-    "UNREVIEWED": 216
+    "PARTIALLY_CERTIFIED": 52,
+    "DATA_MIGRATION_REQUIRED": 5,
+    "ENGINE_CONTRACT_GAP": 36,
+    "RULES_DECISION_REQUIRED": 20,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 2,
+    "MANUAL_RESOLUTION": 13,
+    "UNREVIEWED": 202
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 27,
     "CORRECTED_AND_TESTED": 8,
-    "PARTIALLY_CERTIFIED": 45,
-    "DATA_MIGRATION_REQUIRED": 2,
-    "ENGINE_CONTRACT_GAP": 63,
-    "RULES_DECISION_REQUIRED": 25,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 6,
+    "PARTIALLY_CERTIFIED": 48,
+    "DATA_MIGRATION_REQUIRED": 7,
+    "ENGINE_CONTRACT_GAP": 66,
+    "RULES_DECISION_REQUIRED": 27,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 7,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 20,
-    "UNREVIEWED": 271
+    "MANUAL_RESOLUTION": 30,
+    "UNREVIEWED": 251
    },
-   "reviewedFeats": 140,
-   "unreviewedFeats": 213,
-   "effects": 468,
+   "reviewedFeats": 154,
+   "unreviewedFeats": 199,
+   "effects": 472,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -865,12 +865,13 @@
     "ECG-016",
     "ECG-017",
     "ECG-018",
-    "ECG-019"
+    "ECG-019",
+    "ECG-020"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
-    "AUD-RQ-FEA-008",
-    "AUD-RQ-FEA-009"
+    "AUD-RQ-FEA-010",
+    "AUD-RQ-FEA-011"
    ],
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
@@ -881,22 +882,22 @@
   },
   "byDisposition": {
    "IMPLEMENT": 102,
-   "KEEP": 190,
+   "KEEP": 189,
    "MANUAL": 8,
    "MERGE": 33,
-   "MIGRATE": 20
+   "MIGRATE": 21
   },
   "withAnyPackCarrier": 340,
   "withPackRules": 139,
   "liveRuleBearing": 162,
   "liveDuplicateRuleCarriers": 4,
-  "hookAddsRules": 45,
+  "hookAddsRules": 47,
   "structuralCertified": 9,
   "withNamedEngineConsumer": 110,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 190,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 189,
    "DUPLICATED": 4,
-   "HOOK_DEPENDENT": 23,
+   "HOOK_DEPENDENT": 24,
    "INACTIVE_NO_READER": 53,
    "MANUAL_ADJUDICATED": 8,
    "PARTIAL_UNCONSUMED_DECLARATION": 75
@@ -911,16 +912,16 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 225,
-   "schemaPassStatic": 120,
+   "schemaFailStatic": 226,
+   "schemaPassStatic": 119,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 468,
-   "effectsWithUnreadFields": 242,
-   "featsWithUnreadFields": 207,
+   "effectsTotal": 472,
+   "effectsWithUnreadFields": 244,
+   "featsWithUnreadFields": 208,
    "featsWithoutAnyConsumerForSomeEffect": 181,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
@@ -953,6 +954,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -1115,6 +1117,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -1298,6 +1301,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -1434,6 +1438,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -1572,6 +1577,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RIDER_EFFECT"
@@ -1622,13 +1628,15 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Core p.82 (errata matches). +2 competence on your next attack against that foe this turn after a successful Tumble past its AoO. The trigger is table-declarable; the +2 is numeric. RIDER_EFFECT has no reader. A declared ATTACK_OPTION (requiresContextFlags, competence) would carry it, but context flags have no dialog input (ECG-018 part A), and competence stacking is ECG-008. Not migrated in this batch.",
       "gaps": [],
       "rules": []
      }
@@ -1636,7 +1644,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Migrate to a declared attack option once ECG-018 part A lands.",
     "problems": []
    },
    "certification": {
@@ -1710,6 +1718,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -1797,6 +1806,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -1900,6 +1910,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -2015,6 +2026,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -2192,6 +2204,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -2345,6 +2358,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -2469,6 +2483,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -2603,6 +2618,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -2783,6 +2799,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -2931,6 +2948,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -3082,6 +3100,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -3235,6 +3254,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -3411,6 +3431,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -3590,6 +3611,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -3721,6 +3743,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -3851,6 +3874,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -3981,6 +4005,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -4109,6 +4134,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -4255,6 +4281,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -4395,6 +4422,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -4512,6 +4540,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RANGED_DAMAGE_RIDER"
@@ -4703,6 +4732,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RIDER_EFFECT"
@@ -4781,19 +4811,25 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Core p.82 (canonical text matches the rule). Forced movement with no numeric consequence; RIDER_EFFECT has no reader. The size limit and the grabbed/grappled exclusion are table-checked.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "After a successful melee attack against an opponent no more than one size category larger than you, you may move it 1 square in any direction as a free action. You cannot Bantha Rush a Grabbed or Grappled opponent, or move it into a solid object or another creature's fighting space."
      },
      {
       "key": "hook:ATTACK_OPTION:banthaRush",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Hook-normalized state only (CoreAttackOptions.normalization appends it). Selecting it in the attack dialog marks the attack as a Bantha Rush maneuver (core-attack-option-action-economy.js); targetPushSquares and actionEconomy are unread. Dual representation of the same benefit (AUD-RQ-FEA-003); the movement itself is the manual effect above.",
       "gaps": [],
       "rules": []
      }
@@ -4801,7 +4837,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Portable-declaration pass (dual representation).",
     "problems": []
    },
    "certification": {
@@ -4887,6 +4923,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RIDER_EFFECT"
@@ -4929,21 +4966,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy at War p.22 (text matches). Knocking the target Prone when Bantha Rush moves it is a state-changing consequence: the Prone executor exists (CombatStatusResolver) but no feat rider reaches it (ECG-014 class). Whether the move succeeded is table-declared (the movement is manual). The grapple hook's GRAPPLE_ADVISORY_RIDER on this feat is a different, advisory shape with no reader.",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-014 on-hit routing (prone).",
     "problems": []
    },
    "certification": {
@@ -5013,6 +5056,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -5139,6 +5183,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -5272,6 +5317,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -5404,6 +5450,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -5532,6 +5579,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -5660,6 +5708,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -5785,6 +5834,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -5914,6 +5964,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -6049,6 +6100,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -6176,6 +6228,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -6332,6 +6385,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -6458,6 +6512,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -6592,6 +6647,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RAGE_ALTERNATE_MODE"
@@ -6722,6 +6778,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -6864,6 +6921,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "NATURAL_WEAPON_UNLOCK"
@@ -7001,6 +7059,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "EXTRA_ATTACK"
@@ -7071,27 +7130,37 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:EXTRA_ATTACK:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.83 (text matches). A \"Cleave Available\" chat prompt is posted when a target drops (core-combat-reaction-runtime-patches.js); the extra attack is rolled manually. The pack EXTRA_ATTACK is unread (ECG-014 part D). Proposed MANUAL_RESOLUTION as HP-D3 (awaiting owner designation). Once per round would be player/GM-tracked (HP-Q3).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      },
      {
       "key": "synergyNotes",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Display-only cross-reference (gmManaged) to a related feat; no mechanical content of its own.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Read the referenced feat; the cross-reference changes nothing by itself."
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-D3.",
     "problems": []
    },
    "certification": {
@@ -7177,6 +7246,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -7292,6 +7362,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RIDER_EFFECT"
@@ -7340,21 +7411,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Scum and Villainy p.21 (errata applied). Attack-chained second attack at -2 for half damage after Rapid Shot damage; RIDER_EFFECT has no reader (ECG-014 part D). Proposed MANUAL_RESOLUTION as HP-D3 (awaiting owner designation; the ranged twin of Wicked Strike). Once per turn would be player/GM-tracked (HP-Q3).",
+      "gaps": [
+       "ECG-014"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-014"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: HP-D3.",
     "problems": []
    },
    "certification": {
@@ -7428,6 +7505,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -7506,19 +7584,25 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "reaction-rule",
     "effects": [
      {
       "key": "hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Core p.83 (text matches). The AoO action is manual/guided in this system (core-combat-reaction-runtime-patches.js action text). CoreCombatReactionFeatActions.getAttacksOfOpportunityPerRound (1 + Dex, min 1) and canMakeOpportunityAttackWhileFlatFooted have no call site (grep 2026-12-07); nothing enforces either count. Recorded under HP-Q3 (per-round count) for owner correction; see HP-D3 note.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "You may make additional attacks of opportunity each round equal to your Dexterity modifier, and you may make attacks of opportunity while flat-footed. You still make only one attack for each triggered attack of opportunity. Track the count yourself."
      },
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Pack ATTACKS_OF_OPPORTUNITY_PER_ROUND_BONUS has no reader; duplicate representation of the hook rule (AUD-RQ-FEA-003).",
       "gaps": [],
       "rules": []
      }
@@ -7526,7 +7610,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Owner confirmation that HP-Q3 covers AoO capacity.",
     "problems": []
    },
    "certification": {
@@ -7605,6 +7689,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -7731,6 +7816,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -7863,6 +7949,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -8005,6 +8092,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [
     "RAGE_ACTION_MODE::"
    ],
@@ -8153,6 +8241,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -8275,6 +8364,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -8401,6 +8491,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -8565,6 +8656,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -8750,6 +8842,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -8879,6 +8972,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -8924,19 +9018,21 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:crossfire",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Force Unleashed CG p.33. Attack-chained follow-up (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2). The soft-cover fact is player-declared (requiresContextFlags).",
+      "note": "Force Unleashed CG p.33 (canonical text matches the rule). The follow-up attack is attack-chained (followupAttack unread; ECG-014 part D) and is resolved manually as a normal attack. The soft-cover fact is player-declared (requiresContextFlags). Once per round is player/GM-tracked (HP-Q3); not enforced.",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you miss a target with a ranged attack and that target has soft cover provided by another character, creature or droid, you may immediately make an attack against the character, creature or droid providing the soft cover, using the same weapon and the same attack bonus. Roll it as a normal attack: normal penalties, damage, conditions and limits apply. Once per round (track it yourself)."
      }
     ],
     "gaps": [
@@ -8944,7 +9040,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "owner: HP-D2.",
+    "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: second attack rolled from the sheet.",
     "problems": []
    },
    "certification": {
@@ -9017,6 +9113,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "GRAPPLE_RIDER"
@@ -9069,21 +9166,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
     "effects": [
      {
       "key": "rules:GRAPPLE_RIDER:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": []
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+      "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). Damage amount (die + Str, no half level) is AUD-RQ-FEA-010. \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread.",
+      "gaps": [
+       "ECG-020"
+      ],
+      "rules": [
+       "AUD-RQ-FEA-010"
+      ]
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-020"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-010"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-020 part D; AUD-RQ-FEA-010.",
     "problems": []
    },
    "certification": {
@@ -9161,6 +9268,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -9285,6 +9393,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -9403,6 +9512,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -9516,6 +9626,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -9675,6 +9786,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -9800,6 +9912,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -9936,6 +10049,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -10075,6 +10189,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -10212,6 +10327,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "SENSE_GRANT"
@@ -10412,6 +10528,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -10477,19 +10594,25 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "action-rule",
     "effects": [
      {
       "key": "hook:ATTACK_OPTION:deftCharge",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Rebellion Era CG p.28 (text matches). Action permission with no numeric consequence: the turn is not ended by the system, so the player simply takes the extra swift/reaction/free actions. The hook option marks the attack as a charge (core-attack-option-action-economy.js); movementRider/chargeMovementRider/actionEconomy are unread.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "After you Charge, you may still take swift actions, reactions and free actions before your turn ends."
      },
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Pack ACTIONS_AFTER_CHARGE (allowedActions) has no reader; duplicate representation of the permission above (AUD-RQ-FEA-003).",
       "gaps": [],
       "rules": []
      }
@@ -10497,7 +10620,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Portable-declaration pass.",
     "problems": []
    },
    "certification": {
@@ -10573,6 +10696,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -10700,6 +10824,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -10816,6 +10941,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -10946,6 +11072,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -11141,6 +11268,7 @@
    ],
    "liveRuleCount": 4,
    "hookAddedRuleCount": 3,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -11432,6 +11560,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -11577,6 +11706,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -11759,6 +11889,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -11897,6 +12028,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -12012,6 +12144,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -12146,6 +12279,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -12313,6 +12447,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -12449,6 +12584,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [
     "RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE::"
    ],
@@ -12606,6 +12742,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -12833,6 +12970,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -12992,6 +13130,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -13159,6 +13298,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -13288,6 +13428,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "DUAL_WEAPON_MASTERY_PENALTY"
@@ -13469,6 +13610,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "DUAL_WEAPON_MASTERY_PENALTY"
@@ -13645,6 +13787,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "DUAL_WEAPON_MASTERY_PENALTY"
@@ -13820,6 +13963,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -13945,6 +14089,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -13999,14 +14144,12 @@
       "key": "rules:ATTACK_OPTION:echaniSingleUnarmedStrike",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-b2b-on-hit-attack-options.test.mjs",
-      "scope": "PARTIAL: DECLARED_CONTEXT single-unarmed-attack clause certified for Strength modifier >= 0; a negative Strength modifier is AUD-RQ-FEA-008. The once-per-encounter follow-up attack vs Fortitude (knock prone) is owner-approved MANUAL_RESOLUTION (HP-D1).",
+      "scope": "PARTIAL: DECLARED_CONTEXT single-unarmed-attack clause. AUD-RQ-FEA-008 resolved (owner 2026-12-07): the feat's Strength-derived contribution is at least +1 and a negative penalty is not doubled (tested at Str -2/-1/0/+2/+3). The once-per-encounter follow-up attack vs Fortitude (knock prone) is owner-approved MANUAL_RESOLUTION (HP-D1).",
       "foundryTestRequired": "attack dialog option selection and unarmed damage roll in a live world; actor reload",
       "gaps": [
        "ECG-014"
       ],
-      "rules": [
-       "AUD-RQ-FEA-008"
-      ],
+      "rules": [],
       "adjudication": "DECLARED_CONTEXT"
      },
      {
@@ -14025,13 +14168,11 @@
     "gaps": [
      "ECG-014"
     ],
-    "rulesQuestions": [
-     "AUD-RQ-FEA-008"
-    ],
+    "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog option selection and unarmed damage roll in a live world; actor reload"
     ],
-    "nextAction": "Strength clause PARTIAL (AUD-RQ-FEA-008 negative Strength). Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle.",
+    "nextAction": "Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle.",
     "problems": []
    },
    "certification": {
@@ -14094,6 +14235,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -14223,6 +14365,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -14408,6 +14551,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -14531,6 +14675,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -14661,6 +14806,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -14789,6 +14935,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -14922,6 +15069,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -15042,6 +15190,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -15172,6 +15321,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -15300,6 +15450,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -15419,6 +15570,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "MOVEMENT_MODE_ADJUST"
@@ -15554,6 +15706,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -15664,6 +15817,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -15798,6 +15952,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -15918,6 +16073,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -16081,6 +16237,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -16202,6 +16359,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -16249,28 +16407,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:fleche",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "Galaxy of Intrigue p.27. EXECUTES: with a declared charge, the attack result carries criticalThreatNaturalMin 17, read by attacks.js (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries the unread oncePer \"encounter\" (Layer B rejects it); the once-per-encounter limit is not enforced (ECG-016 part B, owner question HP-Q3).",
-      "gaps": [
-       "ECG-016"
-      ],
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the once-per-encounter limit is tracked by the player/GM (owner HP-Q3, 2026-12-07); the declaration keeps it (oncePer encounter) and nothing enforces it. The charge is DECLARED_CONTEXT.",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT"
      }
     ],
-    "gaps": [
-     "ECG-016"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "owner: HP-Q3 (usage limits); then certify.",
+    "foundryTestsRequired": [
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    ],
+    "nextAction": "FOUNDRY_TEST: charge declaration in the attack dialog.",
     "problems": []
    },
    "certification": {
@@ -16297,6 +16454,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs",
      "progression-search.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -16342,6 +16500,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RUNNING_ATTACK_RIDER"
@@ -16507,6 +16666,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -16681,6 +16841,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -16816,6 +16977,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RAGE_ALLOW_PATIENCE_SKILLS"
@@ -16982,6 +17144,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RIDER_EFFECT"
@@ -17025,21 +17188,25 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Jedi Academy Training Manual p.23 (text matches). Movement with no numeric consequence; once per turn is player/GM-tracked (HP-Q3). RIDER_EFFECT has no reader.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When your melee attack reduces an opponent to 0 hit points, you may immediately move up to your speed (once per turn). If you have Cleave, you may make this move before the Cleave extra attack."
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "none (manual).",
     "problems": []
    },
    "certification": {
@@ -17110,6 +17277,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17238,6 +17406,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17353,6 +17522,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17471,6 +17641,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17560,6 +17731,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17681,6 +17853,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17785,6 +17958,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -17958,6 +18132,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -18077,6 +18252,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -18199,6 +18375,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -18323,6 +18500,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -18453,6 +18631,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -18647,6 +18826,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -18771,6 +18951,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -18887,6 +19068,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -19009,6 +19191,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -19170,6 +19353,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -19292,6 +19476,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -19419,6 +19604,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -19464,19 +19650,21 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:grazingShot",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Galaxy of Intrigue p.27. Attack-chained second roll with split or no damage (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2).",
+      "note": "Galaxy of Intrigue p.27 (canonical text matches the rule). The second roll and the shared damage roll are attack-chained (followupAttack unread; ECG-014 part D) and are resolved manually.",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "After you make a successful ranged attack against a single target, you may make a second attack roll against another target in your line of sight within 6 squares of the original target. If the second attack succeeds, make one damage roll and divide the damage equally between the two targets. If it fails, neither target takes damage. Normal attack penalties, conditions and limits apply."
      }
     ],
     "gaps": [
@@ -19484,7 +19672,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "owner: HP-D2.",
+    "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card.",
     "problems": []
    },
    "certification": {
@@ -19555,6 +19743,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -19691,6 +19880,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "FORCE_POINT_DIE_STEP"
@@ -19824,6 +20014,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -19961,6 +20152,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20087,6 +20279,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20205,6 +20398,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20340,6 +20534,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -20485,6 +20680,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20623,6 +20819,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20748,6 +20945,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20858,6 +21056,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -20975,6 +21174,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -21109,6 +21309,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -21225,6 +21426,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -21349,6 +21551,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -21476,6 +21679,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -21594,6 +21798,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -21719,6 +21924,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "BANTHA_RUSH_PUSH_DISTANCE"
@@ -21788,19 +21994,25 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:BANTHA_RUSH_PUSH_DISTANCE:-",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Force Unleashed CG p.33 (canonical accuracy SUMMARY_ERROR: the summary is wrong, the Benefit text is used). The distance is a positional amount, so no numeric executor is needed: the valueFormula max(2, floor(Str/2) + 1) has no reader but matches the Benefit (1 base square + half Strength modifier rounded down, minimum 2 squares total).",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you Bantha Rush, push the opponent 1 square plus additional squares equal to half your Strength modifier (round down), for a minimum of 2 squares in total."
      },
      {
       "key": "hook:ATTACK_OPTION:improvedBanthaRush",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Hook-normalized state only; enhances/targetPushSquares/actionEconomy are unread. Dual representation (AUD-RQ-FEA-003).",
       "gaps": [],
       "rules": []
      }
@@ -21808,7 +22020,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Portable-declaration pass.",
     "problems": []
    },
    "certification": {
@@ -21888,6 +22100,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22027,6 +22240,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22148,6 +22362,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22302,6 +22517,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22435,6 +22651,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22563,6 +22780,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22687,6 +22905,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -22815,6 +23034,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -22971,6 +23191,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -23118,6 +23339,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -23256,6 +23478,7 @@
    "liveHookModules": [],
    "liveRuleCount": 3,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "JUMP_DISTANCE_BONUS",
@@ -23442,6 +23665,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -23591,6 +23815,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -23730,6 +23955,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -23880,6 +24106,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -23997,6 +24224,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -24149,6 +24377,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -24263,6 +24492,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -24390,6 +24620,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -24538,6 +24769,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -24660,6 +24892,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -24789,6 +25022,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -24918,6 +25152,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -25001,35 +25236,34 @@
       "key": "rules:ATTACK_OPTION:ktaraFlatFootedStrike",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-b2a-attack-options.test.mjs",
-      "scope": "PARTIAL: the once-per-encounter mute strike is not certified (unread oncePer field).",
+      "scope": "PARTIAL: the \"one unarmed attack during your turn\" limit is tracked by the player/GM (owner HP-Q3); it is stated in the option summary but not declared as a structured limit. The mute strike is a separate entry.",
       "foundryTestRequired": "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
-      "gaps": [
-       "ECG-016"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "rules:ATTACK_OPTION:ktaraMuteStrike",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "EXECUTES: the follow-up unarmed attack targets Fortitude and is gated on a declared target denied Dex (tests/feat-b2c-attack-option-fields.test.mjs). The mute condition does not execute (ECG-014). Once per encounter is unenforced (ECG-016 part B; oncePer blocks registry certification). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the mute condition does not execute (ECG-014). The once-per-encounter limit is tracked by the player/GM (owner HP-Q3). Canonical text is a Galaxy at War stub (DESCRIPTION_INCOMPLETE; canonical accuracy measure).",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
       "gaps": [
-       "ECG-014",
-       "ECG-016"
+       "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      }
     ],
     "gaps": [
-     "ECG-014",
-     "ECG-016"
+     "ECG-014"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
-     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload"
+     "attack dialog option state and chat roll in a live world (including the attack-dialog combat-corrections hotfix, which cannot load offline); actor reload",
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
     ],
-    "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q3; ECG-014 for the mute condition. K'tara Expertise is undeclared.",
+    "nextAction": "Owner source verification (Galaxy at War p.27); ECG-014 for the mute condition. K'tara Expertise is undeclared.",
     "problems": []
    },
    "certification": {
@@ -25105,6 +25339,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -25187,10 +25422,8 @@
       "key": "rules:ATTACK_OPTION:kthriSwiftUnarmedAttack",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: oncePer and actionCost are unread. Once per round is unenforced (ECG-016 part B); the swift action is DECLARED_CONTEXT; the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
-      "gaps": [
-       "ECG-016"
-      ],
+      "note": "EXECUTES: base unarmed damage only (no Strength, no half level) (tests/feat-b2c-attack-option-fields.test.mjs). Not registry-certified: the declaration carries actionCost \"swift\", which Layer B still rejects (HP-Q3 covers usage limits, not action costs; possible owner question HP-Q4). Once per round is player/GM-tracked (HP-Q3); the light/no-armor requirement is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT"
      },
@@ -25198,19 +25431,19 @@
       "key": "riderRules",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence plus a once-per-encounter limit. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "note": "HALF_DAMAGE_ON_MISSED_UNARMED_ATTACK has no reader (grep 2026-12-07): a numeric damage-on-miss consequence (still needs an executor) plus a once-per-encounter limit that is player/GM-tracked (HP-Q3). Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
       "gaps": [
-       "ECG-016"
+       "ECG-014"
       ],
       "rules": []
      }
     ],
     "gaps": [
-     "ECG-016"
+     "ECG-014"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q3; damage-on-miss contract. K'thri Expertise undeclared.",
+    "nextAction": "Owner source verification (Galaxy at War p.27); HP-Q4 (declared action costs); damage-on-miss contract. K'thri Expertise undeclared.",
     "problems": []
    },
    "certification": {
@@ -25291,6 +25524,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "SENSE_RANGE_BONUS"
@@ -25430,6 +25664,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "THREATEN_WITH_CONCEALED_WEAPON"
@@ -25497,7 +25732,7 @@
       "key": "rules:THREATEN_WITH_CONCEALED_WEAPON:-",
       "status": "AUTOMATABLE_NOT_IMPLEMENTED",
       "evidence": null,
-      "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. Proposed MANUAL_RESOLUTION with HP-D2.",
+      "note": "No reader (grep 2026-12-07). Threatening squares while holding a concealed weapon is a threat-area permission (who may make an AoO), with no numeric consequence. HP-D2 manual resolution approved; workflow certification waits for printed-source verification (see knifeTrick).",
       "gaps": [],
       "rules": []
      },
@@ -25505,7 +25740,7 @@
       "key": "rules:ATTACK_OPTION:knifeTrick",
       "status": "AUTOMATABLE_NOT_IMPLEMENTED",
       "evidence": null,
-      "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. Proposed MANUAL_RESOLUTION with HP-D2 (awaiting owner designation).",
+      "note": "Scum and Villainy p.23 (errata applied). Drawing a successfully concealed weapon as part of the attack of opportunity is an action permission with no numeric field; the option carries nothing to apply. Declaration discrepancy (recorded, not overwritten): requiresWeaponText knife/dagger/blade/concealed keys on names, while the errata bases the qualification on successful concealment. HP-D2 approves manual resolution, but the owner requires the complete Knife Trick text to be verified against the printed Scum and Villainy page before the workflow is certified. The printed page is not available in this repository or the local research (searched 2026-12-07), so no workflow is certified; status is unchanged. Draft instruction from the canonical (errata-applied) text, NOT certified: with a concealed weapon you threaten squares as if armed with a melee weapon; when you can make an attack of opportunity you may draw a successfully concealed weapon and make a single attack with it; if you do not draw it you cannot make the attack of opportunity unless otherwise able.",
       "gaps": [],
       "rules": []
      }
@@ -25513,7 +25748,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "owner: HP-D2 (manual designation).",
+    "nextAction": "Owner/printed-source verification of Scum and Villainy p.23 (complete text), then certify the HP-D2 workflow.",
     "problems": []
    },
    "certification": {
@@ -25579,6 +25814,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -25718,6 +25954,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -25850,6 +26087,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -26010,6 +26248,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -26118,6 +26357,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -26239,6 +26479,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -26372,6 +26613,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -26538,6 +26780,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -26664,6 +26907,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -26799,6 +27043,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -26927,6 +27172,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -27116,6 +27362,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -27314,6 +27561,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -27483,6 +27731,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -27649,6 +27898,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -27775,6 +28025,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "FORCE_POINT_DIE_STEP"
@@ -27903,6 +28154,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -28026,6 +28278,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -28200,6 +28453,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -28387,6 +28641,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -28558,6 +28813,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -28694,6 +28950,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -28836,7 +29093,7 @@
     "rules"
    ],
    "packRuleTypes": [
-    "ATTACK_ABILITY_BONUS",
+    "ATTACK_OPTION",
     "RANGE_EXTENSION_NOTE"
    ],
    "packRuleCount": 2,
@@ -28845,6 +29102,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RANGE_EXTENSION_NOTE"
@@ -28860,20 +29118,24 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "99b2114bb2fbc209:rules:ATTACK_ABILITY_BONUS:-",
+     "effectId": "99b2114bb2fbc209:rules:ATTACK_OPTION:mightyThrow",
      "carrier": "rules",
-     "type": "ATTACK_ABILITY_BONUS",
-     "id": null,
+     "type": "ATTACK_OPTION",
+     "id": "mightyThrow",
      "source": "pack",
-     "contract": "rule type ATTACK_ABILITY_BONUS (owner = its literal consumers)",
+     "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
      "owners": [
-      "scripts/engine/combat/combat-option-resolver.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/engine/combat/combat-roll-math.js",
+      "scripts/engine/combat/damage-packet-rules.js"
      ],
-     "consumerFunction": "collectWeaponRuleModifiers",
+     "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
      "ownerHint": null,
      "fieldsDeclared": [
-      "weaponGroups",
-      "ability"
+      "control",
+      "requiresAttackType",
+      "requiresWeaponGroups",
+      "attackAbilityBonus"
      ],
      "fieldsUnreadByContract": []
     },
@@ -28906,10 +29168,10 @@
     "family": "weapon-rule",
     "effects": [
      {
-      "key": "rules:ATTACK_ABILITY_BONUS:-",
+      "key": "rules:ATTACK_OPTION:mightyThrow",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-b3a-weapon-rules.test.mjs",
-      "scope": "PARTIAL: attack clause only. The range-category extension is DECLARED_CONTEXT (the player selects the range band in the attack dialog). Certified for a Strength modifier >= +1 (prerequisite Strength 13); a modifier reduced below zero after acquisition is not certified (the resolver adds it as is; same open question class as AUD-RQ-FEA-008/009).",
+      "scope": "PARTIAL: attack clause only (passive option, attackAbilityBonus minimum 0; tested at Str -2/-1/0/+1/+3). The range-category extension is DECLARED_CONTEXT: the player selects the range band in the attack dialog; it never reduces range.",
       "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload",
       "gaps": [],
       "rules": []
@@ -28943,7 +29205,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "rule type ATTACK_ABILITY_BONUS (owner = its literal consumers)",
+     "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
      "rule type RANGE_EXTENSION_NOTE (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
@@ -28957,8 +29219,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b3a-weapon-rules.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "action-authority-136-record-reconciliation.test.mjs",
+     "action-authority-entitlement-reconciliation.test.mjs",
+     "action-authority-groundwork-normalization-audit.test.mjs",
+     "action-authority-presentation-reconciliation.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28973,7 +29237,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -29003,6 +29267,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -29130,6 +29395,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -29222,6 +29488,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "MOVEMENT_DEFENSE_ADVISORY"
@@ -29384,6 +29651,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -29516,6 +29784,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -29640,6 +29909,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -29779,6 +30049,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -29912,6 +30183,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -30093,6 +30365,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -30229,6 +30502,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -30361,6 +30635,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -30515,6 +30790,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -30642,6 +30918,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "FORCE_POINT_DIE_STEP"
@@ -30772,6 +31049,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -30883,6 +31161,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -31038,6 +31317,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -31212,6 +31492,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -31334,6 +31615,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER"
@@ -31504,6 +31786,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -31629,6 +31912,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -31761,6 +32045,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -31887,6 +32172,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -32020,6 +32306,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -32140,6 +32427,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -32265,6 +32553,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "GRAPPLE_RIDER"
@@ -32317,21 +32606,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
     "effects": [
      {
       "key": "rules:GRAPPLE_RIDER:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+      "note": "Core p.87. EXECUTES through SWSEGrappling.attemptPin (identity-gated): winning the opposed check sets the pinned state; DefenseCalculator removes a positive Dex bonus from Reflex while pinned; action denial reads the pinned state. The pack GRAPPLE_RIDER is unread (ECG-020, convergence). \"Until the start of your next turn\" is not expired: the pinned state has duration {} (ECG-020 part C). Special \"cannot use Pin and Trip in the same round\" is player/GM-tracked (HP-Q3).",
+      "gaps": [
+       "ECG-020"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-020"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-020 part C (pin expiry); converge the declaration. FOUNDRY_TEST: pin from the grapple card.",
     "problems": []
    },
    "certification": {
@@ -32410,6 +32705,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -32548,6 +32844,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RIDER_EFFECT"
@@ -32616,27 +32913,37 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "rider-effect",
     "effects": [
      {
       "key": "rules:RIDER_EFFECT:-",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT (Benefit: target cannot Recover; summary table: -1 condition step). RIDER_EFFECT has no reader.",
       "gaps": [],
-      "rules": []
+      "rules": [
+       "AUD-RQ-FEA-011"
+      ]
      },
      {
       "key": "hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Benefit reading, collected by getAimingAccuracyDamageRiders (droid-combat-runtime-patches.js), which has no call site (grep 2026-12-07). Nothing executes either reading.",
       "gaps": [],
-      "rules": []
+      "rules": [
+       "AUD-RQ-FEA-011"
+      ]
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-011"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: AUD-RQ-FEA-011.",
     "problems": []
    },
    "certification": {
@@ -32717,8 +33024,9 @@
    "liveHookModules": [
     "Pistoleer.normalization"
    ],
-   "liveRuleCount": 3,
-   "hookAddedRuleCount": 0,
+   "liveRuleCount": 2,
+   "hookAddedRuleCount": 2,
+   "packRulesReplacedLive": true,
    "duplicateRuleKeys": [
     "WEAPON_PROPERTY_OVERRIDE::"
    ],
@@ -32803,6 +33111,53 @@
       "attackModifier"
      ],
      "fieldsUnreadByContract": []
+    },
+    {
+     "effectId": "da2e6fb7a11b3d63:rules:WEAPON_PROPERTY_OVERRIDE:-",
+     "carrier": "rules",
+     "type": "WEAPON_PROPERTY_OVERRIDE",
+     "id": null,
+     "source": "registered-hook",
+     "contract": "rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/abilities/passive/rule-types.js",
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/engine/execution/rules/rule-definitions.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "property",
+      "value",
+      "requiresWeaponText",
+      "excludesWeaponText",
+      "requiresAttackType"
+     ],
+     "fieldsUnreadByContract": [
+      "excludesWeaponText"
+     ]
+    },
+    {
+     "effectId": "da2e6fb7a11b3d63:rules:WEAPON_PROPERTY_OVERRIDE:-",
+     "carrier": "rules",
+     "type": "WEAPON_PROPERTY_OVERRIDE",
+     "id": null,
+     "source": "registered-hook",
+     "contract": "rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/abilities/passive/rule-types.js",
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/engine/execution/rules/rule-definitions.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "property",
+      "value",
+      "requiresWeaponText",
+      "requiresAttackType"
+     ],
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DUPLICATED",
@@ -32836,6 +33191,16 @@
       ],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT"
+     },
+     {
+      "key": "hook:WEAPON_PROPERTY_OVERRIDE:-",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "On a hook-normalized actor the pistoleer hook REPLACES the pack rules with two WEAPON_PROPERTY_OVERRIDE rules (Blaster Pistol accurate; Heavy Blaster Pistol not inaccurate). Same behavior and executor as the pack entry above (the pistoleer middleware); dual representation (AUD-RQ-FEA-003), single application in each state. CORRECTED 2026-12-07: the hook used to also stamp an ungated hold-out WEAPON_ATTACK_BONUS, which gave +2 against a target that had acted and +4 with the option declared; the hook no longer stamps it and rewrites stale copies (tests/feat-b3a-weapon-rules.test.mjs, both actor states).",
+      "gaps": [
+       "ECG-018"
+      ],
+      "rules": []
      }
     ],
     "gaps": [
@@ -32873,6 +33238,12 @@
       "effectId": "da2e6fb7a11b3d63:rules:WEAPON_PROPERTY_OVERRIDE:-",
       "unread": [
        "removeProperty"
+      ]
+     },
+     {
+      "effectId": "da2e6fb7a11b3d63:rules:WEAPON_PROPERTY_OVERRIDE:-",
+      "unread": [
+       "excludesWeaponText"
       ]
      }
     ],
@@ -32927,6 +33298,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -33038,6 +33410,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -33186,6 +33559,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -33314,6 +33688,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -33454,6 +33829,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -33589,6 +33965,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -33728,6 +34105,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -33887,6 +34265,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -34018,6 +34397,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -34130,6 +34510,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -34264,6 +34645,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -34427,6 +34809,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -34545,6 +34928,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -34659,6 +35043,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -34770,6 +35155,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -34901,6 +35287,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -35089,6 +35476,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -35212,6 +35600,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -35353,6 +35742,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -35488,6 +35878,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -35618,6 +36009,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -35746,6 +36138,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -35872,6 +36265,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -35966,6 +36360,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36081,6 +36476,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36171,6 +36567,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36286,6 +36683,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36378,6 +36776,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36489,6 +36888,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36602,6 +37002,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -36734,6 +37135,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36852,6 +37254,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -36970,6 +37373,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -37062,6 +37466,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "ATTACK_OUTCOME_RIDER"
@@ -37195,7 +37600,8 @@
     "Riflemaster.normalization"
    ],
    "liveRuleCount": 4,
-   "hookAddedRuleCount": 3,
+   "hookAddedRuleCount": 4,
+   "packRulesReplacedLive": true,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -37231,6 +37637,26 @@
      "fieldsDeclared": [
       "weaponGroups",
       "value"
+     ],
+     "fieldsUnreadByContract": []
+    },
+    {
+     "effectId": "22d0f64aa8ac99df:rules:BRACE_AUTOFIRE_ALLOWED:-",
+     "carrier": "rules",
+     "type": "BRACE_AUTOFIRE_ALLOWED",
+     "id": null,
+     "source": "registered-hook",
+     "contract": "rule type BRACE_AUTOFIRE_ALLOWED (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/abilities/passive/rule-types.js",
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/engine/execution/rules/rule-definitions.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "requiresWeaponText",
+      "requiresAttackType"
      ],
      "fieldsUnreadByContract": []
     },
@@ -37329,9 +37755,19 @@
       "key": "rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-b3a-weapon-rules.test.mjs",
-      "scope": "PARTIAL: Heavy Blaster Rifle branch only. Live actors also carry a hook-appended duplicate step (riflemaster-normalization-hooks.js); the canonical 3d10 result is still d12 only because the die ladder caps at d12 (latent duplicate, ECG-019 part E). Blaster Rifle Accurate executes through the riflemaster middleware (ECG-018 part B / ECG-019 part A); Blaster Carbine brace and Light Repeating Blaster size publish flags without a certified consumer (ECG-019 parts B/C).",
+      "scope": "PARTIAL: Heavy Blaster Rifle branch only. Exactly one die-size step in both live actor states (pack state: this declaration; hook-normalized state: the hook REPLACES the pack rules with its own single step) — tested with a d8 in scope (d8 -> d10), so the d12 cap does not mask anything. Blaster Rifle Accurate executes through the riflemaster middleware (ECG-018 part B / ECG-019 part A); Blaster Carbine brace and Light Repeating Blaster size publish flags without a certified consumer (ECG-019 parts B/C).",
       "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload",
       "gaps": [],
+      "rules": []
+     },
+     {
+      "key": "hook:BRACE_AUTOFIRE_ALLOWED:-",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Blaster Carbine branch. The resolver BRACE_AUTOFIRE_ALLOWED case and the riflemaster middleware set braceAutofireAllowed, which nothing reads (ECG-019 part B). Hook-normalized state only; the pack carries the same branch in weaponPropertyRules.",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
@@ -37347,9 +37783,9 @@
      },
      {
       "key": "hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "DATA_MIGRATION_REQUIRED",
       "evidence": null,
-      "note": "Duplicate of the certified pack step: on live actors both apply (damageDieStepIncreases 2); the canonical Heavy Blaster Rifle (3d10) still rolls d12 only because the die ladder caps at d12. Latent duplicate, not overwritten (AUD-RQ-FEA-003 representation; ECG-019 part E).",
+      "note": "CORRECTED 2026-12-07 (ECG-019 part E correction note): the Riflemaster hook REPLACES the pack rules on a hook-normalized actor, so each real actor state carries exactly one die-size step (tests/feat-b3a-weapon-rules.test.mjs, both states). The earlier \"latent duplicate\" reading appended the hook rules to the pack rules, which no production path does. Remaining work is the dual representation (pack vs hook), not double application. The both-state test pins single application below the d12 cap (a d8 in scope rolls 3d10, not 3d12); whether this closes the owner's ECG-019 single-application condition for Riflemaster is reported for owner confirmation, not self-approved.",
       "gaps": [
        "ECG-019"
       ],
@@ -37397,6 +37833,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "rule type BRACE_AUTOFIRE_ALLOWED (owner = its literal consumers)",
      "rule type EFFECTIVE_WEAPON_SIZE (owner = its literal consumers)",
      "rule type WEAPON_DAMAGE_DIE_SIZE_STEP (owner = its literal consumers)",
      "rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers)",
@@ -37461,6 +37898,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -37587,6 +38025,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -37715,6 +38154,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -37829,6 +38269,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -37925,6 +38366,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -38064,6 +38506,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -38198,6 +38641,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -38363,6 +38807,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -38489,6 +38934,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -38611,6 +39057,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "FORCE_POINT_DIE_STEP"
@@ -38742,6 +39189,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -38926,6 +39374,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -39075,6 +39524,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -39207,6 +39657,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -39336,6 +39787,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -39474,6 +39926,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -39592,6 +40045,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -39711,6 +40165,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -39829,6 +40284,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -39953,6 +40409,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -40076,6 +40533,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -40164,14 +40622,12 @@
       "key": "rules:ATTACK_OPTION:slammer",
       "status": "PARTIALLY_CERTIFIED",
       "evidence": "feat-b2c-attack-option-fields.test.mjs",
-      "scope": "PARTIAL: Strength modifier >= 0 only (a negative modifier is AUD-RQ-FEA-009). The persistent condition on exceeding DT is ECG-014 part E; the Crush +1 die Special is undeclared; the standard action is DECLARED_CONTEXT.",
+      "scope": "PARTIAL: AUD-RQ-FEA-009 resolved (owner 2026-12-07): a positive Strength bonus is doubled; a negative modifier applies once (tested at Str -3/-1/0/+2/+3). Printed-source discrepancy recorded: Scavenger's Guide p.23 summary table says triple, the full p.25 Benefit (authority) says double. The persistent condition on exceeding DT is ECG-014 part E; the Crush +1 die Special is undeclared; the standard action is DECLARED_CONTEXT.",
       "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
       "gaps": [
        "ECG-014"
       ],
-      "rules": [
-       "AUD-RQ-FEA-009"
-      ],
+      "rules": [],
       "adjudication": "DECLARED_CONTEXT"
      },
      {
@@ -40188,13 +40644,11 @@
     "gaps": [
      "ECG-014"
     ],
-    "rulesQuestions": [
-     "AUD-RQ-FEA-009"
-    ],
+    "rulesQuestions": [],
     "foundryTestsRequired": [
      "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
     ],
-    "nextAction": "AUD-RQ-FEA-009; ECG-014 part E; declare the Crush Special.",
+    "nextAction": "ECG-014 part E; declare the Crush Special.",
     "problems": []
    },
    "certification": {
@@ -40273,6 +40727,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -40459,6 +40914,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -40604,7 +41060,8 @@
     "Sniper.normalization"
    ],
    "liveRuleCount": 1,
-   "hookAddedRuleCount": 0,
+   "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": true,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -40640,9 +41097,30 @@
       "suppresses"
      ],
      "fieldsUnreadByContract": []
+    },
+    {
+     "effectId": "56367f3943ee8c17:rules:IGNORE_SOFT_COVER:-",
+     "carrier": "rules",
+     "type": "IGNORE_SOFT_COVER",
+     "id": null,
+     "source": "registered-hook",
+     "contract": "rule type IGNORE_SOFT_COVER (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/sniper-runtime-patches.js"
+     ],
+     "consumerFunction": "hasSniperRule",
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "requiresAttackType",
+      "coverTypes"
+     ],
+     "fieldsUnreadByContract": [
+      "requiresAttackType",
+      "coverTypes"
+     ]
     }
    ],
-   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
+   "automationStatus": "HOOK_DEPENDENT",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -40661,6 +41139,16 @@
        "ECG-018"
       ],
       "rules": []
+     },
+     {
+      "key": "hook:IGNORE_SOFT_COVER:-",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "On a hook-normalized actor the sniper hook REPLACES the pack ATTACK_OPTION with IGNORE_SOFT_COVER; the sniper middleware keys on either form (name or IGNORE_SOFT_COVER with source Sniper), so the executor and the correction requirement above are the same in both states. Dual representation (AUD-RQ-FEA-003); ECG-018 parts A and B unchanged.",
+      "gaps": [
+       "ECG-018"
+      ],
+      "rules": []
      }
     ],
     "gaps": [
@@ -40673,7 +41161,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "PASS_STATIC",
+    "schemaCompliance": "FAIL_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -40681,10 +41169,19 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)"
+     "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
+     "rule type IGNORE_SOFT_COVER (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [],
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "56367f3943ee8c17:rules:IGNORE_SOFT_COVER:-",
+      "unread": [
+       "requiresAttackType",
+       "coverTypes"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "action-authority-136-record-reconciliation.test.mjs",
@@ -40708,9 +41205,9 @@
     "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "KEEP",
+   "disposition": "MIGRATE",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
+   "dispositionBasis": "1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -40737,6 +41234,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -40869,6 +41367,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -40991,6 +41490,7 @@
    "liveHookModules": [],
    "liveRuleCount": 4,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -41227,6 +41727,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -41402,6 +41903,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -41570,6 +42072,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -41681,6 +42184,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -41815,6 +42319,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -41936,6 +42441,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -42071,6 +42577,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "GRAPPLE_SIZE_CATEGORY_BONUS"
@@ -42238,6 +42745,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -42372,6 +42880,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "AIM_RANGED_ATTACK_RIDER"
@@ -42565,6 +43074,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -42741,6 +43251,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -42864,6 +43375,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -42994,6 +43506,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -43139,6 +43652,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -43269,6 +43783,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "MOVEMENT_MODE_SET"
@@ -43406,6 +43921,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -43537,6 +44053,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -43725,6 +44242,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -43851,6 +44369,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER"
@@ -44020,6 +44539,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -44146,6 +44666,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -44279,6 +44800,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [
     "ATTACK_OPTION::targetedarea"
    ],
@@ -44461,6 +44983,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -44608,6 +45131,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -44792,6 +45316,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -44847,21 +45372,19 @@
       "key": "rules:ATTACK_OPTION:terasKasiThreshold",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "ECG-014 part A (spec): DT -5 for this successful unarmed attack (Galaxy at War p.28); the threshold-adjustment family executes for weapons, but feats cannot reach it. Once per round is unenforced (ECG-016 part B). The size Special (one size larger for unarmed damage with Teräs Käsi Basics) is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "note": "ECG-014 part A (spec): DT -5 for this successful unarmed attack (Galaxy at War p.28); the threshold-adjustment family executes for weapons, but feats cannot reach it. Once per round is player/GM-tracked (HP-Q3); not enforced. The size Special (one size larger for unarmed damage with Teräs Käsi Basics) is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
       "gaps": [
-       "ECG-014",
-       "ECG-016"
+       "ECG-014"
       ],
       "rules": []
      }
     ],
     "gaps": [
-     "ECG-014",
-     "ECG-016"
+     "ECG-014"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A; HP-Q3.",
+    "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A.",
     "problems": []
    },
    "certification": {
@@ -44933,6 +45456,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -45066,6 +45590,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "GRAPPLE_RIDER"
@@ -45122,21 +45647,41 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
     "effects": [
      {
       "key": "rules:GRAPPLE_RIDER:-",
-      "status": "UNREVIEWED",
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+      "note": "Core p.88. EXECUTES in part through SWSEGrappling.throwGrappledOpponent (identity-gated): one bludgeoning damage application and the grapple is released. DEFECT: the target is not set Prone (ECG-020 part B, failure-first spec). The damage amount (die + Str, no half level) is AUD-RQ-FEA-010. The engine runs Throw as its own opposed maneuver; the print makes it a rider of a successful Trip, which has the same opposed check, so no numeric difference was found. The pack GRAPPLE_RIDER is unread.",
+      "gaps": [
+       "ECG-020"
+      ],
+      "rules": [
+       "AUD-RQ-FEA-010"
+      ]
+     },
+     {
+      "key": "manual:throwLandingSquare",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Landing position is positional. The engine chat card already says the GM moves the target.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Place the thrown opponent Prone in any unoccupied square you choose up to 1 square beyond your reach."
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-020"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-010"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-020 part B; AUD-RQ-FEA-010.",
     "problems": []
    },
    "certification": {
@@ -45167,9 +45712,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "action-authority-136-record-reconciliation.test.mjs",
+     "action-authority-entitlement-reconciliation.test.mjs",
      "action-authority-groundwork-normalization-audit.test.mjs",
-     "action-authority-groundwork.test.mjs",
-     "attack-damage-option-context-transport.test.mjs"
+     "action-authority-groundwork.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -45217,6 +45762,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -45405,6 +45951,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -45590,6 +46137,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -45712,6 +46260,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -45848,6 +46397,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -45981,6 +46531,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "GRAPPLE_RIDER"
@@ -46030,21 +46581,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
     "effects": [
      {
       "key": "rules:GRAPPLE_RIDER:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": "tests/feat-b3b-grapple-riders.test.mjs",
+      "note": "Core p.88. EXECUTES in part through SWSEGrappling.tripGrappledOpponent (identity-gated): winning the opposed check sets Prone. DEFECT: the grapple is not ended (\"no longer considered Grappled\"; ECG-020 part A, failure-first spec ecg-020-grapple-feat-outcomes). The prone attack/defense modifiers belong to the Prone condition authority (not re-verified in this batch). Special \"cannot use Pin and Trip in the same round\" is player/GM-tracked (HP-Q3). The pack GRAPPLE_RIDER is unread.",
+      "gaps": [
+       "ECG-020"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-020"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-020 part A (protected grapple authority).",
     "problems": []
    },
    "certification": {
@@ -46122,6 +46679,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -46292,6 +46850,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -46414,6 +46973,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -46539,6 +47099,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -46711,6 +47272,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -46889,6 +47451,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -47071,6 +47634,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -47203,6 +47767,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -47319,6 +47884,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -47455,6 +48021,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -47572,6 +48139,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -47718,6 +48286,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -47849,6 +48418,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -47978,6 +48548,7 @@
    "liveHookModules": [],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "PROFICIENCY_GRANT"
@@ -48151,6 +48722,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -48276,6 +48848,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -48401,6 +48974,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -48518,6 +49092,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -48643,6 +49218,7 @@
    ],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -48780,6 +49356,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -48959,6 +49536,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -49087,6 +49665,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -49227,6 +49806,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -49329,6 +49909,7 @@
    ],
    "liveRuleCount": 2,
    "hookAddedRuleCount": 1,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "MULTI_TARGET_ATTACK_ACTION"
@@ -49557,6 +50138,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -49604,19 +50186,21 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "MANUAL_RESOLUTION",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:wickedStrike",
-      "status": "ENGINE_CONTRACT_GAP",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Scum and Villainy p.25 (errata applied). The gate executes (requires Rapid Strike selected; tested). The second attack at -2 for half damage is attack-chained (followupAttack unread; ECG-014 part D). Proposed MANUAL_RESOLUTION, awaiting owner designation (HP-D2).",
+      "note": "Scum and Villainy p.25 (errata applied). The gate executes (requires Rapid Strike selected; tested). The second attack is attack-chained (followupAttack unread; ECG-014 part D) and is resolved manually. Once per turn is player/GM-tracked (HP-Q3); not enforced.",
       "gaps": [
        "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you damage a target with a single, non-area attack using Rapid Strike, you may, once per turn on your turn, make a second attack at a -2 penalty against a second target within your reach. If it hits, deal half the damage of the original attack. Normal attack penalties, conditions and limits apply; track the once-per-turn limit yourself."
      }
     ],
     "gaps": [
@@ -49624,7 +50208,7 @@
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "owner: HP-D2.",
+    "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: half-damage application.",
     "problems": []
    },
    "certification": {
@@ -49694,6 +50278,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -49829,6 +50414,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -50010,6 +50596,7 @@
    "liveHookModules": [],
    "liveRuleCount": 0,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
@@ -50106,6 +50693,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "WEAPON_HANDLING_OVERRIDE"
@@ -50250,6 +50838,7 @@
    ],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
     "RAGE_BONUS_HIT_POINTS"
@@ -50374,6 +50963,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
@@ -50448,26 +51038,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "ENGINE_CONTRACT_GAP",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "attack-option",
     "effects": [
      {
       "key": "rules:ATTACK_OPTION:wrruushiFortitudeStrike",
-      "status": "ENGINE_CONTRACT_GAP",
-      "evidence": null,
-      "note": "ECG-014 part B. On-hit clause: target loses equipment bonus to Fortitude until encounter end (Galaxy at War p.28); executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. The vs-Fortitude attack (targetDefenseType, read by attacks.js) and oncePer encounter are reviewed in batch 2c. Batch 2c: EXECUTES — the attack targets Fortitude (targetDefenseType, read by attacks.js resolvedDefenseType; tests/feat-b2c-attack-option-fields.test.mjs). Once per encounter is unenforced (ECG-016 part B; oncePer blocks registry certification). Light/no armor is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt).",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b2c-attack-option-fields.test.mjs",
+      "scope": "PARTIAL: the on-hit loss of the target's equipment bonus to Fortitude does not execute (ECG-014 part B). The once-per-encounter limit is tracked by the player/GM (owner HP-Q3). Canonical text is a Galaxy at War stub (DESCRIPTION_INCOMPLETE).",
+      "foundryTestRequired": "attack dialog selection and chat roll in a live world; acquisition paths; actor reload",
       "gaps": [
-       "ECG-014",
-       "ECG-016"
+       "ECG-014"
       ],
-      "rules": []
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT"
      },
      {
       "key": "hitRiderRules",
       "status": "ENGINE_CONTRACT_GAP",
       "evidence": null,
-      "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider. Once per round is unenforced (ECG-016 part B).",
+      "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider. Once per round is player/GM-tracked (HP-Q3); the bonus hit points themselves are a numeric effect that still needs an executor (ECG-014).",
       "gaps": [
        "ECG-014"
       ],
@@ -50475,12 +51066,13 @@
      }
     ],
     "gaps": [
-     "ECG-014",
-     "ECG-016"
+     "ECG-014"
     ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B; HP-Q3. Wrruushi Expertise undeclared.",
+    "foundryTestsRequired": [
+     "attack dialog selection and chat roll in a live world; acquisition paths; actor reload"
+    ],
+    "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B. Wrruushi Expertise undeclared.",
     "problems": []
    },
    "certification": {
@@ -50562,6 +51154,7 @@
    "liveHookModules": [],
    "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
+   "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],

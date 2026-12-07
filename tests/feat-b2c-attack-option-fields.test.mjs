@@ -82,14 +82,19 @@ const HEAVY = P.ranged({ weaponGroup: 'heavy weapons' }); const VEH = P.ranged({
   assert.equal(mods(a, U, opts('wrruushiFortitudeStrike')).targetDefenseType, 'fortitude', 'Wrruushi: vs Fortitude');
   assert.equal(mods(a, U, {}).targetDefenseType ?? null, null, 'not selected => normal defense');
 }
-// Slammer (Scavenger's Guide p.25): unarmed damage with double the Strength bonus. Certified for Strength modifier >= 0; a negative modifier
-// is AUD-RQ-FEA-009. The persistent condition is ECG-014 part E; the Crush +1 die Special is undeclared (data gap).
+// Slammer (Scavenger's Guide p.25): unarmed damage with double the Strength bonus. AUD-RQ-FEA-009 resolved (owner 2026-12-07): a positive
+// bonus is doubled; a negative modifier applies once (never doubled). Source discrepancy: the p.23 summary table says triple; the full p.25
+// Benefit (authority) says double. The persistent condition is ECG-014 part E; the Crush +1 die Special is undeclared (data gap).
 {
   const d = (str, on) => dmg(actor(['Slammer'], { str }), U, on ? opts('slammer') : {});
   assert.equal(d(2, true), '1d4 + 7', 'Slammer Str +2: +4 total Strength');
   assert.equal(d(3, true), '1d4 + 9', 'Slammer Str +3: +6 total Strength');
   assert.equal(d(0, true), '1d4 + 3', 'Slammer Str +0: nothing to double');
   assert.equal(d(2, false), '1d4 + 5', 'not selected => normal damage');
+  // AUD-RQ-FEA-009: a negative modifier applies once (the ordinary penalty), never doubled
+  assert.equal(d(-1, true), d(-1, false), 'Slammer Str -1: penalty stays -1 (not doubled)');
+  assert.equal(d(-1, true), '1d4 + 2', 'Slammer Str -1: 1d4 - 1 + half level 3');
+  assert.equal(d(-3, true), d(-3, false), 'Slammer Str -3: penalty applied once');
 }
 // Gated-but-inert options: availability gates execute; the declared effect is not read (see header).
 {

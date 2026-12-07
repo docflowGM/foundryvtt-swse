@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 468,
+    "effects": 472,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 183,
-      "ADAPTER_REQUIRED": 62,
-      "ALIGNED": 184,
+      "ADAPTER_REQUIRED": 63,
+      "ALIGNED": 185,
       "MANUAL_OR_ADVISORY": 31,
-      "DUPLICATE_OR_REDUNDANT": 8
+      "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 463,
+      "STATIC": 467,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -4300,13 +4300,13 @@
       "basis": "reader exists but does not read declared field(s): nonStackingWith"
     },
     {
-      "effectId": "99b2114bb2fbc209:rules:ATTACK_ABILITY_BONUS:-",
+      "effectId": "99b2114bb2fbc209:rules:ATTACK_OPTION:mightyThrow",
       "feat": "Mighty Throw",
       "canonicalId": "99b2114bb2fbc209",
       "carrier": "rules",
-      "type": "ATTACK_ABILITY_BONUS",
-      "contract": "rule type ATTACK_ABILITY_BONUS (owner = its literal consumers)",
-      "consumerFunction": "collectWeaponRuleModifiers",
+      "type": "ATTACK_OPTION",
+      "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
+      "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -4915,6 +4915,36 @@
       "basis": "declared fields read by the designated contract"
     },
     {
+      "effectId": "da2e6fb7a11b3d63:rules:WEAPON_PROPERTY_OVERRIDE:-",
+      "feat": "Pistoleer",
+      "canonicalId": "da2e6fb7a11b3d63",
+      "carrier": "rules",
+      "type": "WEAPON_PROPERTY_OVERRIDE",
+      "contract": "rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "excludesWeaponText"
+      ],
+      "scopeMetadataUnread": [],
+      "class": "DUPLICATE_OR_REDUNDANT",
+      "evidence": "STATIC",
+      "basis": "two live declarations share key WEAPON_PROPERTY_OVERRIDE::"
+    },
+    {
+      "effectId": "da2e6fb7a11b3d63:rules:WEAPON_PROPERTY_OVERRIDE:-",
+      "feat": "Pistoleer",
+      "canonicalId": "da2e6fb7a11b3d63",
+      "carrier": "rules",
+      "type": "WEAPON_PROPERTY_OVERRIDE",
+      "contract": "rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "DUPLICATE_OR_REDUNDANT",
+      "evidence": "STATIC",
+      "basis": "two live declarations share key WEAPON_PROPERTY_OVERRIDE::"
+    },
+    {
       "effectId": "08896a9f860ebca9:resourceRules:carrier:-",
       "feat": "Pitiless Warrior",
       "canonicalId": "08896a9f860ebca9",
@@ -5451,6 +5481,20 @@
       "basis": "declared fields read by the designated contract"
     },
     {
+      "effectId": "22d0f64aa8ac99df:rules:BRACE_AUTOFIRE_ALLOWED:-",
+      "feat": "Riflemaster",
+      "canonicalId": "22d0f64aa8ac99df",
+      "carrier": "rules",
+      "type": "BRACE_AUTOFIRE_ALLOWED",
+      "contract": "rule type BRACE_AUTOFIRE_ALLOWED (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
+    },
+    {
       "effectId": "22d0f64aa8ac99df:rules:WEAPON_PROPERTY_OVERRIDE:-",
       "feat": "Riflemaster",
       "canonicalId": "22d0f64aa8ac99df",
@@ -5975,6 +6019,23 @@
       "class": "ALIGNED",
       "evidence": "STATIC",
       "basis": "declared fields read by the designated contract"
+    },
+    {
+      "effectId": "56367f3943ee8c17:rules:IGNORE_SOFT_COVER:-",
+      "feat": "Sniper",
+      "canonicalId": "56367f3943ee8c17",
+      "carrier": "rules",
+      "type": "IGNORE_SOFT_COVER",
+      "contract": "rule type IGNORE_SOFT_COVER (owner = its literal consumers)",
+      "consumerFunction": "hasSniperRule",
+      "mechanicalFieldsUnread": [
+        "requiresAttackType",
+        "coverTypes"
+      ],
+      "scopeMetadataUnread": [],
+      "class": "ADAPTER_REQUIRED",
+      "evidence": "STATIC",
+      "basis": "reader exists but does not read declared field(s): requiresAttackType, coverTypes"
     },
     {
       "effectId": "94fc90a53d747f84:rules:ATTACK_OPTION:sniperShot",

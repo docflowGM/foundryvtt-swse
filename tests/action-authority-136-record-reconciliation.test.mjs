@@ -71,7 +71,8 @@ function collectRecords(relPath, itemType) {
 }
 
 const records = [...collectRecords('packs/feats.db', 'feat'), ...collectRecords('packs/talents.db', 'talent')];
-assert.equal(records.length, 133, `expected the certified 133 real ATTACK_OPTION records (feats.db + talents.db); found ${records.length} -- pack content changed since this reconciliation was written`);
+// Phase 5C batch 2c/3a owner ruling: 133 -> 134 because Mighty Throw's ATTACK_ABILITY_BONUS weapon rule was migrated to a passive ATTACK_OPTION (attackAbilityBonus minimum 0) so a Strength penalty is never added (owner ruling 2026-12-07; docs/audits/swse-rules-decisions-pending.md). New content shipped deliberately, not a loosened expectation.
+assert.equal(records.length, 134, `expected the certified 134 real ATTACK_OPTION records (feats.db + talents.db); found ${records.length} -- pack content changed since this reconciliation was written`);
 
 // Phase 5C identity closeout: the 136 -> 134 change is legitimate only if both lost ATTACK_OPTION records came solely from certified
 // noncanonical feat records that were removed from production (verified against the pre-cutover pack: the ONLY two records whose
@@ -83,7 +84,7 @@ assert.equal(records.length, 133, `expected the certified 133 real ATTACK_OPTION
     assert.equal(retired.get(id)?.disposition, 'REMOVED_NONCANONICAL', `${id} must be a certified-noncanonical removal`);
   }
   assert.equal(records.filter((r) => retired.has(r.sourceItem._id)).length, 0, 'no production ATTACK_OPTION definition may originate from a removed noncanonical feat record');
-  assert.equal(records.length, 133);
+  assert.equal(records.length, 134);
 }
 // Phase 5C batch 2a: 134 -> 133 is legitimate only because Advantageous Attack's ATTACK_OPTION was an invented benefit (+heroic level to the
 // ATTACK roll vs a slower target; the print adds full heroic level to DAMAGE vs an enemy that has not acted). It was removed and the printed

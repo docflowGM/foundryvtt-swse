@@ -7,6 +7,7 @@ import path from 'node:path';
 import { buildFeatNormalizationDiff, registeredHookModules } from '../../tests/helpers/feat-normalization-diff.mjs';
 import { registerFoundryPathLoader } from '../../tests/helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from '../../tests/helpers/foundry-shim/globals.mjs';
+import { simulateProduction } from '../../tests/helpers/feat-live-simulation.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const OUT_JSON = `${root}/data/audits/architecture-census/implementation/feat-mechanical-matrix.json`;
@@ -92,34 +93,6 @@ function enclosingFunction(file, literal) {
 const testCorpus = fs.readdirSync(`${root}/tests`).filter((f) => /\.(mjs|js)$/.test(f)).map((f) => [f, fs.readFileSync(`${root}/tests/${f}`, 'utf8')]);
 
 // ---- production-faithful hook simulation: pack rules INTACT, registered hooks fire in registration order, each stamped update is applied to the item ----
-async function simulateProduction(packs, registeredOnly) {
-  globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
-  registerFoundryPathLoader(); installFoundryShimGlobals();
-  globalThis.foundry.applications = globalThis.foundry.applications ?? {};
-  globalThis.foundry.applications.api = globalThis.foundry.applications.api ?? { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} };
-  globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
-  const cbs = [];
-  globalThis.Hooks = { on: (ev, fn) => cbs.push({ ev, fn }), once: () => {}, callAll: () => {}, call: () => {} };
-  globalThis.game = { ...(globalThis.game ?? {}), user: { id: 'me', isGM: true }, actors: { get: () => null, contents: [] }, settings: { get: () => undefined } };
-  const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
-  let item = null; let stamps = [];
-  const apply = (u) => { for (const [k, v] of Object.entries(u)) { if (!k.startsWith('system.')) continue; const parts = k.slice(7).split('.'); let o = item.system; while (parts.length > 1) { const p = parts.shift(); o[p] = o[p] && typeof o[p] === 'object' ? o[p] : {}; o = o[p]; } o[parts[0]] = JSON.parse(JSON.stringify(v)); } };
-  ActorEngine.updateEmbeddedDocuments = async (_a, _t, updates, o) => { for (const u of updates) { stamps.push({ src: o?.source ?? 'unknown', keys: Object.keys(u).filter((k) => k !== '_id') }); apply(u); } };
-  ActorEngine.updateActor = async () => {}; ActorEngine.updateActorFlags = async () => {};
-  const reg = registeredHookModules(root);
-  const mods = fs.readdirSync(`${root}/scripts/engine/feats`).filter((f) => /normalization-hooks\.js$/.test(f)).filter((f) => !registeredOnly || reg.registered.has(f)).sort();
-  for (const f of mods) { try { const m = await import(`/systems/foundryvtt-swse/scripts/engine/feats/${f}`); const r = m.default ?? Object.values(m).find((v) => typeof v === 'function' && /^register/.test(v.name)); if (typeof r === 'function') r(); } catch { /* unloadable hook module stamps nothing */ } }
-  const out = new Map();
-  for (const rec of packs) {
-    const system = JSON.parse(JSON.stringify(rec.system || {}));
-    const actor = { id: 'A', items: [], system: {}, update: async () => {}, updateEmbeddedDocuments: async () => {}, setFlag: async () => {}, getFlag: () => undefined };
-    item = { id: 'I1', _id: 'I1', name: rec.name, type: 'feat', actor, parent: actor, system, flags: {}, img: rec.img, getFlag() { return undefined; }, update: async (u) => { stamps.push({ src: 'item.update', keys: Object.keys(u) }); apply(u); } };
-    stamps = [];
-    for (const c of cbs.filter((x) => x.ev === 'createItem')) { try { await c.fn(item, {}, 'me'); } catch { /* ignore */ } }
-    out.set(rec._id, { rules: JSON.parse(JSON.stringify(item.system?.abilityMeta?.rules ?? [])), stampSources: [...new Set(stamps.map((s) => s.src))].sort(), stampedKeys: [...new Set(stamps.flatMap((s) => s.keys))].sort() });
-  }
-  return out;
-}
 
 
 // Per-module disposition: each normalization hook module fired ALONE against every feat, once with the pack's rules intact (what it would append in production) and
@@ -180,11 +153,15 @@ const RULES_DOC = fs.readFileSync(`${root}/docs/audits/swse-rules-decisions-pend
 const RESOLVED_RULES = new Set([...RULES_DOC.matchAll(/^## Resolution record — (AUD-RQ-[A-Z]+-\d+)/gm)].map((m) => m[1]));
 const modKey = (m) => `modifiers:${[].concat(m?.target ?? '?').join('+')}`;
 const ruleKey = (r, prefix = 'rules') => `${prefix}:${r?.type ?? '?'}:${r?.id ?? r?.option ?? '-'}`;
+// A hook either APPENDS to the pack rules (live list starts with them, unchanged) or REPLACES the whole list. Hook-written rules are the
+// live rules after the preserved pack prefix, or ALL live rules when the pack rules were replaced (then the pack declarations do not run live).
+const packPrefixKept = (liveRules, packRules) => packRules.every((r, i) => JSON.stringify(liveRules[i]) === JSON.stringify(r));
+const hookWritten = (liveRules, packRules) => (packPrefixKept(liveRules, packRules) ? liveRules.slice(packRules.length) : liveRules);
 function convergenceEffectKeys(am, liveRules, packRules, inert) {
   const keys = [];
   for (const m of Array.isArray(am.modifiers) ? am.modifiers : []) if (!inert(m)) keys.push(modKey(m));
   for (const r of packRules) keys.push(ruleKey(r));
-  for (const r of liveRules.slice(packRules.length)) keys.push(ruleKey(r, 'hook'));
+  for (const r of hookWritten(liveRules, packRules)) keys.push(ruleKey(r, 'hook'));
   for (const [k, list] of Object.entries(am.resourceRules ?? {})) for (const r of Array.isArray(list) ? list : []) keys.push(`resourceRules.${k}:${r?.type ?? '?'}`);
   for (const c of Object.keys(am)) {
     if (META_ONLY.has(c) || ['modifiers', 'rules', 'resourceRules'].includes(c) || am[c] == null) continue;
@@ -254,7 +231,7 @@ export async function buildMatrix() {
   const canon = JSON.parse(fs.readFileSync(`${root}/data/canonical/feats.json`, 'utf8'));
   const packs = fs.readFileSync(`${root}/packs/feats.db`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   const packById = new Map(packs.map((p) => [p._id, p]));
-  const live = await simulateProduction(packs, true);
+  const live = await simulateProduction(root, packs, true);
   const modules = await simulatePerModule(packs);
   const regAll = registeredHookModules(root);
   const rows = [];
@@ -271,7 +248,8 @@ export async function buildMatrix() {
     const idKey = (r) => `${r?.type ?? '?'}::${String(r?.id ?? r?.option ?? r?.key ?? r?.name ?? '').toLowerCase()}`;
     const keys = liveRules.map(idKey);
     const duplicateRuleKeys = [...new Set(keys.filter((k, i) => keys.indexOf(k) !== i))];
-    const hookAdded = liveRules.length - packRules.length;
+    const packReplacedLive = packRules.length > 0 && !packPrefixKept(liveRules, packRules);
+    const hookAdded = hookWritten(liveRules, packRules).length;
     const typeSet = [...new Set(liveRules.map((r) => r?.type).filter(Boolean))].sort();
     const typesWithoutLiteralConsumer = typeSet.filter((t) => consumersOf(t).length === 0);
     const carrierConsumers = Object.fromEntries(carriers.map((c) => [c, consumersOf(c).length]));
@@ -302,7 +280,7 @@ export async function buildMatrix() {
     };
     const effects = [
       ...packRules.map((r) => enrich('rules', r, 'pack')),
-      ...liveRules.slice(packRules.length).map((r) => enrich('rules', r, 'registered-hook')),
+      ...hookWritten(liveRules, packRules).map((r) => enrich('rules', r, 'registered-hook')),
       ...carriers.filter((c) => c !== 'rules').map((c) => enrich(c, Array.isArray(am[c]) ? am[c].find((x) => c !== 'modifiers' || !inertModifier(x)) : am[c], 'pack')),
     ];
     const noReaderAnywhere = carriers.filter((c) => carrierConsumers[c] === 0);
@@ -320,7 +298,7 @@ export async function buildMatrix() {
       contentStatus: pub.content?.status ?? null, rulesShape: pub.content?.canonicalRulesShape ?? [],
       structuralStatus: structured, certifiedAutomationRecord: !!hasAuto,
       packCarriers: carriers, packRuleTypes: [...new Set(packRules.map((r) => r?.type).filter(Boolean))].sort(), packRuleCount: packRules.length,
-      liveHookModules: sim?.stampSources ?? [], liveRuleCount: liveRules.length, hookAddedRuleCount: hookAdded, duplicateRuleKeys,
+      liveHookModules: sim?.stampSources ?? [], liveRuleCount: liveRules.length, hookAddedRuleCount: hookAdded, packRulesReplacedLive: packReplacedLive, duplicateRuleKeys,
       typesWithoutLiteralConsumer, carriersWithoutConsumer, namedEngineConsumers: named,
       prerequisites: pub.content?.canonicalPrerequisites ?? null, semanticTags: id.semantic?.finalTags ?? [], semanticCertified: id.semantic?.certified ?? null,
       effects, automationStatus, verification: ver,

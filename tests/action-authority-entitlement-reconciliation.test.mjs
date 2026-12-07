@@ -57,7 +57,8 @@ function collectRecords(relPath, itemType) {
   return out;
 }
 const records = [...collectRecords('packs/feats.db', 'feat'), ...collectRecords('packs/talents.db', 'talent')];
-assert.equal(records.length, 133, `expected 133 real ATTACK_OPTION records; found ${records.length}`);
+// Phase 5C batch 2c/3a owner ruling: 133 -> 134 because Mighty Throw's ATTACK_ABILITY_BONUS weapon rule was migrated to a passive ATTACK_OPTION (attackAbilityBonus minimum 0) so a Strength penalty is never added (owner ruling 2026-12-07; docs/audits/swse-rules-decisions-pending.md). New content shipped deliberately, not a loosened expectation.
+assert.equal(records.length, 134, `expected 134 real ATTACK_OPTION records; found ${records.length}`);
 
 function itemsCollection(items) {
   const arr = [...items];
@@ -111,7 +112,7 @@ function ok(label) { step += 1; console.log(`  [${step}] ${label} OK`); }
 
     checked += 1;
   }
-  assert.equal(checked, 133);
+  assert.equal(checked, 134);
 }
 ok('1-3: every one of the 134 real records resolves to exactly one matching entitlement + canonical definition, with per-grant configuration (including v1-unmodeled fields like slider max) preserved on the entitlement');
 

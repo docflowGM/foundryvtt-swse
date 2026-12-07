@@ -2060,13 +2060,13 @@
         "ability": "Mighty Throw",
         "abilityIdentity": "swse.feat.mighty_throw",
         "canonicalIdentityAvailable": true,
-        "ruleType": "ATTACK_ABILITY_BONUS",
-        "field": "weaponGroups",
+        "ruleType": "ATTACK_OPTION",
+        "field": "requiresWeaponGroups",
         "scope": [
           "thrown",
           "grenade"
         ],
-        "mechanic": "ATTACK_ABILITY_BONUS",
+        "mechanic": "ATTACK_OPTION",
         "group": "A",
         "why": "canonical ability identity + structured weapon descriptor/relations",
         "canonicalWeapons": {

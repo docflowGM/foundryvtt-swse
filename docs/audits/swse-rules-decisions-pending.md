@@ -4803,3 +4803,87 @@ action-economy implications be checked before this becomes an implementation rul
   Strength contribution. **Recommended ruling:** none. Related: AUD-RQ-FEA-008 (Echani Training, which prints "minimum +1").
 - **Implementation impact:** certification is limited to Strength modifier ≥ 0 (registry scope). No code or data was changed.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Resolution record — AUD-RQ-FEA-008 (owner ruling 2026-12-07; original entry above preserved unchanged)
+- **Ruling:** honor the printed minimum +1 for the feat's Strength-derived contribution. A negative Strength penalty is not doubled. The
+  feat's minimum is distinct from the attack's final minimum damage.
+- **Implementation:** no code or data change was needed. The declaration (`attackAbilityBonus`/`damageAbilityBonus` with `minimum: 1`)
+  already makes the option contribute max(+1, 2 × Str) on top of the base Strength modifier, which is applied once.
+- **Tests:** `tests/feat-b2b-on-hit-attack-options.test.mjs` covers negative, zero and positive Strength. Str −1: base `1d4 + 2`, with the
+  option `1d4 + 3`. Str −2: with the option `1d4 + 2`. Str 0: +1. Str +2: +4 total.
+- **Registry:** the Echani Training scope no longer limits certification to Str ≥ 0.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## Resolution record — AUD-RQ-FEA-009 (owner ruling 2026-12-07; original entry above preserved unchanged)
+- **Ruling:** double a positive Strength bonus; a negative Strength modifier applies once (option (b) of the original entry).
+- **Source discrepancy recorded (owner direction):** Scavenger's Guide to Droids p.23 summary table says "triple", the p.25 Benefit says
+  "double". The full Benefit is the authority. The summary table is not used for mechanics.
+- **Implementation:** no code or data change was needed. The declaration (`minimum: 0`) already adds max(0, 2 × Str) on top of the base
+  modifier, which is applied once.
+- **Tests:** `tests/feat-b2c-attack-option-fields.test.mjs` covers negative, zero and positive Strength. Str −1 and Str −3: the option
+  changes nothing. Str 0: +0. Str +2: +4 total. Str +3: +6 total.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## Owner ruling recorded — Mighty Throw has no negative Strength bonus (2026-12-07)
+- **Feature:** Mighty Throw (canonical `99b2114bb2fbc209`), The Force Unleashed Campaign Guide p.33.
+- **Ruling:** "do not invent a negative Strength bonus or mandatory reduction of range."
+- **Implementation:**
+  - The canonical declaration is migrated from `ATTACK_ABILITY_BONUS`, which adds the raw modifier with no floor, to a passive
+    `ATTACK_OPTION` with `attackAbilityBonus { ability: str, minimum: 0 }`, gated to ranged thrown and grenade weapons.
+  - `RANGE_EXTENSION_NOTE` is kept. The range band stays player-selected, and no negative range reduction exists.
+- **Tests:** `tests/feat-b3a-weapon-rules.test.mjs`. Str −2, −1, 0, +1 and +3 give +0, 0, 0, +1 and +3 for a knife and a grenade. The
+  option does not apply to a blaster or to melee, and damage is unchanged.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## Resolution record — AUD-RQ-FEA-003 expansion EXP-2 (owner ruling 2026-12-07; original entry, 2026-12-03 resolution and EXP-1 preserved unchanged)
+- **Decision:** the Scum and Villainy Staggering Attack identity (`c9c4130a55761330`) enters the reconciliation population as a specifically
+  documented expansion.
+- **Conditions:**
+  - Preserve the historical census (baseline 93) and the EXP-1 records.
+  - Do not merge it with the Galaxy at War Staggering Attack (`192923f60db38831`).
+  - Do not activate the orphan hook that matches by name (`weapon-armor-rider-normalization-hooks.js`).
+  - Add a machine declaration only when the canonical vocabulary and the consumer contract (ECG-014 part C) exist.
+- **Implementation (feat workstream):**
+  - `tests/helpers/feat-normalization-population.mjs` records EXP-2 as `PENDING_IDENTITY_EXPANSIONS`, keyed by canonical identity, with status
+    `APPROVED_PENDING_MACHINE_DECLARATION`.
+  - It is not counted yet. The census is name-keyed, and "Staggering Attack" is already a baseline member through the Galaxy at War
+    identity. Counting the name a second time would merge the two identities.
+  - The generated census reports state the pending expansion. Counts are unchanged: baseline 93 + EXP-1 13 = 106.
+  - No machine rule was declared, and the orphan hook stays unregistered.
+- **Status:** RULED, activation pending (ECG-014 part C) · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## AUD-RQ-FEA-010 — Grapple damage "equal to your Unarmed damage": does it include one-half heroic level? (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-010 · **Rules domain:** feats / grapple · **Features:** Crush (canonical `7bc21d4a74b95be5`, Core
+  p.83), Throw (canonical `3eed0b4f1227cf91`, Core p.88).
+- **Evidence (paraphrased from the canonical text):**
+  - Crush deals bludgeoning damage "equal to your Unarmed damage or claw damage, whichever is greater".
+  - Throw deals bludgeoning damage "equal to your Unarmed attack damage".
+- **Confirmed behavior:** each maneuver deals one bludgeoning damage application to the target (tested). The claw comparison is printed and
+  is tracked as ECG-020 part D.
+- **Current engine result:** `SWSEGrappling._rollAndApplyGrappleDamage` rolls the unarmed die plus the Strength modifier, without one-half
+  heroic level.
+- **Unresolved question:** does "your Unarmed damage" mean the full damage of an unarmed attack (die + Strength + one-half heroic level,
+  as on an unarmed attack roll), or the unarmed damage die plus Strength only?
+- **Options:** (a) full unarmed attack damage including one-half heroic level; (b) die plus Strength only, as the engine does today.
+  **Recommended ruling:** none.
+- **Implementation impact:** the Crush and Throw damage amounts cannot be certified. The damage application itself is evidenced. No code
+  or data was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-011 — Pinpoint Accuracy: Benefit text vs summary table (Scavenger's Guide to Droids) (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-011 · **Rules domain:** feats · **Feature:** Pinpoint Accuracy (canonical `47c92eae6c1a0b84`, Scavenger's
+  Guide to Droids p.24).
+- **Evidence (paraphrased):**
+  - Benefit: when using Aiming Accuracy, a target you damage cannot take the Recover action until the end of its next turn.
+  - The book's summary table instead says the target moves 1 step down the condition track. Source status: `SOURCE_INTERNAL_CONFLICT`.
+- **Related ruling (not extended without authority):** for Slammer, in the same book, the owner ruled that the full Benefit is the
+  authority over the summary table (AUD-RQ-FEA-009 resolution record). That ruling names Slammer; it is not applied to Pinpoint Accuracy
+  without the owner's say.
+- **Unresolved question:** does the Benefit text govern Pinpoint Accuracy too (Recover blocked, no condition-track step)?
+- **Options:** (a) Benefit governs, as for Slammer; (b) summary table governs. **Recommended ruling:** none.
+- **Implementation impact:**
+  - The hook `AIMING_ACCURACY_DAMAGE_RIDER` (Benefit reading) is collected by `getAimingAccuracyDamageRiders` in
+    `droid-combat-runtime-patches.js`, which has no call site (grep 2026-12-07).
+  - The pack `RIDER_EFFECT` is unread.
+  - Nothing executes either reading, and nothing was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
