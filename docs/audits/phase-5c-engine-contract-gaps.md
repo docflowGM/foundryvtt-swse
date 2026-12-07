@@ -840,3 +840,37 @@ inventing one would be designing the contract. Specs follow the contract the gen
   `pistoleerHoldOut` (+2, resolver) and the registered pistoleer middleware (+2) both applied. The fix is a guard in the non-protected
   `scripts/engine/feats/pistoleer-runtime-patches.js`: the middleware skips its bonus when the declaration is present. The frozen middleware
   registration is unchanged, and legacy copies without the declaration keep the middleware +2. Test: `tests/feat-b2c-attack-option-fields.test.mjs`.
+
+## ECG-019 — Typed weapon rules: flag-only outputs have no executor; identity-keyed penalties; latent duplicate steps (batch 3a) (registered 2026-12-07)
+- **Scope.** Batch 3a reviewed the typed weapon rules on `abilityMeta.rules` that `CombatOptionResolver.collectWeaponRuleModifiers` reads,
+  plus carriers with no reader: Riflemaster, Disabler, Primitive Warrior, Mighty Throw, Long Haft Strike, Wookiee Grip, and Dual Weapon
+  Mastery I/II/III. The die-step, die-size-step and ability-to-attack cases execute through the resolver and `combat-roll-math`, and are
+  certified (`weapon.rule` contract, `tests/feat-b3a-weapon-rules.test.mjs`).
+- **Part A — Accurate has no central executor.** `EffectiveWeaponQualityResolver.apply` stamps the Accurate quality, but no shared
+  reader turns it into its effect (no short-range penalty). The Riflemaster and Pistoleer middlewares each carry a private copy of that
+  arithmetic (`applyAccurateShortRangeBonus`). The droid-combat middleware stamps Accurate for Disabler's Ion Rifle but has no copy, so
+  nothing changes (tested). Adding a third copy feat-side would be a parallel implementation, so it was not done. Requirement: one reader
+  of the effective quality set in the attack path (protected `combat-roll-math.js` or the resolver), after which the two private copies
+  retire.
+- **Part B — `braceAutofireAllowed` has no reader** (Riflemaster's Blaster Carbine branch). The resolver case and the middleware both set
+  the flag; no autofire or brace code reads it.
+- **Part C — size/grip overrides do not reach the wielding authority.** Riflemaster's Light Repeating Blaster treated as Medium publishes
+  `effectiveWeaponSize`, which only `dual-wield-combat-shape-resolver.js` reads; `items/weapon-runtime/wielding-size.js` reads weapon
+  records only. Wookiee Grip's `WEAPON_HANDLING_OVERRIDE` (a two-handed weapon in one hand, −2 attack) has no reader at all; the pack
+  declaration also omits the −2.
+- **Part D — identity-keyed multi-attack penalty.** Dual Weapon Mastery I/II/III are correct (−5/−2/0, proficiency-gated; weapon 5D-F
+  tests). `scripts/combat/multi-attack.js` selects the penalty by feat slug through `CapabilityRegistry`; the hook's
+  `DUAL_WEAPON_MASTERY_PENALTY` and the pack's `multiAttackRules` are unread. This is correct but not converged, the same class as ECG-002.
+- **Part E — duplicate weapon-rule representations.** On live actors Riflemaster carries the pack `WEAPON_DAMAGE_DIE_SIZE_STEP` and a
+  hook-appended copy, and both apply (`damageDieStepIncreases` 2). The canonical Heavy Blaster Rifle (3d10) still rolls d12 only because
+  the die ladder caps there, so there is no visible defect today; a d8 weapon in the same scope would also end at d12. Disabler's hook
+  `WEAPON_DAMAGE_DIE_SIZE_SET` writes `damageDieSizeSet`, which nothing reads, so the Ion Pistol steps exactly once. Neither duplicate was
+  removed: the hook vs pack representations are AUD-RQ-FEA-003 material, and editing the hooks would change the census reconciliation
+  this workstream may not self-approve. Disposition belongs to the portable-declaration pass.
+- **Not gaps (recorded for completeness).**
+  - Disabler's Ion Grenade burst radius 3 is MANUAL_RESOLUTION under the hybrid policy (area geometry).
+  - Mighty Throw's range extension is DECLARED_CONTEXT: the range band is player-selected in the attack dialog. Both follow the policy's
+    gap-retention rule; neither is a new owner designation.
+  - Long Haft Strike's double-weapon mode executes through the weapon relation `UNLOCKS_DOUBLE_WEAPON_MODE` (weapon workstream, canonical
+    identity). Its unread feat declaration is DATA_MIGRATION_REQUIRED.
+- No recommendation is made on design. Parts A–D are deterministic consequences, so the gap is retained.

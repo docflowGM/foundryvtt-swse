@@ -12,30 +12,32 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018. Open rules questions: AUD-RQ-FEA-003, AUD-RQ-FEA-004, AUD-RQ-FEA-006, AUD-RQ-FEA-007, AUD-RQ-FEA-008, AUD-RQ-FEA-009.
+Reviewed feats: **140** of 353 (unreviewed 213); convergence effects: 468. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-008, AUD-RQ-FEA-009; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
 | CERTIFIED_OFFLINE | 16 |
 | CORRECTED_AND_TESTED | 7 |
-| PARTIALLY_CERTIFIED | 46 |
-| ENGINE_CONTRACT_GAP | 30 |
+| PARTIALLY_CERTIFIED | 50 |
+| DATA_MIGRATION_REQUIRED | 1 |
+| ENGINE_CONTRACT_GAP | 34 |
 | RULES_DECISION_REQUIRED | 19 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 1 |
 | MANUAL_RESOLUTION | 9 |
-| UNREVIEWED | 225 |
+| UNREVIEWED | 216 |
 
 | Effect status | Effects |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 26 |
+| CERTIFIED_OFFLINE | 27 |
 | CORRECTED_AND_TESTED | 8 |
-| PARTIALLY_CERTIFIED | 42 |
-| DATA_MIGRATION_REQUIRED | 1 |
-| ENGINE_CONTRACT_GAP | 49 |
+| PARTIALLY_CERTIFIED | 45 |
+| DATA_MIGRATION_REQUIRED | 2 |
+| ENGINE_CONTRACT_GAP | 63 |
 | RULES_DECISION_REQUIRED | 25 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
-| MANUAL_RESOLUTION | 18 |
-| UNREVIEWED | 293 |
+| FOUNDRY_TEST_REQUIRED | 1 |
+| MANUAL_RESOLUTION | 20 |
+| UNREVIEWED | 271 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -67,11 +69,15 @@ Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open 
 | Deadeye | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:deadeye=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Deadly Sniper | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:deadlySniper=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Destructive Force | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:destructiveForce=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION (HP-D1); declaration die wording correction for the portable-declaration pass; ECG-014 part F presentation. |
+| Disabler | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius=MANUAL_RESOLUTION; hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8=ENGINE_CONTRACT_GAP; hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll. |
 | Disarming Charm | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE; skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Dreadful Countenance | CERTIFIED_OFFLINE | skill | skillRerolls=CERTIFIED_OFFLINE; skillRerolls=CERTIFIED_OFFLINE |  |  |  |
 | Dreadful Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 (hook value 5 source verification); duplicate rule is harmless (engine takes max) |
 | Droid Focus | UNREVIEWED | droid-combat | hook:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree=UNREVIEWED; skillCheckBonuses=UNREVIEWED; riderRules=UNREVIEWED |  |  | droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there |
 | Droid Hunter | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:droidHunterDamage=CERTIFIED_OFFLINE; rules:ATTACK_OPTION:droidHunterIonDamage=CERTIFIED_OFFLINE |  |  |  |
+| Dual Weapon Mastery I | ENGINE_CONTRACT_GAP | weapon-rule | hook:DUAL_WEAPON_MASTERY_PENALTY:-=ENGINE_CONTRACT_GAP; multiAttackRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part D (declaration reader in multi-attack, retiring the identity table). |
+| Dual Weapon Mastery II | ENGINE_CONTRACT_GAP | weapon-rule | hook:DUAL_WEAPON_MASTERY_PENALTY:-=ENGINE_CONTRACT_GAP; multiAttackRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part D (declaration reader in multi-attack, retiring the identity table). |
+| Dual Weapon Mastery III | ENGINE_CONTRACT_GAP | weapon-rule | hook:DUAL_WEAPON_MASTERY_PENALTY:-=ENGINE_CONTRACT_GAP; multiAttackRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part D (declaration reader in multi-attack, retiring the identity table). |
 | Echani Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:echaniSingleUnarmedStrike=PARTIALLY_CERTIFIED; manual:echaniFollowUpTrip=MANUAL_RESOLUTION | ECG-014 | AUD-RQ-FEA-008 | Strength clause PARTIAL (AUD-RQ-FEA-008 negative Strength). Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle. |
 | Extra Rage | CORRECTED_AND_TESTED | resource-rage | rules:RAGE_USES_BONUS:-=CORRECTED_AND_TESTED |  |  |  |
 | Extra Second Wind | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED | ECG-006 |  | general workstream: ECG-006 (approved 2026-12-05) |
@@ -102,6 +108,7 @@ Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open 
 | K'tara Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:ktaraFlatFootedStrike=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:ktaraMuteStrike=ENGINE_CONTRACT_GAP | ECG-014, ECG-016 |  | Owner source verification (Galaxy at War p.27); HP-Q3; ECG-014 for the mute condition. K'tara Expertise is undeclared. |
 | K'thri Training | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:kthriSwiftUnarmedAttack=ENGINE_CONTRACT_GAP; riderRules=ENGINE_CONTRACT_GAP | ECG-016 |  | Owner source verification (Galaxy at War p.27); HP-Q3; damage-on-miss contract. K'thri Expertise undeclared. |
 | Knife Trick | AUTOMATABLE_NOT_IMPLEMENTED | attack-option | rules:THREATEN_WITH_CONCEALED_WEAPON:-=AUTOMATABLE_NOT_IMPLEMENTED; rules:ATTACK_OPTION:knifeTrick=AUTOMATABLE_NOT_IMPLEMENTED |  |  | owner: HP-D2 (manual designation). |
+| Long Haft Strike | DATA_MIGRATION_REQUIRED | weapon-rule | rules:WEAPON_PROPERTY_OVERRIDE:-=DATA_MIGRATION_REQUIRED |  |  | Data: retire/realign the unread declaration; canonical text cleanup (homebrew contamination). Mechanic owned by the weapon relation. |
 | Mandalorian Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:mandalorianTrainingChargingFire=PARTIALLY_CERTIFIED |  |  | the +2 morale bonus to Will Defense is not declared (defense batch) |
 | Maniacal Charge | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:maniacalCharge=ENGINE_CONTRACT_GAP; actionRules=ENGINE_CONTRACT_GAP | ECG-014 |  | Owner source verification (Unknown Regions p.27); ECG-014 part E. |
 | Martial Arts I | PARTIALLY_CERTIFIED | passive-defense-state + unarmed-damage | modifiers:defense.reflex=CERTIFIED_OFFLINE; rules:UNARMED_DAMAGE_STEP:-=RULES_DECISION_REQUIRED; rules:UNARMED_DOES_NOT_PROVOKE_AOO:-=UNREVIEWED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer |
@@ -112,6 +119,7 @@ Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open 
 | Medical Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-008, ECG-011 |  | V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Melee Defense | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:meleeDefense=ENGINE_CONTRACT_GAP; conditions=DATA_MIGRATION_REQUIRED | ECG-016, ECG-017 |  | ECG-016 part A; ECG-017; drop the unread resource field in the portable-declaration pass, then certify. |
 | Mighty Swing | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:mightySwing=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
+| Mighty Throw | PARTIALLY_CERTIFIED | weapon-rule | rules:ATTACK_ABILITY_BONUS:-=PARTIALLY_CERTIFIED; rules:RANGE_EXTENSION_NOTE:-=MANUAL_RESOLUTION |  |  | Canonical accuracy: SUMMARY_PARTIAL. Live Foundry roll. |
 | Mind of Reason | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Momentum Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:momentumStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Mounted Regiment | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION | ECG-008 |  | V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
@@ -131,9 +139,11 @@ Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open 
 | Powerful Rage | PARTIALLY_CERTIFIED | skill-rage | rules:RAGE_STRENGTH_SKILL_BONUS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | rage batch: RAGE_STRENGTH_SKILL_BONUS rule (Strength ability checks while raging) |
 | Precise Shot | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:preciseShot=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B (convergence). |
 | Prime Shot | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:primeShot=CORRECTED_AND_TESTED | ECG-018 |  |  |
+| Primitive Warrior | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_STEP:-=CERTIFIED_OFFLINE; conditionNotes=FOUNDRY_TEST_REQUIRED |  |  | Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll. |
 | Rapid Shot | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidShot=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rebel Military Training | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:rebelMilitaryTraining=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A. |
+| Riflemaster | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=ENGINE_CONTRACT_GAP; hook:EFFECTIVE_WEAPON_SIZE:-=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-018, ECG-019 |  | ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll. |
 | Running Attack | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:runningAttack=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Scion of Dorin | ENGINE_CONTRACT_GAP | conditional-defense-state | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 |
 | Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE | ECG-018 |  |  |
@@ -168,6 +178,7 @@ Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open 
 | Weapon Focus | PARTIALLY_CERTIFIED | selected-choice-weapon-modifier | modifiers:attack.bonus=PARTIALLY_CERTIFIED | ECG-005 |  | general workstream: ECG-005 (same-choice duplicate dedupe) |
 | Wicked Strike | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:wickedStrike=ENGINE_CONTRACT_GAP | ECG-014 |  | owner: HP-D2. |
 | Wilderness Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:wilderness-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-008, ECG-011 |  | V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Wookiee Grip | ENGINE_CONTRACT_GAP | weapon-rule | rules:WEAPON_HANDLING_OVERRIDE:-=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part C (grip/size override input to the wielding authority, with the -2 penalty). |
 | Wrruushi Training | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:wrruushiFortitudeStrike=ENGINE_CONTRACT_GAP; hitRiderRules=ENGINE_CONTRACT_GAP | ECG-014, ECG-016 |  | Owner source verification (Galaxy at War p.28); ECG-014 part B; HP-Q3. Wrruushi Expertise undeclared. |
 | Zero Range | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:zeroRange=PARTIALLY_CERTIFIED | ECG-004 |  | Lane C: ECG-004 non-stacking. Starship-combat exclusion not certified. FOUNDRY_TEST: dialog option + Range Band select in a live world. |
 
@@ -180,7 +191,7 @@ Reviewed feats: **131** of 353 (unreviewed 222); convergence effects: 468. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 468 effect entries; 207 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 168 are named by any test).
+Engine-contract evidence: 468 effect entries; 207 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 181 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 169 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 

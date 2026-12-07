@@ -1921,6 +1921,190 @@
         }
       },
       "nextAction": "Owner source verification (Unknown Regions p.27); ECG-014 part E."
+    },
+    "22d0f64aa8ac99df": {
+      "name": "Riflemaster",
+      "family": "weapon-rule",
+      "effects": {
+        "hook:WEAPON_PROPERTY_OVERRIDE:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-018",
+            "ECG-019"
+          ],
+          "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency (\"with which you are proficient\") is not checked by the middleware."
+        },
+        "hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Duplicate of the certified pack step: on live actors both apply (damageDieStepIncreases 2); the canonical Heavy Blaster Rifle (3d10) still rolls d12 only because the die ladder caps at d12. Latent duplicate, not overwritten (AUD-RQ-FEA-003 representation; ECG-019 part E)."
+        },
+        "hook:EFFECTIVE_WEAPON_SIZE:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Light Repeating Blaster treated as Medium: the effectiveWeaponSize flag is read only by dual-wield-combat-shape-resolver.js; wielding legality (items/weapon-runtime/wielding-size.js) reads weapon records only, so the one-handed/size consequence of \"Medium instead of Large\" is not executed (ECG-019 part C)."
+        },
+        "weaponPropertyRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Pack TREAT_AS_ACCURATE carrier has no reader (duplicate representation of the Blaster Rifle branch; ECG-019 part A). The Blaster Carbine autofire-Brace branch publishes braceAutofireAllowed, which nothing reads (ECG-019 part B)."
+        }
+      },
+      "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
+    },
+    "94023012303ad257": {
+      "name": "Disabler",
+      "family": "weapon-rule",
+      "effects": {
+        "hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Galaxy at War p.23, Ion Grenade branch. The middleware publishes areaTemplateMutations, which nothing reads (no area executor). Accepted as table geometry like the batch-2c area extents.",
+          "workflow": "When you throw an Ion Grenade with which you are proficient, its burst radius is 3 squares instead of 2; the table determines which creatures are in the enlarged burst.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md): area geometry is a table determination; no canvas required"
+        },
+        "hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Inert duplicate of the certified pack step: the middleware writes damageDieSizeSet, which combat-roll-math does not read, so the Ion Pistol is stepped exactly once (tested). Retire or route in the portable-declaration pass (ECG-019 part E)."
+        },
+        "hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Ion Rifle branch: the droid-combat middleware stamps the Accurate quality but, unlike the Riflemaster and Pistoleer middlewares, applies no short-range effect, so nothing changes (tested). Not fixed feat-side: a third copy of the Accurate arithmetic would be a parallel implementation; the requirement is a central Accurate executor (ECG-019 part A)."
+        },
+        "weaponPropertyRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Pack BURST_RADIUS_OVERRIDE carrier has no reader (duplicate representation of the Ion Grenade branch, accepted as MANUAL_RESOLUTION above)."
+        }
+      },
+      "nextAction": "ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll."
+    },
+    "047f06ec480d841f": {
+      "name": "Primitive Warrior",
+      "family": "weapon-rule",
+      "effects": {
+        "conditionNotes": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "note": "Display-only note read by effects/adapters/item-note-adapter.js; it carries no mechanic beyond the certified +1 die. Its rendering can only be verified on a live sheet."
+        }
+      },
+      "nextAction": "Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll."
+    },
+    "99b2114bb2fbc209": {
+      "name": "Mighty Throw",
+      "family": "weapon-rule",
+      "effects": {
+        "rules:RANGE_EXTENSION_NOTE:-": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "The Force Unleashed CG p.33. No reader (advisory note). Range penalties are computed from the range band the player selects in the attack dialog; nothing numeric is missing once the band reflects the extended categories.",
+          "workflow": "Each range category of your thrown weapons (including grenades) is longer by a number of squares equal to your Strength modifier; choose the range band in the attack dialog accordingly.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md): a gap is never retained solely because Foundry cannot verify a circumstance the table can declare; the range band is player-selected in the attack dialog"
+        }
+      },
+      "nextAction": "Canonical accuracy: SUMMARY_PARTIAL. Live Foundry roll."
+    },
+    "b60e581b6c102cfc": {
+      "name": "Long Haft Strike",
+      "family": "weapon-rule",
+      "effects": {
+        "rules:WEAPON_PROPERTY_OVERRIDE:-": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Jedi Academy Training Manual p.23. The declaration's addProperty is unread (tested: no double-weapon flag). The mechanic executes elsewhere: the weapon relation UNLOCKS_DOUBLE_WEAPON_MODE (items/weapon-runtime/condition-policy.js, canonical identity) gives the Lightsaber Pike its double-weapon mode, certified by the weapon workstream (tests/weapon-phase-5d-h-executable-field-closure.test.mjs, tests/weapon-phase-5d-i-b-wielding-activation-threat.test.mjs). The feat declaration should be retired or reworded to the relation (portable-declaration pass). Canonical text is DESCRIPTION_ERROR_CONTAMINATED_WITH_HOMEBREW (canonical accuracy measure); the weapon census names the Long Haft Strike text-scope pair as its one inconsistent relation."
+        }
+      },
+      "nextAction": "Data: retire/realign the unread declaration; canonical text cleanup (homebrew contamination). Mechanic owned by the weapon relation."
+    },
+    "de584ec0aaddcbad": {
+      "name": "Wookiee Grip",
+      "family": "weapon-rule",
+      "effects": {
+        "rules:WEAPON_HANDLING_OVERRIDE:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Galaxy of Intrigue p.29. No reader: neither one-handed wielding of a two-handed weapon nor the printed -2 attack penalty executes (tested: no change). The pack declaration also omits the -2; an unregistered hook copy carries it as advisory. Wielding legality is owned by items/weapon-runtime (ECG-019 part C)."
+        }
+      },
+      "nextAction": "ECG-019 part C (grip/size override input to the wielding authority, with the -2 penalty)."
+    },
+    "84d8866a57381620": {
+      "name": "Dual Weapon Mastery I",
+      "family": "weapon-rule",
+      "effects": {
+        "hook:DUAL_WEAPON_MASTERY_PENALTY:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Core p.84. Behavior correct (tests/weapon-phase-5d-f-multiattack-convergence.test.mjs): scripts/combat/multi-attack.js selects the two-weapon/double-weapon penalty (-5) by feat identity (CapabilityRegistry slug) and gates it on proficiency; the declared level/penalty fields are unread. Correct but not converged (ECG-019 part D; the same class as ECG-002)."
+        },
+        "multiAttackRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D)."
+        }
+      },
+      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
+    },
+    "c7c99a77ebee1c0c": {
+      "name": "Dual Weapon Mastery II",
+      "family": "weapon-rule",
+      "effects": {
+        "hook:DUAL_WEAPON_MASTERY_PENALTY:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Core p.84. Behavior correct (tests/weapon-phase-5d-f-multiattack-convergence.test.mjs): scripts/combat/multi-attack.js selects the two-weapon/double-weapon penalty (-2) by feat identity (CapabilityRegistry slug) and gates it on proficiency; the declared level/penalty fields are unread. Correct but not converged (ECG-019 part D; the same class as ECG-002)."
+        },
+        "multiAttackRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D)."
+        }
+      },
+      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
+    },
+    "ea684defcd3222ca": {
+      "name": "Dual Weapon Mastery III",
+      "family": "weapon-rule",
+      "effects": {
+        "hook:DUAL_WEAPON_MASTERY_PENALTY:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Core p.84. Behavior correct (tests/weapon-phase-5d-f-multiattack-convergence.test.mjs): scripts/combat/multi-attack.js selects the two-weapon/double-weapon penalty (0) by feat identity (CapabilityRegistry slug) and gates it on proficiency; the declared level/penalty fields are unread. Correct but not converged (ECG-019 part D; the same class as ECG-002)."
+        },
+        "multiAttackRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-019"
+          ],
+          "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D)."
+        }
+      },
+      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
     }
   }
 }

@@ -826,26 +826,28 @@
    "byFeatStatus": {
     "CERTIFIED_OFFLINE": 16,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 46,
-    "ENGINE_CONTRACT_GAP": 30,
+    "PARTIALLY_CERTIFIED": 50,
+    "DATA_MIGRATION_REQUIRED": 1,
+    "ENGINE_CONTRACT_GAP": 34,
     "RULES_DECISION_REQUIRED": 19,
     "AUTOMATABLE_NOT_IMPLEMENTED": 1,
     "MANUAL_RESOLUTION": 9,
-    "UNREVIEWED": 225
+    "UNREVIEWED": 216
    },
    "byEffectStatus": {
-    "CERTIFIED_OFFLINE": 26,
+    "CERTIFIED_OFFLINE": 27,
     "CORRECTED_AND_TESTED": 8,
-    "PARTIALLY_CERTIFIED": 42,
-    "DATA_MIGRATION_REQUIRED": 1,
-    "ENGINE_CONTRACT_GAP": 49,
+    "PARTIALLY_CERTIFIED": 45,
+    "DATA_MIGRATION_REQUIRED": 2,
+    "ENGINE_CONTRACT_GAP": 63,
     "RULES_DECISION_REQUIRED": 25,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
-    "MANUAL_RESOLUTION": 18,
-    "UNREVIEWED": 293
+    "FOUNDRY_TEST_REQUIRED": 1,
+    "MANUAL_RESOLUTION": 20,
+    "UNREVIEWED": 271
    },
-   "reviewedFeats": 131,
-   "unreviewedFeats": 222,
+   "reviewedFeats": 140,
+   "unreviewedFeats": 213,
    "effects": 468,
    "openGaps": [
     "ECG-001",
@@ -862,15 +864,18 @@
     "ECG-015",
     "ECG-016",
     "ECG-017",
-    "ECG-018"
+    "ECG-018",
+    "ECG-019"
    ],
    "openRulesQuestions": [
-    "AUD-RQ-FEA-003",
     "AUD-RQ-FEA-004",
-    "AUD-RQ-FEA-006",
-    "AUD-RQ-FEA-007",
     "AUD-RQ-FEA-008",
     "AUD-RQ-FEA-009"
+   ],
+   "resolvedRulesQuestionsReferenced": [
+    "AUD-RQ-FEA-003",
+    "AUD-RQ-FEA-006",
+    "AUD-RQ-FEA-007"
    ],
    "problems": []
   },
@@ -919,7 +924,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 181,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 168
+   "featsWithATestNamingThem": 169
   },
   "paritySplit": {
    "equivalent": 13,
@@ -11274,45 +11279,68 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b3a-weapon-rules.test.mjs",
+      "scope": "PARTIAL: Ion Pistol branch only. The hook's WEAPON_DAMAGE_DIE_SIZE_SET output (damageDieSizeSet) has no reader, so there is no double application. Ion Rifle Accurate is stamped as a quality but its short-range effect never applies (ECG-019 part A). Ion Grenade burst radius 3 is MANUAL_RESOLUTION (area geometry). Proficiency is not checked by the pack rule.",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload",
       "gaps": [],
       "rules": []
      },
      {
       "key": "hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Galaxy at War p.23, Ion Grenade branch. The middleware publishes areaTemplateMutations, which nothing reads (no area executor). Accepted as table geometry like the batch-2c area extents.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you throw an Ion Grenade with which you are proficient, its burst radius is 3 squares instead of 2; the table determines which creatures are in the enlarged burst."
      },
      {
       "key": "hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Inert duplicate of the certified pack step: the middleware writes damageDieSizeSet, which combat-roll-math does not read, so the Ion Pistol is stepped exactly once (tested). Retire or route in the portable-declaration pass (ECG-019 part E).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Ion Rifle branch: the droid-combat middleware stamps the Accurate quality but, unlike the Riflemaster and Pistoleer middlewares, applies no short-range effect, so nothing changes (tested). Not fixed feat-side: a third copy of the Accurate arithmetic would be a parallel implementation; the requirement is a central Accurate executor (ECG-019 part A).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "weaponPropertyRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Pack BURST_RADIUS_OVERRIDE carrier has no reader (duplicate representation of the Ion Grenade branch, accepted as MANUAL_RESOLUTION above).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-019"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    ],
+    "nextAction": "ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll.",
     "problems": []
    },
    "certification": {
@@ -11356,9 +11384,10 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-b3a-weapon-rules.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs",
      "talent-feat-phase3-final-adjudication.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs",
-     "weapon-phase-5d-i-a-core-attack-residuals.test.mjs"
+     "weapon-phase-5d-h-executable-field-closure.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -13327,27 +13356,37 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "hook:DUAL_WEAPON_MASTERY_PENALTY:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.84. Behavior correct (tests/weapon-phase-5d-f-multiattack-convergence.test.mjs): scripts/combat/multi-attack.js selects the two-weapon/double-weapon penalty (-5) by feat identity (CapabilityRegistry slug) and gates it on proficiency; the declared level/penalty fields are unread. Correct but not converged (ECG-019 part D; the same class as ECG-002).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "multiAttackRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-019"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table).",
     "problems": []
    },
    "certification": {
@@ -13497,27 +13536,37 @@
     "evidence": "Core Rulebook: -2 instead of -10 full-attack penalty; implemented name-keyed in scripts/combat/multi-attack.js getDualWeaponPenalty; hook rule DUAL_WEAPON_MASTERY_PENALTY has no reader"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "hook:DUAL_WEAPON_MASTERY_PENALTY:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.84. Behavior correct (tests/weapon-phase-5d-f-multiattack-convergence.test.mjs): scripts/combat/multi-attack.js selects the two-weapon/double-weapon penalty (-2) by feat identity (CapabilityRegistry slug) and gates it on proficiency; the declared level/penalty fields are unread. Correct but not converged (ECG-019 part D; the same class as ECG-002).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "multiAttackRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-019"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table).",
     "problems": []
    },
    "certification": {
@@ -13663,27 +13712,37 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "hook:DUAL_WEAPON_MASTERY_PENALTY:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Core p.84. Behavior correct (tests/weapon-phase-5d-f-multiattack-convergence.test.mjs): scripts/combat/multi-attack.js selects the two-weapon/double-weapon penalty (0) by feat identity (CapabilityRegistry slug) and gates it on proficiency; the declared level/penalty fields are unread. Correct but not converged (ECG-019 part D; the same class as ECG-002).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "multiAttackRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-019"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table).",
     "problems": []
    },
    "certification": {
@@ -26646,13 +26705,15 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "DATA_MIGRATION_REQUIRED",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "rules:WEAPON_PROPERTY_OVERRIDE:-",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "Jedi Academy Training Manual p.23. The declaration's addProperty is unread (tested: no double-weapon flag). The mechanic executes elsewhere: the weapon relation UNLOCKS_DOUBLE_WEAPON_MODE (items/weapon-runtime/condition-policy.js, canonical identity) gives the Lightsaber Pike its double-weapon mode, certified by the weapon workstream (tests/weapon-phase-5d-h-executable-field-closure.test.mjs, tests/weapon-phase-5d-i-b-wielding-activation-threat.test.mjs). The feat declaration should be retired or reworded to the relation (portable-declaration pass). Canonical text is DESCRIPTION_ERROR_CONTAMINATED_WITH_HOMEBREW (canonical accuracy measure); the weapon census names the Long Haft Strike text-scope pair as its one inconsistent relation.",
       "gaps": [],
       "rules": []
      }
@@ -26660,7 +26721,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "Data: retire/realign the unread declaration; canonical text cleanup (homebrew contamination). Mechanic owned by the weapon relation.",
     "problems": []
    },
    "certification": {
@@ -26687,6 +26748,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "_scratch3.mjs",
+     "feat-b3a-weapon-rules.test.mjs",
      "weapon-phase-5d-h-executable-field-closure.test.mjs",
      "weapon-phase-5d-i-b-wielding-activation-threat.test.mjs"
     ],
@@ -28839,27 +28901,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "rules:ATTACK_ABILITY_BONUS:-",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b3a-weapon-rules.test.mjs",
+      "scope": "PARTIAL: attack clause only. The range-category extension is DECLARED_CONTEXT (the player selects the range band in the attack dialog). Certified for a Strength modifier >= +1 (prerequisite Strength 13); a modifier reduced below zero after acquisition is not certified (the resolver adds it as is; same open question class as AUD-RQ-FEA-008/009).",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload",
       "gaps": [],
       "rules": []
      },
      {
       "key": "rules:RANGE_EXTENSION_NOTE:-",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "The Force Unleashed CG p.33. No reader (advisory note). Range penalties are computed from the range band the player selects in the attack dialog; nothing numeric is missing once the band reflects the extended categories.",
       "gaps": [],
-      "rules": []
+      "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
+      "workflow": "Each range category of your thrown weapons (including grenades) is longer by a number of squares equal to your Strength modifier; choose the range band in the attack dialog accordingly."
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    ],
+    "nextAction": "Canonical accuracy: SUMMARY_PARTIAL. Live Foundry roll.",
     "problems": []
    },
    "certification": {
@@ -28885,7 +28956,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-b3a-weapon-rules.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32805,7 +32879,8 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
-     "feat-b2c-attack-option-fields.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-b3a-weapon-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -34249,27 +34324,34 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "rules:WEAPON_DAMAGE_DIE_STEP:-",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "feat-b3a-weapon-rules.test.mjs",
+      "scope": "Canonical text is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (canonical accuracy measure); certified against the canonical rules shape.",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload",
       "gaps": [],
       "rules": []
      },
      {
       "key": "conditionNotes",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "Display-only note read by effects/adapters/item-note-adapter.js; it carries no mechanic beyond the certified +1 die. Its rendering can only be verified on a live sheet.",
       "gaps": [],
       "rules": []
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    ],
+    "nextAction": "Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll.",
     "problems": []
    },
    "certification": {
@@ -34297,6 +34379,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-b3a-weapon-rules.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs",
      "weapon-phase-5d-h-executable-field-closure.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -37237,45 +37321,70 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "PARTIALLY_CERTIFIED",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
-      "status": "UNREVIEWED",
+      "status": "PARTIALLY_CERTIFIED",
+      "evidence": "feat-b3a-weapon-rules.test.mjs",
+      "scope": "PARTIAL: Heavy Blaster Rifle branch only. Live actors also carry a hook-appended duplicate step (riflemaster-normalization-hooks.js); the canonical 3d10 result is still d12 only because the die ladder caps at d12 (latent duplicate, ECG-019 part E). Blaster Rifle Accurate executes through the riflemaster middleware (ECG-018 part B / ECG-019 part A); Blaster Carbine brace and Light Repeating Blaster size publish flags without a certified consumer (ECG-019 parts B/C).",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload",
       "gaps": [],
       "rules": []
      },
      {
       "key": "hook:WEAPON_PROPERTY_OVERRIDE:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy at War p.25, Blaster Rifle branch. Behavior correct offline (tests/feat-b3a-weapon-rules.test.mjs): the riflemaster middleware stamps Accurate and applies its short-range effect itself (+2 offsets the short-range -2); the declaration's property field only sets a resolver flag. Accurate has no central executor (ECG-019 part A); middleware execution, not the declaration (ECG-018 part B class). Proficiency (\"with which you are proficient\") is not checked by the middleware.",
+      "gaps": [
+       "ECG-018",
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Duplicate of the certified pack step: on live actors both apply (damageDieStepIncreases 2); the canonical Heavy Blaster Rifle (3d10) still rolls d12 only because the die ladder caps at d12. Latent duplicate, not overwritten (AUD-RQ-FEA-003 representation; ECG-019 part E).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "hook:EFFECTIVE_WEAPON_SIZE:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Light Repeating Blaster treated as Medium: the effectiveWeaponSize flag is read only by dual-wield-combat-shape-resolver.js; wielding legality (items/weapon-runtime/wielding-size.js) reads weapon records only, so the one-handed/size consequence of \"Medium instead of Large\" is not executed (ECG-019 part C).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      },
      {
       "key": "weaponPropertyRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Pack TREAT_AS_ACCURATE carrier has no reader (duplicate representation of the Blaster Rifle branch; ECG-019 part A). The Blaster Carbine autofire-Brace branch publishes braceAutofireAllowed, which nothing reads (ECG-019 part B).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-018",
+     "ECG-019"
+    ],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    ],
+    "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll.",
     "problems": []
    },
    "certification": {
@@ -37305,8 +37414,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs",
-     "weapon-phase-5d-i-a-core-attack-residuals.test.mjs"
+     "feat-b3a-weapon-rules.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs",
+     "weapon-phase-5d-h-executable-field-closure.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -47048,9 +47158,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
+     "feat-b3a-weapon-rules.test.mjs",
      "feat-m1c-skill-family.test.mjs",
-     "feat-tags-semantic-authority.test.mjs",
-     "species-conditional-feat-requirements.test.mjs"
+     "feat-tags-semantic-authority.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -50042,21 +50152,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "weapon-rule",
     "effects": [
      {
       "key": "rules:WEAPON_HANDLING_OVERRIDE:-",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy of Intrigue p.29. No reader: neither one-handed wielding of a two-handed weapon nor the printed -2 attack penalty executes (tested: no change). The pack declaration also omits the -2; an unregistered hook copy carries it as advisory. Wielding legality is owned by items/weapon-runtime (ECG-019 part C).",
+      "gaps": [
+       "ECG-019"
+      ],
       "rules": []
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-019"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "ECG-019 part C (grip/size override input to the wielding authority, with the -2 penalty).",
     "problems": []
    },
    "certification": {
@@ -50085,7 +50201,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "feat-b3a-weapon-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

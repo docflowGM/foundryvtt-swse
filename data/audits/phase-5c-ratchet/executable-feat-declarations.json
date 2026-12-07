@@ -1223,6 +1223,70 @@
       "certifiedIn": "B2c",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "declaration of the not-yet-acted target (blocked by ECG-018 part A); chat roll in a live world with the pistoleer middleware registered"
+    },
+    {
+      "feat": "Riflemaster",
+      "canonicalId": "22d0f64aa8ac99df",
+      "carrier": "rules",
+      "selector": {
+        "type": "WEAPON_DAMAGE_DIE_SIZE_STEP"
+      },
+      "contract": "weapon.rule",
+      "consumer": "weapon.rule",
+      "expected": "Heavy Blaster Rifle damage dice d10 -> d12 (a die-size step, not an extra die); other rifles untouched (Galaxy at War p.25)",
+      "scope": "PARTIAL: Heavy Blaster Rifle branch only. Live actors also carry a hook-appended duplicate step (riflemaster-normalization-hooks.js); the canonical 3d10 result is still d12 only because the die ladder caps at d12 (latent duplicate, ECG-019 part E). Blaster Rifle Accurate executes through the riflemaster middleware (ECG-018 part B / ECG-019 part A); Blaster Carbine brace and Light Repeating Blaster size publish flags without a certified consumer (ECG-019 parts B/C).",
+      "test": "feat-b3a-weapon-rules.test.mjs",
+      "certifiedIn": "B3a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Disabler",
+      "canonicalId": "94023012303ad257",
+      "carrier": "rules",
+      "selector": {
+        "type": "WEAPON_DAMAGE_DIE_SIZE_STEP"
+      },
+      "contract": "weapon.rule",
+      "consumer": "weapon.rule",
+      "expected": "Ion Pistol damage dice d6 -> d8 (a die-size step, applied once on live actors) (Galaxy at War p.23)",
+      "scope": "PARTIAL: Ion Pistol branch only. The hook's WEAPON_DAMAGE_DIE_SIZE_SET output (damageDieSizeSet) has no reader, so there is no double application. Ion Rifle Accurate is stamped as a quality but its short-range effect never applies (ECG-019 part A). Ion Grenade burst radius 3 is MANUAL_RESOLUTION (area geometry). Proficiency is not checked by the pack rule.",
+      "test": "feat-b3a-weapon-rules.test.mjs",
+      "certifiedIn": "B3a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Primitive Warrior",
+      "canonicalId": "047f06ec480d841f",
+      "carrier": "rules",
+      "selector": {
+        "type": "WEAPON_DAMAGE_DIE_STEP"
+      },
+      "contract": "weapon.rule",
+      "consumer": "weapon.rule",
+      "expected": "+1 weapon damage die with Simple Weapons (Melee); no change with other melee weapons (Rebellion Era Campaign Guide p.34)",
+      "scope": "Canonical text is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (canonical accuracy measure); certified against the canonical rules shape.",
+      "test": "feat-b3a-weapon-rules.test.mjs",
+      "certifiedIn": "B3a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
+    },
+    {
+      "feat": "Mighty Throw",
+      "canonicalId": "99b2114bb2fbc209",
+      "carrier": "rules",
+      "selector": {
+        "type": "ATTACK_ABILITY_BONUS"
+      },
+      "contract": "weapon.rule",
+      "consumer": "weapon.rule",
+      "expected": "Strength modifier added (in addition to Dexterity) to ranged attacks with thrown weapons and grenades; not with other ranged weapons (The Force Unleashed CG p.33)",
+      "scope": "PARTIAL: attack clause only. The range-category extension is DECLARED_CONTEXT (the player selects the range band in the attack dialog). Certified for a Strength modifier >= +1 (prerequisite Strength 13); a modifier reduced below zero after acquisition is not certified (the resolver adds it as is; same open question class as AUD-RQ-FEA-008/009).",
+      "test": "feat-b3a-weapon-rules.test.mjs",
+      "certifiedIn": "B3a",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "foundryTestRequired": "Foundry: chat attack/damage roll in a live world with the canonical weapon; acquisition paths; actor reload"
     }
   ]
 }

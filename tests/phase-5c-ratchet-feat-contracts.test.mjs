@@ -42,6 +42,15 @@ has(V.validateDeclaration(C, 'modifiers', { ...base, damageBonusFormula: 'BAB' }
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, damageAbilityBonus: { ability: 'str', bonusType: 'x' } }), /damageAbilityBonus.bonusType" is not read/);
   // defenseModifier is an object spread by the resolver (forwarded only: ECG-016 part A), not a number.
   for (const n of ['Sniper Shot', 'Tool Frenzy', 'Rebel Military Training']) assert.deepEqual(V.validateDeclaration(C, 'ATTACK_OPTION', rec(n).rules.find((r) => r.type === 'ATTACK_OPTION')), [], `${n} defenseModifier object conforms`);
+  // weapon.rule: typed weapon rules read by collectWeaponRuleModifiers (read-set parsed per case from the resolver source).
+  for (const [n, t] of [['Riflemaster', 'WEAPON_DAMAGE_DIE_SIZE_STEP'], ['Disabler', 'WEAPON_DAMAGE_DIE_SIZE_STEP'], ['Primitive Warrior', 'WEAPON_DAMAGE_DIE_STEP'], ['Mighty Throw', 'ATTACK_ABILITY_BONUS']]) assert.deepEqual(V.validateDeclaration(C, 'weapon.rule', rec(n).rules.find((r) => r.type === t)), [], `${n} ${t} conforms to weapon.rule`);
+  const wr = { type: 'WEAPON_DAMAGE_DIE_STEP', value: 1, weaponGroups: ['simple'] };
+  has(V.validateDeclaration(C, 'weapon.rule', { ...wr, type: 'WEAPON_PROPERTY_OVERRIDE' }), /not a certifiable numeric weapon rule/);
+  has(V.validateDeclaration(C, 'weapon.rule', { ...wr, addProperty: 'double-weapon' }), /unsupported executable field "addProperty"/);
+  has(V.validateDeclaration(C, 'weapon.rule', { ...wr, value: 0 }), /finite non-zero value/);
+  has(V.validateDeclaration(C, 'weapon.rule', { type: 'WEAPON_DAMAGE_DIE_STEP', value: 1 }), /declares no weapon scope/);
+  has(V.validateDeclaration(C, 'weapon.rule', { type: 'ATTACK_ABILITY_BONUS', ability: 'luck', weaponGroups: ['thrown'] }), /"ability" "luck" is not an ability key/);
+  has(V.validateDeclaration(C, 'weapon.rule', { ...wr, weaponGroups: [3] }), /must be a string or an array of strings/);
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: -5 }), /defenseModifier" must be an object/);
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: { type: 'dodge', value: 2 } }), /defenseModifier.target" must be a non-empty string/);
   has(V.validateDeclaration(C, 'ATTACK_OPTION', { ...opt, defenseModifier: { target: 'defense.reflex', value: 'two' } }), /defenseModifier.value" must be a finite number/);

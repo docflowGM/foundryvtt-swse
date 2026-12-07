@@ -92,6 +92,24 @@ export async function loadContracts() {
   };
   if (!/static getSkillCheckBonuses[\s\S]*?this\.buildTeamFeatBonuses\(/.test(skillSrc)) throw new Error('getSkillCheckBonuses no longer appends buildTeamFeatBonuses (skill.teamBonus contract source moved?)');
   if (!/rule\?\.type !== 'TEAM_FEAT_SKILL_BONUS'/.test(functionBody(skillSrc, 'collectTeamFeatSkillRules', 'static ') ?? '')) throw new Error('collectTeamFeatSkillRules no longer selects TEAM_FEAT_SKILL_BONUS');
+  // Weapon rules (abilityMeta.rules typed weapon rules): CombatOptionResolver.collectWeaponRuleModifiers switches on rule.type; each case
+  // that gates on ruleAppliesToWeapon(rule, ...) also reads that function's weapon-scope fields. Read-set per type = the case body's rule.*
+  // reads (+ the scope fields when gated). Only the numeric damage/attack outputs are certifiable here: flag-only cases (property, brace,
+  // effective size) publish flags whose downstream consumers are proven separately or not at all (ECG-019).
+  const weaponCollect = functionBody(resolver, 'collectWeaponRuleModifiers');
+  const weaponApplies = functionBody(resolver, 'ruleAppliesToWeapon');
+  if (!weaponCollect || !weaponApplies) throw new Error('collectWeaponRuleModifiers / ruleAppliesToWeapon not found in combat-option-resolver.js (weapon.rule contract source moved?)');
+  const weaponScopeFields = [...new Set([...weaponApplies.matchAll(/\brule\.(\w+)/g)].map((m) => m[1]))].sort();
+  const weaponRuleTypes = {};
+  const segs = weaponCollect.split(/case "([A-Z_]+)":/);
+  for (let i = 1; i < segs.length; i += 2) {
+    const body = segs[i + 1].split(/\bdefault:/)[0];
+    const gated = /ruleAppliesToWeapon\(rule\b/.test(body);
+    weaponRuleTypes[segs[i]] = { gated, fields: [...new Set([...[...body.matchAll(/\brule\.(\w+)/g)].map((m) => m[1]), ...(gated ? weaponScopeFields : [])])].sort() };
+  }
+  // Certifiable weapon-rule outputs: those combat-roll-math folds into the attack total / damage formula.
+  const WEAPON_RULE_NUMERIC = ['WEAPON_DAMAGE_DIE_STEP', 'WEAPON_DAMAGE_DIE_SIZE_STEP', 'ATTACK_ABILITY_BONUS', 'WEAPON_ATTACK_BONUS', 'WEAPON_DAMAGE_BONUS'];
+  for (const t of WEAPON_RULE_NUMERIC) if (!weaponRuleTypes[t]?.gated) throw new Error(`weapon rule ${t} is no longer a weapon-scoped case of collectWeaponRuleModifiers`);
   const types = await import(pathToFileURL(path.join(ROOT, 'scripts/engine/effects/modifiers/ModifierTypes.js')).href);
   return {
     sources: { resolver: 'scripts/engine/combat/combat-option-resolver.js', rage: 'scripts/engine/species/rage-engine.js', types: 'scripts/engine/effects/modifiers/ModifierTypes.js' },
@@ -108,6 +126,8 @@ export async function loadContracts() {
     rageFields,
     resourceReadSets,
     skillContracts,
+    weaponRuleTypes,
+    weaponRuleNumeric: WEAPON_RULE_NUMERIC,
     consumers: {
       'skill.checkBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses (abilityMeta.skillCheckBonuses)',
       'skill.reroll': 'scripts/rolls/skills.js buildRerollChatOptions <- SkillFeatResolver.getSkillRerollOptions (abilityMeta.skillRerolls)',
@@ -121,7 +141,8 @@ export async function loadContracts() {
       'modifiers.engine': 'PassiveAdapter.handleModifier -> ModifierEngine._getPassiveModifiers / DefenseCalculator / DerivedCalculator',
       'modifiers.defenseState': 'DefenseCalculator._getDefenseSourceProfile (PASSIVE/STATE defense modifiers) -> _sumPassiveStateDefenseModifiers (totals; dodge stripped when flat-footed)',
       ATTACK_OPTION: 'CombatOptionResolver._getAvailableAttackOptionsBase -> hydrateOption -> _collectAttackModifiersBase',
-      RAGE: 'RageEngine (rage-engine.js)'
+      RAGE: 'RageEngine (rage-engine.js)',
+      'weapon.rule': 'CombatOptionResolver.collectWeaponRuleModifiers (weapon-scoped by ruleAppliesToWeapon) -> combat-roll-math resolveAttackBonus / resolveDamageComposition'
     }
   };
 }
@@ -193,6 +214,15 @@ export function validateDeclaration(C, contract, decl) {
     const allowed = new Set([...C.rageFields, ...DISPLAY_FIELDS]);
     for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by RageEngine)`);
     if ('value' in decl && !isNum(decl.value)) problems.push('rule.value must be a finite number');
+  } else if (contract === 'weapon.rule') {
+    const wr = C.weaponRuleTypes[decl.type];
+    if (!wr || !C.weaponRuleNumeric.includes(decl.type)) return [`rule.type "${decl.type}" is not a certifiable numeric weapon rule (${C.weaponRuleNumeric.join('/')})`];
+    const allowed = new Set([...wr.fields, 'type', ...DISPLAY_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by collectWeaponRuleModifiers for ${decl.type})`);
+    if (decl.type === 'ATTACK_ABILITY_BONUS') { if (!ABILITY_KEYS.includes(String(decl.ability ?? 'str').toLowerCase().slice(0, 3))) problems.push(`field "ability" "${decl.ability}" is not an ability key`); }
+    else { const v = decl.value ?? decl.steps ?? decl.bonus; if (!isNum(v) || v === 0) problems.push('weapon rule needs a finite non-zero value'); }
+    for (const f of ['weaponGroups', 'groups', 'requiresWeaponGroups', 'requiresWeaponText', 'weaponText']) if (decl[f] !== undefined && !(Array.isArray(decl[f]) ? decl[f].every((x) => typeof x === 'string' && x) : typeof decl[f] === 'string' && decl[f])) problems.push(`field "${f}" must be a string or an array of strings`);
+    if (!['weaponGroups', 'groups', 'requiresWeaponGroups', 'requiresWeaponText', 'weaponText', 'selectedChoice'].some((f) => decl[f] !== undefined)) problems.push('weapon rule declares no weapon scope (it would apply to every weapon)');
   } else if (contract.startsWith('skill.')) {
     const sc = C.skillContracts[contract];
     if (!sc) return [`unknown skill contract "${contract}"`];
