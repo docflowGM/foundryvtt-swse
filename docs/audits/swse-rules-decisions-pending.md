@@ -5033,3 +5033,12 @@ action-economy implications be checked before this becomes an implementation rul
   6. record table adjudication separately from missing code.
 - **Prohibited:** broad data rewrites, new or temporary equipment authorities, name-keyed exceptions, and unauthorized migrations.
   Non-equipment feats are not delayed for equipment work.
+
+### Phase 1 equipment compatibility — owner questions raised (2026-12-07; all entries above preserved unchanged)
+- **Findings matrix:** `docs/audits/feat-equipment-compatibility-phase1.md`, frozen at `03a07715e`. No COMPLETE status changed. New engine
+  gaps ECG-023 (legacy weapon text fallback) and ECG-024 (no armor or wielding-only option predicate).
+- **HP-Q5 (open):** may "proficient with the weapon used" be a player/GM-checked use condition? Details are in the engine-gap document.
+  **Recommended ruling:** none.
+- **K'thri Training, light/no armor (confirmation requested):** recorded as MANUAL_CONTEXT_ACCEPTED under the owner's K'thri HP-Q4 decision
+  (completion through player/GM tracking). The option makes no armor claim (pinned by test). If the owner does not consider HP-Q4 to cover
+  the armor clause, K'thri returns to PARTIAL pending ECG-024.

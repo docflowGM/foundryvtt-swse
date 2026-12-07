@@ -1111,3 +1111,53 @@ inventing one would be designing the contract. Specs follow the contract the gen
   - **Needed:** gate the branch on the attack context. This is a one-line change in a protected file, so the general workstream owns it.
 - **Not part of this gap:** an "encounter" is a started combat. Outside the tracker, the protection is applied by the player or GM.
 - **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED.
+
+## ECG-023 — Legacy weapon items: the text fallback over-matches identity-keyed feat gates (Phase 1 equipment audit) (registered 2026-12-07)
+- **Authority:** `weaponMatchesText` / `weaponMatchesGroup` in `scripts/engine/combat/weapon-target-gate-classifiers.js` (protected). For a
+  weapon with a canonical identity, both use the selected form's structured descriptor, and that matching is exact (probe and
+  `tests/feat-phase1-equipment-compatibility.test.mjs`). For a legacy embedded item with no canonical identity, they fall back to
+  substring matching on the item's name and text.
+- **Defect (legacy items only):**
+  - A legacy "Heavy Blaster Pistol" satisfies Pistoleer's `blaster pistol` gate, so it is treated as accurate. That benefit belongs to the
+    blaster pistol only.
+  - A legacy "Heavy Blaster Rifle" satisfies Riflemaster's `blaster-rifle` gate.
+  - A legacy "Heavy Ion Pistol" satisfies Disabler's `ion-pistol` step.
+  - A legacy grenade whose text lacks "thrown" fails Anointed Hunter's `thrown` gate. (Canonical grenades carry the thrown descriptor.)
+- **Pinned:** the Pistoleer case is pinned as a known defect in `tests/feat-phase1-equipment-compatibility.test.mjs`.
+- **Not part of this gap:** canonical weapons, which are correct. Feat statuses are unchanged (Pistoleer, Riflemaster, Disabler, Sport
+  Hunter and Anointed Hunter are PARTIAL already).
+- **Remedy options (for the general workstream; not chosen here):**
+  - stamp canonical identities on legacy embedded items through the existing weapon-reference migration; or
+  - make the legacy fallback token-exact.
+  - No name-keyed feat exception and no new resolver.
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED.
+
+## ECG-024 — Attack options cannot express armor or "wielding only" equipment conditions (Phase 1 equipment audit) (registered 2026-12-07)
+- **Authority:** `optionAllowedForWeapon` in `scripts/engine/combat/combat-option-resolver.js` (protected). It gates on the attacking
+  weapon and the attack context only.
+- **Evidence:**
+  - No predicate reads the actor's armor. The V2 armor authority exists (`resolveArmorUsageEffects(actor).bodyArmor.armorType`, which reads
+    `resolveArmorData` and `isArmorItemEquipped` and covers legacy equip shapes; tested for no, light, medium and heavy armor and for carried
+    armor that is not equipped).
+  - No predicate reads the other wielded items (the `engine/equipment` state and grip readers).
+  - The only armor declarations — `armorRequirement` in the unregistered `unarmed-style-feat-normalization-hooks.js`, and Wrruushi's
+    `armorLimit` — have no reader (grep 2026-12-07).
+- **Affected reviewed feats:**
+  - armor: K'thri (light or no armor; accepted as table-tracked — see the report), Stava and Wrruushi (light or no armor);
+  - "wielding only": Flurry (only light weapons or lightsabers; the gate checks the attacking weapon only, an INTEGRATION_DEFECT for that
+    clause) and Sniper Shot (only proficient weapons);
+  - grip: Wookiee Grip (two-handed weapon in one hand) and Power Attack (two-handed doubling, ECG-001).
+- **Needed (general workstream):** an option predicate that consumes the existing armor authority and equipment-state readers. No new
+  equipment authority and no temporary resolver.
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED.
+
+## Owner proposal HP-Q5 — "proficient with the weapon used" as a table-checked use condition (Phase 1; awaiting owner designation, not self-approved)
+- **Evidence:** many reviewed attack options print "proficient with the weapon used" as a use condition:
+  - Critical Strike, Rapid Shot, Rapid Strike, Triple Crit, Droid Hunter, Aiming Accuracy, Bantha Herder, Flood of Fire, Forceful Blast,
+    Staggering Attack, Artillery Shot and Sniper Shot.
+  - The attack-option authority does not gate on proficiency. The attack authority still applies the non-proficiency penalty to the roll.
+  - `weapon-runtime/proficiency-resolver.js` could answer the question, but no option predicate consumes it.
+- **Question:** may this condition be player/GM-checked (like the HP-Q3 usage limits), with the option's summary stating it? Or is a gate
+  required before these feats can complete?
+- **Impact:** none of the affected feats is COMPLETE today, so no status changes either way.
+- **Status:** awaiting owner designation.

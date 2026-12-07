@@ -4196,7 +4196,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12227,9 +12228,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b3a-weapon-rules.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs"
+     "talent-feat-phase3-final-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -27178,6 +27179,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -33990,7 +33992,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -35478,7 +35481,8 @@
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
      "feat-b2c-attack-option-fields.test.mjs",
-     "feat-b3a-weapon-rules.test.mjs"
+     "feat-b3a-weapon-rules.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -40424,8 +40428,8 @@
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs"
+     "feat-phase1-equipment-compatibility.test.mjs",
+     "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -44706,7 +44710,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
-     "feat-manual-resolution-standards.test.mjs"
+     "feat-manual-resolution-standards.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -47340,7 +47345,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -54763,7 +54769,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
-     "feat-b2b-on-hit-attack-options.test.mjs"
+     "feat-b2b-on-hit-attack-options.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

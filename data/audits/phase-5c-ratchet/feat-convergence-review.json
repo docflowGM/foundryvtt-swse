@@ -21,7 +21,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): grenade or grenadelike weapon -> INTEGRATED"
     },
     "c973e43c85382068": {
       "name": "Autofire Assault",
@@ -42,7 +43,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): autofire weapon; Weapon Focus weapon -> INTEGRATED"
     },
     "fbd561777651635e": {
       "name": "Autofire Sweep",
@@ -63,7 +65,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): autofire weapon; Weapon Focus weapon -> INTEGRATED"
     },
     "0d4d7c147c48cdab": {
       "name": "Burst Fire",
@@ -77,11 +80,13 @@
           "note": "alone matches print; combined extra dice must take only the greatest (AUD-RQ-FEA-005 ruled); AUD-RQ-FEA-003 source-verification fields still listed"
         }
       },
-      "nextAction": "general workstream: ECG-004"
+      "nextAction": "general workstream: ECG-004",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): autofire-capable ranged weapon -> INTEGRATED; -10 with non-vehicle weapons when Str < 13 -> DEFERRED_DEPENDENCY (feat review (BLOCKED for other reasons))"
     },
     "62fdf44c56b24507": {
       "name": "Careful Shot",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "c120ef1fe27225af": {
       "name": "Controlled Rage",
@@ -100,7 +105,8 @@
           ]
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-004"
+      "nextAction": "owner: AUD-RQ-FEA-004",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "d9ecf143e6a9f889": {
       "name": "Critical Strike",
@@ -121,7 +127,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee weapon with Weapon Focus -> INTEGRATED; proficient with the melee weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "6e47c132fbedde08": {
       "name": "Deadeye",
@@ -135,7 +142,8 @@
           "note": "alone matches print; combined extra dice must take only the greatest (AUD-RQ-FEA-005 ruled); AUD-RQ-FEA-003 source-verification fields still listed"
         }
       },
-      "nextAction": "general workstream: ECG-004"
+      "nextAction": "general workstream: ECG-004",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack -> INTEGRATED"
     },
     "6fb0f56dd9b9b75c": {
       "name": "Deadly Sniper",
@@ -156,7 +164,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "9244159a233a101a": {
       "name": "Dreadful Rage",
@@ -177,14 +186,16 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 (hook value 5 source verification); duplicate rule is harmless (engine takes max)"
+      "nextAction": "owner: AUD-RQ-FEA-003 (hook value 5 source verification); duplicate rule is harmless (engine takes max)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attacks/damage while raging -> DEFERRED_DEPENDENCY (trace when the rules decision is made)"
     },
     "c01f64239af7705d": {
       "name": "Extra Rage",
       "family": "resource-rage",
       "corrected": [
         "rules:RAGE_USES_BONUS:-"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "4e57ee834c301ad8": {
       "name": "Extra Second Wind",
@@ -197,7 +208,8 @@
           ]
         }
       },
-      "nextAction": "general workstream: ECG-006 (approved 2026-12-05)"
+      "nextAction": "general workstream: ECG-006 (approved 2026-12-05)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0536f81eff886234": {
       "name": "Flurry",
@@ -218,14 +230,16 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): while wielding ONLY light weapons or lightsabers -> INTEGRATION_DEFECT (ECG-024 (occupancy); feat RULES_DECISION_REQUIRED)"
     },
     "53444cc061d81627": {
       "name": "Force Boon",
       "family": "resource-force-points",
       "corrected": [
         "resourceRules.forcePoints:MAX_BONUS"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "8a5cb28f625d6f02": {
       "name": "Great Cleave",
@@ -246,7 +260,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "ccc7a6e191e811a4": {
       "name": "Hobbling Strike",
@@ -267,7 +282,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0166fcdddc548545": {
       "name": "Improved Charge",
@@ -288,11 +304,13 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "f8e2a30390d870e7": {
       "name": "Improved Defenses",
-      "family": "passive-defense-modifier"
+      "family": "passive-defense-modifier",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "cb6aea7e256e4c8c": {
       "name": "Improved Rapid Strike",
@@ -313,7 +331,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): light melee weapon or lightsaber -> INTEGRATED"
     },
     "92f927c92ded9fcf": {
       "name": "Martial Arts I",
@@ -327,7 +346,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer"
+      "nextAction": "owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed damage die step -> INTEGRATED"
     },
     "5bedd71f0eead6b9": {
       "name": "Martial Arts II",
@@ -341,7 +361,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer"
+      "nextAction": "owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed damage die step -> INTEGRATED"
     },
     "97dbebe63aa6af79": {
       "name": "Martial Arts III",
@@ -355,7 +376,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer"
+      "nextAction": "owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed damage die step -> INTEGRATED"
     },
     "dd2c0e394cdf08ba": {
       "name": "Mighty Swing",
@@ -369,7 +391,8 @@
           "note": "alone matches print; combined extra dice must take only the greatest (AUD-RQ-FEA-005 ruled); AUD-RQ-FEA-003 source-verification fields still listed"
         }
       },
-      "nextAction": "general workstream: ECG-004"
+      "nextAction": "general workstream: ECG-004",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack -> INTEGRATED"
     },
     "cf278001c780f3f9": {
       "name": "Momentum Strike",
@@ -390,7 +413,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack -> INTEGRATED; riding a beast or speeder bike -> NOT_APPLICABLE"
     },
     "7df64382f1a0a892": {
       "name": "Overwhelming Attack",
@@ -411,7 +435,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "05459ac4d439f229": {
       "name": "Point-Blank Shot",
@@ -428,7 +453,8 @@
           "note": "typed attack contribution has no sanctioned reader; attack +1 still name-keyed (approved in principle, gated)"
         }
       },
-      "nextAction": "general workstream: ECG-002"
+      "nextAction": "general workstream: ECG-002",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "3f76464c43c73f84": {
       "name": "Power Attack",
@@ -442,7 +468,8 @@
           "note": "cap = BAB approved; slider bound needs the ATTACK_OPTION contract extension"
         }
       },
-      "nextAction": "general workstream: ECG-001"
+      "nextAction": "general workstream: ECG-001",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack -> INTEGRATED; two-handed weapon or one-handed weapon in two hands: double damage -> DEFERRED_DEPENDENCY (ECG-001 (existing))"
     },
     "935212056c7968c8": {
       "name": "Power Blast",
@@ -463,11 +490,13 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged, not area -> INTEGRATED; Str < 13 penalty with non-vehicle weapons -> DEFERRED_DEPENDENCY (feat review (BLOCKED))"
     },
     "e73873cdc77a6451": {
       "name": "Powerful Charge",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack while charging -> INTEGRATED"
     },
     "94b8751efb03536a": {
       "name": "Rapid Shot",
@@ -481,7 +510,8 @@
           "note": "alone matches print; combined extra dice must take only the greatest (AUD-RQ-FEA-005 ruled); AUD-RQ-FEA-003 source-verification fields still listed"
         }
       },
-      "nextAction": "general workstream: ECG-004"
+      "nextAction": "general workstream: ECG-004",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack -> INTEGRATED; proficient ranged weapon -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "ccb33e58342499a3": {
       "name": "Rapid Strike",
@@ -495,7 +525,8 @@
           "note": "alone matches print; combined extra dice must take only the greatest (AUD-RQ-FEA-005 ruled); AUD-RQ-FEA-003 source-verification fields still listed"
         }
       },
-      "nextAction": "general workstream: ECG-004"
+      "nextAction": "general workstream: ECG-004",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack -> INTEGRATED; proficient melee weapon; Dex < 13 penalty with non-light weapons -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "4d6a68d553fb0449": {
       "name": "Running Attack",
@@ -516,7 +547,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): any melee or ranged weapon attack -> NOT_APPLICABLE"
     },
     "08a15012d82f0d16": {
       "name": "Scion of Dorin",
@@ -531,12 +563,14 @@
           "note": "+5 only vs natural hazards verified; species type needs ECG-003"
         }
       },
-      "nextAction": "general workstream: ECG-003"
+      "nextAction": "general workstream: ECG-003",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "71892687abbed346": {
       "name": "Strong in the Force",
       "family": "resource-force-points",
-      "nextAction": "audit Force Point spend consumers for the attack/skill/ability context before adding a die-size gate"
+      "nextAction": "audit Force Point spend consumers for the attack/skill/ability context before adding a die-size gate",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "9c904590c02fb30a": {
       "name": "Targeted Area",
@@ -557,7 +591,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "e97cc5c5128a55ce": {
       "name": "Thick Skin",
@@ -572,14 +607,16 @@
           "note": "+2 Fortitude value and target verified; the species bonus type needs ECG-003"
         }
       },
-      "nextAction": "general workstream: ECG-003 (species ModifierType)"
+      "nextAction": "general workstream: ECG-003 (species ModifierType)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "11db29efd899c438": {
       "name": "Toughness",
       "family": "resource-hit-points",
       "corrected": [
         "resourceRules.hitPoints:MAX_BONUS_PER_LEVEL"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "3d4a4e93ced26712": {
       "name": "Triple Crit",
@@ -600,7 +637,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): selected weapon (incl. unarmed) -> INTEGRATED; proficient with chosen weapon -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "252b67d6e31c377e": {
       "name": "Weapon Finesse",
@@ -621,7 +659,8 @@
           "note": "pack vs hook representation differs in mechanics or needs source verification (docs/audits/feat-normalization-owner-decisions.md)"
         }
       },
-      "nextAction": "owner: AUD-RQ-FEA-003 residual decision"
+      "nextAction": "owner: AUD-RQ-FEA-003 residual decision",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): light melee weapon or lightsaber -> INTEGRATED"
     },
     "c41814601364b643": {
       "name": "Weapon Focus",
@@ -634,7 +673,8 @@
           ]
         }
       },
-      "nextAction": "general workstream: ECG-005 (same-choice duplicate dedupe)"
+      "nextAction": "general workstream: ECG-005 (same-choice duplicate dedupe)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): selected exotic weapon or group (incl. unarmed/grapple) -> INTEGRATED"
     },
     "0053d97632b02e4a": {
       "name": "Wary Sentries",
@@ -657,7 +697,8 @@
           "gaps": [],
           "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0e9aa3d941f4eb80": {
       "name": "Mounted Regiment",
@@ -680,7 +721,8 @@
           "gaps": [],
           "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "125c328c4573890a": {
       "name": "Ascension Specialists",
@@ -698,7 +740,8 @@
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
           "note": "Deterministic (climb at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "18779d9a72b47a12": {
       "name": "Technical Experts",
@@ -719,7 +762,8 @@
           ],
           "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "1d27dfb8ce491836": {
       "name": "Medical Team",
@@ -740,7 +784,8 @@
           ],
           "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (Medical Team: +4 extra HP on the declared aided Treat Injury healing, distinct from any check bonus) (V2 Skill Engine R-11). Deterministic (+4 extra HP restored when aiding an ally with the feat on Treat Injury). Blocked like the Aid Another overrides: no Aid Another execution path (ECG-011), and no aid-to-healing link."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "55483fd350b3ba28": {
       "name": "Aquatic Specialists",
@@ -758,7 +803,8 @@
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
           "note": "Deterministic (swim at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "72183c573d1cc44e": {
       "name": "Unhindered Approach",
@@ -776,7 +822,8 @@
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
           "note": "Deterministic (+1 square to total jump distance). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "752b00692fa5376b": {
       "name": "Nimble Team",
@@ -794,7 +841,8 @@
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
           "note": "Deterministic (tumble 1 extra square). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "75daa55c22ffed5e": {
       "name": "Covert Operatives",
@@ -816,7 +864,8 @@
           "note": "ECG-010 retained for this part only, as a V2 Skill Engine requirement. HP-Q2 decided 2026-12-07: the Skill Engine accepts a declared Stealth movement circumstance and applies the published movement penalty and this -2 reduction (Skill Engine TODO §11.1). Not implemented in the legacy SkillFeatResolver.",
           "adjudication": "DECLARED_CONTEXT"
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "77c897590b4000f6": {
       "name": "Slicer Team",
@@ -837,7 +886,8 @@
           ],
           "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "b1970c18996d44dd": {
       "name": "Unified Squadron",
@@ -860,7 +910,8 @@
           "gaps": [],
           "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): vehicles piloted by allies -> NOT_APPLICABLE"
     },
     "b648515a5e8dd612": {
       "name": "Tireless Squad",
@@ -881,7 +932,8 @@
           ],
           "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "daf0594fbb48e61e": {
       "name": "Wilderness Specialists",
@@ -902,46 +954,55 @@
           ],
           "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "423c5fffe7abe449": {
       "name": "Veteran Spacer",
       "family": "skill",
       "corrected": [
         "skillCheckBonuses"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): astrogation aboard a starship -> NOT_APPLICABLE"
     },
     "9567c9e2fe8416e6": {
       "name": "Disarming Charm",
-      "family": "skill"
+      "family": "skill",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "8d164553709dd068": {
       "name": "Pall of the Dark Side",
-      "family": "skill"
+      "family": "skill",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "2e5ada2de01fff4d": {
       "name": "Dreadful Countenance",
-      "family": "skill"
+      "family": "skill",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "b531781f373c3031": {
       "name": "Master of Disguise",
       "family": "skill",
-      "nextAction": "rush-penalty clause (-2 instead of -10) has no skill contract field; candidate for the skill-use batch"
+      "nextAction": "rush-penalty clause (-2 instead of -10) has no skill contract field; candidate for the skill-use batch",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "e9d1e9099a3e4ecc": {
       "name": "Powerful Rage",
       "family": "skill-rage",
-      "nextAction": "rage batch: RAGE_STRENGTH_SKILL_BONUS rule (Strength ability checks while raging)"
+      "nextAction": "rage batch: RAGE_STRENGTH_SKILL_BONUS rule (Strength ability checks while raging)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "c2da9691c1bb9742": {
       "name": "Focused Rage",
       "family": "skill-rage",
-      "nextAction": "rage batch: RAGE_ALLOW_PATIENCE_SKILLS permission"
+      "nextAction": "rage batch: RAGE_ALLOW_PATIENCE_SKILLS permission",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0ac76f1c0c1677cb": {
       "name": "Conditioning",
       "family": "skill-reroll",
-      "nextAction": "printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract"
+      "nextAction": "printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "5a2ba2f28bc5ee01": {
       "name": "Perfect Intuition",
@@ -949,7 +1010,8 @@
       "corrected": [
         "skillRerollOutcomeUpgrades"
       ],
-      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)"
+      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "70c842436bbb6330": {
       "name": "Perfect Swimmer",
@@ -957,7 +1019,8 @@
       "corrected": [
         "skillRerollOutcomeUpgrades"
       ],
-      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)"
+      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "87969fb8b12ff507": {
       "name": "Flawless Pilot",
@@ -965,7 +1028,8 @@
       "corrected": [
         "skillRerollOutcomeUpgrades"
       ],
-      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)"
+      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "d2e86b15327ae544": {
       "name": "Hunter's Instincts",
@@ -973,7 +1037,8 @@
       "corrected": [
         "skillRerollOutcomeUpgrades"
       ],
-      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)"
+      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "febbb0f05c8a0883": {
       "name": "Forest Stalker",
@@ -981,33 +1046,39 @@
       "corrected": [
         "skillRerollOutcomeUpgrades"
       ],
-      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)"
+      "nextAction": "upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "bf71e5f4171547ef": {
       "name": "Instinctive Perception",
       "family": "skill-reroll",
-      "nextAction": "B1 removed the free Perception reroll it wrongly granted; the temporary Force Point rider (resourceRules.forcePoints) has no consumer — review in the resource batch"
+      "nextAction": "B1 removed the free Perception reroll it wrongly granted; the temporary Force Point rider (resourceRules.forcePoints) has no consumer — review in the resource batch",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "987bdca14576cf2f": {
       "name": "Mind of Reason",
-      "family": "skill"
+      "family": "skill",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "6179746c48e30c26": {
       "name": "Nikto Survival",
       "family": "skill-reroll",
-      "nextAction": "source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying"
+      "nextAction": "source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "f4f3706e393976b3": {
       "name": "Droid Focus",
       "family": "droid-combat",
-      "nextAction": "droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there"
+      "nextAction": "droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "8d1747eda25693b0": {
       "name": "Cunning Attack",
       "family": "attack-option",
       "corrected": [
         "rules:ATTACK_OPTION:cunningAttack"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "dec7203bc81176dc": {
       "name": "Prime Shot",
@@ -1022,7 +1093,8 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0dbd1d12c0b99725": {
       "name": "Zero Range",
@@ -1039,26 +1111,31 @@
           "note": "Hybrid policy: selecting the option declares the target is within or adjacent to your fighting space; the range band comes from the attack dialog (player-chosen) or token distance — no canvas required. ECG-009 withdrawn by the owner policy. Non-stacking with Rapid Shot / Burst Fire extra damage is ECG-004; heavy/vehicle exclusions preserved."
         }
       },
-      "nextAction": "Lane C: ECG-004 non-stacking. Starship-combat exclusion not certified. FOUNDRY_TEST: dialog option + Range Band select in a live world."
+      "nextAction": "Lane C: ECG-004 non-stacking. Starship-combat exclusion not certified. FOUNDRY_TEST: dialog option + Range Band select in a live world.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged; not heavy or vehicle weapons -> INTEGRATED"
     },
     "643c54c206ed5f64": {
       "name": "Swarm",
       "family": "attack-option",
       "corrected": [
         "rules:ATTACK_OPTION:swarm"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack -> INTEGRATED"
     },
     "5f479944307731d1": {
       "name": "Attack Combo (Melee)",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee and/or unarmed attacks -> INTEGRATED"
     },
     "b573d4f48af37b42": {
       "name": "Attack Combo (Ranged)",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "52f1a7f7eb33a1f4": {
       "name": "Attack Combo (Fire and Strike)",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged, melee or unarmed attacks -> INTEGRATED"
     },
     "e8e6b74907471ad5": {
       "name": "Cornered",
@@ -1070,11 +1147,13 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "5d17898fc9652370": {
       "name": "Droid Hunter",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): weapon that deals ion damage -> INTEGRATED; proficient with weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "3595086bb17d4303": {
       "name": "Justice Seeker",
@@ -1086,11 +1165,13 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "4595bed5d4117164": {
       "name": "Opportunistic Shooter",
-      "family": "attack-option"
+      "family": "attack-option",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): AoO with a ranged weapon -> INTEGRATED"
     },
     "477b62d36e012719": {
       "name": "Separatist Military Training",
@@ -1102,7 +1183,8 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "7d8366d0481d76e2": {
       "name": "Trench Warrior",
@@ -1114,7 +1196,8 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "db82e1df17c3110b": {
       "name": "Bowcaster Marksman",
@@ -1126,7 +1209,8 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "80805c30ea6dd11e": {
       "name": "Aiming Accuracy",
@@ -1139,22 +1223,26 @@
           ],
           "note": "Live: the declared context flag has no attack-dialog input (ECG-018 part A, 2026-12-07); offline certification unchanged."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack -> INTEGRATED; proficient with weapon -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "b5a8d5899e02139c": {
       "name": "Far Shot",
       "family": "attack-option",
-      "nextAction": "KotOR combined-feat clause not declared"
+      "nextAction": "KotOR combined-feat clause not declared",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "6723270208549f73": {
       "name": "Mandalorian Training",
       "family": "attack-option",
-      "nextAction": "the +2 morale bonus to Will Defense is not declared (defense batch)"
+      "nextAction": "the +2 morale bonus to Will Defense is not declared (defense batch)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "8778b4271420f789": {
       "name": "Sport Hunter",
       "family": "attack-option",
-      "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)"
+      "nextAction": "weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): slugthrower pistol/rifle, sporting blaster pistol/rifle -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "1dfbddf5f1aa57c3": {
       "name": "K'tara Training",
@@ -1179,22 +1267,26 @@
           "note": "Certified offline (registry B3a-owner, PARTIAL): the follow-up unarmed attack targets Fortitude and is gated on a declared target denied Dex. The mute condition does not execute (ECG-014). Owner HP-Q3 decision 2026-12-07: once-per-turn/round/encounter limits are player/GM-tracked; the limit is preserved in data and instructions and is not claimed as enforced. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): no manual instruction can be source-verified yet.",
           "adjudication": "DECLARED_CONTEXT"
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED"
     },
     "6dcb59b199dba6a1": {
       "name": "Hijkata Training",
       "family": "attack-option",
-      "nextAction": "once-per-encounter attack-penalty rider is a manual target effect (batch 2b)"
+      "nextAction": "once-per-encounter attack-penalty rider is a manual target effect (batch 2b)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack of opportunity -> INTEGRATED"
     },
     "6b6a0dc594ad4e3c": {
       "name": "Tae-Jitsu Training",
       "family": "attack-option",
-      "nextAction": "primary-adversary Dodge designation is a manual target effect (batch 2b)"
+      "nextAction": "primary-adversary Dodge designation is a manual target effect (batch 2b)",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED"
     },
     "ce473e52f90b160a": {
       "name": "Improved Disarm",
       "family": "attack-option",
-      "nextAction": "\"no free attack on a failed Disarm\" (suppresses.failedDisarmCounterattack) has no consumer"
+      "nextAction": "\"no free attack on a failed Disarm\" (suppresses.failedDisarmCounterattack) has no consumer",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee disarm attack -> INTEGRATED"
     },
     "9de63b7a605768c2": {
       "name": "Advantageous Attack",
@@ -1210,7 +1302,8 @@
           "adjudication": "DECLARED_CONTEXT"
         }
       },
-      "nextAction": "General workstream: implement approved ECG-007; then feat workstream re-declares Advantageous Attack and moves the spec into the rolling suite."
+      "nextAction": "General workstream: implement approved ECG-007; then feat workstream re-declares Advantageous Attack and moves the spec into the rolling suite.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "c180eee7d3bc29b2": {
       "name": "Precise Shot",
@@ -1224,7 +1317,8 @@
           ],
           "note": "Core p.87. Behavior correct (tests/feat-b2c-attack-option-fields.test.mjs): the -5 firing-into-melee penalty is removed through the name-keyed actorHasFeatNamed check in combat-roll-math; the declared suppresses flag is unread (ECG-018 part B; the same class as ECG-002). The firing-into-melee fact has no live dialog input (ECG-018 part A)."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack -> INTEGRATED"
     },
     "da2e6fb7a11b3d63": {
       "name": "Pistoleer",
@@ -1255,7 +1349,8 @@
       },
       "corrected": [
         "rules:ATTACK_OPTION:pistoleerHoldOut"
-      ]
+      ],
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): blaster pistol / heavy blaster pistol / hold-out blaster -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "4dc36deda6faf597": {
       "name": "Anointed Hunter",
@@ -1269,7 +1364,8 @@
           "adjudication": "DECLARED_CONTEXT",
           "note": "+1 thrown after a declared 2+ square move certified offline (registry B2c, PARTIAL). Competence typing is lost (ECG-018 part C); the movement flag has no live dialog input (ECG-018 part A)."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): thrown weapons -> INTEGRATED; legacy thrown items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "a16df0d4edf3e7bf": {
       "name": "Heavy Hitter",
@@ -1284,7 +1380,8 @@
           ],
           "note": "Unknown Regions p.26 (no certified canonical content record). +1 damage per 5 points over Reflex: damageModifierFormula \"context.attackMarginDividedBy5\" is supplied by no code (ECG-018 part C; tests/feat-b2c-attack-option-fields.test.mjs pins no extra damage). On exceeding DT, the target cannot attack and loses 2 squares of speed (1 at starship scale) on its next turn: on-hit effect, ECG-014 part B."
         }
-      }
+      },
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "982b00394a73719e": {
       "name": "Bantha Herder",
@@ -1315,7 +1412,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: RANGED_DAMAGE_RIDER has no reader."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). PREREQUISITE_ERROR content status is owned by the prerequisite census, not this batch."
+      "nextAction": "Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). PREREQUISITE_ERROR content status is owned by the prerequisite census, not this batch.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack -> INTEGRATED; proficient with weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "50903195fbb5d090": {
       "name": "Blaster Barrage",
@@ -1329,7 +1427,8 @@
           "note": "ECG-014 part B. Allies +2 circumstance on autofire vs the damaged target until your next turn (Force Unleashed CG p.32): third-party relational modifier, no vocabulary; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only."
         }
       },
-      "nextAction": "Lane C: ECG-014 part B."
+      "nextAction": "Lane C: ECG-014 part B.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "42dc0158ce091479": {
       "name": "Destructive Force",
@@ -1348,7 +1447,8 @@
           "noConflictingCode": "No runtime handler executes this benefit: the option declares no numeric field and its on-hit effects produce zero executable plans in CombatTargetEffectAdapter (tests/feat-manual-resolution-standards.test.mjs)."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); declaration die wording correction for the portable-declaration pass; ECG-014 part F presentation."
+      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); declaration die wording correction for the portable-declaration pass; ECG-014 part F presentation.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): target is an object or vehicle -> NOT_APPLICABLE"
     },
     "f362e5a4ad0a98bd": {
       "name": "Echani Training",
@@ -1376,7 +1476,8 @@
           "noConflictingCode": "No handler rolls or applies the follow-up; zero executable plans (tests/feat-manual-resolution-standards.test.mjs). The hook unarmed-style representation has no follow-up executor."
         }
       },
-      "nextAction": "Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle."
+      "nextAction": "Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED"
     },
     "a16af4c63582b44a": {
       "name": "Flash and Clear",
@@ -1397,7 +1498,8 @@
           "note": "Hook-stamped AREA_DAMAGE_RIDER has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "Lane C: ECG-014 part B."
+      "nextAction": "Lane C: ECG-014 part B.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): burst or splash weapon -> INTEGRATED"
     },
     "6335692284f98ec6": {
       "name": "Flood of Fire",
@@ -1418,7 +1520,8 @@
           "note": "Hook-stamped AUTOFIRE_TARGET_DEFENSE_RIDER has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "Lane C: ECG-014 part E. PREREQUISITE_ERROR owned by the prerequisite census."
+      "nextAction": "Lane C: ECG-014 part E. PREREQUISITE_ERROR owned by the prerequisite census.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): autofire area attack -> INTEGRATED; proficient with weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "c2538c3a906700ae": {
       "name": "Forceful Blast",
@@ -1449,7 +1552,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: the GRENADE_DAMAGE_RIDER reader attached by a runtime patch has no call site."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). pack-vs-hook representation under AUD-RQ-FEA-003 reconciliation. PREREQUISITE_ERROR owned by the prerequisite census."
+      "nextAction": "Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). pack-vs-hook representation under AUD-RQ-FEA-003 reconciliation. PREREQUISITE_ERROR owned by the prerequisite census.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): grenade or thermal detonator -> INTEGRATED; proficient with weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "89c5695c7435b733": {
       "name": "Halt",
@@ -1469,7 +1573,8 @@
           "sourceVerification": "Owner-verified Unknown Regions p.26 (HP-D1 resolution record, docs/audits/phase-5c-engine-contract-gaps.md); canonical description verified against every listed clause 2026-12-07."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation."
+      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "bb7a952715116e00": {
       "name": "Improved Opportunistic Trickery",
@@ -1488,7 +1593,8 @@
           "standardsNote": "Standard 4 not recorded: the pack models the sacrificed AoO as an on-hit effect of an attack, while the rule sacrifices the AoO (no attack roll). The declaration contradicts the procedure; correction is the portable-declaration pass."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation."
+      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "8cf12d528b0d0478": {
       "name": "Opportunistic Trickery",
@@ -1510,7 +1616,8 @@
           "standardsNote": "Standard 4 not recorded: the pack models the sacrificed AoO as an on-hit effect of an attack, while the rule sacrifices the AoO (no attack roll). The declaration contradicts the procedure; correction is the portable-declaration pass."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); AUD-RQ-FEA-007 manual duration accepted (optional future automation); ECG-014 part F presentation."
+      "nextAction": "Accepted MANUAL_RESOLUTION (HP-D1); AUD-RQ-FEA-007 manual duration accepted (optional future automation); ECG-014 part F presentation.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "b9d4eb946079b555": {
       "name": "Mechanical Martial Arts",
@@ -1531,7 +1638,8 @@
           "note": "Hook-stamped UNARMED_HIT_RIDER (organic AoO duration clause) has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "Lane C: ECG-014 part B."
+      "nextAction": "Lane C: ECG-014 part B.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED"
     },
     "9c9e98a70538855c": {
       "name": "Slammer",
@@ -1553,7 +1661,8 @@
           "note": "Hook-stamped SPECIAL_UNARMED_ATTACK_ACTION has a reader attached to CombatOptionResolver by a runtime patch but no call site invokes it (grep 2026-12-05); duplicate of the pack declaration, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "ECG-014 part E; declare the Crush Special."
+      "nextAction": "ECG-014 part E; declare the Crush Special.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed melee slam -> INTEGRATED; two suitable appendages -> DEFERRED_DEPENDENCY (prerequisite census)"
     },
     "192923f60db38831": {
       "name": "Staggering Attack",
@@ -1572,7 +1681,8 @@
           "note": "Attack penalty -5 certified offline (registry B2b, PARTIAL). On-hit -5 skill penalty: ECG-014 part A."
         }
       },
-      "nextAction": "Lane C: ECG-014 part A (spec tests/contract-gap-specs/ecg-014-feat-on-hit-effect-routing.spec.mjs). FOUNDRY_TEST: dialog selection."
+      "nextAction": "Lane C: ECG-014 part A (spec tests/contract-gap-specs/ecg-014-feat-on-hit-effect-routing.spec.mjs). FOUNDRY_TEST: dialog selection.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "c9c4130a55761330": {
       "name": "Staggering Attack",
@@ -1590,7 +1700,8 @@
           "note": "Scum and Villainy p.24. AUD-RQ-FEA-006 RESOLVED 2026-12-07: only feat-granted extra dice qualify; stated in the canonical Benefit and tested (tests/feat-b2b-on-hit-attack-options.test.mjs). No machine rule yet: owner question EXP-2 (census population expansion) and ECG-014 part C vocabulary. Numeric remainder ECG-014 part C: removing the declared forgone dice from damage has no executor. The forced movement (2 squares per die, no AoO) is MANUAL_RESOLUTION under the hybrid policy."
         }
       },
-      "nextAction": "owner: EXP-2 (machine declaration / population expansion); ECG-014 part C numeric remainder. Movement manual. Orphan hook must not be registered as is (sneakAttack trigger)."
+      "nextAction": "owner: EXP-2 (machine declaration / population expansion); ECG-014 part C numeric remainder. Movement manual. Orphan hook must not be registered as is (sneakAttack trigger).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee weapon -> INTEGRATED; proficient with weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "836f80dd762cf155": {
       "name": "Stava Training",
@@ -1611,7 +1722,8 @@
           "note": "ECG-014 part A. Free Grab after a successful unarmed charge attack: the grab-grapple family executes for weapons but feats cannot reach it; executes only as a chat \"resolve manually\" note: CombatTargetEffectAdapter runs condition-track shifts only. Light/no-armor clause not declared (batch 2c)."
         }
       },
-      "nextAction": "Lane C: ECG-015 and ECG-014 part A."
+      "nextAction": "Lane C: ECG-015 and ECG-014 part A.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack while charging -> INTEGRATED; light or no armor -> DEFERRED_DEPENDENCY (ECG-024; feat BLOCKED (ECG-014/015))"
     },
     "b0feacaeae4860e9": {
       "name": "Teräs Käsi Training",
@@ -1625,7 +1737,8 @@
           "note": "ECG-014 part A (spec): DT -5 for this successful unarmed attack (Galaxy at War p.28); the threshold-adjustment family executes for weapons, but feats cannot reach it. Once per round is player/GM-tracked (HP-Q3); not enforced. The size Special (one size larger for unarmed damage with Teräs Käsi Basics) is undeclared. Canonical description is DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (Galaxy at War printed text not in the local research): the player-facing Benefit is a stub, so no manual instruction can be source-verified yet (owner source verification needed, as for Halt)."
         }
       },
-      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A."
+      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part A.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED"
     },
     "1d0291d930abda15": {
       "name": "Wrruushi Training",
@@ -1646,7 +1759,8 @@
           "note": "ECG-014 part B. Once per round on a successful unarmed attack, bonus HP equal to Constitution modifier until encounter end; BONUS_HIT_POINTS_ON_UNARMED_HIT has no reader (grep 2026-12-05). Attacker-owned on-hit rider. Once per round is player/GM-tracked (HP-Q3); the bonus hit points themselves are a numeric effect that still needs an executor (ECG-014)."
         }
       },
-      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B. Wrruushi Expertise undeclared."
+      "nextAction": "Owner source verification (Galaxy at War p.28); ECG-014 part B. Wrruushi Expertise undeclared.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED; light or no armor -> DEFERRED_DEPENDENCY (ECG-024); target's equipment bonus to Fortitude removed -> MANUAL_CONTEXT_ACCEPTED"
     },
     "fb64065b4a779cd8": {
       "name": "Artillery Shot",
@@ -1671,7 +1785,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: the advisory AREA_ATTACK_TEMPLATE_MUTATION reader in area-explosives-runtime-patches.js has no call site."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry). PREREQUISITE_ERROR owned by the prerequisite census."
+      "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry). PREREQUISITE_ERROR owned by the prerequisite census.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): burst or splash weapon -> INTEGRATED; proficient with weapon used -> DEFERRED_DEPENDENCY (HP-Q5)"
     },
     "a945e2f5ffb5a7ed": {
       "name": "Charging Fire",
@@ -1686,7 +1801,8 @@
           "adjudication": "DECLARED_CONTEXT"
         }
       },
-      "nextAction": "ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2."
+      "nextAction": "ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack while charging -> INTEGRATED"
     },
     "6e3b0ca6413e607c": {
       "name": "Crossfire",
@@ -1705,7 +1821,8 @@
           "noConflictingCode": "No runtime handler executes this benefit: the option declares no numeric field and its on-hit effects produce zero executable plans in CombatTargetEffectAdapter (tests/feat-manual-resolution-standards.test.mjs)."
         }
       },
-      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: second attack rolled from the sheet."
+      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: second attack rolled from the sheet.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged attack; follow-up with the same weapon -> INTEGRATED / MANUAL_CONTEXT_ACCEPTED"
     },
     "29173ea2d8416eea": {
       "name": "Flèche",
@@ -1723,7 +1840,8 @@
           }
         }
       },
-      "nextAction": "FOUNDRY_TEST: charge declaration in the attack dialog."
+      "nextAction": "FOUNDRY_TEST: charge declaration in the attack dialog.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "1228a537592ad145": {
       "name": "Grazing Shot",
@@ -1742,7 +1860,8 @@
           "noConflictingCode": "No runtime handler executes this benefit: the option declares no numeric field and its on-hit effects produce zero executable plans in CombatTargetEffectAdapter (tests/feat-manual-resolution-standards.test.mjs)."
         }
       },
-      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card."
+      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "b00e0a883da4edda": {
       "name": "K'thri Training",
@@ -1771,7 +1890,8 @@
           "sourceVerification": "Owner-verified Galaxy at War p.27 (Phase 5C Rules Coverage Review 2026-12-07): swift-action unarmed attack once per round with no Strength or heroic-level damage; once per encounter half damage on a missed unarmed attack; light or no armor; Special references the K'thri Expertise talent. The player-facing benefit, special, source and page were reconciled to it 2026-12-07 (canonical status DESCRIPTION_INCOMPLETE_SUMMARY_ONLY predates that verification)."
         }
       },
-      "nextAction": "FOUNDRY_TEST: attack dialog (swift attack option). K'thri Expertise is a talent (not this workstream)."
+      "nextAction": "FOUNDRY_TEST: attack dialog (swift attack option). K'thri Expertise is a talent (not this workstream).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed attack -> INTEGRATED; light or no armor -> MANUAL_CONTEXT_ACCEPTED (owner confirmation requested (report); automation candidate for ECG-024)"
     },
     "3a847230d573a623": {
       "name": "Melee Defense",
@@ -1791,7 +1911,8 @@
           "note": "Legacy attack_option_phase7 metadata (WEAPON_CATEGORY MELEE) with no feat reader; the live gate is requiresAttackType \"melee\" (tested). Stale representation for the portable-declaration pass; not removed here."
         }
       },
-      "nextAction": "ECG-016 part A; ECG-017; drop the unread resource field in the portable-declaration pass, then certify."
+      "nextAction": "ECG-016 part A; ECG-017; drop the unread resource field in the portable-declaration pass, then certify.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack -> INTEGRATED"
     },
     "b4c1dbb468777c09": {
       "name": "Rebel Military Training",
@@ -1806,7 +1927,8 @@
           "adjudication": "DECLARED_CONTEXT"
         }
       },
-      "nextAction": "ECG-016 part A."
+      "nextAction": "ECG-016 part A.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "94fc90a53d747f84": {
       "name": "Sniper Shot",
@@ -1820,7 +1942,8 @@
           "note": "+2 ranged attack certified (registry B2c, PARTIAL); the -5 Reflex is forwarded only (ECG-016 part A). PREREQUISITE_LINE_ERROR is owned by the prerequisite census."
         }
       },
-      "nextAction": "ECG-016 part A. FOUNDRY_TEST: dialog selection."
+      "nextAction": "ECG-016 part A. FOUNDRY_TEST: dialog selection.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ranged; not heavy or vehicle weapons -> INTEGRATED; while wielding ONLY proficient weapons -> DEFERRED_DEPENDENCY (ECG-024; HP-Q5)"
     },
     "0066c394e5d636fb": {
       "name": "Spray Shot",
@@ -1845,7 +1968,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: the advisory AUTOFIRE_SHAPE_MUTATION reader has no call site."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry)."
+      "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): weapon on autofire -> INTEGRATED"
     },
     "8b1a9adee4e2e78e": {
       "name": "Steadying Position",
@@ -1867,7 +1991,8 @@
           "note": "Hook AIM_RANGED_ATTACK_RIDER has no reader (grep 2026-12-07). Duplicate representation, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "ECG-014 part E."
+      "nextAction": "ECG-014 part E.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "f4604b0d477e5fe7": {
       "name": "Strafe",
@@ -1893,7 +2018,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: the advisory AUTOFIRE_SHAPE_MUTATION reader has no call site."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry); the source-conflict status is owned by the source census."
+      "nextAction": "Accepted MANUAL_RESOLUTION (hybrid policy, area geometry); the source-conflict status is owned by the source census.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "203f7fa521105d0b": {
       "name": "Tool Frenzy",
@@ -1914,7 +2040,8 @@
           "note": "Hook SPECIAL_UNARMED_ATTACK_ACTION has a reader attached by droid-combat-runtime-patches.js but no call site (ECG-014 investigation). Duplicate representation, not overwritten (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "ECG-016 part A."
+      "nextAction": "ECG-016 part A.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): appendage tools, not true weapons -> INTEGRATED; two appendages with tools mounted -> DEFERRED_DEPENDENCY (prerequisite census)"
     },
     "5bef5e65e532ba7c": {
       "name": "Wicked Strike",
@@ -1933,7 +2060,8 @@
           "noConflictingCode": "No runtime handler executes this benefit: the option declares no numeric field and its on-hit effects produce zero executable plans in CombatTargetEffectAdapter (tests/feat-manual-resolution-standards.test.mjs)."
         }
       },
-      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: half-damage application."
+      "nextAction": "MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: half-damage application.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "56367f3943ee8c17": {
       "name": "Sniper",
@@ -1954,7 +2082,8 @@
           "note": "On a hook-normalized actor the sniper hook REPLACES the pack ATTACK_OPTION with IGNORE_SOFT_COVER; the sniper middleware keys on either form (name or IGNORE_SOFT_COVER with source Sniper), so the executor and the correction requirement above are the same in both states. Dual representation (AUD-RQ-FEA-003); ECG-018 parts A and B unchanged."
         }
       },
-      "nextAction": "ECG-018 parts A and B."
+      "nextAction": "ECG-018 parts A and B.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "61c053191d05d0a2": {
       "name": "Knife Trick",
@@ -1981,7 +2110,8 @@
           "sourceVerification": "Owner-verified Scum and Villainy p.23 with official errata (Phase 5C Rules Coverage Review 2026-12-07). Canonical status CANONICAL_ERRATA_APPLIED."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (owner, 2026-12-07). Prerequisite text reconciliation belongs to the prerequisite census."
+      "nextAction": "Accepted MANUAL_RESOLUTION (owner, 2026-12-07). Prerequisite text reconciliation belongs to the prerequisite census.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): successfully concealed weapon -> MANUAL_CONTEXT_ACCEPTED"
     },
     "4330126d10dccd71": {
       "name": "Maniacal Charge",
@@ -2003,7 +2133,8 @@
           "note": "CHARGE_INTIMIDATE_RIDER has no reader (grep 2026-12-07). The free-action Persuasion check is table-rolled. Its consequences are: passed enemies cannot make AoOs against you (a permission); the target loses its Dex bonus and is flat-footed until the start of your next turn (numeric, ECG-014 part E). Special: incompatible with Intimidator (not enforced)."
         }
       },
-      "nextAction": "Owner source verification (Unknown Regions p.27); ECG-014 part E."
+      "nextAction": "Owner source verification (Unknown Regions p.27); ECG-014 part E.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "22d0f64aa8ac99df": {
       "name": "Riflemaster",
@@ -2046,7 +2177,8 @@
           "note": "Blaster Carbine branch. The resolver BRACE_AUTOFIRE_ALLOWED case and the riflemaster middleware set braceAutofireAllowed, which nothing reads (ECG-019 part B). Hook-normalized state only; the pack carries the same branch in weaponPropertyRules."
         }
       },
-      "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll."
+      "nextAction": "ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): blaster carbine/rifle, heavy blaster rifle, light repeating blaster -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "94023012303ad257": {
       "name": "Disabler",
@@ -2083,7 +2215,8 @@
           "note": "Pack BURST_RADIUS_OVERRIDE carrier has no reader (duplicate representation of the Ion Grenade branch, accepted as MANUAL_RESOLUTION above)."
         }
       },
-      "nextAction": "ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll."
+      "nextAction": "ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): ion grenade/pistol/rifle -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "047f06ec480d841f": {
       "name": "Primitive Warrior",
@@ -2094,7 +2227,8 @@
           "note": "Display-only note read by effects/adapters/item-note-adapter.js; it carries no mechanic beyond the certified +1 die. Its rendering can only be verified on a live sheet."
         }
       },
-      "nextAction": "Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll."
+      "nextAction": "Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): simple melee weapons -> INTEGRATED"
     },
     "99b2114bb2fbc209": {
       "name": "Mighty Throw",
@@ -2110,7 +2244,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: RANGE_EXTENSION_NOTE has no reader; range penalties come from the player-selected range band."
         }
       },
-      "nextAction": "Canonical accuracy: SUMMARY_PARTIAL. Live Foundry roll."
+      "nextAction": "Canonical accuracy: SUMMARY_PARTIAL. Live Foundry roll.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): thrown weapons incl. grenades -> INTEGRATED"
     },
     "b60e581b6c102cfc": {
       "name": "Long Haft Strike",
@@ -2121,7 +2256,8 @@
           "note": "Jedi Academy Training Manual p.23. The declaration's addProperty is unread (tested: no double-weapon flag). The mechanic executes elsewhere: the weapon relation UNLOCKS_DOUBLE_WEAPON_MODE (items/weapon-runtime/condition-policy.js, canonical identity) gives the Lightsaber Pike its double-weapon mode, certified by the weapon workstream (tests/weapon-phase-5d-h-executable-field-closure.test.mjs, tests/weapon-phase-5d-i-b-wielding-activation-threat.test.mjs). The feat declaration should be retired or reworded to the relation (portable-declaration pass). Canonical text is DESCRIPTION_ERROR_CONTAMINATED_WITH_HOMEBREW (canonical accuracy measure); the weapon census names the Long Haft Strike text-scope pair as its one inconsistent relation."
         }
       },
-      "nextAction": "Data: retire/realign the unread declaration; canonical text cleanup (homebrew contamination). Mechanic owned by the weapon relation."
+      "nextAction": "Data: retire/realign the unread declaration; canonical text cleanup (homebrew contamination). Mechanic owned by the weapon relation.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): lightsaber pike / long-handle lightsaber -> INTEGRATED"
     },
     "de584ec0aaddcbad": {
       "name": "Wookiee Grip",
@@ -2135,7 +2271,8 @@
           "note": "Galaxy of Intrigue p.29. No reader: neither one-handed wielding of a two-handed weapon nor the printed -2 attack penalty executes (tested: no change). The pack declaration also omits the -2; an unregistered hook copy carries it as advisory. Wielding legality is owned by items/weapon-runtime (ECG-019 part C)."
         }
       },
-      "nextAction": "ECG-019 part C (grip/size override input to the wielding authority, with the -2 penalty)."
+      "nextAction": "ECG-019 part C (grip/size override input to the wielding authority, with the -2 penalty).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): two-handed weapon wielded one-handed -> DEFERRED_DEPENDENCY (ECG-024; feat BLOCKED)"
     },
     "84d8866a57381620": {
       "name": "Dual Weapon Mastery I",
@@ -2156,7 +2293,8 @@
           "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D)."
         }
       },
-      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
+      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): two weapons or double weapon; proficient -> INTEGRATED"
     },
     "c7c99a77ebee1c0c": {
       "name": "Dual Weapon Mastery II",
@@ -2177,7 +2315,8 @@
           "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D)."
         }
       },
-      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
+      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): two weapons or double weapon; proficient -> INTEGRATED"
     },
     "ea684defcd3222ca": {
       "name": "Dual Weapon Mastery III",
@@ -2198,7 +2337,8 @@
           "note": "Pack TWO_WEAPON_FULL_ATTACK_PENALTY carrier has no reader (duplicate representation of the identity-keyed penalty; ECG-019 part D)."
         }
       },
-      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table)."
+      "nextAction": "ECG-019 part D (declaration reader in multi-attack, retiring the identity table).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): two weapons or double weapon; proficient -> INTEGRATED"
     },
     "c238f3f722689a3a": {
       "name": "Pin",
@@ -2213,7 +2353,8 @@
           "note": "Core p.87. EXECUTES through SWSEGrappling.attemptPin (identity-gated): winning the opposed check sets the pinned state; DefenseCalculator removes a positive Dex bonus from Reflex while pinned; action denial reads the pinned state. The pack GRAPPLE_RIDER is unread (ECG-020, convergence). \"Until the start of your next turn\" is table-tracked timing (rules-coverage policy 2026-12-07; ECG-020 part C reclassified): the GM releases Pinned at the start of the pinner's next turn; the state has duration {} and its Dex loss applies until released. Remaining blocker: no Layer B grapple contract certifies the identity-gated maneuver (convergence). Special \"cannot use Pin and Trip in the same round\" is player/GM-tracked (HP-Q3)."
         }
       },
-      "nextAction": "Layer B grapple-maneuver contract (certify the measured execution); converge the declaration. FOUNDRY_TEST: pin from the grapple card."
+      "nextAction": "Layer B grapple-maneuver contract (certify the measured execution); converge the declaration. FOUNDRY_TEST: pin from the grapple card.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "a8511e47656ef4dd": {
       "name": "Trip",
@@ -2228,7 +2369,8 @@
           "note": "Core p.88. EXECUTES in part through SWSEGrappling.tripGrappledOpponent (identity-gated): winning the opposed check sets Prone. DEFECT: the grapple is not ended (\"no longer considered Grappled\"; ECG-020 part A, failure-first spec ecg-020-grapple-feat-outcomes). The prone attack/defense modifiers belong to the Prone condition authority (not re-verified in this batch). Special \"cannot use Pin and Trip in the same round\" is player/GM-tracked (HP-Q3). The pack GRAPPLE_RIDER is unread."
         }
       },
-      "nextAction": "ECG-020 part A (protected grapple authority)."
+      "nextAction": "ECG-020 part A (protected grapple authority).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "3eed0b4f1227cf91": {
       "name": "Throw",
@@ -2256,7 +2398,8 @@
           "noConflictingCode": "No handler moves the token. (The missing Prone is ECG-020 part B, a separate effect.)"
         }
       },
-      "nextAction": "ECG-020 part B; ECG-020 part E (AUD-RQ-FEA-010 ruled)."
+      "nextAction": "ECG-020 part B; ECG-020 part E (AUD-RQ-FEA-010 ruled).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): damage equal to unarmed damage -> NOT_APPLICABLE"
     },
     "7bc21d4a74b95be5": {
       "name": "Crush",
@@ -2274,7 +2417,8 @@
           "note": "Core p.83. EXECUTES in part through SWSEGrappling.crushPinnedOpponent (identity-gated): one bludgeoning damage application against a pinned target; refused otherwise. Claw damage is never compared (\"whichever is greater\"; ECG-020 part D). DEFECT: damage is die + Str with no half heroic level; owner ruling AUD-RQ-FEA-010 (2026-12-07) requires ordinary unarmed damage including one-half heroic level once (ECG-020 part E, failure-first spec tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs; general workstream implements). \"Immediately\" after a successful Pin is a timing limit, player/GM-tracked (HP-Q3); the engine offers Crush whenever the target is pinned. The pack GRAPPLE_RIDER is unread."
         }
       },
-      "nextAction": "ECG-020 part D; ECG-020 part E (AUD-RQ-FEA-010 ruled)."
+      "nextAction": "ECG-020 part D; ECG-020 part E (AUD-RQ-FEA-010 ruled).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): unarmed or claw damage, whichever is greater -> DEFERRED_DEPENDENCY (ECG-020)"
     },
     "fc1e5f0a2367debb": {
       "name": "Bantha Rush",
@@ -2294,7 +2438,8 @@
           "note": "Hook-normalized state only (CoreAttackOptions.normalization appends it). Selecting it in the attack dialog marks the attack as a Bantha Rush maneuver (core-attack-option-action-economy.js); targetPushSquares and actionEconomy are unread. Dual representation of the same benefit (AUD-RQ-FEA-003); the movement itself is the manual effect above."
         }
       },
-      "nextAction": "Portable-declaration pass (dual representation)."
+      "nextAction": "Portable-declaration pass (dual representation).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): after a melee attack -> MANUAL_CONTEXT_ACCEPTED"
     },
     "34bc0c5808778bf5": {
       "name": "Improved Bantha Rush",
@@ -2314,7 +2459,8 @@
           "note": "Hook-normalized state only; enhances/targetPushSquares/actionEconomy are unread. Dual representation (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "Portable-declaration pass."
+      "nextAction": "Portable-declaration pass.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "01dee6f32bbd8f85": {
       "name": "Battering Attack",
@@ -2328,7 +2474,8 @@
           "note": "Galaxy at War p.22 (text matches). Knocking the target Prone when Bantha Rush moves it is a state-changing consequence: the Prone executor exists (CombatStatusResolver) but no feat rider reaches it (ECG-014 class). Whether the move succeeded is table-declared (the movement is manual). The grapple hook's GRAPPLE_ADVISORY_RIDER on this feat is a different, advisory shape with no reader."
         }
       },
-      "nextAction": "ECG-014 on-hit routing (prone)."
+      "nextAction": "ECG-014 on-hit routing (prone).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "225c535ebc74e54a": {
       "name": "Deft Charge",
@@ -2347,7 +2494,8 @@
           "note": "Pack ACTIONS_AFTER_CHARGE (allowedActions) has no reader; duplicate representation of the permission above (AUD-RQ-FEA-003)."
         }
       },
-      "nextAction": "Portable-declaration pass."
+      "nextAction": "Portable-declaration pass.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "f2cbe2ac10195858": {
       "name": "Follow Through",
@@ -2363,7 +2511,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: RIDER_EFFECT has no reader."
         }
       },
-      "nextAction": "none (manual)."
+      "nextAction": "none (manual).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack drops a foe -> MANUAL_CONTEXT_ACCEPTED"
     },
     "419a502e59264382": {
       "name": "Acrobatic Strike",
@@ -2374,7 +2523,8 @@
           "note": "Core p.82 (errata matches). +2 competence on your next attack against that foe this turn after a successful Tumble past its AoO. The trigger is table-declarable; the +2 is numeric. RIDER_EFFECT has no reader. A declared ATTACK_OPTION (requiresContextFlags, competence) would carry it, but context flags have no dialog input (ECG-018 part A), and competence stacking is ECG-008. Not migrated in this batch."
         }
       },
-      "nextAction": "Migrate to a declared attack option once ECG-018 part A lands."
+      "nextAction": "Migrate to a declared attack option once ECG-018 part A lands.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "4cc4f4afdcf6e4f8": {
       "name": "Collateral Damage",
@@ -2391,7 +2541,8 @@
           "noConflictingCode": "No handler rolls the second attack or applies half damage (RIDER_EFFECT unread, grep 2026-12-07)."
         }
       },
-      "nextAction": "none (manual)."
+      "nextAction": "none (manual).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "32d1cd4b09ec0d3b": {
       "name": "Cleave",
@@ -2417,7 +2568,8 @@
           "noConflictingCode": "No handler executes, double-applies or overrides it: synergyNotes is a display-only cross-reference."
         }
       },
-      "nextAction": "none (manual)."
+      "nextAction": "none (manual).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): melee attack; same weapon -> MANUAL_CONTEXT_ACCEPTED"
     },
     "7146640744fdf052": {
       "name": "Combat Reflexes",
@@ -2442,7 +2594,8 @@
           "noConflictingCode": "No AoO counter reads it or enforces a different limit (grep 2026-12-07)."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (HP-Q3 confirmed). Cleanup: retire the unread pack carrier in a canonical migration."
+      "nextAction": "Accepted MANUAL_RESOLUTION (HP-Q3 confirmed). Cleanup: retire the unread pack carrier in a canonical migration.",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "47c92eae6c1a0b84": {
       "name": "Pinpoint Accuracy",
@@ -2475,7 +2628,8 @@
           "sourceVerification": "Scavenger's Guide to Droids p.24, SOURCE_INTERNAL_CONFLICT resolved by owner ruling AUD-RQ-FEA-011 (2026-12-07): the full Benefit governs; the discrepancy is preserved in the canonical record and the register."
         }
       },
-      "nextAction": "Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-011). Automation candidate: existing Recover-block path (see note)."
+      "nextAction": "Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-011). Automation candidate: existing Recover-block path (see note).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): proficient weapon (via Aiming Accuracy) -> MANUAL_CONTEXT_ACCEPTED"
     },
     "05d8053002347946": {
       "name": "Fast Surge",
