@@ -227,7 +227,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     actor,
     skillKey: effectiveSkillKey,
     actionType: requestedCheckMode === 'take10' || requestedCheckMode === 'take20' ? requestedCheckMode : 'check',
-    context: { skillDef: skillConfig || {}, skillUse: options?.skillUse ?? null, facts: options?.facts ?? {}, retryAttempt: options?.retryAttempt === true }
+    context: { skillDef: skillConfig || {}, skillUse: options?.skillUse ?? null, facts: options?.facts ?? {}, retryAttempt: options?.retryAttempt === true, aidAnother: options?.aidAnother === true }
   });
 
   if (!permission.allowed) {

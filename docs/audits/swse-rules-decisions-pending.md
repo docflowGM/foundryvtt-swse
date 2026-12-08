@@ -5310,3 +5310,25 @@ action-economy implications be checked before this becomes an implementation rul
   `skillRerolls` grant for Perception only. Pinned by `tests/skill-engine-cutover-stage5-parity.test.mjs`.
 - **Still open, for separate review:** whether any publication (for example a starship supplement's Use Sensors rule) establishes the
   Use Computer extension. Status of that extension: `DEFERRED_RULES_REVIEW`. Nothing grants it.
+
+## SKL-CUT-RD-004 — Jedi class skills: do Jump and Mechanics follow the October 2008 errata? (registered 2026-12-08, Skill Engine hard cutover stage 6)
+- **Decision ID:** SKL-CUT-RD-004 · **Rules domain:** skills / class skill access / progression · **Feature:** Jedi heroic class skill list
+  (Saga Edition Core Rulebook Table 4-2, printed p.62; *Star Wars Saga Edition Errata*, updated October 2008, pp.1-2).
+- **Evidence (paraphrased):** the master skill audit (`docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md`, sections 1A and the
+  class-access delta table) records that the first printing of Table 4-2 omits Jump and Mechanics from the Jedi list, and that the October
+  2008 errata adds both and states it supersedes conflicting first-print text. The audit reads the errata from a third-party archival
+  mirror of the official errata document.
+- **Confirmed behavior:** the other four heroic classes' lists in `packs/classes.db` match Table 4-2 exactly. Ride is a Noble and Scout
+  class skill (the `packs/skills.db` Scout flag was corrected in stage 6 to agree with `packs/classes.db` and the table).
+- **Current repository state (internally inconsistent):** `packs/skills.db` flags Jump and Mechanics as Jedi class skills (errata);
+  `packs/classes.db`, `tools/lib/core-class-skills-authority.mjs` and `tests/progression-data-jedi-class-skills.test.mjs` follow the first
+  printing ("Jedi must not grant Jump, Mechanics"). Progression reads `packs/classes.db`, so a Jedi currently cannot select either as a
+  class skill.
+- **Unresolved question:** which text governs the Jedi class skill list: the first printing, or the October 2008 errata?
+- **Options:** (a) errata: add Jump and Mechanics to the Jedi `class_skills` in `packs/classes.db` and the core class-skill authority, and
+  revise the progression test; (b) first printing: keep `packs/classes.db` and correct the two `packs/skills.db` flags to false.
+  **Recommended ruling:** none.
+- **Implementation impact:** data-only either way (`class_skills` is exempt from the class fingerprint baseline). Pinned by
+  `tests/skill-engine-cutover-stage6-skill-uses.test.mjs` (the ledger reports Jump and Mechanics as the only class-access disagreements)
+  until ruled.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

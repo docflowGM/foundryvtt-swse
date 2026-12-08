@@ -486,6 +486,37 @@ export class SkillFeatResolver {
     return null;
   }
 
+  /**
+   * Substitutions that would apply to this skill use if the player or GM declared their required context (Hybrid Tabletop Adjudication
+   * Policy: situational facts are declared, the engine executes the consequence). Example: Hyperspace Savant needs `pilotOfVehicle`, which
+   * no character data can verify. Returns [] when a substitution already applies or none is waiting on context. Read-only.
+   */
+  static getUndeclaredSubstitutionContexts(actor, skillUse = {}, currentSkillKey = null, context = {}) {
+    if (this.resolveSkillUseSubstitution(actor, skillUse, currentSkillKey, context)) return [];
+    const normalizedCurrent = this.normalizeSkillKey(currentSkillKey) ?? this.resolveSkillUseSkillKey(skillUse);
+    const declared = new Set([
+      ...(Array.isArray(context?.flags) ? context.flags : []),
+      ...(Array.isArray(context?.contextFlags) ? context.contextFlags : [])
+    ].map(String));
+    const pending = [];
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.skillUseSubstitutions;
+      if (!Array.isArray(rules)) continue;
+      for (const rule of rules) {
+        const required = Array.isArray(rule.requiresContextFlags) ? rule.requiresContextFlags.map(String) : [];
+        const missing = required.filter(flag => !declared.has(flag));
+        if (!missing.length) continue;
+        if (rule.fromSkill && normalizedCurrent && !this._skillMatchesAny(normalizedCurrent, [rule.fromSkill])) continue;
+        const withFlags = { ...context, skillUse, contextFlags: [...declared, ...missing] };
+        if (!this._ruleMatchesContext(rule, withFlags, item)) continue;
+        const toSkill = this.normalizeSkillKey(rule.toSkill);
+        if (!toSkill) continue;
+        pending.push({ sourceName: item.name, sourceId: item.id, flags: missing, toSkill, description: rule.description ?? null });
+      }
+    }
+    return pending;
+  }
+
   static buildRerollChatOptions(actor, skillKey, roll, context = {}) {
     return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context), roll);
   }

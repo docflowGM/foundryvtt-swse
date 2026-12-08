@@ -269,7 +269,10 @@ const CURATED = [
     question: 'How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision.'
   },
   {
-    id: 'R-HOLD-LEGACY-SKILL-USES', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
+    // Skill Engine cutover stage 6: the application-by-application comparison this entry asked for is the skill data ledger
+    // (docs/audits/skill-engine-skill-data-ledger.md): all 68 methods map to a pack record, a virtual use, a recorded gap or an unverified
+    // application, and none of the file's literal DCs was used. The owner held the file only until that accounting existed; it is retired.
+    id: 'R-HOLD-LEGACY-SKILL-USES', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: true,
     paths: ['scripts/skills/skill-uses.js'], replacement: 'scripts/utils/extra-skill-use-registry.js',
     v2: 'nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check',
     unique: 'about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set',

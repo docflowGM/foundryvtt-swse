@@ -62,9 +62,7 @@ const KIND_RESPONSIBILITY = {
 export const REVIEWED = Object.freeze({
   'scripts/engine/combat/reactions/reaction-registry.js::swseResolveDeepSpaceGambit':
     ['NOT_SKILL_COMBAT', 'the attacker rerolls the attack d20 and keeps the worse result: an attack reroll, combat scope'],
-  'scripts/skills/skill-uses.js::highJump': ['SKILL_CHECK_BYPASS', 'Jump check: 1d20 + jump bonus against the jump DC'],
-  'scripts/skills/skill-uses.js::senseForce': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus, DC 15'],
-  'scripts/skills/skill-uses.js::telepathy': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus against the distance DC']
+  // (the three scripts/skills/skill-uses.js bypass sites left with that module, retired in cutover stage 6)
   // (Atlas _attemptFact's bare-1d20 fallback was removed in cutover stage 4a; its check is the canonical rollSkill.)
 });
 

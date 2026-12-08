@@ -177,7 +177,7 @@ console.log('  [5/9] an inactive Energy Shield contributes zero ACP, Max Dex res
   }
 }
 
-console.log('  [6/9] ModifierEngine applies the shield ACP to exactly the 7 canonical skills and no others OK');
+console.log('  [6/9] ModifierEngine applies the shield ACP to exactly the 8 canonical skills and no others OK');
 
 // ─── 7. Attack-roll integration: active shield reduces attack by exactly ───
 //        its ACP, regardless of proficiency; the breakdown names it

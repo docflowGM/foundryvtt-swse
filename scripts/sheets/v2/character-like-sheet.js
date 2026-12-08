@@ -1038,6 +1038,8 @@ export class SWSEV2CharacterLikeSheet extends SWSEV2ActorSheetBase {
             label: use.label,
             name: use.name,
             dc: use.dc,
+            // source DC wording for opposed or variable checks (no fixed DC); displayed in place of the number
+            dcText: use.dcText ?? null,
             time: use.time,
             description: use.description || use.effect || '',
             effect: use.effect,
@@ -6403,7 +6405,7 @@ const forcePoints = [];
    */
   _classifyActionType(use) {
     const label = String(use.label || '').toLowerCase();
-    const dc = String(use.dc || '').toLowerCase();
+    const dc = String(use.dcText || use.dc || '').toLowerCase();
     const effect = String(use.effect || '').toLowerCase();
     const time = String(use.time || '').toLowerCase();
 

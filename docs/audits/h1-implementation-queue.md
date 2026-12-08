@@ -11,7 +11,7 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
 ```json
 {
   "P01-force-destiny-rules": ["R-HOLD-DESTINY-EFFECTS", "R-HOLD-LEGACY-FORCE-SUITE", "R-HOLD-FORCE-POINT-UTIL", "R-HOLD-FORCE-IMMUTABILITY-HOOK"],
-  "P02-combat-rules-automation": ["R-HOLD-COMBAT-AUTOMATION-HOOKS", "R-HOLD-COMBAT-VARIANT-SELECTOR", "R-HOLD-ACTIVE-ABILITY-LIMIT-ROUTER", "R-HOLD-LEGACY-SKILL-USES", "R-INTEGRATE-AID-ANOTHER-ADAPTER", "R-REPLACED-BY-COMBAT-ACTIONS-PANEL", "R-REPLACED-BY-CONDITION-ENGINE-UI"],
+  "P02-combat-rules-automation": ["R-HOLD-COMBAT-AUTOMATION-HOOKS", "R-HOLD-COMBAT-VARIANT-SELECTOR", "R-HOLD-ACTIVE-ABILITY-LIMIT-ROUTER", "R-INTEGRATE-AID-ANOTHER-ADAPTER", "R-REPLACED-BY-COMBAT-ACTIONS-PANEL", "R-REPLACED-BY-CONDITION-ENGINE-UI"],
   "P03-house-rule-family": ["R-HOLD-HOUSERULE-MECHANICS-HUB", "R-INTEGRATE-HOUSERULE-CONFIG-UI"],
   "P04-chargen-progression-rules": ["R-HOLD-CHARGEN-RULES-ENGINE", "R-INTEGRATE-STARTING-EQUIPMENT-GRANTS", "R-HOLD-MULTICLASS-POLICY", "R-HOLD-FOLLOWER-RULES-STEPS", "R-HOLD-PROGRESSION-COMPILER-CHAIN", "R-HOLD-ARMOR-FLAG-MIGRATION"],
   "P05-modifier-talent-effects": ["R-HOLD-TALENT-EFFECTS-TABLE", "R-HOLD-MODIFIER-STACKING-EXTENSIONS"],
@@ -30,7 +30,7 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
 | Package | Modules | Gameplay weight | Rules decision? | Live Foundry? | Owner of the work |
 | --- | ---: | --- | --- | --- | --- |
 | P01 Force and Destiny rules | 8 | high (Force use, Force Points, Destiny) | **yes** | yes (Force use) | this workstream, after ruling |
-| P02 Combat rules and automation | 7 | high (turn economy, Aid Another, skill uses) | **yes** | **yes** | this workstream; Aid Another wiring is Phase 5C |
+| P02 Combat rules and automation | 6 | high (turn economy, Aid Another, skill uses) | **yes** | **yes** | this workstream; Aid Another wiring is Phase 5C |
 | P03 House-rule family | 11 | high (28 manifest keys claim `wired`) | **yes** | yes | this workstream, after ruling |
 | P04 Chargen and progression rules | 12 | high (starting wealth/equipment, multiclass, followers) | **yes** | yes | this workstream, after ruling |
 | P05 Modifier and talent effects | 6 | high (stacking, 188-talent table) | **yes** | yes | joint with Phase 5C (overlaps feat convergence) |
@@ -41,7 +41,7 @@ The map below is parsed by `tests/h1-implementation-queue-complete.test.mjs`: ev
 | P10 Platform, macro and infra | 23 | low-medium | policy only | partly | this workstream |
 | P11 Tested-but-unwired features | 31 | per feature | per feature | per feature | this workstream |
 | P12 Galactic profile generators | 150 | low (content library, one consumer decision) | content review | no | this workstream |
-| P13 Retire/replace candidates | 54 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
+| P13 Retire/replace candidates | 55 | none (no new function) | no (macro check only) | partly | this workstream, after owner approval |
 | P14 Retain / active | 73 | none | no | no | no action |
 | **Total** | **475** | | | | |
 
@@ -72,7 +72,7 @@ Each package lists: missing or broken functionality; existing V2 authority; what
 - **Completion criterion:** per approved ruling, one regression test through `ForceExecutor`/ActorEngine and one acceptance row in the register.
 
 ### P02 — Combat rules and automation (7)
-- **Missing:** Aid Another action adapter (unregistered); use-limit gate (`AbilityExecutionRouter`/`ActivationLimitEngine`); combat start/turn/end automations; house-rule variant selector; legacy skill-uses.
+- **Missing:** Aid Another action adapter (unregistered); use-limit gate (`AbilityExecutionRouter`/`ActivationLimitEngine`); combat start/turn/end automations; house-rule variant selector. (Legacy `skill-uses.js` retired in Skill Engine cutover stage 6; its applications are accounted for in `docs/audits/skill-engine-skill-data-ledger.md`.)
 - **V2 authority:** combat actions panel and `swse-v2-use-action`, combat feature handlers, `ConditionEngine`, `CombatRules`.
 - **Retain / discard:** retain; the condition-track component and `combat-action-bar` are REPLACE candidates (low confidence; compare action by action first).
 - **Rules decision:** yes (D-04 action economy/use limits, D-05 which combat automations, D-06 variant selector). Aid Another registration is Phase 5C-owned.

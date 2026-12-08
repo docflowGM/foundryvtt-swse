@@ -32,8 +32,8 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
 | 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | done (synchronous callers move with step 4) |
 | 4 | Convert R0 consumers | in progress (4a done: talents, grapple, Block/Deflect, Atlas, weapon mount; 4b: vehicles, poison, customization, prerequisites) |
-| 5 | Delete legacy skill paths | done (5a, TCA-01, 5b below). `scripts/skills/skill-uses.js` stays on its recorded hold until stage 6 accounts for every application |
-| 6 | Repository-owned data | pending |
+| 5 | Delete legacy skill paths | done (5a, TCA-01, 5b below). `scripts/skills/skill-uses.js` retired in stage 6 once every application was accounted for |
+| 6 | Repository-owned data | done (stage 6 below); one rules question deferred (SKL-CUT-RD-004) and 19 published applications recorded as gaps |
 | E | Skill tab and Skill Uses functional-parity verification (below; part of the cutover acceptance) | after steps 1-6 |
 
 ### Owner clarification (2026-12-08): preserve the existing Skill tab UX
@@ -367,6 +367,103 @@ historical hash was regenerated and no reverse conversion exists. Full record: `
 - **Tests:** `skill-engine-cutover-stage5-parity` now 8 checks (adds the four Force Point feats from the real pack records, and the
   retired modules with no importer).
 
+### Stage 6 (canonical skill data convergence: 25 skills, 140 Skill Uses) — done
+
+Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (Table 4-2 matrix in 1A and its P0 findings; the audit's proposed V2
+schema, checkpoints 11-13, is not approved and was not implemented). The per-record result is the generated
+**skill data ledger**, `docs/audits/skill-engine-skill-data-ledger.md` (JSON: `data/audits/skill-engine/skill-data-ledger.json`, generator
+`tools/skill-engine/skill-data-ledger.mjs`). For each of the 25 skills it records ability, untrained use, armor check penalty, and class access
+against Table 4-2. For each of the 140 Skill Use source entries (138 pack records and 2 source-only) it records:
+- identity and source;
+- owning skill and training;
+- other requirements;
+- timing;
+- DC or table/opposed wording;
+- modifiers and stacking;
+- reroll eligibility;
+- Take 10/20;
+- resources;
+- owning domain;
+- runtime reachability;
+- audit cross-reference.
+
+- **DCs and timing (`tools/skill-engine/reconcile-extra-skill-uses.mjs`).** The one-shot populator reduced every DC to the first number in
+  the source text. For example, Pick Pocket "opposed: target Perception +5" became DC 5, and Conceal Item became DC 1. That number decided
+  the chat card's verdict. The pack now carries 64 fixed DCs and 74 `dcText` entries (table, opposed or variable checks that are never sent
+  as a DC), and the source action time on every record. The tool edits records in place, matched by `application`, and is deterministic.
+  The registry's virtual uses follow the same rule (Expert Knowledge "15-25" and Anticipate Enemy Strategy are no longer sent as DC 15 / 10).
+  The Skill tab shows `dcText` in the existing DC slot; no layout change.
+- **Ownership and training corrections (verified, applied through `data/extraskilluses.json` and the reconciler):**
+  - Avoid Feint → Initiative (P0-149);
+  - both diversion-to-hide uses → Deception (P0-149);
+  - Start Battle While Piloting → Pilot, trained-only (P0-154);
+  - Increase Vehicle Speed → trained-only (P0-145/154);
+  - Knowledge (expert) → trained-only (P0-014/152);
+  - Anticipate Enemy Strategy → trained-only (P0-015/030);
+  - Reduce Falling Damage → Acrobatics (P0-026);
+  - Cross Difficult Terrain → Acrobatics (P0-027);
+  - Create Defensive Position → Survival, trained-only (P0-029);
+  - Identify Item Function → Gather Information (P0-037).
+
+  Fighting Defensively is combat-owned and left as a reference record, as the audit directs (P0-028/139). One source key's casing was
+  normalized (`Survival` to `survival`).
+- **Skill definitions (`CANONICAL_SKILL_DEFS`).**
+  - The seven Knowledge disciplines are untrained (Common Knowledge DC 10; Expert Knowledge stays trained-only).
+  - Mechanics is trained-only, with the errata's untrained Aid Another exception (`untrainedAidAnother`, honored by `training-rule.js` only
+    for an Aid Another check).
+  - Ride carries the armor check penalty.
+- **Armor check penalty.** The single authority `ACP_AFFECTED_SKILLS` (`armor-usage-resolver.js`) now lists Ride (Table 4-2). The
+  progression display list in `skills-mechanics-resolver.js` had drifted (missing Endurance, Initiative, Ride); it now reads the authority.
+- **Mechanics Aid Another.** The Aid Another (Skill) combat action only renders a guided card. The registry therefore adds one Mechanics
+  virtual use, Aid Another (Mechanics), with the existing rule values: DC 10, standard action, `aidAnother: true`. The ally's +2 and the
+  no-Take-10 rule are table-applied and labelled as such.
+- **Class access.** The `packs/skills.db` Ride flag now includes Scout, agreeing with Table 4-2 and `packs/classes.db`, and correcting what
+  `SkillNormalizer.isClassSkillFor` reported. Jedi Jump and Mechanics disagree between the two packs (first printing vs October 2008
+  errata). Which text governs is a rules decision: **SKL-CUT-RD-004**, deferred.
+- **Hyperspace Savant (`pilotOfVehicle`).** No character data can verify that the roller is piloting. Under the Hybrid Tabletop Adjudication
+  Policy, the Skill Use seam (`SkillUseFilter.rollSkillUseApplication`) asks the player to declare the context with Foundry's own
+  `DialogV2.confirm`, only when a substitution is waiting on it (`SkillFeatResolver.getUndeclaredSubstitutionContexts`). A confirmed
+  substitution is marked `contextSource: 'player-declared'`, and the GM may overrule. The ratchet-protected roll modifiers dialog is
+  unchanged. The vehicle crew router rolls through `rollSkillCheck` directly and its pilot station offers no Use Computer action, so the
+  crew path offers no substitution. That stays an interface need for the UI refactor. The pack has no Use Sensors record (gap, P0-056).
+- **Unreachable records.** Three pack records sit under the generic `knowledge` skill (Knowledge (common), Knowledge (expert/trained),
+  Anticipate Enemy Strategy). No sheet bucket reads it. The per-discipline virtual uses are the live authority, so nothing is lost.
+- **`scripts/skills/skill-uses.js` retired.** Nothing imported it. The ledger maps all 68 of its application methods:
+  - 49 to pack records;
+  - 4 to virtual uses;
+  - 13 to recorded gaps;
+  - 2 to applications with no verified source (Starship Stealth, Locate Individual).
+
+  None of its literal DCs was used. Its Quick Sabotage and Master Saboteur integration already lives on the live path (`SkillUseFilter`
+  and the RollCore check; `class-phase-6f12-saboteur-skill-dispatch`).
+- **Recorded, not corrected (needs authored values or is equivalent):**
+  - Swim/Tread Water conflates two checks (P0-150);
+  - Catch Self When Falling states +20 only (P0-153);
+  - Climb Accelerated is "+5 DC" against the printed −5 check penalty, the same outcome (P0-153);
+  - Jump Long is a distance formula (P0-147).
+- **Gaps (19, not authored):**
+  - High Jump and Jump Down;
+  - the seven Ride tasks;
+  - Know Direction;
+  - Fly Casual, Find a Good Score, Booby Trap, Hot Shot and Quick Search;
+  - Improvised Communication and Extended Survival;
+  - Extreme Conditions (a modifier);
+  - Use Sensors / Use Communications.
+
+  Each is listed with its source in the ledger.
+- **Tests:** `skill-engine-cutover-stage6-skill-uses` has 11 checks:
+  - reconciliation;
+  - field rules;
+  - no false DCs reach the check;
+  - registry parity;
+  - template display;
+  - Knowledge;
+  - Mechanics and Aid Another;
+  - ACP;
+  - ownership corrections;
+  - Hyperspace Savant declared context;
+  - ledger currency and Table 4-2 against the runtime definitions.
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -408,6 +505,13 @@ historical hash was regenerated and no reverse conversion exists. Full record: `
 | `feat-hook-registration-evidence`, `feat-normalization-diff-report`, `feat-semantic-reconciliation` (F-FEA-003 baseline 93) | Expected (modules retired) | Seven baseline feats (Fast Swimmer, Increased Agility, Keen Scent, Master Tracker, Nature Specialist, Sharp Senses, Sure Climber) differed only from the deleted skill hook modules | The baseline 93 is kept as written. `tests/helpers/feat-normalization-population.mjs` gains `RETIRED_HOOK_RESOLUTIONS` (SKL-CUT-5B) naming the exact seven identities; the check asserts none remains and 93 = population - expansions + retired. Reports regenerated |
 | `feat-ecg002-attack-modifier-audit` | Expected (generated evidence) | Hook-module inventory changed | Regenerated |
 | `h1-implementation-queue-complete` (package map and sizes) | Expected (modules retired) | `R-RETAIN-SKILLS-REFERENCE` no longer classifies a live file; P06 / P13 / P14 sizes moved with the deletions | Rule removed from the P14 map (its file is now `R-RETIRED-EXECUTED`, P13); sizes recomputed from the ledger (P06 35, P13 54, P14 73; total 475 unchanged) |
+| `armor-shield-acp-authority`, `energy-shield-defense-and-activation-authority` (log labels) | Expected (data correction, labels only) | Log text said "the 7 canonical skills"; assertions read `ACP_AFFECTED_SKILLS.length` | Labels say 8 (Ride added per Table 4-2); assertions unchanged |
+| `class-phase-6f8-master-saboteur-reroll` (test 5), `class-phase-6f10-quick-sabotage`, `class-phase-6f11-saboteur-convergence` (source pins) | Expected (module retired) | Read the unimported `MechanicsUses.disableDevice` / `handleExplosives` source in `skill-uses.js` | Same contracts asserted on the live dispatcher (`SkillUseFilter.rollSkillUseApplication`) and the RollCore check; behaviour stays covered by `class-phase-6f12-saboteur-skill-dispatch` |
+| `skill-uses-ability-authority` (retired module) | Expected (module retired) | Guarded six ability reads inside `skill-uses.js` | Now guards the retirement (file absent, not imported) |
+| `skill-engine-s3-no-raw-skill-total-consumers` (exclusion list) | Expected (module retired) | Excluded the unreachable `skill-uses.js` | Exclusion removed with the file (stricter) |
+| `skill-engine-r0-caller-census` (stale review decisions, line shifts) | Expected (generated evidence) | Three REVIEWED decisions named `skill-uses.js` sites; sheet line numbers moved | Decisions removed (the tool requires it), census regenerated |
+| `h1-module-review-current`, `h1-implementation-queue-complete` (package map and sizes) | Expected (module retired) | `R-HOLD-LEGACY-SKILL-USES` no longer classifies a live file; P02 7→6, P13 54→55 | Entry proposed RETIRE with the ledger as its comparison; rule removed from P02; sizes recomputed from the ledger |
+| `talent-feat-pass3a-skill-convergence`, `talent-feat-pass3b-exact-mechanic-convergence` (standalone run) | Not a defect | Fail when run directly because TCA-01 changed `packs/talents.db` | Run against the certified pack view by `tools/run-rolling-tests.mjs` (`CERTIFIED_PACK_VIEW_TESTS`); pass in CI |
 
 ## 4. Completion criteria (owner list)
 

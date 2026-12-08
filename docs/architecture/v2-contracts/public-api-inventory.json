@@ -792,7 +792,7 @@
    "surface": "game.swse",
    "key": "utils",
    "sites": [
-    "scripts/utils/skill-use-filter.js:561"
+    "scripts/utils/skill-use-filter.js:599"
    ],
    "documented": true
   },
@@ -800,7 +800,7 @@
    "surface": "game.swse",
    "key": "utils.SkillUseFilter",
    "sites": [
-    "scripts/utils/skill-use-filter.js:562"
+    "scripts/utils/skill-use-filter.js:600"
    ],
    "documented": false
   },
@@ -1548,7 +1548,7 @@
    "surface": "window",
    "key": "CombatActionsMapper",
    "sites": [
-    "scripts/combat/utils/combat-actions-mapper.js:526"
+    "scripts/combat/utils/combat-actions-mapper.js:527"
    ],
    "documented": true
   },

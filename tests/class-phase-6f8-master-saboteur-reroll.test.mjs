@@ -79,21 +79,18 @@ test('malformed dice responses fail rather than granting an invented success',as
  }),/roll authority/);
 });
 
+// Skill Engine cutover stage 6: the hard-coded MechanicsUses this test used to read (scripts/skills/skill-uses.js) was never imported and is
+// retired (applications accounted for in docs/audits/skill-engine-skill-data-ledger.md). Both consumers now reach the one RollCore check,
+// where Master Saboteur is the d20 expression itself (2d20kh1), so the selected better die is the result compared with the DC.
 test('both Mechanics consumers use the selected better die for DC and mishap calculation',()=>{
- const s=fs.readFileSync(path.join(ROOT,'scripts/skills/skill-uses.js'),'utf8');
- const start=s.indexOf('export class MechanicsUses {');
- const end=s.indexOf('  /**\n   * JURY-RIG',start);
- assert.ok(start>=0 && end>start);
- const mechanics=s.slice(start,end);
- assert.match(mechanics,/application:'disable-device'/);
- assert.match(mechanics,/application:'handle-explosives'/);
- assert.equal((mechanics.match(/const roll=masterSaboteurRoll\.roll/g)||[]).length,2);
- assert.equal((mechanics.match(/const checkResult = roll\.total \+ mechanicsBonus/g)||[]).length,2);
- assert.match(mechanics,/const springsOrFails = \(dc - checkResult\) >= 5/);
- assert.match(mechanics,/const failureMargin = dc - checkResult/);
- assert.equal((mechanics.match(/masterSaboteurRerollSummary\(masterSaboteurRoll\)/g)||[]).length,2);
- assert.equal((mechanics.match(/Master Saboteur d20/g)||[]).length,2);
- assert.match(mechanics,/masterSaboteur,/);
- const juryRig=s.slice(end,s.indexOf('  /**\n   * REPAIR',end));
- assert.doesNotMatch(juryRig,/masterSaboteurRoll/);
+ assert.equal(fs.existsSync(path.join(ROOT,'scripts/skills/skill-uses.js')),false,'legacy skill-uses.js retired');
+ const s=fs.readFileSync(path.join(ROOT,'scripts/rolls/skills.js'),'utf8');
+ assert.match(s,/const saboteurUse = effectiveSkillKey === 'mechanics'\s*\? resolveSaboteurSkillUse\(skillContext\.skillUse\) : null;/);
+ assert.match(s,/canMasterSaboteurReroll\(actor, saboteurUse\.application\)/);
+ assert.match(s,/baseDice: masterSaboteurDice \? '2d20kh1' : '1d20'/);
+ assert.equal((s.match(/masterSaboteur: masterSaboteurEvidence/g)||[]).length>=1,true,'evidence travels with the one check');
+ const a=actor(10);
+ assert.equal(canMasterSaboteurReroll(a,'disable-device'),true);
+ assert.equal(canMasterSaboteurReroll(a,'handle-explosives'),true);
+ assert.equal(canMasterSaboteurReroll(a,'jury-rig'),false,'jury-rig is not a Master Saboteur application');
 });

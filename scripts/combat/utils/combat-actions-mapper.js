@@ -430,6 +430,7 @@ export class CombatActionsMapper {
       description: system.description ?? system.notes,
       relatedSkills: system.relatedSkills ?? [],
       dc: system.dc,
+      dcText: system.dcText ?? null,
       outcome: system.outcome,
       when: system.when,
       trigger: system.trigger,

@@ -100,16 +100,19 @@ test('out-of-combat canonical no-op is accepted; other uncommitted spends fail c
  }),/not committed/);
 });
 
+// Skill Engine cutover stage 6: the hard-coded MechanicsUses.disableDevice this test used to read (scripts/skills/skill-uses.js) was never
+// imported and is retired; every application is accounted for in docs/audits/skill-engine-skill-data-ledger.md. The same contract is
+// asserted on the live dispatcher, SkillUseFilter.rollSkillUseApplication (behaviour is covered by class-phase-6f12-saboteur-skill-dispatch).
 test('only disable-device consumer receives Quick Sabotage, without speeding explosives or repair',()=>{
- const s=fs.readFileSync(path.join(root,'scripts/skills/skill-uses.js'),'utf8');
- const start=s.indexOf('static async disableDevice(');
- const end=s.indexOf('static async handleExplosives(',start);
- const disable=s.slice(start,end);
- assert.match(disable,/planQuickSabotage\(actor,complexity\)/);
- assert.match(disable,/usesImprovisedTools && !quickSabotage\.improvisedSecurityKitAllowed/);
- assert.match(disable,/ActionEconomyConsumption\.spend\(owner,type,meta\)/);
- assert.match(disable,/perform:performCheck/);
- assert.match(disable,/Action: \${quickSabotage\.actionLabel}/);
- const other=s.slice(end,s.indexOf('static async juryRig(',end));
- assert.doesNotMatch(other,/planQuickSabotage|executeQuickSabotage/);
+ assert.equal(fs.existsSync(path.join(root,'scripts/skills/skill-uses.js')),false,'legacy skill-uses.js retired');
+ const s=fs.readFileSync(path.join(root,'scripts/utils/skill-use-filter.js'),'utf8');
+ const start=s.indexOf('static async rollSkillUseApplication(');
+ const end=s.indexOf('static async _dispatchRestoreShieldRating(',start);
+ const live=s.slice(start,end);
+ assert.match(live,/saboteurApplication\?\.application === 'disable-device'\s*\?\s*planQuickSabotage\(actor, saboteurApplication\.complexity\)/);
+ assert.match(live,/options\?\.hasSecurityKit === false\s*&& !quickSabotage\.improvisedSecurityKitAllowed/);
+ assert.match(live,/spend: \(owner, type, metadata\) => ActionEconomyConsumption\.spend\(owner, type, metadata\)/);
+ assert.match(live,/perform,/);
+ assert.match(live,/actionType: quickSabotage\?\.quick \? 'swift'/);
+ assert.equal((live.match(/planQuickSabotage\(/g)??[]).length,1,'one planner call, gated to disable-device');
 });

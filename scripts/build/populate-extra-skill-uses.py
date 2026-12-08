@@ -270,7 +270,7 @@ def populate_extra_skill_uses():
                 'actionTypeRaw': use_data.get('time', 'standard').lower(),
 
                 # Rules mechanics
-                'dc': use_data.get('DC') or use_data.get('dc') or use_data.get('DC') or None,
+                'dc': use_data['DC'] if use_data.get('DC') is not None else use_data.get('dc'),  # DC 0 is a real DC
                 'target': use_data.get('target', ''),
                 'effect': use_data.get('effect', ''),
                 'description': use_data.get('description', use_data.get('effect', '')),
@@ -292,18 +292,19 @@ def populate_extra_skill_uses():
                 if optional_field in use_data:
                     system[optional_field] = use_data[optional_field]
 
-            # Normalize DC value (handle string/number variants)
+            # DC: a number is a fixed DC. Any other wording (opposed checks, size tables, formulas) has NO fixed DC and is kept verbatim in
+            # dcText; never reduce it to the first number it contains (that gave opposed checks false fixed DCs). The source time is
+            # kept as `time`, the field the registry reads. Same rule as tools/skill-engine/reconcile-extra-skill-uses.mjs, which reconciles
+            # the shipped pack in place (this populator mints new random _ids, so do not re-run it over the shipped pack).
+            system['time'] = use_data.get('time')
             if isinstance(system['dc'], str):
-                # Try to extract numeric value if present
-                import re
-                match = re.search(r'\d+', system['dc'])
-                if match:
-                    try:
-                        system['dc'] = int(match.group(0))
-                    except (ValueError, AttributeError):
-                        system['dc'] = None
+                text = system['dc'].strip()
+                if text.isdigit():
+                    system['dc'] = int(text)
                 else:
                     system['dc'] = None
+                    if text:
+                        system['dcText'] = text
 
             # Build document
             now = datetime.utcnow().isoformat() + 'Z'

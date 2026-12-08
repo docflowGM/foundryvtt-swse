@@ -93,13 +93,15 @@
     "application": "Create a diversion to hide (standard)",
     "DC": "opposed by targets' Will",
     "time": "standard plus move to reach hiding spot",
-    "effect": "On success you may attempt a Stealth check (Dex-based) while targets are aware"
+    "effect": "On success you may attempt a Stealth check (Dex-based) while targets are aware",
+    "skill": "deception"
   },
   {
     "application": "Create a diversion to hide item (standard)",
     "DC": "opposed by targets' Will",
     "time": "standard",
-    "effect": "Attempt to hide an item while targets distracted; must reach hiding place in a move action"
+    "effect": "Attempt to hide an item while targets distracted; must reach hiding place in a move action",
+    "skill": "deception"
   },
   {
     "application": "Gather Information (general)",
@@ -129,7 +131,8 @@
     "application": "Identify item function",
     "DC": 20,
     "time": "variable",
-    "effect": "Learn primary function; +1 fact per +5 over DC"
+    "effect": "Learn primary function; +1 fact per +5 over DC",
+    "skill": "gatherInformation"
   },
   {
     "application": "Knowledge (common)",
@@ -141,13 +144,15 @@
     "application": "Knowledge (expert/trained)",
     "DC": "15-25",
     "time": "instant",
-    "effect": "Specialist knowledge (Tactics, Tech, etc.)"
+    "effect": "Specialist knowledge (Tactics, Tech, etc.)",
+    "trainedOnly": true
   },
   {
     "application": "Anticipate Enemy Strategy (Knowledge Tactics, trained)",
     "DC": "target's Will",
     "time": "move action",
-    "effect": "Predict if target will attack/move/use special strategies"
+    "effect": "Predict if target will attack/move/use special strategies",
+    "trainedOnly": true
   },
   {
     "application": "Jump long (DC formula)",
@@ -301,7 +306,8 @@
     "application": "Increase vehicle speed (trained, swift)",
     "DC": 20,
     "time": "swift",
-    "effect": "Increase speed by +1 sq for next turn; every +5 over DC adds another +1"
+    "effect": "Increase speed by +1 sq for next turn; every +5 over DC adds another +1",
+    "trainedOnly": true
   },
   {
     "application": "Avoid collision (reaction)",
@@ -319,7 +325,9 @@
     "application": "Start battle while piloting (use Pilot for Initiative)",
     "DC": "use Pilot mod + vehicle size & DEX",
     "time": "initiative roll",
-    "effect": "Pilot skill can substitute for Initiative when trained"
+    "effect": "Pilot skill can substitute for Initiative when trained",
+    "skill": "pilot",
+    "trainedOnly": true
   },
   {
     "application": "Sneak (opposed)",
@@ -373,14 +381,16 @@
     "application": "Create defensive position (trained)",
     "DC": 20,
     "time": "10 minutes",
-    "effect": "Prepare 20×20 area: allies get +2 Ref; opponents -5 Stealth within area; no Perception penalty while sleeping"
+    "effect": "Prepare 20×20 area: allies get +2 Ref; opponents -5 Stealth within area; no Perception penalty while sleeping",
+    "skill": "survival",
+    "trainedOnly": true
   },
   {
     "application": "Endure Extreme Temperatures (Requires Field Kit)",
     "DC": 20,
     "time": "once per day",
     "effect": "Ignore the effects of Extreme Cold or Extreme Heat for the next 24 hours on success; requires a Field Kit.",
-    "skill": "Survival"
+    "skill": "survival"
   },
   {
     "application": "Track (trained)",
@@ -691,7 +701,8 @@
     "application": "Avoid Feint",
     "DC": "Opposed by opponent's Deception check",
     "time": "reaction when opponent attempts feint",
-    "effect": "If Initiative check meets or beats opponent's Deception result, their Feint fails"
+    "effect": "If Initiative check meets or beats opponent's Deception result, their Feint fails",
+    "skill": "initiative"
   },
   {
     "application": "Saber Lock (Requires Block Talent)",
@@ -709,7 +720,9 @@
     "application": "Cross Difficult Terrain (Trained Only)",
     "DC": 15,
     "time": "part of movement",
-    "effect": "Move through Difficult Terrain at normal Speed instead of half speed"
+    "effect": "Move through Difficult Terrain at normal Speed instead of half speed",
+    "skill": "acrobatics",
+    "trainedOnly": true
   },
   {
     "application": "Escape Bonds",
@@ -727,7 +740,9 @@
     "application": "Reduce Falling Damage (Trained Only)",
     "DC": "15 (regular falls or falling objects) / 20 (guide descent from great distances)",
     "time": "reaction when falling",
-    "effect": "Treat fall as 3 meters shorter (add 3 more meters per 10 above DC 15); land on feet if no damage. DC 20 for great distances lets you adjust landing target by 1 square per 60 meters fallen"
+    "effect": "Treat fall as 3 meters shorter (add 3 more meters per 10 above DC 15); land on feet if no damage. DC 20 for great distances lets you adjust landing target by 1 square per 60 meters fallen",
+    "skill": "acrobatics",
+    "trainedOnly": true
   },
   {
     "application": "Stand up from Prone (Trained Only)",

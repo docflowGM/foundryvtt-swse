@@ -276,7 +276,7 @@ console.log('  [5/8] InventoryEngine.toggleActivated(): inactive->activate->deac
   const inactiveSkillMods = inactiveModifiers.filter(m => m.target.startsWith('skill.'));
   const activeSkillKeys = new Set(activeSkillMods.map(m => m.target.replace('skill.', '')));
   assert.equal(inactiveSkillMods.length, 0, "Gar'ee's inactive shield must add no skill modifiers");
-  assert.equal(activeSkillMods.length, ACP_AFFECTED_SKILLS.length, "Gar'ee's active shield must add exactly the 7 canonical skill modifiers");
+  assert.equal(activeSkillMods.length, ACP_AFFECTED_SKILLS.length, "Gar'ee's active shield must add exactly the 8 canonical skill modifiers");
   for (const skill of ACP_AFFECTED_SKILLS) assert.ok(activeSkillKeys.has(skill), `${skill} must receive Gar'ee's active shield ACP`);
   for (const mod of activeSkillMods) assert.equal(mod.value, -2, `${mod.target} must shift by exactly -2 when the shield activates`);
 
@@ -295,7 +295,7 @@ console.log('  [5/8] InventoryEngine.toggleActivated(): inactive->activate->deac
   assert.ok(activeSpeedMods.every(m => m.sourceId !== gareeShield.id), "Gar'ee's shield itself must never contribute a speed.base modifier");
 }
 
-console.log('  [6/8] Gar\'ee real-actor golden case: proficient body armor ACP=0 despite listed `false`, active shield ACP=-2 applies anyway, exactly the 7 canonical skills shift by -2, attack drops by exactly 2, speed unaffected OK');
+console.log('  [6/8] Gar\'ee real-actor golden case: proficient body armor ACP=0 despite listed `false`, active shield ACP=-2 applies anyway, exactly the 8 canonical skills shift by -2, attack drops by exactly 2, speed unaffected OK');
 
 // ─── 7. Certification parity: expected === resolveArmorUsageEffects === ───
 //        ModifierEngine-registered skill modifiers === resolveAttackBonus,

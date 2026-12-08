@@ -18500,7 +18500,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "HOLD_FOR_RULES_REVIEW",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18511,16 +18511,15 @@
    "review": {
     "purpose": "Consolidated Skill Uses System Implements all Star Wars Saga Edition skill applications for: - Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride Each skill is implemented as its own class for modularity while keeping everythin",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C177 (1 modules)",
-    "v2Equivalent": "nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check",
-    "uniqueBehaviorOrData": "about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set",
-    "supportingEvidence": "rule R-HOLD-LEGACY-SKILL-USES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-HOLD-LEGACY-SKILL-USES",
-   "dispositionConfidence": "MEDIUM",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Which skill applications in the hard-coded classes are authoritative and missing from the extraskilluses data and registry? Compare application by application before any wiring or retirement; no DC or action cost from this file is to be used without a source check."
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/species/species-languages.js",
@@ -19498,10 +19497,10 @@
  ],
  "reviewSummary": {
   "ACTIVE_CURRENT_AUTHORITY": 1,
-  "HOLD_FOR_RULES_REVIEW": 221,
+  "HOLD_FOR_RULES_REVIEW": 220,
   "INTEGRATE": 125,
   "REPLACE": 36,
   "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
-  "RETIRE": 20
+  "RETIRE": 21
  }
 }

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 // scripts/rolls/skills-reference.js left this set when it was deleted (Skill Engine hard cutover, stage 5b).
-const UNREACHABLE = new Set(['scripts/skills/skill-uses.js']);
+const UNREACHABLE = new Set(); // scripts/skills/skill-uses.js retired in cutover stage 6
 // Vehicle actors carry no skills block; whether vehicle Reflex should include a pilot value is a rules question recorded in the Stage A
 // architecture document (open question), not a skill-result defect, so it is excluded here.
 const OUT_OF_SCOPE = new Set(['scripts/engine/combat/vehicles/utils/vehicle-calculations.js']);

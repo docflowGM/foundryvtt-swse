@@ -1,3 +1,4 @@
+import { CANONICAL_SKILL_DEFS } from "/systems/foundryvtt-swse/scripts/utils/skill-normalization.js";
 /**
  * Training rule: the ONE training answer for skill permission (Skill Engine V2, SE-R3).
  *
@@ -18,6 +19,12 @@ export function skillUseIsTrainedOnly(skillUse) {
   return v === true || String(v).toLowerCase() === 'true';
 }
 
+/** An Aid Another check: declared on the request (`aidAnother`) or by the Skill Use being rolled. */
+export function isAidAnotherCheck(context = {}) {
+  const use = context.skillUse;
+  return context.aidAnother === true || use?.aidAnother === true || use?.system?.aidAnother === true || use?._source?.system?.aidAnother === true;
+}
+
 export function trainingRule({ actor, skillKey, context = {} }, result) {
   const derived = actor?.system?.derived?.skills?.[skillKey];
   const raw = actor?.system?.skills?.[skillKey];
@@ -29,6 +36,11 @@ export function trainingRule({ actor, skillKey, context = {} }, result) {
   result.trained = trained;
   result.diagnostics.rulesTriggered.push('trainingRule');
 
+  if (!trained && !allowedUntrained && (skillDef.untrainedAidAnother ?? CANONICAL_SKILL_DEFS[skillKey]?.untrainedAidAnother) === true && isAidAnotherCheck(context)) {
+    // a published exception for the helper only (Mechanics: October 2008 errata); every other check of the skill still needs training
+    result.warnings.push(`Untrained Aid Another on ${skillDef.label ?? skillKey} (published exception)`);
+    return result;
+  }
   if (!trained && !allowedUntrained) {
     result.allowed = false;
     result.reason = `${skillDef.label ?? skillKey} can only be used by a character trained in it.`;

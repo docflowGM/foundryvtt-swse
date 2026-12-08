@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | ACTIVE_CURRENT_AUTHORITY | 1 |
-| HOLD_FOR_RULES_REVIEW | 221 |
+| HOLD_FOR_RULES_REVIEW | 220 |
 | INTEGRATE | 125 |
 | REPLACE | 36 |
 | RETAIN_AS_DEVELOPMENT_EVIDENCE | 72 |
-| RETIRE | 20 |
+| RETIRE | 21 |
 
 ### R-COMPAT-WRAPPER (1)
 
@@ -92,7 +92,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/governance/mutation/batch-1-validation.js`
 - `scripts/mentor/mentor-decision-logger.js`
 
-### R-RETIRED-EXECUTED (13)
+### R-RETIRED-EXECUTED (14)
 
 - `scripts/apps/progression-framework/registries/progression-node-registry.js`
 - `scripts/automation/upkeep.js`
@@ -105,6 +105,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/infrastructure/hooks/index.js`
 - `scripts/mentor/translation-presets.js`
 - `scripts/rolls/skills-reference.js`
+- `scripts/skills/skill-uses.js`
 - `scripts/ui/theme/theme-init.js`
 - `scripts/utils/calc-conditions.js`
 
@@ -697,10 +698,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 
 - `scripts/sheets/v2/shared/RowTransformerHelpers.js`
 - `scripts/ui/utils/ui-formatters.js`
-
-### R-HOLD-LEGACY-SKILL-USES (1)
-
-- `scripts/skills/skill-uses.js`
 
 ### R-INTEGRATE-COSMETIC-SERVICES (2)
 

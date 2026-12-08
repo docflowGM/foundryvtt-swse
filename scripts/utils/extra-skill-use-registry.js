@@ -137,6 +137,10 @@ export class ExtraSkillUseRegistry {
       hydrated = this._appendKnowledgeCoreUses(hydrated, effectiveSkillKey, actor);
     }
 
+    if (effectiveSkillKey === 'mechanics') {
+      hydrated = this._appendMechanicsAidAnotherUse(hydrated, actor);
+    }
+
     return includeInaccessible ? hydrated : hydrated.filter((item) => item.accessible !== false);
   }
 
@@ -301,13 +305,16 @@ export class ExtraSkillUseRegistry {
     return labels[skillKey] || 'Knowledge';
   }
 
-  static _buildVirtualSkillUse({ key, label, skillKey, dc, time, description, trainedOnly = false, sourceLabel = 'Core Rulebook' }) {
+  static _buildVirtualSkillUse({ key, label, skillKey, dc: rawDc, time, description, trainedOnly = false, sourceLabel = 'Core Rulebook', category = 'knowledge-skill-use', extra = {} }) {
+    // a range or formula ('15-25', "target's Will Defense or 10 + target CL") is shown, never sent to the check as a fixed DC
+    const { dc, dcText } = this._dcFields(rawDc);
     return {
       key,
       label,
       name: label,
       skillKey,
       dc,
+      dcText,
       time,
       description,
       effect: description,
@@ -325,15 +332,47 @@ export class ExtraSkillUseRegistry {
           application: label,
           skill: skillKey,
           dc,
+          dcText,
           time,
           description,
           effect: description,
           trainedOnly,
-          category: 'knowledge-skill-use',
+          category,
           source: sourceLabel,
+          ...extra,
         },
       },
+      ...extra,
     };
+  }
+
+  /**
+   * Mechanics is trained-only (Core Table 4-2), but the October 2008 errata lets
+   * an untrained character use it to Aid Another. The Aid Another (Skill)
+   * combat action (aid-another-action-adapter.js) only renders a guided card,
+   * so this is the roll surface for that exception: it carries aidAnother:true,
+   * which training-rule.js honors for skills flagged untrainedAidAnother.
+   * Values mirror the existing Aid Another (Skill) rule data: DC 10, standard
+   * action, ally +2 on success, no Take 10 (table-enforced, not automated).
+   */
+  static _appendMechanicsAidAnotherUse(items, actor = null) {
+    const hydrated = Array.isArray(items) ? [...items] : [];
+    const existing = new Set(hydrated.map(item => compactKey(item?.key || item?.label || item?.name)).filter(Boolean));
+    const entry = this._buildVirtualSkillUse({
+      key: 'mechanics-aid-another',
+      label: 'Aid Another (Mechanics)',
+      skillKey: 'mechanics',
+      dc: 10,
+      time: 'standard action',
+      trainedOnly: false,
+      category: 'aid-another-skill-use',
+      extra: { aidAnother: true },
+      description: 'Help an ally with a Mechanics check. On a result of 10 or higher, the ally gains +2 on that check. Mechanics is trained-only, but untrained characters may use it to Aid Another (errata). You cannot Take 10 on this check; the table applies the ally\'s +2.',
+    });
+    if ([entry.key, entry.label].map(compactKey).some(k => existing.has(k))) return hydrated;
+    const accessible = actor ? SkillUseFilter.canAccessSkillUse(actor, entry._source) : true;
+    hydrated.push({ ...entry, accessible, hidden: !accessible });
+    return hydrated;
   }
 
   static _appendKnowledgeCoreUses(items, skillKey, actor = null) {
@@ -553,8 +592,10 @@ export class ExtraSkillUseRegistry {
       label: application,
       name: application,
       skillKey,
-      dc: system.dc ?? system.DC ?? null,
-      time: system.time ?? null,
+      // `dc` is a fixed DC only (it decides the check's verdict); a source DC that is not a single number travels as `dcText` and is shown to
+      // the table, never parsed into a number (tools/skill-engine/reconcile-extra-skill-uses.mjs).
+      ...ExtraSkillUseRegistry._dcFields(system.dc ?? system.DC ?? null, system.dcText),
+      time: system.time ?? system.actionTypeRaw ?? null,
       description,
       effect: system.effect ?? description,
       trainedOnly,
@@ -705,6 +746,14 @@ export class ExtraSkillUseRegistry {
     }
   }
 
+  /** A number (or an all-digit string) is a fixed DC; any other wording is `dcText` with no fixed DC. */
+  static _dcFields(dc, dcText = null) {
+    if (typeof dc === "number" && Number.isFinite(dc)) return { dc, dcText: dcText || null };
+    const text = String(dc ?? "").trim();
+    if (/^\d+$/.test(text)) return { dc: Number(text), dcText: dcText || null };
+    return { dc: null, dcText: dcText || text || null };
+  }
+
   static async _loadJsonFallback(path) {
     try {
       const response = await fetch(`systems/foundryvtt-swse/${path}`);
@@ -716,7 +765,7 @@ export class ExtraSkillUseRegistry {
         system: {
           ...item,
           application: item.application || item.name,
-          dc: item.dc ?? item.DC ?? null,
+          ...ExtraSkillUseRegistry._dcFields(item.dc ?? item.DC ?? null, item.dcText),
           effect: item.effect ?? "",
           time: item.time ?? null,
           description: item.description ?? item.effect ?? "",
