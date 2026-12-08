@@ -8,8 +8,8 @@
  * after any number of rerolls is the one that counts.
  *
  * The reroll re-evaluates the original check formula (dice and the already-resolved numeric bonus, including a Force Point bonus that
- * was rolled for the original check: the Force Point is never spent again). Whether a Force Point bonus carries to a reroll is
- * recorded as an open rules question (SKL-CUT-RD-001); this module keeps the behavior the reroll paths already had.
+ * was rolled for the original check: the Force Point is never spent again and no second Force Point bonus is rolled). This follows
+ * the owner interpretation SKL-CUT-RD-001 (2026-12-08): a Force Point spent on a check keeps applying when that check's d20 is rerolled.
  */
 
 import { RollEngine } from '/systems/foundryvtt-swse/scripts/engine/roll-engine.js';

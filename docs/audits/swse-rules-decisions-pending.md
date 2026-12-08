@@ -5258,3 +5258,21 @@ action-economy implications be checked before this becomes an implementation rul
     apply it. The table resolves it manually.
   - Once ruled, it becomes a reroll grant through `applySkillCheckReroll` with the ruled outcome and limit.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Resolution records — Skill Engine cutover rerolls (owner decisions 2026-12-08; all entries above preserved unchanged)
+
+### SKL-CUT-RD-001 Force Point bonus on a reroll — RESOLVED (owner, 2026-12-08)
+- **Ruling (owner interpretation, not an explicit published reroll rule):** a Force Point spent on a check keeps applying to that same
+  check when its d20 is rerolled. The original Force Point bonus is preserved, the Force Point is spent only once, and no second Force
+  Point bonus is rolled.
+- **Implementation:** this is option (a), the behavior `skill-check-result.js` already had. The reroll re-evaluates the original check
+  formula, which carries the already-rolled Force Point bonus as a number; RollCore spends the point only on the original check. Pinned
+  by `tests/skill-engine-cutover-final-result.test.mjs`. Commit: the Skill Engine cutover commit that records this resolution.
+
+### SKL-CUT-RD-002 Memory Implant Knowledge reroll — RESOLVED (owner, 2026-12-08)
+- **Ruling:** the Knights of the Old Republic Campaign Guide lets a character with the Memory Implant installed reroll any Knowledge check
+  and keep the better result. No daily or encounter limit is stated, and none is invented.
+- **Implementation:** while the implant is installed and active, Knowledge check cards offer a Memory Implant reroll button that goes
+  through the canonical reroll authority (`applySkillCheckReroll`, keep-better). Like every reroll grant, it can be used once per check.
+  That per-check rule is the engine's duplicate-grant guard, not a frequency limit. The printed page is still unrecorded.
+  Commit: the Skill Engine cutover commit that records this resolution.

@@ -448,8 +448,12 @@ export class SkillFeatResolver {
   }
 
   static buildRerollChatOptions(actor, skillKey, roll, context = {}) {
-    const options = this.getSkillRerollOptions(actor, skillKey, context);
-    if (!options.length || !roll) return [];
+    return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context), roll);
+  }
+
+  /** Map reroll options (feat, talent or implant grants) onto chat reroll buttons, dropping encounter grants already used. */
+  static toRerollChatOptions(actor, options, roll) {
+    if (!Array.isArray(options) || !options.length || !roll) return [];
 
     // Filter: exclude encounter-limited rerolls that have already been used
     const availableOptions = options.filter(option => {

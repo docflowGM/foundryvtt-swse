@@ -377,10 +377,12 @@ export async function rollSkill(actor, skillKey, options = {}) {
     const flavor = `${actor.name} used ${skillLabel} and got ${total}.${shaperLore ? ` Shaper Lore +${shaperLore} (biotech device).` : ""}${resultRiderText}${masterSaboteurDice ? ' Master Saboteur: rolled twice, kept the higher d20.' : ''}${keepBetterSource ? ` ${keepBetterSource}: rolled twice, kept the higher d20.` : ''}`;
     const sourcePrefix = typeof options?.sourceName === 'string' && options.sourceName.trim() ? `${options.sourceName.trim()} — ` : '';
 
-    // A Take 10 / Take 20 result has no die to reroll. Implant reroll entries carry no executable outcome (SKL-CUT-RD-002): they are
-    // listed as reminders, never as a button that claims to apply a reroll.
-    const rerollOptions = skillIsTakeX ? [] : SkillFeatResolver.buildRerollChatOptions(actor, effectiveSkillKey, chatRoll, skillContext);
-    const rerollNotes = skillIsTakeX ? [] : ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey, chatRoll);
+    // A Take 10 / Take 20 result has no die to reroll. The Memory Implant Knowledge reroll (owner ruling SKL-CUT-RD-002) is a real
+    // keep-better reroll button resolved by the same canonical reroll authority as feat and talent rerolls.
+    const rerollOptions = skillIsTakeX ? [] : [
+      ...SkillFeatResolver.buildRerollChatOptions(actor, effectiveSkillKey, chatRoll, skillContext),
+      ...SkillFeatResolver.toRerollChatOptions(actor, ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey), chatRoll)
+    ];
 
     const checkMessage = await SWSEChat.postRoll({
       roll: chatRoll,
@@ -401,7 +403,6 @@ export async function rollSkill(actor, skillKey, options = {}) {
           forcePointDieUpgrade: forcePointDieUpgrade ?? null,
           skillResultRiders: resultRiders,
           rerollOptions,
-          rerollNotes,
           // the check's final-result record (skill-check-result.js): a reroll re-evaluates checkFormula and supersedes this message
           skillCheckResult: true,
           actorId: actor.id ?? null,
@@ -438,7 +439,6 @@ export async function rollSkill(actor, skillKey, options = {}) {
         forcePointDieUpgrade: forcePointDieUpgrade ?? null,
         skillResultRiders: resultRiders,
         rerollOptions,
-        rerollNotes,
         masterSaboteur: masterSaboteurEvidence,
         dc: options?.dc ?? null,
         sourceElement: options?.sourceElement ?? null,

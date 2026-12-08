@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "b5588a04c7533a315c03f9494868d2d083464fde",
+ "reachabilityCommit": "38b25d98d33309042449b1bcf44bec29d9ce11d0",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",

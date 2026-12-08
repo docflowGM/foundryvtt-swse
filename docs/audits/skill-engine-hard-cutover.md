@@ -172,6 +172,10 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
 - **Implant (Memory Implant) Knowledge reroll:** the old button carried no actor, skill or formula and could never execute. It is now a
   reminder line on the card (`rerollNotes`), not a button. Its outcome and frequency are not in any repository source
   (SKL-CUT-RD-002).
+  - *Resolved by owner ruling (2026-12-08):* the KOTOR Campaign Guide lets the implant reroll any Knowledge check and keep the better
+    result, with no stated limit. `ImplantEffectRules.buildKnowledgeRerollOptions` now returns a keep-better reroll option
+    (`oncePer: null`), and `rollSkill` adds it to the card's reroll buttons through `SkillFeatResolver.toRerollChatOptions`. The button
+    resolves through `applySkillCheckReroll`. The `rerollNotes` reminder line and its template block are removed.
 - **Skill Challenge review on the final result:**
   - the review-card wiring after a skill roll had been deleted by an unrelated commit (433e8d630). The repository's own audit
     (`audit-skill-challenge-complete.mjs`, `skill-roll:wired`) reported it. It is restored;
@@ -183,6 +187,8 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
   - the Force Point is spent once, on the original check (RollCore). A reroll never spends again;
   - the reroll re-evaluates the original formula, which already contains the rolled Force Point bonus as a number. That is the
     behavior both reroll paths already had. Whether the bonus should carry is SKL-CUT-RD-001 (deferred, not decided).
+  - *Resolved by owner interpretation (2026-12-08):* the bonus carries to the reroll, the point is spent once, and no second bonus is
+    rolled. The current behavior matches the ruling, and `skill-engine-cutover-final-result.test.mjs` check 7b pins it.
 - **Moved to step 4 (consumer conversion):** callers that consume `rollSkill`'s return value synchronously, for example Block/Deflect
   reaction resolution, use the result at return time. A chat-button reroll made later supersedes the message but cannot reach a
   resolution that already finished. Talent-owned rerolls (`jedi-prestige-talent-actions.js rerollSkillKeepBetter`: Difficult to Sense,
