@@ -78,7 +78,7 @@ t('bonus types are exactly the ModifierTypes authority (no parallel type list); 
   for (const type of Object.keys(STACKING_RULES)) {
     const extra = type === 'circumstance' ? { circumstance: 'higherGround' } : {};
     const v = S.validateSkillEffect(env('bonus', { value: 1, type, ...extra }));
-    if (['penalty', 'dexterityLoss'].includes(type)) assert.match(v.errors.join(' | '), /a bonus cannot have type/, `${type} refused as a bonus`);
+    if (['penalty', 'restriction', 'dexterityLoss'].includes(type)) assert.match(v.errors.join(' | '), /a bonus cannot have type/, `${type} refused as a bonus`);
     else assert.equal(v.valid, true, `${type} accepted: ${v.errors}`);
   }
   const bad = (e, re) => { const r = S.validateSkillEffect(e); assert.equal(r.valid, false); assert.ok(r.errors.some(m => re.test(m)), `${re} in ${r.errors}`); };

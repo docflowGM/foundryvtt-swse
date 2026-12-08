@@ -90,8 +90,7 @@ export function createLedgerEntry({ sourceId, ruleId = null, sourceName, type, v
  * @returns {string|null}
  */
 export function contributionKey(e) {
-  if (!e?.ruleId) return null;
-  return [e.sourceId, e.ruleId, e.target ?? '', e.application ?? '', e.instance ?? ''].join('\u0000');
+  return ModifierUtils.contributionKey(e); // the one identity function, owned by the stacking authority
 }
 
 /**
@@ -108,6 +107,8 @@ export function toStackingModifiers(entries) {
     ruleId: e.ruleId,
     circumstance: e.circumstance,
     target: e.target,
+    application: e.application,
+    instance: e.instance,
     constrains: e.constrains,
     type: e.type,
     value: e.value,

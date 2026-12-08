@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "00571e3fafdc0bf2efdbb7465c42c53109cd89e2",
+ "reachabilityCommit": "281008bda75b24ebcdfacc11990397d045b8eae2",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",
@@ -316,7 +316,7 @@
   },
   {
    "file": "scripts/engine/skills/skill-feat-resolver.js",
-   "line": 423,
+   "line": 512,
    "kind": "rollCoreSkillDomain",
    "enclosing": "resolveChatRerollButton",
    "responsibility": "SKILL_CHECK_ROLLCORE",

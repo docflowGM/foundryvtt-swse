@@ -37,8 +37,10 @@ t('representative feat, talent, species and equipment declarations validate', ()
 t('fixture values match their repository records (data parity, not rules certification)', () => {
   const rec = (file, id) => fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r._id === id);
   const feat = rec('packs/feats.db', '0053d97632b02e4a');
-  const b = feat.system.abilityMeta.skillCheckBonuses[0];
-  assert.deepEqual([b.skillKey, b.type, b.value], ['perception', 'competence', 3]);
+  // Phase 5C (#1191) moved the bonus into a TEAM_FEAT_SKILL_BONUS rule (+3 base, +1 per ally, max +7 total)
+  const b = feat.system.abilityMeta.rules.find(r => r.id === REPRESENTATIVE_DECLARATIONS[0].source.ruleId);
+  assert.deepEqual([b.skillKeys[0], b.bonusType, b.baseValue, b.perMatchingAllyWithinRange, b.maxValue - b.baseValue],
+    ['perception', 'competence', 3, REPRESENTATIVE_DECLARATIONS[0].scaling.per, REPRESENTATIVE_DECLARATIONS[0].scaling.max]);
   assert.match(rec('packs/talents.db', '073115894cad8cf9').system.benefit, /reroll any Stealth check, but the result of the reroll must be accepted/);
   const trait = rec('packs/species.db', 'species-advozse').system.canonicalTraits.find(x => x.id === 'heightened-awareness');
   assert.deepEqual([trait.rules[0].id, trait.rules[0].outcome, trait.rules[0].triggeredBy.skillId], ['heightened-awareness-rule-0', 'mustAccept', 'perception']);

@@ -52,17 +52,22 @@ export const ModifierType = Object.freeze({
  * Determines how multiples of same type are resolved
  */
 export const STACKING_RULES = Object.freeze({
-  untyped: 'stack',                      // All untyped stack
-  competence: 'highestOnly',             // Only highest competence applies
-  enhancement: 'highestOnly',            // Only highest enhancement applies
-  morale: 'highestOnly',                 // Only highest morale applies
-  insight: 'highestOnly',                // Only highest insight applies
-  circumstance: 'stackUnlessSameSource', // Stack unless from same sourceId
-  penalty: 'stackUnlessSameSource',      // Stack unless from same sourceId
-  dodge: 'stack',                        // All dodge stack
-  flanking: 'highestOnly',               // You are either flanked or not; only the best applies
-  dexterityLoss: 'meta',                 // Meta-modifier, special handling
-  force: 'highestOnly'                   // SWSE Core Rulebook p.241: named bonuses (Force) don't stack with themselves
+  // SWSE Core Rulebook p.241 "Stacking Bonuses" (owner-verified ruling AUD-RQ-SKL-004; register D-017 for equipment).
+  // Duplicate application of one contribution is removed before these rules run (ModifierUtils.dedupeContributions).
+  untyped: 'stack',                            // All untyped stack
+  competence: 'highestOnly',                   // Named bonus: best applicable only
+  enhancement: 'highestOnly',
+  morale: 'highestOnly',
+  insight: 'highestOnly',
+  armor: 'highestOnly',
+  equipment: 'highestOnly',                    // D-017: equipment bonuses do not stack
+  circumstance: 'stackUnlessSameCircumstance', // Different circumstances stack; one circumstance counts once
+  penalty: 'stack',                            // All independently applicable penalties stack regardless of source
+  dodge: 'stack',                              // All dodge stack
+  flanking: 'highestOnly',                     // You are either flanked or not; only the best applies
+  restriction: 'lowestOnly',                   // Caps: the most restrictive applies; applied by the owning derived-stat authority
+  dexterityLoss: 'meta',                       // Meta-modifier, special handling
+  force: 'highestOnly'                         // Named bonus (Force)
 });
 
 /**
@@ -111,6 +116,11 @@ export const ModifierSource = Object.freeze({
  * @property {number} [priority] - Sort order (0-1000, lower = earlier)
  * @property {string[]} [conditions] - Optional conditional flags
  * @property {string} [description] - Human-readable description for UI
+ * @property {string} [ruleId] - Published rule identity within the source; with sourceId, target, application and instance it forms
+ *   the contribution identity used to drop duplicate application (never display names)
+ * @property {string} [application] - Skill application / use the contribution is scoped to
+ * @property {string} [instance] - Item or grant instance (two copies of one item are two instances)
+ * @property {string} [circumstance] - Circumstance identity of a circumstance-type modifier (context fact id)
  */
 
 /**
@@ -196,7 +206,10 @@ export function createModifier(data) {
     enabled: enabled === true,
     priority: Math.max(0, Math.min(1000, Number(priority) || 500)),
     conditions: Array.isArray(conditions) ? conditions : [],
-    description: description || `${sourceName} ${value > 0 ? '+' : ''}${value}`
+    description: description || `${sourceName} ${value > 0 ? '+' : ''}${value}`,
+    // Optional identity fields (contribution identity and circumstance identity); present only when the producer supplies them.
+    ...Object.fromEntries(['ruleId', 'application', 'instance', 'circumstance']
+      .filter((k) => typeof data[k] === 'string' && data[k]).map((k) => [k, data[k]]))
   };
 }
 

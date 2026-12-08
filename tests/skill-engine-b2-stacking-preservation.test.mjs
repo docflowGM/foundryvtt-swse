@@ -3,7 +3,7 @@
 // ModifierTypes / ModifierUtils cannot break it. Each case runs on every target domain through ModifierUtils.calculateModifierTotal.
 // Behavior that is true today but not source-correct is deliberately NOT locked (owner correction 2026-12-08): one source's penalties
 // resolving to the most severe only, and circumstance stacking decided by sourceId. The B2 target behavior, including those corrections,
-// is the failure-first spec tests/skill-engine-specs/s8-b2-stacking-authority.spec.mjs. Non-mutating.
+// is the failure-first spec tests/skill-engine-s8-b2-stacking-authority.test.mjs (met since the hard cutover). Non-mutating.
 import assert from 'node:assert/strict';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';

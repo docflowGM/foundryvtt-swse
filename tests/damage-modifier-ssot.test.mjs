@@ -658,20 +658,20 @@ ok('Blocker 1 FIXED: attack-option selections (booleans and slider values) survi
 }
 ok('Blocker 2 FIXED: typed damage stacking (highestOnly competence collision) drives the actual rolled total, not just the ledger');
 
-// Untyped/stackUnlessSameSource/plain-stack sanity checks against the
+// Untyped/penalty/plain-stack sanity checks against the
 // actual total (not merely ledger shape), per the review's explicit
 // requirement to test the real stacking rules, not just alias normalization.
 {
-  // stackUnlessSameSource: two DIFFERENT-source penalty modifiers must
-  // both apply; two penalties from the SAME source must not double.
+  // penalty (stack, AUD-RQ-SKL-004): two DIFFERENT-source penalty modifiers must
+  // both apply.
   const twoDifferentSourcePenalties = makeActor({ bab: 5, str: 0, items: [
     { id: 'penalty-a', name: 'Curse A', type: 'talent', system: { abilityMeta: { modifiers: [{ target: 'damage', type: 'penalty', value: -1, predicates: [] }] } } },
     { id: 'penalty-b', name: 'Curse B', type: 'talent', system: { abilityMeta: { modifiers: [{ target: 'damage', type: 'penalty', value: -1, predicates: [] }] } } }
   ] });
   const stacked = resolveDamageBonus(twoDifferentSourcePenalties, meleeWeapon(), {});
-  assert.equal(stacked.components['Effect Intent'], -2, 'stackUnlessSameSource: two different-source penalty contributions must both apply (-1 + -1 = -2)');
+  assert.equal(stacked.components['Effect Intent'], -2, 'penalty stacking: two different-source penalty contributions must both apply (-1 + -1 = -2)');
 }
-ok('Blocker 2 collision matrix: stackUnlessSameSource resolves against the actual total');
+ok('Blocker 2 collision matrix: penalty stacking resolves against the actual total');
 
 {
   // untyped: two untyped contributions must both apply (untyped always stacks).

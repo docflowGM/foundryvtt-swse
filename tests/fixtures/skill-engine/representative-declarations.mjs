@@ -7,7 +7,7 @@ export const REPRESENTATIVE_DECLARATIONS = Object.freeze([
     // recorded in the master audit (P0-201, Galaxy at War printed p.29): +1 per qualifying ally with the same feat, total capped at +7.
     // The ally count is a declared/verified context fact, never inferred from token presence.
     schema: 1, kind: 'bonus',
-    source: { identity: '0053d97632b02e4a', documentType: 'feat', ruleId: 'wary-sentries' },
+    source: { identity: '0053d97632b02e4a', documentType: 'feat', ruleId: 'wary-sentries-team-skill-bonus' },
     scope: { skill: 'perception' },
     value: 3, type: 'competence',
     scaling: { fact: 'alliesWithFeat(0053d97632b02e4a)', per: 1, max: 4 }
