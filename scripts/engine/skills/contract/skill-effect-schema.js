@@ -62,6 +62,20 @@ export const SkillCircumstance = Object.freeze({
 export const SkillLimitPeriod = Object.freeze({ ROUND: 'round', TURN: 'turn', ENCOUNTER: 'encounter', DAY: 'day' });
 
 export const RerollOutcome = Object.freeze({ KEEP_BETTER: 'keepBetter', MUST_ACCEPT: 'mustAccept' });
+/** When a reroll may be used: on any result, or only after a failed check. */
+export const RerollTrigger = Object.freeze({ ALWAYS: 'always', ON_FAILURE: 'onFailure' });
+
+/**
+ * Action costs: exactly the normalized vocabulary of the action-economy authority
+ * (scripts/engine/combat/action/action-economy-consumption.js, normalizeActionType). Declarations use the normalized key; no fuzzy
+ * matching here. A parity test keeps this list equal to that authority's.
+ */
+export const SkillActionCost = Object.freeze({
+  FULL_ROUND: 'full-round', STANDARD: 'standard', MOVE: 'move', SWIFT: 'swift', REACTION: 'reaction', FREE: 'free', PASSIVE: 'passive'
+});
+
+/** Who pays a declaration's cost: the owner of the source document, or an interaction role (skill-interaction-contract roles). */
+export const CostPayer = Object.freeze({ SOURCE_OWNER: 'sourceOwner', OPERATOR: 'operator', PAYER: 'payer' });
 /** `onNatural` reads the natural die of the FINAL attempt (master audit P0-206: a modified total of 20 is not a natural 20). */
 export const OutcomeTrigger = Object.freeze({ ON_SUCCESS: 'onSuccess', ON_FAILURE: 'onFailure', BY_MARGIN: 'byMargin', ON_NATURAL: 'onNatural' });
 
@@ -73,6 +87,11 @@ const CIRCUMSTANCES = new Set(Object.values(SkillCircumstance));
 const PERIODS = new Set(Object.values(SkillLimitPeriod));
 const REROLL_OUTCOMES = new Set(Object.values(RerollOutcome));
 const OUTCOME_TRIGGERS = new Set(Object.values(OutcomeTrigger));
+const REROLL_TRIGGERS = new Set(Object.values(RerollTrigger));
+const ACTION_COSTS = new Set(Object.values(SkillActionCost));
+const COST_PAYERS = new Set(Object.values(CostPayer));
+/** Resource identifiers: lowerCamel, e.g. `forcePoint`. The resource's owning subsystem spends it; this contract only names it. */
+const RESOURCE_ID = /^[a-z][A-Za-z0-9]*$/;
 /** Fact identifiers: lowerCamel name, optional single parameter, e.g. `threatened`, `alliesWithFeat(<identity>)`. */
 const FACT_ID = /^[a-z][A-Za-z0-9]*(\([A-Za-z0-9_.:-]+\))?$/;
 /** Canonical identity keys (skill-use identities, source identities): lower-case slug segments. */
@@ -142,12 +161,151 @@ function validateLimit(limit, errors) {
 
 function validateCost(cost, errors) {
   if (cost == null) return;
-  if (!isObj(cost) || !isNonEmptyString(cost.resource)) errors.push('cost.resource is required');
+  if (!isObj(cost) || !(isNonEmptyString(cost.resource) && RESOURCE_ID.test(cost.resource))) errors.push('cost.resource is required (a lowerCamel resource identifier)');
   if (isObj(cost) && !(Number.isInteger(cost.amount) && cost.amount > 0)) errors.push('cost.amount must be a positive integer');
+  // Ownership is explicit: no default payer is assumed (K.4 criterion 5).
+  if (isObj(cost) && !COST_PAYERS.has(cost.paidBy)) errors.push(`cost.paidBy must be one of ${[...COST_PAYERS].join(', ')}`);
+  if (isObj(cost)) for (const key of Object.keys(cost)) if (!['resource', 'amount', 'paidBy'].includes(key)) errors.push(`unknown cost field '${key}'`);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Formula grammar v1 (K.4 criterion 6). A declared value is an integer or a formula string in this closed grammar:
+//   formula := ['-'] term (('+' | '-') term)*
+//   term    := factor ('*' factor)*
+//   factor  := INTEGER | '@' FACT_ID | 'floor(' formula '/' POSITIVE_INTEGER ')' | ('min(' | 'max(') formula ',' formula ')' | '(' formula ')'
+// Integers only; division exists only inside floor(), so every rounding is written explicitly by the declaration. FACT_ID is a
+// context-fact identifier (isValidFactId). Nothing is evaluated with eval/Function. A missing or non-finite fact fails closed: it is never
+// read as 0. Dice formulas are not SkillEffect values (the roll-expression authority owns those).
+// ---------------------------------------------------------------------------------------------------------------------------------
+
+function tokenizeFormula(src) {
+  const tokens = [];
+  let i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === ' ') { i++; continue; }
+    if (/[0-9]/.test(c)) { const m = src.slice(i).match(/^[0-9]+/)[0]; tokens.push({ t: 'int', v: Number(m) }); i += m.length; continue; }
+    if (c === '@') {
+      const m = src.slice(i + 1).match(/^[a-z][A-Za-z0-9]*(\([A-Za-z0-9_.:-]+\))?/);
+      if (!m) throw new Error(`invalid fact reference at ${i}`);
+      tokens.push({ t: 'fact', v: m[0] }); i += 1 + m[0].length; continue;
+    }
+    const fn = src.slice(i).match(/^(floor|min|max)\(/);
+    if (fn) { tokens.push({ t: 'fn', v: fn[1] }); i += fn[0].length; continue; }
+    if ('+-*/(),'.includes(c)) { tokens.push({ t: c }); i++; continue; }
+    throw new Error(`unexpected '${c}' at ${i}`);
+  }
+  return tokens;
+}
+
+function parseFormulaTokens(tokens) {
+  let p = 0;
+  const peek = () => tokens[p];
+  const take = (t) => { if (peek()?.t !== t) throw new Error(`expected '${t}'`); return tokens[p++]; };
+  function formula() {
+    let node = peek()?.t === '-' ? (p++, { op: 'neg', a: term() }) : term();
+    while (peek()?.t === '+' || peek()?.t === '-') { const op = tokens[p++].t; node = { op, a: node, b: term() }; }
+    return node;
+  }
+  function term() {
+    let node = factor();
+    while (peek()?.t === '*') { p++; node = { op: '*', a: node, b: factor() }; }
+    return node;
+  }
+  function factor() {
+    const tok = peek();
+    if (!tok) throw new Error('unexpected end of formula');
+    if (tok.t === 'int') { p++; return { int: tok.v }; }
+    if (tok.t === 'fact') {
+      if (!isValidFactId(tok.v)) throw new Error(`invalid fact '${tok.v}'`);
+      p++; return { fact: tok.v };
+    }
+    if (tok.t === '(') { p++; const n = formula(); take(')'); return n; }
+    if (tok.t === 'fn') {
+      p++;
+      const a = formula();
+      if (tok.v === 'floor') {
+        take('/');
+        const d = take('int');
+        if (d.v <= 0) throw new Error('floor() divisor must be a positive integer');
+        take(')');
+        return { op: 'floor', a, d: d.v };
+      }
+      take(',');
+      const b = formula();
+      take(')');
+      return { op: tok.v, a, b };
+    }
+    throw new Error(`unexpected '${tok.t}'`);
+  }
+  const ast = formula();
+  if (p !== tokens.length) throw new Error(`unexpected '${peek().t}' after formula`);
+  return ast;
+}
+
+function collectFacts(node, out) {
+  if (!node) return out;
+  if (node.fact) out.add(node.fact);
+  collectFacts(node.a, out);
+  collectFacts(node.b, out);
+  return out;
+}
+
+/**
+ * Parse a SkillEffect formula (grammar v1 above).
+ * @param {string} formula
+ * @returns {{ valid: boolean, facts: string[], errors: string[] }} `facts` lists every context fact the formula needs.
+ */
+export function parseSkillEffectFormula(formula) {
+  if (!isNonEmptyString(formula)) return { valid: false, facts: [], errors: ['formula must be a non-empty string'] };
+  try {
+    const ast = parseFormulaTokens(tokenizeFormula(formula.trim()));
+    return { valid: true, facts: [...collectFacts(ast, new Set())].sort(), errors: [], ast };
+  } catch (err) {
+    return { valid: false, facts: [], errors: [`formula '${formula}': ${err.message}`] };
+  }
+}
+
+/**
+ * Evaluate a declared value: an integer, or a grammar-v1 formula against supplied context facts.
+ * @param {number|string} value
+ * @param {Record<string, number>} facts  numeric context-fact values keyed by fact identifier
+ * @returns {{ ok: boolean, value: number|null, missing: string[], errors: string[] }}
+ */
+export function evaluateSkillEffectValue(value, facts = {}) {
+  if (Number.isInteger(value)) return { ok: true, value, missing: [], errors: [] };
+  const parsed = parseSkillEffectFormula(value);
+  if (!parsed.valid) return { ok: false, value: null, missing: [], errors: parsed.errors };
+  const missing = parsed.facts.filter((f) => !Number.isFinite(facts?.[f]));
+  if (missing.length) return { ok: false, value: null, missing, errors: [`missing context facts: ${missing.join(', ')}`] };
+  const ev = (n) => {
+    if ('int' in n) return n.int;
+    if (n.fact) return facts[n.fact];
+    switch (n.op) {
+      case 'neg': return -ev(n.a);
+      case '+': return ev(n.a) + ev(n.b);
+      case '-': return ev(n.a) - ev(n.b);
+      case '*': return ev(n.a) * ev(n.b);
+      case 'floor': return Math.floor(ev(n.a) / n.d);
+      case 'min': return Math.min(ev(n.a), ev(n.b));
+      case 'max': return Math.max(ev(n.a), ev(n.b));
+      default: throw new Error(`unknown node ${n.op}`);
+    }
+  };
+  return { ok: true, value: ev(parsed.ast), missing: [], errors: [] };
 }
 
 function validateValue(v, field, errors) {
-  if (!(isFiniteNumber(v) || isNonEmptyString(v))) errors.push(`${field} must be a number or a formula string`);
+  if (Number.isInteger(v)) return;
+  if (!isNonEmptyString(v)) return errors.push(`${field} must be an integer or a formula string`);
+  for (const msg of parseSkillEffectFormula(v).errors) errors.push(`${field}: ${msg}`);
+}
+
+function validateOverrideTime(time, errors) {
+  // DECISION-001: published elapsed time is display metadata; the GM adjudicates its passage (same shape as the interaction contract).
+  if (!isObj(time) || !isNonEmptyString(time.publishedElapsedTime) || time.gmAdjudicated !== true) {
+    errors.push('time must be { publishedElapsedTime, gmAdjudicated: true } (DECISION-001)');
+  }
 }
 
 function validatePayload(e, errors) {
@@ -183,7 +341,7 @@ function validatePayload(e, errors) {
       break;
     case 'reroll':
       if (!REROLL_OUTCOMES.has(e.outcome)) errors.push(`outcome must be one of ${[...REROLL_OUTCOMES].join(', ')}`);
-      if (!isNonEmptyString(e.trigger)) errors.push('trigger is required');
+      if (!REROLL_TRIGGERS.has(e.trigger)) errors.push(`trigger must be one of ${[...REROLL_TRIGGERS].join(', ')}`);
       break;
     case 'rerollUpgrade':
       if (!REROLL_OUTCOMES.has(e.outcome)) errors.push(`outcome must be one of ${[...REROLL_OUTCOMES].join(', ')}`);
@@ -194,11 +352,11 @@ function validatePayload(e, errors) {
     case 'override':
       if (e.dc == null && e.actionCost == null && e.time == null) errors.push('override needs at least one of dc, actionCost, time');
       if (e.dc != null) validateValue(e.dc, 'dc', errors);
-      if (e.actionCost != null && !isNonEmptyString(e.actionCost)) errors.push('actionCost must be a string');
-      if (e.time != null && !isNonEmptyString(e.time)) errors.push('time must be a string');
+      if (e.actionCost != null && !ACTION_COSTS.has(e.actionCost)) errors.push(`actionCost must be one of ${[...ACTION_COSTS].join(', ')}`);
+      if (e.time != null) validateOverrideTime(e.time, errors);
       break;
     case 'aid':
-      if (!isFiniteNumber(e.amount)) errors.push('amount must be a number');
+      if (!Number.isInteger(e.amount)) errors.push('amount must be an integer');
       if (e.requires != null && !(Array.isArray(e.requires) && e.requires.every(isValidFactId))) errors.push('requires must list context-fact identifiers');
       break;
     case 'outcome':

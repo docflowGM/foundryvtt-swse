@@ -716,3 +716,19 @@ Each checkpoint reports separately:
 
 The local check runs every step of `.github/workflows/rolling-system-validation.yml`. The Phase 5C protected-contract ratchet exists
 only on #1191. On this branch the check is reported as not present, not as passed.
+
+### K.6 Contract acceptance criteria status (2026-12-08, before any live consumer)
+
+| # | Criterion | Status | Where tested |
+|---|---|---|---|
+| 1 | Context-fact identities and provenance | Met. Fact identifiers are validated; request facts need provenance; a formula lists the facts it needs. | B1, B1c |
+| 2 | Published source and rule identity | Met. `source.identity` + `source.ruleId`; never a display name. | B1 |
+| 3 | Skill and application scope | Met. Canonical skill keys, skill-use identity. | B1 |
+| 4 | Reroll and outcome triggers | Gap closed: `reroll.trigger` was a free string; now `RerollTrigger` (`always`, `onFailure`). Outcome triggers were already closed. | B1, B1c |
+| 5 | Resource costs and ownership | Gap closed: `cost.paidBy` (`sourceOwner`, `operator`, `payer`) is required, with no default payer; resource is a lowerCamel identifier. Action costs are the action-economy authority's normalized vocabulary (parity-tested). Published elapsed time in an override follows DECISION-001. | B1c |
+| 6 | Formula grammar and validation | Gap closed: any non-empty string used to pass. Now grammar v1 (integers, `@fact`, `+ - *`, `floor(x / n)`, `min`, `max`, parentheses) with a fail-closed evaluator: a missing fact is never 0. Values are integers. Dice formulas stay with the roll-expression authority. | B1c |
+| 7 | Multi-check interactions | Met (B1b staged plans, dependencies, opposed and device steps). | B1b |
+| 8 | Final results and idempotent dispatch | Met (B1b dispatch key; final results only). | B1b |
+
+The resource vocabulary itself is not closed: no resource authority exists in `scripts/`. The subsystem that owns a resource spends it;
+the contract only names it. The changes are confined to the staged contract modules (no runtime consumer; no protected file).

@@ -15,7 +15,7 @@ import {
   createSkillCheckRequest,
   ResultFinality
 } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-check-contract.js";
-import { isCanonicalSkillKey } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-effect-schema.js";
+import { isCanonicalSkillKey, SkillActionCost } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-effect-schema.js";
 
 export const SKILL_INTERACTION_SCHEMA_VERSION = 1;
 
@@ -118,7 +118,8 @@ function validateRoute(route, errors) {
 function validateTime(time, errors) {
   if (time == null) return;
   if (!isObj(time)) return errors.push('time must be an object');
-  if (time.actionCost != null && !isNonEmptyString(time.actionCost)) errors.push('time.actionCost must be a string');
+  const costs = Object.values(SkillActionCost);
+  if (time.actionCost != null && !costs.includes(time.actionCost)) errors.push(`time.actionCost must be one of ${costs.join(', ')}`);
   // DECISION-001: published elapsed time is display metadata; the GM adjudicates its passage. No timers, no world-clock advance.
   if (time.publishedElapsedTime != null && time.gmAdjudicated !== true) errors.push('time.publishedElapsedTime requires gmAdjudicated: true (DECISION-001)');
 }

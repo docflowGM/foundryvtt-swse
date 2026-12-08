@@ -60,7 +60,8 @@ t('envelope rules: schema, kind, source, scope, when, limit, cost', () => {
 t('payload rules', () => {
   const bad = (e, re) => { const r = S.validateSkillEffect(e); assert.equal(r.valid, false); assert.ok(r.errors.some(m => re.test(m)), `${re} in ${r.errors}`); };
   bad(env('bonus', { value: 2, type: 'luck' }), /ModifierTypes type/);
-  bad(env('bonus', { value: null, type: 'competence' }), /number or a formula/);
+  bad(env('bonus', { value: null, type: 'competence' }), /integer or a formula/);
+  bad(env('bonus', { value: 1.5, type: 'competence' }), /integer or a formula/);
   bad(env('permission', { mode: 'take30', effect: 'allow' }), /mode must be one of/);
   bad(env('permission', { mode: 'take10', effect: 'allow', overrides: ['bored'] }), /overrides/);
   bad(env('abilitySubstitution', { from: 'int', to: 'int' }), /two different ability keys/);
