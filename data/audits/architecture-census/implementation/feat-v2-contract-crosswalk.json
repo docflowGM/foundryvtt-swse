@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 472,
+    "effects": 473,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 181,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 186,
+      "ALIGNED": 187,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 467,
+      "STATIC": 468,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -5339,6 +5339,20 @@
       "type": "ATTACK_OPTION",
       "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
       "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
+    },
+    {
+      "effectId": "c352f81dde5c9dff:skillRerolls:carrier:recall",
+      "feat": "Recall",
+      "canonicalId": "c352f81dde5c9dff",
+      "carrier": "skillRerolls",
+      "type": null,
+      "contract": "skillRerolls carrier (owner = its literal consumers)",
+      "consumerFunction": "getSkillRerollOptions",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",

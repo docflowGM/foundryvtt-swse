@@ -32,7 +32,7 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
 | 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | done (synchronous callers move with step 4) |
 | 4 | Convert R0 consumers | in progress (4a done: talents, grapple, Block/Deflect, Atlas, weapon mount; 4b: vehicles, poison, customization, prerequisites) |
-| 5 | Delete legacy skill paths | pending |
+| 5 | Delete legacy skill paths | partial (5a below): rebellion patch deleted, Recall transferred; the talent grants and their dormant modules await the owner decision on amending the certified talent pack |
 | 6 | Repository-owned data | pending |
 | E | Skill tab and Skill Uses functional-parity verification (below; part of the cutover acceptance) | after steps 1-6 |
 
@@ -277,6 +277,51 @@ adjudicated. Later chat rerolls must not silently invalidate already-resolved ac
 - **Spec S3** (no primary reads of `system.skills.<key>.total`) is met and moved into the rolling suite.
 - **Tests:** `skill-engine-cutover-stage4b-consumers` (3 checks); `skill-engine-s3-no-raw-skill-total-consumers`.
 
+### Step 5a (move dormant skill patch behavior into the Skill Engine) — partial; talent grants blocked on an owner decision
+
+Owner direction (2026-12-08): "Do not reactivate the legacy patch registration system. Transfer all unique canonical reroll,
+substitution and usage-limit functionality into the new Skill Engine. Delete the old patches only after functional parity is
+established." Under that direction nothing is registered. A dormant module is deleted only after everything unique in it has moved.
+
+- **Moved and deleted:**
+  - `rebellion-species-skill-feat-runtime-patches.js` is deleted. It was imported live only for the Force Point die upgrade, which is
+    now `SkillFeatResolver.getForcePointDieUpgrade` (moved unchanged) and called directly by `rollSkill`. Its species skill bonus and
+    reroll-outcome patches were never registered and are covered by the live `skillCheckBonuses` / `skillRerollOutcomeUpgrades` shapes.
+  - The area-attack cover damage negation helper is moved unchanged into its only consumer, `damage-packet-builder.js`
+    (`resolveAreaAttackCoverDamageDisposition`).
+  - Recall (The Force Unleashed Campaign Guide p.35): reroll a trained Knowledge check once per day and keep the better result. It is a
+    `skillRerolls` grant in the canonical feat record (`data/canonical/feats.json`, generated into `packs/feats.db`). The resolver gained
+    a `requiresTrained` gate, using the one training authority `isConsideredTrained`.
+  - **Usage limits:** the engine enforces only the encounter limit (EncounterUseTracker). Any other printed frequency (Recall: once per
+    day) is labelled on the button ("once per day: track at the table") and is never claimed as enforced. The dormant daily limit keyed
+    on the real-world date and is not transferred (owner direction 2026-12-07).
+- **Blocked: owner decision required (governance, not a rules question).**
+  - What is blocked: the four talent grants (Expert Rider, Acute Senses for Perception, Jury-Rigger, Hyperspace Savant). Their only
+    machine-readable rules are dormant `skillRules` entries in `packs/talents.db`.
+  - Why the old reader is no basis: it was never registered, and it was defective. It ignored `mustKeepReroll`, so the reroll result
+    would have been "keep better" instead of "must accept". It also parsed Jury-Rigger's string `context` character by character, so
+    that grant could never match.
+  - The correct fix is to convert those records to the live `skillRerolls` / `skillUseSubstitutions` shapes. That was implemented and
+    tested, then withdrawn. `packs/talents.db` is pinned by the talent certification ladder (Phase 3B ... Phase 12 final, through
+    `tools/lib/certified-talent-pack-view*.mjs`): any content edit fails about 26 certification tests whose baselines pin the pack's
+    historical bytes.
+  - **Owner question:** how may certified talent records be amended?
+    - (a) Re-baseline the certification ladder onto the amended pack.
+    - (b) Extend the certified view with an exact inverse of the conversion, as owner ruling D-4 did for the flag-scope rename.
+    - (c) Another route.
+  - Until a decision, the dormant modules that carry these rules stay, so nothing is deleted before parity:
+    `skill-feat-runtime-patches.js`, `SkillFeatRuleResolver`, its `scripts/engine/skills/extra-skill-use-registry.js`, and the four skill
+    normalization hook modules. The hook modules also hold the only Force Point die-upgrade values for Nature Specialist, Sharp Senses,
+    Master Tracker and Imperceptible Liar, which are stage 6 data needing rules verification.
+  - Hyperspace Savant will need a declared `pilotOfVehicle` context. That is an interface need for the UI refactor: no skill-use dialog
+    offers the declaration yet.
+- **Deferred rules question:** Acute Senses' Use Computer (perceive enemy ships) extension is `DEFERRED_RULES_REVIEW` SKL-CUT-RD-003.
+- **Not touched (recorded holds):** `scripts/skills/skill-uses.js` (HOLD_FOR_RULES_REVIEW, R-HOLD-LEGACY-SKILL-USES) and
+  `scripts/rolls/skills-reference.js` (proposed RETAIN_AS_DEVELOPMENT_EVIDENCE).
+- No feat record carries `AREA_ATTACK_COVER_DAMAGE_NEGATION` data (Advantageous Cover). That is a combat workstream data item.
+- **Tests:** `skill-engine-cutover-stage5-parity` (4 checks: Recall from the real pack record, the Force Point die upgrade, the cover
+  helper, and the deleted rebellion module).
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -308,6 +353,7 @@ adjudicated. Later chat rerolls must not silently invalidate already-resolved ac
 | `vehicle-universal-phase4e-p12-construction-service`, `vehicle-universal-phase4e-p9-installation-jobs` (roller seam) | Incorrect legacy expectation (fixture) | The fixtures set `system.skills.mechanics.total`, a field no actor preparation writes, and the seam returned only a d20 | Fixtures use `system.derived.skills.mechanics.total`. The seam is the canonical check and returns its total (d20 + derived total + modifier). Totals and outcomes are unchanged (25, 27 ...) |
 | `skill-engine-cutover-immediate-result` check 4 (consumer counts) | Expected (new consumers) | Poison, vehicle design and installation, and the mine's sensor notice now declare `resultConsumer` | Counts updated |
 | `skill-engine-stage-a-specs-are-failure-first` (S3) | Expected (by design) | S3 now passes | S3 moved into the rolling suite |
+| `feat-mechanical-matrix-current`, `h1-module-review-current`, `feat-v2-contract-probes`, `skill-engine-r0-caller-census` | Expected (generated evidence) | Step 5a deleted the rebellion skill patch and gave Recall a live carrier | Regenerated |
 
 ## 4. Completion criteria (owner list)
 

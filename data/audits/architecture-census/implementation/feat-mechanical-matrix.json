@@ -911,12 +911,12 @@
   },
   "byDisposition": {
    "IMPLEMENT": 67,
-   "KEEP": 224,
-   "MANUAL": 8,
+   "KEEP": 225,
+   "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
   },
-  "withAnyPackCarrier": 340,
+  "withAnyPackCarrier": 341,
   "withPackRules": 139,
   "liveRuleBearing": 162,
   "liveDuplicateRuleCarriers": 4,
@@ -924,11 +924,11 @@
   "structuralCertified": 9,
   "withNamedEngineConsumer": 110,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 224,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 225,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
    "INACTIVE_NO_READER": 32,
-   "MANUAL_ADJUDICATED": 8,
+   "MANUAL_ADJUDICATED": 7,
    "PARTIAL_UNCONSUMED_DECLARATION": 60
   },
   "byVerification": {
@@ -942,13 +942,13 @@
   "certification": {
    "rulesPassProvisional": 15,
    "schemaFailStatic": 225,
-   "schemaPassStatic": 120,
+   "schemaPassStatic": 121,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 472,
+   "effectsTotal": 473,
    "effectsWithUnreadFields": 244,
    "featsWithUnreadFields": 208,
    "featsWithoutAnyConsumerForSomeEffect": 179,
@@ -957,8 +957,8 @@
    "featsWithATestNamingThem": 187
   },
   "paritySplit": {
-   "equivalent": 13,
-   "divergesNpcStatblock": 340
+   "equivalent": 12,
+   "divergesNpcStatblock": 341
   }
  },
  "rows": [
@@ -2001,6 +2001,7 @@
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
+    "scripts/engine/combat/damage-packet-builder.js",
     "scripts/engine/feats/skill-feat-runtime-patches.js"
    ],
    "prerequisites": "Trained in the Stealth skill.",
@@ -38632,7 +38633,9 @@
    ],
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
-   "packCarriers": [],
+   "packCarriers": [
+    "skillRerolls"
+   ],
    "packRuleTypes": [],
    "packRuleCount": 0,
    "liveHookModules": [],
@@ -38651,8 +38654,29 @@
     "skills"
    ],
    "semanticCertified": true,
-   "effects": [],
-   "automationStatus": "MANUAL_ADJUDICATED",
+   "effects": [
+    {
+     "effectId": "c352f81dde5c9dff:skillRerolls:carrier:recall",
+     "carrier": "skillRerolls",
+     "type": null,
+     "id": "recall",
+     "source": "pack",
+     "contract": "skillRerolls carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/skills/skill-feat-resolver.js"
+     ],
+     "consumerFunction": "getSkillRerollOptions",
+     "ownerHint": "SkillFeatResolver",
+     "fieldsDeclared": [
+      "skillKey",
+      "requiresTrained",
+      "outcome",
+      "oncePer"
+     ],
+     "fieldsUnreadByContract": []
+    }
+   ],
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -38667,7 +38691,7 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "manual:benefit",
+      "key": "skillRerolls",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
@@ -38684,14 +38708,16 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "N/A_MANUAL",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
     "rule": "requires all four PASS with a verified execution test and Foundry acceptance; none is granted by this census"
    },
    "engineContract": {
-    "designatedExecutionAuthority": [],
+    "designatedExecutionAuthority": [
+     "SkillFeatResolver"
+    ],
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
@@ -38699,25 +38725,27 @@
      "combat-tab-ux-contract.test.mjs",
      "feat-registry-canonical-identity.test.mjs",
      "feat-tags-semantic-authority.test.mjs",
-     "weapon-phase-5d-i-d-a-residual-manifest.test.mjs"
+     "skill-engine-cutover-stage5-parity.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
    "materialization": {
-    "chargenLevelupDragDropGmGrant": "full pack system (no mechanical carrier)",
-    "npcStatblockImport": "description+choiceMeta only (no mechanics to lose)",
-    "parityAcrossPaths": "EQUIVALENT"
+    "chargenLevelupDragDropGmGrant": "full pack system (declared carriers present)",
+    "npcStatblockImport": "description+choiceMeta only; pack mechanics NOT carried (statblock-authority design suspected)",
+    "parityAcrossPaths": "DIVERGES_NPC_STATBLOCK"
    },
    "requiredTests": [
     "canonical identity/provenance stability",
     "generator determinism",
-    "manual/advisory status declared in canonical record"
+    "single-application (no duplicate carrier) test",
+    "acquisition-path parity test",
+    "owner-engine behavior test (scripts/engine/skills/skill-feat-resolver.js)"
    ],
-   "liveAcceptance": "none beyond sheet display",
-   "disposition": "MANUAL",
+   "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },

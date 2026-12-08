@@ -10,6 +10,7 @@
 import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { applySkillCheckReroll, finalSkillCheckTotal, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
+import { isConsideredTrained } from "/systems/foundryvtt-swse/scripts/engine/skills/rules/training-rule.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { canonicalFeatIdentity, canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
@@ -388,6 +389,8 @@ export class SkillFeatResolver {
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
         if (!this._ruleMatchesContext(rule, context, item)) continue;
+        // "a check in which you are trained" (e.g. Recall): the one training authority decides
+        if (rule.requiresTrained === true && !isConsideredTrained(actor, normalizedSkill)) continue;
 
         options.push({
           id: rule.id ?? `${item.id}-${options.length}`,
@@ -408,6 +411,42 @@ export class SkillFeatResolver {
     if (upgrade) for (const option of options) if (option.outcome !== 'keepBetter') { option.outcome = 'keepBetter'; option.outcomeUpgradedBy = upgrade; }
 
     return options;
+  }
+
+  /**
+   * A feat rule of type SKILL_FORCE_POINT_DIE_UPGRADE for this skill: the largest `dieUpgradeSteps` applies to a Force Point spent on the
+   * check (RollCore reads `context.forcePointDieUpgrade`). Moved unchanged from the retired rebellion-species-skill-feat-runtime-patches.js.
+   */
+  static getForcePointDieUpgrade(actor, skillKey, context = {}) {
+    const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
+    const rules = [];
+    for (const item of this.getSkillItems(actor)) {
+      if (item?.type !== 'feat') continue;
+      for (const rule of Array.isArray(item?.system?.abilityMeta?.rules) ? item.system.abilityMeta.rules : []) {
+        if (compactKey(rule?.type) !== 'skillforcepointdieupgrade') continue;
+        if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        if (!this._ruleContextGatesMatch(rule, context)) continue;
+        rules.push({ ...rule, sourceName: item.name, sourceId: item.id });
+      }
+    }
+    if (!rules.length) return null;
+    const best = rules.reduce((winner, rule) => Number(rule.dieUpgradeSteps ?? 0) > Number(winner.dieUpgradeSteps ?? 0) ? rule : winner, rules[0]);
+    return { steps: Number(best.dieUpgradeSteps ?? 0) || 0, source: best.sourceName ?? best.label, sourceId: best.sourceId, rule: best };
+  }
+
+  /** `requiresContext` gates ({ key: expected }): a boolean gate must be affirmed; any other value must match the context value. */
+  static _ruleContextGatesMatch(rule, context = {}) {
+    const gates = rule?.requiresContext ?? (rule?.context && typeof rule.context === 'object' && !Array.isArray(rule.context) ? rule.context : {});
+    for (const [key, expected] of Object.entries(gates)) {
+      const actual = context[key] ?? context.workflowContext?.[key] ?? context.skillUse?.[key] ?? context.skillUse?.system?.[key];
+      if (typeof expected === 'boolean') {
+        const affirmed = actual === true || actual === 'true' || actual === 1 || actual === '1';
+        if (affirmed !== expected) return false;
+        continue;
+      }
+      if (compactKey(actual) !== compactKey(expected)) return false;
+    }
+    return true;
   }
 
   static _rerollOutcomeUpgrade(actor, skillKey) {
@@ -455,9 +494,11 @@ export class SkillFeatResolver {
   static toRerollChatOptions(actor, options, roll) {
     if (!Array.isArray(options) || !options.length || !roll) return [];
 
-    // Filter: exclude encounter-limited rerolls that have already been used
+    // Filter: exclude encounter-limited rerolls that have already been used. Only the encounter limit is enforced (EncounterUseTracker);
+    // any other printed frequency (e.g. once per day) has no in-game clock authority, so it is labelled for the table to track and never
+    // claimed as enforced (owner direction 2026-12-07: once-per-use limits players can track need no dedicated automation).
     const availableOptions = options.filter(option => {
-      if (!option.oncePer) return true; // No limit, always available
+      if (option.oncePer !== 'encounter') return true;
 
       // Sync check: is it used this encounter?
       const activeCombatId = game.combat?.started ? game.combat.id : null;
@@ -470,6 +511,9 @@ export class SkillFeatResolver {
 
     return availableOptions.map(option => ({
       ...option,
+      label: option.oncePer && option.oncePer !== 'encounter'
+        ? `${option.label ?? option.sourceName ?? 'Reroll'} (once per ${option.oncePer}: track at the table)`
+        : option.label,
       actorId: actor?.id ?? '',
       originalTotal: roll.total,
       formula: roll.formula ?? '1d20',

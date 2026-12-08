@@ -14,7 +14,6 @@ import { RageEngine } from "/systems/foundryvtt-swse/scripts/engine/species/rage
 import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js";
 import { TeamFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/team-feat-runtime-patches.js";
-import { RebellionSpeciesSkillFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js";
 import { resolveEquipmentForSkillUse } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-skill-hook-resolver.js";
 import { shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
 import { authoritativeSkillCheckMessage, markSkillCheckResultConsumed, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
@@ -251,7 +250,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     swseLogger.warn('Team feat prompt failed; continuing with base Team Feat bonuses only.', err);
   }
 
-  const forcePointDieUpgrade = RebellionSpeciesSkillFeatRuntime.getForcePointDieUpgrade(actor, effectiveSkillKey, skillContext);
+  const forcePointDieUpgrade = SkillFeatResolver.getForcePointDieUpgrade(actor, effectiveSkillKey, skillContext);
   if (forcePointDieUpgrade) skillContext.forcePointDieUpgrade = forcePointDieUpgrade;
 
   const featSkillBonuses = SkillFeatResolver.getSkillCheckBonuses(actor, effectiveSkillKey, skillContext);

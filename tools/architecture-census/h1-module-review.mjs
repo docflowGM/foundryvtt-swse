@@ -270,7 +270,7 @@ const CURATED = [
   },
   {
     id: 'R-HOLD-LEGACY-SKILL-USES', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
-    paths: ['scripts/skills/skill-uses.js'], replacement: 'scripts/engine/skills/extra-skill-use-registry.js',
+    paths: ['scripts/skills/skill-uses.js'], replacement: 'scripts/utils/extra-skill-use-registry.js',
     v2: 'nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check',
     unique: 'about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set',
     question: 'Which skill applications in the hard-coded classes are authoritative and missing from the extraskilluses data and registry? Compare application by application before any wiring or retirement; no DC or action cost from this file is to be used without a source check.'

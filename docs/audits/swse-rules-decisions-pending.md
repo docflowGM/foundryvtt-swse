@@ -5276,3 +5276,29 @@ action-economy implications be checked before this becomes an implementation rul
   through the canonical reroll authority (`applySkillCheckReroll`, keep-better). Like every reroll grant, it can be used once per check.
   That per-check rule is the engine's duplicate-grant guard, not a frequency limit. The printed page is still unrecorded.
   Commit: the Skill Engine cutover commit that records this resolution.
+
+## SKL-CUT-RD-003 — Acute Senses: does the reroll extend to Use Computer checks to perceive enemy ships? (registered 2026-12-08, Skill Engine hard cutover step 5)
+- **Decision ID:** SKL-CUT-RD-003 · **Rules domain:** talents / skill rerolls / starship sensors · **Feature:** Acute Senses (talent,
+  Saga Edition Core Rulebook p.49).
+- **Evidence (paraphrased):** the talent's description in `packs/talents.db` grants a reroll of any Perception check, and the reroll must
+  be accepted even if it is worse. The same record's `combatAction` text adds that the talent applies to Use Computer checks made to
+  perceive enemy ships (with a cross-reference to Use Sensors). The retired dormant rule (`skillRules`) also listed `useComputer` with the
+  context `useSensorsPerceiveEnemyShips`. Neither the printed page nor the publication of that Use Computer extension is recorded in the
+  repository.
+- **Confirmed behavior:** a reroll of Perception checks; the reroll result must be accepted.
+- **Unresolved question:** does the reroll also apply to Use Computer checks made to perceive enemy ships? If so, which publication
+  establishes it (the Core Rulebook text, or a later starship supplement's Use Sensors rule)?
+- **Options:** (a) Perception only, as the talent description states; (b) Perception plus Use Computer checks to perceive enemy ships, as
+  the record's `combatAction` text states. **Recommended ruling:** none.
+- **Implementation impact:**
+  - The live grant (`abilityMeta.skillRerolls`) covers Perception only, which is the part the description establishes.
+  - Under option (b), a second `skillRerolls` entry for `useComputer` would be gated to the sensor skill use, which is a data-only change.
+  - The extension was never live: the rule sat in a dormant, unregistered patch.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### SKL-CUT-RD-003 — implementation-impact correction (2026-12-08, entry above preserved unchanged)
+- The talent record was **not** converted. `packs/talents.db` is pinned by the talent certification ladder, so an edit needs an owner
+  decision (see `docs/audits/skill-engine-hard-cutover.md`, step 5a). Acute Senses therefore has no live reroll grant yet. Its only
+  machine-readable rule is the dormant `skillRules` entry, which no live code reads, so neither half has ever been live.
+- Once the record is converted, the grant covers Perception only until this question is ruled. Status unchanged:
+  `DEFERRED_RULES_REVIEW`.

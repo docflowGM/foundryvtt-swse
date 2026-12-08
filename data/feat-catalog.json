@@ -42297,6 +42297,19 @@
         "reviewed": false,
         "sourceReviewReason": "Created by the Phase 5C cutover from the certified content authority; taxonomy review pending."
       },
+      "abilityMeta": {
+        "skillRerolls": [
+          {
+            "id": "recall",
+            "skillKey": "knowledge",
+            "requiresTrained": true,
+            "outcome": "keepBetter",
+            "oncePer": "day",
+            "label": "Recall",
+            "description": "Recall: once per day, reroll a Knowledge check in which you are trained and keep the better result."
+          }
+        ]
+      },
       "semanticTags": [
         "knowledge",
         "reroll",

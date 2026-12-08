@@ -411,7 +411,7 @@ Reviewed feats: **167** of 353 (unreviewed 186); convergence effects: 472. Open 
 | Zero Range | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:zeroRange=PARTIALLY_CERTIFIED | ECG-004 |  | Lane C: ECG-004 non-stacking. Starship-combat exclusion not certified. FOUNDRY_TEST: dialog option + Range Band select in a live world. |
 
 | Canonical feats | 353 |
-| With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | 340 |
+| With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | 341 |
 | With pack `abilityMeta.rules` | 139 |
 | Embedded copy carries rules after registered hooks | 162 |
 | Registered hook APPENDS rules to the pack's rules | 47 |
@@ -419,17 +419,17 @@ Reviewed feats: **167** of 353 (unreviewed 186); convergence effects: 472. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 472 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 187 are named by any test).
+Engine-contract evidence: 473 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 187 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 121, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 224 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 225 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
 | INACTIVE_NO_READER | 32 |
-| MANUAL_ADJUDICATED | 8 |
+| MANUAL_ADJUDICATED | 7 |
 | PARTIAL_UNCONSUMED_DECLARATION | 60 |
 
 | Verification status | Feats |
@@ -441,13 +441,13 @@ Four-condition certification (rules / schema / execution / lifecycle): **0 feats
 | RULES_QUESTION | 1 |
 | UNVERIFIED | 328 |
 
-Acquisition parity: 13 feats equivalent across paths; 340 diverge on the NPC statblock path (effect-level entries, owners and required tests are in the JSON).
+Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC statblock path (effect-level entries, owners and required tests are in the JSON).
 
 | Proposed disposition | Feats |
 | --- | ---: |
 | IMPLEMENT | 67 |
-| KEEP | 224 |
-| MANUAL | 8 |
+| KEEP | 225 |
+| MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
 
@@ -756,7 +756,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Rapport | The Force Unleashed 34 | SOURCE CONFLICT: feat table lists Wisdom 13; detailed feat entry has no prerequisite paragraph. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | aidAnotherRules | aidAnotherRules carrier (owner = its literal consumers) | value,bonusType,appliesTo,doesNotStackWith | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Read the Winds | Rebellion Era 34 | Kel Dor species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,maxSquares | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Rebel Military Training | Rebellion Era 30 | Running Attack. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Recall | The Force Unleashed 35 | Trained in at least one Knowledge skill. | MANUAL | MANUAL_ADJUDICATED | UNVERIFIED | - | - | - | - | EQUIVALENT | no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only |
+| Recall | The Force Unleashed 35 | Trained in at least one Knowledge skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillRerolls | SkillFeatResolver | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Recovering Surge | Rebellion Era 30 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Recurring Success | Galaxy of Intrigue 28 | None. | MANUAL | MANUAL_ADJUDICATED | UNVERIFIED | - | - | - | - | EQUIVALENT | no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only |
 | Regenerative Healing | Rebellion Era 34 | Trandoshan species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
