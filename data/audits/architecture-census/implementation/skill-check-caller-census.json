@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "787d31857bbd3740a382b6dd62289dcd7872aad7",
+ "reachabilityCommit": "0233cb69112a9536f5094cbbebf1f1c6c2e01dc9",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",
@@ -25,7 +25,7 @@
   },
   {
    "file": "scripts/combat/rolls/enhanced-rolls.js",
-   "line": 1291,
+   "line": 1289,
    "kind": "canonicalEntry",
    "enclosing": "rollSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -35,7 +35,7 @@
   },
   {
    "file": "scripts/combat/rolls/enhanced-rolls.js",
-   "line": 1330,
+   "line": 1321,
    "kind": "canonicalEntry",
    "enclosing": "rollSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -315,14 +315,14 @@
    "status": "CANDIDATE"
   },
   {
-   "file": "scripts/engine/skills/skill-feat-resolver.js",
-   "line": 516,
+   "file": "scripts/engine/skills/skill-check-result.js",
+   "line": 104,
    "kind": "rollCoreSkillDomain",
-   "enclosing": "resolveChatRerollButton",
+   "enclosing": "applySkillCheckReroll",
    "responsibility": "SKILL_CHECK_ROLLCORE",
    "domainOwner": "skill-engine",
    "moduleReach": "reachable",
-   "status": "CANDIDATE"
+   "status": "VERIFIED_CALLER"
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
@@ -716,7 +716,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 457,
+   "line": 473,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_ROLLCORE",
@@ -726,7 +726,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 468,
+   "line": 484,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_CANONICAL",

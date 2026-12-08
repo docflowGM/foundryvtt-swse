@@ -32,8 +32,9 @@ check('adapter:posts-review-card', rollAdapter.includes('postRollReviewCardFromS
 check('adapter:active-challenges-only', rollAdapter.includes('getApplicableActiveChallenges') && store.includes('getActiveChallenges'), 'Adapter filters to active Skill Challenges only.');
 check('adapter:no-skill-math', !rollAdapter.includes('RollCore.execute') && !rollAdapter.includes('new Roll('), 'Adapter does not duplicate skill roll math.');
 check('adapter:gm-resolution', rollAdapter.includes('resolveReviewAction') && rollAdapter.includes('Only a GM can resolve'), 'Adapter requires GM confirmation for tracker mutations.');
-check('roller:imports-adapter', skillRoller.includes('SkillChallengeRollAdapter'), 'Canonical skill roller imports the Skill Challenge adapter.');
-check('roller:after-chat-post', skillRoller.includes('skillRollMessage = await SWSEChat.postRoll') && skillRoller.includes('postRollReviewCardFromSkillRoll'), 'Skill Challenge review happens after the normal holo roll card is posted.');
+const checkResult = read('scripts/engine/skills/skill-check-result.js');
+check('roller:imports-adapter', skillRoller.includes('postSkillChallengeReviewForResult') && checkResult.includes('SkillChallengeRollAdapter'), 'Canonical skill roller reaches the Skill Challenge adapter through the final-result authority.');
+check('roller:after-chat-post', skillRoller.includes('checkMessage = await SWSEChat.postRoll') && skillRoller.includes('postSkillChallengeReviewForResult({ actor, message: speciesReroll?.newMessage ?? checkMessage'), 'Skill Challenge review happens after the holo roll card is posted, from the final result.');
 check('roller:flags-context', skillRoller.includes('skillLabel') && skillRoller.includes('actorId') && skillRoller.includes('total') && skillRoller.includes('dc'), 'Skill roll chat flags include enough context for review cards.');
 check('bridge:handler', chatBridge.includes('handleSkillChallengeReviewButton'), 'Chat interaction bridge has a Skill Challenge review button handler.');
 check('bridge:binds-buttons', chatBridge.includes('[data-skill-challenge-chat-action]'), 'Chat interaction bridge binds Skill Challenge review buttons.');

@@ -670,19 +670,6 @@ async function handleStoreReceiptAction(event, button, message) {
   }
 }
 
-async function handleSpeciesRerollButton(event, button, message) {
-  event.preventDefault();
-
-  const { SpeciesRerollHandler } = await import('/systems/foundryvtt-swse/scripts/species/species-reroll-handler.js');
-  if (typeof SpeciesRerollHandler.resolveChatRerollButton === 'function') {
-    await SpeciesRerollHandler.resolveChatRerollButton(button, { message });
-    return;
-  }
-
-  ui?.notifications?.warn?.('Species reroll resolver is not available.');
-}
-
-
 async function handleAttackRerollButton(event, button, message) {
   event.preventDefault();
 
@@ -816,7 +803,6 @@ export class ChatInteractionBridge {
     bind(root, '[data-holonet-action="open-thread"], [data-holonet-action="open-bulletin"], [data-holonet-action="open-record"]', 'HolonetOpenCard', handleHolonetCardAction, message);
     bind(root, '[data-holonet-action="accept-transfer"], [data-holonet-action="decline-transfer"], [data-holonet-action="pay-credit-request"], [data-holonet-action="decline-credit-request"], [data-holonet-action="accept-item-transfer"], [data-holonet-action="decline-item-transfer"], [data-holonet-action="accept-asset-transfer"], [data-holonet-action="decline-asset-transfer"]', 'HolonetMessageAction', handleHolonetMessageAction, message);
     bind(root, '[data-store-action]', 'StoreReceiptAction', handleStoreReceiptAction, message);
-    bind(root, '.species-reroll-btn', 'SpeciesReroll', handleSpeciesRerollButton, message);
     bind(root, '.swse-skill-reroll-btn', 'SkillReroll', handleSkillRerollButton, message);
     bind(root, '[data-skill-challenge-chat-action]', 'SkillChallengeReview', handleSkillChallengeReviewButton, message);
     bind(root, '.swse-attack-reroll-btn', 'AttackReroll', handleAttackRerollButton, message);

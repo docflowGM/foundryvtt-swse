@@ -8,8 +8,7 @@
  */
 
 import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
-import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
-import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
+import { applySkillCheckReroll, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
@@ -489,7 +488,6 @@ export class SkillFeatResolver {
       return null;
     }
 
-    const formula = button.dataset.formula || '1d20';
     const originalTotal = Number(button.dataset.originalTotal || 0);
     const outcome = this._normalizeOutcome(button.dataset.outcome);
     const skillKey = button.dataset.skillKey || '';
@@ -511,47 +509,20 @@ export class SkillFeatResolver {
     }
 
 
-    const newRoll = await RollEngine.safeRoll(formula, actor.getRollData?.() ?? {}, {
-      actor,
-      domain: `skill.${skillKey}`,
-      context: { skillKey, rerollSource: sourceName, sourceMessageId: message?.id ?? null }
+    // One final result: the reroll becomes the check's authoritative message and the rerolled message is marked superseded
+    // (skill-check-result.js). The comparison uses the check's CURRENT result, not the total printed on this button.
+    const result = await applySkillCheckReroll({
+      actor, message, skillKey, skillLabel: this.getSkillLabel(skillKey), sourceName, outcome,
+      formula: button.dataset.formula || null, rerollKey: `feat:${ruleId || button.dataset.sourceId || sourceName}`
     });
-
-    if (!newRoll) {
-      ui?.notifications?.error?.('Skill reroll failed.');
-      return null;
-    }
-
-    const finalTotal = outcome === 'keepBetter'
-      ? Math.max(originalTotal, Number(newRoll.total ?? 0))
-      : Number(newRoll.total ?? 0);
-    const usedNew = finalTotal === Number(newRoll.total ?? 0);
+    if (!result) return null;
 
     button.disabled = true;
     button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll used';
+    await postSkillChallengeReviewForResult({ actor, message: result.newMessage, skillKey, skillLabel: this.getSkillLabel(skillKey) });
 
-    const content = `
-      <div class="swse-chat-card swse-skill-reroll-card">
-        <header class="card-header">
-          <h3>${sourceName}: Reroll</h3>
-          <div class="card-subtitle">${this.getSkillLabel(skillKey)}</div>
-        </header>
-        <div class="card-content">
-          <div><strong>Original:</strong> ${originalTotal}</div>
-          <div><strong>Reroll:</strong> ${newRoll.total}</div>
-          <div><strong>Result:</strong> ${finalTotal} ${outcome === 'keepBetter' ? (usedNew ? '(reroll kept)' : '(original kept)') : '(must accept reroll)'}</div>
-        </div>
-      </div>
-    `;
-
-    await SWSEChat.postHTML({
-      actor,
-      content,
-      rolls: [newRoll.toJSON()],
-      flags: { 'foundryvtt-swse': { skillReroll: true, sourceName, skillKey, outcome, originalTotal, finalTotal } }
-    });
-
-    return { actor, message, skillKey, sourceName, originalTotal, newRoll, finalTotal, outcome };
+    return { actor, message, newMessage: result.newMessage, skillKey, sourceName, originalTotal: result.currentTotal ?? originalTotal,
+      newRoll: result.newRoll, finalTotal: result.finalTotal, outcome: result.outcome };
   }
 
   static _ruleMatchesSkill(rule, skillKey) {

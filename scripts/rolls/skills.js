@@ -17,6 +17,7 @@ import { TeamFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/t
 import { RebellionSpeciesSkillFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js";
 import { resolveEquipmentForSkillUse } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-skill-hook-resolver.js";
 import { shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
+import { postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { spendMasterOfMovement } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-of-movement.js";
 import { observedSkillBonus, observedSkillRerolls, soleTargetedActor } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
@@ -370,12 +371,12 @@ export async function rollSkill(actor, skillKey, options = {}) {
     const resultRiderText = resultRiders.length ? ` ${resultRiders.map(rider => rider.text).join(' ')}` : '';
     const flavor = `${actor.name} used ${skillLabel} and got ${total}.${shaperLore ? ` Shaper Lore +${shaperLore} (biotech device).` : ""}${resultRiderText}${masterSaboteurDice ? ' Master Saboteur: rolled twice, kept the higher d20.' : ''}`;
 
-    const rerollOptions = [
-      ...SkillFeatResolver.buildRerollChatOptions(actor, effectiveSkillKey, chatRoll, skillContext),
-      ...ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey, chatRoll)
-    ];
+    // A Take 10 / Take 20 result has no die to reroll. Implant reroll entries carry no executable outcome (SKL-CUT-RD-002): they are
+    // listed as reminders, never as a button that claims to apply a reroll.
+    const rerollOptions = skillIsTakeX ? [] : SkillFeatResolver.buildRerollChatOptions(actor, effectiveSkillKey, chatRoll, skillContext);
+    const rerollNotes = skillIsTakeX ? [] : ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey, chatRoll);
 
-    await SWSEChat.postRoll({
+    const checkMessage = await SWSEChat.postRoll({
       roll: chatRoll,
       actor,
       flavor,
@@ -393,7 +394,14 @@ export async function rollSkill(actor, skillKey, options = {}) {
           teamFeatAllyCounts: skillContext.teamFeatAllyCounts ?? null,
           forcePointDieUpgrade: forcePointDieUpgrade ?? null,
           skillResultRiders: resultRiders,
-          rerollOptions
+          rerollOptions,
+          rerollNotes,
+          // the check's final-result record (skill-check-result.js): a reroll re-evaluates checkFormula and supersedes this message
+          skillCheckResult: true,
+          actorId: actor.id ?? null,
+          skillLabel,
+          dc: options?.dc ?? null,
+          checkFormula: chatRoll.formula ?? null
         }
       },
       context: {
@@ -424,6 +432,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
         forcePointDieUpgrade: forcePointDieUpgrade ?? null,
         skillResultRiders: resultRiders,
         rerollOptions,
+        rerollNotes,
         masterSaboteur: masterSaboteurEvidence,
         dc: options?.dc ?? null,
         sourceElement: options?.sourceElement ?? null,
@@ -434,10 +443,17 @@ export async function rollSkill(actor, skillKey, options = {}) {
       }
     });
 
-    const applicableRerolls = SpeciesRerollHandler.getApplicableRerolls(actor, effectiveSkillKey);
-    if (applicableRerolls.length > 0) {
-      const rerollResult = await SpeciesRerollHandler.offerReroll(actor, effectiveSkillKey, chatRoll, { skillKey: effectiveSkillKey });
-      if (rerollResult && rerollResult.total !== chatRoll.total) return rerollResult;
+    // A species reroll supersedes the posted check (one final result); the Skill Challenge review card is posted once, from that
+    // final result, after any reroll was resolved.
+    let speciesReroll = null;
+    if (!skillIsTakeX && SpeciesRerollHandler.getApplicableRerolls(actor, effectiveSkillKey).length > 0) {
+      speciesReroll = await SpeciesRerollHandler.offerReroll(actor, effectiveSkillKey, chatRoll, { skillKey: effectiveSkillKey, skillLabel, message: checkMessage });
+    }
+    await postSkillChallengeReviewForResult({ actor, message: speciesReroll?.newMessage ?? checkMessage, skillKey: effectiveSkillKey, skillLabel, dc: options?.dc ?? null })
+      .catch((err) => console.warn('[SWSE] Skill Challenge review card failed', err));
+    if (speciesReroll?.newRoll && speciesReroll.finalTotal !== chatRoll.total) {
+      // direct callers receive the final result: the reroll when it stands, the original roll when keep-better kept it
+      return speciesReroll.finalTotal === Number(speciesReroll.newRoll.total) ? speciesReroll.newRoll : chatRoll;
     }
   }
 

@@ -30,7 +30,7 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 1a | Shared stacking authority: Core p.241 / AUD-RQ-SKL-004 in `ModifierTypes` / `ModifierUtils` (K.8) | done |
 | 1b | Skill total as one typed contribution list (DerivedCalculator static entries + roll-time entries, one resolution) | done |
 | 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
-| 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | in progress |
+| 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | done (synchronous callers move with step 4) |
 | 4 | Convert R0 consumers | pending |
 | 5 | Delete legacy skill paths | pending |
 | 6 | Repository-owned data | pending |
@@ -148,14 +148,45 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
 - Specs S2, S5 and S6 met and moved into the rolling suite. Remaining failure-first specs: S3 (raw total consumers, step 4) and S7
   (vehicle workstream).
 
-### Step 3 (one entry point) — in progress
+### Step 3 (one entry point) — done
 
 - `rollSkill` (`rollSkillCheck`) is the one skill-check entry: the sheet, the Skill Uses filter and `SWSERoll.rollSkill` all reach it.
 - `SWSERoll.rollSkill` no longer runs its own training check (a third training answer reading the raw flag and `TREAT_SKILL_AS_TRAINED`
   tokens); it only collects dialog input. No repository record declares `TREAT_SKILL_AS_TRAINED`. Whether such a token, if a record ever
   declares it, also grants the +5 trained bonus is a rules question and is not decided here.
-- Remaining in step 3: rerolls that replace the authoritative result (feat, species, implant rerolls today post or return a separate
-  result: finding F3), Skill Challenge review on the final result, and Force Point coordination on the final result.
+- **One final result per check** (`scripts/engine/skills/skill-check-result.js`, finding F3 closed):
+  - a reroll posts an authoritative reroll message (`authoritative`, `finalTotal`, `sourceMessageId`, `checkFormula`, `dc`) and marks the
+    message it rerolled `superseded` / `supersededBy` with a banner. This is the convention attack rerolls already use
+    (`resolveAttackRerollButton`); no new mechanism was introduced;
+  - `authoritativeSkillCheckMessage` follows the chain and `finalSkillCheckTotal` reads the result. A second reroll (another grant)
+    compares against the CURRENT result. Before, each reroll compared against the total printed on its own button;
+  - one use of a given grant per check (`rerollsUsed` travels with the result). A re-rendered card shows its buttons again, so this
+    prevents a duplicate grant;
+  - feat rerolls (`SkillFeatResolver.resolveChatRerollButton`) and the species reroll dialog (`SpeciesRerollHandler.offerReroll`, called by
+    `rollSkill` with the posted message) both go through it. The dialog path now spends a once-per-encounter species grant when it is
+    used; before, it never marked the grant used;
+  - a Take 10 / Take 20 result offers no reroll (there is no die).
+- **Removed (unreachable):** the species chat reroll button (`addRerollButton`, `resolveChatRerollButton`, `_sendRerollMessage`, its
+  bridge binding and CSS). Nothing produced the button. Its handler rolled `1d20 + system.skills.<key>.total`, a retired calculator read
+  that ignored roll-time contributions.
+- **Implant (Memory Implant) Knowledge reroll:** the old button carried no actor, skill or formula and could never execute. It is now a
+  reminder line on the card (`rerollNotes`), not a button. Its outcome and frequency are not in any repository source
+  (SKL-CUT-RD-002).
+- **Skill Challenge review on the final result:**
+  - the review-card wiring after a skill roll had been deleted by an unrelated commit (433e8d630). The repository's own audit
+    (`audit-skill-challenge-complete.mjs`, `skill-roll:wired`) reported it. It is restored;
+  - the card is posted once, after the species reroll dialog, from the authoritative message;
+  - a feat reroll posts a fresh review card from its reroll message;
+  - a GM action on a review card whose roll was rerolled afterwards is refused with a pointer to the newer card;
+  - the adapter's message total reads `finalSkillCheckTotal`.
+- **Force Points:**
+  - the Force Point is spent once, on the original check (RollCore). A reroll never spends again;
+  - the reroll re-evaluates the original formula, which already contains the rolled Force Point bonus as a number. That is the
+    behavior both reroll paths already had. Whether the bonus should carry is SKL-CUT-RD-001 (deferred, not decided).
+- **Moved to step 4 (consumer conversion):** callers that consume `rollSkill`'s return value synchronously, for example Block/Deflect
+  reaction resolution, use the result at return time. A chat-button reroll made later supersedes the message but cannot reach a
+  resolution that already finished. Talent-owned rerolls (`jedi-prestige-talent-actions.js rerollSkillKeepBetter`: Difficult to Sense,
+  Scholarly Knowledge) roll two fresh `1d20 + total` dice outside the entry point. Both belong to the R0 consumer list.
 
 ## 3. Failure ledger
 
@@ -175,6 +206,10 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
 | `class-phase-6f9-shaper-lore`, `class-realignment-iv-wave-b-target-observation` (source pins) | Incorrect legacy expectation (implementation pin) | Pinned the old `baseBonus: canonicalTotal + ... + shaperLore` / `canonicalTotal + observedSuspect` expressions | Pins retargeted: each bonus is exactly one ledger contribution, and `baseBonus` is the ledger total; the "applied once" property is unchanged |
 | `skill-engine-b1-contract` (no runtime importer) | Expected (stage gate retired) | The B1 rule "contract modules are imported only by each other" ends with the cutover | Replaced by an exact list of the declared live consumers |
 | `feat-mechanical-matrix-current`, `h1-module-review-current`, `feat-v2-contract-probes` (crosswalk) | Expected (generated evidence) | Consumers moved (e.g. the skill modifier consumer is now `DerivedCalculator.computeAll`) | Regenerated |
+| `roll-expression-transform-authority` check 26 (species reroll source pin) | Incorrect legacy expectation (implementation pin) | Pinned `RollEngine.safeRoll(` inside the species handler | The species handler rerolls through `applySkillCheckReroll`, which calls `RollEngine.safeRoll(` (both asserted) |
+| `chat-roll-cards-via-swse-chat` (reroll posters) | Incorrect legacy expectation (implementation pin) | Required the feat and species reroll modules to post their own cards | The one poster is `skill-check-result.js` (asserted to use `SWSEChat.postHTML`); the two reroll modules are asserted to reroll through it |
+| `audit-skill-challenge-complete` `skill-roll:wired` (dev audit, not CI) | Confirmed implementation defect (pre-existing) | The review-card wiring was deleted by an unrelated commit (433e8d630) | Restored through `postSkillChallengeReviewForResult`; the dev audits follow the new route |
+| `skill-engine-r0-caller-census`, `h1-module-review-current` | Expected (generated evidence) | Reroll execution moved from `skill-feat-resolver.js` to `skill-check-result.js` (a VERIFIED_CALLER) | Regenerated |
 | `weapon-phase-5d-i-d-a1-equipment-skill-hooks` (loser report) | Expected transitional breakage | The resolver's private best-equipment selection was removed (stacking happens once, in the ledger) | The loser is asserted on the check's ledger receipts; totals unchanged |
 
 ## 4. Completion criteria (owner list)

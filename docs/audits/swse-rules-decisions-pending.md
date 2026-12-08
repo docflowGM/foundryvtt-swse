@@ -5222,3 +5222,39 @@ action-economy implications be checked before this becomes an implementation rul
 - **K'thri Training, light/no armor (confirmation requested):** recorded as MANUAL_CONTEXT_ACCEPTED under the owner's K'thri HP-Q4 decision
   (completion through player/GM tracking). The option makes no armor claim (pinned by test). If the owner does not consider HP-Q4 to cover
   the armor clause, K'thri returns to PARTIAL pending ECG-024.
+
+## SKL-CUT-RD-001 — Does a Force Point bonus carry into a skill reroll? (registered 2026-12-08, Skill Engine hard cutover step 3)
+- **Decision ID:** SKL-CUT-RD-001 · **Rules domain:** skills / Force Points / rerolls · **Feature:** every skill reroll grant (feat,
+  talent and species rerolls of a skill check) on a check that had a Force Point spent on it.
+- **Source:** the reroll grants themselves (their printed text says the character may reroll the check, keeping the better result or
+  accepting the reroll); Force Point spending is Saga Edition Core Rulebook, Force Points. No source in the repository states how the two
+  interact, and none was found.
+- **Evidence (paraphrased):** a Force Point adds its rolled bonus to a single roll. A reroll grant lets the character roll the check again.
+- **Confirmed behavior:** the Force Point is spent once, before the original check, and is never spent again by a reroll.
+- **Unresolved question:** does the already-rolled Force Point bonus apply to the rerolled check, or does the reroll stand without it?
+- **Options:** (a) the reroll keeps the same Force Point bonus; (b) the reroll has no Force Point bonus. Neither is stated by a source
+  found. **Recommended ruling:** none.
+- **Implementation impact:**
+  - Current state: `skill-check-result.js` re-evaluates the original check formula, which already contains the rolled Force Point bonus as
+    a number (option a). This is the behavior the feat reroll path (`roll.formula`) and the species reroll dialog (`originalRoll.formula`)
+    already had before the cutover; it is preserved, not decided.
+  - Once ruled, option (b) is a one-line change: rebuild the reroll formula without the `forcePointBonus` term recorded in the roll
+    breakdown.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## SKL-CUT-RD-002 — Memory Implant Knowledge reroll: result, frequency and printed page (registered 2026-12-08, Skill Engine hard cutover step 3)
+- **Decision ID:** SKL-CUT-RD-002 · **Rules domain:** equipment / implants / skill rerolls · **Feature:** Memory Implant
+  (`implant-memory`, Knights of the Old Republic Campaign Guide; the record's `page` is null).
+- **Evidence (paraphrased):** the repository data (`data/implants/implant-effects.json`, `data/canonical/equipment.json`) records only
+  that the implant provides a Knowledge reroll (`knowledgeSkillReroll: true`). The runtime note says "take the better result if your table
+  applies the source rule". The printed rule text is not in the repository.
+- **Confirmed behavior:** while installed and active, the implant grants some reroll of Knowledge checks.
+- **Unresolved questions:** (1) does the character keep the better result or accept the reroll; (2) how often can it be used (once per
+  check, per encounter, per day); (3) the printed page.
+- **Options:** none can be stated from source evidence in the repository. **Recommended ruling:** none.
+- **Implementation impact:**
+  - Before the cutover the reroll was rendered as a chat button that carried no actor, skill or formula, so it could never execute.
+  - Current state: the skill card lists it as a reminder (`rerollNotes`: "Memory Implant: …") with no button, so Foundry never claims to
+    apply it. The table resolves it manually.
+  - Once ruled, it becomes a reroll grant through `applySkillCheckReroll` with the ruled outcome and limit.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
