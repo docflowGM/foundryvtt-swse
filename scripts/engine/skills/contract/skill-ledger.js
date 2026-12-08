@@ -7,6 +7,13 @@
  * One stacking pass over the whole ledger, delegated to the existing authority (ModifierUtils.resolveStacking with
  * ModifierTypes.STACKING_RULES). This module adds no stacking rule of its own; it only records, per entry, whether the
  * authority applied or suppressed it, so every total can be explained.
+ *
+ * Three things happen outside stacking, because they are not stacking rules (B2 integration review, 2026-12-08):
+ *  - identity: duplicate application of one contribution is removed before stacking, by a scope-aware contribution key;
+ *  - one target: a ledger resolves one target; entries for different targets are refused, never merged;
+ *  - constraints: a restriction is a cap on a named component, never an additive value. Every cap the authority selects is applied as a
+ *    minimum to the entries of the component it constrains. Applying all selected caps equals applying the lowest, so the result is the
+ *    same whether the authority returns every cap or only the most restrictive one.
  */
 
 import { ModifierType } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js";
@@ -23,24 +30,37 @@ const SIGNED_TYPES = new Set(['untyped', 'penalty', 'restriction', 'dexterityLos
  * @param {object} data
  * @param {string} data.sourceId   - stable id of the contributing source (item id, condition id, 'ability', ...)
  * @param {string|null} [data.ruleId] - stable published-mechanic id of the declaration that produced it, when there is one
- * @param {string} data.sourceName - display label
+ * @param {string} data.sourceName - display label (never used for identity)
  * @param {string} data.type       - ModifierTypes type
- * @param {number} data.value      - signed contribution
+ * @param {number} data.value      - signed contribution; for a restriction, the cap
  * @param {string} [data.origin]   - which collector produced it (e.g. 'ability', 'training', 'modifierEngine', 'situational')
  * @param {Array<{fact:string, provenance:string}>} [data.facts] - context facts that made a conditional entry apply
  * @param {string} [data.circumstance] - the circumstance a circumstance-type entry arises from (required for that type)
+ * @param {string} [data.target]      - the target this contribution is for (e.g. 'skill.perception'); one ledger resolves one target
+ * @param {string} [data.application] - the application of the rule (e.g. a skill-use identity) when one rule applies separately per use
+ * @param {string} [data.instance]    - the effect instance (e.g. a grant or activation id) when one rule applies more than once legitimately
+ * @param {string} [data.component]   - the component this contribution is (e.g. 'ability.dex'), so a cap can name what it constrains
+ * @param {string} [data.constrains]  - restriction only (required): the component the cap constrains
  * @returns {Readonly<object>}
  */
-export function createLedgerEntry({ sourceId, ruleId = null, sourceName, type, value, origin = 'static', facts = [], circumstance = null } = {}) {
+export function createLedgerEntry({ sourceId, ruleId = null, sourceName, type, value, origin = 'static', facts = [], circumstance = null,
+  target = null, application = null, instance = null, component = null, constrains = null } = {}) {
   if (typeof sourceId !== 'string' || !sourceId) throw new TypeError('ledger entry: sourceId is required');
   if (!TYPES.has(type)) throw new TypeError(`ledger entry: '${type}' is not a ModifierTypes type`);
   if (typeof value !== 'number' || !Number.isFinite(value)) throw new TypeError('ledger entry: value must be a finite number');
+  // dexterityLoss is a meta-modifier with its own owner; it is never an additive ledger value.
+  if (type === 'dexterityLoss') throw new TypeError('ledger entry: dexterityLoss is a meta-modifier handled by its owning authority, not a ledger value');
   // Signed semantics (AUD-RQ-SKL-004): penalties are negative; named bonus types are not. Untyped contributions stay signed (an ability
-  // modifier can be negative). Restriction caps and dexterityLoss are not additive bonuses and are not sign-checked here.
+  // modifier can be negative). A restriction value is a cap, not a bonus, and is not sign-checked.
   if (type === 'penalty' && value > 0) throw new TypeError('ledger entry: a penalty is not positive');
   if (!SIGNED_TYPES.has(type) && value < 0) throw new TypeError(`ledger entry: a negative '${type}' value is ambiguous; record an actual penalty as type 'penalty'`);
   if (type === 'circumstance' && (typeof circumstance !== 'string' || !circumstance)) throw new TypeError('ledger entry: a circumstance entry names its circumstance');
   if (type !== 'circumstance' && circumstance != null) throw new TypeError('ledger entry: circumstance is only used by circumstance entries');
+  if (type === 'restriction' && (typeof constrains !== 'string' || !constrains)) throw new TypeError('ledger entry: a restriction names the component it constrains');
+  if (type !== 'restriction' && constrains != null) throw new TypeError('ledger entry: constrains is only used by restriction entries');
+  for (const [k, v] of Object.entries({ target, application, instance, component })) {
+    if (v != null && (typeof v !== 'string' || !v)) throw new TypeError(`ledger entry: ${k} must be a non-empty string when present`);
+  }
   if (!Array.isArray(facts) || !facts.every(f => f && typeof f.fact === 'string' && PROVENANCE.has(f.provenance))) {
     throw new TypeError('ledger entry: facts must be { fact, provenance } with a known provenance');
   }
@@ -52,58 +72,104 @@ export function createLedgerEntry({ sourceId, ruleId = null, sourceName, type, v
     value,
     origin,
     circumstance,
+    target,
+    application,
+    instance,
+    component,
+    constrains,
     facts: Object.freeze(facts.map(f => Object.freeze({ fact: f.fact, provenance: f.provenance })))
   });
 }
 
 /**
- * Resolve a ledger with one stacking pass.
- * @param {object[]} entries - ledger entries (createLedgerEntry)
- * @returns {{ total: number, entries: Array<object & { applied: boolean, suppressedBy: string|null }> }}
+ * Canonical contribution identity: source + published rule + target + application + effect instance. Two entries with the same key are
+ * one contribution applied twice. Entries that differ in any part are distinct contributions (one species trait for two skills, one feat
+ * with two independent modifiers, two legitimate instances). An entry without a ruleId has no mechanical identity: null, never merged.
+ * Display names are never part of identity.
+ * @param {object} e - ledger entry
+ * @returns {string|null}
  */
-export function resolveSkillLedger(entries) {
-  if (!Array.isArray(entries)) throw new TypeError('resolveSkillLedger: entries must be a list');
-  // Duplicate application of one mechanical effect (same source + same published rule) is removed BEFORE stacking (AUD-RQ-SKL-004):
-  // stacking rules never decide identity. An entry without a ruleId has no mechanical identity and is never merged. One identity with two
-  // different values or types is a conflict, not a duplicate, and fails closed.
-  const firstByIdentity = new Map();
-  const duplicateOf = entries.map((e, index) => {
-    if (!e.ruleId) return null;
-    const id = `${e.sourceId}\u0000${e.ruleId}`;
-    const first = firstByIdentity.get(id);
-    if (first == null) { firstByIdentity.set(id, index); return null; }
-    const f = entries[first];
-    if (f.type !== e.type || f.value !== e.value || f.circumstance !== e.circumstance) {
-      throw new TypeError(`resolveSkillLedger: conflicting entries for one mechanical identity (${e.sourceId} / ${e.ruleId})`);
-    }
-    return first;
-  });
-  // Adapt to the modifier shape the stacking authority reads; the index keeps entries distinct and traceable.
-  const asModifiers = entries.map((e, index) => ({
+export function contributionKey(e) {
+  if (!e?.ruleId) return null;
+  return [e.sourceId, e.ruleId, e.target ?? '', e.application ?? '', e.instance ?? ''].join('\u0000');
+}
+
+/**
+ * The modifier records handed to the stacking authority. Every identity the authority may need travels with them: rule identity,
+ * circumstance, target and the constrained component.
+ * @param {object[]} entries - ledger entries (already free of duplicates)
+ * @returns {object[]}
+ */
+export function toStackingModifiers(entries) {
+  return entries.map((e, index) => ({
     id: `ledger:${index}`,
     sourceId: e.sourceId,
     sourceName: e.sourceName,
+    ruleId: e.ruleId,
+    circumstance: e.circumstance,
+    target: e.target,
+    constrains: e.constrains,
     type: e.type,
     value: e.value,
     enabled: true,
     index
-  })).filter((m) => duplicateOf[m.index] == null);
-  const applied = ModifierUtils.resolveStacking(asModifiers);
-  const appliedIdx = new Set(applied.map(m => m.index));
-  // Explain each suppression: the applied entry of the same type (same source first, for same-source rules) that won.
-  const winnerFor = (e) => applied.find(m => m.type === e.type && m.sourceId === e.sourceId) || applied.find(m => m.type === e.type);
+  }));
+}
+
+/**
+ * Resolve a ledger: identity, then one stacking pass, then constraints.
+ * @param {object[]} entries - ledger entries (createLedgerEntry)
+ * @returns {{ total: number, constraints: object[], entries: Array<object & { applied: boolean, suppressedBy: string|null,
+ *   effectiveValue: number, cappedBy: string|null, role: 'additive'|'constraint' }> }}
+ */
+export function resolveSkillLedger(entries) {
+  if (!Array.isArray(entries)) throw new TypeError('resolveSkillLedger: entries must be a list');
+  const targets = new Set(entries.map((e) => e.target).filter((t) => t != null));
+  if (targets.size > 1) throw new TypeError(`resolveSkillLedger: one ledger resolves one target; got ${[...targets].join(', ')}`);
+
+  // Duplicate application of one contribution is removed BEFORE stacking (AUD-RQ-SKL-004): stacking rules never decide identity. One key
+  // with different values, types, circumstances or components is a conflict, not a duplicate, and fails closed.
+  const firstByKey = new Map();
+  const duplicateOf = entries.map((e, index) => {
+    const key = contributionKey(e);
+    if (key == null) return null;
+    const first = firstByKey.get(key);
+    if (first == null) { firstByKey.set(key, index); return null; }
+    const f = entries[first];
+    if (f.type !== e.type || f.value !== e.value || f.circumstance !== e.circumstance || f.component !== e.component || f.constrains !== e.constrains) {
+      throw new TypeError(`resolveSkillLedger: conflicting entries for one contribution (${e.sourceId} / ${e.ruleId})`);
+    }
+    return first;
+  });
+
+  const modifiers = toStackingModifiers(entries).filter((m) => duplicateOf[m.index] == null);
+  const applied = ModifierUtils.resolveStacking(modifiers);
+  const appliedIdx = new Set(applied.map((m) => m.index));
+  // Explain each suppression: the applied entry that won, matched by circumstance for circumstance entries, else by same source first.
+  const winnerFor = (e) => (e.type === 'circumstance' && applied.find((m) => m.type === e.type && m.circumstance === e.circumstance))
+    || applied.find((m) => m.type === e.type && m.sourceId === e.sourceId) || applied.find((m) => m.type === e.type);
+
+  // Constraints: every selected cap, applied as a minimum to the component it names.
+  const caps = applied.filter((m) => m.type === 'restriction');
+  const capFor = (e) => {
+    let bound = null;
+    for (const c of caps) if (e.component != null && c.constrains === e.component && (bound == null || c.value < bound.value)) bound = c;
+    return bound && e.value > bound.value ? bound : null;
+  };
 
   let total = 0;
   const resolved = entries.map((e, index) => {
+    const role = e.type === 'restriction' ? 'constraint' : 'additive';
+    if (duplicateOf[index] != null) return Object.freeze({ ...e, role, applied: false, suppressedBy: 'duplicate', effectiveValue: 0, cappedBy: null });
     const isApplied = appliedIdx.has(index);
-    if (isApplied) total += e.value;
-    if (duplicateOf[index] != null) return Object.freeze({ ...e, applied: false, suppressedBy: 'duplicate' });
     const winner = isApplied ? null : winnerFor(e);
-    return Object.freeze({
-      ...e,
-      applied: isApplied,
-      suppressedBy: isApplied ? null : (winner ? winner.sourceId : 'stacking')
-    });
+    const base = { ...e, role, applied: isApplied, suppressedBy: isApplied ? null : (winner ? winner.sourceId : 'stacking') };
+    if (role === 'constraint') return Object.freeze({ ...base, effectiveValue: 0, cappedBy: null });
+    const cap = isApplied ? capFor(e) : null;
+    const effectiveValue = !isApplied ? 0 : (cap ? cap.value : e.value);
+    total += effectiveValue;
+    return Object.freeze({ ...base, effectiveValue, cappedBy: cap ? cap.sourceId : null });
   });
-  return Object.freeze({ total, entries: Object.freeze(resolved) });
+  const constraints = resolved.filter((e) => e.role === 'constraint' && e.applied);
+  return Object.freeze({ total, constraints: Object.freeze(constraints), entries: Object.freeze(resolved) });
 }

@@ -868,7 +868,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 185,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 104
+   "featsWithATestNamingThem": 105
   },
   "paritySplit": {
    "equivalent": 12,
@@ -40929,7 +40929,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-engine-b2-ledger-integration.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

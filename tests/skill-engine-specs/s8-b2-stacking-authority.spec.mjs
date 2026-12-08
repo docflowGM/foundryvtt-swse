@@ -20,6 +20,7 @@ globalThis.window = globalThis.window || {};
 registerFoundryPathLoader();
 installFoundryShimGlobals();
 const { ModifierUtils } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js');
+const L = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js');
 
 const TARGETS = ['skill.perception', 'defense.reflex', 'defense.damageThreshold', 'global.attack'];
 let seq = 0;
@@ -55,5 +56,17 @@ for (const t of TARGETS) {
   const low = mod(t, 'b', 'restriction', 1);
   expect(JSON.stringify(appliedIds([mod(t, 'a', 'restriction', 3), low])) === JSON.stringify([low.id]), `${t}: restriction caps 3 and 1 -> only the cap of 1 is selected`);
 }
+// the same rules through the skill ledger boundary (integration review 2026-12-08): the ledger forwards ruleId, circumstance and scope
+// identity to the one stacking authority and adds no selection rule of its own, so these are met only when the authority is.
+const led = (xs) => L.resolveSkillLedger(xs.map((x) => L.createLedgerEntry({ target: 'skill.perception', ...x }))).total;
+expect(led([{ sourceId: 's', ruleId: 'r.1', type: 'circumstance', value: 2, circumstance: 'higherGround' },
+  { sourceId: 's', ruleId: 'r.2', type: 'circumstance', value: 2, circumstance: 'aimedLastRound' }]) === 4, 'ledger: two different circumstances from one source -> +4');
+expect(led([{ sourceId: 'a', ruleId: 'r.1', type: 'circumstance', value: 2, circumstance: 'higherGround' },
+  { sourceId: 'b', ruleId: 'r.1', type: 'circumstance', value: 3, circumstance: 'higherGround' }]) === 3, 'ledger: one circumstance credited by two sources -> +3');
+expect(led([{ sourceId: 's', ruleId: 'r.1', type: 'penalty', value: -2 }, { sourceId: 's', ruleId: 'r.2', type: 'penalty', value: -4 }]) === -6,
+  'ledger: two independent penalties from one source -> -6');
+expect(led([{ sourceId: 'detect-aural-amplifier', ruleId: 'aural-amplifier-listen', type: 'equipment', value: 5, instance: 'item-1' },
+  { sourceId: 'detect-aural-amplifier', ruleId: 'aural-amplifier-listen', type: 'equipment', value: 5, instance: 'item-2' }]) === 5,
+  'ledger: two Aural Amplifiers (distinct instances, one equipment descriptor) -> +5, not +10');
 assert.deepEqual(unmet, [], `B2 stacking expectations unmet (${unmet.length}):\n  ${unmet.join('\n  ')}`);
 console.log('S8 B2 stacking authority OK');

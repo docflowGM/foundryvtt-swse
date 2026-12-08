@@ -771,14 +771,14 @@ classified NOT_SKILL_COMBAT; only the Acrobatics escape is a skill check (wrappe
 ### K.8 B2 protected-file change plan (after AUD-RQ-SKL-004; for architecture-owner approval)
 
 Authority: register AUD-RQ-SKL-004 resolution (Core p.241, owner-verified) and D-017. Target behavior: spec S8 (32 points across skill,
-defense, damage-threshold and attack targets). Must stay green: the preservation lock (57 checks, source-correct only).
+defense, damage-threshold and attack targets, plus 4 through the skill ledger boundary; see K.10). Must stay green: the preservation lock (57 checks, source-correct only).
 
 **Files and exact changes.**
 
 | File | Change |
 |---|---|
 | `scripts/engine/effects/modifiers/ModifierTypes.js` | `STACKING_RULES`: `equipment` and `armor` -> `highestOnly`; `restriction` -> `lowestOnly` (cap selection, never summed as a bonus); `penalty` -> `stack` (all independent penalties stack); `circumstance` -> a new `stackUnlessSameCircumstance` rule. `Modifier` typedef: two optional fields, `ruleId` (with `sourceId`, the mechanical identity) and `circumstance` (the circumstance identity). |
-| `scripts/engine/effects/modifiers/ModifierUtils.js` | `resolveStacking`: (1) a pre-pass removing duplicate application of one mechanical identity (`sourceId` + `ruleId`; entries without `ruleId` are never merged); (2) `highestOnly` selects the numerically highest value, not the largest magnitude (no `Math.abs`); (3) circumstance groups by `circumstance`, best per circumstance; (4) `lowestOnly` stays as is, now reachable. |
+| `scripts/engine/effects/modifiers/ModifierUtils.js` | `resolveStacking`: (1) a pre-pass removing duplicate application of one contribution, keyed by the canonical contribution identity of K.10 (`sourceId` + `ruleId` + target + application + instance; entries without `ruleId` are never merged; display names never take part); (2) `highestOnly` selects the numerically highest value, not the largest magnitude (no `Math.abs`); (3) circumstance groups by `circumstance`, best per circumstance; (4) `lowestOnly` stays as is, now reachable. |
 | `scripts/engine/effects/effect-intent-engine.js` (lines 379, 386) | Player-facing stacking help text currently says "only the largest circumstance bonus applies" and "penalties stack unless a rule names the same source". Correct it to Core p.241 in the same change, so the text never describes behavior the engine lacks. |
 
 **Producers that feed these rules** (impact review): penalty modifiers in `ModifierEngine.js` (lines 1199, 1219, 1443, 1589),
@@ -820,3 +820,37 @@ prerequisites 1. The R0 test fails if a new REVIEW row or an unowned row appears
 `halfHeroicLevel+chaMod`, `15+damageTaken`, `max(heroicLevel, armorBonus)`) has a grammar-v1 form with the same arithmetic (tested in
 B1c). Dice, free text and credit riders are not SkillEffect values. Naming the context facts (`@intMod`, `@heroicLevel`, ...) is part of
 conversion; the fact vocabulary is fixed when the first consumer is converted.
+
+### K.10 Final B2 integration review (2026-12-08)
+
+Owner review of the checkpoints through 9b4cf19b1. The skill ledger (`scripts/engine/skills/contract/skill-ledger.js`, contract-only,
+no live consumer) was corrected so the B2 change has one exact contract to meet; tests in
+`tests/skill-engine-b2-ledger-integration.test.mjs` (passing) and 4 ledger points in spec S8 (failing until B2).
+
+**1. Canonical contribution identity.** One contribution is `sourceId + ruleId + target + application + instance`
+(`contributionKey`). The same key collected twice is applied once; two entries with one key and different values throw (a producer
+bug, never silently resolved). A different skill, target, skill application or item/grant instance is a different contribution, so
+one species rule granting two skills, or a feat bonus to two applications, is never suppressed. Without `ruleId` there is no key and
+nothing is merged. Display names are not identity. One ledger resolves one target; mixed targets throw.
+
+**2. Circumstance identity across the boundary.** `circumstance` (a context-fact id) is required on circumstance entries, travels
+through `toStackingModifiers` into the stacking authority with `ruleId` and target, and is kept on every receipt entry. Winner
+matching uses circumstance before source. Two different circumstances from one source sum; one circumstance credited by two sources
+counts once (S8, met when B2 lands; the ledger adds no selection rule of its own).
+
+**3. Restrictions are constraints, not modifiers.** A restriction entry must name the component it constrains (`constrains`, e.g.
+`ability.dex`). It has role `constraint`, never enters the additive total, and is reported under `constraints`. Every applied cap is
+applied as a minimum to entries whose `component` matches, so the most restrictive cap binds and a cap never raises a value (a
+negative Dex modifier stays negative). Each capped entry carries `effectiveValue` and `cappedBy` for the explanation. In the shared
+authority, B2 selects restrictions with `lowestOnly` (S8); application stays with the owning derived-stat authority. Today the only
+restriction producer is armor max Dex on `defense.dexLimit` (ModifierEngine:1399); nothing reads that aggregate, and
+`DefenseCalculator` (scripts/actors/derived/defense-calculator.js:805-828) applies max Dex from armor and shield data. B2 does not move
+that ownership; `dexterityLoss` stays a meta-modifier outside the ledger.
+
+**4. Cross-domain checks.** S8 runs every point on skill, defense, damage-threshold and attack targets. The integration test uses the
+real Wary Sentries (feat, +3 competence) and Aural Amplifier (equipment, +5) declarations on Perception (total 8) and shows the
+Improved Stealth (talent) and Advozse (species) declarations are rerolls, which never enter an additive ledger. Two amplifier instances
+on one character are distinct contributions that the equipment descriptor reduces to +5 (S8, met when B2 lands).
+
+No new resolver or adapter was added: the ledger converts entries and calls `ModifierUtils.resolveStacking` once. Remaining blocker for
+B2: the two approvals in K.8 (ratchet exception applied; Phase 5C manifest re-baseline).

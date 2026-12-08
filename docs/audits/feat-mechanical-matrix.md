@@ -17,7 +17,7 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 475 effect entries; 211 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 185 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 104 are named by any test).
+Engine-contract evidence: 475 effect entries; 211 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 185 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 105 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 116, schema static fail 229 (declares a field its engine never reads, or no consumer); rules provisional pass 8; execution fail 4; lifecycle fail 5.
 
