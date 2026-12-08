@@ -1,13 +1,14 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "56a4f50e480fc421c4a0ba12383a78adb34765bc",
+ "reachabilityCommit": "00571e3fafdc0bf2efdbb7465c42c53109cd89e2",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",
    "line": 2657,
    "kind": "rawSkillTotalRead",
    "enclosing": "_buildLightsaberEditPreview",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -16,6 +17,7 @@
    "line": 2964,
    "kind": "rawSkillTotalRead",
    "enclosing": "_buildLightsaberBuildSummary",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -24,6 +26,7 @@
    "line": 1291,
    "kind": "canonicalEntry",
    "enclosing": "rollSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -32,6 +35,7 @@
    "line": 1330,
    "kind": "canonicalEntry",
    "enclosing": "rollSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -40,6 +44,7 @@
    "line": 365,
    "kind": "independentD20",
    "enclosing": "grappleCheck",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -48,6 +53,7 @@
    "line": 366,
    "kind": "independentD20",
    "enclosing": "grappleCheck",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -56,6 +62,7 @@
    "line": 613,
    "kind": "independentD20",
    "enclosing": "_opposedGrappleForManeuver",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -64,6 +71,7 @@
    "line": 614,
    "kind": "independentD20",
    "enclosing": "_opposedGrappleForManeuver",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -72,6 +80,7 @@
    "line": 733,
    "kind": "enhancedWrapper",
    "enclosing": "_escapeAgainstDc",
+   "responsibility": "SKILL_CHECK_WRAPPER",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -80,6 +89,7 @@
    "line": 738,
    "kind": "independentD20",
    "enclosing": "_escapeAgainstDc",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -88,6 +98,7 @@
    "line": 755,
    "kind": "independentD20",
    "enclosing": "_escapeWithGrapple",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -96,6 +107,7 @@
    "line": 756,
    "kind": "independentD20",
    "enclosing": "_escapeWithGrapple",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -104,6 +116,7 @@
    "line": 774,
    "kind": "enhancedWrapper",
    "enclosing": "_escapeWithAcrobatics",
+   "responsibility": "SKILL_CHECK_WRAPPER",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -112,6 +125,7 @@
    "line": 784,
    "kind": "independentD20",
    "enclosing": "_escapeWithAcrobatics",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -120,6 +134,7 @@
    "line": 373,
    "kind": "rawSkillTotalRead",
    "enclosing": "_actorSkillTotal",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -128,6 +143,7 @@
    "line": 657,
    "kind": "enhancedWrapper",
    "enclosing": "mountOnHost",
+   "responsibility": "SKILL_CHECK_WRAPPER",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -136,6 +152,7 @@
    "line": 790,
    "kind": "independentD20",
    "enclosing": "swseResolveDeepSpaceGambit",
+   "responsibility": "REVIEW",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -144,6 +161,7 @@
    "line": 832,
    "kind": "canonicalEntry",
    "enclosing": "swseResolveIntimidatingDefense",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -152,6 +170,7 @@
    "line": 912,
    "kind": "canonicalEntry",
    "enclosing": "swseResolveFeignHarmlessness",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -160,6 +179,7 @@
    "line": 969,
    "kind": "canonicalEntry",
    "enclosing": "swseResolvePrimitiveBlock",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -168,6 +188,7 @@
    "line": 1032,
    "kind": "enhancedWrapper",
    "enclosing": "block",
+   "responsibility": "SKILL_CHECK_WRAPPER",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -176,6 +197,7 @@
    "line": 1056,
    "kind": "enhancedWrapper",
    "enclosing": "deflect",
+   "responsibility": "SKILL_CHECK_WRAPPER",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -184,6 +206,7 @@
    "line": 107,
    "kind": "canonicalEntry",
    "enclosing": "sameTurn",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -192,6 +215,7 @@
    "line": 75,
    "kind": "rawSkillTotalRead",
    "enclosing": "computeVehicleReflexDefense",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -200,6 +224,7 @@
    "line": 259,
    "kind": "canonicalEntry",
    "enclosing": "defaultRollMechanics",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -208,6 +233,7 @@
    "line": 438,
    "kind": "canonicalEntry",
    "enclosing": "rollMechanics",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -216,6 +242,7 @@
    "line": 285,
    "kind": "rollCoreSkillDomain",
    "enclosing": "_executeForcePowerBase",
+   "responsibility": "FORCE_POWER_CHECK",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -224,6 +251,7 @@
    "line": 79,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollUseTheForce",
+   "responsibility": "FORCE_POWER_CHECK",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -232,6 +260,7 @@
    "line": 169,
    "kind": "independentD20",
    "enclosing": "resolvePoisonAttack",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -240,6 +269,7 @@
    "line": 397,
    "kind": "independentD20",
    "enclosing": "treatPoisonWithSkill",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -248,6 +278,7 @@
    "line": 468,
    "kind": "independentD20",
    "enclosing": "_validateModifiedDelivery",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -256,6 +287,7 @@
    "line": 423,
    "kind": "rollCoreSkillDomain",
    "enclosing": "resolveChatRerollButton",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -264,6 +296,7 @@
    "line": 295,
    "kind": "canonicalEntry",
    "enclosing": "promptAdeptNegotiator",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -272,6 +305,7 @@
    "line": 478,
    "kind": "canonicalEntry",
    "enclosing": "promptAdversaryLore",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -280,6 +314,7 @@
    "line": 710,
    "kind": "canonicalEntry",
    "enclosing": "promptVisionaryAttack",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -288,6 +323,7 @@
    "line": 732,
    "kind": "canonicalEntry",
    "enclosing": "promptVisionaryDefense",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -296,6 +332,7 @@
    "line": 759,
    "kind": "canonicalEntry",
    "enclosing": "promptWatchCircleInitiate",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -304,6 +341,7 @@
    "line": 784,
    "kind": "canonicalEntry",
    "enclosing": "promptAcrobaticRecovery",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -312,6 +350,7 @@
    "line": 936,
    "kind": "canonicalEntry",
    "enclosing": "promptGrenadeDefense",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -320,6 +359,7 @@
    "line": 136,
    "kind": "independentD20",
    "enclosing": "rollPersuasion",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -328,6 +368,7 @@
    "line": 282,
    "kind": "independentD20",
    "enclosing": "rollUseTheForce",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -336,6 +377,7 @@
    "line": 286,
    "kind": "independentD20",
    "enclosing": "rollUseTheForce",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -344,6 +386,7 @@
    "line": 633,
    "kind": "independentD20",
    "enclosing": "announceClosedMind",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -352,6 +395,7 @@
    "line": 634,
    "kind": "independentD20",
    "enclosing": "announceClosedMind",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -360,6 +404,7 @@
    "line": 230,
    "kind": "canonicalEntry",
    "enclosing": "crucialAdviceReroll",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -368,6 +413,7 @@
    "line": 146,
    "kind": "independentD20",
    "enclosing": "rerollSkillKeepBetter",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -376,6 +422,7 @@
    "line": 147,
    "kind": "independentD20",
    "enclosing": "rerollSkillKeepBetter",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -384,6 +431,7 @@
    "line": 418,
    "kind": "canonicalEntry",
    "enclosing": "promptSenseDeception",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -392,6 +440,7 @@
    "line": 350,
    "kind": "canonicalEntry",
    "enclosing": "promptForceHaze",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -400,6 +449,7 @@
    "line": 397,
    "kind": "canonicalEntry",
    "enclosing": "promptDampenPresence",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -408,6 +458,7 @@
    "line": 389,
    "kind": "independentD20",
    "enclosing": "promptDarkHealingField",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -416,6 +467,7 @@
    "line": 423,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -424,6 +476,7 @@
    "line": 424,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -432,6 +485,7 @@
    "line": 598,
    "kind": "independentD20",
    "enclosing": "promptWildSense",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -440,6 +494,7 @@
    "line": 674,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -448,6 +503,7 @@
    "line": 180,
    "kind": "rawSkillTotalRead",
    "enclosing": "recordDesignCheck",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -456,6 +512,7 @@
    "line": 182,
    "kind": "independentD20",
    "enclosing": "recordDesignCheck",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -464,6 +521,7 @@
    "line": 378,
    "kind": "rawSkillTotalRead",
    "enclosing": "recordCheck",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -472,6 +530,7 @@
    "line": 383,
    "kind": "independentD20",
    "enclosing": "recordCheck",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -480,6 +539,7 @@
    "line": 49,
    "kind": "independentD20",
    "enclosing": "deploy",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -488,6 +548,7 @@
    "line": 114,
    "kind": "independentD20",
    "enclosing": "detonate",
+   "responsibility": "NOT_SKILL_COMBAT",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -496,6 +557,7 @@
    "line": 182,
    "kind": "canonicalEntry",
    "enclosing": "rollNoticeCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -504,6 +566,7 @@
    "line": 38,
    "kind": "canonicalEntry",
    "enclosing": "rollPilotCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -512,6 +575,7 @@
    "line": 41,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollPilotCheck",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -520,6 +584,7 @@
    "line": 55,
    "kind": "canonicalEntry",
    "enclosing": "rollAstrogationCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -528,6 +593,7 @@
    "line": 69,
    "kind": "canonicalEntry",
    "enclosing": "rollSensorCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -536,6 +602,7 @@
    "line": 174,
    "kind": "rollCoreSkillDomain",
    "enclosing": "narrateForcePowerResult",
+   "responsibility": "FORCE_POWER_CHECK",
    "moduleReach": "unreachable-importers-only",
    "status": "DORMANT"
   },
@@ -544,6 +611,7 @@
    "line": 266,
    "kind": "rawSkillTotalRead",
    "enclosing": "prepareDerivedData",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -552,6 +620,7 @@
    "line": 343,
    "kind": "canonicalEntry",
    "enclosing": "rollSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -560,6 +629,7 @@
    "line": 357,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollSkill",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -568,6 +638,7 @@
    "line": 357,
    "kind": "independentD20",
    "enclosing": "rollSkill",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -576,6 +647,7 @@
    "line": 429,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollSkillWithConfig",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -584,6 +656,7 @@
    "line": 440,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillWithConfig",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -592,6 +665,7 @@
    "line": 6520,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -600,6 +674,7 @@
    "line": 6588,
    "kind": "skillUseEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -608,6 +683,7 @@
    "line": 6591,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -616,6 +692,7 @@
    "line": 6968,
    "kind": "canonicalEntry",
    "enclosing": "_executeSkillActionCombatWorkflow",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -624,6 +701,7 @@
    "line": 7220,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalCombatAction",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -632,6 +710,7 @@
    "line": 219,
    "kind": "canonicalEntry",
    "enclosing": "rollVehicleCrewSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -640,6 +719,7 @@
    "line": 287,
    "kind": "skillUseEntry",
    "enclosing": "rollVehicleRechargeShields",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -648,6 +728,7 @@
    "line": 35,
    "kind": "rawSkillTotalRead",
    "enclosing": "longJump",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -656,6 +737,7 @@
    "line": 44,
    "kind": "independentD20",
    "enclosing": "longJump",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -664,6 +746,7 @@
    "line": 87,
    "kind": "rawSkillTotalRead",
    "enclosing": "highJump",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -672,6 +755,7 @@
    "line": 99,
    "kind": "independentD20",
    "enclosing": "highJump",
+   "responsibility": "REVIEW",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -680,6 +764,7 @@
    "line": 141,
    "kind": "rawSkillTotalRead",
    "enclosing": "jumpDown",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -688,6 +773,7 @@
    "line": 143,
    "kind": "independentD20",
    "enclosing": "jumpDown",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -696,6 +782,7 @@
    "line": 200,
    "kind": "rawSkillTotalRead",
    "enclosing": "getJumpBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -704,6 +791,7 @@
    "line": 233,
    "kind": "independentD20",
    "enclosing": "commonKnowledge",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -712,6 +800,7 @@
    "line": 292,
    "kind": "independentD20",
    "enclosing": "expertKnowledge",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -720,6 +809,7 @@
    "line": 344,
    "kind": "independentD20",
    "enclosing": "anticipateEnemyStrategy",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -728,6 +818,7 @@
    "line": 395,
    "kind": "independentD20",
    "enclosing": "battlefieldTactics",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -736,6 +827,7 @@
    "line": 480,
    "kind": "rawSkillTotalRead",
    "enclosing": "performCheck",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -744,6 +836,7 @@
    "line": 495,
    "kind": "independentD20",
    "enclosing": "performCheck",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -752,6 +845,7 @@
    "line": 553,
    "kind": "rawSkillTotalRead",
    "enclosing": "handleExplosives",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -760,6 +854,7 @@
    "line": 573,
    "kind": "independentD20",
    "enclosing": "handleExplosives",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -768,6 +863,7 @@
    "line": 613,
    "kind": "rawSkillTotalRead",
    "enclosing": "juryRig",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -776,6 +872,7 @@
    "line": 623,
    "kind": "independentD20",
    "enclosing": "juryRig",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -784,6 +881,7 @@
    "line": 668,
    "kind": "rawSkillTotalRead",
    "enclosing": "repair",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -792,6 +890,7 @@
    "line": 677,
    "kind": "independentD20",
    "enclosing": "repair",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -800,6 +899,7 @@
    "line": 718,
    "kind": "rawSkillTotalRead",
    "enclosing": "getMechanicsBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -808,6 +908,7 @@
    "line": 743,
    "kind": "rawSkillTotalRead",
    "enclosing": "avoidSurprise",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -816,6 +917,7 @@
    "line": 745,
    "kind": "independentD20",
    "enclosing": "avoidSurprise",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -824,6 +926,7 @@
    "line": 782,
    "kind": "rawSkillTotalRead",
    "enclosing": "eavesdrop",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -832,6 +935,7 @@
    "line": 792,
    "kind": "independentD20",
    "enclosing": "eavesdrop",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -840,6 +944,7 @@
    "line": 830,
    "kind": "rawSkillTotalRead",
    "enclosing": "noticeTargets",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -848,6 +953,7 @@
    "line": 847,
    "kind": "independentD20",
    "enclosing": "noticeTargets",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -856,6 +962,7 @@
    "line": 881,
    "kind": "rawSkillTotalRead",
    "enclosing": "search",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -864,6 +971,7 @@
    "line": 890,
    "kind": "independentD20",
    "enclosing": "search",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -872,6 +980,7 @@
    "line": 925,
    "kind": "rawSkillTotalRead",
    "enclosing": "senseDeception",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -880,6 +989,7 @@
    "line": 927,
    "kind": "independentD20",
    "enclosing": "senseDeception",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -888,6 +998,7 @@
    "line": 959,
    "kind": "rawSkillTotalRead",
    "enclosing": "senseInfluence",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -896,6 +1007,7 @@
    "line": 962,
    "kind": "independentD20",
    "enclosing": "senseInfluence",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -904,6 +1016,7 @@
    "line": 994,
    "kind": "rawSkillTotalRead",
    "enclosing": "longRangeSpotter",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -912,6 +1025,7 @@
    "line": 1006,
    "kind": "independentD20",
    "enclosing": "longRangeSpotter",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -920,6 +1034,7 @@
    "line": 1035,
    "kind": "rawSkillTotalRead",
    "enclosing": "getPerceptionBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -928,6 +1043,7 @@
    "line": 1058,
    "kind": "rawSkillTotalRead",
    "enclosing": "changeAttitude",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -936,6 +1052,7 @@
    "line": 1067,
    "kind": "independentD20",
    "enclosing": "changeAttitude",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -944,6 +1061,7 @@
    "line": 1108,
    "kind": "rawSkillTotalRead",
    "enclosing": "haggle",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -952,6 +1070,7 @@
    "line": 1116,
    "kind": "independentD20",
    "enclosing": "haggle",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -960,6 +1079,7 @@
    "line": 1163,
    "kind": "rawSkillTotalRead",
    "enclosing": "intimidate",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -968,6 +1088,7 @@
    "line": 1168,
    "kind": "independentD20",
    "enclosing": "intimidate",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -976,6 +1097,7 @@
    "line": 1209,
    "kind": "rawSkillTotalRead",
    "enclosing": "bribery",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -984,6 +1106,7 @@
    "line": 1222,
    "kind": "independentD20",
    "enclosing": "bribery",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -992,6 +1115,7 @@
    "line": 1261,
    "kind": "rawSkillTotalRead",
    "enclosing": "improvisedCommunication",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1000,6 +1124,7 @@
    "line": 1269,
    "kind": "independentD20",
    "enclosing": "improvisedCommunication",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1008,6 +1133,7 @@
    "line": 1303,
    "kind": "rawSkillTotalRead",
    "enclosing": "getPersuasionBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1016,6 +1142,7 @@
    "line": 1320,
    "kind": "rawSkillTotalRead",
    "enclosing": "engageTheEnemy",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1024,6 +1151,7 @@
    "line": 1332,
    "kind": "independentD20",
    "enclosing": "engageTheEnemy",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1032,6 +1160,7 @@
    "line": 1367,
    "kind": "rawSkillTotalRead",
    "enclosing": "increaseVehicleSpeed",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1040,6 +1169,7 @@
    "line": 1379,
    "kind": "independentD20",
    "enclosing": "increaseVehicleSpeed",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1048,6 +1178,7 @@
    "line": 1428,
    "kind": "rawSkillTotalRead",
    "enclosing": "flyCasual",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1056,6 +1187,7 @@
    "line": 1439,
    "kind": "independentD20",
    "enclosing": "flyCasual",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1064,6 +1196,7 @@
    "line": 1476,
    "kind": "rawSkillTotalRead",
    "enclosing": "starshipStealth",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1072,6 +1205,7 @@
    "line": 1477,
    "kind": "rawSkillTotalRead",
    "enclosing": "starshipStealth",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1080,6 +1214,7 @@
    "line": 1491,
    "kind": "independentD20",
    "enclosing": "starshipStealth",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1088,6 +1223,7 @@
    "line": 1521,
    "kind": "rawSkillTotalRead",
    "enclosing": "getPilotBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1096,6 +1232,7 @@
    "line": 1552,
    "kind": "rawSkillTotalRead",
    "enclosing": "guideWithKnees",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1104,6 +1241,7 @@
    "line": 1555,
    "kind": "independentD20",
    "enclosing": "guideWithKnees",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1112,6 +1250,7 @@
    "line": 1593,
    "kind": "rawSkillTotalRead",
    "enclosing": "stayInSaddle",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1120,6 +1259,7 @@
    "line": 1596,
    "kind": "independentD20",
    "enclosing": "stayInSaddle",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1128,6 +1268,7 @@
    "line": 1634,
    "kind": "rawSkillTotalRead",
    "enclosing": "useMountAsCover",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1136,6 +1277,7 @@
    "line": 1637,
    "kind": "independentD20",
    "enclosing": "useMountAsCover",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1144,6 +1286,7 @@
    "line": 1676,
    "kind": "rawSkillTotalRead",
    "enclosing": "softFall",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1152,6 +1295,7 @@
    "line": 1679,
    "kind": "independentD20",
    "enclosing": "softFall",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1160,6 +1304,7 @@
    "line": 1724,
    "kind": "rawSkillTotalRead",
    "enclosing": "leap",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1168,6 +1313,7 @@
    "line": 1729,
    "kind": "independentD20",
    "enclosing": "leap",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1176,6 +1322,7 @@
    "line": 1775,
    "kind": "rawSkillTotalRead",
    "enclosing": "controlMountInBattle",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1184,6 +1331,7 @@
    "line": 1778,
    "kind": "independentD20",
    "enclosing": "controlMountInBattle",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1192,6 +1340,7 @@
    "line": 1816,
    "kind": "rawSkillTotalRead",
    "enclosing": "fastMountOrDismount",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1200,6 +1349,7 @@
    "line": 1821,
    "kind": "independentD20",
    "enclosing": "fastMountOrDismount",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1208,6 +1358,7 @@
    "line": 1852,
    "kind": "rawSkillTotalRead",
    "enclosing": "getRideBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1216,6 +1367,7 @@
    "line": 1875,
    "kind": "rawSkillTotalRead",
    "enclosing": "basicSurvival",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1224,6 +1376,7 @@
    "line": 1877,
    "kind": "independentD20",
    "enclosing": "basicSurvival",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1232,6 +1385,7 @@
    "line": 1928,
    "kind": "rawSkillTotalRead",
    "enclosing": "endureExtremeTemperatures",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1240,6 +1394,7 @@
    "line": 1930,
    "kind": "independentD20",
    "enclosing": "endureExtremeTemperatures",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1248,6 +1403,7 @@
    "line": 1975,
    "kind": "rawSkillTotalRead",
    "enclosing": "knowDirection",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1256,6 +1412,7 @@
    "line": 1977,
    "kind": "independentD20",
    "enclosing": "knowDirection",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1264,6 +1421,7 @@
    "line": 2014,
    "kind": "rawSkillTotalRead",
    "enclosing": "track",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1272,6 +1430,7 @@
    "line": 2032,
    "kind": "independentD20",
    "enclosing": "track",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1280,6 +1439,7 @@
    "line": 2067,
    "kind": "rawSkillTotalRead",
    "enclosing": "createDefensivePosition",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1288,6 +1448,7 @@
    "line": 2079,
    "kind": "independentD20",
    "enclosing": "createDefensivePosition",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1296,6 +1457,7 @@
    "line": 2120,
    "kind": "rawSkillTotalRead",
    "enclosing": "extendedSurvival",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1304,6 +1466,7 @@
    "line": 2132,
    "kind": "independentD20",
    "enclosing": "extendedSurvival",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1312,6 +1475,7 @@
    "line": 2162,
    "kind": "rawSkillTotalRead",
    "enclosing": "getSurvivalBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1320,6 +1484,7 @@
    "line": 2186,
    "kind": "rawSkillTotalRead",
    "enclosing": "swim",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1328,6 +1493,7 @@
    "line": 2197,
    "kind": "independentD20",
    "enclosing": "swim",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1336,6 +1502,7 @@
    "line": 2243,
    "kind": "rawSkillTotalRead",
    "enclosing": "holdBreach",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1344,6 +1511,7 @@
    "line": 2248,
    "kind": "independentD20",
    "enclosing": "holdBreach",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1352,6 +1520,7 @@
    "line": 2274,
    "kind": "rawSkillTotalRead",
    "enclosing": "getSwimBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1360,6 +1529,7 @@
    "line": 2306,
    "kind": "independentD20",
    "enclosing": "firstAid",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1368,6 +1538,7 @@
    "line": 2393,
    "kind": "independentD20",
    "enclosing": "performSurgery",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1376,6 +1547,7 @@
    "line": 2447,
    "kind": "independentD20",
    "enclosing": "revivify",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1384,6 +1556,7 @@
    "line": 2587,
    "kind": "independentD20",
    "enclosing": "accessInformation",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1392,6 +1565,7 @@
    "line": 2646,
    "kind": "independentD20",
    "enclosing": "improveAccess",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1400,6 +1574,7 @@
    "line": 2732,
    "kind": "independentD20",
    "enclosing": "backtrail",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1408,6 +1583,7 @@
    "line": 2797,
    "kind": "independentD20",
    "enclosing": "forceTrance",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1416,6 +1592,7 @@
    "line": 2847,
    "kind": "independentD20",
    "enclosing": "moveLightObject",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1424,6 +1601,7 @@
    "line": 2897,
    "kind": "independentD20",
    "enclosing": "searchYourFeelings",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1432,6 +1610,7 @@
    "line": 2961,
    "kind": "independentD20",
    "enclosing": "senseForce",
+   "responsibility": "REVIEW",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1440,6 +1619,7 @@
    "line": 3004,
    "kind": "independentD20",
    "enclosing": "senseSurroundings",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1448,6 +1628,7 @@
    "line": 3055,
    "kind": "independentD20",
    "enclosing": "telepathy",
+   "responsibility": "REVIEW",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1456,6 +1637,7 @@
    "line": 3106,
    "kind": "independentD20",
    "enclosing": "placeOtherInForceTrance",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1464,6 +1646,7 @@
    "line": 3160,
    "kind": "independentD20",
    "enclosing": "breathControl",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1472,6 +1655,7 @@
    "line": 3214,
    "kind": "rawSkillTotalRead",
    "enclosing": "balance",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1480,6 +1664,7 @@
    "line": 3218,
    "kind": "independentD20",
    "enclosing": "balance",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1488,6 +1673,7 @@
    "line": 3232,
    "kind": "rawSkillTotalRead",
    "enclosing": "tumble",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1496,6 +1682,7 @@
    "line": 3236,
    "kind": "independentD20",
    "enclosing": "tumble",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1504,6 +1691,7 @@
    "line": 3249,
    "kind": "rawSkillTotalRead",
    "enclosing": "getAcrobaticsBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1512,6 +1700,7 @@
    "line": 3264,
    "kind": "rawSkillTotalRead",
    "enclosing": "climbSurface",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1520,6 +1709,7 @@
    "line": 3271,
    "kind": "independentD20",
    "enclosing": "climbSurface",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1528,6 +1718,7 @@
    "line": 3285,
    "kind": "rawSkillTotalRead",
    "enclosing": "getClimbBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1536,6 +1727,7 @@
    "line": 3304,
    "kind": "rawSkillTotalRead",
    "enclosing": "makeDeceptionCheck",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1544,6 +1736,7 @@
    "line": 3306,
    "kind": "independentD20",
    "enclosing": "makeDeceptionCheck",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1552,6 +1745,7 @@
    "line": 3332,
    "kind": "rawSkillTotalRead",
    "enclosing": "forcedMarch",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1560,6 +1754,7 @@
    "line": 3334,
    "kind": "independentD20",
    "enclosing": "forcedMarch",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1568,6 +1763,7 @@
    "line": 3349,
    "kind": "rawSkillTotalRead",
    "enclosing": "holdBreathe",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1576,6 +1772,7 @@
    "line": 3358,
    "kind": "independentD20",
    "enclosing": "holdBreathe",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1584,6 +1781,7 @@
    "line": 3370,
    "kind": "rawSkillTotalRead",
    "enclosing": "getEnduranceBonus",
+   "responsibility": "SKILL_TOTAL_READ",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1592,6 +1790,7 @@
    "line": 3393,
    "kind": "independentD20",
    "enclosing": "learnNewsAndRumors",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1600,6 +1799,7 @@
    "line": 3412,
    "kind": "independentD20",
    "enclosing": "locateIndividual",
+   "responsibility": "SKILL_CHECK_BYPASS",
    "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
@@ -1608,6 +1808,7 @@
    "line": 128,
    "kind": "enhancedWrapper",
    "enclosing": "_attemptFact",
+   "responsibility": "SKILL_CHECK_WRAPPER",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -1616,6 +1817,7 @@
    "line": 136,
    "kind": "independentD20",
    "enclosing": "_attemptFact",
+   "responsibility": "REVIEW",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -1624,6 +1826,7 @@
    "line": 305,
    "kind": "skillUseEntry",
    "enclosing": "rollSkillUseApplication",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
   },
@@ -1632,6 +1835,7 @@
    "line": 368,
    "kind": "canonicalEntry",
    "enclosing": "perform",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   }

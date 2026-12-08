@@ -732,3 +732,38 @@ only on #1191. On this branch the check is reported as not present, not as passe
 
 The resource vocabulary itself is not closed: no resource authority exists in `scripts/`. The subsystem that owns a resource spends it;
 the contract only names it. The changes are confined to the staged contract modules (no runtime consumer; no protected file).
+
+### K.7 R0 refinement and B2/B3 integration-baseline evidence (2026-12-08)
+
+**R0 by mechanical responsibility** (`docs/audits/skill-check-caller-census.md`; reachability at `00571e3fa`). The 204 call sites are a
+discovery baseline, not 204 checks to rewrite. Responsibility is a context heuristic: a RollCore domain on the call line decides first,
+then skill words, then combat words.
+
+| Responsibility | Live (verified + candidate) | Dormant | Conversion meaning |
+|---|---|---|---|
+| SKILL_CHECK_CANONICAL | 33 | 1 | Converted by rewiring the canonical entry (no per-site rewrite) |
+| SKILL_CHECK_WRAPPER (`SWSERoll.rollSkill`) | 6 | 0 | Reroute to the canonical entry |
+| SKILL_CHECK_ROLLCORE (skill domain) | 3 | 1 | Reroute to the canonical entry |
+| SKILL_CHECK_BYPASS (independent 1d20 naming a skill) | 17 | 62 | Live ones convert; dormant ones are deletion candidates after D3 |
+| SKILL_TOTAL_READ (stored total) | 6 | 57 | Read the derived total (S3) |
+| FORCE_POWER_CHECK | 2 | 1 | Force executor owns it; it consumes the Skill Engine result, not replaced by it |
+| NOT_SKILL_COMBAT (grapple, opposed grapple, poison attack, mine attack) | 10 | 0 | Out of Skill Engine scope; stays with the combat owner |
+| REVIEW | 2 | 3 | Read before any decision (Deep-Space Gambit reroll; Atlas fallback roll) |
+
+So B3 has 32 live non-canonical skill sites, plus the canonical entry itself. Grapple checks (BAB-based) and the Strength escape are
+classified NOT_SKILL_COMBAT; only the Acrobatics escape is a skill check (wrapper).
+
+**Shared files for the integration baseline (for the architecture workstream).**
+
+- #1190 is fully merged into #1192 (no commits beyond the merge base at `25e27787f`).
+- #1191 is 34 commits beyond its merge base with #1192. Files changed on both sides: `data/audits/phase-5c-authority-classification.json`
+  and its `.md` (generated: regenerate after merging), and `docs/audits/swse-rules-decisions-pending.md` (append-only: keep both sides'
+  appended entries).
+- #1191 changes `scripts/engine/skills/skill-feat-resolver.js` (+89 lines). #1192 has not touched it, but B3 converts skill consumers
+  there. Integrate that change before B3 edits the file.
+- **#1191's protected-contract manifest** (`data/audits/phase-5c-ratchet/protected-combat-contracts.json`) protects
+  `scripts/engine/effects/modifiers/**` and `scripts/rolls/**`. That covers the B2 targets (`ModifierTypes.js`, `ModifierUtils.js`) and
+  the B3 targets (`roll-config.js`, `skills.js`). Once #1191 merges, B2/B3 edits there need a re-baseline of that manifest for the
+  approved change, not a bypass.
+- Regression requirements for B2: S8 turns green (then moves into the rolling suite per the guard's steps), the preservation lock stays
+  green, the combat-math, attack-outcome and damage guards stay green, and every changed total is explained.

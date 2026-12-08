@@ -39,6 +39,36 @@ const SKILL_FILE = /derived\??\.skills|system\??\.skills|skillKey|rollSkill|useT
 const DEF = /(?:^|\s)(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(|^\s*(?:static\s+)?(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{|(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/;
 const NOT_NAMES = new Set(['if', 'for', 'while', 'switch', 'catch', 'return', 'function']);
 
+// Mechanical responsibility (what the call site computes), so consumer conversion moves only skill mechanics into the Skill Engine.
+//   SKILL_CHECK_CANONICAL  — calls the canonical skill entry (rollSkill / rollSkillUseApplication).
+//   SKILL_CHECK_WRAPPER    — calls the older SWSERoll.rollSkill wrapper.
+//   SKILL_CHECK_ROLLCORE   — RollCore.execute with a skill domain.
+//   FORCE_POWER_CHECK      — RollCore.execute with a Force power domain (a Use the Force check owned by the Force executor).
+//   SKILL_TOTAL_READ       — reads a stored skill total instead of the derived one.
+//   SKILL_CHECK_BYPASS     — an independent 1d20 whose surrounding code names a skill: a skill check outside the engine.
+//   NOT_SKILL_COMBAT       — an independent 1d20 in grapple / attack / BAB context with no skill named: combat, not Skill Engine scope.
+//   REVIEW                 — an independent 1d20 the context does not settle; needs a reading before any conversion.
+// Heuristic: a RollCore domain on the call line decides first; otherwise the call line, the 8 lines above it, 2 below and the enclosing
+// function name. Skill words win over combat words. Reported, never acted on automatically.
+const SKILL_WORD = /\bskills?\b|skillKey|acrobatics|climb|deception|endurance|gatherInformation|gather information|initiative|\bjump\b|knowledge|mechanics|perception|persuasion|\bpilot\b|\bride\b|stealth|survival|\bswim\b|treatInjury|treat injury|useComputer|use computer|useTheForce|use the force|\bUtF\b/i;
+const COMBAT_WORD = /grapple|attack|\bbab\b|toHit/i;
+/** A RollCore domain declared on the call line is the strongest evidence and wins over the surrounding words. */
+const DOMAIN_ON_LINE = /domain\s*:\s*[`'"]([\w.-]+)/;
+const KIND_RESPONSIBILITY = {
+  canonicalEntry: 'SKILL_CHECK_CANONICAL', skillUseEntry: 'SKILL_CHECK_CANONICAL', enhancedWrapper: 'SKILL_CHECK_WRAPPER', rawSkillTotalRead: 'SKILL_TOTAL_READ'
+};
+function responsibilityOf(kind, lines, i, enclosing) {
+  if (KIND_RESPONSIBILITY[kind]) return KIND_RESPONSIBILITY[kind];
+  if (kind === 'rollCoreSkillDomain') return /force-power|forcePower/.test(lines[i]) ? 'FORCE_POWER_CHECK' : 'SKILL_CHECK_ROLLCORE';
+  const domain = lines[i].match(DOMAIN_ON_LINE)?.[1];
+  if (domain && /^(combat|attack|damage|vehicle\.attack)\b/.test(domain)) return 'NOT_SKILL_COMBAT';
+  if (domain && /^skill\b/.test(domain)) return 'SKILL_CHECK_BYPASS';
+  const ctx = `${enclosing ?? ''}\n${lines.slice(Math.max(0, i - 8), i + 3).filter(l => !/^\s*(\/\/|\*)/.test(l)).join('\n')}`;
+  if (SKILL_WORD.test(ctx)) return 'SKILL_CHECK_BYPASS';
+  if (COMBAT_WORD.test(ctx)) return 'NOT_SKILL_COMBAT';
+  return 'REVIEW';
+}
+
 function scripts() {
   return execFileSync('git', ['ls-files', 'scripts'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.js'));
 }
@@ -67,7 +97,8 @@ export function scanCallSites() {
         if (p.notIf && (p.notIf.test(line) || p.notIf.test(lines[i - 1] || ''))) continue;
         // a definition of the canonical entry itself is not a call site
         if (p.kind === 'canonicalEntry' && /function\s+(rollSkill|rollSkillCheck)\b|export const rollSkillCheck\s*=/.test(line)) continue;
-        sites.push({ file, line: i + 1, kind: p.kind, enclosing: enclosingName(lines, i) });
+        const enclosing = enclosingName(lines, i);
+        sites.push({ file, line: i + 1, kind: p.kind, enclosing, responsibility: responsibilityOf(p.kind, lines, i, enclosing) });
       }
     });
   }
@@ -110,7 +141,7 @@ function classify(sites, reach) {
   });
 }
 
-const key = (s) => `${s.file}:${s.line}:${s.kind}`;
+const key = (s) => `${s.file}:${s.line}:${s.kind}:${s.responsibility}`;
 
 function render(data) {
   const by = (k) => data.sites.reduce((m, s) => ((m[s[k]] = (m[s[k]] || 0) + 1), m), {});
@@ -122,13 +153,17 @@ function render(data) {
     '',
     `Call sites: **${data.sites.length}**. By status: ${Object.entries(by('status')).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
     `By kind: ${Object.entries(by('kind')).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
+    `By responsibility: ${Object.entries(by('responsibility')).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
     '',
-    '| Status | Kind | File:line | Enclosing function | Module reach |',
-    '|---|---|---|---|---|'
+    'Responsibility is a context heuristic (see the tool header). Only SKILL_* rows are Skill Engine conversion candidates; NOT_SKILL_COMBAT',
+    'rows stay with their combat owner, FORCE_POWER_CHECK rows with the Force executor, and REVIEW rows need a reading first.',
+    '',
+    '| Status | Responsibility | Kind | File:line | Enclosing function | Module reach |',
+    '|---|---|---|---|---|---|'
   ];
   const order = { VERIFIED_CALLER: 0, CANDIDATE: 1, UNKNOWN: 2, DORMANT: 3 };
   for (const s of [...data.sites].sort((a, b) => order[a.status] - order[b.status] || a.file.localeCompare(b.file) || a.line - b.line)) {
-    lines.push(`| ${s.status} | ${s.kind} | \`${s.file}:${s.line}\` | ${s.enclosing ? `\`${s.enclosing}\`` : '(module level)'} | ${s.moduleReach} |`);
+    lines.push(`| ${s.status} | ${s.responsibility} | ${s.kind} | \`${s.file}:${s.line}\` | ${s.enclosing ? `\`${s.enclosing}\`` : '(module level)'} | ${s.moduleReach} |`);
   }
   return lines.join('\n') + '\n';
 }
