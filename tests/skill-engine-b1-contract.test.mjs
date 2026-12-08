@@ -1,0 +1,185 @@
+// Skill Engine V2 Stage B1 — contract modules (SkillEffect v1 schema, typed ledger, request/decision/result).
+// Owner decisions OD-3 / OD-4 (2026-12-08). Pure unit tests; non-mutating; no actor documents.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+globalThis.window = globalThis.window || {};
+registerFoundryPathLoader();
+installFoundryShimGlobals();
+globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; } };
+
+const S = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-effect-schema.js');
+const L = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js');
+const C = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-check-contract.js');
+const { STACKING_RULES } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js');
+
+let n = 0;
+const t = (name, fn) => { fn(); n++; };
+const src = { identity: 'feat.example-source', documentType: 'feat', ruleId: 'example-source.rule-1' };
+const env = (kind, extra) => ({ schema: 1, kind, source: src, scope: { skill: 'perception' }, ...extra });
+
+// ---- SkillEffect v1 schema -------------------------------------------------------------------------------------------
+t('one valid declaration per kind', () => {
+  const samples = [
+    env('bonus', { value: 2, type: 'competence' }),
+    env('bonus', { value: 1, type: 'competence', scaling: { fact: 'alliesWithFeat(feat.example-team)', per: 1, max: 5 } }),
+    env('penalty', { value: -5, type: 'penalty' }),
+    env('trained', { treatAs: 'trained' }),
+    env('permission', { mode: 'take10', effect: 'allow', overrides: ['threatened'] }),
+    env('abilitySubstitution', { from: 'cha', to: 'int' }),
+    env('skillSubstitution', { fromSkill: 'perception', toSkill: 'useTheForce' }),
+    env('reroll', { outcome: 'keepBetter', trigger: 'always' }),
+    env('rerollUpgrade', { outcome: 'keepBetter' }),
+    env('dieUpgrade', { steps: 1 }),
+    env('override', { dc: 15 }),
+    env('aid', { amount: 4, requires: ['alliesWithFeat(feat.example-team)'] }),
+    env('outcome', { trigger: 'byMargin', margin: 5, rider: { owner: 'healing', effect: 'bonusHitPoints' } }),
+    env('outcome', { trigger: 'onNatural', natural: 20, rider: { owner: 'forcePoints', effect: 'gainForcePoint' } }),
+    env('skillSubstitution', { fromSkill: 'perception', toSkill: 'mechanics', treatAsTrained: false })
+  ];
+  assert.equal(new Set(samples.map(s => s.kind)).size, Object.keys(S.SkillEffectKind).length, 'every kind sampled');
+  for (const s of samples) assert.deepEqual(S.validateSkillEffect(s), { valid: true, errors: [] }, `${s.kind} should validate`);
+  assert.equal(S.validateSkillEffects(samples).valid, true);
+});
+
+t('envelope rules: schema, kind, source, scope, when, limit, cost', () => {
+  const bad = (e, re) => { const r = S.validateSkillEffect(e); assert.equal(r.valid, false); assert.ok(r.errors.some(m => re.test(m)), `${re} in ${r.errors}`); };
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), schema: 2 }, /schema must be 1/);
+  bad(env('fancyBonus', {}), /kind must be one of/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), source: { identity: 'Has Spaces', documentType: 'feat', ruleId: 'r' } }, /source\.identity/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), source: { identity: 'feat.example-source', documentType: 'feat' } }, /source\.ruleId/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), scope: { skill: 'Perception' } }, /canonical skill key/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), scope: { skill: 'knowledge' } }, /canonical skill key/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), when: [{ fact: 'Threatened!' }] }, /context-fact identifier/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), limit: { per: 'week' } }, /limit\.per/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), cost: { resource: 'forcePoint', amount: 0 } }, /cost\.amount/);
+  bad({ ...env('bonus', { value: 1, type: 'competence' }), skillCheckBonuses: [] }, /unknown field 'skillCheckBonuses'/);
+});
+
+t('payload rules', () => {
+  const bad = (e, re) => { const r = S.validateSkillEffect(e); assert.equal(r.valid, false); assert.ok(r.errors.some(m => re.test(m)), `${re} in ${r.errors}`); };
+  bad(env('bonus', { value: 2, type: 'luck' }), /ModifierTypes type/);
+  bad(env('bonus', { value: null, type: 'competence' }), /number or a formula/);
+  bad(env('permission', { mode: 'take30', effect: 'allow' }), /mode must be one of/);
+  bad(env('permission', { mode: 'take10', effect: 'allow', overrides: ['bored'] }), /overrides/);
+  bad(env('abilitySubstitution', { from: 'int', to: 'int' }), /two different ability keys/);
+  bad(env('skillSubstitution', { fromSkill: 'perception', toSkill: 'perception' }), /two different canonical skill keys/);
+  bad(env('reroll', { outcome: 'best', trigger: 'always' }), /outcome must be one of/);
+  bad(env('override', {}), /at least one of dc, actionCost, time/);
+  bad(env('outcome', { trigger: 'onSuccess', rider: { effect: 'x' } }), /rider must be/);
+  bad(env('outcome', { trigger: 'onNatural', natural: 21, rider: { owner: 'o', effect: 'e' } }), /d20 face/);
+  bad(env('skillSubstitution', { fromSkill: 'perception', toSkill: 'mechanics', treatAsTrained: 'yes' }), /treatAsTrained must be boolean/);
+});
+
+t('bonus types are exactly the ModifierTypes authority (no parallel type list)', () => {
+  for (const type of Object.keys(STACKING_RULES)) {
+    assert.equal(S.validateSkillEffect(env('bonus', { value: 1, type })).valid, true, `${type} accepted`);
+  }
+});
+
+t('all seven Knowledge fields are canonical skill keys (CANONICAL_SKILL_DEFS)', () => {
+  for (const k of ['knowledgeBureaucracy', 'knowledgeGalacticLore', 'knowledgeLifeSciences', 'knowledgePhysicalSciences', 'knowledgeSocialSciences', 'knowledgeTactics', 'knowledgeTechnology']) {
+    assert.equal(S.isCanonicalSkillKey(k), true, k);
+  }
+});
+
+// ---- Typed ledger: one stacking pass through the existing authority ----------------------------------------------------
+t('competence highest-only, untyped stacks, suppression is explained (spec S1 numbers)', () => {
+  const r = L.resolveSkillLedger([
+    L.createLedgerEntry({ sourceId: 'a', type: 'competence', value: 2 }),
+    L.createLedgerEntry({ sourceId: 'b', type: 'competence', value: 3 }),
+    L.createLedgerEntry({ sourceId: 'c', type: 'untyped', value: 1 })
+  ]);
+  assert.equal(r.total, 4);
+  assert.deepEqual(r.entries.map(e => [e.sourceId, e.applied, e.suppressedBy]), [['a', false, 'b'], ['b', true, null], ['c', true, null]]);
+});
+
+t('circumstance stacks across sources but not within one source', () => {
+  const r = L.resolveSkillLedger([
+    L.createLedgerEntry({ sourceId: 'x', type: 'circumstance', value: 2 }),
+    L.createLedgerEntry({ sourceId: 'x', type: 'circumstance', value: 1 }),
+    L.createLedgerEntry({ sourceId: 'y', type: 'circumstance', value: 2 })
+  ]);
+  assert.equal(r.total, 4);
+  assert.equal(r.entries[1].suppressedBy, 'x');
+});
+
+t('ledger entries are validated and immutable; facts carry provenance', () => {
+  assert.throws(() => L.createLedgerEntry({ sourceId: 'a', type: 'luck', value: 1 }), /not a ModifierTypes type/);
+  assert.throws(() => L.createLedgerEntry({ sourceId: 'a', type: 'untyped', value: NaN }), /finite number/);
+  assert.throws(() => L.createLedgerEntry({ sourceId: 'a', type: 'untyped', value: 1, facts: [{ fact: 'threatened', provenance: 'rumor' }] }), /provenance/);
+  const e = L.createLedgerEntry({ sourceId: 'a', type: 'untyped', value: 1, facts: [{ fact: 'threatened', provenance: 'gm-declared' }] });
+  assert.ok(Object.isFrozen(e) && Object.isFrozen(e.facts));
+});
+
+// ---- Request / decision / result ---------------------------------------------------------------------------------------
+const actor = { id: 'actor-1' };
+t('request: canonical skill, mode, origin, context provenance; declared value governs a verified prefill', () => {
+  const req = C.createSkillCheckRequest({ actor, skill: 'stealth', mode: 'roll', dc: 15, origin: 'sheet', context: { movedMoreThanSpeed: { value: false, provenance: 'player-declared', verifiedValue: true } } });
+  assert.equal(req.context.movedMoreThanSpeed.value, false);
+  assert.equal(req.context.movedMoreThanSpeed.verifiedValue, true);
+  assert.ok(Object.isFrozen(req) && Object.isFrozen(req.context));
+  assert.equal(req.actor, actor, 'actor referenced, not copied');
+  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'Stealth', origin: 'sheet' }), /canonical skill key/);
+  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', mode: 'take15', origin: 'sheet' }), /request\.mode/);
+  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', origin: 'macro' }), /request\.origin/);
+  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', origin: 'sheet', context: { threatened: { value: true } } }), /provenance/);
+  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', origin: 'sheet', options: { customModifier: { value: 2 } } }), /customModifier/);
+});
+
+t('decision: considered-trained needs its source; refusals need reasons', () => {
+  assert.throws(() => C.createPermissionDecision({ allowed: true, trainedState: 'considered-trained' }), /trainedSource/);
+  assert.throws(() => C.createPermissionDecision({ allowed: false, trainedState: 'untrained' }), /explain a refusal/);
+  const d = C.createPermissionDecision({ allowed: true, trainedState: 'considered-trained', trainedSource: 'talent.example' });
+  assert.equal(d.modeAllowed, true);
+});
+
+t('result: one finalTotal from the standing attempt of the reroll lineage', () => {
+  const request = C.createSkillCheckRequest({ actor, skill: 'perception', dc: 20, origin: 'sheet' });
+  const decision = C.createPermissionDecision({ allowed: true, trainedState: 'trained' });
+  const ledger = L.resolveSkillLedger([L.createLedgerEntry({ sourceId: 'ability', type: 'untyped', value: 8 })]);
+  const rerolled = C.createSkillCheckResult({ request, decision, ledger, attempts: [{ natural: 9, dieTotal: 9 }, { natural: 14, dieTotal: 14, source: 'feat.example-reroll' }] });
+  assert.equal(rerolled.finalIndex, 1);
+  assert.equal(rerolled.finalTotal, 22);
+  assert.equal(rerolled.success, true);
+  assert.equal(rerolled.margin, 2);
+  const keptEarlier = C.createSkillCheckResult({ request, decision, ledger, attempts: [{ natural: 15, dieTotal: 15, kept: true }, { natural: 3, dieTotal: 3 }] });
+  assert.equal(keptEarlier.finalTotal, 23);
+  assert.ok(Object.isFrozen(rerolled.attempts));
+  const refused = C.createPermissionDecision({ allowed: false, reasons: ['trained only'], trainedState: 'untrained' });
+  assert.throws(() => C.createSkillCheckResult({ request, decision: refused, ledger, attempts: [{ dieTotal: 1 }] }), /refused check produces no result/);
+});
+
+t('check kinds: device and abstract-crew checks need no rolling actor; skill checks need a canonical skill', () => {
+  const dev = C.createSkillCheckRequest({ checkKind: 'device', interactionId: 'equipment.example-device-check', origin: 'gm' });
+  assert.equal(dev.actor, null);
+  assert.equal(dev.checkKind, 'device');
+  assert.throws(() => C.createSkillCheckRequest({ checkKind: 'skill', origin: 'sheet', actor }), /canonical skill key/);
+  assert.throws(() => C.createSkillCheckRequest({ checkKind: 'ability', origin: 'sheet' }), /request\.actor/);
+  assert.throws(() => C.createSkillCheckRequest({ checkKind: 'weather', actor, skill: 'stealth', origin: 'sheet' }), /checkKind/);
+});
+
+t('finality: a pending result carries no outcomes; results echo check kind and interaction', () => {
+  const request = C.createSkillCheckRequest({ actor, skill: 'pilot', interactionId: 'pilot.example-use', origin: 'vehicle' });
+  const decision = C.createPermissionDecision({ allowed: true, trainedState: 'trained' });
+  const ledger = L.resolveSkillLedger([L.createLedgerEntry({ sourceId: 'ability', type: 'untyped', value: 3 })]);
+  const pending = C.createSkillCheckResult({ request, decision, ledger, attempts: [{ natural: 20, dieTotal: 20 }], finality: 'pending' });
+  assert.equal(pending.finality, 'pending');
+  assert.equal(pending.interactionId, 'pilot.example-use');
+  assert.throws(() => C.createSkillCheckResult({ request, decision, ledger, attempts: [{ dieTotal: 20 }], finality: 'pending', outcomes: [{ owner: 'o' }] }), /only from a final result/);
+  assert.equal(C.createSkillCheckResult({ request, decision, ledger, attempts: [{ dieTotal: 5 }] }).finality, 'final');
+});
+
+t('ledger entries keep the declaration ruleId for provenance', () => {
+  assert.equal(L.createLedgerEntry({ sourceId: 'item-1', ruleId: 'example-source.rule-1', type: 'competence', value: 2 }).ruleId, 'example-source.rule-1');
+});
+
+// ---- Stage B1 boundary: contract modules are not yet wired into runtime -----------------------------------------------
+t('no runtime module imports the contract modules yet (B1 is foundation only)', () => {
+  const out = execFileSync('git', ['grep', '-l', 'engine/skills/contract/', '--', 'scripts', 'system.json'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const outside = out.filter(p => !p.startsWith('scripts/engine/skills/contract/'));
+  assert.deepEqual(outside, [], 'contract modules are imported only by each other in Stage B1');
+});
+
+console.log(`skill-engine B1 contract OK (${n})`);

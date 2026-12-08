@@ -452,6 +452,9 @@ players, campaigns or worlds to preserve. Text above that conflicts with this se
 
 ### I.3 Stage B1 delivered (contract modules; not wired into runtime)
 
+*Revised by the master audit reconciliation (J.6): `source.ruleId`, `checkKind`, `interactionId`, `finality`, `onNatural`,
+`treatAsTrained`. The modules are committed in the checkpoint after section J.*
+
 | Module | Content |
 |---|---|
 | `scripts/engine/skills/contract/skill-effect-schema.js` | `SkillEffect` v1: kinds, envelope (`schema`, `kind`, `source`, `scope`, `when`, `limit`, `cost`) and per-kind payload validation. Bonus types are the `ModifierTypes` set; skill keys are the `CANONICAL_SKILL_DEFS` set; unknown fields are rejected. Usage periods are those the existing trackers record (`round`, `turn`, `encounter`, `day`). |
