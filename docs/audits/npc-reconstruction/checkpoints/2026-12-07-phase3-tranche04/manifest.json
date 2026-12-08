@@ -1,0 +1,633 @@
+{
+  "sourceZip": "SWSE_NPC_Mechanical_Phase_3_Tranche_04_20261207.zip",
+  "sourceZipSha256": "0493a983e9a5bbb46ef5e82398c47aeeb4f52ac7d8c38e71353f61a71ecc1bce",
+  "archive": "SWSE_NPC_Mechanical_Phase_3_Tranche_04_20261207_source_data.tar.gz",
+  "archiveSha256": "f1cd49c89b46dac20d454c2e22d0ac9131dbf51d08f4a12f30087f6b40b1a0f5",
+  "files": [
+    {
+      "path": "SWSE_NPC_CLONE_Four_Book_Source_Reconciliation_20261127.json",
+      "bytes": 129919,
+      "sha256": "a0dc2ced80322aacbd804efce7dea804d91cce3d7440ec550cfd546aec82e1e7"
+    },
+    {
+      "path": "SWSE_NPC_Clone_Wars_Canonical_References_Working.json",
+      "bytes": 495,
+      "sha256": "711480f9c26766bb3c886f76ba652bc91dbc007116d5d2e7f77a7c4132ba94f8"
+    },
+    {
+      "path": "SWSE_NPC_Clone_Wars_Mechanical_Evidence_Rolling.json",
+      "bytes": 340755,
+      "sha256": "95a501e9a4456d201904fec394ed1b005dbf768d5436d941111f48f0851127ca"
+    },
+    {
+      "path": "SWSE_NPC_Clone_Wars_Mechanical_Review_Queue.json",
+      "bytes": 32253,
+      "sha256": "8e03d22346190ab658ce51a725d2065c0c6f51fa6316bbe2604b8b6ad382e6db"
+    },
+    {
+      "path": "SWSE_NPC_Clone_Wars_Print_Verified_Mechanics_Tranche_01.json",
+      "bytes": 354,
+      "sha256": "a8bcdb3b593ad4205790dba6abee86a4666ee41be7d10f91dad3244a1faad203"
+    },
+    {
+      "path": "SWSE_NPC_Excluded_Droid_Identity_Ledger.json",
+      "bytes": 193510,
+      "sha256": "53c6fda779b11fff20af120f983cb6eb658ae261e712f243b92e3fe935b77342"
+    },
+    {
+      "path": "SWSE_NPC_FORCE_Four_Book_Source_Reconciliation_20261127.json",
+      "bytes": 104282,
+      "sha256": "c688525fc96d94337db51971f68356699d8bb3916ea1867435a8d421451260fd"
+    },
+    {
+      "path": "SWSE_NPC_Final_Two_Books_Closeout_Report_20261130.md",
+      "bytes": 4707,
+      "sha256": "97e5ff4da9a310b1bbfeb18bc968cf3b8f70efe17ebec67037ff4745e4189285"
+    },
+    {
+      "path": "SWSE_NPC_Final_Two_Books_Independent_QA_20261130.json",
+      "bytes": 39532,
+      "sha256": "4d25088e71add86538a9cbd18090f0ae38284b4e69e6a178c69ee5b283d4a271"
+    },
+    {
+      "path": "SWSE_NPC_Force_Unleashed_Canonical_References_Working.json",
+      "bytes": 10314,
+      "sha256": "d70c0c1b2633b84d34aad779e07f4d7e4b067618adef913429b6f1467e11d664"
+    },
+    {
+      "path": "SWSE_NPC_Force_Unleashed_Mechanical_Evidence_Rolling.json",
+      "bytes": 475436,
+      "sha256": "5ce1554f650e4de494db0244702b937bcd9a01be3b9045e033bcb250f4f380b7"
+    },
+    {
+      "path": "SWSE_NPC_Force_Unleashed_Mechanical_Review_Queue.json",
+      "bytes": 30452,
+      "sha256": "45349c6c3f1383b02ff39f0f9553c2c840963b934f28be3e91a86f540335d114"
+    },
+    {
+      "path": "SWSE_NPC_Force_Unleashed_Print_Verified_Mechanics_Tranche_01.json",
+      "bytes": 103205,
+      "sha256": "a6270937b25990e8519466c94e98fbf9b934e19367b4b15ec766cecf65064c64"
+    },
+    {
+      "path": "SWSE_NPC_Four_Book_Boundary_Decisions_20261127.json",
+      "bytes": 1310,
+      "sha256": "0db5ce9d3a6d8b1ffffe32831f6e6f44c28464272917ba1e8268a87e9269e287"
+    },
+    {
+      "path": "SWSE_NPC_Four_Book_Status_20261127.md",
+      "bytes": 9944,
+      "sha256": "bf4060f02ca691600ca0d17f1e85a39301a6168cd06de03f228b2739abc08198"
+    },
+    {
+      "path": "SWSE_NPC_Four_Book_Validation_20261127.json",
+      "bytes": 6473,
+      "sha256": "ca9c1678d1cabd201acfab091fae5dd177bd83fe8768711add2c2a8577e96e6d"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_at_War_Canonical_References_Working.json",
+      "bytes": 7528,
+      "sha256": "a14ae91a65bac536c0e7ac4d4f570ff90dc749c5c5b21b94fa1b7e199a261fb8"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_at_War_Character_Index_Census.json",
+      "bytes": 2046,
+      "sha256": "edea76da3285619b6a592df653fb55006673c78fe0a0ffa1175571ed1ba63fba"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_at_War_Completion_QA.json",
+      "bytes": 944,
+      "sha256": "fa1bfc1d3aade4d63c069afc8ccff407c82ca981910b0812979a328b2429ff25"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_at_War_Mechanical_Review_Queue.json",
+      "bytes": 5822,
+      "sha256": "92d8dae548e58a5e4e00e970b2aaafd3b3440cea7c19caf911306019c651cbfc"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_at_War_Print_Verified_Mechanics_Complete.json",
+      "bytes": 30929,
+      "sha256": "1fdec012f7d57613f27daef3e29b02cfe66de5d07c34c06bb2bb49ee691c044d"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_of_Intrigue_Canonical_References_Working.json",
+      "bytes": 11604,
+      "sha256": "b2c3fada06ec108fe86560fb99990308283f08dc20d8976e8c1e224b781bde24"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_of_Intrigue_Completion_QA.json",
+      "bytes": 10377,
+      "sha256": "40a3d6105db6a85434ab3bb5f723fce351b45531e4dfdce75c78386f35ae3c8e"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_of_Intrigue_Mechanical_Review_Queue.json",
+      "bytes": 2249,
+      "sha256": "3b0f9255f53aa0665a4837f8c9012a30e7ad6725e4d6a5f0e1a58eacbf4bbb95"
+    },
+    {
+      "path": "SWSE_NPC_Galaxy_of_Intrigue_Print_Verified_Mechanics_Complete.json",
+      "bytes": 96448,
+      "sha256": "f62b357320e3ff82165973c99a59aa234649ddf9669796344d6841891f07790b"
+    },
+    {
+      "path": "SWSE_NPC_Heroic_Rolling.json",
+      "bytes": 1105492,
+      "sha256": "4ca1371f5eb2aebd55f7e514f4f1bcac0a21ac301d72966ba30c7f634d51c20a"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Canonical_References_Working.json",
+      "bytes": 6925,
+      "sha256": "8e599651b1602c07a27f626b9ca80a9dd9c96374bf749f5b2374a09144b0db24"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Checkpoint_01.json",
+      "bytes": 660,
+      "sha256": "733eb5059c1b292ea9943d0eb288732ad98b4341bfb18ceeee8b803481032b8a"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Checkpoint_02.json",
+      "bytes": 938,
+      "sha256": "e2e658850d138586913e10a258eabec6bf21191a4392be638a6834a267fa36af"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Checkpoint_02_QA.json",
+      "bytes": 782,
+      "sha256": "dd4908a999a6aeecd1e09af2ed2255bf71e5a4267b8c5a8e69cc3bebbfe1d883"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Mechanical_Review_Queue.json",
+      "bytes": 14796,
+      "sha256": "a2f07245b8cf9231543a73deb95eb0ca39d7ed3a7af67fb56cff066b393ab25b"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Print_Verified_Mechanics_Tranche_01.json",
+      "bytes": 27771,
+      "sha256": "aac31bfde8292713400b102e736f567042812dc13c56cb143b63c00c25e3d575"
+    },
+    {
+      "path": "SWSE_NPC_Jedi_Academy_Print_Verified_Mechanics_Tranche_02.json",
+      "bytes": 126040,
+      "sha256": "9d317b517973d391bdf83ae22e0be64614f500277bc558d8e5d886cfab1e5220"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Canonical_References_Working.json",
+      "bytes": 20481,
+      "sha256": "1beb538b7ebdd4fbac5cc4671a98e0f0add63d417f0a47da49a09269e570d495"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Checkpoint_01.json",
+      "bytes": 2664,
+      "sha256": "c002962af74694edcb08947add1c3b15276c0f29ee60711d79ea8cd71ac3b513"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Checkpoint_02.json",
+      "bytes": 1734,
+      "sha256": "5be239c0c9a6ee315672cf3f79b45c6f5be97a662a86cd28ce0f1cc431c4c6d2"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Checkpoint_03.json",
+      "bytes": 5256,
+      "sha256": "c631b40e554cc964aaef192e7839d0b9d94e872e96dec193bf98b2524d43425e"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Checkpoint_04.json",
+      "bytes": 1653,
+      "sha256": "6c45d73ad94eb988da7c1cae49566000d01cb9550685025e74aa7feda8d4de20"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Checkpoint_04_QA.json",
+      "bytes": 1098,
+      "sha256": "cdd00f4569a6082851c993ef1499d02d7ba8fef0a4e8ed8a46f429a255742fcc"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Checkpoint_05.json",
+      "bytes": 1009,
+      "sha256": "645307ff2f09e4fbf2503f1bd5a3e360e571fcf589932e856d144fd3f9b525b9"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Jedi_Academy_Transition_QA.json",
+      "bytes": 841,
+      "sha256": "09ee4b2d407a75a91e07701f4d272b70ed0ccf70807a04af9868a07bd56655f2"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Mechanical_Review_Queue.json",
+      "bytes": 7853,
+      "sha256": "503372917e82beafcc6453aa8b40ca2e9ffca6bac5a0fd9c6733f4c43eb8f88f"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Print_Verified_Mechanics_Tranche_01.json",
+      "bytes": 25673,
+      "sha256": "d6b9a050e0e0689bd6435d7cd3b53d19029ebd681d4136c88fe427eb0a840b33"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Print_Verified_Mechanics_Tranche_02.json",
+      "bytes": 48694,
+      "sha256": "479d1df66f152b86fc5bf69ebedc030b70c872ce5ef7dd70950215b1a535b0a7"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Print_Verified_Mechanics_Tranche_03.json",
+      "bytes": 56313,
+      "sha256": "093e1139b45e87d21f6b4e71f79306577b4804d0c19a340bdb6a548d1a4523c6"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Print_Verified_Mechanics_Tranche_04.json",
+      "bytes": 30940,
+      "sha256": "a4742e9369fef4b95ab3d9ad0de19d2c8cc889471d887831487734bd6f9d784e"
+    },
+    {
+      "path": "SWSE_NPC_KOTOR_Print_Verified_Mechanics_Tranche_05.json",
+      "bytes": 36426,
+      "sha256": "58c78e77cb72f53a84eba7266a2a18be2af09f8d6bc9247eebdc390bf3772283"
+    },
+    {
+      "path": "SWSE_NPC_LEGACY_Four_Book_Source_Reconciliation_20261127.json",
+      "bytes": 169040,
+      "sha256": "694b33b1e103f293fe19255635476bc2dfb066c9c2450e2fad6d27db7ee0fe37"
+    },
+    {
+      "path": "SWSE_NPC_Legacy_Book_Closeout_Independent_QA_20261130.json",
+      "bytes": 3144,
+      "sha256": "80ba5bc710544175aa3075603e1b36d7d35817bed11c97dc96c1b4f79ba9025e"
+    },
+    {
+      "path": "SWSE_NPC_Legacy_Book_Closeout_Report_20261130.md",
+      "bytes": 3507,
+      "sha256": "345033875f7f0c12d84ebcfecc88c8cdfb83bd9835eaa8c5ece9d3b6e892c169"
+    },
+    {
+      "path": "SWSE_NPC_Legacy_Canonical_References_Working.json",
+      "bytes": 774,
+      "sha256": "be286d084961f9f12b5a6a9a701e7f4004bf903929f7b5113c8df3ed2a9330fe"
+    },
+    {
+      "path": "SWSE_NPC_Legacy_Mechanical_Evidence_Rolling.json",
+      "bytes": 1210737,
+      "sha256": "764bc39a36020c80a680605351e6ef127afb45ed6b1b0cdbd0b84ec5d1bb35dc"
+    },
+    {
+      "path": "SWSE_NPC_Legacy_Mechanical_Review_Queue.json",
+      "bytes": 44038,
+      "sha256": "78a65367255dc152768959e66a3d95fe331394d2071b4ffefafb805a44b01577"
+    },
+    {
+      "path": "SWSE_NPC_Legacy_Print_Verified_Mechanics_Tranche_01.json",
+      "bytes": 319,
+      "sha256": "de9273eba26c82bf50564dbd2264a8ccd8dd6fd5176bf633e6e75880a3c8f9bd"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Readiness_Census_20261205.json",
+      "bytes": 10141,
+      "sha256": "295ef4f6177ddc5771694fa4dd4bbcb7dc881490f552e6ba65ef1fdfd1cd557c"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Readiness_Census_20261205_Tranche02.json",
+      "bytes": 10700,
+      "sha256": "d59c69b229305d0be577b07d088cf6786638b45b12dcd2ada0e61a43daa77ffa"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_01_Independent_QA_20261205.json",
+      "bytes": 3666,
+      "sha256": "1a3790afce1d925af52927d9058f686765a9e33b5c81b1201e9e782a5ee3098c"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_01_Report_20261205.md",
+      "bytes": 5609,
+      "sha256": "0765c8e1ef3f130262f9bbce33b27697b89171768fe463a9e7237a4956f1b209"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_02_Independent_QA_20261205.json",
+      "bytes": 2082,
+      "sha256": "b44541a1f341c26b82ca2eade5213384fcb109375707caa12b7510afa90d2050"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_02_Report_20261205.md",
+      "bytes": 7096,
+      "sha256": "229b38686c008d0c19dfcda14704d0e078474de1825aa6e2737695973eafc5ed"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_02_Source_Risk_Reviews_20261205.json",
+      "bytes": 54851,
+      "sha256": "1a8d19d06562df6aceb945ac39beb362aef91a8d45b883cf75b943a5981fe1a2"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_03_Independent_QA_20261207.json",
+      "bytes": 2919,
+      "sha256": "29f7cf84ea93d6354185f8bac462a413251500727925fdd778fc1607fa992661"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_03_Report_20261207.md",
+      "bytes": 7400,
+      "sha256": "574987656d02a561dfa9c33550bf989a3999d40921fee964c936ae505716b2e4"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_04_Independent_QA_20261207.json",
+      "bytes": 5285,
+      "sha256": "91c8ab3eff1199353747027f4d12563e9564e966b7bbeba10f020a22f606c824"
+    },
+    {
+      "path": "SWSE_NPC_Mechanical_Tranche_04_Report_20261207.md",
+      "bytes": 7385,
+      "sha256": "883faac91f5c527867ff2775907d23aaab6a77291a2212f0031783f288eb1698"
+    },
+    {
+      "path": "SWSE_NPC_Nonheroic_Rolling.json",
+      "bytes": 158754,
+      "sha256": "5d77454b445d8c3afa041d22c9945128efd9c71bb3a415dc60591de1f58117d9"
+    },
+    {
+      "path": "SWSE_NPC_Phase_0_1_Manifest.json",
+      "bytes": 55504,
+      "sha256": "e6267f3d502bd9580fe42e01f1e33200b02193e1e8684f5e6726365a9858ec9a"
+    },
+    {
+      "path": "SWSE_NPC_Phase_0_1_Review_Queue.json",
+      "bytes": 228414,
+      "sha256": "0c554cc38617e359eb9175e8c04ac6423956cae08dc40bd0abe94efb80355cbc"
+    },
+    {
+      "path": "SWSE_NPC_Phase_0_1_Rolling_Audit.md",
+      "bytes": 59028,
+      "sha256": "60868f2b9af54b272c77ad67463e785ee3a58994bc4c0ccacf72e62984793818"
+    },
+    {
+      "path": "SWSE_NPC_Phase_2_Readme.txt",
+      "bytes": 2837,
+      "sha256": "29b7d5e1c16cd895f68925131df65b1c0b2553212427bf27fe324a87c444458a"
+    },
+    {
+      "path": "SWSE_NPC_Phase_3_Tranche_01_Changed_Files_20261205.json",
+      "bytes": 5480,
+      "sha256": "884c0a7d69fbdfeecb8727e8156d31aa084968382c9a586f3889f62070f4a18f"
+    },
+    {
+      "path": "SWSE_NPC_Rebellion_Canonical_References_Working.json",
+      "bytes": 20808,
+      "sha256": "2adc5818ace65467fe12c388028c45604566e31a86ba80d3f232d5de3a717000"
+    },
+    {
+      "path": "SWSE_NPC_Rebellion_Character_Index_Census.json",
+      "bytes": 1610,
+      "sha256": "c0bb2ed35f00444448ab4325b8bbaa2a42cd8b7dd48e186febd04a0e65130dd5"
+    },
+    {
+      "path": "SWSE_NPC_Rebellion_Completion_QA.json",
+      "bytes": 2320,
+      "sha256": "90fbf15e13c6ccf9db44b80f5ecbd0cc522d57fde7b815153698eff669d61f1f"
+    },
+    {
+      "path": "SWSE_NPC_Rebellion_Mechanical_Review_Queue.json",
+      "bytes": 2108,
+      "sha256": "a3b29d3f690882e0c762c6068d4253006d8ce56c02613af5d2e76aca86870180"
+    },
+    {
+      "path": "SWSE_NPC_Rebellion_Print_Verified_Mechanics_Complete.json",
+      "bytes": 77122,
+      "sha256": "7bba3f5f091aa7e72ef83be5e935c36be8bbd6a5924133efb5c2c57c27e6e40e"
+    },
+    {
+      "path": "SWSE_NPC_Scum_and_Villainy_Canonical_References_Working.json",
+      "bytes": 14506,
+      "sha256": "da9caca16ce6dfb610ed03c6b80838acce6e21e498648ecfd1bc888d6df65d01"
+    },
+    {
+      "path": "SWSE_NPC_Scum_and_Villainy_Character_Index_Census.json",
+      "bytes": 15906,
+      "sha256": "475b8c38dde8a1539da09ef2bf0ee779c3a0e496a7a5858897690e580afb74e6"
+    },
+    {
+      "path": "SWSE_NPC_Scum_and_Villainy_Completion_QA.json",
+      "bytes": 2845,
+      "sha256": "02302b93ab5761e76a06c488062779090f636724184e4ac5620d516ed8962a4f"
+    },
+    {
+      "path": "SWSE_NPC_Scum_and_Villainy_Mechanical_Review_Queue.json",
+      "bytes": 2823,
+      "sha256": "121ff840fe83b36bcf60a4f544b372288f1428ebc1a6ec5430f5807eecd6f871"
+    },
+    {
+      "path": "SWSE_NPC_Scum_and_Villainy_Print_Verified_Mechanics_Complete.json",
+      "bytes": 79435,
+      "sha256": "49fd1c42e09a24ab14ced40a832208339b8480eb5fc12350f02413293e7ef3a3"
+    },
+    {
+      "path": "SWSE_NPC_THREATS_Four_Book_Source_Reconciliation_20261127.json",
+      "bytes": 173794,
+      "sha256": "a6e2cbef319ae0f78276912b6638782ba0d7a2613feb0d80ec7c9ebaa021b1a5"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Book_Closeout_Changed_Files_20261130.txt",
+      "bytes": 784,
+      "sha256": "472aabc77624c4e108206f69b43ed8555e6beb645ac52faf87945cdb6031d1f5"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Book_Closeout_Independent_QA_20261130.json",
+      "bytes": 1920,
+      "sha256": "e5b31ab2ca140768d3d31ee4322646939063fe00d80ab7d0087b320fd2354633"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Book_Closeout_QA_20261130.json",
+      "bytes": 17957,
+      "sha256": "8ed75518d9960ec89547e25e55e4590b03443cf47ff64212da2b79899eb9b542"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Book_Closeout_Report_20261130.md",
+      "bytes": 4163,
+      "sha256": "20e689ec1f716cbf883f18f7d5947857e0adeac5b3f270e5fa662c520b0757a6"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Canonical_References_Working.json",
+      "bytes": 16789,
+      "sha256": "cb6c0863d0128a621292f230d078fe1ff80b7d409cbe8c00c5436df6fc34e98e"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Full_Statblock_Source_Tranche_01_20261205.json",
+      "bytes": 19746,
+      "sha256": "a10ee63b406164904f2a9f7389d24efa9def55106c11162605771ef4a986fdf6"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Full_Statblock_Source_Tranche_03_20261207.json",
+      "bytes": 29029,
+      "sha256": "744c648e9ef3edc691784e9f5fb9ae0fa406f12ba5abde18cbb3f1e56c49ca2b"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Full_Statblock_Source_Tranche_04_20261207.json",
+      "bytes": 35699,
+      "sha256": "061591b87fafd97d0cd8171d036015bdaf8214e607c9b319d0ecc4227a8afcb0"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Mechanical_Evidence_Rolling.json",
+      "bytes": 1408525,
+      "sha256": "18afabe39a05d827caa9b1bd1af0da3fbb12c83e13f8c9d6b9fff2735ae45681"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Mechanical_Review_Queue.json",
+      "bytes": 56101,
+      "sha256": "f0b236cb164bd184c68f7821b9d6e39a625ed8725ccb45679263853960283efc"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Print_Verified_Mechanics_Tranche_01.json",
+      "bytes": 59253,
+      "sha256": "38b1ef69a3f57872ca3aa58d41e540cc4489860336c2d14475a9641fbb638513"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Print_Verified_Mechanics_Tranche_02.json",
+      "bytes": 69882,
+      "sha256": "4ac928be91594e316d85754177fddd72f2c28a39fc191d19226aac2f7a5440be"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_03_Pack_Identity_Crosswalk_20261207.json",
+      "bytes": 66374,
+      "sha256": "8f53a30b29f2b87d8f9ec81dffb9c58f7a301e9ba4131b86d43255964296b32a"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_03_QA_20261130.json",
+      "bytes": 4508,
+      "sha256": "c73bcd0119378b370a70b33f35160b1d0db2e47305385623b1ebddb54dd78a7d"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_03_Report_20261130.md",
+      "bytes": 2088,
+      "sha256": "f4943e9610c50e567be4c5208d5bfa7ae759099092052cae498cdf44eb9de844"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_04_Changed_Files_20261130.txt",
+      "bytes": 528,
+      "sha256": "348ff35987ca3da0ba660675b901303f580ba3f7e7ca5793ea0b2124cc1a15ef"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_04_Independent_QA_20261130.json",
+      "bytes": 1587,
+      "sha256": "18e46e6341c99acb8f6dbc7749aae4b66387911cb700db79a657ebc8262c235f"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_04_Pack_Identity_Crosswalk_20261207.json",
+      "bytes": 74986,
+      "sha256": "5b2f589c69b220392b7d1c72d34e6e256e3d9c5716e26448a56e417b89bcd628"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_04_QA_20261130.json",
+      "bytes": 51072,
+      "sha256": "7dd9414023f0868c4990494556ecdb3dc90e8efdddae00849b3948a1aba1c35f"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Tranche_04_Report_20261130.md",
+      "bytes": 6146,
+      "sha256": "0fc302c09248154e3fcb529d0c6de8d697a6964532c4812234157c81caff808d"
+    },
+    {
+      "path": "SWSE_NPC_Threats_Uncataloged_Statblocks_Discovered_20261130.json",
+      "bytes": 14180,
+      "sha256": "6cf517d8d3887060b99403d7e53c029d4b98528e8bcd7cad1d0dd55c76589622"
+    },
+    {
+      "path": "SWSE_NPC_Unknown_Regions_Canonical_References_Working.json",
+      "bytes": 10567,
+      "sha256": "490863895eb32325d3a4edf18236771b6bcd7b8939f6192ae3a22a2c3381d176"
+    },
+    {
+      "path": "SWSE_NPC_Unknown_Regions_Completion_QA.json",
+      "bytes": 1709,
+      "sha256": "09b4b7d645cc05abf15a51bb03656d8d0fdb7a4917b38790f70f302fd5e6be0e"
+    },
+    {
+      "path": "SWSE_NPC_Unknown_Regions_Mechanical_Review_Queue.json",
+      "bytes": 7624,
+      "sha256": "9b09d58c3e0988a0ed9673c1746e3ed257b6ed41ff10aa9a34789d7203f53b02"
+    },
+    {
+      "path": "SWSE_NPC_Unknown_Regions_Print_Verified_Mechanics_Complete.json",
+      "bytes": 26661,
+      "sha256": "c5797ad5ceee3558fd82e91527b9ad3e3da3b759b9399d6f9780d4a96a4a12f9"
+    },
+    {
+      "path": "SWSE_NPC_Unknown_Regions_Source_Census.json",
+      "bytes": 4879,
+      "sha256": "4602ecea949b1391921c0ee65298f79b11e5364e40032ac11985844f21e4377d"
+    },
+    {
+      "path": "active_scope_manifest.txt",
+      "bytes": 7688,
+      "sha256": "2c8f2676d73453c47db45b337d97b7b8776e9252fa38e96702a774a914e6909f"
+    },
+    {
+      "path": "final19_ocr_crosscheck.json",
+      "bytes": 17868,
+      "sha256": "140f29632d73d3999237fd4305bc51290ef9890ef1b9aa7b6b2b51fb3acf6888"
+    },
+    {
+      "path": "one_time_audit_scripts/apply_tranche02.py",
+      "bytes": 17381,
+      "sha256": "903498cb24a108f6e714d742b0f3a48d94e3926e0a6a0dfd1ee97fbcd45402a5"
+    },
+    {
+      "path": "one_time_audit_scripts/package_tranche03.py",
+      "bytes": 2077,
+      "sha256": "ef22bec543dfcac266a5c25b3ebb301ca10a3af37b852358891369accce4cd77"
+    },
+    {
+      "path": "one_time_audit_scripts/phase3_finalize.py",
+      "bytes": 18934,
+      "sha256": "25f400bfa731ca96991634608cf599f3e64942d55d25246144c7fdf91acc9d41"
+    },
+    {
+      "path": "one_time_audit_scripts/phase3_readiness.py",
+      "bytes": 4659,
+      "sha256": "93aac4b16170f47df6c08c22bfcbee79e0a009e27bdbbaa73ab4a66504846ee0"
+    },
+    {
+      "path": "one_time_audit_scripts/phase3_tranche01.py",
+      "bytes": 31736,
+      "sha256": "e8295eeb213d14f1307a8956e075e1d1baca967ec758f9cbe66e23c22fa41a78"
+    },
+    {
+      "path": "one_time_audit_scripts/phase3_tranche03.py",
+      "bytes": 21050,
+      "sha256": "cf5aec21ff6eca8cc4d704075677ec60435c2ee3fe3333788f3b78b6ad3343e9"
+    },
+    {
+      "path": "one_time_audit_scripts/phase3_tranche03_independent_qa.py",
+      "bytes": 6445,
+      "sha256": "dd00b1ccaadf41661705e0194b9b7c7ee236ba6825a746ebc5f51d38ccdcb998"
+    },
+    {
+      "path": "one_time_audit_scripts/phase3_tranche03_manifest.py",
+      "bytes": 2097,
+      "sha256": "69643595b5369b059e002c26734ea186ec83019571ed7bfa49746f18d955a9e9"
+    },
+    {
+      "path": "one_time_audit_scripts/tranche03_pack_identity_crosswalk.py",
+      "bytes": 5952,
+      "sha256": "387cefe64473c6bbb0ab49228d980fc801e679955ee36bec02188f9dd237ad31"
+    },
+    {
+      "path": "one_time_audit_scripts/tranche04_build_from_printed.py",
+      "bytes": 21796,
+      "sha256": "15df1a4e905df995c65e540efb212d6259314c43e096969f1d5dfa6db30b64e0"
+    },
+    {
+      "path": "one_time_audit_scripts/tranche04_independent_qa.py",
+      "bytes": 9187,
+      "sha256": "9a0a00f3bf78f818d8a1eab0ee98a336755da3ee6d865b773eda281307498a1c"
+    },
+    {
+      "path": "one_time_audit_scripts/tranche04_pack_crosswalk.py",
+      "bytes": 6366,
+      "sha256": "11f0b2a7219baef93e1cf21e81bc2a88a31d21859eb8810cdfd22087bc6ee3c7"
+    },
+    {
+      "path": "tranche04_source_text_crosscheck.json",
+      "bytes": 43314,
+      "sha256": "6d373b15200456cce3d8ce189f7d5f9b7d72af3552d0d37b8eab0bdaf996e71b"
+    },
+    {
+      "path": "verify_npc_checkpoint_20261205.py",
+      "bytes": 2658,
+      "sha256": "2e76ac7a893c396a4ac8485415926ab1f924d1ebba49a3f8c1fc497af2490efd"
+    },
+    {
+      "path": "verify_npc_tranche02_20261205.py",
+      "bytes": 5976,
+      "sha256": "96961201a6e47fa1d055d81af904e77223371eb26dc91e4646997c4da3bf1b2f"
+    }
+  ]
+}
