@@ -64,9 +64,8 @@ export const REVIEWED = Object.freeze({
     ['NOT_SKILL_COMBAT', 'the attacker rerolls the attack d20 and keeps the worse result: an attack reroll, combat scope'],
   'scripts/skills/skill-uses.js::highJump': ['SKILL_CHECK_BYPASS', 'Jump check: 1d20 + jump bonus against the jump DC'],
   'scripts/skills/skill-uses.js::senseForce': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus, DC 15'],
-  'scripts/skills/skill-uses.js::telepathy': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus against the distance DC'],
-  'scripts/ui/shell/AtlasSurfaceController.js::_attemptFact':
-    ['SKILL_CHECK_BYPASS', 'fallback bare 1d20 when the skill roller throws: a skill check without its modifier']
+  'scripts/skills/skill-uses.js::telepathy': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus against the distance DC']
+  // (Atlas _attemptFact's bare-1d20 fallback was removed in cutover stage 4a; its check is the canonical rollSkill.)
 });
 
 // Domain owner of the call site: the subsystem that owns the mechanic and the call. The Skill Engine owns the check itself.

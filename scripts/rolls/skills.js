@@ -268,6 +268,8 @@ export async function rollSkill(actor, skillKey, options = {}) {
   const observedScoreReroll = observedTargetActor !== null && String(options?.checkMode || 'roll').toLowerCase() === 'roll'
     && observedSkillRerolls(actor, effectiveSkillKey, observedTargetActor);
   const skillCheckMode = requestedCheckMode;
+  const keepBetterSource = skillCheckMode === 'roll' && typeof options?.keepBetterSource === 'string' && options.keepBetterSource.trim()
+    ? options.keepBetterSource.trim() : null;
   const skillTakeXValue = skillCheckMode === 'take20' ? 20 : skillCheckMode === 'take10' ? 10 : 10;
   const skillIsTakeX = skillCheckMode === 'take10' || skillCheckMode === 'take20';
 
@@ -322,6 +324,9 @@ export async function rollSkill(actor, skillKey, options = {}) {
       baseDice: masterSaboteurDice ? '2d20kh1' : '1d20',
       // Score and Master of Movement use the same keep-better primitive (two d20s, keep the higher)
       ...((observedScoreReroll || masterOfMovement) ? { baseDice: '2d20kh1' } : {}),
+      // A caller-owned "roll twice, keep the better result" (talents such as Difficult to Sense) uses the same primitive: one
+      // canonical check with two d20s, never two separately-computed totals.
+      ...(keepBetterSource ? { baseDice: '2d20kh1' } : {}),
       useForce: options?.useForcePoint === true,
       forcePointDieUpgradeSteps: forcePointDieUpgrade?.steps ?? 0,
       forcePointDieUpgradeSource: forcePointDieUpgrade?.source ?? null,
@@ -369,7 +374,8 @@ export async function rollSkill(actor, skillKey, options = {}) {
     const total = chatRoll?.total ?? rollResult.finalTotal ?? 'unknown';
     const resultRiders = buildSkillResultRiders(actor, effectiveSkillKey, total, skillContext);
     const resultRiderText = resultRiders.length ? ` ${resultRiders.map(rider => rider.text).join(' ')}` : '';
-    const flavor = `${actor.name} used ${skillLabel} and got ${total}.${shaperLore ? ` Shaper Lore +${shaperLore} (biotech device).` : ""}${resultRiderText}${masterSaboteurDice ? ' Master Saboteur: rolled twice, kept the higher d20.' : ''}`;
+    const flavor = `${actor.name} used ${skillLabel} and got ${total}.${shaperLore ? ` Shaper Lore +${shaperLore} (biotech device).` : ""}${resultRiderText}${masterSaboteurDice ? ' Master Saboteur: rolled twice, kept the higher d20.' : ''}${keepBetterSource ? ` ${keepBetterSource}: rolled twice, kept the higher d20.` : ''}`;
+    const sourcePrefix = typeof options?.sourceName === 'string' && options.sourceName.trim() ? `${options.sourceName.trim()} — ` : '';
 
     // A Take 10 / Take 20 result has no die to reroll. Implant reroll entries carry no executable outcome (SKL-CUT-RD-002): they are
     // listed as reminders, never as a button that claims to apply a reroll.
@@ -379,7 +385,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     const checkMessage = await SWSEChat.postRoll({
       roll: chatRoll,
       actor,
-      flavor,
+      flavor: `${sourcePrefix}${flavor}`,
       flags: {
         'foundryvtt-swse': {
           skillRoll: true,
@@ -481,7 +487,8 @@ export async function rollSkillWithConfig(actor, skillKey, options = {}) {
       }
     });
     if (chosen === null || chosen === undefined) return null;
-    return await rollSkill(actor, skillKey, { ...chosen, customModifier: Number(chosen.customModifier || 0), useForcePoint: chosen.useForcePoint === true });
+    // The caller's options (DC, Skill Use, source) are kept; the dialog's choices override only the fields it collected.
+    return await rollSkill(actor, skillKey, { ...options, ...chosen, customModifier: Number(chosen.customModifier || 0), useForcePoint: chosen.useForcePoint === true });
   } catch (error) {
     swseLogger.error('Failed to open skill roll config', error);
     throw error; // a failure must not read as a cancelled dialog

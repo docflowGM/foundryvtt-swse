@@ -208,31 +208,24 @@ const gareeLiveActor = {
 }
 
 // ---------------------------------------------------------------------------
-// Test 4 — SWSERoll.rollSkill() forwards skillKey to the dialog (source
-// contract check: enhanced-rolls.js pulls in ActionEngine/ForcePointsService/
-// etc., far too heavy to import live under plain Node — see the repo's own
-// tests/rolling-ci-support-check.test.mjs for the same source-text pattern
-// used against similarly heavy production files).
+// Test 4 — Skill Engine hard cutover: SWSERoll.rollSkill() was retired (failure ledger: incorrect legacy expectation; the wrapper
+// returned null to every caller after posting the card). The one dialog path, rollSkillWithConfig(), forwards skillKey to the dialog
+// (the original defect this test guarded) and keeps the caller's options (DC, Skill Use, source) when it rolls.
 // ---------------------------------------------------------------------------
 {
-  const source = await readFile(
-    new URL('../scripts/combat/rolls/enhanced-rolls.js', import.meta.url),
-    'utf8'
-  );
-  const methodStart = source.indexOf('static async rollSkill(actor, skillKey, options = {}) {');
-  assert.ok(methodStart >= 0, 'SWSERoll.rollSkill() method not found');
-  const methodEnd = source.indexOf('static async rollAbility(', methodStart);
-  assert.ok(methodEnd > methodStart, 'could not isolate the rollSkill() method body');
-  const methodBody = source.slice(methodStart, methodEnd);
-
+  const enhanced = await readFile(new URL('../scripts/combat/rolls/enhanced-rolls.js', import.meta.url), 'utf8');
+  assert.equal(enhanced.includes('static async rollSkill('), false, 'SWSERoll.rollSkill() is retired');
+  const skills = await readFile(new URL('../scripts/rolls/skills.js', import.meta.url), 'utf8');
+  const methodStart = skills.indexOf('export async function rollSkillWithConfig(');
+  assert.ok(methodStart >= 0, 'rollSkillWithConfig() not found');
+  const methodBody = skills.slice(methodStart, skills.indexOf('\n}\n', methodStart));
   const dialogCallStart = methodBody.indexOf('showRollModifiersDialog({');
-  assert.ok(dialogCallStart >= 0, 'rollSkill() must call showRollModifiersDialog');
-  const dialogCallEnd = methodBody.indexOf('});', dialogCallStart);
-  const dialogCall = methodBody.slice(dialogCallStart, dialogCallEnd);
-
-  assert.match(dialogCall, /rollType:\s*'skill'/, 'rollSkill() dialog call must set rollType: "skill"');
-  assert.match(dialogCall, /\bactor\b/, 'rollSkill() dialog call must pass actor');
-  assert.match(dialogCall, /\bskillKey\b/, 'rollSkill() dialog call must forward skillKey (this was the bug)');
+  assert.ok(dialogCallStart >= 0, 'rollSkillWithConfig() must call showRollModifiersDialog');
+  const dialogCall = methodBody.slice(dialogCallStart, methodBody.indexOf('});', dialogCallStart));
+  assert.match(dialogCall, /rollType:\s*'skill'/, 'dialog call must set rollType: "skill"');
+  assert.match(dialogCall, /\bactor\b/, 'dialog call must pass actor');
+  assert.match(dialogCall, /\bskillKey\b/, 'dialog call must forward skillKey (this was the bug)');
+  assert.match(methodBody, /rollSkill\(actor, skillKey, \{ \.\.\.options, \.\.\.chosen,/, 'the caller options survive the dialog');
 }
 
 // ---------------------------------------------------------------------------
@@ -405,4 +398,4 @@ const gareeLiveActor = {
   assert.equal(rawExportCanonical, liveCanonical, 'raw export and live-runtime shape must agree');
 }
 
-console.log('Skill roll dialog base-authority guards passed (rollSkillWithConfig, SWSERoll.rollSkill, roll-config buildRollConfigModel/getSkillTotal, Gar\'ee fixture).');
+console.log('Skill roll dialog base-authority guards passed (rollSkillWithConfig, roll-config buildRollConfigModel/getSkillTotal, Gar\'ee fixture).');

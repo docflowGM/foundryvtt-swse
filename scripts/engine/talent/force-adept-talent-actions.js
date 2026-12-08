@@ -36,32 +36,6 @@ function encounterId() {
   return game?.combat?.started && game.combat?.id ? game.combat.id : 'out-of-combat';
 }
 
-function useTheForceTotal(actor) {
-  return Number(actor?.system?.derived?.skills?.useTheForce?.total ?? actor?.system?.derived?.skillsByKey?.useTheForce?.total ?? actor?.system?.skills?.useTheForce?.total ?? actor?.system?.skills?.useTheForce?.mod ?? 0) || 0;
-}
-
-function skillTotal(actor, key) {
-  const variants = [
-    key,
-    String(key ?? '').toLowerCase(),
-    String(key ?? '').replace(/[A-Z]/g, m => `-${m.toLowerCase()}`),
-    String(key ?? '').replace(/[A-Z]/g, m => `_${m.toLowerCase()}`)
-  ];
-  for (const variant of variants) {
-    const value = actor?.system?.derived?.skills?.[variant]?.total
-      ?? actor?.system?.derived?.skillsByKey?.[variant]?.total
-      ?? actor?.system?.skills?.[variant]?.total
-      ?? actor?.system?.skills?.[variant]?.mod
-      ?? actor?.system?.skills?.[variant]?.value;
-    if (Number.isFinite(Number(value))) return Number(value);
-  }
-  return 0;
-}
-
-function persuasionTotal(actor) {
-  return skillTotal(actor, 'persuasion');
-}
-
 function characterLevel(actor) {
   return Math.max(1, Number(getTotalLevel(actor) || actor?.system?.level || 1) || 1);
 }
@@ -131,16 +105,18 @@ async function applyTemporaryHp(actor, amount, source) {
   return { before, after, amount: value };
 }
 
+// Skill Engine cutover (stage 4): talent skill checks are canonical skill checks (rollSkill): permission gate, typed ledger,
+// roll-time bonuses, Force Points, rerolls and the final result apply once. The talent only names itself on the card.
+async function rollTalentSkill(actor, skillKey, title, { dc = null, keepBetter = false } = {}) {
+  const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+  const roll = await rollSkill(actor, skillKey, { dc, sourceName: title, ...(keepBetter ? { keepBetterSource: title } : {}) });
+  if (!roll) return null;
+  const d20 = roll.dice?.[0]?.results?.map(r => Number(r.result)) ?? [];
+  return { roll, d20, success: dc ? Number(roll.total ?? 0) >= Number(dc) : null };
+}
+
 async function rollPersuasion(actor, title, { dc = null } = {}) {
-  const total = persuasionTotal(actor);
-  const roll = await RollEngine.safeRoll(`1d20 + ${total}`, actor?.getRollData?.() ?? {}, { actor, domain: `talent.${slug(title)}.persuasion` });
-  await SWSEChat.postRoll({
-    actor,
-    roll,
-    flavor: `${title} — Persuasion`,
-    context: { category: 'talent', type: 'force-adept-talent', itemName: title, totalLabel: 'Persuasion', dc, success: dc ? Number(roll?.total ?? 0) >= Number(dc) : null }
-  });
-  return roll;
+  return (await rollTalentSkill(actor, 'persuasion', title, { dc }))?.roll ?? null;
 }
 
 function selectedTargetActors() {
@@ -278,21 +254,11 @@ async function recoverAllUsesByName(actor, powerName) {
 }
 
 async function rollUseTheForce(actor, title, { dc = null, keepBetter = false } = {}) {
-  const total = useTheForceTotal(actor);
-  const first = await RollEngine.safeRoll(`1d20 + ${total}`, actor?.getRollData?.() ?? {}, { actor, domain: `talent.${slug(title)}` });
-  let kept = first;
-  let second = null;
-  if (keepBetter) {
-    second = await RollEngine.safeRoll(`1d20 + ${total}`, actor?.getRollData?.() ?? {}, { actor, domain: `talent.${slug(title)}.reroll` });
-    kept = Number(second?.total ?? -Infinity) > Number(first?.total ?? -Infinity) ? second : first;
-  }
-  await SWSEChat.postRoll({
-    actor,
-    roll: kept,
-    flavor: `${title} — Use the Force${dc ? ` vs DC ${dc}` : ''}`,
-    context: { category: 'talent', type: 'force-adept-talent', itemName: title, totalLabel: 'Use the Force', dc, originalRoll: first?.total ?? null, rerollTotal: second?.total ?? null }
-  });
-  return { first, second, kept, success: dc ? Number(kept?.total ?? 0) >= Number(dc) : null };
+  const result = await rollTalentSkill(actor, 'useTheForce', title, { dc, keepBetter });
+  if (!result) return null;
+  // keep-better is one check with two d20s (2d20kh1): first/second are the two dice, kept is the check
+  return { first: keepBetter ? { total: result.d20[0] ?? null } : result.roll, second: keepBetter ? { total: result.d20[1] ?? null } : null,
+    kept: result.roll, success: result.success, d20: result.d20 };
 }
 
 export class ForceAdeptTalentActions {
@@ -372,6 +338,7 @@ export class ForceAdeptTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
       const result = await rollUseTheForce(actor, 'Force Power Adept', { keepBetter: true });
+      if (!result) return null;
       return postCard(actor, 'Force Power Adept', `<p>${esc(actor.name)} spends 1 Force Point while using <strong>${esc(selected.powerName)}</strong>.</p><p>Roll two Use the Force checks and keep the better result. <strong>Kept:</strong> ${result.kept?.total ?? '?'}.</p>`, { powerName: selected.powerName, powers: nextPowers, original: result.first?.total ?? null, reroll: result.second?.total ?? null, kept: result.kept?.total ?? null });
     });
   }
@@ -391,6 +358,7 @@ export class ForceAdeptTalentActions {
     if (!choice) return null;
     const dc = Number(choice.dc) || null;
     const result = await rollUseTheForce(actor, 'Force Treatment', { dc });
+    if (!result) return null;
     return postCard(actor, 'Force Treatment', `<p>${esc(actor.name)} uses Use the Force in place of Treat Injury for <strong>${esc(choice.task)}</strong>.</p><p>This actor is considered trained in Treat Injury for this talent. First Aid, Treat Disease, Treat Poison, and Treat Radiation do not require a Medical Kit or Medpac.</p>${dc ? `<p><strong>Result:</strong> ${result.kept?.total ?? '?'} vs DC ${dc}; ${result.success ? 'success' : 'failure'}.</p>` : `<p><strong>Result:</strong> ${result.kept?.total ?? '?'}.</p>`}`, { task: choice.task, dc, total: result.kept?.total ?? null });
   }
 
@@ -437,6 +405,7 @@ export class ForceAdeptTalentActions {
     const result = choice.mode === 'unwilling'
       ? await rollUseTheForce(actor, 'Long Call', { dc: effectiveDc, keepBetter: true })
       : await rollUseTheForce(actor, 'Long Call', { dc: effectiveDc });
+    if (!result) return null;
     const modeText = choice.mode === 'willing'
       ? `Telepathy DC is reduced by half${dc ? ` (${dc} → ${effectiveDc})` : ''}.`
       : choice.mode === 'multi'
@@ -450,6 +419,7 @@ export class ForceAdeptTalentActions {
   static async promptMysticalLink(actor) {
     if (!hasTalent(actor, 'Mystical Link')) return postCard(actor, 'Mystical Link', '<p>This actor does not have Mystical Link.</p>');
     const result = await rollUseTheForce(actor, 'Mystical Link', { dc: 30 });
+    if (!result) return null;
     if (!result.success) {
       return postCard(actor, 'Mystical Link', `<p>${esc(actor.name)} attempts Mystical Link.</p><p><strong>Use the Force:</strong> ${result.kept?.total ?? '?'} vs DC 30; failure.</p>`, { success: false });
     }
@@ -604,6 +574,7 @@ export class ForceAdeptTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
       const result = await rollUseTheForce(actor, 'Unsettling Presence');
+      if (!result) return null;
       const total = Number(result.kept?.total ?? 0) || 0;
       const enc = encounterId();
       const targets = selectedTargetActors();
@@ -629,13 +600,7 @@ export class ForceAdeptTalentActions {
 
   static async announceClosedMind(actor) {
     if (!hasTalent(actor, 'Closed Mind')) return postCard(actor, 'Closed Mind', '<p>This actor does not have Closed Mind.</p>');
-    const utf = useTheForceTotal(actor);
-    const first = await RollEngine.safeRoll(`1d20 + ${utf}`, actor?.getRollData?.() ?? {}, { actor, domain: 'talent.closed-mind.sample-1' });
-    const second = await RollEngine.safeRoll(`1d20 + ${utf}`, actor?.getRollData?.() ?? {}, { actor, domain: 'talent.closed-mind.sample-2' });
-    const lower = Math.min(Number(first?.total ?? 0) || 0, Number(second?.total ?? 0) || 0);
-    await SWSEChat.postRoll({ actor, roll: first, flavor: 'Closed Mind — First incoming roll sample', context: { category: 'talent', type: 'force-adept-talent', itemName: 'Closed Mind', totalLabel: 'First roll' } });
-    await SWSEChat.postRoll({ actor, roll: second, flavor: 'Closed Mind — Second incoming roll sample', context: { category: 'talent', type: 'force-adept-talent', itemName: 'Closed Mind', totalLabel: 'Second roll' } });
-    return postCard(actor, 'Closed Mind', `<p>When a creature uses a Mind-Affecting effect against ${esc(actor.name)} that targets Will Defense, the attacker must roll twice and take the lower result.</p><p><strong>Manual lower-of-two sample:</strong> ${lower}. Use this card when the incoming effect is not routed through an automatic Closed Mind-aware caller.</p>`, { lowerResult: lower });
+    return postCard(actor, 'Closed Mind', `<p>When a creature uses a Mind-Affecting effect against ${esc(actor.name)} that targets Will Defense, the attacker must roll twice and take the lower result.</p><p>The attacker rolls both checks and keeps the lower result; resolve it with the attacker's own roll when the incoming effect is not routed through an automatic Closed Mind-aware caller.</p>`, { manualResolution: true });
   }
 
   static async promptEsotericTechnique(actor) {
@@ -662,6 +627,7 @@ export class ForceAdeptTalentActions {
     const target = selectedTargetActors()[0] ?? null;
     const will = target ? defenseTotal(target, 'will') : null;
     const result = await rollUseTheForce(actor, 'Mind Probe', { dc: will });
+    if (!result) return null;
     const total = Number(result.kept?.total ?? 0) || 0;
     return postCard(actor, 'Mind Probe', `<p>${esc(actor.name)} uses a Full-Round Action to touch and probe ${target ? `<strong>${esc(target.name)}</strong>` : 'a living adjacent creature'} for information.</p>${target ? `<p><strong>Use the Force:</strong> ${total} vs Will ${will}; ${total >= will ? 'access allowed if the Gather Information DC is also met' : 'unwilling target resists'}.</p>` : `<p><strong>Use the Force:</strong> ${total}. Compare against target Will if unwilling and the base Gather Information DC.</p>`}<p>No bribes are required, and failing by 5 or more does not alert others that the information was sought.</p>`, { targetActorId: target?.id ?? null, useTheForceTotal: total, willDc: will });
   }

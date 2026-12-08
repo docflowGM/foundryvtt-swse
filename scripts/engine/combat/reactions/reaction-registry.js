@@ -1027,51 +1027,57 @@ async function swsePostReactionFallback(result = {}) {
 
 const SWSE_FIRST_WAVE_REACTION_FALLBACKS = {
   async block({ defender, attacker } = {}) {
-    if (typeof SWSERoll?.rollSkill === "function") {
-      try {
-        await SWSERoll.rollSkill(defender, "useTheForce");
+    // Skill Engine cutover (stage 4): the Use the Force check is a canonical skill check (rollSkill posts the roll card). A check
+    // that was blocked (for example by the training gate) is reported as not rolled.
+    try {
+      const { rollSkill } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
+      const roll = await rollSkill(defender, "useTheForce", { sourceName: "Block" });
+      if (!roll) {
         return swsePostReactionFallback(swseReactionResultCard({
-          title: "Block Attempted",
-          subtitle: `${defender?.name ?? "Defender"} reacted to ${attacker?.name ?? "an attack"}`,
-          state: "success"
-        }));
-      } catch (err) {
-        return swsePostReactionFallback(swseReactionResultCard({
-          title: "Block Failed",
-          subtitle: err.message,
-          state: "failure"
+          title: "Block Not Rolled",
+          subtitle: `${defender?.name ?? "Defender"} could not make the Use the Force check`,
+          state: "pending"
         }));
       }
+      return swsePostReactionFallback(swseReactionResultCard({
+        title: "Block Attempted",
+        subtitle: `${defender?.name ?? "Defender"} reacted to ${attacker?.name ?? "an attack"}`,
+        state: "success"
+      }));
+    } catch (err) {
+      return swsePostReactionFallback(swseReactionResultCard({
+        title: "Block Failed",
+        subtitle: err.message,
+        state: "failure"
+      }));
     }
-    return swsePostReactionFallback(swseReactionResultCard({
-      title: "Block Attempted",
-      subtitle: `${defender?.name ?? "Defender"} triggered Block`,
-      state: "pending"
-    }));
   },
 
   async deflect({ defender, attacker } = {}) {
-    if (typeof SWSERoll?.rollSkill === "function") {
-      try {
-        await SWSERoll.rollSkill(defender, "useTheForce");
+    // Skill Engine cutover (stage 4): the Use the Force check is a canonical skill check (rollSkill posts the roll card). A check
+    // that was blocked (for example by the training gate) is reported as not rolled.
+    try {
+      const { rollSkill } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
+      const roll = await rollSkill(defender, "useTheForce", { sourceName: "Deflect" });
+      if (!roll) {
         return swsePostReactionFallback(swseReactionResultCard({
-          title: "Deflect Attempted",
-          subtitle: `${defender?.name ?? "Defender"} reacted to ${attacker?.name ?? "an attack"}`,
-          state: "success"
-        }));
-      } catch (err) {
-        return swsePostReactionFallback(swseReactionResultCard({
-          title: "Deflect Failed",
-          subtitle: err.message,
-          state: "failure"
+          title: "Deflect Not Rolled",
+          subtitle: `${defender?.name ?? "Defender"} could not make the Use the Force check`,
+          state: "pending"
         }));
       }
+      return swsePostReactionFallback(swseReactionResultCard({
+        title: "Deflect Attempted",
+        subtitle: `${defender?.name ?? "Defender"} reacted to ${attacker?.name ?? "an attack"}`,
+        state: "success"
+      }));
+    } catch (err) {
+      return swsePostReactionFallback(swseReactionResultCard({
+        title: "Deflect Failed",
+        subtitle: err.message,
+        state: "failure"
+      }));
     }
-    return swsePostReactionFallback(swseReactionResultCard({
-      title: "Deflect Attempted",
-      subtitle: `${defender?.name ?? "Defender"} triggered Deflect`,
-      state: "pending"
-    }));
   },
 
   async "force-point"({ defender } = {}) {

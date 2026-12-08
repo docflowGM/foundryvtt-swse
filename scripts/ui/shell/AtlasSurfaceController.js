@@ -2,7 +2,6 @@
 
 import { LocationRegistryService } from '/systems/foundryvtt-swse/scripts/locations/location-registry-service.js';
 import { requestShellRender } from '/systems/foundryvtt-swse/scripts/ui/shell/request-shell-render.js';
-import { SWSERoll } from '/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js';
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
 function text(value, fallback = '') {
@@ -121,22 +120,18 @@ export class AtlasSurfaceController {
     const selectedCheck = checks.find(check => check.id === checkId) || checks.find(check => check.skill === skill && Number(check.dc) === Number(dc)) || checks[0] || { skill, dc };
     const resolvedSkill = selectedCheck.skill || skill;
     const resolvedDc = Number(selectedCheck.dc ?? dc ?? 0);
+    // Skill Engine cutover (stage 4): the research check is a canonical skill check (rollSkill). A blocked or failed check reveals
+    // nothing; there is no unmodified 1d20 fallback.
     let total = 0;
     let rolled = false;
     try {
-      if (typeof SWSERoll.rollSkill !== 'function') throw new Error('Skill roller unavailable.');
-      const roll = await SWSERoll.rollSkill(this.actor, resolvedSkill, {
-        dc: resolvedDc,
-        sourceType: 'atlas',
-        sourceLabel: `Atlas Research: ${fact.title}`
-      });
-      total = Number(roll?.total ?? roll?.roll?.total ?? 0);
-      rolled = true;
-    } catch (_err) {
-      const roll = await new Roll('1d20').evaluate({ async: true });
-      total = Number(roll.total || 0);
-      rolled = true;
-      await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.actor }), flavor: `Atlas Research fallback roll: ${fact.title}` });
+      const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+      const roll = await rollSkill(this.actor, resolvedSkill, { dc: resolvedDc, sourceName: `Atlas Research: ${fact.title}` });
+      total = Number(roll?.total ?? 0);
+      rolled = roll != null;
+    } catch (err) {
+      console.warn('[SWSE] Atlas research check could not be rolled.', err);
+      ui?.notifications?.warn?.('The research check could not be rolled.');
     }
     if (rolled && total >= resolvedDc) {
       await LocationRegistryService.revealFactToActor(this.actor, locationId, factId);

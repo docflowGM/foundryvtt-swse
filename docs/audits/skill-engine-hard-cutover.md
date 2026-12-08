@@ -31,7 +31,7 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 1b | Skill total as one typed contribution list (DerivedCalculator static entries + roll-time entries, one resolution) | done |
 | 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
 | 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | done (synchronous callers move with step 4) |
-| 4 | Convert R0 consumers | pending |
+| 4 | Convert R0 consumers | in progress (4a done: talents, grapple, Block/Deflect, Atlas, weapon mount; 4b: vehicles, poison, customization, prerequisites) |
 | 5 | Delete legacy skill paths | pending |
 | 6 | Repository-owned data | pending |
 | E | Skill tab and Skill Uses functional-parity verification (below; part of the cutover acceptance) | after steps 1-6 |
@@ -188,6 +188,34 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
   resolution that already finished. Talent-owned rerolls (`jedi-prestige-talent-actions.js rerollSkillKeepBetter`: Difficult to Sense,
   Scholarly Knowledge) roll two fresh `1d20 + total` dice outside the entry point. Both belong to the R0 consumer list.
 
+### Step 4a (talent, combat-wrapper and shell consumers) — done
+
+- `rollSkill` gains two caller options:
+  - `keepBetterSource`: one check with two d20s (`2d20kh1`), the primitive Score, Master of Movement and Master Saboteur already use;
+  - `sourceName`: names the caller on the roll card.
+- `rollSkillWithConfig` now keeps the caller's options (DC, Skill Use, source) through the dialog. Before, it forwarded only the dialog's
+  form fields.
+- **Talents** (`force-adept`, `sith`, `jedi-prestige`): Persuasion and Use the Force talent checks, Dark Healing Field, Charm Beast,
+  Entreat Beast, Wild Sense (the beast's own Perception), Difficult to Sense and Scholarly Knowledge call `rollSkill`.
+  - The raw skill-total readers in those files are deleted.
+  - A blocked check (permission gate) returns null, so a contracted Force Point is refunded and nothing is applied.
+  - Charm Beast and Entreat Beast were missed by the census: the detector does not see the local `rollAndPost` wrapper.
+- **Closed Mind:** the card rolled the defender's own Use the Force twice as a "sample" of the attacker's roll. That number had nothing
+  to do with the attacker, so the card now states the rule (the attacker rolls twice and keeps the lower) for manual resolution.
+- **`SWSERoll.rollSkill` retired (confirmed defect, pre-existing since `325c5ee8f`):**
+  - it expected `{ roll }` from `rollSkill`, which returns the Roll itself, so it returned null to every caller after posting the card.
+    Grapple escape by Acrobatics never resolved; the weapon mount check always read as cancelled;
+  - grapple escape (seam `SWSEGrappling._rollSkillCheck`), the Block/Deflect fallbacks, Atlas research and the weapon-mount check now
+    call `rollSkill` / `rollSkillWithConfig`;
+  - a blocked Block/Deflect check is reported as not rolled, not as attempted;
+  - Atlas research no longer falls back to an unmodified `1d20` when the roll throws, and its stale census review decision was removed.
+- **Left with the Force domain (owner direction: preserve Force domain ownership):** Dark Side Adept/Master and Embrace the Dark Side
+  reroll a Force-power activation check. Converting them means the Force executor's activation check takes a reroll through the
+  final-result authority; that is coordinated with the Force executor, not done here.
+- **Census:** live call sites outside the skill engine went from 31 to 15: vehicles 7, poison 2, customization 2, prerequisites 1,
+  Force-power activation rerolls 3.
+- **Tests:** `skill-engine-cutover-stage4a-consumers` (5 checks).
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -210,6 +238,9 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
 | `chat-roll-cards-via-swse-chat` (reroll posters) | Incorrect legacy expectation (implementation pin) | Required the feat and species reroll modules to post their own cards | The one poster is `skill-check-result.js` (asserted to use `SWSEChat.postHTML`); the two reroll modules are asserted to reroll through it |
 | `audit-skill-challenge-complete` `skill-roll:wired` (dev audit, not CI) | Confirmed implementation defect (pre-existing) | The review-card wiring was deleted by an unrelated commit (433e8d630) | Restored through `postSkillChallengeReviewForResult`; the dev audits follow the new route |
 | `skill-engine-r0-caller-census`, `h1-module-review-current` | Expected (generated evidence) | Reroll execution moved from `skill-feat-resolver.js` to `skill-check-result.js` (a VERIFIED_CALLER) | Regenerated |
+| `weapon-phase-5d-i-c-b-grapple-control`, `weapon-phase-5d-i-c-c-reaction-defense` (wrapper stub) | Incorrect legacy expectation (implementation pin) | Stubbed `SWSERoll.rollSkill` with `{ total }`; the real wrapper returned null, so the stub hid the defect | The stub moves to the `SWSEGrappling._rollSkillCheck` seam, which returns the check's Roll; DC 15 expectations unchanged |
+| `skill-roll-dialog-base-authority` Test 4 (wrapper dialog call) | Incorrect legacy expectation (implementation pin) | Pinned the retired wrapper's dialog call | Retargeted to `rollSkillWithConfig` (still forwards `skillKey`; now also keeps caller options) |
+| `skill-engine-r0-caller-census` (stale review decision) | Expected (generated evidence) | The Atlas fallback the decision described was removed | Decision removed (the tool requires it), census regenerated |
 | `weapon-phase-5d-i-d-a1-equipment-skill-hooks` (loser report) | Expected transitional breakage | The resolver's private best-equipment selection was removed (stacking happens once, in the ledger) | The loser is asserted on the check's ledger receipts; totals unchanged |
 
 ## 4. Completion criteria (owner list)

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "0233cb69112a9536f5094cbbebf1f1c6c2e01dc9",
+ "reachabilityCommit": "b5588a04c7533a315c03f9494868d2d083464fde",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",
@@ -20,26 +20,6 @@
    "enclosing": "_buildLightsaberBuildSummary",
    "responsibility": "SKILL_TOTAL_READ",
    "domainOwner": "customization-workbench",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/combat/rolls/enhanced-rolls.js",
-   "line": 1289,
-   "kind": "canonicalEntry",
-   "enclosing": "rollSkill",
-   "responsibility": "SKILL_CHECK_CANONICAL",
-   "domainOwner": "combat",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/combat/rolls/enhanced-rolls.js",
-   "line": 1321,
-   "kind": "canonicalEntry",
-   "enclosing": "rollSkill",
-   "responsibility": "SKILL_CHECK_CANONICAL",
-   "domainOwner": "combat",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -85,17 +65,17 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 733,
-   "kind": "enhancedWrapper",
-   "enclosing": "_escapeAgainstDc",
-   "responsibility": "SKILL_CHECK_WRAPPER",
+   "line": 735,
+   "kind": "canonicalEntry",
+   "enclosing": "_rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "combat",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 738,
+   "line": 747,
    "kind": "independentD20",
    "enclosing": "_escapeAgainstDc",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -105,7 +85,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 755,
+   "line": 764,
    "kind": "independentD20",
    "enclosing": "_escapeWithGrapple",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -115,7 +95,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 756,
+   "line": 765,
    "kind": "independentD20",
    "enclosing": "_escapeWithGrapple",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -125,17 +105,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 774,
-   "kind": "enhancedWrapper",
-   "enclosing": "_escapeWithAcrobatics",
-   "responsibility": "SKILL_CHECK_WRAPPER",
-   "domainOwner": "combat",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/combat/systems/grappling-system.js",
-   "line": 784,
+   "line": 791,
    "kind": "independentD20",
    "enclosing": "_escapeWithAcrobatics",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -155,10 +125,10 @@
   },
   {
    "file": "scripts/engine/combat/fire-state-store.js",
-   "line": 657,
-   "kind": "enhancedWrapper",
+   "line": 660,
+   "kind": "canonicalEntry",
    "enclosing": "mountOnHost",
-   "responsibility": "SKILL_CHECK_WRAPPER",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "combat",
    "moduleReach": "reachable",
    "status": "VERIFIED_CALLER"
@@ -206,20 +176,20 @@
   },
   {
    "file": "scripts/engine/combat/reactions/reaction-registry.js",
-   "line": 1032,
-   "kind": "enhancedWrapper",
+   "line": 1034,
+   "kind": "canonicalEntry",
    "enclosing": "block",
-   "responsibility": "SKILL_CHECK_WRAPPER",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "combat",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
   {
    "file": "scripts/engine/combat/reactions/reaction-registry.js",
-   "line": 1056,
-   "kind": "enhancedWrapper",
+   "line": 1061,
+   "kind": "canonicalEntry",
    "enclosing": "deflect",
-   "responsibility": "SKILL_CHECK_WRAPPER",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "combat",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
@@ -396,50 +366,10 @@
   },
   {
    "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 136,
-   "kind": "independentD20",
-   "enclosing": "rollPersuasion",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 282,
-   "kind": "independentD20",
-   "enclosing": "rollUseTheForce",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 286,
-   "kind": "independentD20",
-   "enclosing": "rollUseTheForce",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 633,
-   "kind": "independentD20",
-   "enclosing": "announceClosedMind",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 634,
-   "kind": "independentD20",
-   "enclosing": "announceClosedMind",
-   "responsibility": "SKILL_CHECK_BYPASS",
+   "line": 112,
+   "kind": "canonicalEntry",
+   "enclosing": "rollTalentSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
@@ -456,27 +386,17 @@
   },
   {
    "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
-   "line": 146,
-   "kind": "independentD20",
+   "line": 149,
+   "kind": "canonicalEntry",
    "enclosing": "rerollSkillKeepBetter",
-   "responsibility": "SKILL_CHECK_BYPASS",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
   {
    "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
-   "line": 147,
-   "kind": "independentD20",
-   "enclosing": "rerollSkillKeepBetter",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
-   "line": 418,
+   "line": 420,
    "kind": "canonicalEntry",
    "enclosing": "promptSenseDeception",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -506,27 +426,17 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 389,
-   "kind": "independentD20",
-   "enclosing": "promptDarkHealingField",
-   "responsibility": "SKILL_CHECK_BYPASS",
+   "line": 185,
+   "kind": "canonicalEntry",
+   "enclosing": "rollTalentSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 423,
-   "kind": "independentD20",
-   "enclosing": "promptDarkSideReroll",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 424,
+   "line": 411,
    "kind": "independentD20",
    "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -536,9 +446,9 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 598,
+   "line": 412,
    "kind": "independentD20",
-   "enclosing": "promptWildSense",
+   "enclosing": "promptDarkSideReroll",
    "responsibility": "SKILL_CHECK_BYPASS",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
@@ -546,7 +456,7 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 674,
+   "line": 657,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",
@@ -716,7 +626,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 473,
+   "line": 479,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_ROLLCORE",
@@ -726,7 +636,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 484,
+   "line": 491,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -2009,21 +1919,10 @@
   },
   {
    "file": "scripts/ui/shell/AtlasSurfaceController.js",
-   "line": 128,
-   "kind": "enhancedWrapper",
+   "line": 129,
+   "kind": "canonicalEntry",
    "enclosing": "_attemptFact",
-   "responsibility": "SKILL_CHECK_WRAPPER",
-   "domainOwner": "holopad-shell",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/ui/shell/AtlasSurfaceController.js",
-   "line": 136,
-   "kind": "independentD20",
-   "enclosing": "_attemptFact",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "reviewed": "fallback bare 1d20 when the skill roller throws: a skill check without its modifier",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "holopad-shell",
    "moduleReach": "reachable",
    "status": "CANDIDATE"

@@ -632,7 +632,7 @@ const ownedItemById = (actor, id) => (id ? (actor?.items?.get?.(id) ?? Array.fro
  *   - the Mechanics check (DC from the record) is rolled through the existing skill-roll authority; a cancelled roll or a failure writes NOTHING
  *   - the minutes the record states are the GM's circumstance: reported as `timeMinutes`, never simulated; no action is stated, none is spent
  *   - already mounted on this same host -> idempotent (no second check)
- * `skillRoller(actor, skill, options)` may be injected; the default is SWSERoll.rollSkill.
+ * `skillRoller(actor, skill, options)` may be injected; the default is the canonical skill check (rollSkill / rollSkillWithConfig).
  * @returns {{ok:boolean, reason?:string, check?:object, timeMinutes?:number|null, state?:object}}
  */
 export async function mountOnHost(actor, weapon, host, { skillRoller = null, showDialog = true } = {}) {
@@ -654,8 +654,12 @@ export async function mountOnHost(actor, weapon, host, { skillRoller = null, sho
   if (rule.check) {
     let result = null;
     try {
-      const roll = skillRoller ?? (async (a, skill, opts) => (await import("/systems/foundryvtt-swse/scripts/combat/rolls/enhanced-rolls.js")).SWSERoll.rollSkill(a, skill, opts));
-      result = await roll(actor, rule.check.skill, { showDialog, sourceType: 'combat.weapon.mount', sourceLabel: `Mount ${weapon?.name ?? 'weapon'} on ${owned.name ?? 'host'}`, skillUse: { key: 'mount-weapon', label: 'Mount weapon' }, useKey: 'mount-weapon' });
+      // the canonical skill check (rollSkill, or rollSkillWithConfig when the dialog is wanted); it returns the check's Roll
+      const roll = skillRoller ?? (async (a, skill, { showDialog: dialog, ...opts }) => {
+        const { rollSkill, rollSkillWithConfig } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
+        return dialog ? rollSkillWithConfig(a, skill, opts) : rollSkill(a, skill, opts);
+      });
+      result = await roll(actor, rule.check.skill, { showDialog, sourceName: `Mount ${weapon?.name ?? 'weapon'} on ${owned.name ?? 'host'}`, dc: rule.check.dc, skillUse: { key: 'mount-weapon', label: 'Mount weapon' }, useKey: 'mount-weapon' });
     } catch (err) { console.warn('[SWSE] Mount check could not be rolled.', err); }
     if (!result) return { ok: false, reason: 'check-cancelled', dc: rule.check.dc };
     const total = Number(result.total ?? result.roll?.total);
