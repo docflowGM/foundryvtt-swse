@@ -2654,7 +2654,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const accessoryCost = accessories.reduce((sum, accessory) => sum + (Number(accessory?.system?.cost ?? accessory?.cost ?? 0) || 0), 0);
     const crystalDcMod = Number(crystal?.system?.lightsaber?.buildDcModifier ?? crystal?.buildDcModifier ?? 0) || 0;
     const accessoryDcMod = accessories.reduce((sum, accessory) => sum + (Number(accessory?.system?.lightsaber?.buildDcModifier ?? accessory?.buildDcModifier ?? 0) || 0), 0);
-    const modifier = Number(this.actor?.system?.skills?.useTheForce?.total ?? 0) || 0;
+    const modifier = Number(this.actor?.system?.derived?.skills?.useTheForce?.total ?? 0) || 0;
     const finalDc = Math.max(0, crystalDcMod + accessoryDcMod);
     return {
       success: !!(chassis && crystal),
@@ -2961,7 +2961,7 @@ export class ItemCustomizationWorkbench extends BaseSWSEAppV2 {
     const crystalDcMod = Number(crystal?.system?.lightsaber?.buildDcModifier ?? crystal?.buildDcModifier ?? 0) || 0;
     const accessoryDcMod = accessories.reduce((sum, accessory) => sum + (Number(accessory?.system?.lightsaber?.buildDcModifier ?? accessory?.buildDcModifier ?? 0) || 0), 0);
     const finalDc = Number(preview?.finalDc ?? preview?.dc ?? (baseDc ? baseDc + crystalDcMod + accessoryDcMod : 0)) || 0;
-    const modifier = Number(preview?.modifier ?? this.actor?.system?.skills?.useTheForce?.total ?? 0) || 0;
+    const modifier = Number(preview?.modifier ?? this.actor?.system?.derived?.skills?.useTheForce?.total ?? 0) || 0;
     const take10Total = Number(preview?.take10Total ?? (modifier + 10)) || 0;
     const canTake10 = !!preview?.canTake10 || (!!finalDc && take10Total >= finalDc);
     return {

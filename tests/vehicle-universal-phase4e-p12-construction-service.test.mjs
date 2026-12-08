@@ -24,7 +24,7 @@ const feat = { type: 'feat', name: 'Starship Designer' };
 let designer, calls;
 function world({ asGM = false, hasFeat = true, credits = 1_000_000, keep = false } = {}) {
   const flags = keep ? designer.flags : {};
-  designer = { id: 'd1', name: 'Ace', system: { credits, skills: { mechanics: { total: 10 } } }, flags, items: hasFeat ? [feat] : [], ownership: { u1: 3 },
+  designer = { id: 'd1', name: 'Ace', system: { credits, derived: { skills: { mechanics: { total: 10 } } } }, flags, items: hasFeat ? [feat] : [], ownership: { u1: 3 },
     getFlag: () => undefined, toObject() { return { system: this.system }; } };
   globalThis.game = { user: { id: asGM ? 'gm1' : 'u1', isGM: asGM, name: 'U' }, actors: { get: id => (id === 'd1' ? designer : null), contents: [designer] },
     users: { get: id => (id === 'gm1' ? { id: 'gm1', isGM: true } : id === 'u1' ? { id: 'u1', isGM: false } : null), find: () => null, contents: [] } };
@@ -49,6 +49,9 @@ async function submitAndFund(o = {}) {
   assert.equal(r.success, true, JSON.stringify(r.reasons));
   return id;
 }
+
+// the canonical Mechanics skill check seam: the d20 plus the designer's derived Mechanics total plus any modifier on the check
+const skillCheck = (d20) => async (actor, skillKey, options = {}) => ({ total: d20 + Number(actor.system.derived.skills[skillKey].total) + Number(options.customModifier || 0) });
 
 test('submit: stored as PENDING_APPROVAL, sealed; nothing charged or created', async () => {
   world();
@@ -92,7 +95,7 @@ test('design check: refused before the design time (GM included); success after 
   assert.equal((await S.logDesignDays({ designerActor: designer, designId: id, days: 30 })).success, true);
   world({ keep: true });
   const credits = designer.system.credits;
-  const r = await S.recordDesignCheck({ designerActor: designer, designId: id, total: 1, roller: () => 15 }); // player total ignored: 15 + 10
+  const r = await S.recordDesignCheck({ designerActor: designer, designId: id, total: 1, roller: skillCheck(15) }); // player total ignored: 15 + 10
   assert.equal(r.outcome, 'SUCCESS'); assert.equal(r.total, 25);
   assert.equal(designer.system.credits, credits, 'no second charge');
   const spec = calls.at(-1).mutationPlan.create.actors[0];
@@ -111,12 +114,12 @@ test('a failed design check stops automation (no published consequence); only a 
   const id = await submitAndFund();
   await S.logDesignDays({ designerActor: designer, designId: id, days: 30 });
   world({ keep: true });
-  const r = await S.recordDesignCheck({ designerActor: designer, designId: id, roller: () => 2 });
+  const r = await S.recordDesignCheck({ designerActor: designer, designId: id, roller: skillCheck(2) });
   assert.equal(r.outcome, 'FAILURE');
   assert.equal(calls.at(-1).mutationPlan.create, undefined);
   assert.equal(only().status, 'CHECK_FAILED');
   assert.equal(P.describeProject(only()).needsGmAdjudication, true);
-  assert.deepEqual((await S.recordDesignCheck({ designerActor: designer, designId: id, roller: () => 20 })).reasons, ['PROJECT_NOT_AWAITING_CHECK']);
+  assert.deepEqual((await S.recordDesignCheck({ designerActor: designer, designId: id, roller: skillCheck(20) })).reasons, ['PROJECT_NOT_AWAITING_CHECK']);
   world({ asGM: true, keep: true });
   assert.ok((await S.gmCompleteConstruction({ designerActor: designer, designId: id, reason: '' })).reasons.includes('GM_OVERRIDE_REASON_REQUIRED'));
   const g = await S.gmCompleteConstruction({ designerActor: designer, designId: id, reason: 'second attempt at the table succeeded' });

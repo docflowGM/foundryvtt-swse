@@ -217,7 +217,8 @@ export async function rollVehicleCrewSkill(vehicle, stationKey, skillKey, option
       ui?.notifications?.warn?.(`${actor.name} has no action left for ${catalogEntry.use} this turn.`);
       return { actor, fallback: false, refused: true, reason: charge.reason, stationKey, skillKey: normalizedSkill };
     }
-    const result = await rollSkillCheck(actor, normalizedSkill, {
+    // rollSkillCheck returns the check's Roll (null when the check was cancelled or blocked)
+    const roll = await rollSkillCheck(actor, normalizedSkill, {
       ...options,
       sourceType: 'vehicle',
       sourceLabel: `${vehicle.name} ${stationLabel}`,
@@ -225,11 +226,11 @@ export async function rollVehicleCrewSkill(vehicle, stationKey, skillKey, option
       vehicleName: vehicle.name,
       crewPosition: stationKey
     });
-    if (!result?.roll && charge.charged) await charge.handle?.rollback?.();
-    if (result?.roll) {
+    if (!roll && charge.charged) await charge.handle?.rollback?.();
+    if (roll) {
       ui?.notifications?.info?.(`${actor.name} acts as ${stationLabel} for ${vehicle.name}.`);
     }
-    return { ...(result ?? {}), actor, fallback: false, stationKey, skillKey: normalizedSkill, actionCharged: charge.charged };
+    return { roll: roll ?? null, actor, fallback: false, stationKey, skillKey: normalizedSkill, actionCharged: charge.charged };
   }
 
   return rollFallback(vehicle, stationKey, normalizedSkill, options);

@@ -1,28 +1,8 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "a249e42782e5baf3ae4990bc61858e18307a2f26",
+ "reachabilityCommit": "2ae2c96e2c77a02b451593a6782afb6af3cda0d6",
  "sites": [
-  {
-   "file": "scripts/apps/customization/item-customization-workbench.js",
-   "line": 2657,
-   "kind": "rawSkillTotalRead",
-   "enclosing": "_buildLightsaberEditPreview",
-   "responsibility": "SKILL_TOTAL_READ",
-   "domainOwner": "customization-workbench",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/apps/customization/item-customization-workbench.js",
-   "line": 2964,
-   "kind": "rawSkillTotalRead",
-   "enclosing": "_buildLightsaberBuildSummary",
-   "responsibility": "SKILL_TOTAL_READ",
-   "domainOwner": "customization-workbench",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
   {
    "file": "scripts/combat/systems/grappling-system.js",
    "line": 365,
@@ -110,16 +90,6 @@
    "enclosing": "_escapeWithAcrobatics",
    "responsibility": "NOT_SKILL_COMBAT",
    "domainOwner": "combat",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/data/prerequisite-checker.js",
-   "line": 373,
-   "kind": "rawSkillTotalRead",
-   "enclosing": "_actorSkillTotal",
-   "responsibility": "SKILL_TOTAL_READ",
-   "domainOwner": "progression-prerequisites",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
   },
@@ -266,20 +236,10 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 397,
-   "kind": "independentD20",
-   "enclosing": "treatPoisonWithSkill",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "poison",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/poison/poison-engine.js",
-   "line": 468,
-   "kind": "independentD20",
-   "enclosing": "_validateModifiedDelivery",
-   "responsibility": "SKILL_CHECK_BYPASS",
+   "line": 786,
+   "kind": "canonicalEntry",
+   "enclosing": "_rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "poison",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
@@ -466,43 +426,23 @@
   },
   {
    "file": "scripts/engine/vehicles/custom-vehicle-construction-service.js",
-   "line": 180,
-   "kind": "rawSkillTotalRead",
-   "enclosing": "recordDesignCheck",
-   "responsibility": "SKILL_TOTAL_READ",
+   "line": 33,
+   "kind": "canonicalEntry",
+   "enclosing": "canonicalSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "vehicles",
    "moduleReach": "reachable",
-   "status": "VERIFIED_CALLER"
-  },
-  {
-   "file": "scripts/engine/vehicles/custom-vehicle-construction-service.js",
-   "line": 182,
-   "kind": "independentD20",
-   "enclosing": "recordDesignCheck",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "vehicles",
-   "moduleReach": "reachable",
-   "status": "VERIFIED_CALLER"
+   "status": "CANDIDATE"
   },
   {
    "file": "scripts/engine/vehicles/vehicle-installation-service.js",
-   "line": 378,
-   "kind": "rawSkillTotalRead",
-   "enclosing": "recordCheck",
-   "responsibility": "SKILL_TOTAL_READ",
+   "line": 39,
+   "kind": "canonicalEntry",
+   "enclosing": "canonicalSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "vehicles",
    "moduleReach": "reachable",
-   "status": "VERIFIED_CALLER"
-  },
-  {
-   "file": "scripts/engine/vehicles/vehicle-installation-service.js",
-   "line": 383,
-   "kind": "independentD20",
-   "enclosing": "recordCheck",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "vehicles",
-   "moduleReach": "reachable",
-   "status": "VERIFIED_CALLER"
+   "status": "CANDIDATE"
   },
   {
    "file": "scripts/engine/vehicles/vehicle-mine-service.js",
@@ -696,7 +636,7 @@
   },
   {
    "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
-   "line": 220,
+   "line": 221,
    "kind": "canonicalEntry",
    "enclosing": "rollVehicleCrewSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -706,7 +646,7 @@
   },
   {
    "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
-   "line": 284,
+   "line": 285,
    "kind": "skillUseEntry",
    "enclosing": "rollVehicleRechargeShields",
    "responsibility": "SKILL_CHECK_CANONICAL",

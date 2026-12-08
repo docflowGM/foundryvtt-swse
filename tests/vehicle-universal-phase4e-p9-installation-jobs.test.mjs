@@ -40,8 +40,10 @@ function world({ gm = false, credits = 10000, failAsset = false } = {}) {
   SnapshotManager.restoreSnapshot = async (actor, ts) => { log.restores++; const s = snaps.get(`${actor.id}:${ts}`); if (s && actor.id === 'owner1') actor.system.credits = s.credits; if (s && actor.id === 'veh1') src.flags = s.flags; return true; };
   S.rules = rules;
 }
-const installer = { system: { skills: { mechanics: { total: 5 } } } };
-const rollTo = (job, total) => () => total - 5 - (job.attempts.at(-1).bonus ?? 0);
+const installer = { system: { derived: { skills: { mechanics: { total: 5 } } } } };
+// the canonical Mechanics skill check seam: the d20 plus the installer's derived Mechanics total plus the retry bonus on the check
+const skillCheck = (d20) => async (actor, skillKey, options = {}) => ({ total: d20 + Number(actor.system.derived.skills[skillKey].total) + Number(options.customModifier || 0) });
+const rollTo = (job, total) => skillCheck(total - 5 - (job.attempts.at(-1).bonus ?? 0));
 const jobs = () => J.readJobs(src.flags, XW).jobs;
 const ledger = () => L.readCertifiedInstallations(src.flags, XW).entries;
 const asGM = gm => { globalThis.game.user.isGM = gm; globalThis.game.user.id = gm ? 'gm1' : 'u1'; };
@@ -141,7 +143,7 @@ test('partial failure keeps the money; retry costs half and gives +5; a later su
   const j2 = jobs()[0];
   assert.equal(j2.attempts.at(-1).bonus, 5);
   await logAll(job.jobId);
-  const ok = await S.recordCheck({ ownerActor: owner, vehicle, jobId: job.jobId, installerActor: installer, roller: () => 17 }); // 17 + 5 skill + 5 retry = 27
+  const ok = await S.recordCheck({ ownerActor: owner, vehicle, jobId: job.jobId, installerActor: installer, roller: skillCheck(17) }); // 17 + 5 skill + 5 retry = 27
   assert.equal(ok.outcome, 'SUCCESS');
   assert.equal(ledger().length, 1);
 });

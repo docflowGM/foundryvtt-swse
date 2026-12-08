@@ -252,6 +252,31 @@ adjudicated. Later chat rerolls must not silently invalidate already-resolved ac
   returns the Roll itself. Every crew action's charge is therefore rolled back, and the success notice never shows.
 - **Tests:** `skill-engine-cutover-immediate-result` (4 checks).
 
+### Step 4b (poison, vehicle, customization and prerequisite consumers) — done
+
+- **Poison:** Treat Poison and Modify Poison made `1d20 + <skill total>` rolls of their own. They now make the canonical check
+  (`PoisonEngine._rollSkillCheck` → `rollSkill`), passing the DC and a `resultConsumer`. A blocked or cancelled check treats or
+  modifies nothing. Poison records name skills loosely, so `_canonicalSkillKey` maps those names to Skill Engine keys. The
+  `_getSkillTotal` reader is deleted.
+- **Vehicle design and installation checks (pre-existing defect):** both read `system.skills.mechanics.total`. No actor preparation
+  writes that field (spec S3), so every non-GM check stopped with `MECHANICS_BONUS_UNKNOWN`. Both now make the canonical Mechanics
+  check through a `roller` seam whose default is `rollSkill`:
+  - an installation retry bonus is a modifier on that check, so it shows on the card;
+  - a check that did not complete reports `SKILL_CHECK_NOT_COMPLETED`.
+- **Crew skill router (pre-existing defect):** `rollVehicleCrewSkill` reads `result?.roll` from `rollSkillCheck`, which returns the Roll
+  itself. Every charged crew action was therefore rolled back and the success notice never showed. The router now reads the Roll and
+  returns `{ roll, ... }`.
+- **Lightsaber workbench:** the build preview and summary read `system.derived.skills.useTheForce.total`.
+- **Prerequisite checker:** `_actorSkillTotal` had no caller and is deleted.
+- **Space mine:** an operator's sensor notice check passes `resultConsumer`. The mine's own Stealth (`1d20 + 5`, rolled once at
+  deployment) is the mine's printed statistic, not an actor skill check.
+- **Left with their owners:**
+  - `computeVehicleReflexDefense` has no caller and is the vehicle workstream's (spec S7, owner ruling AUD-RQ-SKL-002);
+  - the abstract-crew pilot check (`RollCore.executeFormula`, crew quality) is a vehicle statistic, not an actor skill;
+  - the three Force-power activation rerolls (Dark Side Adept/Master, Embrace the Dark Side) stay with the Force executor.
+- **Spec S3** (no primary reads of `system.skills.<key>.total`) is met and moved into the rolling suite.
+- **Tests:** `skill-engine-cutover-stage4b-consumers` (3 checks); `skill-engine-s3-no-raw-skill-total-consumers`.
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -280,6 +305,9 @@ adjudicated. Later chat rerolls must not silently invalidate already-resolved ac
 | `weapon-phase-5d-i-d-a1-equipment-skill-hooks` (loser report) | Expected transitional breakage | The resolver's private best-equipment selection was removed (stacking happens once, in the ledger) | The loser is asserted on the check's ledger receipts; totals unchanged |
 | `skill-engine-cutover-final-result` check 8 (roller pins) | Incorrect expectation (this branch's own implementation pin) | Pinned the step 3 `speciesReroll` variable and `rerollNotes` reminder | Retargeted: rerolls are adopted into `finalRoll`; the review card uses `authoritativeSkillCheckMessage`; the Memory Implant is a reroll button (owner ruling SKL-CUT-RD-002) |
 | `skill-engine-cutover-stage4a-consumers` (call-shape pins) | Incorrect expectation (this branch's own implementation pin) | Pinned the 4a call shapes of the Jedi keep-better talent, grapple `_rollSkillCheck` and the Block/Deflect fallbacks | Retargeted to the same calls, now carrying `resultConsumer` |
+| `vehicle-universal-phase4e-p12-construction-service`, `vehicle-universal-phase4e-p9-installation-jobs` (roller seam) | Incorrect legacy expectation (fixture) | The fixtures set `system.skills.mechanics.total`, a field no actor preparation writes, and the seam returned only a d20 | Fixtures use `system.derived.skills.mechanics.total`. The seam is the canonical check and returns its total (d20 + derived total + modifier). Totals and outcomes are unchanged (25, 27 ...) |
+| `skill-engine-cutover-immediate-result` check 4 (consumer counts) | Expected (new consumers) | Poison, vehicle design and installation, and the mine's sensor notice now declare `resultConsumer` | Counts updated |
+| `skill-engine-stage-a-specs-are-failure-first` (S3) | Expected (by design) | S3 now passes | S3 moved into the rolling suite |
 
 ## 4. Completion criteria (owner list)
 

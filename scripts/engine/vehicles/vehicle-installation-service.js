@@ -32,6 +32,13 @@ import { offerFor, stockUnitPrice } from "/systems/foundryvtt-swse/scripts/engin
 import { VehicleAmmunitionService } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-ammunition-service.js";
 import { LEDGER_FLAG, AFTERMARKET_AMMO_FLAG, aftermarketFamily, emptyAftermarketLedger, planPurchase, planStockPurchase } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-ammunition-ledger.js";
 
+/** The canonical skill check entry point (loaded on demand: it needs the live game). Returns the check's final Roll, or null. */
+async function canonicalSkillCheck(actor, skillKey, options) {
+  if (!actor) return null;
+  const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+  return rollSkill(actor, skillKey, options);
+}
+
 const CATALOG_FILES = ['accessories', 'defense-systems', 'movement-systems', 'weapon-systems'];
 
 export class VehicleInstallationService {
@@ -375,13 +382,15 @@ export class VehicleInstallationService {
     const gm = this.#isGM();
     let checkTotal = total, roll = null;
     if (!(gm && Number.isFinite(total))) {
-      const bonus = installerActor?.system?.skills?.mechanics?.total;
-      if (!Number.isFinite(bonus)) return { success: false, reasons: ['MECHANICS_BONUS_UNKNOWN'] };
       const { jobs } = readJobs(p.src.flags, p.src.record.identity.sourceEntryKey);
       const job = jobs.find(j => j.jobId === jobId);
       const retryBonus = job?.attempts?.at(-1)?.bonus ?? 0;
-      roll = roller ? await roller() : (await new Roll('1d20').evaluate()).total;
-      checkTotal = roll + bonus + retryBonus;
+      // the installer's canonical Mechanics skill check (rollSkill; `roller` is that seam and returns the check's Roll); the retry
+      // bonus is a modifier on that check, so it is shown on the card
+      const check = await (roller ?? canonicalSkillCheck)(installerActor, 'mechanics', { customModifier: retryBonus, sourceName: 'Vehicle installation', resultConsumer: 'Vehicle installation check' });
+      if (!Number.isFinite(Number(check?.total))) return { success: false, reasons: ['SKILL_CHECK_NOT_COMPLETED'] };
+      roll = check;
+      checkTotal = Number(check.total);
     }
     const plan = planJobCheck({ record: p.src.record, flags: p.src.flags, jobId, total: checkTotal, installedAt: Date.now() });
     if (!plan.ok) return { success: false, reasons: plan.reasons };

@@ -373,6 +373,10 @@ Specs live under `tests/skill-engine-specs/` (not run by the rolling suite). The
 | `s2-considered-trained-gate.spec.mjs` | SE-R3 one training authority | a considered-trained character (derived trained, `isTrained` passed) is refused a trained-only skill |
 | `s3-no-raw-skill-total-consumers.spec.mjs` | SE-R6 one authoritative result | five primary runtime reads of the non-schema `system.skills.<key>.total` (workbench ×2, prerequisite checker, vehicle design, vehicle installation) |
 
+*Update (Skill Engine hard cutover, stage 4b):* S3 is met. The workbench reads `system.derived.skills`; the unreferenced prerequisite-checker
+reader is deleted; vehicle design and installation make the canonical Mechanics check. The spec now runs in the rolling suite as
+`tests/skill-engine-s3-no-raw-skill-total-consumers.test.mjs`.
+
 **Owner's ten integration cases → contract acceptance tests (written in Stage B/C against the contract, not as feat patches):**
 
 | # | Case | Contract parts exercised | Existing evidence |

@@ -3,7 +3,7 @@
 // checkable part: runtime code must not use system.skills.<key>.total as its PRIMARY source. The actor template skill schema is
 // {trained, miscMod, focused, selectedAbility}; no actor-preparation code writes a `total` there (grep 2026-12-07), so such a read sees
 // undefined or stale legacy data. Fallback entries that follow a system.derived.skills read (same or previous line) and comments are not
-// counted here; they are retired with the cutover (Stage D). Census-unreachable modules are excluded. NOT in the rolling suite.
+// counted here; they are retired with the cutover (Stage D). Census-unreachable modules are excluded. Met by stage 4b; in the rolling suite.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';

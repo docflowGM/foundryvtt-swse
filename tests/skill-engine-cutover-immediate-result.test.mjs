@@ -122,7 +122,10 @@ const consumers = {
   'scripts/ui/shell/AtlasSurfaceController.js': 1,
   'scripts/engine/customization/modification-v2-runtime/modification-install-service.js': 1,
   'scripts/engine/customization/tech-specialist-modification-service.js': 1,
-  'scripts/engine/vehicles/vehicle-mine-service.js': 1,
+  'scripts/engine/vehicles/vehicle-mine-service.js': 2,
+  'scripts/engine/poison/poison-engine.js': 2,
+  'scripts/engine/vehicles/custom-vehicle-construction-service.js': 1,
+  'scripts/engine/vehicles/vehicle-installation-service.js': 1,
   'scripts/utils/skill-use-filter.js': 1
 };
 for (const [file, n] of Object.entries(consumers)) assert.equal((read(file).match(/resultConsumer\s*:/g) ?? []).length, n, `${file} passes resultConsumer`);
