@@ -57,7 +57,7 @@ let n = 0; const check = (m) => console.log(`PASS ${++n}: ${m}`);
 }
 // 4. Temptation end-of-encounter fails safe
 {
-  const tal = (id) => ({ id, type: 'talent', name: id, flags: { swse: { temptation: { kind: 'talent' } } } });
+  const tal = (id) => ({ id, type: 'talent', name: id, flags: { 'foundryvtt-swse': { temptation: { kind: 'talent' } } } });
   const actor = { id: 'a', system: { darkSide: { value: 2 } }, flags: {}, items: [tal('t1'), tal('t2')] };
   let failScore = true, failDelete = false;
   ActorEngine.updateActor = async (a, u) => { if (failScore && 'system.darkSide.value' in u) throw new Error('score write failed'); for (const [p, v] of Object.entries(u)) setPath(a, p, v); };

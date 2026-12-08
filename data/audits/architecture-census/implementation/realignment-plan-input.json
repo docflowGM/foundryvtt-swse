@@ -1,0 +1,1703 @@
+{
+ "packages": [
+  {
+   "id": "PKG-A1",
+   "name": "Mutation-plan entry-point convergence",
+   "workstream": "A",
+   "wave": 1,
+   "complexity": "Medium",
+   "independent": true,
+   "objective": "One internal mutation-plan authority (applyMutationPlan). Documented public ActorEngine methods stay as thin delegators; internals that were exposed by accident are de-exposed.",
+   "rootCause": "Five parallel plan-application paths with different plan shapes (F-ACT-003) and sanctioned in-memory derived writers filed as probe hits (F-ACT-004/005).",
+   "canonicalAuthority": "AD-003, C-ACT-3 (applyMutationPlan canonical), A-02/A-03; contract B-ACT.",
+   "sourceFiles": [
+    "scripts/governance/actor-engine/actor-engine.js",
+    "scripts/governance/actor-engine/apply-plan.js",
+    "scripts/governance/actor-engine/plan-builders.js",
+    "scripts/engine/progression/integration/finalize-integration.js (ActorEngine-side adapter only; the finalizer body belongs to PKG-D1)"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Step 0: inventory documented public interfaces (game.swse.*, globalThis.SWSE.*, window.* in docs/audits/dynamic-runtime-entrypoints.md and contracts) and mark each PUBLIC-CONTRACT / INTERNAL-EXPOSED. Step 1: plan-shape characterization for apply/applyProgression/adoption plans. Step 2: make each a builder-adapter into applyMutationPlan. Step 3: decide applyDelta by the D-1 test (is it in a documented public contract?): if yes keep as a delegator into applyMutationPlan with a behavioral test and deprecation note; if no retire it with its characterization test. Step 4: move computeXpDerived to a pure derived module; allow-list the sanctioned in-memory derived fold; amend A-03 text in the PROPOSED contract.",
+   "expectedStructuralChanges": "One public plan-application surface; adapters visible and test-pinned.",
+   "regressionRisks": "Progression finalization and adoption plans are runtime-risky; behavior must be byte-equivalent per plan.",
+   "requiredTests": "Per-entry equivalence (old plan shape -> same applied result and rollback), public-interface behavioral tests, failure injection, existing finalization suites.",
+   "acceptanceCriteria": "Single internal entry; every retained public method is a tested delegator; inventory committed; ratchet unchanged or lower.",
+   "decisionGates": [
+    "D-1 APPROVED (narrow public API): inventory first"
+   ],
+   "functionalPreservation": "Every documented ActorEngine entry keeps its observable result and rollback behavior; no new mutation authority.",
+   "expectedFindingsResolved": "F-ACT-003, F-ACT-004, F-ACT-005",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-ACT-003",
+    "F-ACT-004",
+    "F-ACT-005"
+   ]
+  },
+  {
+   "id": "PKG-C1",
+   "name": "Prerequisite, class-data and key-normalizer authority",
+   "workstream": "C",
+   "wave": 1,
+   "complexity": "Medium",
+   "independent": true,
+   "objective": "One reader per prerequisite input (level, BAB, class levels, skill keys) so the dialog, the progression evaluator and the suggestion engines cannot disagree.",
+   "rootCause": "Each consumer grew its own reader/normalizer (PrerequisiteChecker local level, a second class loader/cache beside ClassesDB, ~14 skill-key normalizers, suggestion readers).",
+   "canonicalAuthority": "SchemaAdapters (ability/BAB reads, ABILITY_SCHEMA_AUTHORITY), ClassesDB/ClassesRegistry, canonicalizeSkillKey, PRQ-canonical-prerequisite-registry; contracts B-DAT, B-CLS, B-SKL, B-MEN.",
+   "sourceFiles": [
+    "scripts/data/prerequisite-checker.js",
+    "scripts/engine/progression/utils/class-data-loader.js",
+    "scripts/data/classes-db.js",
+    "scripts/utils/skill-normalization.js",
+    "scripts/engine/suggestion/*",
+    "scripts/apps/chargen/ (retired accessor)"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "(1) Level half of F-DAT-001: add characterization tests over draft/mock/nonheroic actors, then route getTotalLevel through the level-split reader behind an explicit draft input. (2) F-CLS-002: boot-order proof that ClassesRegistry is ready before first prepare, then make getClassData await it and delete the pack-index fallback and second cache. (3) F-SKL-002: migrate the two pinned non-canonical emitters (chargen accessor, suggestion comparison helper) after their consumers move; pins already exist. (4) F-MEN-005: finish remaining suggestion readers one module at a time with ranking-stability tests. (5) F-TAL-009 drift-report test.",
+   "expectedStructuralChanges": "Fewer readers, single level/BAB/class path, one class cache.",
+   "regressionRisks": "Prerequisite pass/fail changes for stale or draft actors; boot-order assumptions for the class loader; suggestion ranking shifts.",
+   "requiredTests": "Characterization matrix (committed, draft, mock, nonheroic, missing derived) before and after; alias-table equivalence; ranking-stability tests; full suite.",
+   "acceptanceCriteria": "All listed readers delegate; pins updated; no new reader added; ratchet unchanged or lower.",
+   "decisionGates": [],
+   "functionalPreservation": "Prerequisite pass/fail unchanged for committed actors; suggestion ranking stable.",
+   "expectedFindingsResolved": "F-CLS-002, F-DAT-001, F-MEN-005, F-SKL-002, F-TAL-009",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-CLS-002",
+    "F-DAT-001",
+    "F-MEN-005",
+    "F-SKL-002",
+    "F-TAL-009"
+   ]
+  },
+  {
+   "id": "PKG-C2",
+   "name": "ModifierEngine source registry and derived-reader convergence",
+   "workstream": "C",
+   "wave": 1,
+   "complexity": "Large",
+   "independent": true,
+   "objective": "ModifierEngine iterates registered sources (each domain collector lives beside its domain); skill totals, ability/defense reads and unknown-data fallbacks have one derived authority.",
+   "rootCause": "A 2,085-line ModifierEngine holds every domain collector; rolls recompute skill totals; generic utils/SchemaAdapters recompute rules when derived data is absent.",
+   "canonicalAuthority": "AD-002, ModifierEngine as modifier pipeline, DerivedCalculator, A-12 (\"unknown is not false\"); contracts B-ABL, B-ROL, B-INF.",
+   "sourceFiles": [
+    "scripts/engine/effects/modifiers/ModifierEngine.js",
+    "scripts/actors/derived/derived-calculator.js",
+    "scripts/rolls/roll-config.js",
+    "scripts/rolls/skills.js",
+    "scripts/utils/schema-adapters.js",
+    "scripts/utils/math-utils.js"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Characterization first: capture current modifier output (order, stacking) for a corpus of actors. Introduce ModifierSourceRegistry; move collectors out one family at a time with identical ordering. Then route UTF dialog and roll bases to derived totals with explicit breakdown; route SchemaAdapters fallbacks to the derived readers (D-1 approved: documented public surface stays a thin delegator, no duplicate calculation).",
+   "expectedStructuralChanges": "ModifierEngine shrinks to iteration + stacking; collectors beside domains; one skill-total path.",
+   "regressionRisks": "Highest regression surface in the system (every roll and defense). Output order/stacking must remain identical.",
+   "requiredTests": "Golden modifier snapshots across actor archetypes, stacking-order tests, roll-total parity tests, full suite.",
+   "acceptanceCriteria": "Snapshots identical; registry in place; local skill-total formulas gone; ratchet lower.",
+   "decisionGates": [
+    "D-1: SchemaAdapters/macro-facing fallback surface decided per inventory (approved policy)"
+   ],
+   "functionalPreservation": "Modifier output order and stacking byte-identical until a rules ruling says otherwise.",
+   "expectedFindingsResolved": "F-ABL-008, F-INF-006, F-ROL-001",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-ABL-008",
+    "F-INF-006",
+    "F-ROL-001"
+   ]
+  },
+  {
+   "id": "PKG-D1",
+   "name": "ProgressionFinalizer plan-equivalence and draft-store convergence",
+   "workstream": "D",
+   "wave": 2,
+   "complexity": "Large",
+   "independent": false,
+   "objective": "Finalizer is the orchestration/commit point for non-currency progression changes; inline base branches removed after equivalence proof; one draft store; finalization lifecycle exposes explicit credit-settlement states for PKG-D2.",
+   "rootCause": "The finalizer computes every wired domain inline and then replaces it with builder output; two draft stores persist overlapping state.",
+   "canonicalAuthority": "AD-005 (finalizer is the commit point), A-15, ProgressionShell contract; contract B-PRG.",
+   "sourceFiles": [
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/apps/progression-framework/shell/session-storage.js",
+    "scripts/apps/progression-framework/shell/chargen-persistence.js",
+    "scripts/apps/levelup/npc-levelup-entry.js"
+   ],
+   "dependsOn": [
+    "PKG-A1",
+    "PKG-C1"
+   ],
+   "proposedChanges": "Per domain: write inline-vs-builder equivalence tests over a corpus of builds, delete the inline branch when equal; extract FinalizationCertification and PostApplySync seams; merge ChargenPersistence into SessionStorage only with a resume-fidelity test (currentStepId stays in the dedupe key unless the owner accepts a resume change). Add the finalization-record shape that PKG-D2 needs (creditSettlement: NONE|PENDING|COMPLETED|FAILED|INDETERMINATE, grantId) without writing currency.",
+   "expectedStructuralChanges": "Finalizer = orchestration only; one draft store; certification/post-apply seams.",
+   "regressionRisks": "Progression finalization is runtime-risky; any divergence corrupts characters.",
+   "requiredTests": "Equivalence corpus, finalization failure-injection, resume tests, existing finalizer lifecycle suites.",
+   "acceptanceCriteria": "No inline branch remains for a wired domain; draft stores merged or justified; docs wording corrected.",
+   "decisionGates": [
+    "D-3 approved: finalizer commits non-currency changes only; credit settlement is PKG-D2"
+   ],
+   "functionalPreservation": "Character results byte-identical per domain; resume fidelity retained.",
+   "expectedFindingsResolved": "F-PRG-004, F-PRG-007, F-PRG-010, F-PRG-023",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-PRG-004",
+    "F-PRG-007",
+    "F-PRG-010",
+    "F-PRG-023"
+   ]
+  },
+  {
+   "id": "PKG-D2",
+   "name": "Progression credit settlement (two-stage)",
+   "workstream": "D",
+   "wave": 3,
+   "complexity": "Large",
+   "independent": false,
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "objective": "Progression computes a canonical credit grant, keeps it in draft, commits non-currency changes through ActorEngine, then settles currency through a separate TransactionEngine operation identified idempotently; failures never repeat progression or lose the grant.",
+   "rootCause": "GRANT_CREDITS and finalization write credits directly (before any idempotency record); progression and currency commit are fused.",
+   "canonicalAuthority": "TransactionEngine (D-3), ActorEngine (non-currency commit), ProgressionFinalizer (orchestration); B-STO, B-PRG.",
+   "sourceFiles": [
+    "scripts/engine/abilities/progression/progression-event-processor.js",
+    "scripts/engine/progression/engine/equipment-engine.js",
+    "scripts/apps/progression-framework/steps/summary-step.js",
+    "scripts/apps/progression-framework/shell/progression-finalizer.js",
+    "scripts/engine/store/transaction-engine.js"
+   ],
+   "dependsOn": [
+    "PKG-D1",
+    "PKG-B1"
+   ],
+   "decisionGates": [
+    "D-3 approved (owner exception: separate TE settlement after finalization)"
+   ],
+   "proposedChanges": "Stage 1 (finalizer, via ActorEngine): commit non-currency changes and record creditSettlement{state:PENDING, grantId, amount, source} in the same commit. Stage 2: TransactionEngine.executeCreditAdjustment with idempotencyKey=grantId (PKG-B1 adds the key); on success the engine ledger entry carries the key; then a small non-currency ActorEngine update marks COMPLETED. Recovery: if the process dies between ledger write and marker, a settle/reconcile call finds the ledger entry by key and marks COMPLETED without a second credit. FAILED/INDETERMINATE stay visible and are retried or reconciled by the GM; nothing in stage 2 re-runs stage 1.",
+   "expectedStructuralChanges": "No direct currency write in progression; one grant id derivation; lifecycle states in the finalization record.",
+   "functionalPreservation": "Starting credits, Lineage and other awards produce the same amounts; GM can see and retry pending settlements.",
+   "expectedFindingsResolved": "F-ABL-002, F-STO-004",
+   "regressionRisks": "Progression finalization is runtime-risky; UI that assumed credits are present at finalization must tolerate PENDING.",
+   "requiredTests": "Failure injection at each boundary (before/after stage 1, between ledger and marker, after marker); double-settle idempotency; retry after INDETERMINATE; progression not repeated; grant-id stability; GM reconcile.",
+   "acceptanceCriteria": "Probe P-A10 sites in progression = 0; lifecycle states tested; no duplicate award in any injected failure.",
+   "findingIds": [
+    "F-ABL-002",
+    "F-STO-004"
+   ]
+  },
+  {
+   "id": "PKG-B1",
+   "name": "TransactionEngine currency authority and Party Fund wallet",
+   "workstream": "B",
+   "wave": 2,
+   "complexity": "Large",
+   "independent": false,
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "objective": "Every currency balance change (characters, Party Fund, trades, wagers, awards, starting credits, GM adjustments) is a TransactionEngine operation; add durable settlement records, idempotency keys and GM reconciliation to the existing engine; represent the Party Fund as a TE-governed wallet.",
+   "rootCause": "Party Fund is a world-setting balance with a private 100-entry ledger; Alchemy, LedgerService plans and manual sheet edits change credits outside TE; TE has no idempotency key.",
+   "canonicalAuthority": "TransactionEngine and its recovery/settlement helpers (TE-settlement-guarantees.md); AD-004; D-3.",
+   "sourceFiles": [
+    "scripts/engine/store/transaction-engine.js",
+    "scripts/engine/store/transaction-recovery.js",
+    "scripts/engine/store/credit-settlements.js",
+    "scripts/engine/store/ledger-service.js",
+    "scripts/apps/force-alchemy/force-alchemy-mechanics-service.js",
+    "scripts/engine/customization/*",
+    "scripts/engine/crafting/lightsaber-construction-engine.js",
+    "scripts/sheets/v2/character-like-sheet.js",
+    "scripts/holonet/integration/holonet-init.js"
+   ],
+   "dependsOn": [
+    "PKG-A1"
+   ],
+   "decisionGates": [
+    "P-1 PENDING: owner design review of the Party Fund wallet schema (recommendation in the proposal); everything else in this package is approved"
+   ],
+   "proposedChanges": "(1) Add idempotencyKey support and a durable settlement record to TE operations (extend credit-settlements.js; same-client lock limits documented, key makes duplicates harmless across clients). (2) Add a GM reconcile/inspect operation generalizing reconcileAssetSale/compensateUnverified. (3) Party Fund wallet: see proposal section 7; port the existing UI operations (contribute, charge, pay-from, job cut) onto TE operations against the wallet and retire the holonetPartyFundBalance/Ledger settings after one-time import. (4) Route Alchemy, LedgerService plans and the install/structural engines through TE operations. (5) Sheet credit editing: players read-only; GM adjustments through a TE manual-adjustment context with permission check and ledger entry.",
+   "expectedStructuralChanges": "One credit writer; one ledger; wallet identity for Party Fund.",
+   "functionalPreservation": "Existing Party Fund UI behavior and amounts; store/customization pricing results unchanged; recovery guarantees preserved or improved.",
+   "expectedFindingsResolved": "F-FRC-005, F-HOL-003, F-STO-002, F-STO-003, F-STO-005, F-UIS-001",
+   "regressionRisks": "Highest economic risk; sheets and GM tools that edited credits directly change behavior (intended).",
+   "requiredTests": "TE failure-injection suites extended; idempotency; concurrent duplicate request; wallet permission tests; sheet edit permission tests; probe P-A10 ratchet.",
+   "acceptanceCriteria": "P-A10 sites outside TE = 0 for these paths; Party Fund balance derives only from wallet ledger; GM reconcile covered.",
+   "findingIds": [
+    "F-FRC-005",
+    "F-HOL-003",
+    "F-STO-002",
+    "F-STO-003",
+    "F-STO-005",
+    "F-UIS-001"
+   ]
+  },
+  {
+   "id": "PKG-B2",
+   "name": "Holonet and game settlement convergence",
+   "workstream": "B",
+   "wave": 3,
+   "complexity": "Large",
+   "independent": false,
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "objective": "Holonet trades, payouts, Party Fund spending, ammunition purchases and game wagers use TE settlement sagas (ordered single-actor legs, idempotency, targeted compensation, INDETERMINATE); delete the messenger private rollback engine.",
+   "rootCause": "HolonetMessengerService runs its own whole-actor-overwrite rollback; game wagers are sagas without shared settlement records; the Holonet wager mode name does not match escrow.",
+   "canonicalAuthority": "TransactionEngine (D-3) with GameCreditEscrowService as escrow-state owner; B-HOL, B-GAM, B-VEH.",
+   "sourceFiles": [
+    "scripts/holonet/subsystems/holonet-messenger-service.js",
+    "scripts/games/wagers/game-credit-escrow-service.js",
+    "scripts/engine/vehicles/vehicle-ammunition-purchase-service.js"
+   ],
+   "dependsOn": [
+    "PKG-B1"
+   ],
+   "decisionGates": [
+    "P-3 PENDING (blocks F-GAM-001 only): do Holonet invites support credit wagers; recommended yes, map to the canonical escrow mode"
+   ],
+   "proposedChanges": "Replace trade/payout rollback with TE transfer/settlement operations; escrow keeps session state and calls TE with stable ids; fix the mode mapping defect with a regression test; route F-VEH-006 ammunition debit through the Party Fund wallet operations; make Holonet session creation use the games session service (F-GAM-005 dependency inversion).",
+   "expectedStructuralChanges": "No private rollback engine; one settlement shape.",
+   "functionalPreservation": "Trade, payout and wager outcomes unchanged for successful paths; failure outcomes become honest INDETERMINATE where verification is impossible.",
+   "expectedFindingsResolved": "F-GAM-001, F-GAM-002, F-GAM-005, F-HOL-002, F-VEH-006",
+   "regressionRisks": "Large service (6k+ lines) with many entry paths; partial migrations leave two rollback models.",
+   "requiredTests": "Per-flow failure injection (leg 2 failure, compensation failure), duplicate request, escrow mode mapping, wager settlement parity with existing approved rulings.",
+   "acceptanceCriteria": "Messenger rollback code deleted; every credit leg in these flows is a TE operation with idempotency key.",
+   "findingIds": [
+    "F-GAM-001",
+    "F-GAM-002",
+    "F-GAM-005",
+    "F-HOL-002",
+    "F-VEH-006"
+   ]
+  },
+  {
+   "id": "PKG-E1",
+   "name": "Progression and prerequisite patch fold",
+   "workstream": "E",
+   "wave": 3,
+   "complexity": "Medium",
+   "independent": false,
+   "objective": "Fold the progression/prerequisite/workbench monkey-patches into their owning modules as named providers; retire the engine-to-UI import edges they cause.",
+   "rootCause": "Runtime prototype/static patches of progression steps, PrerequisiteChecker and GM-shell classes composed at load (AD-007 forbids replacement shims).",
+   "canonicalAuthority": "AD-007; B-PAT, B-PRG, B-DAT.",
+   "sourceFiles": [
+    "scripts/patches/*",
+    "scripts/data/prerequisite-checker.js",
+    "scripts/apps/progression-framework/steps/*",
+    "scripts/engine/progression/*"
+   ],
+   "dependsOn": [
+    "PKG-C1",
+    "PKG-D1",
+    "PKG-E4"
+   ],
+   "proposedChanges": "Per patch: characterization test of the patched behavior, move the body into the target (HouseRuleGrantProvider, CustomTalentTreeProvider, named extension points), delete the patch and its import. Then move shared pure helpers (session shape, reconciler invalidation) under engine/progression to remove the 15 engine->UI edges. F-VEH-002: replace the createItem maneuver-grant hook with a progression/ActorEngine path.",
+   "expectedStructuralChanges": "Fewer patch modules; explicit providers; engine layer no longer imports UI.",
+   "regressionRisks": "Patch order dependencies; behavior hidden in load order.",
+   "requiredTests": "Characterization per patch, provider unit tests, ratchet P-A07/P-A09 lower.",
+   "acceptanceCriteria": "Listed patches deleted; edges removed; ratchet lowered.",
+   "decisionGates": [],
+   "functionalPreservation": "Patched behavior retained inside the owner; no replacement shim (AD-007).",
+   "expectedFindingsResolved": "F-DAT-003, F-PRG-001, F-PRG-021, F-TAL-006, F-VEH-002",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-DAT-003",
+    "F-PRG-001",
+    "F-PRG-021",
+    "F-TAL-006",
+    "F-VEH-002"
+   ]
+  },
+  {
+   "id": "PKG-E2",
+   "name": "Combat, Force and feat wrapper chains to contributor registries",
+   "workstream": "E",
+   "wave": 2,
+   "complexity": "Large",
+   "independent": false,
+   "objective": "Replace wrapper chains on attack/Force entry points with explicit, ordered contributor registries; delete the wrappers.",
+   "rootCause": "Feat/combat/Force behavior is layered by runtime wrappers whose order depends on import order.",
+   "canonicalAuthority": "AD-007; B-CMB, B-FEA, B-FRC, B-PAT.",
+   "sourceFiles": [
+    "scripts/engine/feats/*-runtime-patches.js",
+    "scripts/engine/combat/combat-option-resolver.js",
+    "scripts/engine/force/force-suite-runtime-repairs.js",
+    "scripts/engine/force/force-executor.js"
+   ],
+   "dependsOn": [
+    "PKG-C2"
+   ],
+   "proposedChanges": "Add CombatOptionResolver attack-contributor registry, grapple feat-rule seam, ModifierEngine feat-modifier provider and a Force post-execution step list; migrate one wrapper family at a time with a before/after behavior test; delete each wrapper. F-FEA-003: produce a hard-coded-vs-canonical feat rule diff report; identical entries are deleted from the hook table; any differing entry is raised as a rules question (not resolved here). F-CMB-005: SWSERoll.rollAutofire/rollFullAttack become thin delegators to rollAttack/FullAttackExecutor (public window.SWSERoll stays; D-1).",
+   "expectedStructuralChanges": "Explicit priority-ordered contributors; no load-order coupling.",
+   "regressionRisks": "Large combat surface; interactions between patches that were never tested together.",
+   "requiredTests": "Per-family behavioral tests, ordering tests, existing combat/force suites, CI combat guards.",
+   "acceptanceCriteria": "Wrapper modules deleted; registries documented; guards updated, not weakened.",
+   "decisionGates": [
+    "F-FEA-003: diff report first; any divergence between hard-coded and canonical feat values is a rules question"
+   ],
+   "functionalPreservation": "Attack/feat results unchanged; window.SWSERoll methods keep working as delegators.",
+   "expectedFindingsResolved": "F-CMB-005, F-FEA-002, F-FEA-003, F-FRC-008, F-PAT-001, F-PAT-004",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-CMB-005",
+    "F-FEA-002",
+    "F-FEA-003",
+    "F-FRC-008",
+    "F-PAT-001",
+    "F-PAT-004"
+   ]
+  },
+  {
+   "id": "PKG-E3",
+   "name": "Follower and cross-actor write convergence",
+   "workstream": "E",
+   "wave": 2,
+   "complexity": "Medium",
+   "independent": false,
+   "objective": "All followerSlots writes use FollowerSlotService under the per-owner lock; cross-actor effects go through a GM relay.",
+   "rootCause": "Six writers of followerSlots, direct-flag hotfixes, and cross-actor flag writes from the acting client.",
+   "canonicalAuthority": "AD-003; B-NPC, B-TAL, B-ACT.",
+   "sourceFiles": [
+    "scripts/engine/crew/follower-slot-service.js",
+    "scripts/ui/shell/AlliesSurfaceService.js",
+    "scripts/engine/crew/ally-assignment-service.js",
+    "scripts/patches/follower-*.js",
+    "scripts/engine/talent/*"
+   ],
+   "dependsOn": [
+    "PKG-E4"
+   ],
+   "proposedChanges": "Add the missing service operations (repair entitlements, transfer orphan, reopen/assign/release/beast-slot), migrate each writer, run all under the lock without re-entrancy; design the GM relay (existing socket/GM-operation service if present, otherwise ActorEngine.requestGmMutation) and store cross-actor effects as target-owned records. F-NPC-002: move MinionManager writes behind ActorEngine/FollowerSlotService; unconsumed minion flags deleted after consumer check.",
+   "expectedStructuralChanges": "One followerSlots writer; one relay.",
+   "regressionRisks": "Non-reentrant lock deadlocks in multi-step flows; multi-client semantics cannot be proven offline.",
+   "requiredTests": "Concurrency tests (failing-before), lock re-entrancy tests, relay contract tests.",
+   "acceptanceCriteria": "Direct writers gone; relay contract tested; live acceptance recorded.",
+   "decisionGates": [],
+   "functionalPreservation": "Follower/minion behavior unchanged.",
+   "expectedFindingsResolved": "F-NPC-001, F-NPC-002, F-PAT-002, F-TAL-002",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-NPC-001",
+    "F-NPC-002",
+    "F-PAT-002",
+    "F-TAL-002"
+   ]
+  },
+  {
+   "id": "PKG-E4",
+   "name": "Canonical flag namespace convergence",
+   "workstream": "E",
+   "wave": 1,
+   "complexity": "Medium",
+   "independent": true,
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "objective": "foundryvtt-swse is the only SWSE flag namespace; remove the Document.prototype scope bridge and every swse-namespace dependency; document the nonmechanical-metadata direct-write exception and enforce it.",
+   "rootCause": "setFlag(\"swse\") is remapped globally to \"foundryvtt-swse\" by a prototype patch; consumers mix both namespaces; metadata writes are ad hoc.",
+   "canonicalAuthority": "D-4 (foundryvtt-swse only; no migration), AD-008, ActorEngine for mechanical flags, a single SuggestionStateService/metadata writer for nonmechanical metadata.",
+   "sourceFiles": [
+    "scripts/patches/*flag*",
+    "scripts/infrastructure/*",
+    "scripts/engine/suggestion/*",
+    "scripts/atlas/*",
+    "scripts/holonet/*",
+    "scripts/ui/*"
+   ],
+   "dependsOn": [],
+   "decisionGates": [
+    "D-4 APPROVED; D-22 APPROVED (no migration registry)"
+   ],
+   "proposedChanges": "(1) Census every getFlag/setFlag/unsetFlag and flags.* read by namespace (tool, deterministic). (2) Convert reads/writes and current V2 data/fixtures to foundryvtt-swse. (3) Classify each direct write: mechanical -> ActorEngine; nonmechanical metadata (cosmetic UI prefs, advisory display state, presence) -> documented exception with owner, permission check, one writer, no recalc/rerender. (4) Remove the Document.prototype bridge once consumers are clean. (5) Add a CI check against new legacy-namespace use; no dual-namespace layer; no migration registry.",
+   "expectedStructuralChanges": "No prototype patch; one namespace; named exception writers.",
+   "functionalPreservation": "All current V2 flag-backed behavior unchanged.",
+   "expectedFindingsResolved": "F-ACT-009, F-GAL-003, F-HOL-005, F-INF-005, F-MEN-001, F-MIG-003, F-PAT-005, F-UIS-003",
+   "regressionRisks": "A missed legacy-namespace reader silently returns undefined once the bridge is gone.",
+   "requiredTests": "Namespace census must equal zero legacy consumers; per-feature read/write tests; CI check; mechanical flags never written by exception writers.",
+   "acceptanceCriteria": "Bridge deleted; census shows 0 swse-namespace SWSE flag uses; ratchet lower.",
+   "findingIds": [
+    "F-ACT-009",
+    "F-GAL-003",
+    "F-HOL-005",
+    "F-INF-005",
+    "F-MEN-001",
+    "F-MIG-003",
+    "F-PAT-005",
+    "F-UIS-003"
+   ]
+  },
+  {
+   "id": "PKG-F1",
+   "name": "Combat chat, turn events and resolver extraction",
+   "workstream": "F",
+   "wave": 3,
+   "complexity": "Medium",
+   "independent": true,
+   "objective": "Remaining gameplay chat posts through SWSEChat; one normalized turn-event reader; MetaResourceFeatResolver split into reroll/supersession and rule readers.",
+   "rootCause": "createChatMessage wrapper callers and three ways of reading combatTurn arguments; an 8-responsibility resolver pinned by CI guards.",
+   "canonicalAuthority": "AD-006; B-CHT, B-CMB, B-FEA.",
+   "sourceFiles": [
+    "scripts/chat/swse-chat.js",
+    "scripts/engine/feats/meta-resource-feat-resolver.js",
+    "scripts/engine/talent/*-talent-actions.js",
+    "tools/check-reroll-supersession-guard.mjs",
+    "tools/check-full-attack-reroll-guard.mjs"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Migrate the remaining wrapper callers (extend the P-A05 probe to count the wrapper); put Sith/Lightsaber turn readers behind a shared normalized turn-event helper (combat.previous pattern) once Foundry hook timing is recorded for post-merge acceptance; split the resolver and update the guard paths in the same commit.",
+   "expectedStructuralChanges": "No gameplay chat outside SWSEChat; one turn-event helper.",
+   "regressionRisks": "CI guards and TI4 authority config pin the resolver file path.",
+   "requiredTests": "Chat card tests, turn-event tests, guard scripts, full suite.",
+   "acceptanceCriteria": "Probe counts zero; guards green at new paths.",
+   "decisionGates": [],
+   "functionalPreservation": "Chat cards and combat-turn hooks unchanged.",
+   "expectedFindingsResolved": "F-CHT-001, F-FEA-010, F-TAL-003",
+   "kind": "REQUIRED+OPTIONAL-SIZE",
+   "findingIds": [
+    "F-CHT-001",
+    "F-FEA-010",
+    "F-TAL-003"
+   ]
+  },
+  {
+   "id": "PKG-F2",
+   "name": "Customization, equipment, droid and vehicle orphan and overlay cleanup",
+   "workstream": "F",
+   "wave": 3,
+   "complexity": "Medium",
+   "independent": false,
+   "objective": "Retire the dormant customization write engines and orphan modules; collapse the droid-part overlay; finish the vehicle layering moves.",
+   "rootCause": "Dormant apply* engines, orphan modules pinned only by text-reading tests, a second droid-part overlay, crew modules misplaced under UI directories.",
+   "canonicalAuthority": "B-CUS, B-EQP, B-DRD, B-VEH; AD-009 for anything approved-but-unwired.",
+   "sourceFiles": [
+    "scripts/engine/customization/*",
+    "scripts/engine/crafting/*",
+    "scripts/domain/droids/droid-part-schema.js",
+    "scripts/engine/import/vehicle-*normalizer.js",
+    "scripts/sheets/v2/vehicle-sheet/*"
+   ],
+   "dependsOn": [
+    "PKG-C1"
+   ],
+   "proposedChanges": "Rewrite text-reading pins to assert absence, delete the class-C set with the zero-reference check, reimplement resolveDroidSystemIdentity on the canonical normalizer then retire the overlay, relocate crew-resolver/weapon-station-mapping. F-CUS-001: drop the per-item upgrade-app fallback in favor of ItemCustomizationWorkbench (add a read-only mode for unowned items only if the workbench lacks one). F-EQP-005: lightsaber ignite goes through the activation coordinator. F-VEH-012: classify probe hits.",
+   "expectedStructuralChanges": "Fewer orphans; one droid-part table.",
+   "regressionRisks": "Tests that read source text; TI4 authority config references.",
+   "requiredTests": "Updated pins, droid prerequisite suites, vehicle suites.",
+   "acceptanceCriteria": "Listed modules gone or reclassified; pins assert absence.",
+   "decisionGates": [
+    "D-1: wrappers retired unless a documented public contract exists; D-2: custom-item-dialog REPLACE needs field-parity report"
+   ],
+   "functionalPreservation": "Customization, ignite and workbench behavior unchanged.",
+   "expectedFindingsResolved": "F-CUS-001, F-CUS-003, F-CUS-006, F-DRD-002, F-EQP-003, F-EQP-005, F-VEH-004, F-VEH-008, F-VEH-012",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-CUS-001",
+    "F-CUS-003",
+    "F-CUS-006",
+    "F-DRD-002",
+    "F-EQP-003",
+    "F-EQP-005",
+    "F-VEH-004",
+    "F-VEH-008",
+    "F-VEH-012"
+   ]
+  },
+  {
+   "id": "PKG-F3",
+   "name": "Holonet emitter schema alignment",
+   "workstream": "F",
+   "wave": 3,
+   "complexity": "Small",
+   "independent": true,
+   "objective": "Droid/ship/follower emitters read the real schema (owner field fixed; HP schema for ships decided).",
+   "rootCause": "Emitters tested non-existent fields; ship HP lives in hp or hull depending on code path.",
+   "canonicalAuthority": "B-HOL, B-VEH.",
+   "sourceFiles": [
+    "scripts/holonet/emitters/*"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Read system.ownedByActorId only (no legacy fallback); replace the source-text test with a behavior test using hook and user stubs; ship HP source decided from the vehicle data model census; one-client gating.",
+   "expectedStructuralChanges": "Emitters fire on real data.",
+   "regressionRisks": "Notification spam if gating is wrong.",
+   "requiredTests": "Emitter behavior tests with real-shape actors.",
+   "acceptanceCriteria": "Droid, ship, follower emitters covered by behavior tests.",
+   "decisionGates": [
+    "Emitter owner field: use canonical ownedByActorId only (clean cutover)"
+   ],
+   "functionalPreservation": "Owners of droids/ships receive HP/shield notifications.",
+   "expectedFindingsResolved": "F-HOL-004",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-HOL-004"
+   ]
+  },
+  {
+   "id": "PKG-F4",
+   "name": "Approved-but-unwired feature integration",
+   "workstream": "F",
+   "wave": 4,
+   "complexity": "Large",
+   "independent": false,
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "objective": "Integrate the unique, approved functionality of disconnected feature modules into the current canonical authority (vehicle import into the vehicle authority, species replacement into the species/ActorEngine path, Galactic Profile generators into the GM Datapad/Shell host) instead of reconnecting parallel workflows.",
+   "rootCause": "AD-009 features exist as unwired or test-only modules with their own entry points and write paths.",
+   "canonicalAuthority": "D-2 (INTEGRATE/REPLACE), AD-009, vehicle/species/ActorEngine/GM Datapad authorities.",
+   "sourceFiles": [
+    "scripts/engine/import/vehicle-*",
+    "scripts/species/*",
+    "scripts/generation/**",
+    "scripts/sheets/v2/vehicle-sheet/*"
+   ],
+   "dependsOn": [
+    "PKG-A1",
+    "PKG-F2"
+   ],
+   "decisionGates": [
+    "P-4 PENDING (blocks F-SPC-002 only): who may trigger species replacement; recommended GM-approved flow"
+   ],
+   "proposedChanges": "Per feature: record the unique behavior in the disposition ledger, route it to the canonical owner, delete the standalone entry point, add behavior tests. Galactic generators: integrate in slices that each have a consumer; no 150-module reconnection.",
+   "expectedStructuralChanges": "No second vehicle/species/profile pipeline.",
+   "functionalPreservation": "All approved behavior of the feature preserved in the canonical path.",
+   "expectedFindingsResolved": "F-GAL-001, F-SPC-002, F-VEH-001",
+   "regressionRisks": "Feature scope creep; unverified rules inside generators (HOLD FOR RULES REVIEW).",
+   "requiredTests": "Feature behavior tests through the canonical entry; atomic species replacement failure injection; import materialization tests.",
+   "acceptanceCriteria": "Each integrated feature reachable only through its canonical authority; unintegrated slices recorded in the ledger.",
+   "findingIds": [
+    "F-GAL-001",
+    "F-SPC-002",
+    "F-VEH-001"
+   ]
+  },
+  {
+   "id": "PKG-A2",
+   "name": "ActorEngine structural decomposition",
+   "workstream": "A",
+   "wave": 4,
+   "complexity": "Critical",
+   "independent": false,
+   "objective": "Extract internal seams (resource ledgers, plan executor, shape normalizer) from the 4,890-line ActorEngine without changing behavior.",
+   "rootCause": "One file mixes the mutation gate, point ledgers, canonical shapes, plan execution and rollback.",
+   "canonicalAuthority": "AD-003; docs/audits/actor-engine-extraction-plan.md; B-ACT.",
+   "sourceFiles": [
+    "scripts/governance/actor-engine/actor-engine.js",
+    "scripts/governance/actor-engine/*"
+   ],
+   "dependsOn": [
+    "PKG-A1"
+   ],
+   "proposedChanges": "Behavior-preserving extraction in separate commits: ledgers first (already partly external), then plan executor, then shape normalizer; ActorEngine keeps the public facade; every extracted module imported only by ActorEngine.",
+   "expectedStructuralChanges": "ActorEngine = gate + facade.",
+   "regressionRisks": "Critical: central authority; hidden coupling and import-cycle reintroduction.",
+   "requiredTests": "Full suite per step; mutation-boundary contract; ratchet cycles stay 0; failure-injection suites.",
+   "acceptanceCriteria": "Seams extracted, public API unchanged, ratchet unchanged or lower.",
+   "decisionGates": [
+    "Optional: proceeds per seam only with a demonstrable ownership improvement"
+   ],
+   "functionalPreservation": "Public ActorEngine API unchanged.",
+   "expectedFindingsResolved": "F-ACT-013",
+   "kind": "OPTIONAL-SIZE",
+   "findingIds": [
+    "F-ACT-013"
+   ]
+  },
+  {
+   "id": "PKG-G1",
+   "name": "Large-surface decompositions (sheet, workbench, roll-config, item sheet, Holonet messenger)",
+   "workstream": "G",
+   "wave": 4,
+   "complexity": "Large",
+   "independent": false,
+   "objective": "Separate Holonet economy operations (done by PKG-B2) from messaging/presentation; decompose other mixed-responsibility surfaces only where the boundary is demonstrably better.",
+   "rootCause": "Presentation, rule dispatch and mutation orchestration live in the same classes.",
+   "canonicalAuthority": "AD-002; B-UIS, B-CUS, B-EQP, B-ROL, B-HOL.",
+   "sourceFiles": [
+    "scripts/sheets/v2/character-like-sheet.js",
+    "scripts/apps/customization/item-customization-workbench.js",
+    "scripts/items/swse-item-sheet.js",
+    "scripts/rolls/roll-config.js",
+    "scripts/holonet/subsystems/holonet-messenger-service.js"
+   ],
+   "dependsOn": [
+    "PKG-C2",
+    "PKG-B2"
+   ],
+   "proposedChanges": "One file at a time; controller modules per action group with bind(sheet); keep facades; HolonetMessenger S4/S5 only after the economy decision.",
+   "expectedStructuralChanges": "Controllers per seam.",
+   "regressionRisks": "Event wiring regressions are only fully visible in Foundry (post-merge acceptance).",
+   "requiredTests": "Listener-binding inventory tests, existing sheet/workbench suites.",
+   "acceptanceCriteria": "Seams extracted, binding inventory identical.",
+   "decisionGates": [
+    "Optional per seam; Holonet economy seam REQUIRED and is PKG-B2"
+   ],
+   "functionalPreservation": "Sheet/workbench behavior unchanged; binding inventory identical.",
+   "expectedFindingsResolved": "F-CUS-007, F-EQP-007, F-HOL-001, F-ROL-004, F-UIS-008",
+   "kind": "OPTIONAL-SIZE",
+   "findingIds": [
+    "F-CUS-007",
+    "F-EQP-007",
+    "F-HOL-001",
+    "F-ROL-004",
+    "F-UIS-008"
+   ]
+  },
+  {
+   "id": "PKG-H1",
+   "name": "Functionality-aware disposition and retirement of unreachable modules",
+   "workstream": "H",
+   "wave": 5,
+   "complexity": "Large",
+   "independent": false,
+   "objective": "Review the 475 disconnected modules and assign each INTEGRATE / REPLACE / RETIRE / HOLD FOR RULES REVIEW / RETAIN AS DEVELOPMENT EVIDENCE; execute only after the canonical owner holds any better behavior.",
+   "rootCause": "Static reachability conflates dead code, unwired approved features, hook-only modules, macro surfaces and test-pinned behavior.",
+   "canonicalAuthority": "D-2 (approved), D-1, D-22, AD-009; one authoritative implementation per responsibility.",
+   "sourceFiles": [
+    "module-disposition-ledger.json (generated)",
+    "scripts/** disconnected modules"
+   ],
+   "dependsOn": [
+    "PKG-A1",
+    "PKG-E1",
+    "PKG-E2",
+    "PKG-F2",
+    "PKG-F4"
+   ],
+   "proposedChanges": "Ledger per module (generated skeleton, reviewed by domain): purpose, consumers/registrations, V2 equivalent, owner, unique behavior/data, tests, disposition, risk. Review order: the ~72 uncited R1 pool first, then R2/R2b/R3/R4. INTEGRATE items spawn work in the domain package; RETIRE batches delete the file, its references, tests, styles, templates, registrations, and lower the ratchet in the same commit.",
+   "expectedStructuralChanges": "Lower unreachable-module ratchet; no silent loss of unique functionality.",
+   "regressionRisks": "Deleting unique functionality; test-pinned modules whose tests are the only behavior evidence.",
+   "requiredTests": "Ledger completeness validator; per-batch reference proof; behavior tests for integrated features; ratchet.",
+   "acceptanceCriteria": "All 475 modules have a reviewed disposition; every RETIRE batch has evidence; HOLD items listed in the rules register.",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "decisionGates": [
+    "D-2 APPROVED with mandatory feature-completeness review; no module is deleted on zero-reference evidence alone"
+   ],
+   "functionalPreservation": "Every INTEGRATE/REPLACE item has a behavior test in its canonical owner before the source is retired.",
+   "expectedFindingsResolved": "F-ABL-006, F-ACT-012, F-CHT-003, F-CMB-004, F-CMB-010, F-DAT-002, F-DRD-004, F-FEA-004, F-FEA-009, F-FEA-012, F-FRC-010, F-GOV-002, F-HRL-001, F-INF-001, F-INF-002, F-MEN-002, F-MEN-009, F-MEN-012, F-MIG-001, F-NPC-008, F-PAT-007, F-PRG-018, F-ROL-003, F-SKL-001, F-TAL-011, F-UIS-007, F-UIS-009, F-UIS-011, F-VEH-007, F-X-006, F-X-007",
+   "findingIds": [
+    "F-ABL-006",
+    "F-ACT-012",
+    "F-CHT-003",
+    "F-CMB-004",
+    "F-CMB-010",
+    "F-DAT-002",
+    "F-DRD-004",
+    "F-FEA-004",
+    "F-FEA-009",
+    "F-FEA-012",
+    "F-FRC-010",
+    "F-GOV-002",
+    "F-HRL-001",
+    "F-INF-001",
+    "F-INF-002",
+    "F-MEN-002",
+    "F-MEN-009",
+    "F-MEN-012",
+    "F-MIG-001",
+    "F-NPC-008",
+    "F-PAT-007",
+    "F-PRG-018",
+    "F-ROL-003",
+    "F-SKL-001",
+    "F-TAL-011",
+    "F-UIS-007",
+    "F-UIS-009",
+    "F-UIS-011",
+    "F-VEH-007",
+    "F-X-006",
+    "F-X-007"
+   ]
+  },
+  {
+   "id": "PKG-H2",
+   "name": "Documentation reconciliation",
+   "workstream": "H",
+   "wave": 5,
+   "complexity": "Small",
+   "independent": true,
+   "objective": "Status notes and links on stale documents; extraction of short boundary documents; no deletions of certification/audit records.",
+   "rootCause": "Constitutional and domain documents contradict current contracts.",
+   "canonicalAuthority": "AD-001..AD-010; B-* contracts.",
+   "sourceFiles": [
+    "docs/**"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Mechanical status notes and link updates; contract wording amendments only inside PROPOSED contracts.",
+   "expectedStructuralChanges": "Docs point to current contracts.",
+   "regressionRisks": "None to runtime.",
+   "requiredTests": "Doc-link checks; tracker check.",
+   "acceptanceCriteria": "Each doc finding has a status note or link and no deletion.",
+   "decisionGates": [],
+   "functionalPreservation": "No runtime effect.",
+   "expectedFindingsResolved": "F-ACT-014, F-FEA-014, F-FRC-012, F-GAL-009, F-GOV-007, F-MEN-014, F-TAL-013, F-X-003",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "findingIds": [
+    "F-ACT-014",
+    "F-FEA-014",
+    "F-FRC-012",
+    "F-GAL-009",
+    "F-GOV-007",
+    "F-MEN-014",
+    "F-TAL-013",
+    "F-X-003"
+   ]
+  },
+  {
+   "id": "PKG-H3",
+   "name": "Dependency-layer model and ratchet",
+   "workstream": "H",
+   "wave": 1,
+   "complexity": "Medium",
+   "independent": true,
+   "objective": "Adopt the A-P1 layer model (foundational services and registries -> mechanical/domain authorities -> orchestration -> presentation) as an incremental CI ratchet.",
+   "rootCause": "All 31 code-bearing domains form one dependency cycle; no enforced direction.",
+   "canonicalAuthority": "D-21 (approved), A-P1, dependency-matrix.md, check-architecture.mjs.",
+   "sourceFiles": [
+    "tools/architecture-census/check-architecture.mjs",
+    "tools/architecture-census/build-census.mjs",
+    "docs/architecture/v2-contracts/dependency-matrix.md"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Measure the current upward-edge baseline per layer pair from the import graph; declare composition-root and peer exceptions explicitly with justification; add the layer ratchet to check-architecture (limits only go down); no abstraction layers added to satisfy directories.",
+   "expectedStructuralChanges": "Enforced import direction; shrinking violation list.",
+   "regressionRisks": "Mis-declared layers produce noisy CI; baseline must be measured, not assumed.",
+   "requiredTests": "Ratchet unit tests with synthetic edges; baseline determinism.",
+   "acceptanceCriteria": "Layer ratchet in CI with measured baseline and documented exceptions.",
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "decisionGates": [
+    "D-21 APPROVED"
+   ],
+   "functionalPreservation": "No runtime change.",
+   "expectedFindingsResolved": "F-X-002",
+   "findingIds": [
+    "F-X-002"
+   ]
+  },
+  {
+   "id": "PKG-H4",
+   "name": "Performance measurement bundle",
+   "workstream": "H",
+   "wave": 5,
+   "complexity": "Small",
+   "independent": true,
+   "objective": "Measure the remaining performance hypotheses with realistic data and change code only where a measurement shows material cost.",
+   "rootCause": "Hypotheses recorded without production-scale data.",
+   "canonicalAuthority": "Performance rules in the project instructions (no speculative cache without an invalidation key).",
+   "sourceFiles": [
+    "scripts/governance/actor-engine/*",
+    "scripts/holonet/*",
+    "scripts/apps/store/*",
+    "scripts/species/*"
+   ],
+   "dependsOn": [],
+   "proposedChanges": "Offline microbenchmarks where possible (done for encumbrance and the seed catalog); the rest are post-merge profiling tasks recorded in the acceptance plan.",
+   "expectedStructuralChanges": "None unless measured.",
+   "regressionRisks": "Speculative changes.",
+   "requiredTests": "Benchmarks attached to findings.",
+   "acceptanceCriteria": "Each finding is closed with a measurement or recorded for post-merge profiling.",
+   "decisionGates": [],
+   "functionalPreservation": "No change without measurement.",
+   "expectedFindingsResolved": "F-ACT-011, F-GOV-004, F-HOL-008, F-SPC-005, F-STO-008, F-UIS-010, F-UIS-013",
+   "kind": "MEASUREMENT-ONLY",
+   "findingIds": [
+    "F-ACT-011",
+    "F-GOV-004",
+    "F-HOL-008",
+    "F-SPC-005",
+    "F-STO-008",
+    "F-UIS-010",
+    "F-UIS-013"
+   ]
+  },
+  {
+   "id": "PKG-H5",
+   "name": "Explicit composition root",
+   "workstream": "H",
+   "wave": 5,
+   "complexity": "Medium",
+   "independent": false,
+   "kind": "ARCHITECTURAL-REQUIRED",
+   "objective": "Replace side-effect imports with explicit init calls from the composition root; list raw Hooks.on sites per domain.",
+   "rootCause": "Composition happens at module evaluation across the system and two hook-registration mechanisms coexist.",
+   "canonicalAuthority": "AD-007; index.js composition root; HooksRegistry.",
+   "sourceFiles": [
+    "index.js",
+    "scripts/infrastructure/hooks/*",
+    "scripts/patches/*"
+   ],
+   "dependsOn": [
+    "PKG-E1",
+    "PKG-E2",
+    "PKG-H3"
+   ],
+   "decisionGates": [],
+   "proposedChanges": "Convert patch modules from register-at-evaluation to exported register functions once folded; census report of raw Hooks.on sites; adopt HooksRegistry for new hooks only.",
+   "expectedStructuralChanges": "Visible init order.",
+   "functionalPreservation": "Init order effects unchanged.",
+   "expectedFindingsResolved": "F-INF-008",
+   "regressionRisks": "Init-order regressions.",
+   "requiredTests": "Init-order tests; hook census report.",
+   "acceptanceCriteria": "No hidden side-effect composition in converted modules.",
+   "findingIds": [
+    "F-INF-008"
+   ]
+  }
+ ],
+ "blockers": [
+  {
+   "id": "EXT-RULES",
+   "name": "Owner rules rulings (source citations required)",
+   "findingIds": [
+    "F-CMB-006",
+    "F-CUS-002",
+    "F-DRD-001",
+    "F-FEA-007",
+    "F-FEA-008",
+    "F-FRC-002",
+    "F-PRG-009",
+    "F-PRG-019",
+    "F-VEH-003"
+   ],
+   "gate": "Each finding waits for its own ruling; no other package waits"
+  }
+ ],
+ "resolution": {
+  "F-ABL-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-ABL-006": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-ACT-003": {
+   "status": "RESOLVED_BY_EXISTING_AUTHORITY",
+   "by": "AD-00x",
+   "note": ""
+  },
+  "F-ACT-004": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-ACT-005": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-ACT-009": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-ACT-012": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-ACT-014": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-CHT-003": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-CMB-004": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-CMB-010": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-CUS-002": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-DRD-001": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-DRD-004": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-FEA-004": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-FEA-007": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-FEA-008": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-FEA-012": {
+   "status": "POST_MERGE_RUNTIME",
+   "by": "acceptance register",
+   "note": ""
+  },
+  "F-FEA-014": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-FRC-002": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-FRC-005": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-FRC-010": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-FRC-012": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-GAL-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-GAL-003": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-GAL-009": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-GAM-001": {
+   "status": "OWNER_PRODUCT",
+   "by": "P-3 do Holonet invites support credit wagers (defect fix itself is routine)",
+   "note": ""
+  },
+  "F-GAM-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-GOV-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-GOV-007": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-HOL-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-HOL-003": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3 (+P-1 wallet schema design review)",
+   "note": ""
+  },
+  "F-HOL-005": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-HRL-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-INF-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-INF-002": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-INF-005": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-MEN-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-MEN-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-MEN-009": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-MEN-014": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-MIG-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-22",
+   "note": ""
+  },
+  "F-MIG-003": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-NPC-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-NPC-008": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-PAT-001": {
+   "status": "RESOLVED_BY_EXISTING_AUTHORITY",
+   "by": "AD-00x",
+   "note": ""
+  },
+  "F-PAT-005": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-PAT-007": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-PRG-009": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-PRG-010": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-PRG-018": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-PRG-019": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-ROL-001": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-ROL-003": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-SKL-001": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-STO-003": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-STO-004": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-STO-005": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-TAL-009": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-TAL-011": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-TAL-013": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "existing authority",
+   "note": ""
+  },
+  "F-UIS-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3",
+   "note": ""
+  },
+  "F-UIS-003": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-4",
+   "note": ""
+  },
+  "F-UIS-007": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-VEH-006": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-3 (+P-1 wallet schema design review)",
+   "note": ""
+  },
+  "F-VEH-007": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2",
+   "note": "disposition via module ledger review (routine)"
+  },
+  "F-VEH-012": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-1",
+   "note": ""
+  },
+  "F-X-002": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-21",
+   "note": ""
+  },
+  "F-X-003": {
+   "status": "RESOLVED_BY_EXISTING_AUTHORITY",
+   "by": "AD-00x",
+   "note": ""
+  },
+  "F-CMB-005": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-1",
+   "note": ""
+  },
+  "F-CMB-006": {
+   "status": "OWNER_RULES",
+   "by": "source ruling required",
+   "note": "AUD-RQ register / rules register"
+  },
+  "F-CUS-001": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "D-2 (one authoritative implementation; project instructions)",
+   "note": ""
+  },
+  "F-EQP-005": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "D-2 (one authoritative implementation)",
+   "note": ""
+  },
+  "F-FEA-003": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "D-2; diff report first; divergences become rules questions",
+   "note": ""
+  },
+  "F-MEN-012": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "D-2 ledger review (no consumer found)",
+   "note": ""
+  },
+  "F-VEH-001": {
+   "status": "RESOLVED_BY_RULING",
+   "by": "D-2 INTEGRATE into vehicle authority",
+   "note": ""
+  },
+  "F-VEH-002": {
+   "status": "ROUTINE_ENGINEERING",
+   "by": "progression authority",
+   "note": ""
+  },
+  "F-SPC-002": {
+   "status": "OWNER_PRODUCT",
+   "by": "P-4 who may trigger species replacement",
+   "note": ""
+  },
+  "F-VEH-003": {
+   "status": "OWNER_RULES",
+   "by": "AUD-RQ-31 two spend semantics",
+   "note": ""
+  }
+ },
+ "decisions": [
+  {
+   "id": "D-1",
+   "title": "Public API and macro compatibility",
+   "status": "APPROVED",
+   "ruling": "Narrow public-interface compatibility: documented public APIs stay as thin V2 delegators; no duplicate calculations or legacy mechanical engines; behavioral tests; deprecations documented; no assumption that unknown world macros exist.",
+   "unlocks": [
+    "PKG-A1",
+    "PKG-C2",
+    "PKG-E2",
+    "PKG-F2"
+   ]
+  },
+  {
+   "id": "D-2",
+   "title": "Retirement and disconnected functionality",
+   "status": "APPROVED",
+   "ruling": "Controlled retirement with mandatory feature-completeness review: INTEGRATE / REPLACE / RETIRE / HOLD FOR RULES REVIEW / RETAIN AS DEVELOPMENT EVIDENCE; one authoritative implementation per responsibility; zero-reference is necessary, not sufficient.",
+   "unlocks": [
+    "PKG-H1",
+    "PKG-F4",
+    "PKG-F2"
+   ]
+  },
+  {
+   "id": "D-3",
+   "title": "Economy and TransactionEngine",
+   "status": "APPROVED",
+   "ruling": "TransactionEngine governs every currency change (incl. Party Fund, progression awards, starting credits, GM adjustments, wagers). Dedicated Party Fund wallet is a direction, schema pending design review. Durable recoverable settlement with idempotency, honest INDETERMINATE and GM reconciliation; no multi-document atomicity claims. Progression credits settle in a separate TE operation after finalization. Players may not edit balances; GM adjustments are permission-checked and ledgered.",
+   "unlocks": [
+    "PKG-B1",
+    "PKG-B2",
+    "PKG-D2",
+    "PKG-G1"
+   ]
+  },
+  {
+   "id": "D-4",
+   "title": "Canonical flag namespace",
+   "status": "APPROVED",
+   "ruling": "foundryvtt-swse exclusively; no legacy-world migration; retire the prototype bridge; documented direct-write exception only for nonmechanical metadata.",
+   "unlocks": [
+    "PKG-E4",
+    "PKG-E3",
+    "PKG-E1"
+   ]
+  },
+  {
+   "id": "D-21",
+   "title": "Dependency layers",
+   "status": "APPROVED",
+   "ruling": "Adopt the layer model; enforce by incremental CI ratchets with measured baselines and declared exceptions.",
+   "unlocks": [
+    "PKG-H3",
+    "PKG-H5"
+   ]
+  },
+  {
+   "id": "D-22",
+   "title": "Legacy migrations",
+   "status": "APPROVED",
+   "ruling": "Clean V2 cutover; retire historical migration code and schema bridges not needed for current data, dev workflows or a supported import.",
+   "unlocks": [
+    "PKG-H1",
+    "PKG-E4"
+   ]
+  },
+  {
+   "id": "P-1",
+   "title": "Party Fund wallet schema (design review)",
+   "status": "PENDING-DESIGN-REVIEW",
+   "ruling": "Recommendation in the proposal; owner reviews the schema before PKG-B1 implements the wallet part.",
+   "unlocks": [
+    "PKG-B1 (wallet part)",
+    "PKG-B2 (F-VEH-006)"
+   ]
+  },
+  {
+   "id": "P-3",
+   "title": "Do Holonet invites support credit wagers?",
+   "status": "PENDING",
+   "ruling": "Recommended yes: map credit-buy-in to the canonical escrow mode. Blocks F-GAM-001 only.",
+   "unlocks": [
+    "F-GAM-001"
+   ]
+  },
+  {
+   "id": "P-4",
+   "title": "Who may trigger atomic species replacement",
+   "status": "PENDING",
+   "ruling": "Recommended GM-approved flow. Blocks F-SPC-002 only.",
+   "unlocks": [
+    "F-SPC-002"
+   ]
+  }
+ ],
+ "originalDecisions": [
+  {
+   "id": "D-1",
+   "findings": [
+    "F-VEH-012",
+    "F-CMB-005"
+   ],
+   "resolved": true,
+   "evidence": "Owner ruling D-1",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-2",
+   "findings": [
+    "F-ABL-006",
+    "F-ACT-012",
+    "F-CHT-003",
+    "F-CMB-004",
+    "F-CMB-010",
+    "F-DRD-004",
+    "F-FEA-004",
+    "F-FRC-010",
+    "F-GAL-001",
+    "F-GOV-002",
+    "F-HRL-001",
+    "F-INF-001",
+    "F-MEN-002",
+    "F-MEN-009",
+    "F-NPC-008",
+    "F-PAT-007",
+    "F-PRG-018",
+    "F-ROL-003",
+    "F-UIS-007",
+    "F-VEH-007"
+   ],
+   "resolved": true,
+   "evidence": "Owner ruling D-2; disposition per module via ledger review (routine)",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-3",
+   "findings": [
+    "F-ABL-002",
+    "F-FRC-005",
+    "F-GAM-001",
+    "F-GAM-002",
+    "F-HOL-002",
+    "F-HOL-003",
+    "F-STO-003",
+    "F-STO-004",
+    "F-STO-005",
+    "F-UIS-001",
+    "F-VEH-006"
+   ],
+   "resolved": true,
+   "evidence": "Owner ruling D-3 (policy); open: P-1 schema review, P-3 for F-GAM-001",
+   "unresolved": "P-1 wallet schema; P-3 wager support",
+   "recommended": "see proposal",
+   "alternatives": "see proposal",
+   "blocks": [
+    "PKG-B1 (wallet part)",
+    "F-GAM-001"
+   ]
+  },
+  {
+   "id": "D-4",
+   "findings": [
+    "F-ACT-009",
+    "F-GAL-003",
+    "F-HOL-005",
+    "F-INF-005",
+    "F-MEN-001",
+    "F-NPC-002",
+    "F-PAT-005",
+    "F-UIS-003"
+   ],
+   "resolved": true,
+   "evidence": "Owner ruling D-4",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-5",
+   "findings": [
+    "F-CMB-006"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: existing rules register",
+   "unresolved": "which table is canonical",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-CMB-006"
+   ]
+  },
+  {
+   "id": "D-6",
+   "findings": [
+    "F-CUS-002"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-06",
+   "unresolved": "refund policy droid vs item",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-CUS-002"
+   ]
+  },
+  {
+   "id": "D-7",
+   "findings": [
+    "F-DRD-001"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-09",
+   "unresolved": "armor/appendage requirement",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-DRD-001"
+   ]
+  },
+  {
+   "id": "D-8",
+   "findings": [
+    "F-FEA-007"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-12",
+   "unresolved": "daily reset semantics",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-FEA-007"
+   ]
+  },
+  {
+   "id": "D-9",
+   "findings": [
+    "F-FEA-008"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-13",
+   "unresolved": "published cap",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-FEA-008"
+   ]
+  },
+  {
+   "id": "D-10",
+   "findings": [
+    "F-FRC-002"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: DEFERRED_RULES_REVIEW (tracker)",
+   "unresolved": "FP max formula and dailyForcePoints mode",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-FRC-002"
+   ]
+  },
+  {
+   "id": "D-11",
+   "findings": [
+    "F-PRG-009"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-22",
+   "unresolved": "published rule text",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-PRG-009"
+   ]
+  },
+  {
+   "id": "D-12",
+   "findings": [
+    "F-PRG-019"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-23",
+   "unresolved": "source values (until then fail visibly)",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-PRG-019"
+   ]
+  },
+  {
+   "id": "D-20",
+   "findings": [
+    "F-VEH-003"
+   ],
+   "resolved": false,
+   "evidence": "Architecture rulings do not decide rules (owner instruction); register: AUD-RQ-31",
+   "unresolved": "which semantics is published",
+   "recommended": "none (rules authority; source citation needed)",
+   "alternatives": "per register entry",
+   "blocks": [
+    "F-VEH-003"
+   ]
+  },
+  {
+   "id": "D-13",
+   "findings": [
+    "F-CUS-001"
+   ],
+   "resolved": true,
+   "evidence": "Routine: D-2 one authoritative implementation; project instructions forbid reviving old customization apps",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-14",
+   "findings": [
+    "F-EQP-005"
+   ],
+   "resolved": true,
+   "evidence": "Routine: D-2 one authoritative implementation (activation coordinator)",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-15",
+   "findings": [
+    "F-FEA-003"
+   ],
+   "resolved": true,
+   "evidence": "Routine now (diff report); divergent entries become rules questions",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-16",
+   "findings": [
+    "F-MEN-012"
+   ],
+   "resolved": true,
+   "evidence": "Routine: D-2 ledger review; no consumer found",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-17",
+   "findings": [
+    "F-SPC-002"
+   ],
+   "resolved": false,
+   "evidence": "D-2 INTEGRATE covers the feature; entry/permission is product (P-4)",
+   "unresolved": "Who may trigger species replacement",
+   "recommended": "GM-approved flow",
+   "alternatives": "player-initiated at level-up; GM-only direct",
+   "blocks": [
+    "F-SPC-002"
+   ]
+  },
+  {
+   "id": "D-18",
+   "findings": [
+    "F-VEH-001"
+   ],
+   "resolved": true,
+   "evidence": "Owner example in D-2: integrate import wizard behavior into the vehicle authority",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-19",
+   "findings": [
+    "F-VEH-002"
+   ],
+   "resolved": true,
+   "evidence": "Routine: progression authority owns maneuver grants",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-21",
+   "findings": [
+    "F-X-002"
+   ],
+   "resolved": true,
+   "evidence": "Owner ruling D-21",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  },
+  {
+   "id": "D-22",
+   "findings": [
+    "F-MIG-001"
+   ],
+   "resolved": true,
+   "evidence": "Owner ruling D-22",
+   "unresolved": "",
+   "recommended": "",
+   "alternatives": "",
+   "blocks": []
+  }
+ ],
+ "waves": [
+  {
+   "wave": 0,
+   "name": "Decisions and prerequisites",
+   "note": "All foundational rulings approved; open: P-1 design review, P-3, P-4, rules rulings as packages reach them"
+  },
+  {
+   "wave": 1,
+   "name": "Canonical authority convergence"
+  },
+  {
+   "wave": 2,
+   "name": "Settlement design, finalization and runtime patch consolidation"
+  },
+  {
+   "wave": 3,
+   "name": "Domain integration and economy convergence"
+  },
+  {
+   "wave": 4,
+   "name": "Feature integration and optional decomposition"
+  },
+  {
+   "wave": 5,
+   "name": "Disposition, cleanup and composition convergence"
+  },
+  {
+   "wave": 6,
+   "name": "Pre-merge offline integration review"
+  }
+ ],
+ "schema": "swse.realignment-plan-input/2"
+}

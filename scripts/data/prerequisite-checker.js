@@ -3,6 +3,7 @@
 // UNIFIED Prerequisite Validator (v3)
 // ============================================
 
+import { applyCanonicalAbilityAuthority } from '/systems/foundryvtt-swse/scripts/data/prerequisite-score-ledger.js';
 import { resolvePrerequisiteAbilityScore } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/prerequisite-ability-score.js';
 import { ActorPrerequisiteSnapshot } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/actor-prerequisite-snapshot.js';
 import { PrerequisiteEvaluator } from '/systems/foundryvtt-swse/scripts/engine/progression/prerequisites/prerequisite-evaluator.js';
@@ -10,6 +11,7 @@ import { compiledLeafToRequirement, compiledPrerequisiteEntryFor } from '/system
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { getLevelSplitFromItems } from "/systems/foundryvtt-swse/scripts/utils/hardening.js";
 import { ActorAbilityBridge } from "/systems/foundryvtt-swse/scripts/adapters/ActorAbilityBridge.js";
 //
 // THE CANONICAL PREREQUISITE ENGINE
@@ -103,8 +105,8 @@ function getTalentEquivalentNames(entry = {}) {
         entry?.system?.actualTalentsToGrant,
         entry?.system?.grantsTalents,
         entry?.system?.equivalentTalents,
-        entry?.flags?.swse?.actualTalentsToGrant,
-        entry?.flags?.swse?.grantsTalents,
+        entry?.flags?.['foundryvtt-swse']?.actualTalentsToGrant,
+        entry?.flags?.['foundryvtt-swse']?.grantsTalents,
     ];
     for (const source of grantSources) {
         for (const value of Array.isArray(source) ? source : []) add(value);
@@ -115,7 +117,7 @@ function getTalentEquivalentNames(entry = {}) {
         || entry?.system?.isBlockDeflectCombined === true
         || entry?.system?.flags?.isBlockDeflectCombined === true
         || entry?._data?.isBlockDeflectCombined === true
-        || entry?.flags?.swse?.isBlockDeflectCombined === true
+        || entry?.flags?.['foundryvtt-swse']?.isBlockDeflectCombined === true
         || (normalized.includes('block') && normalized.includes('deflect'));
     if (isBlockDeflectCombined) {
         add('Block & Deflect');
@@ -312,6 +314,11 @@ export class PrerequisiteChecker {
 
 
     static _checkAbilityRequirement(prereq, actor, fallbackMinimum = 10, pending = {}) {
+        // PKG-E1: the canonical system.attributes ledger overlays the base interpreter (formerly a load-time patch of this method).
+        return applyCanonicalAbilityAuthority(this._baseAbilityRequirement(prereq, actor, fallbackMinimum, pending), prereq, actor, fallbackMinimum, pending);
+    }
+
+    static _baseAbilityRequirement(prereq, actor, fallbackMinimum = 10, pending = {}) {
         const abilityKey = String(prereq?.ability || prereq?.attribute || '').toLowerCase();
         const required = Number(prereq?.minimum ?? prereq?.min ?? prereq?.value ?? fallbackMinimum);
         if (actorIsDroidLike(actor) && abilityKey === 'con') {
@@ -445,7 +452,7 @@ export class PrerequisiteChecker {
     /**
      * Talent prerequisite resolution (Phase 3G). Order:
      *   1. canonical source identity (UUID in either spelling, via talent-source-identity.js) against embedded items AND pending selections
-     *   2. legacy `id` leaves: `flags.swse.id` (actor items and pending entries that carry it) — compatibility evidence only
+     *   2. legacy `id` leaves: `flags.foundryvtt-swse.id` (actor items and pending entries that carry it) — compatibility evidence only
      *   3. slug, 4. name — both ONLY for candidates that carry no canonical identity; a candidate with a DIFFERENT canonical identity
      *      is a definite non-match and is never downgraded to a name match. When both are known, a tree mismatch also rejects a fallback.
      * @returns {{resolved:Object|null, via:string|null, fallback:boolean, authoritative:boolean, basis?:string, source?:string}}
@@ -471,7 +478,7 @@ export class PrerequisiteChecker {
             const wanted = String(prereq.id);
             for (const c of candidates) {
                 const it = c.item;
-                if (it.id === wanted || it._id === wanted || swseTalentIdOf(it) === wanted) return hit(c, 'id', false, false, { basis: 'flags.swse.id' });
+                if (it.id === wanted || it._id === wanted || swseTalentIdOf(it) === wanted) return hit(c, 'id', false, false, { basis: 'flags.foundryvtt-swse.id' });
             }
         }
 
@@ -527,7 +534,7 @@ export class PrerequisiteChecker {
                 i.type === itemType && (
                     i.id === prereq.id ||
                     i._id === prereq.id ||
-                    i.flags?.swse?.id === prereq.id
+                    i.flags?.['foundryvtt-swse']?.id === prereq.id
                 )
             );
             if (actorItemByStableId) {
@@ -2042,10 +2049,10 @@ export class PrerequisiteChecker {
     }
 
     static _checkSpeciesTraitCondition(prereq, actor, pending) {
-        // PHASE 5: Read from Phase 3 canonical actor state (flags.swse.speciesTraitIds)
+        // PHASE 5: Read from Phase 3 canonical actor state (flags.foundryvtt-swse.speciesTraitIds)
         // Fallback to old system.speciesTraits for backward compatibility
-        const traitIds = actor.flags?.swse?.speciesTraitIds || [];
-        const traitMetadata = actor.flags?.swse?.speciesTraits || {};
+        const traitIds = actor.flags?.['foundryvtt-swse']?.speciesTraitIds || [];
+        const traitMetadata = actor.flags?.['foundryvtt-swse']?.speciesTraits || {};
 
         // Check if trait exists by ID or name in metadata
         const hasTrait = traitIds.includes(prereq.trait) ||
@@ -3112,8 +3119,10 @@ export function checkPrerequisites(actor, className) {
 function getTotalLevel(actor) {
     if (!actor) {return 0;}
 
-    // v2 Architecture: Trust system.level as source of truth
-    // This field is maintained by ActorProgressionUpdater.finalize()
+    // F-DAT-001 (level half): committed actors read the canonical class-item level split (heroic + nonheroic; the reader level-split.js is built on), so a stale system.level mirror can
+    // neither pass nor fail a level prerequisite. Draft / mock actors that carry no class items keep the explicit system.level fallback (default 1).
+    const fromClasses = getLevelSplitFromItems(actor).totalLevel;
+    if (fromClasses > 0) {return fromClasses;}
     return actor.system?.level ?? 1;
 }
 
@@ -3129,20 +3138,9 @@ function getBaseAttackBonus(actor, pending = {}) {
     const historical = actor.system?.progression?.historicalEvaluation ? actor.system.progression.historicalBab : null;
     if (actor.system?.progression?.historicalEvaluation) {return historical?.resolved ? (Number(historical.value) || 0) : 0;}
 
-    const directBab = maxNumeric([
-        actor.system?.bab?.total,
-        actor.system?.bab?.value,
-        actor.system?.bab,
-        actor.system?.baseAttackBonus,
-        actor.system?.derived?.bab?.total,
-        actor.system?.derived?.bab?.value,
-        actor.system?.derived?.bab,
-        actor.system?.derived?.baseAttackBonus,
-        actor.system?.combat?.bab?.total,
-        actor.system?.combat?.bab?.value,
-        actor.system?.combat?.bab,
-        actor.system?.combat?.baseAttackBonus,
-    ]);
+    // F-DAT-001: ONE canonical BAB reader (derived first, then the legacy mirrors, then class-derived estimate) replaces a max() over twelve candidate
+    // paths, where a stale higher mirror could win over the derived value. The class-state projection below still covers draft/mock actors.
+    const directBab = SchemaAdapters.getBAB(actor);
 
     // P0 hardening: progression UIs often evaluate prerequisites against a
     // draft/mock actor before the actor document has been finalized. In that

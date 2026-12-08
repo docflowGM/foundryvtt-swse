@@ -7,7 +7,6 @@
  * everything in a single, organized file.
  */
 
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
@@ -397,8 +396,9 @@ export class KnowledgeUses {
     const checkResult = roll.total + tacticsBonus;
     const success = checkResult >= dc;
 
-    await createChatMessage({
+    await SWSEChat.postHTML({
       speaker: ChatMessage.getSpeaker({ actor: actor }),
+      content: '',
       flavor: `<strong>Battlefield Tactics</strong> - Unit Command<br>Reference: Clone Wars Campaign Guide<br>Unit: ${unitName}<br>DC: ${dc}<br>Activation Round: ${activationRound} of 3<br>Knowledge (Tactics) Check: ${checkResult}${success ? ' ✓' : ' ✗'}<br>Action: Swift Action`
     });
 

@@ -7,7 +7,7 @@
  * What it does:
  * - Extracts action economy (Passive / Free / Swift / Reaction / Standard / Full-Round / Move)
  * - Extracts common tags (Follower, Force, Dark Side, Mind-Affecting, Fear, etc.)
- * - Writes normalized metadata into flags.swse.talentMeta
+ * - Writes normalized metadata into flags.foundryvtt-swse.talentMeta
  *
  * What it does NOT do:
  * - Automatically apply Active Effects for situational talents
@@ -167,6 +167,8 @@ export class TalentNormalizerEngine {
       }
 
       if (options.apply && changed) {
+        // @mutation-exception: manual maintenance utility run over world/compendium talent items (heuristic metadata only, no derived value, no owning actor);
+        // owned talents are normalized through ActorEngine by talent-effects-hooks.
         await item.setFlag("foundryvtt-swse", "talentMeta", meta);
       }
     };

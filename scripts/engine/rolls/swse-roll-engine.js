@@ -556,6 +556,7 @@ export class SWSERollEngine {
       power: 'force',
       utility: 'roll',
       roll: 'roll',
+      'custom-roll': 'roll', // Dice Console rolls: never inferred from the player's free-text label
       neutral: 'roll',
       crit: 'attack',
       fail: 'roll'
@@ -715,6 +716,9 @@ export class SWSERollEngine {
       if (!active.length) continue;
       parts.push({ kind: 'dice', label: `d${group.faces} →`, value: active.join(' · ') });
     }
+    // Keep/drop formulas: show what was dropped (struck through) so the kept set can be checked against the formula.
+    const dropped = breakdown.filter(part => part.type === 'dice').flatMap(group => (group.results ?? []).filter(r => r.active === false).map(r => r.result));
+    if (dropped.length) parts.push({ kind: 'dropped', label: 'Dropped', value: dropped.join(' · ') });
 
     if (Number.isFinite(Number(context?.baseBonus))) {
       parts.push({ kind: 'bonus', label: category === 'attack' ? 'Attack Bonus' : 'Base', value: this._formatSigned(context.baseBonus) });

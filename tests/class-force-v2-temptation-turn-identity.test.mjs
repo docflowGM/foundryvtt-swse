@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { temptationWindowOpenAt, temptationMarksActiveAt, temptationSpendEvidence, planTemptationSpendFromEvidence } from '../scripts/engine/progression/utils/sith-lord-temptation-state.js';
 
 const mark = (o = {}) => ({ id: 'sith:enc:2:3', sourceActorId: 'sith', sourceCombatantId: 'cb-sith', targetActorId: 'tgt', encounterId: 'enc', createdRound: 2, createdTurn: 3, state: 'active', ...o });
-const target = (marks) => ({ id: 'tgt', flags: { swse: { classFeatures: { sithLord: { temptation: marks } } } } });
+const target = (marks) => ({ id: 'tgt', flags: { 'foundryvtt-swse': { classFeatures: { sithLord: { temptation: marks } } } } });
 const turns = (...ids) => ids.map((id) => ({ id }));
 const combat = (round, ids, current, over = {}) => ({ id: 'enc', started: true, round, turn: ids.indexOf(current), turns: turns(...ids), combatant: { id: current }, ...over });
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };

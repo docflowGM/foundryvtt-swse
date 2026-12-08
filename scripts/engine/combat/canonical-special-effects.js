@@ -25,7 +25,7 @@ const ANSWER_FLAG = 'specialAnswers';
 export const specialReceiptKey = (recordId, targetId) => `${recordId}:${targetId ?? 'selected'}`;
 
 function readFlag(message, name) {
-  try { return message?.getFlag?.('swse', name) ?? null; } catch (_err) { return null; }
+  try { return message?.getFlag?.('foundryvtt-swse', name) ?? null; } catch (_err) { return null; }
 }
 
 export function findSpecialReceipt(message, key) {
@@ -36,7 +36,7 @@ export function findSpecialReceipt(message, key) {
 async function recordSpecialReceipt(message, key, receipt) {
   try {
     const existing = readFlag(message, RECEIPT_FLAG);
-    await message?.setFlag?.('swse', RECEIPT_FLAG, [...(Array.isArray(existing) ? existing : []), { key, ...receipt }]);
+    await message?.setFlag?.('foundryvtt-swse', RECEIPT_FLAG, [...(Array.isArray(existing) ? existing : []), { key, ...receipt }]);
   } catch (err) {
     console.warn('[SWSE Chat] Failed to record special-effect receipt (effect was still applied).', err);
   }
@@ -52,7 +52,7 @@ function storedAnswer(message, special, id) {
 async function rememberAnswer(message, id, value) {
   try {
     const stored = readFlag(message, ANSWER_FLAG) ?? {};
-    await message?.setFlag?.('swse', ANSWER_FLAG, { ...stored, [id]: value });
+    await message?.setFlag?.('foundryvtt-swse', ANSWER_FLAG, { ...stored, [id]: value });
   } catch (_err) { /* best effort: the effect still resolves this once */ }
 }
 

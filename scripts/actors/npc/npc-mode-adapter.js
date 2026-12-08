@@ -43,7 +43,7 @@ function asText(value) {
 }
 
 function getRawImport(actor) {
-  return actor?.flags?.swse?.import?.raw
+  return actor?.flags?.['foundryvtt-swse']?.import?.raw
     ?? actor?.flags?.['foundryvtt-swse']?.import?.raw
     ?? actor?.system?.import?.raw
     ?? null;
@@ -52,22 +52,22 @@ function getRawImport(actor) {
 function getPackKey(actor) {
   return String(
     actor?.pack
-    ?? actor?.flags?.swse?.import?.pack
     ?? actor?.flags?.['foundryvtt-swse']?.import?.pack
-    ?? actor?.flags?.swse?.sourcePack
+    ?? actor?.flags?.['foundryvtt-swse']?.import?.pack
+    ?? actor?.flags?.['foundryvtt-swse']?.sourcePack
     ?? ''
   ).toLowerCase();
 }
 
 function hasBeastData(actor) {
-  return Boolean(actor?.flags?.swse?.beastData || actor?.flags?.['foundryvtt-swse']?.beastData || actor?.system?.beastData);
+  return Boolean(actor?.flags?.['foundryvtt-swse']?.beastData || actor?.flags?.['foundryvtt-swse']?.beastData || actor?.system?.beastData);
 }
 
 function hasOwnerLink(actor) {
   return Boolean(
     actor?.system?.npcProfile?.owner?.actorId
-    || actor?.flags?.swse?.follower?.ownerId
-    || actor?.flags?.swse?.minion?.ownerId
+    || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId
+    || actor?.flags?.['foundryvtt-swse']?.minion?.ownerId
     || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId
     || actor?.flags?.['foundryvtt-swse']?.minion?.ownerId
   );
@@ -138,10 +138,10 @@ function inferKind(actor) {
   const explicit = normalizeKey(actor?.system?.npcProfile?.kind ?? actor?.system?.npcProfile?.type);
   if (NPC_KINDS.has(explicit)) return explicit;
 
-  const minionKind = normalizeKey(actor?.flags?.swse?.minion?.kind ?? actor?.flags?.['foundryvtt-swse']?.minion?.kind);
+  const minionKind = normalizeKey(actor?.flags?.['foundryvtt-swse']?.minion?.kind ?? actor?.flags?.['foundryvtt-swse']?.minion?.kind);
   if (minionKind === 'privateer') return 'privateer';
-  if (actor?.flags?.swse?.minion?.ownerId || actor?.flags?.['foundryvtt-swse']?.minion?.ownerId || actor?.system?.isMinion) return 'minion';
-  if (actor?.flags?.swse?.follower?.ownerId || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId || actor?.system?.isFollower) return 'follower';
+  if (actor?.flags?.['foundryvtt-swse']?.minion?.ownerId || actor?.flags?.['foundryvtt-swse']?.minion?.ownerId || actor?.system?.isMinion) return 'minion';
+  if (actor?.flags?.['foundryvtt-swse']?.follower?.ownerId || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId || actor?.system?.isFollower) return 'follower';
 
   const profileRole = normalizeKey(actor?.system?.npcProfile?.role ?? actor?.system?.npcProfile?.subtype);
   if (profileRole.includes('mount')) return 'mount';
@@ -219,7 +219,7 @@ function readExplicitMode(actor) {
   if (canonicalMode === 'owner-sync') return 'owner-sync';
   if (canonicalMode === 'statblock') return 'play';
 
-  const legacyMode = normalizeKey(actor?.getFlag?.('swse', 'npcLevelUp.mode'));
+  const legacyMode = normalizeKey(actor?.getFlag?.('foundryvtt-swse', 'npcLevelUp.mode'));
   if (legacyMode === 'progression') return 'progression';
   if (legacyMode === 'owner-sync') return 'owner-sync';
   if (legacyMode === 'statblock') return 'play';
@@ -480,7 +480,7 @@ export function isNpcCalculationMode(actor, mode) {
 export function usesFlatStatblockAttacks(actor, weapon) {
   if (!actor || actor.type !== 'npc') return false;
   if (!isNpcStatblockMode(actor)) return false;
-  return weapon?.flags?.swse?.npc?.useFlat === true && Number.isFinite(weapon?.flags?.swse?.npc?.flatAttackBonus);
+  return weapon?.flags?.['foundryvtt-swse']?.npc?.useFlat === true && Number.isFinite(weapon?.flags?.['foundryvtt-swse']?.npc?.flatAttackBonus);
 }
 
 

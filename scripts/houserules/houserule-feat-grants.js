@@ -175,7 +175,7 @@ export class HouseRuleFeatGrants {
 
   static _withGrantProvenance(itemData, actor, { settingKey, grantKind, canonicalId = null, canonicalName = null, replacesName = null }) {
     const acquisition = buildGrantAcquisition({ settingKey, grantKind, replacesName, actorId: actor?.id ?? null });
-    const swseFlags = { ...(itemData.flags?.swse || {}), houseRuleGranted: true, houseRuleSetting: settingKey, ...(canonicalId ? { canonicalGrantId: canonicalId } : {}) };
+    const swseFlags = { ...(itemData.flags?.['foundryvtt-swse'] || {}), houseRuleGranted: true, houseRuleSetting: settingKey, ...(canonicalId ? { canonicalGrantId: canonicalId } : {}) };
     return {
       ...itemData,
       system: {
@@ -187,7 +187,7 @@ export class HouseRuleFeatGrants {
         ...(canonicalId ? { canonicalGrantId: canonicalId, canonicalGrantName: canonicalName } : {}),
         acquisition: { ...(itemData.system?.acquisition || {}), ...acquisition },
       },
-      flags: { ...(itemData.flags || {}), swse: swseFlags },
+      flags: { ...(itemData.flags || {}), 'foundryvtt-swse': swseFlags },
     };
   }
 

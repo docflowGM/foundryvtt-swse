@@ -22,8 +22,8 @@ const prPack = { ...json('data/mentor-survey/prestige.json'), q1q3: json('data/m
 const manifest = json('data/mentor-survey/release-manifest.json');
 const archetypes = json('data/archetypes.json').archetypes;
 const lookup = (id) => archetypes[id] || null;
-const item = (type, name, extra = {}) => ({ type, name, id: `${type}-${name}`, system: {}, flags: { swse: { canonicalTalent: { canonicalId: `c.${name}` } } }, ...extra });
-const actor = { items: [item('class', 'Soldier', { system: { level: 3 } }), item('talent', 'Battle Analysis'), item('feat', 'Point-Blank Shot', { flags: { swse: { canonicalFeat: { canonicalId: 'f1' } } } })], system: { skills: { treatInjury: { trained: true } } } };
+const item = (type, name, extra = {}) => ({ type, name, id: `${type}-${name}`, system: {}, flags: { 'foundryvtt-swse': { canonicalTalent: { canonicalId: `c.${name}` } } }, ...extra });
+const actor = { items: [item('class', 'Soldier', { system: { level: 3 } }), item('talent', 'Battle Analysis'), item('feat', 'Point-Blank Shot', { flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'f1' } } } })], system: { skills: { treatInjury: { trained: true } } } };
 const goalEvents = () => L.buildCompletionEvents({ payload: { surveyKind: 'l1', scopeId: 'soldier', definitionVersion: 1, contextRevision: 'x', answers: {} }, transactionId: 'c1', actorLevel: 1, completedAt: 'x', goals: [{ goalLane: 'l1.long_term_ambition', target: { type: 'response_only', id: null }, questionId: 'q5', optionId: 'o', quote: 'I want to keep my companions safe.' }] });
 const ev = () => ({ evidence: E.projectActorEvidence(actor), events: goalEvents() });
 const mcStart = () => new M.MulticlassSurveyController({ pack: mcPack, manifest, preview: true, archetypeLookup: lookup }).sync({ selectedClassId: 'noble', classLevels: { soldier: 3 }, seed: 's', ...ev() });

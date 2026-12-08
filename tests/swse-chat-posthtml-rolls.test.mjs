@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+registerFoundryPathLoader(); installFoundryShimGlobals();
+globalThis.foundry.applications = globalThis.foundry.applications ?? {};
+globalThis.foundry.applications.api = globalThis.foundry.applications.api ?? { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} };
+globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
+// F-DRD-003: SWSEChat.postHTML carries optional rolls so gameplay cards (droid part use) no longer need a raw ChatMessage.create.
+const created = [];
+globalThis.CONST = globalThis.CONST ?? {}; globalThis.CONST.CHAT_MESSAGE_STYLES = globalThis.CONST.CHAT_MESSAGE_STYLES ?? { OTHER: 0 };
+globalThis.game = globalThis.game ?? {}; globalThis.game.user = globalThis.game.user ?? { id: 'u1' };
+globalThis.ChatMessage = { create: async (d) => { created.push(d); return d; }, getSpeaker: () => ({ alias: 'x' }) };
+const { SWSEChat } = await import('/systems/foundryvtt-swse/scripts/chat/swse-chat.js');
+const roll = { total: 7 };
+await SWSEChat.postHTML({ actor: null, content: '<p>a</p>', rolls: [roll] });
+await SWSEChat.postHTML({ actor: null, content: '<p>b</p>' });
+assert.deepEqual(created[0].rolls, [roll], 'rolls forwarded');
+assert.equal('rolls' in created[1], false, 'no rolls key when none given (unchanged behaviour)');
+console.log('swse-chat-posthtml-rolls OK');

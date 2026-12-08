@@ -18,8 +18,8 @@ globalThis.ui = globalThis.ui ?? { notifications: { warn() {}, info() {}, error(
 globalThis.foundry.utils.randomID = (() => { let k = 0; return () => `alc-${++k}`; })();
 globalThis.game = Object.assign(globalThis.game ?? {}, { user: { id: 'u1', isGM: false }, combat: null, time: { worldTime: 0 } });
 
-const { applyForceAlchemySelection } = await import('/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-mechanics-service.js');
-const { ForceAlchemyStateService } = await import('/systems/foundryvtt-swse/scripts/apps/force-alchemy/force-alchemy-state-service.js');
+const { applyForceAlchemySelection } = await import('/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-mechanics-service.js');
+const { ForceAlchemyStateService } = await import('/systems/foundryvtt-swse/scripts/engine/force/alchemy/force-alchemy-state-service.js');
 
 const writer = async (actor, update) => { for (const [p, v] of Object.entries(update)) setPath(actor, p, v); return actor; };
 const { fake: ActorEngine, restore } = await graftRealForcePointMethods(writer);
@@ -35,9 +35,9 @@ ForceAlchemyStateService.clearSlot = async () => {};
 
 const mk = (fp = 3) => ({ id: 'alc', name: 'Alchemist', type: 'character',
   system: { forcePoints: { value: fp, max: 5 }, credits: 1000, conditionTrack: { current: 0 }, darkSideScore: { value: 0 }, level: { heroic: 5 } },
-  flags: { swse: { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; }, items: [] });
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: 0, entries: [] } } }, getFlag(s, n) { return this.flags?.[s]?.[n]; }, items: [] });
 const detail = (over = {}) => ({ ready: true, rite: { id: 'rapid-alchemy', name: 'Rapid Alchemy', timing: 'encounter', stateKey: 'encounter', fpCost: 1, dspCost: 0, creditCost: 0, mechanical: true }, selectedTarget: { name: 'T' }, selectedConfig: {}, ...over });
-const ledger = (a) => a.flags?.swse?.forcePointLedger?.receipts ?? [];
+const ledger = (a) => a.flags?.['foundryvtt-swse']?.forcePointLedger?.receipts ?? [];
 let n = 0; const ok = (l) => { n += 1; console.log(`  [${n}] ${l} OK`); };
 try {
   { const a = mk(); let r, err; try { r = await applyForceAlchemySelection(a, detail()); } catch (e) { err = e; }
@@ -50,7 +50,7 @@ try {
   { const a = mk(3); effectMode = 'fail'; let err; try { await applyForceAlchemySelection(a, detail({ gmAdjudication: { reason: 'adjudicated' } })); } catch (e) { err = e; } effectMode = 'ok';
     assert.ok(err); assert.equal(ledger(a)[0].state, 'rolled-back');
     assert.equal(a.system.forcePoints.value, 4, 'start 3, paid 1 (=2), unrelated regain +1 (=3), exact rollback +1 (=4); the old snapshot restore would have given 3'); ok('rite fails: exactly that receipt is compensated; an unrelated regain survives'); }
-  { const src = readFileSync(new URL('../scripts/apps/force-alchemy/force-alchemy-mechanics-service.js', import.meta.url), 'utf8');
+  { const src = readFileSync(new URL('../scripts/engine/force/alchemy/force-alchemy-mechanics-service.js', import.meta.url), 'utf8');
     assert.doesNotMatch(src, /'system\.forcePoints\.value'\s*\]?\s*=/); assert.doesNotMatch(src, /updates\['system\.forcePoints\.value'\]/);
     ok('structural: no direct Force Point balance write remains in the alchemy service'); }
 } finally { restore(); }

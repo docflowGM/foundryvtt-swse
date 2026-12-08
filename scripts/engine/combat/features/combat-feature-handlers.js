@@ -177,7 +177,7 @@ function hasMeaningfulOptionValue(value) {
   return true;
 }
 
-function applyForcedAttackOption(options = {}, spec = {}) {
+export function applyForcedAttackOption(options = {}, spec = {}) {
   const combatOptions = { ...(options.combatOptions ?? {}) };
   const attackOptions = { ...(options.attackOptions ?? {}) };
 

@@ -125,7 +125,7 @@ function resolveCanonicalEntry(itemData) {
   try {
     if (!ForceRegistry?._initialized) return null;
     return ForceRegistry.resolveEntry?.(
-      itemData?.flags?.swse?.progression?.selectionId ||
+      itemData?.flags?.['foundryvtt-swse']?.progression?.selectionId ||
       itemData?.system?.sourceId ||
       itemData?.system?.id ||
       itemData?._id ||
@@ -208,12 +208,12 @@ export function ensureForcePowerAbilityMeta(itemData, options = {}) {
   };
 
   data.flags = data.flags || {};
-  data.flags.swse = data.flags.swse || {};
-  data.flags.swse.forcePowerAbilityMeta = {
-    ...(data.flags.swse.forcePowerAbilityMeta || {}),
+  data.flags['foundryvtt-swse'] = data.flags['foundryvtt-swse'] || {};
+  data.flags['foundryvtt-swse'].forcePowerAbilityMeta = {
+    ...(data.flags['foundryvtt-swse'].forcePowerAbilityMeta || {}),
     normalized: true,
-    repaired: needsMeta || data.flags.swse.forcePowerAbilityMeta?.repaired === true,
-    source: options.source || data.flags.swse.forcePowerAbilityMeta?.source || 'derived'
+    repaired: needsMeta || data.flags['foundryvtt-swse'].forcePowerAbilityMeta?.repaired === true,
+    source: options.source || data.flags['foundryvtt-swse'].forcePowerAbilityMeta?.source || 'derived'
   };
 
   return data;
@@ -244,7 +244,7 @@ export async function repairActorForcePowerAbilityMeta(actor, options = {}) {
       type: 'force-power',
       'system.executionModel': 'FORCE_POWER',
       'system.abilityMeta': repaired.system.abilityMeta,
-      'flags.swse.forcePowerAbilityMeta': repaired.flags?.swse?.forcePowerAbilityMeta || { normalized: true, repaired: true, source: 'actor-backfill' }
+      'flags.foundryvtt-swse.forcePowerAbilityMeta': repaired.flags?.['foundryvtt-swse']?.forcePowerAbilityMeta || { normalized: true, repaired: true, source: 'actor-backfill' }
     });
   }
 

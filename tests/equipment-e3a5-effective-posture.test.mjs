@@ -27,7 +27,7 @@ const collect = (o, acc = []) => { if (o && typeof o === 'object') { acc.push(o)
 const codes = (r) => r.issues.map((i) => i.code);
 const throwsCode = (fn, code) => assert.throws(fn, (e) => e instanceof EffectivePostureInputError && e.code === code, code);
 
-const shapeOf = (key) => rt.shapeOfWeapon({ id: 'x', name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: key } } }, system: {} }, {});
+const shapeOf = (key) => rt.shapeOfWeapon({ id: 'x', name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: key } } }, system: {} }, {});
 const SABER = shapeOf('lightsaber-chassis-archaic-lightsaber'); // Medium
 const DUELING = shapeOf('lightsaber-chassis-dueling');         // Medium
 const GREAT = shapeOf('lightsaber-chassis-great');             // Large (two-handed for a Medium wielder)

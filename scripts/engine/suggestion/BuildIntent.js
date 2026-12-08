@@ -15,9 +15,9 @@
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { CLASS_SYNERGY_DATA } from "/systems/foundryvtt-swse/scripts/engine/suggestion/ClassSuggestionEngine.js";
 import { ArchetypeRegistry } from "/systems/foundryvtt-swse/scripts/engine/archetype/archetype-registry.js";
-import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/prestige/prestige-layer-registry.js";
-import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/prestige/identity-engine.js";
-import { BiasTagProjection } from "/systems/foundryvtt-swse/scripts/engine/prestige/bias-tag-projection.js";
+import { PrestigeLayerRegistry } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/prestige-layer-registry.js";
+import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/identity-engine.js";
+import { BiasTagProjection } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/bias-tag-projection.js";
 import { BuildThemeProjection } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildThemeProjection.js";
 import { PrestigeAffinityEngine, initializePrestigeSignals } from "/systems/foundryvtt-swse/scripts/engine/suggestion/PrestigeAffinityEngine.js";
 

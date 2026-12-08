@@ -69,7 +69,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['house-rule'],
     presetVisible: true,
     config: true
@@ -250,7 +250,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'wired',
+    status: 'unwired',
     tags: ['house-rule'],
     presetVisible: false,
     config: true
@@ -1033,7 +1033,7 @@ export const HOUSERULE_MANIFEST = [
       two_different_plus_one: 'House Rule: two separate +1 increases (different abilities)'
     },
     default: 'printed_plus_two_one_score',
-    status: 'wired',
+    status: 'unwired',
     tags: ['RAW', 'house-rule', 'species'],
     presetVisible: true,
     config: true
@@ -1085,7 +1085,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'array',
     choices: null,
     default: ['pilot', 'shields', 'weapons', 'engineering', 'other'],
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: false
@@ -1098,7 +1098,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['house-rule'],
     presetVisible: false,
     config: true
@@ -1613,7 +1613,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'wired',
+    status: 'unwired',
     tags: ['house-rule', 'automation'],
     presetVisible: true,
     config: true
@@ -1626,7 +1626,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1643,7 +1643,7 @@ export const HOUSERULE_MANIFEST = [
       fixed: 'Fixed Amount'
     },
     default: 'levelPlusDC',
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1656,7 +1656,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'number',
     choices: null,
     default: 10,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1669,7 +1669,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1686,7 +1686,7 @@ export const HOUSERULE_MANIFEST = [
       fixed: 'Fixed Amount'
     },
     default: 'characterLevel',
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1699,7 +1699,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'number',
     choices: null,
     default: 5,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1712,7 +1712,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'number',
     choices: { 1: '1 (Untrained Only)', 6: '6 (Trained)' },
     default: 1,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1725,7 +1725,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1742,7 +1742,7 @@ export const HOUSERULE_MANIFEST = [
       automatic: 'Fully Heal'
     },
     default: 'conBonus',
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1755,7 +1755,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'number',
     choices: null,
     default: 20,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1768,7 +1768,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['RAW', 'automation'],
     presetVisible: false,
     config: true
@@ -1781,7 +1781,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: true,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1807,7 +1807,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1823,7 +1823,7 @@ export const HOUSERULE_MANIFEST = [
       fixed: 'Fixed Amount'
     },
     default: 'levelPlusDC',
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -1836,7 +1836,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'number',
     choices: null,
     default: 15,
-    status: 'wired',
+    status: 'unwired',
     tags: ['automation'],
     presetVisible: false,
     config: true
@@ -2261,7 +2261,7 @@ export const HOUSERULE_MANIFEST = [
     type: 'boolean',
     choices: null,
     default: false,
-    status: 'wired',
+    status: 'unwired',
     tags: ['house-rule', 'automation'],
     presetVisible: false,
     config: true

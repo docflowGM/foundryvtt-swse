@@ -18,13 +18,13 @@ export function verifyAttackEventRecord({ defender, attackerId, eventId, reactio
   if (!defender?.id || !eventId || !attackerId) return fail('A verified incoming attack event is required');
   if (user?.isGM !== true && defender.isOwner !== true) return fail('You do not control this defender');
   const attacker = globalThis.game?.actors?.get?.(attackerId);
-  const record = attacker?.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker?.flags?.swse?.outgoingAttackEvents;
+  const record = attacker?.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker?.flags?.['foundryvtt-swse']?.outgoingAttackEvents;
   const event = Array.isArray(record?.events) ? record.events.find(e => e.id === eventId) : null;
   if (!event) return fail('Unknown attack event');
   if (event.attackerId !== attacker.id || event.defenderId !== defender.id) return fail('Attack event does not target this defender');
   if (event.state !== 'pending') return fail(`Attack event is ${event.state}`);
   if (!allowConsumed) {
-    const consumed = defender.getFlag?.('swse', 'consumedAttackEvents') ?? defender.flags?.swse?.consumedAttackEvents;
+    const consumed = defender.getFlag?.('foundryvtt-swse', 'consumedAttackEvents') ?? defender.flags?.['foundryvtt-swse']?.consumedAttackEvents;
     if (Array.isArray(consumed?.ids) && consumed.ids.includes(eventId)) return fail('Attack event already consumed');
   }
   const wanted = REACTION_ATTACK_TYPE[String(reactionKey ?? '').toLowerCase()];

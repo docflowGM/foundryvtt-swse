@@ -37,7 +37,7 @@ function stripNestedSnapshots(actorData = {}) {
     const data = foundry.utils.deepClone(actorData || {});
     try {
         if (data.flags?.[SYSTEM_ID]?.snapshots) delete data.flags[SYSTEM_ID].snapshots;
-        if (data.flags?.swse?.snapshots) delete data.flags.swse.snapshots;
+        if (data.flags?.['foundryvtt-swse']?.snapshots) delete data.flags['foundryvtt-swse'].snapshots;
     } catch (_err) {
         // Snapshot history is a rollback ledger, not part of the rollback payload.
     }
@@ -236,7 +236,7 @@ export class SnapshotManager {
      * compensationAttempted, compensationSucceeded, verification, ...}`.
      * The snapshot-history ledger itself is never at risk of being touched
      * — SnapshotService's restoration plan always excludes
-     * `flags.foundryvtt-swse.snapshots`/`flags.swse.snapshots` from both
+     * `flags.foundryvtt-swse.snapshots`/`flags.foundryvtt-swse.snapshots` from both
      * restoration and deletion, regardless of what a given snapshot's own
      * (already-history-stripped) `actorData.flags` contains.
      *

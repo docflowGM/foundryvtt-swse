@@ -115,11 +115,11 @@ function getTalentTreeKeys(talent) {
     talent?.treeName, talent?.system?.treeId, talent?.system?.talentTreeId,
     talent?.system?.talent_tree, talent?.system?.talentTree, talent?.system?.tree,
     talent?.sourceTreeName, talent?.sourceTreeId,
-    talent?.flags?.swse?.treeId, talent?.flags?.swse?.talentTreeId,
+    talent?.flags?.['foundryvtt-swse']?.treeId, talent?.flags?.['foundryvtt-swse']?.talentTreeId,
   ].forEach(addTree);
 
   // SSOT inverse lookup via TalentTreeDB
-  [talent?.id, talent?._id, talent?.flags?.swse?.id, talent?.name]
+  [talent?.id, talent?._id, talent?.flags?.['foundryvtt-swse']?.id, talent?.name]
     .forEach((id) => addTree(TalentTreeDB.getTreeForTalent?.(id)));
 
   // Certified multi-tree membership by canonical identity (id only — never by name, never by tags).
@@ -730,8 +730,8 @@ function buildForceSection(actor, pending) {
   }
 
   // Actor flags may carry tradition/discipline memberships
-  const flagTraditions = actor?.flags?.swse?.forceTraditions || actor?.system?.forceTraditions || [];
-  const flagDisciplines = actor?.flags?.swse?.forceDisciplines || actor?.system?.forceDisciplines || [];
+  const flagTraditions = actor?.flags?.['foundryvtt-swse']?.forceTraditions || actor?.system?.forceTraditions || [];
+  const flagDisciplines = actor?.flags?.['foundryvtt-swse']?.forceDisciplines || actor?.system?.forceDisciplines || [];
   if (Array.isArray(flagTraditions)) {
     for (const t of flagTraditions) { if (t) traditions.add(looseKey(t)); }
   }

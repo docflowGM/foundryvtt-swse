@@ -279,7 +279,7 @@ export class GMCombatRecoveryService {
       activeOngoingEffects: this.getActorOngoingEffects(actor),
       activeOngoingEffectCount: this.getActorOngoingEffects(actor).length,
       activeEncounterEffectCount: this.getActorOngoingEffects(actor).filter((effect) => effect.durationScope === 'encounter').length,
-      stabilized: actor.flags?.[SYSTEM_ID]?.combatRecovery?.stabilized === true || actor.flags?.swse?.combatRecovery?.stabilized === true,
+      stabilized: actor.flags?.[SYSTEM_ID]?.combatRecovery?.stabilized === true || actor.flags?.['foundryvtt-swse']?.combatRecovery?.stabilized === true,
       activeStatusEffects,
       activeStatusEffectCount: activeStatusEffects.length,
       needsAttention: wounded || downed || ctImpaired || conditionPersistent || swSpent || this.getActorPoisons(actor).length > 0 || this.getActorOngoingEffects(actor).length > 0,
@@ -327,7 +327,7 @@ export class GMCombatRecoveryService {
       .map((effect) => {
         const effectId = effect?.getFlag?.(SYSTEM_ID, 'statusEffect')
           ?? effect?.flags?.[SYSTEM_ID]?.statusEffect
-          ?? effect?.flags?.swse?.statusEffect
+          ?? effect?.flags?.['foundryvtt-swse']?.statusEffect
           ?? (Array.isArray(effect?.statuses) ? effect.statuses.find((status) => available.has(String(status))) : null);
         if (!effectId) return null;
         const definition = available.get(String(effectId));
@@ -362,7 +362,7 @@ export class GMCombatRecoveryService {
   }
 
   static getActorPoisons(actor) {
-    const poisons = actor?.flags?.swse?.activePoisons || actor?.system?.activePoisons || [];
+    const poisons = actor?.flags?.['foundryvtt-swse']?.activePoisons || actor?.system?.activePoisons || [];
     return Array.isArray(poisons) ? poisons.map((poison) => ({
       id: poison.id || poison.instanceId || poison.poisonKey || poison.key,
       poisonKey: poison.poisonKey || poison.key,
@@ -378,7 +378,7 @@ export class GMCombatRecoveryService {
       .map((effect) => {
         const meta = effect?.getFlag?.(SYSTEM_ID, 'combatRecoveryEffect')
           ?? effect?.flags?.[SYSTEM_ID]?.combatRecoveryEffect
-          ?? effect?.flags?.swse?.combatRecoveryEffect;
+          ?? effect?.flags?.['foundryvtt-swse']?.combatRecoveryEffect;
         if (!meta || meta.category !== 'ongoing') return null;
         return {
           documentId: effect.id,
@@ -492,7 +492,7 @@ export class GMCombatRecoveryService {
         .filter((effect) => {
           const effectId = effect?.getFlag?.(SYSTEM_ID, 'statusEffect')
             ?? effect?.flags?.[SYSTEM_ID]?.statusEffect
-            ?? effect?.flags?.swse?.statusEffect
+            ?? effect?.flags?.['foundryvtt-swse']?.statusEffect
             ?? (Array.isArray(effect?.statuses) ? effect.statuses.find((status) => available.has(String(status))) : null);
           return effectId && available.has(String(effectId));
         })
@@ -1178,7 +1178,7 @@ export class GMCombatRecoveryService {
                 removableBy: 'gm-or-owner'
               }
             },
-            swse: {
+            'foundryvtt-swse': {
               combatRecoveryEffect: {
                 category: 'ongoing',
                 effectType: preset.id,
@@ -1209,7 +1209,7 @@ export class GMCombatRecoveryService {
         .filter((effect) => {
           const meta = effect?.getFlag?.(SYSTEM_ID, 'combatRecoveryEffect')
             ?? effect?.flags?.[SYSTEM_ID]?.combatRecoveryEffect
-            ?? effect?.flags?.swse?.combatRecoveryEffect;
+            ?? effect?.flags?.['foundryvtt-swse']?.combatRecoveryEffect;
           return meta?.category === 'ongoing' && meta?.durationScope === 'encounter';
         })
         .map((effect) => effect.id)

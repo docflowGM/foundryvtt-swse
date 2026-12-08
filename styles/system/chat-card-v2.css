@@ -348,6 +348,12 @@
   color: var(--swse-chat-v2-danger);
 }
 
+.chat-message .swse-chat-card[data-swse-chat-card-v2="true"] .part--dropped,
+.chat-message .swse-chat-card[data-swse-chat-card-v2="true"] .part--dropped b {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
 .chat-message .swse-chat-card[data-swse-chat-card-v2="true"] .swse-roll-weapon-visual {
   --swse-weapon-visual-color: var(--rail);
   display: grid;

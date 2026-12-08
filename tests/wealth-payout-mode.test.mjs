@@ -30,7 +30,7 @@ const step = Object.create(SummaryStep.prototype);
 const wealth = { name: 'Wealth', type: 'talent' };
 const cls = (name, level, extra = {}) => ({ type: 'class', name, system: { classId: name.toLowerCase().replace(/\s+/g, '_'), level, ...extra } });
 const lineagePrestige = (name, level) => cls(name, level, { talentTreeIds: ['lineage'] });
-const actorOf = (...classes) => ({ id: 'a', type: 'character', items: [...classes, wealth], system: { level: classes.reduce((s, c) => s + c.system.level, 0) }, flags: { swse: { progressionHistory: {} } } });
+const actorOf = (...classes) => ({ id: 'a', type: 'character', items: [...classes, wealth], system: { level: classes.reduce((s, c) => s + c.system.level, 0) }, flags: { 'foundryvtt-swse': { progressionHistory: {} } } });
 const levelup = (a, picked, mode = 'levelup') => B.computeLevelupWealthGrant(a, { class: picked }, { mode, targetLevel: a.system.level + 1 });
 
 // 11. setting absent / legacy / unknown => RAW
@@ -91,7 +91,7 @@ setMode(undefined);
 }
 // 9/10. mode switching never rewrites history or wallets; a level already granted is not granted again in either mode
 {
-  const granted = { ...actorOf(cls('Noble', 3)), system: { level: 3, credits: 777 }, flags: { swse: { progressionHistory: { 'swse.talent.wealth': { characterLevelsGranted: [4], lastMode: 'lineage-levels', lastClassLevelBasis: 9, lastGrantedCredits: 45000, grantLog: [{ characterLevel: 4, mode: 'lineage-levels', classLevelBasis: 9, credits: 45000, source: 'levelup-finalizer' }] } } } } };
+  const granted = { ...actorOf(cls('Noble', 3)), system: { level: 3, credits: 777 }, flags: { 'foundryvtt-swse': { progressionHistory: { 'swse.talent.wealth': { characterLevelsGranted: [4], lastMode: 'lineage-levels', lastClassLevelBasis: 9, lastGrantedCredits: 45000, grantLog: [{ characterLevel: 4, mode: 'lineage-levels', classLevelBasis: 9, credits: 45000, source: 'levelup-finalizer' }] } } } } };
   const before = JSON.stringify(granted);
   for (const mode of [undefined, 'lineage-levels']) { setMode(mode); assert.equal(levelup(granted, { name: 'Noble' }), 0, `replay of level 4 grants nothing (${mode})`); }
   assert.equal(JSON.stringify(granted), before, 'calculating never mutates the actor, wallet or history');

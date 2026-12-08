@@ -20,7 +20,7 @@ import { actorItems } from "./effect-card-utils.js";
  * @returns {Object|null} Applied poison state or null
  */
 function getAppliedPoisonCoating(weapon) {
-  const coating = weapon?.flags?.swse?.appliedPoison;
+  const coating = weapon?.flags?.['foundryvtt-swse']?.appliedPoison;
   if (coating && typeof coating === "object" && coating.poisonKey) {
     return coating;
   }
@@ -33,7 +33,7 @@ function getAppliedPoisonCoating(weapon) {
  * @returns {boolean}
  */
 function hasVileCondition(weapon) {
-  return weapon?.flags?.swse?.vile === true || weapon?.system?.conditions?.vile === true;
+  return weapon?.flags?.['foundryvtt-swse']?.vile === true || weapon?.system?.conditions?.vile === true;
 }
 
 /**
@@ -42,7 +42,7 @@ function hasVileCondition(weapon) {
  * @returns {boolean}
  */
 function hasJaggedCondition(weapon) {
-  return weapon?.flags?.swse?.jagged === true || weapon?.system?.conditions?.jagged === true;
+  return weapon?.flags?.['foundryvtt-swse']?.jagged === true || weapon?.system?.conditions?.jagged === true;
 }
 
 /**
@@ -51,7 +51,7 @@ function hasJaggedCondition(weapon) {
  * @returns {boolean}
  */
 function hasStunMode(weapon) {
-  return weapon?.flags?.swse?.stunMode === true || weapon?.system?.modes?.stun === true;
+  return weapon?.flags?.['foundryvtt-swse']?.stunMode === true || weapon?.system?.modes?.stun === true;
 }
 
 /**
@@ -60,7 +60,7 @@ function hasStunMode(weapon) {
  * @returns {boolean}
  */
 function hasIonMode(weapon) {
-  return weapon?.flags?.swse?.ionMode === true || weapon?.system?.modes?.ion === true;
+  return weapon?.flags?.['foundryvtt-swse']?.ionMode === true || weapon?.system?.modes?.ion === true;
 }
 
 /**

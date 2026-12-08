@@ -27,7 +27,6 @@ import {
   callPreRollHook,
   callPostRollHook,
   RollHistory,
-  TalentBonusCache,
   showRollModifiersDialog,
   rollConcealmentCheck
 } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
@@ -37,8 +36,8 @@ import {
   showFullAttackDialog,
   generateFullAttackCard
 } from "/systems/foundryvtt-swse/scripts/combat/multi-attack.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core.js";
+import { registerCommandRoller } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
@@ -83,7 +82,7 @@ function getWeaponDamageType(weapon) {
 }
 
 function hasFightingDefensivelyEffect(actor) {
-  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.swse?.combatAction === 'fighting-defensively');
+  return Array.from(actor?.effects ?? []).some(effect => effect?.flags?.['foundryvtt-swse']?.combatAction === 'fighting-defensively');
 }
 
 function getFightingDefensivelyAttackPenalty(actor, options = {}) {
@@ -928,12 +927,8 @@ export class SWSERoll {
         ...options, formula, weaponId: weapon.id, isHit: targetResults.length ? targetResults.some((t) => t.isHit) : null, target: context.targets?.[0] ?? null
       });
 
-      const message = await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: html,
-        rolls: [roll],
-        flags: { swse: { attackRoll: true, weaponId: weapon.id, attackRerollOptions } }
-      });
+      const message = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll],
+        flags: { 'foundryvtt-swse': { attackRoll: true, weaponId: weapon.id, attackRerollOptions } } });
 
       const result = {
         success: true,
@@ -1502,7 +1497,7 @@ export class SWSERoll {
           roll,
           actor,
           flavor: `${abilityLabel} Check`,
-          flags: { swse: { rollType: 'ability', abilityKey } },
+          flags: { 'foundryvtt-swse': { rollType: 'ability', abilityKey } },
           rollMode: modifiers.rollMode || options.rollMode || null,
           context: {
             ...options,
@@ -1614,11 +1609,7 @@ export class SWSERoll {
         </div>
       `;
 
-      const msg = await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: html,
-        rolls: [roll]
-      });
+      const msg = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll] });
 
       result.message = msg;
 
@@ -1707,11 +1698,7 @@ if (!callPreRollHook(ROLL_HOOKS.PRE_INITIATIVE, context)) {
         </div>
       `;
 
-      const msg = await createChatMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        content: html,
-        rolls: [roll]
-      });
+      const msg = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll] });
 
       result.message = msg;
 
@@ -2061,7 +2048,7 @@ if (!callPreRollHook(ROLL_HOOKS.PRE_INITIATIVE, context)) {
         roll,
         actor,
         flavor: `${power.name} — Use the Force`,
-        flags: { swse: { rollType: 'force', forcePowerId: power.id } },
+        flags: { 'foundryvtt-swse': { rollType: 'force', forcePowerId: power.id } },
         context: {
           type: 'force',
           label: power.name,
@@ -2114,6 +2101,10 @@ if (!callPreRollHook(ROLL_HOOKS.PRE_INITIATIVE, context)) {
 
 // Expose globally for macros
 window.SWSERoll = SWSERoll;
+
+// /swse roll ability: the command layer imports no roll module, so the roll owner binds its own runner. The pre-roll dialog is forced on;
+// rollAbility returns null for a cancelled dialog (a failure also returns null, after warning the user).
+registerCommandRoller('ability', async (actor, key) => ({ cancelled: (await SWSERoll.rollAbility(actor, key, { showDialog: true })) === null }));
 
 // Export roll history and config for external use
 export { RollHistory, ROLL_HOOKS };

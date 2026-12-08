@@ -24,7 +24,7 @@ const classItem=(name,level, extra={})=>({
 const actor=(classes=[],destiny=true,dp=0,max=0)=>({
   items:classes,
   system:{destiny:{hasDestiny:destiny},destinyPoints:{value:dp,max}},
-  flags:{swse:{}}
+  flags:{'foundryvtt-swse':{}}
 });
 const manifest=(classLevel=1,characterLevel=13,className='Force Disciple')=>({
   kind:'swse-level-up-entitlement-manifest',
@@ -102,7 +102,7 @@ test('Prophet awards exactly two TOTAL Destiny Points for a valid Force Disciple
   assert.equal(plan.grant,2);
   assert.equal(plan.updates['system.destinyPoints.value'],5);
   assert.equal(plan.updates['system.destinyPoints.max'],9);
-  assert.equal(plan.updates['flags.swse.forceDiscipleProphetAwards']['2'].visionRequested,false);
+  assert.equal(plan.updates['flags.foundryvtt-swse.forceDiscipleProphetAwards']['2'].visionRequested,false);
   assert.equal(a.system.destinyPoints.value,3,'pure plan must not mutate');
   assert.equal(planForceDiscipleProphetAward({actor:a,manifest:manifest(2,14),visionRequested:true}).grant,1);
 });
@@ -113,16 +113,16 @@ test('immediate prophetic vision sacrifices extra DP and records GM-adjudicated 
   assert.equal(plan.allowed,true);
   assert.equal(plan.grant,1);
   assert.equal(plan.visionPendingGm,true);
-  assert.equal(plan.updates['flags.swse.forceDiscipleProphetAwards']['1'].pendingGmVision,true);
+  assert.equal(plan.updates['flags.foundryvtt-swse.forceDiscipleProphetAwards']['1'].pendingGmVision,true);
 });
 
 test('Prophet fails closed for missing Destiny, forged event, duplicate and post-level-up repeat',()=>{
   const a=actor([classItem('Force Disciple',1)],true,2,2);
   const m=manifest(2,14);
   assert.equal(planForceDiscipleProphetAward({actor:a,manifest:m}).allowed,true);
-  a.flags.swse.forceDiscipleProphetAwards={'2':{grant:2}};
+  a.flags['foundryvtt-swse'].forceDiscipleProphetAwards={'2':{grant:2}};
   assert.equal(planForceDiscipleProphetAward({actor:a,manifest:m}).reason,'already-awarded');
-  a.flags.swse.forceDiscipleProphetAwards={};
+  a.flags['foundryvtt-swse'].forceDiscipleProphetAwards={};
   assert.equal(planForceDiscipleProphetAward({actor:a,manifest:manifest(3,14)}).reason,'class-level-not-pending');
   assert.equal(planForceDiscipleProphetAward({actor:a,manifest:manifest(2,14,'Jedi Knight')}).allowed,false);
   assert.equal(planForceDiscipleProphetAward({actor:actor([classItem('Force Disciple',1)],false),manifest:m}).reason,'actor-has-no-destiny');
@@ -135,7 +135,7 @@ test('Prophet fails closed for missing Destiny, forged event, duplicate and post
 
 test('production level-up economy consumes entitlement manifest and commits Prophet in one plan',()=>{
   const economy=read('scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js');
-  assert.match(economy,/planSet\['flags\.swse\.levelUpEntitlementManifest'\]/);
+  assert.match(economy,/planSet\['flags\.foundryvtt-swse\.levelUpEntitlementManifest'\]/);
   assert.match(economy,/planForceDiscipleProphetAward\(/);
   assert.match(economy,/if \(prophet\.allowed\) Object\.assign\(set, prophet\.updates\)/);
   assert.doesNotMatch(economy,/ActorEngine\.(?:updateActor|apply)\(/,'builder must remain pure');

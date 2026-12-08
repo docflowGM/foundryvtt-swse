@@ -246,7 +246,7 @@ test('B1: the shell delegates to the lifecycle (materialize -> flush -> dispatch
 // ===========================================================================
 const statblockNpc = (extra = {}) => makeNpc({
   system: { level: 5, hp: { value: 33, max: 33 }, npcProfile: { sourceAuthority: 'statblock', ...(extra.profile || {}) }, ...(extra.system || {}) },
-  flags: { swse: { import: { raw: { hp: 33 } } } },
+  flags: { 'foundryvtt-swse': { import: { raw: { hp: 33 } } } },
   items: extra.items || [],
 });
 
@@ -298,7 +298,7 @@ test('B2: dependents and blank drafts are not caught by the statblock guard', ()
 
 test('B2: the finalizer independently refuses a statblock NPC (defense in depth behind launchProgression)', async () => {
   const world = makeWorld();
-  const actor = makeNpc({ system: { level: 5, hp: { value: 33, max: 33 }, npcProfile: { sourceAuthority: 'statblock', kind: 'nonheroic' } }, flags: { swse: { import: { raw: { hp: 33 } } } } }, { world });
+  const actor = makeNpc({ system: { level: 5, hp: { value: 33, max: 33 }, npcProfile: { sourceAuthority: 'statblock', kind: 'nonheroic' } }, flags: { 'foundryvtt-swse': { import: { raw: { hp: 33 } } } } }, { world });
   const session = new ProgressionSession({ actor, mode: 'levelup', subtype: 'nonheroic' });
   const engine = planEngine();
   const res = await withEngine(engine, () => ProgressionFinalizer.finalize({ mode: 'levelup', actor, progressionSession: session, sessionId: 's' }, actor));
@@ -328,7 +328,7 @@ async function convertedNpcFixture() {
       bab: 4, attacks: [{ name: 'Blaster Rifle', bonus: 6 }],
       npcProfile: { kind: 'heroic', legalProfile: 'heroic', mode: 'play', sourceAuthority: 'statblock' },
     },
-    flags: { swse: { import: { raw: { hp: 33 } } } },
+    flags: { 'foundryvtt-swse': { import: { raw: { hp: 33 } } } },
     items: [classItem('Soldier', 2)],
   }, { world });
   return { world, actor };
@@ -411,7 +411,7 @@ test('B3: cancelling or failing a conversion leaves authority untouched (authori
 
   // Real finalize on a statblock NPC with a FAILING plan: authority unchanged.
   const world = makeWorld();
-  const actor = makeNpc({ system: { level: 2, hp: { value: 33, max: 33 }, npcProfile: { kind: 'heroic', mode: 'play', sourceAuthority: 'statblock' } }, flags: { swse: { import: { raw: { hp: 33 } } } }, items: [classItem('Soldier', 2)] }, { world });
+  const actor = makeNpc({ system: { level: 2, hp: { value: 33, max: 33 }, npcProfile: { kind: 'heroic', mode: 'play', sourceAuthority: 'statblock' } }, flags: { 'foundryvtt-swse': { import: { raw: { hp: 33 } } } }, items: [classItem('Soldier', 2)] }, { world });
   const origin = await SnapshotManager.createSnapshot(actor, 'origin', { kind: STATBLOCK_ORIGIN_KIND });
   const session = new ProgressionSession({ actor, mode: 'levelup', subtype: 'heroic', statblockConversion: { target: 'heroic', originSnapshot: origin.timestamp } });
   const res = await withEngine({ async applyMutationPlan() { throw new Error('boom'); }, async updateActor() {} }, () => ProgressionFinalizer.finalize({ mode: 'levelup', actor, progressionSession: session, sessionId: 's' }, actor));
@@ -597,7 +597,7 @@ test('F1: the real finalize() also refuses the classless statblock NPC', async (
 // --- 2. finalizeSingleStep() enforces the same policy ---------------------------------------
 test('F2: finalizeSingleStep refuses statblock-controlled NPCs and never reaches the engine', async () => {
   const world = makeWorld();
-  const imported = makeNpc({ system: { level: 3, hp: { value: 20, max: 20 }, npcProfile: { sourceAuthority: 'statblock' } }, flags: { swse: { import: { raw: { hp: 20 } } } } }, { world });
+  const imported = makeNpc({ system: { level: 3, hp: { value: 20, max: 20 }, npcProfile: { sourceAuthority: 'statblock' } }, flags: { 'foundryvtt-swse': { import: { raw: { hp: 20 } } } } }, { world });
   const classless = makeNpc({ system: { level: 0, npcProfile: { sourceAuthority: 'statblock' } } }, { world });
   for (const actor of [imported, classless]) {
     for (const domain of ['feats', 'talents', 'forcePowers', 'skills']) {
@@ -616,7 +616,7 @@ test('F2: finalizeSingleStep refuses statblock-controlled NPCs and never reaches
 
 test('F2: a conversion token does NOT authorize single-step; single-step works after the NPC has converted; dependents/non-guarded unaffected', async () => {
   const world = makeWorld();
-  const actor = makeNpc({ system: { level: 3, hp: { value: 20, max: 20 }, npcProfile: { sourceAuthority: 'statblock' } }, flags: { swse: { import: { raw: { hp: 20 } } } } }, { world });
+  const actor = makeNpc({ system: { level: 3, hp: { value: 20, max: 20 }, npcProfile: { sourceAuthority: 'statblock' } }, flags: { 'foundryvtt-swse': { import: { raw: { hp: 20 } } } } }, { world });
   const origin = await SnapshotManager.createSnapshot(actor, 'origin', { kind: STATBLOCK_ORIGIN_KIND });
   const tokenSession = new ProgressionSession({ actor, mode: 'levelup', subtype: 'heroic', statblockConversion: { target: 'heroic', originSnapshot: origin.timestamp } });
 
@@ -816,7 +816,7 @@ test('G3: legacy / alternate statblock declarations are recognized by the guard 
     'system.useProgression = false': { system: { level: 0, useProgression: false } },
     'npcProfile.importMode = statblock': { system: { level: 0, npcProfile: { importMode: 'statblock' } } },
     'flags.foundryvtt-swse.npcLevelUp.mode = statblock': { system: { level: 0 }, flags: { 'foundryvtt-swse': { npcLevelUp: { mode: 'statblock' } } } },
-    'flags.swse.npcLevelUp.mode = statblock (legacy namespace)': { system: { level: 0 }, flags: { swse: { npcLevelUp: { mode: 'statblock' } } } },
+    'flags.foundryvtt-swse.npcLevelUp.mode = statblock (legacy namespace)': { system: { level: 0 }, flags: { 'foundryvtt-swse': { npcLevelUp: { mode: 'statblock' } } } },
   };
   for (const [label, data] of Object.entries(shapes)) {
     const actor = makeNpc(data);
@@ -837,7 +837,7 @@ test('G3 controls: progression-declaring legacy inputs and genuinely blank NPCs 
     { system: { level: 0, npcMode: 'progression' } },
     { system: { level: 0, useProgression: true } },
     { system: { level: 0 }, flags: { 'foundryvtt-swse': { npcLevelUp: { mode: 'progression' } } } },
-    { system: { level: 0 }, flags: { swse: { npcLevelUp: { mode: 'progression' } } } },
+    { system: { level: 0 }, flags: { 'foundryvtt-swse': { npcLevelUp: { mode: 'progression' } } } },
     { system: { level: 0 } },                                   // genuinely blank, nothing declared
   ];
   for (const data of progressionShapes) {
@@ -858,7 +858,7 @@ test('G3: an explicit-mode refactor did not change canonical mode inference for 
     [{ system: { npcMode: 'hybrid' } }, 'hybrid'],
     [{ system: { useProgression: true } }, 'progression'],
     [{ system: { useProgression: false } }, 'play'],
-    [{ system: {}, flags: { swse: { npcLevelUp: { mode: 'owner-sync' } } } }, 'owner-sync'],
+    [{ system: {}, flags: { 'foundryvtt-swse': { npcLevelUp: { mode: 'owner-sync' } } } }, 'owner-sync'],
     [{ system: {}, items: [classItem('Soldier', 2)] }, 'progression'],
     [{ system: {} }, 'play'],
   ];

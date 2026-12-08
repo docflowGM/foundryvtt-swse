@@ -20,7 +20,7 @@ const { RollEngine } = await import('../scripts/engine/roll-engine.js');
 const { SWSEChat } = await import('../scripts/chat/swse-chat.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const keyOf = d => d.flags.swse.canonicalPublication.sourceEntryKey;
+const keyOf = d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
 const ARC = 'sotg-incom-subpro-arc-170-starfighter';          // Starships of the Galaxy p. 61: its group evidence prints payloadCount 6
 
 class Items extends Map {
@@ -39,22 +39,22 @@ let seq = 0;
  */
 function launcherDoc({ launchers = 1 } = {}) {
   const d = structuredClone(docs.find(x => keyOf(x) === ARC));
-  const src = d.flags.swse.universalVehicleSource.source;
+  const src = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = src.armament.firingGroups.find(x => x.label === 'proton torpedoes');
   g.specialNotes = g.specialNotes.replace('"hardwareCount":"SOURCE_SILENT_CONFIRMED"', `"hardwareCount":${launchers}`);
-  d.flags.swse.universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
+  d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
   return d;
 }
 function ship(doc = launcherDoc(), id = 'veh1') {
   const v = Object.assign(structuredClone(doc), { id, isOwner: true, items: new Items(), getActiveTokens: () => [token(0, 0)], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
-  const record = v.flags.swse.universalVehicleSource.source;
+  const record = v.flags['foundryvtt-swse'].universalVehicleSource.source;
   for (const g of assessStockWeaponGroups(record).groups) for (const mode of executableModesOf(g)) {
     const iid = 'i' + (++seq); v.items.set(iid, { id: iid, ...structuredClone(buildStockWeaponItemData(record, g, mode)), actor: v });
   }
   return v;
 }
-const itemNamed = (v, name) => [...v.items.values()].find(i => i.flags?.swse?.vehicleStockWeapon && i.name === name);
+const itemNamed = (v, name) => [...v.items.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon && i.name === name);
 const vtarget = (reflex = 15, id = 'tgt') => ({ id, type: 'vehicle', items: [], system: { size: 'medium', defenses: { reflex: { total: reflex } } }, getActiveTokens: () => [token(300, 0)] });
 const log = [];
 globalThis.ui = { notifications: { warn: m => log.push(String(m)), error: m => log.push('ERR ' + m), info() {} } };
@@ -74,7 +74,7 @@ async function withD20(d20, fn) {
   try { return await fn(); } finally { RollEngine.safeRoll = r0; }
 }
 const shoot = (v, w, d20, { reflex = 15, aim = false, followUp = null, target = vtarget(reflex) } = {}) => withD20(d20, async () => { log.length = 0; return rollAttack(v, w, { abstractCrewQuality: 'normal', target, ...(aim ? { aim: true } : {}), ...(followUp ? { guidedFollowUp: followUp } : {}) }); });
-const ledgerOf = w => w.flags.swse.vehicleAmmo;
+const ledgerOf = w => w.flags['foundryvtt-swse'].vehicleAmmo;
 const conserved = l => l.loaded + l.reserve + l.expended === l.payload;
 const withCombat = (actors, round, fn) => { const prev = globalThis.game.combat; globalThis.game.combat = { id: 'c1', round, combatants: { contents: actors.map(a => ({ actor: a })) } }; return Promise.resolve(fn()).finally(() => { globalThis.game.combat = prev; }); };
 
@@ -155,7 +155,7 @@ test('PROJECTILE (pure): Reflex 30 / 10 HP / -5; created only by an AIMED, GUIDE
 // The gate and the corpus
 // =====================================================================================================================
 test('CORPUS: 169 finite-ammunition groups; 2 have a COMPLETE source-established family (and run); 64 have payload + launcher but no printed launcher count (GM allocation); the rest lack more', () => {
-  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
+  const all = docs.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups.map(g => ({ key: keyOf(d), g })));
   const ammo = all.filter(x => x.g.reasons.includes('STOCK_AMMUNITION_LIMITED_UNTRACKED') || x.g.ammunition);
   assert.equal(ammo.length, 169);
   assert.deepEqual(ammo.filter(x => x.g.ammunition).map(x => [x.key, x.g.ammunition.launchers, x.g.ammunition.allocation]).sort(),
@@ -168,7 +168,7 @@ test('CORPUS: 169 finite-ammunition groups; 2 have a COMPLETE source-established
 
 test('FIXTURE: the synthetic ship has a COMPLETE launcher family and arms one Item whose ledger starts loaded 3 / reserve 3', () => {
   const doc = launcherDoc();
-  const t = assessStockWeaponGroups(doc.flags.swse.universalVehicleSource.source).groups.find(g => g.label === 'proton torpedoes');
+  const t = assessStockWeaponGroups(doc.flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(g => g.label === 'proton torpedoes');
   assert.equal(t.executable, true, t.reasons.join(','));
   assert.deepEqual([t.ammunition.payload, t.ammunition.capacity, t.ammunition.allocation, t.area.squares], [6, 3, 'single-launcher-verified', 4]);
   const v = ship(doc); const w = itemNamed(v, 'proton torpedoes');
@@ -177,16 +177,16 @@ test('FIXTURE: the synthetic ship has a COMPLETE launcher family and arms one It
   assert.equal(a.ammunition.guided, true);
   assert.deepEqual([ledgerOf(w).loaded, ledgerOf(w).reserve, ledgerOf(w).expended], [3, 3, 0]);
   // two launchers would not be a verified single launcher: refused again
-  assert.equal(assessStockWeaponGroups(launcherDoc({ launchers: 2 }).flags.swse.universalVehicleSource.source).groups.find(g => g.label === 'proton torpedoes').executable, false);
+  assert.equal(assessStockWeaponGroups(launcherDoc({ launchers: 2 }).flags['foundryvtt-swse'].universalVehicleSource.source).groups.find(g => g.label === 'proton torpedoes').executable, false);
   // Item sync: the Item is stable, and replacing a stale Item carries the SPENT ledger over (a resync cannot refill a launcher)
-  const rec = doc.flags.swse.universalVehicleSource.source;
+  const rec = doc.flags['foundryvtt-swse'].universalVehicleSource.source;
   const spent = L.planLaunch(ledgerOf(w), { attackId: 'old' }).ledger;
-  const stale = { id: 'stale', name: 'edited name', system: structuredClone(w.system), flags: structuredClone(w.flags) }; stale.flags.swse.vehicleAmmo = spent;
+  const stale = { id: 'stale', name: 'edited name', system: structuredClone(w.system), flags: structuredClone(w.flags) }; stale.flags['foundryvtt-swse'].vehicleAmmo = spent;
   const plan = planStockWeaponItemSync({ items: [stale], record: rec });
   assert.equal(plan.deleteIds.length, 1);
   const replacement = plan.create.find(d => d.name === 'proton torpedoes');
-  assert.deepEqual([replacement.flags.swse.vehicleAmmo.loaded, replacement.flags.swse.vehicleAmmo.expended], [2, 1], 'the replacement keeps the spent ledger');
-  assert.deepEqual(planStockWeaponItemSync({ items: [], record: rec }).create.find(d => d.name === 'proton torpedoes').flags.swse.vehicleAmmo.loaded, 3, 'a brand-new Item starts loaded');
+  assert.deepEqual([replacement.flags['foundryvtt-swse'].vehicleAmmo.loaded, replacement.flags['foundryvtt-swse'].vehicleAmmo.expended], [2, 1], 'the replacement keeps the spent ledger');
+  assert.deepEqual(planStockWeaponItemSync({ items: [], record: rec }).create.find(d => d.name === 'proton torpedoes').flags['foundryvtt-swse'].vehicleAmmo.loaded, 3, 'a brand-new Item starts loaded');
 });
 
 // =====================================================================================================================
@@ -223,11 +223,11 @@ test('REFUSED / FAILED attacks spend nothing: wrong scale, no permission, empty 
   RollEngine.safeRoll = r0;
   assert.deepEqual([ledgerOf(w).loaded, ledgerOf(w).expended, conserved(ledgerOf(w))], [3, 0, true], 'the failed attack cost nothing');
   // a hand-edited ledger is refused, not trusted
-  w.flags.swse.vehicleAmmo.loaded = 99;
+  w.flags['foundryvtt-swse'].vehicleAmmo.loaded = 99;
   assert.equal(await shoot(v, w, 15), null); assert.match(log.join('|'), /AMMO_LEDGER_INVALID/);
-  w.flags.swse.vehicleAmmo = structuredClone(before);
+  w.flags['foundryvtt-swse'].vehicleAmmo = structuredClone(before);
   // a ledger that is gone is rebuilt from the source (a full launcher, never an unlimited one)
-  delete w.flags.swse.vehicleAmmo;
+  delete w.flags['foundryvtt-swse'].vehicleAmmo;
   const ok = await shoot(v, w, 15); assert.ok(ok);
   assert.deepEqual([ledgerOf(w).loaded, ledgerOf(w).payload], [2, 6]);
 });
@@ -253,7 +253,7 @@ test('LOCK-ON: an aimed launch that misses leaves ONE projectile; its follow-up 
   assert.deepEqual([ledgerOf(w).loaded, ledgerOf(w).expended], [2, 1], 'the launch cost one unit');
   assert.equal(VehicleProjectileService.awaiting(v).length, 1);
   // out of combat there is no turn structure: the follow-up may be made; with a combat it must be a later round
-  const early = await withCombat([v, vtarget()], 1, async () => { v.flags.swse.guidedProjectiles[proj.id].createdRound = 1; v.flags.swse.guidedProjectiles[proj.id].createdCombatId = 'c1'; return shoot(v, w, 20, { followUp: proj.id }); });
+  const early = await withCombat([v, vtarget()], 1, async () => { v.flags['foundryvtt-swse'].guidedProjectiles[proj.id].createdRound = 1; v.flags['foundryvtt-swse'].guidedProjectiles[proj.id].createdCombatId = 'c1'; return shoot(v, w, 20, { followUp: proj.id }); });
   assert.equal(early, null); assert.match(log.join('|'), /PROJECTILE_FOLLOW_UP_NOT_DUE/);
   assert.equal(VehicleProjectileService.awaiting(v).length, 1, 'a refused follow-up does not consume the projectile');
   // wrong target
@@ -296,7 +296,7 @@ test('GM ALLOCATION: a launcher whose count the source does not verify fires onl
   assert.equal(itemNamed(v, 'proton torpedoes'), undefined, 'the gate does not arm an uncertified allocation');
   // the pending family can still be certified on an Item a GM places (service-level): launchers 2, loaded 6 (2 x 3) -> reserve 0
   const family = L.resolveLauncherFamily({ label: 'proton torpedoes', evidence: { payloadCount: 6, hardwareCount: 2 } }).family;
-  const fake = { id: 'iX', name: 'proton torpedoes', flags: { swse: {} }, actor: null };
+  const fake = { id: 'iX', name: 'proton torpedoes', flags: { 'foundryvtt-swse': {} }, actor: null };
   const vv = { id: 'vv', items: new Items() }; fake.actor = vv; vv.items.set('iX', fake);
   const svc = await import('../scripts/engine/vehicles/vehicle-ammunition-service.js');
   const realFamily = svc.VehicleAmmunitionService.familyOf; svc.VehicleAmmunitionService.familyOf = () => family;
@@ -304,9 +304,9 @@ test('GM ALLOCATION: a launcher whose count the source does not verify fires onl
     assert.equal((await svc.VehicleAmmunitionService.ensureLedger(vv, fake)).reason, L.AMMO_REASONS.LEDGER_MISSING, 'no allocation, no firing');
     assert.equal((await svc.VehicleAmmunitionService.gmCertifyAllocation(vv, fake, { launchers: 2, loaded: 6, user: { isGM: false } })).reason, L.AMMO_REASONS.GM_ONLY);
     const ok = await svc.VehicleAmmunitionService.gmCertifyAllocation(vv, fake, { launchers: 2, loaded: 6, user: { isGM: true, id: 'gm' } });
-    assert.deepEqual([ok.ok, fake.flags.swse.vehicleAmmo.loaded, fake.flags.swse.vehicleAmmo.reserve, fake.flags.swse.vehicleAmmo.allocation], [true, 6, 0, 'gm-certified']);
+    assert.deepEqual([ok.ok, fake.flags['foundryvtt-swse'].vehicleAmmo.loaded, fake.flags['foundryvtt-swse'].vehicleAmmo.reserve, fake.flags['foundryvtt-swse'].vehicleAmmo.allocation], [true, 6, 0, 'gm-certified']);
     assert.equal((await svc.VehicleAmmunitionService.gmCertifyAllocation(vv, fake, { launchers: 1, loaded: 3, user: { isGM: true } })).ok, false, 'an allocation is certified once');
     const s = await svc.VehicleAmmunitionService.spendLaunch(vv, fake, { attackId: 'z1', firedLaunchers: 2 });
-    assert.deepEqual([s.ok, fake.flags.swse.vehicleAmmo.loaded, fake.flags.swse.vehicleAmmo.expended], [true, 4, 2], 'two fire-linked launchers spend two units');
+    assert.deepEqual([s.ok, fake.flags['foundryvtt-swse'].vehicleAmmo.loaded, fake.flags['foundryvtt-swse'].vehicleAmmo.expended], [true, 4, 2], 'two fire-linked launchers spend two units');
   } finally { svc.VehicleAmmunitionService.familyOf = realFamily; }
 });

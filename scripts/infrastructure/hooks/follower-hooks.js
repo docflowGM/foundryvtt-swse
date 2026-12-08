@@ -1,8 +1,9 @@
-import { getFollowerTalentConfig } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js";
+import { getFollowerTalentConfig, decorateFollowerTalentEntry } from "/systems/foundryvtt-swse/scripts/engine/crew/follower-talent-config.js";
+import { TalentRegistry } from "/systems/foundryvtt-swse/scripts/registries/talent-registry.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { FollowerManager } from "/systems/foundryvtt-swse/scripts/apps/follower-manager.js";
 import { MinionManager } from "/systems/foundryvtt-swse/scripts/apps/minion-manager.js";
-import { runFollowerMutationTransaction } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js";
+import { runFollowerMutationTransaction } from "/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js";
 import { RECRUITING_TALENTS, followerCapLimit, canAddRecruitingSlot, evaluateFollowerCap, FOLLOWER_MAX_SETTING } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-house-rules.js";
 import { withFollowerSlotLock } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-lock.js";
 import { isFollowerSlotOccupied, resolveFollowerSlotActorId } from "/systems/foundryvtt-swse/scripts/domain/followers/follower-slot-occupancy.js";
@@ -17,7 +18,7 @@ function _clonePlain(value) {
  * PHASE 10: Recursive guards prevent cascading follower deletion loops
  *
  * Responsibilities:
- * - Maintain flags.swse.followerSlots based on follower-granting talents.
+ * - Maintain flags.foundryvtt-swse.followerSlots based on follower-granting talents.
  * - Never open pop-out windows or dialogs.
  * - Provenance-safe cleanup: on talent loss, remove only items granted by that talent.
  *
@@ -309,6 +310,8 @@ async function _reconcileFollowerSlotsLocked(actor) {
 }
 
 export function initializeFollowerHooks() {
+  registerFollowerLiveStateReconciliation();
+  TalentRegistry.registerEntryDecorator(decorateFollowerTalentEntry);
 
   Hooks.on('createItem', async (item, options, userId) => {
     if (game.user.id !== userId) return;
@@ -452,4 +455,90 @@ export function initializeFollowerHooks() {
       swseLogger?.debug?.(`FollowerHooks: owner level changed; followers may require recalculation.`);
     }
   });
+}
+
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+// PKG-E1 (F-PRG-001 / F-PAT-002): delayed, originating-client-only follower entitlement reconciliation after settled item mutation. Folded verbatim from the former
+// scripts/patches/follower-progression-live-state-hotfix.js; registered by initializeFollowerHooks() so it no longer depends on the patch init order.
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+const LIVE_STATE_REGISTERED = Symbol.for('swse.followerProgressionLiveState.registered.v1');
+const RECONCILE_QUEUES = new Map();
+
+function isFollowerOwner(actor) {
+  return actor?.type === 'character' || actor?.type === 'droid';
+}
+
+function resolveItemOwner(item) {
+  return item?.parent || item?.actor || null;
+}
+
+function queueFollowerReconciliation(actor, reason = 'unknown') {
+  if (!isFollowerOwner(actor)) return;
+  const actorId = actor.id;
+  const prior = RECONCILE_QUEUES.get(actorId);
+  if (prior) globalThis.clearTimeout(prior);
+
+  const timer = globalThis.setTimeout(async () => {
+    RECONCILE_QUEUES.delete(actorId);
+    const currentActor = game.actors?.get(actorId) || actor;
+    if (!currentActor) return;
+    try {
+      await reconcileFollowerSlotsForActor(currentActor);
+      await reconcileFollowerEnhancementsForActor(currentActor);
+      swseLogger.debug('[FollowerProgressionLiveState] Reconciled follower entitlement after settled item mutation', {
+        actor: currentActor.name,
+        reason,
+      });
+    } catch (err) {
+      swseLogger.warn('[FollowerProgressionLiveState] Delayed follower reconciliation failed', {
+        actor: currentActor.name,
+        reason,
+        error: err?.message || String(err),
+      });
+    }
+  }, 0);
+
+  RECONCILE_QUEUES.set(actorId, timer);
+}
+
+function registerDelayedSlotReconciliation() {
+  Hooks.on('createItem', (item, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return; // originating client only
+    const actor = resolveItemOwner(item);
+    if (item?.type !== 'talent' || !actor) return;
+    if (!getFollowerTalentConfig(item.name, item)) return;
+    queueFollowerReconciliation(actor, 'create-follower-talent');
+  });
+
+  Hooks.on('updateItem', (item, _changes, _options, userId) => {
+    if (userId !== undefined && userId !== game.user?.id) return; // originating client only
+    const actor = resolveItemOwner(item);
+    if (item?.type !== 'talent' || !actor) return;
+    if (!getFollowerTalentConfig(item.name, item)) return;
+    queueFollowerReconciliation(actor, 'update-follower-talent');
+  });
+
+  Hooks.on('swse:progression:completed', (data = {}) => {
+    if (isFollowerOwner(data.actor)) queueFollowerReconciliation(data.actor, 'progression-completed');
+  });
+
+  Hooks.on('renderApplicationV2', (application) => {
+    const actor = application?.actor || application?.document || null;
+    if (isFollowerOwner(actor)) queueFollowerReconciliation(actor, 'owner-sheet-render');
+  });
+
+  Hooks.once('ready', () => {
+    if (!game.user?.isGM) return;
+    for (const actor of game.actors || []) {
+      if (isFollowerOwner(actor)) queueFollowerReconciliation(actor, 'world-ready-repair');
+    }
+  });
+}
+
+export function registerFollowerLiveStateReconciliation() {
+  if (globalThis[LIVE_STATE_REGISTERED]) return;
+  registerDelayedSlotReconciliation();
+  Object.defineProperty(globalThis, LIVE_STATE_REGISTERED, { value: true });
+  swseLogger.log('[FollowerProgressionLiveState] Registered follower projection, language, and slot repairs');
 }

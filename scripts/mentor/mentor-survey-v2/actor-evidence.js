@@ -15,7 +15,7 @@ const slug = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 /** Canonical identity of an owned item: the repository's own canonical ids when present, otherwise a labelled slug. */
 export function canonicalIdOf(item) {
-  const swse = item?.flags?.swse ?? item?.flags?.['foundryvtt-swse'] ?? {};
+  const swse = item?.flags?.['foundryvtt-swse'] ?? item?.flags?.['foundryvtt-swse'] ?? {};
   const id = swse.canonicalFeat?.canonicalId ?? swse.canonicalTalent?.canonicalId ?? swse.canonicalId ?? swse.id ?? null;
   return id ? { canonicalId: String(id), certified: true } : { canonicalId: `name:${slug(item?.name)}`, certified: false };
 }

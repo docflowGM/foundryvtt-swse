@@ -4324,3 +4324,304 @@ Source: `docs/audits/architecture-census/rules-questions-for-register.md` (gener
 
 ### FP-RD-012 — progress (2026-11-28)
 The executor now supplies the attack source: when the target holds a Resist Force / Valor bonus matching the power's defense, it is added to the effective defense in the comparison (`tests/force-executor-defense-resolution.test.mjs`). Damage / effect application is still not driven by the comparison.
+
+
+## PZ-RD-001 … PZ-RD-008 — Pazaak match-lifecycle, ruleset-profile and card-policy questions (appended 2026-11-28; from the owner-supplied Pazaak reference and the repository comparison)
+
+Source for all entries: the owner-supplied "Pazaak — Complete Rules and Implementation Reference" (research dated 2026-11-28), which cites the KOTOR I manual (Mini Games: Pazaak, printed pp. 34-35), the KOTOR II manual (printed p. 31), the KOTOR II StrategyWiki page and a contemporary Obsidian developer post. The reference itself states that there is no single edition-independent Pazaak ruleset and that this minigame is not an official SWSE d20 subsystem. Current behaviour below was verified in `scripts/games/games/pazaak/*`.
+
+| Decision ID | Feature | Evidence (paraphrased) | Confirmed behavior | Unresolved question | Options (source-supported) | Implementation impact |
+| --- | --- | --- | --- | --- | --- | --- |
+| PZ-RD-001 | Who starts a set | KOTOR I: the human acts first every set. KOTOR II: the starter alternates by set number (manual-adjacent developer post, StrategyWiki). Legends prose sometimes says the set winner starts. | Current engine: a random high-card contest picks the first starter; the previous set's winner starts the next set; ties alternate. | Which starter policy the SWSE minigame uses. | (a) KOTOR I human-first; (b) KOTOR II alternate-by-set (ties consume a set slot); (c) keep the current contest + winner-starts as an explicit house profile. | `chooseNextFirstSeat`, `startNextSet`, the opening high-card contest. Not changed. |
+| PZ-RD-002 | Opening deal | Reference: the active player draws one card when their own turn begins; no pre-dealt opening cards. | Current engine: both players receive an opening main card, then the starter draws another on their turn. | Whether to keep the pre-deal. | (a) remove the pre-deal; (b) keep it as a house profile. Changes bust odds and the value of acting first. | `startNextSet` opening-card events. Not changed. |
+| PZ-RD-003 | Ruleset profiles | KOTOR I has no gold cards; KOTOR II has 1±2, Double, Tie Breaker, Flip 2&4, Flip 3&6. The reference recommends a KOTOR II default with a KOTOR I classic toggle (labelled a product recommendation, not canon). | One combined ruleset with every card; engine profile id `blackjack-20-repairable-bust`. | Whether to add edition profiles and which is default. | (a) KOTOR II default + KOTOR I classic; (b) single house ruleset. | Ruleset config, catalog filtering, lobby UI. Not changed. |
+| PZ-RD-004 | Duplicate side cards and card ownership (previously PZ-08) | Reference: duplicate card types are allowed when the player owns separate copies; the side deck is selected from an owned collection; the starter collection is two each of +1..+5 (KOTOR I). | `validateSideDeck` requires 10 distinct catalog ids; every catalog card is selectable by every player; there is no collection. | Whether to adopt card-instance ownership with duplicates, and how a collection is acquired (store, rewards, GM grant). | (a) owned instances + duplicates, acquisition through the existing Store/item authority; (b) keep unique catalog selection. | `validateSideDeck`, deck builder UI, a new collection source. Not changed. This remains the PZ-08 owner decision; the reference supports (a) but a recommendation in a research document is not a ruling. |
+| PZ-RD-005 | Tie Breaker when both players used one | The reference verifies only that a Tie Breaker wins a tied set when the opponent has stood; two competing Tie Breakers are unspecified. | Current engine: the later-played Tie Breaker wins; equal timing is a tie. | Precedence between two Tie Breakers. | (a) draw; (b) later played wins (current); (c) first played wins. | `comparePazaakSet`. Not changed; the current behaviour is a provisional implementation policy, not a verified rule. |
+| PZ-RD-006 | Flip card with no matching positive card | Reference: a Flip converts the owner's own positive matching cards; whether a Flip with no target may be played only to occupy a board slot is not established. Board slots count toward the nine-card win. | Current engine refuses the play ("Flip requires a matching positive table card"). | Whether an ineffective Flip is legal. | (a) legal (occupies a slot); (b) illegal (current). | `canPlayPazaakSideCard`. Not changed. |
+| PZ-RD-007 | Double: which card it targets after other effects | Reference: Double affects the last main-deck card dealt, not the board total; interaction with a later Flip/other mutation is unspecified. | Current engine doubles the last table card, which is normally the compulsory main draw. | Target identity when the table tail is not the latest main-deck card. | (a) latest main-deck card, stored explicitly; (b) last table card (current). | `applyPazaakSideCard` Double branch. Not changed. |
+| PZ-RD-008 | Force-sensitive AI sees the next main card | Not a Pazaak rule; a SWSE addition. | Current AI may inspect the next main-deck card and adjust its decision (`forceIntuition`). | Whether this informational advantage is allowed outside an explicit house rule. | (a) remove; (b) keep as a labelled house rule. | `pazaak-ai.js` (`context.nextMainCard`). Not changed. |
+
+For every entry: Recommended ruling: **none**. Status: `DEFERRED_RULES_REVIEW`. Decision authority: project owner. Resolution: (blank).
+
+### Applied from the published rule text on 2026-11-28 (not deferred)
+The following engine corrections follow directly from the printed rules the reference cites and the engine's own stated intent; they are recorded here so the owner can overrule them.
+1. A finalized bust loses the set immediately (KOTOR I/II manuals): the un-busted opponent wins without taking further turns. Previously the opponent kept playing and a double bust was scored as a tie.
+2. Nine cards on the board without busting win the set, checked before the exact-20 auto-stand (so a ninth card landing on 20 is also a full-board win). The reference lists "full board and 20 on the same action" as a low-confidence collision; the printed full-board rule does not carve out 20, so the rule text is applied.
+3. A full board records its real total instead of an invented 20.
+4. A locked side deck cannot be re-locked, and no lock is accepted after the match leaves setup.
+Evidence: `tests/pazaak-set-resolution-rules.test.mjs` (fails against the previous engine, 6/6; passes 60/60 after).
+
+### PZ-RD-002 — note (2026-11-28, second owner-supplied analysis)
+A second owner-supplied analysis re-stated the recommendation to remove the opening pre-deal (each player drawing once when their own first turn begins). It confirms the main-deck draw distribution (values 1-10, four copies each, finite shuffled 40-card deck, no negative or special cards in the main deck) is correct and should be kept. It is a recommendation, not a ruling; the decision stays `DEFERRED_RULES_REVIEW` until the owner states which option applies. UI wording check: the Pazaak table already offers only End Turn and Stand (no "Hit" button), so no relabelling is needed.
+
+## PZ-RD-009 — Main-deck exhaustion behaviour (appended 2026-11-28)
+
+| Field | Value |
+| --- | --- |
+| Decision ID | PZ-RD-009 |
+| Rules domain | Pazaak main deck |
+| Feature | What happens when the 40-card draw pile is empty |
+| Source | The Pazaak reference's own ledger: composition is verified, exhaustion/reshuffle timing is not (community reverse-engineering only). |
+| Confirmed behavior | A fresh shuffled 40-card deck is built at the start of every set (`buildPazaakMainDeck`). A draw removes the top card, so odds shift as cards are used. |
+| Current engine behaviour (verified) | `drawMainCard` on an EMPTY pile builds a brand-new shuffled 40-card deck, takes its top card and discards the other 39, so after exhaustion every draw is from a full deck (10% per value) rather than from a reshuffled remainder. Practically unreachable (two players, at most nine table cards each, per set). |
+| Unresolved question | The intended exhaustion policy. |
+| Options | (a) reshuffle the discard into a new draw pile; (b) build a fresh 40-card deck and keep it (rather than one card at a time); (c) keep the current behaviour. The reference supports none as verified. |
+| Recommended ruling | None. |
+| Implementation impact | `drawMainCard` in `pazaak-deck.js`. Not changed. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | (blank) |
+
+
+## Resolutions — Pazaak (project-owner rulings recorded 2026-11-29)
+The original questions above are preserved unchanged; their status is superseded by the rulings below. Decision authority: project owner (explicit written approval in session, 2026-11-29).
+
+| Decision ID | Ruling (owner) | Implemented in | Evidence |
+| --- | --- | --- | --- |
+| PZ-RD-002 — Opening deal | Remove the opening pre-deal for all matches. Each player receives their first main-deck card when their own turn begins. | `918ab8d7c` | `tests/pazaak-opening-sequence.test.mjs` (fails against the previous engine) |
+| PZ-RD-001 — Starting player | Alternate the starting player between sets regardless of the previous winner; a tied set counts when determining the next starter. | `918ab8d7c` | same test: set 1 won by the starter, set 2 started by the opponent; set 2 won by the opponent, set 3 started by the human; tie advances the starter |
+| Set 1 starter (added by the owner) | Solo PvE: the human starts. PvP: the starting seat is chosen at random with equal probability. No high-card contest. | `918ab8d7c` | same test: stubbed `Math.random` selects each seat; 600 real starts land near 50/50 |
+| PZ-RD-003 — Rules profiles | One KOTOR II-inspired ruleset for now; no separate profiles. | no code (nothing introduced) | — |
+| PZ-RD-009 — Deck exhaustion | An empty main deck is an invalid state under normal two-player rules. Do not silently generate a replacement deck or discard cards. Handle as an explicit error and investigate the inconsistency. Implemented separately. | `bfe1bd4af` | `tests/pazaak-deck-exhaustion.test.mjs` |
+
+Implementation notes (engineering, no new rules):
+- Removed `dealOpeningMainCardsForSet`, `determineOpeningFirstSeat` (the high-card contest), the `opening-main-card` / `opening-high-card` events, `comparePazaakInitiativeDraws` and the `openingDrawHistory` state. Set 1 emits a `starter-chosen` event stating the basis. `openingFirstSeatResolved` is kept as the "starter decided" flag.
+- PZ-RD-009: `drawMainCard` throws `PazaakDeckExhaustedError` (code `PAZAAK_DECK_EXHAUSTED`) on an empty pile; `drawPazaakMainCardForState` adds match context (set, active seat, table counts, discard count). `submitAction` returns `{ ok: false, code, error, context }`, logs to the console and shows an error notification. The working state is a clone that is never persisted on this path, so the stored session is exactly as it was.
+- Investigation of how the state could arise: a set rebuilds a full 40-card deck, each player holds at most nine table cards, so at most 18 draws occur per set and a valid match cannot reach 40. `tests/pazaak-deck-exhaustion.test.mjs` also asserts, through real play, that (cards left in the deck) + (main-deck cards on both tables) = 40 within every set. Reaching an empty deck therefore requires a corrupted or hand-edited session; no code path in the engine produces one. The error reports the context needed to trace such a session.
+
+Still `DEFERRED_RULES_REVIEW` (unchanged by these rulings): PZ-RD-004 (duplicate cards / ownership, PZ-08), PZ-RD-005 (two Tie Breakers), PZ-RD-006 (Flip with no target), PZ-RD-007 (Double target identity), PZ-RD-008 (Force-sensitive AI next-card peek).
+
+
+## HIN-RD-001 … HIN-RD-008 — Hintaro dice faces, ranking exactness and policy questions (appended 2026-11-29; from the owner-supplied Hintaro audit)
+
+Source for all entries: the owner-supplied "Hintaro — Published Rules, Dice Mathematics, and SWSE Foundry V13 Audit" (2026-11-28), which cites Fantasy Flight Games, *Star Wars: Edge of the Empire — Fly Casual* (2015), printed pp. 87-88, cross-checked by the audit against two physical-edition rule sheets. The audit states that Hintaro is an FFG Edge of the Empire game, not a Saga Edition rule, so the SWSE implementation is a cross-system adaptation and that the audit approves no change. The IDs HIN-RD-001..008 were checked against this register: no collision. Current behaviour below was verified in `scripts/games/games/hintaro/hintaro-rules.js` (read-only; nothing changed).
+
+| Decision ID | Feature | Evidence (paraphrased) | Confirmed behavior (current code) | Unresolved question | Options (source-supported) | Implementation impact |
+| --- | --- | --- | --- | --- | --- | --- |
+| HIN-RD-001 | Regular (player) die faces | Published model: two blank faces, Tukar, Tukar+Kulro, Kulro, Kulro+Kulro; each player rolls two such dice (0-4 symbols). | `REGULAR_FACES` is three Tukar and three Kulro; one die is produced by drawing two single symbols, so every player always has exactly four symbols (no blanks, no single or mixed faces). | Whether to adopt the printed six-face table. | (a) printed table; (b) keep the current adaptation as a labelled house rule. | `hintaro-rules.js` face table and `rollHintaroRegularDieSymbols`; AI reroll expectation (`hintaro-engine.js` ~376-396). Not changed. |
+| HIN-RD-002 | Special Hintaro die faces | Published model: two blank, two Hin, two Taro, no combined face. | `HINTARO_FACES` has one blank, two Hin, two Taro and one combined Hin/Taro face. | Whether to remove the combined face. | (a) printed table; (b) keep as a house rule. | `HINTARO_FACES`. Not changed. |
+| HIN-RD-003 | Ranked patterns are exact | The printed ranking table lists four results; any result not shown cannot win. | `evaluateHintaroRoll` ranks any remainder with `tukar >= 2` as Tukar Tukar and `kulro >= 2` as Kulro Kulro, so `T,T,K`, `T,K,K`, `T,T,T`, `T,T,T,T`, `K,K,K` all win. | Whether ranking uses exact final multisets only. | (a) exact multisets; (b) keep the permissive check as a house rule. | `evaluateHintaroRoll`. Not changed. |
+| HIN-RD-004 | Casino dealer | Casino hintaron is generally the house dealer. | `casino` mode still makes a participating seat the hintaron. | Whether a non-competing dealer entity is supported. | (a) add one; (b) keep the participating seat. | Engine seat model. Not changed. |
+| HIN-RD-005 | Wager policy details | The print rules fix no minimums, all-in handling or odd-credit split. | The engine has minimum bet/raise rules and carries an indivisible split remainder forward. | Whether to keep the current policy. | (a) keep and document; (b) choose another. | Engine betting and settlement. Not changed. |
+| HIN-RD-006 | Talent / feat interaction | In the FFG rules Hintaro rolls are not skill checks; one FFG ability is an explicit exception. Nothing transfers automatically to Saga Edition. | No talent or Force Point modifies Hintaro dice. | Whether any SWSE ability may affect Hintaro dice. | none source-supported. | none. |
+| HIN-RD-007 | Variants | The sources describe regional and simplified variants without a standard definition. | One symbolic ruleset only. | Whether variants are supported. | keep a single faithful ruleset first, variants only on request. | none. |
+| HIN-RD-008 | Persisted live sessions | Not addressed by the source. | Saved sessions hold dice rolled under the current tables. | How in-flight sessions are handled if HIN-RD-001..003 change. | (a) finish old sessions under the old rules (version-gated); (b) migrate; never silently re-roll saved hands. | Session state version / migration. Not changed. |
+
+Verified numerically (independent enumeration, 2026-11-29, no code changed): the audit's single-player pre-reroll tables reproduce exactly. Printed model: 216 cases, no rank 170 (78.70%), Kulro Kulro 32, Tukar Tukar 8, Quad Kulro 4, Tukar to Kulro 2. Current model: 96 cases, no rank 6 (6.25%), Tukar Tukar 42, Kulro Kulro 39, Tukar to Kulro 6, Quad Kulro 3. The two effects are separable: with the current dice but exact ranking, no rank would be 82.29%, so HIN-RD-001/002 and HIN-RD-003 can be ruled independently.
+
+Also recorded, not rules decisions: the audit's HIN-RULE-13 (a GM-controlled AI seat is checked at the reroll but not at the betting step) is the Hintaro counterpart of the Pazaak `gmControlled` question and waits on the same owner answer; HIN-RULE-16 (socket-request seat ownership proof) is an authorization review that needs the Holonet relay inspected.
+
+For every entry: Recommended ruling: **none**. Status: `DEFERRED_RULES_REVIEW`. Decision authority: project owner. Resolution: (blank).
+
+
+## CT-RD-001 — Numeric penalty at the Helpless step of the condition track (appended 2026-11-29; found while reviewing F-CMB-006)
+
+| Field | Value |
+| --- | --- |
+| Decision ID | CT-RD-001 |
+| Rules domain | Condition track |
+| Feature | The numeric penalty reported for condition step 5 (Helpless) |
+| Source | The shared table `scripts/utils/condition-track-penalty.js` (header comment: Normal 0, -1, -2, -5, -10; the bottom step is the Helpless/unconscious STATE with no numeric penalty, its action-state effects handled separately) and `base-actor.js` ("Official SWSE: Normal(0), -1(1), -2(2), -5(3), -10(4), Helpless(5)"). |
+| Confirmed behavior | Seven modules (defense calculator, base actor, combat utils, follower sheet parity, calc-conditions, schema adapters and, as of this change, the combat stats tooltip) read the shared table: step 5 = 0. |
+| Unresolved question | `ConditionEngine.#getConditionPenalty` keeps its own table where step 5 = -999 ("effectively infinite"). That value is returned as `penalty` by `ConditionEngine.calculateConditionStep` and surfaced by `HouseRuleConditionTrack.getTrackPenalties` as the attack / AC / ability penalty. `scripts/core/constants.js` also holds a `CONDITION_PENALTIES` map with `helpless: -10` (no consumer found). Which value is intended for Helpless in the condition-engine / house-rule path? |
+| Options | (a) 0 at Helpless everywhere (action state handled separately), matching the shared table; (b) keep -999 in the condition-engine path as a deliberate "cannot act" sentinel; (c) -10 as in the unused constants map. None is verified from a published source in the audit. |
+| Recommended ruling | None. |
+| Implementation impact | `ConditionEngine.#getConditionPenalty` and its `HouseRuleConditionTrack.getTrackPenalties` consumer. Not changed. |
+| Status | `DEFERRED_RULES_REVIEW` |
+| Decision authority | Project owner |
+| Resolution | (blank) |
+
+
+## Resolutions — Hintaro (project-owner approval recorded 2026-11-29)
+The original HIN-RD questions above are preserved unchanged; their status is superseded by this record. The owner approved "the Hintaro changes" proposed by the owner-supplied audit; this was applied to the three rules corrections the audit recommends. Decision authority: project owner.
+
+| Decision ID | Ruling applied | Implemented in | Evidence |
+| --- | --- | --- | --- |
+| HIN-RD-001 — Regular die faces | Adopt the printed six-face table: two blank, Tukar, Tukar+Kulro, Kulro, Kulro+Kulro (0-2 symbols per die); each die is ONE face, two dice per player. | `4e0dfac8f` | `tests/hintaro-rules-primary-source.test.mjs` |
+| HIN-RD-002 — Special die faces | Adopt the printed table: two blank, two Hin, two Taro; the combined Hin/Taro face is removed. | `4e0dfac8f` | same test |
+| HIN-RD-003 — Exact ranking | Rank by exact final multisets only (T,T,K,K / K,K,K,K / T,T / K,K); anything else is No Rank. | `4e0dfac8f` | same test, including the audit's 216-case oracle (no rank 170, Kulro Kulro 32, Tukar Tukar 8, Quad Kulro 4, Tukar to Kulro 2) |
+
+Implementation notes (engineering): the AI reroll expectation enumerates the six printed regular faces against the six special-die faces through the one rules evaluator (the invented four-face list is gone); blank dice display as "Blank" and still count as rolled; the player-facing rank help text now states exact patterns; the audit's "never silently re-roll saved hands" constraint holds (existing stored dice are never re-rolled and the evaluator reads any stored symbol set; only NEW rolls use the new faces and the corrected ranking applies when a round is evaluated).
+
+Interpretation to confirm (the approval did not address it explicitly): HIN-RD-008, in-flight saved sessions. I applied the audit's minimal constraint above and did NOT add a version-gated legacy-ranking path. A round that was mid-play at upgrade time is therefore evaluated by the corrected exact ranking over its stored dice. If you prefer to finish old sessions under the old permissive ranking, say so and I will add a version gate.
+
+Unchanged (the audit and the register entries say "keep current"): HIN-RD-004 casino dealer representation, HIN-RD-005 wager policy details, HIN-RD-006 no talent/Force Point effect on Hintaro dice, HIN-RD-007 single faithful ruleset (no variants). Their status stays `DEFERRED_RULES_REVIEW` only in the sense that no change was requested. Not addressed: the audit's HIN-RULE-05 (AI betting strategy), HIN-RULE-13 (GM-controlled AI at the betting step), HIN-RULE-16 (socket seat-ownership proof).
+
+
+## Sabacc — two-ruleset task (opened 2026-11-29)
+
+**Source-access blocker.** The ORSL v1.1 and WEG 1989 PDFs could not be fetched from this environment (HTTP 000, proxy). The owner-supplied audit paraphrases them, but a paraphrase is not a printed-page citation. Per CLAUDE.md, nothing below is implemented from memory, general lore, or another edition. Status of every item: `DEFERRED_RULES_REVIEW` (or source-blocked) until the owner supplies the page text or a ruling. Recommended ruling: none. Decision authority: Project owner. Resolution: (blank).
+
+| Decision ID | Domain | Unresolved question | Source-supported options | Implementation impact |
+| --- | --- | --- | --- | --- |
+| SAB-RD-001 | Sabacc / variant | Which profile ids and labels are canonical, and is the existing `corellian-spike-holopad-wagered` profile frozen as a legacy house profile? | Keep legacy as-is and add `corellian-spike-orsl-v1.1` and `traditional-weg-1989` (task statement) | Ruleset registry; the legacy id is preserved untouched. |
+| SAB-RD-002 | Sabacc / ORSL hand hierarchy and tiebreakers | Exact ORSL v1.1 hand chart, tiebreak order, jackpot eligibility — need printed pages | Not available without the PDF text | Corellian hand evaluator and showdown. |
+| SAB-RD-003 | Sabacc / WEG 76-card deck | Special cards (Idiot/Queen of Air and Darkness/Endurance/Balance/Demise/Moderation/Evil One/Star, etc.), shift timing, hand calls, sudden demise, jackpot | Not available without the PDF text | Whole `traditional-weg-1989` profile. |
+| SAB-RD-004 | Sabacc / discard pile vs Holopad market | Whether the legacy market house rule may coexist with a discard pile in the ORSL profile | Source-supported only | Corellian draw/discard flow. |
+| SAB-RD-005 | Sabacc / hand-size cap | Legacy cap of 5 (house rule) versus printed rules | Needs printed rule | Hand limits per profile. |
+| SAB-RD-006 | Sabacc / fold penalty and tie procedure | Printed procedure for folds and tied pots | Needs printed rule | Showdown and pot resolution. |
+| SAB-RD-007 | Sabacc / Gambler integration | Whether talents/Gambler features modify Sabacc | Needs owner ruling | None (no integration exists). |
+| SAB-RD-008 | Sabacc / finite deck exhaustion and spike conservation | What happens when the deck or spike-die supply runs out | Needs printed rule or ruling (SAB-CODE-003) | Draw and spike paths; not changed. |
+
+**Established and implemented without a rules decision** (engine defects, ruleset-independent; commit `94e6b6e16`): SAB-CODE-001 a stand no longer closes the card round before every live seat has acted; SAB-CODE-002 action order starts at the seat after the dealer and the dealer rotates each hand; SAB-CODE-004 the combined ante is all-or-nothing. Evidence: `tests/sabacc-turn-order.test.mjs` (failing against the previous engine).
+
+
+## Dejarik — rules decisions (opened 2026-11-29 from the owner-supplied Gameplay/AI/UX handoff)
+No published source gives one complete Dejarik ruleset; the repository's two modes are a house adaptation (`holopad-skirmish`) and a classic-inspired partial adaptation (`classic-holochess`). Nothing below is implemented or changed. Recommended ruling: none. Decision authority: Project owner. Status of each: `DEFERRED_RULES_REVIEW`. Resolution: (blank). Code observations marked "seen" were verified in `dejarik-engine.js`/`dejarik-rules.js` in this session; the rest are from the handoff and are not yet re-verified.
+
+| Decision ID | Question | Confirmed behaviour today | Implementation impact if ruled |
+| --- | --- | --- | --- |
+| DJ-RD-001 | Keep the 32-cell (4 rings x 8 rays, no centre) Skirmish board? | Board is 32 cells (handoff) | None if kept. |
+| DJ-RD-002 | Which published source/version, if any, does Classic follow, or is it labelled "Classic-Inspired Holopad Adaptation"? | Label `classic-holochess`; no certified source | Labels, help text. |
+| DJ-RD-003 | Classic board topology (e.g. 25-cell with centre) | Same 32-cell board as Skirmish (handoff) | Separate topology and renderer. |
+| DJ-RD-004 | Classic action economy (label says two-action) | Seen: `move` and `attack` both call `endTurn()` immediately in both modes | Turn state machine, AI search. |
+| DJ-RD-005 | Classic opposed-roll thresholds, equal-roll meaning, push/counter-push, blocked push | Margin-based lethal/push/counter (handoff) | Combat resolver, AI chance model. |
+| DJ-RD-006 | Classic stats/abilities attribution and mode isolation | Partly shared catalogue (handoff) | Piece catalogue. |
+| DJ-RD-007 | Draft: PvP second seat and solo-AI fairness | Seen: only the drafting seat may select; opponent team assigned by the engine (see also `DJ-PVP-DRAFT`) | Draft/deploy flow. |
+| DJ-RD-008 | Mutual elimination outcome (draw?) | Seen: `winnerSeatId` returns null with zero living pieces, `endTurn` then simply passes the turn, so no terminal state is reached | Outcome resolver. |
+| DJ-RD-009 | Stalemate/repetition/turn-limit/surrender | None defined | Terminal-state policy. |
+| DJ-RD-010 | LOS geometry and the no-immediate-retreat duration | Range uses shortest-path distance and a single chosen path (handoff) | Rules, AI, highlights. |
+
+**Engineering fix applied without a rules decision** (Dejarik AI loop, handoff T37): `processAi` ignored `applyAction`'s result. A rejected automated action is now not resubmitted; the AI falls back once to its own existing no-action response (`end-turn`), a GM-only `ai-fallback` event is recorded, and the loop stops if even that is refused. Evidence: `tests/dejarik-ai-rejected-action.test.mjs` (fails against the previous engine). Not changed: turn economy, combat, board, draft, drawn-match handling, AI search model, SVG/UX.
+
+
+## Holopad games — owner-supplied proposed decision package (received 2026-11-29; NOT YET APPROVED)
+The owner supplied a package of recommended rulings and wrote that they are "recommendations for your approval, not rulings issued on your behalf." No approval statement has been received, so every row below stays `DEFERRED_RULES_REVIEW`; nothing in it has been implemented. The original questions above are unchanged. Source claims in the package (ORSL v1.1 pp. 2 and 5; a later WEG-1989 reconstruction; Mike Kelly's Holochess rules) have not been read by this session (the hosts are blocked by the environment proxy), so they are SOURCE-unverified here; the package itself says the WEG reconstruction is not the 1989 original.
+
+| ID | Proposed ruling (as supplied) | Notes for the decision |
+| --- | --- | --- |
+| DJ-RD-008 | Mutual elimination ends the match in a draw; AI stops; Rematch enabled; no winner-dependent payout. | Listed as ready for approval. |
+| SAB-RD-001 | Approve `corellian-spike-orsl-v1.1` and `traditional-weg-1989`; freeze `corellian-spike-holopad-wagered` as legacy. | Ready for approval. |
+| SAB-RD-002 | Adopt ORSL p.2 rules and the p.5 hierarchy; printed tie procedure; zero-total Sabacc pot. | Needs the page text transcribed and certified before implementation. |
+| SAB-RD-003 | WEG 1989 as the Traditional target, developed from the later reconstruction; no certification until the original is checked. | Provisional only. |
+| SAB-RD-004 | No Holopad Market in the ORSL profile; keep it in the legacy profile. | |
+| SAB-RD-005 | Follow each printed ruleset's hand limits; Traditional must not inherit the 5-card cap. | The "Corellian reaches at most five cards" claim is unverified here. |
+| SAB-RD-006 | ORSL 10-credit fold penalty to the hand pot (table-configurable); Traditional uses its own fold/bomb-out penalties; printed tie resolution. | |
+| SAB-RD-007 | No Gambler/talent/Force Point effect on Sabacc. | |
+| SAB-RD-008 | Card conservation mandatory; no replacement deck; if no legal draw exists and no printed recycle rule applies, stop the hand safely and report; dice unlimited. | |
+| SAB-AI-010 | Remove biased simulated draws from `houseEdge`; keep `cheating` disabled until a GM-authorized mechanic is defined. | Ready for approval. |
+| Sabacc AI bluffing | Bluffing allowed in every fairness mode. | |
+| PZ-RD-004 | Duplicates via real side-card instances, limited by the player's collection; Practice may use a defined virtual collection. | |
+| PZ-RD-005 | Two Tie Breakers with equal totals: the set is a draw. | Package marks this a house interpretation, not verified canon. |
+| PZ-RD-006 | A Flip with no eligible card is legal, consumes the card and occupies a slot, with a warning first. | House interpretation. |
+| PZ-RD-007 | Double targets the most recently dealt main-deck card, stored explicitly. | |
+| PZ-RD-008 | Remove the Force-sensitive AI's next-card peek. | Ready for approval. |
+| Pazaak AI C-F | Approve direction; review each checkpoint before authorizing. GM-controlled = fully manual. Droids allowed, not Force-sensitive by default. Thinking delay optional, 300-700 ms, presentation-only. | |
+| HIN-RD-004 | Rotating participating hintaron by default; non-competing house dealer only as a labelled casino option. | |
+| HIN-RD-005 | Keep current minimum wager and remainder policy; all-in only where side pots settle correctly, otherwise disallow partial calls. | Requires side-pot work if all-in is kept. |
+| HIN-RD-006 | No talent/Force Point modifies Hintaro dice. | |
+| HIN-RD-007 | One ruleset only for now. | |
+| HIN-RD-008 | Version-gate: in-flight hands finish under the rules they started with; new sessions use the corrected rules; never re-roll saved results. | This replaces my earlier "no version gate" reading and needs explicit approval. |
+| DJ-RD-001 | Keep the 32-cell Skirmish board. | |
+| DJ-RD-002 | Classic = "Classic Holochess — Mike Kelly Adaptation", not marketed as canon. | |
+| DJ-RD-003 | Separate Classic board of 25 spaces (12 outer, 12 middle, 1 centre); new SVG authorized. | |
+| DJ-RD-004 | Classic: two consecutive actions of any mix, same or different pieces; Skirmish one action. | |
+| DJ-RD-005 | Classic margin rules: >= +7 kills, +1..+6 pushes, 0..-6 counter-push, <= -7 counter-kill. | The earlier Dejarik audit stated community versions disagree (5 vs 7); the owner should confirm this source's numbers. |
+| DJ-RD-006 | Classic uses the eight original creature ratings; Skirmish keeps its own profile; extra creatures Skirmish-only. | |
+| DJ-RD-007 | Skirmish PvP: each human drafts; Classic: random 4/4 split of the eight creatures; solo Skirmish AI picks a strategic legal team. | Replaces the earlier `DJ-PVP-DRAFT` question for Skirmish. |
+| DJ-RD-009 | Surrender; threefold repetition; no-progress draw after 20 full turns without damage/elimination; 100-turn hard limit (house rules). | |
+| DJ-RD-010 | Classic: published adjacency movement/attacks. Skirmish ranged attacks need a valid unobstructed line (no bent shortest path); no-immediate-backtrack for the same piece's next move only, Skirmish only. | |
+| Dejarik To-the-Death | Proposed addition: with one piece per side, both go to the centre and fight repeated contests until one survives. | New proposal, not previously registered. |
+| CT-RD-001 | Defer to a dedicated SWSE sourcebook review; do not block the games. | |
+
+Implementation policy proposed with the package: source-cited mechanics stay separate from explicit Holopad adaptations; every adopted ruling gets a deterministic regression test; offline test passes are not Foundry runtime certification.
+
+
+## Resolution record — owner approval received 2026-11-29 ("Approved")
+The owner approved the proposed package above as a whole (the package itself excepted WEG source certification). The original questions and the proposal table are preserved unchanged. Status per item as of this entry:
+- **Implemented** (commits `3ccd419f4`, `31957e8a1`, `8eca93bfd`, `62727638c`; offline tests `tests/pazaak-approved-rulings.test.mjs`, `tests/sabacc-ai-correctness.test.mjs`, `tests/dejarik-draw-outcome.test.mjs`, `tests/hintaro-rules-version-gating.test.mjs`): PZ-RD-005, PZ-RD-006, PZ-RD-007, PZ-RD-008; SAB-AI-010 and Sabacc bluffing in every fairness mode; DJ-RD-008; HIN-RD-008 (per-round rules version; the Hintaro AI still estimates with the current faces even for a saved version-1 round, a known minor limitation).
+- **Approved, no change needed** (matches current behaviour): HIN-RD-006, HIN-RD-007, DJ-RD-001, CT-RD-001 (deferred as proposed).
+- **Approved, implementation pending:** SAB-RD-001/002/004/005/006/007/008 (blocked only by SAB-RD-009..016 below), SAB-RD-003 (provisional, WEG original not verified), PZ-RD-004, Pazaak AI phases C-F (each checkpoint to be reviewed before it is authorized), HIN-RD-004/005, DJ-RD-002..007 and DJ-RD-009/010 plus the To-the-Death rule.
+- **New open points from the ORSL PDF**, now readable: SAB-RD-009..016 in `docs/games/sabacc-orsl-v1.1-rules-matrix.md`. SAB-RD-002's "adopt the p.5 hierarchy" is approved, but its reading (descending printed order, tie details) is not settled by the print; those mechanics stay `DEFERRED_RULES_REVIEW`.
+
+
+## Sabacc ORSL open points SAB-RD-009..016 — owner-supplied proposed rulings (received 2026-11-29; NOT YET APPROVED)
+The owner confirmed the committed ORSL matrix matches the PDF and supplied recommended rulings, stating they are "recommendations for your approval, not decisions I've recorded or authorized for implementation." No approval statement has been received, so all eight stay `DEFERRED_RULES_REVIEW` and the ORSL evaluator is not implemented.
+
+| ID | Proposed ruling (as supplied) | Notes |
+| --- | --- | --- |
+| SAB-RD-009 | The 16 named hands rank highest to lowest in printed order (left column top to bottom, then right); named-hand rank takes precedence over the general ranking. | The print does not state this is descending; the proposal says it is a reasonable interpretation, not source-certified. |
+| SAB-RD-010 | Use the hand's printed tiebreak first; where none is printed, apply the general ranking criteria; if still tied, the blind draw. | |
+| SAB-RD-011 | "highest + sum" = sum of positive-valued cards; "highest + card" = highest single positive card; "positive sum" = a positive signed total beats a negative one at equal distance from zero; "highest + num." provisionally = the greater number of positive cards. | The last item is an explicit house ruling, not established by the text; document as project-authorized and give it specific tests. Flagged by the owner as the ruling most likely to produce subtle wrong outcomes. |
+| SAB-RD-012 | Each tied player draws one unseen card from the remaining deck, revealed simultaneously; highest signed value wins; repeat while cards remain; if unresolved, split the pot equally, odd credit by dealer-relative turn order. | |
+| SAB-RD-013 | Ordinary trades use the public discard pile; folded hands and Spike-doubles replacements go to a separate non-purchasable Junk pile; no recycling into the deck during the hand. | |
+| SAB-RD-014 | Sabacc Pot only for a winning hand totalling exactly zero; Idiots' Array ineligible; a win by everyone else folding pays the ordinary Pot and the Sabacc Pot carries forward. | |
+| SAB-RD-015 | Page 2 "ORSL Rules" is the exclusive gameplay authority for `corellian-spike-orsl-v1.1`; the other three variants stay separate. | |
+| SAB-RD-016 | No all-in or side pots; a player unable to call must fold; reserve credits for the printed fold penalty; no negative balances; keep the approved safe-abort when the deck cannot complete a required operation. | |
+
+Also recorded as a standing technical issue (no ruling needed): the Hintaro AI estimated a saved version-1 round with current-rules dice. Resolved in the commit that adds `tests/hintaro-ai-stamped-version.test.mjs`: the observation carries the round's stamped rules version and every AI estimate uses that version's faces and ranking.
+
+
+## Resolution record — SAB-RD-009..016 approved by the project owner (2026-11-29: "I approve SAB-RD-009 through SAB-RD-016 using the latest recommendations")
+The original questions and the proposal tables above are preserved unchanged. The approved rulings (latest recommendations, including the revised SAB-RD-011 definitions and the revised SAB-RD-016 policy). Source ambiguities are recorded as OWNER-APPROVED INTERPRETATIONS or HOUSE RULES, not printed mechanics.
+
+| ID | Approved ruling | Nature |
+| --- | --- | --- |
+| SAB-RD-009 | The 16 named hands rank highest to lowest in printed order (left column top to bottom, then right column top to bottom); named-hand rank precedes the general ranking. | Owner-approved interpretation (the print does not state a direction). |
+| SAB-RD-010 | Apply the hand's printed tiebreak first; where none is printed, apply the general ranking criteria; if still tied, the blind draw. | Owner-approved procedure. |
+| SAB-RD-011 | "highest + sum" = greatest sum of positive-valued cards; "highest + card" = highest single positive-valued card; "positive sum" = a positive signed total beats a negative total at equal distance from zero; "highest + num." = greatest NUMBER of positive-valued cards. | Interpretations; "highest + num." is an explicit HOUSE RULE (not source-certified) and carries its own tests. |
+| SAB-RD-012 | Each tied player draws one unseen card from the remaining deck, revealed simultaneously; highest signed value wins; repeat while cards remain; if no resolution is possible, split the relevant pot equally, odd credits in dealer-relative turn order. | Owner-approved procedure. |
+| SAB-RD-013 | Ordinary trades use the public discard pile; folded hands and Spike-doubles replacements go to a separate non-purchasable Junk pile; no recycling into the deck during the hand. | Owner-approved interpretation. |
+| SAB-RD-014 | The Sabacc Pot is awarded only when the winning hand totals exactly zero; Idiots' Array is ineligible; a win because everyone else folded pays the ordinary Pot and the Sabacc Pot carries forward. | Owner-approved interpretation. |
+| SAB-RD-015 | Page 2, "ORSL Rules", is the exclusive gameplay authority for `corellian-spike-orsl-v1.1`; the other three variants in the PDF remain separate. | Owner-approved identity. |
+| SAB-RD-016 | No all-in or partial calls; the mandatory fold penalty is reserved before a bet that could leave a player unable to pay it is allowed; never a negative balance; an optional draw is rejected before any mutation if the deck cannot supply it; if a mandatory Spike redeal cannot be completed, the hand is voided and that hand's contributions are refunded while a Sabacc Pot carried from earlier completed hands is preserved. | Implementation policies, not PDF rules. |
+
+Implementing commits and tests are recorded below as they land.
+
+Implementing commit for SAB-RD-009..016: `c6a1e8f69` (engine, evaluator, registry, tests) plus the follow-up commit that adds the composer selector and ORSL action buttons. New engineering readings that need owner confirmation, SAB-RD-017..021, are listed in `docs/games/sabacc-orsl-v1.1-rules-matrix.md` (empty-discard purchase refused; Dual Power Coupling X/Y; fixed-size named hands; Spike Dice composition; composer default). Status of those five: `DEFERRED_RULES_REVIEW` (the implementation is conservative: nothing was invented for 017).
+
+
+
+## Implementation record — DJ-RD-009 and HIN-RD-005 (owner-approved package, 2026-11-29)
+- **DJ-RD-009 implemented** (surrender; threefold repetition; draw after 20 consecutive turns without damage or an elimination; 100-turn hard limit), tests `tests/dejarik-house-limits.test.mjs`, in `dejarik-engine.js`/view-model/template. Engineering readings that need owner confirmation (`DJ-RD-022`, `DEFERRED_RULES_REVIEW`): a "turn" is one player's turn (not a full round of both players); the 100-turn limit ends the match as a draw (the package names no outcome); a position is counted as identical when the same pieces occupy the same spaces with the same hit points and the same player is to move, and the repetition table restarts after any damage or elimination; surrender is available to either player at any time, not only on their own turn.
+- **HIN-RD-005 verified, no code change:** the Hintaro engine already refuses a call the player cannot cover (nothing is charged), so no all-in or side pot exists; the player may still drop and balances never go negative. Evidence: `tests/hintaro-no-partial-call.test.mjs`.
+
+- **DJ-RD-010 implemented for Skirmish** (owner-approved 2026-11-29): a ranged attack (distance > 1) needs a straight line (same ray or same ring), so a target reachable only along a bent shortest path can no longer be attacked from range; an occupied space on the line still blocks; adjacent targets are always legal. The no-immediate-backtrack restriction now applies to Skirmish only (the same piece's next movement), not Classic. Code: `isStraightAttackLine`, `canAttackPiece`, `canMovePiece` in `dejarik-rules.js` (the AI and highlights consume the same functions). Tests: `tests/dejarik-skirmish-line-rules.test.mjs`. Engineering reading (`DJ-RD-023`, unconfirmed): "straight line" = same ray or same ring; two spaces that differ in both ring and ray are never in line, even at distance 2. Classic adjacency/movement geometry (the other half of DJ-RD-010) arrives with the Classic board work.
+
+- **DJ-RD-007 partially implemented** (owner-approved 2026-11-29): the solo Skirmish AI now builds a legal, plausible team (`chooseDejarikAiTeam` in `dejarik-ai.js`: strength, role diversity, counter to the player's visible team; Hard and above insist on a balanced team when the pool allows; noise keeps matches varied; Easy stays random; only allowed creatures, none duplicated, none copied from the player when alternatives exist). Tests: `tests/dejarik-ai-team-draft.test.mjs`. NOT yet done: Skirmish PvP where each human picks their own team (the second human seat is still assigned a random team) and the Classic random 4/4 split, both of which need the draft state and view reworked. Status of those two: approved, implementation pending.
+
+- **DJ-RD-007 Skirmish PvP implemented** (owner-approved 2026-11-29): each human drafts and deploys their OWN team (`selectionsBySeat`, `readySeatIds`); play starts only when both have locked in; a duplicate deploy is idempotent; a locked team cannot be edited; nobody is handed a random team. Tests: `tests/dejarik-pvp-gm-relay-draft.test.mjs` (rewritten from the old characterization of the random second team), plus the PvP fixtures in `dejarik-draw-outcome` and `dejarik-house-limits`. Engineering reading (`DJ-RD-024`, unconfirmed): the two players may pick overlapping creatures (the package states no cross-team uniqueness rule). Still pending from DJ-RD-007: Classic's random 4/4 split of the eight original creatures (with the Classic board work).
+- **HIN-RD-004 and PZ-RD-004 not implemented; questions recorded** (`DEFERRED_RULES_REVIEW`; the approved rulings leave mechanics unspecified, so nothing was invented). HIN-RD-004 ("a non-competing house dealer only as an explicitly labelled casino option"): the dealer is the hintaron, who today antes, wagers and makes the final meet-or-raise decision; the owner must say what a house dealer does in each of those steps (does the house ante or cover payouts, who makes the final decision, how pots are settled). PZ-RD-004 ("owned side-card instances; Practice may use an explicitly defined virtual collection"): the owner must say what the Practice collection contains (the reference's starter is two each of +1..+5, not adopted) and how a player acquires cards for non-Practice play (store, rewards, GM grant) before collection ownership is built.
+
+
+
+## AUD-RQ-FEA-003 — Feat normalization hooks vs shipped pack rules (F-FEA-003), registered 2026-12-03
+- **Decision ID:** AUD-RQ-FEA-003 · **Rules domain:** feats · **Feature:** per-feat `system.abilityMeta.rules` (the machine-readable rule shape) for the 93 feats listed in `docs/audits/feat-normalization-vs-pack-diff-report.md`.
+- **Source:** the shipped compendium `packs/feats.db` (127 of 353 feats ship `abilityMeta.rules`) versus the hard-coded rule tables in `scripts/engine/feats/*-normalization-hooks.js` (44 hook modules). Printed book/page for each feat is in `data/canonical/feats.json` (`certifiedPublications`); this entry does not interpret those pages.
+- **Evidence (paraphrased):** a generated, reproducible diff (`tests/feat-normalization-diff-report.test.mjs`) fires every hook against every pack feat with the pack's own rules withheld and records the rules the hook would stamp on a character's embedded copy. For 93 feats both sides exist and none is identical: the encodings differ (for example the pack names a rule with `option` where the hook uses `id`, and some pairs describe different effects — the report lists the exact keys and values per feat). For 115 further feats the hook is the only source of rules (the pack ships none); 12 pack feats with rules have no hook.
+- **Confirmed behavior:** at runtime the hook stamps its table onto a feat when the embedded copy lacks that feat's rule marker; otherwise the pack's rules stand. Which copy a given actor gets therefore depends on whether the pack record or the hook reached the item first.
+- **Unresolved question:** for each of the 93 differing feats, which rule shape is the published/intended mechanic — the pack's, the hook's, or neither? Where they describe different effects (not just different encodings) this is a rules decision. Encoding-only differences (same effect, different key names) would need the owner to confirm they are the same effect.
+- **Options:** none source-supported in the audit; the report gives raw differences only. **Recommended ruling:** none.
+- **Implementation impact:** blocks deleting the hard-coded hook tables (PKG-E2, F-FEA-003) and any change to either source. Nothing was changed; the 76 hooks that stamp non-rule fields only, and the 115 hook-only feats, are untouched.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+
+## Resolution record — AUD-RQ-FEA-003 (owner ruling 2026-12-03; original entry above preserved unchanged)
+- **Ruling:** the 93 differing feats are NOT 93 independent rules decisions. Published SWSE rules are authoritative; neither the pack nor the hook automatically takes precedence. A second-pass semantic reconciliation classifies each feat as SEMANTICALLY_EQUIVALENT, CANONICALLY_RESOLVED, MECHANICAL_CONFLICT, SOURCE_VERIFICATION_REQUIRED or RUNTIME_CONSUMER_CONFLICT, preserving both sources and evidence, and produces a reduced owner-decision list. Neither representation is overwritten automatically; equivalent pairs get a proposed consolidation with parity tests; the 115 hook-only feats are a separate coverage review; the normalization hooks are not deleted until their unique functionality is accounted for.
+- **Implementation:** `tests/helpers/feat-semantic-reconcile.mjs`, `tests/feat-semantic-reconciliation.test.mjs`, `docs/audits/feat-normalization-semantic-reconciliation.md`, `docs/audits/feat-normalization-owner-decisions.md` (this session; implementing commit recorded in the handoff).
+- **Result:** 5 equivalent, 1 canonically resolved (numeric, text-cited, not applied), 14 mechanical conflicts, 14 source-verification-required, 59 runtime-consumer conflicts (representation/consumer questions, not rulings). Only the 28 mechanical/source-verification feats (29 with the canonically resolved one) remain genuine owner questions; they stay `DEFERRED_RULES_REVIEW` with decision authority: project owner.
+
+## Resolution record — draft ability-score prerequisites (owner ruling 2026-12-03)
+- **Question (from the sixth-session report):** should a pending draft score (`attributes.finalValues` / `values`) be authoritative when evaluating prerequisites?
+- **Ruling: APPROVED.** Honor valid draft `attributes.finalValues` during active progression (chargen/level-up) prerequisite evaluation. Committed actor mechanics remain governed by canonical actor attributes. Finalization must validate the completed character against the legal final progression state and the applicable selection-order restrictions. Draft values never mutate committed ability scores. Draft-versus-committed regression tests are preserved.
+- **Implemented:** `scripts/data/prerequisite-score-ledger.js` (`pendingDraftStatesScore` defers to the base reader), commit `66a0bf717`; tests `prerequisite-ability-score-authority.test.mjs` (draft wins) and `prerequisite-ability-authority-fold.test.mjs` (committed ledger / increases overlay unchanged). Finalization-time validation against selection order is NOT implemented by this change; it is recorded as a follow-up in the handoff.
+
+## AUD-RQ-FEA-004 — Controlled Rage: end-of-rage timing representation (registered 2026-12-04)
+- **Decision ID:** AUD-RQ-FEA-004 · **Rules domain:** feats / species trait Rage · **Feature:** Controlled Rage
+- **Source:** The Force Unleashed Campaign Guide, Controlled Rage (canonical corpus page 33; OCR text under the feat heading, printed page to be confirmed against the PDF)
+- **Evidence (paraphrased):** the feat lets the character enter a rage as a free action and states that the rage ends one round after the character declares it finished; the base rule it replaces requires a swift action to begin and does not allow ending at will. The certified shape also notes the feat cannot extend the number of rage rounds.
+- **Confirmed behavior:** entry is a free action. The shipped pack rule (`RAGE_ACTION_MODE`, `activation: free`, `canEndAtWill: true`) and the engine (`RageEngine.getRageActionMode`, first matching rule wins) agree on the free-action entry.
+- **Unresolved question:** `canEndAtWill: true` is stored as a flag and shown as text; the engine does not model the one-round delay between declaring the rage finished and the rage ending. Whether the flag name/semantic and the absence of a delay mechanic is an acceptable representation, or the delay must be modeled, is a rules-representation ruling.
+- **Options:** none source-supported beyond the printed text; no interpretation is preferred. **Recommended ruling:** none.
+- **Implementation impact:** blocks changing `RAGE_ACTION_MODE` semantics or retiring the duplicate hook rule in the rage normalization hook only as far as the representation changes; the dormant duplicate hook rule (`activation: swift`) is separately an authority-consolidation item.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-ROLL-PRES-001 — Natural 1 "failure" styling on generic and non-attack d20 rolls (registered 2026-12-07)
+- **Decision ID:** AUD-ROLL-PRES-001 · **Rules domain:** roll presentation (chat card state) · **Feature:** holo roll card `isFumble` / `isNat1` styling
+- **Source:** not verified in this audit (no rulebook page was read); this is a presentation question found in `SWSERollEngine.buildHoloRollData`, not a mechanics change.
+- **Evidence (paraphrased):** the card marks a natural 1 on any d20 term as the failure state when the roll has no DC outcome (`isFumble = d20.result === 1`, any category), while a natural 20 is styled as a critical only for attack-category rolls. So a plain Dice Console `1d20`, a skill check or an ability check showing a natural 1 is styled as a failure even when no check was made against a DC.
+- **Confirmed behavior:** attack-category natural 20 styling and DC-based success/failure outcomes are unchanged. This audit changed neither.
+- **Unresolved question:** should natural-1 failure styling apply only to the roll types where a natural 1 has a published effect, or remain for every d20 roll? Which roll types those are is a rules question for the project owner.
+- **Options:** none source-supported in this audit. **Recommended ruling:** none.
+- **Implementation impact:** blocks any change to `isFumble` / the `part--nat1` styling for non-attack rolls. Nothing was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).

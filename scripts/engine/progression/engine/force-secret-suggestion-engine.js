@@ -142,7 +142,7 @@ export class ForceSecretSuggestionEngine {
    * @private
    */
   static _scoreSecret(secret, knownPowers = [], knownTechniques = [], archetype = '', institution = '', options = {}) {
-    const enrichedData = secret.flags?.swse?.suggestion ||
+    const enrichedData = secret.flags?.['foundryvtt-swse']?.suggestion ||
                         secret.system?.suggestion ||
                         {};
 

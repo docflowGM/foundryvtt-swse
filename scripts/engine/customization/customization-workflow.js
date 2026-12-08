@@ -129,17 +129,6 @@ export class CustomizationWorkflow {
     };
   }
 
-  applySizeIncrease(first, second, options = {}) {
-    const { actor, item } = normalizeActorItem(first, second);
-    // Validate category support at workflow boundary
-    const categoryValidation = SafetyEngine.validateCategory(item);
-    if (!categoryValidation.allowed) {
-      return { success: false, reason: categoryValidation.reason, blockingReason: categoryValidation.blockingReason };
-    }
-    const mechanicsTotal = options?.total ?? options?.mechanicsTotal ?? options?.mechanics?.total ?? null;
-    return this.structuralEngine.applySizeIncrease(actor, item, { mechanicsTotal });
-  }
-
   previewStrip(first, second, areaKey) {
     const { actor, item } = normalizeActorItem(first, second);
     const raw = this.structuralEngine.previewStrip(actor, item, areaKey);
@@ -153,17 +142,6 @@ export class CustomizationWorkflow {
         areaKey
       }
     };
-  }
-
-  applyStrip(first, second, areaKey, options = {}) {
-    const { actor, item } = normalizeActorItem(first, second);
-    // Validate category support at workflow boundary
-    const categoryValidation = SafetyEngine.validateCategory(item);
-    if (!categoryValidation.allowed) {
-      return { success: false, reason: categoryValidation.reason, blockingReason: categoryValidation.blockingReason };
-    }
-    const mechanicsTotal = options?.total ?? options?.mechanicsTotal ?? options?.mechanics?.total ?? null;
-    return this.structuralEngine.applyStrip(actor, item, areaKey, { mechanicsTotal });
   }
 
   previewInstall(first, second, upgradeKey, installSource = 'commercial') {
@@ -191,18 +169,6 @@ export class CustomizationWorkflow {
     };
   }
 
-  applyInstall(first, second, upgradeKey, options = {}) {
-    const { actor, item } = normalizeActorItem(first, second);
-    // Validate category support at workflow boundary
-    const categoryValidation = SafetyEngine.validateCategory(item);
-    if (!categoryValidation.allowed) {
-      return { success: false, reason: categoryValidation.reason, blockingReason: categoryValidation.blockingReason };
-    }
-    const mechanicsTotal = options?.total ?? options?.mechanicsTotal ?? options?.mechanics?.total ?? null;
-    const installSource = options?.installSource ?? options?.source ?? 'commercial';
-    return this.installRemoveEngine.applyInstall(actor, item, upgradeKey, { mechanicsTotal, installSource });
-  }
-
   previewRemove(item, actorOrInstanceId, maybeInstanceId, options = {}) {
     const instanceId = typeof maybeInstanceId === 'string' ? maybeInstanceId : actorOrInstanceId;
     const raw = this.installRemoveEngine.previewRemove(item, instanceId, options);
@@ -217,18 +183,6 @@ export class CustomizationWorkflow {
         mechanics: { dc: raw.mechanicsDC, timeHours: raw.timeHours }
       }
     };
-  }
-
-  applyRemove(first, second, instanceId, options = {}) {
-    const { actor, item } = normalizeActorItem(first, second);
-    // Validate category support at workflow boundary
-    const categoryValidation = SafetyEngine.validateCategory(item);
-    if (!categoryValidation.allowed) {
-      return { success: false, reason: categoryValidation.reason, blockingReason: categoryValidation.blockingReason };
-    }
-    const mechanicsTotal = options?.total ?? options?.mechanicsTotal ?? options?.mechanics?.total ?? null;
-    const destructive = Boolean(options?.destructive);
-    return this.installRemoveEngine.applyRemove(actor, item, instanceId, { mechanicsTotal, destructive });
   }
 
   previewTemplate(item, templateKey) {
@@ -250,13 +204,6 @@ export class CustomizationWorkflow {
     };
   }
 
-  applyTemplate(first, second, templateKey) {
-    const { actor, item } = normalizeActorItem(first, second);
-    // Validate category support at workflow boundary
-    const categoryValidation = SafetyEngine.validateCategory(item);
-    if (!categoryValidation.allowed) {
-      return { success: false, reason: categoryValidation.reason, blockingReason: categoryValidation.blockingReason };
-    }
-    return this.templateEngine.applyTemplate(actor, item, templateKey);
-  }
+  // F-CUS-003: the workflow's apply* wrappers (no production caller; the engines they forwarded to are reached directly by tests only) were removed.
+  // Previews and state reads stay here; commits belong to the workbench plan / TransactionEngine path.
 }

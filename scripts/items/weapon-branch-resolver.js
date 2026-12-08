@@ -315,7 +315,7 @@ export function isLightWeaponForActor(weapon = {}, actor = {}) {
 export function isNaturalWeaponOnly(itemOrSystem = {}) {
   const item = itemOrSystem ?? {};
   const system = item.system ?? item;
-  const flags = item.flags?.swse ?? {};
+  const flags = item.flags?.['foundryvtt-swse'] ?? {};
 
   if (flags.isNaturalWeapon === true || flags.naturalWeapon === true) return true;
   if (system.naturalWeapon === true || system.isNaturalWeapon === true) return true;
@@ -340,7 +340,7 @@ export function isNaturalWeaponOnly(itemOrSystem = {}) {
 export function isNaturalOrUnarmedWeapon(itemOrSystem = {}) {
   const item = itemOrSystem ?? {};
   const system = item.system ?? item;
-  const flags = item.flags?.swse ?? {};
+  const flags = item.flags?.['foundryvtt-swse'] ?? {};
 
   if (isNaturalWeaponOnly(item)) return true;
   if (flags.unarmed === true) return true;
@@ -656,7 +656,7 @@ function isDroidActorLike(actor) {
 }
 
 function isAutoEquippedNaturalWeapon(item) {
-  const swseFlags = item?.flags?.swse ?? {};
+  const swseFlags = item?.flags?.['foundryvtt-swse'] ?? {};
   return isNaturalWeaponOnly(item)
     && (isTruthyEquipState(swseFlags.autoEquipped) || swseFlags.alwaysArmed === true);
 }
@@ -710,7 +710,7 @@ function isIntegratedDroidWeapon(item, actor) {
   return isAttackItemLike(item)
     && (isTruthyEquipState(system.integrated)
       || isTruthyEquipState(system.droidIntegrated)
-      || isTruthyEquipState(item?.flags?.swse?.integrated));
+      || isTruthyEquipState(item?.flags?.['foundryvtt-swse']?.integrated));
 }
 
 /**
@@ -723,7 +723,7 @@ function isIntegratedDroidWeapon(item, actor) {
  * every equip-state shape live in the codebase (system.equipped,
  * system.isEquipped, system.active, system.readied,
  * system.equippable.equipped, system.equippable.active,
- * system.activation.active, flags.swse.equipped), plus auto-equipped
+ * system.activation.active, flags.foundryvtt-swse.equipped), plus auto-equipped
  * natural weapons and integrated droid weapons.
  *
  * @param {object} item
@@ -740,7 +740,7 @@ export function isItemEquipped(item, actor = null) {
     || isTruthyEquipState(system.equippable?.equipped)
     || isTruthyEquipState(system.equippable?.active)
     || isTruthyEquipState(system.activation?.active)
-    || isTruthyEquipState(item?.flags?.swse?.equipped)
+    || isTruthyEquipState(item?.flags?.['foundryvtt-swse']?.equipped)
     || isAutoEquippedNaturalWeapon(item)
     || isIntegratedDroidWeapon(item, actor);
 }

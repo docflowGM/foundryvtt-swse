@@ -171,19 +171,17 @@ export function registerCoreAttackOptionRuntimePatches() {
   if (registered) return;
   registered = true;
 
-  const originalGetAvailableAttackOptions = CombatOptionResolver.getAvailableAttackOptions.bind(CombatOptionResolver);
-  CombatOptionResolver.getAvailableAttackOptions = function patchedGetAvailableAttackOptions(actor, weapon, context = {}) {
-    const options = originalGetAvailableAttackOptions(actor, weapon, context);
+  CombatOptionResolver.registerAttackOptionsMiddleware('core-attack-option', (next, actor, weapon, context) => {
+    const options = next(actor, weapon, context);
     return filterFlurryOption(options, actor, weapon);
-  };
+  });
 
-  const originalCollectAttackModifiers = CombatOptionResolver.collectAttackModifiers.bind(CombatOptionResolver);
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, options = {}) {
-    const result = originalCollectAttackModifiers(actor, weapon, options);
+  CombatOptionResolver.registerAttackModifierMiddleware('core-attack-option', (next, actor, weapon, options) => {
+    const result = next(actor, weapon, options);
     applyRapidShotStrengthPenalty(result, actor, weapon, options);
     applyPowerAttackEdgeCases(result, weapon, options);
     return result;
-  };
+  });
 }
 
 export default registerCoreAttackOptionRuntimePatches;

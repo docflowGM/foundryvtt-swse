@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** HISTORICAL EVIDENCE. Authoritative contract: B-ROL-rolls.md, B-ABL-abilities-effects.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # V2 Math Integrity Freeze — Mechanical Authority Ledger
 
 Effective start of the Math Integrity Freeze. No feature expansion, no new

@@ -47,25 +47,25 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -142,10 +142,10 @@ const withAmmo = (k, max = 100) => canon(k, { ammunition: { current: max, max } 
     const P = withAmmo('weapon-bryar-pistol'); const rifle = withAmmo('weapon-bryar-rifle', 50);
     const rapid = optionFeat('Rapid Shot', 'rapidShot');
     const A = makeActor({ feats: [rapid], items: [P, rifle] });
-    const dice = (w, opts = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, combatOptions: opts }).dice.extraWeaponDice ?? 0;
+    const dice = (w, opts = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, combatOptions: opts }).dice.extraWeaponDice ?? 0;
     const tempOf = (w) => rt.resolveAttackShapeFor ? null : null;
     // 8: an ordinary Bryar attack is untouched -- 1 shot, no extra die, no state written
-    reset(); assert.ok(await attack(A, P, {})); assert.equal(spent.ammo, 1); assert.deepEqual(Object.keys(P.flags.swse.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), [], 'no fire state written');
+    reset(); assert.ok(await attack(A, P, {})); assert.equal(spent.ammo, 1); assert.deepEqual(Object.keys(P.flags['foundryvtt-swse'].fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), [], 'no fire state written');
     setRound(2); reset(); assert.ok(await attack(A, P, {})); assert.equal(spent.ammo, 1, 'ordinary attack while in combat still costs one shot');
     assert.equal(dice(P), 0);
     ok('ordinary Bryar attack (in and out of combat) is unchanged: one shot, no extra die');
@@ -155,15 +155,15 @@ const withAmmo = (k, max = 100) => canon(k, { ammunition: { current: max, max } 
     let r = await FireStateStoreRef.primePreparedAttack(A, P, rt.resolveAttackWeaponRuntime(P, {}), {}); assert.deepEqual([r.ok, r.reason], [false, 'no-active-combat']); assert.deepEqual(spent.actions, []);
     setRound(2); reset();
     r = await FireStateStoreRef.primePreparedAttack(A, P, rt.resolveAttackWeaponRuntime(P, {}), {}); assert.equal(r.ok, true); assert.deepEqual(spent.actions, ['swift']);
-    assert.deepEqual(P.flags.swse.fireState.primed, { id: 'prepared-attack', round: 2 }.id ? P.flags.swse.fireState.primed : null);
-    assert.equal(P.flags.swse.fireState.primed.round, 2); assert.equal(P.flags.swse.fireState.combatId, 'c1');
+    assert.deepEqual(P.flags['foundryvtt-swse'].fireState.primed, { id: 'prepared-attack', round: 2 }.id ? P.flags['foundryvtt-swse'].fireState.primed : null);
+    assert.equal(P.flags['foundryvtt-swse'].fireState.primed.round, 2); assert.equal(P.flags['foundryvtt-swse'].fireState.combatId, 'c1');
     // 13: previews never mutate; the same round the priming has not matured
-    const snap = JSON.stringify(P.flags.swse.fireState);
-    let prev = await computeFinalAttackComposition(A, P, {}); assert.equal(prev.readiness.prepared.primed, true); assert.equal(prev.readiness.prepared.matured, false); assert.equal(JSON.stringify(P.flags.swse.fireState), snap);
+    const snap = JSON.stringify(P.flags['foundryvtt-swse'].fireState);
+    let prev = await computeFinalAttackComposition(A, P, {}); assert.equal(prev.readiness.prepared.primed, true); assert.equal(prev.readiness.prepared.matured, false); assert.equal(JSON.stringify(P.flags['foundryvtt-swse'].fireState), snap);
     ok('priming is an explicit player choice: refused out of combat, pays the structured swift action, persists on the owned item, preview does not mutate');
 
     // 11: attacking before the start of the next turn spends the priming without the prepared effect
-    reset(); assert.ok(await attack(A, P, {})); assert.equal(spent.ammo, 1); assert.equal(P.flags.swse.fireState.primed, undefined, 'priming lost by attacking early');
+    reset(); assert.ok(await attack(A, P, {})); assert.equal(spent.ammo, 1); assert.equal(P.flags['foundryvtt-swse'].fireState.primed, undefined, 'priming lost by attacking early');
     ok('an attack before the next turn is an ordinary attack and the priming is lost (RAW: no attacks before the start of your next turn)');
 
     // 12: prime in round 2, matured in round 3 -> next attack is the primed shot: +1 weapon die, 5 shots, consumed afterwards
@@ -174,7 +174,7 @@ const withAmmo = (k, max = 100) => canon(k, { ammunition: { current: max, max } 
     const wf = posted.find((p) => p.context?.workflowContext)?.context.workflowContext;
     assert.ok(wf.attack?.selectedOptions?.preparedAttack, 'the choice persists into the workflow context (attack.selectedOptions)');
     assert.equal(dice(P, { preparedAttack: true }), 1, 'primed shot: +1 weapon die at damage time via the carried selection');
-    assert.equal(P.flags.swse.fireState.primed, undefined, 'consumed by the next attack');
+    assert.equal(P.flags['foundryvtt-swse'].fireState.primed, undefined, 'consumed by the next attack');
     reset(); assert.ok(await attack(A, P, {})); assert.equal(spent.ammo, 1, 'the attack after the primed shot is ordinary again');
     ok('matured priming: the next attack deals +1 weapon die and consumes five shots, the selection persists into the workflow context, then the priming is consumed');
 
@@ -182,16 +182,16 @@ const withAmmo = (k, max = 100) => canon(k, { ammunition: { current: max, max } 
     setRound(4); reset(); await FireStateStoreRef.primePreparedAttack(A, P, rt.resolveAttackWeaponRuntime(P, {}), {});
     setRound(5); reset();
     assert.equal(await attack(A, P, { combatOptions: { rapidShot: true } }), null, 'a primed shot cannot be combined with an ability that consumes more than one shot');
-    assert.equal(spent.ammo, 0); assert.deepEqual(spent.actions, []); assert.equal(spent.rolls, 0); assert.ok(P.flags.swse.fireState.primed, 'priming kept');
+    assert.equal(spent.ammo, 0); assert.deepEqual(spent.actions, []); assert.equal(spent.rolls, 0); assert.ok(P.flags['foundryvtt-swse'].fireState.primed, 'priming kept');
     reset(); P.system.ammunition.current = 3; AmmoSystem.isTrackingEnabled = () => true;
-    assert.equal(await attack(A, P, {}), null); assert.equal(spent.rolls, 0); assert.ok(P.flags.swse.fireState.primed, 'insufficient ammunition for five shots keeps the priming');
+    assert.equal(await attack(A, P, {}), null); assert.equal(spent.rolls, 0); assert.ok(P.flags['foundryvtt-swse'].fireState.primed, 'insufficient ammunition for five shots keeps the priming');
     AmmoSystem.isTrackingEnabled = origs.track; P.system.ammunition.current = 100;
     // the option cannot be asserted for free
     setRound(6); reset(); assert.equal(await attack(A, rifle, { combatOptions: { preparedAttack: true } }), null, 'asserting a prepared attack without a matured priming is refused'); assert.equal(spent.rolls, 0);
     // economy refusal: nothing written
     restoreHarness(); installHarness({ econAllowed: false }); setRound(2); reset();
     const fresh = withAmmo('weapon-bryar-rifle', 50); const B = makeActor({ items: [fresh] });
-    r = await FireStateStoreRef.primePreparedAttack(B, fresh, rt.resolveAttackWeaponRuntime(fresh, {}), {}); assert.deepEqual([r.ok, r.reason], [false, 'action-unavailable']); assert.deepEqual(Object.keys(fresh.flags?.swse?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), []);
+    r = await FireStateStoreRef.primePreparedAttack(B, fresh, rt.resolveAttackWeaponRuntime(fresh, {}), {}); assert.deepEqual([r.ok, r.reason], [false, 'action-unavailable']); assert.deepEqual(Object.keys(fresh.flags?.['foundryvtt-swse']?.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), []);
     ok('illegal prepared attacks (multi-shot ability, too little ammunition, unprimed assertion, unpayable priming) spend and write nothing');
   } finally { restoreHarness(); }
 }
@@ -262,8 +262,8 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
 
   // 21: PROHIBITED still works -- by ability IDENTITY (a renamed canonical Rapid Shot is refused; a same-named impostor is not)
   const flech = canon('weapon-flechette-launcher');
-  const rapidReal = { ...optionFeat('Zzz Renamed', 'rapidShot'), flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p89::rapid-shot' } } } };
-  const impostor = { ...optionFeat('Rapid Shot', 'rapidShot'), flags: { swse: { canonicalFeat: { identityKey: 'feat::elsewhere::p1::something-else' } } } };
+  const rapidReal = { ...optionFeat('Zzz Renamed', 'rapidShot'), flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p89::rapid-shot' } } } };
+  const impostor = { ...optionFeat('Rapid Shot', 'rapidShot'), flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::elsewhere::p1::something-else' } } } };
   const optsFor = (feat) => { const A = makeActor({ feats: [feat], items: [flech] }); return CombatOptionResolver.getAvailableAttackOptions(A, flech, {}).map((o) => o.id); };
   assert.ok(!optsFor(rapidReal).includes('rapidShot'), 'canonical Rapid Shot under a renamed label is prohibited by the weapon relation');
   ok('PROHIBITED relation still works and joins on ability identity (renamed canonical ability refused)');
@@ -281,7 +281,7 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
   // 25: EXPLICIT_* relations are certified MIRRORS of the ability's own scope: they never widen a specifically scoped rule
   //     (Blaster Carbine / Blaster Rifle / Light Repeating Blaster declare Riflemaster benefits, but the d10->d12 step is the Heavy Blaster Rifle's alone)
   const rifleDoc = packDoc('packs/feats.db', 'Riflemaster');
-  const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
+  const mods = (A, w, extra = {}) => CombatOptionResolver.collectAttackModifiers(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...extra });
   for (const k of ['weapon-blaster-carbine', 'weapon-blaster-rifle', 'weapon-light-repeating-blaster']) assert.ok(relationsForAbility(canon(k), rifleDoc, {}).some((r) => r.relation === 'EXPLICIT_WEAPON_BENEFIT'), `${k} declares the Riflemaster benefit`);
   assert.ok(census.relationConsistency.consistent >= 20);
   // Phase 5D-I-A: Sport Hunter now carries the structured sporting-blaster-pistol reroll rule, so that relation pair is consistent; only the Long Haft Strike text-scope pair remains
@@ -290,7 +290,7 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
 
   // ---- Riflemaster / Sport Hunter damage semantics (Galaxy at War p.25): die-SIZE replacement is not an extra die ------------------
   const hbr = canon('weapon-heavy-blaster-rifle'), br = canon('weapon-blaster-rifle'), car = canon('weapon-blaster-carbine');
-  const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
+  const dmg = (A, w, ctx = {}) => resolveDamageComposition(A, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' }, ...ctx });
   const RM = makeActor({ feats: [rifleDoc], items: [hbr, br, car, canon('weapon-light-repeating-blaster')] });
   const hbrBase = dmg(makeActor({ items: [canon('weapon-heavy-blaster-rifle')] }), canon('weapon-heavy-blaster-rifle'));
   const hbrRm = dmg(RM, hbr);
@@ -298,7 +298,7 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
   assert.equal(buildDamageFormula(hbrBase).startsWith(`${n}d10`), true);
   assert.equal(buildDamageFormula(hbrRm).startsWith(`${n}d12`), true, 'Riflemaster: Heavy Blaster Rifle dice go d10 -> d12');
   assert.equal(hbrRm.dice.extraWeaponDice ?? 0, 0, 'and it does NOT add another die');
-  for (const w of [br, car, RM.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'weapon-light-repeating-blaster')]) assert.equal(dmg(RM, w).dice.dieStepIncreases ?? 0, 0, 'no other rifle receives the Heavy Blaster Rifle step');
+  for (const w of [br, car, RM.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'weapon-light-repeating-blaster')]) assert.equal(dmg(RM, w).dice.dieStepIncreases ?? 0, 0, 'no other rifle receives the Heavy Blaster Rifle step');
   const RMren = makeActor({ feats: [packDoc('packs/feats.db', 'Riflemaster', 'Totally Different Label')], items: [canon('weapon-heavy-blaster-rifle')] });
   assert.equal(buildDamageFormula(dmg(RMren, RMren.items.find((i) => i.type === 'weapon'))).startsWith(`${n}d12`), true, 'display-name change does not alter applicability');
   const wrongId = { ...packDoc('packs/feats.db', 'Power Attack', 'Riflemaster'), system: JSON.parse(JSON.stringify(rifleDoc.system)) };
@@ -325,7 +325,7 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
   assert.equal(mods(SH, sbp, { rangeBand: 'point-blank' }).damageExtraWeaponDice ?? 0, 0, 'Sporting Blaster Pistol: no extra die invented');
   assert.equal(dmg(SH, sbp).dice.dieStepIncreases ?? 0, 0, 'Sporting Blaster Pistol: no die step invented (its reroll-1s rule is residual, see audit)');
   assert.equal(mods(SH, sbr, { aim: true }).attackBonus, 1, 'Sporting Blaster Rifle: +1 attack when aiming'); assert.equal(mods(SH, sbr, {}).attackBonus ?? 0, 0);
-  assert.equal(dmg(SH, SH.items.find((i) => i.flags?.swse?.canonicalWeapon?.identityKey === 'weapon-blaster-rifle')).dice.dieStepIncreases ?? 0, 0, 'wrong selector: a blaster rifle gets nothing from Sport Hunter');
+  assert.equal(dmg(SH, SH.items.find((i) => i.flags?.['foundryvtt-swse']?.canonicalWeapon?.identityKey === 'weapon-blaster-rifle')).dice.dieStepIncreases ?? 0, 0, 'wrong selector: a blaster rifle gets nothing from Sport Hunter');
   const SHren = makeActor({ feats: [packDoc('packs/feats.db', 'Sport Hunter', 'Other Label')], items: [canon('weapon-slugthrower-rifle')] });
   assert.equal(buildDamageFormula(dmg(SHren, SHren.items.find((i) => i.type === 'weapon'))).startsWith(`${m}d12`), true, 'display name irrelevant');
   // canonical data says die-size (SIZE_STEP) for the die-size branches and keeps the extra-die rules as extra-die rules
@@ -358,7 +358,7 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
   const sonicDamageWeapons = registryData.identities.filter((i) => i.canonicalStats.attackProfiles.some((p) => (p.damageType?.types ?? []).includes('sonic') && p.range?.mode === 'ranged'));
   for (const i of sonicDamageWeapons) assert.ok((i.abilityInteractions ?? []).some((a) => a.relation === 'CANNOT_NEGATE_ATTACK'), `${i.identityKey} (ranged sonic) declares CANNOT_NEGATE_ATTACK`);
   const { ReactionEngine } = await import('/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js');
-  const deflector = { id: 'd', name: 'D', type: 'character', flags: { swse: {} }, items: col([mk('talent', 'Deflect', { flags: { swse: { id: 'swse.talent.deflect' } } })]), system: {} };
+  const deflector = { id: 'd', name: 'D', type: 'character', flags: { 'foundryvtt-swse': {} }, items: col([mk('talent', 'Deflect', { flags: { 'foundryvtt-swse': { id: 'swse.talent.deflect' } } })]), system: {} };
   const avail = (w) => { const c = damageContextForReaction({ weapon: w }); return ReactionEngine.getAvailableReactions(deflector, { attacker: {}, weapon: w, attackType: c.attackType, damageType: c.damageType, damageTypes: c.damageTypes, originalDamageTypes: c.originalDamageTypes, sonicCannotBeDeflected: c.sonicCannotBeDeflected, cannotBeNegatedBy: c.cannotBeNegatedBy, trigger: 'ON_ATTACK_DECLARED' }).map((r) => r.key); };
   assert.ok(!avail(sonic).includes('deflect'), 'Deflect is not offered against a sonic canonical weapon');
   ok('CANNOT_NEGATE_ATTACK: the weapon form declares what cannot negate it (sonic weapons vs Deflect); name/text no longer decide; every ranged sonic canonical weapon declares it');
@@ -367,7 +367,7 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
   const wf = packDoc('packs/feats.db', 'Weapon Finesse');
   const club = canon('unmapped::Club/Baton'); const saber = canon('weapon-lightsaber'); const rifle = canon('weapon-blaster-rifle');
   const FinA = dexActor([club, saber, rifle], [wf]);
-  const finBonus = (w) => CombatOptionResolver.collectAttackModifiers(FinA, w, { weaponForm: { identityKey: w.flags.swse.canonicalWeapon.identityKey, profileId: 'primary' } }).attackAbilityBonus;
+  const finBonus = (w) => CombatOptionResolver.collectAttackModifiers(FinA, w, { weaponForm: { identityKey: w.flags['foundryvtt-swse'].canonicalWeapon.identityKey, profileId: 'primary' } }).attackAbilityBonus;
   assert.ok(finBonus(club) > 0, 'renamed canonical Weapon Finesse applies to a light melee canonical weapon (structured size < wielder)');
   assert.ok(finBonus(saber) > 0, 'and to a lightsaber (group vocabulary)');
   assert.equal(finBonus(rifle) ?? 0, 0, 'but not to a rifle');
@@ -424,8 +424,8 @@ const dexActor = (items, feats) => { const a = makeActor({ items, feats }); a.sy
 // ======================================================================================================================================
 {
   const { extractActorEntitlements } = await import('/systems/foundryvtt-swse/scripts/items/weapon-runtime/proficiency-resolver.js');
-  const wp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Weapon Proficiency', rename), flags: { swse: { ...packDoc('packs/feats.db', 'Weapon Proficiency').flags.swse, choices: { weaponProficiency: choice } } } });
-  const ewp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency', rename), flags: { swse: { ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency').flags.swse, choices: { weaponProficiency: choice } } } });
+  const wp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Weapon Proficiency', rename), flags: { 'foundryvtt-swse': { ...packDoc('packs/feats.db', 'Weapon Proficiency').flags['foundryvtt-swse'], choices: { weaponProficiency: choice } } } });
+  const ewp = (rename, choice) => ({ ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency', rename), flags: { 'foundryvtt-swse': { ...packDoc('packs/feats.db', 'Exotic Weapon Proficiency').flags['foundryvtt-swse'], choices: { weaponProficiency: choice } } } });
   const ent = (feats) => extractActorEntitlements({ items: feats, system: {} });
   const a = ent([wp('Qzx Totally Renamed', { group: 'pistols' }), ewp('Another Label', { weaponIdentity: 'weapon-bowcaster' })]);
   assert.ok(a.groups.has('pistols'), 'canonical Weapon Proficiency + stored group choice grants the group whatever the title says');

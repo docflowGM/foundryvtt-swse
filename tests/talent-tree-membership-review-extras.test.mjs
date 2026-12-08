@@ -1,3 +1,4 @@
+import '../tools/lib/certified-talent-pack-view.mjs'; // D-4: certification test evaluates the certified legacy view of the talent packs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,7 +29,7 @@ const audit = (label, { talents = projected.talents, trees = projected.trees, cl
     fs.writeFileSync(path.join(dir, 'packs/talent_trees.db'), ndjson(trees));
     fs.writeFileSync(path.join(dir, 'packs/classes.db'), ndjson(classes));
     if (withCloseout) fs.writeFileSync(path.join(dir, CLOSEOUT_PATH), JSON.stringify(closeout));
-    const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/audit-talent-tree-membership.mjs')], { cwd: dir, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['--import', path.join(ROOT, 'tools/lib/certified-talent-pack-view.mjs'), path.join(ROOT, 'tools/audit-talent-tree-membership.mjs')], { cwd: dir, encoding: 'utf8' });
     return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 };
@@ -76,7 +77,7 @@ testPre('a review-extra ID in a tree the closeout does not record for it is NOT 
     fs.writeFileSync(path.join(dir, 'packs/talent_trees.db'), ndjson(projected.trees));
     fs.writeFileSync(path.join(dir, 'packs/classes.db'), ndjson(projected.classes));
     fs.writeFileSync(path.join(dir, CLOSEOUT_PATH), JSON.stringify(shifted));
-    const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/audit-talent-tree-membership.mjs')], { cwd: dir, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['--import', path.join(ROOT, 'tools/lib/certified-talent-pack-view.mjs'), path.join(ROOT, 'tools/audit-talent-tree-membership.mjs')], { cwd: dir, encoding: 'utf8' });
     assert.notEqual(r.status, 0); assert.match(r.stdout, /duplicateTalentNamesWithinTree: 1/); assert.match(r.stdout, /allowedProtectedReviewExtraDuplicateNames: 1/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

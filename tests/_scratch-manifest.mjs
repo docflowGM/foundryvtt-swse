@@ -15,7 +15,7 @@ for (const r of rules) {
   const lose=[], gain=[]; let oldN=0,newN=0;
   for (const rec of registryData.identities) {
     const doc = docs.get(rec.repo?.id ?? rec.identityKey); if (!doc) continue;
-    const item = { ...doc, type:'weapon', flags:{ swse:{ canonicalWeapon:{ identityKey: rec.identityKey } } } };
+    const item = { ...doc, type:'weapon', flags:{ 'foundryvtt-swse':{ canonicalWeapon:{ identityKey: rec.identityKey } } } };
     const shape = rt.shapeOfWeapon(item, {});
     if (shape.source!=='canonical') continue;
     const old = r.kind==='group' ? cls.weaponMatchesGroup(doc, r.vals, {}) : cls.textMatchesAny(cls.weaponText(doc), r.vals);

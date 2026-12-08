@@ -42,9 +42,6 @@ const { InventoryEngine } = await import(
 const { ActorEngine } = await import(
   '/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js'
 );
-const { registerArmorHydrationDefenseHotfix } = await import(
-  '/systems/foundryvtt-swse/scripts/patches/armor-hydration-defense-hotfix.js'
-);
 
 function shieldItem(overrides = {}) {
   return {
@@ -346,7 +343,7 @@ console.log('  [7/8] combined body-armor + active-shield golden matrix cases (bo
 //        positive Dex bonus for any armor with no Max Dex limit.
 
 {
-  registerArmorHydrationDefenseHotfix();
+  // (E1: the retired armor-hydration hotfix is no longer registered; the invariant holds on the canonical calculator.)
 
   const uncappedBodyArmor = {
     id: 'armor-1', name: 'Uncapped Body Armor', type: 'armor',

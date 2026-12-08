@@ -30,8 +30,12 @@ const actor = { id: 'a1', name: 'A', isOwner: true, getFlag: (_ns, p) => N(p), g
 const turn = { round: 2, combatant: { actor } };
 sith.SithTalentActions.registerHooks(); jedi.JediPrestigeTalentActions.registerHooks(); saber.LightsaberTalentActions.registerHooks();
 fx.SWSEActiveEffectsManager.init();
-const turnHandlers = handlers.filter((h) => h.ev === 'combatTurn');
-assert.ok(turnHandlers.length >= 4, `combatTurn listeners registered (${turnHandlers.length})`);
+// F-TAL-003: the Master Advisor delivery moved from combatTurn to updateCombat + combat.previous; both listener families keep the same one-client gate.
+const turnOnly = handlers.filter((h) => h.ev === 'combatTurn');
+assert.ok(turnOnly.length >= 3, `combatTurn listeners registered (${turnOnly.length})`);
+const updateHandlers = handlers.filter((h) => h.ev === 'updateCombat').map((h) => ({ ev: h.ev, fn: (combat) => h.fn({ previous: { combatantId: 'c1' }, combatants: new Map([['c1', { actor }]]) }, { turn: 1 }) }));
+assert.ok(updateHandlers.length >= 1, 'the Master Advisor updateCombat listener is registered');
+const turnHandlers = [...turnOnly, ...updateHandlers];
 setUser(false, 'player');
 for (const h of turnHandlers) await h.fn(turn, turn, turn);
 assert.deepEqual(writes, [], 'a player client performs no combatTurn writes');

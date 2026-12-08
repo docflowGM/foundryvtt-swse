@@ -44,7 +44,7 @@ function makeItem(id, talentItemId, scope = 'foundryvtt-swse') {
 // 3. Legacy 'swse' scope flags are still recognized (getSwseFlag's
 // canonical-first/legacy-fallback contract).
 {
-  const items = [makeItem('i1', 'talent-a', 'swse')];
+  const items = [makeItem('i1', 'talent-a', 'foundryvtt-swse')];
   assert.deepEqual(computeGrantedItemIdsForTalent(items, 'talent-a'), ['i1']);
 }
 

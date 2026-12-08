@@ -63,7 +63,7 @@ export class ProgressionEventProcessor {
 
   static _isWealthTalent(item) {
     if (item?.type !== "talent") return false;
-    const flagId = String(item.flags?.swse?.id ?? "").toLowerCase();
+    const flagId = String(item.flags?.['foundryvtt-swse']?.id ?? "").toLowerCase();
     const sourceId = String(item.flags?.core?.sourceId ?? "").toLowerCase();
     const name = this._normalizeKey(item.name);
     return name === "wealth" || flagId === "swse.talent.wealth" || sourceId.endsWith(".wealth") || sourceId.includes("37bf53b4b2c0e539");
@@ -89,7 +89,7 @@ export class ProgressionEventProcessor {
 
   static _abilityHistoryKey(ability) {
     if (this._isWealthTalent(ability)) return "swse.talent.wealth";
-    return ability.flags?.swse?.id
+    return ability.flags?.['foundryvtt-swse']?.id
       ?? ability.flags?.core?.sourceId
       ?? ability.id
       ?? ability.name
@@ -204,7 +204,7 @@ export class ProgressionEventProcessor {
     for (const item of classItems) {
       entries.push({
         class: item.name,
-        classId: item.system?.classId ?? item.system?.slug ?? item.flags?.swse?.id,
+        classId: item.system?.classId ?? item.system?.slug ?? item.flags?.['foundryvtt-swse']?.id,
         level: item.system?.level ?? item.system?.levels ?? 0
       });
     }
@@ -333,8 +333,8 @@ export class ProgressionEventProcessor {
     if (multiplier <= 0) return;
 
     const abilityId = this._abilityHistoryKey(ability);
-    const rawProgressionHistory = actor.getFlag?.("swse", "progressionHistory")
-      ?? actor.flags?.swse?.progressionHistory
+    const rawProgressionHistory = actor.getFlag?.('foundryvtt-swse', "progressionHistory")
+      ?? actor.flags?.['foundryvtt-swse']?.progressionHistory
       ?? {};
     const progressionHistory = globalThis.foundry?.utils?.deepClone
       ? globalThis.foundry.utils.deepClone(rawProgressionHistory)
@@ -381,7 +381,7 @@ export class ProgressionEventProcessor {
     // F-STO-004: the credits and the idempotency record are ONE write. Written separately, a failure of the second left the credits granted but
     // the levels unrecorded, so the next run granted the same levels again.
     await this._applyCreditsUpdate(actor, creditsToGrant, ability.name, ActorEngine, {
-      "flags.swse.progressionHistory": progressionHistory
+      "flags.foundryvtt-swse.progressionHistory": progressionHistory
     });
 
     await this._notifyCreditsGranted(actor, ability, creditsToGrant, progressionHistory[abilityId].levelsGranted);

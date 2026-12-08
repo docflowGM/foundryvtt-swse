@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -84,13 +84,13 @@ try {
     assert.equal(ForcePointsService.authorizeSpend(a, option()).valid, false, 'helpless actor cannot activate an option');
     const deadlyContext = { useKind: 'avoid-death', sourceEventId: 'evt-1' };
     assert.equal(ForcePointsService.authorizeSpend(a, deadlyContext).valid, false, 'no receipt, no rescue');
-    a.flags.swse.forceDeathRescueEvent = { id: 'evt-1', actorId: a.id, state: 'eligible' };
+    a.flags['foundryvtt-swse'].forceDeathRescueEvent = { id: 'evt-1', actorId: a.id, state: 'eligible' };
     globalThis.game.combat = { started: true, id: 'combat-E', round: 1, combatant: { actor: { id: 'attacker' } } };
     assert.equal(ForcePointsService.authorizeSpend(a, { ...deadlyContext, sourceEventId: 'other' }).valid, false, 'receipt must match');
     const receipt = await ActorEngine.spendForcePoints(a, 1, deadlyContext);
     assert.equal(receipt.useKind, 'avoid-death');
     assert.equal(a.system.forcePoints.value, 1);
-    a.flags.swse.forceDeathRescueEvent.state = 'consumed';
+    a.flags['foundryvtt-swse'].forceDeathRescueEvent.state = 'consumed';
     assert.equal(ForcePointsService.authorizeSpend(a, { ...deadlyContext, requestId: 'again' }).valid, false, 'consumed receipt cannot authorize again');
     globalThis.game.combat = null;
     check('death rescue: reaction legal while helpless/off-turn only with a matching single-use event receipt');
@@ -105,14 +105,14 @@ try {
     assert.equal(outcome.rolledBack, true);
     assert.equal(outcome.normalRestored, 0, 'never above max; nothing fabricated');
     assert.equal(a.system.forcePoints.value, 3);
-    assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'rolled-back');
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'rolled-back');
     assert.equal((await ActorEngine.spendForcePoints(a, 1, option('x:y2'))).spent, 1, 'a cancelled use frees its round slot');
     globalThis.game.combat = null;
     check('rollback at normal max closes the receipt, restores only headroom, frees the round slot');
   }
   {
     // FP-RD-005 (Core p.146): rescue may follow an ordinary spend in the same round; it still counts afterwards.
-    const mk = () => { const a = makeActor({ normal: 3, max: 3 }); a.flags.swse.forceDeathRescueEvent = { id: 'evt-2', actorId: a.id, state: 'eligible' }; return a; };
+    const mk = () => { const a = makeActor({ normal: 3, max: 3 }); a.flags['foundryvtt-swse'].forceDeathRescueEvent = { id: 'evt-2', actorId: a.id, state: 'eligible' }; return a; };
     globalThis.game.combat = { started: true, id: 'combat-H', round: 1, combatant: { actor: { id: 'someone' } } };
     let a = mk();
     a.system.forcePoints.value = 3;
@@ -135,23 +135,23 @@ try {
     const real = (await import(new URL('../scripts/governance/actor-engine/actor-engine.js', import.meta.url).href)).ActorEngine;
     const mkRescued = async () => {
       const a = makeActor({ normal: 3, max: 3 });
-      a.flags.swse.forceDeathRescueEvent = { id: 'evt-3', actorId: a.id, state: 'eligible' };
+      a.flags['foundryvtt-swse'].forceDeathRescueEvent = { id: 'evt-3', actorId: a.id, state: 'eligible' };
       const receipt = await ActorEngine.spendForcePoints(a, 1, { useKind: 'avoid-death', sourceEventId: 'evt-3' });
       a.system.hp = { value: -5, max: 20 }; a.unsetFlag = async () => {};
       return { a, receipt };
     };
     let { a, receipt } = await mkRescued();
-    assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'committed', 'not final before the damage write');
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'committed', 'not final before the damage write');
     await real._settleForcePointRescue.call(ActorEngine, a, receipt, { hpAfter: -5, conditionAfter: 0 }, null);
-    assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'finalized');
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'finalized');
     ({ a, receipt } = await mkRescued());
     await real._settleForcePointRescue.call(ActorEngine, a, receipt, { hpAfter: 0, conditionAfter: 5 }, new Error('write rejected'));
-    assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'rolled-back', 'rejected write compensates the exact spend');
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'rolled-back', 'rejected write compensates the exact spend');
     assert.equal(a.system.forcePoints.value, 3);
     ({ a, receipt } = await mkRescued());
     a.system.hp.value = 0; a.system.conditionTrack = { current: 5 };
     await real._settleForcePointRescue.call(ActorEngine, a, receipt, { hpAfter: 0, conditionAfter: 5 }, new Error('applied then threw'));
-    assert.equal(a.flags.swse.forcePointLedger.receipts[0].state, 'finalized', 'applied-then-threw is classified by reading state');
+    assert.equal(a.flags['foundryvtt-swse'].forcePointLedger.receipts[0].state, 'finalized', 'applied-then-threw is classified by reading state');
     check('rescue finality depends on the persisted HP/condition transition; failed writes compensate; applied-then-threw finalizes');
   }
   {
@@ -172,11 +172,11 @@ try {
       assert.equal(ok, true, 'rescue succeeds off-turn through the typed reaction');
       assert.equal(resolution.forceRescueUsed, true);
       assert.equal(a.system.forcePoints.value, 1);
-      const receipt = a.flags.swse.forcePointLedger.receipts[0];
+      const receipt = a.flags['foundryvtt-swse'].forcePointLedger.receipts[0];
       assert.equal(receipt.useKind, 'avoid-death');
       assert.equal(receipt.state, 'committed', 'finality waits for the persisted rescue state');
       assert.equal(resolution.forcePointRescueReceipt.receiptId, receipt.receiptId);
-      assert.equal(a.flags.swse.forceDeathRescueEvent.state, 'consumed');
+      assert.equal(a.flags['foundryvtt-swse'].forceDeathRescueEvent.state, 'consumed');
       globalThis.game.combat = null;
       check('real damage-owner rescue persists the event receipt, spends the typed reaction, leaves it committed for the applyDamage boundary and consumes the receipt');
     } finally { SWSEDialogV2.confirm = savedConfirm; }

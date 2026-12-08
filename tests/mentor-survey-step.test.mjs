@@ -179,7 +179,7 @@ test('SV-01/PR-01 prestige cutover: the legacy four-question survey, its pruning
   assert.ok(!/prestigeSurveyResponses|progression\.prestigeSurveys|mergedBias/.test(fin), 'legacy prestige stores are no longer written');
   assert.ok(!/prestigeSurvey/.test(read('scripts/apps/progression-framework/shell/progression-session.js')));
   assert.match(read('scripts/apps/progression-framework/shell/active-step-computer.js'), /prestigeTrigger/);
-  const sys = JSON.parse(read('system.json')); assert.ok(sys.styles.includes('styles/progression-framework/steps/l1-survey-step.css'), 'shared survey styles still shipped for the V2 template');
+  const sys = JSON.parse(read('system.json')); assert.ok(sys.styles.includes('styles/progression-framework/steps/mentor-survey-step.css'), 'shared survey styles still shipped for the V2 template');
 });
 
 

@@ -671,7 +671,7 @@ export class MentorSystem {
       `;
 
       await SWSEChat.postHTML({ speaker: { alias: mentorVoice.name }, content, flags: {
-          swse: {
+          'foundryvtt-swse': {
             type: 'mentorSuggestion',
             suggestionType: suggestion.type
           }

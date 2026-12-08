@@ -46,25 +46,25 @@ let uid = 0;
 const FOCUS_ID = 'feat::saga-edition-core-rulebook::p89::weapon-focus';
 const mk = (type, name, extra = {}) => ({ id: `i${++uid}`, type, name, flags: extra.flags ?? {}, system: extra.system ?? {} });
 const focus = (choice, { name = 'Zxq Renamed Display Label', modifiers = true } = {}) => mk('feat', name, {
-  flags: { swse: { canonicalFeat: { identityKey: FOCUS_ID } } },
+  flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: FOCUS_ID } } },
   system: { selectedChoice: choice, ...(modifiers ? { abilityMeta: { modifiers: [{ target: 'attack.bonus', value: 1, type: 'untyped', enabled: true, predicates: ['attack.weapon-matches-selected-choice'] }] } } : {}) },
 });
-const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { swse: { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
-const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { swse: { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
+const specTalent = (choice, name = 'Qwv Another Label') => mk('talent', name, { flags: { 'foundryvtt-swse': { id: 'swse.talent.weapon_specialization' } }, system: { selectedChoice: choice } });
+const specFeat = (choice, name = 'Zxq Spec') => mk('feat', name, { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::saga-edition-core-rulebook::p91::weapon-specialization' } } }, system: { selectedChoice: choice } });
 const optionFeat = (name, optionId) => mk('feat', name, { system: { abilityMeta: { rules: [{ type: 'ATTACK_OPTION', option: optionId }] } } });
 const PROF = ['Weapon Proficiency (Pistols)', 'Weapon Proficiency (Rifles)', 'Weapon Proficiency (Simple Weapons)', 'Weapon Proficiency (Heavy Weapons)', 'Weapon Proficiency (Advanced Melee Weapons)'].map((n) => mk('feat', n));
-const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
+const canon = (k, system = {}, extra = {}) => ({ id: `w${++uid}-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', equipped: true, ...system }, ...extra });
 const legacy = (system = {}, name = 'Homebrew') => ({ id: `hb${++uid}`, name, type: 'weapon', flags: {}, system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', equipped: true, proficient: true, ...system } });
 const makeActor = ({ feats = [], items = [], level = 6, type = 'character', size = 'medium' } = {}) => {
   const actor = {
-    id: 'a1', name: 'Tester', type, flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+    id: 'a1', name: 'Tester', type, flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
     items: col([...PROF, ...feats, ...items]),
     system: { bab: 6, level, size, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 }, weaponProficiencies: ['pistols', 'rifles', 'simple', 'heavy-weapons', 'advanced-melee'] },
   };
   for (const w of items) w.actor = actor;
   return actor;
 };
-const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { swse: {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
+const target = (id = 't1') => ({ id, name: `Dummy ${id}`, type: 'npc', flags: { 'foundryvtt-swse': {} }, effects: [], items: col([]), getFlag() { return undefined; }, system: { size: 'medium', hp: { value: 30, max: 30 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 12 }, fortitude: { total: 12 }, will: { total: 10 } } } } });
 const setPath = (obj, path, value) => { const keys = path.split('.'); let o = obj; for (const k of keys.slice(0, -1)) o = (o[k] ??= {}); o[keys.at(-1)] = value; };
 const total = async (actor, weapon, ctx = {}) => (await computeFinalAttackComposition(actor, weapon, ctx)).atkBonus;
 
@@ -152,20 +152,20 @@ const attack = (actor, weapon, extra = {}) => rollAttack(actor, weapon, { target
     setRound(3);
     const pistol = canon('weapon-blaster-pistol'); const A = makeActor({ items: [pistol] });
     assert.ok(await attack(A, pistol)); assert.ok(await attack(A, pistol), 'fires again in the same round');
-    assert.deepEqual(Object.keys(pistol.flags.swse.fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), [], 'unconstrained form: no fire state written (the coordinator-owned grip fixture is not fire state)');
+    assert.deepEqual(Object.keys(pistol.flags['foundryvtt-swse'].fireState ?? {}).filter((k) => k !== 'v' && k !== 'wielded'), [], 'unconstrained form: no fire state written (the coordinator-owned grip fixture is not fire state)');
     ok('unrestricted weapon remains immediately reusable (no state written)');
 
     // 10, 11, 12: alternate-round weapon (Disruptor pistol): round 3 fires, round 4 refused, round 5 fires; state survives between attacks
     reset(); setRound(3);
     const dis = canon('weapon-disruptor-pistol'); const D = makeActor({ items: [dis] });
     assert.ok(await attack(D, dis), 'round 3: fires');
-    assert.deepEqual((({ wielded, ...rest }) => rest)({ ...dis.flags.swse.fireState }), { v: 1, combatId: 'c1', shots: 1, lastRound: 3, unavailableThroughRound: 4 }, 'cooldown state persisted on the OWNED item');
-    setRound(4); reset(); const before = JSON.stringify(dis.flags.swse.fireState);
+    assert.deepEqual((({ wielded, ...rest }) => rest)({ ...dis.flags['foundryvtt-swse'].fireState }), { v: 1, combatId: 'c1', shots: 1, lastRound: 3, unavailableThroughRound: 4 }, 'cooldown state persisted on the OWNED item');
+    setRound(4); reset(); const before = JSON.stringify(dis.flags['foundryvtt-swse'].fireState);
     assert.equal(await attack(D, dis), null, 'round 4: refused'); assert.ok(notes.warn.some((m) => /cannot fire in round 4; it is ready again in round 5/.test(m)));
-    assert.equal(spent.rolls, 0); assert.equal(JSON.stringify(dis.flags.swse.fireState), before, 'a refused attack mutates nothing');
+    assert.equal(spent.rolls, 0); assert.equal(JSON.stringify(dis.flags['foundryvtt-swse'].fireState), before, 'a refused attack mutates nothing');
     setRound(5); reset();
     assert.ok(await attack(D, dis), 'round 5: available again');
-    assert.equal(dis.flags.swse.fireState.unavailableThroughRound, 6);
+    assert.equal(dis.flags['foundryvtt-swse'].fireState.unavailableThroughRound, 6);
     // a NEW encounter does not inherit the old cooldown
     globalThis.game = { combat: { id: 'c2', started: true, round: 1, combatants: [{ actor: { id: 'a1' } }] }, user: { targets: { first: () => null } } };
     assert.ok(await attack(D, dis), 'new combat: state keyed to the combat');
@@ -176,18 +176,18 @@ const attack = (actor, weapon, extra = {}) => rollAttack(actor, weapon, { target
     // 13, 14: reload-after-each-shot (Crossbow): second shot refused until the reload action restores it
     setRound(3); reset();
     const xbow = canon('weapon-crossbow', { ammunition: { current: 5, max: 5 } }); const X = makeActor({ items: [xbow] });
-    assert.ok(await attack(X, xbow)); assert.equal(xbow.flags.swse.fireState.needsReload, true);
+    assert.ok(await attack(X, xbow)); assert.equal(xbow.flags['foundryvtt-swse'].fireState.needsReload, true);
     reset(); assert.equal(await attack(X, xbow), null); assert.ok(notes.warn.some((m) => /must be reloaded/.test(m)));
     assert.equal(spent.ammo, 0, 'ammunition pool is NOT empty -- readiness is separate from ammunition');
     // 16: nothing spent: no ammo, no action costs, no roll
     assert.equal(spent.rolls, 0); assert.deepEqual(spent.actions, []);
     // 17: the preview reports it without mutating state
-    const snap = JSON.stringify(xbow.flags.swse.fireState);
+    const snap = JSON.stringify(xbow.flags['foundryvtt-swse'].fireState);
     const prev = await computeFinalAttackComposition(X, xbow, {});
-    assert.equal(prev.readiness.ready, false); assert.ok(prev.readiness.blockers.some((b) => b.reason === 'awaiting-reload')); assert.equal(JSON.stringify(xbow.flags.swse.fireState), snap);
+    assert.equal(prev.readiness.ready, false); assert.ok(prev.readiness.blockers.some((b) => b.reason === 'awaiting-reload')); assert.equal(JSON.stringify(xbow.flags['foundryvtt-swse'].fireState), snap);
     // 14: the existing reload action restores mechanical readiness
     const res = await AmmoSystem.reloadWeapon(X, xbow);
-    assert.equal(res.success, true); assert.equal(xbow.flags.swse.fireState.needsReload, undefined);
+    assert.equal(res.success, true); assert.equal(xbow.flags['foundryvtt-swse'].fireState.needsReload, undefined);
     setRound(4); reset(); assert.ok(await attack(X, xbow), 'reloaded (next round) -> fires again');
     ok('reload-after-each-shot: second shot refused with a full ammunition pool, preview reflects it without mutating, the reload action restores readiness, nothing spent when refused');
 
@@ -195,17 +195,17 @@ const attack = (actor, weapon, extra = {}) => rollAttack(actor, weapon, { target
     setRound(3); reset();
     const side = canon('weapon-sidearm-blaster-pistol'); const rapid = optionFeat('Rapid Shot', 'rapidShot'); const S = makeActor({ feats: [rapid], items: [side] });
     assert.ok(await attack(S, side, { combatOptions: { rapidShot: true } }));
-    assert.equal(side.flags.swse.fireState.resetPending.action, 'swift'); assert.equal(side.flags.swse.fireState.resetPending.family, 'ability-triggered-reset');
+    assert.equal(side.flags['foundryvtt-swse'].fireState.resetPending.action, 'swift'); assert.equal(side.flags['foundryvtt-swse'].fireState.resetPending.family, 'ability-triggered-reset');
     assert.deepEqual(spent.actions, [], 'no reset yet');
     assert.ok(await attack(S, side, {})); assert.deepEqual(spent.actions, ['swift'], 'the swift reset is paid through the existing action economy, automatically');
-    assert.equal(side.flags.swse.fireState.resetPending, undefined);
+    assert.equal(side.flags['foundryvtt-swse'].fireState.resetPending, undefined);
     reset(); assert.ok(await attack(S, side, {})); assert.deepEqual(spent.actions, [], 'no reset when Rapid Shot was not used');
     // a firing WITHOUT Rapid Shot never sets a reset
     reset(); const side2 = canon('weapon-sidearm-blaster-pistol'); const S2 = makeActor({ feats: [rapid], items: [side2] });
-    assert.ok(await attack(S2, side2, {})); assert.equal(side2.flags.swse.fireState?.resetPending, undefined);
+    assert.ok(await attack(S2, side2, {})); assert.equal(side2.flags['foundryvtt-swse'].fireState?.resetPending, undefined);
     // a failed reset payment refuses the attack before ammunition / rolls
     restoreHarness(); installHarness({ econAllowed: false }); setRound(3); reset();
-    const side3 = canon('weapon-sidearm-blaster-pistol', {}, {}); side3.flags.swse.fireState = { v: 1, combatId: 'c1', shots: 1, lastRound: 3, resetPending: { family: 'ability-triggered-reset', action: 'swift', ability: 'Rapid Shot' } };
+    const side3 = canon('weapon-sidearm-blaster-pistol', {}, {}); side3.flags['foundryvtt-swse'].fireState = { v: 1, combatId: 'c1', shots: 1, lastRound: 3, resetPending: { family: 'ability-triggered-reset', action: 'swift', ability: 'Rapid Shot' } };
     const S3 = makeActor({ feats: [rapid], items: [side3] });
     assert.equal(await attack(S3, side3, {}), null); assert.equal(spent.ammo, 0); assert.equal(spent.rolls, 0);
     ok('Sidearm Pistol: the structured reset relation uses the generic reset family; paid via the action economy; failure refuses before any spend');
@@ -357,7 +357,7 @@ const attack = (actor, weapon, extra = {}) => rollAttack(actor, weapon, { target
 
   // 32: stock droid / NPC flat contract unchanged
   const droid = makeActor({ type: 'droid' });
-  const stock = { ...canon('weapon-blaster-pistol'), flags: { swse: { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
+  const stock = { ...canon('weapon-blaster-pistol'), flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'weapon-blaster-pistol' }, stockDroidAttack: { sourceStatblock: true, publishedDamage: '4d4' } } } };
   const c = resolveDamageComposition(droid, stock, {});
   if (c.flags?.stockDamageFormula) assert.equal(c.dice.base, c.flags.stockDamageFormula);
   assert.equal(c.dice.baseMultiplier, 1);

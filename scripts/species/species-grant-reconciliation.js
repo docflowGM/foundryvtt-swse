@@ -9,19 +9,19 @@
  *
  *  - Grant identity = `grantKey` (species id + variant id). A manifest recording
  *    the key, every actor key the grant wrote, and the skills it flipped on is
- *    stored at `flags.swse.speciesGrantManifest`.
+ *    stored at `flags.foundryvtt-swse.speciesGrantManifest`.
  *  - Keys the previous manifest wrote but the new plan does not are reset to
  *    their "no grant" value. Only keys the grant itself wrote are touched, so
  *    shared flags (e.g. a Rage granted by a talent) are not clobbered.
  *  - Species-exclusive keys are always reset when the plan omits them, which
  *    also repairs actors created before manifests existed.
- *  - Items carry `flags.swse.speciesGrantKey`; items from a different grant are
+ *  - Items carry `flags.foundryvtt-swse.speciesGrantKey`; items from a different grant are
  *    deleted, items from the same grant are never duplicated.
  *
  * Pure module (plain data in / plain data out) so it is testable under Node.
  */
 
-export const MANIFEST_FLAG = 'flags.swse.speciesGrantManifest';
+export const MANIFEST_FLAG = 'flags.foundryvtt-swse.speciesGrantManifest';
 const ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 
 /** "No grant" value per species-exclusive key. Always reset when the plan omits the key. */
@@ -29,34 +29,34 @@ export const SPECIES_EXCLUSIVE_RESETS = Object.freeze({
   ...Object.fromEntries(ABILITY_KEYS.map(k => [`system.attributes.${k}.racial`, 0])),
   'system.speciesMovement': {},
   'system.speciesLandSpeedUnspecified': false,
-  'flags.swse.speciesLanguageRestrictions': {},
+  'flags.foundryvtt-swse.speciesLanguageRestrictions': {},
   'system.speciesVariant': null,
   'system.speciesCustomName': null,
-  'flags.swse.speciesVariant': null,
-  'flags.swse.speciesAbilityChoice': null,
-  'flags.swse.deferredSpeciesBonusFeats': [],
-  'flags.swse.speciesFeatsRequired': 0,
-  'flags.swse.speciesBonusSpeed': 0,
-  'flags.swse.speciesTraitIds': [],
-  'flags.swse.speciesTraits': {},
-  'flags.swse.speciesLanguages': [],
-  'flags.swse.speciesSenses': [],
-  'flags.swse.speciesEnvironment': [],
-  'flags.swse.speciesPassiveBonuses': {},
-  'flags.swse.speciesRerolls': [],
-  'flags.swse.speciesImmunities': [],
-  'flags.swse.speciesResistances': [],
-  'flags.swse.speciesBonusClassSkills': [],
-  'flags.swse.activeSpeciesAbilities': [],
-  'flags.swse.speciesReactionKeys': [],
-  'flags.swse.primitiveSpecies': false,
-  'flags.swse.suppressedClassProficiencies': [],
-  'flags.swse.droidBuilderSpecies': null,
-  'flags.swse.speciesUuid': null,
+  'flags.foundryvtt-swse.speciesVariant': null,
+  'flags.foundryvtt-swse.speciesAbilityChoice': null,
+  'flags.foundryvtt-swse.deferredSpeciesBonusFeats': [],
+  'flags.foundryvtt-swse.speciesFeatsRequired': 0,
+  'flags.foundryvtt-swse.speciesBonusSpeed': 0,
+  'flags.foundryvtt-swse.speciesTraitIds': [],
+  'flags.foundryvtt-swse.speciesTraits': {},
+  'flags.foundryvtt-swse.speciesLanguages': [],
+  'flags.foundryvtt-swse.speciesSenses': [],
+  'flags.foundryvtt-swse.speciesEnvironment': [],
+  'flags.foundryvtt-swse.speciesPassiveBonuses': {},
+  'flags.foundryvtt-swse.speciesRerolls': [],
+  'flags.foundryvtt-swse.speciesImmunities': [],
+  'flags.foundryvtt-swse.speciesResistances': [],
+  'flags.foundryvtt-swse.speciesBonusClassSkills': [],
+  'flags.foundryvtt-swse.activeSpeciesAbilities': [],
+  'flags.foundryvtt-swse.speciesReactionKeys': [],
+  'flags.foundryvtt-swse.primitiveSpecies': false,
+  'flags.foundryvtt-swse.suppressedClassProficiencies': [],
+  'flags.foundryvtt-swse.droidBuilderSpecies': null,
+  'flags.foundryvtt-swse.speciesUuid': null,
 });
 
 /** Keys every apply rewrites unconditionally; never reset them from a manifest. */
-const ALWAYS_REWRITTEN = new Set(['system.size', 'system.speed', 'system.species', 'system.race', 'system.speciesRules', 'flags.swse.speciesSource']);
+const ALWAYS_REWRITTEN = new Set(['system.size', 'system.speed', 'system.species', 'system.race', 'system.speciesRules', 'flags.foundryvtt-swse.speciesSource']);
 
 const kindOf = value => (Array.isArray(value) ? 'array' : typeof value === 'boolean' ? 'boolean' : typeof value === 'number' ? 'number'
   : value && typeof value === 'object' ? 'object' : 'null');
@@ -116,7 +116,7 @@ export function withStaleDeletions(current, next) {
 
 /** True only for items the species materializers themselves create (natural weapons, activated abilities). */
 export function hasMaterializerSignature(item) {
-  const swse = item?.flags?.swse;
+  const swse = item?.flags?.['foundryvtt-swse'];
   if (!swse?.speciesGranted) return false;
   const naturalWeapon = item.type === 'weapon' && swse.isNaturalWeapon === true && item.system?.source === 'species-natural-weapon';
   const speciesAbility = item.type === 'combat-action' && swse.isSpeciesAbility === true && !!swse.speciesAbilityId
@@ -134,7 +134,7 @@ function getPath(obj, path) {
  * @param {object} args.plan                mutation plan so far: dotted system./flags. keys (+ itemsToCreate)
  * @param {object|null} args.manifest       previous manifest from the actor, if any
  * @param {object} args.actorState          { skills: {key:{trained,classSkill}}, conBase }
- * @param {Array}  args.items               actor items: [{id,type,name,flags:{swse:{...}}}]
+ * @param {Array}  args.items               actor items: [{id,type,name,flags:{'foundryvtt-swse':{...}}}]
  * @param {string} args.speciesName         new species name (legacy item reconciliation)
  * @param {Function} [args.readCurrent]   (dottedKey) => current actor value, used for stale-key deletion in object writes
  * @returns {{ resets: object, rewrites: object, ambiguousItemIds: string[], itemsToDelete: string[], itemsToCreate: Array, manifest: object }}
@@ -194,13 +194,13 @@ export function reconcileSpeciesGrant({ grantKey, plan, manifest, actorState = {
   //    no key; they are only ever deleted when they carry the unmistakable signature of a species
   //    materializer AND the new grant has no matching item. A speciesGranted flag without such a
   //    signature is ambiguous: it is kept and reported, never auto-deleted.
-  const itemIdentity = item => `${item.type}:${item.flags?.swse?.speciesAbilityId || item.flags?.swse?.sourceTrait || item.name}`;
+  const itemIdentity = item => `${item.type}:${item.flags?.['foundryvtt-swse']?.speciesAbilityId || item.flags?.['foundryvtt-swse']?.sourceTrait || item.name}`;
   const plannedIdentities = new Set((plan.itemsToCreate || []).map(itemIdentity));
   const itemsToDelete = [];
   const ambiguousItemIds = [];
   const keep = new Set();
   for (const item of items) {
-    const swse = item?.flags?.swse;
+    const swse = item?.flags?.['foundryvtt-swse'];
     if (!swse?.speciesGranted) continue;
     const identity = itemIdentity(item);
     if (swse.speciesGrantKey) {
@@ -228,7 +228,7 @@ export function reconcileSpeciesGrant({ grantKey, plan, manifest, actorState = {
     seen.add(id);
     itemsToCreate.push({
       ...item,
-      flags: { ...item.flags, swse: { ...item.flags?.swse, speciesGranted: true, speciesGrantKey: grantKey } },
+      flags: { ...item.flags, 'foundryvtt-swse': { ...item.flags?.['foundryvtt-swse'], speciesGranted: true, speciesGrantKey: grantKey } },
     });
   }
 

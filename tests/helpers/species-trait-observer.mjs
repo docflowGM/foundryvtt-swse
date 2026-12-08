@@ -9,7 +9,7 @@ export async function observeSpecies(name, variantId = null) {
   const actor = makeActor();
   const { ctx } = await quiet(() => selectSpecies(actor, name, variantId, { strict: true }));
   const d = await quiet(() => computeDefenses(actor));
-  const f = actor.flags.swse;
+  const f = actor.flags['foundryvtt-swse'];
   return {
     actor, ctx,
     defense: Object.fromEntries(['fortitude', 'reflex', 'will'].map(k => [k, d[k].flagBonus + d[k].modifierBonus])),

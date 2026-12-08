@@ -238,7 +238,7 @@ export class GMApprovalOperationsService {
     const droidSystems = droidActor.system?.droidSystems ?? {};
     const system = droidActor.system ?? {};
     const flags = droidActor.flags ?? {};
-    const swseFlags = flags['foundryvtt-swse'] ?? flags.swse ?? {};
+    const swseFlags = flags['foundryvtt-swse'] ?? flags['foundryvtt-swse'] ?? {};
     const storeFlags = swseFlags.storeAcquisition ?? flags.storeAcquisition ?? {};
     const pendingFlags = swseFlags.pendingApproval ?? flags.pendingApproval ?? {};
     const candidates = [

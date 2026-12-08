@@ -35,7 +35,7 @@ test('world import evaluator preserves printed initiative, hull, defenses, sourc
   assert.deepEqual(result.failures,[]);
   world.system.initiative='+0';
   world.system.shields={value:25,max:25};
-  world.flags.swse.canonicalPublication.foundryStockAttackTrusted=true;
+  world.flags['foundryvtt-swse'].canonicalPublication.foundryStockAttackTrusted=true;
   const fail=assessUniversalVehicleWorldImport(world,source);
   assert.equal(fail.valid,false);
   assert.ok(fail.failures.includes('NUMERIC_INITIATIVE_LOST'));

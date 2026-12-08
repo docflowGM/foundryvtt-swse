@@ -198,6 +198,12 @@ export const ActorEngine = {
     return item.updateEmbeddedDocuments('ActiveEffect', updates, options);
   },
 
+  // Mirrors ActorEngine.updateOwnedItems -> updateEmbeddedDocuments(actor, 'Item', ...): the write goes to the actor's embedded Item collection.
+  async updateOwnedItems(actor, updates, options = {}) {
+    fakeActorEngineCallLog.push({ method: 'updateOwnedItems', actorId: actor?.id, updates: deepCloneJSON(updates), options: { ...options } });
+    return actor.updateEmbeddedDocuments('Item', updates, options);
+  },
+
   async unsetActorFlag(actor, scope, key, options = {}) {
     fakeActorEngineCallLog.push({ method: 'unsetActorFlag', actorId: actor?.id, scope, key, options: { ...options } });
     return actor.unsetFlag(scope, key);

@@ -11,7 +11,7 @@ import { getGameSettingsSnapshot } from './game-settings.js';
 export class GameOpponentProfileService {
   static async randomName(kind = 'living') {
     try {
-      const module = await import('/systems/foundryvtt-swse/scripts/apps/chargen/chargen-shared.js');
+      const module = await import('/systems/foundryvtt-swse/scripts/engine/progression/utils/chargen-shared.js');
       const picker = kind === 'droid' ? module?.getRandomDroidName : module?.getRandomName;
       if (typeof picker === 'function') {
         const name = await picker();

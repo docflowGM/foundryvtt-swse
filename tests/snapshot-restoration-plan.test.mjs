@@ -49,14 +49,19 @@ const {
 // 4. excludePaths protects a subtree from both restoration and deletion.
 {
   const patch = buildDeletionAwarePatch({
-    previous: { 'foundryvtt-swse': { snapshots: ['old'] }, swse: { thing: 1 } },
-    current: { 'foundryvtt-swse': { snapshots: ['current'] }, swse: { thing: 2, extra: 3 } },
+    previous: { 'foundryvtt-swse': { snapshots: ['old'],
+thing: 1
+} },
+    current: { 'foundryvtt-swse': { snapshots: ['current'],
+thing: 2,
+extra: 3
+} },
     rootPath: 'flags',
     excludePaths: ['foundryvtt-swse.snapshots']
   });
   assert.ok(!('flags.foundryvtt-swse.snapshots' in patch), 'excluded path must not be restored');
-  assert.equal(patch['flags.swse.thing'], 1);
-  assert.equal(patch['flags.swse.-=extra'], null);
+  assert.equal(patch['flags.foundryvtt-swse.thing'], 1);
+  assert.equal(patch['flags.foundryvtt-swse.-=extra'], null);
 }
 
 // 5. Root-level patch (rootPath = '') restores/deletes at the top level.
@@ -74,14 +79,14 @@ const {
     snapshotActor: {
       name: 'Old Name', img: 'old.png',
       system: { hp: { value: 10 } },
-      flags: { swse: { a: 1 } },
+      flags: { 'foundryvtt-swse': { a: 1 } },
       ownership: { default: 0, userA: 3 },
       prototypeToken: { name: 'Old Token' }
     },
     currentActor: {
       name: 'New Name', img: 'new.png',
       system: { hp: { value: 3 }, newField: true },
-      flags: { swse: { a: 1, b: 2 } },
+      flags: { 'foundryvtt-swse': { a: 1, b: 2 } },
       ownership: { default: 2, userA: 3, userB: 2 },
       prototypeToken: { name: 'New Token' }
     },
@@ -91,8 +96,8 @@ const {
   assert.equal(patch.img, 'old.png');
   assert.equal(patch['system.hp.value'], 10);
   assert.equal(patch['system.-=newField'], null);
-  assert.equal(patch['flags.swse.a'], 1);
-  assert.equal(patch['flags.swse.-=b'], null);
+  assert.equal(patch['flags.foundryvtt-swse.a'], 1);
+  assert.equal(patch['flags.foundryvtt-swse.-=b'], null);
   assert.equal(patch['ownership.default'], 0);
   assert.equal(patch['ownership.userA'], 3);
   assert.equal(patch['ownership.-=userB'], null, 'a key introduced after the snapshot must be deleted, not set to NONE');

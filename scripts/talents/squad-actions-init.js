@@ -3,7 +3,8 @@
  * Exposes a macro menu for Squad Actions talent (followers).
  */
 
-import '/systems/foundryvtt-swse/scripts/patches/runtime-bugfix-hotfixes-init.js';
+// F-PAT-003: the hotfix layer (runtime-bugfix-hotfixes-init.js) used to be side-effect-imported from here. It is composed in index.js instead, in the same
+// position (immediately before this module), so the order is visible at the composition root.
 // PHASE 4: the per-domain progression finalizer patches (ability-score, feat-talent,
 // force, skills-languages, species-background, progression-economy) were folded
 // directly into ProgressionFinalizer's compilation flow and their files removed, so

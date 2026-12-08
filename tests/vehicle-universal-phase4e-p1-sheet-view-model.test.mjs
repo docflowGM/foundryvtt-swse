@@ -14,7 +14,7 @@ const view = key => {
   assert.ok(actor, key);
   return buildVehiclePublicationViewModel(structuredClone(actor));
 };
-const record = a => a.flags.swse.universalVehicleSource.source;
+const record = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 
 test('representative matrix: source badge, identity, printed facts', () => {
   const xw = view('core-incom-t-65b-x-wing-starfighter');

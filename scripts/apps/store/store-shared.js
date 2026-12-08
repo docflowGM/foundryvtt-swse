@@ -108,7 +108,7 @@ export function tryRender(fn, context='store') {
 export function isValidItemForStore(item) {
   if (!item) {return false;}
   if (!safeSystem(item) && (!item.name || item.name.trim()==='')) {return false;}
-  if (item.flags && item.flags.swse && item.flags.swse.excludeFromStore) {return false;}
+  if (item.flags && item.flags['foundryvtt-swse'] && item.flags['foundryvtt-swse'].excludeFromStore) {return false;}
   return true;
 }
 

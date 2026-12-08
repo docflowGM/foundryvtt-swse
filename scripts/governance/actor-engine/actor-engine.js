@@ -57,7 +57,7 @@ const _instrumentedActors = new WeakMap();
 // Force Point trigger outbox support (see finalizeForcePointSpend / dispatchForcePointTriggers).
 
 
-// Destiny Point ledger support: a SEPARATE actor-owned ledger (flags.swse.destinyPointLedger), queue and outbox. Destiny is
+// Destiny Point ledger support: a SEPARATE actor-owned ledger (flags.foundryvtt-swse.destinyPointLedger), queue and outbox. Destiny is
 // never treated as a Force Point and its entries are never written to the Force Point ledger.
 
 
@@ -321,7 +321,7 @@ export const ActorEngine = {
 
       // Species grant ownership: a later write that independently trains a skill (or grants
       // class-skill access) the species also granted must not be revoked on a species switch.
-      const independentSkillClaim = claimIndependentSkills(actor?.flags?.swse?.speciesGrantManifest, updateData);
+      const independentSkillClaim = claimIndependentSkills(actor?.flags?.['foundryvtt-swse']?.speciesGrantManifest, updateData);
       if (independentSkillClaim) {updateData = { ...updateData, ...independentSkillClaim };}
 
       // [MUTATION TRACE] ENGINE — ingress boundary
@@ -802,11 +802,24 @@ export const ActorEngine = {
       // Single mutation context for the entire operation
       MutationInterceptor.setContext(`ActorEngine.moveEmbeddedDocuments[${embeddedName}]`);
       try {
-        // Delete from source
-        await sourceActor.deleteEmbeddedDocuments(embeddedName, ids, options);
-
-        // Create on target
+        // F-ACT-002: all-or-nothing. Create on the target FIRST: if that fails nothing has changed and nothing is lost.
         const created = await targetActor.createEmbeddedDocuments(embeddedName, itemsToMove, options);
+
+        // Then delete from the source. If that fails, roll the created copies back so the item is not duplicated.
+        // One delete helper serves both the source delete and the rollback (a single governed write site).
+        const deleteFrom = (actor, deleteIds) => actor.deleteEmbeddedDocuments(embeddedName, deleteIds, options);
+        try {
+          await deleteFrom(sourceActor, ids);
+        } catch (deleteErr) {
+          const createdIds = (Array.isArray(created) ? created : []).map(doc => doc?.id ?? doc?._id).filter(Boolean);
+          try {
+            if (createdIds.length) await deleteFrom(targetActor, createdIds);
+          } catch (rollbackErr) {
+            SWSELogger.error('ActorEngine.moveEmbeddedDocuments: rollback of the target copies failed; a duplicate may exist', { error: rollbackErr, createdIds });
+            throw new Error(`Move failed (${deleteErr.message}) and the rollback failed (${rollbackErr.message}); a duplicate may exist on ${targetActor.name} and needs a GM to reconcile.`);
+          }
+          throw deleteErr;
+        }
 
         // Recalculate both actors
         await this.recalcAll(sourceActor);
@@ -823,124 +836,6 @@ export const ActorEngine = {
         targetActor: targetActor?.name,
         embeddedName,
         ids
-      });
-      throw err;
-    }
-  },
-
-  /**
-   * applyDelta(actor, delta)
-   *
-   * v2 Progression Contract: The ONLY legal way to apply ProgressionCompiler output.
-   *
-   * Enforces strict guarantees:
-   * - No derived writes (illegal boundary violation)
-   * - No async computation (math belongs in prepareDerivedData)
-   * - No conditional branching (resolver is deterministic)
-   *
-   * @param {Actor} actor
-   * @param {ProgressionDelta} delta - { set, add, delete }
-   * @throws if delta violates v2 constraints
-   */
-  async applyDelta(actor, delta) {
-    try {
-      if (!actor) {throw new Error('applyDelta() called with no actor');}
-      if (!delta) {return;} // noop
-
-      // ---- GUARDRAIL 1: Reject derived writes ----
-      if (delta.derived) {
-        throw new Error(
-          'ARCHITECTURE VIOLATION: Progression attempted to write to derived fields. ' +
-          'Math computation belongs in prepareDerivedData(), not progression.'
-        );
-      }
-
-      // ---- GUARDRAIL 2: Validate delta structure ----
-      if (delta.set && typeof delta.set !== 'object') {
-        throw new Error('Invalid delta.set: must be object { path: value }');
-      }
-      if (delta.add && typeof delta.add !== 'object') {
-        throw new Error('Invalid delta.add: must be object with feature arrays');
-      }
-      if (delta.delete && typeof delta.delete !== 'object') {
-        throw new Error('Invalid delta.delete: must be object with feature arrays');
-      }
-
-      SWSELogger.debug(`ActorEngine.applyDelta → ${actor.name}`, { delta });
-
-      // ---- Phase 4: Apply SET operations (field updates) ----
-      const updates = {};
-      if (delta.set) {
-        for (const [path, value] of Object.entries(delta.set)) {
-          if (path.startsWith('system.derived')) {
-            throw new Error(`ILLEGAL: applyDelta cannot write ${path} (derived field)`);
-          }
-          updates[path] = value;
-        }
-      }
-
-      // Apply field updates atomically
-      if (Object.keys(updates).length > 0) {
-        await this.updateActor(actor, updates);
-      }
-
-      // ---- Phase 4: Apply ADD operations (create items) ----
-      if (delta.add?.talents && delta.add.talents.length > 0) {
-        const talentItems = delta.add.talents.map(talentId => ({
-          type: 'talent',
-          name: talentId, // Will be enriched by sheet
-          system: {
-            ssotId: talentId // Pointer to SSOT, not rules
-          }
-        }));
-        await this.createEmbeddedDocuments(actor, 'Item', talentItems);
-      }
-
-      if (delta.add?.feats && delta.add.feats.length > 0) {
-        const featItems = delta.add.feats.map(featId => ({
-          type: 'feat',
-          name: featId,
-          system: {
-            ssotId: featId
-          }
-        }));
-        await this.createEmbeddedDocuments(actor, 'Item', featItems);
-      }
-
-      if (delta.add?.skills && delta.add.skills.length > 0) {
-        const skillUpdates = {};
-        for (const skillId of delta.add.skills) {
-          // Skills are ranks in system.skills, not items
-          skillUpdates[`system.progression.skills.${skillId}`] = 1;
-        }
-        await this.updateActor(actor, skillUpdates);
-      }
-
-      // ---- Phase 4: Apply DELETE operations (remove items) ----
-      if (delta.delete?.talents && delta.delete.talents.length > 0) {
-        const talentsToDelete = actor.items
-          .filter(item => item.type === 'talent' && delta.delete.talents.includes(item.system.ssotId))
-          .map(item => item.id);
-        if (talentsToDelete.length > 0) {
-          await this.deleteEmbeddedDocuments(actor, 'Item', talentsToDelete);
-        }
-      }
-
-      if (delta.delete?.feats && delta.delete.feats.length > 0) {
-        const featsToDelete = actor.items
-          .filter(item => item.type === 'feat' && delta.delete.feats.includes(item.system.ssotId))
-          .map(item => item.id);
-        if (featsToDelete.length > 0) {
-          await this.deleteEmbeddedDocuments(actor, 'Item', featsToDelete);
-        }
-      }
-
-      SWSELogger.log(`ActorEngine.applyDelta completed for ${actor.name}`);
-
-    } catch (err) {
-      SWSELogger.error(`ActorEngine.applyDelta failed for ${actor?.name ?? 'unknown actor'}`, {
-        error: err,
-        delta
       });
       throw err;
     }
@@ -1254,21 +1149,21 @@ export const ActorEngine = {
    */
   async recordOutgoingAttackEvent(attacker, event) {
     if (!attacker?.id || !event?.id) throw new Error('recordOutgoingAttackEvent requires an attacker and an event id');
-    const current = attacker.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker.flags?.swse?.outgoingAttackEvents ?? {};
+    const current = attacker.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker.flags?.['foundryvtt-swse']?.outgoingAttackEvents ?? {};
     const events = Array.isArray(current.events) ? current.events : [];
     if (events.some(e => e.id === event.id)) throw new Error('Duplicate attack event');
     const kept = [...events, { ...event, state: 'pending' }].slice(-20);
-    await this.updateActor(attacker, { 'flags.swse.outgoingAttackEvents': { events: kept } });
+    await this.updateActor(attacker, { 'flags.foundryvtt-swse.outgoingAttackEvents': { events: kept } });
     return kept[kept.length - 1];
   },
 
   async setOutgoingAttackEventState(attacker, eventId, state, extra = {}) {
     if (!attacker?.id || !eventId) return { updated: false, reason: 'Attacker and event id required' };
     if (!['superseded', 'cancelled'].includes(state)) throw new Error(`Unsupported attack event state: ${state}`);
-    const current = attacker.getFlag?.('swse', 'outgoingAttackEvents') ?? attacker.flags?.swse?.outgoingAttackEvents ?? {};
+    const current = attacker.getFlag?.('foundryvtt-swse', 'outgoingAttackEvents') ?? attacker.flags?.['foundryvtt-swse']?.outgoingAttackEvents ?? {};
     const events = Array.isArray(current.events) ? current.events : [];
     if (!events.some(e => e.id === eventId && e.state === 'pending')) return { updated: false, reason: 'No pending event' };
-    await this.updateActor(attacker, { 'flags.swse.outgoingAttackEvents': {
+    await this.updateActor(attacker, { 'flags.foundryvtt-swse.outgoingAttackEvents': {
       events: events.map(e => e.id === eventId && e.state === 'pending' ? { ...e, ...extra, state } : e)
     } });
     return { updated: true };
@@ -1284,7 +1179,7 @@ export const ActorEngine = {
     if (now == null || !Number.isFinite(Number(now))) return { granted: false, reason: 'World time unavailable' };
     const e = built.entitlement;
     if (failedAt != null && now - Number(failedAt) < 24 * 60 * 60) return { granted: false, reason: 'That regimen failed within the last 24 hours' };
-    const current = actor.getFlag?.('swse', 'regimenEntitlement') ?? actor.flags?.swse?.regimenEntitlement ?? null;
+    const current = actor.getFlag?.('foundryvtt-swse', 'regimenEntitlement') ?? actor.flags?.['foundryvtt-swse']?.regimenEntitlement ?? null;
     if (current && Number.isFinite(Number(current.expiresWorldTime)) && now < Number(current.expiresWorldTime) && current.grantId !== e.grantId) {
       return { granted: false, reason: 'Only one Force regimen can be in effect in a 24-hour period' };
     }
@@ -1292,7 +1187,7 @@ export const ActorEngine = {
     const kept = (Array.isArray(pool.entries) ? pool.entries : []).filter(en => !en?.entitlement || en.entitlement.grantId === e.grantId);
     const entries = [...kept.filter(en => !built.temporaryEntries.some(t => t.id === en.id)), ...built.temporaryEntries];
     const value = entries.reduce((n, en) => n + Number(en.value ?? 0), 0);
-    const update = { 'flags.swse.regimenEntitlement': e };
+    const update = { 'flags.foundryvtt-swse.regimenEntitlement': e };
     if (built.temporaryEntries.length || kept.length !== (pool.entries ?? []).length) {
       Object.assign(update, bonusPoolUpdate(actor, { ...pool, entries, value, max: Math.max(value, entries.reduce((n, en) => n + Number(en.max ?? en.value ?? 0), 0)), sources: [...new Set(entries.map(en => en.source).filter(Boolean))] }));
     }
@@ -1302,8 +1197,8 @@ export const ActorEngine = {
 
   async recordRegimenFailure(actor, regimenKey, now) {
     if (!actor?.id || !regimenKey || now == null || !Number.isFinite(Number(now))) return { recorded: false };
-    const current = actor.getFlag?.('swse', 'regimenFailures') ?? actor.flags?.swse?.regimenFailures ?? {};
-    await this.updateActor(actor, { 'flags.swse.regimenFailures': { ...current, [regimenKey]: Number(now) } });
+    const current = actor.getFlag?.('foundryvtt-swse', 'regimenFailures') ?? actor.flags?.['foundryvtt-swse']?.regimenFailures ?? {};
+    await this.updateActor(actor, { 'flags.foundryvtt-swse.regimenFailures': { ...current, [regimenKey]: Number(now) } });
     return { recorded: true };
   },
 
@@ -1311,10 +1206,10 @@ export const ActorEngine = {
   async releaseAttackEventAsDefender(defender, eventId) {
     if (!defender?.id || !eventId) return { released: false };
     return withForcePointQueue(defender, async () => {
-      const current = defender.getFlag?.('swse', 'consumedAttackEvents') ?? defender.flags?.swse?.consumedAttackEvents ?? {};
+      const current = defender.getFlag?.('foundryvtt-swse', 'consumedAttackEvents') ?? defender.flags?.['foundryvtt-swse']?.consumedAttackEvents ?? {};
       const ids = Array.isArray(current.ids) ? current.ids : [];
       if (!ids.includes(eventId)) return { released: false };
-      await this.updateActor(defender, { 'flags.swse.consumedAttackEvents': { ids: ids.filter(id => id !== eventId) } });
+      await this.updateActor(defender, { 'flags.foundryvtt-swse.consumedAttackEvents': { ids: ids.filter(id => id !== eventId) } });
       return { released: true };
     });
   },
@@ -1322,10 +1217,10 @@ export const ActorEngine = {
   async consumeAttackEventAsDefender(defender, eventId) {
     if (!defender?.id || !eventId) throw new Error('consumeAttackEventAsDefender requires a defender and an event id');
     return withForcePointQueue(defender, async () => {
-      const current = defender.getFlag?.('swse', 'consumedAttackEvents') ?? defender.flags?.swse?.consumedAttackEvents ?? {};
+      const current = defender.getFlag?.('foundryvtt-swse', 'consumedAttackEvents') ?? defender.flags?.['foundryvtt-swse']?.consumedAttackEvents ?? {};
       const ids = Array.isArray(current.ids) ? current.ids : [];
       if (ids.includes(eventId)) return { consumed: false, reason: 'Attack event already consumed' };
-      await this.updateActor(defender, { 'flags.swse.consumedAttackEvents': { ids: [...ids, eventId].slice(-50) } });
+      await this.updateActor(defender, { 'flags.foundryvtt-swse.consumedAttackEvents': { ids: [...ids, eventId].slice(-50) } });
       return { consumed: true };
     });
   },
@@ -2329,6 +2224,41 @@ export const ActorEngine = {
     try {
       const normalizedUpdates = normalizeActiveEffectDataForRuntime(updates);
       const result = await item.updateEmbeddedDocuments('ActiveEffect', normalizedUpdates, options);
+      await this.recalcAll(actor);
+      return result;
+    } finally {
+      MutationInterceptor.clearContext();
+    }
+  },
+
+  /**
+   * Create ActiveEffects embedded on an item owned by `actor` (F-EQP-001). Mirrors updateOwnedItemEffects(): governed context, normalized effect
+   * data, then an actor recalculation (the item's effects are part of the actor's effective modifier set).
+   */
+  async createOwnedItemEffects(actor, item, effectData, options = {}) {
+    if (!actor) {throw new Error('createOwnedItemEffects() called with no actor');}
+    if (!item?.createEmbeddedDocuments) {throw new Error('createOwnedItemEffects() requires an owned item');}
+    if (!Array.isArray(effectData)) {throw new Error('createOwnedItemEffects() requires an effect data array');}
+    MutationInterceptor.setContext({ operation: 'createOwnedItemEffects', source: options.source || 'ActorEngine', suppressRecalc: options.suppressRecalc ?? false });
+    try {
+      const result = await item.createEmbeddedDocuments('ActiveEffect', normalizeActiveEffectDataForRuntime(effectData), options);
+      await this.recalcAll(actor);
+      return result;
+    } finally {
+      MutationInterceptor.clearContext();
+    }
+  },
+
+  /**
+   * Delete ActiveEffects embedded on an item owned by `actor` (F-EQP-001). Same contract as the create/update siblings.
+   */
+  async deleteOwnedItemEffects(actor, item, ids, options = {}) {
+    if (!actor) {throw new Error('deleteOwnedItemEffects() called with no actor');}
+    if (!item?.deleteEmbeddedDocuments) {throw new Error('deleteOwnedItemEffects() requires an owned item');}
+    if (!Array.isArray(ids)) {throw new Error('deleteOwnedItemEffects() requires an id array');}
+    MutationInterceptor.setContext({ operation: 'deleteOwnedItemEffects', source: options.source || 'ActorEngine', suppressRecalc: options.suppressRecalc ?? false });
+    try {
+      const result = await item.deleteEmbeddedDocuments('ActiveEffect', ids, options);
       await this.recalcAll(actor);
       return result;
     } finally {

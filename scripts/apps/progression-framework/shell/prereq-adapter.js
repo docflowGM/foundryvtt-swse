@@ -190,8 +190,8 @@ export class PrereqAdapter {
   /** 'known' (acquired at/before the level, or evaluating the present), 'later' (acquired after), 'unresolved' (no provenance for an earlier level: not credited). */
   static _historicalAcquisitionVerdict(item, targetLevel = 1, currentLevel = 0) {
     if (!item) return 'later';
-    const progression = item.flags?.swse?.progression || item.system?.progression || {};
-    const acquisition = item.system?.acquisition || item.flags?.swse?.acquisition || {};
+    const progression = item.flags?.['foundryvtt-swse']?.progression || item.system?.progression || {};
+    const acquisition = item.system?.acquisition || {};
     const level = this._coercePositiveInt(
       progression.characterLevel
       ?? progression.sourceCharacterLevel

@@ -27,7 +27,7 @@ const normalize = v => String(v ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/
 // temporary power/talent can never become a free permanent item.
 const activeEncounterId = () => (globalThis.game?.combat?.started ? globalThis.game.combat.id ?? null : null);
 
-export const temptationMeta = item => item?.flags?.swse?.[FLAG] ?? null;
+export const temptationMeta = item => item?.flags?.['foundryvtt-swse']?.[FLAG] ?? null;
 export const isTemptationInstance = item => Boolean(temptationMeta(item));
 
 function hasForceSensitivity(actor) {
@@ -71,7 +71,7 @@ export const TemptationOfTheDarkSide = {
       const data = source.toObject ? source.toObject() : foundry.utils.deepClone(source);
       delete data._id;
       data.system = { ...(data.system ?? {}), discarded: false, inSuite: true };
-      data.flags = { ...(data.flags ?? {}), swse: { ...(data.flags?.swse ?? {}), [FLAG]: { kind: 'power', combatId: activeEncounterId() } } };
+      data.flags = { ...(data.flags ?? {}), 'foundryvtt-swse': { ...(data.flags?.['foundryvtt-swse'] ?? {}), [FLAG]: { kind: 'power', combatId: activeEncounterId() } } };
       const created = await ActorEngine.createEmbeddedDocuments(actor, 'Item', [data], { source: 'fucg-temptation-power' });
       await settle(actor, receipt, true);
       return { ok: true, itemId: created?.[0]?.id ?? null };
@@ -105,7 +105,7 @@ export const TemptationOfTheDarkSide = {
     try {
       const data = talent.toObject ? talent.toObject() : foundry.utils.deepClone(talent);
       delete data._id;
-      data.flags = { ...(data.flags ?? {}), swse: { ...(data.flags?.swse ?? {}), [FLAG]: { kind: 'talent', combatId: activeEncounterId(), forcePointReceiptId: receipt.receiptId ?? null } } };
+      data.flags = { ...(data.flags ?? {}), 'foundryvtt-swse': { ...(data.flags?.['foundryvtt-swse'] ?? {}), [FLAG]: { kind: 'talent', combatId: activeEncounterId(), forcePointReceiptId: receipt.receiptId ?? null } } };
       const created = await ActorEngine.createEmbeddedDocuments(actor, 'Item', [data], { source: 'fucg-temptation-talent' });
       await settle(actor, receipt, true);
       return { ok: true, itemId: created?.[0]?.id ?? null };
@@ -129,16 +129,16 @@ export const TemptationOfTheDarkSide = {
     // written with the score, so a failed removal can be retried without losing or double-counting the increase, and a
     // failed score write leaves every temporary item in place (nothing removed, nothing lost, nothing refunded).
     const talentIds = temporary.filter(i => temptationMeta(i).kind === 'talent').map(i => i.id);
-    const settled = new Set(actor.flags?.swse?.temptationSettled ?? []);
+    const settled = new Set(actor.flags?.['foundryvtt-swse']?.temptationSettled ?? []);
     const owed = talentIds.filter(id => !settled.has(id));
     if (owed.length > 0) {
       await ActorEngine.updateActor(actor, {
         'system.darkSide.value': DSPEngine.getNextValue(actor, owed.length),
-        'flags.swse.temptationSettled': [...settled, ...owed]
+        'flags.foundryvtt-swse.temptationSettled': [...settled, ...owed]
       });
     }
     await ActorEngine.deleteEmbeddedDocuments(actor, 'Item', temporary.map(i => i.id), { source: 'fucg-temptation-end-encounter' });
-    if (owed.length > 0 || settled.size) await ActorEngine.updateActor(actor, { 'flags.swse.temptationSettled': [] });
+    if (owed.length > 0 || settled.size) await ActorEngine.updateActor(actor, { 'flags.foundryvtt-swse.temptationSettled': [] });
     return { removed: temporary.length, darkSideIncrease: owed.length };
   }
 };

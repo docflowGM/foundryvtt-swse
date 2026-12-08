@@ -144,7 +144,7 @@ export class ForceChoiceContext {
   }
 
   static matchedAssociatedPowers(context, techniqueOrSecret) {
-    const enriched = techniqueOrSecret?.flags?.swse?.suggestion || techniqueOrSecret?.system?.suggestion || {};
+    const enriched = techniqueOrSecret?.flags?.['foundryvtt-swse']?.suggestion || techniqueOrSecret?.system?.suggestion || {};
     const associated = [
       ...(enriched.associatedPowers || []),
       ...(enriched.requiredPowers || []),

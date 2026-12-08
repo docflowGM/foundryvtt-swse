@@ -177,11 +177,11 @@ async function legacyManifest(rt, registry, registryData, descriptorMod) {
   const rows = [];
   for (const { doc, rule, field, kind } of records) {
     const values = [].concat(rule[field]);
-    const abilityKey = doc.flags?.swse?.id ?? doc.flags?.swse?.canonicalFeat?.identityKey ?? null;
+    const abilityKey = doc.flags?.['foundryvtt-swse']?.id ?? doc.flags?.['foundryvtt-swse']?.canonicalFeat?.identityKey ?? null;
     const lose = [], gain = []; let oldN = 0, newN = 0;
     for (const rec of registryData.identities) {
       const pd = docs.get(rec.repo?.id ?? rec.identityKey); if (!pd) continue;
-      const item = { ...pd, type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: rec.identityKey } } } };
+      const item = { ...pd, type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: rec.identityKey } } } };
       const shape = rt.shapeOfWeapon(item, {});
       if (shape.source !== 'canonical') continue;
       const old = kind === 'group' ? cls.weaponMatchesGroup(pd, values, {}) : cls.textMatchesAny(cls.weaponText(pd), values);
@@ -192,7 +192,7 @@ async function legacyManifest(rt, registry, registryData, descriptorMod) {
     const tokens = values.map(tok);
     let group, why;
     if (tokens.every((t) => NON_CANONICAL_DOMAIN.has(t))) { group = 'C'; why = 'scope names a non-weapon / vehicle / improvised domain: no canonical weapon can match; text compatibility for homebrew only'; }
-    else if (!abilityKey) { group = 'B'; why = 'ability record has no canonical identity (no flags.swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one'; }
+    else if (!abilityKey) { group = 'B'; why = 'ability record has no canonical identity (no flags.foundryvtt-swse.id / canonicalFeat) -> DATA_COMPLETENESS; display-name fallback stays until the ability corpus stamps one'; }
     else if (oldN > 0 && newN === 0) { group = 'B'; why = 'scope vocabulary has no structured canonical equivalent -> DATA_COMPLETENESS'; }
     else if (lose.length >= 3 && newN < oldN / 2 && !tokens.some((t) => opts.identitySlugs.has(t) || opts.identitySlugs.has(t.replace(/s$/, '')))) { group = 'B'; why = `scope vocabulary is only partly structured: ${lose.length} previously text-matched canonical weapons have no structured selector for it -> DATA_COMPLETENESS (named in canonicalWeapons.lost)`; }
     else { group = 'A'; why = 'canonical ability identity + structured weapon descriptor/relations'; }
@@ -214,7 +214,7 @@ async function relationConsistency(rt, registry, registryData, descriptorMod, AP
   const opts = { wielderSize: 'medium', identitySlugs: identitySlugSet(registry), groupVocab: groupVocabSet(registry) };
   const docs = new Map(ndjson('packs/weapons.db').map((d) => [d._id, d]));
   const abilities = [...ndjson('packs/feats.db'), ...ndjson('packs/talents.db')];
-  const slugOf = (d) => { const id = d.flags?.swse?.id; const m = typeof id === 'string' ? /^swse\.(?:feat|talent)\.(.+)$/.exec(id) : null; return m ? m[1].replace(/_/g, '-') : tok(d.name); };
+  const slugOf = (d) => { const id = d.flags?.['foundryvtt-swse']?.id; const m = typeof id === 'string' ? /^swse\.(?:feat|talent)\.(.+)$/.exec(id) : null; return m ? m[1].replace(/_/g, '-') : tok(d.name); };
   const scopeTokens = (d) => {
     const m = d.system?.abilityMeta ?? {}; const out = [];
     for (const r of [...(m.rules ?? []), ...(m.modifiers ?? []), ...(m.weaponPropertyRules ?? [])]) for (const f of ['weaponGroups', 'groups', 'requiresWeaponGroups', 'requiresWeaponText', 'weaponText']) if (r[f]) out.push(...[].concat(r[f]));
@@ -223,7 +223,7 @@ async function relationConsistency(rt, registry, registryData, descriptorMod, AP
   const consistent = [], inconsistent = [], unresolved = [];
   for (const rec of registryData.identities) {
     const pd = docs.get(rec.repo?.id ?? rec.identityKey); if (!pd) continue;
-    const item = { ...pd, type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: rec.identityKey } } } };
+    const item = { ...pd, type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: rec.identityKey } } } };
     const shape = rt.shapeOfWeapon(item, {}); if (shape.source !== 'canonical') continue;
     for (const rel of shape.abilityRelations) {
       if (!APPLIC.has(rel.relation)) continue;

@@ -114,7 +114,7 @@ await check('2. the update payload is preserved: item ids, the three level field
   assert.deepEqual(ups.map((u) => u._id), ['i_sol'], 'only the class item whose level disagrees is updated');
   assert.equal(ups[0]['system.level'], 3); assert.equal(ups[0]['system.levels'], 3); assert.equal(ups[0]['system.classLevel'], 3);
   assert.equal(ups[0]['system.className'], 'Soldier'); assert.equal(ups[0]['system.classId'], 'soldier');
-  assert.equal(ups[0]['flags.swse.progression.ledgerSynced'], true); assert.equal(ups[0]['flags.swse.progression.ledgerSyncReason'], 'ready-ledger-scan');
+  assert.equal(ups[0]['flags.foundryvtt-swse.progression.ledgerSynced'], true); assert.equal(ups[0]['flags.foundryvtt-swse.progression.ledgerSyncReason'], 'ready-ledger-scan');
   assert.equal(a.items.get('i_gear').system.level, 9, 'a non-class item is never touched');
   assert.equal(a.items.get('i_sco').system.classId, 'custom-scout-id');
 });

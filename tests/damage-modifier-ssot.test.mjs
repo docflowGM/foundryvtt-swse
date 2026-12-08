@@ -302,7 +302,7 @@ ok('golden 10: multiple Sneak Attack talents combine dice-shaped, never coerced 
   const actor = makeActor({ bab: 5, str: 2, id: 'force-item-actor' });
   actor.id = 'attuned-actor';
   const weapon = meleeWeapon();
-  weapon.getFlag = (scope, key) => (scope === 'swse' && key === 'forceItem') ? { empowered: { actorId: 'attuned-actor' } } : undefined;
+  weapon.getFlag = (scope, key) => (scope === 'foundryvtt-swse' && key === 'forceItem') ? { empowered: { actorId: 'attuned-actor' } } : undefined;
   const composition = resolveDamageComposition(actor, weapon, {});
   assert.deepEqual(composition.dice.otherDiceTerms, ['1d6'], 'Force Item (empowered) adds one extra die of the weapon\'s own primary damage type');
 }
@@ -390,7 +390,7 @@ ok('golden 21: area-attack critical exemption (no double damage on a critical)')
   };
   const weapon = {
     id: 'w1', name: 'Integrated Blaster', system: { damage: '1d3', flatDamageBonus: 4 },
-    flags: { swse: { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'stock-statblock', sourceStatblock: true } } }
+    flags: { 'foundryvtt-swse': { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'stock-statblock', sourceStatblock: true } } }
   };
   const composition = resolveDamageComposition(actor, weapon, {});
   assert.equal(composition.dice.base, '2d6 + 3', 'the published statblock formula (canonically re-rendered) is the base — never weapon.system.damage');
@@ -626,7 +626,7 @@ ok('Blocker 1 FIXED: attack-option selections (booleans and slider values) survi
 {
   const competenceDamageEffect = {
     id: 'effect-competence-damage', name: 'Inspiring Presence', disabled: false, origin: null,
-    flags: { swse: { effectIntent: {
+    flags: { 'foundryvtt-swse': { effectIntent: {
       application: 'always', activeState: 'enabled', scope: 'self', operation: 'increase',
       category: 'damage', target: '', amount: 4, bonusType: 'competence', duration: '',
       transfer: true, filterType: 'all', filterValue: '', conditions: [], note: ''
@@ -695,7 +695,7 @@ ok('Blocker 2 collision matrix: untyped contributions stack freely against the a
   };
   const stockWeapon = {
     id: 'w1', name: 'Integrated Blaster', system: { weaponCategory: 'ranged', damage: '1d3', flatDamageBonus: 4 },
-    flags: { swse: { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6 + 3', mode: 'stock-statblock', sourceStatblock: true } } }
+    flags: { 'foundryvtt-swse': { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6 + 3', mode: 'stock-statblock', sourceStatblock: true } } }
   };
 
   // published only (no active dice modifiers): base stays exactly the

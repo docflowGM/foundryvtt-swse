@@ -3,7 +3,7 @@
 // independently reimplemented SWSE rules math (condition-track penalties,
 // helplessness, defense totals, skill totals) in template-facing code and had
 // zero live call sites in any .hbs template — verified by repo-wide search.
-// The authoritative computations live in scripts/utils/calc-conditions.js
+// The authoritative computations live in scripts/utils/condition-track-penalty.js
 // (condition penalties/helplessness) and DerivedCalculator/skills-reference.js
 // (skill totals); templates read system.derived.* rather than recomputing
 // rules. See docs/audits/v2-actor-authority-performance-phase-1.md, section

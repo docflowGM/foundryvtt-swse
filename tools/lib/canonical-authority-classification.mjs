@@ -62,7 +62,7 @@ export function domainClassGuardrailViolations(rel, text) {
     if (!r || typeof r !== 'object') continue;
     if (typeof r.identityKey === 'string' && /^(feat|weapon)::/.test(r.identityKey)) out.push(`${rel}: carries a canonical identityKey (${r.identityKey})`);
     if (BAD_KEYS.some((k) => k in r)) out.push(`${rel}: carries canonical-corpus-only fields (${BAD_KEYS.filter((k) => k in r).join(', ')})`);
-    if (r.flags?.swse?.canonicalFeat || r.flags?.swse?.canonicalWeapon) out.push(`${rel}: carries a canonical identity stamp (a generated feat/weapon document)`);
+    if (r.flags?.['foundryvtt-swse']?.canonicalFeat || r.flags?.['foundryvtt-swse']?.canonicalWeapon) out.push(`${rel}: carries a canonical identity stamp (a generated feat/weapon document)`);
     if ((r.type === 'feat' || r.type === 'weapon') && r.system && typeof r.system === 'object' && typeof r._id === 'string') out.push(`${rel}: defines a top-level ${r.type} item document (parallel feat/weapon definitions)`);
   }
   return [...new Set(out)];

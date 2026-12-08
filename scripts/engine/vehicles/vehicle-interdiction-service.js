@@ -3,7 +3,7 @@
  *
  *  - Attack: the ordinary vehicle attack pipeline (rollAttack) against a synthetic Reflex 10 area target; the range band is the shared range
  *    authority's. This service only runs AFTER a hit (createFromHit), exactly as the tractor adapter does.
- *  - Persistence: the Scene carries the fields (flags.swse.interdictionFields). There is no scene-state authority in the system (ActorEngine
+ *  - Persistence: the Scene carries the fields (flags.foundryvtt-swse.interdictionFields). There is no scene-state authority in the system (ActorEngine
  *    governs Actors and their Items), so this file is the single writer of that one flag, GM-only. Fields stay active until a GM deactivates
  *    or removes them (V-P6C-14, a project convention -- the source prints no duration).
  *  - Effect: at the start of an affected ship's turn (the existing combat turn hook calls applyAtTurnStart) the ship receives ONE ActiveEffect,
@@ -77,11 +77,11 @@ export async function applyAtTurnStart({ actor, scene = globalThis.canvas?.scene
   const round = Number(combat?.round ?? 0), turn = Number(combat?.turn ?? -1);
   for (const f of readFields(scene)) {
     if (!f.active || !fieldCoversToken(f, token, gridSizeOf(scene))) continue;
-    const already = Array.from(actor.effects ?? []).some(e => { const m = e?.flags?.swse?.[INTERDICTED_FLAG]; return m && m.fieldId === f.id && m.round === round && m.turn === turn; });
+    const already = Array.from(actor.effects ?? []).some(e => { const m = e?.flags?.['foundryvtt-swse']?.[INTERDICTED_FLAG]; return m && m.fieldId === f.id && m.round === round && m.turn === turn; });
     if (already) { out.skipped.push(f.id); continue; }
     const data = EffectIntentEngine.stampLifecycle({
       name: 'Hyperspace interdiction', origin: f.vehicleId ? `Actor.${f.vehicleId}` : null,
-      flags: { swse: { effectIntent: { duration: 'until-end-next-turn' }, [INTERDICTED_FLAG]: { fieldId: f.id, round, turn, note: 'Started its turn in a hyperspace interdiction field: may not activate its hyperdrive this turn.' } } }
+      flags: { 'foundryvtt-swse': { effectIntent: { duration: 'until-end-next-turn' }, [INTERDICTED_FLAG]: { fieldId: f.id, round, turn, note: 'Started its turn in a hyperspace interdiction field: may not activate its hyperdrive this turn.' } } }
     }, { actor, combat, turnOwnerActorId: actor.id, phase: 'end' });
     await ActorEngine.createActiveEffects(actor, [data], { source: 'vehicle-interdiction' });
     out.applied.push(f.id);

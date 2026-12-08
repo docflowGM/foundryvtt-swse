@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** ACCEPTANCE EVIDENCE (never delete). Authoritative contract: B-FRC-force.md and docs/audits/post-merge-foundry-acceptance-register.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Class/Force V2 — Foundry v13 live-run setup, console recipes and evidence record
 
 Companion to `class-force-v2-foundry-v13-acceptance-matrix.md` (the scenario list). **Nothing is `FOUNDRY_TESTED` until a person has executed a row in a live GM + player session and attached the evidence below.** This document only prepares that run.

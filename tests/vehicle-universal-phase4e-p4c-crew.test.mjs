@@ -6,7 +6,7 @@ import { buildUniversalVehiclePackSources } from '../tools/build-universal-vehic
 import { getVehicleCrewEntry, resolveVehicleCrewActor } from '../scripts/engine/crew/vehicle-crew-actor-authority.js';
 
 const actors = [...buildUniversalVehiclePackSources().output.values()].flat();
-const rec = a => a.flags.swse.universalVehicleSource.source;
+const rec = a => a.flags['foundryvtt-swse'].universalVehicleSource.source;
 const byKey = key => structuredClone(actors.find(a => a.system.vehicleSourceEntryKey === key));
 const XW = 'core-incom-t-65b-x-wing-starfighter';
 

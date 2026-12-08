@@ -36,9 +36,9 @@ const code = (p) => read(p).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*
 // ---- 1. identity-first ownership (no name impersonation) -----------------------------------------------------------------------------------
 test('ownership is identity-first: a same-named item with a different canonical identity does not satisfy a feat requirement; a disabled feat does not either', () => {
   const row = { origin: 'catalog', key: 'k', requirements: ['Crush feat'] };
-  const impostor = feat('f1', 'Crush', { flags: { swse: { canonicalFeat: { identityKey: 'feat::book::p1::something-else' } } } });
+  const impostor = feat('f1', 'Crush', { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::book::p1::something-else' } } } });
   assert.equal(evaluate(actor([impostor]), row).state, S.LOCKED, 'named Crush but its identity is something else');
-  const real = feat('f2', 'Whatever', { flags: { swse: { canonicalFeat: { identityKey: 'feat::book::p1::crush' } } } });
+  const real = feat('f2', 'Whatever', { flags: { 'foundryvtt-swse': { canonicalFeat: { identityKey: 'feat::book::p1::crush' } } } });
   assert.equal(evaluate(actor([real]), row).state, S.UNLOCKED, 'the identity decides, not the display name');
   const disabled = feat('f3', 'Crush', { system: { disabled: true } });
   assert.equal(evaluate(actor([disabled]), row).state, S.LOCKED);
@@ -89,7 +89,7 @@ test('the shared multi-attack entitlement answer reuses the authority: Double ne
 test('an actor legitimately entitled to Double / Triple Attack for the readied weapon is still entitled (the helper agrees with the planner)', async () => {
   const { weaponItem, installReadinessEnvironment, ownAndReady, PISTOL_KEY } = await import('./helpers/ready-weapon-fixture.mjs');
   await installReadinessEnvironment();
-  const canonFeat = (slug) => ({ swse: { canonicalFeat: { identityKey: `feat::test::p1::${slug}` } } });
+  const canonFeat = (slug) => ({ 'foundryvtt-swse': { canonicalFeat: { identityKey: `feat::test::p1::${slug}` } } });
   const choice = (slug, name) => ({ id: `f-${slug}`, type: 'feat', name, flags: canonFeat(slug), system: { slug, selectedChoice: { id: 'pistols', group: 'pistols', label: 'Pistols' } } });
   const w = weaponItem('w1', { key: PISTOL_KEY });
   const a = actor([w, choice('double-attack', 'Double Attack')], { system: { species: 'Human', size: 'medium', skills: {} } });
@@ -187,7 +187,7 @@ test('metadata-defined feat cards, combined-feat cards and species abilities fol
 
 // ---- 8. legitimate actor-granted actions are not rejected -----------------------------------------------------------------------------------
 test('actor-granted species/special-ability items stay executable while owned and are refused once removed', () => {
-  const sp = { id: 's1', type: 'combat-action', name: 'Species Thing', system: {}, flags: { swse: { isSpeciesAbility: true } } };
+  const sp = { id: 's1', type: 'combat-action', name: 'Species Thing', system: {}, flags: { 'foundryvtt-swse': { isSpeciesAbility: true } } };
   const a = actor([sp]);
   assert.equal(authorize(a, 'item:s1:use', {}).allowed, true);
   a.items.splice(0, 1);
@@ -253,12 +253,12 @@ test('the sheet delegates to the gate helper and never trusts a literal routing 
 
 const grant = (id, extra = {}) => ({ id, type: 'combat-action', name: 'Thing', system: extra.system ?? {}, flags: extra.flags ?? {} });
 test('item: keys need an owned item that is an actor combat-action grant (the same predicate the sheet registers with)', () => {
-  const species = grant('s1', { flags: { swse: { isSpeciesAbility: true } } });
-  const actorAbility = grant('s2', { flags: { swse: { isActorAbility: true } } });
+  const species = grant('s1', { flags: { 'foundryvtt-swse': { isSpeciesAbility: true } } });
+  const actorAbility = grant('s2', { flags: { 'foundryvtt-swse': { isActorAbility: true } } });
   const byModel = grant('s3', { system: { executionModel: 'species-activated-ability' } });
   const byModel2 = grant('s4', { system: { executionModel: 'actor-special-ability' } });
   const plain = grant('p1');                                                       // a combat-action item that grants nothing
-  const weapon = { id: 'w9', type: 'weapon', name: 'Blaster', system: { executionModel: 'actor-special-ability' }, flags: { swse: { isSpeciesAbility: true } } };
+  const weapon = { id: 'w9', type: 'weapon', name: 'Blaster', system: { executionModel: 'actor-special-ability' }, flags: { 'foundryvtt-swse': { isSpeciesAbility: true } } };
   const a = actor([species, actorAbility, byModel, byModel2, plain, weapon]);
   for (const id of ['s1', 's2', 's3', 's4']) assert.equal(authorize(a, `item:${id}:use`, {}).allowed, true, id);
   assert.equal(authorize(a, 'item:p1:use', {}).allowed, false, 'an owned combat-action item with no grant evidence');

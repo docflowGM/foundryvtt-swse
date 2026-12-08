@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-12-01, F-STO-009):** parts of this document predate later transaction work. The current ownership contract is [B-STO-store-economy](../../architecture/v2-contracts/B-STO-store-economy.md) and the live finding states are in `data/audits/architecture-census/implementation/tracker.json`. Certifications and the open items recorded below (G17, L2/L3) are preserved unchanged.
+
 # Transaction Integrity — Master Remediation Ledger (TI-0)
 
 **Phase:** TI-0 (preservation, baseline, reachability, evidence). Read-only except documentation and non-CI evidence scripts. **No production code was changed.**

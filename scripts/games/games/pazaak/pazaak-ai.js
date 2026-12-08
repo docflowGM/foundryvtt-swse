@@ -1,9 +1,9 @@
 import { scorePazaakPlayer, applyPazaakSideCard } from './pazaak-rules.js';
 import { PAZAAK_TARGET } from './pazaak-deck.js';
+import { buildPazaakObservation } from './pazaak-ai-observation.js';
+import { choosePazaakAction, mulberry32 } from './pazaak-ai-policy.js';
 import {
-  forceFeelingForNextCard,
   getPazaakPersonalityModifier,
-  randomForceFeelingLine,
   randomPazaakDialogue,
   resolvePazaakAiPersonality
 } from './pazaak-ai-personalities.js';
@@ -103,6 +103,21 @@ export class PazaakAi {
 
     const difficulty = PAZAAK_AI_DIFFICULTIES[profile.difficulty] || PAZAAK_AI_DIFFICULTIES.medium;
     const fairness = PAZAAK_AI_FAIRNESS[profile.fairness] || PAZAAK_AI_FAIRNESS.fair;
+
+    // Phases C/D: Medium and above decide from a redacted observation (own hand, both PUBLIC boards, set/match standing, public card counts) through the
+    // rules-backed policy. Easy, and any caller that supplies no table state, keeps the legacy threshold heuristic below.
+    if (profile.difficulty !== 'easy' && context?.state && player?.seatId) {
+      const obs = buildPazaakObservation(context.session, context.state, player.seatId);
+      if (obs?.opponent) {
+        const rng = context.rng || mulberry32(Math.floor(Math.random() * 4294967296));
+        const decision = choosePazaakAction(obs, {
+          difficulty: profile.difficulty, conserveCards: difficulty.conserveCards, mistakeRate: difficulty.mistakeRate,
+          conserveMod: getPazaakPersonalityModifier(profile.personality, 'conserveCards', 0), riskMod: getPazaakPersonalityModifier(profile.personality, 'riskTolerance', 0),
+          exactTwentyBias: getPazaakPersonalityModifier(profile.personality, 'exactTwentyBias', 0)
+        }, { rng });
+        if (decision) return { ...decision.action, ai: decision.diagnostics };
+      }
+    }
     const score = scorePazaakPlayer(player);
     const best = bestSidePlay(player, profile);
 
@@ -111,21 +126,15 @@ export class PazaakAi {
       return { type: 'end-turn', forcedBust: true };
     }
     if (score === PAZAAK_TARGET) return { type: 'stand', exactTwenty: true };
-    if (player.sideCardPlayedThisTurn) return { type: 'end-turn', actionSpent: true };
 
     const standMod = getPazaakPersonalityModifier(profile.personality, 'standThreshold', 0);
     const riskMod = getPazaakPersonalityModifier(profile.personality, 'riskTolerance', 0);
     let standAt = (fairness.houseEdge ? Math.max(18, difficulty.standAt) : difficulty.standAt) + standMod;
     standAt = Math.max(14, Math.min(PAZAAK_TARGET, standAt));
+    // After its one side card the AI chooses Stand or End Turn like a human does (turn parity). Same threshold rule as before; no new strategy.
+    if (player.sideCardPlayedThisTurn) return score >= standAt && score <= PAZAAK_TARGET ? { type: 'stand', afterSideCard: true } : { type: 'end-turn', actionSpent: true };
 
-    const nextMainCard = context?.nextMainCard || null;
-    if (profile.forceSensitive && nextMainCard && Math.random() < Math.max(0, Math.min(1, profile.forceSensitivityChance))) {
-      const feeling = forceFeelingForNextCard(score, nextMainCard.value);
-      const line = randomPazaakDialogue(profile.personality, 'forceSensitivityNudge', randomForceFeelingLine(feeling));
-      if (feeling === 'dangerous' && score >= Math.max(14, standAt - 2) && score <= PAZAAK_TARGET) return { type: 'stand', forceIntuition: { feeling, line } };
-      if (feeling === 'excellent' && score < PAZAAK_TARGET) return { type: 'end-turn', forceIntuition: { feeling, line } };
-    }
-
+    // PZ-RD-008 (owner-approved): the AI never reads the next main-deck card; the former Force-sensitive peek is removed.
     if (shouldMakeMistake(profile)) {
       if (score >= 15 && score <= PAZAAK_TARGET) return { type: Math.random() < 0.5 ? 'stand' : 'end-turn', mistake: true };
       return { type: 'end-turn', mistake: true };

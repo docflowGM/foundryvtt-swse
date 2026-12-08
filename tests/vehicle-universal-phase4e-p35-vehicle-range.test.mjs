@@ -114,7 +114,7 @@ test('RESOLUTION: refusals are named and ordered; nothing resolves to point blan
 });
 
 test('STOCK GATE: every executable stock group names its Table 10-2 row; a group that names none is refused for it', () => {
-  const all = actors.flatMap(d => assessStockWeaponGroups(d.flags.swse.universalVehicleSource.source).groups);
+  const all = actors.flatMap(d => assessStockWeaponGroups(d.flags['foundryvtt-swse'].universalVehicleSource.source).groups);
   for (const g of all) {
     if (g.executable) assert.ok(g.rangeSlug, `${g.groupKey} (${g.label})`);
     if (!g.rangeSlug) assert.ok(g.reasons.includes('STOCK_RANGE_TABLE_NOT_IDENTIFIED'), g.groupKey);
@@ -146,7 +146,7 @@ function world({ hull = 'fighter', credits = 500000 } = {}) {
   owner = { id: 'owner1', name: 'Owner', isOwner: true, system: { credits }, flags: {}, toObject() { return { system: this.system }; }, getFlag: () => [] };
   Object.assign(globalThis.game, { user: Object.assign(globalThis.game.user ?? {}, { id: 'gm1', isGM: true }), actors: { get: id => ({ owner1: owner, veh1: vehicle })[id], contents: [] }, users: new Map(), combat: null });
   ActorEngine.applyMutationPlan = async (actor, plan) => {
-    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.swse\.(.+)$/.exec(k); if (m) src.flags.swse[m[1]] = structuredClone(v); }
+    if (actor.id === 'veh1') for (const [k, v] of Object.entries(plan.set ?? {})) { const m = /^flags\.foundryvtt-swse\.(.+)$/.exec(k); if (m) src.flags['foundryvtt-swse'][m[1]] = structuredClone(v); }
     if (plan.set?.['system.credits'] !== undefined) actor.system.credits = plan.set['system.credits'];
   };
   const snaps = new Map();
@@ -168,7 +168,7 @@ const catalogOf = id => new Map([[id, catalogRow(id)]]);
 async function install(id) {
   const r = await S.gmInstantInstall({ ownerActor: owner, vehicle, catalogId: id, catalog: catalogOf(id), reason: 'refit', mount: GM_MOUNT });
   assert.equal(r.success, true, JSON.stringify(r));
-  return [...items.values()].filter(i => i.flags?.swse?.vehicleInstalledWeapon).at(-1);
+  return [...items.values()].filter(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon).at(-1);
 }
 const log = [];
 globalThis.ui = { notifications: { warn: m => log.push(String(m)), error: m => log.push('ERR ' + m), info() {} } };
@@ -239,7 +239,7 @@ test('FAMILIES: each weapon type uses its own Table 10-2 row (blaster, ion, turb
 test('LAUNCHER: a torpedo uses the missile row; out of range is refused BEFORE any ammunition is spent', async () => {
   world();
   const w = await install('proton-torpedo-launcher');
-  const entryId = [...items.values()].find(i => i.flags?.swse?.vehicleInstalledWeapon).flags.swse.vehicleInstalledWeapon.installId;
+  const entryId = [...items.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleInstalledWeapon).flags['foundryvtt-swse'].vehicleInstalledWeapon.installId;
   assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: entryId, units: 9 })).success, true);
   const reload = () => VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
   assert.equal((await reload()).ok, true);

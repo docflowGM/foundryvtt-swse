@@ -8,13 +8,13 @@ import {
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const combat={id:'enc-1',round:2,turn:3,started:true,combatant:{id:'c-sith'}};
 const caster={id:'sith',uuid:'Actor.sith'};
-const victim={id:'target',uuid:'Actor.target',flags:{swse:{classFeatures:{sithLord:{temptation:[],temptationEvents:[]}}}}};
+const victim={id:'target',uuid:'Actor.target',flags:{'foundryvtt-swse':{classFeatures:{sithLord:{temptation:[],temptationEvents:[]}}}}};
 const receipt=(resource='force',id='receipt-1')=>({
  actorId:'Actor.target',resource,spent:1,committed:true,receiptId:id
 });
 const setup=()=>{
- victim.flags.swse.classFeatures.sithLord.temptation=[];
- victim.flags.swse.classFeatures.sithLord.temptationEvents=[];
+ victim.flags['foundryvtt-swse'].classFeatures.sithLord.temptation=[];
+ victim.flags['foundryvtt-swse'].classFeatures.sithLord.temptationEvents=[];
  return victim;
 };
 
@@ -36,7 +36,7 @@ test('Temptation is a check-vs-Will, not an immediate consequence',()=>{
 test('successful mark requires true spent Force/Destiny receipt, target and encounter',()=>{
  setup();
  const ok=planTemptationMark({caster,target:victim,combat,checkTotal:25,willDefense:20,confirmedLineOfSight:true});
- victim.flags.swse.classFeatures.sithLord.temptation=ok.updates[TEMPTATION_PATH];
+ victim.flags['foundryvtt-swse'].classFeatures.sithLord.temptation=ok.updates[TEMPTATION_PATH];
  const force=planTemptationSpend({target:victim,combat,event:receipt('force')});
  assert.equal(force.eligible,true);
  assert.equal(force.consequences[0].steps,1);
@@ -47,14 +47,14 @@ test('successful mark requires true spent Force/Destiny receipt, target and enco
  assert.equal(planTemptationSpend({target:victim,combat,event:{...receipt(),committed:false}}).eligible,false);
  assert.equal(planTemptationSpend({target:victim,combat,event:{...receipt(),actorId:'Actor.other'}}).eligible,false);
  assert.equal(planTemptationSpend({target:victim,combat:{...combat,id:'other'},event:receipt()}).eligible,false);
- victim.flags.swse.classFeatures.sithLord.temptationEvents=[{receiptId:'receipt-1'}];
+ victim.flags['foundryvtt-swse'].classFeatures.sithLord.temptationEvents=[{receiptId:'receipt-1'}];
  assert.equal(planTemptationSpend({target:victim,combat,event:receipt()}).reason,'duplicate-spend-receipt');
 });
 
 test('source next turn expires active Temptation, not any earlier actor turn',()=>{
  setup();
  const ok=planTemptationMark({caster,target:victim,combat,checkTotal:25,willDefense:20,confirmedLineOfSight:true});
- victim.flags.swse.classFeatures.sithLord.temptation=ok.updates[TEMPTATION_PATH];
+ victim.flags['foundryvtt-swse'].classFeatures.sithLord.temptation=ok.updates[TEMPTATION_PATH];
  const wrong=expireTemptationEntries(victim,{...combat,combatant:{id:'c-other'}},{nextTurn:true});
  assert.equal(wrong.changed,false);
  const next=expireTemptationEntries(victim,{...combat,round:3,combatant:{id:'c-sith'}},{nextTurn:true});
@@ -83,12 +83,12 @@ test('Force and Destiny triggers originate only from their own finalized receipt
  assert.match(fp,/spendEvidence: captureSpendEvidence\(actor, 'force'\)/,'spend-time evidence is captured on the receipt');
  const fin=pl.slice(pl.indexOf('async function finalizeForcePointSpend('),pl.indexOf('async function dispatchForcePointTriggers('));
  assert.match(fin,/state: 'finalized', \.\.\.\(trigger/,'the trigger is recorded in the same write that finalizes the receipt');
- assert.ok(fin.indexOf("await engine.updateActor(actor, { 'flags.swse.forcePointLedger'")<fin.indexOf('engine.dispatchForcePointTriggers('),
+ assert.ok(fin.indexOf("await engine.updateActor(actor, { 'flags.foundryvtt-swse.forcePointLedger'")<fin.indexOf('engine.dispatchForcePointTriggers('),
    'finality is persisted before any delivery');
  assert.match(fin,/firstFinalization/,'only the first committed->finalized transition delivers');
  // Destiny: its OWN ledger, atomic with the debit, its own finalize/outbox; never the Force Point ledger.
  const dp=pl.slice(pl.indexOf('async function spendDestinyPoints('),pl.indexOf('async function rollbackDestinyPointSpend('));
- assert.match(dp,/'system\.destinyPoints\.value': newDP,\s*'flags\.swse\.destinyPointLedger'/,'pool debit and Destiny receipt are ONE write');
+ assert.match(dp,/'system\.destinyPoints\.value': newDP,\s*'flags\.foundryvtt-swse\.destinyPointLedger'/,'pool debit and Destiny receipt are ONE write');
  assert.doesNotMatch(dp,/forcePointLedger/,'a Destiny spend never touches the Force Point ledger');
  assert.match(dp,/spendEvidence: captureSpendEvidence\(actor, 'destiny'\)/);
  const dfin=pl.slice(pl.indexOf('async function finalizeDestinyPointSpend('),pl.indexOf('async function dispatchDestinyPointTriggers('));

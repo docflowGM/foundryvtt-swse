@@ -5,7 +5,7 @@
  * `system.weaponPosture` / `system.weaponOccupancy`. The journal records that a coordinator transaction was started, what it intended and how far
  * it is known to have progressed, so that an interrupted transaction can never be mistaken for a finished one.
  *
- * Stored in one actor flag (`flags.swse.equipmentTxn`, owned solely by the coordinator): { schemaVersion: 1, entries: Entry[] } (bounded).
+ * Stored in one actor flag (`flags.foundryvtt-swse.equipmentTxn`, owned solely by the coordinator): { schemaVersion: 1, entries: Entry[] } (bounded).
  *
  * Phases
  *   PREPARED       written BEFORE any Item is modified; the affected Items' readiness is withheld from this point

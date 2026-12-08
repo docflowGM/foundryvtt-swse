@@ -18,7 +18,7 @@
  *      valid. Written by the stock importer (statblock) and by
  *      DroidStatblockConversionService (playable), never anywhere else —
  *      see tools/check-droid-calculation-mode-authority.mjs.
- *   2. flags.swse.stockDroidImport.importMode — legacy compatibility
+ *   2. flags.foundryvtt-swse.stockDroidImport.importMode — legacy compatibility
  *      signal for droids imported before this field existed. Inferred,
  *      never mutates the actor, and is reported as inferred in the
  *      resolver's return value so callers/diagnostics can tell the
@@ -42,7 +42,7 @@ export const DROID_CALCULATION_MODE = Object.freeze({
 
 const VALID_MODES = new Set(Object.values(DROID_CALCULATION_MODE));
 
-const FLAG_SCOPE = 'swse';
+const FLAG_SCOPE = 'foundryvtt-swse';
 const FLAG_PATH = 'stockDroidImport';
 
 function legacyImportState(actor) {
@@ -71,7 +71,7 @@ export function resolveDroidCalculationMode(actor) {
     }
     // Malformed/unknown explicit value — fail safely rather than throwing or
     // silently treating garbage as either mode. Consult legacy stock-import
-    // provenance FIRST: an actor with flags.swse.stockDroidImport.importMode
+    // provenance FIRST: an actor with flags.foundryvtt-swse.stockDroidImport.importMode
     // === 'statblock' has real published-statblock data (BAB/defenses/
     // Initiative/Damage Threshold/attack totals) that playable-derived
     // recalculation would silently discard — corrupting the explicit field
@@ -90,11 +90,11 @@ export function resolveDroidCalculationMode(actor) {
 
   const legacy = legacyImportState(actor);
   if (legacy && legacy.importMode === 'statblock') {
-    warnings.push('Calculation mode inferred from legacy flags.swse.stockDroidImport.importMode; repair with buildRepairLegacyCalculationModeUpdate() to make it explicit.');
+    warnings.push('Calculation mode inferred from legacy flags.foundryvtt-swse.stockDroidImport.importMode; repair with buildRepairLegacyCalculationModeUpdate() to make it explicit.');
     return { mode: DROID_CALCULATION_MODE.STOCK_STATBLOCK, explicit: false, inferred: true, reason: 'legacy-stock-import-flag', warnings };
   }
   if (legacy && legacy.importMode === 'playable') {
-    warnings.push('Calculation mode inferred from legacy flags.swse.stockDroidImport.importMode; repair with buildRepairLegacyCalculationModeUpdate() to make it explicit.');
+    warnings.push('Calculation mode inferred from legacy flags.foundryvtt-swse.stockDroidImport.importMode; repair with buildRepairLegacyCalculationModeUpdate() to make it explicit.');
     return { mode: DROID_CALCULATION_MODE.PLAYABLE_DERIVED, explicit: false, inferred: true, reason: 'legacy-playable-conversion-flag', warnings };
   }
 
@@ -131,7 +131,7 @@ export function isStockImportedDroid(actor) {
  * Build the mutation-plan `set` fragment that makes an inferred legacy mode
  * explicit, without changing what that mode actually is. This is the
  * "explicit repair action" for pre-Phase-3 stock droids that only have the
- * legacy flags.swse.stockDroidImport.importMode signal — it writes exactly
+ * legacy flags.foundryvtt-swse.stockDroidImport.importMode signal — it writes exactly
  * what the resolver already inferred, so the droid's effective mode is
  * unchanged; only its provenance goes from "inferred" to "explicit".
  *
@@ -235,7 +235,7 @@ export function computeStatblockDerivedOverrides(system) {
  */
 export function getStockAttackFlatBonus(actor, weapon) {
   if (!isDroidStatblockMode(actor)) return null;
-  const stockAttack = weapon?.flags?.swse?.stockDroidAttack;
+  const stockAttack = weapon?.flags?.['foundryvtt-swse']?.stockDroidAttack;
   if (stockAttack?.sourceStatblock === true && Number.isFinite(stockAttack.publishedAttackTotal)) {
     return Number(stockAttack.publishedAttackTotal) || 0;
   }
@@ -271,7 +271,7 @@ export function getStockAttackFlatBonus(actor, weapon) {
  */
 export function getStockDamageFormula(actor, weapon) {
   if (!isDroidStatblockMode(actor)) return null;
-  const stockAttack = weapon?.flags?.swse?.stockDroidAttack;
+  const stockAttack = weapon?.flags?.['foundryvtt-swse']?.stockDroidAttack;
   if (stockAttack?.sourceStatblock !== true) return null;
   const formula = stockAttack.publishedDamage;
   if (typeof formula !== 'string' || !formula.trim()) return null;

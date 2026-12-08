@@ -199,7 +199,7 @@ function inquisitionAttackBonus(actor, context = {}) {
 }
 
 function unsettlingPresenceAttackPenalty(actor) {
-  const state = actor?.getFlag?.('swse', 'forceAdept.unsettlingPresence') ?? null;
+  const state = actor?.getFlag?.('foundryvtt-swse', 'forceAdept.unsettlingPresence') ?? null;
   if (!state || state.encounterId !== currentCombatEncounterId()) return 0;
   return Number(state.attackPenalty ?? -2) || -2;
 }
@@ -291,7 +291,7 @@ function sourceActorStillThreatening(sourceActorId) {
 }
 
 function activeSithCommanderEffect(actor, key) {
-  const state = actor?.getFlag?.('swse', `sithCommander.${key}`) ?? null;
+  const state = actor?.getFlag?.('foundryvtt-swse', `sithCommander.${key}`) ?? null;
   if (!state || state.encounterId !== currentCombatEncounterId()) return null;
   if (key === 'focusTerror') {
     const round = Number(game?.combat?.round ?? 0) || 0;
@@ -318,7 +318,7 @@ function rapidAlchemyDamageBonusInternal(actor, weapon) {
 }
 
 function forceItemState(weapon) {
-  return weapon?.getFlag?.('swse', 'forceItem') ?? weapon?.flags?.swse?.forceItem ?? null;
+  return weapon?.getFlag?.('foundryvtt-swse', 'forceItem') ?? weapon?.flags?.['foundryvtt-swse']?.forceItem ?? null;
 }
 
 function forceItemAttackBonus(actor, weapon) {
@@ -385,7 +385,7 @@ export function weaponMatchesId(weapon, id) {
 }
 
 export function rapidAlchemyState(actor) {
-  const state = actor?.getFlag?.('swse', 'rapidAlchemy') ?? null;
+  const state = actor?.getFlag?.('foundryvtt-swse', 'rapidAlchemy') ?? null;
   if (!state || state.encounterId !== currentCombatEncounterId()) return null;
   return state;
 }
@@ -420,7 +420,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   const isStockDroidFlat = stockAttackFlat !== null;
 
   // Math Integrity Freeze, Attack Bonus round: an NPC statblock's own
-  // published flat attack total (weapon.flags.swse.npc.{useFlat,
+  // published flat attack total (weapon.flags.foundryvtt-swse.npc.{useFlat,
   // flatAttackBonus}, populated by the NPC importer -- see
   // packs/nonheroic.db) follows the IDENTICAL contract as the stock-droid
   // branch immediately above: the printed number replaces BAB + ability +
@@ -436,7 +436,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   // option modifiers reach its attack roll exactly like every other actor.
   let npcAttackFlat = null;
   if (!isStockDroidFlat && actor?.type === 'npc' && isNpcStatblockMode(actor)) {
-    const npc = weapon?.flags?.swse?.npc;
+    const npc = weapon?.flags?.['foundryvtt-swse']?.npc;
     if (npc?.useFlat === true && Number.isFinite(npc.flatAttackBonus)) {
       npcAttackFlat = Number(npc.flatAttackBonus) || 0;
     }
@@ -707,7 +707,7 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
 // PHASE — Stock-Droid Damage Contract. The damage-side counterpart to the
 // stock-attack flat-bonus branch above: a stock-imported droid's integrated
 // weapon Items carry their PUBLISHED damage formula in
-// flags.swse.stockDroidAttack.publishedDamage (see
+// flags.foundryvtt-swse.stockDroidAttack.publishedDamage (see
 // scripts/engine/import/stock-droid-importer-engine.js), but until this
 // function existed nothing ever consumed it — resolveDamageBonus() applied
 // the normal half-level/ability/enhancement composition on top of the

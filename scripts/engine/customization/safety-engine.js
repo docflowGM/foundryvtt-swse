@@ -305,7 +305,7 @@ export class SafetyEngine {
 
     // Recover installed upgrades from legacy flag keys
     const legacyFlagKeys = [];
-    for (const key of (item?.flags?.swse?.meleeUpgrades ?? [])) {
+    for (const key of (item?.flags?.['foundryvtt-swse']?.meleeUpgrades ?? [])) {
       const entry = MELEE_UPGRADES[key];
       legacyFlagKeys.push({
         instanceId: `legacy_flag_${key}`,
@@ -318,7 +318,7 @@ export class SafetyEngine {
         appliedEffects: {}
       });
     }
-    for (const key of (item?.flags?.swse?.gearMods ?? [])) {
+    for (const key of (item?.flags?.['foundryvtt-swse']?.gearMods ?? [])) {
       const entry = GEAR_MODS[key];
       legacyFlagKeys.push({
         instanceId: `legacy_flag_${key}`,
@@ -331,7 +331,7 @@ export class SafetyEngine {
         appliedEffects: {}
       });
     }
-    for (const key of (item?.flags?.swse?.armorUpgrades ?? [])) {
+    for (const key of (item?.flags?.['foundryvtt-swse']?.armorUpgrades ?? [])) {
       const entry = ARMOR_UPGRADES[key];
       legacyFlagKeys.push({
         instanceId: `legacy_flag_${key}`,

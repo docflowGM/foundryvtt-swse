@@ -88,7 +88,7 @@ These are contract-restoration re-export shims that point to actual implementati
 
 ### 1. Force Alchemy generic completion guard
 
-File: `scripts/apps/force-alchemy/force-alchemy-mechanics-service.js`
+File: `scripts/engine/force/alchemy/force-alchemy-mechanics-service.js`
 
 The generic throw for unsupported project completion remains. Known rite project types are handled above that guard. The throw is a defensive unsupported-project guard, not an immediate missing implementation for known data.
 

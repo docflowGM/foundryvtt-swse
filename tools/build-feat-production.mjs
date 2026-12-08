@@ -54,7 +54,7 @@ export function projectFeatDoc(r, corpusVersion) {
   // legacy system.tags stay (runtime consumers read some of them); certified semantics are carried alongside
   system.semanticTags = [...r.semantic.finalTags];
   const flags = clone(p.flags);
-  flags.swse = { ...(flags.swse ?? {}), canonicalFeat: { canonicalId: r.canonicalId, identityKey: r.identityKey, corpusVersion } };
+  flags['foundryvtt-swse'] = { ...(flags['foundryvtt-swse'] ?? {}), canonicalFeat: { canonicalId: r.canonicalId, identityKey: r.identityKey, corpusVersion } };
   return { _id: p.id, name: r.displayName, type: 'feat', img: p.img, system, effects: clone(p.effects), folder: p.folder, sort: p.sort, ownership: { default: p.ownershipDefault }, flags };
 }
 

@@ -25,7 +25,7 @@ function actorLike(overrides = {}) {
     name: 'Test Actor',
     img: 'actor.png',
     system: { hp: { value: 10 } },
-    flags: { swse: {} },
+    flags: { 'foundryvtt-swse': {} },
     ownership: { default: 0 },
     prototypeToken: { name: 'Test Actor' },
     items: [],
@@ -95,24 +95,24 @@ function snapshotOf(actor, overrides = {}) {
 // 4. Flags added after the snapshot are deleted.
 {
   const SnapshotService = await freshService();
-  const actor = actorLike({ flags: { swse: { a: 1 } } });
+  const actor = actorLike({ flags: { 'foundryvtt-swse': { a: 1 } } });
   const snapshot = snapshotOf(actor);
-  actor.flags.swse.b = 2;
+  actor.flags['foundryvtt-swse'].b = 2;
   const result = await SnapshotService.restoreFromSnapshot(actor, snapshot);
   assert.equal(result.success, true);
-  assert.equal(actor.flags.swse.b, undefined);
-  assert.equal(actor.flags.swse.a, 1);
+  assert.equal(actor.flags['foundryvtt-swse'].b, undefined);
+  assert.equal(actor.flags['foundryvtt-swse'].a, 1);
 }
 
 // 5. Flags removed after the snapshot are restored.
 {
   const SnapshotService = await freshService();
-  const actor = actorLike({ flags: { swse: { a: 1, b: 2 } } });
+  const actor = actorLike({ flags: { 'foundryvtt-swse': { a: 1, b: 2 } } });
   const snapshot = snapshotOf(actor);
-  delete actor.flags.swse.b;
+  delete actor.flags['foundryvtt-swse'].b;
   const result = await SnapshotService.restoreFromSnapshot(actor, snapshot);
   assert.equal(result.success, true);
-  assert.equal(actor.flags.swse.b, 2);
+  assert.equal(actor.flags['foundryvtt-swse'].b, 2);
 }
 
 // 6. Ownership values are restored.
@@ -494,13 +494,13 @@ function snapshotOf(actor, overrides = {}) {
 // reports exact: false unconditionally.
 {
   const SnapshotService = await freshService();
-  const actor = actorLike({ flags: { swse: { livePreserved: true } } });
+  const actor = actorLike({ flags: { 'foundryvtt-swse': { livePreserved: true } } });
   const legacySnapshot = { system: JSON.parse(JSON.stringify(actor.system)), name: actor.name, img: actor.img, items: [], effects: [] };
   actor.system.hp.value = 999;
   const result = await SnapshotService.restoreFromSnapshot(actor, legacySnapshot);
   assert.equal(result.success, true);
   assert.equal(actor.system.hp.value, 10, 'system is still restored from a legacy snapshot');
-  assert.equal(actor.flags.swse.livePreserved, true, 'flags absent from a legacy snapshot must never be touched');
+  assert.equal(actor.flags['foundryvtt-swse'].livePreserved, true, 'flags absent from a legacy snapshot must never be touched');
   assert.equal(result.exact, false, 'a legacy snapshot must never claim exact restoration');
 }
 
@@ -668,15 +668,15 @@ function snapshotOf(actor, overrides = {}) {
 {
   const SnapshotService = await freshService();
   const actor = actorLike({
-    flags: { swse: { live: true } },
+    flags: { 'foundryvtt-swse': { live: true } },
     effects: [{ _id: 'effect-1', id: 'effect-1', label: 'Live Effect' }]
   });
-  const snapshot = snapshotOf(actor, { scope: 'embedded-items', flags: { swse: { snapshotted: true } }, effects: [] });
+  const snapshot = snapshotOf(actor, { scope: 'embedded-items', flags: { 'foundryvtt-swse': { snapshotted: true } }, effects: [] });
   actor.name = 'Renamed Live';
   const result = await SnapshotService.restoreFromSnapshot(actor, snapshot);
   assert.equal(result.success, true);
   assert.equal(actor.name, 'Renamed Live', 'root fields are outside this scope and must never be touched');
-  assert.equal(actor.flags.swse.live, true, 'flags are outside this scope and must never be touched');
+  assert.equal(actor.flags['foundryvtt-swse'].live, true, 'flags are outside this scope and must never be touched');
   assert.equal(actor.effects.length, 1, 'Active Effects are outside this scope and must never be touched');
 }
 
@@ -801,7 +801,7 @@ function snapshotOf(actor, overrides = {}) {
 // policies are directly contrasted.
 {
   const SnapshotService = await freshService();
-  const actor = actorLike({ flags: { swse: { livePreserved: true } } });
+  const actor = actorLike({ flags: { 'foundryvtt-swse': { livePreserved: true } } });
   const legacySnapshot = { system: JSON.parse(JSON.stringify(actor.system)), name: actor.name, img: actor.img, items: [], effects: [] };
   actor.system.hp.value = 999;
   const result = await SnapshotService.restoreFromSnapshot(actor, legacySnapshot);

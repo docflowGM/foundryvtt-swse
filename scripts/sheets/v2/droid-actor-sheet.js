@@ -1,5 +1,6 @@
 import { SWSEV2CharacterLikeSheet } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-like-sheet.js";
 import { authorizeDroidComponentOperation } from "/systems/foundryvtt-swse/scripts/domain/droids/droid-component-operation-gate.js";
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
@@ -44,7 +45,7 @@ async function createDroidSelfDestructTemplate(actor, part) {
       borderColor: game.user?.color ?? '#ff6400',
       fillColor: game.user?.color ?? '#ff6400',
       flags: {
-        swse: {
+        'foundryvtt-swse': {
           droidSelfDestruct: true,
           actorUuid: actor.uuid,
           partId: part?.ruleId ?? part?.id
@@ -70,7 +71,7 @@ function buildDroidPartVirtualWeapon(actor, part) {
     type: 'weapon',
     img: part?.img ?? actor?.img ?? 'icons/svg/aura.svg',
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         virtual: true,
         droidPart: true,
         droidPartId: part?.ruleId ?? part?.id,
@@ -124,7 +125,7 @@ async function postDroidPartChat(actor, part, { roll = null, destroyed = false }
       ${modifierHtml}
       ${destroyed ? '<p class="swse-danger"><strong>Result:</strong> Droid destroyed. This Droid cannot be repaired or salvaged.</p>' : ''}
     </div>`;
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, rolls: roll ? [roll] : [] });
+  await SWSEChat.postHTML({ actor, content, rolls: roll ? [roll] : [] });
 }
 
 /**
@@ -203,7 +204,7 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
     const partName = button.dataset?.partName ?? button.dataset?.weaponName ?? null;
     const item = partId ? this.actor.items?.get?.(partId) : null;
     const lookupId = item?.system?.droidPartId
-      ?? item?.flags?.swse?.droidPartId
+      ?? item?.flags?.['foundryvtt-swse']?.droidPartId
       ?? button.dataset?.partRuleId
       ?? partName
       ?? partId;
@@ -343,7 +344,7 @@ export class SWSEV2DroidSheet extends SWSEV2CharacterLikeSheet {
 
   async _viewOriginalDroidStatblock() {
     if (!this.actor || this.actor.type !== 'droid') return;
-    const importState = this.actor.flags?.swse?.stockDroidImport;
+    const importState = this.actor.flags?.['foundryvtt-swse']?.stockDroidImport;
     if (!importState) {
       ui.notifications?.warn?.('No original statblock snapshot found on this droid.');
       return;

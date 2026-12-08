@@ -7,7 +7,7 @@ import { verifyClassPackProtectedState } from './lib/class-pack-protected-guard.
  * (see the manifest for exact counts) is replaced by `{ type:'talent', uuid:<canonical v13 UUID of the target>, name:<target name> }`.
  * Nothing else in the pack changes. No actor pack, tree pack, homebrew pack, registry or derived mirror is written.
  *
- * Target derivation is NOT by `flags.swse.id` alone. For each leaf the existing reference yields candidate records; a unique candidate is
+ * Target derivation is NOT by `flags.foundryvtt-swse.id` alone. For each leaf the existing reference yields candidate records; a unique candidate is
  * cross-checked against the owner's certified prerequisite TEXT, an ambiguous one is resolved by owner/tree context (and, for the one known
  * case, pinned by an explicit owner ruling that must agree with the context rule).
  *
@@ -101,7 +101,7 @@ export function correctionsFile(m) {
 export function deriveManifest() {
   const talentsText = read(TALENTS), talents = parse(talentsText), trees = parse(read('packs/talent_trees.db'));
   const byId = new Map(talents.map(t => [t._id, t])), bySwse = new Map();
-  for (const t of talents) { const f = t.flags?.swse?.id; if (f) bySwse.set(f, [...(bySwse.get(f) ?? []), t]); }
+  for (const t of talents) { const f = t.flags?.['foundryvtt-swse']?.id; if (f) bySwse.set(f, [...(bySwse.get(f) ?? []), t]); }
   const treeOf = new Map(); for (const tr of trees) for (const id of tr.system.talentIds) treeOf.set(id, tr);
   const identityOf = loadIdentityOf();
   const sameNameNames = new Set(readJson('data/canonical/talents.json').sameNameDifferentTreeGroups.map(g => g.name.toLowerCase()));
@@ -155,7 +155,7 @@ export function deriveManifest() {
     schemaDecision: {
       uuid: 'authoritative: canonical v13 compendium UUID of the target (the one durable talent identity)',
       name: 'retained: human-readable label for UI/diagnostics and the legacy unlinked-copy fallback (guarded by the tree check); never authoritative',
-      id: 'REMOVED: the old `id` was either a flags.swse.id (not total, not unique) or a compendium _id that readers mistook for actor identity; keeping it would create a second, misleading identity. The checker still honours `id` leaves on unmigrated/homebrew data.'
+      id: 'REMOVED: the old `id` was either a flags.foundryvtt-swse.id (not total, not unique) or a compendium _id that readers mistook for actor identity; keeping it would create a second, misleading identity. The checker still honours `id` leaves on unmigrated/homebrew data.'
     },
     preState: { talents: gitBlobSha(talentsText) }, rows, removals,
     textCorrections: textCorrections(talents, identityOf)
@@ -277,7 +277,7 @@ function renderDoc(r) {
   return ['# Phase 3G-3 — structured talent-prerequisite identity migration: dry-run', '', `Status: **${r.status}** · **${c.talentLeavesMigrated} structured talent-to-talent leaves** on **${c.recordsChanged} records** · ${c.fieldLevelLeafMutations} field-level leaf mutations (${c.talentLeavesMigrated} leaves migrated [${c.leavesRetargeted} retargeted], ${c.falseConditionsRemoved} false conditions removed, ${c.prerequisiteTextLinesRestored} text lines restored) · ${c.distinctTargets} distinct targets. **No pack has been written.**`, '',
     '## Verification', '', ...r.verification.results.map(x => `- ${x.ok ? 'PASS' : 'FAIL'} ${x.id}${x.detail ? ' — ' + x.detail : ''}`), '',
     '## Migrated schema', '', '`{ "type": "talent", "uuid": "Compendium.foundryvtt-swse.talents.Item.<_id>", "name": "<target name>" }`', '',
-    '- `uuid` is the authoritative identity (canonical v13 compendium UUID).', '- `name` is kept as a label for UI/diagnostics and for the guarded legacy fallback; never authoritative.', '- `id` is **removed**: it was either a `flags.swse.id` (not total, not unique) or a compendium `_id` that readers mistook for actor identity. The checker still honours `id` leaves on unmigrated/homebrew data.', '',
+    '- `uuid` is the authoritative identity (canonical v13 compendium UUID).', '- `name` is kept as a label for UI/diagnostics and for the guarded legacy fallback; never authoritative.', '- `id` is **removed**: it was either a `flags.foundryvtt-swse.id` (not total, not unique) or a compendium `_id` that readers mistook for actor identity. The checker still honours `id` leaves on unmigrated/homebrew data.', '',
     '## Derivation basis', '', ...Object.entries(c.byDerivationBasis).map(([k, v]) => `- ${k}: ${v}`), `- targets in same-name cross-tree groups: ${c.targetsInSameNameCrossTreeGroups}; target in the owner's own tree: ${c.sameTreeAsOwner}`, `- certified prerequisite text names the target: ${c.textConfirmed}; owner has no printed text: ${c.ownersWithoutPrintedText}; text does not name the target: ${c.textContradicting}`, '',
     '## Runtime effectiveness (real `PrerequisiteChecker`, all migrated leaves)', '', `| Scenario | Satisfied |`, `|---|---|`, `| embedded copy, \`flags.core.sourceId\` v13 | ${e.embeddedSourceLinked} / ${e.rows} |`, `| embedded copy, legacy link form | ${e.embeddedLegacyLinkForm} / ${e.rows} |`, `| pending selection (threaded identity) | ${e.pending} / ${e.rows} |`, `| authoritative uuid match, embedded / pending (no fallback) | ${e.viaUuidEmbedded} / ${e.viaUuidPending} |`, `| wrong same-name copy rejected (linked) | ${e.wrongSameNameRejected} / ${e.wrongSameNameChecked} |`, `| wrong same-name copy rejected (unlinked legacy, tree guard) | ${e.unlinkedWrongTreeRejected} / ${e.unlinkedWrongTreeChecked} |`, `| unlinked legacy correct-tree copy met via guarded name fallback | ${e.unlinkedLegacyFallbackMet} (reported as fallback) |`, '',
     '## Owner source rulings applied', '', `**${r.sourceRulings.falseConditionsRemoved.length} false structured prerequisites removed** (printed talent has no prerequisite; not migrated; container dropped):`, '', ...r.sourceRulings.falseConditionsRemoved.map(x => `- ${x.owner} — removed \`${x.removedLeaf}\`. ${x.basis}`), '', `**${r.sourceRulings.leavesRetargeted.length} leaves retargeted to the printed prerequisite:**`, '', ...r.sourceRulings.leavesRetargeted.map(x => `- ${x.owner}: \`${x.from}\` → ${x.to}`), '', `**${r.sourceRulings.prerequisiteTextLinesRestored.length} printed prerequisite lines restored** (layered correction \`data/audits/talent-phase-3g-source-corrections.json\`; the certified Phase 2 artifact is not edited):`, '', ...r.sourceRulings.prerequisiteTextLinesRestored.map(x => `- ${x.owner}: "${x.before}" → "${x.after}" (${x.correction})`), ''].join('\n');

@@ -78,7 +78,7 @@ export class SpeciesBackgroundPlanBuilder {
     if (isDroidProgression) {
       set['system.species'] = '';
       set['system.race'] = '';
-      set['flags.swse.progression.speciesSkippedForDroid'] = true;
+      set['flags.foundryvtt-swse.progression.speciesSkippedForDroid'] = true;
     } else if (pendingSpeciesContext) {
       const materialization = await applyCanonicalSpeciesToActor(actor, pendingSpeciesContext);
       if (materialization.success) {

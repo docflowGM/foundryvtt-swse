@@ -12,13 +12,13 @@ for (const line of fs.readFileSync(path.join(ROOT, 'packs/classes.db'), 'utf8').
 ClassesDB.isBuilt = true;
 let seq = 0;
 export const nextId = () => `f${++seq}`;
-export const item = (type, name, system = {}, flags = {}) => ({ id: nextId(), type, name, system, flags: { swse: flags } });
+export const item = (type, name, system = {}, flags = {}) => ({ id: nextId(), type, name, system, flags: { 'foundryvtt-swse': flags } });
 export const cls = (name, level) => item('class', name, { level, classId: name.toLowerCase().replace(/\s+/g, '_') });
 export const row = (name, level) => ({ class: name, classId: name.toLowerCase().replace(/\s+/g, '_'), level });
 export function character({ classes = [['Soldier', 3]], items = [], flags = {}, system = {}, type = 'character' } = {}) {
   const total = classes.reduce((n, [, l]) => n + l, 0);
   return {
-    id: nextId(), name: 'Fixture', type, flags: { swse: flags }, _stats: { modifiedTime: 1 },
+    id: nextId(), name: 'Fixture', type, flags: { 'foundryvtt-swse': flags }, _stats: { modifiedTime: 1 },
     items: [...classes.map(([n, l]) => cls(n, l)), ...items],
     system: { level: total, hp: { max: 30 }, attributes: { con: { base: 10 } }, forcePoints: { value: 6, max: 6 }, progression: { classLevels: classes.map(([n, l]) => row(n, l)) }, ...system },
   };

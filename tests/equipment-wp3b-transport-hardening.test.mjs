@@ -11,7 +11,7 @@ const T = await import('/systems/foundryvtt-swse/scripts/engine/equipment/equipm
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
 
 const reply = { requestId: 'r1', routeStatus: 'EXECUTED', status: 'COMMITTED' };
-const msg = (author, flagReply = reply) => ({ id: 'x', author: { id: author }, flags: { swse: { [T.REPLY_FLAG]: flagReply } } });
+const msg = (author, flagReply = reply) => ({ id: 'x', author: { id: author }, flags: { 'foundryvtt-swse': { [T.REPLY_FLAG]: flagReply } } });
 const isGm = (id) => id === 'gm';
 
 assert.equal(T.replyFromCreatedMessage(msg('p2'), 'p2', isGm), null); ok('a reply authored by a player (self-whispered forgery) is never an executor reply');
@@ -30,13 +30,13 @@ assert.equal((await send((fn) => fn({ requestId: 'other', authenticated: true, s
 // a GM client that does not hold the executor lease must not answer
 const replies = [];
 const handler = T.createRequestMessageHandler({ routeEnabled: () => true, verifiedMechanisms: [R.CHAT_AUTHOR_MECHANISM], isGm: () => true, executorIdentity: null, leaseStore: null, getUser: () => ({}), getActor: () => ({}), createMessage: async (d) => replies.push(d) });
-const res = await handler({ id: 'm1', author: { id: 'p1' }, flags: { swse: { [T.REQUEST_FLAG]: env } } }, {}, 'p1');
+const res = await handler({ id: 'm1', author: { id: 'p1' }, flags: { 'foundryvtt-swse': { [T.REQUEST_FLAG]: env } } }, {}, 'p1');
 assert.equal(res.status, R.ROUTE_OUTCOME.NOT_EXECUTOR); assert.equal(replies.length, 0); ok('a non-executor GM stays silent (no competing refusal reply)');
 // executor-level refusals are still answered
 const h2 = T.createRequestMessageHandler({ routeEnabled: () => false, isGm: () => true, createMessage: async (d) => replies.push(d) });
-assert.equal((await h2({ id: 'm2', author: { id: 'p1' }, flags: { swse: { [T.REQUEST_FLAG]: env } } }, {}, 'p1')).status, R.ROUTE_OUTCOME.ROUTE_DISABLED); assert.equal(replies.length, 1); ok('other refusals are still reported to the sender');
+assert.equal((await h2({ id: 'm2', author: { id: 'p1' }, flags: { 'foundryvtt-swse': { [T.REQUEST_FLAG]: env } } }, {}, 'p1')).status, R.ROUTE_OUTCOME.ROUTE_DISABLED); assert.equal(replies.length, 1); ok('other refusals are still reported to the sender');
 // delivery guard stays bounded
 const h3 = T.createRequestMessageHandler({ routeEnabled: () => false, createMessage: async () => {} });
-for (let i = 0; i < 700; i++) await h3({ id: `b${i}`, author: { id: 'p1' }, flags: { swse: { [T.REQUEST_FLAG]: env } } }, {}, 'p1');
+for (let i = 0; i < 700; i++) await h3({ id: `b${i}`, author: { id: 'p1' }, flags: { 'foundryvtt-swse': { [T.REQUEST_FLAG]: env } } }, {}, 'p1');
 ok('700 deliveries processed with a bounded delivery guard');
 console.log(`equipment-wp3b-transport-hardening: ${n} checks ok`);

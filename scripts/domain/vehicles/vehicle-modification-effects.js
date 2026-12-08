@@ -3,7 +3,7 @@
  *
  * A catalog row becomes MECHANIC_SPECIFIED only when it has an entry in EFFECTS below, the effect text is
  * unambiguous, and tests cover it. Effects contribute to EFFECTIVE statistics; the published baseline
- * (flags.swse.universalVehicleSource) is never rewritten, and removing an installation restores the
+ * (flags.foundryvtt-swse.universalVehicleSource) is never rewritten, and removing an installation restores the
  * baseline because effective values are always recomputed from baseline + the sealed ledger.
  *
  * Deliberately NOT encoded (see docs/audits/swse-rules-decisions-pending.md, V-P6-*, and

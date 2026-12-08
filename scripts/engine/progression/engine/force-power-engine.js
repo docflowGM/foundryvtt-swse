@@ -218,7 +218,7 @@ static async collectAvailablePowers(actor) {
           tags: Array.isArray(entry.tags) ? entry.tags : (entry.system?.tags || []),
           description: entry.description || entry.system?.description || entry.system?.effect || ''
         },
-        flags: { swse: { forceRegistryFallback: true, sourcePack: entry.pack || null } }
+        flags: { 'foundryvtt-swse': { forceRegistryFallback: true, sourcePack: entry.pack || null } }
       });
     }
     return powers;

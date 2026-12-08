@@ -14,7 +14,7 @@ const { DerivedCalculator } = await import('/systems/foundryvtt-swse/scripts/act
 let uid = 0;
 const mk = ({ focused, withFeat, extra }) => ({ id: `sf${++uid}`, type: 'character', _stats: { modifiedTime: uid }, effects: [], flags: {},
   items: [{ type: 'class', name: 'Soldier', system: { level: 4, isNonheroic: false } },
-    ...(withFeat ? [{ type: 'feat', name: 'Skill Focus', id: 'f1', system: { selectedChoice: 'acrobatics' }, flags: { swse: { selectedChoice: 'acrobatics' } } }] : [])],
+    ...(withFeat ? [{ type: 'feat', name: 'Skill Focus', id: 'f1', system: { selectedChoice: 'acrobatics' }, flags: { 'foundryvtt-swse': { selectedChoice: 'acrobatics' } } }] : [])],
   system: { level: 4, size: 'medium', hp: { max: 30, value: 30 }, progression: {}, conditionTrack: { current: 0 },
     attributes: Object.fromEntries(['str', 'dex', 'con', 'int', 'wis', 'cha'].map((k) => [k, { base: 10 }])),
     activeEffects: extra ? [{ id: 'e1', name: 'Training boost', target: 'skill.acrobatics', type: 'untyped', value: 5, roundsRemaining: 3 }] : [],

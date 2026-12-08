@@ -15,19 +15,19 @@ const { BOMB_REASONS, ION_BOMB_ATTACK_PENALTY, ION_BOMB_RACK_CAPACITY, tokenInBl
 const { launcherStandardCapacity } = await import('../scripts/domain/vehicles/vehicle-launcher-capacity.js');
 
 const GM = { isGM: true, id: 'gm1' };
-const unit = (id, type = 'vehicle', reflex = 15) => ({ id, type, name: id, system: { size: 'medium', hp: { value: 400, max: 400 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: reflex } }, damageThreshold: 999, damage: { threshold: 999, reduction: 0 }, hp: { value: 400, max: 400 }, shield: { current: 0, stored: false } } }, flags: { swse: {} }, effects: [], items: [], getFlag() {}, setFlag: async () => {} });
+const unit = (id, type = 'vehicle', reflex = 15) => ({ id, type, name: id, system: { size: 'medium', hp: { value: 400, max: 400 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: reflex } }, damageThreshold: 999, damage: { threshold: 999, reduction: 0 }, hp: { value: 400, max: 400 }, shield: { current: 0, stored: false } } }, flags: { 'foundryvtt-swse': {} }, effects: [], items: [], getFlag() {}, setFlag: async () => {} });
 const tok = (actor, col, row) => ({ id: `t-${actor.id}`, actor, x: col * 100, y: row * 100, width: 1, height: 1 });
-const sceneWith = tokens => { const scene = { id: 's1', grid: { size: 100 }, flags: { swse: {} }, tokens }; globalThis.canvas.scene = scene; return scene; };
+const sceneWith = tokens => { const scene = { id: 's1', grid: { size: 100 }, flags: { 'foundryvtt-swse': {} }, tokens }; globalThis.canvas.scene = scene; return scene; };
 async function rack(env = 'atmosphere') {
   const w = await install('ion-bomb-rack', null, 'turret-1');
   const { vehicle, owner } = state();
-  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags.swse.vehicleInstalledWeapon.installId, units: 4 })).success, true);
+  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId, units: 4 })).success, true);
   await VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
   vehicle.getActiveTokens = () => [{ document: { x: 300, y: 100, width: 1, height: 1, parent: { id: 's1' } } }];
-  if (env) vehicle.flags.swse.vehicleEnvironment = { state: env };
+  if (env) vehicle.flags['foundryvtt-swse'].vehicleEnvironment = { state: env };
   return w;
 }
-const ledgerOf = w => state().vehicle.flags.swse.vehicleAmmunition[w.flags.swse.vehicleInstalledWeapon.installId];
+const ledgerOf = w => state().vehicle.flags['foundryvtt-swse'].vehicleAmmunition[w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId];
 function stubs(d20 = 15) {
   const real = { spend: ActionEconomyConsumption.spend, apply: ActorEngine.applyDamage, roll: RollEngine.safeRoll };
   const spends = [], rollbacks = [], applied = [], rolled = [];
@@ -61,11 +61,11 @@ test('DROP: atmosphere only, GM-only, own rack, the square beneath the ship; eve
   try {
     assert.equal((await bombs.drop({ vehicle, weapon: w, scene, user: { isGM: false } })).reason, BOMB_REASONS.GM_ONLY);
     assert.equal((await bombs.drop({ vehicle: unit('stranger'), weapon: w, scene, user: GM })).reason, BOMB_REASONS.NOT_OWN_RACK);
-    vehicle.flags.swse.vehicleEnvironment = { state: 'space' };
+    vehicle.flags['foundryvtt-swse'].vehicleEnvironment = { state: 'space' };
     assert.equal((await bombs.drop({ vehicle, weapon: w, scene, user: GM })).reason, BOMB_REASONS.ATMOSPHERE_REQUIRED);
-    vehicle.flags.swse.vehicleEnvironment = undefined;
+    vehicle.flags['foundryvtt-swse'].vehicleEnvironment = undefined;
     assert.equal((await bombs.drop({ vehicle, weapon: w, scene, user: GM })).reason, BOMB_REASONS.ATMOSPHERE_REQUIRED, 'an unknown environment never allows it');
-    vehicle.flags.swse.vehicleEnvironment = { state: 'atmosphere' };
+    vehicle.flags['foundryvtt-swse'].vehicleEnvironment = { state: 'atmosphere' };
     assert.equal((await bombs.drop({ vehicle, weapon: w, scene, user: GM, impact: { col: 9, row: 9 } })).reason, BOMB_REASONS.IMPACT_NOT_BENEATH_SHIP, 'no distant or arbitrary target');
     vehicle.getActiveTokens = () => [{ document: { x: 300, y: 100, width: 1, height: 1, parent: { id: 'elsewhere' } } }];
     assert.equal((await bombs.drop({ vehicle, weapon: w, scene, user: GM })).reason, BOMB_REASONS.NO_POSITION);
@@ -112,7 +112,7 @@ test('AMMUNITION: four bombs and no more; an empty rack refuses before the actio
     assert.equal(s.spends.length, n, 'an empty rack costs no action');
     // rebuy and fail the roll
     const { owner } = state();
-    assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags.swse.vehicleInstalledWeapon.installId, units: 1 })).success, true);
+    assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId, units: 1 })).success, true);
     await VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
     const before = ledgerOf(w).loaded; s.rollbacks.length = 0;
     RollEngine.safeRoll = async () => null;

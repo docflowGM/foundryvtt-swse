@@ -14,17 +14,17 @@ const mines = await import('../scripts/engine/vehicles/vehicle-mine-service.js')
 const { MINE_REASONS, pathCells, movementWaypointsOf, moveEntersSquare } = await import('../scripts/domain/vehicles/vehicle-space-mine.js');
 
 const GM = { isGM: true, id: 'gm1' };
-const ship = (id, w = 1) => ({ id, type: 'vehicle', name: id, isOwner: true, system: { size: 'medium', hp: { value: 400, max: 400 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 15 } }, damageThreshold: 999, damage: { threshold: 999, reduction: 0 }, hp: { value: 400, max: 400 }, shield: { current: 0, stored: false } } }, flags: { swse: {} }, effects: [], items: [], getFlag() {}, setFlag: async () => {} });
+const ship = (id, w = 1) => ({ id, type: 'vehicle', name: id, isOwner: true, system: { size: 'medium', hp: { value: 400, max: 400 }, conditionTrack: { current: 0 }, derived: { defenses: { reflex: { total: 15 } }, damageThreshold: 999, damage: { threshold: 999, reduction: 0 }, hp: { value: 400, max: 400 }, shield: { current: 0, stored: false } } }, flags: { 'foundryvtt-swse': {} }, effects: [], items: [], getFlag() {}, setFlag: async () => {} });
 const tok = (actor, col, row, w = 1, h = 1) => ({ id: `t-${actor.id}`, actor, x: col * 100, y: row * 100, width: w, height: h });
 function sceneWith(tokens = []) {
-  const scene = { id: 's1', grid: { size: 100 }, flags: { swse: {} }, tokens,
+  const scene = { id: 's1', grid: { size: 100 }, flags: { 'foundryvtt-swse': {} }, tokens,
     async update(d) { await Promise.resolve(); for (const [k, v] of Object.entries(d)) { const parts = k.split('.'); let o = scene; for (const q of parts.slice(0, -1)) o = (o[q] ??= {}); const last = parts.at(-1); if (last.startsWith('-=')) delete o[last.slice(2)]; else o[last.replace(/^==/, '')] = structuredClone(v); } } };
   globalThis.canvas.scene = scene; return scene;
 }
 async function launcher() {
   const w = await install('space-mine-launcher', null, 'turret-1');
   const { vehicle, owner } = state();
-  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags.swse.vehicleInstalledWeapon.installId, units: 6 })).success, true);
+  assert.equal((await S.purchaseAmmunition({ ownerActor: owner, vehicle, installId: w.flags['foundryvtt-swse'].vehicleInstalledWeapon.installId, units: 6 })).success, true);
   await VehicleAmmunitionService.gmReload(vehicle, w, { user: globalThis.game.user });
   vehicle.getActiveTokens = () => [{ document: { x: 300, y: 100, width: 1, height: 1, parent: { id: 's1' } } }];
   return w;

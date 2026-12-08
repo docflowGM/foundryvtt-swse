@@ -47,7 +47,7 @@ function actorHasFeatNamed(actor, names = []) {
 }
 
 export function forceItemState(weapon) {
-  return weapon?.getFlag?.('swse', 'forceItem') ?? weapon?.flags?.swse?.forceItem ?? null;
+  return weapon?.getFlag?.('foundryvtt-swse', 'forceItem') ?? weapon?.flags?.['foundryvtt-swse']?.forceItem ?? null;
 }
 
 export function firstWeaponDamageDieFormula(weapon) {

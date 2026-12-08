@@ -163,7 +163,7 @@ function readWeaponDamageType(weapon = null) {
 function isLightsaberish(weapon = null) {
   const system = weaponSystem(weapon);
   if (system.isLightsaber === true || system.lightsaber === true) return true;
-  if (weapon?.flags?.swse?.lightsaber === true) return true;
+  if (weapon?.flags?.['foundryvtt-swse']?.lightsaber === true) return true;
   return /light\s*saber|lightsaber|lightfoil|light\s*foil/.test(weaponTextBlob(weapon));
 }
 

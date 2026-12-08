@@ -17,26 +17,26 @@ function isOwnerActor(actor) {
 }
 
 function followerOwnerId(actor) {
-  return actor?.system?.npcProfile?.owner?.actorId || actor?.flags?.swse?.follower?.ownerId || null;
+  return actor?.system?.npcProfile?.owner?.actorId || actor?.flags?.['foundryvtt-swse']?.follower?.ownerId || null;
 }
 
 function followerTalentName(actor) {
   return actor?.system?.npcProfile?.owner?.talent?.name
-    || actor?.flags?.swse?.follower?.grantingTalent
+    || actor?.flags?.['foundryvtt-swse']?.follower?.grantingTalent
     || actor?.system?.progression?.grantingTalentName
     || null;
 }
 
 function isActiveFollower(actor) {
   if (!actor || actor.type !== 'npc') return false;
-  const kind = actor.system?.npcProfile?.kind || actor.flags?.swse?.follower?.kind || null;
+  const kind = actor.system?.npcProfile?.kind || actor.flags?.['foundryvtt-swse']?.follower?.kind || null;
   const isFollower = kind === 'follower'
     || actor.system?.isFollower === true
     || actor.system?.progression?.isFollower === true
-    || actor.flags?.swse?.follower?.isFollower === true
+    || actor.flags?.['foundryvtt-swse']?.follower?.isFollower === true
     || actor.getFlag?.('foundryvtt-swse', 'isFollower') === true;
   return isFollower
-    && actor.flags?.swse?.follower?.active !== false
+    && actor.flags?.['foundryvtt-swse']?.follower?.active !== false
     && actor.getFlag?.('foundryvtt-swse', 'dismissedAlly') !== true;
 }
 
@@ -56,7 +56,7 @@ function explicitTalentRank(item) {
     item?.system?.rank,
     item?.system?.count,
     item?.system?.quantity,
-    item?.flags?.swse?.progression?.repeatableRank,
+    item?.flags?.['foundryvtt-swse']?.progression?.repeatableRank,
   ].map(value => Number(value || 0)).filter(Number.isFinite));
 }
 
@@ -167,7 +167,7 @@ async function repairRepeatableFollowerEntitlementsLocked(actor, { reason = 'man
           'system.repeatable': true,
           'system.repeatableRank': desired,
           'system.repeatableMax': Math.max(1, Number(group.cfg?.maxCount || desired)),
-          'flags.swse.progression.repeatableRank': desired,
+          'flags.foundryvtt-swse.progression.repeatableRank': desired,
         }], { source: 'FollowerRepeatableEntitlement.persistLegacyRank' });
       }
     }

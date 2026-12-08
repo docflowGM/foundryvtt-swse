@@ -72,7 +72,7 @@ function hasActedThisEncounter(actor, context = {}) {
   if (!combat || !combatant) return false;
 
   if (combatant?.flags?.["foundryvtt-swse"]?.hasActedThisEncounter === true) return true;
-  if (combatant?.flags?.swse?.hasActedThisEncounter === true) return true;
+  if (combatant?.flags?.['foundryvtt-swse']?.hasActedThisEncounter === true) return true;
   if (combatant?.defeated === true) return true;
 
   const currentRound = Number(combat.round ?? 0);

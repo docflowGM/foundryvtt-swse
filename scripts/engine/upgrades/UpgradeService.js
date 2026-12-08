@@ -146,7 +146,7 @@ export class UpgradeService {
 
     // Vehicle actors are NOT offered as an upgradeable entity here. A vehicle's
     // installed systems are owned by VehicleInstallationService (sealed
-    // flags.swse.vehicleInstallations: job, EP, price, source certification);
+    // flags.foundryvtt-swse.vehicleInstallations: job, EP, price, source certification);
     // this workshop used to write a raw, unpaid system.installedSystems entry
     // (SSOT audit finding N-01). Vehicle modification happens in the Shipyard.
 

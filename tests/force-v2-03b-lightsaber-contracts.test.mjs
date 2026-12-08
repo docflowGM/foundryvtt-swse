@@ -23,7 +23,7 @@ const makeActor = ({ normal = 2, max = 3, bonus = [], condition = 0 } = {}) => (
   id: 'actor-fp', name: 'FP test actor', type: 'character',
   system: { forcePoints: { value: normal, max }, conditionTrack: { current: condition },
     darkSideScore: { value: 0 }, level: { heroic: 1 } },
-  flags: { swse: { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
+  flags: { 'foundryvtt-swse': { bonusForcePoints: { value: bonus.reduce((n, e) => n + e.value, 0), entries: bonus } } },
   items: [],
   getFlag(scope, name) { return this.flags?.[scope]?.[name]; }
 });
@@ -39,7 +39,7 @@ const { ABILITY_OPTION_CONTRACTS } = await import('/systems/foundryvtt-swse/scri
 let passed = 0;
 const check = (name) => { passed += 1; console.log(`PASS ${passed}: ${name}`); };
 
-const talent = (name, slug) => ({ id: `t-${slug}`, type: 'talent', name, system: {}, ...(slug ? { flags: { swse: { id: `swse.talent.${slug.replace(/-/g, '_')}` } } } : {}) });
+const talent = (name, slug) => ({ id: `t-${slug}`, type: 'talent', name, system: {}, ...(slug ? { flags: { 'foundryvtt-swse': { id: `swse.talent.${slug.replace(/-/g, '_')}` } } } : {}) });
 const mk = (id, items = []) => { const a = makeActor({ normal: 6, max: 6 }); a.id = id; a.name = id; a.isOwner = true; a.items = items; return a; };
 let attacker, defender, ally, other;
 const reset = (defItems = []) => {
@@ -52,7 +52,7 @@ const setCombat = (round = 1) => { globalThis.game.combat = { started: true, id:
 const weapon = { id: 'w', name: 'Blade' };
 const mint = (target, over = {}) => AttackEventAuthority.produce({ attacker, defender: target, weapon, attackType: 'melee', damageTypes: [], attackTotal: 25, hit: true, critical: false, ...over });
 const fortCtx = (event, extra = {}) => ({ useKind: 'ability-option', abilitySourceRef: 'lightsaber:promptForceFortification', reaction: { id: event.id, attackerId: 'attacker' }, ...extra });
-const ledger = () => defender.flags.swse.forcePointLedger.receipts;
+const ledger = () => defender.flags['foundryvtt-swse'].forcePointLedger.receipts;
 const place = (map) => { globalThis.canvas = { grid: { size: 100 }, scene: { grid: { distance: 1 } }, tokens: { placeables: Object.entries(map).map(([id, [x, y]]) => ({ actor: { id: id === 'defender' ? defender.id : ({ ally, other, attacker }[id]).id }, center: { x: x * 100, y: y * 100 } })) } }; };
 
 try {
@@ -142,7 +142,7 @@ try {
       reset([talent('Improved Lightsaber Throw', 'improved-lightsaber-throw')]); setCombat(); activeActor = 'defender';
       SWSEDialogV2.prompt = async () => null;
       assert.equal(await LightsaberTalentActions.promptImprovedLightsaberThrow(defender), null);
-      assert.equal(defender.system.forcePoints.value, 6); assert.equal(defender.flags.swse.forcePointLedger, undefined, 'a cancelled dialog never charges');
+      assert.equal(defender.system.forcePoints.value, 6); assert.equal(defender.flags['foundryvtt-swse'].forcePointLedger, undefined, 'a cancelled dialog never charges');
       SWSEDialogV2.prompt = async () => ({ targetName: 'two droids', pullBack: false });
       const ok = await LightsaberTalentActions.promptImprovedLightsaberThrow(defender);
       assert.equal(ok?.forcePointSpent, true); assert.equal(ledger()[0].state, 'finalized'); assert.equal(defender.system.forcePoints.value, 5);

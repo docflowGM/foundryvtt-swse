@@ -31,11 +31,11 @@ const ok = (label) => { step += 1; console.log(`  [${step}] ${label} OK`); };
 const ab = (m) => ({ base: 10 + m * 2, racial: 0, enhancement: 0, temp: 0 });
 const col = (list) => { const a = [...list]; a.get = (id) => a.find((i) => i.id === id); return a; };
 const makeActor = ({ level = 1, feats = [] } = {}) => ({
-  id: 'a1', name: 'Tester', type: 'character', flags: { swse: {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
+  id: 'a1', name: 'Tester', type: 'character', flags: { 'foundryvtt-swse': {} }, effects: [], getFlag() { return undefined; }, getRollData() { return {}; },
   items: col(feats.map((f, i) => ({ id: `f${i}`, type: 'feat', name: f.name, system: f.system ?? {} }))),
   system: { bab: 5, level, attributes: { str: ab(0), dex: ab(0), con: ab(0), int: ab(0), wis: ab(0), cha: ab(0) }, abilities: {}, skills: {}, derived: {}, forcePoints: { value: 1, max: 5 } },
 });
-const canon = (k, system = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { swse: { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', ...system } });
+const canon = (k, system = {}) => ({ id: `w-${k}`, name: 'Renamed Thing', type: 'weapon', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: k } } }, system: { damage: '9d9', damageType: 'sonic', ...system } });
 const legacy = (system = {}) => ({ id: 'hb', name: 'Homebrew', type: 'weapon', system: { weaponCategory: 'ranged', damage: '2d6', damageType: 'energy', ...system } });
 const form = (k, sel) => ({ weaponForm: { identityKey: k, ...sel } });
 const comp = (actor, weapon, ctx = {}) => resolveDamageComposition(actor, weapon, ctx);
@@ -116,7 +116,7 @@ const fml = (actor, weapon, ctx = {}, opts) => buildDamageFormula(comp(actor, we
   assert.equal(crit.posted.length, 2, 'still two separate damage cards');
   assert.match(crit.rolls[0], /^\(2d8.*\) \* 2$/, 'stun component doubled'); assert.equal(crit.rolls[1], '(1d4) * 2', 'slashing rider doubled too');
   const [main, rider] = crit.posted;
-  assert.equal(rider.flags.swse.damageRider, true); assert.equal(rider.context.damageType, 'slashing'); assert.equal(rider.context.isCritical, true); assert.equal(rider.context.critMultiplier, 2);
+  assert.equal(rider.flags['foundryvtt-swse'].damageRider, true); assert.equal(rider.context.damageType, 'slashing'); assert.equal(rider.context.isCritical, true); assert.equal(rider.context.critMultiplier, 2);
   assert.equal(rider.context.workflowContext.attack.damageMode, 'normal', 'rider is not folded into / marked as the stun component');
   assert.ok(main.context.workflowContext.contextTags.includes('stun'));
   assert.equal(num(crit.rolls[0]) % 2, 0); assert.equal(num(crit.rolls[1]), 20, 'numeric: rider 10 x 2');

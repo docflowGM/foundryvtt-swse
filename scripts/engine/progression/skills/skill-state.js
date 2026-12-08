@@ -6,7 +6,9 @@
  */
 
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+// F-ACT-001: late-bound ActorEngine. A static import here closes the 13-file derived-calculator/ModifierEngine/ActorEngine import cycle; every use is
+// inside an async method, so the module is resolved on first write instead (ES module cache: one load).
+const getActorEngine = async () => (await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js")).ActorEngine;
 
 export const SkillState = {
 
@@ -47,7 +49,7 @@ export const SkillState = {
         trained[skillName] = true;
 
         // PHASE 3: Route through ActorEngine
-        await ActorEngine.updateActor(actor, {
+        await (await getActorEngine()).updateActor(actor, {
             'system.progression.trainedSkills': trained
         });
 
@@ -69,7 +71,7 @@ export const SkillState = {
         delete trained[skillName];
 
         // PHASE 3: Route through ActorEngine
-        await ActorEngine.updateActor(actor, {
+        await (await getActorEngine()).updateActor(actor, {
             'system.progression.trainedSkills': trained
         });
 
@@ -138,7 +140,7 @@ export const SkillState = {
      */
     async clear(actor) {
         // PHASE 3: Route through ActorEngine
-        await ActorEngine.updateActor(actor, {
+        await (await getActorEngine()).updateActor(actor, {
             'system.progression.trainedSkills': {}
         });
 

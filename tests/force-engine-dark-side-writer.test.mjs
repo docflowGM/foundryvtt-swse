@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
+globalThis.window = globalThis.window || { location: { hostname: 'localhost' } };
+registerFoundryPathLoader(); installFoundryShimGlobals();
+globalThis.foundry.applications = globalThis.foundry.applications ?? {};
+globalThis.foundry.applications.api = globalThis.foundry.applications.api ?? { ApplicationV2: class {}, HandlebarsApplicationV2: class {}, HandlebarsApplicationMixin: (B) => class extends B {} };
+globalThis.Hooks = globalThis.Hooks ?? { callAll: () => {}, on: () => {} };
+// F-FRC-004: ForceEngine.gainDarkSidePoint is the shared governed writer: one ActorEngine write with value + log entry, never mutating the live log array.
+const { fakeActorEngineCallLog } = await import('./helpers/foundry-shim/fakes/actor-engine.fake.mjs');
+const { ForceEngine } = await import('/systems/foundryvtt-swse/scripts/engine/force/force-engine.js');
+const liveLog = [{ reason: 'earlier', delta: 1, before: 1, after: 2 }];
+const actor = { id: 'A1', name: 'Dark', system: { darkSide: { value: 2, max: 10 }, dspLog: liveLog }, update: async () => ({}), setFlag: async () => ({}) };
+fakeActorEngineCallLog.length = 0;
+const result = await ForceEngine.gainDarkSidePoint(actor, 'Used a dark power');
+const call = fakeActorEngineCallLog.find(c => c.method === 'updateActor');
+assert.ok(call, 'written through ActorEngine.updateActor');
+assert.equal(call.data['system.darkSide.value'], 3);
+assert.equal(call.data['system.dspLog'].length, 2);
+assert.equal(call.data['system.dspLog'][1].reason, 'Used a dark power');
+assert.equal(liveLog.length, 1, 'the live dspLog array is not mutated in place');
+assert.deepEqual(result, { dspCurrent: 3, reason: 'Used a dark power' });
+console.log('force-engine-dark-side-writer OK');

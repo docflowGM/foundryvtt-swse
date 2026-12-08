@@ -4,7 +4,7 @@ import { DialogPort } from "/systems/foundryvtt-swse/scripts/utils/ui-ports.js";
 import { readBonusPool, bonusPoolUpdate, normalizeBonusEntries } from "/systems/foundryvtt-swse/scripts/engine/force/bonus-force-point-pool.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 const GUARDIAN_PATH = 'guardianSpirit';
 
 function esc(value) {
@@ -51,8 +51,8 @@ export class GuardianSpiritActions {
 
   static async setBonusForcePointEntries(actor, entries, note = '') {
     const pool = this._buildPool(entries, note);
-    // Single governed location (see bonus-force-point-pool.js): writes flags.swse.bonusForcePoints and clears any canonical
-    // shadow copy in one ActorEngine update. The previous actor.setFlag('swse', ...) wrote a second, unread-by-debits copy.
+    // Single governed location (see bonus-force-point-pool.js): writes flags.foundryvtt-swse.bonusForcePoints and clears any canonical
+    // shadow copy in one ActorEngine update. The previous actor.setFlag with the legacy scope wrote a second, unread-by-debits copy.
     await ActorEngine.updateActor(actor, bonusPoolUpdate(actor, pool), { source: 'guardian-spirit-bonus-force-points' });
     return pool;
   }
@@ -245,7 +245,7 @@ export class GuardianSpiritActions {
   }
 
   static async _post(actor, title, body) {
-    return SWSEChat.postHTML({ actor, content: `<section class="swse-chat-card"><header><strong>${esc(title)}</strong></header><p>${esc(body)}</p></section>`, flags: { swse: { guardianSpirit: true } } });
+    return SWSEChat.postHTML({ actor, content: `<section class="swse-chat-card"><header><strong>${esc(title)}</strong></header><p>${esc(body)}</p></section>`, flags: { 'foundryvtt-swse': { guardianSpirit: true } } });
   }
 }
 

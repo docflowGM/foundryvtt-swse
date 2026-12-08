@@ -37,7 +37,7 @@ export async function openOfficerShareTalentAction(officer) {
   if(!selections.length)throw new Error('Officer has no permanent Share Talent selection');
   const day=Math.floor(Number(game.time?.worldTime)/86400);
   if(!Number.isInteger(day))throw new Error('Campaign day unavailable');
-  const spent=new Set((officer.flags?.swse?.classFeatures?.officer?.dailyShares||[])
+  const spent=new Set((officer.flags?.['foundryvtt-swse']?.classFeatures?.officer?.dailyShares||[])
     .filter(x=>x.day===day).map(x=>x.talentId));
   const choices=selections.filter(x=>!spent.has(x.talentId));
   if(!choices.length)throw new Error('All selected Officer talents have already been shared today');

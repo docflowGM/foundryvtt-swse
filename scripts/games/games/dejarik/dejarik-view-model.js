@@ -153,6 +153,13 @@ function pieceVm(piece = {}, session, state, viewerSeatId) {
 }
 
 
+// In Skirmish PvP each seat has its own selection (DJ-RD-007); every other table uses the single shared selection.
+function viewerDraftState(state = {}, viewerSeatId = null) {
+  const by = state.draft?.selectionsBySeat;
+  if (!by || !viewerSeatId) return state;
+  return { ...state, draft: { ...state.draft, selectedMonsterIds: Array.isArray(by[viewerSeatId]) ? by[viewerSeatId] : [] } };
+}
+
 function monsterCatalogVm(state = {}) {
   const selected = new Set((state.draft?.selectedMonsterIds || []).map(String));
   const allowed = new Set((state.draft?.allowedMonsterIds || DEJARIK_PIECES.map(piece => piece.id)).map(String));
@@ -197,6 +204,9 @@ export class DejarikViewModel {
       currentSeatId: viewerSeatId,
       activeSeatLabel: state.activeSeatId ? seatName(session, state.activeSeatId) : '',
       winnerLabel: state.winnerSeatId ? seatName(session, state.winnerSeatId) : '',
+      isDraw: state.outcome?.status === 'draw',
+      outcomeReason: state.outcome?.reason || '',
+      canSurrender: Boolean(viewerSeatId && state.phase === 'playing'),
       canCancel: Boolean(currentSeat && !['complete', 'cancelled'].includes(state.phase)),
       showDraft: state.phase === 'draft',
       showSetup: state.phase === 'draft',
@@ -204,8 +214,10 @@ export class DejarikViewModel {
       showComplete: state.phase === 'complete',
       canRematch: Boolean(currentSeat && state.phase === 'complete'),
       draft: (() => {
-        const catalog = monsterCatalogVm(state);
-        const selectedMonsterIds = (state.draft?.selectedMonsterIds || []).map(String);
+        const draftState = viewerDraftState(state, viewerSeatId);
+        const catalog = monsterCatalogVm(draftState);
+        const selectedMonsterIds = (draftState.draft?.selectedMonsterIds || []).map(String);
+        const locked = Boolean(viewerSeatId && (state.draft?.readySeatIds || []).includes(viewerSeatId));
         const selectedMonsterCards = catalog.filter(card => selectedMonsterIds.includes(card.id));
         const requiredCount = Number(state.draft?.requiredCount || 4);
         return {
@@ -214,7 +226,9 @@ export class DejarikViewModel {
           selectedMonsterCards,
           selectedCount: selectedMonsterIds.length,
           selectedCountLabel: `${selectedMonsterIds.length}/${requiredCount}`,
-          canDeploy: Boolean(currentSeat && state.phase === 'draft' && selectedMonsterIds.length === requiredCount),
+          canDeploy: Boolean(currentSeat && state.phase === 'draft' && selectedMonsterIds.length === requiredCount && !locked),
+          locked,
+          waitingForOpponent: locked && state.phase === 'draft',
           monsterCatalog: catalog,
           hasSelected: selectedMonsterIds.length > 0
         };

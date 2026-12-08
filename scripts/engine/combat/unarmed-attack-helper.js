@@ -206,7 +206,7 @@ function getInstalledDroidAppendageTypes(actor) {
   const droidSystems = actor?.system?.droidSystems ?? {};
   const builderAppendages = Array.isArray(droidSystems.appendages) ? droidSystems.appendages : [];
   const itemAppendages = Array.from(actor?.items ?? []).filter(item => {
-    const partType = slug(item?.system?.droidSystemType ?? item?.system?.droidPartType ?? item?.flags?.swse?.droidPartType ?? item?.type);
+    const partType = slug(item?.system?.droidSystemType ?? item?.system?.droidPartType ?? item?.flags?.['foundryvtt-swse']?.droidPartType ?? item?.type);
     return partType.includes('appendage') || partType === 'droid-appendage';
   });
   const types = [...builderAppendages, ...itemAppendages].map(normalizeAppendageType).filter(Boolean);
@@ -327,7 +327,7 @@ export function buildVirtualUnarmedWeapon(actor, rawOptions = {}) {
     type: 'weapon',
     img: options.img ?? actor?.img ?? 'icons/svg/fist.svg',
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         virtual: true,
         unarmed: true,
         droidAppendage: actor?.type === 'droid' || actor?.system?.isDroid === true,
@@ -359,7 +359,7 @@ export function buildVirtualUnarmedWeapon(actor, rawOptions = {}) {
         ...(variant ? { slammer: true } : {})
       },
       unarmedStyle: styleRules,
-      description: `Always-available unarmed strike. Damage includes size, droid appendage type when applicable, Martial Arts feat die-step increases, unarmed-family extra weapon dice from talents, and Strength modifier via the damage pipeline.${noProvokeOpportunity ? ' Martial Arts I prevents this unarmed attack from provoking attacks of opportunity.' : ''}${styleRules.all.length ? ' Unarmed style feat riders are exposed in system.unarmedStyle and flags.swse.unarmedStyleRules for the roll workflow.' : ''}`
+      description: `Always-available unarmed strike. Damage includes size, droid appendage type when applicable, Martial Arts feat die-step increases, unarmed-family extra weapon dice from talents, and Strength modifier via the damage pipeline.${noProvokeOpportunity ? ' Martial Arts I prevents this unarmed attack from provoking attacks of opportunity.' : ''}${styleRules.all.length ? ' Unarmed style feat riders are exposed in system.unarmedStyle and flags.foundryvtt-swse.unarmedStyleRules for the roll workflow.' : ''}`
     }
   };
   const digest = digestOf(weapon);
@@ -375,10 +375,10 @@ export function buildUnarmedAttackContext(actor, options = {}) {
     img: weapon.img,
     isVirtual: true,
     isUnarmed: true,
-    isDroidAppendage: weapon.flags.swse.droidAppendage,
-    martialArtsStep: weapon.flags.swse.martialArtsStep,
+    isDroidAppendage: weapon.flags['foundryvtt-swse'].droidAppendage,
+    martialArtsStep: weapon.flags['foundryvtt-swse'].martialArtsStep,
     unarmedStyle: weapon.system.unarmedStyle,
-    noProvokeOpportunity: weapon.flags.swse.noProvokeOpportunity,
+    noProvokeOpportunity: weapon.flags['foundryvtt-swse'].noProvokeOpportunity,
     weapon
   };
 }

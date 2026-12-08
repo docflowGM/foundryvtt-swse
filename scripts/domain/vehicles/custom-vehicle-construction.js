@@ -6,7 +6,7 @@
  * Starship Designer feat is required, and the designer "normally needs the aid of a shipyard".
  *
  * A custom vehicle is NOT one of the 429 published vehicles. It carries a sealed
- * flags.swse.vehicleConstruction record naming its frame, systems and authorship, and carries no
+ * flags.foundryvtt-swse.vehicleConstruction record naming its frame, systems and authorship, and carries no
  * canonicalPublication / universalVehicleSource claim. Systems are validated with the SAME planner,
  * rules and ledger entry format as the Shipyard (no second modification system).
  * Statistics are derived only where the books give the formula; everything else is listed under
@@ -189,7 +189,7 @@ export function validateDesign({ designId, name, frame, systems = [], authorship
     defenses: { shieldRating: 0, reflex: preview.ok ? preview.derived.reflexDefense : null },
     abilities: { dex: frame.dexterity ?? null, int: frame.intelligence ?? null, initiativePrinted: preview.ok ? preview.derived.initiative : null }
   };
-  let flags = { swse: { vehicleInstallations: [] } };
+  let flags = { 'foundryvtt-swse': { vehicleInstallations: [] } };
   const quotes = [];
   let credits = frame.cost ?? 0;
   const budget = () => {
@@ -204,7 +204,7 @@ export function validateDesign({ designId, name, frame, systems = [], authorship
       rules: { ...rules, resolveEpBudget: budget }
     });
     if (!plan.ok) { reasons.push(...plan.reasons.map(r => `${sys.catalogEntry?.id ?? 'system'}:${r}`)); continue; }
-    flags = { swse: { vehicleInstallations: plan.nextLedger } };
+    flags = { 'foundryvtt-swse': { vehicleInstallations: plan.nextLedger } };
     quotes.push({ installId: sys.installId, catalogId: sys.catalogEntry.id, credits: plan.entry.priceCredits, quote: plan.entry.quote });
     credits += plan.entry.priceCredits;
   }
@@ -226,7 +226,7 @@ export function validateDesign({ designId, name, frame, systems = [], authorship
   return {
     ok: uniqueReasons.length === 0, status, previewable, rulesValidated, approved,
     reasons: uniqueReasons, unresolved: uniqueUnresolved, preview, quotes,
-    totalCredits: credits, design, authority: authority ?? null, installedSystems: flags.swse.vehicleInstallations
+    totalCredits: credits, design, authority: authority ?? null, installedSystems: flags['foundryvtt-swse'].vehicleInstallations
   };
 }
 
@@ -270,7 +270,7 @@ export function buildCustomVehicleActorData({ record, frame, img = 'icons/svg/my
       crew: String(frame.crew), passengers: frame.passengers, cargo: frame.cargo, consumables: frame.consumables,
       weapons: []
     },
-    flags: { swse: { vehicleConstruction: record } },
+    flags: { 'foundryvtt-swse': { vehicleConstruction: record } },
     items: [], effects: []
   };
 }

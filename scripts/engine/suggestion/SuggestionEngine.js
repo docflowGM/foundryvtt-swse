@@ -31,7 +31,7 @@ import { applySuggestionRouteCoherenceGuard } from "/systems/foundryvtt-swse/scr
 import { BuildIntent } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildIntent.js";
 // Lazy: the Coordinator imports this module, so a static import here would be a cycle (F-SUG cycle break).
 const getSuggestionEngineCoordinator = async () => (await import("/systems/foundryvtt-swse/scripts/engine/suggestion/SuggestionEngineCoordinator.js")).SuggestionEngineCoordinator;
-import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/prestige/identity-engine.js";
+import { IdentityEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/identity/identity-engine.js";
 import { getSynergyForItem, findActiveSynergies } from "/systems/foundryvtt-swse/scripts/engine/suggestion/CommunityMetaSynergies.js";
 import { AbilityEngine } from "/systems/foundryvtt-swse/scripts/engine/abilities/AbilityEngine.js";
 import { WishlistEngine } from "/systems/foundryvtt-swse/scripts/engine/suggestion/WishlistEngine.js";
@@ -68,20 +68,9 @@ import {
     getSlotEfficiencyDelta,
     isAlreadyEntitled
 } from "/systems/foundryvtt-swse/scripts/engine/suggestion/progression-choice-context.js";
+import { normalizeTextTokens } from "/systems/foundryvtt-swse/scripts/engine/suggestion/BuildThemes.js";
 
 
-function normalizeTextTokens(value) {
-    if (value == null) return [];
-    if (Array.isArray(value)) return value.flatMap(entry => normalizeTextTokens(entry));
-    if (value instanceof Set) return Array.from(value).flatMap(entry => normalizeTextTokens(entry));
-    if (typeof value === 'object') {
-        const preferred = value.name ?? value.label ?? value.title ?? value.id ?? value.key ?? value.slug ?? value.value;
-        if (preferred != null) return normalizeTextTokens(preferred);
-        return Object.values(value).flatMap(entry => normalizeTextTokens(entry));
-    }
-    const text = String(value).trim();
-    return text ? [text] : [];
-}
 
 function normalizeLowerTextTokens(value) {
     return normalizeTextTokens(value).map(token => token.toLowerCase().trim()).filter(Boolean);

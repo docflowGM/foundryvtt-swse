@@ -71,7 +71,7 @@ const { findExistingFollowerRelationship } = await import('../scripts/engine/cre
 const SYSTEM_ID = 'foundryvtt-swse';
 
 function makeActor(id, overrides = {}) {
-  const flags = { [SYSTEM_ID]: {}, swse: {}, ...(overrides.flags || {}) };
+  const flags = { [SYSTEM_ID]: {}, 'foundryvtt-swse': {}, ...(overrides.flags || {}) };
   return {
     id, name: overrides.name || id, type: overrides.type || 'npc',
     system: overrides.system || {},

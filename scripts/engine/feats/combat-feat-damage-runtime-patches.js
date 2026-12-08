@@ -35,11 +35,8 @@ function getTargetActorFromWorkflowContext(workflowContext = {}, messageContext 
 
 function patchCombatOptionResolver() {
   if (CombatOptionResolver.__swseCombatFeatDamagePatched === true) return;
-  const original = CombatOptionResolver.collectAttackModifiers?.bind(CombatOptionResolver);
-  if (typeof original !== 'function') return;
-
-  CombatOptionResolver.collectAttackModifiers = function patchedCollectAttackModifiers(actor, weapon, context = {}) {
-    const modifiers = original(actor, weapon, context) ?? {};
+  CombatOptionResolver.registerAttackModifierMiddleware('combat-feat-damage', (next, actor, weapon, context) => {
+    const modifiers = next(actor, weapon, context) ?? {};
     try {
       const baseFormula = weapon?.system?.damage ?? weapon?.system?.damageFormula ?? weapon?.damage ?? '1d6';
       const featParts = CombatFeatDamageRuleResolver.getDamageFormulaParts(actor, weapon, context, baseFormula);
@@ -61,7 +58,7 @@ function patchCombatOptionResolver() {
       SWSELogger.warn('[CombatFeatDamageRuntime] Failed to apply combat feat damage modifiers', { error: err });
     }
     return modifiers;
-  };
+  });
 
   CombatOptionResolver.__swseCombatFeatDamagePatched = true;
 }
@@ -69,7 +66,7 @@ function patchCombatOptionResolver() {
 function registerChatHooks() {
   Hooks.on('createChatMessage', async (message) => {
     try {
-      const flags = message?.flags?.swse ?? message?.getFlag?.('swse') ?? {};
+      const flags = message?.flags?.['foundryvtt-swse'] ?? message?.getFlag?.('foundryvtt-swse') ?? {};
       const context = message?.context ?? {};
       if (flags.attackRoll === true || context?.type === 'attack') {
         const actor = getActorFromMessage(message);

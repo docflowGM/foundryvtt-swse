@@ -32,7 +32,7 @@ const forcePoints = await readFile(new URL('../scripts/utils/force-points.js', i
 const forceEngine = await readFile(new URL('../scripts/engine/force/force-engine.js', import.meta.url), 'utf8');
 const sithTalentActions = await readFile(new URL('../scripts/engine/talent/sith-talent-actions.js', import.meta.url), 'utf8');
 const forceAdeptTalentActions = await readFile(new URL('../scripts/engine/talent/force-adept-talent-actions.js', import.meta.url), 'utf8');
-const forceAlchemyMechanicsService = await readFile(new URL('../scripts/apps/force-alchemy/force-alchemy-mechanics-service.js', import.meta.url), 'utf8');
+const forceAlchemyMechanicsService = await readFile(new URL('../scripts/engine/force/alchemy/force-alchemy-mechanics-service.js', import.meta.url), 'utf8');
 const sentinelTalentActions = await readFile(new URL('../scripts/engine/talent/sentinel-talent-actions.js', import.meta.url), 'utf8');
 const forcePointFeatRules = await readFile(new URL('../scripts/engine/feats/force-point-feat-rules.js', import.meta.url), 'utf8');
 const skillFeatResolver = await readFile(new URL('../scripts/engine/skills/skill-feat-resolver.js', import.meta.url), 'utf8');
@@ -54,7 +54,8 @@ assert.match(dspEngine, /Math\.ceil\(wisdom \* multiplier\)/);
 // 3. Poison engine and NPC-sheet allowlist no longer target the
 //    schema-invalid system.darkSideScore.value object path.
 assert.doesNotMatch(poisonEngine, /darkSideScore\.value/);
-assert.match(poisonEngine, /DSPEngine\.getValue\(targetActor\)/);
+// F-FRC-004: the increase now goes through DSPEngine.getNextValue (the documented single before+delta authority)
+assert.match(poisonEngine, /DSPEngine\.getNextValue\(targetActor, darkSideIncrease\)/);
 assert.doesNotMatch(npcSheetHelpers, /darkSideScore\.value/);
 assert.match(npcSheetHelpers, /'system\.darkSide\.value'/);
 
@@ -128,14 +129,17 @@ assert.doesNotMatch(forcePoints, /attributes\?\.wis\?\.total/);
 // Round 2 cleanup: gainDarkSidePoint() no longer computes a separate
 // "before" value at all (it was unused dead code) — only getNextValue()
 // is called, so getValue() is no longer expected to appear here.
-assert.match(forceEngine, /import \{ DSPEngine \}/);
-assert.match(forceEngine, /DSPEngine\.getNextValue\(actor, 1\)/);
+// F-FRC-004: gainDarkSidePoint delegates to the shared governed writer (which keeps using DSPEngine.getNextValue)
+assert.match(forceEngine, /increaseDarkSideScore\(actor, 1, reason\)/);
 assert.doesNotMatch(forceEngine, /const currentValue = DSPEngine\.getValue\(actor\);/, 'the unused currentValue local must stay removed');
 assert.match(sithTalentActions, /import \{ DSPEngine \}/);
-assert.match(sithTalentActions, /DSPEngine\.getNextValue\(actor, delta\)/);
+// F-TAL-012: the before+delta write moved into the shared writer, which keeps using DSPEngine.getNextValue
+const darkSideScoreWriter = await readFile(new URL('../scripts/engine/darkside/dark-side-score-writer.js', import.meta.url), 'utf8');
+assert.match(darkSideScoreWriter, /DSPEngine\.getNextValue\(actor, delta\)/);
+assert.match(sithTalentActions, /increaseDarkSideScore\(actor, 1,/);
 assert.doesNotMatch(sithTalentActions, /actor\?\.system\?\.darkSide\?\.value \?\? actor\?\.system\?\.darkSideScore/);
 assert.match(forceAdeptTalentActions, /import \{ DSPEngine \}/);
-assert.match(forceAdeptTalentActions, /DSPEngine\.getNextValue\(actor, delta\)/);
+assert.match(forceAdeptTalentActions, /increaseDarkSideScore\(actor, amount,/);
 assert.doesNotMatch(forceAdeptTalentActions, /actor\?\.system\?\.darkSide\?\.value \?\? actor\?\.system\?\.darkSideScore/);
 // force-alchemy-mechanics-service.js already called DSPEngine.getValue()
 // first on inspection — confirm that remains true, unchanged.

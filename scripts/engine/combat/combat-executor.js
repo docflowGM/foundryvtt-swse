@@ -13,6 +13,8 @@
  * Routes all mutations through ActorEngine and SWSEChat.
  */
 
+import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
+import { registerCommandRoller } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { CombatEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/CombatEngine.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
@@ -36,7 +38,7 @@ export class CombatExecutor {
   static async executeAttack(actor, actionKey, options = {}) {
     try {
       // Get action data
-      const actionData = actor.flags?.swse?.combatActions?.[actionKey];
+      const actionData = actor.flags?.['foundryvtt-swse']?.combatActions?.[actionKey];
       if (!actionData) {
         throw new Error(`Action not found: ${actionKey}`);
       }
@@ -74,6 +76,32 @@ export class CombatExecutor {
       ui?.notifications?.error?.(`Attack failed: ${err.message}`);
       return null;
     }
+  }
+
+  /**
+   * Canonical manual initiative roll: the pre-roll modifier dialog first (null = cancelled: nothing is rolled, spent or posted),
+   * then exactly one executeInitiative. Shared by the character sheet and /swse initiative so there is one workflow.
+   * @param {Object} [deps] test seam: { dialog } replaces the pre-roll dialog
+   * @returns {Promise<Object|null>} the initiative result, or null when cancelled
+   */
+  static async executeInitiativeWithDialog(actor, options = {}, deps = {}) {
+    let rollOptions = { ...options };
+    if (options?.showDialog !== false && options?.skipModifierDialog !== true) {
+      const modResult = await (deps.dialog ?? showRollModifiersDialog)({
+        title: 'Roll Initiative',
+        rollType: 'initiative',
+        actor,
+        showCover: false,
+        showConcealment: false,
+        showForcePoint: true,
+        sourceElement: options?.sourceElement ?? null,
+        companionSource: options?.companionSource ?? options?.sourceElement ?? null,
+        sheet: options?.sheet ?? null
+      });
+      if (modResult === null || modResult === undefined) return null;
+      rollOptions = { ...rollOptions, ...modResult, useForce: modResult.useForcePoint === true };
+    }
+    return await this.executeInitiative(actor, { mode: 'roll', ...rollOptions });
   }
 
   /**
@@ -286,3 +314,7 @@ export class CombatExecutor {
     }
   }
 }
+
+// /swse initiative: the command layer imports no combat module, so the executor binds its own runner. A null result is a cancelled
+// dialog (an execution failure also returns null after notifying the user).
+registerCommandRoller('initiative', async (actor) => ({ cancelled: (await CombatExecutor.executeInitiativeWithDialog(actor)) === null }));

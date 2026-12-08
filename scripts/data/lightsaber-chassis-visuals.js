@@ -258,7 +258,7 @@ function normalizeVisualToken(value){
 
 function resolveConceptName(chassis){
   const system = chassis?.system || {};
-  const flags = chassis?.flags?.['foundryvtt-swse'] || chassis?.flags?.swse || {};
+  const flags = chassis?.flags?.['foundryvtt-swse'] || chassis?.flags?.['foundryvtt-swse'] || {};
   const candidates = [
     flags.lightsaberVisualKey,
     flags.lightsaberChassisVisual,

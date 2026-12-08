@@ -42,11 +42,11 @@ export function isCompleteSnapshotVariant(variant) {
  * True when the actor's species grant was resolved from a single published
  * snapshot. Such actors must not consult name-keyed base-species data (the
  * species-traits.json sidecar or the embedded base species item): the resolved
- * grants already live in flags.swse.* / system.* via the grant reconciliation.
+ * grants already live in flags.foundryvtt-swse.* / system.* via the grant reconciliation.
  */
 export function actorUsesResolvedSnapshot(actor) {
   return actor?.system?.speciesVariant?.completeSnapshot === true
-    || actor?.flags?.swse?.speciesVariant?.completeSnapshot === true;
+    || actor?.flags?.['foundryvtt-swse']?.speciesVariant?.completeSnapshot === true;
 }
 
 function normalizeAbilityMods(mods) {

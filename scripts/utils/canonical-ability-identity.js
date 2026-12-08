@@ -1,16 +1,16 @@
 /**
  * Canonical ability identity (pure). One authority for "which ability is this owned item":
  *   feats   -> canonical identityKey (`feat::<book>::p<page>::<slug>`)
- *   talents -> the registry id the pack stamps (`flags.swse.id` = `swse.talent.<slug_with_underscores>`)
+ *   talents -> the registry id the pack stamps (`flags.foundryvtt-swse.id` = `swse.talent.<slug_with_underscores>`)
  * Display names are NOT identity for canonical content; the (base) name is a fallback ONLY for an item
  * that carries no canonical identity (legacy/homebrew).
  */
 const norm = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export function canonicalFeatSlug(item) {
-  const key = item?.flags?.swse?.canonicalFeat?.identityKey ?? item?.system?.canonicalFeat?.identityKey ?? null;
+  const key = item?.flags?.['foundryvtt-swse']?.canonicalFeat?.identityKey ?? item?.system?.canonicalFeat?.identityKey ?? null;
   if (typeof key === 'string' && key.startsWith('feat::')) return key.split('::').pop() || null;
-  const id = item?.flags?.swse?.id;
+  const id = item?.flags?.['foundryvtt-swse']?.id;
   const m = typeof id === 'string' ? /^swse\.(?:feat|talent)\.(.+)$/.exec(id) : null;
   return m ? m[1].replace(/_/g, '-') : null;
 }

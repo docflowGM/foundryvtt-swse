@@ -29,7 +29,7 @@
 function isLightsaberish(weapon) {
   const s = weapon?.system ?? {};
   if (s.isLightsaber === true || s.lightsaber === true) return true;
-  if (weapon?.flags?.swse?.lightsaber === true) return true;
+  if (weapon?.flags?.['foundryvtt-swse']?.lightsaber === true) return true;
   const hay = `${weapon?.name ?? ''} ${s.weaponType ?? ''} ${s.weaponGroup ?? ''} ${s.group ?? ''} ${s.subtype ?? ''} ${s.category ?? ''}`.toLowerCase();
   return /light\s*saber|lightfoil|light\s*foil/.test(hay);
 }

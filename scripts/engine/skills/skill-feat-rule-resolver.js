@@ -1,4 +1,4 @@
-import { ExtraSkillUseRegistry } from "/systems/foundryvtt-swse/scripts/engine/skills/extra-skill-use-registry.js";
+import { SkillUseFeatEligibility } from "/systems/foundryvtt-swse/scripts/engine/skills/extra-skill-use-registry.js";
 import { SkillRules } from "/systems/foundryvtt-swse/scripts/engine/skills/SkillRules.js";
 
 function asArray(value) {
@@ -226,14 +226,14 @@ export class SkillFeatRuleResolver {
     return this.collect(actor, { skillId, context }).grantedExtraUses.map(rule => {
       const use = rule.extraUse ?? rule.extraSkillUse ?? rule.grant ?? {};
       if (typeof use === 'string') {
-        return ExtraSkillUseRegistry.get(use, skillId) ?? { id: normalizeExtraUse(use), key: normalizeExtraUse(use), skill: normalizeSkill(skillId), source: rule.source };
+        return SkillUseFeatEligibility.get(use, skillId) ?? { id: normalizeExtraUse(use), key: normalizeExtraUse(use), skill: normalizeSkill(skillId), source: rule.source };
       }
       return { ...clone(use), source: rule.source, sourceId: rule.sourceId };
     });
   }
 
   static getAllowedSkillsForExtraUse(actor, extraUseId, context = {}) {
-    const base = ExtraSkillUseRegistry.get(extraUseId);
+    const base = SkillUseFeatEligibility.get(extraUseId);
     const allowed = new Set(base?.allowedSkills ?? []);
     const substitutions = this.collect(actor, { extraUseId, context }).skillSubstitutions;
     for (const sub of substitutions) {
@@ -259,12 +259,13 @@ export class SkillFeatRuleResolver {
     game.swse ??= {};
     game.swse.skills ??= {};
     game.swse.skills.SkillFeatRuleResolver = SkillFeatRuleResolver;
-    game.swse.skills.ExtraSkillUseRegistry = ExtraSkillUseRegistry;
+    game.swse.skills.SkillUseFeatEligibility = SkillUseFeatEligibility;
+    game.swse.skills.ExtraSkillUseRegistry = SkillUseFeatEligibility; // deprecated alias kept for macros; the live registry is scripts/utils/extra-skill-use-registry.js
   }
 }
 
 export function registerSkillFeatRuleResolver() {
-  ExtraSkillUseRegistry.registerDefaults();
+  SkillUseFeatEligibility.registerDefaults();
   SkillFeatRuleResolver.registerGlobals();
 }
 

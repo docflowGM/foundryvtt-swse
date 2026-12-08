@@ -27,7 +27,7 @@ export class SWSEActiveEffectsManager {
     duration = {},
     origin = actor?.uuid
   }) {
-    const effectFlags = { swse: { ...flags } };
+    const effectFlags = { 'foundryvtt-swse': { ...flags } };
     if (intent) {
       // SWSE Basic effect intent — consumed by the ModifierEngine domains
       // (e.g. global.attack read at attack-roll time via getBasicEffectIntentBonus).
@@ -230,7 +230,7 @@ export class SWSEActiveEffectsManager {
   }
 
   static async removeConditionEffects(actor) {
-    const toRemove = actor.effects.filter(e => e.flags?.swse?.conditionTrack);
+    const toRemove = actor.effects.filter(e => e.flags?.['foundryvtt-swse']?.conditionTrack);
     if (toRemove.length) {
       await ActorEngine.deleteEmbeddedDocuments(actor, 'ActiveEffect', toRemove.map(e => e.id));
     }
@@ -275,7 +275,7 @@ export class SWSEActiveEffectsManager {
   static async removeCombatActionEffects(actor, keys = null) {
     const wanted = keys ? new Set(Array.isArray(keys) ? keys : [keys]) : null;
     const toRemove = actor.effects.filter(e => {
-      const key = e.flags?.swse?.combatAction;
+      const key = e.flags?.['foundryvtt-swse']?.combatAction;
       return key && (!wanted || wanted.has(key));
     });
     if (toRemove.length) {
@@ -306,7 +306,7 @@ export class SWSEActiveEffectsManager {
 
   static async toggleCombatActionEffect(actor, key) {
     if (!actor) return null;
-    const existing = actor.effects.find(e => e.flags?.swse?.combatAction === key);
+    const existing = actor.effects.find(e => e.flags?.['foundryvtt-swse']?.combatAction === key);
     if (existing) {
       await ActorEngine.deleteEmbeddedDocuments(actor, 'ActiveEffect', [existing.id]);
       return null;
@@ -338,7 +338,7 @@ export class SWSEActiveEffectsManager {
     if (!data) return null;
 
     // Replace any existing instance of the same destiny effect (idempotent).
-    const existing = actor.effects.filter(e => e.flags?.swse?.destinyEffect === data.flags?.destinyEffect);
+    const existing = actor.effects.filter(e => e.flags?.['foundryvtt-swse']?.destinyEffect === data.flags?.destinyEffect);
     if (existing.length) {
       await ActorEngine.deleteEmbeddedDocuments(actor, 'ActiveEffect', existing.map(e => e.id));
     }
@@ -377,7 +377,7 @@ export class SWSEActiveEffectsManager {
       if (!actor) return;
 
       const expired = actor.effects.filter(e =>
-        e.duration?.rounds === 1 && !e.flags?.swse?.persistent
+        e.duration?.rounds === 1 && !e.flags?.['foundryvtt-swse']?.persistent
       );
 
       if (expired.length) {

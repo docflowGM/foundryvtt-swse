@@ -47,7 +47,7 @@ for (const [variantId, exp] of Object.entries(fixture)) {
   assert.deepEqual([...ctx.ledger.languages.automatic].sort(), [...exp.languages].sort(), `${exp.species} languages`);
 
   // Nothing from the legacy base record: granted trait ids are a subset of the profile's traits.
-  const f = actor.flags.swse;
+  const f = actor.flags['foundryvtt-swse'];
   const granted = f.speciesTraitIds ?? [];
   assert.deepEqual(granted.filter(id => !exp.traitIds.includes(id)), [], `${exp.species}: no unprinted trait granted`);
 
@@ -69,10 +69,10 @@ for (const [variantId, exp] of Object.entries(fixture)) {
   assert.deepEqual(grants.filter(g => g.grantType === 'classSkill').map(g => g.targetDisplay).sort(), [...exp.classSkills].sort(), `${exp.species} class skills`);
   assert.equal(grants.filter(g => g.grantType === 'trainedSkill').length, exp.trainedSkillChoices, `${exp.species} trained skill choices`);
   // Natural weapons: exactly the printed attacks, through the existing species natural-weapon item path.
-  const naturals = actor.items.filter(i => i.type === 'weapon' && i.flags?.swse?.isNaturalWeapon);
+  const naturals = actor.items.filter(i => i.type === 'weapon' && i.flags?.['foundryvtt-swse']?.isNaturalWeapon);
   assert.deepEqual(naturals.map(i => `${i.name}|${i.system.damage.formula}|${i.system.damage.type}`).sort(),
     exp.naturalWeapons.map(w => `${w.name}|${w.damage}|${w.type}`).sort(), `${exp.species} natural weapons`);
-  assert.ok(naturals.every(i => i.system.source === 'species-natural-weapon' && i.flags.swse.speciesGranted === true && i.flags.swse.alwaysArmed === true), `${exp.species}: natural weapons use the species natural-weapon item contract`);
+  assert.ok(naturals.every(i => i.system.source === 'species-natural-weapon' && i.flags['foundryvtt-swse'].speciesGranted === true && i.flags['foundryvtt-swse'].alwaysArmed === true), `${exp.species}: natural weapons use the species natural-weapon item contract`);
   // Starting-proficiency suppression (Primitive) only as printed.
   assert.deepEqual([...(f.suppressedClassProficiencies ?? [])].sort(), [...exp.suppressedProficiencies].sort(), `${exp.species} suppressed starting proficiencies`);
   // Activated abilities only where the audit identifies the printed ability.
@@ -85,7 +85,7 @@ for (const [variantId, exp] of Object.entries(fixture)) {
   assert.deepEqual(speciesFootprint(actor), first, `${exp.species}: reapplying is idempotent`);
   await quiet(() => selectSpecies(actor, 'Human'));
   assert.equal(actor.system.speciesVariant ?? null, null, `${exp.species}: variant record cleared on replacement`);
-  assert.deepEqual(actor.flags.swse.speciesTraitIds?.filter(id => exp.traitIds.includes(id) && !['bonus-feat', 'bonus-trained-skill'].includes(id)) ?? [], [], `${exp.species}: traits revoked`);
+  assert.deepEqual(actor.flags['foundryvtt-swse'].speciesTraitIds?.filter(id => exp.traitIds.includes(id) && !['bonus-feat', 'bonus-trained-skill'].includes(id)) ?? [], [], `${exp.species}: traits revoked`);
   await quiet(() => selectSpecies(actor, exp.species, pick, { strict: true, abilityChoice: choice }));
   assert.deepEqual(speciesFootprint(actor), first, `${exp.species}: A -> B -> A restores exactly`);
   checked++;

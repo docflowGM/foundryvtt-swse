@@ -9,7 +9,7 @@ import { rollSkillCheck } from "/systems/foundryvtt-swse/scripts/rolls/skills.js
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { getTalentAbilityMod as getAbilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>\"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[c]));
@@ -165,7 +165,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Jedi Sentinel Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { sentinelTalent: true, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { sentinelTalent: true, ...flags } } });
 }
 
 function isForcePowerItem(item) {
@@ -223,7 +223,7 @@ async function spendReadyForcePower(actor, powerId, source) {
     _id: power.id,
     'system.discarded': true,
     'system.lastSpent': Date.now(),
-    'flags.swse.lastSpentBy': source
+    'flags.foundryvtt-swse.lastSpentBy': source
   }], { source, render: false });
   return power;
 }
@@ -374,7 +374,7 @@ export class SentinelTalentActions {
           changes: [],
           disabled: false,
           duration: { seconds: 60 },
-          flags: { swse: { talentName: 'Force Haze', sourceActorId: actor.id, sourceActorName: actor.name, totalConcealmentCheck: total, persistentHaze: persistent, unseenEyes, dismissedWhenAttacks: !persistent } }
+          flags: { 'foundryvtt-swse': { talentName: 'Force Haze', sourceActorId: actor.id, sourceActorName: actor.name, totalConcealmentCheck: total, persistentHaze: persistent, unseenEyes, dismissedWhenAttacks: !persistent } }
         }, { source: 'force-haze' });
       }
       const names = hidden.length ? hidden.map(h => esc(h.name)).join(', ') : (choice.vehicle ? 'one eligible vehicle' : 'eligible creatures chosen manually');
@@ -410,7 +410,7 @@ export class SentinelTalentActions {
       return { success:false,immune:true,roll:total,dc };
     }
     if (success && target.actor) {
-      await createEffectOnActor(target.actor, { name: `Dampen Presence (${actor.name})`, icon: 'icons/svg/silenced.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { swse: { talentName: 'Dampen Presence', sourceActorId: actor.id, mindAffecting: true, memorySuppressed: true, note: 'Target does not remember interacting with the source once the source is gone.' } } }, { source: 'dampen-presence' });
+      await createEffectOnActor(target.actor, { name: `Dampen Presence (${actor.name})`, icon: 'icons/svg/silenced.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { 'foundryvtt-swse': { talentName: 'Dampen Presence', sourceActorId: actor.id, mindAffecting: true, memorySuppressed: true, note: 'Target does not remember interacting with the source once the source is gone.' } } }, { source: 'dampen-presence' });
     }
     await postCard(actor, 'Dampen Presence', `<p>${success ? 'Success' : 'Failure'} against <strong>${esc(target.name)}</strong> (${total} vs Will DC ${dc}; must exceed).</p>${success ? '<p><strong>Effect:</strong> the target does not remember interacting with you once you are gone. Mind-Affecting.</p>' : ''}`, { talentName: 'Dampen Presence', success, roll: total, dc });
     return { success, roll: total, dc };
@@ -461,7 +461,7 @@ export class SentinelTalentActions {
       return { powerName: String(new FormData(form).get('powerName') || '').trim() || 'the triggering Force Power' };
     }});
     if (!choice) return null;
-    await createEffectOnActor(actor, { name: `Gradual Resistance: ${choice.powerName}`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { swse: { talentName: 'Gradual Resistance', forcePowerName: choice.powerName, manualDefenseAdjustment: true, forceDefenseBonus: 2, appliesOnlyAgainstNamedForcePower: true, encounterId: this._encounterId() } } }, { source: 'gradual-resistance' });
+    await createEffectOnActor(actor, { name: `Gradual Resistance: ${choice.powerName}`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { 'foundryvtt-swse': { talentName: 'Gradual Resistance', forcePowerName: choice.powerName, manualDefenseAdjustment: true, forceDefenseBonus: 2, appliesOnlyAgainstNamedForcePower: true, encounterId: this._encounterId() } } }, { source: 'gradual-resistance' });
     await postCard(actor, 'Gradual Resistance', `<p>${esc(actor.name)} gains a +2 Force bonus to all Defenses against <strong>${esc(choice.powerName)}</strong> until the end of the encounter.</p><p>This is conditional; it is not a global defense bonus.</p>`, { talentName: 'Gradual Resistance', forcePowerName: choice.powerName });
     return { success: true, powerName: choice.powerName };
   }
@@ -473,7 +473,7 @@ export class SentinelTalentActions {
     }
     const source = await promptToken(actor, 'Reap Retribution', { relation: 'enemy', fallbackLabel: 'Force Power user', note: 'Use after you take damage from a Force Power. Choose the creature that used the Force Power against you.' });
     if (!source) return null;
-    await createEffectOnActor(actor, { name: `Reap Retribution: ${source.name}`, icon: 'icons/svg/blood.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { swse: { talentName: 'Reap Retribution', targetActorId: source.actor?.id ?? null, targetName: source.name, bonusDamage: 2, encounterId: this._encounterId(), note: 'Deal +2 damage against the creature that used the triggering Force Power against you.' } } }, { source: 'reap-retribution' });
+    await createEffectOnActor(actor, { name: `Reap Retribution: ${source.name}`, icon: 'icons/svg/blood.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { 'foundryvtt-swse': { talentName: 'Reap Retribution', targetActorId: source.actor?.id ?? null, targetName: source.name, bonusDamage: 2, encounterId: this._encounterId(), note: 'Deal +2 damage against the creature that used the triggering Force Power against you.' } } }, { source: 'reap-retribution' });
     await postCard(actor, 'Reap Retribution', `<p>${esc(actor.name)} deals +2 damage against <strong>${esc(source.name)}</strong> until the end of the encounter.</p><p>Trigger: ${esc(actor.name)} took damage from a Force Power used by that creature.</p>`, { talentName: 'Reap Retribution', targetActorId: source.actor?.id ?? null });
     return { success: true, targetName: source.name };
   }
@@ -499,7 +499,7 @@ export class SentinelTalentActions {
       return null;
     }
     if (target.actor) {
-      await createEffectOnActor(target.actor, { name: `Sentinel's Gambit (${actor.name})`, icon: 'icons/svg/eye.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: "Sentinel's Gambit", sourceActorId: actor.id, sourceActorName: actor.name, deniedDexToReflexAgainstSource: true, expiresEndOfSourceNextTurn: true } } }, { source: 'sentinels-gambit' });
+      await createEffectOnActor(target.actor, { name: `Sentinel's Gambit (${actor.name})`, icon: 'icons/svg/eye.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: "Sentinel's Gambit", sourceActorId: actor.id, sourceActorName: actor.name, deniedDexToReflexAgainstSource: true, expiresEndOfSourceNextTurn: true } } }, { source: 'sentinels-gambit' });
     }
     const nextUsedCount = usedCount + 1;
     await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.sentinelsGambit', { encounterId: this._encounterId(), used: nextUsedCount >= maxUses, usedCount: nextUsedCount, maxUses, targetName: target.name, targetActorId: target.actor?.id ?? null, usedAt: Date.now() }, { recalc: false });
@@ -522,7 +522,7 @@ export class SentinelTalentActions {
     }});
     if (!choice) return null;
     const willBonus = Math.min(Math.max(0, bab || choice.penalty * 2), choice.penalty * 2);
-    await createEffectOnActor(actor, { name: `Steel Resolve (+${willBonus} Will)`, icon: 'icons/svg/shield.svg', changes: [{ key: 'system.defenses.will.bonus', mode: 2, value: String(willBonus), priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: 'Steel Resolve', meleeAttackPenalty: -choice.penalty, insightWillBonus: willBonus, expiresStartOfSourceNextTurn: true } } }, { source: 'steel-resolve' });
+    await createEffectOnActor(actor, { name: `Steel Resolve (+${willBonus} Will)`, icon: 'icons/svg/shield.svg', changes: [{ key: 'system.defenses.will.bonus', mode: 2, value: String(willBonus), priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Steel Resolve', meleeAttackPenalty: -choice.penalty, insightWillBonus: willBonus, expiresStartOfSourceNextTurn: true } } }, { source: 'steel-resolve' });
     await postCard(actor, 'Steel Resolve', `<p>${esc(actor.name)} takes a -${choice.penalty} penalty on the triggering standard-action melee attack and gains a +${willBonus} insight bonus to Will Defense until the start of their next turn.</p><p>The attack penalty must be applied to the melee attack roll.</p>`, { talentName: 'Steel Resolve', penalty: choice.penalty, willBonus });
     return { success: true, penalty: choice.penalty, willBonus };
   }
@@ -586,7 +586,7 @@ export class SentinelTalentActions {
     if (!ownedItem && selected.item) {
       const data = selected.item.toObject ? selected.item.toObject() : selected.item;
       data.system = foundry.utils.mergeObject(data.system || {}, { inSuite: true, grantedBy: 'Taint of the Dark Side' }, { inplace: false, recursive: true });
-      data.flags = foundry.utils.mergeObject(data.flags || {}, { swse: { taintOfTheDarkSideGranted: true } }, { inplace: false, recursive: true });
+      data.flags = foundry.utils.mergeObject(data.flags || {}, { 'foundryvtt-swse': { taintOfTheDarkSideGranted: true } }, { inplace: false, recursive: true });
       const created = await ActorEngine.createEmbeddedDocuments(actor, 'Item', [data], { source: 'taint-of-the-dark-side', render: false });
       ownedItem = Array.isArray(created) ? created[0] : created;
     }

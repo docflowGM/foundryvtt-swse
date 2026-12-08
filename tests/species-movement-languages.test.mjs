@@ -80,7 +80,7 @@ for (const species of ['Celegian', 'Wookiee', 'Gamorrean']) {
   const w = makeActor();
   await quiet(() => selectSpecies(w, 'Wookiee', null, { strict: true }));
   await quiet(() => selectSpecies(w, 'Human'));
-  assert.deepEqual(w.flags.swse.speciesLanguageRestrictions ?? {}, {}, 'restrictions revoked with the species');
+  assert.deepEqual(w.flags['foundryvtt-swse'].speciesLanguageRestrictions ?? {}, {}, 'restrictions revoked with the species');
   assert.equal(speciesAllowsSpeaking(w, 'Basic'), true);
 }
 console.log('PASS: species movement and languages');

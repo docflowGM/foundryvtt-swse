@@ -9,6 +9,6 @@ rt.setSharedWeaponAuthorityRegistry(registry);
 const d = fs.readFileSync('packs/feats.db','utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l)).find(x=>x.name==='Long Haft Strike');
 const feat = {...d, id:'f1', name:'Qzx'};
 console.log(feat.type, sel.canonicalFeatSlug(feat));
-const pike = { id:'p', name:'x', type:'weapon', flags:{swse:{canonicalWeapon:{identityKey:'lightsaber-chassis-pike'}}}, system:{} };
+const pike = { id:'p', name:'x', type:'weapon', flags:{'foundryvtt-swse':{canonicalWeapon:{identityKey:'lightsaber-chassis-pike'}}}, system:{} };
 const actor = { id:'a', items:[feat, pike], system:{} }; pike.actor = actor;
 console.log(sel.abilityKeysOfActor(actor), JSON.stringify(rt.shapeOfWeapon(pike,{}).doubleWeapon));

@@ -10,8 +10,9 @@ import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { getTalentAbilityMod as abilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
+import { previousCombatantActor, turnAdvanced } from "/systems/foundryvtt-swse/scripts/utils/combat-turn-actors.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -65,7 +66,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Jedi Prestige Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { jediPrestigeTalent: true, talentName: title, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { jediPrestigeTalent: true, talentName: title, ...flags } } });
 }
 
 async function promptSimple(title, body, fields = []) {
@@ -211,7 +212,7 @@ export class JediPrestigeTalentActions {
         changes: [{ key: 'system.defenses.reflex.misc', mode: 2, value: '1', priority: 20 }],
         disabled: false,
         duration: {},
-        flags: { swse: { talentName: 'Vigilance', sourceActorId: actor.id, deflectionBonus: 1, requiresAdjacency: true, manualAdjacencyCheck: true } }
+        flags: { 'foundryvtt-swse': { talentName: 'Vigilance', sourceActorId: actor.id, deflectionBonus: 1, requiresAdjacency: true, manualAdjacencyCheck: true } }
       }, { source: 'vigilance' });
     }
     return postCard(actor, 'Vigilance', `<p>${esc(actor.name)} designates <strong>${esc(target.name)}</strong> as their Vigilance target.</p><p>The target gains +1 deflection bonus to Reflex Defense as long as they remain adjacent. Changing the target is a Swift Action.</p>${target.actor ? '<p>The reminder effect was applied to the targeted actor.</p>' : ''}`, { targetName: target.name, targetActorId: target.actor?.id ?? null });
@@ -234,7 +235,7 @@ export class JediPrestigeTalentActions {
         changes: [{ key: 'system.defenses.reflex.misc', mode: 2, value: '2', priority: 20 }],
         disabled: false,
         duration: { rounds: 999 },
-        flags: { swse: { talentName: 'Defensive Circle', sourceActorId: actor.id, insightReflexBonus: 2, requiresBattleMeditation: true, expiresWithBattleMeditation: true } }
+        flags: { 'foundryvtt-swse': { talentName: 'Defensive Circle', sourceActorId: actor.id, insightReflexBonus: 2, requiresBattleMeditation: true, expiresWithBattleMeditation: true } }
       }, { source: 'defensive-circle' });
     }
     return postCard(actor, 'Defensive Circle', `<p>${esc(actor.name)} and selected allies affected by Battle Meditation gain +2 insight bonus to Reflex Defense while Battle Meditation persists.</p><p><strong>Applied to:</strong> ${targets.map(a => esc(a.name)).join(', ')}.</p><p>${esc(actor.name)} also gains +1 on Use the Force checks to Block/Deflect for each adjacent ally wielding a lightsaber; that count remains table-adjudicated.</p>`, { appliedActorIds: targets.map(a => a.id) });
@@ -271,7 +272,7 @@ export class JediPrestigeTalentActions {
     if (!choice) return null;
     const power = spent.find(p => p.id === choice.powerId);
     if (!power) return null;
-    await ActorEngine.updateEmbeddedDocuments(target.actor, 'Item', [{ _id: power.id, 'system.discarded': false, 'flags.swse.lastRecoverySource': 'direct' }], { source: 'direct', render: false });
+    await ActorEngine.updateEmbeddedDocuments(target.actor, 'Item', [{ _id: power.id, 'system.discarded': false, 'flags.foundryvtt-swse.lastRecoverySource': 'direct' }], { source: 'direct', render: false });
     return postCard(actor, 'Direct', `<p>${esc(actor.name)} returns <strong>${esc(power.name)}</strong> to <strong>${esc(target.actor.name)}</strong>'s Force Power Suite.</p>`, { targetActorId: target.actor.id, powerId: power.id });
   }
 
@@ -342,11 +343,11 @@ export class JediPrestigeTalentActions {
     if (!choice) return null;
     const power = ready.find(p => p.id === choice.powerId);
     if (!power) return null;
-    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: power.id, 'system.discarded': true, 'flags.swse.lastSpentBy': 'transfer-power' }], { source: 'transfer-power', render: false });
+    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [{ _id: power.id, 'system.discarded': true, 'flags.foundryvtt-swse.lastSpentBy': 'transfer-power' }], { source: 'transfer-power', render: false });
     const data = power.toObject ? power.toObject() : foundry.utils.deepClone(power);
     delete data._id;
     data.system = foundry.utils.mergeObject(data.system || {}, { spent: false, discarded: false, transferredUse: true, grantedBy: 'Transfer Power' }, { inplace: false, recursive: true });
-    data.flags = foundry.utils.mergeObject(data.flags || {}, { swse: { transferPower: { sourceActorId: actor.id, sourceActorName: actor.name, encounterId: encounterId(), removeAfterUse: true, expiresEndOfEncounter: true } } }, { inplace: false, recursive: true });
+    data.flags = foundry.utils.mergeObject(data.flags || {}, { 'foundryvtt-swse': { transferPower: { sourceActorId: actor.id, sourceActorName: actor.name, encounterId: encounterId(), removeAfterUse: true, expiresEndOfEncounter: true } } }, { inplace: false, recursive: true });
     await ActorEngine.createEmbeddedDocuments(target.actor, 'Item', [data], { source: 'transfer-power', render: false });
     return postCard(actor, 'Transfer Power', `<p>${esc(actor.name)} spends <strong>${esc(power.name)}</strong> and transfers a single use to <strong>${esc(target.actor.name)}</strong>.</p><p>When the ally uses that power, remove the transferred copy. If unused by the end of the encounter, remove it then.</p>`, { targetActorId: target.actor.id, powerName: power.name });
   }
@@ -405,8 +406,8 @@ export class JediPrestigeTalentActions {
     if (!choice) return null;
     const power = spent.find(p => p.id === choice.powerId);
     await ActorEngine.updateEmbeddedDocuments(actor, 'Item', [
-      { _id: farseeing.id, 'system.discarded': true, 'flags.swse.lastSpentBy': 'prepared-for-danger' },
-      { _id: power.id, 'system.discarded': false, 'flags.swse.lastRecoverySource': 'prepared-for-danger' }
+      { _id: farseeing.id, 'system.discarded': true, 'flags.foundryvtt-swse.lastSpentBy': 'prepared-for-danger' },
+      { _id: power.id, 'system.discarded': false, 'flags.foundryvtt-swse.lastRecoverySource': 'prepared-for-danger' }
     ], { source: 'prepared-for-danger', render: false });
     return postCard(actor, 'Prepared for Danger', `<p>${esc(actor.name)} spends <strong>Farseeing</strong> to recover <strong>${esc(power.name)}</strong>.</p>`, { recoveredPowerId: power.id });
   }
@@ -436,7 +437,7 @@ export class JediPrestigeTalentActions {
       changes: [],
       disabled: false,
       duration: { rounds: 999 },
-      flags: { swse: { talentName: 'Combat Trance', triggeredBy: 'Battle Strike', firstMeleeAttackEachRound: true, expiresIfNoAttackInRound: true, manualAttackBonusFromBattleStrike: true } }
+      flags: { 'foundryvtt-swse': { talentName: 'Combat Trance', triggeredBy: 'Battle Strike', firstMeleeAttackEachRound: true, expiresIfNoAttackInRound: true, manualAttackBonusFromBattleStrike: true } }
     }, { source: 'combat-trance' });
     return postCard(actor, 'Combat Trance', '<p>After using Battle Strike, apply the Battle Strike attack bonus to your first melee attack each round until the encounter ends. If you do not attack in a round, the effect ends.</p><p>A reminder effect has been placed on the actor.</p>', { talentName: 'Combat Trance' });
   }
@@ -457,10 +458,13 @@ export class JediPrestigeTalentActions {
     if (globalThis.SWSE?.__jediPrestigeTalentActionsRegistered) return;
     globalThis.SWSE = globalThis.SWSE ?? {};
     globalThis.SWSE.__jediPrestigeTalentActionsRegistered = true;
-    Hooks.on('combatTurn', async (combat, prior) => {
+    // F-TAL-003: updateCombat + combat.previous (the project's turn-end pattern). The old combatTurn listener read prior.combatant / prior.actor from the
+    // hook's updateData argument ({ round, turn } only), so no actor was ever found and the pending Master Advisor Force Point was never delivered.
+    Hooks.on('updateCombat', async (combat, changed) => {
       if (!isResponsibleGM()) return; // fires on every client; the Force Point grant must happen once
+      if (!turnAdvanced(changed)) return;
       try {
-        const priorActor = prior?.combatant?.actor ?? prior?.actor ?? null;
+        const priorActor = previousCombatantActor(combat);
         if (!priorActor) return;
         const pending = priorActor.getFlag?.(NS, 'pendingMasterAdvisorForcePoint') ?? null;
         if (!pending || pending.granted === true) return;

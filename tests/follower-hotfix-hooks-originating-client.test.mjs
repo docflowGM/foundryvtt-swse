@@ -11,9 +11,9 @@ globalThis.ui = { notifications: { warn() {}, info() {}, error() {} } };
 const hooks = []; globalThis.Hooks = { on: (ev, fn) => hooks.push({ ev, fn }), once() {}, callAll() {}, call() {} };
 globalThis.game = { ...(globalThis.game ?? {}), user: { id: 'me', isGM: true }, actors: { get: () => null, contents: [] } };
 const { registerFollowerRepeatableEntitlementHotfix } = await import('../scripts/patches/follower-repeatable-entitlement-hotfix.js');
-const { registerFollowerProgressionLiveStateHotfix } = await import('../scripts/patches/follower-progression-live-state-hotfix.js');
+const { registerFollowerLiveStateReconciliation } = await import('../scripts/infrastructure/hooks/follower-hooks.js');
 delete globalThis[Symbol.for('swse.followerRepeatableEntitlement.v1')];
-registerFollowerRepeatableEntitlementHotfix(); registerFollowerProgressionLiveStateHotfix();
+registerFollowerRepeatableEntitlementHotfix(); registerFollowerLiveStateReconciliation();
 const item = () => { let touched = 0; const o = { type: 'talent', name: 'Anything', get parent() { touched++; return null; }, get actor() { touched++; return null; } }; return { o, touched: () => touched }; };
 let checked = 0;
 for (const ev of ['createItem', 'updateItem', 'deleteItem']) for (const h of hooks.filter((x) => x.ev === ev)) {

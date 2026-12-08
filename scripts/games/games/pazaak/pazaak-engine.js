@@ -9,6 +9,7 @@ import {
   buildOpeningHand,
   buildPazaakMainDeck,
   drawMainCard,
+  PazaakDeckExhaustedError,
   PAZAAK_HAND_SIZE,
   PAZAAK_SETS_TO_WIN,
   PAZAAK_SIDE_DECK_SIZE,
@@ -18,7 +19,6 @@ import {
 } from './pazaak-deck.js';
 import {
   applyPazaakSideCard,
-  comparePazaakInitiativeDraws,
   comparePazaakSet,
   hasFilledPazaakTable,
   resetPazaakPlayerForSet,
@@ -97,7 +97,6 @@ function buildSetupState(session = {}) {
     players,
     setHistory: [],
     eventLog: [],
-    openingDrawHistory: [],
     openingFirstSeatResolved: false,
     turnSequence: 0,
     debug: { rngLabel: randomId('pazaak_rng'), lastDeckState: null },
@@ -114,7 +113,6 @@ function ensurePazaakState(session = {}) {
   existing.players ??= {};
   existing.setHistory = Array.isArray(existing.setHistory) ? existing.setHistory : [];
   existing.eventLog = Array.isArray(existing.eventLog) ? existing.eventLog : [];
-  existing.openingDrawHistory = Array.isArray(existing.openingDrawHistory) ? existing.openingDrawHistory : [];
   existing.openingFirstSeatResolved = Boolean(existing.openingFirstSeatResolved);
   existing.turnSequence = Number(existing.turnSequence || 0) || 0;
   existing.debug = existing.debug && typeof existing.debug === 'object' ? existing.debug : { rngLabel: randomId('pazaak_rng'), lastDeckState: null };
@@ -151,10 +149,17 @@ function updateScores(state) {
 
 function drawPazaakMainCardForState(state) {
   state.mainDeck = Array.isArray(state.mainDeck) ? state.mainDeck.filter(Boolean) : [];
-  if (!state.mainDeck.length) state.mainDeck = buildPazaakMainDeck();
-  const drawn = drawMainCard(state.mainDeck);
+  // PZ-RD-009: no silent replacement deck. drawMainCard throws PazaakDeckExhaustedError on an empty deck; add the match context for diagnosis.
+  let drawn;
+  try { drawn = drawMainCard(state.mainDeck); } catch (err) {
+    if (err instanceof PazaakDeckExhaustedError) {
+      err.context = { setNumber: state.setNumber, activeSeatId: state.activeSeatId, tableCounts: Object.fromEntries(Object.entries(state.players ?? {}).map(([id, p]) => [id, (p.tableCards ?? []).length])), discardCount: (state.discard ?? []).length };
+      err.message = `The Pazaak main deck is empty in set ${state.setNumber}; with at most nine table cards per player this cannot happen in a valid two-player match.`;
+    }
+    throw err;
+  }
   state.mainDeck = Array.isArray(drawn.mainDeck) ? drawn.mainDeck.filter(Boolean) : [];
-  if (!drawn.card) throw new Error('Pazaak main deck could not provide a card.');
+  if (!drawn.card) throw new PazaakDeckExhaustedError();
   return drawn.card;
 }
 
@@ -240,44 +245,26 @@ function resetPlayersForSet(session, state) {
   }
 }
 
-function determineOpeningFirstSeat(session, state) {
+// Owner rulings PZ-RD-001/PZ-RD-002 (2026-11-29): there is no opening high-card contest and no opening pre-deal.
+// Set 1: the human starts a solo PvE game; a PvP match picks the starting seat at random with equal probability.
+// Every later set alternates the starting seat (see chooseNextFirstSeat). Each player's first main-deck card is dealt by beginTurn.
+function determineFirstSetStarter(session, state) {
   const order = getPlayerOrder(session);
   if (!order.length) return null;
   if (state.openingFirstSeatResolved && state.firstSeatId && order.includes(state.firstSeatId)) return state.firstSeatId;
-  let contenders = order.slice();
-  let deck = buildPazaakMainDeck();
-  const drawHistory = [];
-  for (let attempt = 1; attempt <= 12 && contenders.length > 1; attempt += 1) {
-    const draws = contenders.map(seatId => {
-      if (!deck.length) deck = buildPazaakMainDeck();
-      const drawn = drawMainCard(deck);
-      deck = Array.isArray(drawn.mainDeck) ? drawn.mainDeck : [];
-      return { seatId, value: Number(drawn.card?.value || 0), label: drawn.card?.label || String(drawn.card?.value || '') };
-    });
-    const result = comparePazaakInitiativeDraws(draws);
-    drawHistory.push({ attempt, draws: result.draws, highValue: result.highValue, tiedSeatIds: result.tiedSeatIds });
-    contenders = result.winnerSeatId ? [result.winnerSeatId] : (result.tiedSeatIds.length ? result.tiedSeatIds : contenders);
+  const humans = order.filter(seatId => !isAutomatedSeat(findSeat(session, seatId)));
+  let firstSeatId; let basis;
+  if (humans.length === order.length) {
+    firstSeatId = order[Math.min(order.length - 1, Math.floor(Math.random() * order.length))];
+    basis = 'chosen at random';
+  } else {
+    firstSeatId = humans[0] ?? order[0];
+    basis = humans.length ? 'the human player starts a solo game' : 'no human seat';
   }
-  const firstSeatId = contenders[0] || order[0];
   state.firstSeatId = firstSeatId;
   state.openingFirstSeatResolved = true;
-  state.openingDrawHistory = drawHistory;
-  const summary = drawHistory[0]?.draws?.map(entry => `${seatLabel(session, entry.seatId)} ${entry.label}`).join(' · ') || 'Opening high-card draw completed.';
-  pushPazaakEvent(session, state, 'opening-high-card', firstSeatId, `${seatLabel(session, firstSeatId)} wins the opening high-card draw. ${summary}`, { tone: 'setup', drawHistory });
+  pushPazaakEvent(session, state, 'starter-chosen', firstSeatId, `${seatLabel(session, firstSeatId)} starts set 1 (${basis}).`, { tone: 'setup' });
   return firstSeatId;
-}
-
-function dealOpeningMainCardsForSet(session, state) {
-  for (const seatId of getPlayerOrder(session)) {
-    const player = state.players?.[seatId];
-    if (!player) continue;
-    const card = drawPazaakMainCardForState(state);
-    player.tableCards.push(card);
-    player.score = scorePazaakPlayer(player);
-    player.lastAction = `Opening draw: ${card?.label || card?.value || 'card'}.`;
-    pushPazaakEvent(session, state, 'opening-main-card', seatId, `${seatLabel(session, seatId)} draws an opening ${card?.label || card?.value || 'card'}.`, { cardLabel: card?.label || String(card?.value || ''), tone: 'draw' });
-  }
-  updateScores(state);
 }
 
 function finalizeTurnStatus(session, state, seatId, { allowRepair = true } = {}) {
@@ -298,6 +285,18 @@ function finalizeTurnStatus(session, state, seatId, { allowRepair = true } = {})
   }
 
   player.bustRisk = false;
+  // Nine cards on the board without busting wins the set (the printed full-board rule). It is checked BEFORE the exact-20 auto-stand: a ninth
+  // card that lands on 20 fills the board too, and the board total is recorded as it really is (never invented as 20).
+  if (hasFilledPazaakTable(player)) {
+    player.filledTable = true;
+    player.stood = true;
+    player.lockedScore = rawScore;
+    player.score = rawScore;
+    player.turnPhase = 'stood';
+    player.lastAction = `Filled nine cards without busting (total ${rawScore}).`;
+    pushPazaakEvent(session, state, 'filled-table', seatId, player.lastAction, { tone: 'success' });
+    return 'filled';
+  }
   if (rawScore === PAZAAK_TARGET) {
     player.stood = true;
     player.lockedScore = PAZAAK_TARGET;
@@ -306,16 +305,6 @@ function finalizeTurnStatus(session, state, seatId, { allowRepair = true } = {})
     player.lastAction = aiDialogueFor(session, seatId, 'hits20', 'Reached 20 and stood automatically.');
     pushPazaakEvent(session, state, 'hit-twenty', seatId, player.lastAction, { tone: 'success' });
     return 'twenty';
-  }
-  if (hasFilledPazaakTable(player)) {
-    player.filledTable = true;
-    player.stood = true;
-    player.lockedScore = PAZAAK_TARGET;
-    player.score = PAZAAK_TARGET;
-    player.turnPhase = 'stood';
-    player.lastAction = 'Filled nine cards without busting and locked to 20.';
-    pushPazaakEvent(session, state, 'filled-table', seatId, player.lastAction, { tone: 'success' });
-    return 'filled';
   }
   player.score = rawScore;
   player.turnPhase = 'post-draw';
@@ -329,23 +318,25 @@ function allPlayersDone(session, state) {
   });
 }
 
-function chooseNextFirstSeat(session, state, winnerSeatId, tied) {
+// PZ-RD-001: the starting seat alternates every set regardless of who won; a tied set still counts.
+function chooseNextFirstSeat(session, state) {
   const order = getPlayerOrder(session);
   if (!order.length) return null;
-  if (winnerSeatId && order.includes(winnerSeatId)) return winnerSeatId;
-  if (tied && state.firstSeatId && order.length > 1) {
-    const index = order.indexOf(state.firstSeatId);
-    return order[(index + 1) % order.length];
-  }
-  return state.firstSeatId || order[0];
+  const index = order.indexOf(state.firstSeatId);
+  return index < 0 ? order[0] : order[(index + 1) % order.length];
 }
 
 function maybeResolveSet(session, state) {
   updateScores(state);
   const players = getPlayerOrder(session).map(seatId => state.players[seatId]).filter(Boolean);
   const immediateFill = players.find(player => player.filledTable && !player.bust);
-  if (!immediateFill && !allPlayersDone(session, state)) return false;
-  const result = immediateFill ? { winnerSeatId: immediateFill.seatId, tied: false, reason: 'Filled nine cards and locked to 20.' } : comparePazaakSet(players);
+  // A finalized bust loses the set at once (printed rule): when exactly one player is left un-busted they win without taking further turns.
+  const unbusted = players.filter(player => !player.bust);
+  const immediateBust = !immediateFill && players.some(player => player.bust) && unbusted.length === 1 ? unbusted[0] : null;
+  if (!immediateFill && !immediateBust && !allPlayersDone(session, state)) return false;
+  const result = immediateFill ? { winnerSeatId: immediateFill.seatId, tied: false, reason: 'Filled nine cards without busting.' }
+    : immediateBust ? { winnerSeatId: immediateBust.seatId, tied: false, reason: 'Opponent busted.' }
+    : comparePazaakSet(players);
   state.setHistory.push({ id: randomId('set'), setNumber: state.setNumber, winnerSeatId: result.winnerSeatId, winnerLabel: result.winnerSeatId ? seatLabel(session, result.winnerSeatId) : null, tied: Boolean(result.tied), reason: result.reason, scores: players.map(player => ({ seatId: player.seatId, score: effectiveScore(player), bust: Boolean(player.bust), filledTable: Boolean(player.filledTable) })), at: now() });
   pushPazaakEvent(session, state, result.winnerSeatId ? 'set-won' : 'set-tied', result.winnerSeatId, result.winnerSeatId ? `${seatLabel(session, result.winnerSeatId)} wins set ${state.setNumber}: ${result.reason}` : `Set ${state.setNumber} tied: ${result.reason}`, { setNumber: state.setNumber, tone: result.winnerSeatId ? 'success' : 'neutral' });
   if (result.winnerSeatId && state.players[result.winnerSeatId]) state.players[result.winnerSeatId].setsWon = Number(state.players[result.winnerSeatId].setsWon || 0) + 1;
@@ -359,8 +350,8 @@ function maybeResolveSet(session, state) {
     pushPazaakEvent(session, state, 'match-won', matchWinner.seatId, state.message, { tone: 'success' });
     return true;
   }
-  const nextFirst = chooseNextFirstSeat(session, state, result.winnerSeatId, result.tied);
-  state.message = result.winnerSeatId ? `${seatLabel(session, result.winnerSeatId)} wins set ${state.setNumber} (${result.reason}) and starts the next set.` : `Set ${state.setNumber} tied. ${seatLabel(session, nextFirst)} starts the next set.`;
+  const nextFirst = chooseNextFirstSeat(session, state);
+  state.message = result.winnerSeatId ? `${seatLabel(session, result.winnerSeatId)} wins set ${state.setNumber} (${result.reason}). ${seatLabel(session, nextFirst)} starts the next set.` : `Set ${state.setNumber} tied. ${seatLabel(session, nextFirst)} starts the next set.`;
   startNextSet(session, state, nextFirst);
   return true;
 }
@@ -423,11 +414,10 @@ function startNextSet(session, state, firstSeatId = null) {
   state.debug.lastDeckState = { setNumber: state.setNumber, mainDeckCount: state.mainDeck.length, discardCount: 0, at: now() };
   resetPlayersForSet(session, state);
   const order = getPlayerOrder(session);
-  const chosenFirst = state.setNumber === 1 && !state.openingFirstSeatResolved ? determineOpeningFirstSeat(session, state) : (firstSeatId && order.includes(firstSeatId) ? firstSeatId : (state.firstSeatId && order.includes(state.firstSeatId) ? state.firstSeatId : order[0]));
+  const chosenFirst = state.setNumber === 1 && !state.openingFirstSeatResolved ? determineFirstSetStarter(session, state) : (firstSeatId && order.includes(firstSeatId) ? firstSeatId : (state.firstSeatId && order.includes(state.firstSeatId) ? state.firstSeatId : order[0]));
   state.firstSeatId = chosenFirst;
   state.activeSeatId = chosenFirst;
-  dealOpeningMainCardsForSet(session, state);
-  state.message = `Set ${state.setNumber}: ${seatLabel(session, chosenFirst)} acts first after opening cards are dealt.`;
+  state.message = `Set ${state.setNumber}: ${seatLabel(session, chosenFirst)} acts first.`;
   pushPazaakEvent(session, state, 'set-started', chosenFirst, state.message, { setNumber: state.setNumber, tone: 'setup', rngLabel: state.debug?.rngLabel, mainDeckCount: state.mainDeck.length, gmOnly: true });
   pushPazaakEvent(session, state, 'set-public-started', chosenFirst, state.message, { setNumber: state.setNumber, tone: 'setup' });
   beginTurn(session, state, chosenFirst);
@@ -450,6 +440,20 @@ function applyAutomatedTurnChoice(session, state, seat, player, profile, choice)
   return applySeatEndTurn(session, state, seat, player, profile, choice);
 }
 
+// AI-10 guard: what must still be true after the thinking delay for the automated action to be committed.
+function automatedTurnMarker(state, session) {
+  return { sessionId: session?.id ?? null, phase: state.phase, setNumber: state.setNumber, activeSeatId: state.activeSeatId, eventCount: (state.eventLog ?? []).length, status: session?.status ?? null };
+}
+function isStaleAutomatedTurn(session, marker) {
+  if (!marker.sessionId) return false;
+  const stored = GameSessionStore.getSession(marker.sessionId);
+  if (!stored) return true;
+  const st = stored.gameState;
+  if (!st || st.engine !== 'pazaak') return true;
+  if (stored.status === 'cancelled' || stored.status === 'complete') return true;
+  return st.phase !== marker.phase || st.setNumber !== marker.setNumber || st.activeSeatId !== marker.activeSeatId || (st.eventLog ?? []).length !== marker.eventCount;
+}
+
 async function processAutomatedTurns(session, state) {
   let workingSession = session;
   let guard = 0;
@@ -467,13 +471,33 @@ async function processAutomatedTurns(session, state) {
     const thinkingSession = await persistPazaakSession(workingSession, state, 'active', sessionLogEntry('pazaak-ai-thinking', seat.recipientId || seat.seatId, { seatId: seat.seatId, delayMs: thinking.delayMs }));
     workingSession = thinkingSession || workingSession;
     GameNotificationService.emitSessionUpdated(workingSession, { pazaakPhase: state.phase, action: 'pazaak-ai-thinking' });
+    const marker = automatedTurnMarker(state, workingSession);
     await sleep(Math.max(0, Math.min(Number(thinking.delayMs || 0), 5000)));
+    // AI-10: the table can change while the AI "thinks" (host cancels, a forfeit, a duplicate trigger). Re-read the stored session and
+    // drop the delayed action unless it is still this seat's turn in the same set and nothing else was committed meanwhile.
+    if (isStaleAutomatedTurn(workingSession, marker)) { clearAiThinkingState(state); return { session: workingSession, state, stale: true }; }
     clearAiThinkingState(state);
-    const choice = PazaakAi.chooseTurn(player, profile, { nextMainCard: Array.isArray(state.mainDeck) ? state.mainDeck[0] : null, state, session: workingSession });
-    applyAutomatedTurnChoice(workingSession, state, seat, player, profile, choice);
+    const choice = PazaakAi.chooseTurn(player, profile, { state, session: workingSession });
+    const applied = applyAutomatedTurnChoice(workingSession, state, seat, player, profile, choice);
+    // A rejected automated action (for example a second side card) must never spin the loop or consume anything: fall back to End Turn.
+    if (applied && applied.ok === false) {
+      const fallbackPlayer = state.players[seat.seatId];
+      if (fallbackPlayer && !fallbackPlayer.stood && !fallbackPlayer.bust && !fallbackPlayer.filledTable && state.activeSeatId === seat.seatId) {
+        pushPazaakEvent(workingSession, state, 'ai-fallback', seat.seatId, `Automated action rejected (${applied.error || 'illegal'}); ended the turn instead.`, { gmOnly: true, tone: 'warn' });
+        applySeatEndTurn(workingSession, state, seat, fallbackPlayer, profile, {});
+      }
+    }
   }
   clearAiThinkingState(state);
   return { session: workingSession, state };
+}
+
+// PZ-RD-009: an exhausted main deck is reported explicitly. The stored session is left exactly as it was (the working state is a clone and
+// is never persisted), nothing is regenerated or discarded, and the failure is logged for investigation.
+function deckExhaustedResult(session, err) {
+  console.error('[SWSE Pazaak] Main deck exhausted (invalid state):', err.context ?? {}, err);
+  globalThis.ui?.notifications?.error?.(err.message);
+  return { ok: false, code: 'PAZAAK_DECK_EXHAUSTED', error: err.message, context: err.context ?? {}, session };
 }
 
 function sessionLogEntry(type, by, extra = {}) { return { id: randomId('log'), at: now(), type, by, ...extra }; }
@@ -495,13 +519,10 @@ function applySeatSideCard(session, state, seat, player, cardInstanceId, choice 
   pushPazaakEvent(session, state, 'play-side-card', seat.seatId, next.lastAction, { cardLabel: label, tone: result.playedCard?.tone || 'card' });
   const status = finalizeTurnStatus(session, state, seat.seatId, { allowRepair: false });
   if (!['bust', 'twenty', 'filled'].includes(status)) {
-    if (!profile) {
-      // Human seat: playing a side card does NOT end the turn. The seat keeps the turn (phase "action-spent": no second side card)
-      // and must explicitly Stand or End Turn. Forced results (bust / 20 / full board) still resolve and advance below.
-      return { ok: true };
-    }
-    next.lastAction = 'Played a side card and ended the turn.';
-    pushPazaakEvent(session, state, 'end-turn', seat.seatId, next.lastAction, { tone: 'turn' });
+    // Turn parity (Pazaak AI spec Phase B): playing a side card does NOT end the turn for ANY seat, human or automated. The seat keeps the
+    // turn (phase "action-spent": no second side card) and must explicitly Stand or End Turn. Forced results (bust / 20 / full board)
+    // still resolve and advance below.
+    return { ok: true };
   }
   advanceTurn(session, state, seat.seatId);
   return { ok: true };
@@ -517,8 +538,7 @@ function applySeatStand(session, state, seat, player, profile = null, choice = {
     player.stood = true;
     player.turnPhase = 'stood';
     player.score = scorePazaakPlayer(player);
-    player.lastAction = choice.forceIntuition?.line || (profile ? randomPazaakDialogue(profile.personality, 'stand', 'Stood.') : aiDialogueFor(session, seat.seatId, 'stand', 'Stood.'));
-    if (choice.forceIntuition) pushPazaakEvent(session, state, 'force-nudge', seat.seatId, choice.forceIntuition.line, { feeling: choice.forceIntuition.feeling, tone: 'force' });
+    player.lastAction = (profile ? randomPazaakDialogue(profile.personality, 'stand', 'Stood.') : aiDialogueFor(session, seat.seatId, 'stand', 'Stood.'));
     pushPazaakEvent(session, state, 'stand', seat.seatId, player.lastAction, { tone: 'stand' });
   }
   advanceTurn(session, state, seat.seatId);
@@ -529,8 +549,7 @@ function applySeatEndTurn(session, state, seat, player, profile = null, choice =
   const status = finalizeTurnStatus(session, state, seat.seatId, { allowRepair: false });
   if (status === 'safe') {
     player.turnPhase = 'waiting';
-    player.lastAction = choice.forceIntuition?.line || (profile ? randomPazaakDialogue(profile.personality, 'drawsCard', 'Ended turn.') : aiDialogueFor(session, seat.seatId, 'stay', 'Ended turn.'));
-    if (choice.forceIntuition) pushPazaakEvent(session, state, 'force-nudge', seat.seatId, choice.forceIntuition.line, { feeling: choice.forceIntuition.feeling, tone: 'force' });
+    player.lastAction = (profile ? randomPazaakDialogue(profile.personality, 'drawsCard', 'Ended turn.') : aiDialogueFor(session, seat.seatId, 'stay', 'Ended turn.'));
     pushPazaakEvent(session, state, 'end-turn', seat.seatId, player.lastAction, { tone: 'turn' });
   }
   advanceTurn(session, state, seat.seatId);
@@ -594,6 +613,10 @@ export class PazaakEngine {
     const seat = seatId ? findSeat(session, seatId) : this.findSeatForActor(session, actor, participantId);
     if (!seat) return { ok: false, error: 'No matching seat found for this actor.' };
     if (isAutomatedSeat(seat)) return { ok: false, error: 'Automated seats choose their own side deck.' };
+    // The side deck is chosen once, before play: a second lock (or any lock after the match began) must not reshape the deck or restart a set.
+    const existingState = session.gameState;
+    if (existingState?.phase && existingState.phase !== 'setup') return { ok: false, error: 'The match has already started; side decks are locked.' };
+    if (existingState?.players?.[seat.seatId]?.sideDeckLocked) return { ok: false, error: 'This side deck is already locked.' };
     const validation = validateSideDeck(cardIds);
     if (!validation.valid) return { ok: false, error: validation.errors.join(' ') };
     if (GameCreditEscrowService.isCreditWager(session) && session.escrow?.credits?.status !== 'escrowed') return { ok: false, error: session.escrow?.credits?.error || 'Credit buy-in escrow must complete before side decks can lock.' };
@@ -608,6 +631,7 @@ export class PazaakEngine {
     if (allDecksLocked(session, state)) {
       startNextSet(session, state, state.firstSeatId);
       const processed = await processAutomatedTurns(session, state);
+      if (processed.stale) return { ok: true, stale: true, session: GameSessionStore.getSession(session.id) ?? session };
       workingSession = processed.session || session;
     }
     const updated = await GameSessionStore.upsertSession({ ...workingSession, status: 'active', gameState: state, log: [...(workingSession.log ?? []), sessionLogEntry('pazaak-side-deck-locked', seat.recipientId || seat.seatId, { seatId: seat.seatId })] });
@@ -634,19 +658,26 @@ export class PazaakEngine {
     if (state.activeSeatId !== seat.seatId) return { ok: false, error: 'It is not this seat\'s turn.' };
     if (player.stood || player.bust || player.filledTable) return { ok: false, error: 'This seat has already finished the set.' };
     if (!player.turnDrawn) return { ok: false, error: 'Mandatory draw has not resolved for this turn.' };
-    let actionResult = { ok: true };
-    if (normalizedAction === 'play-side-card') actionResult = applySeatSideCard(session, state, seat, player, String(payload.cardInstanceId || payload.cardId || ''), payload.choice || {});
-    else if (normalizedAction === 'stand') actionResult = applySeatStand(session, state, seat, player, null, payload);
-    else if (normalizedAction === 'end-turn') actionResult = applySeatEndTurn(session, state, seat, player, null, payload);
-    else return { ok: false, error: 'Unknown Pazaak action.' };
-    if (!actionResult.ok) return actionResult;
-    const processedAutomated = await processAutomatedTurns(session, state);
-    const workingSession = processedAutomated.session || session;
-    const updatedStatus = state.phase === 'complete' ? 'complete' : 'active';
-    let updated = await persistPazaakSession(workingSession, state, updatedStatus, sessionLogEntry(`pazaak-${normalizedAction}`, seat.recipientId || seat.seatId, { seatId: seat.seatId }));
-    if (updatedStatus === 'complete' && GameCreditEscrowService.isCreditWager(updated)) updated = (await GameCreditEscrowService.settleSession(updated, { winnerSeatId: state.winnerSeatId, reason: `${seatLabel(updated, state.winnerSeatId)} wins ${updated.title || 'Pazaak'}` })).session || updated;
-    GameNotificationService.emitSessionUpdated(updated, { pazaakPhase: updated.gameState?.phase, action: `pazaak-${normalizedAction}` });
-    return { ok: true, session: updated };
+    try {
+      let actionResult = { ok: true };
+      if (normalizedAction === 'play-side-card') actionResult = applySeatSideCard(session, state, seat, player, String(payload.cardInstanceId || payload.cardId || ''), payload.choice || {});
+      else if (normalizedAction === 'stand') actionResult = applySeatStand(session, state, seat, player, null, payload);
+      else if (normalizedAction === 'end-turn') actionResult = applySeatEndTurn(session, state, seat, player, null, payload);
+      else return { ok: false, error: 'Unknown Pazaak action.' };
+      if (!actionResult.ok) return actionResult;
+      const processedAutomated = await processAutomatedTurns(session, state);
+      // A delayed AI action that went stale (cancel, forfeit, another action) is dropped: persist nothing over the newer stored session.
+      if (processedAutomated.stale) return { ok: true, stale: true, session: GameSessionStore.getSession(session.id) ?? session };
+      const workingSession = processedAutomated.session || session;
+      const updatedStatus = state.phase === 'complete' ? 'complete' : 'active';
+      let updated = await persistPazaakSession(workingSession, state, updatedStatus, sessionLogEntry(`pazaak-${normalizedAction}`, seat.recipientId || seat.seatId, { seatId: seat.seatId }));
+      if (updatedStatus === 'complete' && GameCreditEscrowService.isCreditWager(updated)) updated = (await GameCreditEscrowService.settleSession(updated, { winnerSeatId: state.winnerSeatId, reason: `${seatLabel(updated, state.winnerSeatId)} wins ${updated.title || 'Pazaak'}` })).session || updated;
+      GameNotificationService.emitSessionUpdated(updated, { pazaakPhase: updated.gameState?.phase, action: `pazaak-${normalizedAction}` });
+      return { ok: true, session: updated };
+    } catch (err) {
+      if (err instanceof PazaakDeckExhaustedError) return deckExhaustedResult(session, err);
+      throw err;
+    }
   }
 
   static async #cancelSession(session, state, payload = {}, requesterId = null) {

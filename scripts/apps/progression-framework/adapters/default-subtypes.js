@@ -804,7 +804,7 @@ export class NonheroicSubtypeAdapter extends ProgressionSubtypeAdapter {
 
     const isMinion = actor?.system?.isMinion === true
       || actor?.system?.progression?.isMinion === true
-      || actor?.flags?.swse?.minion?.isMinion === true
+      || actor?.flags?.['foundryvtt-swse']?.minion?.isMinion === true
       || actor?.getFlag?.('foundryvtt-swse', 'isMinion') === true;
     if (isMinion) return;
 

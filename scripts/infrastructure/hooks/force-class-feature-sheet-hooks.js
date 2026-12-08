@@ -38,7 +38,7 @@ function pendingChoiceCount(actor) {
     .filter(entry=>entry.state==='pending-target-choice').length;
 }
 function hasPendingProphetVision(actor) {
-  const awards=actor?.flags?.swse?.forceDiscipleProphetAwards;
+  const awards=actor?.flags?.['foundryvtt-swse']?.forceDiscipleProphetAwards;
   return forceDiscipleClassLevel(actor)>0
     && awards && typeof awards==='object' && !Array.isArray(awards)
     && Object.values(awards).some(row=>row?.visionRequested===true && row?.pendingGmVision===true);

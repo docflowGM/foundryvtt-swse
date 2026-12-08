@@ -12,6 +12,7 @@ import { HolonetPreferences } from '../holonet-preferences.js';
 import { FollowerSource } from '../sources/follower-source.js';
 import { HolonetAudience } from '../contracts/holonet-audience.js';
 import { SOURCE_FAMILY } from '../contracts/enums.js';
+import { hasChangedPath, hasAnyChangedPath } from './changed-path.js';
 
 export class FollowerEmitter {
   static #initialized = false;
@@ -157,9 +158,8 @@ export class FollowerEmitter {
     if (!ownerUser) return;
 
     // Only care about HP and status changes
-    const hpChanged = changes['system.hp']?.value !== undefined;
-    const statusChanged = changes['system.deadState'] !== undefined ||
-                          changes['system.conditions']?.dead !== undefined;
+    const hpChanged = hasChangedPath(changes, 'system.hp.value');
+    const statusChanged = hasAnyChangedPath(changes, ['system.deadState', 'system.conditions.dead']);
     if (!hpChanged && !statusChanged) return;
 
     const followerId = actor.id;

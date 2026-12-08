@@ -28,7 +28,7 @@ const norm = name => String(name ?? '').trim().toLowerCase();
  * this only records what the species grant forbids.
  */
 export function speciesLanguageRestriction(actor, language) {
-  const restrictions = actor?.flags?.swse?.speciesLanguageRestrictions ?? {};
+  const restrictions = actor?.flags?.['foundryvtt-swse']?.speciesLanguageRestrictions ?? {};
   const key = Object.keys(restrictions).find(name => norm(name) === norm(language));
   return key && restrictions[key] === LANGUAGE_RESTRICTION.UNDERSTAND_ONLY ? 'understand-only' : null;
 }

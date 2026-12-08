@@ -57,7 +57,7 @@ const isShieldEntry = entry => entry.changes.some(c => c.path.join('.') === 'def
  */
 export function planErrataMigration(actor, options = {}) {
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
-  const flags = raw?.flags?.swse ?? {};
+  const flags = raw?.flags?.['foundryvtt-swse'] ?? {};
   const key = flags.universalVehicleSource?.source?.identity?.sourceEntryKey ?? flags.canonicalPublication?.sourceEntryKey ?? raw?.system?.vehicleSourceEntryKey;
   const entry = raw?.type === 'vehicle' ? errataEntryFor(key) : null;
   const base = { actorId: raw?._id ?? actor?.id ?? null, name: raw?.name ?? null, sourceEntryKey: key ?? null };
@@ -70,7 +70,7 @@ export function planErrataMigration(actor, options = {}) {
   if (!applied.ok) return { ...base, status: 'REJECTED', reasons: ['UNKNOWN_SOURCE_VERSION', applied.reason] };
 
   const update = {
-    'flags.swse.universalVehicleSource': { ...clone(flags.universalVehicleSource), recordDigest: digestUniversalVehicleSource(applied.record), source: applied.record }
+    'flags.foundryvtt-swse.universalVehicleSource': { ...clone(flags.universalVehicleSource), recordDigest: digestUniversalVehicleSource(applied.record), source: applied.record }
   };
   const original = {}, corrected = {};
   const sys = raw.system ?? {};
@@ -93,7 +93,7 @@ export function planErrataMigration(actor, options = {}) {
 
   // The migrated Actor must still verify as a valid source-backed vehicle.
   const after = clone(raw);
-  after.flags.swse.universalVehicleSource = update['flags.swse.universalVehicleSource'];
+  after.flags['foundryvtt-swse'].universalVehicleSource = update['flags.foundryvtt-swse.universalVehicleSource'];
   if ('system.shieldRating' in update) { after.system.shieldRating = update['system.shieldRating']; after.system.shields = { ...(after.system.shields ?? {}), max: update['system.shields.max'], ...('system.shields.value' in update ? { value: update['system.shields.value'] } : {}) }; }
   if ('system.sourceAttackGroups' in update) after.system.sourceAttackGroups = update['system.sourceAttackGroups'];
   const post = classifyVehicleActorSource(after, undefined, { mode: 'runtime' });
@@ -112,16 +112,16 @@ export function planErrataMigration(actor, options = {}) {
 export function migrationFingerprint(actor) {
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
   const sys = raw?.system ?? {};
-  return digestUniversalVehicleSource({ recordDigest: raw?.flags?.swse?.universalVehicleSource?.recordDigest ?? null, shieldRating: sys.shieldRating ?? null,
-    shields: sys.shields ?? null, sourceAttackGroups: sys.sourceAttackGroups ?? null, migrations: raw?.flags?.swse?.errataMigrations ?? [] });
+  return digestUniversalVehicleSource({ recordDigest: raw?.flags?.['foundryvtt-swse']?.universalVehicleSource?.recordDigest ?? null, shieldRating: sys.shieldRating ?? null,
+    shields: sys.shields ?? null, sourceAttackGroups: sys.sourceAttackGroups ?? null, migrations: raw?.flags?.['foundryvtt-swse']?.errataMigrations ?? [] });
 }
 
 /** After a migration write: does the PERSISTED Actor hold exactly the planned correction (and still verify)? */
 export function verifyMigratedState(actor, plan) {
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
   const problems = [];
-  const src = raw?.flags?.swse?.universalVehicleSource;
-  const want = plan.update['flags.swse.universalVehicleSource'];
+  const src = raw?.flags?.['foundryvtt-swse']?.universalVehicleSource;
+  const want = plan.update['flags.foundryvtt-swse.universalVehicleSource'];
   if (src?.recordDigest !== want.recordDigest || JSON.stringify(src?.source) !== JSON.stringify(want.source)) problems.push('SOURCE_NOT_PERSISTED');
   for (const path of ['system.shieldRating', 'system.shields.max', 'system.shields.value', 'system.sourceAttackGroups']) {
     if (!(path in plan.update)) continue;
@@ -130,7 +130,7 @@ export function verifyMigratedState(actor, plan) {
   }
   if ('system.shieldRating' in plan.update && !('system.shields.value' in plan.update) && raw?.system?.shields?.value !== plan.preview.original.shieldsValue)
     problems.push('CURRENT_SHIELDS_CHANGED');
-  if (!(raw?.flags?.swse?.errataMigrations ?? []).some(m => m.version === ERRATA_MIGRATION_VERSION && m.errataId === plan.errataId)) problems.push('MIGRATION_RECORD_MISSING');
+  if (!(raw?.flags?.['foundryvtt-swse']?.errataMigrations ?? []).some(m => m.version === ERRATA_MIGRATION_VERSION && m.errataId === plan.errataId)) problems.push('MIGRATION_RECORD_MISSING');
   if (classifyVehicleActorSource(raw, undefined, { mode: 'runtime' }).kind !== 'canonical') problems.push('MIGRATED_ACTOR_INVALID');
   return { ok: problems.length === 0, problems };
 }
@@ -139,7 +139,7 @@ export function verifyMigratedState(actor, plan) {
 export function verifyRestoredState(actor, backup) {
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
   const problems = [];
-  if (JSON.stringify(raw?.flags?.swse?.universalVehicleSource) !== JSON.stringify(backup.universalVehicleSource)) problems.push('SOURCE_NOT_RESTORED');
+  if (JSON.stringify(raw?.flags?.['foundryvtt-swse']?.universalVehicleSource) !== JSON.stringify(backup.universalVehicleSource)) problems.push('SOURCE_NOT_RESTORED');
   if (backup.shields && JSON.stringify(raw?.system?.shields) !== JSON.stringify(backup.shields)) problems.push('SHIELDS_NOT_RESTORED');
   if (backup.shieldRating !== null && raw?.system?.shieldRating !== backup.shieldRating) problems.push('SHIELD_RATING_NOT_RESTORED');
   if (backup.sourceAttackGroups && JSON.stringify(raw?.system?.sourceAttackGroups) !== JSON.stringify(backup.sourceAttackGroups)) problems.push('GROUPS_NOT_RESTORED');
@@ -157,12 +157,12 @@ export function verifyRestoredState(actor, backup) {
  */
 /** Deletion keys that undo what a migration ADDED to the source record (merge semantics never remove keys). */
 export function restoreDeletions(backup) {
-  return backup.universalVehicleSource?.source?.publication?.errataApplied ? {} : { 'flags.swse.universalVehicleSource.source.publication.-=errataApplied': null };
+  return backup.universalVehicleSource?.source?.publication?.errataApplied ? {} : { 'flags.foundryvtt-swse.universalVehicleSource.source.publication.-=errataApplied': null };
 }
 
 export function planManualRestore(actor, options = {}) {
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
-  const flags = raw?.flags?.swse ?? {};
+  const flags = raw?.flags?.['foundryvtt-swse'] ?? {};
   const base = { actorId: raw?._id ?? actor?.id ?? null, name: raw?.name ?? null };
   const record = (flags.errataMigrations ?? []).find(m => m.version === ERRATA_MIGRATION_VERSION);
   const backup = flags.errataMigrationBackups?.[ERRATA_MIGRATION_VERSION];
@@ -178,7 +178,7 @@ export function planManualRestore(actor, options = {}) {
 
   const sys = raw.system ?? {};
   // Foundry merges object updates: keys the backup lacks (publication.errataApplied) must be deleted explicitly.
-  const update = { 'flags.swse.universalVehicleSource': clone(backup.universalVehicleSource), ...restoreDeletions(backup) };
+  const update = { 'flags.foundryvtt-swse.universalVehicleSource': clone(backup.universalVehicleSource), ...restoreDeletions(backup) };
   const gameplayChanges = [];
   const shieldChange = entry.changes.find(c => c.path.join('.') === 'defenses.shieldRating');
   let shields = null;
@@ -197,10 +197,10 @@ export function planManualRestore(actor, options = {}) {
     shields = { before: { value: current, max: sys.shields?.max }, after: { value, max: restoredMax } };
   }
   if (backup.sourceAttackGroups) update['system.sourceAttackGroups'] = clone(backup.sourceAttackGroups);
-  update['flags.swse.errataMigrations'] = (flags.errataMigrations ?? []).filter(m => m.version !== ERRATA_MIGRATION_VERSION);
+  update['flags.foundryvtt-swse.errataMigrations'] = (flags.errataMigrations ?? []).filter(m => m.version !== ERRATA_MIGRATION_VERSION);
   // the restored Actor must verify too
   const after = clone(raw);
-  after.flags.swse.universalVehicleSource = clone(update['flags.swse.universalVehicleSource']);
+  after.flags['foundryvtt-swse'].universalVehicleSource = clone(update['flags.foundryvtt-swse.universalVehicleSource']);
   if ('system.shieldRating' in update) after.system = { ...after.system, shieldRating: update['system.shieldRating'], shields: { ...(after.system.shields ?? {}), max: update['system.shields.max'], value: update['system.shields.value'] ?? after.system.shields?.value } };
   if ('system.sourceAttackGroups' in update) after.system.sourceAttackGroups = update['system.sourceAttackGroups'];
   const post = classifyVehicleActorSource(after, undefined, { mode: 'runtime' });
@@ -216,15 +216,15 @@ export function planManualRestore(actor, options = {}) {
 export function verifyManualRestoreState(actor, plan, audit) {
   const raw = typeof actor?.toObject === 'function' ? actor.toObject() : actor;
   const problems = [];
-  const src = raw?.flags?.swse?.universalVehicleSource, want = plan.update['flags.swse.universalVehicleSource'];
+  const src = raw?.flags?.['foundryvtt-swse']?.universalVehicleSource, want = plan.update['flags.foundryvtt-swse.universalVehicleSource'];
   if (JSON.stringify(src?.source) !== JSON.stringify(want.source) || src?.recordDigest !== want.recordDigest) problems.push('SOURCE_NOT_RESTORED');
   if (src && digestUniversalVehicleSource(src.source) !== src.recordDigest) problems.push('RESTORED_DIGEST_INVALID');
   if ('system.shieldRating' in plan.update && raw?.system?.shieldRating !== plan.update['system.shieldRating']) problems.push('SHIELD_RATING_NOT_RESTORED');
   if ('system.shields.max' in plan.update && raw?.system?.shields?.max !== plan.update['system.shields.max']) problems.push('SHIELD_MAX_NOT_RESTORED');
   if (plan.shields && raw?.system?.shields?.value !== plan.shields.after.value) problems.push('CURRENT_SHIELDS_NOT_AS_PLANNED');
   if ('system.sourceAttackGroups' in plan.update && JSON.stringify(raw?.system?.sourceAttackGroups) !== JSON.stringify(plan.update['system.sourceAttackGroups'])) problems.push('GROUPS_NOT_RESTORED');
-  if ((raw?.flags?.swse?.errataMigrations ?? []).some(m => m.version === ERRATA_MIGRATION_VERSION)) problems.push('MIGRATION_RECORD_NOT_CLEARED');
-  if (!(raw?.flags?.swse?.errataMigrationRestorations ?? []).some(r => r.version === audit.version && r.at === audit.at && r.gmUserId === audit.gmUserId)) problems.push('RESTORATION_AUDIT_NOT_PERSISTED');
+  if ((raw?.flags?.['foundryvtt-swse']?.errataMigrations ?? []).some(m => m.version === ERRATA_MIGRATION_VERSION)) problems.push('MIGRATION_RECORD_NOT_CLEARED');
+  if (!(raw?.flags?.['foundryvtt-swse']?.errataMigrationRestorations ?? []).some(r => r.version === audit.version && r.at === audit.at && r.gmUserId === audit.gmUserId)) problems.push('RESTORATION_AUDIT_NOT_PERSISTED');
   if (classifyVehicleActorSource(raw, undefined, { mode: 'runtime' }).kind !== 'canonical') problems.push('RESTORED_ACTOR_INVALID');
   return { ok: problems.length === 0, problems };
 }

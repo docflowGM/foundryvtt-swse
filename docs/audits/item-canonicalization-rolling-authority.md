@@ -440,12 +440,12 @@ The pressure suits claim Web Enhancements, which is outside the supplied source 
 | `armor-vonduun-crabshell` | Vonduun Crabshell | Vonduun Crabshell Armor | data/store/armor-store-descriptions.json ×1 |
 | `armor-microbe-armor` | Microbe Armor | Barabel Microbe Armor | data/store/armor-store-descriptions.json ×1 |
 | `armor-m110-stalker-armor` | M1-10 Stalker Armor | Stalker Armor | data/store/armor-store-descriptions.json ×1; tests/energy-shield-defense-and-activation-authority.test.mjs ×2; tests/garee-full-skill-derivation-parity.test.mjs ×1; tests/legacy-equip-state-single-pass-authority.test.mjs ×1 |
-| `armor-light-dark-armor` | Light Dark Armor | Dark Armor, Light | data/store/armor-store-descriptions.json ×1; scripts/apps/force-alchemy/force-alchemy-mechanics-service.js ×1; scripts/talents/DarkSidePowers.js ×1 |
+| `armor-light-dark-armor` | Light Dark Armor | Dark Armor, Light | data/store/armor-store-descriptions.json ×1; scripts/engine/force/alchemy/force-alchemy-mechanics-service.js ×1; scripts/talents/DarkSidePowers.js ×1 |
 | `armor-light-jedi-battle-armor` | Light Jedi Battle Armor | Jedi Battle Armor, Light | data/store/armor-store-descriptions.json ×1 |
 | `armor-blinding-helmet` | Blinding Helmet | WJ-880 Blinding Helmet | data/store/armor-store-descriptions.json ×1 |
-| `armor-dark-armor` | Dark Armor | Dark Armor, Medium | data/store/armor-store-descriptions.json ×1; scripts/apps/force-alchemy/force-alchemy-context-resolver.js ×1; scripts/apps/force-alchemy/force-alchemy-mechanics-service.js ×1; scripts/talents/DarkSidePowers.js ×1 |
+| `armor-dark-armor` | Dark Armor | Dark Armor, Medium | data/store/armor-store-descriptions.json ×1; scripts/apps/force-alchemy/force-alchemy-context-resolver.js ×1; scripts/engine/force/alchemy/force-alchemy-mechanics-service.js ×1; scripts/talents/DarkSidePowers.js ×1 |
 | `armor-jedi-battle-armor` | Jedi Battle Armor | Jedi Battle Armor, Medium | data/store/armor-store-descriptions.json ×1 |
-| `armor-heavy-dark-armor` | Heavy Dark Armor | Dark Armor, Heavy | data/store/armor-store-descriptions.json ×1; scripts/apps/force-alchemy/force-alchemy-mechanics-service.js ×1; scripts/talents/DarkSidePowers.js ×1 |
+| `armor-heavy-dark-armor` | Heavy Dark Armor | Dark Armor, Heavy | data/store/armor-store-descriptions.json ×1; scripts/engine/force/alchemy/force-alchemy-mechanics-service.js ×1; scripts/talents/DarkSidePowers.js ×1 |
 | `armor-light-powered-battle-armor` | Light Powered Battle Armor | Battle Armor, Light Powered | data/store/armor-store-descriptions.json ×1 |
 | `armor-light-battle-armor` | Light Battle Armor | Battle Armor, Light | data/store/armor-store-descriptions.json ×1 |
 | `armor-powered-battle-armor` | Powered Battle Armor | Battle Armor, Powered | data/store/armor-store-descriptions.json ×1 |
@@ -461,7 +461,7 @@ The pressure suits claim Web Enhancements, which is outside the supplied source 
 Notes:
 
 - Measured at readback 2026-10-05 from quoted exact old-name strings; ID references are limited to data/store/armor-store-descriptions.json and tools/fix-armor-data.js (generator history).
-- Force Alchemy (scripts/apps/force-alchemy/force-alchemy-mechanics-service.js, force-alchemy-context-resolver.js) and scripts/talents/DarkSidePowers.js hard-code result names 'Light Dark Armor', 'Dark Armor', 'Heavy Dark Armor' and their own stat profiles; they do not look up the pack record by name, so a record rename will not break them but newly crafted items will keep the old display names until those strings are updated.
+- Force Alchemy (scripts/engine/force/alchemy/force-alchemy-mechanics-service.js, force-alchemy-context-resolver.js) and scripts/talents/DarkSidePowers.js hard-code result names 'Light Dark Armor', 'Dark Armor', 'Heavy Dark Armor' and their own stat profiles; they do not look up the pack record by name, so a record rename will not break them but newly crafted items will keep the old display names until those strings are updated.
 - data/armor/{light,medium,heavy}.json are unconsumed evidence files (see Phase 0 census) and are not rename targets.
 
 ### Execution guardrails

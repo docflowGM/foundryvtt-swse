@@ -70,8 +70,8 @@ function applyTelekineticTalentCorrection(talent) {
     system,
     flags: {
       ...(talent.flags || {}),
-      swse: {
-        ...(talent.flags?.swse || {}),
+      'foundryvtt-swse': {
+        ...(talent.flags?.['foundryvtt-swse'] || {}),
         telekineticTalentTextCorrected: true
       }
     }

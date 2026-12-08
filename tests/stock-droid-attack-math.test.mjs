@@ -59,7 +59,7 @@ function stockWeapon(overrides = {}) {
   return {
     id: 'w1', name: 'Integrated Blaster',
     system: { attackBonus: 0, damage: '2d6' },
-    flags: { swse: { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'stock-statblock', sourceStatblock: true, ...overrides } } }
+    flags: { 'foundryvtt-swse': { stockDroidAttack: { publishedAttackTotal: 9, publishedDamage: '2d6+3', mode: 'stock-statblock', sourceStatblock: true, ...overrides } } }
   };
 }
 

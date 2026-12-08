@@ -40,7 +40,7 @@ Canonical information and talent selection remain with V2 advancement authoritie
 - Prestige rolling design v0.26, commit `0f56de3a4d33c8a5c635d47e3c612e501797a0a4`, `docs/design/SWSE_Prestige_Survey_Rolling_Design.md`, especially sections 11, 12, 39.
 - Multiclass rolling design v0.11, commit `eb531a6b0fc5482edd62eedfea4dfebd312946ee`, `docs/design/SWSE_Multiclass_Survey_Rolling_Design.md`, especially lines 1028-1390 and the five 125-row Q2 dialogue sections at lines 1389-2047.
 - Cross-survey v0.9, commit `1d56ae4279c53fa2f1a7ead2c312b4ef73ec7e79`, section 9. Its prior prestige Q2 description is superseded only if the owner approves this new change.
-- Current GitHub source: `data/bias-keys-canonical.json`, `scripts/engine/suggestion/BuildIntent.js`, `scripts/engine/suggestion/tag-signal-engine.js`, `scripts/engine/suggestion/SuggestionEngineCoordinator.js`, `scripts/engine/prestige/identity-engine.js`, `data/dialogue/mentors/mayu/mayu_dialogue.json`.
+- Current GitHub source: `data/bias-keys-canonical.json`, `scripts/engine/suggestion/BuildIntent.js`, `scripts/engine/suggestion/tag-signal-engine.js`, `scripts/engine/suggestion/SuggestionEngineCoordinator.js`, `scripts/engine/suggestion/identity/identity-engine.js`, `data/dialogue/mentors/mayu/mayu_dialogue.json`.
 
 ### 2.2 Verified inventories
 
@@ -360,7 +360,7 @@ The progression observations come from a read of `packs/classes.db` at blob `78e
 
 ### 12.1 Actual engine limitations verified from source
 
-1. `scripts/engine/prestige/identity-engine.js`, `computeTotalBias`, combines **nine** layers. `SurveyBias`, archetype/specialist, reinforcement and prestige-chassis layers are not purely observed feats/talents/skills. Its `mechanicalBias` result is not by itself a clean 'top four historical strengths' result.
+1. `scripts/engine/suggestion/identity/identity-engine.js`, `computeTotalBias`, combines **nine** layers. `SurveyBias`, archetype/specialist, reinforcement and prestige-chassis layers are not purely observed feats/talents/skills. Its `mechanicalBias` result is not by itself a clean 'top four historical strengths' result.
 2. `scripts/engine/suggestion/BuildIntent.js`, `_buildActorState`, merges pending selected feats/talents/skills into sets labelled `ownedFeats`, `ownedTalents` and `trainedSkills`. Calling the overall analysis with `pendingData` without provenance separation can misdescribe pending choices as history. That analysis also applies Mentor survey bias.
 3. `scripts/engine/suggestion/tag-signal-engine.js` exports `buildTagBiasMap`, but this combines identity, Mentor, archetype, theme, equipment and route evidence and returns candidate-facing TAGS rather than a verified actor-observed top-four list of the existing 125 `mechanicalBias` keys.
 4. `SuggestionEngineCoordinator` exposes `game.swse.suggestions.analyzeBuildIntent`, but the reviewed interface does not guarantee a **ranked 125-key observed-only evidence projection**. Do not fabricate a public API name or assume a stored scores field.
@@ -922,7 +922,7 @@ If the actor's only well-grounded current strength is trained Treat Injury (`tre
 
 | Source | Existing operation | Verified limitation for Q2 |
 |---|---|---|
-| `scripts/engine/prestige/identity-engine.js` | `computeTotalBias(actor, options)` builds one `mechanicalBias/roleBias/attributeBias` result from **nine** component layers. | Includes `computeSurveyBias`, inferred archetype and specialist contributions, reinforcement, prestige and class chassis. The total's top four keys are **not** automatically four actor-owned competencies. |
+| `scripts/engine/suggestion/identity/identity-engine.js` | `computeTotalBias(actor, options)` builds one `mechanicalBias/roleBias/attributeBias` result from **nine** component layers. | Includes `computeSurveyBias`, inferred archetype and specialist contributions, reinforcement, prestige and class chassis. The total's top four keys are **not** automatically four actor-owned competencies. |
 | Same file | `computeObservedBehaviorBias(actor)` processes `actor.items[*].system.rules` primitives, ability scores, trained skills, and Skill Focus. | This is a **useful source-limited existing calculation**, but returns an aggregate bias map without a per-key proof list. It requires initialized primitive registries. Current code processes rules on actor items broadly, so verify activation and owned/finalized status for each source. |
 | Same file | `computeClassChassisBias(actor)`, `computeEquipmentAffinityBias(actor, options)`. | Can supply independent structural/equipment evidence when already calculated; neither should be confused with player intent or original self-reported goals. |
 | `scripts/engine/suggestion/BuildIntent.js` | `analyze(actor, pendingData)` generates themes/signals and applies mentor survey biases. | `_buildActorState` merges **pending feat/talent/skill selections** into the sets it calls `owned`. No clean observed-only ranked 125-key API exposed by this method alone. |

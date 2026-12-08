@@ -8,10 +8,10 @@
  *   - which item was created for which choice  -> acquisition flags stamped by FeatTalentPlanBuilder
  *
  * Gap this closes (see docs/audits/reconciliation-v2-progression-authority-audit.md): the single
- * `flags.swse.levelUpFinalizationReceipt` is replaced by the next level-up, stores selection NAMES
+ * `flags.foundryvtt-swse.levelUpFinalizationReceipt` is replaced by the next level-up, stores selection NAMES
  * rather than item identities, and is written BEFORE the post-apply audit runs. After a verified
  * commit the finalizer therefore appends one durable, event-specific certification
- * (`flags.swse.progressionCertifications`) that binds each granted item instance to the entitlement
+ * (`flags.foundryvtt-swse.progressionCertifications`) that binds each granted item instance to the entitlement
  * it satisfied. Only an `outcome: 'certified'` record (post-audit passed) is trusted.
  *
  * Reading API (all pure, none mutates):
@@ -25,7 +25,7 @@
 
 import { grantForItem, isGrantEnabled, readHouseRuleMarker } from '/systems/foundryvtt-swse/scripts/houserules/house-rule-grant-table.js';
 
-export const CERTIFICATION_FLAG_PATH = 'flags.swse.progressionCertifications';
+export const CERTIFICATION_FLAG_PATH = 'flags.foundryvtt-swse.progressionCertifications';
 export const MAX_CERTIFICATIONS = 64;
 
 const GRANT_ITEM_TYPES = Object.freeze(['feat', 'talent']);
@@ -44,7 +44,7 @@ function actorItems(actor) {
 }
 
 function progressionMeta(item) {
-  const flags = item?.flags?.swse?.progression || {};
+  const flags = item?.flags?.['foundryvtt-swse']?.progression || {};
   const acq = item?.system?.acquisition || {};
   return {
     sourceSession: flags.sourceSession ?? acq.sourceSession ?? null,
@@ -106,7 +106,7 @@ export function grantMatchesItem(record, grant, item) {
 }
 
 function certifiedRecords(actor) {
-  const raw = actor?.flags?.swse?.progressionCertifications;
+  const raw = actor?.flags?.['foundryvtt-swse']?.progressionCertifications;
   return Array.isArray(raw) ? raw.filter(r => r && typeof r === 'object' && r.kind === 'swse-progression-certification') : [];
 }
 
@@ -181,7 +181,7 @@ export function getAcquisitionEvidence(actor, item, history = null) {
   }
   // A GM-authorized grant that explicitly does NOT count against a progression slot is an authorized
   // exception (GMGrantDialog: gm-reward / manual with countsAgainstSlot:false). It is outside slot accounting.
-  const acq = item?.system?.acquisition || item?.flags?.swse?.acquisition || item?.flags?.['foundryvtt-swse']?.acquisition || null;
+  const acq = item?.system?.acquisition || null;
   if (acq && acq.countsAgainstSlot === false && acq.grantedBy) {
     return { status: 'external', sessionId: null, slotKind: 'unknown', slotType: null, classId: null, className: null, classLevel: 0, characterLevel: 0, certification: null, grant: { source: acq.source || null, grantedByName: acq.grantedByName || null, reason: acq.reason || '' } };
   }
@@ -355,7 +355,7 @@ export async function persistCertification(engine, actor, record, source = 'prog
     if (!record) return { certified: false, reason: 'no-record' };
     if (!engine?.updateActor) return { certified: false, reason: 'actor-engine-unavailable' };
     await engine.updateActor(actor, {
-      [CERTIFICATION_FLAG_PATH]: appendCertification(actor?.flags?.swse?.progressionCertifications, record),
+      [CERTIFICATION_FLAG_PATH]: appendCertification(actor?.flags?.['foundryvtt-swse']?.progressionCertifications, record),
     }, { source, meta: { guardKey: 'progression-certification' } });
     return { certified: record.outcome === 'certified', outcome: record.outcome, grantCount: record.grants.length };
   } catch (error) {

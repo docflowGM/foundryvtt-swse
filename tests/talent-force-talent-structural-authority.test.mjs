@@ -94,7 +94,7 @@ await test('Case 8: parity — PrerequisiteChecker == PrerequisiteEvaluator == M
       const checker = PrerequisiteChecker.checkPrestigeClassPrerequisites(actor, 'Force Adept').details.talents.actual;
       const evaluator = evaluatePrerequisite(buildActorPrerequisiteSnapshot(actor), { type: 'force_talent_count', count: 1 });
       sent.length = 0; await ForceAdeptTalentActions.announceMysticMastery(actor);
-      const mystic = sent[0].flags.swse.estimatedForceTalentCount;
+      const mystic = sent[0].flags['foundryvtt-swse'].estimatedForceTalentCount;
       assert.deepEqual([checker, mystic], [3, 3]);
       assert.equal(evaluatePrerequisite(buildActorPrerequisiteSnapshot(actor), { type: 'force_talent_count', count: 3 }).passed, true);
       assert.equal(evaluatePrerequisite(buildActorPrerequisiteSnapshot(actor), { type: 'force_talent_count', count: 4 }).passed, false);

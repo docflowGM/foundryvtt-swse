@@ -3,12 +3,12 @@
  * Pure GM adjudication ledger: records narrated vision; never invents a
  * Destiny, silently replaces a Destiny, or adjusts already-awarded points.
  */
-export const PROPHET_AWARDS_PATH='flags.swse.forceDiscipleProphetAwards';
+export const PROPHET_AWARDS_PATH='flags.foundryvtt-swse.forceDiscipleProphetAwards';
 export function planProphetVisionReview(actor,classLevel,narrative) {
  const no=reason=>({allowed:false,reason});
  if(!Number.isSafeInteger(classLevel)||classLevel<1||classLevel>5)
   return no('invalid-force-disciple-level');
- const awards=actor?.flags?.swse?.forceDiscipleProphetAwards;
+ const awards=actor?.flags?.['foundryvtt-swse']?.forceDiscipleProphetAwards;
  if(!awards||typeof awards!=='object'||Array.isArray(awards))
   return no('no-prophet-award-ledger');
  const current=awards[String(classLevel)];

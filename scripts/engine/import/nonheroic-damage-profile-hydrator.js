@@ -392,7 +392,7 @@ function buildHydratedFlags(baseFlags = {}, raw, profile, variant = null) {
   const weaponRef = profile.weapon ?? {};
 
   return mergeObject(baseFlags, {
-    swse: {
+    'foundryvtt-swse': {
       import: {
         sourceAuthority: 'statblock',
         raw,
@@ -439,7 +439,7 @@ function buildHydratedFlags(baseFlags = {}, raw, profile, variant = null) {
 }
 
 export async function hydrateImportedStatblockWeapon(itemData, context = {}) {
-  const raw = cleanText(context.raw ?? itemData?.flags?.swse?.import?.raw ?? itemData?.name);
+  const raw = cleanText(context.raw ?? itemData?.flags?.['foundryvtt-swse']?.import?.raw ?? itemData?.name);
   if (!itemData || !raw) return itemData;
 
   const match = await findNonheroicDamageProfileMatch(raw, context);

@@ -124,7 +124,7 @@ export class DerivedCalculator {
         item?.system?.equipped ?? item?.system?.isEquipped ?? '',
         item?.system?.weaponPosture ?? '',
         JSON.stringify(item?.system?.weaponOccupancy ?? ''),
-        JSON.stringify(item?.flags?.swse?.fireState?.wielded ?? ''),
+        JSON.stringify(item?.flags?.['foundryvtt-swse']?.fireState?.wielded ?? ''),
         item?.system?.uses?.value ?? item?.system?.ammo?.value ?? ''
       ].join(':'))
       .sort()
@@ -529,14 +529,14 @@ export class DerivedCalculator {
 
       // Get occupation bonus from actor flags
       let occupationBonus = null;
-      if (actor.flags?.swse?.occupationBonus) {
-        occupationBonus = actor.flags.swse.occupationBonus;
+      if (actor.flags?.['foundryvtt-swse']?.occupationBonus) {
+        occupationBonus = actor.flags['foundryvtt-swse'].occupationBonus;
       }
 
       // PHASE 4: Get species skill bonuses from canonical Phase 3 actor state
-      // Phase 3 stores passive bonuses in flags.swse.speciesPassiveBonuses as {target: [{value, type, trait, conditions}]}
+      // Phase 3 stores passive bonuses in flags.foundryvtt-swse.speciesPassiveBonuses as {target: [{value, type, trait, conditions}]}
       // Extract skill bonuses and sum them by skill key
-      const speciesPassiveBonuses = actor.flags?.swse?.speciesPassiveBonuses || {};
+      const speciesPassiveBonuses = actor.flags?.['foundryvtt-swse']?.speciesPassiveBonuses || {};
       const speciesSkillBonuses = {};
       for (const [target, bonuses] of Object.entries(speciesPassiveBonuses)) {
         if (Array.isArray(bonuses)) {
@@ -554,7 +554,7 @@ export class DerivedCalculator {
       // bonus shape as species flags. This lets a GM drag a reusable ability such as
       // "Empathy" or "Soothing Pheromones" onto any actor without changing species.
       for (const item of actor.items || []) {
-        const itemBonuses = item?.flags?.swse?.passiveSkillBonuses || item?.system?.specialAbility?.passiveSkillBonuses || [];
+        const itemBonuses = item?.flags?.['foundryvtt-swse']?.passiveSkillBonuses || item?.system?.specialAbility?.passiveSkillBonuses || [];
         if (!Array.isArray(itemBonuses)) continue;
         for (const bonus of itemBonuses) {
           const target = bonus?.target;
@@ -1208,7 +1208,7 @@ export class DerivedCalculator {
 
     for (const item of actor.items) {
       const name = String(item?.name || '').toLowerCase();
-      const slug = String(item?.system?.slug || item?.flags?.swse?.id || '').toLowerCase();
+      const slug = String(item?.system?.slug || item?.flags?.['foundryvtt-swse']?.id || '').toLowerCase();
       if (!name.includes('skill focus') && !slug.includes('skill_focus') && !slug.includes('skill-focus')) continue;
 
       const candidates = [];
@@ -1219,8 +1219,8 @@ export class DerivedCalculator {
         item.system?.choice,
         item.system?.selectedChoice,
         item.system?.selectedChoices,
-        item.flags?.swse?.skill,
-        item.flags?.swse?.selectedSkill,
+        item.flags?.['foundryvtt-swse']?.skill,
+        item.flags?.['foundryvtt-swse']?.selectedSkill,
         item.flags?.foundryvttSwse?.skill,
       ]) {
         visitChoice(value, candidates);

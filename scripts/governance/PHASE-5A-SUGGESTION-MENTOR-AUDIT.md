@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** HISTORICAL EVIDENCE. Authoritative contract: B-MEN-mentor-suggestion.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # PHASE 5A — SWSE SUGGESTION & MENTOR ENGINE AUDIT
 ## Comprehensive Structural Intelligence Assessment
 

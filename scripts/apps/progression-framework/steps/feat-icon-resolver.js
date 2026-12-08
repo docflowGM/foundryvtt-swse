@@ -531,7 +531,7 @@ export function resolveFeatIconPath(featOrName) {
 
   const explicitAsset = normalizeExistingPath(
     typeof featOrName === 'object'
-      ? (featOrName?.iconPath || featOrName?.system?.iconPath || featOrName?.system?.assetIcon || featOrName?.flags?.swse?.assetIcon)
+      ? (featOrName?.iconPath || featOrName?.system?.iconPath || featOrName?.system?.assetIcon || featOrName?.flags?.['foundryvtt-swse']?.assetIcon)
       : ''
   );
   if (explicitAsset) {

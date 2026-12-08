@@ -65,7 +65,7 @@ function asTextList(...values) {
 
 function isNaturalWeaponItem(item) {
   const system = item?.system ?? {};
-  const swseFlags = item?.flags?.swse ?? {};
+  const swseFlags = item?.flags?.['foundryvtt-swse'] ?? {};
 
   if (swseFlags.isNaturalWeapon === true || swseFlags.alwaysArmed === true) return true;
 
@@ -151,9 +151,9 @@ export class RowTransformers {
       item?.system?.implantRules?.countAsImplant ?? '',
       item?.system?.implantRules?.activeByOwnership ?? '',
       item?.system?.implantRules?.notes ?? '',
-      item?.flags?.swse?.equipped ?? '',
-      item?.flags?.swse?.autoEquipped ?? '',
-      item?.flags?.swse?.isNaturalWeapon ?? ''
+      item?.flags?.['foundryvtt-swse']?.equipped ?? '',
+      item?.flags?.['foundryvtt-swse']?.autoEquipped ?? '',
+      item?.flags?.['foundryvtt-swse']?.isNaturalWeapon ?? ''
     ].join('::');
   }
 
@@ -194,7 +194,7 @@ export class RowTransformers {
     if (cached) return cached;
 
     // Natural weapons are always armed, but class starter equipment that carries
-    // flags.swse.autoEquipped remains a normal item that can be unequipped.
+    // flags.foundryvtt-swse.autoEquipped remains a normal item that can be unequipped.
     // Keep this in sync with combat attack hydration: the Gear tab and Combat tab
     // must agree about what is equipped/readied/active.
     const truthy = (value) => {
@@ -220,8 +220,8 @@ export class RowTransformers {
       || truthy(item.system?.isEquipped)
       || truthy(item.system?.readied)
       || truthy(item.system?.equippable?.equipped)
-      || truthy(item.flags?.swse?.equipped)
-      || (isNaturalWeapon && truthy(item.flags?.swse?.autoEquipped))
+      || truthy(item.flags?.['foundryvtt-swse']?.equipped)
+      || (isNaturalWeapon && truthy(item.flags?.['foundryvtt-swse']?.autoEquipped))
       || isNaturalWeapon
       || alwaysReadied;
 

@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 // behavior"). Before this pass, handleApplyDamageButton had no idempotency
 // tracking — a double-click or a second GM clicking the same "Apply Damage"
 // button applied the same packet to the same target's HP twice with no
-// record. This adds a message-flag receipt (flags.swse.damageApplications)
+// record. This adds a message-flag receipt (flags.foundryvtt-swse.damageApplications)
 // keyed by weapon+target, checked before applying and written after.
 
 const bridge = await readFile(new URL('../scripts/ui/chat/chat-interaction-bridge.js', import.meta.url), 'utf8');
@@ -39,7 +39,7 @@ assert.ok(recordIndex > applyCallIndex && recordIndex > applySelectedIndex, 'The
 // never undo already-applied damage, matching the existing Phase 3
 // convention for non-critical message-state writes.
 const recordFnBody = bridge.slice(bridge.indexOf('async function recordDamageApplicationReceipt'), bridge.indexOf('async function handleLegacyDamageRollButton'));
-assert.match(recordFnBody, /try \{[\s\S]*?await message\?\.setFlag\?\.\('swse', 'damageApplications',[\s\S]*?\} catch \(err\) \{/);
+assert.match(recordFnBody, /try \{[\s\S]*?await message\?\.setFlag\?\.\('foundryvtt-swse', 'damageApplications',[\s\S]*?\} catch \(err\) \{/);
 
 // 5. This still runs AFTER (not instead of) the existing superseded-message
 // guard — duplicate-application protection is additive, not a replacement.

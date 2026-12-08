@@ -164,7 +164,7 @@ function buildHydratedFlags(baseFlags, {
   printedAttackBonus
 }) {
   return foundry.utils.mergeObject(baseFlags ?? {}, {
-    swse: {
+    'foundryvtt-swse': {
       import: {
         sourceAuthority: 'statblock',
         raw,

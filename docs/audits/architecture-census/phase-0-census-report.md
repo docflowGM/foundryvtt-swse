@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-12-01, F-GAL-002):** the census labels the procedural generator under `scripts/generation/**` as "Galactic Profiles". That is a naming error: the Galactic Profiles v3 runtime is under `scripts/engine/progression/profile/`, and the generator is a separate (largely offline) library. The path rule and domain name are corrected at the next census run; this report is kept as historical evidence (see [B-GAL-galactic-profiles](../../architecture/v2-contracts/B-GAL-galactic-profiles.md)).
+
 # Phase 0 — Exhaustive Repository Census
 
 **Audited commit:** `f734b4d33f0e7603856b262f06dd705cc02ab5b8` · **Generator:** `tools/architecture-census/build-census.mjs` (acorn 8 AST) · **Status:** complete for inventory; reachability and authority are graded by confidence (see §9).

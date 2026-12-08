@@ -755,7 +755,7 @@ export function normalizeDroidPartSource(source, options = {}) {
     slotKey: partData.slotKey || system.slotKey || system.location || def?.location || options.slotKey || '',
     location: partData.location || system.location || options.location || '',
     active: partData.active ?? system.active ?? options.active ?? true,
-    integrated: partData.integrated ?? system.integrated ?? source?.flags?.swse?.integrated ?? true,
+    integrated: partData.integrated ?? system.integrated ?? source?.flags?.['foundryvtt-swse']?.integrated ?? true,
     required: partData.required ?? def?.required ?? false,
     description: partData.description || system.description || def?.description || '',
     rulesText: partData.rulesText || def?.rulesText || '',

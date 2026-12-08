@@ -1,7 +1,7 @@
 // Phase 5D-G -- owned fire state + combat clock for canonical weapons.
 // Pure rules live in items/weapon-runtime/fire-state.js; this module is the boundary to the live world:
 //   clock  : the active Foundry combat (round) -- nothing is invented when there is none
-//   state  : flags.swse.fireState on the OWNED weapon Item, written through ActorEngine (never in the registry, never cached here)
+//   state  : flags.foundryvtt-swse.fireState on the OWNED weapon Item, written through ActorEngine (never in the registry, never cached here)
 //   spend  : preparation/reset actions go through the existing ActionEconomyConsumption (with rollback)
 // Legacy/custom weapons and canonical forms with no temporal constraint pass straight through: nothing is read or written.
 import { evaluateReadiness, stateAfterFire, stateAfterReload, evaluatePrime, statePrimed, evaluateBrace } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/fire-state.js";
@@ -14,7 +14,7 @@ import { powerSourceStatus, powerSourceLabel, POWER_SOURCE_STATES } from "/syste
 import { currentMachineState, machineTransitionAllowed, machineAfterTransition, evaluateUsage, recordUsage, usageKey, crewRegulationFor, crewRegulationRecord, patchOwnedState } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/owned-state.js";
 import { ActionEconomyConsumption } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-consumption.js";
 
-const FLAG_PATH = 'flags.swse.fireState';
+const FLAG_PATH = 'flags.foundryvtt-swse.fireState';
 const abilityToken = (v) => String(v ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 /** Active combat clock for this actor, or null (no combat / not started / actor not a combatant). */
@@ -257,7 +257,7 @@ const persistReport = (commit, extra = {}) => (commit.outcome === 'failed'
 function syncInMemory(weapon, delta) {
   if (!weapon) return;
   const merged = applyDelta(readFireState(weapon), delta);   // no await between this read and the assignment
-  try { weapon.flags = { ...(weapon.flags ?? {}), swse: { ...(weapon.flags?.swse ?? {}), fireState: merged } }; } catch { /* frozen document: the world copy updates on the next render */ }
+  try { weapon.flags = { ...(weapon.flags ?? {}), 'foundryvtt-swse': { ...(weapon.flags?.['foundryvtt-swse'] ?? {}), fireState: merged } }; } catch { /* frozen document: the world copy updates on the next render */ }
 }
 
 /**

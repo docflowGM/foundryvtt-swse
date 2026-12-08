@@ -85,22 +85,22 @@ export function grantForSetting(setting) {
 export function grantForItem(item) {
   if (!item) return null;
   const nameKey = normalizeGrantName(item.name);
-  const ids = [item.flags?.core?.sourceId, item.flags?.swse?.canonicalGrantId, item.system?.canonicalGrantId, item.flags?.['foundryvtt-swse']?.canonicalGrantId]
+  const ids = [item.flags?.core?.sourceId, item.flags?.['foundryvtt-swse']?.canonicalGrantId, item.system?.canonicalGrantId, item.flags?.['foundryvtt-swse']?.canonicalGrantId]
     .filter(Boolean).map(String);
   return HOUSE_RULE_GRANTS.find(g => g.type === item.type && (normalizeGrantName(g.name) === nameKey || ids.some(id => id.includes(g.id)))) || null;
 }
 
 /**
  * Explicit house-rule provenance written by a granting service (any of the markers current code writes):
- * `system.houseRuleGranted`, `flags.swse.houseRuleGranted`, or `system.acquisition.source === 'house-rule'`.
+ * `system.houseRuleGranted`, `flags.foundryvtt-swse.houseRuleGranted`, or `system.acquisition.source === 'house-rule'`.
  * @returns {{settingKey:string|null, grantKind:'automatic'|'replacement', active:boolean}|null}
  */
 export function readHouseRuleMarker(item) {
-  const acq = item?.system?.acquisition || item?.flags?.swse?.acquisition || null;
-  const flagged = item?.system?.houseRuleGranted === true || item?.flags?.swse?.houseRuleGranted === true || item?.flags?.['foundryvtt-swse']?.houseRuleGranted === true;
+  const acq = item?.system?.acquisition || null;
+  const flagged = item?.system?.houseRuleGranted === true || item?.flags?.['foundryvtt-swse']?.houseRuleGranted === true || item?.flags?.['foundryvtt-swse']?.houseRuleGranted === true;
   const viaAcq = acq?.source === 'house-rule';
   if (!flagged && !viaAcq) return null;
-  const settingKey = acq?.houseRuleKey || item?.system?.houseRuleSetting || item?.flags?.swse?.houseRuleSetting || item?.flags?.['foundryvtt-swse']?.houseRuleSetting || grantForItem(item)?.setting || null;
+  const settingKey = acq?.houseRuleKey || item?.system?.houseRuleSetting || item?.flags?.['foundryvtt-swse']?.houseRuleSetting || item?.flags?.['foundryvtt-swse']?.houseRuleSetting || grantForItem(item)?.setting || null;
   return {
     settingKey,
     grantKind: acq?.grantKind === 'replacement' ? 'replacement' : 'automatic',

@@ -41,7 +41,7 @@ let initRolls = 0; let attackRolls = 0;
 const makeActor = (fp = 3) => ({
   id: 'a1', name: 'Pilot', type: 'character',
   system: { forcePoints: { value: fp, max: 5 } },
-  flags: { swse: { combatActions: { shoot: { name: 'Shoot' } } } },
+  flags: { 'foundryvtt-swse': { combatActions: { shoot: { name: 'Shoot' } } } },
   update() { calls.push('actor.update'); }
 });
 

@@ -16,7 +16,7 @@
  },
  "identitiesSha256": "12a67fce7af5edc11a531cdb5582f6317267c1939d3baba2fcb7e81f2d218bc8",
  "inputs": {
-  "data/canonical/weapons.json": "deea5adcbbdf4de3d5e30bf7d0588afe38d6814a35e2c839a4d9c1bb274f731e"
+  "data/canonical/weapons.json": "2d05a89f84133c21a1bb7c2bffbb32f2c91bbc050baa9de3398c9bbfb5d7c3b7"
  },
  "phase": "5C",
  "productionIdIndex": {

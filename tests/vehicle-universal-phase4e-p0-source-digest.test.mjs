@@ -18,7 +18,7 @@ test('portable synchronous SHA256 matches Node crypto for known vectors and unic
 test('all 429 published vehicle source records match exact 4B SHA256 evidence', () => {
   assert.equal(records.length, 429);
   for (const actor of records) {
-    const claim = actor.flags.swse.universalVehicleSource;
+    const claim = actor.flags['foundryvtt-swse'].universalVehicleSource;
     assert.equal(digestUniversalVehicleSource(claim.source),
       claim.recordDigest, actor.system.vehicleSourceEntryKey);
     assert.equal(classifyVehicleActorSource(actor).kind, 'canonical',
@@ -37,7 +37,7 @@ test('source-only evidence cannot be mutated behind an unchanged digest', () => 
     r => { r.classification = { ...r.classification, printedSize: 'Diminutive' }; }
   ]) {
     const bad = structuredClone(original);
-    mutate(bad.flags.swse.universalVehicleSource.source);
+    mutate(bad.flags['foundryvtt-swse'].universalVehicleSource.source);
     const result = classifyVehicleActorSource(bad);
     assert.equal(result.kind, 'invalid-canonical', result.errors.join(','));
     assert.ok(result.errors.includes('SOURCE_RECORD_DIGEST_DRIFT'), result.errors.join(','));

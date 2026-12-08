@@ -66,7 +66,7 @@ for (const [cfg, [m, dice, ep]] of Object.entries(CFG)) {
         continue;
       }
       const w = await install(base, cfg);
-      const entry = L.readCertifiedInstallations(state().src.flags, state().src.flags.swse.universalVehicleSource.source.identity.sourceEntryKey).entries.at(-1);
+      const entry = L.readCertifiedInstallations(state().src.flags, state().src.flags['foundryvtt-swse'].universalVehicleSource.source.identity.sourceEntryKey).entries.at(-1);
       assert.equal(c0 - state().owner.system.credits, price * m, `${cfg} on ${base}: total price = base x ${m}`);
       assert.deepEqual([entry.priceCredits, entry.epCost, entry.executable], [price * m, baseEp + ep, true], `${cfg} ${base}`);
       assert.equal(entry.option.catalogId, cfg); assert.equal(entry.option.autofire, AUTOFIRE.has(base) && E.EFFECTS[cfg].autofireBases.includes(base), `${cfg} ${base} autofire eligibility`);
@@ -105,7 +105,7 @@ test('one option per weapon; option rows are not weapons; a changed catalog row 
   world({ hull: 'frigate' });
   const base = catalogRow('laser-cannon-light');
   const mount = S.normalizeMount(GM_MOUNT, { isGM: true, userId: 'gm1', now: 1 }).mount;
-  const plan = (opt, o = {}) => L.planVehicleInstallation({ record: state().src.flags.swse.universalVehicleSource.source, flags: { swse: {} }, catalogEntry: base, option: opt, installId: 'x', availableCredits: 1e9,
+  const plan = (opt, o = {}) => L.planVehicleInstallation({ record: state().src.flags['foundryvtt-swse'].universalVehicleSource.source, flags: { 'foundryvtt-swse': {} }, catalogEntry: base, option: opt, installId: 'x', availableCredits: 1e9,
     rules: { ...L.DEFAULT_VEHICLE_INSTALLATION_RULES, resolveEpBudget: () => ({ state: 'known', total: 40 }), resolveNonstandard: () => ({ nonstandard: false, basis: 'T' }) }, mount, nonstandard: false, ...o });
   const dbl = catalogRow('cannon-double');
   assert.equal(plan(dbl).entry.priceCredits, 4500);
@@ -115,8 +115,8 @@ test('one option per weapon; option rows are not weapons; a changed catalog row 
   assert.ok(plan(null, { catalogEntry: dbl }).reasons.includes('WEAPON_OPTION_REQUIRES_A_BASE_WEAPON'));
   // the sealed option cannot be edited into a better one
   const w = await install('laser-cannon-light', 'cannon-double');
-  const raw = state().src.flags.swse.vehicleInstallations;
+  const raw = state().src.flags['foundryvtt-swse'].vehicleInstallations;
   raw[0].option = { ...raw[0].option, catalogId: 'cannon-quad', extraDice: 2 };
-  assert.equal(L.readCertifiedInstallations(state().src.flags, state().src.flags.swse.universalVehicleSource.source.identity.sourceEntryKey).entries.length, 0);
+  assert.equal(L.readCertifiedInstallations(state().src.flags, state().src.flags['foundryvtt-swse'].universalVehicleSource.source.identity.sourceEntryKey).entries.length, 0);
   assert.equal(await shootD20(15, w, targetAt(1), {}), null);
 });

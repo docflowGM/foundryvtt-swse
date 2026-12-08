@@ -164,26 +164,6 @@
   font-weight: bold;
 }
 
-/* Toggle button */
-.item-row-toggle-btn {
-  padding: 4px 8px;
-  min-height: 28px;
-  border: 1px solid #333;
-  background: #1a1a1a;
-  color: #888;
-  font-size: 14px;
-  border-radius: 2px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.item-row-toggle-btn:hover {
-  background: #222;
-  border-color: #555;
-  color: #ccc;
-}
-
-
 .quick-action-btn.lightsaber-activation-btn {
   border-color: rgba(120, 220, 255, 0.45);
   color: #9beeff;
@@ -410,9 +390,6 @@
       {{#if equipped}}<span class="equipped-indicator" title="Equipped">✓</span>{{/if}}
       {{#if isImplant}}<span class="implant-indicator {{#if isActiveImplant}}is-active{{/if}}" title="{{implantPenaltyTitle}}">{{#if isActiveImplant}}IMP!{{else}}IMP{{/if}}</span>{{/if}}
     </div>
-
-    {{!-- MORE BUTTON (toggles secondary actions) --}}
-    <button type="button" class="item-row-toggle-btn" data-action="toggle-row-actions" data-item-id="{{id}}" title="More actions">⋯</button>
   </div>
 
   {{!-- SECONDARY ROW: Management Actions --}}

@@ -3,5 +3,5 @@ export function isPermanentOfficerTalentItem(item) {
   return item?.type==='talent'
     && item?.system?.sourceType!=='officer-share-talent'
     && item?.system?.temporary!==true
-    && item?.flags?.swse?.officerSharedTalent == null;
+    && item?.flags?.['foundryvtt-swse']?.officerSharedTalent == null;
 }

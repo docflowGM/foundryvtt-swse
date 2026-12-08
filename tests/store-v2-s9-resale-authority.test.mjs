@@ -40,11 +40,11 @@ const quote = (a) => A.quoteItemResale({ percent: 50, basis: 'published', acquis
 }
 // 2. customized items are not automatically valued (S9-A)
 {
-  for (const mod of [{ system: { cost: 1, installedUpgrades: [{ id: 'x' }] } }, { flags: { swse: { armorUpgrades: ['plating'] } } }, { flags: { swse: { gearMods: ['x'] } } }, { flags: { swse: { lightsaberConfig: { crystal: 'x' } } } }]) {
+  for (const mod of [{ system: { cost: 1, installedUpgrades: [{ id: 'x' }] } }, { flags: { 'foundryvtt-swse': { armorUpgrades: ['plating'] } } }, { flags: { 'foundryvtt-swse': { gearMods: ['x'] } } }, { flags: { 'foundryvtt-swse': { lightsaberConfig: { crystal: 'x' } } } }]) {
     const q = quote({ item: pistol(mod), quantity: 1, source });
     assert.deepEqual([q.ok, q.reasons.includes('CUSTOMIZED_ITEM'), q.needsAppraisal], [false, true, true]);
   }
-  assert.equal(quote({ item: pistol({ flags: { swse: { armorUpgrades: [] } } }), quantity: 1, source }).ok, true, 'empty customization surfaces do not block');
+  assert.equal(quote({ item: pistol({ flags: { 'foundryvtt-swse': { armorUpgrades: [] } } }), quantity: 1, source }).ok, true, 'empty customization surfaces do not block');
   ok('items with installed upgrades / mods / lightsaber configuration require GM appraisal (no invented modification value)');
 }
 // 3. quantity (S9-B)
@@ -168,7 +168,7 @@ const quote = (a) => A.quoteItemResale({ percent: 50, basis: 'published', acquis
 {
   const owner = { _id: 'o1', name: 'Buyer', system: { ownedActors: [{ id: 'd1' }, { id: 'v1' }] } };
   const droid = { _id: 'd1', type: 'droid', name: 'R2', system: { ownedByActorId: 'o1', droidSystems: { stateMode: 'FINALIZED' }, droidCalculationMode: 'stock-statblock' }, flags: {}, ownership: { default: 0, p1: 3 } };
-  const vehicle = { _id: 'v1', type: 'vehicle', name: 'Ship', system: { ownedByActorId: 'o1', buildMetadata: { condition: 'new' }, crewPositions: {} }, flags: { swse: { universalVehicleSource: { source: { economics: { priceNew: { status: 'priced', amountCredits: 100000 }, priceUsed: { status: 'priced', amountCredits: 60000 } } } } } } };
+  const vehicle = { _id: 'v1', type: 'vehicle', name: 'Ship', system: { ownedByActorId: 'o1', buildMetadata: { condition: 'new' }, crewPositions: {} }, flags: { 'foundryvtt-swse': { universalVehicleSource: { source: { economics: { priceNew: { status: 'priced', amountCredits: 100000 }, priceUsed: { status: 'priced', amountCredits: 60000 } } } } } } };
   const verified = { verified: true, unitPaid: 90000, publishedUnitCost: 100000, transactionId: 'txv', condition: 'new' };
   const ok1 = A.assessAssetForResale({ asset: vehicle, owner, acquisition: verified, percent: 50, basis: 'acquisition' });
   assert.equal(ok1.ok, true); assert.equal(ok1.reference.policyOffer, 45000, 'published 100000, paid 90000, 50% -> reference 45000');
@@ -182,7 +182,7 @@ const quote = (a) => A.quoteItemResale({ percent: 50, basis: 'published', acquis
   assert.ok(blocked({ ...droid, system: { ...droid.system, droidSystems: { stateMode: 'PENDING' } } }).includes('DROID_NOT_FINALIZED'));
   assert.ok(blocked({ ...droid, flags: { 'foundryvtt-swse': { resale: { status: 'sold' } } } }).includes('ASSET_ALREADY_DISPOSED'));
   assert.ok(blocked({ _id: 'x', type: 'character' }).includes('ASSET_TYPE_NOT_SELLABLE'));
-  const custom = A.assessAssetForResale({ asset: { ...vehicle, flags: { swse: { vehicleConstructionCompletion: { designId: 'D1' } } } }, owner, designProject: { record: { totalCredits: 750000 } } });
+  const custom = A.assessAssetForResale({ asset: { ...vehicle, flags: { 'foundryvtt-swse': { vehicleConstructionCompletion: { designId: 'D1' } } } }, owner, designProject: { record: { totalCredits: 750000 } } });
   assert.equal(custom.reference.constructionTotal, 750000); assert.ok(custom.lines.some(l => /installed systems after delivery are NOT valued/.test(l)));
   const disp = A.buildAssetDispositionUpdate({ asset: droid, owner, transactionId: 't', authority: 'gm-appraisal', amount: 5, soldAt: 1, soldBy: 'gm', gmOwnerships: { gm: 3 } });
   assert.deepEqual(disp.ownership, { default: 0, gm: 3, '-=p1': null }, 'the former player key is deleted, not merely left in place'); assert.equal(disp['system.ownedByActorId'], null);
@@ -244,7 +244,7 @@ const setUser = (isGM, id = isGM ? 'gm' : 'p1') => { globalThis.game.user = { id
   assert.deepEqual([ap.ok, ap.payout, ap.authority], [true, 777, 'gm-appraisal']); assert.equal(ap.appraisal.reason, 'collector interest'); assert.equal(ap.appraisal.canonicalReferencePayout, 250);
   assert.equal((await gm({ amount: 777, reason: '' })).ok, false); assert.equal((await gm({ amount: -1, reason: 'x' })).ok, false);
   assert.equal((await gm({ amount: 5, reason: 'x' }, 'store-sale')).ok, false, 'an appraisal cannot run as an automatic sale');
-  const customized = mkActor([mkItem(pistol({ flags: { swse: { gearMods: ['x'] } } }))]);
+  const customized = mkActor([mkItem(pistol({ flags: { 'foundryvtt-swse': { gearMods: ['x'] } } }))]);
   const cz = await ResaleService.verifyForCommit({ actor: customized, itemId: 'i1', quantity: 1, authority: 'canonical-automatic', transactionContext: 'store-sale-approval' });
   assert.equal(cz.ok, false); assert.ok(cz.reasons.includes('CUSTOMIZED_ITEM'));
   assert.equal((await ResaleService.verifyForCommit({ actor: customized, itemId: 'i1', quantity: 1, authority: 'gm-appraisal', appraisal: { amount: 300, reason: 'modded' }, transactionContext: 'store-sale-approval' })).ok, true, 'the same customized item can be sold through a recorded GM appraisal');

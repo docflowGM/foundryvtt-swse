@@ -89,8 +89,11 @@ export function statusEffectData(payload, ctx = {}) {
     ...(STATUS_IDS.has(status) ? { statuses: [status] } : {}),
     changes: [],
     flags: {
-      swse: { effectType: 'condition', condition: status },
-      'foundryvtt-swse': { effectIntent: intent, weaponEffect },
+      'foundryvtt-swse': { effectType: 'condition', condition: status,
+effectIntent: intent,
+weaponEffect
+},
+      
     },
   };
   return { ok: true, data, plan };

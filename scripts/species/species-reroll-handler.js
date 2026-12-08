@@ -3,12 +3,12 @@
  * Handles species-granted reroll abilities (like Duros Expert Pilot, Bothan Spy Network)
  *
  * PHASE 4: Now consumes durable species reroll state from Phase 3
- * Reads from: flags.swse.speciesRerolls array
+ * Reads from: flags.foundryvtt-swse.speciesRerolls array
  * Structure: [{scope, target, frequency, outcome, sourceTraitName, sourceTraitId}]
  */
 
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SPECIES_TRAIT_TYPES, FREQUENCIES, SKILL_DISPLAY_NAMES } from "/systems/foundryvtt-swse/scripts/species/species-trait-types.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { registerChatInteractionBridge } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-interaction-bridge.js";
@@ -66,7 +66,7 @@ export class SpeciesRerollHandler {
    */
   static getApplicableRerolls(actor, skillKey) {
     const speciesRerolls = [
-      ...(actor.flags?.swse?.speciesRerolls || []),
+      ...(actor.flags?.['foundryvtt-swse']?.speciesRerolls || []),
       ...this._getItemGrantedRerolls(actor)
     ];
     return speciesRerolls.filter(reroll => {
@@ -94,7 +94,7 @@ export class SpeciesRerollHandler {
    */
   static getAvailableRerolls(actor, rollType = 'any') {
     const speciesRerolls = [
-      ...(actor.flags?.swse?.speciesRerolls || []),
+      ...(actor.flags?.['foundryvtt-swse']?.speciesRerolls || []),
       ...this._getItemGrantedRerolls(actor)
     ];
 
@@ -210,14 +210,9 @@ export class SpeciesRerollHandler {
       : [];
     if (!usedTraits.includes(traitId)) {
       usedTraits.push(traitId);
-      if (ActorEngine?.updateActorFlags) {
-        await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'usedSpeciesTraits', usedTraits, {
-          meta: { guardKey: 'species-reroll-used' }
-        });
-      } else {
-        // mutation-exception fallback-only: ActorEngine should exist in normal runtime.
-        await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'usedSpeciesTraits', usedTraits, { recalc: false });
-      }
+      await ActorEngine.updateActorFlags(actor, 'foundryvtt-swse', 'usedSpeciesTraits', usedTraits, {
+        meta: { guardKey: 'species-reroll-used' }
+      });
     }
   }
 
@@ -227,14 +222,9 @@ export class SpeciesRerollHandler {
    */
   static async resetEncounterTraits(actor) {
     if (!actor) return;
-    if (ActorEngine?.unsetActorFlag) {
-      await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', {
-        meta: { guardKey: 'species-reroll-reset' }
-      });
-      return;
-    }
-    // mutation-exception fallback-only: ActorEngine should exist in normal runtime.
-    await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', { recalc: false });
+    await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', {
+      meta: { guardKey: 'species-reroll-reset' }
+    });
   }
 
   /**
@@ -259,12 +249,7 @@ export class SpeciesRerollHandler {
       </div>
     `;
 
-    await createChatMessage({
-      user: game.user?.id,
-      speaker: ChatMessage.getSpeaker({ actor }),
-      content: content,
-      flavor: `Species Reroll: ${skillName}`
-    });
+    await SWSEChat.postHTML({ actor, content, flavor: `Species Reroll: ${skillName}` });
   }
 
   /**
@@ -439,7 +424,7 @@ export class SpeciesRerollHandler {
 
   static _collectRerollGrantSources(item) {
     const scopes = [
-      item?.flags?.swse,
+      item?.flags?.['foundryvtt-swse'],
       item?.flags?.['foundryvtt-swse'],
       item?.system,
       item?.system?.abilityMeta,

@@ -17,7 +17,7 @@ test('a resolved zero balance is distinct from an unset/unresolved balance', () 
 });
 
 const chargen = (profileEconomy, extra = {}) => ProgressionEconomyPlanBuilder.buildChargenSet({
-  actor: { id: 'a', system: { credits: 99999 }, flags: { swse: { chargenStore: { initialized: true, startingCredits: 50, lastStagedCredits: 50 } } } },
+  actor: { id: 'a', system: { credits: 99999 }, flags: { 'foundryvtt-swse': { chargenStore: { initialized: true, startingCredits: 50, lastStagedCredits: 50 } } } },
   selections: {
     class: { id: 'x', name: 'Noble', system: { starting_credits: '3d4 x 400', base_hp: 18 } },
     attributes: { values: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 } },
@@ -58,8 +58,8 @@ test('profile equipment compiles to plan item specs: quantities, provenance, no 
   assert.equal(specs.length, 2);
   assert.equal(specs[0].system.quantity, 3);
   assert.equal('_id' in specs[0], false, 'new item, not the compendium id');
-  assert.equal(specs[0].flags.swse.progression.selectionKey, 'galactic-profile-equipment');
-  assert.equal(specs[0].flags.swse.progression.sourceSession, 'S1');
+  assert.equal(specs[0].flags['foundryvtt-swse'].progression.selectionKey, 'galactic-profile-equipment');
+  assert.equal(specs[0].flags['foundryvtt-swse'].progression.sourceSession, 'S1');
   await assert.rejects(E.compileProfileEquipmentItems({ economy: eco, loadItemData: async () => null }), /aborted before any mutation/);
 });
 

@@ -48,7 +48,7 @@ const AID_ANOTHER_ACTIONS = [
     folder: null,
     sort: 5.1,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, aidAnotherVariant: 'skill' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, aidAnotherVariant: 'skill' } }
   },
   {
     _id: 'core-aid-another-attack',
@@ -91,7 +91,7 @@ const AID_ANOTHER_ACTIONS = [
     folder: null,
     sort: 5.2,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, aidAnotherVariant: 'attack' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, aidAnotherVariant: 'attack' } }
   },
   {
     _id: 'core-aid-another-suppress',
@@ -134,7 +134,7 @@ const AID_ANOTHER_ACTIONS = [
     folder: null,
     sort: 5.3,
     ownership: { default: 0 },
-    flags: { swse: { coreInjected: true, aidAnotherVariant: 'suppress' } }
+    flags: { 'foundryvtt-swse': { coreInjected: true, aidAnotherVariant: 'suppress' } }
   }
 ];
 

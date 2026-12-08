@@ -79,6 +79,7 @@ import { ForcePlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progress
 import { SkillsLanguagesPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/skills-languages-plan-builder.js';
 import { SpeciesBackgroundPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/species-background-plan-builder.js';
 import { compileProfileEquipmentItems, hasResolvedProfileWallet, profileKitProvidesLightsaber } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/profile-economy-plan-builder.js';
+import { extractCreditSettlement, settleProgressionCredits, CREDIT_SETTLEMENT_STATUS } from '/systems/foundryvtt-swse/scripts/engine/store/credit-grant-settlement.js';
 import { ProgressionEconomyPlanBuilder } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/progression-economy-plan-builder.js';
 import { ProgressionReconciler } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/progression-reconciler.js';
 import { beginAbilityIncreaseTransaction, verifyAbilityIncreaseCommit, describeAbilityTransaction, ABILITY_HISTORY_KEY, strictCount } from '/systems/foundryvtt-swse/scripts/apps/progression-framework/shell/mutation/ability-increase-guard.js';
@@ -100,10 +101,10 @@ const PHASE4_ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 const PHASE4_ABILITY_SET_KEY_RE = /^system\.attributes\.(str|dex|con|int|wis|cha)\.base$/;
 const PHASE4_SPECIES_BACKGROUND_SET_KEYS = new Set([
   'system.species', 'system.race', 'system.background', 'system.profession',
-  'system.planetOfOrigin', 'system.event', 'flags.swse.progression.speciesSkippedForDroid', 'img',
+  'system.planetOfOrigin', 'system.event', 'flags.foundryvtt-swse.progression.speciesSkippedForDroid', 'img',
 ]);
 const PHASE4_ECONOMY_SET_KEYS = new Set([
-  'system.hp.value', 'system.hp.max', 'system.credits', 'flags.swse.progressionHistory',
+  'system.hp.value', 'system.hp.max', 'system.credits', 'flags.foundryvtt-swse.progressionHistory',
   'system.forcePoints.max', 'system.forcePoints.value', 'system.progression.lastForcePointRefresh',
   'system.progression.lastHpGain', 'system.progression.hpLedger', 'system.progression.lastCreditDelta',
 ]);
@@ -142,10 +143,10 @@ function phase4BuildFinalizerAbilitySet(actor, sessionState = {}, plan = {}) {
     // Level-up needs the raw attr object because it carries the increase ledger.
     attr: sessionState.mode === 'levelup' ? attr : {},
     attrValues,
-    manifest: plan?.set?.['flags.swse.levelUpEntitlementManifest'] || null,
+    manifest: plan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null,
     getAllocationMode: () => ProgressionRules.getAbilityIncreaseAllocationMode?.(),
     source: 'progression-finalizer',
-    entitlementCheck: (level) => ProgressionFinalizer._abilityEntitlementCheck(actor, level, plan?.set?.['flags.swse.levelUpEntitlementManifest'] || null),
+    entitlementCheck: (level) => ProgressionFinalizer._abilityEntitlementCheck(actor, level, plan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null),
   });
 }
 function phase4AssertNonEmptyAbilitySet(set = {}, message) {
@@ -171,7 +172,7 @@ function phase4RemoveInlineSkillLanguageKeys(set = {}) {
   delete set['system.progression.classSkillSources'];
 }
 function phase4LevelUpManifestFromPlan(plan = {}) {
-  return plan?.set?.['flags.swse.levelUpEntitlementManifest'] || null;
+  return plan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null;
 }
 function phase4AssertNonEmptySingleStepSet(set = {}, domain) {
   if (Object.keys(set || {}).length > 0) return;
@@ -193,9 +194,9 @@ function phase4RemoveMatchingNaturalWeaponItems(plan = {}, builderItems = []) {
   const builderKeys = new Set(builderItems.map(item => `${String(item?.type || '').toLowerCase()}::${String(item?.name || '').toLowerCase()}`));
   plan.add.items = plan.add.items.filter((item) => {
     const key = `${String(item?.type || '').toLowerCase()}::${String(item?.name || '').toLowerCase()}`;
-    const speciesGranted = item?.flags?.swse?.speciesGranted === true
-      || item?.flags?.swse?.progression?.selectionKey === 'species-auto-grants'
-      || item?.flags?.swse?.progression?.source === 'species';
+    const speciesGranted = item?.flags?.['foundryvtt-swse']?.speciesGranted === true
+      || item?.flags?.['foundryvtt-swse']?.progression?.selectionKey === 'species-auto-grants'
+      || item?.flags?.['foundryvtt-swse']?.progression?.source === 'species';
     return !(builderKeys.has(key) && speciesGranted);
   });
 }
@@ -226,8 +227,8 @@ function phase4RemoveInlineEconomyKeys(set = {}) {
 
 /* --- completion metadata --- */
 function phase4RemoveMetadataKeys(set = {}, mode = 'chargen') {
-  delete set['flags.swse.levelUpEntitlementManifest'];
-  delete set['flags.swse.levelUpFinalizationReceipt'];
+  delete set['flags.foundryvtt-swse.levelUpEntitlementManifest'];
+  delete set['flags.foundryvtt-swse.levelUpFinalizationReceipt'];
   delete set[`flags.foundryvtt-swse.progression.${mode}.completed`];
   delete set['system.progression.lastCompletedMode'];
   delete set['system.progression.completedSessionId'];
@@ -460,7 +461,7 @@ export class ProgressionFinalizer {
         progressionSession: sessionState.progressionSession,
         mode: sessionState.mode,
         selections: this._buildSelectionsFromSession(sessionState.progressionSession),
-        manifest: finalMutationPlan?.set?.['flags.swse.levelUpEntitlementManifest'] || null,
+        manifest: finalMutationPlan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null,
       });
       if (!prereqRecheck.ok) {
         swseLogger.error('[ProgressionFinalizer] Finalization prerequisite re-check failed — ABORTING before mutation', {
@@ -536,9 +537,17 @@ export class ProgressionFinalizer {
         actorName: actor.name,
       });
 
+      // Stage 2 (D-3): settle the progression credit grant through TransactionEngine. The non-currency finalization above is already committed; a failed or
+      // indeterminate settlement leaves a durable PENDING/FAILED/INDETERMINATE record (resumable) and never undoes the finalization.
+      let creditSettlement = { status: CREDIT_SETTLEMENT_STATUS.NONE };
+      if (finalMutationPlan.creditSettlement) {
+        const settled = await settleProgressionCredits(actor, finalMutationPlan.creditSettlement);
+        creditSettlement = { status: settled.status, grantId: finalMutationPlan.creditSettlement.grantId, amount: finalMutationPlan.creditSettlement.amount, ...(settled.record?.lastError ? { error: settled.record.lastError } : {}) };
+      }
+
       this._emitLevelUpComplete(actor, sessionState, options);
 
-      return { success: true, committed: true, result: { actorId: actor.id }, ...(result.postApplyIncomplete ? { postApplyIncomplete: true, postApplyWarnings: result.postApplyWarnings, postApplyRepair: result.postApplyRepair } : {}) };
+      return { success: true, committed: true, creditSettlement, result: { actorId: actor.id }, ...(result.postApplyIncomplete ? { postApplyIncomplete: true, postApplyWarnings: result.postApplyWarnings, postApplyRepair: result.postApplyRepair } : {}) };
     } catch (error) {
       swseLogger.error('[ProgressionFinalizer] Finalization aborted (no mutations applied)', error);
       return {
@@ -1165,7 +1174,7 @@ export class ProgressionFinalizer {
     const fragment = ProgressionMetadataPlanBuilder.buildSet({
       actor,
       sessionState,
-      levelUpManifest: plan.set['flags.swse.levelUpEntitlementManifest'] || null,
+      levelUpManifest: plan.set['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null,
     });
     phase4RemoveMetadataKeys(plan.set, sessionState.mode);
     Object.assign(plan.set, fragment);
@@ -1239,6 +1248,9 @@ export class ProgressionFinalizer {
     });
     phase4RemoveInlineEconomyKeys(plan.set);
     Object.assign(plan.set, fragment);
+    // D-3 (PKG-D2): the credit balance is NOT part of the progression plan. It is lifted into a PENDING settlement record written with the plan and settled
+    // afterwards as a separate idempotent TransactionEngine operation.
+    plan.creditSettlement = extractCreditSettlement(actor, plan.set, { mode: sessionState.mode, sessionId: sessionState.sessionId || sessionState.progressionSession?.sessionId || null });
   }
 
   static _applyForceKnowledgePostApply(set, actor, postApply) { return applyForceKnowledgePostApply(set, actor, postApply); }
@@ -1297,7 +1309,7 @@ export class ProgressionFinalizer {
       // droid actor, even if stale sessions contain species selections.
       set['system.species'] = '';
       set['system.race'] = '';
-      set['flags.swse.progression.speciesSkippedForDroid'] = true;
+      set['flags.foundryvtt-swse.progression.speciesSkippedForDroid'] = true;
     } else if (sessionState.mode === 'chargen' && pendingSpeciesContext) {
       const materialization = await applyCanonicalSpeciesToActor(actor, pendingSpeciesContext);
       if (materialization.success) {
@@ -1409,8 +1421,8 @@ export class ProgressionFinalizer {
             _id: levelContext.existingClassItemId,
             'system.level': levelContext.selectedClassNextLevel,
             'system.classId': clazz.id || clazz.classId || clazz.sourceId || levelContext.selectedClassId,
-            'flags.swse.progression.lastLeveledAt': new Date().toISOString(),
-            'flags.swse.progression.lastSourceSession': sessionState.sessionId || 'unknown',
+            'flags.foundryvtt-swse.progression.lastLeveledAt': new Date().toISOString(),
+            'flags.foundryvtt-swse.progression.lastSourceSession': sessionState.sessionId || 'unknown',
           };
           if (isDroidProgression) classUpdate['system.forceSensitive'] = false;
           update.items.push(classUpdate);
@@ -1424,7 +1436,7 @@ export class ProgressionFinalizer {
               classId: clazz.id || clazz.classId || clazz.sourceId || levelContext.selectedClassId,
             },
             flags: {
-              swse: {
+              'foundryvtt-swse': {
                 progression: {
                   sourceSession: sessionState.sessionId || 'unknown',
                   selectionKey: 'class',
@@ -1440,14 +1452,14 @@ export class ProgressionFinalizer {
         // would double its level).
         const progressionSessionId = sessionState.progressionSession?.sessionId || null;
         const alreadyEmbedded = !!progressionSessionId && actor.items.some(item =>
-          item?.type === 'class' && item.flags?.swse?.progression?.progressionSessionId === progressionSessionId);
+          item?.type === 'class' && item.flags?.['foundryvtt-swse']?.progression?.progressionSessionId === progressionSessionId);
         if (!alreadyEmbedded) {
           add.items.push({
             name: clazz.name || clazz.label || String(clazz),
             type: 'class',
             system: this._chargenClassItemSystem(classSystemForActor),
             flags: {
-              swse: {
+              'foundryvtt-swse': {
                 progression: {
                   sourceSession: sessionState.sessionId || 'unknown',
                   progressionSessionId,
@@ -1748,7 +1760,7 @@ export class ProgressionFinalizer {
       if (!verified.valid) {
         throw new Error(`Illegal Officer Share Talent: ${verified.errors.join('; ')}`);
       }
-      set['flags.swse.classFeatures.officer.sharedTalents'] = [
+      set['flags.foundryvtt-swse.classFeatures.officer.sharedTalents'] = [
         ...persistedOfficerShareTalents(actor),
         verified.selection,
       ];
@@ -1771,7 +1783,7 @@ export class ProgressionFinalizer {
         heroicLevel: heroicAfter,
         sessionId: sessionState.sessionId,
       });
-      set['flags.swse.classFeatures.enforcer.resources'] = planned.entries;
+      set['flags.foundryvtt-swse.classFeatures.enforcer.resources'] = planned.entries;
     }
 
     await ProgressionContentAuthority.initialize?.();
@@ -1793,14 +1805,14 @@ export class ProgressionFinalizer {
       }));
     }
     if (classAutoGrantItems.suppressed?.length) {
-      set['flags.swse.suppressedClassAutoGrants'] = classAutoGrantItems.suppressed;
+      set['flags.foundryvtt-swse.suppressedClassAutoGrants'] = classAutoGrantItems.suppressed;
     }
 
     if (sessionState.mode === 'chargen') {
       const speciesBonusFeatResult = await this._compileSpeciesBonusFeatItems(actor, pendingSpeciesContext, sessionState, selections);
       add.items.push(...speciesBonusFeatResult.items);
       if (speciesBonusFeatResult.deferred?.length) {
-        set['flags.swse.deferredSpeciesBonusFeats'] = speciesBonusFeatResult.deferred;
+        set['flags.foundryvtt-swse.deferredSpeciesBonusFeats'] = speciesBonusFeatResult.deferred;
       }
     }
 
@@ -1832,8 +1844,8 @@ export class ProgressionFinalizer {
     this._applyForceKnowledgePostApply(set, actor, compiledAbilityItems.postApply);
 
     if (sessionState.mode === 'levelup' && levelUpManifest) {
-      set['flags.swse.levelUpEntitlementManifest'] = levelUpManifest;
-      set['flags.swse.levelUpFinalizationReceipt'] = buildLevelUpFinalizationReceipt(levelUpManifest, sessionState.progressionSession);
+      set['flags.foundryvtt-swse.levelUpEntitlementManifest'] = levelUpManifest;
+      set['flags.foundryvtt-swse.levelUpFinalizationReceipt'] = buildLevelUpFinalizationReceipt(levelUpManifest, sessionState.progressionSession);
     }
 
     const selectedForcePowerCount = this._countSelectionEntries(selections.forcePowers);
@@ -2542,9 +2554,9 @@ export class ProgressionFinalizer {
 
   static _getChargenStoreState(actor) {
     try {
-      return actor?.getFlag?.('swse', 'chargenStore') || actor?.flags?.swse?.chargenStore || null;
+      return actor?.getFlag?.('foundryvtt-swse', 'chargenStore') || actor?.flags?.['foundryvtt-swse']?.chargenStore || null;
     } catch (_err) {
-      return actor?.flags?.swse?.chargenStore || null;
+      return actor?.flags?.['foundryvtt-swse']?.chargenStore || null;
     }
   }
 
@@ -2781,7 +2793,7 @@ export class ProgressionFinalizer {
         autoGranted: true,
       }, { inplace: false, recursive: true, overwrite: false });
       baseItem.flags = foundry.utils.mergeObject(baseItem.flags || {}, {
-        swse: {
+        'foundryvtt-swse': {
           progression: {
             sourceSession: sessionId,
             selectionKey: 'class-auto-grants',
@@ -2891,7 +2903,7 @@ export class ProgressionFinalizer {
         autoGranted: true,
       }, { inplace: false, recursive: true, overwrite: false });
       baseItem.flags = foundry.utils.mergeObject(baseItem.flags || {}, {
-        swse: {
+        'foundryvtt-swse': {
           progression: {
             sourceSession: sessionId,
             selectionKey: 'species-auto-grants',
@@ -2938,7 +2950,7 @@ export class ProgressionFinalizer {
       properties: [...new Set([...(Array.isArray(itemData.system?.properties) ? itemData.system.properties : []), 'Lightsaber'])],
     }, { inplace: false, recursive: true, overwrite: true });
     itemData.flags = foundry.utils.mergeObject(itemData.flags || {}, {
-      swse: {
+      'foundryvtt-swse': {
         progression: {
           sourceSession: sessionId,
           selectionKey: 'class-starter-equipment',
@@ -2948,12 +2960,8 @@ export class ProgressionFinalizer {
         classStarterEquipment: true,
         sourceClass: 'Jedi',
         isLightsaber: true,
-      },
-      'foundryvtt-swse': {
-        isLightsaber: true,
-        classStarterEquipment: true,
-        sourceClass: 'Jedi',
-      },
+},
+      
     }, { inplace: false, recursive: true });
 
     return [itemData];
@@ -3092,8 +3100,9 @@ export class ProgressionFinalizer {
       },
       effects: [],
       flags: {
-        swse: { isLightsaber: true },
-        'foundryvtt-swse': { isLightsaber: true },
+        'foundryvtt-swse': { isLightsaber: true
+},
+        
       },
     };
   }
@@ -3129,7 +3138,7 @@ export class ProgressionFinalizer {
           choiceEditable: false,
         },
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             progression: {
               sourceSession: sessionState.sessionId || 'unknown',
               selectionKey: 'class-automatic-feature',
@@ -3187,8 +3196,8 @@ export class ProgressionFinalizer {
       entry?.system?.forcePowerMastery,
       entry?.system?.choice,
       entry?.system?.selectedChoice,
-      entry?.flags?.swse?.forcePowerMastery,
-      entry?.flags?.swse?.progression?.forcePowerMastery,
+      entry?.flags?.['foundryvtt-swse']?.forcePowerMastery,
+      entry?.flags?.['foundryvtt-swse']?.progression?.forcePowerMastery,
       entry?.flags?.['foundryvtt-swse']?.forcePowerMastery,
     ].filter(Boolean);
     for (const candidate of candidates) {
@@ -3228,8 +3237,8 @@ export class ProgressionFinalizer {
       entry?.system?.actualTalentsToGrant,
       entry?.system?.grantsTalents,
       entry?.system?.equivalentTalents,
-      entry?.flags?.swse?.actualTalentsToGrant,
-      entry?.flags?.swse?.grantsTalents,
+      entry?.flags?.['foundryvtt-swse']?.actualTalentsToGrant,
+      entry?.flags?.['foundryvtt-swse']?.grantsTalents,
     ];
     for (const source of sources) {
       for (const value of Array.isArray(source) ? source : []) add(value);
@@ -3240,7 +3249,7 @@ export class ProgressionFinalizer {
       || entry?.system?.isBlockDeflectCombined === true
       || entry?.system?.flags?.isBlockDeflectCombined === true
       || entry?._data?.isBlockDeflectCombined === true
-      || entry?.flags?.swse?.isBlockDeflectCombined === true
+      || entry?.flags?.['foundryvtt-swse']?.isBlockDeflectCombined === true
       || (normalizedGrants.includes(this._normalizeNameKey('Block')) && normalizedGrants.includes(this._normalizeNameKey('Deflect')));
     return isCombined ? ['Block', 'Deflect'] : [];
   }
@@ -3271,7 +3280,7 @@ export class ProgressionFinalizer {
       delete clone.system.equivalentTalents;
       if (clone.system.flags) clone.system.flags.isBlockDeflectCombined = false;
       clone.flags = foundry.utils.mergeObject(clone.flags || {}, {
-        swse: {
+        'foundryvtt-swse': {
           combinedHouseRuleSource: 'Block & Deflect',
           combinedHouseRuleComponent: name,
         },
@@ -3337,7 +3346,7 @@ export class ProgressionFinalizer {
     );
     const existingBySessionMarker = new Set(
       actor.items.map((item) => {
-        const meta = item.flags?.swse?.progression;
+        const meta = item.flags?.['foundryvtt-swse']?.progression;
         if (!meta?.sourceSession || !meta?.selectionKey || !meta?.selectionId) return null;
         return `${meta.sourceSession}::${meta.selectionKey}::${meta.selectionId}::${meta.countIndex || 0}`;
       }).filter(Boolean)
@@ -3447,7 +3456,7 @@ export class ProgressionFinalizer {
             baseItem.system.forcePowerMastery = foundry.utils.mergeObject(baseItem.system.forcePowerMastery || {}, forcePowerMasteryChoice, { inplace: false, recursive: true, overwrite: true });
             baseItem.system.selectionSlug = forcePowerMasteryChoice.slug;
             baseItem.flags = foundry.utils.mergeObject(baseItem.flags || {}, {
-              swse: {
+              'foundryvtt-swse': {
                 forcePowerMastery: forcePowerMasteryChoice,
                 progression: { forcePowerMastery: forcePowerMasteryChoice },
               },
@@ -3460,14 +3469,14 @@ export class ProgressionFinalizer {
             baseItem.system.choiceEditable = false;
             baseItem.system.grantedByClass = true;
             baseItem.flags = foundry.utils.mergeObject(baseItem.flags || {}, {
-              swse: {
+              'foundryvtt-swse': {
                 medicalSecret: true,
                 treatInjuryHook: baseItem.system.treatInjuryHook || rawEntry?.system?.treatInjuryHook || null,
               },
             }, { inplace: false, recursive: true });
           }
           baseItem.flags = foundry.utils.mergeObject(baseItem.flags || {}, {
-            swse: {
+            'foundryvtt-swse': {
               acquisition: acquisitionMeta,
               progression: {
                 sourceSession: sessionId,
@@ -3524,7 +3533,7 @@ export class ProgressionFinalizer {
           },
           img: rawEntry?.img || undefined,
           flags: {
-            swse: {
+            'foundryvtt-swse': {
               progression: {
                 sourceSession: sessionId,
                 selectionKey: 'starshipManeuvers',
@@ -3562,7 +3571,7 @@ export class ProgressionFinalizer {
         item.name,
         item.system?.slug,
         item.system?.abilities?.id,
-        item.flags?.swse?.progression?.selectionId,
+        item.flags?.['foundryvtt-swse']?.progression?.selectionId,
       ].map((value) => this._normalizeNameKey(value)).filter(Boolean);
       return candidates.includes(targetId) || candidates.includes(targetName);
     });
@@ -3586,7 +3595,7 @@ export class ProgressionFinalizer {
         item._id,
         item.name,
         item.system?.slug,
-        item.flags?.swse?.progression?.selectionId,
+        item.flags?.['foundryvtt-swse']?.progression?.selectionId,
       ].map((value) => this._normalizeNameKey(value)).filter(Boolean);
       return candidates.includes(targetId) || candidates.includes(targetName);
     });
@@ -3616,7 +3625,7 @@ export class ProgressionFinalizer {
       .filter((item) => {
         if (item.type !== 'maneuver') return false;
         if (markerKeys.size) {
-          const meta = item.flags?.swse?.progression;
+          const meta = item.flags?.['foundryvtt-swse']?.progression;
           return Boolean(meta) && markerKeys.has(`${meta.sourceSession}::${meta.selectionId}::${meta.countIndex || 0}`);
         }
         return starshipManeuverNames.includes(item.name);
@@ -3661,7 +3670,7 @@ export class ProgressionFinalizer {
   }
 
   /**
-   * Persist a progression certification (flags.swse.progressionCertifications) after the actor mutation has
+   * Persist a progression certification (flags.foundryvtt-swse.progressionCertifications) after the actor mutation has
    * been applied. Read by reconciliation as authoritative acquisition evidence; see progression-evidence.js.
    * Best effort by design: the transaction is already committed, so a failure here must never fail or roll
    * back finalization - it only means the transaction is not certified (an evidence gap, not an error).
@@ -3672,7 +3681,7 @@ export class ProgressionFinalizer {
       const sessionId = sessionState?.sessionId;
       const reconcile = this._isReconciliationSession(sessionState);
       const mode = reconcile ? 'reconcile' : sessionState?.mode;
-      const manifest = mode === 'levelup' ? (mutationPlan?.set?.['flags.swse.levelUpEntitlementManifest'] || null) : null;
+      const manifest = mode === 'levelup' ? (mutationPlan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null) : null;
       const classObj = actor?.system?.class;
       const fallbackClass = manifest ? null : {
         classId: classObj?.id || classObj?.classId || null,
@@ -3718,7 +3727,7 @@ export class ProgressionFinalizer {
   }
 
   static _auditLevelUpFinalization(actor, mutationPlan, sessionState) {
-    const manifest = mutationPlan?.set?.['flags.swse.levelUpEntitlementManifest']
+    const manifest = mutationPlan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest']
       || sessionState?.progressionSession?.levelUpEntitlementManifest
       || null;
     if (!manifest) return { ok: true, vacuous: true, errors: [], warnings: [] };
@@ -3750,7 +3759,7 @@ export class ProgressionFinalizer {
    */
   static async _applyMutationPlan(actor, mutationPlan) {
     const guard = beginAbilityIncreaseTransaction(actor, mutationPlan, {
-      entitlementCheck: (level) => this._abilityEntitlementCheck(actor, level, mutationPlan?.set?.['flags.swse.levelUpEntitlementManifest'] || null),
+      entitlementCheck: (level) => this._abilityEntitlementCheck(actor, level, mutationPlan?.set?.['flags.foundryvtt-swse.levelUpEntitlementManifest'] || null),
       getAllocationMode: () => ProgressionRules.getAbilityIncreaseAllocationMode?.(),
     });
     if (!guard.ok) {

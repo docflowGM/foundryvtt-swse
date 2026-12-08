@@ -125,7 +125,7 @@ export async function buildPendingSpeciesContext(actor, speciesIdentity, options
     // A within-profile ability choice is validated here for EVERY assignment path. The published option (not the
     // caller's payload) supplies the modifiers; nothing is defaulted. An existing actor that merely restores its
     // recorded configuration may omit the choice (its racial scores already hold it).
-    const recordedChoice = actor?.flags?.swse?.speciesAbilityChoice ?? null;
+    const recordedChoice = actor?.flags?.['foundryvtt-swse']?.speciesAbilityChoice ?? null;
     const restoring = isRecordedConfigurationRestore(actor, speciesEntry, selectedVariantId);
     const choiceCheck = resolveAbilityChoice(variantAppliedSpeciesEntry, suppliedAbilityChoice ?? (restoring && recordedChoice?.id ? { id: recordedChoice.id } : null));
     // An existing actor whose option was never recorded cannot be rematerialized exactly (the option is not inferred);

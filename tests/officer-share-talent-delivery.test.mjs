@@ -25,7 +25,7 @@ test('temporary Share Talent clones actual canonical talent and retains provenan
  assert.equal(result.system.sourceType,'officer-share-talent');
  assert.equal(result.system.prerequisiteWaivedBy,'officer.shareTalent');
  assert.equal(result.flags.core.sourceId,'Compendium.foundryvtt-swse.talents.Item.T123');
- assert.deepEqual(result.flags.swse.officerSharedTalent,{
+ assert.deepEqual(result.flags['foundryvtt-swse'].officerSharedTalent,{
   sourceOfficerId:'O',talentId:'T123',officerLevel:2,
   encounterId:'enc',day:15,expires:'end-of-encounter',temporary:true,
  });
@@ -42,8 +42,8 @@ test('only complete temporary Officer Share Talent provenance waives recipient p
    {...item,system:{...item.system,prerequisiteWaivedBy:null}},
    {...item,system:{...item.system,talentSourceId:'different'}},
    {...item,system:{...item.system,temporary:false}},
-   {...item,flags:{swse:{officerSharedTalent:{...item.flags.swse.officerSharedTalent,encounterId:''}}}},
-   {...item,flags:{swse:{officerSharedTalent:{...item.flags.swse.officerSharedTalent,officerLevel:0}}}},
+   {...item,flags:{'foundryvtt-swse':{officerSharedTalent:{...item.flags['foundryvtt-swse'].officerSharedTalent,encounterId:''}}}},
+   {...item,flags:{'foundryvtt-swse':{officerSharedTalent:{...item.flags['foundryvtt-swse'].officerSharedTalent,officerLevel:0}}}},
    {...item,type:'feat'},
  ]) assert.equal(isOfficerSharedTalentPrerequisiteWaived(edited),false);
  const checker=fs.readFileSync(path.join(ROOT,'scripts/governance/integrity/prerequisite-integrity-checker.js'),'utf8');

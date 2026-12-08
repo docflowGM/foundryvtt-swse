@@ -20,7 +20,7 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 //
 // 1. NPC statblock flat-attack branch: resolveAttackBonus() used to
 //    `return` unconditionally the instant a weapon carried
-//    flags.swse.npc.{useFlat,flatAttackBonus}, skipping every situational
+//    flags.foundryvtt-swse.npc.{useFlat,flatAttackBonus}, skipping every situational
 //    modifier below it (range, firing into melee, condition track, attack
 //    penalty, combat options, rage, talents, state effects, armor ACP) --
 //    even though the stock-droid flat branch immediately below it (fixed
@@ -132,7 +132,7 @@ function makeActor({ bab = 0, str = 0, dex = 0, cha = 0, type = 'character', ite
 function competenceAttackEffect(value = 4, { id = 'effect-competence-attack', name = 'Inspiring Presence' } = {}) {
   return {
     id, name, disabled: false, origin: null,
-    flags: { swse: { effectIntent: {
+    flags: { 'foundryvtt-swse': { effectIntent: {
       application: 'always', activeState: 'enabled', scope: 'self', operation: 'increase',
       category: 'attack', target: '', amount: value, bonusType: 'competence', duration: '',
       transfer: true, filterType: 'all', filterValue: '', conditions: [], note: ''
@@ -276,7 +276,7 @@ function npcFlatWeapon(overrides = {}) {
   return {
     id: 'npc-w1', name: 'Heavy Blaster Rifle', type: 'weapon',
     system: { weaponCategory: 'ranged', proficiency: 'rifles', damage: '3d10', ...overrides.system },
-    flags: { swse: { npc: { useFlat: true, flatAttackBonus: 6 } } }
+    flags: { 'foundryvtt-swse': { npc: { useFlat: true, flatAttackBonus: 6 } } }
   };
 }
 
@@ -328,7 +328,7 @@ ok('NPC flat statblock: proficiency penalty is never layered on top of a publish
   const flatRifle = {
     id: 'npc-rifle', name: 'Blaster Rifle', type: 'weapon',
     system: { weaponCategory: 'ranged', proficiency: 'rifles', damage: '3d8' },
-    flags: { swse: { npc: { useFlat: true, flatAttackBonus: 13 } } }
+    flags: { 'foundryvtt-swse': { npc: { useFlat: true, flatAttackBonus: 13 } } }
   };
   const result = resolveAttackBonus(npcActor, flatRifle, null, {});
   assert.equal(result.total, 13, 'a Weapon-Focus-owning flat-statblock NPC must not have +1 layered on top of its already-baked-in published total (13, not 14)');
@@ -766,14 +766,14 @@ ok('unified typed attack-modifier stacking: Charge is COMPETENCE per published S
   }
 
   // An attuned lightsaber fixture with explicit crystal provenance, matching
-  // the real construction-engine contract (flags.swse.builtBy/attunedBy +
-  // flags.swse.lightsaberConfig.crystalId). `crystalId: undefined` omits
+  // the real construction-engine contract (flags.foundryvtt-swse.builtBy/attunedBy +
+  // flags.foundryvtt-swse.lightsaberConfig.crystalId). `crystalId: undefined` omits
   // lightsaberConfig entirely (the pre-lightsaberConfig legacy/compatibility
   // shape); any other value (including STANDARD_BASELINE_CRYSTAL_ID) sets it.
   function attunedLightsaber({ builderId = 'test-actor', attunerId = builderId, crystalId, modifiers = [], id, name } = {}) {
     const swseFlags = { builtBy: builderId, attunedBy: attunerId };
     if (crystalId !== undefined) swseFlags.lightsaberConfig = { crystalId };
-    return lightsaberWeapon({ id, name, modifiers, flags: { swse: swseFlags } });
+    return lightsaberWeapon({ id, name, modifiers, flags: { 'foundryvtt-swse': swseFlags } });
   }
 
   // Real record shapes copied verbatim from packs/lightsaber-crystals.db
@@ -847,7 +847,7 @@ ok('unified typed attack-modifier stacking: Charge is COMPETENCE per published S
   const mutatingIlumSaber = attunedLightsaber({ attunerId: null, crystalId: 'crystal-ilum', modifiers: REAL_CRYSTAL.ilum, id: 'w-ilum-mutate', name: 'Mutating Ilum Saber' });
   const beforeAttunement = resolveAttackBonus(actor, mutatingIlumSaber, null, { attackType: 'melee' });
   assert.equal(beforeAttunement.total, baselineSaber.total, '8. Ilum, not yet attuned: +0');
-  mutatingIlumSaber.flags.swse.attunedBy = actor.id;
+  mutatingIlumSaber.flags['foundryvtt-swse'].attunedBy = actor.id;
   const afterAttunement = resolveAttackBonus(actor, mutatingIlumSaber, null, { attackType: 'melee' });
   assert.equal(afterAttunement.total, baselineSaber.total + 1, '8. Ilum, attunedBy mutated to the rolling actor: the very next resolution reaches +1, no stale caching');
 
@@ -1116,7 +1116,7 @@ ok('multiattack dialog/roll sequence-penalty parity: step.finalPenalty now reach
         hp: { max: 50, value: 50 },
         ...overrides
       },
-      flags: { swse: {} },
+      flags: { 'foundryvtt-swse': {} },
       getRollData: () => ({})
     };
   }
@@ -1176,7 +1176,7 @@ ok('live end-to-end: custom modifier / situational bonus / sequence penalty each
 // confirmed directly against the actual source
 // (weaponMatchesSelectedChoice() reads item.system.selectedChoice via
 // getSelectedChoiceValues() -- the real persistence contract, not
-// flags.swse.choices.* as the catalog's choiceMeta.storagePath metadata
+// flags.foundryvtt-swse.choices.* as the catalog's choiceMeta.storagePath metadata
 // implies). No allowLegacyStateAttackBonus opt-in, no code change, is
 // required -- only this executable proof, per the explicit instruction not
 // to "fix" this by reviving the legacy path. Record shapes below are copied
@@ -1350,7 +1350,7 @@ ok('ModifierType.FORCE restored with an explicit STACKING_RULES.force = highestO
     return {
       id: id ?? 'w-cond-saber', name: name ?? 'Conditional Saber', type: 'weapon',
       system: { weaponCategory: 'melee', proficiency: 'lightsaber', damage: '2d8', subtype: 'lightsaber', modifiers: records },
-      flags: { swse: { builtBy: 'test-actor', attunedBy: attuned ? 'test-actor' : null } }
+      flags: { 'foundryvtt-swse': { builtBy: 'test-actor', attunedBy: attuned ? 'test-actor' : null } }
     };
   }
   function targetActorWith(items) { return { id: 'target-actor', type: 'character', system: { species: 'Human', size: 'Medium' }, flags: {}, items: makeItemsCollection(items) }; }
@@ -1446,7 +1446,7 @@ ok('Hurikane (vs-armored) and Heart of the Guardian (vs-lightsaber-wielders) CON
     return {
       id: overrides.id ?? 'w-matrix-saber', name: overrides.name ?? 'Matrix Saber', type: 'weapon',
       system: { weaponCategory: 'melee', proficiency: 'lightsaber', damage: '2d8', subtype: 'lightsaber', modifiers: records },
-      flags: overrides.flags ?? { swse: { builtBy: 'test-actor', attunedBy: 'test-actor' } }
+      flags: overrides.flags ?? { 'foundryvtt-swse': { builtBy: 'test-actor', attunedBy: 'test-actor' } }
     };
   }
   function targetActorWith(items) { return { id: 'target-actor', type: 'character', system: { species: 'Human', size: 'Medium' }, flags: {}, items: makeItemsCollection(items) }; }
@@ -1553,7 +1553,7 @@ ok('Force stacking + conditional-crystal cross-type matrix (A-H): Heart/Hurikane
         derived: { bab: 7 },
         hp: { max: 50, value: 50 }
       },
-      flags: { swse: {} },
+      flags: { 'foundryvtt-swse': {} },
       getRollData: () => ({})
     };
   }
@@ -1606,7 +1606,7 @@ ok('Force stacking + conditional-crystal cross-type matrix (A-H): Heart/Hurikane
 
     // Grapple-state attack penalty case, separately (needs an actor with a
     // grapple-state effect, not an extraOptions field).
-    const grabbedEffect = { flags: { swse: { grappleState: { state: 'grabbed', sourceId: 'attacker-x' } } } };
+    const grabbedEffect = { flags: { 'foundryvtt-swse': { grappleState: { state: 'grabbed', sourceId: 'attacker-x' } } } };
     const grabbedAttacker = makeLiveAttacker('Narration-Grappled', [grabbedEffect]); ownAndReady(grabbedAttacker, weapon);
     const grabbedRollOptions = { suppressChat: true, targetContext: { mode: 'none' } };
     capturedAttackFormula = null;

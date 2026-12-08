@@ -59,13 +59,13 @@ export class BeastSubtypeAdapter extends ProgressionSubtypeAdapter {
     // Phase 2.7: Seed Beast session from actor or template
     // Detect Beast profile and set up Beast-specific context
 
-    const hasBeastData = !!actor?.flags?.swse?.beastData;
+    const hasBeastData = !!actor?.flags?.['foundryvtt-swse']?.beastData;
     const isBeastProfile = session?.nonheroicContext?.isBeast === true;
 
     if (hasBeastData || isBeastProfile) {
       session.beastContext = {
         isBeast: true,
-        beastData: actor?.flags?.swse?.beastData || {},
+        beastData: actor?.flags?.['foundryvtt-swse']?.beastData || {},
         intelligence: actor?.system?.abilities?.int?.base || 1,
         profile: 'beast',
       };

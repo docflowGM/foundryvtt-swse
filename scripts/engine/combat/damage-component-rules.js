@@ -166,10 +166,10 @@ function componentSources({ weapon = null, workflowContext = null, options = {} 
     system.damage?.typedComponents,
     system.damage?.bonusComponents,
     system.damage?.extraComponents,
-    weapon?.flags?.swse?.damageComponents,
-    weapon?.flags?.swse?.damage?.components,
-    weapon?.flags?.swse?.typedDamageComponents,
-    weapon?.flags?.swse?.bonusDamageComponents
+    weapon?.flags?.['foundryvtt-swse']?.damageComponents,
+    weapon?.flags?.['foundryvtt-swse']?.damage?.components,
+    weapon?.flags?.['foundryvtt-swse']?.typedDamageComponents,
+    weapon?.flags?.['foundryvtt-swse']?.bonusDamageComponents
   ];
 }
 

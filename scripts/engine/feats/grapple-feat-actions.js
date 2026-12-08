@@ -1,3 +1,4 @@
+import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SWSEGrappling } from "/systems/foundryvtt-swse/scripts/combat/systems/grappling-system.js";
 import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-engine.js";
 import { rollAttack } from "/systems/foundryvtt-swse/scripts/combat/rolls/attacks.js";
@@ -6,7 +7,6 @@ import { buildVirtualUnarmedWeapon } from "/systems/foundryvtt-swse/scripts/engi
 import { buildDamagePacket } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { DamageSystem } from "/systems/foundryvtt-swse/scripts/combat/damage-system.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
-import { createChatMessage } from "/systems/foundryvtt-swse/scripts/core/document-api-v13.js";
 import { normalizeFeatName, actorHasFeat, actorGrappleRules, findGrappleRule } from "/systems/foundryvtt-swse/scripts/engine/feats/grapple-rules-reader.js";
 
 function actorHasGrappleCapability(actor, type, fallbackFeatName, predicate = null) {
@@ -63,8 +63,8 @@ function hasSuccessfulGrab(result) {
 }
 
 async function postGrappleFeatDamageMessage({ actor, title, body, rolls = [], flags = {} } = {}) {
-  return createChatMessage({
-    speaker: ChatMessage.getSpeaker?.({ actor }) ?? { alias: actor?.name ?? 'Actor' },
+  return SWSEChat.postHTML({
+    actor,
     content: `<section class="swse-chat-card swse-grapple-feat-card"><header class="swse-chat-card__header"><strong>${title}</strong></header><div class="swse-chat-card__body">${body}</div></section>`,
     rolls: rolls.filter(Boolean),
     flags: { 'foundryvtt-swse': { grappleFeatAction: true, ...flags } }

@@ -5,8 +5,9 @@ import { GameOpponentProfileService } from '../../game-opponent-profile-service.
 import { HolonetSocketService } from '/systems/foundryvtt-swse/scripts/holonet/subsystems/holonet-socket-service.js';
 import { buildDejarikBoard, defaultStartingSpaces } from './dejarik-board.js';
 import { DEJARIK_PIECES, defaultDejarikTeam, getDejarikPiece } from './dejarik-pieces.js';
-import { canAttackPiece, canMovePiece, dejarikRulesModeLabel, legalAttackTargets, legalMoveSpaceIds, normalizeDejarikRulesMode, resolveDejarikAttack, winnerSeatId } from './dejarik-rules.js';
-import { DejarikAi } from './dejarik-ai.js';
+import { canAttackPiece, canMovePiece, dejarikRulesModeLabel, legalAttackTargets, legalMoveSpaceIds, normalizeDejarikRulesMode, resolveDejarikAttack, winnerSeatId, dejarikOutcome } from './dejarik-rules.js';
+import { DejarikAi, chooseDejarikAiTeam } from './dejarik-ai.js';
+import { buildGameAiProfile } from '../../ai/game-ai-profile-service.js';
 
 function clone(value) { if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value); return JSON.parse(JSON.stringify(value ?? null)); }
 function randomId(prefix = 'dej') { return `${prefix}_${globalThis.foundry?.utils?.randomID?.(8) || Math.random().toString(36).slice(2, 10)}`; }
@@ -87,6 +88,38 @@ function buildDraftState(session = {}, rulesMode = requestedDejarikRulesMode(ses
   };
 }
 
+// DJ-RD-007 (owner-approved 2026-11-29): in Skirmish PvP each human drafts and deploys their OWN team; nobody is handed a randomly built one.
+// Classic (random 4/4 split) and solo-vs-AI keep their own flows.
+function isSkirmishPvp(session = {}, state = {}) {
+  if (normalizeDejarikRulesMode(state.rulesMode) === 'classic-holochess') return false;
+  const seats = playableSeats(session.seats).slice(0, 2);
+  return seats.length === 2 && seats.every(seat => !isAutomatedSeat(seat));
+}
+function pvpSelection(state, seatId) { return Array.isArray(state.draft?.selectionsBySeat?.[seatId]) ? state.draft.selectionsBySeat[seatId] : []; }
+
+function deployPvpTeam(session, state, seat, selected) {
+  const order = getOrder(session).slice(0, 2);
+  state.draft.readySeatIds = Array.isArray(state.draft.readySeatIds) ? state.draft.readySeatIds : [];
+  if (state.draft.readySeatIds.includes(seat.seatId)) return { ok: true }; // a duplicate deploy is idempotent
+  state.draft.readySeatIds.push(seat.seatId);
+  if (!order.every(id => state.draft.readySeatIds.includes(id))) {
+    state.message = `${seatLabel(session, seat.seatId)} has locked in a team. Waiting for ${seatLabel(session, order.find(id => id !== seat.seatId))}.`;
+    pushEvent(session, state, 'draft-ready', seat.seatId, state.message, { tone: 'setup' });
+    return { ok: true };
+  }
+  const pieces = {};
+  order.forEach((seatId, side) => {
+    const spaces = defaultStartingSpaces(side === 0 ? 'alpha' : 'beta');
+    pvpSelection(state, seatId).forEach((pieceId, index) => { const piece = buildPiece(pieceId, seatId, spaces[index]); pieces[piece.id] = piece; });
+  });
+  state.pieces = pieces;
+  state.draft = { ...state.draft, deployedMonsterIdsBySeat: Object.fromEntries(order.map(id => [id, pvpSelection(state, id)])), deployedAt: now() };
+  state.phase = 'playing'; state.statusLabel = 'PLAYING'; state.activeSeatId = order[0]; state.initiativeSeatId = order[0];
+  state.message = `Both players have deployed their own teams. ${seatLabel(session, order[0])} activates first.`;
+  pushEvent(session, state, 'draft-deployed', order[0], state.message, { tone: 'setup' });
+  return { ok: true };
+}
+
 function deployDraftTeam(session = {}, state = {}, seat = {}, selectedMonsterIds = []) {
   if (state.phase !== 'draft') return { ok: false, error: 'This Dejarik board is not in the draft phase.' };
   const order = getOrder(session).slice(0, 2);
@@ -94,10 +127,16 @@ function deployDraftTeam(session = {}, state = {}, seat = {}, selectedMonsterIds
   const allowed = allowedDejarikMonsterIds(session, state);
   const selected = normalizeMonsterSelection(selectedMonsterIds, allowed);
   if (selected.length !== 4) return { ok: false, error: 'Select exactly four Dejarik holomonsters before deploying.' };
+  if (isSkirmishPvp(session, state)) return deployPvpTeam(session, state, seat, selected);
   const playerSeatId = seat.seatId;
   const aiSeatId = order.find(id => id !== playerSeatId) || state.draft?.aiSeatId || null;
   if (!aiSeatId) return { ok: false, error: 'No opposing Dejarik seat is available.' };
-  const aiTeam = randomDejarikTeam(allowed, selected);
+  const aiSeat = findSeat(session, aiSeatId);
+  // Solo Skirmish: an automated opponent builds a plausible, legal team against the player's visible one (DJ-RD-007). A human second seat is
+  // unchanged here (the PvP draft is a separate change), as is Classic.
+  const aiTeam = isAutomatedSeat(aiSeat) && state.rulesMode !== 'classic-holochess'
+    ? chooseDejarikAiTeam({ allowed, avoid: selected, opponentTeam: selected, difficulty: buildGameAiProfile(aiSeat.aiProfile || aiSeat.aiDifficulty || 'medium', { personality: 'methodical' }).difficulty })
+    : randomDejarikTeam(allowed, selected);
   if (aiTeam.length !== 4) return { ok: false, error: 'The Dejarik AI could not assemble a four-monster team.' };
   const pieces = {};
   const playerSpaces = defaultStartingSpaces('alpha');
@@ -169,18 +208,64 @@ function nextSeatId(session, state, fromSeatId) {
   return order[(index + 1) % order.length] || order[0];
 }
 
+// DJ-RD-009 (owner-approved house rules, 2026-11-29): threefold repetition, a draw after 20 consecutive turns without damage or elimination, and a
+// 100-turn hard safety limit. A "turn" is one player's turn (every move, attack or end-turn passes the turn once).
+export const DEJARIK_NO_PROGRESS_LIMIT = 20;
+export const DEJARIK_TURN_LIMIT = 100;
+export const DEJARIK_REPETITION_LIMIT = 3;
+
+function finishDrawn(session, state, reason) {
+  state.phase = 'complete';
+  state.statusLabel = 'GAME COMPLETE';
+  state.winnerSeatId = null;
+  state.outcome = { status: 'draw', winnerSeatId: null, reason };
+  state.activeSeatId = null;
+  state.message = `Dejarik ends in a draw: ${reason}`;
+  pushEvent(session, state, 'match-drawn', null, state.message, { tone: 'warn' });
+  return state;
+}
+
+function positionKey(state, nextSeatId) {
+  const pieces = Object.values(state.pieces || {}).map(piece => `${piece.id}:${piece.spaceId}:${piece.defeated ? 'x' : Number(piece.hp || 0)}`).sort().join('|');
+  return `${nextSeatId}#${pieces}`;
+}
+
+// Returns a draw reason when a house-rule limit is reached after the turn that just ended, otherwise null. Mutates only the progress counters.
+function trackTurnProgress(state, nextSeatId) {
+  const hpTotal = Object.values(state.pieces || {}).reduce((sum, piece) => sum + (piece.defeated ? 0 : Math.max(0, Number(piece.hp || 0))), 0);
+  const alive = Object.values(state.pieces || {}).filter(piece => !piece.defeated && Number(piece.hp || 0) > 0).length;
+  const progressed = state.lastHpTotal !== undefined && (hpTotal !== state.lastHpTotal || alive !== state.lastAliveCount);
+  state.lastHpTotal = hpTotal; state.lastAliveCount = alive;
+  state.turnCount = Number(state.turnCount || 0) + 1;
+  state.noProgressTurns = progressed ? 0 : Number(state.noProgressTurns || 0) + 1;
+  state.positionCounts ??= {};
+  const key = positionKey(state, nextSeatId);
+  state.positionCounts[key] = Number(state.positionCounts[key] || 0) + 1;
+  if (progressed) state.positionCounts = { [key]: 1 }; // positions before a capture/damage can never recur, so the table restarts
+  if (state.positionCounts[key] >= DEJARIK_REPETITION_LIMIT) return 'the same position occurred three times.';
+  if (state.noProgressTurns >= DEJARIK_NO_PROGRESS_LIMIT) return `${DEJARIK_NO_PROGRESS_LIMIT} turns passed without damage or an elimination.`;
+  if (state.turnCount >= DEJARIK_TURN_LIMIT) return `the ${DEJARIK_TURN_LIMIT}-turn limit was reached.`;
+  return null;
+}
+
 function endTurn(session, state, fromSeatId) {
+  const outcome = dejarikOutcome(state);
+  if (outcome.status === 'draw') return finishDrawn(session, state, 'both teams were eliminated.');
   const winner = winnerSeatId(state);
   if (winner) {
     state.phase = 'complete';
     state.statusLabel = 'GAME COMPLETE';
     state.winnerSeatId = winner;
+    state.outcome = { status: 'win', winnerSeatId: winner, reason: outcome.reason };
     state.activeSeatId = null;
     state.message = `${seatLabel(session, winner)} wins Dejarik.`;
     pushEvent(session, state, 'match-won', winner, state.message, { tone: 'success' });
     return state;
   }
-  state.activeSeatId = nextSeatId(session, state, fromSeatId);
+  const nextSeat = nextSeatId(session, state, fromSeatId);
+  const limitReached = trackTurnProgress(state, nextSeat);
+  if (limitReached) return finishDrawn(session, state, limitReached);
+  state.activeSeatId = nextSeat;
   state.message = `${seatLabel(session, state.activeSeatId)} activates a holomonster.`;
   return state;
 }
@@ -193,11 +278,15 @@ function applyDraftAction(session, state, seat, action, payload = {}) {
   if (state.phase !== 'draft') {
     return { ok: false, error: state.phase === 'playing' ? 'The Dejarik draft is closed; the match is in play.' : 'This Dejarik match is not in the draft phase.' };
   }
-  if (state.draft?.playerSeatId && state.draft.playerSeatId !== seat.seatId) return { ok: false, error: 'Only the drafting seat can choose Dejarik holomonsters.' };
+  const pvp = isSkirmishPvp(session, state);
+  if (pvp && !getOrder(session).slice(0, 2).includes(seat.seatId)) return { ok: false, error: 'Only a board participant can draft Dejarik holomonsters.' };
+  if (!pvp && state.draft?.playerSeatId && state.draft.playerSeatId !== seat.seatId) return { ok: false, error: 'Only the drafting seat can choose Dejarik holomonsters.' };
+  if (pvp && (state.draft?.readySeatIds || []).includes(seat.seatId) && action !== 'deploy-team') return { ok: false, error: 'Your team is already locked in.' };
   const allowed = allowedDejarikMonsterIds(session, state);
-  const current = normalizeMonsterSelection(state.draft?.selectedMonsterIds || [], allowed);
+  const current = normalizeMonsterSelection(pvp ? pvpSelection(state, seat.seatId) : (state.draft?.selectedMonsterIds || []), allowed);
+  const store = (ids) => { if (pvp) { state.draft.selectionsBySeat = { ...(state.draft.selectionsBySeat || {}), [seat.seatId]: ids }; } state.draft.selectedMonsterIds = ids; };
   if (action === 'clear-draft') {
-    state.draft.selectedMonsterIds = [];
+    store([]);
     state.message = 'Draft cleared. Choose four holomonsters to deploy to the Dejarik board.';
     return { ok: true };
   }
@@ -205,12 +294,12 @@ function applyDraftAction(session, state, seat, action, payload = {}) {
     const monsterId = String(payload.monsterId || '').trim();
     if (!allowed.includes(monsterId)) return { ok: false, error: 'That holomonster is not available for this table.' };
     if (current.includes(monsterId)) {
-      state.draft.selectedMonsterIds = current.filter(id => id !== monsterId);
+      store(current.filter(id => id !== monsterId));
     } else {
       if (current.length >= (state.draft?.requiredCount || 4)) return { ok: false, error: 'Four holomonsters are already selected; remove one first.' };
-      state.draft.selectedMonsterIds = [...current, monsterId];
+      store([...current, monsterId]);
     }
-    const n = state.draft.selectedMonsterIds.length;
+    const n = (pvp ? pvpSelection(state, seat.seatId) : state.draft.selectedMonsterIds).length;
     state.message = n >= 4 ? 'Ready to deploy.' : `${n}/4 holomonsters selected.`;
     return { ok: true };
   }
@@ -219,6 +308,14 @@ function applyDraftAction(session, state, seat, action, payload = {}) {
 
 function applyAction(session, state, seat, action, payload = {}) {
   if (state.phase !== 'playing') return { ok: false, error: 'This Dejarik match is not in play.' };
+  if (action === 'surrender') { // DJ-RD-009: either player may surrender at any time during play; the other player wins
+    const winner = getOrder(session).find(seatId => seatId !== seat.seatId) || null;
+    state.phase = 'complete'; state.statusLabel = 'GAME COMPLETE'; state.winnerSeatId = winner; state.activeSeatId = null;
+    state.outcome = { status: 'win', winnerSeatId: winner, reason: 'Surrender' };
+    state.message = `${seatLabel(session, seat.seatId)} surrenders. ${winner ? seatLabel(session, winner) : 'The opponent'} wins Dejarik.`;
+    pushEvent(session, state, 'match-surrendered', seat.seatId, state.message, { tone: 'warn' });
+    return { ok: true };
+  }
   if (state.activeSeatId !== seat.seatId) return { ok: false, error: 'It is not this seat\'s Dejarik turn.' };
   if (action === 'end-turn') { endTurn(session, state, seat.seatId); return { ok: true }; }
   const piece = state.pieces?.[String(payload.pieceId || '')];
@@ -271,7 +368,15 @@ async function processAi(session, state) {
     if (!isAutomatedSeat(seat)) break;
     const choice = DejarikAi.chooseAction({ session, state, seat, aiProfile: seat.aiProfile || seat.aiDifficulty || 'medium' });
     if (choice?.gmControlled) break;
-    applyAction(session, state, seat, choice.type, choice);
+    const result = applyAction(session, state, seat, choice.type, choice);
+    if (!result?.ok) {
+      // A rejected action mutates nothing, so resubmitting it would only burn the guard and stall the table. Use the AI's own
+      // existing no-action response (end-turn) once, record a GM-only diagnostic, and stop if even that is refused.
+      pushEvent(session, state, 'ai-fallback', seat.seatId, `Automated ${choice?.type || 'action'} rejected (${result?.error || 'illegal'}); ending the turn instead.`, { gmOnly: true, tone: 'warn' });
+      if (choice?.type === 'end-turn') break;
+      const fallback = applyAction(session, state, seat, 'end-turn', {});
+      if (!fallback?.ok) break;
+    }
   }
   return { session, state };
 }

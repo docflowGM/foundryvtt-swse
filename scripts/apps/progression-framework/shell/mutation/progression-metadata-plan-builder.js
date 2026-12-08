@@ -168,8 +168,8 @@ export class ProgressionMetadataPlanBuilder {
     const completedAt = new Date().toISOString();
 
     if (sessionState.mode === 'levelup' && levelUpManifest) {
-      set['flags.swse.levelUpEntitlementManifest'] = levelUpManifest;
-      set['flags.swse.levelUpFinalizationReceipt'] = buildLevelUpFinalizationReceipt(levelUpManifest, sessionState.progressionSession);
+      set['flags.foundryvtt-swse.levelUpEntitlementManifest'] = levelUpManifest;
+      set['flags.foundryvtt-swse.levelUpFinalizationReceipt'] = buildLevelUpFinalizationReceipt(levelUpManifest, sessionState.progressionSession);
     }
 
     const hpGainHistory = buildHpGainHistory(actor, sessionState);

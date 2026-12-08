@@ -14,7 +14,7 @@ const { resolveDamageDisposition } = await import('../scripts/engine/combat/dama
 
 const GM = { isGM: true, id: 'gm1' }, PLAYER = { isGM: false, id: 'p1' };
 function sceneStub() {
-  const scene = { id: 's1', grid: { size: 100 }, flags: { swse: {} }, async update(d) { for (const [k, v] of Object.entries(d)) { const parts = k.split('.'); let o = scene; for (const q of parts.slice(0, -1)) o = (o[q] ??= {}); const last = parts.at(-1); if (last.startsWith('-=')) delete o[last.slice(2)]; else o[last.replace(/^==/, '')] = structuredClone(v); } } };
+  const scene = { id: 's1', grid: { size: 100 }, flags: { 'foundryvtt-swse': {} }, async update(d) { for (const [k, v] of Object.entries(d)) { const parts = k.split('.'); let o = scene; for (const q of parts.slice(0, -1)) o = (o[q] ??= {}); const last = parts.at(-1); if (last.startsWith('-=')) delete o[last.slice(2)]; else o[last.replace(/^==/, '')] = structuredClone(v); } } };
   globalThis.canvas.scene = scene; return scene;
 }
 const ship = (id, x, y, w = 1, h = 1) => ({ id, type: 'vehicle', name: id, effects: [], getActiveTokens: () => [{ document: { x, y, width: w, height: h, parent: { id: 's1' } } }] });
@@ -96,8 +96,8 @@ test('TURN: a ship that starts its turn in an ACTIVE field is interdicted once f
     assert.equal(svc.isHyperdriveInterdicted(inside), true);
     assert.deepEqual((await svc.applyAtTurnStart({ actor: inside, scene, combat })).skipped, [created.field.id], 'idempotent for the same field + round + turn');
     assert.equal(inside.effects.length, 1);
-    assert.equal(effects[0].flags.swse.effectIntent.duration, 'until-end-next-turn');
-    assert.equal(effects[0].flags.swse.effectLifecycle?.turnOwnerActorId ?? effects[0].flags.swse.lifecycle?.turnOwnerActorId ?? 'inside', 'inside');
+    assert.equal(effects[0].flags['foundryvtt-swse'].effectIntent.duration, 'until-end-next-turn');
+    assert.equal(effects[0].flags['foundryvtt-swse'].effectLifecycle?.turnOwnerActorId ?? effects[0].flags['foundryvtt-swse'].lifecycle?.turnOwnerActorId ?? 'inside', 'inside');
     assert.deepEqual((await svc.applyAtTurnStart({ actor: outside, scene, combat })).applied, []);
     assert.deepEqual((await svc.applyAtTurnStart({ actor: character, scene, combat })).applied, [], 'only starships');
     assert.equal(svc.isHyperdriveInterdicted(outside), false);
@@ -112,7 +112,7 @@ test('TURN: a ship that starts its turn in an ACTIVE field is interdicted once f
     assert.equal(svc.readFields(scene).length, 0);
     assert.equal((await svc.removeField({ scene, fieldId: 'gone', user: GM })).reason, FIELD_REASONS.NOT_FOUND);
     // a tampered scene flag entry is ignored, not trusted
-    scene.flags.swse[INTERDICTION_FLAG] = { x: { id: 'x', active: true, area: { col: 'a' } } };
+    scene.flags['foundryvtt-swse'][INTERDICTION_FLAG] = { x: { id: 'x', active: true, area: { col: 'a' } } };
     assert.equal(svc.readFields(scene).length, 0);
   } finally { ActorEngine.createActiveEffects = realCreate; }
 });

@@ -1,6 +1,6 @@
 /**
  * full-attack-message-state.js — the single authority for reading and
- * writing a combined Full Attack chat card's `flags.swse` state (Phase 5
+ * writing a combined Full Attack chat card's `flags.foundryvtt-swse` state (Phase 5
  * rolling-system alignment).
  *
  * This is a "narrowly scoped attack-message state service" (per the Phase 5
@@ -91,13 +91,13 @@ export function buildInitialAttackEntry({
  * normalizing a legacy Phase 4 (`full-attack-v1`, flat per-attack shape
  * with no `revisions[]`) message in memory only — never writes anything
  * back for a legacy message. Old, genuinely unsupported messages (no
- * `flags.swse.fullAttack`) return `null`.
+ * `flags.foundryvtt-swse.fullAttack`) return `null`.
  *
  * @param {ChatMessage} message
  * @returns {Array<Object>|null}
  */
 export function readAttacksArray(message) {
-  const flags = message?.flags?.swse ?? {};
+  const flags = message?.flags?.['foundryvtt-swse'] ?? {};
   if (flags.fullAttack !== true) return null;
   const attacks = Array.isArray(flags.attacks) ? flags.attacks : [];
   return attacks.map(entry => normalizeAttackEntry(entry));
@@ -217,7 +217,7 @@ export async function appendRevision(message, attackInstanceId, expectedRevision
   const updatedEntry = { ...entry, activeRevision: newRevisionNumber, revisions: updatedRevisions };
   const updatedAttacks = attacks.map((a, i) => (i === index ? updatedEntry : a));
 
-  const updatePayload = { 'flags.swse.attacks': updatedAttacks };
+  const updatePayload = { 'flags.foundryvtt-swse.attacks': updatedAttacks };
   if (typeof renderOptions.content === 'string') updatePayload.content = renderOptions.content;
   await message.update(updatePayload);
 
@@ -252,6 +252,6 @@ export async function recordDamageApplication(message, attackInstanceId, receipt
   const receipts = Array.isArray(entry.damageApplications) ? entry.damageApplications : [];
   const updatedEntry = { ...entry, damageApplications: [...receipts, receipt] };
   const updatedAttacks = attacks.map((a, i) => (i === index ? updatedEntry : a));
-  await message.update({ 'flags.swse.attacks': updatedAttacks });
+  await message.update({ 'flags.foundryvtt-swse.attacks': updatedAttacks });
   return { ok: true };
 }

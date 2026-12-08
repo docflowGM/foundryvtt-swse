@@ -15,7 +15,7 @@ const trees=[{id:'influence',name:'Influence'},
  {id:'military-tactics',name:'Military Tactics'},{id:'scoundrel',name:'Misfortune'}];
 const treeDB={isBuilt:true,all:()=>trees,getTreeIdsForTalentId:id=>
  ({influence1:['influence'],military1:['military-tactics'],scoundrel1:['scoundrel']})[id]||[]};
-const actor=(items,sharedTalents=[])=>({items,flags:{swse:{classFeatures:{officer:{sharedTalents}}}}});
+const actor=(items,sharedTalents=[])=>({items,flags:{'foundryvtt-swse':{classFeatures:{officer:{sharedTalents}}}}});
 
 test('only canonically-owned, source-resolved talents in published eligible trees are offered',()=>{
   const options=eligibleOfficerShareTalents(actor([
@@ -31,7 +31,7 @@ test('borrowed or temporary talents never qualify for permanent Share Talent sel
  const borrowed={
    ...owned('influence1'),
    system:{sourceType:'officer-share-talent',temporary:true},
-   flags:{...owned('influence1').flags,swse:{officerSharedTalent:{
+   flags:{...owned('influence1').flags,'foundryvtt-swse':{officerSharedTalent:{
      sourceOfficerId:'other',talentId:'influence1',encounterId:'combat',
    }}},
  };
@@ -39,7 +39,7 @@ test('borrowed or temporary talents never qualify for permanent Share Talent sel
    borrowed,
    {...owned('influence1'),system:{temporary:true}},
    {...owned('influence1'),system:{sourceType:'officer-share-talent'}},
-   {...owned('influence1'),flags:{...owned('influence1').flags,swse:{officerSharedTalent:{temporary:true}}}},
+   {...owned('influence1'),flags:{...owned('influence1').flags,'foundryvtt-swse':{officerSharedTalent:{temporary:true}}}},
  ]) {
    assert.deepEqual(eligibleOfficerShareTalents(actor([altered]),talentDB,treeDB),[]);
    assert.equal(resolveOfficerShareTalentChoice({

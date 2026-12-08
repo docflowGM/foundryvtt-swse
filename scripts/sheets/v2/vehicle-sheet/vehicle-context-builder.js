@@ -6,6 +6,8 @@
  * Templates receive pre-shaped objects rather than raw actor/system data.
  */
 
+import { ActionEconomyPersistence } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js";
+import { describeCrewAction, describeActionBudget } from "/systems/foundryvtt-swse/scripts/engine/crew/vehicle-crew-action-catalog.js";
 import { PanelContextBuilder } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PanelContextBuilder.js";
 import { getEffectiveVehicleDerived } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-published-derived.js";
 import { getVehicleRuntimeProjection, classifyVehicleActorRuntime } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-runtime-contract.js";
@@ -16,7 +18,8 @@ import { buildVehiclePublicationViewModel, buildPublishedCrewSummary, describeSh
 import { getStationSkillActions } from "/systems/foundryvtt-swse/scripts/sheets/v2/vehicle-sheet/crew-skill-router.js";
 import { resolveVehicleCrewStations } from "/systems/foundryvtt-swse/scripts/actors/vehicle/crew-resolver.js";
 import { countGunnerRoleWeapons } from "/systems/foundryvtt-swse/scripts/actors/vehicle/gunner-positions.js";
-import { resolveWeaponOperatorStation } from "/systems/foundryvtt-swse/scripts/actors/vehicle/weapon-station-mapping.js";
+import { resolveWeaponOperatorStation, stationCanOperateMount } from "/systems/foundryvtt-swse/scripts/actors/vehicle/weapon-station-mapping.js";
+import { sealedOperatorRoleForWeapon } from "/systems/foundryvtt-swse/scripts/actors/vehicle/sealed-operator-role.js";
 
 
 
@@ -338,7 +341,7 @@ function buildVehicleTypeFlags(system = {}) {
 }
 
 function buildVehicleResourceStrip(actor, panels, typeFlags, parsedCargo) {
-  const printed=actor?.flags?.swse?.universalVehicleSource?.source;
+  const printed=actor?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source;
   const canonicalSR = printed?.recordType === 'vehicle-source-entry' ? describeShield(
     getVehicleRuntimeProjection(actor).published, actor?.system?.shields) : null;
   const unknownPublishedSR = canonicalSR ? canonicalSR.max === null && canonicalSR.state !== 'explicit-zero' : false;
@@ -357,7 +360,7 @@ function buildVehicleResourceStrip(actor, panels, typeFlags, parsedCargo) {
       { key: 'hull', label: 'Hull', value: `${hp.value ?? 0} / ${hp.max ?? 0}`, bar: hpPercent, tone: hpPercent <= 25 ? 'critical' : hpPercent <= 50 ? 'warning' : 'normal' },
       { key: 'sr', label: 'SR', value: unknownPublishedSR ? 'Unknown' : canonicalSR?.state === 'explicit-zero' ? '0 (printed)' : (canonicalSR ? `${canonicalSR.current} / ${canonicalSR.max}` : srMax ? `${srValue} / ${srMax}` : shieldState.hasShield ? 'Source Needed' : '0'), bar: unknownPublishedSR ? 0 : srMax ? Math.round((srValue / srMax) * 100) : 0, tone: unknownPublishedSR ? 'warning' : srMax ? (srValue <= 0 ? 'neutral' : 'normal') : shieldState.hasShield ? 'warning' : 'neutral' },
       { key: 'ep', label: 'Power', value: ep ? `${ep.available} / ${ep.budget}` : 'Not active', bar: ep ? Math.min(100, Math.max(0, 100 - safeNumber(ep.percentAllocated, 0))) : 0, tone: ep?.overAllocated ? 'critical' : ep ? 'normal' : 'neutral', badge: ep?.enabled === false ? 'RULE OFF' : null },
-      { key: 'crew', label: 'Crew', value: `${crew.filledSlots ?? 0} / ${crew.totalSlots ?? '?'}`, bar: crew.totalSlots ? Math.round(((crew.filledSlots ?? 0) / crew.totalSlots) * 100) : 0, tone: crew.filledSlots ? 'normal' : 'warning' },
+      { key: 'crew', label: 'Crew', value: `${crew.filledSlots ?? 0} staffed · ${crew.totalSlots ?? '?'} crew`, bar: null, tone: crew.filledSlots ? 'normal' : 'warning' },
       { key: 'cargo', label: typeFlags.labels.cargo, value: parsedCargo?.known ? parsedCargo.display : (parsedCargo?.raw ? parsedCargo.display : SOURCE_UNKNOWN), bar: Math.max(0, Math.min(100, safeNumber(cargo.percentUsed, 0))), tone: cargo.state === 'over' ? 'critical' : cargo.state === 'near' ? 'warning' : 'normal' },
       { key: 'condition', label: 'Condition', value: condition.label || 'Operational', bar: null, tone: condition.severity || 'normal' }
     ].map((entry) => {
@@ -645,6 +648,7 @@ export function buildVehicleWeaponMountPanel(actor) {
       crewRole: vehicleMount.crewRole || 'gunner',
       operatorStation: vehicleMount.operatorStation || null
     }, mounts.length, 'item'));
+    mounts[mounts.length - 1].certifiedOperatorRole = sealedOperatorRoleForWeapon(actor, weapon);
   }
 
   if (Array.isArray(system.weapons)) {
@@ -672,8 +676,10 @@ export function buildVehicleWeaponMountPanel(actor) {
     const resolution = resolveWeaponOperatorStation({
       stations,
       role: mount.crewRole || 'gunner',
-      explicitStationKey: mount.explicitOperatorStation || null
+      explicitStationKey: mount.explicitOperatorStation || null,
+      certifiedOperatorRole: mount.certifiedOperatorRole
     });
+    mount.operatorForbidden = resolution.source === 'forbidden';
     mount.operatorStationKey = resolution.stationKey;
     mount.operatorSource = resolution.source;
     mount.operatorReason = resolution.reason || null;
@@ -688,13 +694,20 @@ export function buildVehicleWeaponMountPanel(actor) {
     const stationLabel = stations.find((st) => st.storageKey === resolution.stationKey)?.label ?? null;
     mount.operatorStationLabel = stationLabel;
     mount.operatorOccupantName = occupantName || null;
-    mount.operatorStatus = mount.operatorBroken ? 'broken' : mount.operatorAmbiguous ? 'ambiguous' : mount.operatorUnmapped ? 'unmapped'
+    mount.operatorStatus = mount.operatorForbidden ? 'forbidden' : mount.operatorBroken ? 'broken' : mount.operatorAmbiguous ? 'ambiguous' : mount.operatorUnmapped ? 'unmapped'
       : occupantName ? 'assigned' : 'abstract-crew';
     mount.gunner = occupantName || (stationLabel ? `${stationLabel} (abstract crew)` : null);
+    // UI-06: read-only readiness from facts ALREADY resolved above. It never claims the weapon can fire: ammunition, certification,
+    // range and target checks run in the attack preflight when Fire is pressed (that authority is unchanged).
+    mount.readiness = mount.operatorForbidden ? { state: 'blocked', label: 'Station not allowed', reason: resolution.reason }
+      : mount.operatorBroken ? { state: 'blocked', label: 'Crew reference invalid', reason: 'The mapped station no longer exists. Pick a station for this weapon.' }
+      : (mount.operatorAmbiguous || mount.operatorUnmapped) ? { state: 'needs-station', label: 'Needs a station', reason: 'Choose which station operates this weapon.' }
+      : occupantName ? { state: 'staffed', label: `Operator: ${occupantName}`, reason: 'Ammunition, range and target are checked when you fire.' }
+      : { state: 'abstract', label: 'Abstract crew', reason: 'Crew Quality fires this weapon until a crew actor is assigned.' };
     // Precompute `selected` per option rather than relying on a template
     // `eq` helper (only conditionally registered elsewhere in this
     // codebase) to mark the current explicit mapping.
-    mount.stationOptions = stationOptions.map((option) => ({
+    mount.stationOptions = stationOptions.filter((option) => stationCanOperateMount(option, mount.certifiedOperatorRole)).map((option) => ({
       ...option,
       selected: option.key === mount.explicitOperatorStation
     }));
@@ -756,6 +769,20 @@ export function buildVehicleCrewSummaryPanel(actor) {
  * @param {Actor} actor
  * @returns {Object}
  */
+/** The assigned crew actor's own turn state during combat (display only); null when out of combat or unresolvable. */
+function crewActionBudget(crewRef) {
+  try {
+    const combat = globalThis.game?.combat;
+    const id = crewRef?.id ?? (typeof crewRef?.uuid === 'string' && crewRef.uuid.startsWith('Actor.') ? crewRef.uuid.slice(6) : null);
+    const crewActor = id ? globalThis.game?.actors?.get?.(id) : null;
+    if (!combat || !crewActor) return null;
+    // Only for actors actually in this combat: otherwise getTurnState would report a fresh, meaningless budget.
+    const inCombat = Array.from(combat.combatants ?? []).some((c) => c?.actorId === crewActor.id || c?.actor?.id === crewActor.id);
+    if (!inCombat) return null;
+    return describeActionBudget(ActionEconomyPersistence.getTurnState(crewActor, combat.id));
+  } catch (_err) { return null; }
+}
+
 export function buildVehicleCrewAssignmentPanel(actor) {
   const system = actor?.system ?? {};
   const weaponCount = countGunnerRoleWeapons(actor);
@@ -792,6 +819,7 @@ export function buildVehicleCrewAssignmentPanel(actor) {
       .filter((action) => action.key !== 'attack')
       .map((action) => ({
         ...action,
+        ...describeCrewAction(station.role, action.use),
         stationKey: station.key,
         disabled: false
       }));
@@ -808,6 +836,7 @@ export function buildVehicleCrewAssignmentPanel(actor) {
       dropzone: editable,
       occupantName: occupied ? safeString(crew?.name ?? crew?.uuid ?? crew?.id, 'Assigned Crew') : 'Unassigned',
       occupantId: crew?.id ?? null,
+      actionBudget: occupied ? crewActionBudget(crew) : null,
       occupantUuid: crew?.uuid ?? null,
       notes: occupied ? 'Assigned crew actor controls this station.' : 'Fallback crew quality applies until a crew actor is assigned.',
       actions
@@ -1274,7 +1303,7 @@ export function buildVehicleSheetContext(actor, rawContext, options = {}) {
     sourceKey: source.sourceEntryKey,
     book: source.book,
     page: source.page,
-    printedType: actor?.flags?.swse?.universalVehicleSource?.source?.publication?.printedTypeLine ?? '',
+    printedType: actor?.flags?.['foundryvtt-swse']?.universalVehicleSource?.source?.publication?.printedTypeLine ?? '',
     shieldStatus: shieldFact?.state === 'unknown'
       ? 'SR unknown in published source'
       : shieldFact?.state === 'explicit-zero'
@@ -1339,7 +1368,13 @@ export function buildVehicleSheetContext(actor, rawContext, options = {}) {
   const vehicleAnnotation = buildVehicleAnnotationBar(vehicleTypeFlags);
   const schemaView = buildVehicleSchemaViewModel(actor, { epTable: options.epTable ?? null, catalog: options.catalog ?? null, isGM: globalThis.game?.user?.isGM === true });
   let vehicleSystemsBrowser = null;
-  try { vehicleSystemsBrowser = buildVehicleSystemsBrowser({ actor, schema: schemaView, publication: publicationView, mountPanel: weaponMountPanel, canAct: actor?.isOwner === true || globalThis.game?.user?.isGM === true }); } catch (_err) { vehicleSystemsBrowser = null; }
+  let vehicleSystemsBrowserError = null;
+  try { vehicleSystemsBrowser = buildVehicleSystemsBrowser({ actor, schema: schemaView, publication: publicationView, mountPanel: weaponMountPanel, canAct: actor?.isOwner === true || globalThis.game?.user?.isGM === true }); } catch (err) {
+    // UI-17: a failed optional panel is distinguishable from an absent one. Logged with the vehicle id; players see a short notice, never a stack.
+    vehicleSystemsBrowser = null;
+    vehicleSystemsBrowserError = { code: 'VEHICLE_SYSTEMS_BROWSER_FAILED', message: String(err?.message ?? err) };
+    try { console.warn(`SWSE | Vehicle sheet | systems browser failed for ${actor?.id ?? 'unknown'}: ${vehicleSystemsBrowserError.message}`); } catch (_e) { /* logging must never break the sheet */ }
+  }
 
   return {
     vehicleTypeFlags,
@@ -1349,6 +1384,7 @@ export function buildVehicleSheetContext(actor, rawContext, options = {}) {
     schemaView,
     // weapons + installed systems as one browse/inspect surface (classified by the existing weapon authority and the sealed installation ledger)
     vehicleSystemsBrowser,
+    vehicleSystemsBrowserUnavailable: Boolean(vehicleSystemsBrowserError),
     vehicleResourceStrip,
     vehicleConceptTabs,
     vehicleAnnotation,

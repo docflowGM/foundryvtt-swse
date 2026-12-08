@@ -139,100 +139,8 @@ import { FULL_ATTACK_PACKAGES } from "/systems/foundryvtt-swse/scripts/combat/mu
 import { addItemEditorTrace, installItemEditorTrace, summarizeActorItems } from "/systems/foundryvtt-swse/scripts/debug/item-editor-trace.js";
 
 
-function toActionStateLabel(state, fallback = 'Available') {
-  const key = String(state || '').toLowerCase();
-  if (key === 'used' || key === 'spent' || key === 'unavailable') return 'Spent';
-  if (key === 'degraded') return 'Degraded';
-  if (key === 'readonly') return 'Read Only';
-  if (key === 'reference') return 'Reference';
-  return fallback;
-}
 
-function buildActionPips(count = 1, current = count) {
-  const max = Math.max(1, Number(count) || 1);
-  const onCount = Math.max(0, Math.min(max, Number(current) || 0));
-  return Array.from({ length: max }, (_unused, index) => ({ on: index < onCount }));
-}
 
-function buildSheetActionEconomyContext({ turnState = null, state = null, breakdown = [], enforcementMode = 'loose', active = false } = {}) {
-  const visual = state ?? {
-    full: 'available',
-    standard: 'available',
-    move: 'available',
-    swift: 'available'
-  };
-  const remaining = turnState?.remaining ?? {};
-  const reactions = turnState?.reactions ?? {};
-  const reactionMax = Math.max(1, Number(reactions.max ?? 1) || 1);
-  const reactionCurrent = active ? Math.max(0, Math.min(reactionMax, Number(reactions.current ?? reactionMax) || 0)) : reactionMax;
-  const freeStep = {
-    key: 'free',
-    label: 'Free',
-    cssClass: 'is-free is-available',
-    state: 'always',
-    stateLabel: 'Always',
-    canSpend: false,
-    infinite: true,
-    pips: [],
-    tooltip: 'Free actions are unlimited, subject to GM discretion.'
-  };
-
-  const actionSteps = [
-    { key: 'full-round', stateKey: 'full', label: 'Full-Round', fallbackAvailable: active ? ((remaining.standard ?? 1) > 0 && (remaining.move ?? 1) > 0) : true },
-    { key: 'standard', stateKey: 'standard', label: 'Standard', fallbackAvailable: active ? (remaining.standard ?? 1) > 0 : true },
-    { key: 'move', stateKey: 'move', label: 'Move', fallbackAvailable: active ? (remaining.move ?? 1) > 0 : true },
-    { key: 'swift', stateKey: 'swift', label: 'Swift', fallbackAvailable: active ? (remaining.swift ?? 1) > 0 : true }
-  ].map((step) => {
-    const stateValue = active ? (visual[step.stateKey] || (step.fallbackAvailable ? 'available' : 'used')) : 'reference';
-    const available = stateValue === 'available' || stateValue === 'degraded';
-    return {
-      key: step.key,
-      label: step.label,
-      state: stateValue,
-      cssClass: `is-${stateValue}${available ? ' is-available' : ' is-spent'}`,
-      stateLabel: active ? toActionStateLabel(stateValue) : 'Available',
-      canSpend: active && available,
-      infinite: false,
-      pips: buildActionPips(1, available ? 1 : 0),
-      tooltip: active ? `${step.label} action is ${toActionStateLabel(stateValue).toLowerCase()}.` : `${step.label} action is normally available on your turn.`
-    };
-  });
-
-  const reactionStep = {
-    key: 'reaction',
-    label: 'Reactions',
-    state: reactionCurrent > 0 ? 'available' : 'used',
-    cssClass: `is-reaction ${reactionCurrent > 0 ? 'is-available' : 'is-spent'}`,
-    stateLabel: active ? `${reactionCurrent} Left` : `${reactionMax} Left`,
-    canSpend: active && reactionCurrent > 0,
-    infinite: false,
-    pips: buildActionPips(reactionMax, reactionCurrent),
-    tooltip: active ? `${reactionCurrent} reaction(s) remaining this round.` : 'Reactions refresh on your turn.'
-  };
-
-  const summaryParts = [];
-  for (const step of actionSteps) {
-    if (!active || step.canSpend) summaryParts.push(step.label.replace('-Round', ''));
-  }
-  summaryParts.push('Free');
-  if (!active || reactionCurrent > 0) summaryParts.push(`RX ${reactionCurrent}`);
-
-  return {
-    active,
-    state: visual,
-    turnState,
-    breakdown: Array.isArray(breakdown) ? breakdown : [],
-    enforcementMode,
-    enforcementModeLabel: String(enforcementMode || 'loose').toUpperCase(),
-    steps: [...actionSteps, freeStep, reactionStep],
-    summary: summaryParts.length ? summaryParts.join(' · ') : 'No actions remaining',
-    canUndo: active && Array.isArray(turnState?.history) && turnState.history.length > 0,
-    canReset: active,
-    reactionCurrent,
-    reactionMax,
-    readOnlyReason: active ? '' : 'Reference mode: add this actor to the current combat tracker to spend actions.'
-  };
-}
 
 function buildCombatStatusViewModel(actor, { canEdit = true } = {}) {
   const status = CombatStatusResolver.getStatus(actor);
@@ -346,7 +254,7 @@ function isDroidActorLikeForCombat(actor) {
 // unarmed authority (scripts/items/weapon-branch-resolver.js). alwaysArmed
 // stays a local, distinct flag (an auto-equip behavior, not a classification).
 function isNaturalWeaponItemForCombat(item) {
-  if (item?.flags?.swse?.alwaysArmed === true) return true;
+  if (item?.flags?.['foundryvtt-swse']?.alwaysArmed === true) return true;
   return canonicalIsNaturalWeaponOnly(item);
 }
 
@@ -354,7 +262,7 @@ function isAutoEquippedNaturalWeaponForCombat(item, truthy = null) {
   const readTruthy = typeof truthy === 'function'
     ? truthy
     : (value) => value === true || Number(value) === 1 || ['true', '1', 'yes', 'equipped', 'natural'].includes(String(value ?? '').toLowerCase());
-  const swseFlags = item?.flags?.swse ?? {};
+  const swseFlags = item?.flags?.['foundryvtt-swse'] ?? {};
   return isNaturalWeaponItemForCombat(item)
     && (readTruthy(swseFlags.autoEquipped) || swseFlags.alwaysArmed === true);
 }
@@ -374,7 +282,7 @@ function isIntegratedDroidAttackItem(item, actor, truthy = null) {
   return looksWeapon
     && (readTruthy(system.integrated)
       || readTruthy(system.droidIntegrated)
-      || readTruthy(item?.flags?.swse?.integrated));
+      || readTruthy(item?.flags?.['foundryvtt-swse']?.integrated));
 }
 
 function hasForceSensitivityAccess(actor) {
@@ -398,7 +306,7 @@ function hasForceSensitivityAccess(actor) {
     return !!text && (text.includes('force sensitive') || text.includes('force sensitivity') || text.includes('force training')) && !text.includes('non force sensitive');
   };
 
-  const speciesVariant = system.speciesVariant || actor.flags?.swse?.speciesVariant;
+  const speciesVariant = system.speciesVariant || actor.flags?.['foundryvtt-swse']?.speciesVariant;
   if (speciesVariant) {
     if (isForcePositiveText(speciesVariant.label || speciesVariant.name || speciesVariant.id)) return true;
     const variantSpecial = Array.isArray(speciesVariant.special) ? speciesVariant.special : [];
@@ -441,6 +349,7 @@ import { applyLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/sheets/v2
 import { dedupeCombatActionRows } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/combat-action-identity.js";
 import { buildLoadoutPreviews } from "/systems/foundryvtt-swse/scripts/combat/rolls/loadout-preview.js";
 import { maybePromptForDatapadRegistration } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/chargen-onboarding.js";
+import { buildSheetActionEconomyContext, sanitizeSheetRenderContext } from "/systems/foundryvtt-swse/scripts/sheets/v2/shared/sheet-render-context.js";
 
 /**
  * AppV2 render contexts must be plain structured-cloneable data. The live
@@ -448,123 +357,8 @@ import { maybePromptForDatapadRegistration } from "/systems/foundryvtt-swse/scri
  * instances, DOM windows, listeners, and debounced callbacks. Those objects are
  * useful at runtime but fatal when placed directly in a Handlebars context.
  */
-function duplicateDataForContext(value, fallback = {}) {
-  if (value == null) return value;
-  try {
-    return foundry?.utils?.duplicate?.(value) ?? structuredClone(value);
-  } catch (_err) {
-    try {
-      return structuredClone(value);
-    } catch (_cloneErr) {
-      try {
-        return JSON.parse(JSON.stringify(value));
-      } catch (_jsonErr) {
-        return fallback;
-      }
-    }
-  }
-}
 
-function documentToTemplateData(doc) {
-  if (!doc || typeof doc !== 'object') return doc;
-  const type = doc.type ?? doc.documentName ?? doc.constructor?.documentName ?? '';
-  const system = duplicateDataForContext(doc.system ?? {}, {});
-  const flags = duplicateDataForContext(doc.flags ?? {}, {});
-  const ownership = duplicateDataForContext(doc.ownership ?? {}, {});
-  const out = {
-    id: doc.id ?? doc._id ?? null,
-    _id: doc.id ?? doc._id ?? null,
-    uuid: doc.uuid ?? null,
-    name: doc.name ?? '',
-    type,
-    img: doc.img ?? '',
-    system,
-    flags,
-    ownership,
-    isOwner: doc.isOwner === true,
-    limited: doc.limited === true
-  };
 
-  // Some legacy/partial templates still read actor.items directly. Provide a
-  // safe item list instead of the live Collection/Document graph.
-  if ((doc.documentName === 'Actor' || doc.constructor?.documentName === 'Actor' || doc.items) && doc.items) {
-    try {
-      out.items = Array.from(doc.items ?? []).map(item => documentToTemplateData(item));
-    } catch (_err) {
-      out.items = [];
-    }
-  }
-
-  if ((doc.documentName === 'Actor' || doc.constructor?.documentName === 'Actor' || doc.effects) && doc.effects) {
-    try {
-      out.effects = Array.from(doc.effects ?? []).map(effect => documentToTemplateData(effect));
-    } catch (_err) {
-      out.effects = [];
-    }
-  }
-
-  return out;
-}
-
-function sanitizeSheetRenderContext(value, options = {}) {
-  const seen = new WeakSet();
-  const rootKey = options.rootKey || 'context';
-
-  const sanitize = (entry, key = rootKey) => {
-    if (entry == null) return entry;
-
-    const type = typeof entry;
-    if (type === 'string' || type === 'number' || type === 'boolean') return entry;
-    if (type === 'bigint') return String(entry);
-    if (type === 'function' || type === 'symbol') return undefined;
-
-    if (entry instanceof Date) return entry.toISOString();
-    if (typeof window !== 'undefined' && entry === window) return undefined;
-    if (typeof globalThis !== 'undefined' && entry === globalThis) return undefined;
-    if (typeof Window !== 'undefined' && entry instanceof Window) return undefined;
-    if (typeof Document !== 'undefined' && entry instanceof Document) return undefined;
-    if (typeof HTMLElement !== 'undefined' && entry instanceof HTMLElement) return undefined;
-    if (typeof Node !== 'undefined' && entry instanceof Node) return undefined;
-    if (typeof AbortController !== 'undefined' && entry instanceof AbortController) return undefined;
-    if (typeof AbortSignal !== 'undefined' && entry instanceof AbortSignal) return undefined;
-
-    if (entry?.documentName || entry?.constructor?.documentName) {
-      return sanitize(documentToTemplateData(entry), key);
-    }
-
-    if (seen.has(entry)) return undefined;
-    seen.add(entry);
-
-    if (Array.isArray(entry)) {
-      return entry.map((child, index) => sanitize(child, `${key}[${index}]`)).filter(child => child !== undefined);
-    }
-
-    if (entry instanceof Map) {
-      return Object.fromEntries(
-        Array.from(entry.entries())
-          .map(([mapKey, mapValue]) => [String(mapKey), sanitize(mapValue, String(mapKey))])
-          .filter(([, mapValue]) => mapValue !== undefined)
-      );
-    }
-
-    if (entry instanceof Set) {
-      return Array.from(entry.values()).map((child, index) => sanitize(child, `${key}<${index}>`)).filter(child => child !== undefined);
-    }
-
-    const out = {};
-    for (const [entryKey, entryValue] of Object.entries(entry)) {
-      if (entryKey === 'app' || entryKey === 'document' || entryKey === 'shellHost') continue;
-      if (entryKey === 'window' || entryKey === 'ownerDocument' || entryKey === 'defaultView' || entryKey === 'view') continue;
-      if (entryKey === 'element' || entryKey === 'html' || entryKey === 'form' || entryKey === 'listeners') continue;
-      if (entryKey.startsWith('_') && entryKey !== '_id') continue;
-      const clean = sanitize(entryValue, entryKey);
-      if (clean !== undefined) out[entryKey] = clean;
-    }
-    return out;
-  };
-
-  return sanitize(value, rootKey);
-}
 
 /**
  * Field type schema for form coercion
@@ -665,14 +459,14 @@ const FORM_FIELD_SCHEMA = {
   // Biography and Notes
   'system.notes': 'string',
   'system.biography': 'string',
-  'flags.swse.character.player': 'string',
-  'flags.swse.character.age': 'string',
-  'flags.swse.character.gender': 'string',
-  'flags.swse.character.height': 'string',
-  'flags.swse.character.weight': 'string',
-  'flags.swse.character.biography': 'string',
-  'flags.swse.character.campaignLog': 'string',
-  'flags.swse.character.profileSummary': 'string',
+  'flags.foundryvtt-swse.character.player': 'string',
+  'flags.foundryvtt-swse.character.age': 'string',
+  'flags.foundryvtt-swse.character.gender': 'string',
+  'flags.foundryvtt-swse.character.height': 'string',
+  'flags.foundryvtt-swse.character.weight': 'string',
+  'flags.foundryvtt-swse.character.biography': 'string',
+  'flags.foundryvtt-swse.character.campaignLog': 'string',
+  'flags.foundryvtt-swse.character.profileSummary': 'string',
 
   // Identity Fields
   'system.species': 'string',
@@ -1378,7 +1172,7 @@ export class SWSEV2CharacterLikeSheet extends SWSEV2ActorSheetBase {
         || truthy(system.equippable?.equipped)
         || truthy(system.equippable?.active)
         || truthy(system.activation?.active)
-        || truthy(item?.flags?.swse?.equipped)
+        || truthy(item?.flags?.['foundryvtt-swse']?.equipped)
         || isAutoEquippedNaturalWeaponForCombat(item, truthy)
         || isIntegratedDroidAttackItem(item, actor, truthy);
     };
@@ -1733,7 +1527,7 @@ const forcePoints = [];
           notes: item.system?.description ?? item.system?.speciesAbility?.description ?? '',
           description: item.system?.description ?? item.system?.speciesAbility?.description ?? '',
           relatedSkills: item.system?.relatedSkills ?? [],
-          sourceName: item.flags?.swse?.sourceSpecies ?? item.flags?.swse?.sourceName ?? item.system?.specialAbility?.sourceName ?? 'Special Ability',
+          sourceName: item.flags?.['foundryvtt-swse']?.sourceSpecies ?? item.flags?.['foundryvtt-swse']?.sourceName ?? item.system?.specialAbility?.sourceName ?? 'Special Ability',
           executable: true,
           origin: 'actor-item',
           useLabel: 'Use'
@@ -2956,7 +2750,7 @@ const forcePoints = [];
         // Integrated droid hardware fires only when the installation ledger confirms it (installed and enabled). An ordinary handheld weapon is not
         // droid hardware and is not evaluated here.
         if (isIntegratedWeaponItem(item)) {
-          const gate = authorizeDroidComponentOperation(this.actor, { itemId: item.id, instanceId: rollButton.dataset?.instanceId ?? null, ruleId: item.system?.droidPartId ?? item.flags?.swse?.droidPartId ?? null, name: item.name }, { normalizeId: normalizeDroidPartId, getDefinition: getDroidPartDefinition });
+          const gate = authorizeDroidComponentOperation(this.actor, { itemId: item.id, instanceId: rollButton.dataset?.instanceId ?? null, ruleId: item.system?.droidPartId ?? item.flags?.['foundryvtt-swse']?.droidPartId ?? null, name: item.name }, { normalizeId: normalizeDroidPartId, getDefinition: getDroidPartDefinition });
           if (!gate.ok) { ui.notifications?.warn?.(`${item.name}: ${gate.reason}`); return; }
         }
         if (typeof item.roll === 'function') {
@@ -3770,7 +3564,7 @@ const forcePoints = [];
     { const together = FireStateStore.heldTogetherOptions(this.actor, weapon); if (together && together.candidates.length) return this._openWeaponHeldTogetherDialog(weapon, together); }
     const states = FireStateStore.configurationOptions(weapon).states;
     if (states.length < 2) return;
-    const owned = (() => { try { return weapon.flags?.swse?.fireState ?? weapon.getFlag?.("swse", "fireState") ?? null; } catch (_err) { return null; } })();
+    const owned = (() => { try { return weapon.flags?.['foundryvtt-swse']?.fireState ?? weapon.getFlag?.('foundryvtt-swse', "fireState") ?? null; } catch (_err) { return null; } })();
     const defaultId = states.find((c) => c?.default === true)?.id ?? states[0]?.id;
     const currentId = states.some((c) => c?.id === owned?.configurationId) ? owned.configurationId : defaultId;
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3879,7 +3673,7 @@ const forcePoints = [];
    * states; "Unconfirmed" is the default and never blocks an attack. Applies ONLY through FireStateStore.setPowerSourceState.
    */
   async _openWeaponPowerSourceDialog(weapon) {
-    const owned = (() => { try { return weapon.flags?.swse?.fireState ?? weapon.getFlag?.("swse", "fireState") ?? null; } catch (_err) { return null; } })();
+    const owned = (() => { try { return weapon.flags?.['foundryvtt-swse']?.fireState ?? weapon.getFlag?.('foundryvtt-swse', "fireState") ?? null; } catch (_err) { return null; } })();
     const current = owned?.powerSource === "installed" || owned?.powerSource === "missing" ? owned.powerSource : "";
     const choices = [["", "Unconfirmed"], ["installed", "Installed"], ["missing", "Missing (the weapon cannot attack)"]];
     const rows = choices.map(([value, label]) => `<label class="swse-weapon-choice ${value === current ? "is-selected" : ""}"><span class="swse-weapon-choice__name"><input type="radio" name="powerSource" value="${value}" ${value === current ? "checked" : ""}> ${label}</span></label>`).join("");
@@ -4793,6 +4587,16 @@ const forcePoints = [];
       }, { signal });
     });
 
+    // Gear-tab "Upgrade Workshop" launcher (inventory-panel.hbs). The unified sheet previously bound only
+    // construct-lightsaber, leaving this button inert; the V2 item customization workbench is the authority.
+    html.querySelectorAll('[data-action="open-upgrade-workshop"]').forEach(button => {
+      button.addEventListener('click', async (event) => {
+        event.preventDefault();
+        if (!this.actor) return;
+        await openItemCustomization(this.actor, null, { initialCategory: 'weapons', mode: 'owned' });
+      }, { signal });
+    });
+
     html.querySelectorAll('[data-action="construct-lightsaber"]').forEach(button => {
       button.addEventListener('click', async (event) => {
         event.preventDefault();
@@ -5591,15 +5395,16 @@ const forcePoints = [];
       'system.acquisition': acquisition,
       'system.slotType': slotSource,
       'system.sourceType': slotType,
-      'flags.swse.acquisition': acquisition,
-      'flags.swse.progression.slotType': slotSource,
-      'flags.swse.progression.selectionKey': stepId,
-      'flags.swse.progression.reconciledSlotId': dataset.slotId || null,
-      'flags.swse.progression.classId': dataset.classId || '',
-      'flags.swse.progression.className': dataset.className || '',
-      'flags.swse.progression.classLevel': classLevel,
-      'flags.swse.progression.characterLevel': characterLevel,
-      'flags.swse.progression.classifiedByReconciler': true,
+      // The progression slot classification lives in system.acquisition (readers prefer it). It is NOT mirrored into flags.foundryvtt-swse.acquisition:
+      // that key is the Store acquisition reference (acquisition-record.js) and a second writer would overwrite the purchase record (D-4 namespace convergence).
+      'flags.foundryvtt-swse.progression.slotType': slotSource,
+      'flags.foundryvtt-swse.progression.selectionKey': stepId,
+      'flags.foundryvtt-swse.progression.reconciledSlotId': dataset.slotId || null,
+      'flags.foundryvtt-swse.progression.classId': dataset.classId || '',
+      'flags.foundryvtt-swse.progression.className': dataset.className || '',
+      'flags.foundryvtt-swse.progression.classLevel': classLevel,
+      'flags.foundryvtt-swse.progression.characterLevel': characterLevel,
+      'flags.foundryvtt-swse.progression.classifiedByReconciler': true,
     };
 
     await ActorEngine.updateEmbeddedDocuments(this.actor, 'Item', [update], {
@@ -6022,7 +5827,7 @@ const forcePoints = [];
     });
 
     const getStatusFeed = () => {
-      const direct = this.actor?.flags?.swse?.character?.statusFeed;
+      const direct = this.actor?.flags?.['foundryvtt-swse']?.character?.statusFeed;
       return Array.isArray(direct) ? [...direct] : [];
     };
     const prependStatusFeed = (entry) => [entry, ...getStatusFeed()].slice(0, 20);
@@ -6046,7 +5851,7 @@ const forcePoints = [];
         try {
           await mutateAndRepaint(this, () => ActorEngine.updateActor(this.actor, {
             'system.xp.total': next,
-            'flags.swse.character.statusFeed': prependStatusFeed({
+            'flags.foundryvtt-swse.character.statusFeed': prependStatusFeed({
               id: `xp-${Date.now()}`,
               label: 'XP Awarded',
               detail: `Added ${amount.toLocaleString()} XP`,
@@ -6096,7 +5901,7 @@ const forcePoints = [];
             if (!result?.success) throw new Error(result?.error || 'credit adjustment failed');
           }
           await ActorEngine.updateActor(this.actor, {
-            'flags.swse.character.statusFeed': prependStatusFeed({
+            'flags.foundryvtt-swse.character.statusFeed': prependStatusFeed({
               id: `credits-${Date.now()}`,
               label: amount > 0 ? 'Credits Added' : 'Credits Spent',
               detail: `${amount > 0 ? 'Added' : 'Removed'} ${Math.abs(amount).toLocaleString()} credits`,
@@ -6462,7 +6267,7 @@ const forcePoints = [];
         || truthy(system.equippable?.equipped)
         || truthy(system.equippable?.active)
         || truthy(system.activation?.active)
-        || truthy(item?.flags?.swse?.equipped)
+        || truthy(item?.flags?.['foundryvtt-swse']?.equipped)
         || isAutoEquippedNaturalWeaponForCombat(item, truthy)
         || isIntegratedDroidAttackItem(item, actor, truthy);
     };
@@ -6707,28 +6512,8 @@ const forcePoints = [];
       }
     }
 
-    let rollOptions = { ...options };
-    if (options?.showDialog !== false && options?.skipModifierDialog !== true) {
-      const modResult = await showRollModifiersDialog({
-        title: 'Roll Initiative',
-        rollType: 'initiative',
-        actor: this.actor,
-        showCover: false,
-        showConcealment: false,
-        showForcePoint: true,
-        sourceElement: options?.sourceElement ?? null,
-        companionSource: options?.companionSource ?? options?.sourceElement ?? null,
-        sheet: this
-      });
-      if (modResult === null) return null;
-      rollOptions = {
-        ...rollOptions,
-        ...modResult,
-        useForce: modResult.useForcePoint === true
-      };
-    }
-
-    return await CombatExecutor.executeInitiative(this.actor, { mode: "roll", ...rollOptions });
+    // One shared workflow (dialog, then a single execute) with /swse initiative; the sheet only adds its own context.
+    return await CombatExecutor.executeInitiativeWithDialog(this.actor, { ...options, sheet: this });
   }
 
   async _runCanonicalSkillCheck(skillKey, options = {}) {
@@ -7063,7 +6848,7 @@ const forcePoints = [];
       }
       ui?.notifications?.info?.(`${weapon.name} reloaded by ${result.chargedTo.name ?? 'the second crew member'} (${result.action} action).`);
       try {
-        await SWSEChat.postHTML({ actor: mode.crew, content: `<section class="swse-chat-card"><header><strong>${mode.crew.name} reloads ${weapon.name}</strong></header><p>${result.action} action by the second crew member; ${result.reload?.message ?? 'reloaded.'}</p></section>`, flags: { swse: { combatAction: 'reload', weaponId: weapon.id, secondCrew: true, chargedTo: result.chargedTo.id } } });
+        await SWSEChat.postHTML({ actor: mode.crew, content: `<section class="swse-chat-card"><header><strong>${mode.crew.name} reloads ${weapon.name}</strong></header><p>${result.action} action by the second crew member; ${result.reload?.message ?? 'reloaded.'}</p></section>`, flags: { 'foundryvtt-swse': { combatAction: 'reload', weaponId: weapon.id, secondCrew: true, chargedTo: result.chargedTo.id } } });
       } catch (err) { console.warn('[SWSE] Failed to post reload chat card:', err); }
       return result;
     }
@@ -7097,7 +6882,7 @@ const forcePoints = [];
 
     ui?.notifications?.info?.(result.message || `${weapon.name} reloaded.`);
     try {
-      await SWSEChat.postHTML({ actor: this.actor, content: `<section class="swse-chat-card"><header><strong>${this.actor.name} reloads ${weapon.name}</strong></header><p>${result.message ?? 'Weapon reloaded.'}</p></section>`, flags: { swse: { combatAction: 'reload', weaponId: weapon.id, workflowContext: context } } });
+      await SWSEChat.postHTML({ actor: this.actor, content: `<section class="swse-chat-card"><header><strong>${this.actor.name} reloads ${weapon.name}</strong></header><p>${result.message ?? 'Weapon reloaded.'}</p></section>`, flags: { 'foundryvtt-swse': { combatAction: 'reload', weaponId: weapon.id, workflowContext: context } } });
     } catch (err) {
       console.warn('[SWSE] Failed to post reload chat card:', err);
     }
@@ -8642,7 +8427,7 @@ const forcePoints = [];
 
         // Strip unsafe flags by default, except explicit SWSE namespace flags.
         if (path === 'flags') {
-          if (key !== 'swse' && key !== 'foundryvtt-swse') {
+          if (key !== 'foundryvtt-swse' && key !== 'foundryvtt-swse') {
             delete obj[key];
             continue;
           }
@@ -8699,7 +8484,7 @@ const forcePoints = [];
     // Keep only SWSE-owned flags if present
     if (filtered.flags) {
       const safeFlags = {};
-      if (filtered.flags.swse) safeFlags.swse = filtered.flags.swse;
+      if (filtered.flags['foundryvtt-swse']) safeFlags['foundryvtt-swse'] = filtered.flags['foundryvtt-swse'];
       if (filtered.flags["foundryvtt-swse"]) safeFlags["foundryvtt-swse"] = filtered.flags["foundryvtt-swse"];
       filtered.flags = safeFlags;
       if (Object.keys(filtered.flags).length === 0) {

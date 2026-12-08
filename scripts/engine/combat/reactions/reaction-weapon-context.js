@@ -1,7 +1,7 @@
 // Phase 5D-I-C-C -- the ONE reaction-weapon context.
 // The existing reaction workflow (LightsaberTalentActions Block / Deflect / Redirect Shot, the attack pipeline's defense value, the Disarm maneuver) never
 // looked at the weapon the reacting actor is actually holding. This module resolves it -- from the actor's OWNED, EQUIPPED canonical weapons at reaction time
-// (no new state store; the persistent setting is the existing `flags.swse.fireState.settingProfile`) -- and answers, through the pure declaration of
+// (no new state store; the persistent setting is the existing `flags.foundryvtt-swse.fireState.settingProfile`) -- and answers, through the pure declaration of
 // reaction-rules.js: which weapon is the reaction weapon (eligibility), what its modifiers are (active), which passive defense penalty it imposes, and whether
 // the held item can be disarmed. It rolls nothing and posts nothing; the callers keep the existing roll / chat / counter authorities.
 import { getSharedWeaponAuthorityRegistry, resolveCanonicalIdentity, resolveAttackWeaponRuntime, resolveCanonicalAttackProficiency } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/index.js";

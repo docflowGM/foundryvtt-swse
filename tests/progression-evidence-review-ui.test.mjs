@@ -122,7 +122,7 @@ await check('E7. Silent Success: unverifiable / partial / manual history raises 
   const unverifiable = r0.slots.abilityIncreases.find(s => s.characterLevel === 8); assert.equal(unverifiable.status, 'unverifiable');
   assert.equal(F.buildFindings(r0).some(f => f.id === 'slot:ability-increase-level-8'), false, 'unverifiable is not a finding');
   // ignoring some other finding record cannot make the entitlement look complete
-  const withIgnore = actorAt(9); withIgnore.flags = { swse: { reconciliationIgnored: [{ id: 'slot:ability-increase-level-8', title: 'x' }] } };
+  const withIgnore = actorAt(9); withIgnore.flags = { 'foundryvtt-swse': { reconciliationIgnored: [{ id: 'slot:ability-increase-level-8', title: 'x' }] } };
   assert.equal(rowFor(withIgnore).state, 'not-verified'); assert.equal(rowFor(withIgnore).canAcknowledge, true);
   const src = read('scripts/apps/progression-framework/shell/reconciliation/progression-evidence-review.js');
   assert.equal(/reconciliationIgnored|IGNORE_FLAG/.test(src), false, 'review model never consults Ignore');

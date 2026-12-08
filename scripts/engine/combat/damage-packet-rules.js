@@ -101,7 +101,7 @@ function weaponIsProficient(packet = {}) {
   const candidates = [
     weapon?.system?.proficient,
     weapon?.system?.isProficient,
-    weapon?.flags?.swse?.proficient,
+    weapon?.flags?.['foundryvtt-swse']?.proficient,
     packet.options?.weaponProficient,
     packet.workflowContext?.ruleData?.weaponProficient
   ];

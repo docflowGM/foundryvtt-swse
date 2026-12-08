@@ -21,9 +21,9 @@ const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governanc
 const h = installCoordinatorHarness(ActorEngine);
 
 let n = 0; const ok = (m) => console.log(`  [${++n}] ${m} OK`);
-const saber = (id, name = 'Blade') => ({ id, name, type: 'weapon', system: { weight: 1.5, activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) }, flags: { swse: { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } } });
+const saber = (id, name = 'Blade') => ({ id, name, type: 'weapon', system: { weight: 1.5, activated: false, subtype: 'lightsaber', weaponCategory: 'lightsaber', ...REC('STOWED', null, []) }, flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: 'lightsaber-chassis-archaic-lightsaber' } } } });
 const gear = (id, name, type, system = {}) => ({ id, name, type, system: { weight: 1, ...system } });
-const mk = (type, items, extra = {}) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: `${type}-1`, type, img: 'p.webp', items, system: { size: 'Medium', ...(extra.system ?? {}) }, flags: { swse: { ...(extra.flags ?? {}) } } }; for (const i of items) i.actor = a; return a; };
+const mk = (type, items, extra = {}) => { items.get = (id) => items.find((i) => i.id === id); const a = { id: `${type}-1`, type, img: 'p.webp', items, system: { size: 'Medium', ...(extra.system ?? {}) }, flags: { 'foundryvtt-swse': { ...(extra.flags ?? {}) } } }; for (const i of items) i.actor = a; return a; };
 const stock = () => [saber('s1', 'Vibroblade'), gear('b1', 'Blaster Pistol', 'weapon'), gear('a1', 'Padded Armor', 'armor', { equipped: true }), gear('sh1', 'Energy Shield', 'armor', { equipped: false, shield: { isEnergyShield: true } }), gear('g1', 'Medpac', 'equipment', { quantity: 3 })];
 const humanReady = (a) => readCombatReadiness(a, { resolveSpecies: h.deps.resolveSpecies });
 const wsOf = (a, { editable = true, readiness } = {}) => {

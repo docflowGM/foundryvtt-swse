@@ -99,7 +99,7 @@ function getCurrentTradition(actor) {
     actor?.system?.forceTradition
     ?? actor?.system?.progression?.forceTradition
     ?? actor?.flags?.['foundryvtt-swse']?.forceTradition
-    ?? actor?.flags?.swse?.forceTradition
+    ?? actor?.flags?.['foundryvtt-swse']?.forceTradition
     ?? ''
   );
 }
@@ -114,8 +114,8 @@ function getActorForceTraditionMemberships(actor) {
   addTraditionValues(actor?.system?.traditions, values);
   addTraditionValues(actor?.flags?.['foundryvtt-swse']?.forceTraditions, values);
   addTraditionValues(actor?.flags?.['foundryvtt-swse']?.adoptedForceTraditions, values);
-  addTraditionValues(actor?.flags?.swse?.forceTraditions, values);
-  addTraditionValues(actor?.flags?.swse?.adoptedForceTraditions, values);
+  addTraditionValues(actor?.flags?.['foundryvtt-swse']?.forceTraditions, values);
+  addTraditionValues(actor?.flags?.['foundryvtt-swse']?.adoptedForceTraditions, values);
   return uniqueTraditions(values, options);
 }
 
@@ -327,9 +327,9 @@ export async function openForceTraditionPicker(actor, { renderSheet = null } = {
     'flags.foundryvtt-swse.forceTradition': primary,
     'flags.foundryvtt-swse.forceTraditions': membershipsNext,
     'flags.foundryvtt-swse.adoptedForceTraditions': adoptedNext,
-    'flags.swse.forceTradition': primary,
-    'flags.swse.forceTraditions': membershipsNext,
-    'flags.swse.adoptedForceTraditions': adoptedNext,
+    'flags.foundryvtt-swse.forceTradition': primary,
+    'flags.foundryvtt-swse.forceTraditions': membershipsNext,
+    'flags.foundryvtt-swse.adoptedForceTraditions': adoptedNext,
   }, {
     meta: { guardKey: 'force-tradition-picker-save' },
     source: 'force-tradition-picker'

@@ -26,6 +26,6 @@ export function legacyWeaponProficiencyChoice(name) {
 export function applyLegacyWeaponProficiencyChoice(itemData, label, group) {
   const data = foundry.utils.deepClone(itemData);
   data.name = label;
-  data.flags = { ...(data.flags ?? {}), swse: { ...(data.flags?.swse ?? {}), choices: { ...(data.flags?.swse?.choices ?? {}), weaponProficiency: { group } } } };
+  data.flags = { ...(data.flags ?? {}), 'foundryvtt-swse': { ...(data.flags?.['foundryvtt-swse'] ?? {}), choices: { ...(data.flags?.['foundryvtt-swse']?.choices ?? {}), weaponProficiency: { group } } } };
   return data;
 }

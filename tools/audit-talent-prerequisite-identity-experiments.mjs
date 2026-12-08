@@ -34,15 +34,15 @@ const actor = items => ({ id: 'a', type: 'character', system: { abilities: {} },
 const run = (prereq, a, pending = {}) => { const r = PrerequisiteChecker._resolvePrerequisiteByUuid(prereq, 'talent', a, pending); const c = PrerequisiteChecker._checkTalentCondition(prereq, a, pending); return { via: r.via, fallback: r.fallback, resolvedId: !!r.resolved, met: c.met }; };
 const out = {};
 const cs = byName('Cast Suspicion')[0], notorious = byName('Notorious');
-out.cast_embedded_flags = { swseId: cs.flags?.swse?.id, coreSource: embed(cs).flags?.core?.sourceId ?? null, stats: embed(cs)._stats?.compendiumSource ?? null };
-out['E1 swse.talent id vs embedded copy (flags.swse.id kept)'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([embed(cs)]));
+out.cast_embedded_flags = { swseId: cs.flags?.['foundryvtt-swse']?.id, coreSource: embed(cs).flags?.core?.sourceId ?? null, stats: embed(cs)._stats?.compendiumSource ?? null };
+out['E1 swse.talent id vs embedded copy (flags.foundryvtt-swse.id kept)'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([embed(cs)]));
 out['E1b same, embedded copy with flags stripped'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([embed(cs, { flags: {} })]));
 out['E2 swse.talent id vs pending [{name}]'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([]), { selectedTalents: [{ name: 'Cast Suspicion' }] });
 out['E2b pending [{id: compendium _id}]'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([]), { selectedTalents: [{ id: cs._id }] });
 out['E2c pending [{id: swse.talent id, name}]'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([]), { selectedTalents: [{ id: 'swse.talent.cast_suspicion', name: 'Cast Suspicion' }] });
 out['E2d pending only {id: swse.talent id} (no name)'] = run({ type: 'talent', id: 'swse.talent.cast_suspicion' }, actor([]), { selectedTalents: [{ id: 'swse.talent.cast_suspicion' }] });
 const bh = notorious.find(t => t.system.treeId.length === 16) ;
-out.notorious = notorious.map(t => ({ _id: t._id, tree: t.system.treeId, swseId: t.flags?.swse?.id ?? null }));
+out.notorious = notorious.map(t => ({ _id: t._id, tree: t.system.treeId, swseId: t.flags?.['foundryvtt-swse']?.id ?? null }));
 for (const nt of notorious) {
   const p = { type: 'talent', id: nt._id };
   out[`E3 3D prereq {id: production _id ${nt._id}} vs embedded copy`] = run(p, actor([embed(nt)]));
@@ -50,7 +50,7 @@ for (const nt of notorious) {
   out[`E3c same, vs pending [{id: _id, name}]`] = run(p, actor([]), { selectedTalents: [{ id: nt._id, name: nt.name }] });
 }
 const so = byName('Seize the Moment');
-out.seize = so.map(t => ({ _id: t._id, tree: t.system.treeId, swseId: t.flags?.swse?.id ?? null }));
+out.seize = so.map(t => ({ _id: t._id, tree: t.system.treeId, swseId: t.flags?.['foundryvtt-swse']?.id ?? null }));
 out['E4 same-name: prereq swse.talent.seize_the_moment vs EITHER Seize copy'] = so.map(t => run({ type: 'talent', id: 'swse.talent.seize_the_moment' }, actor([embed(t)])));
 out['E4b production-_id prereq (target 1) vs the WRONG-tree copy, name-only embedded'] = run({ type: 'talent', id: so[0]._id }, actor([embed(so[1], { flags: {} })]));
 out['E5 uuid prereq vs embedded w/ core.sourceId (id format Compendium.<pack>.<id>)'] = run({ type: 'talent', uuid: `Compendium.foundryvtt-swse.talents.${cs._id}` }, actor([embed(cs, { flags: { core: { sourceId: `Compendium.foundryvtt-swse.talents.${cs._id}` } } })]));

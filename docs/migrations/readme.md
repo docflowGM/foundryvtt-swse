@@ -1,3 +1,5 @@
+> **STATUS NOTE (2026-11-30, F-MIG-004):** historical. This readme describes migrations that are not present in the repository. The current migration inventory and ownership are in [B-MIG-migration](../architecture/v2-contracts/B-MIG-migration.md); do not treat the list below as the live migration set.
+
 # SWSE Migration Guide
 
 This document describes the migration system for the Star Wars Saga Edition (SWSE) system for Foundry VTT.

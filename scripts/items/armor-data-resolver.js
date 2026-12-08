@@ -222,7 +222,7 @@ function isTruthyEquipState(value) {
  * ModifierEngine._getItemModifiers(), and defense-calculator.js's own
  * equippedArmor lookup -- none of which recognized the legacy/alternate
  * equip-flag shapes (system.isEquipped, system.readied,
- * system.equippable.equipped, flags.swse.equipped) a separate hotfix
+ * system.equippable.equipped, flags.foundryvtt-swse.equipped) a separate hotfix
  * (armor-hydration-defense-hotfix.js) used to paper over by mutating
  * system.equipped in memory before DefenseCalculator.calculate() ran.
  * That mutation created a real ordering bug: DerivedCalculator.computeAll()
@@ -240,7 +240,7 @@ export function isArmorItemEquipped(item = {}) {
     || isTruthyEquipState(item?.system?.isEquipped)
     || isTruthyEquipState(item?.system?.readied)
     || isTruthyEquipState(item?.system?.equippable?.equipped)
-    || isTruthyEquipState(item?.flags?.swse?.equipped);
+    || isTruthyEquipState(item?.flags?.['foundryvtt-swse']?.equipped);
 }
 
 
@@ -301,7 +301,7 @@ export function collectActorArmorProficiencies(actor) {
       item?.system?.selectedChoice,
       item?.system?.choice,
       item?.system?.specialization,
-      item?.flags?.swse?.slug
+      item?.flags?.['foundryvtt-swse']?.slug
     ].filter(Boolean).join(' ').toLowerCase();
     if (!haystack.includes('armor proficiency')) continue;
     if (haystack.includes('heavy')) candidates.add('heavy');
@@ -414,7 +414,7 @@ export function resolveArmorData(itemOrSystem = {}) {
     sizeIncreaseApplied: !!system?.sizeIncreaseApplied,
     isPoweredArmor: !!system?.isPoweredArmor,
     legacyEquipmentBonus: toNumber(system?.equipmentBonus, 0),
-    shieldColorHex: String((itemOrSystem ?? {}).flags?.swse?.shieldColor ?? '#00aaff').trim() || '#00aaff',
+    shieldColorHex: String((itemOrSystem ?? {}).flags?.['foundryvtt-swse']?.shieldColor ?? '#00aaff').trim() || '#00aaff',
     armorTypeOptions: ARMOR_TYPE_OPTIONS,
     sizeOptions: ARMOR_SIZE_OPTIONS,
     availabilityOptions: ARMOR_AVAILABILITY_OPTIONS

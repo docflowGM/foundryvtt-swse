@@ -62,11 +62,11 @@ export class VehicleBatteryAidService {
         const aidId = globalThis.foundry?.utils?.randomID?.() ?? `aid-${Date.now()}`;
         record = buildAidRecord({ aidId, assisting: { itemId: assistingItem.id, vehicleId: assistingVehicle.id }, aided: { itemId: aidedItem.id, vehicleId: aidedVehicle.id },
           bonus: result.bonus, attackTotal: roll.total, combatId: globalThis.game?.combat?.id ?? null });
-        await ActorEngine.updateActor(aidedVehicle, { [`flags.swse.${BATTERY_AID_FLAG}.${aidedItem.id}`]: record });
+        await ActorEngine.updateActor(aidedVehicle, { [`flags.foundryvtt-swse.${BATTERY_AID_FLAG}.${aidedItem.id}`]: record });
       }
       await SWSEChat.postRoll({ roll, actor: assistingVehicle,
         flavor: `${assistingItem.name} — Aid Another for ${aidedItem.name}: ${result.succeeded ? `success, +${result.bonus} on its next attack` : 'failed'} (vs Reflex ${plan.defense})`,
-        flags: { swse: { batteryAid: true, aided: aidedItem.id, bonus: result.succeeded ? result.bonus : 0 } }, context: { type: 'aid', suppressDamage: true } });
+        flags: { 'foundryvtt-swse': { batteryAid: true, aided: aidedItem.id, bonus: result.succeeded ? result.bonus : 0 } }, context: { type: 'aid', suppressDamage: true } });
       return { ok: true, hit: result.succeeded, bonus: result.succeeded ? result.bonus : 0, record, attackTotal: roll.total };
     } catch (err) {
       await spend?.rollback?.();
@@ -79,10 +79,10 @@ export class VehicleBatteryAidService {
    * @returns {Promise<{consumed:boolean, reason?:string}>}
    */
   static async consume(vehicle, itemId, aidId, { now = Date.now() } = {}) {
-    const rec = vehicle?.flags?.swse?.[BATTERY_AID_FLAG]?.[itemId];
+    const rec = vehicle?.flags?.['foundryvtt-swse']?.[BATTERY_AID_FLAG]?.[itemId];
     if (!rec || rec.aidId !== aidId) return { consumed: false, reason: 'AID_NOT_PENDING' };
     if (rec.consumedAt) return { consumed: false, reason: 'AID_ALREADY_CONSUMED' };
-    await ActorEngine.updateActor(vehicle, { [`flags.swse.${BATTERY_AID_FLAG}.${itemId}.consumedAt`]: now });
+    await ActorEngine.updateActor(vehicle, { [`flags.foundryvtt-swse.${BATTERY_AID_FLAG}.${itemId}.consumedAt`]: now });
     return { consumed: true };
   }
 }

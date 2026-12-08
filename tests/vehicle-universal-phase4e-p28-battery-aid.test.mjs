@@ -21,7 +21,7 @@ const { RollEngine } = await import('../scripts/engine/roll-engine.js');
 const { SWSEChat } = await import('../scripts/chat/swse-chat.js');
 
 const docs = [...buildUniversalVehiclePackSources().output.values()].flat();
-const keyOf = d => d.flags.swse.canonicalPublication.sourceEntryKey;
+const keyOf = d => d.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey;
 const KRAYT = 'sotg-krayt-s-honor';
 
 class Items extends Map {
@@ -40,10 +40,10 @@ let seq = 0;
  */
 function twoBatteryDoc() {
   const d = structuredClone(docs.find(x => keyOf(x) === KRAYT));
-  const src = d.flags.swse.universalVehicleSource.source;
+  const src = d.flags['foundryvtt-swse'].universalVehicleSource.source;
   const g = src.armament.firingGroups.find(x => x.label === 'laser cannon battery');
   g.specialNotes = g.specialNotes.replace('"hardwareCount":"SOURCE_SILENT_CONFIRMED"', '"hardwareCount":4');
-  d.flags.swse.universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
+  d.flags['foundryvtt-swse'].universalVehicleSource.recordDigest = digestUniversalVehicleSource(src);
   return d;
 }
 async function armed(doc, id = 'veh1', { synthetic = false } = {}) {
@@ -58,13 +58,13 @@ async function armed(doc, id = 'veh1', { synthetic = false } = {}) {
   }
   // The synthetic record verifies by digest (what every runtime authority checks) but, by design, NOT against the canonical
   // pack index that Item SYNC requires, so its Items are built with the very builder the sync uses (one Item per executable mode).
-  const record = v.flags.swse.universalVehicleSource.source;
+  const record = v.flags['foundryvtt-swse'].universalVehicleSource.source;
   for (const g of assessStockWeaponGroups(record).groups) for (const mode of executableModesOf(g)) {
     const iid = 'i' + (++seq); v.items.set(iid, { id: iid, ...structuredClone(buildStockWeaponItemData(record, g, mode)), actor: v });
   }
   return v;
 }
-const itemNamed = (v, name) => [...v.items.values()].find(i => i.flags?.swse?.vehicleStockWeapon && i.name === name);
+const itemNamed = (v, name) => [...v.items.values()].find(i => i.flags?.['foundryvtt-swse']?.vehicleStockWeapon && i.name === name);
 const target = (reflex = 15) => ({ id: 'tgt', type: 'character', items: [], system: { size: 'medium', defenses: { reflex: { total: reflex } } }, getActiveTokens: () => [token(300, 0)] });
 globalThis.ui = { notifications: { warn() {}, error() {}, info() {} } };
 globalThis.game.settings = { get: () => undefined };
@@ -114,7 +114,7 @@ test('PLAN (pure): +2 per COMPLETE pair of the assisting battery; an incomplete 
 
 test('FIXTURE: the synthetic ship verifies as source-backed and has TWO full batteries (the corpus has one)', async () => {
   const doc = twoBatteryDoc();
-  const groups = assessStockWeaponGroups(doc.flags.swse.universalVehicleSource.source).groups;
+  const groups = assessStockWeaponGroups(doc.flags['foundryvtt-swse'].universalVehicleSource.source).groups;
   assert.deepEqual(groups.filter(g => g.modes?.['full-battery']?.executable).map(g => g.label).sort(), ['laser cannon battery', 'turbolaser battery']);
   const v = await armed(doc, 'veh1', { synthetic: true });
   const turbo = itemNamed(v, 'turbolaser battery'), laser = itemNamed(v, 'laser cannon battery');
@@ -157,7 +157,7 @@ test('NEXT ATTACK: the aid is +4 on the aided battery\'s next attack roll, shown
   assert.deepEqual(L1.filter(e => e.id === 'battery-aid').map(e => [e.value, e.applied]), [[4, true]]);
   assert.equal(L1.filter(e => e.applied).reduce((s, e) => s + e.value, 0), 17, 'counted once in the total');
   assert.ok(readPendingAid(v, turbo.id) === null, 'consumed by that attack (hit or miss)');
-  assert.ok(v.flags.swse[BATTERY_AID_FLAG][turbo.id].consumedAt, 'and recorded as consumed');
+  assert.ok(v.flags['foundryvtt-swse'][BATTERY_AID_FLAG][turbo.id].consumedAt, 'and recorded as consumed');
   // the next attack gets nothing
   const second = await fire(v, turbo, 5, 15);
   assert.equal(second.atkBonus, 13);

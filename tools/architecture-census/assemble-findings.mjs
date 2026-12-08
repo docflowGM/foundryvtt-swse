@@ -32,7 +32,7 @@ for (const f of cross) findings.push({ ...f, domain: f.domain || 'cross-cutting'
 
 // Findings the coordinator re-verified by reading the code independently of the domain investigator.
 const COORDINATOR_VERIFIED = {
-  'F-TAL-007': 'SWSEActorBase.setFlag redirects scope swse -> foundryvtt-swse (swse-actor-base.js:463-465); getFlag prefers it (:447-451); ActorEngine debits literal flags.swse.bonusForcePoints (actor-engine.js:2127,2175). Precondition: a Guardian Spirit/sheet write of the pool.',
+  'F-TAL-007': 'SWSEActorBase.setFlag redirects scope swse -> foundryvtt-swse (swse-actor-base.js:463-465); getFlag prefers it (:447-451); ActorEngine debits literal flags.foundryvtt-swse.bonusForcePoints (actor-engine.js:2127,2175). Precondition: a Guardian Spirit/sheet write of the pool.',
   'F-FRC-003': 'Same mechanism as F-TAL-007 (shared root cause).',
   'F-CMB-004': 'combat-action-browser.js:298 calls SWSECombat.runCombatAction; the only definition is the patch in aid-another-action-adapter.js:271, which is orphan-unreferenced.',
   'F-MEN-002': 'SuggestionEngineCoordinator.initialize (SuggestionEngineCoordinator.js:68) has no caller in scripts/ or index.js.',

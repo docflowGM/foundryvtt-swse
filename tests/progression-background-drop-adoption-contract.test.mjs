@@ -231,9 +231,9 @@ function makeFakeSession() {
 
   assert.equal(result.success, true, `finalizeSingleStep must succeed for a resolved background pick (got: ${result.error})`);
   assert.equal(actor.system.background, 'Test Background', 'actor identity must show the adopted background name');
-  assert.ok(actor.flags?.swse?.backgroundClassSkillChoices?.length > 0,
+  assert.ok(actor.flags?.['foundryvtt-swse']?.backgroundClassSkillChoices?.length > 0,
     'the actor must receive the background\'s mechanical class-skill grant — a name-only identity update is not sufficient');
-  assert.ok(actor.flags?.swse?.backgroundLedger, 'the actor must retain the canonical background grant ledger, not just a label');
+  assert.ok(actor.flags?.['foundryvtt-swse']?.backgroundLedger, 'the actor must retain the canonical background grant ledger, not just a label');
   assert.ok(fakeActorEngineCallLog.some(c => c.method === 'applyMutationPlan'),
     'the mutation must have gone through the real ActorEngine authority');
 }

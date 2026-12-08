@@ -11,7 +11,7 @@ import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-ad
 import { GuardianSpiritActions } from "/systems/foundryvtt-swse/scripts/engine/talent/guardian-spirit-actions.js";
 import { getTalentAbilityMod as getAbilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 
-const NS = 'swse';
+const NS = 'foundryvtt-swse';
 const ADEP_FLAG = 'adeptNegotiatorCondition';
 
 function esc(value) {
@@ -128,7 +128,7 @@ async function postCard(actor, title, body, flags = {}) {
     <header class="swse-chat-card__header"><strong>${esc(title)}</strong><span>Jedi Consular Talent</span></header>
     <div class="swse-chat-card__body">${body}</div>
   </section>`;
-  return SWSEChat.postHTML({ actor, content, flags: { swse: { consularTalent: true, ...flags } } });
+  return SWSEChat.postHTML({ actor, content, flags: { 'foundryvtt-swse': { consularTalent: true, ...flags } } });
 }
 
 export const AdeptNegotiatorSchema = Object.freeze({
@@ -196,7 +196,7 @@ export class ConsularTalentActions {
       _id: farseeing.id,
       'system.discarded': true,
       'system.lastSpent': Date.now(),
-      'flags.swse.lastSpentBy': source
+      'flags.foundryvtt-swse.lastSpentBy': source
     }], { source, render: false });
     return farseeing;
   }
@@ -371,7 +371,7 @@ export class ConsularTalentActions {
         disabled: false,
         duration: { rounds: 999, seconds: null },
         flags: {
-          swse: {
+          'foundryvtt-swse': {
             source: 'talent',
             talentName: 'Adept Negotiator',
             sourceActorId: actor.id,
@@ -441,12 +441,12 @@ export class ConsularTalentActions {
         changes: [{ key: `system.skills.${skillKey}.bonus`, mode: 2, value: String(bonus), priority: 20 }],
         disabled: false,
         duration: { rounds: 1, turns: 1 },
-        flags: { swse: { talentName: 'Skilled Advisor', sourceActorId: actor.id, mindAffecting: true, nextSkillCheckOnly: true, skillKey, bonus, forcePointSpent: useForcePoint } }
+        flags: { 'foundryvtt-swse': { talentName: 'Skilled Advisor', sourceActorId: actor.id, mindAffecting: true, nextSkillCheckOnly: true, skillKey, bonus, forcePointSpent: useForcePoint } }
       }, { source: 'skilled-advisor' });
     }
     let masterAdvisorPending = false;
     if (hasTalent(actor, 'Master Advisor') && allyActor) {
-      await ActorEngine.updateActorFlags(allyActor, 'swse', 'pendingMasterAdvisorForcePoint', {
+      await ActorEngine.updateActorFlags(allyActor, 'foundryvtt-swse', 'pendingMasterAdvisorForcePoint', {
         sourceActorId: actor.id,
         sourceActorName: actor.name,
         allyActorId: allyActor.id,
@@ -487,7 +487,7 @@ export class ConsularTalentActions {
         changes: [],
         disabled: false,
         duration: { rounds: 1, turns: 1 },
-        flags: { swse: { talentName: 'Adversary Lore', sourceActorId: actor.id, manualDefenseAdjustment: true, reflexPenaltyAgainstSourceAndAudibleAllies: -2, knowWeaknessBonusDamage: hasKnowWeakness ? '1d6' : null, expiresEndOfSourceNextTurn: true } }
+        flags: { 'foundryvtt-swse': { talentName: 'Adversary Lore', sourceActorId: actor.id, manualDefenseAdjustment: true, reflexPenaltyAgainstSourceAndAudibleAllies: -2, knowWeaknessBonusDamage: hasKnowWeakness ? '1d6' : null, expiresEndOfSourceNextTurn: true } }
       }, { source: 'adversary-lore' });
       if (hasKnowWeakness) {
         await createEffectOnActor(target.actor, {
@@ -496,7 +496,7 @@ export class ConsularTalentActions {
           changes: [],
           disabled: false,
           duration: { rounds: 1, turns: 1 },
-          flags: { swse: { talentName: 'Know Weakness', sourceActorId: actor.id, bonusDamage: '1d6', appliesToAttacksFromAudibleAllies: true, expiresEndOfSourceNextTurn: true } }
+          flags: { 'foundryvtt-swse': { talentName: 'Know Weakness', sourceActorId: actor.id, bonusDamage: '1d6', appliesToAttacksFromAudibleAllies: true, expiresEndOfSourceNextTurn: true } }
         }, { source: 'know-weakness' });
       }
     }
@@ -522,7 +522,7 @@ export class ConsularTalentActions {
       return { success: true, manual: true };
     }
     const candidates = Array.from(allyActor.effects ?? []).filter(effect => {
-      const f = effect.flags?.swse ?? {};
+      const f = effect.flags?.['foundryvtt-swse'] ?? {};
       const text = `${effect.name ?? effect.label ?? ''} ${f.talentName ?? ''} ${f.source ?? ''}`.toLowerCase();
       return f.mindAffecting === true || f.adeptNegotiator === true || /adept negotiator|mind trick|demand surrender|weaken resolve|broken resolve|suppress force|aversion|illusion/.test(text);
     });
@@ -564,9 +564,9 @@ export class ConsularTalentActions {
     if (ally.actor) {
       const currentTemp = Number(ally.actor.system?.hp?.temp ?? ally.actor.system?.health?.temp ?? 0) || 0;
       await ActorEngine.updateActor(ally.actor, { 'system.hp.temp': Math.max(currentTemp, amount) }, { source: 'consulars-vitality' });
-      await createEffectOnActor(ally.actor, { name: `Consular's Vitality (${actor.name})`, icon: 'icons/svg/heal.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: "Consular's Vitality", sourceActorId: actor.id, bonusHitPoints: amount, expiresBeginningOfSourceNextTurn: true } } }, { source: 'consulars-vitality' });
+      await createEffectOnActor(ally.actor, { name: `Consular's Vitality (${actor.name})`, icon: 'icons/svg/heal.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: "Consular's Vitality", sourceActorId: actor.id, bonusHitPoints: amount, expiresBeginningOfSourceNextTurn: true } } }, { source: 'consulars-vitality' });
     }
-    await createEffectOnActor(actor, { name: "Consular's Vitality UTF Penalty", icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: "Consular's Vitality", useTheForcePenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'consulars-vitality' });
+    await createEffectOnActor(actor, { name: "Consular's Vitality UTF Penalty", icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: "Consular's Vitality", useTheForcePenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'consulars-vitality' });
     await postCard(actor, "Consular's Vitality", `<p><strong>${esc(ally?.name ?? 'Ally')}</strong> gains ${amount} Bonus Hit Points until the beginning of your next turn.</p><p>${esc(actor.name)} takes a -5 penalty on Use the Force checks until the beginning of their next turn.</p>`, { talentName: "Consular's Vitality", bonusHitPoints: amount });
     return { success: true, bonusHitPoints: amount };
   }
@@ -585,7 +585,7 @@ export class ConsularTalentActions {
     if (!ally) return null;
     const bonus = Math.max(0, getAbilityMod(actor, 'wis'));
     if (ally.actor) {
-      await createEffectOnActor(ally.actor, { name: `Consular's Wisdom (${actor.name})`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { swse: { talentName: "Consular's Wisdom", sourceActorId: actor.id, manualDefenseAdjustment: true, mindAffectingWillBonus: bonus, appliesVs: 'Mind-Affecting effects', encounterId: this._encounterId() } } }, { source: 'consulars-wisdom' });
+      await createEffectOnActor(ally.actor, { name: `Consular's Wisdom (${actor.name})`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 999 }, flags: { 'foundryvtt-swse': { talentName: "Consular's Wisdom", sourceActorId: actor.id, manualDefenseAdjustment: true, mindAffectingWillBonus: bonus, appliesVs: 'Mind-Affecting effects', encounterId: this._encounterId() } } }, { source: 'consulars-wisdom' });
     }
     await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.consularsWisdom', { encounterId: this._encounterId(), used: true, usedAt: Date.now(), targetName: ally.name, bonus }, { recalc: false });
     await postCard(actor, "Consular's Wisdom", `<p><strong>${esc(ally?.name ?? 'Ally')}</strong> adds your Wisdom bonus (${bonus}) to Will Defense against Mind-Affecting effects until the end of the encounter.</p><p>This is a conditional defense bonus and is not applied globally.</p>`, { talentName: "Consular's Wisdom", bonus });
@@ -637,7 +637,7 @@ export class ConsularTalentActions {
           changes: [],
           disabled: false,
           duration: { rounds: 999 },
-          flags: { swse: { talentName: 'Force of Will', sourceActorId: actor.id, mindAffecting: true, manualDefenseAdjustment: true, insightWillBonus: 2, rangeSquares: 6, expires: 'encounter', note: 'Ally keeps this +2 insight Will bonus only while within 6 squares of the source and while the source is conscious/alive.' } }
+          flags: { 'foundryvtt-swse': { talentName: 'Force of Will', sourceActorId: actor.id, mindAffecting: true, manualDefenseAdjustment: true, insightWillBonus: 2, rangeSquares: 6, expires: 'encounter', note: 'Ally keeps this +2 insight Will bonus only while within 6 squares of the source and while the source is conscious/alive.' } }
         }, { source: 'force-of-will' });
       }
       const list = affected.length ? affected.map(esc).join(', ') : 'all eligible allies within 6 squares (GM adjudicates)';
@@ -660,7 +660,7 @@ export class ConsularTalentActions {
         changes: [],
         disabled: false,
         duration: { rounds: 1, turns: 1 },
-        flags: { swse: { talentName: 'Guiding Strikes', sourceActorId: actor.id, meleeAttackBonusForAdjacentAllies: 2, expiresStartOfSourceNextTurn: true, note: 'Allies adjacent to this target at activation gain +2 circumstance bonus to melee attack rolls against it.' } }
+        flags: { 'foundryvtt-swse': { talentName: 'Guiding Strikes', sourceActorId: actor.id, meleeAttackBonusForAdjacentAllies: 2, expiresStartOfSourceNextTurn: true, note: 'Allies adjacent to this target at activation gain +2 circumstance bonus to melee attack rolls against it.' } }
       }, { source: 'guiding-strikes' });
     }
     await postCard(actor, 'Guiding Strikes', `<p>Allies adjacent to <strong>${esc(target.name)}</strong> gain a +2 circumstance bonus to melee attack rolls against that target until the start of ${esc(actor.name)}'s next turn.</p><p>Requirement: ${esc(actor.name)} dealt damage to that target with a lightsaber attack this turn.</p>`, { talentName: 'Guiding Strikes', targetActorId: target.actor?.id ?? null });
@@ -690,7 +690,7 @@ export class ConsularTalentActions {
       ui?.notifications?.info?.('No expended uses of Farseeing to recover.');
       return null;
     }
-    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', spent.map(power => ({ _id: power.id, 'system.discarded': false, 'system.lastRecovered': Date.now(), 'flags.swse.lastRecoverySource': 'renew-vision' })), { source: 'renew-vision', render: false });
+    await ActorEngine.updateEmbeddedDocuments(actor, 'Item', spent.map(power => ({ _id: power.id, 'system.discarded': false, 'system.lastRecovered': Date.now(), 'flags.foundryvtt-swse.lastRecoverySource': 'renew-vision' })), { source: 'renew-vision', render: false });
     await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.renewVision', { encounterId: this._encounterId(), used: true, recovered: spent.length, usedAt: Date.now() }, { recalc: false });
     await postCard(actor, 'Renew Vision', `<p>${esc(actor.name)} regains all expended uses of <strong>Farseeing</strong> (${spent.length} recovered).</p><p><strong>Action:</strong> Swift Action · once per encounter.</p>`, { talentName: 'Renew Vision', recovered: spent.length });
     return { success: true, recovered: spent.length };
@@ -711,7 +711,7 @@ export class ConsularTalentActions {
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
-    await createEffectOnActor(actor, { name: 'Visionary Attack UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: 'Visionary Attack', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'visionary-attack' });
+    await createEffectOnActor(actor, { name: 'Visionary Attack UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Visionary Attack', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'visionary-attack' });
     await postCard(actor, 'Visionary Attack', `<p>${esc(actor.name)} expends <strong>${esc(farseeing.name)}</strong> and rolls Use the Force against <strong>${esc(target.name)}</strong> (${total} vs Will DC ${dc}).</p>${success ? '<p><strong>Success:</strong> the attacker may reroll the missed attack roll. This attack can only benefit from Visionary Attack once.</p>' : '<p><strong>Failure:</strong> no reroll is granted.</p>'}<p>${esc(actor.name)} takes a cumulative -5 penalty on Use the Force checks until the beginning of their next turn.</p>`, { talentName: 'Visionary Attack', success });
     return { success, roll: total, dc };
   }
@@ -734,9 +734,9 @@ export class ConsularTalentActions {
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
     if (success && protectedTarget.actor) {
-      await createEffectOnActor(protectedTarget.actor, { name: `Visionary Defense (${actor.name})`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: 'Visionary Defense', sourceActorId: actor.id, forceReflexBonus: 5, oneAttackOnly: true, attackerName: attacker.name } } }, { source: 'visionary-defense' });
+      await createEffectOnActor(protectedTarget.actor, { name: `Visionary Defense (${actor.name})`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Visionary Defense', sourceActorId: actor.id, forceReflexBonus: 5, oneAttackOnly: true, attackerName: attacker.name } } }, { source: 'visionary-defense' });
     }
-    await createEffectOnActor(actor, { name: 'Visionary Defense UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: 'Visionary Defense', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'visionary-defense' });
+    await createEffectOnActor(actor, { name: 'Visionary Defense UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Visionary Defense', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'visionary-defense' });
     await postCard(actor, 'Visionary Defense', `<p>${esc(actor.name)} expends <strong>${esc(farseeing.name)}</strong> and rolls Use the Force against <strong>${esc(attacker.name)}</strong> (${total} vs Will DC ${dc}).</p>${success ? `<p><strong>Success:</strong> ${esc(protectedTarget.name)} gains a +5 Force bonus to Reflex Defense against this attack only.</p>` : '<p><strong>Failure:</strong> no Reflex bonus is granted.</p>'}<p>${esc(actor.name)} takes a cumulative -5 penalty on Use the Force checks until the beginning of their next turn.</p>`, { talentName: 'Visionary Defense', success });
     return { success, roll: total, dc };
   }
@@ -812,7 +812,7 @@ export class ConsularTalentActions {
         changes: [],
         disabled: false,
         duration: { rounds: 999 },
-        flags: { swse: { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter' } }
+        flags: { 'foundryvtt-swse': { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter' } }
       }, { source: 'battle-meditation' });
       for (const row of allies) {
         const token = canvas?.tokens?.get?.(row.id);
@@ -825,7 +825,7 @@ export class ConsularTalentActions {
           changes: [],
           disabled: false,
           duration: { rounds: 999 },
-          flags: { swse: { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Retain the bonus only while within the Battle Meditation radius and while the source is conscious/alive.' } }
+          flags: { 'foundryvtt-swse': { talentName: 'Battle Meditation', sourceActorId: actor.id, insightAttackBonus: attackBonus, rangeSquares: range, mindAffecting: true, starshipScaleGunners: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Retain the bonus only while within the Battle Meditation radius and while the source is conscious/alive.' } }
         }, { source: 'battle-meditation' });
       }
       const affectedEnemies = [];
@@ -840,7 +840,7 @@ export class ConsularTalentActions {
           changes: [],
           disabled: false,
           duration: { rounds: 999 },
-          flags: { swse: { talentName: 'Improved Battle Meditation', sourceActorId: actor.id, attackPenalty: -1, rangeSquares: range, mindAffecting: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Opponent suffers -1 attack while within the Battle Meditation radius.' } }
+          flags: { 'foundryvtt-swse': { talentName: 'Improved Battle Meditation', sourceActorId: actor.id, attackPenalty: -1, rangeSquares: range, mindAffecting: true, manualAttackAdjustment: true, expires: 'encounter', note: 'Opponent suffers -1 attack while within the Battle Meditation radius.' } }
         }, { source: 'improved-battle-meditation' });
       }
       const improvedLine = useImproved
@@ -906,7 +906,7 @@ export class ConsularTalentActions {
           changes: [],
           disabled: false,
           duration: { rounds: 1, turns: 1 },
-          flags: { swse: { talentName: 'Exposing Strike', sourceActorId: actor.id, flatFooted: true, expiresEndOfSourceNextTurn: true, note: "Target is Flat-Footed until the end of the source actor's next turn." } }
+          flags: { 'foundryvtt-swse': { talentName: 'Exposing Strike', sourceActorId: actor.id, flatFooted: true, expiresEndOfSourceNextTurn: true, note: "Target is Flat-Footed until the end of the source actor's next turn." } }
         }, { source: 'exposing-strike' });
       }
       await postCard(actor, 'Exposing Strike', '<p>' + esc(actor.name) + ' spends 1 Force Point after damaging <strong>' + esc(target.name) + '</strong> with a lightsaber.</p><p><strong>Effect:</strong> ' + esc(target.name) + ' is Flat-Footed until the end of ' + esc(actor.name) + "'s next turn.</p>", { talentName: 'Exposing Strike', targetActorId: target.actor?.id ?? null });
@@ -937,7 +937,7 @@ export class ConsularTalentActions {
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? roll.total ?? 0) || 0;
     const success = total >= choice.dc;
-    await createEffectOnActor(actor, { name: 'Grenade Defense UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { swse: { talentName: 'Grenade Defense', useTheForcePenalty: -5, expiresStartOfSourceNextTurn: true } } }, { source: 'grenade-defense' });
+    await createEffectOnActor(actor, { name: 'Grenade Defense UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Grenade Defense', useTheForcePenalty: -5, expiresStartOfSourceNextTurn: true } } }, { source: 'grenade-defense' });
     await postCard(actor, 'Grenade Defense', '<p>' + esc(actor.name) + ' rolls Use the Force against the incoming grenade attack (' + total + ' vs DC ' + choice.dc + ').</p>' + (success ? '<p><strong>Success:</strong> the grenade is hurled aside and the attack is negated.</p>' : '<p><strong>Failure:</strong> the grenade attack is not negated.</p>') + '<p>Regardless of outcome, ' + esc(actor.name) + ' takes -5 on Use the Force checks until the start of their next turn.</p>', { talentName: 'Grenade Defense', success, dc: choice.dc });
     return { success, roll: total, dc: choice.dc };
   }
@@ -953,7 +953,7 @@ export class ConsularTalentActions {
       changes: [],
       disabled: false,
       duration: { rounds: 1, turns: 1 },
-      flags: { swse: { talentName: 'Immovable', involuntaryMovementPenalty: -5, expiresStartOfSourceNextTurn: true, note: 'Enemies attempting to move you involuntarily take -5 on the attack roll or skill check for that attempt.' } }
+      flags: { 'foundryvtt-swse': { talentName: 'Immovable', involuntaryMovementPenalty: -5, expiresStartOfSourceNextTurn: true, note: 'Enemies attempting to move you involuntarily take -5 on the attack roll or skill check for that attempt.' } }
     }, { source: 'immovable' });
     await postCard(actor, 'Immovable', '<p>Until the start of ' + esc(actor.name) + "'s next turn, anyone attempting to move them involuntarily takes a -5 penalty to the relevant attack roll or skill check.</p>", { talentName: 'Immovable' });
     return { success: true };
@@ -1028,7 +1028,7 @@ export class ConsularTalentActions {
             changes: [],
             disabled: false,
             duration: { rounds: 1, turns: 1 },
-            flags: { swse: { talentName: 'Guardian Strike', sourceActorId: actor.id, sourceActorName: actor.name, attackPenaltyAgainstOthers: -2, expiresBeginningOfSourceNextTurn: true, note: 'Target takes -2 on attack rolls against any target other than the source.' } }
+            flags: { 'foundryvtt-swse': { talentName: 'Guardian Strike', sourceActorId: actor.id, sourceActorName: actor.name, attackPenaltyAgainstOthers: -2, expiresBeginningOfSourceNextTurn: true, note: 'Target takes -2 on attack rolls against any target other than the source.' } }
           }, { source: 'guardian-strike' });
         }
 

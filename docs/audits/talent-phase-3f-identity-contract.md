@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** CERTIFICATION EVIDENCE (never delete). Authoritative contract: B-TAL-talents.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # Phase 3F-0 — Talent-tree identity contract
 
 Baseline: merged `main` @ `dfbddb9cfeadfafd0e965f9732d47875457e097e` (Phase 3E). Merged-main gates recorded on that SHA: `check-talent-phase-3c-ci.mjs` → `POST_3E5_STATE`, 10/10 pass; `apply-talent-phase-3e5.mjs --verify --exact` → 88 checks pass; `apply-talent-phase-3e4.mjs --verify` → 29 pass; `reconcile-talent-publication-corpus.mjs --check` → 1,189 claims ↔ 1,187 identities ↔ 1,187 records, 0 blocking; `run-rolling-tests.mjs` → 278 passed, 0 failed (5 documented exclusions).

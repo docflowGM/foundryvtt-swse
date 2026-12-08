@@ -15,6 +15,7 @@
  * - Splash does NOT mutate actor data
  */
 
+import { registerCommandLauncher } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { computeCenteredPosition } from "/systems/foundryvtt-swse/scripts/utils/sheet-position.js";
 import { ProgressionDocumentTargetPolicy } from "./policies/progression-document-target-policy.js";
@@ -52,7 +53,7 @@ function _isOwnerSyncedMinion(actor) {
   const profile = _getNpcProgressionProfile(actor);
   return actor?.system?.isMinion === true
     || actor?.system?.progression?.isMinion === true
-    || actor?.flags?.swse?.minion?.isMinion === true
+    || actor?.flags?.['foundryvtt-swse']?.minion?.isMinion === true
     || actor?.getFlag?.('foundryvtt-swse', 'isMinion') === true
     || actor?.system?.npcProfile?.kind === 'minion'
     || actor?.system?.npcProfile?.kind === 'privateer'
@@ -165,7 +166,7 @@ function _isFollowerOwnerActor(actor) {
     || actor.system?.progression?.subtype === 'droid'
     || actor.getFlag?.('foundryvtt-swse', 'progressionSubtype') === 'droid'
     || actor.getFlag?.('foundryvtt-swse', 'isPlayableDroid') === true
-    || actor.getFlag?.('swse', 'isPlayableDroid') === true;
+    || actor.getFlag?.('foundryvtt-swse', 'isPlayableDroid') === true;
 }
 
 function _createTransientProgressionActor({ actorType = 'character', subtype = null, isDroid = false, name = null, system = {} } = {}) {
@@ -184,7 +185,7 @@ function _createTransientProgressionActor({ actorType = 'character', subtype = n
 
   const baseSystem = foundry.utils.mergeObject({
     level: 0,
-    swse: {
+    'foundryvtt-swse': {
       mentorSurveyCompleted: false,
       progressionSubtype: subtype || null,
     },
@@ -447,6 +448,9 @@ export async function launchProgression(actor, options = {}) {
     ShellRouter.notifySurfaceClosed(actor.id);
   }
 }
+
+// /swse levelup: the command layer imports no application, so the progression owner binds its own entry point.
+registerCommandLauncher('levelup', ({ actor }) => launchProgression(actor));
 
 /**
  * Launch follower progression for an owner actor.

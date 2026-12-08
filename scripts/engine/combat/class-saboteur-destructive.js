@@ -28,7 +28,7 @@ export function resolveSaboteurDestructive({attacker,target,targetCategory,unatt
   const isObject=category==='object' || category==='device';
   const unattended=target?.system?.unattended===true
     || target?.system?.isUnattended===true
-    || target?.flags?.swse?.unattended===true
+    || target?.flags?.['foundryvtt-swse']?.unattended===true
     || unattendedTarget===true;
   const eligible=level>=2 && (appliesToVehicle || (isObject && unattended));
   return {

@@ -27,6 +27,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+// Talent-pack certification tests that pin the packs' historical bytes (everything else reads the real, canonical-scope packs).
+const CERTIFIED_PACK_VIEW_TESTS = new Set([
+  'talent-feat-pass3a-skill-convergence.test.mjs',
+  'talent-feat-pass3b-1-owner-adjudication.test.mjs',
+  'talent-feat-pass3b-1-owner-packet.test.mjs',
+  'talent-feat-pass3b-2a-owner-adjudication.test.mjs',
+  'talent-feat-pass3b-2a-owner-packet.test.mjs',
+  'talent-feat-pass3b-2b-owner-adjudication.test.mjs',
+  'talent-feat-pass3b-2b-owner-packet.test.mjs',
+  'talent-feat-pass3b-2c-owner-adjudication.test.mjs',
+  'talent-feat-pass3b-2c-owner-packet.test.mjs',
+  'talent-feat-pass3b-2d-owner-packet.test.mjs',
+  'talent-feat-pass3b-exact-mechanic-convergence.test.mjs',
+  'talent-feat-pass3b-policy-closure.test.mjs',
+  'talent-phase-11-2a-tag-deletion.test.mjs',
+  'talent-phase-11-2b-reconsider-cleanup.test.mjs',
+  'talent-phase-11-2c-bespoke-cleanup.test.mjs',
+  'talent-phase-12-1-semantic-tags.test.mjs',
+  'talent-phase-12-2-semantic-tags.test.mjs',
+  'talent-phase-12-final-ontology.test.mjs',
+  'talent-phase-3d-census.test.mjs'
+]);
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -70,7 +92,11 @@ function main() {
     const args = FOUNDRY_PRELOADED_TESTS.includes(name)
       ? ['--import', pathToFileURL(path.join(TESTS_DIR, 'helpers', 'foundry-shim', 'preload.mjs')).href, path.join(TESTS_DIR, name)]
       : [path.join(TESTS_DIR, name)];
-    const result = spawnSync(process.execPath, args, { encoding: 'utf8' });
+    // D-4: the talent-pack certification ladder (Phase 3B ... Phase 12 final) pins the packs' historical bytes. Those tests, and every tool
+    // they spawn, evaluate the packs through the certified legacy view (the exact inverse of the flag-scope rename); see tools/lib/certified-talent-pack-view.mjs.
+    const certifiedView = pathToFileURL(path.join(__dirname, 'lib', 'certified-talent-pack-view.mjs')).href;
+    const certified = CERTIFIED_PACK_VIEW_TESTS.has(name);
+    const result = spawnSync(process.execPath, args, { encoding: 'utf8', env: certified ? { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import=${certifiedView}`.trim() } : process.env });
     if (result.status === 0) {
       pass += 1;
       console.log(`  PASS  ${name}`);

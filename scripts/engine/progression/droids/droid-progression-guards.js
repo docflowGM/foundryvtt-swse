@@ -136,8 +136,8 @@ export function actorIsCyborgLike(actor = null, pending = {}) {
   if (pending?.implant === true || pending?.implants === true || pending?.cybernetics === true) return true;
   if (actor?.system?.isCyborg === true || actor?.system?.cyborg === true || actor?.system?.cyborgHybrid === true) return true;
   if (actor?.system?.hasImplant === true || actor?.system?.implant === true || actor?.system?.implants === true || actor?.system?.cybernetics === true) return true;
-  if (actor?.flags?.swse?.isCyborg === true || actor?.flags?.foundryvttSwse?.isCyborg === true) return true;
-  if (actor?.getFlag?.('foundryvtt-swse', 'isCyborg') === true || actor?.getFlag?.('swse', 'isCyborg') === true) return true;
+  if (actor?.flags?.['foundryvtt-swse']?.isCyborg === true || actor?.flags?.foundryvttSwse?.isCyborg === true) return true;
+  if (actor?.getFlag?.('foundryvtt-swse', 'isCyborg') === true || actor?.getFlag?.('foundryvtt-swse', 'isCyborg') === true) return true;
 
   const items = actor?.items?.contents || actor?.items || [];
   const itemList = Array.isArray(items) ? items : Array.from(items || []);

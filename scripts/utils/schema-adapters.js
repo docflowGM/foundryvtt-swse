@@ -23,7 +23,7 @@
  *
  * FALLBACK PATHS (legacy, read-only, deprecated):
  * - HP (OLD):                system.health.current / system.health.max
- * - Archetype Affinity:      actor.flags.swse.archetypeAffinity (NOT system.flags.swse)
+ * - Archetype Affinity:      actor.flags.foundryvtt-swse.archetypeAffinity (NOT system.flags.foundryvtt-swse)
  * - Force Points (OLD):      system.resources.forcePoints.value
  *
  * USAGE:
@@ -555,14 +555,14 @@ export class SchemaAdapters {
 
   /**
    * Get archetype affinity snapshot
-   * Canonical: actor.flags.swse.archetypeAffinity
+   * Canonical: actor.flags.foundryvtt-swse.archetypeAffinity
    *
    * @param {Actor} actor
    * @returns {Object|null}
    */
   static getArchetypeAffinity(actor) {
     if (!actor?.flags) return null;
-    return actor.flags?.swse?.archetypeAffinity ?? null;
+    return actor.flags?.['foundryvtt-swse']?.archetypeAffinity ?? null;
   }
 
   /**

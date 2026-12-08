@@ -48,7 +48,7 @@ import {
   buildFollowerUnlinkOwnerUpdate,
   buildFlagRestorationPatch,
   findFollowerLinkForToken
-} from '/systems/foundryvtt-swse/scripts/apps/progression-framework/adapters/follower-mutation-transaction.js';
+} from '/systems/foundryvtt-swse/scripts/engine/followers/follower-mutation-transaction.js';
 import { isEligibleFollowerSlotOwnerType, FollowerSlotService } from './follower-slot-service.js';
 
 const SYSTEM_ID = 'foundryvtt-swse';
@@ -150,7 +150,7 @@ function isNonheroicTarget(actor) {
 
 function isBeastTarget(actor) {
   if (!actor) return false;
-  const kind = String(actor.system?.npcProfile?.kind || actor.flags?.swse?.beast?.kind || actor.system?.kind || '').toLowerCase();
+  const kind = String(actor.system?.npcProfile?.kind || actor.flags?.['foundryvtt-swse']?.beast?.kind || actor.system?.kind || '').toLowerCase();
   return kind === 'beast';
 }
 
@@ -173,7 +173,7 @@ export function detectAssignmentKind(targetActor) {
 /**
  * Whether a target Actor is already a mechanical follower, checked across
  * every field family the follower model itself writes over its lifecycle
- * (canonical progression fields plus both the legacy `flags.swse.follower`
+ * (canonical progression fields plus both the legacy `flags.foundryvtt-swse.follower`
  * namespace and this system's own `flags.foundryvtt-swse.isFollower`
  * provenance flag). Used to block an existing follower from being
  * assigned as a second, conflicting relationship-only ally OR converted
@@ -186,7 +186,7 @@ export function isTargetAlreadyFollower(targetActor) {
   if (!targetActor) return false;
   if (targetActor.system?.isFollower === true) return true;
   if (targetActor.system?.progression?.isFollower === true) return true;
-  if (targetActor.flags?.swse?.follower?.isFollower === true) return true;
+  if (targetActor.flags?.['foundryvtt-swse']?.follower?.isFollower === true) return true;
   if (targetActor.getFlag?.(SYSTEM_ID, 'isFollower') === true) return true;
   return false;
 }
@@ -224,13 +224,13 @@ export function findExistingFollowerRelationship(targetActor) {
   const matches = [];
 
   if (isTargetAlreadyFollower(targetActor)) {
-    const ownerId = targetActor.flags?.swse?.follower?.ownerId
+    const ownerId = targetActor.flags?.['foundryvtt-swse']?.follower?.ownerId
       ?? targetActor.getFlag?.(SYSTEM_ID, 'followerOwnerId')
       // R4-3: the target's own npcProfile owner-metadata is the other field
       // family getFollowers()'s world-scan already treats as follower
       // ownership evidence (paired with an isFollower flag) — checked here
       // too so the two lookups can never disagree about a target whose own
-      // metadata uses this field instead of flags.swse.follower.ownerId.
+      // metadata uses this field instead of flags.foundryvtt-swse.follower.ownerId.
       ?? targetActor.system?.npcProfile?.owner?.actorId
       ?? null;
     const ownerActor = ownerId ? game.actors?.get?.(ownerId) ?? null : null;
@@ -745,11 +745,11 @@ export function buildFollowerConversionMetadata({ plan }) {
     'system.progression.isFollower': true,
     'system.progression.followerTemplate': plan.templateType,
     'system.progression.followerChoices': plan.persistentChoices,
-    [`flags.swse.follower.isFollower`]: true,
-    [`flags.swse.follower.ownerId`]: plan.ownerActorId,
-    [`flags.swse.follower.templateType`]: plan.templateType,
-    [`flags.swse.follower.active`]: true,
-    [`flags.swse.follower.convertedFromExistingNpc`]: true,
+    [`flags.foundryvtt-swse.follower.isFollower`]: true,
+    [`flags.foundryvtt-swse.follower.ownerId`]: plan.ownerActorId,
+    [`flags.foundryvtt-swse.follower.templateType`]: plan.templateType,
+    [`flags.foundryvtt-swse.follower.active`]: true,
+    [`flags.foundryvtt-swse.follower.convertedFromExistingNpc`]: true,
     [`flags.${SYSTEM_ID}.isFollower`]: true
   };
 }

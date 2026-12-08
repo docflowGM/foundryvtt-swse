@@ -55,7 +55,7 @@ function baseActorLike(overrides = {}) {
       droidSystems: {},
       ...overrides.system
     },
-    flags: { swse: {}, ...overrides.flags },
+    flags: { 'foundryvtt-swse': {}, ...overrides.flags },
     items: overrides.items ?? [],
     getFlag(scope, key) { return this.flags?.[scope]?.[key]; }
   };
@@ -85,7 +85,7 @@ function baseActorLike(overrides = {}) {
 // 4. Embedded droid-part Item identity change alters the fingerprint.
 {
   const a = baseActorLike();
-  const b = baseActorLike({ items: [{ id: 'w1', flags: { swse: { stockDroidAttack: { sourceStatblock: true } } } }] });
+  const b = baseActorLike({ items: [{ id: 'w1', flags: { 'foundryvtt-swse': { stockDroidAttack: { sourceStatblock: true } } } }] });
   assert.notEqual(buildDroidReconciliationRevision(a), buildDroidReconciliationRevision(b));
 }
 
@@ -101,7 +101,7 @@ function baseActorLike(overrides = {}) {
 // success" behavior).
 {
   const a = baseActorLike();
-  const b = baseActorLike({ flags: { swse: { stockDroidReconciliation: { reconciledAt: 1000, reconciledIds: ['x'] } } } });
+  const b = baseActorLike({ flags: { 'foundryvtt-swse': { stockDroidReconciliation: { reconciledAt: 1000, reconciledIds: ['x'] } } } });
   assert.notEqual(buildDroidReconciliationRevision(a), buildDroidReconciliationRevision(b));
 }
 
@@ -172,7 +172,7 @@ function stockDroidFixture(overrides = {}) {
       ...overrides.system
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         stockDroidImport: {
           schemaVersion: 2,
           sourceId: 'test-source',
@@ -294,13 +294,13 @@ async function intentFor(actor, selectedCanonicalIds) {
 // 16. Stale inspection rejected — an embedded droid-part Item changed
 // (e.g. conversion-neutralization flag flipped) after the review opened.
 {
-  const actor = await readyDroid({ items: [{ id: 'w1', _id: 'w1', name: 'Blaster', flags: { swse: { stockDroidAttack: { sourceStatblock: true } } } }] });
+  const actor = await readyDroid({ items: [{ id: 'w1', _id: 'w1', name: 'Blaster', flags: { 'foundryvtt-swse': { stockDroidAttack: { sourceStatblock: true } } } }] });
   // convertToPlayableDerived() (inside readyDroid()) already neutralizes
   // this weapon's sourceStatblock to false, so flip it back to true to
   // produce a genuine post-inspection change.
   const intent = await intentFor(actor, ['improved-sensor-package']);
-  assert.equal(actor.items[0].flags.swse.stockDroidAttack.sourceStatblock, false);
-  actor.items[0].flags.swse.stockDroidAttack.sourceStatblock = true;
+  assert.equal(actor.items[0].flags['foundryvtt-swse'].stockDroidAttack.sourceStatblock, false);
+  actor.items[0].flags['foundryvtt-swse'].stockDroidAttack.sourceStatblock = true;
   const result = await applyReconciliation(actor, intent);
   assert.equal(result.success, false);
   assert.equal(result.code, 'RECONCILIATION_STALE');
@@ -346,7 +346,7 @@ async function intentFor(actor, selectedCanonicalIds) {
       droidSystems: { sensors: [], accessories: [{ name: 'processor', sourceText: 'processor' }] }
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         stockDroidImport: {
           schemaVersion: 2, sourceId: 'x', sourceName: 'Ambiguous Test Droid', importMode: 'statblock', importedAt: 1,
           publishedTotals: { droidSystems: { sensors: [], accessories: [{ name: 'processor', sourceText: 'processor' }] } }
@@ -440,7 +440,7 @@ async function intentFor(actor, selectedCanonicalIds) {
       }
     },
     flags: {
-      swse: {
+      'foundryvtt-swse': {
         stockDroidImport: {
           schemaVersion: 2, sourceId: 'test-source', sourceName: 'Test', importMode: 'statblock', importedAt: 1000,
           publishedTotals: {

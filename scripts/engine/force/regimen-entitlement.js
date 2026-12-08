@@ -52,7 +52,7 @@ export function buildRegimenEntitlement({ regimenName, tierFloor, grantId, world
 
 /** Is this stored entitlement currently valid for the given talent? */
 export function evaluateRegimenEntitlement(actor, { talent, worldTime = worldTimeNow() } = {}) {
-  const e = actor?.getFlag?.('swse', 'regimenEntitlement') ?? actor?.flags?.swse?.regimenEntitlement;
+  const e = actor?.getFlag?.('foundryvtt-swse', 'regimenEntitlement') ?? actor?.flags?.['foundryvtt-swse']?.regimenEntitlement;
   const none = { valid: false };
   if (!e || worldTime == null || !talent) return none;
   if (!Number.isFinite(Number(e.expiresWorldTime)) || worldTime >= Number(e.expiresWorldTime) || worldTime < Number(e.completedWorldTime)) return none;

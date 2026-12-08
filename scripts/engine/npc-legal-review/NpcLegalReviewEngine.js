@@ -264,21 +264,21 @@ function itemType(actor, type) {
 }
 
 function rawImport(actor) {
-  return actor?.flags?.swse?.import?.raw
+  return actor?.flags?.['foundryvtt-swse']?.import?.raw
     ?? actor?.flags?.['foundryvtt-swse']?.import?.raw
     ?? actor?.system?.import?.raw
     ?? null;
 }
 
 function beastData(actor) {
-  return actor?.flags?.swse?.beastData
+  return actor?.flags?.['foundryvtt-swse']?.beastData
     ?? actor?.flags?.['foundryvtt-swse']?.beastData
     ?? actor?.system?.beastData
     ?? null;
 }
 
 function actorPack(actor) {
-  return String(actor?.pack ?? actor?.flags?.swse?.import?.pack ?? actor?.flags?.swse?.sourcePack ?? '').toLowerCase();
+  return String(actor?.pack ?? actor?.flags?.['foundryvtt-swse']?.import?.pack ?? actor?.flags?.['foundryvtt-swse']?.sourcePack ?? '').toLowerCase();
 }
 
 function hasAny(object, paths = []) {
@@ -675,7 +675,7 @@ class FollowerNpcLegalProfile extends BaseNpcLegalProfile {
   buildChecks() {
     const checks = super.buildChecks();
     const ownerId = this.system?.npcProfile?.owner?.actorId
-      ?? this.actor?.flags?.swse?.follower?.ownerId
+      ?? this.actor?.flags?.['foundryvtt-swse']?.follower?.ownerId
       ?? this.actor?.flags?.['foundryvtt-swse']?.follower?.ownerId;
     checks.push(ownerId
       ? ok('owner-link-present', 'Owner link', 'An owner actor link is present.')

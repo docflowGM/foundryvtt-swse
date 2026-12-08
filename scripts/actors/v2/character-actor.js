@@ -1009,7 +1009,7 @@ export function mirrorRacialAbilities(system, actor = null) {
   // Snapshot-resolved actors list the traits of their selected publication (stored at
   // materialization), not the name-keyed base species record.
   if (actorUsesResolvedSnapshot(actor)) {
-    const traits = actor?.flags?.swse?.speciesTraits ?? {};
+    const traits = actor?.flags?.['foundryvtt-swse']?.speciesTraits ?? {};
     system.derived.racialAbilities = Object.entries(traits).map(([name, meta]) => ({
       id: meta?.id ?? `${raceKey}-${name}`,
       name,

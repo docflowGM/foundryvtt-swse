@@ -28,13 +28,13 @@ const HULLS = { fighter: 'core-incom-t-65b-x-wing-starfighter', transport: 'core
 class Items extends Map { [Symbol.iterator]() { return this.values(); } }
 
 function ship(hullKey, { id = 'laser-cannon-light', role = 'pilot', crew = null, option = null } = {}) {
-  const d = structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === HULLS[hullKey]));
+  const d = structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === HULLS[hullKey]));
   const a = Object.assign(d, { id: 'veh1', isOwner: true, items: new Items(), getActiveTokens: () => [token(0, 0)], getRollData: () => ({}),
     toObject() { const { toObject, items, getActiveTokens, getRollData, ...r } = this; return structuredClone(r); } });
   if (crew) a.system.crewPositions = crew;
-  const p = L.planVehicleInstallation({ record: a.flags.swse.universalVehicleSource.source, flags: a.flags, catalogEntry: row(id), option: option ? row(option) : null, installId: 'w1', availableCredits: 1e9, rules, mount: MOUNT(role), nonstandard: false });
+  const p = L.planVehicleInstallation({ record: a.flags['foundryvtt-swse'].universalVehicleSource.source, flags: a.flags, catalogEntry: row(id), option: option ? row(option) : null, installId: 'w1', availableCredits: 1e9, rules, mount: MOUNT(role), nonstandard: false });
   assert.equal(p.ok, true, hullKey + ': ' + (p.reasons ?? []).join());
-  a.flags.swse.vehicleInstallations = p.nextLedger;
+  a.flags['foundryvtt-swse'].vehicleInstallations = p.nextLedger;
   const item = { id: 'item1', ...buildInstalledWeaponItemData(p.entry), actor: a };
   a.items.set(item.id, item);
   return { vehicle: a, weapon: item };
@@ -87,7 +87,7 @@ test('attacks: starfighter and transport never take the penalty; frigate and cru
 
 test('attacks: a vehicle target is sized from its verified record; a Colossal or larger one avoids the penalty', async () => {
   const frigate = ship('frigate');
-  const hullDoc = k => structuredClone(docs.find(x => x.flags.swse.canonicalPublication.sourceEntryKey === HULLS[k]));
+  const hullDoc = k => structuredClone(docs.find(x => x.flags['foundryvtt-swse'].canonicalPublication.sourceEntryKey === HULLS[k]));
   const asTarget = k => { const d = hullDoc(k); return Object.assign(d, { id: 'tgt', type: 'vehicle', items: new Items(), getActiveTokens: () => [token(300, 0)], toObject() { const { toObject, items, getActiveTokens, ...r } = this; return structuredClone(r); } }); };
   assert.equal((await fire(frigate.vehicle, frigate.weapon, asTarget('fighter'))).entries.length, 1, 'starfighter (Gargantuan) target');
   assert.equal((await fire(frigate.vehicle, frigate.weapon, asTarget('transport'))).entries.length, 0, 'Colossal transport target');
@@ -107,7 +107,7 @@ test('point-defense exemption comes only from the certified specification, never
   const { vehicle, weapon } = ship('frigate');
   const claim = async () => (await fire(vehicle, weapon, targetOf('medium'))).entries.length;
   assert.equal(await claim(), 1);
-  weapon.system.pointDefense = true; weapon.system.range = 'point-defense'; weapon.flags.swse.pointDefense = true;   // editable claims
+  weapon.system.pointDefense = true; weapon.system.range = 'point-defense'; weapon.flags['foundryvtt-swse'].pointDefense = true;   // editable claims
   assert.equal(await claim(), 1, 'editable fields do not exempt');
   vehicle.name = 'Point-Defense Frigate';
   assert.equal(await claim(), 1, 'names do not exempt');

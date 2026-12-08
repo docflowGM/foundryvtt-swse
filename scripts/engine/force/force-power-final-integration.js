@@ -246,8 +246,7 @@ export function installFinalForcePowerIntegration({ ForcePowerEffectsEngine, For
   installPhase5ForceHealing(ForceExecutor);
   installPhase6ForceDamage(ForceExecutor);
 
-  const previous = ForceExecutor.executeForcePower.bind(ForceExecutor);
-  ForceExecutor.executeForcePower = async function finalForcePowerExecutor(actor, powerId, options = {}) {
+  ForceExecutor.registerExecuteMiddleware('final-force-integration', async (previous, actor, powerId, options) => {
     const power = actor?.items?.get?.(powerId);
     const name = normalize(power?.name);
     const target = options.target ?? options.targetActor ?? null;
@@ -290,7 +289,7 @@ export function installFinalForcePowerIntegration({ ForcePowerEffectsEngine, For
       }) };
     }
     return result;
-  };
+  });
 
   Object.defineProperty(ForceExecutor, '__finalForceIntegrationInstalled', { value: true, configurable: false });
   SWSELogger.log('SWSE | Force Powers | Final integration layer installed');

@@ -37,7 +37,7 @@ const { DISPLAY_ONLY_UNTYPED_NATURAL_ATTACKS } = await import('../tools/lib/spec
 {
   assert.ok(!(recs.Shard.variants ?? []).some(v => v.completeSnapshot), 'Shard has no snapshot until the V2 droid framework supports a retains-Constitution shell');
   const o = await observeSpecies('Shard');
-  const d = o.actor.flags.swse.droidBuilderSpecies;
+  const d = o.actor.flags['foundryvtt-swse'].droidBuilderSpecies;
   assert.equal(d.required, true, 'selecting Shard requires the droid builder step');
   assert.equal(d.mode, 'species-droid-shell');
   assert.equal(d.speciesActsAsDroid, true);
@@ -50,7 +50,7 @@ const { DISPLAY_ONLY_UNTYPED_NATURAL_ATTACKS } = await import('../tools/lib/spec
 // ---- Replica Droid (outside inventory): droid chassis required; the pack/book language difference is documented, not silently changed ----
 {
   const o = await observeSpecies('Replica Droid');
-  const d = o.actor.flags.swse.droidBuilderSpecies;
+  const d = o.actor.flags['foundryvtt-swse'].droidBuilderSpecies;
   assert.equal(d.required, true);
   assert.equal(d.mode, 'replica-droid');
   assert.equal(o.ctx.ledger.rules.noConstitution, true);

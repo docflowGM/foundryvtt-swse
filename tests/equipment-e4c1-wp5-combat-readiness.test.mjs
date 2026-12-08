@@ -107,12 +107,12 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   const a = F.actorOf([w]);
   assert.equal(CR.isWeaponReadied(a, w), true);
   const entry = J.addPreparedEntry([], { requestId: 'p1', intentDigest: fingerprintIntent('i'), planDigest: fingerprintIntent('p'), items: [{ id: 'w9', before: { 'system.weaponPosture': 'STOWED' }, target: { 'system.weaponPosture': 'READIED' } }], spend: { state: 'pending', actionType: 'move' } });
-  a.flags = { swse: { equipmentTxn: J.toStored(entry) } };
+  a.flags = { 'foundryvtt-swse': { equipmentTxn: J.toStored(entry) } };
   assert.equal(CR.isWeaponReadied(a, w), false); assert.ok(CR.getWeaponReadiness(a, w).gates.includes('unresolved-equipment-transaction'));
-  a.flags.swse.equipmentTxn = { schemaVersion: 1, entries: 'garbage' };
+  a.flags['foundryvtt-swse'].equipmentTxn = { schemaVersion: 1, entries: 'garbage' };
   assert.equal(CR.isWeaponReadied(a, w), false, 'an unreadable journal withholds readiness too');
   const done = J.transitionEntry(J.transitionEntry(entry, 'p1', 'APPLIED'), 'p1', 'FINALIZED');
-  a.flags.swse.equipmentTxn = J.toStored(done);
+  a.flags['foundryvtt-swse'].equipmentTxn = J.toStored(done);
   assert.equal(CR.isWeaponReadied(a, w), true, 'FINALIZED releases the withholding');
   ok('4: an unresolved (or unreadable) equipment transaction withholds readiness; only a closed journal releases it');
 }
@@ -165,7 +165,7 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
 
 // ------------------------------------------------------------------------------------------------ 8: natural and integrated weapons stay pending
 {
-  const nat = F.readiedWeapon('nat', { flags: { swse: { isNaturalWeapon: true } } });
+  const nat = F.readiedWeapon('nat', { flags: { 'foundryvtt-swse': { isNaturalWeapon: true } } });
   const integrated = F.readiedWeapon('int', { system: { integrated: true } });
   const a = F.actorOf([nat, integrated]);
   for (const id of ['nat', 'int']) { const r = CR.getWeaponReadiness(a, id); assert.ok(r.pending, `${id} is pending`); assert.equal(r.ready, false); }
@@ -182,12 +182,12 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   assert.notEqual(virt.system?.equipped, true, 'no fabricated equipped:true weapon');
   assert.equal(virt.id, CR.VIRTUAL_UNARMED_ID); assert.ok(!Array.from(a.items).includes(virt), 'not persisted / not an owned Item');
   assert.equal(CR.getReadiedWeapons(a).length, 0, 'the virtual strike is not a ready weapon Item either');
-  assert.ok(virt.system.damage, 'damage composition input is kept'); assert.equal(virt.flags.swse.unarmed, true);
+  assert.ok(virt.system.damage, 'damage composition input is kept'); assert.equal(virt.flags['foundryvtt-swse'].unarmed, true);
   // markers alone on an owned Item grant nothing
-  const forged = F.weaponItem('forged', { flags: { swse: { virtual: true, unarmed: true } } });
+  const forged = F.weaponItem('forged', { flags: { 'foundryvtt-swse': { virtual: true, unarmed: true } } });
   const fa = F.actorOf([forged]);
   assert.equal(CR.isVirtualUnarmedAttack(fa, forged), false); assert.equal(CR.isCombatSourceReady(fa, forged), false);
-  assert.equal(CR.isVirtualUnarmedAttack(a, { id: 'x', flags: { swse: {} } }), false); assert.equal(CR.isVirtualUnarmedAttack(a, { ...virt, id: '' }), false);
+  assert.equal(CR.isVirtualUnarmedAttack(a, { id: 'x', flags: { 'foundryvtt-swse': {} } }), false); assert.equal(CR.isVirtualUnarmedAttack(a, { ...virt, id: '' }), false);
   // the unarmed source authorizes no maneuver by itself and no ordinary weapon readiness
   assert.equal(CR.isWeaponReadied(a, virt), false);
   const src = strip(read('scripts/engine/combat/unarmed-attack-helper.js'));
@@ -217,11 +217,11 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   assert.deepEqual(FS.COORDINATOR_OWNED_FIRE_STATE_KEYS, ['wielded']);
   const w = F.readiedWeapon('fs1');
   const plan = FS.planWielding(w, 'two-handed');
-  assert.equal(plan.ok, true); assert.equal(plan.patch['flags.swse.fireState.wielded'], 'two-handed'); assert.ok(Object.keys(plan.patch).every((k) => Coord.OWNED_PATHS.includes(k)), 'only coordinator-owned fields are named');
-  assert.equal(w.flags.swse.fireState.wielded, 'one-handed', 'planning never writes');
+  assert.equal(plan.ok, true); assert.equal(plan.patch['flags.foundryvtt-swse.fireState.wielded'], 'two-handed'); assert.ok(Object.keys(plan.patch).every((k) => Coord.OWNED_PATHS.includes(k)), 'only coordinator-owned fields are named');
+  assert.equal(w.flags['foundryvtt-swse'].fireState.wielded, 'one-handed', 'planning never writes');
   assert.equal(FS.planWielding(w, 'three-handed').ok, false);
   const patch = FS.fireStateUpdateFor({ v: 1, wielded: 'two-handed', stock: 'folded', mounted: true }, { v: 1, wielded: 'one-handed', stock: 'extended', mounted: true });
-  assert.deepEqual(patch, { 'flags.swse.fireState.stock': 'extended' }, 'a whole-record style update can never carry the coordinator-owned grip');
+  assert.deepEqual(patch, { 'flags.foundryvtt-swse.fireState.stock': 'extended' }, 'a whole-record style update can never carry the coordinator-owned grip');
   assert.deepEqual(FS.fireStateUpdateFor({ v: 1, wielded: 'two-handed' }, { v: 1 }), {}, 'a stale record without the grip cannot delete it');
   ok('11: FireStateStore has no grip writer: setWielding is gone and planWielding only returns the field patch for the coordinator');
   ok('12: unrelated fire-state updates are field-scoped and can never overwrite or delete the coordinator-owned grip');
@@ -241,8 +241,8 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   assert.deepEqual(spent.map((x) => x.type), ['swift'], 'exactly one Swift action');
   assert.equal(h.log.itemWrites.length, 1, 'ONE Item write carries posture, grip and ignition');
   const keys = Object.keys(h.log.itemWrites[0][0]).filter((k) => k !== '_id').sort();
-  assert.deepEqual(keys, ['flags.foundryvtt-swse.bladeColor', 'flags.foundryvtt-swse.emitLight', 'flags.swse.fireState.v', 'flags.swse.fireState.wielded', 'system.activated', 'system.weaponOccupancy', 'system.weaponPosture'].sort());
-  assert.deepEqual(h.log.actorWrites.map((x) => x['flags.swse.equipmentTxn'].entries[0].phase), ['PREPARED', 'APPLIED', 'FINALIZED']);
+  assert.deepEqual(keys, ['flags.foundryvtt-swse.bladeColor', 'flags.foundryvtt-swse.emitLight', 'flags.foundryvtt-swse.fireState.v', 'flags.foundryvtt-swse.fireState.wielded', 'system.activated', 'system.weaponOccupancy', 'system.weaponPosture'].sort());
+  assert.deepEqual(h.log.actorWrites.map((x) => x['flags.foundryvtt-swse.equipmentTxn'].entries[0].phase), ['PREPARED', 'APPLIED', 'FINALIZED']);
   assert.equal(s.system.weaponPosture, 'READIED'); assert.equal(s.system.activated, true);
   const ready = CR.getWeaponReadiness(a, 'sab', { resolveSpecies: opts.deps.resolveSpecies });
   assert.equal(ready.ready, true); assert.equal(ready.activation.activated, true);
@@ -299,10 +299,10 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
 {
   const aliases = {
     equipped: { system: { equipped: true } }, isEquipped: { system: { isEquipped: true } }, readied: { system: { readied: true } },
-    equippable: { system: { equippable: { equipped: true } } }, flag: { flags: { swse: { equipped: true } } },
+    equippable: { system: { equippable: { equipped: true } } }, flag: { flags: { 'foundryvtt-swse': { equipped: true } } },
     dual: { system: { dualWielded: true, isOffhand: true } }, twoHanded: { system: { wieldedTwoHanded: true } }, active: { system: { active: true, activated: true } },
   };
-  const items = Object.entries(aliases).map(([k, v]) => ({ id: `al-${k}`, type: 'weapon', name: 'Alias', flags: { swse: { canonicalWeapon: { identityKey: PISTOL } }, ...(v.flags ?? {}), ...(v.flags?.swse ? { swse: { canonicalWeapon: { identityKey: PISTOL }, ...v.flags.swse } } : {}) }, system: { ...(v.system ?? {}) } }));
+  const items = Object.entries(aliases).map(([k, v]) => ({ id: `al-${k}`, type: 'weapon', name: 'Alias', flags: { 'foundryvtt-swse': { canonicalWeapon: { identityKey: PISTOL } }, ...(v.flags ?? {}), ...(v.flags?.['foundryvtt-swse'] ? { 'foundryvtt-swse': { canonicalWeapon: { identityKey: PISTOL }, ...v.flags['foundryvtt-swse'] } } : {}) }, system: { ...(v.system ?? {}) } }));
   const a = F.actorOf(items);
   assert.deepEqual(CR.getReadiedWeapons(a), []); assert.equal(ma.getReadiedWeaponSelection(a).primary, null);
   for (const i of items) assert.equal(CR.isWeaponHeld(a, i), false, `${i.id}`);
@@ -318,8 +318,8 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
   assert.equal(CR.isWeaponReadied(a, w), true);
   w.system.weaponOccupancy = { ...w.system.weaponOccupancy, appendageIds: ['natural-arm-9'] }; assert.equal(CR.isWeaponReadied(a, w), false, 'record change invalidates at once');
   w.system.weaponOccupancy = { ...w.system.weaponOccupancy, appendageIds: ['natural-arm-1'] }; assert.equal(CR.isWeaponReadied(a, w), true);
-  w.flags.swse.fireState.wielded = 'two-handed'; assert.equal(CR.isWeaponReadied(a, w), false, 'a grip that no longer matches the occupancy invalidates at once');
-  w.flags.swse.fireState.wielded = 'one-handed';
+  w.flags['foundryvtt-swse'].fireState.wielded = 'two-handed'; assert.equal(CR.isWeaponReadied(a, w), false, 'a grip that no longer matches the occupancy invalidates at once');
+  w.flags['foundryvtt-swse'].fireState.wielded = 'one-handed';
   const second = F.readiedWeapon('inv2', { appendageIds: ['natural-arm-1'] }); a.items.push(second); second.actor = a;
   assert.equal(CR.isWeaponReadied(a, w), false, 'a colliding second weapon withholds readiness from both'); assert.equal(CR.isWeaponReadied(a, second), false);
   ok('17: readiness is recomputed from live evidence on every call; species, record, grip and collision changes invalidate at once');
@@ -362,7 +362,7 @@ const reset = () => { spent.length = 0; h.log.itemWrites.length = 0; h.log.actor
 
 // ------------------------------------------------------------------------------------------------ 20: coordinator remains the single posture writer (WP4 guard extended)
 {
-  const owners = tracked.filter((f) => /updateOwnedItems|updateEmbeddedDocuments|\.update\(/.test(strip(read(f))) && /['"]flags\.swse\.fireState\.wielded['"]|fireState\.wielded/.test(strip(read(f))));
+  const owners = tracked.filter((f) => /updateOwnedItems|updateEmbeddedDocuments|\.update\(/.test(strip(read(f))) && /['"]flags\.foundryvtt-swse\.fireState\.wielded['"]|fireState\.wielded/.test(strip(read(f))));
   assert.deepEqual(owners.sort(), ['scripts/engine/combat/fire-state-store.js', 'scripts/engine/equipment/equipment-state-coordinator.js'].filter((f) => owners.includes(f)).sort());
   const fsSrc = strip(read('scripts/engine/combat/fire-state-store.js'));
   assert.ok(!/updateOwnedItems\([^)]*wielded/.test(fsSrc), 'FireStateStore never passes the grip to a write');

@@ -92,7 +92,7 @@ ok('reconciliation service still verifies actor identity, revision freshness and
 // ---- Task 2: vehicle record field vs droid flag -----------------------------------------------------
 const { isVehicleRecordFieldOnly } = await import('../tools/check-droid-calculation-mode-authority.mjs');
 assert.equal(isVehicleRecordFieldOnly('scripts/engine/import/vehicle-import-normalizer.js', read('scripts/engine/import/vehicle-import-normalizer.js')), true);
-assert.equal(isVehicleRecordFieldOnly('scripts/engine/import/vehicle-import-normalizer.js', "const a = flags.swse.stockDroidAttack.publishedAttackTotal;"), false, 'touching the droid flag is never exempt');
+assert.equal(isVehicleRecordFieldOnly('scripts/engine/import/vehicle-import-normalizer.js', "const a = flags.foundryvtt-swse.stockDroidAttack.publishedAttackTotal;"), false, 'touching the droid flag is never exempt');
 assert.equal(isVehicleRecordFieldOnly('scripts/engine/combat/some-attack-helper.js', "const t = x.publishedAttackTotal;"), false, 'a non-vehicle file is never exempt');
 ok('vehicle record-field exemption is narrow: path must be vehicle-domain and must not touch stockDroidAttack');
 

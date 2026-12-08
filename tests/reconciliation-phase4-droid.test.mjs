@@ -29,7 +29,7 @@ assert.equal(quote.status, 'OK', `fixture quote must be OK: ${quote.reasons}`);
 const delivered = K.buildCustomDroidActorData({ quote, name: 'Store Droid', approvalId: 'appr1', owner: { id: 'own1', name: 'Owner' } });
 function asActor(data, over = {}) {
   const a = character({ type: 'droid', classes: [], system: structuredClone(data.system) });
-  a.flags.swse = { ...structuredClone(data.flags.swse), ...(over.flags || {}) };
+  a.flags['foundryvtt-swse'] = { ...structuredClone(data.flags['foundryvtt-swse']), ...(over.flags || {}) };
   Object.assign(a.system, over.system || {});
   return a;
 }
@@ -56,7 +56,7 @@ await check('3. catalog drift / unknown component is UNVERIFIABLE (quote BLOCKED
   assert.equal(v.status, A.DOMAIN_STATUS.UNVERIFIABLE); assert.equal(v.reason, 'quote-blocked'); assert.equal(finding(a), undefined);
 });
 await check('4. a finalized droid of UNKNOWN provenance is UNVERIFIABLE even if the older validator would reject it', () => {
-  const a = asActor(delivered); delete a.system.storeAcquisition; delete a.flags.swse.storeDroidConstruction;
+  const a = asActor(delivered); delete a.system.storeAcquisition; delete a.flags['foundryvtt-swse'].storeDroidConstruction;
   a.system.droidSystems.processor = null;
   const v = A.droidConstructionAdapter(a);
   assert.equal(v.status, A.DOMAIN_STATUS.UNVERIFIABLE); assert.equal(v.reason, 'governing-requirements-not-established'); assert.equal(finding(a), undefined);

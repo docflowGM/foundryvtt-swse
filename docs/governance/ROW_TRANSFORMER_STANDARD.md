@@ -1,3 +1,5 @@
+> **Status (2026-12-01, V2 realignment):** UI STANDARD (belongs to ui-shell). Authoritative contract: B-UIS-ui-shell.md. Where this document disagrees with a v2 contract or a `DECISIONS.md` ruling, the contract/ruling governs. Indexed in `docs/architecture/v2-contracts/DOCUMENT-INDEX.md`. Not deleted.
+
 # ROW TRANSFORMER STANDARD
 
 **How to Write Idempotent, Reusable Row Transformers**

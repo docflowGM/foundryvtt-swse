@@ -11,7 +11,7 @@
  *   effective posture       resolveEffectiveEquipmentPosture()     (declared posture is never verified readiness)
  *
  * Guarantees:
- *   - Reads only `weaponPosture`/`weaponOccupancy`, the FireStateStore record (`flags.swse.fireState`), `system.activated` (activation evidence,
+ *   - Reads only `weaponPosture`/`weaponOccupancy`, the FireStateStore record (`flags.foundryvtt-swse.fireState`), `system.activated` (activation evidence,
  *     independent of posture) and canonical weapon identity. Legacy `equipped`, `dualWielded` and `wieldedTwoHanded` never establish posture or
  *     grip. No hand assignment is invented, chosen, repaired or defaulted; an absent record is `undeclared`, a malformed one `contradictory`.
  *   - Occupancy evidence is never discarded (WP2-C1). A malformed record or a natural/integrated-classified Item that still names appendages
@@ -98,7 +98,7 @@ function readWeapons(actor) {
 /** Pending classification can only RESTRICT: it withholds readiness from Items whose certified identity does not exist yet. */
 function pendingKindOf(item) {
   const sys = item.system ?? {};
-  const swse = item.flags?.swse ?? {};
+  const swse = item.flags?.['foundryvtt-swse'] ?? {};
   if (sys.integrated === true) return 'integrated-droid-weapon';
   if (swse.isNaturalWeapon === true || swse.alwaysArmed === true || sys.source === 'species-natural-weapon') return 'natural-weapon';
   return null;
@@ -238,7 +238,7 @@ export function readActorEquipmentState(actor, deps) {
 
   // ---- transaction journal (operational evidence, not a posture source) ----
   const evaluateTxn = d.evaluatePendingTransactions !== false;
-  const journal = readJournal(actor.flags?.swse?.equipmentTxn);
+  const journal = readJournal(actor.flags?.['foundryvtt-swse']?.equipmentTxn);
   const withheld = evaluateTxn && journal.status === JOURNAL_STATUS.VALID ? unresolvedItemIds(journal.entries) : new Map();
   const transactions = {
     journalStatus: journal.status,
