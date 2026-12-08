@@ -18,7 +18,7 @@
   "GENERATED_RUNTIME_INDEX": 1,
   "GENERATED_COMPATIBILITY": 3,
   "MIGRATION_ALIAS_ONLY": 2,
-  "HISTORICAL_AUDIT_EVIDENCE": 741,
+  "HISTORICAL_AUDIT_EVIDENCE": 743,
   "DEAD_REMOVE": 0,
   "OTHER_DOMAIN_DATA": 31,
   "REFERENCE_BEARING_DOMAIN_DATA": 14
@@ -1481,6 +1481,11 @@
    "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
   },
   {
+   "path": "data/audits/feat-scope/combat-skill-feat-inventory.json",
+   "class": "HISTORICAL_AUDIT_EVIDENCE",
+   "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
+  },
+  {
    "path": "data/audits/feat-tags-pass2-family-analysis-post-adjudication.json",
    "class": "HISTORICAL_AUDIT_EVIDENCE",
    "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
@@ -1722,6 +1727,11 @@
   },
   {
    "path": "data/audits/phase-5c-weapon-projection-report.json",
+   "class": "HISTORICAL_AUDIT_EVIDENCE",
+   "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
+  },
+  {
+   "path": "data/audits/skill-engine/skill-data-ledger.json",
    "class": "HISTORICAL_AUDIT_EVIDENCE",
    "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
   },
