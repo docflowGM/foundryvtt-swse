@@ -4795,3 +4795,430 @@ Source: the project owner's "Stage B1 Owner Review and Rules Decisions", verifie
   `data/species-traits-migrated.json` with `bonusType: "species"` (not a ModifierTypes type): Elomin "Frail Build" (-2 Fortitude,
   `frail-build-rule-0`), Kaminoan "Fragile" (-2 Fortitude, `fragile-rule-0`), Snivvian "Craven" (-2 Will, `craven-rule-0`). No
   source page is recorded for any of them. Their printed wording decides whether they are penalties.
+
+## AUD-RQ-FEA-005 — Rapid Shot / Deadeye / Burst Fire: "extra damage does not stack" (registered 2026-12-04)
+- **Decision ID:** AUD-RQ-FEA-005 · **Rules domain:** feats / attack options · **Features:** Rapid Shot, Deadeye, Burst Fire (and the Rapid
+  Strike / Mighty Swing pair worded the same way)
+- **Source:** Saga Edition Core Rulebook: Rapid Shot p.88, Deadeye p.84, Burst Fire (Core feat entry), Rapid Strike p.88. Certified shapes are in
+  `data/canonical/feats.json`.
+- **Evidence (paraphrased):** Rapid Shot and Deadeye each say their extra damage does not stack with each other's or with Burst Fire's extra
+  damage. Rapid Strike says it does not stack with Mighty Swing's extra damage.
+- **Confirmed behavior (offline, real CombatOptionResolver + combat-roll-math, pistol 3d6):**
+  - Each option alone matches print: Rapid Shot -2 and +1d6, Deadeye +1d6 after aiming, Burst Fire -5 and +2d6.
+  - Combined, everything stacks: Rapid Shot + Deadeye gives -2 and +2d6; Rapid Shot + Burst Fire gives -7 and +3d6.
+- **Unresolved question:** what "does not stack" means when both are chosen:
+  - Is the combination simply not selectable?
+  - Or can both be used, with all attack penalties applying but only one feat's extra damage (and if so, which one)?
+  - Separately, the attack resolver has no field to express exclusivity; that is engine contract gap ECG-004.
+- **Options (from the printed wording only):**
+  - (a) The options are mutually exclusive on one attack.
+  - (b) All selected penalties apply and only the largest extra-damage contribution applies.
+
+  **Recommended ruling:** none.
+- **Implementation impact:** Rapid Shot, Deadeye, Burst Fire, Rapid Strike and Mighty Swing stay uncertified for combined use. Their individual
+  behavior is pinned by `tests/feat-m1c-core-attack-options.test.mjs`.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### Owner note on AUD-RQ-FEA-005 (2026-12-04, NOT a ruling; status unchanged)
+The project owner's preliminary preference is option (b): the extra damage does not stack, and the attack options are not automatically
+mutually exclusive, because the printed wording is about the extra damage. The owner asked that the complete printed text and the
+action-economy implications be checked before this becomes an implementation ruling. Status remains `DEFERRED_RULES_REVIEW`; Resolution is blank.
+
+## Resolution record — AUD-RQ-FEA-005 (owner ruling 2026-12-05; original entry and owner note above preserved unchanged)
+- **Ruling (approved interpretation):** the printed non-stacking clauses apply to the **extra damage**, not to selecting or owning the
+  feats. When several otherwise-eligible effects in a mutually non-stacking group apply to one attack, **only the greatest applicable
+  extra-weapon-dice contribution** applies.
+  - Groups: Rapid Shot / Deadeye / Burst Fire (Core pp.82, 84, 88), and Rapid Strike / Mighty Swing.
+  - Examples: Rapid Shot + Deadeye gives +1 die (not +2); Rapid Shot + Burst Fire gives +2 dice (not +3); Rapid Strike + Mighty Swing gives
+    +1 die (not +2).
+- **Not waived:** attack penalties, ammunition expenditure, aiming requirements, action costs and weapon-mode restrictions each keep their own
+  eligibility checks. The feats are **not** made mutually exclusive.
+- **Also not assumed:** incompatible firing modes are not automatically permitted together. For example, Rapid Shot and Burst Fire describe
+  different ammunition behavior, so using both at once must be validated against the attack declaration and the ammunition rules.
+- **Implementation authority:** the owning V2 combat authority (CombatOptionResolver), through an approved contract extension owned by the
+  general architectural workstream (ECG-004 stays open until then). No feat-specific arithmetic.
+- **Status:** RULED — implementation pending ECG-004. Failure-first spec: `tests/contract-gap-specs/ecg-004-extra-damage-non-stacking.spec.mjs`.
+
+## Owner ruling recorded — Extra Second Wind for nonheroic characters (2026-12-05; tracked as ECG-006)
+- **Rules domain:** feat / Second Wind · **Feature:** Extra Second Wind · **Source:** Saga Edition Core Rulebook p.85; Second Wind p.146.
+- **Ruling:** heroic characters normally have 1 Second Wind per day; nonheroic characters normally have 0. The first Extra Second Wind
+  selection gives a nonheroic character 1 per day, and each further selection adds 1.
+  - Heroic: 1 / 2 / 3 / 4 uses for 0 / 1 / 2 / 3 selections.
+  - Nonheroic: 0 / 1 / 2 / 3 uses for 0 / 1 / 2 / 3 selections.
+  - The once-per-encounter limit is kept.
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected `SecondWindRules`); see docs/audits/phase-5c-engine-contract-gaps.md ECG-006.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.
+
+## Resolution record — AUD-RQ-FEA-003 expansion EXP-1 (owner ruling 2026-12-05; original entry and 2026-12-03 resolution above preserved unchanged)
+- **Decision:** the owner approved expanding the reconciliation population with the 13 Galaxy at War Team Feats. Their shared scaling
+  mechanic is source-backed: +3 competence, +1 per other ally with the same feat within 12 squares, maximum +7, evaluated at the time of the
+  check.
+- **Counts:** before, 93 differing feats (historical baseline, unchanged and not rewritten); added, 13; after, 106.
+- **Added identities:** Aquatic Specialists, Ascension Specialists, Covert Operatives, Medical Team, Mounted Regiment, Nimble Team,
+  Slicer Team, Technical Experts, Tireless Squad, Unhindered Approach, Unified Squadron, Wary Sentries, Wilderness Specialists.
+- **Conditions in the ruling:**
+  - Declarative implementation through the existing skill-roll authority: no parallel skill engine and no circular import.
+  - No double +3.
+  - Normal competence stacking with Skill Focus. It needs a protected skill-roll change and is registered as ECG-008.
+  - The ally count reaches the authoritative calculation; player-declared counts are kept separate from positional verification.
+  - Each feat's secondary benefit is a separate effect with its own certification or blocker.
+- **Implementation (feat workstream):**
+  - The canonical records carry `TEAM_FEAT_SKILL_BONUS`, read by `SkillFeatResolver.getSkillCheckBonuses`.
+  - The population is pinned in `tests/helpers/feat-normalization-population.mjs` (EXP-1), and the generated reports state baseline + EXP-1.
+  - The ally count is player-declared, and that source is marked on every bonus. Positional verification is not automated.
+  - Each secondary clause was traced individually (ENGINE_CONTRACT_GAP ECG-010 to ECG-013, or AUTOMATABLE_NOT_IMPLEMENTED); none is counted
+    complete.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2a follow-up commit on PR #1191.
+
+## Owner ruling recorded — Advantageous Attack full heroic level (2026-12-05; tracked as ECG-007)
+- **Rules domain:** feat / damage · **Feature:** Advantageous Attack · **Source:** The Force Unleashed Campaign Guide (pack source text).
+- **Ruling:**
+  - Extra damage = heroicLevel - floor(heroicLevel / 2). The full heroic level replaces the normal half; it is never added on top.
+  - Heroic level comes from the canonical heroic-level authority.
+  - "Has not yet acted" comes from authoritative combat-turn state, not initiative.
+  - Exclusions are preserved (for example, vehicle weapons).
+- **Not raised as a pending question:** the defect was registered as an engine-contract gap against an established printed rule. It is
+  recorded here so the rules history is complete.
+- **Implementation:** general architectural workstream (protected); see docs/audits/phase-5c-engine-contract-gaps.md ECG-007.
+- **Status:** RULED by the project owner (2026-12-05) · **Implementing commit:** pending.
+
+## AUD-RQ-FEA-006 — Staggering Attack (Scum and Villainy): which extra dice can be forgone (registered 2026-12-05)
+- **Decision ID:** AUD-RQ-FEA-006 · **Rules domain:** feats · **Feature:** Staggering Attack (canonical `c9c4130a55761330`).
+- **Source:** Scum and Villainy p.24.
+- **Evidence (paraphrased):** whenever you would deal additional damage from a feat that grants one or more extra dice, you may forgo it and
+  move the target 2 squares per die sacrificed; this movement does not provoke attacks of opportunity. The printed prerequisite is "Sneak
+  Attack talent, Rapid Shot, or Rapid Strike".
+- **Confirmed behavior:** feat-granted extra dice (for example Rapid Shot / Rapid Strike) may be traded for 2 squares of non-provoking forced
+  movement each.
+- **Unresolved question:** the Benefit says "from a feat", but the prerequisite admits the Sneak Attack **talent**. Can Sneak Attack dice be
+  forgone? (Phase 4-B research: preserve the tension; do not silently broaden.)
+- **Options (source-supported):** (a) only feat-granted dice, as the Benefit is worded; (b) feat-granted dice and Sneak Attack dice, as the
+  prerequisite implies. **Recommended ruling:** none.
+- **Implementation impact:** blocks the exact eligibility set of the ECG-014 part C declaration for this feat. Nothing executes today; the
+  record keeps `manual:benefit` only.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-007 — Opportunistic Trickery: duration "for the following round" (registered 2026-12-05)
+- **Decision ID:** AUD-RQ-FEA-007 · **Rules domain:** feats · **Feature:** Opportunistic Trickery (canonical `8cf12d528b0d0478`).
+- **Source:** Galaxy of Intrigue p.28.
+- **Evidence (paraphrased):** once per turn, when an opponent provokes an attack of opportunity from you, you may sacrifice that attack to
+  reduce the opponent's Reflex Defense by 2 "for the following round". Improved Opportunistic Trickery (same page) prints −5 "until the end
+  of its next turn".
+- **Confirmed behavior:** the penalty value (−2), the trigger (a provoked AoO, sacrificed, once per turn) and the target (the provoking
+  opponent).
+- **Unresolved question:** which turn boundary ends "the following round". The timed-effect authority (EffectIntent) expires on a named
+  actor's start or end of turn, and the printed phrase names neither.
+- **Options:** none source-supported beyond the printed phrase. The canonical record currently carries `duration: "followingRound"`, which
+  no consumer reads. **Recommended ruling:** none.
+- **Implementation impact:** blocks the expiry of the ECG-014 part B/D declaration for this feat only. The improved feat's duration is
+  printed explicitly and is not affected.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Owner policy recorded — Hybrid Tabletop Adjudication Policy (2026-12-05)
+- **Scope:** all V2 work. Players and GMs establish situational facts; V2 authorities execute the mechanical consequences. Categories:
+  AUTO, DECLARED_CONTEXT, MANUAL_RESOLUTION. Standing text: `CLAUDE.md`. Gap reassessment:
+  `docs/audits/phase-5c-engine-contract-gaps.md` ("Owner policy — Hybrid Tabletop Adjudication").
+- **Effect on earlier records (preserved unchanged above):**
+  - The ECG-007 ruling's "has not yet acted comes from authoritative combat-turn state" is now joined by the owner statement that an
+    explicit declaration is acceptable and tracker verification is optional.
+  - The precedence between the two is open as architecture question HP-Q1 in the gap doc. This is not a rules question, and no
+    interpretation was chosen.
+- **No SWSE rule was changed or interpreted by this record.**
+
+## Resolution record — AUD-RQ-FEA-006 (owner ruling 2026-12-07; original entry above preserved unchanged)
+- **Ruling:** Sneak Attack talent dice do not qualify. The Benefit (Scum and Villainy p.24, verified by the owner) names extra damage dice
+  granted **by a feat**. A prerequisite does not expand the Benefit's qualifying sources. Eligible dice must come from qualifying
+  feat-granted extra damage.
+- **Implementation:**
+  - Canonical record `c9c4130a55761330` is now captured in `production.legacySystemCapture` (the generated system with corrected text).
+  - **No machine rule is declared yet.** A typed forgo-extra-dice rule would add this record to the AUD-RQ-FEA-003 pack-vs-hook differing
+    population. The census guard pins that population at baseline 93 plus authorized expansions (EXP-1), and widening it needs an owner
+    expansion decision. The rule vocabulary also belongs to the ECG-014 part C contract, which does not exist yet. See the EXP-2 question
+    in the gap doc resolution records.
+  - Its player-facing Benefit states the ruling, replacing the research note that had leaked into it ("preserve this source tension").
+  - The printed prerequisite is unchanged.
+  - The Galaxy at War record `192923f60db38831` is untouched and keeps its distinct identity and slug.
+  - Regression coverage: `tests/feat-b2b-on-hit-attack-options.test.mjs`.
+  - The orphan hook `weapon-armor-rider-normalization-hooks.js` lists `sneakAttack` as a trigger and matches every feat named "Staggering
+    Attack". It is not registered (no runtime effect), but **must not be registered as is**. Correction requirement recorded; under
+    AUD-RQ-FEA-003 governance, not overwritten.
+- **Execution:** forced movement is MANUAL_RESOLUTION under the owner's hybrid policy. Removing the forgone dice from damage is a numeric
+  consequence tracked as ECG-014 part C. Until it executes, the player-facing Benefit is the authoritative instruction.
+- **Implementing commit:** this Phase 5C batch (see PR #1191 history).
+
+## Resolution record — AUD-RQ-FEA-007 (owner decision 2026-12-07; original entry above preserved unchanged)
+- **Decision:** manual duration accepted. The GM adjudicates when the −2 Reflex Defense penalty expires during manual play. No precise
+  automated expiry boundary is invented or represented as source-certified.
+- **Status of the underlying question:** retained as an **optional future automation requirement**, not a blocker. Opportunistic Trickery
+  (sacrificed AoO, once per turn, −2 Reflex) is owner-approved MANUAL_RESOLUTION (HP-D1).
+
+## AUD-RQ-FEA-008 — Echani Training: "double the Strength damage bonus (minimum +1)" with a negative Strength modifier (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-008 · **Rules domain:** feats · **Feature:** Echani Training (canonical `f362e5a4ad0a98bd`).
+- **Source:** Knights of the Old Republic Campaign Guide p.33.
+- **Evidence (paraphrased from the canonical text):** when you make only one unarmed attack this turn, you double the damage bonus your
+  Strength modifier provides to unarmed attacks (minimum +1).
+- **Confirmed behavior:**
+  - Strength +2 → +4 total; Strength +0 → +1 total (the minimum). Both are certified offline.
+  - Today's engine result with Strength −1 is a total Strength contribution of 0: −1 base plus a +1 option contribution.
+- **Unresolved question:** with a negative Strength modifier there is no "bonus" to double. Does the minimum +1 make the total Strength
+  contribution +1, or does it only bound the added amount?
+- **Options:** (a) total Strength damage contribution becomes +1 (the doubled bonus has a floor of +1); (b) the option adds max(+1, Strength
+  modifier), so the total is 0 at −1. **Recommended ruling:** none.
+- **Implementation impact:** certification is limited to Strength modifier ≥ 0 (registry scope). No code or data was changed for this case.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-009 — Slammer: "double your Strength bonus" with a negative Strength modifier (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-009 · **Rules domain:** feats · **Feature:** Slammer (canonical `9c9e98a70538855c`).
+- **Source:** Scavenger's Guide to Droids p.25.
+- **Evidence (paraphrased from the canonical text):** on a successful slam you deal unarmed damage with double your Strength bonus. No
+  minimum is printed.
+- **Confirmed behavior:** Str +2 → +4 total; Str +3 → +6; Str +0 → +0. All are certified offline.
+- **Current engine result with Str −1:** a total Strength contribution of −1. The declaration adds max(0, Str), so a penalty is not
+  doubled.
+- **Unresolved question:** with a negative modifier there is no "bonus" to double. Is the penalty doubled (−2), applied once (−1), or
+  replaced by 0?
+- **Options:** (a) double the modifier whatever its sign; (b) apply the penalty once, no doubling; (c) treat a negative modifier as no
+  Strength contribution. **Recommended ruling:** none. Related: AUD-RQ-FEA-008 (Echani Training, which prints "minimum +1").
+- **Implementation impact:** certification is limited to Strength modifier ≥ 0 (registry scope). No code or data was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Resolution record — AUD-RQ-FEA-008 (owner ruling 2026-12-07; original entry above preserved unchanged)
+- **Ruling:** honor the printed minimum +1 for the feat's Strength-derived contribution. A negative Strength penalty is not doubled. The
+  feat's minimum is distinct from the attack's final minimum damage.
+- **Implementation:** no code or data change was needed. The declaration (`attackAbilityBonus`/`damageAbilityBonus` with `minimum: 1`)
+  already makes the option contribute max(+1, 2 × Str) on top of the base Strength modifier, which is applied once.
+- **Tests:** `tests/feat-b2b-on-hit-attack-options.test.mjs` covers negative, zero and positive Strength. Str −1: base `1d4 + 2`, with the
+  option `1d4 + 3`. Str −2: with the option `1d4 + 2`. Str 0: +1. Str +2: +4 total.
+- **Registry:** the Echani Training scope no longer limits certification to Str ≥ 0.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## Resolution record — AUD-RQ-FEA-009 (owner ruling 2026-12-07; original entry above preserved unchanged)
+- **Ruling:** double a positive Strength bonus; a negative Strength modifier applies once (option (b) of the original entry).
+- **Source discrepancy recorded (owner direction):** Scavenger's Guide to Droids p.23 summary table says "triple", the p.25 Benefit says
+  "double". The full Benefit is the authority. The summary table is not used for mechanics.
+- **Implementation:** no code or data change was needed. The declaration (`minimum: 0`) already adds max(0, 2 × Str) on top of the base
+  modifier, which is applied once.
+- **Tests:** `tests/feat-b2c-attack-option-fields.test.mjs` covers negative, zero and positive Strength. Str −1 and Str −3: the option
+  changes nothing. Str 0: +0. Str +2: +4 total. Str +3: +6 total.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## Owner ruling recorded — Mighty Throw has no negative Strength bonus (2026-12-07)
+- **Feature:** Mighty Throw (canonical `99b2114bb2fbc209`), The Force Unleashed Campaign Guide p.33.
+- **Ruling:** "do not invent a negative Strength bonus or mandatory reduction of range."
+- **Implementation:**
+  - The canonical declaration is migrated from `ATTACK_ABILITY_BONUS`, which adds the raw modifier with no floor, to a passive
+    `ATTACK_OPTION` with `attackAbilityBonus { ability: str, minimum: 0 }`, gated to ranged thrown and grenade weapons.
+  - `RANGE_EXTENSION_NOTE` is kept. The range band stays player-selected, and no negative range reduction exists.
+- **Tests:** `tests/feat-b3a-weapon-rules.test.mjs`. Str −2, −1, 0, +1 and +3 give +0, 0, 0, +1 and +3 for a knife and a grenade. The
+  option does not apply to a blaster or to melee, and damage is unchanged.
+- **Status:** RULED · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## Resolution record — AUD-RQ-FEA-003 expansion EXP-2 (owner ruling 2026-12-07; original entry, 2026-12-03 resolution and EXP-1 preserved unchanged)
+- **Decision:** the Scum and Villainy Staggering Attack identity (`c9c4130a55761330`) enters the reconciliation population as a specifically
+  documented expansion.
+- **Conditions:**
+  - Preserve the historical census (baseline 93) and the EXP-1 records.
+  - Do not merge it with the Galaxy at War Staggering Attack (`192923f60db38831`).
+  - Do not activate the orphan hook that matches by name (`weapon-armor-rider-normalization-hooks.js`).
+  - Add a machine declaration only when the canonical vocabulary and the consumer contract (ECG-014 part C) exist.
+- **Implementation (feat workstream):**
+  - `tests/helpers/feat-normalization-population.mjs` records EXP-2 as `PENDING_IDENTITY_EXPANSIONS`, keyed by canonical identity, with status
+    `APPROVED_PENDING_MACHINE_DECLARATION`.
+  - It is not counted yet. The census is name-keyed, and "Staggering Attack" is already a baseline member through the Galaxy at War
+    identity. Counting the name a second time would merge the two identities.
+  - The generated census reports state the pending expansion. Counts are unchanged: baseline 93 + EXP-1 13 = 106.
+  - No machine rule was declared, and the orphan hook stays unregistered.
+- **Status:** RULED, activation pending (ECG-014 part C) · **Implementing commit:** the Phase 5C batch 2c/3a owner-ruling commit on PR #1191.
+
+## AUD-RQ-FEA-010 — Grapple damage "equal to your Unarmed damage": does it include one-half heroic level? (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-010 · **Rules domain:** feats / grapple · **Features:** Crush (canonical `7bc21d4a74b95be5`, Core
+  p.83), Throw (canonical `3eed0b4f1227cf91`, Core p.88).
+- **Evidence (paraphrased from the canonical text):**
+  - Crush deals bludgeoning damage "equal to your Unarmed damage or claw damage, whichever is greater".
+  - Throw deals bludgeoning damage "equal to your Unarmed attack damage".
+- **Confirmed behavior:** each maneuver deals one bludgeoning damage application to the target (tested). The claw comparison is printed and
+  is tracked as ECG-020 part D.
+- **Current engine result:** `SWSEGrappling._rollAndApplyGrappleDamage` rolls the unarmed die plus the Strength modifier, without one-half
+  heroic level.
+- **Unresolved question:** does "your Unarmed damage" mean the full damage of an unarmed attack (die + Strength + one-half heroic level,
+  as on an unarmed attack roll), or the unarmed damage die plus Strength only?
+- **Options:** (a) full unarmed attack damage including one-half heroic level; (b) die plus Strength only, as the engine does today.
+  **Recommended ruling:** none.
+- **Implementation impact:** the Crush and Throw damage amounts cannot be certified. The damage application itself is evidenced. No code
+  or data was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-011 — Pinpoint Accuracy: Benefit text vs summary table (Scavenger's Guide to Droids) (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-011 · **Rules domain:** feats · **Feature:** Pinpoint Accuracy (canonical `47c92eae6c1a0b84`, Scavenger's
+  Guide to Droids p.24).
+- **Evidence (paraphrased):**
+  - Benefit: when using Aiming Accuracy, a target you damage cannot take the Recover action until the end of its next turn.
+  - The book's summary table instead says the target moves 1 step down the condition track. Source status: `SOURCE_INTERNAL_CONFLICT`.
+- **Related ruling (not extended without authority):** for Slammer, in the same book, the owner ruled that the full Benefit is the
+  authority over the summary table (AUD-RQ-FEA-009 resolution record). That ruling names Slammer; it is not applied to Pinpoint Accuracy
+  without the owner's say.
+- **Unresolved question:** does the Benefit text govern Pinpoint Accuracy too (Recover blocked, no condition-track step)?
+- **Options:** (a) Benefit governs, as for Slammer; (b) summary table governs. **Recommended ruling:** none.
+- **Implementation impact:**
+  - The hook `AIMING_ACCURACY_DAMAGE_RIDER` (Benefit reading) is collected by `getAimingAccuracyDamageRiders` in
+    `droid-combat-runtime-patches.js`, which has no call site (grep 2026-12-07).
+  - The pack `RIDER_EFFECT` is unread.
+  - Nothing executes either reading, and nothing was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Owner policy recorded — Rules coverage, not automation; feat certification model (2026-12-07)
+- **Scope:** all V2 feat work, and the final 353-feat audit. Standing text: `CLAUDE.md`, section "Rules coverage, not automation".
+- **Model:**
+  - Effect categories: Automated, Declared context, Manual resolution, Unresolved. Only Unresolved is unfinished work.
+  - Feat statuses: COMPLETE_AUTO, COMPLETE_HYBRID, COMPLETE_MANUAL, PARTIAL, BLOCKED. They are derived from effect-level findings and
+    are never assigned by hand.
+  - A manual effect must meet five standards: canonical accuracy, explicit resolution, no false automation, no conflicting code, and
+    recorded authority.
+  - Live Foundry validation is a separate dimension.
+- **Implementation (feat workstream):**
+  - `tools/architecture-census/feat-mechanical-matrix.mjs` derives each effect's `resolution` and each feat's `rulesCoverage`. The review
+    file cannot set either (guard: `tests/feat-rules-coverage-model.test.mjs`).
+  - Standard 1 is computed from the canonical census status. The prerequisite-only and summary-only classes count for the Benefit, but a
+    PREREQUISITE_* class holds the feat at PARTIAL until the prerequisite census reconciles it. Any other class needs a recorded
+    `sourceVerification`.
+  - Standards 3 and 4 need recorded evidence. The manual attack options are measured by
+    `tests/feat-manual-resolution-standards.test.mjs`: no numeric field the resolver applies, and on-hit effects produce zero executable
+    plans.
+- **No SWSE rule was changed or interpreted by this record.**
+
+## Resolution records — Phase 5C Rules Coverage Review (owner decisions 2026-12-07; all entries above preserved unchanged)
+
+### AUD-RQ-FEA-010 — RESOLVED (owner ruling, explicit interpretation)
+- **Decision (project owner, 2026-12-07):** Crush and Throw use ordinary unarmed attack damage, including the normal one-half heroic level
+  contribution, from the canonical heroic-level authority and the existing unarmed damage calculation.
+  - Crush keeps its comparison with claw damage. Throw keeps its specific maneuver consequences.
+  - No duplicate half-level contribution.
+- **Basis recorded by the owner:**
+  - This is an explicit interpretation of the Core Rulebook damage and grapple provisions, not a printed sequence.
+  - The general melee damage formula includes one-half heroic level, and unarmed attacks are melee attacks.
+  - Crush and Throw refer to unarmed damage.
+- **Implementation authority:** the general architectural workstream. The grapple damage path, `SWSEGrappling._rollAndApplyGrappleDamage`
+  in `scripts/combat/systems/grappling-system.js`, is protected, and the feat workstream did not change it.
+- **Feat-workstream record:**
+  - ECG-020 part E: failure-first spec `tests/contract-gap-specs/ecg-020e-grapple-damage-half-level.spec.mjs`, guarded by
+    `tests/feat-ecg020-spec-is-failure-first.test.mjs`.
+  - Crush and Throw review entries updated.
+- **Implementing commit:** (feat-workstream record only; the protected change is pending in the general workstream).
+
+### AUD-RQ-FEA-011 — RESOLVED (owner ruling)
+- **Decision (project owner, 2026-12-07):** for Pinpoint Accuracy (Scavenger's Guide to Droids p.24), the full Benefit is authoritative
+  over the abbreviated summary table.
+  - When Aiming Accuracy is used, the damaged target cannot take the Recover action until the end of its next turn.
+  - No automatic -1 condition-track step is added because of the table.
+- **Discrepancy preserved:** the canonical record keeps SOURCE_INTERNAL_CONFLICT, and this register keeps the original question.
+- **Implementation:**
+  - The Recover restriction is MANUAL_RESOLUTION; the owner approved manual tracking where no V2 authority applies it correctly.
+  - A dormant Recover-block path (`damage-resolution-engine.js`, `condition-track-feat-actions.js`) implements the same Benefit reading,
+    but the shipped record never reaches it: the carrier is absent and its normalization hook is unregistered.
+  - That path is recorded as an automation candidate. Nothing applies a condition-track step.
+- **Implementing commit:** the Phase 5C commit that records this entry.
+
+### HP-Q3 coverage of attack-of-opportunity capacity (Combat Reflexes) — CONFIRMED (owner, 2026-12-07)
+- The player/GM tracks the number of attacks of opportunity available per round and determines whether an attack is provoked.
+- Combat Reflexes (Core p.83) grants additional attacks of opportunity by the printed Dexterity-modifier rule and permits them while
+  flat-footed.
+- No automatic counter is required for Phase 5C. The printed restrictions are preserved, and the review states that the number is not
+  automatically enforced.
+
+### HP-Q4 — K'thri Training action expenditure — RESOLVED (owner, 2026-12-07)
+- **Decision:** player/GM tracking of the swift-action expenditure and usage limits is permitted. The action expenditure must be
+  declared accurately; no automatic action tracker is required.
+- **Owner source verification:** the printed rule is in Galaxy at War p.27:
+  - once per round, a swift-action unarmed attack with no Strength or heroic-level damage additions;
+  - once per encounter, half damage on a missed unarmed attack;
+  - light or no armor required;
+  - a reference to K'thri Expertise.
+- **Implementation:**
+  - The player-facing benefit, special, source and page are reconciled.
+  - Layer B accepts `actionCost` only as a player/GM-tracked action expenditure with an HP-Q4 citation.
+  - Registry entry B4-owner.
+  - The half damage on a miss is MANUAL_RESOLUTION (roll the normal damage of that attack, deal half, round down).
+  - K'thri Expertise (a talent) is not implemented or modified.
+
+### Knife Trick — printed source verified; manual resolution approved (owner, 2026-12-07)
+- **Source:** the owner located the printed feat in Scum and Villainy p.23 and the official errata.
+  - Prerequisites: Lightning Draw and trained Stealth.
+  - Benefit: draw a successfully concealed weapon when making an attack of opportunity.
+  - Errata: a concealed weapon lets its owner threaten squares as though armed with a melee weapon, and states the consequence of not
+    drawing it.
+  - Qualification is successful concealment, not weapon-name keywords.
+- **Data reconciliation:** the declaration's `requiresWeaponText` knife/dagger/blade/concealed gate was removed. It withheld the benefit
+  from successfully concealed weapons of other names. Both effects are MANUAL_RESOLUTION.
+- **Prerequisite discrepancy (recorded for the prerequisite census, not changed here):**
+  - The record lists "Lightning Draw, Quick Draw, Trained in Stealth"; the printed prerequisite is Lightning Draw and trained Stealth
+    (Quick Draw is inherited through Lightning Draw).
+  - `prerequisitesStructured` carries only the Stealth condition.
+
+### ECG-019 Riflemaster single application — RESOLVED for the tested states (owner, 2026-12-07)
+- The pack-state and hook-normalized-state tests establish one damage die-size step in each lifecycle state, including a die below the
+  cap that would reveal double application. The suspected duplicate application is closed for those states.
+- The dual representation stays DATA_MIGRATION_REQUIRED until a canonical migration is designed and tested; no emergency migration.
+- Riflemaster's other effects remain independently classified.
+
+## AUD-RQ-FEA-012 — Resurgence: Benefit (move action) vs summary table (swift action) (Scum and Villainy) (registered 2026-12-07)
+- **Decision ID:** AUD-RQ-FEA-012 · **Rules domain:** feats / Second Wind · **Feature:** Resurgence (canonical `005e922d0430d86b`, Scum and
+  Villainy p.24)
+- **Evidence (canonical census, SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED):** the detailed Benefit gives a move action when you catch
+  your Second Wind, which must be used immediately. The book's summary table instead describes a bonus swift action.
+- **Confirmed behavior:** the feat grants an extra action when you catch a Second Wind, to be used immediately.
+- **Unresolved question:** which action is granted, the move action (Benefit) or the swift action (table)?
+  - The owner's Benefit-over-table rulings name Slammer (AUD-RQ-FEA-009) and Pinpoint Accuracy (AUD-RQ-FEA-011) only, so they are not
+    extended here without the owner's say.
+- **Options:** (a) the Benefit governs (move action); (b) the table governs (swift action). **Recommended ruling:** none.
+- **Implementation impact:**
+  - Current state:
+    - The resolver already follows the Benefit (`grantMoveActionOnUse`).
+    - `applySecondWindImpl` writes `system.actions.moveAction + 1`, which no action-economy reader consumes (pinned in
+      `tests/feat-b4-second-wind-family.test.mjs`).
+  - Once ruled, the action is table-tracked (HP-Q4 class) and Resurgence can be certified as manual or hybrid. Nothing was changed.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Resolution records — Second Wind rulings and equipment-compatibility policy (owner decisions 2026-12-07; all entries above preserved unchanged)
+
+### AUD-RQ-FEA-012 Resurgence — RESOLVED (owner, 2026-12-07)
+- **Ruling:** the full Benefit governs. Catching a Second Wind grants a move action, which must be used immediately. It is not a swift
+  action and cannot be saved.
+- **Implementation:** MANUAL_RESOLUTION (HP-Q4 class; the player or GM tracks the action). The resolver already follows the Benefit. The
+  inert `system.actions.moveAction` write stays recorded as a cleanup candidate, and nothing presents it as tracked.
+- **Implementing commit:** the batch 4b commit on PR #1191.
+
+### Regenerative Healing — printed source verified; optional choice confirmed (owner, 2026-12-07)
+- **Source:** owner-verified, Rebellion Era Campaign Guide p.35 (PDF p.36).
+- **Ruling:** once per day, when catching a Second Wind, the Trandoshan may decline the immediate healing. It then regains 5 HP at the end
+  of each of its turns, until fully healed or the encounter ends. The choice is optional, and it must never grant both kinds of healing.
+- **Page discrepancy (recorded for the census, not changed here):** the canonical record cites p.34; the owner-verified page is p.35.
+- **Implementation:** ECG-021 part B is retained, with the failure-first spec
+  `tests/contract-gap-specs/ecg-021-regenerative-healing-choice.spec.mjs`. The player or GM may track the per-turn delivery and its end,
+  but the immediate healing must be correct when the choice is taken.
+
+### Policy — two-phase equipment compatibility (owner directive, 2026-12-07)
+- **Phase 1:** freeze the reviewed population and audit each feat for armor, weapon-identity, grip/wielding and equipment dependencies.
+  Trace each dependency to its V2 authority (`armor-data-resolver.js`, `armor-usage-resolver.js`, `scripts/items/weapon-runtime/`,
+  `scripts/engine/equipment/`) and classify it as INTEGRATED, MANUAL_CONTEXT_ACCEPTED, INTEGRATION_DEFECT, DEFERRED_DEPENDENCY or
+  NOT_APPLICABLE. These are compatibility findings, not certification statuses. Correct a COMPLETE status only through the derivation, and
+  only when a defect is found.
+- **Phase 2:** every newly reviewed feat gets the equipment check as part of normal review:
+  1. identify the printed conditions;
+  2. locate the authority;
+  3. confirm the declaration uses that authority or an established adapter;
+  4. test qualifying and disqualifying states;
+  5. check for duplicates and legacy item behavior;
+  6. record table adjudication separately from missing code.
+- **Prohibited:** broad data rewrites, new or temporary equipment authorities, name-keyed exceptions, and unauthorized migrations.
+  Non-equipment feats are not delayed for equipment work.
+
+### Phase 1 equipment compatibility — owner questions raised (2026-12-07; all entries above preserved unchanged)
+- **Findings matrix:** `docs/audits/feat-equipment-compatibility-phase1.md`, frozen at `03a07715e`. No COMPLETE status changed. New engine
+  gaps ECG-023 (legacy weapon text fallback) and ECG-024 (no armor or wielding-only option predicate).
+- **HP-Q5 (open):** may "proficient with the weapon used" be a player/GM-checked use condition? Details are in the engine-gap document.
+  **Recommended ruling:** none.
+- **K'thri Training, light/no armor (confirmation requested):** recorded as MANUAL_CONTEXT_ACCEPTED under the owner's K'thri HP-Q4 decision
+  (completion through player/GM tracking). The option makes no armor claim (pinned by test). If the owner does not consider HP-Q4 to cover
+  the armor clause, K'thri returns to PARTIAL pending ECG-024.

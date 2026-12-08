@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildFeatNormalizationDiff, registeredHookModules } from './helpers/feat-normalization-diff.mjs';
 import { classifyFeat, loadRuntimeConsumerText, consumerPattern } from './helpers/feat-semantic-reconcile.mjs';
+import { checkPopulation } from './helpers/feat-normalization-population.mjs';
 // PKG-H1 / F-FEA-003 evidence: which feat normalization hook modules are actually REGISTERED at runtime (referenced by another scripts/ file or index.js) and how
 // the raw / semantic divergence counts change when only those fire. Reports and classifies; changes no feat data, no hook, no rule. `--write` regenerates the doc.
 const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
@@ -71,5 +72,5 @@ if (process.argv.includes('--write')) fs.writeFileSync(docPath, md);
 assert.equal(fs.readFileSync(docPath, 'utf8'), md, 'docs/audits/feat-hook-registration-evidence.md is stale: run node tests/feat-hook-registration-evidence.test.mjs --write');
 assert.ok(orphans.length <= 27, 'orphan hook modules may only decrease');
 assert.ok(reg.diverge.length <= 40, 'live divergence may only decrease');
-assert.equal(live.length + orphanOnly.length, 93);
+checkPopulation(assert, [...live, ...orphanOnly].map((d) => d.name ?? d), 'hook registration evidence');
 console.log(`feat-hook-registration-evidence: ${info.registered.size} registered / ${orphans.length} orphan; live divergence ${live.length}, orphan-only ${orphanOnly.length}`);

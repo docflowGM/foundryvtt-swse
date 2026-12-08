@@ -26,3 +26,33 @@ export function ownedAbilityInstance(actor, { type, slug }) {
   }
   return null;
 }
+
+/** Full canonical feat identity (`feat::<book>::p<page>::<slug>`) or null for an item without one (legacy/homebrew). */
+export function canonicalFeatIdentity(item) {
+  const key = item?.flags?.['foundryvtt-swse']?.canonicalFeat?.identityKey ?? item?.system?.canonicalFeat?.identityKey ?? null;
+  return typeof key === 'string' && key.startsWith('feat::') ? key : null;
+}
+
+/**
+ * One instance per feat identity, in item order (for non-repeatable feats whose benefit must count once). Identity is the canonical
+ * identityKey, so same-name feats from different publications stay distinct. An item with no canonical identity falls back to its base
+ * name and is dropped when a canonical instance with the same slug is already present (a legacy copy of a canonical feat is the same feat).
+ */
+export function distinctFeatInstances(items) {
+  const list = Array.from(items ?? []);
+  const canonicalSlugs = new Set(list.filter((i) => canonicalFeatIdentity(i)).map(canonicalFeatSlug));
+  const seenIdentities = new Set();
+  const seenLegacy = new Set();
+  return list.filter((item) => {
+    const identity = canonicalFeatIdentity(item);
+    if (identity) {
+      if (seenIdentities.has(identity)) return false;
+      seenIdentities.add(identity);
+      return true;
+    }
+    const base = norm(String(item?.name ?? '').replace(/\([^)]*\)/g, ''));
+    if (canonicalSlugs.has(base) || seenLegacy.has(base)) return false;
+    seenLegacy.add(base);
+    return true;
+  });
+}

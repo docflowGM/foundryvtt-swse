@@ -29,13 +29,14 @@ async function embed(name) {
 const { CombatOptionResolver } = await import('/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js');
 const { RageEngine } = await import('/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js');
 
-// 1. Extra Rage: pack AND registered hook each carry RAGE_USES_BONUS; RageEngine sums every matching rule.  Certified shape: one additional use per selection.
+// 1. Extra Rage (corrected in M1B-2a, approved ruling): the hook no longer appends a second RAGE_USES_BONUS to the pack rule and RageEngine counts one
+//    contribution per item instance. Was: two rules summed => 3. Full lifecycle in tests/feat-m1b-extra-rage.test.mjs.
 {
   const item = await embed('Extra Rage');
   const rules = item.system.abilityMeta.rules.filter((r) => r.type === 'RAGE_USES_BONUS');
-  assert.equal(rules.length, 2, 'embedded Extra Rage carries two RAGE_USES_BONUS rules (pack + registered hook append)');
+  assert.equal(rules.length, 1, 'embedded Extra Rage carries the single pack RAGE_USES_BONUS rule');
   const wookiee = { id: 'R', type: 'character', items: [item], system: { details: { species: 'Wookiee' } }, flags: {} };
-  assert.equal(RageEngine.getRageUsesPerDay(wookiee), 3, 'base 1 + two summed RAGE_USES_BONUS rules = 3 (a single selection of Extra Rage certifies +1, i.e. 2)');
+  assert.equal(RageEngine.getRageUsesPerDay(wookiee), 2, 'base 1 + one selection of Extra Rage = 2');
 }
 // 2. Controlled Rage: first matching rule wins in getRageActionMode, so the pack's free-action rule is read and the hook's swift rule is dormant.
 {

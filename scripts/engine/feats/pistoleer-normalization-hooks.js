@@ -5,9 +5,18 @@ function normalizeName(value) {
   return String(value ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+// Phase 5C (ECG-019 / owner review 2026-12-07): earlier versions of pistoleerRules() also wrote a WEAPON_ATTACK_BONUS for the Hold-Out
+// opening shot. CombatOptionResolver's weapon-rule reader does not evaluate requiresContextFlags, so that rule added +2 on EVERY hold-out
+// attack, and the registered pistoleer middleware (the gated executor of the opening shot) added a second +2 against a target that had not
+// acted. Items still carrying that stale rule are treated as not normalized so the hook rewrites them the next time the item is touched.
+function isStaleHoldOutRule(rule) {
+  return rule?.type === 'WEAPON_ATTACK_BONUS' && String(rule?.source ?? '').toLowerCase() === 'pistoleer';
+}
+
 function hasPistoleerRule(item) {
   const rules = item?.system?.abilityMeta?.rules;
   if (!Array.isArray(rules)) return false;
+  if (rules.some(isStaleHoldOutRule)) return false;
   return rules.some(rule => String(rule?.source ?? '').toLowerCase() === 'pistoleer');
 }
 
@@ -31,16 +40,9 @@ function pistoleerRules() {
       requiresAttackType: 'ranged',
       source: 'Pistoleer',
       label: 'Pistoleer: Heavy Blaster Pistol Not Inaccurate'
-    },
-    {
-      type: 'WEAPON_ATTACK_BONUS',
-      requiresWeaponText: ['hold-out-blaster-pistol'],
-      requiresAttackType: 'ranged',
-      requiresContextFlags: ['targetNotActedInCombat'],
-      value: 2,
-      source: 'Pistoleer',
-      label: 'Pistoleer: Hold-Out Blaster Opening Shot'
     }
+    // The Hold-Out opening shot (+2 against a target that has not yet acted) is executed by the registered pistoleer middleware
+    // (pistoleer-runtime-patches.js), which evaluates that condition; no weapon rule is written for it (see isStaleHoldOutRule).
   ];
 }
 

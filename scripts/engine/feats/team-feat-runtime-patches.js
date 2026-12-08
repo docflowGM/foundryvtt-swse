@@ -3,98 +3,10 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 let registered = false;
 
-function normalizeKey(value = '') {
-  return String(value ?? '')
-    .trim()
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/[\s_]+/g, '-')
-    .replace(/[^a-zA-Z0-9-]/g, '')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .toLowerCase();
-}
-
-function normalizeSkill(value = '') {
-  return SkillFeatResolver.normalizeSkillKey?.(value) ?? SkillFeatResolver.normalizeSkillKey?.(normalizeKey(value)) ?? value;
-}
-
-function asArray(value) {
-  if (Array.isArray(value)) return value;
-  if (value === undefined || value === null) return [];
-  return [value];
-}
-
-function clone(value) {
-  if (value == null || typeof value !== 'object') return value;
-  try { return foundry?.utils?.deepClone?.(value) ?? JSON.parse(JSON.stringify(value)); }
-  catch (_err) { return JSON.parse(JSON.stringify(value)); }
-}
-
-function actorItems(actor) {
-  try { return Array.from(actor?.items ?? []); }
-  catch (_err) { return []; }
-}
-
-function itemRules(item) {
-  return asArray(item?.system?.abilityMeta?.rules)
-    .map(rule => ({ ...clone(rule), source: rule.source ?? item?.name, sourceName: item?.name, sourceId: item?.id }));
-}
-
-function skillMatches(rule, skillKey) {
-  const wanted = normalizeSkill(skillKey);
-  const skills = [rule.skill, rule.skillKey, ...asArray(rule.skillKeys), ...asArray(rule.skills)]
-    .map(normalizeSkill)
-    .filter(Boolean);
-  return !skills.length || skills.includes('any') || skills.includes(wanted);
-}
-
-function collectTeamSkillBonusRules(actor, skillKey = null) {
-  const rules = [];
-  for (const item of actorItems(actor)) {
-    if (item?.type !== 'feat' || item?.system?.disabled === true) continue;
-    for (const rule of itemRules(item)) {
-      if (normalizeKey(rule.type) !== 'team-feat-skill-bonus') continue;
-      if (skillKey && !skillMatches(rule, skillKey)) continue;
-      rules.push(rule);
-    }
-  }
-  return rules;
-}
-
-function teamAllyCountFromContext(rule, context = {}) {
-  const counts = context.teamFeatAllyCounts ?? context.teamFeatCounts ?? {};
-  const keys = [rule.id, rule.sourceId, rule.sourceName, rule.label, rule.source].map(normalizeKey).filter(Boolean);
-  for (const key of keys) {
-    if (Object.prototype.hasOwnProperty.call(counts, key)) return Number(counts[key]) || 0;
-  }
-  if (Number.isFinite(Number(context.teamFeatAllyCount))) return Number(context.teamFeatAllyCount) || 0;
-  return 0;
-}
-
-function teamFeatBonusValue(rule, allyCount = 0) {
-  const base = Number(rule.baseValue ?? rule.value ?? 3) || 3;
-  const perAlly = Number(rule.perMatchingAllyWithinRange ?? rule.perAlly ?? 1) || 1;
-  const max = Number(rule.maxValue ?? rule.max ?? 7) || 7;
-  return Math.min(max, base + Math.max(0, Number(allyCount) || 0) * perAlly);
-}
-
-function buildTeamFeatBonuses(actor, skillKey, context = {}) {
-  return collectTeamSkillBonusRules(actor, skillKey).map(rule => {
-    const allyCount = teamAllyCountFromContext(rule, context);
-    const value = teamFeatBonusValue(rule, allyCount);
-    return {
-      id: rule.id ?? `${rule.sourceId}-team-feat-bonus`,
-      sourceId: rule.sourceId,
-      sourceName: rule.sourceName ?? rule.source ?? rule.label,
-      type: rule.bonusType ?? 'competence',
-      value,
-      allyCount,
-      maxValue: Number(rule.maxValue ?? 7) || 7,
-      description: `${rule.sourceName ?? rule.label}: +${value} ${rule.bonusType ?? 'competence'} (${allyCount} matching allies within ${Number(rule.rangeSquares ?? 12) || 12} squares)`,
-      rule
-    };
-  });
-}
+// The team-feat scaling rule is read and valued by SkillFeatResolver (the authoritative skill-check path); this module only owns the
+// player-facing ally-count prompt the protected skill roll calls before resolving feat bonuses.
+const collectTeamSkillBonusRules = (actor, skillKey = null) => SkillFeatResolver.collectTeamFeatSkillRules(actor, skillKey);
+const buildTeamFeatBonuses = (actor, skillKey, context = {}) => SkillFeatResolver.buildTeamFeatBonuses(actor, skillKey, context);
 
 async function promptForTeamFeatAllyCounts(actor, skillKey, context = {}) {
   const rules = collectTeamSkillBonusRules(actor, skillKey);
@@ -131,7 +43,7 @@ async function promptForTeamFeatAllyCounts(actor, skillKey, context = {}) {
         rules.forEach((rule, index) => {
           const input = root?.querySelector?.(`[name="team-feat-${index}"]`);
           const value = Math.max(0, Math.floor(Number(input?.value ?? 0) || 0));
-          for (const key of [rule.id, rule.sourceId, rule.sourceName, rule.label, rule.source].map(normalizeKey).filter(Boolean)) result[key] = value;
+          for (const key of SkillFeatResolver.teamFeatCountKeys(rule)) result[key] = value;
         });
         return result;
       },
@@ -148,21 +60,6 @@ async function promptForTeamFeatAllyCounts(actor, skillKey, context = {}) {
   };
 }
 
-function patchSkillCheckBonuses() {
-  if (SkillFeatResolver.__swseTeamFeatSkillBonusPatched === true) return;
-  const original = SkillFeatResolver.getSkillCheckBonuses?.bind(SkillFeatResolver);
-  SkillFeatResolver.getSkillCheckBonuses = function patchedTeamFeatSkillCheckBonuses(actor, skillKey, context = {}) {
-    const base = typeof original === 'function' ? original(actor, skillKey, context) : { total: 0, bonuses: [] };
-    const teamBonuses = buildTeamFeatBonuses(actor, skillKey, context);
-    if (!teamBonuses.length) return base;
-    return {
-      total: Number(base?.total ?? 0) + teamBonuses.reduce((sum, bonus) => sum + Number(bonus.value || 0), 0),
-      bonuses: [...asArray(base?.bonuses), ...teamBonuses]
-    };
-  };
-  SkillFeatResolver.__swseTeamFeatSkillBonusPatched = true;
-}
-
 export const TeamFeatRuntime = {
   collectTeamSkillBonusRules,
   buildTeamFeatBonuses,
@@ -172,7 +69,7 @@ export const TeamFeatRuntime = {
 export function registerTeamFeatRuntimePatches() {
   if (registered) return;
   registered = true;
-  patchSkillCheckBonuses();
+  // Team Feat bonuses are produced by SkillFeatResolver.getSkillCheckBonuses itself (Phase 5C); no wrapper is installed.
   game.swse ??= {};
   game.swse.skills ??= {};
   game.swse.skills.teamFeatRuntime = TeamFeatRuntime;
