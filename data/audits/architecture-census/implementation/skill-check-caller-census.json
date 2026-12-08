@@ -1,0 +1,1639 @@
+{
+ "schema": 1,
+ "generator": "tools/architecture-census/skill-check-callers.mjs",
+ "reachabilityCommit": "56a4f50e480fc421c4a0ba12383a78adb34765bc",
+ "sites": [
+  {
+   "file": "scripts/apps/customization/item-customization-workbench.js",
+   "line": 2657,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "_buildLightsaberEditPreview",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/apps/customization/item-customization-workbench.js",
+   "line": 2964,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "_buildLightsaberBuildSummary",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/rolls/enhanced-rolls.js",
+   "line": 1291,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkill",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/rolls/enhanced-rolls.js",
+   "line": 1330,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkill",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 365,
+   "kind": "independentD20",
+   "enclosing": "grappleCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 366,
+   "kind": "independentD20",
+   "enclosing": "grappleCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 613,
+   "kind": "independentD20",
+   "enclosing": "_opposedGrappleForManeuver",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 614,
+   "kind": "independentD20",
+   "enclosing": "_opposedGrappleForManeuver",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 733,
+   "kind": "enhancedWrapper",
+   "enclosing": "_escapeAgainstDc",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 738,
+   "kind": "independentD20",
+   "enclosing": "_escapeAgainstDc",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 755,
+   "kind": "independentD20",
+   "enclosing": "_escapeWithGrapple",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 756,
+   "kind": "independentD20",
+   "enclosing": "_escapeWithGrapple",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 774,
+   "kind": "enhancedWrapper",
+   "enclosing": "_escapeWithAcrobatics",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 784,
+   "kind": "independentD20",
+   "enclosing": "_escapeWithAcrobatics",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/data/prerequisite-checker.js",
+   "line": 373,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "_actorSkillTotal",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/fire-state-store.js",
+   "line": 657,
+   "kind": "enhancedWrapper",
+   "enclosing": "mountOnHost",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 790,
+   "kind": "independentD20",
+   "enclosing": "swseResolveDeepSpaceGambit",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 832,
+   "kind": "canonicalEntry",
+   "enclosing": "swseResolveIntimidatingDefense",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 912,
+   "kind": "canonicalEntry",
+   "enclosing": "swseResolveFeignHarmlessness",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 969,
+   "kind": "canonicalEntry",
+   "enclosing": "swseResolvePrimitiveBlock",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 1032,
+   "kind": "enhancedWrapper",
+   "enclosing": "block",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 1056,
+   "kind": "enhancedWrapper",
+   "enclosing": "deflect",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/sith-lord-temptation-service.js",
+   "line": 107,
+   "kind": "canonicalEntry",
+   "enclosing": "sameTurn",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/vehicles/utils/vehicle-calculations.js",
+   "line": 75,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "computeVehicleReflexDefense",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/customization/modification-v2-runtime/modification-install-service.js",
+   "line": 259,
+   "kind": "canonicalEntry",
+   "enclosing": "defaultRollMechanics",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/customization/tech-specialist-modification-service.js",
+   "line": 438,
+   "kind": "canonicalEntry",
+   "enclosing": "rollMechanics",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/force/force-executor.js",
+   "line": 285,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "_executeForcePowerBase",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/force/force-power-maintenance.js",
+   "line": 79,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollUseTheForce",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/poison/poison-engine.js",
+   "line": 169,
+   "kind": "independentD20",
+   "enclosing": "resolvePoisonAttack",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/poison/poison-engine.js",
+   "line": 397,
+   "kind": "independentD20",
+   "enclosing": "treatPoisonWithSkill",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/poison/poison-engine.js",
+   "line": 468,
+   "kind": "independentD20",
+   "enclosing": "_validateModifiedDelivery",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/skills/skill-feat-resolver.js",
+   "line": 423,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "resolveChatRerollButton",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 295,
+   "kind": "canonicalEntry",
+   "enclosing": "promptAdeptNegotiator",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 478,
+   "kind": "canonicalEntry",
+   "enclosing": "promptAdversaryLore",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 710,
+   "kind": "canonicalEntry",
+   "enclosing": "promptVisionaryAttack",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 732,
+   "kind": "canonicalEntry",
+   "enclosing": "promptVisionaryDefense",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 759,
+   "kind": "canonicalEntry",
+   "enclosing": "promptWatchCircleInitiate",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 784,
+   "kind": "canonicalEntry",
+   "enclosing": "promptAcrobaticRecovery",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 936,
+   "kind": "canonicalEntry",
+   "enclosing": "promptGrenadeDefense",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/force-adept-talent-actions.js",
+   "line": 136,
+   "kind": "independentD20",
+   "enclosing": "rollPersuasion",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/force-adept-talent-actions.js",
+   "line": 282,
+   "kind": "independentD20",
+   "enclosing": "rollUseTheForce",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/force-adept-talent-actions.js",
+   "line": 286,
+   "kind": "independentD20",
+   "enclosing": "rollUseTheForce",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/force-adept-talent-actions.js",
+   "line": 633,
+   "kind": "independentD20",
+   "enclosing": "announceClosedMind",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/force-adept-talent-actions.js",
+   "line": 634,
+   "kind": "independentD20",
+   "enclosing": "announceClosedMind",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/guardian-spirit-actions.js",
+   "line": 230,
+   "kind": "canonicalEntry",
+   "enclosing": "crucialAdviceReroll",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
+   "line": 146,
+   "kind": "independentD20",
+   "enclosing": "rerollSkillKeepBetter",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
+   "line": 147,
+   "kind": "independentD20",
+   "enclosing": "rerollSkillKeepBetter",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
+   "line": 418,
+   "kind": "canonicalEntry",
+   "enclosing": "promptSenseDeception",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sentinel-talent-actions.js",
+   "line": 350,
+   "kind": "canonicalEntry",
+   "enclosing": "promptForceHaze",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/sentinel-talent-actions.js",
+   "line": 397,
+   "kind": "canonicalEntry",
+   "enclosing": "promptDampenPresence",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 389,
+   "kind": "independentD20",
+   "enclosing": "promptDarkHealingField",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 423,
+   "kind": "independentD20",
+   "enclosing": "promptDarkSideReroll",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 424,
+   "kind": "independentD20",
+   "enclosing": "promptDarkSideReroll",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 598,
+   "kind": "independentD20",
+   "enclosing": "promptWildSense",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 674,
+   "kind": "independentD20",
+   "enclosing": "promptEmbraceTheDarkSide",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/custom-vehicle-construction-service.js",
+   "line": 180,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "recordDesignCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/custom-vehicle-construction-service.js",
+   "line": 182,
+   "kind": "independentD20",
+   "enclosing": "recordDesignCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-installation-service.js",
+   "line": 378,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "recordCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-installation-service.js",
+   "line": 383,
+   "kind": "independentD20",
+   "enclosing": "recordCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-mine-service.js",
+   "line": 49,
+   "kind": "independentD20",
+   "enclosing": "deploy",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-mine-service.js",
+   "line": 114,
+   "kind": "independentD20",
+   "enclosing": "detonate",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-mine-service.js",
+   "line": 182,
+   "kind": "canonicalEntry",
+   "enclosing": "rollNoticeCheck",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 38,
+   "kind": "canonicalEntry",
+   "enclosing": "rollPilotCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 41,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollPilotCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 55,
+   "kind": "canonicalEntry",
+   "enclosing": "rollAstrogationCheck",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 69,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSensorCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/rolls/force-powers.js",
+   "line": 174,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "narrateForcePowerResult",
+   "moduleReach": "unreachable-importers-only",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/rolls/skills-reference.js",
+   "line": 266,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "prepareDerivedData",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/rolls/skills-reference.js",
+   "line": 343,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkill",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/rolls/skills-reference.js",
+   "line": 357,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollSkill",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/rolls/skills-reference.js",
+   "line": 357,
+   "kind": "independentD20",
+   "enclosing": "rollSkill",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/rolls/skills.js",
+   "line": 429,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollSkillWithConfig",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/rolls/skills.js",
+   "line": 440,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkillWithConfig",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6520,
+   "kind": "canonicalEntry",
+   "enclosing": "_runCanonicalSkillCheck",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6588,
+   "kind": "skillUseEntry",
+   "enclosing": "_runCanonicalExtraSkillUse",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6591,
+   "kind": "canonicalEntry",
+   "enclosing": "_runCanonicalExtraSkillUse",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6968,
+   "kind": "canonicalEntry",
+   "enclosing": "_executeSkillActionCombatWorkflow",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 7220,
+   "kind": "canonicalEntry",
+   "enclosing": "_runCanonicalCombatAction",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
+   "line": 219,
+   "kind": "canonicalEntry",
+   "enclosing": "rollVehicleCrewSkill",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
+   "line": 287,
+   "kind": "skillUseEntry",
+   "enclosing": "rollVehicleRechargeShields",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 35,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "longJump",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 44,
+   "kind": "independentD20",
+   "enclosing": "longJump",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 87,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "highJump",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 99,
+   "kind": "independentD20",
+   "enclosing": "highJump",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 141,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "jumpDown",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 143,
+   "kind": "independentD20",
+   "enclosing": "jumpDown",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 200,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getJumpBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 233,
+   "kind": "independentD20",
+   "enclosing": "commonKnowledge",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 292,
+   "kind": "independentD20",
+   "enclosing": "expertKnowledge",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 344,
+   "kind": "independentD20",
+   "enclosing": "anticipateEnemyStrategy",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 395,
+   "kind": "independentD20",
+   "enclosing": "battlefieldTactics",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 480,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "performCheck",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 495,
+   "kind": "independentD20",
+   "enclosing": "performCheck",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 553,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "handleExplosives",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 573,
+   "kind": "independentD20",
+   "enclosing": "handleExplosives",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 613,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "juryRig",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 623,
+   "kind": "independentD20",
+   "enclosing": "juryRig",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 668,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "repair",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 677,
+   "kind": "independentD20",
+   "enclosing": "repair",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 718,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getMechanicsBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 743,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "avoidSurprise",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 745,
+   "kind": "independentD20",
+   "enclosing": "avoidSurprise",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 782,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "eavesdrop",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 792,
+   "kind": "independentD20",
+   "enclosing": "eavesdrop",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 830,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "noticeTargets",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 847,
+   "kind": "independentD20",
+   "enclosing": "noticeTargets",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 881,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "search",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 890,
+   "kind": "independentD20",
+   "enclosing": "search",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 925,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "senseDeception",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 927,
+   "kind": "independentD20",
+   "enclosing": "senseDeception",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 959,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "senseInfluence",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 962,
+   "kind": "independentD20",
+   "enclosing": "senseInfluence",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 994,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "longRangeSpotter",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1006,
+   "kind": "independentD20",
+   "enclosing": "longRangeSpotter",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1035,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getPerceptionBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1058,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "changeAttitude",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1067,
+   "kind": "independentD20",
+   "enclosing": "changeAttitude",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1108,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "haggle",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1116,
+   "kind": "independentD20",
+   "enclosing": "haggle",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1163,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "intimidate",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1168,
+   "kind": "independentD20",
+   "enclosing": "intimidate",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1209,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "bribery",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1222,
+   "kind": "independentD20",
+   "enclosing": "bribery",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1261,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "improvisedCommunication",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1269,
+   "kind": "independentD20",
+   "enclosing": "improvisedCommunication",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1303,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getPersuasionBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1320,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "engageTheEnemy",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1332,
+   "kind": "independentD20",
+   "enclosing": "engageTheEnemy",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1367,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "increaseVehicleSpeed",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1379,
+   "kind": "independentD20",
+   "enclosing": "increaseVehicleSpeed",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1428,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "flyCasual",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1439,
+   "kind": "independentD20",
+   "enclosing": "flyCasual",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1476,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "starshipStealth",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1477,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "starshipStealth",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1491,
+   "kind": "independentD20",
+   "enclosing": "starshipStealth",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1521,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getPilotBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1552,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "guideWithKnees",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1555,
+   "kind": "independentD20",
+   "enclosing": "guideWithKnees",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1593,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "stayInSaddle",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1596,
+   "kind": "independentD20",
+   "enclosing": "stayInSaddle",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1634,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "useMountAsCover",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1637,
+   "kind": "independentD20",
+   "enclosing": "useMountAsCover",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1676,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "softFall",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1679,
+   "kind": "independentD20",
+   "enclosing": "softFall",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1724,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "leap",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1729,
+   "kind": "independentD20",
+   "enclosing": "leap",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1775,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "controlMountInBattle",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1778,
+   "kind": "independentD20",
+   "enclosing": "controlMountInBattle",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1816,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "fastMountOrDismount",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1821,
+   "kind": "independentD20",
+   "enclosing": "fastMountOrDismount",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1852,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getRideBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1875,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "basicSurvival",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1877,
+   "kind": "independentD20",
+   "enclosing": "basicSurvival",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1928,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "endureExtremeTemperatures",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1930,
+   "kind": "independentD20",
+   "enclosing": "endureExtremeTemperatures",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1975,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "knowDirection",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 1977,
+   "kind": "independentD20",
+   "enclosing": "knowDirection",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2014,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "track",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2032,
+   "kind": "independentD20",
+   "enclosing": "track",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2067,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "createDefensivePosition",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2079,
+   "kind": "independentD20",
+   "enclosing": "createDefensivePosition",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2120,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "extendedSurvival",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2132,
+   "kind": "independentD20",
+   "enclosing": "extendedSurvival",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2162,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getSurvivalBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2186,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "swim",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2197,
+   "kind": "independentD20",
+   "enclosing": "swim",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2243,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "holdBreach",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2248,
+   "kind": "independentD20",
+   "enclosing": "holdBreach",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2274,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getSwimBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2306,
+   "kind": "independentD20",
+   "enclosing": "firstAid",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2393,
+   "kind": "independentD20",
+   "enclosing": "performSurgery",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2447,
+   "kind": "independentD20",
+   "enclosing": "revivify",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2587,
+   "kind": "independentD20",
+   "enclosing": "accessInformation",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2646,
+   "kind": "independentD20",
+   "enclosing": "improveAccess",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2732,
+   "kind": "independentD20",
+   "enclosing": "backtrail",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2797,
+   "kind": "independentD20",
+   "enclosing": "forceTrance",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2847,
+   "kind": "independentD20",
+   "enclosing": "moveLightObject",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2897,
+   "kind": "independentD20",
+   "enclosing": "searchYourFeelings",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 2961,
+   "kind": "independentD20",
+   "enclosing": "senseForce",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3004,
+   "kind": "independentD20",
+   "enclosing": "senseSurroundings",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3055,
+   "kind": "independentD20",
+   "enclosing": "telepathy",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3106,
+   "kind": "independentD20",
+   "enclosing": "placeOtherInForceTrance",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3160,
+   "kind": "independentD20",
+   "enclosing": "breathControl",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3214,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "balance",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3218,
+   "kind": "independentD20",
+   "enclosing": "balance",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3232,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "tumble",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3236,
+   "kind": "independentD20",
+   "enclosing": "tumble",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3249,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getAcrobaticsBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3264,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "climbSurface",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3271,
+   "kind": "independentD20",
+   "enclosing": "climbSurface",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3285,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getClimbBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3304,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "makeDeceptionCheck",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3306,
+   "kind": "independentD20",
+   "enclosing": "makeDeceptionCheck",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3332,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "forcedMarch",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3334,
+   "kind": "independentD20",
+   "enclosing": "forcedMarch",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3349,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "holdBreathe",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3358,
+   "kind": "independentD20",
+   "enclosing": "holdBreathe",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3370,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "getEnduranceBonus",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3393,
+   "kind": "independentD20",
+   "enclosing": "learnNewsAndRumors",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/skills/skill-uses.js",
+   "line": 3412,
+   "kind": "independentD20",
+   "enclosing": "locateIndividual",
+   "moduleReach": "orphan-unreferenced",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/ui/shell/AtlasSurfaceController.js",
+   "line": 128,
+   "kind": "enhancedWrapper",
+   "enclosing": "_attemptFact",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/ui/shell/AtlasSurfaceController.js",
+   "line": 136,
+   "kind": "independentD20",
+   "enclosing": "_attemptFact",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/utils/skill-use-filter.js",
+   "line": 305,
+   "kind": "skillUseEntry",
+   "enclosing": "rollSkillUseApplication",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/utils/skill-use-filter.js",
+   "line": 368,
+   "kind": "canonicalEntry",
+   "enclosing": "perform",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  }
+ ]
+}
