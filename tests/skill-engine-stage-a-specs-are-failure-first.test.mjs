@@ -13,6 +13,8 @@ const SPECS = [
   ['s6-no-blanket-use-the-force-take10-restriction.spec.mjs', /a Use the Force skill check may take 10/],
   // S7 is owned by the vehicle / general architecture workstream (AUD-RQ-SKL-002); kept here so it stays failure-first until that owner fixes it.
   ['s7-vehicle-reflex-excludes-pilot-skill.spec.mjs', /the Pilot skill modifier is not part of vehicle Reflex Defense/],
+  // S8 is the B2 stacking change (ModifierTypes / ModifierUtils, protected): it waits for the integration baseline and architecture approval.
+  ['s8-b2-stacking-authority.spec.mjs', /B2 stacking expectations unmet/],
 ];
 for (const [file, expected] of SPECS) {
   const r = spawnSync(process.execPath, [`tests/skill-engine-specs/${file}`], { encoding: 'utf8' });

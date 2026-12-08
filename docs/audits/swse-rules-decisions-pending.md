@@ -4740,3 +4740,28 @@ Source: the project owner's "Stage B1 Owner Review and Rules Decisions", verifie
   covering all seven. Verified by the owner against Core Rulebook printed p.68 (2026-12-08).
 - **Status:** `SOURCE_VERIFIED`, `MECHANIC_SPECIFIED`.
 - **Next:** reconcile the registries and production data (`packs/skills.db` still has one "Knowledge" record).
+
+## Skill Engine — B2 stacking preparation (2026-12-08; all entries above preserved unchanged)
+
+### AUD-RQ-SKL-004 — Negative values of a named bonus type (signed stacking semantics)
+- **Rules domain:** bonus stacking (all targets: skills, defenses, damage threshold, attack) · **Feature:** stacking of a negative value
+  that carries a named bonus type (for example competence or equipment), and mixed-sign values from one source under
+  "stack unless same source" (circumstance) · **Source:** general stacking rule as cited in `ModifierTypes` (Core Rulebook p.241,
+  "Stacking Bonuses"; the repository records the citation, not the text) and register D-017 (KotOR Campaign Guide pp. 75-76).
+- **Evidence:** `ModifierUtils.resolveStacking` selects the winner of `highestOnly` and of same-source `stackUnlessSameSource` groups by
+  `Math.abs(value)`. Today competence +2 with competence -5 applies -5 only (+2 is dropped); one source's circumstance +2 with
+  circumstance -3 applies -3 only. Two same-source penalties of -2 and -4 apply -4.
+- **Confirmed behavior:** only the highest bonus of a named type applies, and equipment bonuses do not stack with each other (D-017
+  resolution: "the normal non-stacking rule for bonuses of one type"). Owner direction (Stage B1 review): signed semantics, not
+  `Math.abs`; restriction values are caps; preserve untyped, dodge, circumstance and penalty behavior. Hence a negative value never
+  displaces a positive bonus of the same named type (failure-first spec S8).
+- **Unresolved question:** once a positive bonus of a named type wins, what happens to a negative value carrying the same named type? And
+  for one source's mixed-sign circumstance values, which applies? (Same-sign same-source penalties keep the most severe: preserved.)
+- **Options:** (a) the negative value is dropped (it lost the highest-only selection); (b) the negative value is applied as a penalty,
+  which stacks (`ModifierTypes` keeps penalties as their own type). No source text in the repository settles which.
+  **Recommended ruling:** none.
+- **Implementation impact:** the B2 change to `ModifierTypes` / `ModifierUtils` (protected, OD-1). S8 asserts only what is established;
+  the disposition of the negative value is not asserted or locked by any test until ruled. Data note: a pattern search of `packs/`, `data/`
+  and `scripts/` (type and value keys in one record) found no declaration giving a negative value a named bonus type; the question may be
+  latent. The search is not exhaustive for computed values.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
