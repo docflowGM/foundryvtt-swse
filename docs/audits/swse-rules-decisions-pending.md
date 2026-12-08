@@ -5302,3 +5302,11 @@ action-economy implications be checked before this becomes an implementation rul
   machine-readable rule is the dormant `skillRules` entry, which no live code reads, so neither half has ever been live.
 - Once the record is converted, the grant covers Perception only until this question is ruled. Status unchanged:
   `DEFERRED_RULES_REVIEW`.
+
+### SKL-CUT-RD-003 Acute Senses Use Computer extension: RULED IN PART (owner, 2026-12-08)
+- **Ruling:** the published Core Rulebook talent text (p.49) is the authority. Acute Senses grants a must-accept reroll of Perception
+  checks. It does **not** extend to Use Computer checks to detect enemy starships merely because the record's combat-action text says so.
+- **Implementation:** Talent Certification Amendment 01 (`data/audits/talent-certification/amendments.json`) gives the record a
+  `skillRerolls` grant for Perception only. Pinned by `tests/skill-engine-cutover-stage5-parity.test.mjs`.
+- **Still open, for separate review:** whether any publication (for example a starship supplement's Use Sensors rule) establishes the
+  Use Computer extension. Status of that extension: `DEFERRED_RULES_REVIEW`. Nothing grants it.
