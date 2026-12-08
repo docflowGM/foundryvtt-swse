@@ -367,6 +367,8 @@ export class SkillUseFilter {
     const perform = async () => {
       const roll = await rollSkillCheck(actor, skillKey, {
         ...options,
+        // a shield-restoring use resolves with the returned result (_dispatchRestoreShieldRating), so its rerolls come first
+        ...(SkillUseFilter.getRestoreShieldRatingAmount(skillUse) > 0 ? { resultConsumer: skillUse?.label ?? skillUse?.name ?? 'Restore shields' } : {}),
         dc,
         skillUse,
         substitution,

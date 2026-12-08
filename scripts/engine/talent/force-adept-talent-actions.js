@@ -109,7 +109,7 @@ async function applyTemporaryHp(actor, amount, source) {
 // roll-time bonuses, Force Points, rerolls and the final result apply once. The talent only names itself on the card.
 async function rollTalentSkill(actor, skillKey, title, { dc = null, keepBetter = false } = {}) {
   const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
-  const roll = await rollSkill(actor, skillKey, { dc, sourceName: title, ...(keepBetter ? { keepBetterSource: title } : {}) });
+  const roll = await rollSkill(actor, skillKey, { dc, sourceName: title, resultConsumer: title, ...(keepBetter ? { keepBetterSource: title } : {}) });
   if (!roll) return null;
   const d20 = roll.dice?.[0]?.results?.map(r => Number(r.result)) ?? [];
   return { roll, d20, success: dc ? Number(roll.total ?? 0) >= Number(dc) : null };

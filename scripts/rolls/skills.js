@@ -17,7 +17,7 @@ import { TeamFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/t
 import { RebellionSpeciesSkillFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js";
 import { resolveEquipmentForSkillUse } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-skill-hook-resolver.js";
 import { shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
-import { postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
+import { authoritativeSkillCheckMessage, markSkillCheckResultConsumed, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { spendMasterOfMovement } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-of-movement.js";
 import { observedSkillBonus, observedSkillRerolls, soleTargetedActor } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
@@ -383,6 +383,10 @@ export async function rollSkill(actor, skillKey, options = {}) {
       ...SkillFeatResolver.buildRerollChatOptions(actor, effectiveSkillKey, chatRoll, skillContext),
       ...SkillFeatResolver.toRerollChatOptions(actor, ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey), chatRoll)
     ];
+    // Immediate-result consumer (Block, Deflect, a talent, a grapple escape...): the caller resolves with the returned result, so the
+    // reroll grants are offered before return instead of as chat buttons, and the final result is then locked against later rerolls.
+    const resultConsumer = typeof options?.resultConsumer === 'string' && options.resultConsumer.trim() ? options.resultConsumer.trim() : null;
+    const chatRerollOptions = resultConsumer ? [] : rerollOptions;
 
     const checkMessage = await SWSEChat.postRoll({
       roll: chatRoll,
@@ -402,7 +406,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
           teamFeatAllyCounts: skillContext.teamFeatAllyCounts ?? null,
           forcePointDieUpgrade: forcePointDieUpgrade ?? null,
           skillResultRiders: resultRiders,
-          rerollOptions,
+          rerollOptions: chatRerollOptions,
           // the check's final-result record (skill-check-result.js): a reroll re-evaluates checkFormula and supersedes this message
           skillCheckResult: true,
           actorId: actor.id ?? null,
@@ -438,7 +442,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
         teamFeatAllyCounts: skillContext.teamFeatAllyCounts ?? null,
         forcePointDieUpgrade: forcePointDieUpgrade ?? null,
         skillResultRiders: resultRiders,
-        rerollOptions,
+        rerollOptions: chatRerollOptions,
         masterSaboteur: masterSaboteurEvidence,
         dc: options?.dc ?? null,
         sourceElement: options?.sourceElement ?? null,
@@ -450,17 +454,23 @@ export async function rollSkill(actor, skillKey, options = {}) {
     });
 
     // A species reroll supersedes the posted check (one final result); the Skill Challenge review card is posted once, from that
-    // final result, after any reroll was resolved.
-    let speciesReroll = null;
+    // final result, after any reroll was resolved. Direct callers receive the final result: a reroll's Roll when it stands, the
+    // earlier Roll when keep-better kept it.
+    let finalRoll = chatRoll;
+    const adopt = (reroll) => {
+      if (reroll?.newRoll && reroll.finalTotal === Number(reroll.newRoll.total)) finalRoll = reroll.newRoll;
+    };
     if (!skillIsTakeX && SpeciesRerollHandler.getApplicableRerolls(actor, effectiveSkillKey).length > 0) {
-      speciesReroll = await SpeciesRerollHandler.offerReroll(actor, effectiveSkillKey, chatRoll, { skillKey: effectiveSkillKey, skillLabel, message: checkMessage });
+      adopt(await SpeciesRerollHandler.offerReroll(actor, effectiveSkillKey, chatRoll, { skillKey: effectiveSkillKey, skillLabel, message: checkMessage }));
     }
-    await postSkillChallengeReviewForResult({ actor, message: speciesReroll?.newMessage ?? checkMessage, skillKey: effectiveSkillKey, skillLabel, dc: options?.dc ?? null })
+    if (resultConsumer) {
+      const applied = await SkillFeatResolver.offerRerollsBeforeResolution(actor, rerollOptions, { message: checkMessage, consumer: resultConsumer });
+      for (const reroll of applied) adopt(reroll);
+      await markSkillCheckResultConsumed(checkMessage, resultConsumer);
+    }
+    await postSkillChallengeReviewForResult({ actor, message: authoritativeSkillCheckMessage(checkMessage), skillKey: effectiveSkillKey, skillLabel, dc: options?.dc ?? null })
       .catch((err) => console.warn('[SWSE] Skill Challenge review card failed', err));
-    if (speciesReroll?.newRoll && speciesReroll.finalTotal !== chatRoll.total) {
-      // direct callers receive the final result: the reroll when it stands, the original roll when keep-better kept it
-      return speciesReroll.finalTotal === Number(speciesReroll.newRoll.total) ? speciesReroll.newRoll : chatRoll;
-    }
+    return finalRoll;
   }
 
   return chatRoll;

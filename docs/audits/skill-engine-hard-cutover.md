@@ -222,6 +222,36 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
   Force-power activation rerolls 3.
 - **Tests:** `skill-engine-cutover-stage4a-consumers` (5 checks).
 
+### Step 4 — immediate-result consumers (owner direction 2026-12-08): done
+
+Owner direction: "Ensure Block, Deflect and other reactions receive the correct result before their domain-owned effects are
+adjudicated. Later chat rerolls must not silently invalidate already-resolved actions."
+
+- **Declaring a consumer:** a caller that resolves with `rollSkill`'s return value passes `resultConsumer: '<label>'`. For such a
+  check:
+  - no chat reroll buttons are posted;
+  - the species reroll dialog (as before) and then each feat, talent or implant reroll grant are offered before `rollSkill` returns,
+    one confirmation per grant (`SkillFeatResolver.offerRerollsBeforeResolution`). Each offer shows the current result, the consumer
+    and the outcome rule. Accepted grants go through `applyRerollOption` → `applySkillCheckReroll`;
+  - `rollSkill` returns the final result (the reroll Roll when it stands, the earlier Roll when keep-better kept it);
+  - the authoritative message is then marked `resultConsumedBy` (`markSkillCheckResultConsumed`).
+- **No silent invalidation:** `applySkillCheckReroll` refuses a reroll of a consumed result with a warning naming the consumer. No
+  dice are rolled and nothing is superseded. A re-rendered card or a macro cannot produce a second, disconnected result.
+- **Consumers declared:**
+  - reactions: Intimidating Defense, Feign Harmlessness, Primitive Block, and the registry's Block/Deflect fallbacks;
+  - Lightsaber Block, Deflect and both Lightsaber Throw pull-backs;
+  - the seven consular talent checks; Force Haze; Dampen Presence; Sense Deception;
+  - the keep-better Jedi talents; the Force Adept and Sith/Beastwarden talent helpers;
+  - Sith Lord Temptation, grapple escape, weapon mount, Atlas research, modification install, Tech Specialist modification, and
+    noticing a space mine;
+  - shield-restoring skill uses (`_dispatchRestoreShieldRating`).
+- **Not consumers:** Skill tab rolls and combat-action rolls that only post the card keep their chat reroll buttons (Skill tab UX
+  unchanged). Guardian Spirit Crucial Advice records usage only. Vehicle pilot, astrogation and sensor checks return the result to
+  their own callers; they are reviewed with stage 4b.
+- **Found for stage 4b (pre-existing defect):** `crew-skill-router.js rollVehicleCrewSkill` reads `result?.roll`, but `rollSkill`
+  returns the Roll itself. Every crew action's charge is therefore rolled back, and the success notice never shows.
+- **Tests:** `skill-engine-cutover-immediate-result` (4 checks).
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -248,6 +278,8 @@ roll-time contributions appear on the chat card's ledger: Phase E checks that th
 | `skill-roll-dialog-base-authority` Test 4 (wrapper dialog call) | Incorrect legacy expectation (implementation pin) | Pinned the retired wrapper's dialog call | Retargeted to `rollSkillWithConfig` (still forwards `skillKey`; now also keeps caller options) |
 | `skill-engine-r0-caller-census` (stale review decision) | Expected (generated evidence) | The Atlas fallback the decision described was removed | Decision removed (the tool requires it), census regenerated |
 | `weapon-phase-5d-i-d-a1-equipment-skill-hooks` (loser report) | Expected transitional breakage | The resolver's private best-equipment selection was removed (stacking happens once, in the ledger) | The loser is asserted on the check's ledger receipts; totals unchanged |
+| `skill-engine-cutover-final-result` check 8 (roller pins) | Incorrect expectation (this branch's own implementation pin) | Pinned the step 3 `speciesReroll` variable and `rerollNotes` reminder | Retargeted: rerolls are adopted into `finalRoll`; the review card uses `authoritativeSkillCheckMessage`; the Memory Implant is a reroll button (owner ruling SKL-CUT-RD-002) |
+| `skill-engine-cutover-stage4a-consumers` (call-shape pins) | Incorrect expectation (this branch's own implementation pin) | Pinned the 4a call shapes of the Jedi keep-better talent, grapple `_rollSkillCheck` and the Block/Deflect fallbacks | Retargeted to the same calls, now carrying `resultConsumer` |
 
 ## 4. Completion criteria (owner list)
 

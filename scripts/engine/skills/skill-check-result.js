@@ -94,6 +94,12 @@ export async function applySkillCheckReroll({ actor, message, skillKey, skillLab
     globalThis.ui?.notifications?.warn?.(`${sourceName}: this check was already rerolled with it.`);
     return null;
   }
+  // A result an action already resolved with (Block, Deflect, a talent, a grapple escape...) is final: a later chat reroll would not
+  // reach that resolution, so it is refused instead of silently producing a second, disconnected result.
+  if (currentFlags.resultConsumedBy) {
+    globalThis.ui?.notifications?.warn?.(`${sourceName}: ${currentFlags.resultConsumedBy} already resolved with this result. Offer rerolls before it resolves.`);
+    return null;
+  }
   const originalFlags = flagsOf(message);
   const currentTotal = skillCheckTotal(current);
   const rerollFormula = formula || originalFlags.checkFormula || current?.rolls?.[0]?.formula || '1d20';
@@ -174,6 +180,21 @@ export async function applySkillCheckReroll({ actor, message, skillKey, skillLab
 }
 
 /** Post the Skill Challenge GM review card for the check's final result (no card when no challenge applies). */
+/**
+ * Record that an action resolved with this check's current result (rollSkill `resultConsumer`). Later rerolls are refused
+ * (applySkillCheckReroll) so the chat log never shows a result that differs from the one the action used.
+ */
+export async function markSkillCheckResultConsumed(message, consumer) {
+  const current = message ? authoritativeSkillCheckMessage(message) : null;
+  if (!current || !consumer) return null;
+  try {
+    await current.update?.({ [`flags.${NS}.resultConsumedBy`]: String(consumer) });
+  } catch (err) {
+    console.warn('[SWSE] Could not mark the skill check result as consumed', err);
+  }
+  return current;
+}
+
 export async function postSkillChallengeReviewForResult({ actor, message, skillKey, skillLabel = null, dc = null } = {}) {
   const authoritative = authoritativeSkillCheckMessage(message);
   if (!authoritative) return null;

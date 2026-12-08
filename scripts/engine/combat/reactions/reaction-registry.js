@@ -833,6 +833,7 @@ async function swseResolveIntimidatingDefense(context = {}) {
       dc,
       skillUse: { key: 'intimidating-defense', label: 'Intimidating Defense' },
       sourceType: 'talent',
+      resultConsumer: 'Intimidating Defense',
       sourceLabel: 'Intimidating Defense',
       showRollCompanion: true
     });
@@ -913,6 +914,7 @@ async function swseResolveFeignHarmlessness(context = {}) {
       dc: attackTotal > 0 ? attackTotal : null,
       skillUse: { key: 'feign-harmlessness', label: 'Feign Harmlessness' },
       sourceType: 'talent',
+      resultConsumer: 'Feign Harmlessness',
       sourceLabel: 'Feign Harmlessness',
       showRollCompanion: true
     });
@@ -970,6 +972,7 @@ async function swseResolvePrimitiveBlock(context = {}) {
       dc: attackTotal > 0 ? attackTotal : null,
       skillUse: { key: 'primitive-block', label: 'Primitive Block' },
       sourceType: 'talent',
+      resultConsumer: 'Primitive Block',
       sourceLabel: 'Primitive Block',
       showRollCompanion: true
     });
@@ -1031,7 +1034,7 @@ const SWSE_FIRST_WAVE_REACTION_FALLBACKS = {
     // that was blocked (for example by the training gate) is reported as not rolled.
     try {
       const { rollSkill } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
-      const roll = await rollSkill(defender, "useTheForce", { sourceName: "Block" });
+      const roll = await rollSkill(defender, "useTheForce", { sourceName: "Block", resultConsumer: "Block" });
       if (!roll) {
         return swsePostReactionFallback(swseReactionResultCard({
           title: "Block Not Rolled",
@@ -1058,7 +1061,7 @@ const SWSE_FIRST_WAVE_REACTION_FALLBACKS = {
     // that was blocked (for example by the training gate) is reported as not rolled.
     try {
       const { rollSkill } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
-      const roll = await rollSkill(defender, "useTheForce", { sourceName: "Deflect" });
+      const roll = await rollSkill(defender, "useTheForce", { sourceName: "Deflect", resultConsumer: "Deflect" });
       if (!roll) {
         return swsePostReactionFallback(swseReactionResultCard({
           title: "Deflect Not Rolled",

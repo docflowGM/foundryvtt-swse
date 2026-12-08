@@ -732,7 +732,9 @@ export class SWSEGrappling {
    */
   static async _rollSkillCheck(actor, skillKey, { showDialog = true, ...options } = {}) {
     const { rollSkill, rollSkillWithConfig } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
-    return showDialog ? rollSkillWithConfig(actor, skillKey, options) : rollSkill(actor, skillKey, options);
+    // the escape resolves with the returned result, so reroll grants are offered before it does (rollSkill resultConsumer)
+    const rollOptions = { resultConsumer: options.sourceName ?? 'Grapple escape', ...options };
+    return showDialog ? rollSkillWithConfig(actor, skillKey, rollOptions) : rollSkill(actor, skillKey, rollOptions);
   }
 
   /** Phase 5D-I-C-B: escape a weapon control against its declared DC (skill check for Acrobatics, Strength check for the break-free route). */

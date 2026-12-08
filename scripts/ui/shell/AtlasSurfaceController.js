@@ -126,7 +126,7 @@ export class AtlasSurfaceController {
     let rolled = false;
     try {
       const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
-      const roll = await rollSkill(this.actor, resolvedSkill, { dc: resolvedDc, sourceName: `Atlas Research: ${fact.title}` });
+      const roll = await rollSkill(this.actor, resolvedSkill, { dc: resolvedDc, sourceName: `Atlas Research: ${fact.title}`, resultConsumer: 'Atlas research' });
       total = Number(roll?.total ?? 0);
       rolled = roll != null;
     } catch (err) {

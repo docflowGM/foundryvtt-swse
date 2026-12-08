@@ -659,7 +659,7 @@ export async function mountOnHost(actor, weapon, host, { skillRoller = null, sho
         const { rollSkill, rollSkillWithConfig } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
         return dialog ? rollSkillWithConfig(a, skill, opts) : rollSkill(a, skill, opts);
       });
-      result = await roll(actor, rule.check.skill, { showDialog, sourceName: `Mount ${weapon?.name ?? 'weapon'} on ${owned.name ?? 'host'}`, dc: rule.check.dc, skillUse: { key: 'mount-weapon', label: 'Mount weapon' }, useKey: 'mount-weapon' });
+      result = await roll(actor, rule.check.skill, { showDialog, sourceName: `Mount ${weapon?.name ?? 'weapon'} on ${owned.name ?? 'host'}`, dc: rule.check.dc, resultConsumer: 'Mount weapon', skillUse: { key: 'mount-weapon', label: 'Mount weapon' }, useKey: 'mount-weapon' });
     } catch (err) { console.warn('[SWSE] Mount check could not be rolled.', err); }
     if (!result) return { ok: false, reason: 'check-cancelled', dc: rule.check.dc };
     const total = Number(result.total ?? result.roll?.total);

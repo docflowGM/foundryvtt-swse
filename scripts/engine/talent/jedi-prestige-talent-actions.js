@@ -146,7 +146,7 @@ async function rollForcePointBonus(actor) {
 // the card, naming the talent. Null when the check was blocked.
 async function rerollSkillKeepBetter(actor, skillKey, title, sourceElement = null) {
   const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
-  const kept = await rollSkill(actor, skillKey, { sourceName: title, keepBetterSource: title, sourceElement });
+  const kept = await rollSkill(actor, skillKey, { sourceName: title, resultConsumer: title, keepBetterSource: title, sourceElement });
   if (!kept) return null;
   const d20 = kept.dice?.[0]?.results?.map(r => Number(r.result)) ?? [];
   return { success: true, first: { total: d20[0] ?? null }, second: { total: d20[1] ?? null }, kept, d20 };
@@ -417,7 +417,7 @@ export class JediPrestigeTalentActions {
   static async promptSenseDeception(actor, options = {}) {
     const modResult = await showRollModifiersDialog({ title: 'Sense Deception — Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement: options?.sourceElement ?? null, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, source: 'sense-deception', skillUse: { key: 'sense-deception', label: 'Sense Deception' }, sourceElement: options?.sourceElement ?? null });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, source: 'sense-deception', resultConsumer: 'Sense Deception', skillUse: { key: 'sense-deception', label: 'Sense Deception' }, sourceElement: options?.sourceElement ?? null });
     if (!roll) return null;
     const will = Number(actor?.system?.defenses?.will?.total ?? actor?.system?.derived?.defenses?.will?.total ?? 10) || 10;
     const replacement = Math.max(will, Number(roll.roll?.total ?? 0) || 0);

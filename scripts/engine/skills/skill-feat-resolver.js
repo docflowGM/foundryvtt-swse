@@ -8,7 +8,7 @@
  */
 
 import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
-import { applySkillCheckReroll, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
+import { applySkillCheckReroll, finalSkillCheckTotal, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
@@ -492,41 +492,76 @@ export class SkillFeatResolver {
       return null;
     }
 
-    const originalTotal = Number(button.dataset.originalTotal || 0);
-    const outcome = this._normalizeOutcome(button.dataset.outcome);
-    const skillKey = button.dataset.skillKey || '';
-    const sourceName = button.dataset.sourceName || 'Reroll';
-    const ruleId = button.dataset.ruleId;
-    const oncePer = button.dataset.oncePer;
+    const option = {
+      ruleId: button.dataset.ruleId,
+      sourceId: button.dataset.sourceId,
+      sourceName: button.dataset.sourceName || 'Reroll',
+      skillKey: button.dataset.skillKey || '',
+      outcome: button.dataset.outcome,
+      oncePer: button.dataset.oncePer,
+      formula: button.dataset.formula || null
+    };
+    const result = await this.applyRerollOption(actor, option, { message });
+    if (!result) return null;
 
-    // Check encounter-use limit before executing reroll
-    if (oncePer === 'encounter') {
-      const allowed = await EncounterUseTracker.checkAndMarkUsed(
-        actor,
-        `reroll-skill-${ruleId}`,
-        { oncePer }
-      );
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll used';
+    await postSkillChallengeReviewForResult({ actor, message: result.newMessage, skillKey: option.skillKey, skillLabel: this.getSkillLabel(option.skillKey) });
+
+    return { actor, message, newMessage: result.newMessage, skillKey: option.skillKey, sourceName: option.sourceName,
+      originalTotal: result.currentTotal ?? Number(button.dataset.originalTotal || 0),
+      newRoll: result.newRoll, finalTotal: result.finalTotal, outcome: result.outcome };
+  }
+
+  /**
+   * Apply one reroll grant (a chat reroll option: feat, talent or implant) to a posted skill check. Spends an encounter-limited grant,
+   * then rerolls through the final-result authority (skill-check-result.js), which compares against the check's CURRENT result.
+   */
+  static async applyRerollOption(actor, option = {}, { message = null } = {}) {
+    const sourceName = option.sourceName || 'Reroll';
+    const ruleId = option.ruleId ?? option.id;
+    if (option.oncePer === 'encounter') {
+      const allowed = await EncounterUseTracker.checkAndMarkUsed(actor, `reroll-skill-${ruleId}`, { oncePer: option.oncePer });
       if (!allowed.allowed) {
         ui?.notifications?.warn?.(`${sourceName}: ${allowed.reason}`);
         return null;
       }
     }
-
-
-    // One final result: the reroll becomes the check's authoritative message and the rerolled message is marked superseded
-    // (skill-check-result.js). The comparison uses the check's CURRENT result, not the total printed on this button.
-    const result = await applySkillCheckReroll({
-      actor, message, skillKey, skillLabel: this.getSkillLabel(skillKey), sourceName, outcome,
-      formula: button.dataset.formula || null, rerollKey: `feat:${ruleId || button.dataset.sourceId || sourceName}`
+    return applySkillCheckReroll({
+      actor, message, skillKey: option.skillKey, skillLabel: this.getSkillLabel(option.skillKey), sourceName,
+      outcome: this._normalizeOutcome(option.outcome),
+      formula: option.formula || null, rerollKey: `feat:${ruleId || option.sourceId || sourceName}`
     });
-    if (!result) return null;
+  }
 
-    button.disabled = true;
-    button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll used';
-    await postSkillChallengeReviewForResult({ actor, message: result.newMessage, skillKey, skillLabel: this.getSkillLabel(skillKey) });
-
-    return { actor, message, newMessage: result.newMessage, skillKey, sourceName, originalTotal: result.currentTotal ?? originalTotal,
-      newRoll: result.newRoll, finalTotal: result.finalTotal, outcome: result.outcome };
+  /**
+   * Immediate-result consumers (rollSkill `resultConsumer`): an action that resolves with the check's result as soon as rollSkill
+   * returns gets the actor's reroll grants offered BEFORE it resolves, one confirmation per grant. Returns the applied reroll results.
+   */
+  static async offerRerollsBeforeResolution(actor, options = [], { message = null, consumer = 'This action', confirm = null } = {}) {
+    const applied = [];
+    if (!actor || !message || !Array.isArray(options) || !options.length) return applied;
+    const ask = confirm ?? (async (config) => {
+      const { SWSEDialogV2 } = await import('/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js');
+      return SWSEDialogV2.confirm(config);
+    });
+    for (const option of options) {
+      const current = finalSkillCheckTotal(message);
+      const keepBetter = this._normalizeOutcome(option.outcome) === 'keepBetter';
+      const use = await ask({
+        title: `${option.label ?? option.sourceName ?? 'Reroll'}: reroll?`,
+        content: `<div class="swse-skill-reroll-offer"><p>${escapeOfferText(consumer)} resolves with this check's result: <strong>${current ?? '?'}</strong>.</p>`
+          + `<p>Reroll with <strong>${escapeOfferText(option.sourceName ?? option.label ?? 'Reroll')}</strong> first? `
+          + `${keepBetter ? 'You keep the better result.' : 'You must accept the new result, even if it is worse.'}</p></div>`,
+        yes: () => true,
+        no: () => false,
+        defaultYes: false
+      });
+      if (!use) continue;
+      const result = await this.applyRerollOption(actor, option, { message });
+      if (result) applied.push(result);
+    }
+    return applied;
   }
 
   static _ruleMatchesSkill(rule, skillKey) {
@@ -672,3 +707,7 @@ export class SkillFeatResolver {
 }
 
 export default SkillFeatResolver;
+
+function escapeOfferText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}

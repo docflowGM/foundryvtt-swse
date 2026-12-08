@@ -256,7 +256,7 @@ const outcome = (status, extra = {}) => Object.freeze({ status, ...extra });
 
 async function defaultRollMechanics(actor, dc, label) {
   const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
-  const roll = await rollSkill(actor, 'mechanics', { dc, showDialog: false, skillUse: { key: 'modification-v2', label } });
+  const roll = await rollSkill(actor, 'mechanics', { dc, showDialog: false, resultConsumer: 'Modification install', skillUse: { key: 'modification-v2', label } });
   const total = Number(roll?.total);
   return Number.isFinite(total) ? total : null;
 }

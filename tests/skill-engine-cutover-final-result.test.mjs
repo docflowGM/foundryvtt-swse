@@ -172,8 +172,8 @@ assert.match(roller, /const rerollOptions = skillIsTakeX \? \[\] :/, 'a Take 10 
 assert.match(roller, /SkillFeatResolver\.toRerollChatOptions\(actor, ImplantEffectRules\.buildKnowledgeRerollOptions\(/, 'the Memory Implant reroll is a real reroll button');
 assert.doesNotMatch(roller, /rerollNotes/, 'no reminder-only implant reroll entries remain');
 assert.match(roller, /checkFormula: chatRoll\.formula/);
-assert.match(roller, /speciesReroll = await SpeciesRerollHandler\.offerReroll\([^)]*message: checkMessage/);
-assert.match(roller, /postSkillChallengeReviewForResult\(\{ actor, message: speciesReroll\?\.newMessage \?\? checkMessage/);
+assert.match(roller, /adopt\(await SpeciesRerollHandler\.offerReroll\([^)]*message: checkMessage/);
+assert.match(roller, /postSkillChallengeReviewForResult\(\{ actor, message: authoritativeSkillCheckMessage\(checkMessage\)/);
 const feat = read('scripts/engine/skills/skill-feat-resolver.js');
 assert.match(feat, /applySkillCheckReroll\(\{/);
 assert.doesNotMatch(feat, /RollEngine\.safeRoll\(/, 'feat rerolls do not roll on their own');

@@ -39,7 +39,7 @@ assert.match(sith, /domain: 'sith-talent\.dark-side-reroll'/);
 ok('Sith / Beastwarden talent skill checks are canonical; Force-power activation rerolls stay with the Force domain');
 
 const jedi = read('scripts/engine/talent/jedi-prestige-talent-actions.js');
-assert.match(jedi, /const kept = await rollSkill\(actor, skillKey, \{ sourceName: title, keepBetterSource: title, sourceElement \}\);/);
+assert.match(jedi, /const kept = await rollSkill\(actor, skillKey, \{ sourceName: title, resultConsumer: title, keepBetterSource: title, sourceElement \}\);/);
 assert.doesNotMatch(jedi, /RollEngine\.safeRoll\(`1d20 \+ \$\{total\}`\)/);
 ok('Jedi keep-better talents (Difficult to Sense, Scholarly Knowledge) are one canonical check with two d20s');
 
@@ -47,10 +47,10 @@ ok('Jedi keep-better talents (Difficult to Sense, Scholarly Knowledge) are one c
 assert.equal(read('scripts/combat/rolls/enhanced-rolls.js').includes('static async rollSkill('), false);
 const grapple = read('scripts/combat/systems/grappling-system.js');
 assert.match(grapple, /static async _rollSkillCheck\(actor, skillKey, \{ showDialog = true, \.\.\.options \} = \{\}\)/);
-assert.match(grapple, /return showDialog \? rollSkillWithConfig\(actor, skillKey, options\) : rollSkill\(actor, skillKey, options\);/);
+assert.match(grapple, /return showDialog \? rollSkillWithConfig\(actor, skillKey, rollOptions\) : rollSkill\(actor, skillKey, rollOptions\);/);
 assert.equal((grapple.match(/this\._rollSkillCheck\(escaper, 'acrobatics'/g) ?? []).length, 2);
 const reactions = read('scripts/engine/combat/reactions/reaction-registry.js');
-assert.equal((reactions.match(/await rollSkill\(defender, "useTheForce", \{ sourceName: "(Block|Deflect)" \}\)/g) ?? []).length, 2);
+assert.equal((reactions.match(/await rollSkill\(defender, "useTheForce", \{ sourceName: "(Block|Deflect)", resultConsumer: "\1" \}\)/g) ?? []).length, 2);
 assert.match(reactions, /title: "Block Not Rolled"/, 'a blocked check is not reported as an attempted Block');
 const atlas = read('scripts/ui/shell/AtlasSurfaceController.js');
 assert.match(atlas, /await rollSkill\(this\.actor, resolvedSkill, \{ dc: resolvedDc, sourceName:/);

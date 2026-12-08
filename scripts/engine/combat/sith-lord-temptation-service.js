@@ -105,7 +105,7 @@ export class SithLordTemptationService {
         throw new Error('Temptation standard action was not committed');
       try{
         const roll=await rollSkill(sith,'persuasion',{
-          skillUse:{key:'sith-lord-temptation',label:'Temptation'},
+          skillUse:{key:'sith-lord-temptation',label:'Temptation'},resultConsumer:'Temptation',
         });
         if(!roll||!Number.isFinite(Number(roll.total)))
           throw new Error('Temptation Persuasion roll was not completed');

@@ -182,7 +182,7 @@ function darkSideDevoteeLevel(actor) {
 // named): permission gate, typed ledger, roll-time bonuses and the final result apply once. Null when the check was blocked.
 async function rollTalentSkill(actor, skillKey, title, { dc = null } = {}) {
   const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
-  return rollSkill(actor, skillKey, { sourceName: title, ...(dc !== null ? { dc } : {}) });
+  return rollSkill(actor, skillKey, { sourceName: title, resultConsumer: title, ...(dc !== null ? { dc } : {}) });
 }
 
 function isLightSidePower(power) {

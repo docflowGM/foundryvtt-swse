@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "38b25d98d33309042449b1bcf44bec29d9ce11d0",
+ "reachabilityCommit": "a249e42782e5baf3ae4990bc61858e18307a2f26",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",
@@ -65,7 +65,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 735,
+   "line": 737,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -75,7 +75,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 747,
+   "line": 749,
    "kind": "independentD20",
    "enclosing": "_escapeAgainstDc",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -85,7 +85,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 764,
+   "line": 766,
    "kind": "independentD20",
    "enclosing": "_escapeWithGrapple",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -95,7 +95,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 765,
+   "line": 767,
    "kind": "independentD20",
    "enclosing": "_escapeWithGrapple",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -105,7 +105,7 @@
   },
   {
    "file": "scripts/combat/systems/grappling-system.js",
-   "line": 791,
+   "line": 793,
    "kind": "independentD20",
    "enclosing": "_escapeWithAcrobatics",
    "responsibility": "NOT_SKILL_COMBAT",
@@ -156,7 +156,7 @@
   },
   {
    "file": "scripts/engine/combat/reactions/reaction-registry.js",
-   "line": 912,
+   "line": 913,
    "kind": "canonicalEntry",
    "enclosing": "swseResolveFeignHarmlessness",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -166,7 +166,7 @@
   },
   {
    "file": "scripts/engine/combat/reactions/reaction-registry.js",
-   "line": 969,
+   "line": 971,
    "kind": "canonicalEntry",
    "enclosing": "swseResolvePrimitiveBlock",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -176,7 +176,7 @@
   },
   {
    "file": "scripts/engine/combat/reactions/reaction-registry.js",
-   "line": 1034,
+   "line": 1037,
    "kind": "canonicalEntry",
    "enclosing": "block",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -186,7 +186,7 @@
   },
   {
    "file": "scripts/engine/combat/reactions/reaction-registry.js",
-   "line": 1061,
+   "line": 1064,
    "kind": "canonicalEntry",
    "enclosing": "deflect",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -286,7 +286,7 @@
   },
   {
    "file": "scripts/engine/skills/skill-check-result.js",
-   "line": 104,
+   "line": 110,
    "kind": "rollCoreSkillDomain",
    "enclosing": "applySkillCheckReroll",
    "responsibility": "SKILL_CHECK_ROLLCORE",
@@ -626,7 +626,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 479,
+   "line": 489,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_ROLLCORE",
@@ -636,7 +636,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 491,
+   "line": 501,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_CANONICAL",

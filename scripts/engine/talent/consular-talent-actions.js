@@ -296,7 +296,7 @@ export class ConsularTalentActions {
       ...modResult,
       dc,
       source: 'adept-negotiator',
-      skillUse: { key: 'adept-negotiator', label: 'Adept Negotiator' },
+      resultConsumer: 'Adept Negotiator', skillUse: { key: 'adept-negotiator', label: 'Adept Negotiator' },
       targetContext: {
         targetName: target.name,
         targetActorId: target.actor?.id ?? null,
@@ -475,7 +475,7 @@ export class ConsularTalentActions {
     const dc = target.actor ? getDefense(target.actor, 'will') : 10;
     const modResult = await showRollModifiersDialog({ title: 'Adversary Lore — Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'adversary-lore', skillUse: { key: 'adversary-lore', label: 'Adversary Lore' }, targetContext: { targetName: target.name, willDefense: dc }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'adversary-lore', resultConsumer: 'Adversary Lore', skillUse: { key: 'adversary-lore', label: 'Adversary Lore' }, targetContext: { targetName: target.name, willDefense: dc }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
@@ -707,7 +707,7 @@ export class ConsularTalentActions {
     const dc = target.actor ? getDefense(target.actor, 'will') : 10;
     const modResult = await showRollModifiersDialog({ title: 'Visionary Attack — Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'visionary-attack', skillUse: { key: 'visionary-attack', label: 'Visionary Attack' }, targetContext: { targetName: target.name, willDefense: dc }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'visionary-attack', resultConsumer: 'Visionary Attack', skillUse: { key: 'visionary-attack', label: 'Visionary Attack' }, targetContext: { targetName: target.name, willDefense: dc }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
@@ -729,7 +729,7 @@ export class ConsularTalentActions {
     const dc = attacker.actor ? getDefense(attacker.actor, 'will') : 10;
     const modResult = await showRollModifiersDialog({ title: 'Visionary Defense — Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'visionary-defense', skillUse: { key: 'visionary-defense', label: 'Visionary Defense' }, targetContext: { targetName: attacker.name, willDefense: dc }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'visionary-defense', resultConsumer: 'Visionary Defense', skillUse: { key: 'visionary-defense', label: 'Visionary Defense' }, targetContext: { targetName: attacker.name, willDefense: dc }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
@@ -756,7 +756,7 @@ export class ConsularTalentActions {
     const modResult = await showRollModifiersDialog({ title: 'WatchCircle Initiate — DC 15 Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null; // cancelled before any check: Farseeing is NOT consumed
     await this._spendReadyFarseeing(actor, 'watchcircle-initiate');
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: 15, source: 'watchcircle-initiate', skillUse: { key: 'watchcircle-initiate', label: 'WatchCircle Initiate' }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: 15, source: 'watchcircle-initiate', resultConsumer: 'WatchCircle Initiate', skillUse: { key: 'watchcircle-initiate', label: 'WatchCircle Initiate' }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
@@ -781,7 +781,7 @@ export class ConsularTalentActions {
     }
     const modResult = await showRollModifiersDialog({ title: 'Acrobatic Recovery - DC 20 Acrobatics', rollType: 'skill', actor, skillKey: 'acrobatics', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'acrobatics', { ...modResult, dc: 20, source: 'acrobatic-recovery', skillUse: { key: 'acrobatic-recovery', label: 'Acrobatic Recovery' }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'acrobatics', { ...modResult, dc: 20, source: 'acrobatic-recovery', resultConsumer: 'Acrobatic Recovery', skillUse: { key: 'acrobatic-recovery', label: 'Acrobatic Recovery' }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? roll.total ?? 0) || 0;
     const success = total >= 20;
@@ -933,7 +933,7 @@ export class ConsularTalentActions {
     if (!choice) return null;
     const modResult = await showRollModifiersDialog({ title: 'Grenade Defense - Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: choice.dc, source: 'grenade-defense', skillUse: { key: 'grenade-defense', label: 'Grenade Defense' }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: choice.dc, source: 'grenade-defense', resultConsumer: 'Grenade Defense', skillUse: { key: 'grenade-defense', label: 'Grenade Defense' }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? roll.total ?? 0) || 0;
     const success = total >= choice.dc;
