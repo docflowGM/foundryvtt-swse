@@ -29,7 +29,7 @@ questions found during this audit are registered (`AUD-RQ-SKL-001`–`003`) and 
 
 | Reference | Availability | Use in this document |
 |---|---|---|
-| `SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (Checkpoints 11–15, SkillInteractionContract v0.3/v0.4, roadmap R0–R6) | **Not available.** Not in the repository on any branch (`git grep` over every remote branch, `docs/` and `data/`), and not on this machine | Not cited as fact. Its findings as summarized in the owner's directive are treated as hypotheses and re-verified below; its contract text could not be compared |
+| `SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (Checkpoints 11–15, SkillInteractionContract v0.3/v0.4, roadmap R0–R6) | **Recovered 2026-12-08** (owner commit `454ac3a27`, `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md`); reconciled in section J. *At the Stage A date:* not available. Not in the repository on any branch (`git grep` over every remote branch, `docs/` and `data/`), and not on this machine | Not cited as fact. Its findings as summarized in the owner's directive are treated as hypotheses and re-verified below; its contract text could not be compared |
 | `docs/audits/phase-5c-skill-feat-compatibility-contract.md` (#1191) | Available | Feat-side requirements R-1–R-10, acceptance tests, HP-Q1/HP-Q2 rulings |
 | `docs/audits/skill-roll-dialog-base-authority.md` | Available | Dialog base total = derived total (fixed defects A and B) |
 | `data/audits/architecture-census/contracts/domain-facts/skills.json`, `domains/skills.json` | Available, audited at `f734b4d33` (older) | Re-derived at the current head (A.3) |
@@ -120,7 +120,7 @@ questions found during this audit are registered (`AUD-RQ-SKL-001`–`003`) and 
    - the Skill Challenge store and adapter for challenges.
 4. **Hybrid tabletop adjudication** (owner policy; HP-Q1 Option B). Context facts may be verified, player-declared or GM-declared. Verified
    state only prefills. The submitted declaration governs. Provenance is kept on the result.
-5. **Clean cutover.** No permanent dual paths. Legacy readers are migrated by a one-time, tested data migration where shape changes;
+5. **Clean cutover.** *(Superseded in part by OD-6, section I: no world migration; source-data conversion only.)* No permanent dual paths. Legacy readers are migrated by a one-time, tested data migration where shape changes;
    compatibility shims are time-boxed to one stage and listed for deletion (section D).
 
 ### B.2 Pipeline (execution order)
@@ -169,7 +169,7 @@ Every source declares skill effects as a list of `SkillEffect` objects. All shar
 | `aid` | Aid Another modifiers: amount override (+4 with the same team feat), eligibility | `abilityMeta.aidAnotherRules` |
 | `outcome` | rider produced on a result (`onSuccess`, `onFailure`, `byMargin`) for a domain owner: debuff, healing amount, auto-success, enable application | `skillUseRules` debuff-on-success, Medical Team healing rider, `buildSkillResultRiders` |
 
-**Migration of carriers (one time, tested):** current `abilityMeta.*` skill carriers on feats, talent rule tokens, species flags,
+**Migration of carriers** *(superseded by OD-6, section I: canonical source data is converted directly; no world/pack migration of player data)*: current `abilityMeta.*` skill carriers on feats, talent rule tokens, species flags,
 special-ability `passiveSkillBonuses` and equipment `skillHooks` are rewritten to `SkillEffect` lists by a world/pack migration (D.3). The
 engine reads `SkillEffect` only. No runtime translator from old shapes is kept after the cutover stage.
 
@@ -298,7 +298,7 @@ entries), `RollCore`, `SWSEChat`, `EncounterUseTracker`, `armor-usage-resolver` 
 | Duplicate `ExtraSkillUseRegistry` (engine vs utils) | One registry | extra-use identity reconciliation (OD-5) |
 | `team-feat-runtime-patches.js`, `rebellion-species-skill-feat-runtime-patches.js`, `skill-feat-runtime-patches.js` | Retire once declarations are evaluated by the engine | reachability re-check |
 
-### D.3 Data migration (proposed; not executed)
+### D.3 Data migration (proposed; not executed) — CANCELLED by OD-6 (section I.2)
 
 - One world migration rewrites embedded skill carriers on actors' owned items to `SkillEffect` lists, keyed by canonical identity. Packs
   regenerate from canonical data.
@@ -352,7 +352,7 @@ house-rule settings they read are served elsewhere first).
 | **B2** Static ledger | DerivedCalculator emits typed entries for skills; the total is computed by one stacking pass. **Equivalence:** identical totals for all fixture actors except the documented F1 corrections | Golden-total suite (fixture actors: trained/untrained, focus, species, armor, condition, droid, ranked mode); S1 passes | B1; OD-1 (DerivedCalculator protected after #1191) |
 | **B3** Permission | Single training authority; application trainedOnly in the gate; Take 10/20 legality and exception declarations | S2 passes; application trainedOnly spec; Wary Sentries / Quick Skill cases | B1 |
 | **C1** Roll path | `rollSkill` builds a request and renders the result; roll-time contributors become ledger entries; reroll lineage updates the original card and result | ECG-008 (team competence vs Skill Focus), Mind of Reason, Perfect Swimmer, Covert Operatives, Aid Another +4, legacy-copy dedupe, equipment modifiers, Force Point die upgrade; Skill Challenge reads the final result | B2, B3, OD-2 |
-| **C2** Carrier migration | `SkillEffect` migration for feats, talents, species, special abilities, equipment hooks (dry run, then apply) | record counts before/after; idempotence; existing-actor fixtures | C1; owner go-ahead |
+| **C2** Carrier migration *(replaced by source-data conversion, I.2)* | `SkillEffect` migration for feats, talents, species, special abilities, equipment hooks (dry run, then apply) | record counts before/after; idempotence; existing-actor fixtures | C1; owner go-ahead |
 | **D1** Consumer cutover | Force, regimens, lightsaber, workbench, vehicle design/installation, talent actions, decryption, initiative/prerequisite static reads | per-consumer test; S3 passes | C1 |
 | **D2** Prune | Delete D.4 and retired modules with full path/symbol greps; ratchet reconciliation | census shows no unreachable skill modules; validation suite | D1; OD-1 |
 | **D3** Live Foundry v13 | Sheet, shell, extra uses, crew router, Force, crafting, vehicle, Skill Challenge, GM checks; existing world actors | live checklist signed off | D1/D2 |
@@ -419,3 +419,224 @@ and a pilot value (`vehicle-calculations.js` reads a field vehicles do not have)
   tests do not prove them.
 - **Lost prior audit.** The Skill Ecosystem audit master is unavailable. If it is supplied later, its contract and roadmap should be diffed
   against B.3–F, and any divergence resolved by the owner.
+
+---
+
+## I. Owner decisions (2026-12-08) and the revised plan
+
+Recorded from the project owner's directive "SWSE V2 Skill Engine — Owner Decision: Clean Break Authorized". There are no existing
+players, campaigns or worlds to preserve. Text above that conflicts with this section is superseded and marked where it appears.
+
+### I.1 Decisions
+
+| ID | Decision | Effect on this plan |
+|---|---|---|
+| OD-1 | **Approved with governance.** The Skill Engine may modify the protected skill, modifier, derived-stat and roll files through the architecture governance process. The general architecture workstream approves and reconciles ratchet baselines. | Each protected-file change records the exact files, commit provenance and regression evidence. No bypass, no silent baseline reset. |
+| OD-2 | **Approved.** One coordinated strategy across #1190, #1191 and #1192. Nonconflicting foundation work starts now; shared files are edited only on an explicitly approved, synchronized integration baseline. | B1 proceeds now (new files only). B2 and later wait for that baseline. |
+| OD-3 | **Approved in principle.** `SkillEffect` v1 and the request, permission, ledger and result contracts are the common architecture. The schema and validation rules are finalized before consumers depend on them. The Skill Engine is the single execution authority for skill checks. | B1 implements the contract modules (I.3). They stay unwired until finalized. |
+| OD-4 | **Approved.** The derived skill representation may carry a typed contribution ledger next to the total. It is computed data, not persisted. Existing modifier and stacking authorities are reused; every corrected number is explained. | `skill-ledger.js` delegates stacking to `ModifierUtils.resolveStacking`. |
+| OD-5 | **Source-driven reconciliation approved.** Neither extra-skill-use dataset (140 / 138) is chosen by size. Both are reconciled against the published rules and errata into one registry with stable identities. The seven Knowledge specialties are verified against the Core Rulebook, keeping their separately applicable training and Skill Focus behavior. Duplicate registries and name-based identity conversions retire. | Registry work is a source-verification task. `CANONICAL_SKILL_DEFS` already carries the seven Knowledge keys, and the B1 schema validates against it. |
+| OD-6 | **Legacy world migration not required.** Clean source-data conversion instead (I.2). No permanent legacy adapters; one authoritative execution path. | D.3 is cancelled. C2 becomes source-data conversion. |
+
+### I.2 Source-data conversion (replaces D.3 and stage C2)
+
+- Convert the canonical feat, talent, species, equipment and skill declarations to `SkillEffect` v1.
+- Update production packs, bundled NPCs, templates and fixtures that depend on the old schemas.
+- Rebuild generated data from the authoritative sources.
+- Remove obsolete readers, fields, normalizers and compatibility paths once their replacements have passing tests.
+- Rewrite tests to verify the new architecture, not obsolete behavior.
+- Do not support obsolete embedded records, run a dual calculator or keep shims after cutover.
+- Unreachable modules are deleted only after any unique canonical mechanic they hold is covered by the replacement.
+- Corrections that change a number (for example F1 stacking) are documented with their rule basis. Numerical parity with incorrect
+  behavior is not a goal.
+
+### I.3 Stage B1 delivered (contract modules; not wired into runtime)
+
+| Module | Content |
+|---|---|
+| `scripts/engine/skills/contract/skill-effect-schema.js` | `SkillEffect` v1: kinds, envelope (`schema`, `kind`, `source`, `scope`, `when`, `limit`, `cost`) and per-kind payload validation. Bonus types are the `ModifierTypes` set; skill keys are the `CANONICAL_SKILL_DEFS` set; unknown fields are rejected. Usage periods are those the existing trackers record (`round`, `turn`, `encounter`, `day`). |
+| `scripts/engine/skills/contract/skill-ledger.js` | Typed ledger entries with fact provenance; one stacking pass through `ModifierUtils.resolveStacking`; each entry is marked applied or suppressed, with the winning source. |
+| `scripts/engine/skills/contract/skill-check-contract.js` | `SkillCheckRequest` (canonical skill, mode, origin, context facts with provenance; a declared value governs a verified prefill), `PermissionDecision` (considered-trained requires its source; refusals require reasons), `SkillCheckResult` (one `finalTotal` from the standing attempt of the reroll lineage; success and margin against a DC). |
+| `tests/skill-engine-b1-contract.test.mjs` | Unit tests for the three modules, plus a boundary check that no runtime module imports them yet. |
+
+Open schema points to settle before consumers depend on the contract (OD-3):
+
+- the context-fact vocabulary (identifiers are format-checked only);
+- the reroll `trigger` values;
+- the resource names for `cost`;
+- the `outcome` rider owners and effects;
+- formula-string grammar for `value` and `dc`.
+
+These are settled together with the feat, talent, species and equipment workstreams, and reconciled with the Skill Ecosystem audit master
+(section A.2) once it is supplied.
+
+### I.4 Next stages under the decisions
+
+1. **B2 typed static ledger** in `DerivedCalculator` (protected): needs the OD-2 integration baseline and OD-1 governance record.
+2. **B3 single training authority and permission gate:** touches `skill-enforcement-engine.js`, which is unprotected. It still waits for
+   the integration baseline because `SWSERoll.rollSkill` (protected) pre-gates the same decision.
+3. **C1 roll path**, then **source-data conversion (I.2)**, **D1 consumer cutover**, **D2 prune**, **D3 Foundry v13 runtime testing**
+   (mandatory before final certification).
+
+---
+
+## J. Master Audit Reconciliation Addendum (2026-12-08)
+
+**Inputs:**
+
+- `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md`: 17,572 lines; owner commit `454ac3a27`.
+- This document, sections A–I.
+- `phase-5c-skill-feat-compatibility-contract.md` (#1191).
+- `skill-roll-dialog-base-authority.md`.
+- The census.
+- The code on this branch after syncing with #1190 (merge `24c337837`).
+
+The master audit was written read-only against `main @ 82c2b083c`. Its findings are historical evidence. Each is re-checked here, and none is
+reported as implemented unless the code shows it.
+
+**Precedence:** the owner's 2026-12-08 decisions (section I) govern where the audit's migration guidance conflicts with them.
+DECISION-001 (the GM owns elapsed in-world time) is an owner-approved ruling recorded in the audit. It remains in force here.
+
+### J.1 Previously missing requirements recovered from the master audit
+
+| ID | Requirement | Master audit source | Disposition here |
+|---|---|---|---|
+| MR-1 | **Separate layers:** the `SkillInteractionContract` describes the attempted action (who, against what, which application, `checkPlan` none/single/staged, `resultRoute`). `SkillEffect` describes what a source contributes. The check result resolves the check. Domain owners apply outcomes. | CP13 §1–2A; CP14 14D | **Adopted** (J.6). Stage A had merged invocation and contribution into `SkillCheckRequest`. The interaction layer is now explicit, and the request is one check within it. |
+| MR-2 | **Check kinds:** skill, ability, Force power, device and abstract crew share one result envelope. Each keeps its own base authority. A device or abstract crew never borrows an actor's trained skills. | P0-177; 14D step 2 | **Added** to B1 (`CheckKind`). |
+| MR-3 | **Roles:** operator, assistant, asset owner, payer, crew and GM are separate bindings. Foundry document permission is not in-world ownership. | CP13 §6, SCHEMA-D018 | **Carried** into the interaction layer (J.6). Not part of `SkillCheckRequest`. |
+| MR-4 | **Declaration identity** is canonical identity + `ruleId` (+ owned item id), never a display name. Same-name collisions fail closed (two Staggering Attack feats; feat and talent name collisions such as Recall). | 15E.1; P0-188, P0-189 | **Added:** `source.ruleId` is required in `SkillEffect`; ledger entries carry `ruleId`. |
+| MR-5 | **Finality:** preflight → roll → optional reroll or choice → final → GM/domain outcome. Outcome owners consume only final results; dispatch is idempotent. | P0-183, P0-184; `SkillOutcomeDispatch` | **Added:** `finality` on results; outcomes only on final results. The idempotency key belongs to the dispatch stage (C1). |
+| MR-6 | **Natural-die outcomes:** for example a natural 20 Pilot check. A modified total of 20 does not qualify. | P0-206; T-195 | **Added:** `outcome` trigger `onNatural`. |
+| MR-7 | **Substitution is not training** (Logic Upgrade: Skill Swap stays untrained). | P0-203; T-184 | **Added:** optional `skillSubstitution.treatAsTrained`, default false. |
+| MR-8 | **Force Point bonus dice** (Strong in the Force and named-skill die upgrades) go through `ForcePointSpendCoordinator`. They are not a flat skill bonus and not a second die roller. | P0-204; T-190, T-191 | **Confirmed** for `dieUpgrade`. Execution reuses the coordinator (C1). |
+| MR-9 | **GM-owned time:** action cost is enforced; published elapsed time and durations are metadata. A "day" is an in-world day, never the wall clock. | DECISION-001; P0-185, P0-211 | **Added** to the `limit` documentation; `override.time` is display metadata only. |
+| MR-10 | **Workflow/owner capabilities:** cross-domain work (shipyard, garage, workbench, lightsaber construction) runs owner gate → check → GM review → owner operation, with owner receipts. No skill-side ledgers. | CP13 §5–7; SCHEMA-D017–D025 | **Carried** to stages D1 and R5. No new workflow engine in B. |
+| MR-11 | **Multiple checks:** one interaction can need several distinct check receipts (opposed Perception, staged work). Zero-check interactions exist (passive feats). | 14D nuance; CP13 `checkPlan` | **Carried** to the interaction layer. |
+| MR-12 | **Census before deletion:** classify every caller as `VERIFIED_CALLER` / `CANDIDATE` / `DORMANT` / `UNKNOWN` before removing anything. | R0; T-160; T-165 | **Adopted** as an acceptance gate for D2 (J.7). |
+| MR-13 | **House-rule modes** (ranked skills, Athletics consolidation) keep the published skill and application identity while the rolled key changes. | P0-212; T-143 | **Carried** to B2 and C1 tests. |
+| MR-14 | **Custom skills** are a separate check kind. They never satisfy canonical prerequisites by name. | P0-169; T-144 | **Carried** to D1. `custom-skill-roller.js` is ratchet-protected. |
+
+### J.2 Stage A requirements confirmed by the master audit
+
+| Stage A | Master audit |
+|---|---|
+| F1 untyped roll-time feat bonuses; S1 | P0-163, P0-200; T-134 |
+| F2/F2b permission outputs dropped; trainedOnly enforced only by callers; three training authorities; S2 | P0-161, P0-162; T-129, T-130, T-159 |
+| F3 rerolls don't update the original; Skill Challenge reads stale totals | P0-179, P0-180, P0-183; T-137, T-138, T-156 |
+| F4 substitutions partial | P0-161 (stub substitution rule); P0-203 |
+| F5 own-roll consumers; S3 | P0-170–P0-175; T-145–T-152 |
+| F6 Take X advisory only | P0-181; T-140 |
+| F7 rule-pipeline outputs dropped | P0-161 |
+| Reuse DerivedCalculator / ModifierEngine / RollCore; no new calculator | 14A.3, 14D ("Do not build a new SkillCalculator") |
+| Seven Knowledge identities | 1A: Core p.62 Table 4-2 as corrected by the October 2008 errata, and p.68 (each discipline trained separately) |
+| Typed ledger with applied/suppressed provenance | P0-166 |
+| Duplicate extra-skill-use registries | CP13 §2A code boundaries; 0E (140/138 parity) |
+
+### J.3 Original proposals superseded
+
+| Master audit proposal | Superseded by | Reason |
+|---|---|---|
+| "Quarantine pending live caller proof" / migration-tolerant language for legacy carriers and embedded items | OD-6 (no world migration; source-data conversion) | No player worlds exist. Repository data is converted directly. |
+| R2 "implement in draft only for approval" (`SkillCheckRequest`, decision, result, lineage, dispatch) | OD-3 (approved in principle) | B1 implements the contract modules now; they stay unwired until the schema is final. |
+| "Do not authorize implementation until the full call-path census … is in place" (14D recommendation) | OD-2 (begin nonconflicting foundation work now) | The census becomes an acceptance gate for cutover and deletion (D1/D2), not for the foundation. |
+| Optional UI adapters for Roll-only consumers (P0-160) | OD-6 (no permanent adapters) | Roll-only consumers are converted to read the result. Only a time-boxed adapter within one stage is allowed. |
+| v0.3 schema family as 22 JSON Schema files | Section I.3 plus the existing V2 authorities | The production contract lives in ES modules with runtime validation. The JSON Schemas remain design references for fields and invariants. They are not ported wholesale; only the parts a consumer needs are implemented. |
+| `SkillModifierLedgerEntry.staticIncluded` (static grants marked non-additive at roll time) | OD-4 (one typed ledger produces the derived total) | Static and situational entries are one ledger stacked once. `origin` records which collector produced an entry. |
+
+### J.4 Current defects still reproducible (re-verified on this branch, 2026-12-08)
+
+| Finding | Status | Evidence now |
+|---|---|---|
+| P0-159 `SWSERoll.rollSkill` expects `result.roll` from a function returning a bare Roll | **Reproducible** | `enhanced-rolls.js:1343–1354`; `rolls/skills.js:416` `return chatRoll` |
+| P0-160 public seam returns a bare Roll | **Reproducible** | `rolls/skills.js:416, 419` |
+| P0-161/P0-162/P0-163/P0-181 | **Reproducible** | F1, F2, F6, F7; specs S1, S2 |
+| P0-165 feat/talent `skillBonuses` emitted as `UNTYPED` | **Reproducible** | `ModifierEngine.js:807–816` |
+| P0-167 roll-time fallback formula when derived skills are missing | **Reproducible** | `rolls/skills.js:213–220` (`fallbackTotal`) |
+| P0-168 `calculateSkillModifier()` second formula | **Resolved** | the function no longer exists in `rolls/skills.js`; no importer |
+| P0-170–P0-173 Sith, Force Adept, Jedi Prestige and lightsaber own rolls | **Reproducible** | `safeRoll` uses: 9 / 6 / 3 / 1 |
+| P0-174/P0-175 shipyard and custom vehicle raw `system.skills.mechanics.total` plus bare d20 | **Reproducible** | `vehicle-installation-service.js:378–383`; `custom-vehicle-construction-service.js:180–182`; spec S3 |
+| P0-176 vehicle equipment bonus folded into `customModifier` | **Reproducible** | `vehicle-operating-context-service.js:38, 55, 69` |
+| P0-179 automatic species reroll does not mark the trait used | **Reproducible** | `skills.js:411` calls `offerReroll`; `_markTraitUsed` is called only from the button handler (`species-reroll-handler.js:373`) |
+| P0-183 normal roll does not feed the Skill Challenge adapter | **Reproducible** | no `SkillChallengeRollAdapter` reference in `rolls/skills.js`. `scripts/dev/audit-skill-challenge-complete.mjs` asserts one (dev tool; not in the rolling suite). |
+| P0-185/P0-211 wall-clock daily limiter | **Reproducible** | `skill-feat-runtime-patches.js:94`; also `species/rage-engine.js:24` (same pattern, outside skills) |
+| P0-188 name-keyed Staggering Attack dispatch | **Reproducible** | `skill-feat-expanded-normalization-hooks.js:684`; `weapon-armor-rider-normalization-hooks.js:159` |
+| P0-191–P0-198 feat skill hooks and patches never registered | **Reproducible** (all eight `register*` functions have no caller) | skill-feat, expanded, addendum, team normalization, team runtime, Rebellion normalization, Rebellion runtime, skill-feat runtime |
+| P0-199 two metadata channels (`abilityMeta.rules` vs `abilityMeta.skillCheckBonuses`) | **Reproducible** | `SkillFeatResolver` reads `skillCheckBonuses`; normalizers write `rules` |
+| P0-202 Skill Focus checkbox plus feat | **Mitigated in DerivedCalculator** (one +5 cap, `derived-calculator.js:651–675`). Needs a B2 ledger test (T-132, T-180). | — |
+| **SE-F8 (new)** `ModifierTypes` declares `equipment`, `armor` and `restriction`, but `STACKING_RULES` has no entry for them, so they stack by fallback. `ModifierUtils` comments say highest-only / lowest-only. The file's own Core p.241 citation says named types do not stack. | **Reproducible** | new failure-first spec **S4** (equipment +2 and +5 give +7). The fix is in `ModifierTypes` (protected; OD-1 governance). |
+
+### J.5 Acceptance tests carried into Stage B and later
+
+The master audit's tests T-127–T-200 are adopted as the acceptance catalogue under their original numbers. Mapping to stages:
+
+| Stage | Tests |
+|---|---|
+| B1 contract | T-128 (typed result fields), T-144 (unknown fails closed), T-195 (natural-die trigger shape) — covered at contract level in `skill-engine-b1-contract.test.mjs`; runtime versions in C1 |
+| B2 static ledger | T-132, T-133 (S4), T-134 (S1), T-135, T-136, T-143, T-175, T-179, T-180 |
+| B3 permission | T-129, T-130, T-131, T-140, T-159, T-181, T-182, T-183, T-184 (S2) |
+| C1 roll path | T-127, T-137, T-138, T-139, T-141, T-142, T-156, T-157, T-176, T-177, T-190, T-191, T-194–T-197 |
+| Source-data conversion | T-161–T-164 (canonical identity), T-167–T-174 (one rule-grant channel replaces the unregistered hooks), T-178, T-185–T-189, T-198, T-199 |
+| D1 consumers | T-145–T-155 (S3), T-200 |
+| D2 prune | T-160, T-165, T-166 (caller census before deletion) |
+| D3 Foundry v13 | live versions of the above; CP13 §8 production checklist |
+
+### J.6 Revisions to SkillEffect v1 and the supporting contracts
+
+**Applied to the B1 modules:**
+
+1. `SkillEffect.source.ruleId` is required (MR-4).
+2. `skillSubstitution.treatAsTrained` (optional boolean, MR-7).
+3. `outcome` trigger `onNatural` with `natural` 1–20 (MR-6).
+4. `SkillCheckRequest`:
+   - `checkKind` (skill / ability / forcePower / device / abstractCrew), with no rolling actor for device and abstract crew (MR-2);
+   - `interactionId` linking the check to its interaction (MR-1).
+5. `SkillCheckResult.finality` (pending / final); outcomes only on final results (MR-5).
+6. Ledger entries carry `ruleId`.
+7. A `day` usage period is the GM-adjudicated in-world day (MR-9).
+
+**Contract layering (MR-1),** each with its own module and no single oversized schema:
+
+| Layer | Purpose | Status |
+|---|---|---|
+| `SkillEffect` | What a feat, talent, species trait, equipment item, condition or effect contributes | B1 (implemented, unwired) |
+| `SkillInteraction` | What is attempted: interaction/application identity, roles (MR-3), `checkPlan` (none / single / staged, MR-11), `resultRoute` (check-only / gm-adjudicated / owner-effect / workflow) | **To add in B1b**, before C1. Fields follow CP13 `skill-interaction-contract`, reduced to what consumers need. |
+| `SkillCheckRequest` / `PermissionDecision` / `SkillCheckResult` | One check within an interaction | B1 (implemented, unwired) |
+| Reroll lineage | Attempts on one check id, keep policy, usage receipt | Inside `SkillCheckResult.attempts`; the usage receipt is recorded per attempt in C1 |
+| Outcome dispatch | Final result → registered domain owner, idempotency key, GM decision reference | C1 (owners unchanged) |
+
+Still open before consumers depend on the contract:
+
+- the context-fact vocabulary (CP12/13 `skill-condition-fact-catalog` is the reference);
+- reroll trigger values;
+- `cost` resource names (CP13 §6 list as the reference);
+- outcome rider owner/effect catalogue (CP13 `skill-effect-catalog` and owner capability catalogue);
+- formula and DC grammar (CP12 `skill-difficulty-catalog`: table/formula data, never scripts).
+
+### J.7 Roadmap and ownership changes
+
+| Master audit gate | Mapped stage | Change |
+|---|---|---|
+| R0 call-path manifest | **Added gate:** before D1 and D2. A census of skill-roll callers classified VERIFIED_CALLER / CANDIDATE / DORMANT / UNKNOWN, built by the existing census tool | New acceptance gate (MR-12) |
+| R1 total and type certification | B2 | Adds SE-F8 / S4 (`ModifierTypes` stacking for equipment, armor and restriction; protected) and P0-165 (typed `skillBonuses`) |
+| R2 shared contracts | B1, plus B1b (`SkillInteraction`) | Implemented rather than draft-only (OD-3) |
+| R3 common entry surfaces | C1 | Includes P0-159 (fix the `SWSERoll.rollSkill` return contract) and P0-176 |
+| R4 feat/talent/Force convergence | Source-data conversion, plus C1 reroll lineage | One rule-grant channel replaces the eight unregistered hook/patch modules (P0-191–P0-199) through conversion, not by registering them. Name dispatch is removed (P0-188). |
+| R5 workbench/garage/shipyard/crafting | D1 | Owner services keep jobs, credits and EP; only the check is replaced |
+| R6 clean cutover and deletion proofs | D2, D3 | Unchanged: no migrations, shims or crosswalks |
+
+**Ownership additions:**
+
+- `ForcePointSpendCoordinator` owns Force Point dice and receipts.
+- The Skill Challenge engine and store are the only tracker committers.
+- Vehicle, droid, workbench and transaction owners commit only from final results.
+- The feat workstream (#1191) owns the canonical feat declarations and their source verification. The 353-feat census in CP15 is
+  historical input. Phase 5C's newer canonical registry and convergence ledger take precedence where they differ (P0-186).
+- Phase 5C feat reviews continue independently.
+
+### J.8 Rules questions after reconciliation
+
+- **AUD-RQ-SKL-003 (Knowledge):** the master audit records source verification (Core p.62 Table 4-2 with the October 2008 errata, and
+  p.68), and OD-5 directs preserving the separately trained disciplines as published. A resolution record is appended to the register.
+- **AUD-RQ-SKL-001 (Take 10 with Use the Force):** the master audit cites Core p.61 for the general Take 10 conditions (recorded there as "no
+  rush/threat/distraction and a trained skill", with exceptions by the GM or specific abilities). It records no Use the Force-specific prohibition. Still open; an evidence note is appended.
+- **AUD-RQ-SKL-002 (vehicle Reflex and a pilot value):** the master audit has no evidence on this. Still open.

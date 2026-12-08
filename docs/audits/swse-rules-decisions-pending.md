@@ -4664,3 +4664,28 @@ and nothing was changed for them.
 - **Options:** (a) separate field identities; (b) a single identity. **Recommended ruling:** none.
 - **Implementation impact:** the Skill Engine's canonical skill identity set (request step 1) and Skill Focus / training scope.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+## Skill Engine — master audit reconciliation updates (2026-12-08; entries above preserved unchanged)
+
+Source: `docs/audits/skill-engine-v2-stage-a-architecture.md` section J, reconciling the recovered
+`docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (owner commit `454ac3a27`).
+
+### AUD-RQ-SKL-003 — Resolution record (original question preserved above)
+- **Decision:** the seven Knowledge disciplines are separate skill identities, each trained, focused and selectable on its own. Generic
+  "Knowledge" is a grouping, not a selectable skill.
+- **Authority:** project owner, decision OD-5 (2026-12-08): "Verify the seven Knowledge specialties against the Core Rulebook and preserve
+  their separately applicable training and Skill Focus behavior as published."
+- **Source evidence (from the master audit, Phase 1A/1B):** Core Rulebook printed p.62 Table 4-2 as corrected by the October 2008 errata;
+  printed p.68, where the seven disciplines are listed under Knowledge (Int) and each discipline is trained separately.
+- **Repository state:** `CANONICAL_SKILL_DEFS` and `data/skills.json` already model the seven keys. `packs/skills.db` has one
+  "Knowledge" record. Regenerating it falls under the OD-5 registry reconciliation.
+- **Status:** `MECHANIC_SPECIFIED` · **Date:** 2026-12-08 · **Implementing commit:** pending (skill registry regeneration).
+
+### AUD-RQ-SKL-001 — Evidence note (still open)
+- The master audit (Phase 1B) cites Core Rulebook printed p.61 for the general Take 10 conditions, recorded there as "no
+  rush/threat/distraction and a trained skill; exceptions may be granted by GM or specific abilities". It records no Use the Force-specific prohibition. The dialog note in
+  `roll-config.js` remains unsourced.
+- **Status:** `DEFERRED_RULES_REVIEW` (unchanged). **Recommended ruling:** none.
+
+### AUD-RQ-SKL-002 — Evidence note (still open)
+- The master audit contains no evidence on vehicle Reflex Defense and a pilot value. **Status:** `DEFERRED_RULES_REVIEW` (unchanged).

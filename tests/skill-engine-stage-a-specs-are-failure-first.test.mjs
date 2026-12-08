@@ -8,6 +8,7 @@ const SPECS = [
   ['s1-typed-skill-bonus-stacking.spec.mjs', /competence \+2 and \+3 do not stack/],
   ['s2-considered-trained-gate.spec.mjs', /considered trained \(derived trained, isTrained passed\) is allowed/],
   ['s3-no-raw-skill-total-consumers.spec.mjs', /primary runtime readers of system\.skills\.<key>\.total/],
+  ['s4-named-bonus-types-do-not-stack.spec.mjs', /equipment \+2 and \+5 do not stack/],
 ];
 for (const [file, expected] of SPECS) {
   const r = spawnSync(process.execPath, [`tests/skill-engine-specs/${file}`], { encoding: 'utf8' });
