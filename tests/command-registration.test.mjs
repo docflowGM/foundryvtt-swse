@@ -25,4 +25,17 @@ const a = async () => ({ cancelled: true }); const b = async () => ({ cancelled:
 registerCommandRoller('probe', a); registerCommandRoller('probe', b);
 assert.equal(getCommandRollers().probe, b);
 registerCommandLauncher('probe', () => {}); registerCommandLauncher('probe', () => {});
+// load order: modules that call registerCommandLauncher/registerCommandRoller/registerPartyRosterProvider at load time must never be in the
+// static import closure of the registry modules, or the call would run before the registry module is initialised (startup crash).
+{
+  const fs = await import('node:fs'); const path = await import('node:path');
+  const re = /(?:^|\n)\s*(?:import|export)\s[^;]*?from\s*["'](\/systems\/foundryvtt-swse\/[^"']+|\.{1,2}\/[^"']+)["']|(?:^|\n)\s*import\s*["'](\/systems\/foundryvtt-swse\/[^"']+)["']/g;
+  const edges = (f) => { let src; try { src = fs.readFileSync(f, 'utf8'); } catch { return []; } const out = [];
+    for (const m of src.matchAll(re)) { const q = m[1] || m[2]; const p = q.startsWith('/systems/foundryvtt-swse/') ? q.slice(25) : path.normalize(path.join(path.dirname(f), q)); if (p.endsWith('.js') && fs.existsSync(p)) out.push(p); } return out; };
+  const closure = (root) => { const seen = new Set(); const st = [root]; while (st.length) { const f = st.pop(); if (seen.has(f)) continue; seen.add(f); st.push(...edges(f)); } return seen; };
+  const registryClosure = new Set([...closure('scripts/commands/register-commands.js'), ...closure('scripts/commands/command-target-resolver.js')]);
+  for (const binder of ['scripts/apps/progression-framework/progression-entry.js', 'scripts/combat/rolls/enhanced-rolls.js', 'scripts/engine/combat/combat-executor.js', 'scripts/ui/shell/gm/utils/gm-party-roster-service.js', 'scripts/infrastructure/hooks/custom-roll-sidebar-control.js']) {
+    assert.ok(!registryClosure.has(binder), `${binder} binds into the command registry at load time but is also statically imported by it (cycle)`);
+  }
+}
 console.log('command-registration OK');
