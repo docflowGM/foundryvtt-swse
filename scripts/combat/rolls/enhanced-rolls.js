@@ -20,8 +20,6 @@ import { computeAttackBonus, computeDamageBonus, getCoverBonus, getConcealmentMi
 import { getHalfCharacterLevel } from "/systems/foundryvtt-swse/scripts/actors/derived/level-split.js";
 import { ForcePointsService } from "/systems/foundryvtt-swse/scripts/engine/force/force-points-service.js";
 import { AmmoSystem } from "/systems/foundryvtt-swse/scripts/engine/inventory/ammo-system.js";
-import { ResolutionContext } from "/systems/foundryvtt-swse/scripts/engine/resolution/resolution-context.js";
-import { RULES } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
 import {
   ROLL_HOOKS,
   callPreRollHook,
@@ -1295,14 +1293,7 @@ export class SWSERoll {
       return null;
     }
 
-    const requiresTraining = skill.untrained === false;
-    if (requiresTraining && !skill.trained) {
-      const context = new ResolutionContext(actor);
-      if (!context.hasRule(RULES.TREAT_SKILL_AS_TRAINED, { skillId: skillKey })) {
-        ui.notifications.warn(`${skillKey} .`);
-        return null;
-      }
-    }
+    // Training is decided by the skill check's permission gate (SkillEnforcementEngine); this wrapper only collects dialog input.
 
     try {
       let modifiers = {

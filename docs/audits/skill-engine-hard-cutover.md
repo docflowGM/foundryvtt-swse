@@ -30,7 +30,7 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 1a | Shared stacking authority: Core p.241 / AUD-RQ-SKL-004 in `ModifierTypes` / `ModifierUtils` (K.8) | done |
 | 1b | Skill total as one typed contribution list (DerivedCalculator static entries + roll-time entries, one resolution) | done |
 | 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
-| 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | pending |
+| 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | in progress |
 | 4 | Convert R0 consumers | pending |
 | 5 | Delete legacy skill paths | pending |
 | 6 | Repository-owned data | pending |
@@ -124,11 +124,21 @@ characters (Knowledge disciplines, Skill Focus, species, feat, talent, equipment
 - Specs S2, S5 and S6 met and moved into the rolling suite. Remaining failure-first specs: S3 (raw total consumers, step 4) and S7
   (vehicle workstream).
 
+### Step 3 (one entry point) — in progress
+
+- `rollSkill` (`rollSkillCheck`) is the one skill-check entry: the sheet, the Skill Uses filter and `SWSERoll.rollSkill` all reach it.
+- `SWSERoll.rollSkill` no longer runs its own training check (a third training answer reading the raw flag and `TREAT_SKILL_AS_TRAINED`
+  tokens); it only collects dialog input. No repository record declares `TREAT_SKILL_AS_TRAINED`. Whether such a token, if a record ever
+  declares it, also grants the +5 trained bonus is a rules question and is not decided here.
+- Remaining in step 3: rerolls that replace the authoritative result (feat, species, implant rerolls today post or return a separate
+  result: finding F3), Skill Challenge review on the final result, and Force Point coordination on the final result.
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
 |---|---|---|---|
 | `phase-5c-ratchet-protected-contracts` | Expected transitional breakage | Protected files changed under the owner authorization (`ModifierTypes.js`, `ModifierUtils.js`, `combat-roll-math.js`, `effect-intent-engine.js`) | Architecture workstream reconciles the manifest (do not rebaseline here) |
+| Phase 5C immutable combat contract ratchet (CI step 14) | Expected transitional breakage | Protected files modified under the owner authorization, e.g. `scripts/rolls/roll-config.js`, `scripts/rolls/skills.js` (10 violations at `34b7aa81b`) | Architecture workstream reconciles the manifest |
 | Architecture ratchet (CI step 07) | Expected transitional breakage | Same as before the cutover (four contract modules, 183 > 179) plus whatever this branch adds | Architecture workstream exception / reconciliation |
 | `attack-bonus-math-integrity` (same-source circumstance) | Incorrect legacy expectation | Locked "two circumstance bonuses from one source: best only", contrary to AUD-RQ-SKL-004 | Expectation corrected: one circumstance twice counts once (+3); two circumstances from one source stack (+5) |
 | `damage-modifier-ssot` (penalty labels) | Incorrect legacy expectation (labels only) | Assertion text named `stackUnlessSameSource`; the asserted totals are unchanged | Labels corrected; values unchanged |
