@@ -9,6 +9,10 @@ const SPECS = [
   ['s2-considered-trained-gate.spec.mjs', /considered trained \(derived trained, isTrained passed\) is allowed/],
   ['s3-no-raw-skill-total-consumers.spec.mjs', /primary runtime readers of system\.skills\.<key>\.total/],
   ['s4-named-bonus-types-do-not-stack.spec.mjs', /equipment \+2 and \+5 do not stack/],
+  ['s5-take-x-legality-at-gate.spec.mjs', /Take 10 is refused while threatened/],
+  ['s6-no-blanket-use-the-force-take10-restriction.spec.mjs', /a Use the Force skill check may take 10/],
+  // S7 is owned by the vehicle / general architecture workstream (AUD-RQ-SKL-002); kept here so it stays failure-first until that owner fixes it.
+  ['s7-vehicle-reflex-excludes-pilot-skill.spec.mjs', /the Pilot skill modifier is not part of vehicle Reflex Defense/],
 ];
 for (const [file, expected] of SPECS) {
   const r = spawnSync(process.execPath, [`tests/skill-engine-specs/${file}`], { encoding: 'utf8' });
