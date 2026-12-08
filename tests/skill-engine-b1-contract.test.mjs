@@ -212,10 +212,12 @@ t('ledger entries keep the declaration ruleId for provenance', () => {
 });
 
 // ---- Stage B1 boundary: contract modules are not yet wired into runtime -----------------------------------------------
-t('no runtime module imports the contract modules yet (B1 is foundation only)', () => {
+// Skill Engine hard cutover: the contract is live. Its runtime consumers are exactly the declared skill authorities (the derived skill
+// total, the skill check, and the feat resolver's candidate view); any new importer is an explicit cutover decision, added here.
+t('the contract modules have exactly the declared live consumers', () => {
   const out = execFileSync('git', ['grep', '-l', 'engine/skills/contract/', '--', 'scripts', 'system.json'], { encoding: 'utf8' }).split('\n').filter(Boolean);
-  const outside = out.filter(p => !p.startsWith('scripts/engine/skills/contract/'));
-  assert.deepEqual(outside, [], 'contract modules are imported only by each other in Stage B1');
+  const outside = out.filter(p => !p.startsWith('scripts/engine/skills/contract/')).sort();
+  assert.deepEqual(outside, ['scripts/actors/derived/derived-calculator.js', 'scripts/engine/skills/skill-feat-resolver.js', 'scripts/rolls/skills.js']);
 });
 
 console.log(`skill-engine B1 contract OK (${n})`);

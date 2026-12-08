@@ -814,10 +814,13 @@ function getRollIcon(model) {
 }
 
 function getTake10State(model) {
+  // Mirrors the skill permission gate (takeXRule; AUD-RQ-SKL-001, Core p.60 / p.77): a Use the Force SKILL check may take 10 under the
+  // normal conditions and never take 20. Force power activation rolls keep their own rules.
   const rollType = String(model.rollType || '').toLowerCase();
   const attackLike = rollType === 'attack' || rollType === 'damage';
   const initiative = rollType === 'initiative';
-  const forceLike = rollType === 'force' || rollType === 'force-power' || model.skillKey === 'useTheForce';
+  const forceLike = rollType === 'force' || rollType === 'force-power';
+  const useTheForceSkill = model.skillKey === 'useTheForce';
   return {
     available: initiative ? true : (!attackLike && !forceLike),
     note: initiative
@@ -826,7 +829,9 @@ function getTake10State(model) {
         ? 'Unavailable for attack and damage rolls.'
         : forceLike
           ? 'Usually unavailable for active Force power use in combat.'
-          : 'Available when the character is not threatened or distracted.'
+          : useTheForceSkill
+            ? 'Available when not threatened, distracted or rushed. Use the Force can never Take 20.'
+            : 'Available when the character is not threatened or distracted.'
   };
 }
 
@@ -848,7 +853,7 @@ function buildCheckModeCards(model) {
     </section>`;
   }
   const take10 = getTake10State(model);
-  const take20Available = take10.available && model.rollType !== 'ability' && model.rollType !== 'initiative';
+  const take20Available = take10.available && model.rollType !== 'ability' && model.rollType !== 'initiative' && model.skillKey !== 'useTheForce';
   return `<section class="swse-roll-config-panel swse-roll-config-panel--checks">
     <h4>Check Mode</h4>
     <input type="hidden" name="checkMode" value="roll" data-rcd-check-mode />

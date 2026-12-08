@@ -306,7 +306,8 @@ test('rolls and hooks consume the observation authority exactly once each', () =
   assert.match(attacks, /resolveTargetContext\(\{ \.\.\.targetContextOptions, attackerActor: actor \}/);
   const skills = read('scripts/rolls/skills.js');
   assert.match(skills, /options\?\.observedTarget === true/);
-  assert.match(skills, /canonicalTotal \+ observedSuspect/);
+  // Skill Engine hard cutover: the Targeted Suspect bonus is exactly one ledger contribution of the check
+  assert.equal((skills.match(/sourceId: 'targeted-suspect'[^\n]*value: Number\(observedSuspect \|\| 0\)/g) || []).length, 1);
   assert.match(read('scripts/infrastructure/hooks/combat-hooks.js'), /pruneObservations\(actor, combat\.id\)/);
   assert.doesNotMatch(read('scripts/engine/combat/class-target-observation.js'), /system\.defenses|system\.derived|system\.skills/);
 });

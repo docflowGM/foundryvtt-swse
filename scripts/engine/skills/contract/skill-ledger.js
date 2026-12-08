@@ -44,7 +44,7 @@ const SIGNED_TYPES = new Set(['untyped', 'penalty', 'restriction', 'dexterityLos
  * @returns {Readonly<object>}
  */
 export function createLedgerEntry({ sourceId, ruleId = null, sourceName, type, value, origin = 'static', facts = [], circumstance = null,
-  target = null, application = null, instance = null, component = null, constrains = null } = {}) {
+  target = null, application = null, instance = null, component = null, constrains = null, note = null } = {}) {
   if (typeof sourceId !== 'string' || !sourceId) throw new TypeError('ledger entry: sourceId is required');
   if (!TYPES.has(type)) throw new TypeError(`ledger entry: '${type}' is not a ModifierTypes type`);
   if (typeof value !== 'number' || !Number.isFinite(value)) throw new TypeError('ledger entry: value must be a finite number');
@@ -77,7 +77,52 @@ export function createLedgerEntry({ sourceId, ruleId = null, sourceName, type, v
     instance,
     component,
     constrains,
+    note,
     facts: Object.freeze(facts.map(f => Object.freeze({ fact: f.fact, provenance: f.provenance })))
+  });
+}
+
+/**
+ * Ledger entry for a modifier produced by an existing collector (ModifierEngine, species passive bonuses, passive state). Records that do
+ * not meet the ledger contract are kept and counted exactly as their declared signed value (as untyped), with a visible `note`, until
+ * repository data conversion (cutover step 6) corrects them: a transitional data tolerance, not a stacking rule. Returns null for a zero
+ * value, a meta-modifier, or a cap that names no component (it cannot add to a total).
+ * @param {object} mod - { sourceId, ruleId?, sourceName?, type, value, circumstance?, application?, instance?, constrains? }
+ * @param {object} [opts] - { target, origin, component }
+ * @returns {Readonly<object>|null}
+ */
+export function ledgerEntryFromModifier(mod, { target = null, origin = 'modifierEngine', component = null } = {}) {
+  const value = Number(mod?.value);
+  if (!Number.isFinite(value) || value === 0) return null;
+  let type = String(mod?.type || 'untyped');
+  let note = null;
+  if (type === 'dexterityLoss') return null;
+  if (type === 'restriction') {
+    if (!mod.constrains) return null;
+  } else if (!TYPES.has(type)) {
+    note = `declared type '${type}' is not a ModifierTypes type; counted as untyped`;
+    type = 'untyped';
+  } else if (type === 'penalty' && value > 0) {
+    note = 'positive value declared as a penalty; counted as untyped';
+    type = 'untyped';
+  } else if (!SIGNED_TYPES.has(type) && value < 0) {
+    note = `negative '${type}' value; counted as untyped pending source verification`;
+    type = 'untyped';
+  }
+  const sourceId = String(mod.sourceId || mod.source || mod.id || origin);
+  const circumstance = type === 'circumstance'
+    ? (mod.circumstance || `unidentified:${ModifierUtils.contributionKey({ ...mod, target }) ?? mod.id ?? sourceId}`)
+    : null;
+  return createLedgerEntry({
+    sourceId,
+    ruleId: mod.ruleId || null,
+    sourceName: mod.sourceName || mod.label || sourceId,
+    type, value, origin, circumstance, target,
+    application: mod.application || null,
+    instance: mod.instance || null,
+    component,
+    constrains: type === 'restriction' ? mod.constrains : null,
+    note
   });
 }
 
@@ -173,4 +218,34 @@ export function resolveSkillLedger(entries) {
   });
   const constraints = resolved.filter((e) => e.role === 'constraint' && e.applied);
   return Object.freeze({ total, constraints: Object.freeze(constraints), entries: Object.freeze(resolved) });
+}
+
+/**
+ * Resolve the total of one skill check: the actor's static contributions (DerivedCalculator `derived.skills[key].contributions`, plain
+ * receipts) plus the contributions that exist only at roll time (situational feat bonuses, equipment hooks, class riders, the player's
+ * custom modifier), stacked ONCE together. This is the single place a skill check's bonus is decided.
+ * @param {object} args
+ * @param {string} args.target - 'skill.<key>'
+ * @param {object[]|null} args.staticContributions - derived receipts; when absent (no derived data), `fallbackTotal` is one untyped entry
+ * @param {number} [args.fallbackTotal]
+ * @param {object[]} [args.rollTime] - modifier-shaped contributions ({ sourceId, ruleId?, sourceName, type, value, origin? })
+ * @returns {{ total: number, entries: object[], constraints: object[] }}
+ */
+export function resolveSkillCheckLedger({ target, staticContributions = null, fallbackTotal = 0, rollTime = [] } = {}) {
+  const entries = [];
+  if (Array.isArray(staticContributions)) {
+    for (const c of staticContributions) {
+      if (c.suppressedBy === 'duplicate') continue; // a duplicate receipt is not a second contribution
+      entries.push(createLedgerEntry({ sourceId: c.sourceId, ruleId: c.ruleId ?? null, sourceName: c.sourceName, type: c.type, value: c.value,
+        origin: c.origin ?? 'static', circumstance: c.circumstance ?? null, target, application: c.application ?? null, instance: c.instance ?? null,
+        component: c.component ?? null, constrains: c.constrains ?? null, note: c.note ?? null }));
+    }
+  } else if (Number(fallbackTotal)) {
+    entries.push(createLedgerEntry({ sourceId: 'derived-total', sourceName: 'Skill total', type: 'untyped', value: Number(fallbackTotal), origin: 'static', target }));
+  }
+  for (const mod of rollTime) {
+    const e = ledgerEntryFromModifier(mod, { target, origin: mod?.origin ?? 'rollTime' });
+    if (e) entries.push(e);
+  }
+  return resolveSkillLedger(entries);
 }

@@ -17,6 +17,7 @@ import { TeamFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/t
 import { RebellionSpeciesSkillFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js";
 import { resolveEquipmentForSkillUse } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-skill-hook-resolver.js";
 import { shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
+import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { spendMasterOfMovement } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-of-movement.js";
 import { observedSkillBonus, observedSkillRerolls, soleTargetedActor } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
 import { canMasterSaboteurReroll } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-saboteur-reroll.js";
@@ -135,7 +136,7 @@ function buildAthleticsRollSkill(actor, derivedSkills = {}) {
 const escapeHtml = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 async function resolveEquipmentSkillModifiers(actor, effectiveSkillKey, skillContext) {
-  const empty = { modifiers: [], total: 0, skipped: [], notes: [] };
+  const empty = { modifiers: [], skipped: [], notes: [] };
   try {
     const skillUse = skillContext.skillUse ?? {};
     const resolve = () => resolveEquipmentForSkillUse(actor, skillUse, { skill: effectiveSkillKey, context: skillContext });
@@ -152,7 +153,7 @@ async function resolveEquipmentSkillModifiers(actor, effectiveSkillKey, skillCon
       }
     }
     const notes = state.skippedSkillModifiers.filter((e) => ['item-context-missing', 'terrain-unstated'].includes(e.reason)).map((e) => `${e.label}: ${e.value > 0 ? '+' : ''}${e.value} not applied (${e.reason === 'terrain-unstated' ? 'terrain not stated' : 'no item selected'})`);
-    return { modifiers: state.skillModifiers, total: state.skillModifierTotal, skipped: state.skippedSkillModifiers, notes };
+    return { modifiers: state.skillModifiers, skipped: state.skippedSkillModifiers, notes };
   } catch (err) {
     swseLogger.warn('Equipment skill modifiers failed; continuing without them.', err);
     return empty;
@@ -219,9 +220,15 @@ export async function rollSkill(actor, skillKey, options = {}) {
     + (Number(skill.miscMod) || 0);
   const canonicalTotal = Number.isFinite(Number(derivedSkill?.total)) ? Number(derivedSkill.total) : fallbackTotal;
 
-  const isTrained = derivedSkill?.trained === true || skill.trained === true;
-  const skillDef = skillConfig || {};
-  const permission = SkillEnforcementEngine.evaluate({ actor, skillKey: effectiveSkillKey, actionType: 'check', context: { isTrained, skillDef } });
+  // The one permission authority (SkillEnforcementEngine): considered-trained, trained-only skills and applications, retry, and Take 10/20
+  // legality with declared circumstances (options.facts) and published exceptions.
+  const requestedCheckMode = String(options?.checkMode || (options?.take20 === true ? 'take20' : options?.take10 === true ? 'take10' : 'roll')).toLowerCase();
+  const permission = SkillEnforcementEngine.evaluate({
+    actor,
+    skillKey: effectiveSkillKey,
+    actionType: requestedCheckMode === 'take10' || requestedCheckMode === 'take20' ? requestedCheckMode : 'check',
+    context: { skillDef: skillConfig || {}, skillUse: options?.skillUse ?? null, facts: options?.facts ?? {}, retryAttempt: options?.retryAttempt === true }
+  });
 
   if (!permission.allowed) {
     ui.notifications.warn(`${permission.reason}`);
@@ -259,7 +266,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
   const observedSuspect = observedTargetActor ? observedSkillBonus(actor, effectiveSkillKey, observedTargetActor) : 0;
   const observedScoreReroll = observedTargetActor !== null && String(options?.checkMode || 'roll').toLowerCase() === 'roll'
     && observedSkillRerolls(actor, effectiveSkillKey, observedTargetActor);
-  const skillCheckMode = String(options?.checkMode || (options?.take20 === true ? 'take20' : options?.take10 === true ? 'take10' : 'roll')).toLowerCase();
+  const skillCheckMode = requestedCheckMode;
   const skillTakeXValue = skillCheckMode === 'take20' ? 20 : skillCheckMode === 'take10' ? 10 : 10;
   const skillIsTakeX = skillCheckMode === 'take10' || skillCheckMode === 'take20';
 
@@ -288,10 +295,28 @@ export async function rollSkill(actor, skillKey, options = {}) {
   }
 
   const domain = `skill.${effectiveSkillKey}`;
+  // Skill Engine V2: ONE resolution of the check's bonus. Static contributions (derived receipts) and roll-time contributions are stacked
+  // together by the skill ledger over the shared stacking authority; nothing is added outside it.
+  const rollTimeContributions = [
+    ...featSkillBonuses.bonuses.map((b) => ({ sourceId: b.sourceId, ruleId: b.rule?.id ?? b.id ?? null, sourceName: b.sourceName, type: b.type, value: Number(b.value), origin: 'featRoll' })),
+    ...equipmentSkill.modifiers.map((m) => ({ sourceId: String(m.itemId ?? m.source), ruleId: m.ruleId, sourceName: m.label, type: m.type, value: Number(m.value), origin: 'equipment', application: m.useKey ?? null })),
+    { sourceId: 'shaper-lore', sourceName: 'Shaper Lore', type: 'untyped', value: Number(shaperLore || 0), origin: 'classRider' },
+    { sourceId: 'targeted-suspect', sourceName: 'Targeted Suspect', type: 'untyped', value: Number(observedSuspect || 0), origin: 'classRider' },
+    { sourceId: 'custom', sourceName: 'Custom modifier', type: 'untyped', value: Number(options?.customModifier || 0), origin: 'custom' }
+  ];
+  const checkLedger = resolveSkillCheckLedger({
+    target: domain,
+    staticContributions: Array.isArray(derivedSkill?.contributions) ? derivedSkill.contributions : null,
+    fallbackTotal: canonicalTotal,
+    rollTime: rollTimeContributions
+  });
+  const ledgerSum = (origin) => checkLedger.entries.filter((e) => e.origin === origin).reduce((n, e) => n + e.effectiveValue, 0);
+  featSkillBonuses.total = ledgerSum('featRoll');
+  equipmentSkill.total = ledgerSum('equipment');
   const rollResult = await RollCore.execute({
     actor,
     domain,
-    baseBonus: canonicalTotal + observedSuspect + Number(options?.customModifier || 0) + Number(featSkillBonuses.total || 0) + Number(equipmentSkill.total || 0) + shaperLore,
+    baseBonus: checkLedger.total,
     rollOptions: {
       baseDice: masterSaboteurDice ? '2d20kh1' : '1d20',
       // Score and Master of Movement use the same keep-better primitive (two d20s, keep the higher)
@@ -305,7 +330,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     },
     context: {
       skillKey: effectiveSkillKey,
-      trained: isTrained,
+      trained: permission.trained === true,
       skillUse: skillContext.skillUse,
       useKey: skillContext.useKey,
       // Verified Block/Deflect reaction evidence and the player's temporary-point choice (never trusted without re-verification in ForcePointsService)
@@ -376,10 +401,13 @@ export async function rollSkill(actor, skillKey, options = {}) {
         label: skillLabel,
         skillKey: effectiveSkillKey,
         abilityKey,
-        trained: isTrained,
+        trained: permission.trained === true,
         // the displayed Base is the DERIVED skill total only: the custom modifier, feat bonuses and gear modifiers are listed separately on the card, so
         // every modifier appears exactly once (Base + the listed lines = the rolled bonus)
-        baseBonus: canonicalTotal,
+        baseBonus: checkLedger.total - ['featRoll', 'equipment', 'classRider', 'custom'].reduce((n, o) => n + ledgerSum(o), 0),
+        // every contribution with its applied / suppressed state (one resolution)
+        skillLedger: checkLedger.entries.map((e) => ({ sourceName: e.sourceName, type: e.type, value: e.value, origin: e.origin,
+          applied: e.applied, suppressedBy: e.suppressedBy, effectiveValue: e.effectiveValue, note: e.note })),
         // Display class-granted skill bonuses by provenance, separately
         // from other situational modifiers, feat and equipment sources.
         situationalMods: rollResult.modifierTotal,

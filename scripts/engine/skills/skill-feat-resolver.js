@@ -7,6 +7,7 @@
  * the skill use being attempted or to the roll that was just produced.
  */
 
+import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
@@ -308,8 +309,11 @@ export class SkillFeatResolver {
     // positionally verified.
     for (const bonus of this.buildTeamFeatBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
 
+    // `bonuses` are candidates: the skill check stacks them ONCE with every other contribution (resolveSkillCheckLedger in rollSkill).
+    // `total` is the same authority's view of these candidates alone (typed stacking, Core p.241), never added to a check by itself.
     return {
-      total: bonuses.reduce((sum, bonus) => sum + Number(bonus.value || 0), 0),
+      total: resolveSkillCheckLedger({ target: `skill.${normalizedSkill}`, staticContributions: [], rollTime: bonuses.map((b) => ({
+        sourceId: String(b.sourceId ?? b.id), ruleId: b.rule?.id ?? b.id ?? null, sourceName: b.sourceName, type: b.type, value: Number(b.value) })) }).total,
       bonuses
     };
   }

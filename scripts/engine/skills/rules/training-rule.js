@@ -1,46 +1,46 @@
 /**
- * Training Rule
+ * Training rule: the ONE training answer for skill permission (Skill Engine V2, SE-R3).
  *
- * SWSE Rule: Some skills cannot be used untrained.
- *
- * Skill definition:
- * - untrained: true = untrained use allowed
- * - untrained: false = 
- *
- * Actor skill state:
- * - trained: true = actor has training
- * - trained: false = actor untrained
- *
- * If skill.untrained === false AND actor.trained === false:
- *   ❌ HARD BLOCK
+ * "Trained" is the considered-trained state of the derived skill row (DerivedCalculator: the raw trained flag, ranked mode, Logic
+ * Upgrade and the talent grants it recognizes), never a caller's own reading of `system.skills[key].trained`. Whether untrained use is
+ * permitted comes from the derived row too (`canUseUntrained`, which includes the droid untrained-skill list), falling back to the skill
+ * definition. A skill application marked trained-only (`trainedOnly` on the Skill Use) requires training regardless of the skill.
  */
+export function isConsideredTrained(actor, skillKey) {
+  const derived = actor?.system?.derived?.skills?.[skillKey];
+  if (derived && typeof derived.trained === 'boolean') return derived.trained;
+  return actor?.system?.skills?.[skillKey]?.trained === true;
+}
 
-export function trainingRule({ actor, skillKey }, result) {
-  const skill = actor.system.skills?.[skillKey];
-  if (!skill) {
-    return result; // Skill not found, let other rules handle
-  }
+export function skillUseIsTrainedOnly(skillUse) {
+  if (!skillUse) return false;
+  const v = skillUse.trainedOnly ?? skillUse.system?.trainedOnly ?? skillUse._source?.system?.trainedOnly ?? skillUse.requiresTraining;
+  return v === true || String(v).toLowerCase() === 'true';
+}
 
-  // Get skill definition (whether untrained use is allowed)
-  const skillDef = CONFIG.SWSE?.skills?.[skillKey] || {};
-  const allowedUntrained = skillDef.untrained !== false; // Default to true
-  const actorTrained = skill.trained === true;
+export function trainingRule({ actor, skillKey, context = {} }, result) {
+  const derived = actor?.system?.derived?.skills?.[skillKey];
+  const raw = actor?.system?.skills?.[skillKey];
+  if (!derived && !raw) return result; // unknown skill: other rules / the caller decide
 
-  // If skill  and actor isn't trained
-  if (!allowedUntrained && !actorTrained) {
+  const skillDef = context.skillDef ?? globalThis.CONFIG?.SWSE?.skills?.[skillKey] ?? {};
+  const allowedUntrained = typeof derived?.canUseUntrained === 'boolean' ? derived.canUseUntrained : skillDef.untrained !== false;
+  const trained = isConsideredTrained(actor, skillKey);
+  result.trained = trained;
+  result.diagnostics.rulesTriggered.push('trainingRule');
+
+  if (!trained && !allowedUntrained) {
     result.allowed = false;
-    result.reason = `This skill `;
-    result.diagnostics.blockedBy = "RequiresTraining";
-    result.diagnostics.rulesTriggered.push("trainingRule");
+    result.reason = `${skillDef.label ?? skillKey} can only be used by a character trained in it.`;
+    result.diagnostics.blockedBy = 'RequiresTraining';
     return result;
   }
-
-  // Untrained penalty
-  if (!actorTrained && allowedUntrained) {
-    result.warnings.push("You are untrained in this skill");
-    // Untrained penalty is typically -5, applied by RollEngine via skill data
+  if (!trained && skillUseIsTrainedOnly(context.skillUse)) {
+    result.allowed = false;
+    result.reason = `${context.skillUse?.name ?? 'This application'} requires training in ${skillDef.label ?? skillKey}.`;
+    result.diagnostics.blockedBy = 'ApplicationRequiresTraining';
+    return result;
   }
-
-  result.diagnostics.rulesTriggered.push("trainingRule");
+  if (!trained) result.warnings.push('You are untrained in this skill');
   return result;
 }

@@ -5,8 +5,8 @@
 // Adjudication Policy). Today the gate (SkillEnforcementEngine) does not decide Take X at all; rollSkill() accepts any requested mode.
 // NOT in the rolling suite: guarded by tests/skill-engine-stage-a-specs-are-failure-first.test.mjs. Non-mutating.
 import assert from 'node:assert/strict';
-import { registerFoundryPathLoader } from '../helpers/foundry-shim/register.mjs';
-import { installFoundryShimGlobals } from '../helpers/foundry-shim/globals.mjs';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 globalThis.window = globalThis.window || {};
 registerFoundryPathLoader();
 installFoundryShimGlobals();

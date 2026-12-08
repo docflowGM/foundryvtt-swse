@@ -28,39 +28,54 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | Step | Scope | Status |
 |---|---|---|
 | 1a | Shared stacking authority: Core p.241 / AUD-RQ-SKL-004 in `ModifierTypes` / `ModifierUtils` (K.8) | done |
-| 1b | Skill total as one typed contribution list (DerivedCalculator static entries + roll-time entries, one resolution) | in progress |
-| 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | pending |
+| 1b | Skill total as one typed contribution list (DerivedCalculator static entries + roll-time entries, one resolution) | done |
+| 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
 | 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | pending |
 | 4 | Convert R0 consumers | pending |
 | 5 | Delete legacy skill paths | pending |
 | 6 | Repository-owned data | pending |
-| E | Post-cutover Phase E: player-facing skill experience (below) | after steps 1-6 |
+| E | Skill tab and Skill Uses functional-parity verification (below; part of the cutover acceptance) | after steps 1-6 |
 
-**Basic Skill tab and Skill Uses functionality is part of the cutover itself** (steps 3-4: the tab shows the authoritative total and rolls
-through the one entry point; every executable Skill Use calls the one pipeline). Phase E is the later exhaustive integration,
-verification and UX pass.
+### Owner clarification (2026-12-08): preserve the existing Skill tab UX
 
-### Phase E — Skill tab, Skill Uses and player experience (owner directive, 2026-12-08)
+The existing Skill tab already gives players the experience wanted: it answers "what can my character do with this skill?". The refactor
+exists because the mechanics underneath were inconsistent, incomplete or incorrect, not because the tab needs a redesign. This
+supersedes the earlier Phase E framing (E3 "UX refinement").
 
-The V2 Skill Engine is the sole mechanical authority; the Skill tab and Skill Uses interfaces are direct consumers of it.
+| Component | Direction |
+|---|---|
+| Existing Skill tab layout | Preserve |
+| Skill Uses organization and discoverability | Preserve |
+| Player-facing descriptions and explanations | Preserve; correct inaccurate rules text |
+| Skill totals and modifier calculations | Replace with the V2 authority |
+| Training and prerequisites | Replace with the unified permission rules |
+| Skill roll execution | Replace with the canonical V2 pipeline |
+| Feat, talent, species and equipment effects | Connect to the canonical contracts |
+| Skill Use actions and results | Reconnect to V2 execution and outcome handling |
+| Legacy calculators and duplicate handlers | Delete after their functionality is transferred |
 
-- **E1 Skill tab** (character and applicable NPC sheets): the authoritative V2 total; training and Skill Focus; applied and suppressed
-  modifiers; species, feat, talent, equipment and condition effects; the canonical roll entry point; the seven independently trained
-  Knowledge disciplines; an accurate breakdown; never a recalculated total of its own.
-- **E2 Skill Uses**: reconcile the existing registries (`engine/skills/extra-skill-use-registry.js`, `utils/extra-skill-use-registry.js`,
-  `data/extraskilluses.json` 140 entries, `packs/extraskilluses.db` 138 entries; see A.3 of the Stage A document) into one registry based on
-  published rules and errata. Each application defines canonical skill and application identity, trained-only and other prerequisites,
-  action economy, DC or opposed check, Take 10/20 availability, required equipment/conditions/resources, feat/talent/species exceptions, and
-  results with their domain owners. Executable uses call the V2 pipeline; informational or GM-adjudicated uses are labeled as such. Rules
-  questions found while reconciling go to the register, not into code.
-- **E3 UX refinement**: clear totals, meaningful modifier explanations, organized Skill Uses, contextual availability, readable roll
-  dialogs, useful feedback when an action is unavailable; no rules duplicated in templates or sheet controllers.
-- **E4 Live verification**: Foundry v13 end-to-end tests with representative characters; the Skill tab, Skill Uses, feats, talents,
-  equipment, rerolls, Skill Challenges and chat messages all show the same authoritative results; permitted and prohibited actions.
+**Cutover acceptance requirements (Skill tab and Skill Uses):**
 
-**Phase E acceptance:** sheet totals match V2 calculations; every intended Skill Use is registered and reachable; no Skill Use bypasses the
-pipeline; player-facing permissions reflect canonical rules; roll dialogs, final chat results and sheet displays agree; no duplicate skill
-calculation or legacy execution path remains; Foundry v13 functional and UX regression tests pass.
+1. Every displayed skill total comes from the V2 derived-stat / modifier authority (the tab never recalculates).
+2. Existing Skill Uses invoke the V2 Skill Engine, not legacy execution paths.
+3. Existing Skill Uses functionality is preserved: contextual actions, descriptions, availability indicators, interactive controls.
+4. Prerequisites, training requirements, action costs, DCs, bonuses, penalties and other restrictions follow canonical SWSE rules
+   (ambiguities go to the register, per CLAUDE.md).
+5. Feats, talents, species traits and equipment modify skills and their available uses correctly.
+6. Rerolls, Force Points, Take 10/20, Skill Challenges and final results run through the authoritative V2 path.
+7. The Skill Uses registries are reconciled without losing unique, valid functionality.
+8. Obsolete mechanical implementation is removed; useful presentation components are kept.
+9. Each existing Skill Use is tested: the action still works and produces the correct mechanical result.
+10. The UX changes only where an interaction is demonstrably broken, misleading, inaccessible or needlessly difficult.
+
+**Acceptance standard:** a player familiar with the old Skill tab recognizes the interface and keeps the same legitimate capabilities. The
+numbers are correct; bonuses and penalties apply correctly; prerequisites and restrictions are enforced; Skill Uses execute; roll results
+are authoritative and consistent; feat, talent, species and equipment interactions work; duplicate calculations and disconnected handlers
+are gone. *Same Skill tab, same useful Skill Uses, one mechanical authority, correct numbers, working actions.*
+
+**Phase E (after steps 1-6)** is the verification pass of the above: a per-Skill-Use parity test (each existing use, permitted and
+prohibited), a sheet-total versus roll-dialog versus chat-result agreement check, and Foundry v13 live verification with representative
+characters (Knowledge disciplines, Skill Focus, species, feat, talent, equipment and condition effects, rerolls, Skill Challenges).
 
 ### Step 1a (shared stacking authority)
 
@@ -75,6 +90,40 @@ calculation or legacy execution path remains; Foundry v13 functional and UX regr
 - Player-facing stacking help (`effect-intent-engine.js`) and the combat suppression reason (`combat-roll-math.js`) now state the ruling.
 - Specs S4 and S8 are met and moved into the rolling suite.
 
+### Step 1b (skill total as one typed contribution list)
+
+- `ModifierEngine.getStaticModifiersByTarget`: static, context-allowed, condition-met modifiers per target BEFORE stacking (`aggregateAll`
+  now uses it; same totals for every other target).
+- `DerivedCalculator` builds each skill as ledger entries (ability with its component, misc, species/special-ability bonuses with their
+  declared types, training or ranks, half level, Skill Focus, occupation, the unstacked ModifierEngine modifiers, passive state, the
+  condition penalty) and resolves them once with `resolveSkillLedger`. `derived.skills[key].contributions` carries the applied and
+  suppressed receipts. Skill Focus is one contribution by identity (checkbox and Skill Focus modifier; extra copies are duplicates).
+- `ledgerEntryFromModifier`: records that break the ledger contract (unknown type, negative named bonus) are counted exactly as declared
+  (untyped, signed) with a visible `note` until data conversion (step 6). A circumstance without identity is its own circumstance.
+- `rollSkill`: one `resolveSkillCheckLedger` call stacks the derived receipts with the roll-time contributions (situational feat bonuses,
+  equipment hooks, Shaper Lore, Targeted Suspect, the custom modifier). The chat card lists the ledger; its Base is the static share after
+  stacking, so Base plus the listed lines still equals the rolled bonus.
+- The equipment hook resolver no longer selects the best equipment bonus itself (a second stacking rule): it returns candidates.
+- `SkillFeatResolver.getSkillCheckBonuses().total` is the same authority's view of its candidates; the check never adds it separately.
+- Spec S1 met: moved into the rolling suite, extended with a static-versus-roll-time competence case.
+
+### Step 2 (one permission authority)
+
+- `SkillEnforcementEngine` (the pipeline frame is kept) runs: `trainingRule` (considered-trained from the derived row; untrained use from
+  the derived `canUseUntrained`, which includes the droid list; trained-only Skill Use applications), `retryRule`, the new `takeXRule`,
+  and `environmentRule` (notes only). The stub rules (substitution, feat/species) and the rules whose outputs were computed and
+  discarded (armor, condition: both are ledger contributions) are deleted. `getModifiers` (no caller) is removed.
+- `takeXRule` (AUD-RQ-SKL-001, Core p.60 / p.77): Take 10 is refused while threatened, distracted or rushed (declared facts,
+  `options.facts`) and for untrained use; Use the Force can never Take 20. Exceptions from structured declarations only: Wary Sentries
+  `TAKE_10_ALLOWED` (Perception, threatened or rushed) and Quick Skill `TAKE_10_WHEN_RUSHED`.
+- `rollSkill` asks the gate with the real check mode, the Skill Use and the declared facts; the chat card's `trained` is the gate's answer.
+- Callers: the Skill tab's trained-only badge asks the gate (same layout); the sheet's own pre-roll training check is removed (the gate
+  enforces and warns); the vehicle crew router asks the gate (keeps its structured `trainingBlocked` result).
+- Roll dialog: Use the Force skill checks may Take 10 (the unsourced blanket block is removed; Force power activation rolls are
+  unchanged); Take 20 is disabled for Use the Force, matching the gate.
+- Specs S2, S5 and S6 met and moved into the rolling suite. Remaining failure-first specs: S3 (raw total consumers, step 4) and S7
+  (vehicle workstream).
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -87,10 +136,16 @@ calculation or legacy execution path remains; Foundry v13 functional and UX regr
 | `skill-engine-b1b-interaction` (fixture parity) | Unrelated regression (dependency merge) | #1191 moved Wary Sentries into a `TEAM_FEAT_SKILL_BONUS` rule (`wary-sentries-team-skill-bonus`) | Fixture rule id and parity check follow the record |
 | `skill-engine-b2-ledger-integration` (applications) | Confirmed implementation defect | The ledger did not forward `application` / `instance`, so the shared dedupe merged distinct applications | Fixed in the ledger |
 | `skill-engine-r0-caller-census` | Expected transitional breakage | Line numbers moved with the #1191 merge | Census regenerated |
-| `skill-engine-stage-a-specs-are-failure-first` | Expected (by design) | S4 and S8 now pass | Moved into the rolling suite |
+| `skill-engine-stage-a-specs-are-failure-first` | Expected (by design) | S1, S4 and S8 now pass | Moved into the rolling suite |
+| `derived-skill-focus-single-calculation` (case 1) | Incorrect legacy expectation | Suppressed an unrelated untyped +5 active effect on a focused skill only because its value was 5 | Expectation corrected to identity (17); a new case proves the checkbox and a real Skill Focus modifier count once (12) |
+| `class-phase-6f9-shaper-lore`, `class-realignment-iv-wave-b-target-observation` (source pins) | Incorrect legacy expectation (implementation pin) | Pinned the old `baseBonus: canonicalTotal + ... + shaperLore` / `canonicalTotal + observedSuspect` expressions | Pins retargeted: each bonus is exactly one ledger contribution, and `baseBonus` is the ledger total; the "applied once" property is unchanged |
+| `skill-engine-b1-contract` (no runtime importer) | Expected (stage gate retired) | The B1 rule "contract modules are imported only by each other" ends with the cutover | Replaced by an exact list of the declared live consumers |
+| `feat-mechanical-matrix-current`, `h1-module-review-current`, `feat-v2-contract-probes` (crosswalk) | Expected (generated evidence) | Consumers moved (e.g. the skill modifier consumer is now `DerivedCalculator.computeAll`) | Regenerated |
+| `weapon-phase-5d-i-d-a1-equipment-skill-hooks` (loser report) | Expected transitional breakage | The resolver's private best-equipment selection was removed (stacking happens once, in the ledger) | The loser is asserted on the check's ledger receipts; totals unchanged |
 
 ## 4. Completion criteria (owner list)
 
 One calculation authority; one permission authority; one execution path; all intended consumers on it; typed declarations for feats,
 talents, species and equipment; Skill Challenges and rerolls on final outcomes; legacy calculators, handlers and adapters removed;
-repository data compatible; full regression and GitHub CI green; Foundry v13 runtime verification.
+repository data compatible; full regression and GitHub CI green; Foundry v13 runtime verification; and the ten Skill tab / Skill Uses
+requirements of section 2 (same Skill tab, same useful Skill Uses, working actions).

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "281008bda75b24ebcdfacc11990397d045b8eae2",
+ "reachabilityCommit": "787d31857bbd3740a382b6dd62289dcd7872aad7",
  "sites": [
   {
    "file": "scripts/apps/customization/item-customization-workbench.js",
@@ -316,7 +316,7 @@
   },
   {
    "file": "scripts/engine/skills/skill-feat-resolver.js",
-   "line": 512,
+   "line": 516,
    "kind": "rollCoreSkillDomain",
    "enclosing": "resolveChatRerollButton",
    "responsibility": "SKILL_CHECK_ROLLCORE",
@@ -716,7 +716,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 429,
+   "line": 457,
    "kind": "rollCoreSkillDomain",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_ROLLCORE",
@@ -726,7 +726,7 @@
   },
   {
    "file": "scripts/rolls/skills.js",
-   "line": 440,
+   "line": 468,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillWithConfig",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -736,7 +736,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6520,
+   "line": 6523,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -746,7 +746,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6588,
+   "line": 6585,
    "kind": "skillUseEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -756,7 +756,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6591,
+   "line": 6588,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalExtraSkillUse",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -766,7 +766,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 6968,
+   "line": 6965,
    "kind": "canonicalEntry",
    "enclosing": "_executeSkillActionCombatWorkflow",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -776,7 +776,7 @@
   },
   {
    "file": "scripts/sheets/v2/character-like-sheet.js",
-   "line": 7220,
+   "line": 7217,
    "kind": "canonicalEntry",
    "enclosing": "_runCanonicalCombatAction",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -786,7 +786,7 @@
   },
   {
    "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
-   "line": 219,
+   "line": 220,
    "kind": "canonicalEntry",
    "enclosing": "rollVehicleCrewSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -796,7 +796,7 @@
   },
   {
    "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
-   "line": 287,
+   "line": 284,
    "kind": "skillUseEntry",
    "enclosing": "rollVehicleRechargeShields",
    "responsibility": "SKILL_CHECK_CANONICAL",

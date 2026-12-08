@@ -4,8 +4,8 @@
 // derived row's trained state and the `isTrained` that rollSkill() passes in, so a character that is considered trained in a trained-only
 // skill (a talent grant, Logic Upgrade, or ranked mode) is refused the check. NOT in the rolling suite; non-mutating.
 import assert from 'node:assert/strict';
-import { registerFoundryPathLoader } from '../helpers/foundry-shim/register.mjs';
-import { installFoundryShimGlobals } from '../helpers/foundry-shim/globals.mjs';
+import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
+import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 globalThis.window = globalThis.window || {};
 registerFoundryPathLoader();
 installFoundryShimGlobals();

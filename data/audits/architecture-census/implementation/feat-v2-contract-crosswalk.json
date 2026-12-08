@@ -6,9 +6,9 @@
   "summary": {
     "effects": 472,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 183,
-      "ADAPTER_REQUIRED": 63,
-      "ALIGNED": 185,
+      "CONTRACT_EXTENSION_REQUIRED": 181,
+      "ADAPTER_REQUIRED": 64,
+      "ALIGNED": 186,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -1658,7 +1658,7 @@
       "carrier": "skillCheckBonuses",
       "type": "circumstance",
       "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
-      "consumerFunction": "apply",
+      "consumerFunction": "computeAll",
       "mechanicalFieldsUnread": [
         "requiresContextFlags"
       ],
@@ -4336,7 +4336,7 @@
       "carrier": "skillCheckBonuses",
       "type": "untyped",
       "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
-      "consumerFunction": "_removeTokenStatus",
+      "consumerFunction": "computeAll",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -4761,7 +4761,7 @@
       "carrier": "skillCheckBonuses",
       "type": "untyped",
       "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
-      "consumerFunction": "_removeTokenStatus",
+      "consumerFunction": "computeAll",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -5055,7 +5055,7 @@
       "carrier": "skillCheckBonuses",
       "type": "untyped",
       "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
-      "consumerFunction": "_removeTokenStatus",
+      "consumerFunction": "computeAll",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -5170,12 +5170,12 @@
       "carrier": "skillUseRules",
       "type": "TAKE_10_WHEN_RUSHED",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
+      "consumerFunction": "collectTakeXExceptions",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "931fae85d3d53c07:riderRules:MOVE_TARGET_CT_ON_CRUSH:-",
@@ -7297,17 +7297,15 @@
       "carrier": "teamworkRules",
       "type": "TAKE_10_ALLOWED",
       "contract": "teamworkRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
+      "consumerFunction": "collectTakeXExceptions",
       "mechanicalFieldsUnread": [
-        "skillKey",
-        "evenWhenThreatenedOrRushed",
         "automation",
         "manualResolution"
       ],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "reader exists but does not read declared field(s): automation, manualResolution"
     },
     {
       "effectId": "252b67d6e31c377e:rules:ATTACK_ABILITY_SUBSTITUTION:-",

@@ -1,3 +1,4 @@
+import { SkillEnforcementEngine } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-enforcement-engine.js";
 import { resolveVehicleCrewActor } from "../../../engine/crew/vehicle-crew-actor-authority.js";
 export { resolveVehicleCrewActor };
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
@@ -272,14 +273,10 @@ async function rollVehicleRechargeShields(vehicle, stationKey, stationLabel, res
     return { actor, fallback: false, stationKey, skillKey: 'mechanics', missingSkillUse: true };
   }
 
-  // The generic skill-use dialog enforces trainedOnly at the caller
-  // (character-like-sheet.js's _runCanonicalExtraSkillUse), not inside
-  // SkillUseFilter.rollSkillUseApplication itself -- this vehicle path
-  // calls rollSkillUseApplication directly, so it must enforce it itself
-  // for this specific trained-only action. (The broader gap -- that
-  // rollSkillUseApplication does not enforce trainedOnly for any skill use
-  // -- is recorded in the ledger, not fixed repo-wide here.)
-  if (skillUse.trainedOnly && actor.system?.skills?.mechanics?.trained !== true) {
+  // One permission authority: the skill check's gate decides trained-only applications (considered-trained). Asked here first only to
+  // return the structured trainingBlocked result this router reports.
+  const usePermission = SkillEnforcementEngine.evaluate({ actor, skillKey: 'mechanics', context: { skillUse } });
+  if (!usePermission.allowed) {
     ui?.notifications?.warn?.(`${actor.name} is not trained in Mechanics and cannot attempt Recharge Shields.`);
     return { actor, fallback: false, stationKey, skillKey: 'mechanics', trainingBlocked: true };
   }

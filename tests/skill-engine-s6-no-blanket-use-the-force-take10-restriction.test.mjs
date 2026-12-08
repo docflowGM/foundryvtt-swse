@@ -6,7 +6,7 @@
 // (the dialog then shows the gate's decision) under OD-1 governance. NOT in the rolling suite; guarded by the Stage A guard. Non-mutating.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const src = fs.readFileSync(new URL('../../scripts/rolls/roll-config.js', import.meta.url), 'utf8');
+const src = fs.readFileSync(new URL('../scripts/rolls/roll-config.js', import.meta.url), 'utf8');
 const start = src.indexOf('function getTake10State(model)');
 assert.ok(start >= 0, 'precondition: getTake10State exists in roll-config.js');
 const end = src.indexOf('\n}\n', start);
