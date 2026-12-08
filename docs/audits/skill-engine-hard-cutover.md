@@ -73,9 +73,33 @@ numbers are correct; bonuses and penalties apply correctly; prerequisites and re
 are authoritative and consistent; feat, talent, species and equipment interactions work; duplicate calculations and disconnected handlers
 are gone. *Same Skill tab, same useful Skill Uses, one mechanical authority, correct numbers, working actions.*
 
+### Owner clarification (2026-12-08): downstream consumers from PR #1190 (Command System, Dice Console)
+
+PR #1190 is frozen at `25e27787f`; this branch already contains that commit. This branch is the authority for replacing the old skill
+calculation and execution paths; the Command System and Dice Console are downstream consumers. No unrelated Command System refactoring:
+any change they need for the atomic cutover is made, tested and committed here.
+
+| Consumer | Entry today | Status |
+|---|---|---|
+| `/swse roll skill` (`player.roll.skill`) | the registered `skill` roller | `rollSkillWithConfig` -> dialog -> `rollSkill` (one ledger, one gate) |
+| Dice Console skill launcher (`launchMechanicalRoll` kind `skill`) | the same `skill` roller (`getCommandRollers`) | same path |
+| `/swse skills` (`player.skills`) | reads `system.derived.skills[key].total` | the authoritative V2 total; no own calculation |
+| `/swse aid` | catalogued; no handler | not a skill-check path today (reported unavailable by the dispatcher) |
+| Skill tab rolls and Skill Uses | `rollSkillCheck` / `SkillUseFilter.rollSkillUseApplication` -> `rollSkill` | same path |
+
+Locked by `tests/skill-engine-cutover-downstream-consumers.test.mjs`: exactly one `skill` roller registration, bound to
+`rollSkillWithConfig`; `rollSkillWithConfig` calls `rollSkill` once; `rollSkill` takes its bonus from the skill ledger; command and console
+modules never read a raw skill total, roll dice themselves or reach a retired calculator; the retired helpers are absent from `scripts/`.
+
+**Added cutover acceptance requirements:** the Dice Console skill launchers and the skill chat commands use the V2 Skill Engine; the
+Skill tab and Skill Uses keep functional parity; roll results and chat presentation carry accurate totals and contribution breakdowns
+(the chat card's skill ledger); no retired skill calculator is reachable through command, console or sheet workflows.
+
 **Phase E (after steps 1-6)** is the verification pass of the above: a per-Skill-Use parity test (each existing use, permitted and
 prohibited), a sheet-total versus roll-dialog versus chat-result agreement check, and Foundry v13 live verification with representative
-characters (Knowledge disciplines, Skill Focus, species, feat, talent, equipment and condition effects, rerolls, Skill Challenges).
+characters (Knowledge disciplines, Skill Focus, species, feat, talent, equipment and condition effects, rerolls, Skill Challenges),
+including the `/swse roll skill` command, the Dice Console skill launcher and `/swse skills`. The pre-roll dialog shows the static total;
+roll-time contributions appear on the chat card's ledger: Phase E checks that the dialog, the card and the sheet agree.
 
 ### Step 1a (shared stacking authority)
 
