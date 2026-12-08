@@ -3,6 +3,7 @@
 // coverage map below cannot silently rot. Pure unit tests; non-mutating; no actor documents.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { registerFoundryPathLoader } from './helpers/foundry-shim/register.mjs';
 import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 globalThis.window = globalThis.window || {};
@@ -75,6 +76,36 @@ t('6: evaluation is integer arithmetic over supplied facts and fails closed on a
   assert.deepEqual([missing.ok, missing.value, missing.missing], [false, null, ['wisMod']], 'a missing fact is never read as 0');
   assert.equal(S.evaluateSkillEffectValue('@x', { x: NaN }).ok, false);
   assert.equal(S.evaluateSkillEffectValue('1d6').ok, false);
+});
+
+// ---- criterion 6, coverage: every value expression in repository data maps to grammar v1 ----------------------------------------
+// [legacy expression as stored in data/, grammar-v1 form, sample facts, expected value]. Conversion renames facts to lowerCamel context
+// facts (`int.mod` -> @intMod) and writes rounding explicitly (the existing evaluators use Math.floor for "half"). Not covered, by design:
+// dice ("1d6"), free text ("Special", "Varies") and outcome riders ("checkTotal * 30 credits": a credit rider owned by its domain).
+const LEGACY = [
+  ['max(2,int.mod)', 'max(2, @intMod)', { intMod: 3 }, 3],
+  ['1 + int.mod, minimum 1', 'max(1, 1 + @intMod)', { intMod: -2 }, 1],
+  ['halfHeroicLevel+chaMod', 'floor(@heroicLevel / 2) + @chaMod', { heroicLevel: 7, chaMod: 2 }, 5],
+  ['5+halfLevel', '5 + floor(@level / 2)', { level: 9 }, 9],
+  ['max(2, floor(str.mod / 2) + 1)', 'max(2, floor(@strMod / 2) + 1)', { strMod: 5 }, 3],
+  ['conModTimes2Minimum2', 'max(2, @conMod * 2)', { conMod: 0 }, 2],
+  ['negativeDexModifierMinimumOne', 'max(1, -@dexMod)', { dexMod: -3 }, 3],
+  ['halfDarkSideScore', 'floor(@darkSideScore / 2)', { darkSideScore: 5 }, 2],
+  ['15+damageTaken', '15 + @damageTaken', { damageTaken: 12 }, 27],
+  ['floor(actualHealing/2)', 'floor(@actualHealing / 2)', { actualHealing: 9 }, 4],
+  ['floor(characterLevel/4)', 'floor(@characterLevel / 4)', { characterLevel: 11 }, 2],
+  ['3*characterLevel', '3 * @characterLevel', { characterLevel: 4 }, 12],
+  ['max(heroicLevel, armorBonus)', 'max(@heroicLevel, @armorBonus)', { heroicLevel: 6, armorBonus: 4 }, 6],
+  ['max(heroicLevel + floor(armorBonus / 2), armorBonus)', 'max(@heroicLevel + floor(@armorBonus / 2), @armorBonus)', { heroicLevel: 3, armorBonus: 8 }, 8],
+  ['10 + @heroicLevel', '10 + @heroicLevel', { heroicLevel: 5 }, 15]
+];
+t('6: every value expression found in repository data has a grammar-v1 form with the same arithmetic', () => {
+  const corpus = execFileSync('git', ['grep', '-hoF', ...LEGACY.flatMap(([legacy]) => ['-e', legacy]), '--', 'data', 'packs', 'scripts'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  for (const [legacy, v1, facts, expected] of LEGACY) {
+    assert.ok(corpus.includes(legacy), `legacy expression still present in the repository: ${legacy}`);
+    assert.equal(S.parseSkillEffectFormula(v1).valid, true, `${v1} parses`);
+    assert.equal(S.evaluateSkillEffectValue(v1, facts).value, expected, `${legacy} -> ${v1}`);
+  }
 });
 
 // ---- coverage map for criteria tested elsewhere -------------------------------------------------------------------------------

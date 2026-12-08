@@ -27,6 +27,14 @@ check('a call declaring a combat RollCore domain is never classified as a skill 
   if (wrong.length) throw new Error(`misclassified: ${wrong.map((s) => `${s.file}:${s.line}`).join(', ')}`);
 });
 
+check('every REVIEW site has been read (a new one must be decided in REVIEWED) and every site has a domain owner', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/audits/architecture-census/implementation/skill-check-caller-census.json'), 'utf8'));
+  const open = data.sites.filter((s) => s.responsibility === 'REVIEW');
+  if (open.length) throw new Error(`unread REVIEW sites: ${open.map((s) => `${s.file}:${s.line}`).join(', ')}`);
+  const orphan = data.sites.filter((s) => !s.domainOwner || s.domainOwner === 'unassigned');
+  if (orphan.length) throw new Error(`no domain owner: ${orphan.map((s) => `${s.file}:${s.line}`).join(', ')}`);
+});
+
 check('no runtime module reads the census (evidence only)', () => {
   let out = '';
   try { out = execFileSync('git', ['grep', '-l', 'skill-check-caller-census', '--', 'scripts', 'index.js'], { cwd: ROOT, encoding: 'utf8' }); } catch { /* no match */ }
@@ -34,4 +42,4 @@ check('no runtime module reads the census (evidence only)', () => {
 });
 
 if (failures) { console.error(`${failures} failure(s)`); process.exit(1); }
-console.log('skill-engine R0 caller census: OK (4)');
+console.log('skill-engine R0 caller census: OK (5)');

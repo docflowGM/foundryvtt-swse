@@ -57,6 +57,33 @@ const DOMAIN_ON_LINE = /domain\s*:\s*[`'"]([\w.-]+)/;
 const KIND_RESPONSIBILITY = {
   canonicalEntry: 'SKILL_CHECK_CANONICAL', skillUseEntry: 'SKILL_CHECK_CANONICAL', enhancedWrapper: 'SKILL_CHECK_WRAPPER', rawSkillTotalRead: 'SKILL_TOTAL_READ'
 };
+// Sites the heuristic left at REVIEW, read and decided by hand (2026-12-08). Keyed by file + enclosing function so a line shift keeps
+// the decision; a key that no longer matches a REVIEW site fails --check, so a stale decision cannot linger.
+export const REVIEWED = Object.freeze({
+  'scripts/engine/combat/reactions/reaction-registry.js::swseResolveDeepSpaceGambit':
+    ['NOT_SKILL_COMBAT', 'the attacker rerolls the attack d20 and keeps the worse result: an attack reroll, combat scope'],
+  'scripts/skills/skill-uses.js::highJump': ['SKILL_CHECK_BYPASS', 'Jump check: 1d20 + jump bonus against the jump DC'],
+  'scripts/skills/skill-uses.js::senseForce': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus, DC 15'],
+  'scripts/skills/skill-uses.js::telepathy': ['SKILL_CHECK_BYPASS', 'Use the Force check: 1d20 + Use the Force bonus against the distance DC'],
+  'scripts/ui/shell/AtlasSurfaceController.js::_attemptFact':
+    ['SKILL_CHECK_BYPASS', 'fallback bare 1d20 when the skill roller throws: a skill check without its modifier']
+});
+
+// Domain owner of the call site: the subsystem that owns the mechanic and the call. The Skill Engine owns the check itself.
+const DOMAIN_OWNERS = [
+  [/^scripts\/(rolls|skills)\/|^scripts\/engine\/skills\/|^scripts\/utils\/skill-/, 'skill-engine'],
+  [/^scripts\/engine\/talent\//, 'talent-actions'],
+  [/^scripts\/engine\/force\//, 'force-executor'],
+  [/vehicle/i, 'vehicles'],
+  [/^scripts\/(engine\/)?combat\//, 'combat'],
+  [/^scripts\/engine\/poison\//, 'poison'],
+  [/customization/, 'customization-workbench'],
+  [/^scripts\/data\/prerequisite|^scripts\/engine\/progression\/|^scripts\/progression\//, 'progression-prerequisites'],
+  [/^scripts\/sheets\//, 'actor-shell'],
+  [/^scripts\/ui\/shell\//, 'holopad-shell']
+];
+const domainOwnerOf = (file) => DOMAIN_OWNERS.find(([re]) => re.test(file))?.[1] ?? 'unassigned';
+
 function responsibilityOf(kind, lines, i, enclosing) {
   if (KIND_RESPONSIBILITY[kind]) return KIND_RESPONSIBILITY[kind];
   if (kind === 'rollCoreSkillDomain') return /force-power|forcePower/.test(lines[i]) ? 'FORCE_POWER_CHECK' : 'SKILL_CHECK_ROLLCORE';
@@ -98,7 +125,10 @@ export function scanCallSites() {
         // a definition of the canonical entry itself is not a call site
         if (p.kind === 'canonicalEntry' && /function\s+(rollSkill|rollSkillCheck)\b|export const rollSkillCheck\s*=/.test(line)) continue;
         const enclosing = enclosingName(lines, i);
-        sites.push({ file, line: i + 1, kind: p.kind, enclosing, responsibility: responsibilityOf(p.kind, lines, i, enclosing) });
+        let responsibility = responsibilityOf(p.kind, lines, i, enclosing);
+        const reviewed = responsibility === 'REVIEW' ? REVIEWED[`${file}::${enclosing}`] : null;
+        if (reviewed) responsibility = reviewed[0];
+        sites.push({ file, line: i + 1, kind: p.kind, enclosing, responsibility, ...(reviewed ? { reviewed: reviewed[1] } : {}), domainOwner: domainOwnerOf(file) });
       }
     });
   }
@@ -141,7 +171,7 @@ function classify(sites, reach) {
   });
 }
 
-const key = (s) => `${s.file}:${s.line}:${s.kind}:${s.responsibility}`;
+const key = (s) => `${s.file}:${s.line}:${s.kind}:${s.responsibility}:${s.domainOwner}`;
 
 function render(data) {
   const by = (k) => data.sites.reduce((m, s) => ((m[s[k]] = (m[s[k]] || 0) + 1), m), {});
@@ -158,17 +188,23 @@ function render(data) {
     'Responsibility is a context heuristic (see the tool header). Only SKILL_* rows are Skill Engine conversion candidates; NOT_SKILL_COMBAT',
     'rows stay with their combat owner, FORCE_POWER_CHECK rows with the Force executor, and REVIEW rows need a reading first.',
     '',
-    '| Status | Responsibility | Kind | File:line | Enclosing function | Module reach |',
-    '|---|---|---|---|---|---|'
+    `By domain owner: ${Object.entries(by('domainOwner')).map(([k, v]) => `${k} ${v}`).join(', ')}.`,
+    'Rows marked (reviewed) were read by hand; the note is in the JSON.',
+    '',
+    '| Status | Responsibility | Domain owner | Kind | File:line | Enclosing function | Module reach |',
+    '|---|---|---|---|---|---|---|'
   ];
   const order = { VERIFIED_CALLER: 0, CANDIDATE: 1, UNKNOWN: 2, DORMANT: 3 };
   for (const s of [...data.sites].sort((a, b) => order[a.status] - order[b.status] || a.file.localeCompare(b.file) || a.line - b.line)) {
-    lines.push(`| ${s.status} | ${s.responsibility} | ${s.kind} | \`${s.file}:${s.line}\` | ${s.enclosing ? `\`${s.enclosing}\`` : '(module level)'} | ${s.moduleReach} |`);
+    lines.push(`| ${s.status} | ${s.responsibility}${s.reviewed ? ' (reviewed)' : ''} | ${s.domainOwner} | ${s.kind} | \`${s.file}:${s.line}\` | ${s.enclosing ? `\`${s.enclosing}\`` : '(module level)'} | ${s.moduleReach} |`);
   }
   return lines.join('\n') + '\n';
 }
 
 const sites = scanCallSites();
+const usedReviews = new Set(sites.filter((s) => s.reviewed).map((s) => `${s.file}::${s.enclosing}`));
+const staleReviews = Object.keys(REVIEWED).filter((k) => !usedReviews.has(k));
+if (staleReviews.length) { console.error(`stale REVIEWED decisions (no REVIEW site matches): ${staleReviews.join(', ')}`); process.exit(1); }
 if (argv.includes('--check')) {
   const committed = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8'));
   const a = new Set(committed.sites.map(key));

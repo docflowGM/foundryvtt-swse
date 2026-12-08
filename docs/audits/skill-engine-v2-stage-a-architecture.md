@@ -767,3 +767,56 @@ classified NOT_SKILL_COMBAT; only the Acrobatics escape is a skill check (wrappe
   approved change, not a bypass.
 - Regression requirements for B2: S8 turns green (then moves into the rolling suite per the guard's steps), the preservation lock stays
   green, the combat-math, attack-outcome and damage guards stay green, and every changed total is explained.
+
+### K.8 B2 protected-file change plan (after AUD-RQ-SKL-004; for architecture-owner approval)
+
+Authority: register AUD-RQ-SKL-004 resolution (Core p.241, owner-verified) and D-017. Target behavior: spec S8 (32 points across skill,
+defense, damage-threshold and attack targets). Must stay green: the preservation lock (57 checks, source-correct only).
+
+**Files and exact changes.**
+
+| File | Change |
+|---|---|
+| `scripts/engine/effects/modifiers/ModifierTypes.js` | `STACKING_RULES`: `equipment` and `armor` -> `highestOnly`; `restriction` -> `lowestOnly` (cap selection, never summed as a bonus); `penalty` -> `stack` (all independent penalties stack); `circumstance` -> a new `stackUnlessSameCircumstance` rule. `Modifier` typedef: two optional fields, `ruleId` (with `sourceId`, the mechanical identity) and `circumstance` (the circumstance identity). |
+| `scripts/engine/effects/modifiers/ModifierUtils.js` | `resolveStacking`: (1) a pre-pass removing duplicate application of one mechanical identity (`sourceId` + `ruleId`; entries without `ruleId` are never merged); (2) `highestOnly` selects the numerically highest value, not the largest magnitude (no `Math.abs`); (3) circumstance groups by `circumstance`, best per circumstance; (4) `lowestOnly` stays as is, now reachable. |
+| `scripts/engine/effects/effect-intent-engine.js` (lines 379, 386) | Player-facing stacking help text currently says "only the largest circumstance bonus applies" and "penalties stack unless a rule names the same source". Correct it to Core p.241 in the same change, so the text never describes behavior the engine lacks. |
+
+**Producers that feed these rules** (impact review): penalty modifiers in `ModifierEngine.js` (lines 1199, 1219, 1443, 1589),
+`weapons-engine.js:148` and `effect-intent-engine.js` (decrease intents); restriction in `ModifierEngine.js:1399`; circumstance in
+`StructuredRuleEvaluator.js:323` and `effect-intent-engine.js` presets; equipment in about 10 files and armor in about 5. None emits
+`ruleId` or `circumstance` today.
+
+**Design decisions for the architecture owner before implementing** (engineering, not rules):
+
+1. A circumstance modifier without a `circumstance` identity: fail closed at creation (with every producer updated in the same
+   change), or a named transitional policy. Grouping by `sourceId` is not an option: the ruling rejects it.
+2. Producers emitting penalties: add `ruleId` so duplicate application is caught, or accept that penalties without identity always stack
+   (source-correct for independent penalties; a duplicate-grant bug would then double-count instead of being hidden).
+3. Field names `ruleId` / `circumstance` (S8 uses them; renaming is fine if S8 follows).
+
+**Every changed total, explained:** two equipment bonuses or two armor bonuses on one target now give the best one, not the sum; two
+independent penalties from one source now sum (previously the most severe only); one source's distinct circumstances now sum; the same
+circumstance from two sources now counts once; a same-descriptor negative no longer displaces a positive bonus (such declarations are
+refused at the SkillEffect boundary; three legacy species records are inventoried in AUD-RQ-SKL-004 for source verification).
+
+**Regression requirements:** S8 green, then moved into the rolling suite (guard steps); preservation lock green; combat-math,
+attack-outcome, reroll/damage supersession and damage-threshold guards green; a per-domain before/after total report for the changed
+cases above; Foundry runtime check of one sheet per domain (D3).
+
+**Governance, two separate approvals:** the four-module ratchet exception (approved; applied by the architecture workstream) and the
+Phase 5C protected-contract manifest re-baseline (#1191 protects `scripts/engine/effects/modifiers/**` and `scripts/rolls/**`; needs its
+own approval). Neither is applied by the Skill Engine workstream.
+
+### K.9 R0 closure (2026-12-08)
+
+The five REVIEW sites were read and decided in the tool's `REVIEWED` table (keyed by file + function; a stale key fails `--check`):
+Deep-Space Gambit is an attack reroll (combat); highJump, senseForce and telepathy (dormant `scripts/skills/skill-uses.js`) are skill
+checks outside the engine; the Atlas fallback is a bare 1d20 for a skill check. Every row now carries a domain owner. Live
+non-canonical skill sites: **33** (the Atlas fallback joins the 32): talent actions 12, vehicles 7, combat 5 (grapple Acrobatics escape,
+weapon mount check, Block and Deflect reactions), customization workbench 2, poison 2, Holopad shell 2, Skill Engine 2, progression
+prerequisites 1. The R0 test fails if a new REVIEW row or an unowned row appears.
+
+**Formula grammar coverage:** every value expression found in repository data (15 forms, e.g. `max(2,int.mod)`,
+`halfHeroicLevel+chaMod`, `15+damageTaken`, `max(heroicLevel, armorBonus)`) has a grammar-v1 form with the same arithmetic (tested in
+B1c). Dice, free text and credit riders are not SkillEffect values. Naming the context facts (`@intMod`, `@heroicLevel`, ...) is part of
+conversion; the fact vocabulary is fixed when the first consumer is converted.
