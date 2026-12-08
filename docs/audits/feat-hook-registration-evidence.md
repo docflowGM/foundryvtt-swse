@@ -6,18 +6,18 @@ A hook module is **registered** when another runtime file under `scripts/` (or `
 
 | Measure | All 44 hook modules fired | Registered modules only |
 | --- | ---: | ---: |
-| Hook modules fired | 44 | 18 |
-| Feats whose hook rules differ from the pack | 106 | 40 |
-| Feats where the hook is the only source of rules | 102 | 23 |
-| Feats where a hook stamps other fields but no rules | 76 | 92 |
+| Hook modules fired | 40 | 18 |
+| Feats whose hook rules differ from the pack | 99 | 40 |
+| Feats where the hook is the only source of rules | 45 | 23 |
+| Feats where a hook stamps other fields but no rules | 102 | 92 |
 
-Of the 106 differing feats, **40** still differ when only registered hooks fire (live divergence) and **66** differ only because of orphan hooks (no runtime effect today; the pack data is the only runtime representation of those feats).
+Of the 99 differing feats, **40** still differ when only registered hooks fire (live divergence) and **59** differ only because of orphan hooks (no runtime effect today; the pack data is the only runtime representation of those feats).
 
 | Semantic class (second pass) | Live (registered hooks) | Orphan-hook only |
 | --- | ---: | ---: |
 | CANONICALLY_RESOLVED | 1 | 0 |
 | MECHANICAL_CONFLICT | 5 | 9 |
-| RUNTIME_CONSUMER_CONFLICT | 21 | 51 |
+| RUNTIME_CONSUMER_CONFLICT | 21 | 44 |
 | SEMANTICALLY_EQUIVALENT | 5 | 0 |
 | SOURCE_VERIFICATION_REQUIRED | 8 | 6 |
 
@@ -32,13 +32,9 @@ Of the 106 differing feats, **40** still differ when only registered hooks fire 
 - `legacy-clone-combat-feat-normalization-hooks.js`
 - `martial-arts-feat-normalization-hooks.js`
 - `rebellion-combat-feat-normalization-hooks.js`
-- `rebellion-species-skill-feat-normalization-hooks.js`
 - `remaining-weapon-armor-feat-normalization-hooks.js`
 - `return-fire-feat-normalization-hooks.js`
 - `second-wind-feat-normalization-hooks.js`
-- `skill-feat-expanded-addendum-normalization-hooks.js`
-- `skill-feat-expanded-normalization-hooks.js`
-- `skill-feat-normalization-hooks.js`
 - `sport-hunter-normalization-hooks.js`
 - `starship-vehicle-feat-normalization-hooks.js`
 - `team-feat-normalization-hooks.js`
@@ -133,7 +129,6 @@ Of the 106 differing feats, **40** still differ when only registered hooks fire 
 - Destructive Force — RUNTIME_CONSUMER_CONFLICT
 - Droid Hunter — RUNTIME_CONSUMER_CONFLICT
 - Echani Training — RUNTIME_CONSUMER_CONFLICT
-- Fast Swimmer — RUNTIME_CONSUMER_CONFLICT
 - Flèche — RUNTIME_CONSUMER_CONFLICT
 - Follow Through — RUNTIME_CONSUMER_CONFLICT
 - Grazing Shot — RUNTIME_CONSUMER_CONFLICT
@@ -142,20 +137,16 @@ Of the 106 differing feats, **40** still differ when only registered hooks fire 
 - Hijkata Training — RUNTIME_CONSUMER_CONFLICT
 - Hobbling Strike — MECHANICAL_CONFLICT
 - Improved Rapid Strike — MECHANICAL_CONFLICT
-- Increased Agility — RUNTIME_CONSUMER_CONFLICT
 - K'tara Training — RUNTIME_CONSUMER_CONFLICT
 - K'thri Training — RUNTIME_CONSUMER_CONFLICT
-- Keen Scent — RUNTIME_CONSUMER_CONFLICT
 - Long Haft Strike — RUNTIME_CONSUMER_CONFLICT
 - Maniacal Charge — RUNTIME_CONSUMER_CONFLICT
 - Martial Arts I — SOURCE_VERIFICATION_REQUIRED
 - Martial Arts II — SOURCE_VERIFICATION_REQUIRED
 - Martial Arts III — SOURCE_VERIFICATION_REQUIRED
-- Master Tracker — RUNTIME_CONSUMER_CONFLICT
 - Medical Team — RUNTIME_CONSUMER_CONFLICT
 - Momentum Strike — MECHANICAL_CONFLICT
 - Mounted Regiment — RUNTIME_CONSUMER_CONFLICT
-- Nature Specialist — RUNTIME_CONSUMER_CONFLICT
 - Nimble Team — RUNTIME_CONSUMER_CONFLICT
 - Overwhelming Attack — SOURCE_VERIFICATION_REQUIRED
 - Power Blast — SOURCE_VERIFICATION_REQUIRED
@@ -163,12 +154,10 @@ Of the 106 differing feats, **40** still differ when only registered hooks fire 
 - Rebel Military Training — RUNTIME_CONSUMER_CONFLICT
 - Returning Bug — RUNTIME_CONSUMER_CONFLICT
 - Separatist Military Training — RUNTIME_CONSUMER_CONFLICT
-- Sharp Senses — RUNTIME_CONSUMER_CONFLICT
 - Slicer Team — RUNTIME_CONSUMER_CONFLICT
 - Sport Hunter — RUNTIME_CONSUMER_CONFLICT
 - Staggering Attack — RUNTIME_CONSUMER_CONFLICT
 - Stava Training — RUNTIME_CONSUMER_CONFLICT
-- Sure Climber — RUNTIME_CONSUMER_CONFLICT
 - Tae-Jitsu Training — RUNTIME_CONSUMER_CONFLICT
 - Technical Experts — RUNTIME_CONSUMER_CONFLICT
 - Teräs Käsi Training — RUNTIME_CONSUMER_CONFLICT
@@ -184,7 +173,7 @@ Of the 106 differing feats, **40** still differ when only registered hooks fire 
 - Wrruushi Training — RUNTIME_CONSUMER_CONFLICT
 - Zero Range — RUNTIME_CONSUMER_CONFLICT
 
-## Hook-only feats: 23 live, 79 orphan-only
+## Hook-only feats: 23 live, 22 orphan-only
 
 Live (a registered hook is the only rule source): Combat Reflexes, Damage Conversion, Deft Charge, Distracting Droid, Droid Focus, Droid Shield Mastery, Dual Weapon Mastery I, Dual Weapon Mastery II, Dual Weapon Mastery III, Erratic Target, Fleet-Footed, Frightening Cleave, Impulsive Flight, Ion Shielding, Leader of Droids, Logic Upgrade: Skill Swap, Mobility, Multi-Targeting, Opportunistic Retreat, Sensor Link, Shield Surge, Tactical Advantage, Turn and Burn
 

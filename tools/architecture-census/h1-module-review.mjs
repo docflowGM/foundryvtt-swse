@@ -516,10 +516,13 @@ const CURATED = [
     question: 'Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace.'
   },
   {
-    id: 'R-RETAIN-SKILLS-REFERENCE', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    // Retired by the Skill Engine hard cutover (stage 5b, owner direction 2026-12-08: keep only if it is a reference and not a runtime
+    // authority). The file held a second skill calculator, a fake Actor class and its own 1d20 roller, with rules errors; R-RETIRED-EXECUTED
+    // now classifies the path, and this entry stays as the record.
+    id: 'R-RETAIN-SKILLS-REFERENCE', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/rolls/skills-reference.js'],
-    v2: 'header describes itself as a "quick reference for implementation" of the skills data model; no importer. The live roller is scripts/rolls/skills.js',
-    unique: 'reference/documentation of skill calculations; no runtime behavior depends on it',
+    v2: 'no importer; the live skill total is DerivedCalculator through the skill modifier ledger and the live roller is scripts/rolls/skills.js',
+    unique: 'none: a second skill calculator and roller (untrained Use the Force total 0, cover/concealment as +2 skill bonuses), not a reference',
     question: null
   },
   {

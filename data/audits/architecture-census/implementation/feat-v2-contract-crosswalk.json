@@ -6,9 +6,9 @@
   "summary": {
     "effects": 473,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 181,
+      "CONTRACT_EXTENSION_REQUIRED": 182,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 187,
+      "ALIGNED": 186,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -3098,18 +3098,21 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "ec8b6bb889f65dea:resourceRules:carrier:-",
+      "effectId": "ec8b6bb889f65dea:rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die",
       "feat": "Imperceptible Liar",
       "canonicalId": "ec8b6bb889f65dea",
-      "carrier": "resourceRules",
-      "type": null,
-      "contract": "resourceRules carrier (owner = its literal consumers)",
-      "consumerFunction": "handleModifier",
-      "mechanicalFieldsUnread": [],
+      "carrier": "rules",
+      "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+      "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "skillKeys",
+        "dieUpgradeSteps"
+      ],
       "scopeMetadataUnread": [],
-      "class": "ALIGNED",
+      "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
       "effectId": "7de37c473be72f87:resourceRules:carrier:-",
@@ -4138,17 +4141,16 @@
       "basis": "declared fields read by the designated contract"
     },
     {
-      "effectId": "d133d3fad058c35f:rules:FORCE_POINT_DIE_STEP:-",
+      "effectId": "d133d3fad058c35f:rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die",
       "feat": "Master Tracker",
       "canonicalId": "d133d3fad058c35f",
       "carrier": "rules",
-      "type": "FORCE_POINT_DIE_STEP",
-      "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
+      "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+      "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "value",
-        "domains",
-        "skills"
+        "skillKeys",
+        "dieUpgradeSteps"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -4564,17 +4566,16 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "f965ca153bb13aaf:rules:FORCE_POINT_DIE_STEP:-",
+      "effectId": "f965ca153bb13aaf:rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die",
       "feat": "Nature Specialist",
       "canonicalId": "f965ca153bb13aaf",
       "carrier": "rules",
-      "type": "FORCE_POINT_DIE_STEP",
-      "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
+      "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+      "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "value",
-        "domains",
-        "skills"
+        "skillKeys",
+        "dieUpgradeSteps"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -5705,17 +5706,16 @@
       "basis": "declared fields read by the designated contract"
     },
     {
-      "effectId": "2357f4a68fe571fb:rules:FORCE_POINT_DIE_STEP:-",
+      "effectId": "2357f4a68fe571fb:rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die",
       "feat": "Sharp Senses",
       "canonicalId": "2357f4a68fe571fb",
       "carrier": "rules",
-      "type": "FORCE_POINT_DIE_STEP",
-      "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
+      "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+      "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "value",
-        "domains",
-        "skills"
+        "skillKeys",
+        "dieUpgradeSteps"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",

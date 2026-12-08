@@ -95,9 +95,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Slippery Maneuver",
@@ -334,7 +332,6 @@
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
    "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js",
     "scripts/engine/feats/weapon-armor-rider-normalization-hooks.js",
     "scripts/engine/feats/weapon-armor-rider-runtime-patches.js"
    ]
@@ -493,9 +490,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Flèche",
@@ -806,9 +801,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Recurring Success",
@@ -1469,9 +1462,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Fight Through Pain",
@@ -1526,9 +1517,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Superior Tech",
@@ -1616,9 +1605,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/rebellion-species-skill-feat-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Droidcraft",
@@ -1634,9 +1621,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "K'thri Training",
@@ -1745,9 +1730,7 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": [
-    "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js"
-   ]
+   "runtimeHandlers": []
   },
   {
    "feat": "Force of Personality",

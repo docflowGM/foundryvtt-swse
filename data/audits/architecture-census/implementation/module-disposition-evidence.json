@@ -2957,13 +2957,10 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [],
-   "hooks": [
-    "createItem",
-    "updateItem"
-   ],
+   "hooks": [],
    "globals": [],
    "settingsRegistered": 0,
-   "documentMutations": 1,
+   "documentMutations": 0,
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
@@ -3095,13 +3092,10 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [],
-   "hooks": [
-    "createItem",
-    "updateItem"
-   ],
+   "hooks": [],
    "globals": [],
    "settingsRegistered": 0,
-   "documentMutations": 1,
+   "documentMutations": 0,
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
@@ -3119,13 +3113,10 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [],
-   "hooks": [
-    "createItem",
-    "updateItem"
-   ],
+   "hooks": [],
    "globals": [],
    "settingsRegistered": 0,
-   "documentMutations": 1,
+   "documentMutations": 0,
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
@@ -3143,13 +3134,10 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [],
-   "hooks": [
-    "createItem",
-    "updateItem"
-   ],
+   "hooks": [],
    "globals": [],
    "settingsRegistered": 0,
-   "documentMutations": 1,
+   "documentMutations": 0,
    "deadHooks": [],
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": null,
@@ -11036,8 +11024,7 @@
    "testImporters": 0,
    "toolImporters": 0,
    "runtimeStringRefs": [
-    "helpers/handlebars/swse-helpers.js",
-    "index.js"
+    "helpers/handlebars/swse-helpers.js"
    ],
    "hooks": [],
    "globals": [],

@@ -351,7 +351,7 @@ function registerLegacyHandlebarsHelpers() {
     // math (DT/skill totals) in template-facing code and had zero live call sites in
     // any .hbs template — verified by repo-wide search. The authoritative
     // computations live in ThresholdEngine.calculateDamageThreshold() / defenses.js
-    // (DT) and DerivedCalculator/skills-reference.js (skill totals); templates read
+    // (DT) and DerivedCalculator (skill totals); templates read
     // system.derived.* rather than recomputing rules. See
     // docs/audits/v2-actor-authority-performance-phase-1.md, section "UI-side rule
     // math audit".

@@ -1,8 +1,8 @@
 {
  "schema": "swse.public-api-inventory/1",
  "note": "documented = named in dynamic-runtime-entrypoints.md or a v2 contract. Undocumented surfaces are INTERNAL-EXPOSED candidates (D-1): document them as public contracts or stop exposing them.",
- "total": 226,
- "documented": 73,
+ "total": 220,
+ "documented": 72,
  "undocumented": [
   "game.swse.classFeatures",
   "game.swse.combat.aidAnother.actions",
@@ -54,11 +54,6 @@
   "game.swse.openEntityCreateBrowser",
   "game.swse.poisonEngineHooksRegistered",
   "game.swse.recurringDamageEngineHooksRegistered",
-  "game.swse.skills.ExtraSkillUseRegistry",
-  "game.swse.skills.rebellionSpeciesSkillFeatRuntime",
-  "game.swse.skills.SkillFeatRuleResolver",
-  "game.swse.skills.skillFeatRuntime",
-  "game.swse.skills.SkillUseFeatEligibility",
   "game.swse.skills.teamFeatRuntime",
   "game.swse.SWSE",
   "game.swse.temptation",
@@ -260,7 +255,7 @@
    "surface": "game.swse",
    "key": "CombinedFullAttackPlanner",
    "sites": [
-    "scripts/engine/feats/dual-wield-runtime-patches.js:22"
+    "scripts/engine/feats/dual-wield-runtime-patches.js:21"
    ],
    "documented": false
   },
@@ -292,7 +287,7 @@
    "surface": "game.swse",
    "key": "DualWieldCombatShapeResolver",
    "sites": [
-    "scripts/engine/feats/dual-wield-runtime-patches.js:21"
+    "scripts/engine/feats/dual-wield-runtime-patches.js:20"
    ],
    "documented": false
   },
@@ -316,7 +311,7 @@
    "surface": "game.swse",
    "key": "feats.getAimActionRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:520"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:519"
    ],
    "documented": false
   },
@@ -324,7 +319,7 @@
    "surface": "game.swse",
    "key": "feats.getAimingAccuracyDamageRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:523"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:522"
    ],
    "documented": false
   },
@@ -332,7 +327,7 @@
    "surface": "game.swse",
    "key": "feats.getDefenseAbilitySubstitutionAdvisories",
    "sites": [
-    "scripts/engine/feats/defense-avoidance-runtime-patches.js:226"
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:225"
    ],
    "documented": false
   },
@@ -340,7 +335,7 @@
    "surface": "game.swse",
    "key": "feats.getDefenseAvoidanceAttackAdvisories",
    "sites": [
-    "scripts/engine/feats/defense-avoidance-runtime-patches.js:222"
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:221"
    ],
    "documented": false
   },
@@ -348,7 +343,7 @@
    "surface": "game.swse",
    "key": "feats.getDistractingDroidActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:531"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:530"
    ],
    "documented": false
   },
@@ -356,7 +351,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidFocusBonuses",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:530"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:529"
    ],
    "documented": false
   },
@@ -364,7 +359,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidMovementRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:524"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:523"
    ],
    "documented": false
   },
@@ -372,7 +367,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidSensorActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:526"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:525"
    ],
    "documented": false
   },
@@ -380,7 +375,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidShieldRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:525"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:524"
    ],
    "documented": false
   },
@@ -388,7 +383,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidSkillSwapActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:527"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:526"
    ],
    "documented": false
   },
@@ -396,7 +391,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidSpecialAttackActions",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:522"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:521"
    ],
    "documented": false
   },
@@ -404,7 +399,7 @@
    "surface": "game.swse",
    "key": "feats.getDroidThresholdRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:528"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:527"
    ],
    "documented": false
   },
@@ -412,7 +407,7 @@
    "surface": "game.swse",
    "key": "feats.getLeaderOfDroidsPolicy",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:529"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:528"
    ],
    "documented": false
   },
@@ -436,7 +431,7 @@
    "surface": "game.swse",
    "key": "feats.getUnarmedHitRiders",
    "sites": [
-    "scripts/engine/feats/droid-combat-runtime-patches.js:521"
+    "scripts/engine/feats/droid-combat-runtime-patches.js:520"
    ],
    "documented": false
   },
@@ -492,7 +487,7 @@
    "surface": "game.swse",
    "key": "feats.resolveFightDefensivelyRiders",
    "sites": [
-    "scripts/engine/feats/defense-avoidance-runtime-patches.js:225"
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:224"
    ],
    "documented": false
   },
@@ -508,7 +503,7 @@
    "surface": "game.swse",
    "key": "feats.resolveMovingTargetRiders",
    "sites": [
-    "scripts/engine/feats/defense-avoidance-runtime-patches.js:224"
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:223"
    ],
    "documented": false
   },
@@ -516,7 +511,7 @@
    "surface": "game.swse",
    "key": "feats.resolveTumbleDefenseRiders",
    "sites": [
-    "scripts/engine/feats/defense-avoidance-runtime-patches.js:223"
+    "scripts/engine/feats/defense-avoidance-runtime-patches.js:222"
    ],
    "documented": false
   },
@@ -612,7 +607,7 @@
    "surface": "game.swse",
    "key": "implants.ImplantEffectRules",
    "sites": [
-    "scripts/engine/implants/ImplantEffectRules.js:227"
+    "scripts/engine/implants/ImplantEffectRules.js:232"
    ],
    "documented": false
   },
@@ -739,49 +734,9 @@
   },
   {
    "surface": "game.swse",
-   "key": "skills.ExtraSkillUseRegistry",
-   "sites": [
-    "scripts/engine/skills/skill-feat-rule-resolver.js:263"
-   ],
-   "documented": false
-  },
-  {
-   "surface": "game.swse",
-   "key": "skills.rebellionSpeciesSkillFeatRuntime",
-   "sites": [
-    "scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js:221"
-   ],
-   "documented": false
-  },
-  {
-   "surface": "game.swse",
-   "key": "skills.SkillFeatRuleResolver",
-   "sites": [
-    "scripts/engine/skills/skill-feat-rule-resolver.js:261"
-   ],
-   "documented": false
-  },
-  {
-   "surface": "game.swse",
-   "key": "skills.skillFeatRuntime",
-   "sites": [
-    "scripts/engine/feats/skill-feat-runtime-patches.js:475"
-   ],
-   "documented": false
-  },
-  {
-   "surface": "game.swse",
-   "key": "skills.SkillUseFeatEligibility",
-   "sites": [
-    "scripts/engine/skills/skill-feat-rule-resolver.js:262"
-   ],
-   "documented": false
-  },
-  {
-   "surface": "game.swse",
    "key": "skills.teamFeatRuntime",
    "sites": [
-    "scripts/engine/feats/team-feat-runtime-patches.js:178"
+    "scripts/engine/feats/team-feat-runtime-patches.js:75"
    ],
    "documented": false
   },
@@ -837,7 +792,7 @@
    "surface": "game.swse",
    "key": "utils",
    "sites": [
-    "scripts/utils/skill-use-filter.js:559"
+    "scripts/utils/skill-use-filter.js:561"
    ],
    "documented": true
   },
@@ -845,7 +800,7 @@
    "surface": "game.swse",
    "key": "utils.SkillUseFilter",
    "sites": [
-    "scripts/utils/skill-use-filter.js:560"
+    "scripts/utils/skill-use-filter.js:562"
    ],
    "documented": false
   },
@@ -993,14 +948,6 @@
   },
   {
    "surface": "globalThis",
-   "key": "SWSE_UPKEEP",
-   "sites": [
-    "scripts/automation/upkeep.js:6"
-   ],
-   "documented": true
-  },
-  {
-   "surface": "globalThis",
    "key": "SWSEChatEventBridge",
    "sites": [
     "scripts/ui/chat/chat-event-bridge.js:26"
@@ -1083,7 +1030,7 @@
    "surface": "SWSE-global",
    "key": "__jediPrestigeTalentActionsRegistered",
    "sites": [
-    "scripts/engine/talent/jedi-prestige-talent-actions.js:460"
+    "scripts/engine/talent/jedi-prestige-talent-actions.js:462"
    ],
    "documented": false
   },
@@ -1107,7 +1054,7 @@
    "surface": "SWSE-global",
    "key": "__sithTalentActionsRegistered",
    "sites": [
-    "scripts/engine/talent/sith-talent-actions.js:779"
+    "scripts/engine/talent/sith-talent-actions.js:762"
    ],
    "documented": false
   },
@@ -1131,7 +1078,7 @@
    "surface": "SWSE-global",
    "key": "ChatInteractionBridge",
    "sites": [
-    "scripts/ui/chat/chat-interaction-bridge.js:833"
+    "scripts/ui/chat/chat-interaction-bridge.js:819"
    ],
    "documented": false
   },
@@ -1139,7 +1086,7 @@
    "surface": "SWSE-global",
    "key": "CombinedFullAttackPlanner",
    "sites": [
-    "scripts/engine/feats/dual-wield-runtime-patches.js:19"
+    "scripts/engine/feats/dual-wield-runtime-patches.js:18"
    ],
    "documented": false
   },
@@ -1195,7 +1142,7 @@
    "surface": "SWSE-global",
    "key": "DualWieldCombatShapeResolver",
    "sites": [
-    "scripts/engine/feats/dual-wield-runtime-patches.js:18"
+    "scripts/engine/feats/dual-wield-runtime-patches.js:17"
    ],
    "documented": false
   },
@@ -1235,7 +1182,7 @@
    "surface": "SWSE-global",
    "key": "ForceAdeptTalentActions",
    "sites": [
-    "scripts/engine/talent/force-adept-talent-actions.js:699"
+    "scripts/engine/talent/force-adept-talent-actions.js:665"
    ],
    "documented": false
   },
@@ -1906,7 +1853,7 @@
    "surface": "window",
    "key": "SWSERoll",
    "sites": [
-    "scripts/combat/rolls/enhanced-rolls.js:2102"
+    "scripts/combat/rolls/enhanced-rolls.js:2015"
    ],
    "documented": true
   },
@@ -1962,7 +1909,7 @@
    "surface": "window",
    "key": "title",
    "sites": [
-    "scripts/apps/custom-roll/custom-roll-dialog.js:62",
+    "scripts/apps/custom-roll/custom-roll-dialog.js:68",
     "scripts/apps/store/store-main.js:152",
     "scripts/apps/store/store-splash.js:472"
    ],

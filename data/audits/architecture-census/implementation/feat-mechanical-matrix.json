@@ -387,67 +387,6 @@
    ]
   },
   {
-   "module": "rebellion-species-skill-feat-normalization-hooks.js",
-   "registered": false,
-   "loadError": null,
-   "featsAppendedWithPackRulesIntact": [
-    "Ample Foraging",
-    "Confident Success",
-    "Darkness Dweller",
-    "Disarming Charm",
-    "Fast Swimmer",
-    "Flawless Pilot",
-    "Forest Stalker",
-    "Hunter's Instincts",
-    "Imperceptible Liar",
-    "Instinctive Perception",
-    "Keen Scent",
-    "Lasting Influence",
-    "Master Tracker",
-    "Mind of Reason",
-    "Mon Calamari Shipwright",
-    "Nature Specialist",
-    "Perfect Intuition",
-    "Perfect Swimmer",
-    "Quick Comeback",
-    "Read the Winds",
-    "Sharp Senses",
-    "Spacer's Surge",
-    "Sure Climber",
-    "Survivor of Ryloth",
-    "Unwavering Focus",
-    "Veteran Spacer"
-   ],
-   "featsSuppliedIfPackRulesAbsent": [
-    "Ample Foraging",
-    "Confident Success",
-    "Darkness Dweller",
-    "Disarming Charm",
-    "Fast Swimmer",
-    "Flawless Pilot",
-    "Forest Stalker",
-    "Hunter's Instincts",
-    "Imperceptible Liar",
-    "Instinctive Perception",
-    "Keen Scent",
-    "Lasting Influence",
-    "Master Tracker",
-    "Mind of Reason",
-    "Mon Calamari Shipwright",
-    "Nature Specialist",
-    "Perfect Intuition",
-    "Perfect Swimmer",
-    "Quick Comeback",
-    "Read the Winds",
-    "Sharp Senses",
-    "Spacer's Surge",
-    "Sure Climber",
-    "Survivor of Ryloth",
-    "Unwavering Focus",
-    "Veteran Spacer"
-   ]
-  },
-  {
    "module": "remaining-weapon-armor-feat-normalization-hooks.js",
    "registered": false,
    "loadError": null,
@@ -488,123 +427,6 @@
    "loadError": null,
    "featsAppendedWithPackRulesIntact": [],
    "featsSuppliedIfPackRulesAbsent": []
-  },
-  {
-   "module": "skill-feat-expanded-addendum-normalization-hooks.js",
-   "registered": false,
-   "loadError": null,
-   "featsAppendedWithPackRulesIntact": [
-    "Dreadful Countenance",
-    "Improved Sleight of Hand",
-    "Intimidator",
-    "Nikto Survival",
-    "Wilderness First Aid"
-   ],
-   "featsSuppliedIfPackRulesAbsent": [
-    "Dreadful Countenance",
-    "Improved Sleight of Hand",
-    "Intimidator",
-    "Nikto Survival",
-    "Wilderness First Aid"
-   ]
-  },
-  {
-   "module": "skill-feat-expanded-normalization-hooks.js",
-   "registered": false,
-   "loadError": null,
-   "featsAppendedWithPackRulesIntact": [
-    "Acrobatic Ally",
-    "Biotech Surgery",
-    "Cut the Red Tape",
-    "Disturbing Presence",
-    "Dive for Cover",
-    "Droid Focus",
-    "Droid Shield Mastery",
-    "Droidcraft",
-    "Elder's Knowledge",
-    "Experienced Medic",
-    "Expert Briber",
-    "Expert Droid Repair",
-    "Fortifying Recovery",
-    "Hideous Visage",
-    "Hold Together",
-    "Hyperblazer",
-    "Impersonate",
-    "Logic Upgrade: Skill Swap",
-    "Master of Disguise",
-    "Mission Specialist",
-    "Never Surrender",
-    "Risk Taker",
-    "Scavenger",
-    "Sensor Link",
-    "Shield Surge",
-    "Silver Tongue",
-    "Staggering Attack",
-    "Staggering Attack",
-    "Unwavering Resolve",
-    "Vehicle Systems Expertise"
-   ],
-   "featsSuppliedIfPackRulesAbsent": [
-    "Acrobatic Ally",
-    "Biotech Surgery",
-    "Cut the Red Tape",
-    "Disturbing Presence",
-    "Dive for Cover",
-    "Droid Focus",
-    "Droid Shield Mastery",
-    "Droidcraft",
-    "Elder's Knowledge",
-    "Experienced Medic",
-    "Expert Briber",
-    "Expert Droid Repair",
-    "Fortifying Recovery",
-    "Hideous Visage",
-    "Hold Together",
-    "Hyperblazer",
-    "Impersonate",
-    "Logic Upgrade: Skill Swap",
-    "Master of Disguise",
-    "Mission Specialist",
-    "Never Surrender",
-    "Risk Taker",
-    "Scavenger",
-    "Sensor Link",
-    "Shield Surge",
-    "Silver Tongue",
-    "Staggering Attack",
-    "Staggering Attack",
-    "Unwavering Resolve",
-    "Vehicle Systems Expertise"
-   ]
-  },
-  {
-   "module": "skill-feat-normalization-hooks.js",
-   "registered": false,
-   "loadError": null,
-   "featsAppendedWithPackRulesIntact": [
-    "Advantageous Cover",
-    "Conditioning",
-    "Cybernetic Surgery",
-    "Gearhead",
-    "Increased Agility",
-    "Informer",
-    "Quick Skill",
-    "Rapport",
-    "Recall",
-    "Surgical Expertise"
-   ],
-   "featsSuppliedIfPackRulesAbsent": [
-    "Advantageous Cover",
-    "Conditioning",
-    "Cybernetic Surgery",
-    "Gearhead",
-    "Increased Agility",
-    "Informer",
-    "Quick Skill",
-    "Rapport",
-    "Recall",
-    "Surgical Expertise"
-   ]
   },
   {
    "module": "sniper-normalization-hooks.js",
@@ -910,26 +732,26 @@
    "problems": []
   },
   "byDisposition": {
-   "IMPLEMENT": 67,
-   "KEEP": 225,
+   "IMPLEMENT": 68,
+   "KEEP": 224,
    "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
   },
   "withAnyPackCarrier": 341,
-  "withPackRules": 139,
-  "liveRuleBearing": 162,
+  "withPackRules": 140,
+  "liveRuleBearing": 163,
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 47,
   "structuralCertified": 9,
-  "withNamedEngineConsumer": 110,
+  "withNamedEngineConsumer": 109,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 225,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 224,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
    "INACTIVE_NO_READER": 32,
    "MANUAL_ADJUDICATED": 7,
-   "PARTIAL_UNCONSUMED_DECLARATION": 60
+   "PARTIAL_UNCONSUMED_DECLARATION": 61
   },
   "byVerification": {
    "CONSISTENT_WITH_PRINT": 14,
@@ -941,20 +763,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 225,
-   "schemaPassStatic": 121,
+   "schemaFailStatic": 226,
+   "schemaPassStatic": 120,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 473,
-   "effectsWithUnreadFields": 244,
-   "featsWithUnreadFields": 208,
-   "featsWithoutAnyConsumerForSomeEffect": 179,
+   "effectsWithUnreadFields": 245,
+   "featsWithUnreadFields": 209,
+   "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 187
+   "featsWithATestNamingThem": 191
   },
   "paritySplit": {
    "equivalent": 12,
@@ -2001,8 +1823,7 @@
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
-    "scripts/engine/combat/damage-packet-builder.js",
-    "scripts/engine/feats/skill-feat-runtime-patches.js"
+    "scripts/engine/combat/damage-packet-builder.js"
    ],
    "prerequisites": "Trained in the Stealth skill.",
    "semanticTags": [
@@ -22666,18 +22487,22 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
-    "resourceRules"
+    "rules"
    ],
-   "packRuleTypes": [],
-   "packRuleCount": 0,
+   "packRuleTypes": [
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
+   ],
+   "packRuleCount": 1,
    "liveHookModules": [
     "SpeciesOriginFeatNormalization.normalize"
    ],
-   "liveRuleCount": 0,
+   "liveRuleCount": 1,
    "hookAddedRuleCount": 0,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [],
+   "typesWithoutLiteralConsumer": [
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
+   ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "Twi'lek species.",
@@ -22691,26 +22516,26 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "ec8b6bb889f65dea:resourceRules:carrier:-",
-     "carrier": "resourceRules",
-     "type": null,
-     "id": null,
+     "effectId": "ec8b6bb889f65dea:rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die",
+     "carrier": "rules",
+     "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+     "id": "imperceptible-liar-force-point-die",
      "source": "pack",
-     "contract": "resourceRules carrier (owner = its literal consumers)",
-     "owners": [
-      "scripts/engine/abilities/passive/passive-adapter.js",
-      "scripts/engine/abilities/passive/passive-contract.js",
-      "scripts/engine/combat/damage-resolution-engine.js"
-     ],
-     "consumerFunction": "handleModifier",
-     "ownerHint": "MetaResourceFeatResolver / resource adapters",
+     "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
+     "owners": [],
+     "consumerFunction": null,
+     "ownerHint": null,
      "fieldsDeclared": [
-      "forcePoints"
+      "skillKeys",
+      "dieUpgradeSteps"
      ],
-     "fieldsUnreadByContract": []
+     "fieldsUnreadByContract": [
+      "skillKeys",
+      "dieUpgradeSteps"
+     ]
     }
    ],
-   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
+   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -22725,7 +22550,7 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "resourceRules.forcePoints:SKILL_FORCE_POINT_DIE_SIZE",
+      "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
@@ -22742,7 +22567,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "PASS_STATIC",
+    "schemaCompliance": "FAIL_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -22750,12 +22575,23 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "MetaResourceFeatResolver / resource adapters"
+     "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [],
+    "everyEffectHasConsumer": false,
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "ec8b6bb889f65dea:rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die",
+      "unread": [
+       "skillKeys",
+       "dieUpgradeSteps"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-mechanical-matrix-current.test.mjs",
+     "skill-engine-cutover-stage5-parity.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22769,12 +22605,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js)"
+    "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "KEEP",
+   "disposition": "IMPLEMENT",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
+   "dispositionBasis": "declared but no literal runtime consumer found: SKILL_FORCE_POINT_DIE_UPGRADE (static scan; generic dispatch unproven)",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -29845,7 +29681,7 @@
     "rules"
    ],
    "packRuleTypes": [
-    "FORCE_POINT_DIE_STEP"
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
    ],
    "packRuleCount": 1,
    "liveHookModules": [
@@ -29856,7 +29692,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
-    "FORCE_POINT_DIE_STEP"
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
    ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
@@ -29872,24 +29708,22 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "d133d3fad058c35f:rules:FORCE_POINT_DIE_STEP:-",
+     "effectId": "d133d3fad058c35f:rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die",
      "carrier": "rules",
-     "type": "FORCE_POINT_DIE_STEP",
-     "id": null,
+     "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+     "id": "master-tracker-force-point-die",
      "source": "pack",
-     "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
+     "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
      "owners": [],
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
-      "value",
-      "domains",
-      "skills"
+      "skillKeys",
+      "dieUpgradeSteps"
      ],
      "fieldsUnreadByContract": [
-      "value",
-      "domains",
-      "skills"
+      "skillKeys",
+      "dieUpgradeSteps"
      ]
     }
    ],
@@ -29908,7 +29742,7 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "rules:FORCE_POINT_DIE_STEP:-",
+      "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
@@ -29933,21 +29767,22 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)"
+     "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
-      "effectId": "d133d3fad058c35f:rules:FORCE_POINT_DIE_STEP:-",
+      "effectId": "d133d3fad058c35f:rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die",
       "unread": [
-       "value",
-       "domains",
-       "skills"
+       "skillKeys",
+       "dieUpgradeSteps"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-engine-cutover-stage5-parity.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -29966,7 +29801,7 @@
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: FORCE_POINT_DIE_STEP (static scan; generic dispatch unproven)",
+   "dispositionBasis": "declared but no literal runtime consumer found: SKILL_FORCE_POINT_DIE_UPGRADE (static scan; generic dispatch unproven)",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -32926,7 +32761,7 @@
     "rules"
    ],
    "packRuleTypes": [
-    "FORCE_POINT_DIE_STEP"
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
    ],
    "packRuleCount": 1,
    "liveHookModules": [
@@ -32937,7 +32772,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
-    "FORCE_POINT_DIE_STEP"
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
    ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
@@ -32953,24 +32788,22 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "f965ca153bb13aaf:rules:FORCE_POINT_DIE_STEP:-",
+     "effectId": "f965ca153bb13aaf:rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die",
      "carrier": "rules",
-     "type": "FORCE_POINT_DIE_STEP",
-     "id": null,
+     "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+     "id": "nature-specialist-force-point-die",
      "source": "pack",
-     "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
+     "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
      "owners": [],
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
-      "value",
-      "domains",
-      "skills"
+      "skillKeys",
+      "dieUpgradeSteps"
      ],
      "fieldsUnreadByContract": [
-      "value",
-      "domains",
-      "skills"
+      "skillKeys",
+      "dieUpgradeSteps"
      ]
     }
    ],
@@ -32989,7 +32822,7 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "rules:FORCE_POINT_DIE_STEP:-",
+      "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
@@ -33014,21 +32847,22 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)"
+     "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
-      "effectId": "f965ca153bb13aaf:rules:FORCE_POINT_DIE_STEP:-",
+      "effectId": "f965ca153bb13aaf:rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die",
       "unread": [
-       "value",
-       "domains",
-       "skills"
+       "skillKeys",
+       "dieUpgradeSteps"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-engine-cutover-stage5-parity.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33047,7 +32881,7 @@
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: FORCE_POINT_DIE_STEP (static scan; generic dispatch unproven)",
+   "dispositionBasis": "declared but no literal runtime consumer found: SKILL_FORCE_POINT_DIE_UPGRADE (static scan; generic dispatch unproven)",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -41678,7 +41512,7 @@
     "rules"
    ],
    "packRuleTypes": [
-    "FORCE_POINT_DIE_STEP"
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
    ],
    "packRuleCount": 1,
    "liveHookModules": [
@@ -41689,7 +41523,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [
-    "FORCE_POINT_DIE_STEP"
+    "SKILL_FORCE_POINT_DIE_UPGRADE"
    ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
@@ -41704,24 +41538,22 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "2357f4a68fe571fb:rules:FORCE_POINT_DIE_STEP:-",
+     "effectId": "2357f4a68fe571fb:rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die",
      "carrier": "rules",
-     "type": "FORCE_POINT_DIE_STEP",
-     "id": null,
+     "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+     "id": "sharp-senses-force-point-die",
      "source": "pack",
-     "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
+     "contract": "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)",
      "owners": [],
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
-      "value",
-      "domains",
-      "skills"
+      "skillKeys",
+      "dieUpgradeSteps"
      ],
      "fieldsUnreadByContract": [
-      "value",
-      "domains",
-      "skills"
+      "skillKeys",
+      "dieUpgradeSteps"
      ]
     }
    ],
@@ -41740,7 +41572,7 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "rules:FORCE_POINT_DIE_STEP:-",
+      "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
@@ -41765,21 +41597,22 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)"
+     "rule type SKILL_FORCE_POINT_DIE_UPGRADE (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
-      "effectId": "2357f4a68fe571fb:rules:FORCE_POINT_DIE_STEP:-",
+      "effectId": "2357f4a68fe571fb:rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die",
       "unread": [
-       "value",
-       "domains",
-       "skills"
+       "skillKeys",
+       "dieUpgradeSteps"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-engine-cutover-stage5-parity.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -41798,7 +41631,7 @@
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: FORCE_POINT_DIE_STEP (static scan; generic dispatch unproven)",
+   "dispositionBasis": "declared but no literal runtime consumer found: SKILL_FORCE_POINT_DIE_UPGRADE (static scan; generic dispatch unproven)",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -53689,9 +53522,7 @@
    "carriersWithoutConsumer": [
     "skillUseAccess"
    ],
-   "namedEngineConsumers": [
-    "scripts/engine/skills/extra-skill-use-registry.js"
-   ],
+   "namedEngineConsumers": [],
    "prerequisites": null,
    "semanticTags": [
     "survival",

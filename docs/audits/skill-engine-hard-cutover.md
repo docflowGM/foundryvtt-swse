@@ -32,7 +32,7 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 2 | One permission authority (training, considered-trained, skill use, Take 10/20) | done (Force Sensitivity gate for Use the Force stays in the skill-use filter: a domain rule, not training) |
 | 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | done (synchronous callers move with step 4) |
 | 4 | Convert R0 consumers | in progress (4a done: talents, grapple, Block/Deflect, Atlas, weapon mount; 4b: vehicles, poison, customization, prerequisites) |
-| 5 | Delete legacy skill paths | partial (5a below): rebellion patch deleted, Recall transferred; the talent grants and their dormant modules await the owner decision on amending the certified talent pack |
+| 5 | Delete legacy skill paths | done (5a, TCA-01, 5b below). `scripts/skills/skill-uses.js` stays on its recorded hold until stage 6 accounts for every application |
 | 6 | Repository-owned data | pending |
 | E | Skill tab and Skill Uses functional-parity verification (below; part of the cutover acceptance) | after steps 1-6 |
 
@@ -277,7 +277,7 @@ adjudicated. Later chat rerolls must not silently invalidate already-resolved ac
 - **Spec S3** (no primary reads of `system.skills.<key>.total`) is met and moved into the rolling suite.
 - **Tests:** `skill-engine-cutover-stage4b-consumers` (3 checks); `skill-engine-s3-no-raw-skill-total-consumers`.
 
-### Step 5a (move dormant skill patch behavior into the Skill Engine) — partial; talent grants blocked on an owner decision
+### Step 5a (move dormant skill patch behavior into the Skill Engine) — superseded: the blocker below was resolved by owner Option A (TCA-01, step 5b)
 
 Owner direction (2026-12-08): "Do not reactivate the legacy patch registration system. Transfer all unique canonical reroll,
 substitution and usage-limit functionality into the new Skill Engine. Delete the old patches only after functional parity is
@@ -322,6 +322,51 @@ established." Under that direction nothing is registered. A dormant module is de
 - **Tests:** `skill-engine-cutover-stage5-parity` (4 checks: Recall from the real pack record, the Force Point die upgrade, the cover
   helper, and the deleted rebellion module).
 
+### Talent Certification Amendment 01 (owner decision 2026-12-08, Option A) — done
+
+`packs/talents.db` records for Expert Rider, Acute Senses (Perception only; SKL-CUT-RD-003 ruled in part), Jury-Rigger and Hyperspace Savant
+now carry the live `skillRerolls` / `skillUseSubstitutions` shapes. The Phase 3B-12 evidence is preserved: the certified pack is archived
+(`data/audits/talent-certification/talents.phase12-certified.db.gz`, sha-pinned) and the certified pack view binds historical verifiers to
+it. `data/audits/talent-certification/amendments.json` records each record's previous and current representation and its source, and
+`tools/verify-talent-certification-amendments.mjs` proves the live pack equals the archive plus exactly the declared amendments. No
+historical hash was regenerated and no reverse conversion exists. Full record: `docs/audits/talent-certification-amendment-01.md`.
+
+### Step 5b (Force Point die upgrades; retire the remaining dormant skill modules) — done
+
+- **Force Point die upgrades, audited against source (Rebellion Era Campaign Guide pp.34-35, certified `canonicalRulesShape`):** Nature
+  Specialist (Knowledge (Life Sciences)), Sharp Senses (Perception), Master Tracker (Survival) and Imperceptible Liar (Deception) increase
+  the Force Point die by **two steps** (d6 to d10, d8 to d12). The canonical records carried `FORCE_POINT_DIE_STEP value 1` or a
+  `resourceRules.forcePoints` die-size shape, neither of which any code read, so the benefit never applied. Each now carries one
+  `SKILL_FORCE_POINT_DIE_UPGRADE` rule (`dieUpgradeSteps: 2`) read by `SkillFeatResolver.getForcePointDieUpgrade` and applied by RollCore /
+  `ForcePointsService.upgradeDieSize`. Source of truth: `data/canonical/feats.json`, regenerated into `packs/feats.db`.
+- **Accounting before deletion.** Every feat the four skill normalization hook modules would stamp (10 + 30 + 5 + 26 = 71 stampings over the
+  pack) was compared with the shipped record (one-off evidence script; method: register each module's `createItem` listener, capture the
+  ActorEngine write, diff against the pack). None of the four modules, `skill-feat-runtime-patches.js` or `SkillFeatRuleResolver` was
+  registered, here or at the merge base, so none of their stamps or globals (`game.swse.skills.SkillFeatRuleResolver`, `.skillFeatRuntime`,
+  the `ExtraSkillUseRegistry` alias) ever reached a running world. Of the 58 rule types they stamp, six have a reader outside the
+  retired set:
+  - `SKILL_FORCE_POINT_DIE_UPGRADE`: now carried by the pack (above).
+  - `AREA_ATTACK_COVER_DAMAGE_NEGATION` (Advantageous Cover): read by `damage-packet-builder.js`; no record carries it. Out of scope for the
+    skill workstream: a combat data item, recorded below.
+  - `ATTACK_OPTION`, `SKILL_BONUS`, `MOVEMENT_SKILL_RIDER`, `EXTRA_SKILL_USE_PENALTY_OVERRIDE`: generic names also used by live combat and
+    team-feat code; the stamped entries were only on Staggering Attack, Sensor Link, Increased Agility and Fast Swimmer / Sure Climber, whose
+    pack records already carry their live shapes (or, for Staggering Attack, are owned by the combat attack-option workstream).
+  Every other feat is covered by a live pack carrier (`skillRerolls`, `skillUseSubstitutions`, `skillRerollOutcomeUpgrades`,
+  `skillCheckBonuses`, `skillUseRules`, `actionRules`, `reactionRules`, `riderRules`, `rules`); those rule shapes are what the live V2
+  readers consume, and the stamped duplicates had no reader.
+- **Deleted:** `skill-feat-normalization-hooks.js`, `skill-feat-expanded-normalization-hooks.js`,
+  `skill-feat-expanded-addendum-normalization-hooks.js`, `rebellion-species-skill-feat-normalization-hooks.js`,
+  `skill-feat-runtime-patches.js`, `scripts/engine/skills/skill-feat-rule-resolver.js` and its private
+  `scripts/engine/skills/extra-skill-use-registry.js` (the live registry is `scripts/utils/extra-skill-use-registry.js`).
+- **`scripts/rolls/skills-reference.js` deleted** (owner condition: keep only as a reference, never a runtime authority). It was not a
+  reference: it held a second skill calculator writing `system.skills.<key>.total`, a fake `SWSEActor` class and its own `1d20 + modifier`
+  roller, with rules errors (untrained Use the Force total 0; cover and concealment as +2 skill bonuses). Nothing imported it.
+- **Hold kept:** `scripts/skills/skill-uses.js` (R-HOLD-LEGACY-SKILL-USES) until stage 6 accounts for each application.
+- **Combat data item (not this workstream):** Advantageous Cover has no `AREA_ATTACK_COVER_DAMAGE_NEGATION` record data, so the
+  damage-packet reader never fires for it. This predates the cutover.
+- **Tests:** `skill-engine-cutover-stage5-parity` now 8 checks (adds the four Force Point feats from the real pack records, and the
+  retired modules with no importer).
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -354,6 +399,15 @@ established." Under that direction nothing is registered. A dormant module is de
 | `skill-engine-cutover-immediate-result` check 4 (consumer counts) | Expected (new consumers) | Poison, vehicle design and installation, and the mine's sensor notice now declare `resultConsumer` | Counts updated |
 | `skill-engine-stage-a-specs-are-failure-first` (S3) | Expected (by design) | S3 now passes | S3 moved into the rolling suite |
 | `feat-mechanical-matrix-current`, `h1-module-review-current`, `feat-v2-contract-probes`, `skill-engine-r0-caller-census` | Expected (generated evidence) | Step 5a deleted the rebellion skill patch and gave Recall a live carrier | Regenerated |
+| `phase-5c-canonical-production-negative` (classification) | Expected (new evidence files) | TCA-01 added two files under `data/audits/talent-certification/` that the authority classification did not list | Classification regenerated: both `HISTORICAL_AUDIT_EVIDENCE` |
+| `talent-feats-ability-authority` (retired module) | Expected (module retired) | Pinned `skill-feat-runtime-patches.js`'s ability helper and imported the module | That file's entry removed (the module was never registered and its helper had no other caller); its absence is asserted in `skill-engine-cutover-stage5-parity` |
+| `feat-normalization-hooks-originating-client` (module floor) | Expected (modules retired) | Floor of 44 feat listener modules | Floor 41: four never-registered skill hook modules retired; every remaining module still checked identically |
+| `skill-engine-s3-no-raw-skill-total-consumers` (exclusion list) | Expected (module retired) | Excluded the unreachable `skills-reference.js` | Exclusion removed with the file (stricter) |
+| `feat-mechanical-matrix-current`, `h1-module-review-current`, `feat-v2-contract-probes`, `skill-engine-r0-caller-census`, public API inventory | Expected (generated evidence) | Step 5b deleted eight modules and corrected four feat records | Regenerated; the public API baseline shrinks (no surface added) |
+| `feat-mechanical-matrix-current` (pack-rule count) | Expected (data correction) | Pinned 139 pack feats shipping `abilityMeta.rules` | 140: Imperceptible Liar now carries its read `SKILL_FORCE_POINT_DIE_UPGRADE` rule (its die size sat in an unread `resourceRules` shape) |
+| `feat-hook-registration-evidence`, `feat-normalization-diff-report`, `feat-semantic-reconciliation` (F-FEA-003 baseline 93) | Expected (modules retired) | Seven baseline feats (Fast Swimmer, Increased Agility, Keen Scent, Master Tracker, Nature Specialist, Sharp Senses, Sure Climber) differed only from the deleted skill hook modules | The baseline 93 is kept as written. `tests/helpers/feat-normalization-population.mjs` gains `RETIRED_HOOK_RESOLUTIONS` (SKL-CUT-5B) naming the exact seven identities; the check asserts none remains and 93 = population - expansions + retired. Reports regenerated |
+| `feat-ecg002-attack-modifier-audit` | Expected (generated evidence) | Hook-module inventory changed | Regenerated |
+| `h1-implementation-queue-complete` (package map and sizes) | Expected (modules retired) | `R-RETAIN-SKILLS-REFERENCE` no longer classifies a live file; P06 / P13 / P14 sizes moved with the deletions | Rule removed from the P14 map (its file is now `R-RETIRED-EXECUTED`, P13); sizes recomputed from the ledger (P06 35, P13 54, P14 73; total 475 unchanged) |
 
 ## 4. Completion criteria (owner list)
 

@@ -8086,15 +8086,14 @@
         "description": "Sharp Senses: increase Force Point die type on Perception checks.",
         "rules": [
           {
-            "type": "FORCE_POINT_DIE_STEP",
-            "value": 1,
-            "domains": [
-              "skill"
-            ],
-            "skills": [
+            "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+            "id": "sharp-senses-force-point-die",
+            "label": "Sharp Senses",
+            "skillKeys": [
               "perception"
             ],
-            "description": "Increase the die type when adding Force Points to a Perception check."
+            "dieUpgradeSteps": 2,
+            "description": "Whenever you spend a Force Point to add to Perception, increase the die type by two steps (d6 to d10, or d8 to d12)."
           }
         ],
         "mechanicsMode": "passive",
@@ -44883,15 +44882,14 @@
         "description": "Master Tracker: increase Force Point die type on Survival checks.",
         "rules": [
           {
-            "type": "FORCE_POINT_DIE_STEP",
-            "value": 1,
-            "domains": [
-              "skill"
-            ],
-            "skills": [
+            "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+            "id": "master-tracker-force-point-die",
+            "label": "Master Tracker",
+            "skillKeys": [
               "survival"
             ],
-            "description": "Increase the die type when adding Force Points to a Survival check."
+            "dieUpgradeSteps": 2,
+            "description": "Whenever you spend a Force Point to add to Survival, increase the die type by two steps (d6 to d10, or d8 to d12)."
           }
         ],
         "mechanicsMode": "passive",
@@ -51246,16 +51244,18 @@
             "metadataPhase": "phase16-next-feat-batch"
           }
         ],
-        "resourceRules": {
-          "forcePoints": [
-            {
-              "type": "SKILL_FORCE_POINT_DIE_SIZE",
-              "skillKey": "deception",
-              "dieSize": 8,
-              "description": "Use an increased Force Point die when adding a Force Point to a Deception check."
-            }
-          ]
-        }
+        "rules": [
+          {
+            "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+            "id": "imperceptible-liar-force-point-die",
+            "label": "Imperceptible Liar",
+            "skillKeys": [
+              "deception"
+            ],
+            "dieUpgradeSteps": 2,
+            "description": "Whenever you spend a Force Point to add to Deception, increase the die type by two steps (d6 to d10, or d8 to d12)."
+          }
+        ]
       },
       "grantsActions": [],
       "grantsBonuses": {
@@ -54055,15 +54055,14 @@
         "description": "Nature Specialist: increase Force Point die type on Knowledge (Life Sciences) checks.",
         "rules": [
           {
-            "type": "FORCE_POINT_DIE_STEP",
-            "value": 1,
-            "domains": [
-              "skill"
-            ],
-            "skills": [
+            "type": "SKILL_FORCE_POINT_DIE_UPGRADE",
+            "id": "nature-specialist-force-point-die",
+            "label": "Nature Specialist",
+            "skillKeys": [
               "knowledgeLifeSciences"
             ],
-            "description": "Increase the die type when adding Force Points to a Knowledge (Life Sciences) check."
+            "dieUpgradeSteps": 2,
+            "description": "Whenever you spend a Force Point to add to Knowledge (Life Sciences), increase the die type by two steps (d6 to d10, or d8 to d12)."
           }
         ],
         "mechanicsMode": "passive",

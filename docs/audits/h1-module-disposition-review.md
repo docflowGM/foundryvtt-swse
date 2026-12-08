@@ -11,11 +11,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 | Disposition | Modules |
 | --- | ---: |
 | ACTIVE_CURRENT_AUTHORITY | 1 |
-| HOLD_FOR_RULES_REVIEW | 225 |
+| HOLD_FOR_RULES_REVIEW | 221 |
 | INTEGRATE | 125 |
 | REPLACE | 36 |
-| RETAIN_AS_DEVELOPMENT_EVIDENCE | 73 |
-| RETIRE | 15 |
+| RETAIN_AS_DEVELOPMENT_EVIDENCE | 72 |
+| RETIRE | 20 |
 
 ### R-COMPAT-WRAPPER (1)
 
@@ -92,14 +92,19 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/governance/mutation/batch-1-validation.js`
 - `scripts/mentor/mentor-decision-logger.js`
 
-### R-RETIRED-EXECUTED (8)
+### R-RETIRED-EXECUTED (13)
 
 - `scripts/apps/progression-framework/registries/progression-node-registry.js`
 - `scripts/automation/upkeep.js`
 - `scripts/engine/analysis/index.js`
 - `scripts/engine/combat/subsystems/vehicle/index.js`
+- `scripts/engine/feats/rebellion-species-skill-feat-normalization-hooks.js`
+- `scripts/engine/feats/skill-feat-expanded-addendum-normalization-hooks.js`
+- `scripts/engine/feats/skill-feat-expanded-normalization-hooks.js`
+- `scripts/engine/feats/skill-feat-normalization-hooks.js`
 - `scripts/infrastructure/hooks/index.js`
 - `scripts/mentor/translation-presets.js`
+- `scripts/rolls/skills-reference.js`
 - `scripts/ui/theme/theme-init.js`
 - `scripts/utils/calc-conditions.js`
 
@@ -347,7 +352,7 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/effects/modifiers/ModifierDomainResolver.js`
 - `scripts/engine/effects/modifiers/ModifierEngineExtensions.js`
 
-### R-FEAT-UNREGISTERED (35)
+### R-FEAT-UNREGISTERED (31)
 
 - `scripts/engine/feats/ability-meta-schema-default-hooks.js`
 - `scripts/engine/feats/area-explosives-runtime-patches.js`
@@ -360,15 +365,11 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 - `scripts/engine/feats/legacy-clone-combat-feat-normalization-hooks.js`
 - `scripts/engine/feats/martial-arts-feat-normalization-hooks.js`
 - `scripts/engine/feats/rebellion-combat-feat-normalization-hooks.js`
-- `scripts/engine/feats/rebellion-species-skill-feat-normalization-hooks.js`
 - `scripts/engine/feats/remaining-weapon-armor-feat-normalization-hooks.js`
 - `scripts/engine/feats/return-fire-feat-normalization-hooks.js`
 - `scripts/engine/feats/return-fire-runtime-patches.js`
 - `scripts/engine/feats/second-wind-feat-normalization-hooks.js`
 - `scripts/engine/feats/second-wind-rider-runtime-patches.js`
-- `scripts/engine/feats/skill-feat-expanded-addendum-normalization-hooks.js`
-- `scripts/engine/feats/skill-feat-expanded-normalization-hooks.js`
-- `scripts/engine/feats/skill-feat-normalization-hooks.js`
 - `scripts/engine/feats/sport-hunter-normalization-hooks.js`
 - `scripts/engine/feats/sport-hunter-runtime-patches.js`
 - `scripts/engine/feats/starship-vehicle-feat-normalization-hooks.js`
@@ -681,10 +682,6 @@ Static + literal-dynamic import walk from `index.js` (the only `esmodules` entry
 ### R-HOLD-FEAT-STUB-PACK (1)
 
 - `scripts/registries/feat-stub-pack.js`
-
-### R-RETAIN-SKILLS-REFERENCE (1)
-
-- `scripts/rolls/skills-reference.js`
 
 ### R-REPLACED-BY-IN-CLASS-SHEET-LISTENERS (3)
 

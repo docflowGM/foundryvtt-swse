@@ -17,7 +17,8 @@ globalThis.Hooks = { on: (ev, fn) => captured.push({ ev, fn }), once: () => {}, 
 globalThis.game = { ...(globalThis.game ?? {}), user: { id: 'me', isGM: false } };
 const dir = 'scripts/engine/feats/';
 const files = fs.readdirSync(dir).filter((f) => /normalization-hooks\.js$|ability-meta-schema-default-hooks\.js$/.test(f));
-assert.ok(files.length >= 44, `expected the 44+ feat listener modules, found ${files.length}`);
+// 44 -> 41: the Skill Engine hard cutover (stage 5b) retired four never-registered skill feat hook modules (failure ledger, docs/audits/skill-engine-hard-cutover.md).
+assert.ok(files.length >= 41, `expected the 41+ feat listener modules, found ${files.length}`);
 let handlers = 0;
 for (const f of files) {
   const mod = await import(`/systems/foundryvtt-swse/${dir}${f}`);

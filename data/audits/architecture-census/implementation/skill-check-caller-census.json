@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "ff67fde55ac645bebdcdb301d35ccd0d520fdfc0",
+ "reachabilityCommit": "3846f1298559b6a85a6aa1e4f32fba2a0da8f034",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -522,46 +522,6 @@
    "responsibility": "FORCE_POWER_CHECK",
    "domainOwner": "skill-engine",
    "moduleReach": "unreachable-importers-only",
-   "status": "DORMANT"
-  },
-  {
-   "file": "scripts/rolls/skills-reference.js",
-   "line": 266,
-   "kind": "rawSkillTotalRead",
-   "enclosing": "prepareDerivedData",
-   "responsibility": "SKILL_TOTAL_READ",
-   "domainOwner": "skill-engine",
-   "moduleReach": "orphan-unreferenced",
-   "status": "DORMANT"
-  },
-  {
-   "file": "scripts/rolls/skills-reference.js",
-   "line": 343,
-   "kind": "canonicalEntry",
-   "enclosing": "rollSkill",
-   "responsibility": "SKILL_CHECK_CANONICAL",
-   "domainOwner": "skill-engine",
-   "moduleReach": "orphan-unreferenced",
-   "status": "DORMANT"
-  },
-  {
-   "file": "scripts/rolls/skills-reference.js",
-   "line": 357,
-   "kind": "rollCoreSkillDomain",
-   "enclosing": "rollSkill",
-   "responsibility": "SKILL_CHECK_ROLLCORE",
-   "domainOwner": "skill-engine",
-   "moduleReach": "orphan-unreferenced",
-   "status": "DORMANT"
-  },
-  {
-   "file": "scripts/rolls/skills-reference.js",
-   "line": 357,
-   "kind": "independentD20",
-   "enclosing": "rollSkill",
-   "responsibility": "SKILL_CHECK_BYPASS",
-   "domainOwner": "skill-engine",
-   "moduleReach": "orphan-unreferenced",
    "status": "DORMANT"
   },
   {

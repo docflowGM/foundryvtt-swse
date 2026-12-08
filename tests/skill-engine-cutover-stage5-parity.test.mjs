@@ -117,4 +117,40 @@ const { SkillFeatResolver } = await import('../scripts/engine/skills/skill-feat-
   ok('retired rebellion skill patch deleted; no skill patch is registered');
 }
 
+// 7. Stage 5b: the four Force Point die-upgrade feats carry the certified "two steps" (Rebellion Era Campaign Guide pp.34-35) in the
+//    one shape the resolver reads. The previous FORCE_POINT_DIE_STEP / resourceRules SKILL_FORCE_POINT_DIE_SIZE shapes had no reader.
+{
+  for (const [name, skill] of [['Nature Specialist', 'knowledgeLifeSciences'], ['Sharp Senses', 'perception'], ['Master Tracker', 'survival'], ['Imperceptible Liar', 'deception']]) {
+    const doc = packRecord('feats.db', name);
+    const actor = actorWith([doc]);
+    const up = SkillFeatResolver.getForcePointDieUpgrade(actor, skill, {});
+    assert.equal(up?.steps, 2, `${name}: two die steps on ${skill}`);
+    assert.equal(up.source, name);
+    assert.equal(SkillFeatResolver.getForcePointDieUpgrade(actor, skill === 'perception' ? 'stealth' : 'perception', {}), null, `${name}: no other skill`);
+    const rules = doc.system.abilityMeta?.rules ?? [];
+    assert.ok(!rules.some(r => r?.type === 'FORCE_POINT_DIE_STEP'), `${name}: no unread FORCE_POINT_DIE_STEP shape`);
+    assert.equal(doc.system.abilityMeta?.resourceRules?.forcePoints?.type, undefined, `${name}: no unread resourceRules die-size shape`);
+  }
+  ok('Force Point die-upgrade feats: two steps, one shape, read by the resolver');
+}
+
+// 8. Stage 5b: the remaining never-registered skill feat modules are retired and nothing imports them
+{
+  const retired = [
+    'scripts/engine/feats/skill-feat-runtime-patches.js',
+    'scripts/engine/feats/skill-feat-normalization-hooks.js',
+    'scripts/engine/feats/skill-feat-expanded-normalization-hooks.js',
+    'scripts/engine/feats/skill-feat-expanded-addendum-normalization-hooks.js',
+    'scripts/engine/feats/rebellion-species-skill-feat-normalization-hooks.js',
+    'scripts/engine/skills/skill-feat-rule-resolver.js',
+    'scripts/engine/skills/extra-skill-use-registry.js',
+    'scripts/rolls/skills-reference.js', // an unimported second skill calculator and roller, not a reference
+  ];
+  for (const rel of retired) assert.equal(fs.existsSync(new URL(rel, root)), false, `${rel} retired`);
+  const walk = (dir) => fs.readdirSync(new URL(dir, root), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${dir}${e.name}/`) : e.name.endsWith('.js') ? [`${dir}${e.name}`] : []);
+  const importers = walk('scripts/').filter(rel => /from\s+["'][^"']*(skill-feat-runtime-patches|skill-feat-(expanded-(addendum-)?)?normalization-hooks|rebellion-species-skill-feat-normalization-hooks|skill-feat-rule-resolver|engine\/skills\/extra-skill-use-registry|rolls\/skills-reference)\.js["']|import\(\s*["'][^"']*(skill-feat-rule-resolver|skill-feat-runtime-patches)/.test(fs.readFileSync(new URL(rel, root), 'utf8')));
+  assert.deepEqual(importers, []);
+  ok('retired skill feat modules deleted; no importer remains');
+}
+
 console.log(`skill engine cutover stage 5 parity: ${checks} checks passed`);
