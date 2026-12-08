@@ -4689,3 +4689,54 @@ Source: `docs/audits/skill-engine-v2-stage-a-architecture.md` section J, reconci
 
 ### AUD-RQ-SKL-002 — Evidence note (still open)
 - The master audit contains no evidence on vehicle Reflex Defense and a pilot value. **Status:** `DEFERRED_RULES_REVIEW` (unchanged).
+
+## Skill Engine — owner rulings on AUD-RQ-SKL-001..003 (2026-12-08; all entries above preserved unchanged)
+
+Source: the project owner's "Stage B1 Owner Review and Rules Decisions", verified by the owner against the Core Rulebook.
+
+### AUD-RQ-SKL-001 — Resolution record (original question and evidence note preserved above)
+- **Decision:** Use the Force checks may take 10 under the normal Take 10 conditions. Use the Force may never take 20. Take 10 is not
+  allowed when the character is threatened, distracted or rushed, or is using the skill untrained, unless a specific published rule makes
+  an exception. Those circumstances may be player- or GM-declared (Hybrid Tabletop Adjudication Policy). The unsourced blanket Use the
+  Force Take 10 restriction in the roll dialog is removed in the V2 permission model. Specific published restrictions and exceptions are
+  preserved.
+- **Source:** Core Rulebook printed p.77 (Use the Force, Special) and printed p.60 (Take 10).
+- **Authority:** project owner, 2026-12-08.
+- **Status:** `SOURCE_VERIFIED`, `MECHANIC_SPECIFIED`.
+- **Tests:** failure-first specs S5 (permission gate) and S6 (dialog), commit `5f93882fa`.
+- **Implementing commit:** pending (Stage B3 permission model; the dialog is ratchet-protected, OD-1).
+
+### AUD-RQ-SKL-002 — Resolution record (original question and evidence note preserved above)
+- **Decision:** vehicle Reflex Defense = 10 + vehicle Dexterity modifier + vehicle size modifier + (vehicle armor bonus OR the pilot's
+  heroic level; the pilot may use heroic level instead of the armor bonus). The Pilot skill modifier is not part of the standard formula.
+  This is a vehicle-authority rule. It is not moved into the Skill Engine.
+- **Source:** Core Rulebook printed p.168 (Vehicle Defenses).
+- **Authority:** project owner, 2026-12-08.
+- **Status:** `SOURCE_VERIFIED`, `MECHANIC_SPECIFIED`.
+- **Owner of the fix:** vehicle / general architecture workstream.
+- **Findings recorded for that owner (see VEH-DEF-001 and VEH-DEF-002 below).**
+
+### VEH-DEF-001 — Dormant implementation defect: `computeVehicleReflexDefense`
+- **Domain:** vehicles / defenses.
+- **Evidence:** `scripts/engine/combat/vehicles/utils/vehicle-calculations.js` `computeVehicleReflexDefense` computes
+  10 + `system.skills.pilot.total` + size + `system.vehicle.handling` + condition-track penalty. That contradicts Core p.168: it adds the
+  Pilot skill and handling and omits Dexterity and armor bonus / heroic level. The function has no caller in `scripts/` at this commit.
+- **Classification:** dormant implementation defect, not a demonstrated live gameplay defect.
+- **Spec:** S7 (`tests/skill-engine-specs/s7-vehicle-reflex-excludes-pilot-skill.spec.mjs`), commit `5f93882fa`.
+- **Required:** correct or retire it under the vehicle owner. Patching only the missing skill field is not acceptable.
+- **Status:** OPEN; owner: vehicle / general architecture workstream.
+
+### VEH-DEF-002 — Live vehicle Reflex does not appear to apply the pilot-heroic-level option
+- **Domain:** vehicles / defenses.
+- **Evidence:** live vehicle Reflex is set in `scripts/actors/v2/vehicle-derived-builder.js` from printed/statblock values
+  (`getEffectiveVehicleDerived` or the system mirrors). No code was found that substitutes the pilot's heroic level for the vehicle armor
+  bonus (Core p.168).
+- **Classification:** suspected live gap; investigation owned by the vehicle workstream (pilot binding, special modifiers and conditions
+  belong to that subsystem).
+- **Status:** OPEN; owner: vehicle / general architecture workstream.
+
+### AUD-RQ-SKL-003 — Owner confirmation (resolution record above preserved)
+- **Confirmed:** the seven Knowledge disciplines are trained and focused separately. Generic Knowledge is the group, not one skill
+  covering all seven. Verified by the owner against Core Rulebook printed p.68 (2026-12-08).
+- **Status:** `SOURCE_VERIFIED`, `MECHANIC_SPECIFIED`.
+- **Next:** reconcile the registries and production data (`packs/skills.db` still has one "Knowledge" record).

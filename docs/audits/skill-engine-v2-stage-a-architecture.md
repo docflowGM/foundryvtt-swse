@@ -643,3 +643,76 @@ Still open before consumers depend on the contract:
 - **AUD-RQ-SKL-001 (Take 10 with Use the Force):** the master audit cites Core p.61 for the general Take 10 conditions (recorded there as "no
   rush/threat/distraction and a trained skill", with exceptions by the GM or specific abilities). It records no Use the Force-specific prohibition. Still open; an evidence note is appended.
 - **AUD-RQ-SKL-002 (vehicle Reflex and a pilot value):** the master audit has no evidence on this. Still open.
+
+---
+
+## K. Stage B1 owner review and ratchet ruling (2026-12-08)
+
+### K.1 Decisions recorded
+
+- **Stage B1 accepted** as the foundation, subject to finalizing the remaining contract details (K.4) before live consumers depend on it.
+  The layering is approved: interaction → `SkillEffect` declarations → one check result → domain-owned outcomes.
+- **Rules:** AUD-RQ-SKL-001 resolved (Core p.60, p.77). AUD-RQ-SKL-002 source-verified (Core p.168); the fix is owned by the vehicle
+  workstream (VEH-DEF-001 dormant, VEH-DEF-002 suspected live gap). AUD-RQ-SKL-003 confirmed (Core p.68). See the register.
+- **S4 stacking:** the correction goes through the existing `ModifierTypes` / `ModifierUtils` authority, with architecture-owner approval
+  of the exact change (K.3).
+- **B2/B3:** planning, failure-first tests and nonconflicting work are authorized. Protected-file edits wait for an explicit integration
+  baseline covering the relevant #1190 and #1191 changes. #1191 is not force-merged; integrate specific committed dependencies where
+  needed.
+
+### K.2 Architecture ratchet exception (owner Option 1; applied by the general architecture workstream)
+
+The owner approved a temporary, documented exception to `testOnlyRuntimeModules` for the staged contract modules. The general
+architecture workstream applies it in the approved baseline and records it in `docs/architecture/v2-contracts/DECISIONS.md`.
+**This workstream does not edit `ratchet-baseline.json` or `DECISIONS.md`.** Data for that record:
+
+| Item | Value |
+|---|---|
+| Baseline before | 179 |
+| Staged modules (B1) | `scripts/engine/skills/contract/skill-effect-schema.js`, `scripts/engine/skills/contract/skill-ledger.js`, `scripts/engine/skills/contract/skill-check-contract.js` |
+| Introducing commit | `629c7467a` (contract modules); contract revisions recorded in J.6 |
+| Staged module (B1b, if added) | `scripts/engine/skills/contract/skill-interaction-contract.js` (one module; identity and scope recorded in its own checkpoint) |
+| Approved temporary maximum | 182 for B1; 183 with B1b |
+| Why staged | OD-3: contracts stay unwired until their schema is finalized; wiring early to satisfy the metric is not allowed |
+| Ends at | Stage C1: the roll path consumes the contracts. Re-run the census, remove the exception, lower the limit to the measured value |
+| Preferred form | File-scoped (the exact paths above). If the ratchet can only express an aggregate, a guard must also prove that only these paths make up the increase |
+
+Until the architecture workstream applies the exception, CI on #1192 fails at the architecture ratchet. That failure is reported as a
+failure at every checkpoint.
+
+### K.3 B2 preparation: stacking authority points the exact change must cover
+
+- **SE-F8 / S4:** `STACKING_RULES` lacks `equipment`, `armor` and `restriction`. The published stacking behavior of equipment and armor
+  bonuses is to be verified against the source. Restriction values are caps (`lowestOnly` exists in `ModifierUtils` but is unreachable
+  without a rule entry), not additive bonuses.
+- **Signed semantics:** `ModifierUtils.resolveStacking` picks the winner of `highestOnly` and `stackUnlessSameSource` by `Math.abs(value)`.
+  A larger negative value of the same type beats a smaller positive one. The correct winning rule for signed values must be specified
+  (penalties are their own type). A failure-first test is to be added with the B2 proposal once the source rule is confirmed.
+- Preserve `untyped`, `dodge`, `circumstance` and `penalty` behavior. Stack within one target and scope only. Test consequences for
+  skills, combat, defenses and equipment. Explain every changed total. No skill-only workaround.
+
+### K.4 Contract acceptance criteria before live consumers (owner list)
+
+1. Context-fact identities and provenance.
+2. Published source identity and rule identity.
+3. Skill and application scope.
+4. Reroll and outcome trigger semantics.
+5. Resource costs and ownership.
+6. Formula grammar and validation.
+7. Multi-check interaction support.
+8. Final results and idempotent outcome dispatch.
+
+Contract fixtures must include at least one feat, talent, species and equipment declaration. No source type is treated specially by
+display name.
+
+### K.5 Validation reporting (owner requirement)
+
+Each checkpoint reports separately:
+
+- unit and integration tests (rolling suite);
+- the architecture ratchet;
+- protected-contract verification;
+- GitHub CI on the exact pushed commit.
+
+The local check runs every step of `.github/workflows/rolling-system-validation.yml`. The Phase 5C protected-contract ratchet exists
+only on #1191. On this branch the check is reported as not present, not as passed.
