@@ -99,7 +99,7 @@ const IDENTITY = /^[a-z0-9][a-z0-9._:-]*$/;
 const ENVELOPE_FIELDS = new Set(['schema', 'kind', 'source', 'scope', 'when', 'limit', 'cost']);
 
 const PAYLOAD_FIELDS = Object.freeze({
-  bonus: ['value', 'type', 'scaling'],
+  bonus: ['value', 'type', 'scaling', 'circumstance'],
   penalty: ['value', 'type'],
   trained: ['treatAs'],
   permission: ['mode', 'effect', 'overrides'],
@@ -308,12 +308,30 @@ function validateOverrideTime(time, errors) {
   }
 }
 
+/**
+ * Signed semantics (AUD-RQ-SKL-004, owner ruling from Core p.241 "Stacking Bonuses"): a bonus is positive and a penalty is negative. A
+ * negative value under a named bonus type is ambiguous and is refused here, never resolved by magnitude later. Restriction values are caps
+ * and dexterityLoss is a meta-modifier: neither is declared as a bonus. A formula's sign is checked when the ledger entry is created.
+ */
+const NOT_BONUS_TYPES = new Set(['penalty', 'restriction', 'dexterityLoss']);
+
 function validatePayload(e, errors) {
   switch (e.kind) {
     case 'bonus':
     case 'penalty':
       validateValue(e.value, 'value', errors);
       if (!TYPES.has(e.type)) errors.push(`type must be a ModifierTypes type (${[...TYPES].join(', ')})`);
+      if (e.kind === 'bonus') {
+        if (NOT_BONUS_TYPES.has(e.type)) errors.push(`a bonus cannot have type '${e.type}' (declare a penalty effect, or the cap/meta authority)`);
+        if (Number.isInteger(e.value) && e.value <= 0) errors.push('a bonus value is positive; declare an actual penalty as a penalty effect (AUD-RQ-SKL-004)');
+        // Circumstance bonuses stack only across genuinely different circumstances (Core p.241): the circumstance is named, not inferred
+        // from the source document.
+        if (e.type === 'circumstance' && !isValidFactId(e.circumstance)) errors.push('a circumstance bonus must name its circumstance (a context-fact identifier)');
+        if (e.type !== 'circumstance' && e.circumstance != null) errors.push('circumstance is only used by circumstance bonuses');
+      } else {
+        if (e.type !== 'penalty') errors.push("a penalty effect has type 'penalty' (all penalties stack, Core p.241)");
+        if (Number.isInteger(e.value) && e.value >= 0) errors.push('a penalty value is negative');
+      }
       if (e.kind === 'bonus' && e.scaling != null) {
         const s = e.scaling;
         if (!isObj(s) || !isValidFactId(s.fact) || !isFiniteNumber(s.per) || (s.max != null && !isFiniteNumber(s.max))) {

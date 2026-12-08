@@ -4765,3 +4765,33 @@ Source: the project owner's "Stage B1 Owner Review and Rules Decisions", verifie
   and `scripts/` (type and value keys in one record) found no declaration giving a negative value a named bonus type; the question may be
   latent. The search is not exhaustive for computed values.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-SKL-004 — Resolution record (original question, evidence and options preserved above)
+- **Decision (owner, 2026-12-08), from the printed Core Rulebook p.241 "Stacking Bonuses":** named bonuses of one descriptor do not
+  stack (the best applicable bonus applies); untyped bonuses stack; dodge bonuses stack; circumstance bonuses stack when they arise from
+  genuinely different circumstances; **all independently applicable penalties stack regardless of source.** Published mechanics, not house
+  rules.
+- **Consequences recorded with the ruling:**
+  - Two independent penalties of -2 and -4 apply as -6, also from one source. The previous preservation expectation (-4 for one source)
+    was not source-correct and is withdrawn.
+  - Duplicate application of one identical mechanical effect is an identity problem: deduplicate by mechanical identity (source + rule)
+    BEFORE stacking. It is not solved by making one source's penalties nonstacking.
+  - A circumstance bonus of +2 and an independent penalty of -3 both apply (net -1).
+  - Circumstance identity is not source identity: one source can create two different circumstances, and two sources can credit the same
+    circumstance. The circumstance itself decides.
+  - A negative value declared under a named bonus descriptor is ambiguous: rejected at the declaration boundary, with actual penalties
+    declared as penalty effects. Not a blanket rule that every negative number in the modifier engine is a penalty: negative ability
+    modifiers and other correctly classified signed contributions keep their own classification.
+- **Status:** `SOURCE_VERIFIED`, `MECHANIC_SPECIFIED`. Option (b) of the original question in substance, for independently applicable
+  penalties; option (a) is not adopted.
+- **Implemented in the staged contract (no live consumer):** SkillEffect boundary (bonus positive; penalty effects typed `penalty` and
+  negative; circumstance bonuses name their circumstance) and the skill ledger (signed check; deduplication by source + rule before
+  stacking; conflicting values for one identity fail closed). Commit: this checkpoint.
+- **Pending (B2, protected, waits for the integration baseline and architecture approval):** the shared stacking authority
+  (`ModifierTypes` / `ModifierUtils`): penalties stack regardless of source; circumstance identity replaces sourceId grouping; no
+  `Math.abs` selection; equipment and armor best-only; restriction caps. Spec S8 lists every point.
+- **Repository records inventoried (not changed; source verification needed by the species workstream):** a scan of every JSON object in
+  `packs/` and `data/` (469 files, excluding `data/audits/`) found three negative values carrying a bonus descriptor, all in
+  `data/species-traits-migrated.json` with `bonusType: "species"` (not a ModifierTypes type): Elomin "Frail Build" (-2 Fortitude,
+  `frail-build-rule-0`), Kaminoan "Fragile" (-2 Fortitude, `fragile-rule-0`), Snivvian "Craven" (-2 Will, `craven-rule-0`). No
+  source page is recorded for any of them. Their printed wording decides whether they are penalties.

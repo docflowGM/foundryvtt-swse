@@ -25,6 +25,7 @@ t('one valid declaration per kind', () => {
     env('bonus', { value: 2, type: 'competence' }),
     env('bonus', { value: 1, type: 'competence', scaling: { fact: 'alliesWithFeat(feat.example-team)', per: 1, max: 5 } }),
     env('penalty', { value: -5, type: 'penalty' }),
+    env('bonus', { value: 2, type: 'circumstance', circumstance: 'higherGround' }),
     env('trained', { treatAs: 'trained' }),
     env('permission', { mode: 'take10', effect: 'allow', overrides: ['threatened'] }),
     env('abilitySubstitution', { from: 'cha', to: 'int' }),
@@ -73,10 +74,21 @@ t('payload rules', () => {
   bad(env('skillSubstitution', { fromSkill: 'perception', toSkill: 'mechanics', treatAsTrained: 'yes' }), /treatAsTrained must be boolean/);
 });
 
-t('bonus types are exactly the ModifierTypes authority (no parallel type list)', () => {
+t('bonus types are exactly the ModifierTypes authority (no parallel type list); penalty, cap and meta types are not bonuses', () => {
   for (const type of Object.keys(STACKING_RULES)) {
-    assert.equal(S.validateSkillEffect(env('bonus', { value: 1, type })).valid, true, `${type} accepted`);
+    const extra = type === 'circumstance' ? { circumstance: 'higherGround' } : {};
+    const v = S.validateSkillEffect(env('bonus', { value: 1, type, ...extra }));
+    if (['penalty', 'dexterityLoss'].includes(type)) assert.match(v.errors.join(' | '), /a bonus cannot have type/, `${type} refused as a bonus`);
+    else assert.equal(v.valid, true, `${type} accepted: ${v.errors}`);
   }
+  const bad = (e, re) => { const r = S.validateSkillEffect(e); assert.equal(r.valid, false); assert.ok(r.errors.some(m => re.test(m)), `${re} in ${r.errors}`); };
+  bad(env('bonus', { value: 1, type: 'restriction' }), /a bonus cannot have type 'restriction'/);
+  bad(env('bonus', { value: 1, type: 'luck' }), /ModifierTypes type/);
+  bad(env('bonus', { value: -2, type: 'competence' }), /a bonus value is positive/);
+  bad(env('bonus', { value: 2, type: 'circumstance' }), /must name its circumstance/);
+  bad(env('bonus', { value: 2, type: 'competence', circumstance: 'higherGround' }), /only used by circumstance bonuses/);
+  bad(env('penalty', { value: -2, type: 'competence' }), /a penalty effect has type 'penalty'/);
+  bad(env('penalty', { value: 2, type: 'penalty' }), /a penalty value is negative/);
 });
 
 t('all seven Knowledge fields are canonical skill keys (CANONICAL_SKILL_DEFS)', () => {
@@ -96,14 +108,37 @@ t('competence highest-only, untyped stacks, suppression is explained (spec S1 nu
   assert.deepEqual(r.entries.map(e => [e.sourceId, e.applied, e.suppressedBy]), [['a', false, 'b'], ['b', true, null], ['c', true, null]]);
 });
 
-t('circumstance stacks across sources but not within one source', () => {
+// Circumstance stacking by circumstance identity (Core p.241, AUD-RQ-SKL-004) needs the B2 change to the stacking authority: it is spec
+// S8. Here only what is source-correct AND true today: genuinely different circumstances from different sources stack.
+t('different circumstances from different sources stack; a circumstance entry names its circumstance', () => {
   const r = L.resolveSkillLedger([
-    L.createLedgerEntry({ sourceId: 'x', type: 'circumstance', value: 2 }),
-    L.createLedgerEntry({ sourceId: 'x', type: 'circumstance', value: 1 }),
-    L.createLedgerEntry({ sourceId: 'y', type: 'circumstance', value: 2 })
+    L.createLedgerEntry({ sourceId: 'x', type: 'circumstance', value: 2, circumstance: 'higherGround' }),
+    L.createLedgerEntry({ sourceId: 'y', type: 'circumstance', value: 2, circumstance: 'aimedLastRound' })
   ]);
   assert.equal(r.total, 4);
-  assert.equal(r.entries[1].suppressedBy, 'x');
+  assert.throws(() => L.createLedgerEntry({ sourceId: 'x', type: 'circumstance', value: 2 }), /names its circumstance/);
+});
+
+t('signed semantics at the ledger boundary (AUD-RQ-SKL-004)', () => {
+  assert.throws(() => L.createLedgerEntry({ sourceId: 'a', type: 'competence', value: -2 }), /negative 'competence' value is ambiguous/);
+  assert.throws(() => L.createLedgerEntry({ sourceId: 'a', type: 'penalty', value: 2 }), /a penalty is not positive/);
+  assert.equal(L.createLedgerEntry({ sourceId: 'ability', type: 'untyped', value: -1 }).value, -1, 'a negative ability modifier stays a signed untyped contribution');
+  const r = L.resolveSkillLedger([
+    L.createLedgerEntry({ sourceId: 's', type: 'circumstance', value: 2, circumstance: 'higherGround' }),
+    L.createLedgerEntry({ sourceId: 's', ruleId: 'example.rule-p', type: 'penalty', value: -3 })
+  ]);
+  assert.equal(r.total, -1, 'a circumstance bonus and an independent penalty both apply');
+});
+
+t('duplicate application of one mechanical effect is removed before stacking; conflicts fail closed', () => {
+  const dup = () => L.createLedgerEntry({ sourceId: 'item-1', ruleId: 'example.rule-1', type: 'untyped', value: 2 });
+  const r = L.resolveSkillLedger([dup(), dup(), L.createLedgerEntry({ sourceId: 'item-1', ruleId: 'example.rule-2', type: 'untyped', value: 1 })]);
+  assert.equal(r.total, 3, 'the same rule from the same source applies once; a different rule from that source still applies');
+  assert.deepEqual(r.entries.map((e) => e.suppressedBy), [null, 'duplicate', null]);
+  assert.equal(L.resolveSkillLedger([
+    L.createLedgerEntry({ sourceId: 'a', type: 'untyped', value: 2 }), L.createLedgerEntry({ sourceId: 'a', type: 'untyped', value: 2 })
+  ]).total, 4, 'entries without a rule identity are never merged by guesswork');
+  assert.throws(() => L.resolveSkillLedger([dup(), L.createLedgerEntry({ sourceId: 'item-1', ruleId: 'example.rule-1', type: 'untyped', value: 5 })]), /conflicting entries/);
 });
 
 t('ledger entries are validated and immutable; facts carry provenance', () => {
