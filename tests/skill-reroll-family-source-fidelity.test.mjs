@@ -57,4 +57,14 @@ assert.equal(opts(nikto, 'perception', { flags: ['nativeEnvironment'] }).length,
   assert.equal(S.getSkillRerollOptions(nikto, 'survival', {}).length, 0, 'getSkillRerollOptions: only currently valid options');
 }
 
+// Only allowlisted circumstances are declarable: an unapproved context flag stays a hard requirement.
+{
+  const gated = { name: 'Gated Reroll', system: { abilityMeta: { skillRerolls: [{ id: 'gated', skillKey: 'survival', outcome: 'keepSecond', requiresContextFlags: ['someUnapprovedFlag'] }] } } };
+  const roll = { total: 7, formula: '1d20' };
+  assert.equal(S.buildRerollChatOptions(actor([gated]), 'survival', roll, {}).length, 0, 'unapproved context flag: no offered reroll');
+  assert.equal(S.buildRerollChatOptions(actor([gated]), 'survival', roll, { flags: ['someUnapprovedFlag'] }).length, 1, 'unapproved flag supplied by the caller: reroll offered normally');
+  const mixed = { name: 'Mixed Reroll', system: { abilityMeta: { skillRerolls: [{ id: 'mixed', skillKey: 'survival', outcome: 'keepSecond', requiresContextFlags: ['nativeEnvironment', 'someUnapprovedFlag'] }] } } };
+  assert.equal(S.buildRerollChatOptions(actor([mixed]), 'survival', roll, {}).length, 0, 'one unapproved flag among declarable ones: still hard-gated');
+}
+
 console.log('Skill reroll family source fidelity OK');
