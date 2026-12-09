@@ -29827,7 +29827,7 @@
     "foundryTestsRequired": [
      "Deception > Deceptive Appearance roll in a live world"
     ],
-    "nextAction": "rush-penalty clause (-2 instead of -10) has no skill contract field; candidate for the skill-use batch",
+    "nextAction": "WS1-A8: description corrected to the certified shape (tests/master-of-disguise.test.mjs). Open: (1) the +5 reaches only the registered Deceptive Appearance use; no Forged Document skill use exists, so a forgery check needs a declared-context input on the Deception roll (interface need recorded in the gaps doc); (2) the -2 rush clause replaces a -10 the engine never applies, so it is table-resolved and not yet certified as manual.",
     "problems": []
    },
    "certification": {
@@ -29846,7 +29846,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "master-of-disguise.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

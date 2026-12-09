@@ -38556,7 +38556,7 @@
       "prerequisites": "Trained in Deception, Charisma 13",
       "prerequisite": "Trained in Deception, Charisma 13",
       "prerequisitesText": "Trained in Deception, Charisma 13",
-      "benefit": "You gain a +5 insight bonus to your Deception check when creating a Deceptive Appearance. In addition, you can rush the process by taking a -2 penalty to the Deception check.",
+      "benefit": "You gain a +5 insight bonus to your Deception check when creating a deceptive appearance or a forged document. In addition, you can rush the process by taking a penalty of -2 to the Deception check. Normal: When you rush the creation of a deceptive appearance or forged document, you take a -10 penalty to your Deception check.",
       "effect": "You gain a +5 insight bonus to your\nDeception\ncheck when creating a\nDeceptive Appearance\n. In addition, you can rush the process by taking a -2 penalty to the\nDeception\ncheck.",
       "normalText": "When you rush the creation of a Deceptive Appearance, you take a -10 penalty to your Deception check.",
       "special": "",

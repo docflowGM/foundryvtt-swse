@@ -965,7 +965,7 @@
     "b531781f373c3031": {
       "name": "Master of Disguise",
       "family": "skill",
-      "nextAction": "rush-penalty clause (-2 instead of -10) has no skill contract field; candidate for the skill-use batch",
+      "nextAction": "WS1-A8: description corrected to the certified shape (tests/master-of-disguise.test.mjs). Open: (1) the +5 reaches only the registered Deceptive Appearance use; no Forged Document skill use exists, so a forgery check needs a declared-context input on the Deception roll (interface need recorded in the gaps doc); (2) the -2 rush clause replaces a -10 the engine never applies, so it is table-resolved and not yet certified as manual.",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "e9d1e9099a3e4ecc": {
