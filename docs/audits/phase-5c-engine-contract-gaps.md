@@ -1274,3 +1274,16 @@ inventing one would be designing the contract. Specs follow the contract the gen
   with the printed text as the workflow. Building a movement authority only for four clauses is not proposed. If the owner designates it, the
   five standards are met with the evidence already recorded (no handler reads the declarations).
 - **Status:** awaiting owner designation. The four feats stay PARTIAL meanwhile; their competence scaling is certified.
+
+## ECG-027 — Skill Force Point die upgrades have no certification contract type (feat workstream 1, 2026-12-09; nothing above changed)
+- **Feats:** Sharp Senses (Perception), Master Tracker (Survival), Nature Specialist (Knowledge [Life Sciences]), Imperceptible Liar (Deception).
+  Certified shape for each: whenever you spend a Force Point to add to that skill check, increase the die type by two steps (d6 to d10, d8 to d12).
+- **Runtime evidence (offline):** the rule `SKILL_FORCE_POINT_DIE_UPGRADE` in `abilityMeta.rules` is read by `SkillFeatResolver.getForcePointDieUpgrade`
+  (largest step applies, skill-gated). `scripts/rolls/skills.js` passes the steps to RollCore, which forwards them to the Force Point spend
+  coordinator, whose `ForcePointsService.upgradeDieSize` applies them. Test: `tests/skill-force-point-die-upgrade.test.mjs`.
+- **Why they are not counted complete:** the executable registry only certifies effects whose contract type exists in the protected feat-contract
+  validator, and it has no `skill.forcePointDie` type. A new contract type is a governance amendment for the owner.
+- **Proposed amendment (not applied):** add `skill.forcePointDie` (carrier `rules`, rule type `SKILL_FORCE_POINT_DIE_UPGRADE`, fields `skillKeys`,
+  `dieUpgradeSteps`, `requiresContext`) read from `getForcePointDieUpgrade`, then append four declarations.
+- **Status:** ENGINE_CONTRACT_GAP (certification only); the four feats stay pending review meanwhile. Live Foundry still needs a Force Point spend on a
+  Perception check to show a d10.

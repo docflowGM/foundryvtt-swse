@@ -15,8 +15,8 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 121,
-      "MISSING": 26,
+      "PENDING_REVIEW": 117,
+      "MISSING": 30,
       "NEEDS_CORRECTION": 31,
       "PARTIAL": 66,
       "BLOCKED": 27,
@@ -33,8 +33,8 @@
       "ADVISORY": 14
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 54,
-      "MISSING": 2,
+      "PENDING_REVIEW": 50,
+      "MISSING": 6,
       "PARTIAL": 27,
       "ADVISORY": 12,
       "BLOCKED": 7,
@@ -42,7 +42,7 @@
       "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 29,
+      "PARTIAL": 25,
       "IMPLEMENTED_UNVERIFIED": 89,
       "ADVISORY": 3
     },
@@ -69,7 +69,8 @@
       "ECG-021",
       "ECG-022",
       "ECG-025",
-      "ECG-026"
+      "ECG-026",
+      "ECG-027"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
@@ -8412,23 +8413,24 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-force-point-die",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-027"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
     },
     {
       "canonicalId": "7de37c473be72f87",
@@ -10988,23 +10990,24 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-force-point-die",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-027"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
     },
     {
       "canonicalId": "e85f36d48d9c6989",
@@ -12180,23 +12183,24 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-force-point-die",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-027"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
     },
     {
       "canonicalId": "8a86aa95c54f6dad",
@@ -15842,23 +15846,24 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-force-point-die",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-027"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
     },
     {
       "canonicalId": "e3b2b8360fb05d82",

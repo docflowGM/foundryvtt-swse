@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 45,
+    "ENGINE_CONTRACT_GAP": 49,
     "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 151
+    "UNREVIEWED": 147
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 34,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 74,
+    "ENGINE_CONTRACT_GAP": 78,
     "RULES_DECISION_REQUIRED": 34,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 198
+    "UNREVIEWED": 194
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
-    "BLOCKED": 83,
-    "NOT_ASSESSED": 151
+    "BLOCKED": 87,
+    "NOT_ASSESSED": 147
    },
    "rulesCoverageComplete": 53,
    "effectResolution": {
     "AUTOMATED": 36,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 46,
-    "UNRESOLVED": 189,
-    "NOT_ASSESSED": 198
+    "UNRESOLVED": 193,
+    "NOT_ASSESSED": 194
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 205,
-   "unreviewedFeats": 148,
+   "reviewedFeats": 209,
+   "unreviewedFeats": 144,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -716,7 +716,8 @@
     "ECG-021",
     "ECG-022",
     "ECG-025",
-    "ECG-026"
+    "ECG-026",
+    "ECG-027"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -22699,28 +22700,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-force-point-die",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-027"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-027"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
     "problems": []
    },
    "certification": {
@@ -22748,8 +22757,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-mechanical-matrix-current.test.mjs",
-     "feat-validator-amendment-01-contracts.test.mjs",
-     "skill-engine-cutover-stage5-parity.test.mjs"
+     "skill-engine-cutover-stage5-parity.test.mjs",
+     "skill-force-point-die-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29925,28 +29934,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-force-point-die",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-027"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-027"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
     "problems": []
    },
    "certification": {
@@ -29973,8 +29990,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-validator-amendment-01-contracts.test.mjs",
-     "skill-engine-cutover-stage5-parity.test.mjs"
+     "skill-engine-cutover-stage5-parity.test.mjs",
+     "skill-force-point-die-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -33017,28 +33034,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-force-point-die",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-027"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-027"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
     "problems": []
    },
    "certification": {
@@ -33065,8 +33090,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-validator-amendment-01-contracts.test.mjs",
-     "skill-engine-cutover-stage5-parity.test.mjs"
+     "skill-engine-cutover-stage5-parity.test.mjs",
+     "skill-force-point-die-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -41861,28 +41886,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "skill-force-point-die",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-027"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-027"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
     "problems": []
    },
    "certification": {
@@ -41909,8 +41942,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-validator-amendment-01-contracts.test.mjs",
-     "skill-engine-cutover-stage5-parity.test.mjs"
+     "skill-engine-cutover-stage5-parity.test.mjs",
+     "skill-force-point-die-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -46553,7 +46586,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-resource-family.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs",
+     "skill-force-point-die-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
