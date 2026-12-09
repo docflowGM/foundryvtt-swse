@@ -404,7 +404,8 @@ export class SkillFeatResolver {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
         const required = Array.isArray(rule.requiresContextFlags) ? rule.requiresContextFlags.map(String) : [];
         const missing = required.filter(flag => !declared.has(flag));
-        const declarable = includeUndeclared && missing.length > 0;
+        // only circumstances listed in DECLARED_REROLL_CONTEXT_TEXT are player-declarable; any other missing flag stays a hard requirement
+        const declarable = includeUndeclared && missing.length > 0 && missing.every(flag => Object.hasOwn(this.DECLARED_REROLL_CONTEXT_TEXT, flag));
         const matchContext = declarable ? { ...context, contextFlags: [...declared, ...missing] } : context;
         if (!this._ruleMatchesContext(rule, matchContext, item)) continue;
         // "a check in which you are trained" (e.g. Recall): the one training authority decides
