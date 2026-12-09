@@ -227,11 +227,6 @@ export class RageEngine {
     return Array.from(flags);
   }
 
-  static getChannelRageDefenseModifiers(actor) {
-    if (!this.isChannelingRage(actor)) return [];
-    return [{ target: "defense.will", value: 5, type: "rage", source: "Channel Rage" }];
-  }
-
   static async startRage(actor, { mode = "rage" } = {}) {
     if (!actor?.update) return null;
     const availability = this.canStartRage(actor);

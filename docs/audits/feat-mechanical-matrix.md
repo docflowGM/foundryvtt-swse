@@ -29,7 +29,7 @@ Complete (rules coverage): **52** of 353.
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 45 |
 | UNRESOLVED | 189 |
-| NOT_ASSESSED | 198 |
+| NOT_ASSESSED | 199 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -248,7 +248,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **203** of 353 (unreviewed 150); convergence effects: 473. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **204** of 353 (unreviewed 149); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -274,7 +274,7 @@ Reviewed feats: **203** of 353 (unreviewed 150); convergence effects: 473. Open 
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
 | MANUAL_RESOLUTION | 51 |
-| UNREVIEWED | 198 |
+| UNREVIEWED | 199 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -304,6 +304,7 @@ Reviewed feats: **203** of 353 (unreviewed 150); convergence effects: 473. Open 
 | Burst Fire | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:burstFire=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Burst of Speed | AUTOMATABLE_NOT_IMPLEMENTED | movement-action | movementRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | add a Burst of Speed action that spends the move action and applies -1 CT. |
 | Careful Shot | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:carefulShot=CERTIFIED_OFFLINE |  |  |  |
+| Channel Rage | UNREVIEWED | skill-rage | modifiers:defense.will=UNREVIEWED; rules:RAGE_ALTERNATE_MODE:-=UNREVIEWED |  |  | WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling. |
 | Charging Fire | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:chargingFire=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2. |
 | Cleave | MANUAL_RESOLUTION | rider-effect | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |  |  | none (manual). |
 | Collateral Damage | MANUAL_RESOLUTION | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |  |  | none (manual). |
@@ -491,7 +492,7 @@ Reviewed feats: **203** of 353 (unreviewed 150); convergence effects: 473. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 109 |
 
-Engine-contract evidence: 474 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 207 are named by any test).
+Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 208 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
@@ -616,7 +617,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Burst Fire | Core 82 | Proficient with heavy weapons, proficient with weapon used. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | strengthPenaltyIfBelow,nonVehicleAttackModifierIfStrengthBelow,nonStackingWith | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Burst of Speed | Scum and Villainy 21 | Trained in Endurance. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | movementRules | movementRules carrier (owner = its literal consumers) | action,conditionTrackCost | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: movementRules (static scan; generic dispatch unproven) |
 | Careful Shot | Core 82 | Point Blank Shot, base attack bonus +2. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Channel Rage | Galaxy of Intrigue 25 | Rage species trait. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | RageEngine rule contract | mode,target,value | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: RAGE_ALTERNATE_MODE (static scan; generic dispatch unproven) |
+| Channel Rage | Galaxy of Intrigue 25 | Rage species trait. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | modifiers, rules | ModifierEngine; RageEngine rule contract | mode,target,value | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: RAGE_ALTERNATE_MODE (static scan; generic dispatch unproven) |
 | Charging Fire | Core 82 | Base attack bonus +4. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Clawed Subspecies | Rebellion Era 31 | Quarren species. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type NATURAL_WEAPON_UNLOCK (owner = its literal consumers) | naturalWeapon,attackFamily,displayAsCondition,displayLabel,displayNote | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: NATURAL_WEAPON_UNLOCK (static scan; generic dispatch unproven) |
 | Cleave | Core 83 | Strength 13, Power Attack. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules, synergyNotes | rule type EXTRA_ATTACK (owner = its literal consumers); synergyNotes carrier (owner = its literal consumers) | trigger,attackType,sameWeapon,sameAttackBonus,limit / feat,trigger,gmManaged | CoreCombatReactionFeats.normalization | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: EXTRA_ATTACK, synergyNotes (static scan; generic dispatch unproven) |

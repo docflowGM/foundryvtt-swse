@@ -7,12 +7,12 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 27, ADVISORY 24, PARTIAL 65, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 27, PENDING_REVIEW 123.
-- Combat: VERIFIED 21, ADVISORY 14, PARTIAL 44, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 24, PENDING_REVIEW 97.
+- In scope by classification: VERIFIED 27, ADVISORY 24, PARTIAL 66, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 27, PENDING_REVIEW 122.
+- Combat: VERIFIED 21, ADVISORY 14, PARTIAL 45, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 24, PENDING_REVIEW 96.
 - Skill: VERIFIED 7, ADVISORY 11, PARTIAL 27, NEEDS_CORRECTION 1, MISSING 2, BLOCKED 7, PENDING_REVIEW 55.
 - Complete (VERIFIED + ADVISORY): 51 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 30, IMPLEMENTED_UNVERIFIED 90, ADVISORY 3.
+- PENDING_REVIEW hints: PARTIAL 29, IMPLEMENTED_UNVERIFIED 90, ADVISORY 3.
 - Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
 
 ## In-scope feats
@@ -77,6 +77,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Ascension Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Bantha Herder | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Bowcaster Marksman | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
+| Channel Rage | combat | PARTIAL | skill-rage | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | - |
 | Conditioning | combat+skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, getSkillRerollOptions | feat-m1c-skill-family.test.mjs | - |
 | Cornered | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Covert Operatives | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-010, AUD-RQ-SKL-005 |
@@ -231,7 +232,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Bad Feeling | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Bothan Will | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | - |
 | Brilliant Defense | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Channel Rage | combat | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Clawed Subspecies | combat | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Close Combat Escape | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Combat Trickery | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |

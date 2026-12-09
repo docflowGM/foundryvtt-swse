@@ -3366,6 +3366,11 @@
           "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       }
+    },
+    "14f0d916e9228368": {
+      "name": "Channel Rage",
+      "family": "skill-rage",
+      "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling."
     }
   }
 }
