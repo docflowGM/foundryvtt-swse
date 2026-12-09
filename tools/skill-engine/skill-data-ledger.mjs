@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Skill Engine hard cutover, stage 6: the skill data ledger. One traceable row for each of the 25 skills and each of the 140 Skill Use source
-// entries (138 pack records + 2 source-only), plus the registry's virtual uses, the published applications with no record (gaps), and an
+// Skill Engine hard cutover, stage 6: the skill data ledger. One traceable row for each of the 25 skills and each Skill Use source
+// entries (pack records + 2 source-only), plus the registry's virtual uses, the published applications with no record (gaps), and an
 // accounting of every application method in the unimported legacy module scripts/skills/skill-uses.js.
 //
 // Evidence: docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md (section 1A Table 4-2 matrix, P0 findings). That audit's proposed
@@ -74,23 +74,23 @@ const AUDIT = {
 const COMBAT_ADJACENT = new Set(['Feint (standard)', 'Group Feint (full-round)', 'Avoid Feint', 'Dogfight (standard)', 'Start Battle',
   'Initiative (take 10 when appropriate)', 'Start battle while piloting (use Pilot for Initiative)', 'Snipe (from hiding, standard+move)']);
 
-// Published applications with no Skill Use record. Not authored: complete values are not all verified in the repository, or the rule is a
-// situational modifier rather than a roll. Each is a data gap for the owner's backlog, never silently treated as implemented.
+// Published applications with no Skill Use record, each with the reason it is not authored. Owner direction 2026-12-09: implement
+// legitimate gaps through the existing Skill Use interfaces. Seven were added from verified master-audit values (High Jump, Fast Mount or
+// Dismount, Find a Good Score, Hot Shot, Improvised Communication, Use Communications: Hail and Secure; packIds in data/extraskilluses.json).
+// The rest stay here: a value the record needs is not verified in the repository, or the rule needs an interface the Skill Use contract
+// does not have yet. None is silently treated as implemented.
+const RIDE_REASON = 'Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.';
 export const GAPS = [
-  { application: 'High Jump', skill: 'jump', source: 'Core p.68', audit: ['P0-147'] },
-  { application: 'Jump Down', skill: 'jump', source: 'Core p.68 + errata', audit: ['P0-147'] },
-  ...['Guide with Knees', 'Stay in Saddle', 'Use Mount as Cover', 'Soft Fall', 'Leap', 'Control Mount in Battle', 'Fast Mount or Dismount']
-    .map((application) => ({ application, skill: 'ride', source: 'Core pp.72-73', audit: ['P0-146'] })),
-  { application: 'Know Direction', skill: 'survival', source: 'Core pp.73-74', audit: [] },
-  { application: 'Fly Casual', skill: 'pilot', source: 'Scum and Villainy p.20', audit: ['P0-036'] },
-  { application: 'Find a Good Score', skill: 'gatherInformation', source: 'Scum and Villainy pp.19-20', audit: ['P0-036'] },
-  { application: 'Booby Trap', skill: 'mechanics', source: 'Scum and Villainy pp.19-20', audit: ['P0-036'] },
-  { application: 'Hot Shot', skill: 'mechanics', source: 'Scum and Villainy pp.19-20', audit: ['P0-036'] },
-  { application: 'Quick Search', skill: 'perception', source: 'Scum and Villainy pp.19-20', audit: ['P0-036', 'P0-042'] },
-  { application: 'Improvised Communication', skill: 'persuasion', source: 'Force Unleashed Campaign Guide p.31', audit: ['P0-045'] },
-  { application: 'Extended Survival', skill: 'survival', source: 'Force Unleashed Campaign Guide p.31', audit: ['P0-045'] },
-  { application: 'Extreme Conditions (situational modifier)', skill: 'climb', source: 'Force Unleashed Campaign Guide p.29', audit: ['P0-046'] },
-  { application: 'Use Sensors / Use Communications', skill: 'useComputer', source: 'Starships of the Galaxy p.19', audit: ['P0-056'] }
+  { application: 'Jump Down', skill: 'jump', source: 'Core p.68 + errata', audit: ['P0-147'], reason: 'DC 15 and the margin rule are verified; the action time is not.' },
+  ...['Guide with Knees', 'Stay in Saddle', 'Use Mount as Cover', 'Soft Fall', 'Leap', 'Control Mount in Battle']
+    .map((application) => ({ application, skill: 'ride', source: 'Core pp.72-73', audit: ['P0-146'], reason: RIDE_REASON })),
+  { application: 'Know Direction', skill: 'survival', source: 'Core pp.73-74', audit: [], reason: 'DC and time are not transcribed in the verified evidence.' },
+  { application: 'Fly Casual', skill: 'pilot', source: 'Scum and Villainy p.20', audit: ['P0-036', 'P0-042'], reason: 'an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed.' },
+  { application: 'Booby Trap', skill: 'mechanics', source: 'Scum and Villainy pp.19-20', audit: ['P0-036'], reason: 'the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use).' },
+  { application: 'Quick Search', skill: 'perception', source: 'Scum and Villainy pp.19-20', audit: ['P0-036', 'P0-042'], reason: 'verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation.' },
+  { application: 'Extended Survival', skill: 'survival', source: 'Force Unleashed Campaign Guide p.31', audit: ['P0-045'], reason: 'DC 20 and the effect are verified; the setup time is not.' },
+  { application: 'Extreme Conditions (situational modifier)', skill: 'climb', source: 'Force Unleashed Campaign Guide p.29', audit: ['P0-046'], reason: 'a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check.' },
+  { application: 'Use Sensors', skill: 'useComputer', source: 'Starships of the Galaxy p.19', audit: ['P0-056'], reason: 'a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll.' }
 ];
 
 // Virtual uses the registry builds at read time (scripts/utils/extra-skill-use-registry.js). Actor-dependent feat/talent virtual uses
@@ -107,7 +107,7 @@ export const VIRTUAL_USES = [
 // Every application method of the unimported legacy module scripts/skills/skill-uses.js, and where that application now lives.
 // pack:<application> | virtual:<key> | gap:<application> | generic:<skill> (the skill's ordinary check).
 export const LEGACY_METHODS = {
-  'JumpUses.longJump': 'pack:Jump long (DC formula)', 'JumpUses.highJump': 'gap:High Jump', 'JumpUses.jumpDown': 'gap:Jump Down',
+  'JumpUses.longJump': 'pack:Jump long (DC formula)', 'JumpUses.highJump': 'pack:High Jump', 'JumpUses.jumpDown': 'gap:Jump Down',
   'KnowledgeUses.commonKnowledge': 'virtual:<knowledge>-common-knowledge', 'KnowledgeUses.expertKnowledge': 'virtual:<knowledge>-expert-knowledge',
   'KnowledgeUses.anticipateEnemyStrategy': 'virtual:knowledge-tactics-anticipate-enemy-strategy', 'KnowledgeUses.battlefieldTactics': 'virtual:knowledge-tactics-battlefield-tactics',
   'MechanicsUses.disableDevice': 'pack:Disable Device — Simple', 'MechanicsUses.handleExplosives': 'pack:Handle Explosives / Set Detonator',
@@ -117,12 +117,12 @@ export const LEGACY_METHODS = {
   'PerceptionUses.longRangeSpotter': 'pack:Long-Range Spotter (Trained Only)',
   'PersuasionUses.changeAttitude': 'pack:Persuasion (change attitude, full-round)', 'PersuasionUses.haggle': 'pack:Haggle (reduce or add 50% price)',
   'PersuasionUses.intimidate': 'pack:Intimidate to coerce (full-round)', 'PersuasionUses.bribery': 'pack:Bribery (officials)',
-  'PersuasionUses.improvisedCommunication': 'gap:Improvised Communication',
+  'PersuasionUses.improvisedCommunication': 'pack:Improvised Communication',
   'PilotUses.engageTheEnemy': 'pack:Start battle while piloting (use Pilot for Initiative)', 'PilotUses.increaseVehicleSpeed': 'pack:Increase vehicle speed (trained, swift)',
   'PilotUses.flyCasual': 'gap:Fly Casual', 'PilotUses.starshipStealth': 'unverified:Starship Stealth (no verified source in the repository; not authored)',
   'RideUses.guideWithKnees': 'gap:Guide with Knees', 'RideUses.stayInSaddle': 'gap:Stay in Saddle', 'RideUses.useMountAsCover': 'gap:Use Mount as Cover',
   'RideUses.softFall': 'gap:Soft Fall', 'RideUses.leap': 'gap:Leap', 'RideUses.controlMountInBattle': 'gap:Control Mount in Battle',
-  'RideUses.fastMountOrDismount': 'gap:Fast Mount or Dismount',
+  'RideUses.fastMountOrDismount': 'pack:Fast Mount or Dismount',
   'SurvivalUses.basicSurvival': 'pack:Basic survival (24h)', 'SurvivalUses.endureExtremeTemperatures': 'pack:Endure Extreme Temperatures (Requires Field Kit)',
   'SurvivalUses.knowDirection': 'gap:Know Direction', 'SurvivalUses.track': 'pack:Track (trained)',
   'SurvivalUses.createDefensivePosition': 'pack:Create defensive position (trained)', 'SurvivalUses.extendedSurvival': 'gap:Extended Survival',
@@ -204,7 +204,8 @@ export function buildSkillDataLedger() {
       dc: typeof sys.dc === 'number' ? { mode: 'fixed', value: sys.dc } : { mode: 'table', value: null, text: sys.dcText ?? null },
       modifiers: 'canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied',
       rerolls: 'skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)',
-      take10or20: 'table-adjudicated; no engine gate',
+      take10or20: sys.take10 === false ? 'Take 10 prohibited (enforced by takeXRule)' : sys.take20 === false ? 'Take 20 prohibited (enforced by takeXRule)'
+        : sys.skill === 'acrobatics' ? 'Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)' : 'general Take 10/20 rules (enforced by takeXRule)',
       resources: sys.restoreShieldRating ? [`restores ${sys.restoreShieldRating} shield rating`] : [],
       owningDomain: domainOf(sys),
       runtimeStatus: packKeys.has(sys.skill) ? 'reachable (Skill Uses panel of the owning skill)' : 'unreachable bucket (superseded by per-discipline virtual uses)',
@@ -267,7 +268,7 @@ export function renderMarkdown(ledger) {
     ...ledger.skillUses.map((u) => `| ${esc(u.application)} | ${u.skill} | ${u.training === 'trained-only' ? 'trained' : 'untrained ok'} | ${esc(u.timing)} | ${u.dc.mode === 'fixed' ? u.dc.value : `table: ${esc(u.dc.text)}`} | ${esc([...u.requirements, ...u.resources].join('; ') || '-')} | ${esc(u.owningDomain)} | ${u.runtimeStatus.startsWith('reachable') ? 'reachable' : 'unreachable bucket'} | ${u.audit ? `${u.audit.refs.join('/')} ${u.audit.status}: ${esc(u.audit.note)}` : '-'} |`), '',
     '## Source-only entries', '', ...ledger.sourceOnly.map((s) => `- ${s.application} — ${s.note}`), '',
     '## Virtual uses (registry, read time)', '', ...ledger.virtualUses.map((v) => `- \`${v.key}\` (${v.skill}): ${v.label}; DC ${v.dc ?? v.dcText}; ${v.trainedOnly ? 'trained-only' : 'untrained allowed'}; ${v.time}; ${v.source}`), '',
-    '## Gaps (published, no record; not authored)', '', ...ledger.gaps.map((g) => `- ${g.application} (${g.skill}; ${g.source}${g.audit.length ? `; ${g.audit.join(', ')}` : ''})`), '',
+    '## Gaps (published, no record; not authored)', '', ...ledger.gaps.map((g) => `- ${g.application} (${g.skill}; ${g.source}${g.audit.length ? `; ${g.audit.join(', ')}` : ''}): ${g.reason}`), '',
     '## Legacy `scripts/skills/skill-uses.js` accounting', '', '| Method | Now | Target | Resolved |', '|---|---|---|---|',
     ...ledger.legacyMethods.map((l) => `| ${l.method} | ${l.kind} | ${esc(l.target)} | ${l.resolved ? 'yes' : 'NO'} |`), ''
   ];

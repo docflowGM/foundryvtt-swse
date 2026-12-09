@@ -54,6 +54,66 @@ export const DOMAIN_OVERRIDES = Object.freeze({
   'Strong in the Force': ['combat', 'skill'] // Force Point die on attack rolls and skill checks
 });
 
+// Scope validation (owner direction 2026-12-09: "verify the classification ... use canonical printed benefits and certified mechanical
+// effects, not semantic tags alone"). Each feat's printed benefit is scanned for combat, skill and other-subsystem signals; every feat whose
+// benefit names another subsystem, or whose text does not show the tagged domain, was read and decided here. Feats listed below keep their
+// registry entry and every integrity check but are not mandatory Combat + Skills targets: INCIDENTAL feats only use a combat or skill event
+// as a trigger or procedure for a benefit owned by another system; OTHER_SYSTEM feats belong primarily to another system. DIRECT entries
+// record flagged feats that were read and kept mandatory.
+export const SCOPE_REVIEW = Object.freeze({
+  'Confident Success': ['INCIDENTAL', 'Force Point resource gain; a Gather Information success is only the trigger.'],
+  'Forceful Recovery': ['INCIDENTAL', 'returns an expended Force power to the Force suite; catching a second wind is only the trigger.'],
+  "Spacer's Surge": ['INCIDENTAL', 'temporary Force Point; a natural 20 on a Pilot check is only the trigger.'],
+  'Tactical Genius': ['INCIDENTAL', 'starship maneuver recovery; a natural 20 on an attack roll is only the trigger.'],
+  'Fast Swimmer': ['INCIDENTAL', 'swim speed +2 squares (movement); the printed benefit changes no check, attack or defense.'],
+  'Sure Climber': ['INCIDENTAL', 'natural climb speed (movement mode); the printed benefit changes no check, attack or defense.'],
+  'Hasty Modification': ['OTHER_SYSTEM', 'Tech Specialist trait exchange (equipment customization); the Mechanics check is the customization procedure.'],
+  'Signature Device': ['OTHER_SYSTEM', 'Tech Specialist signature item (equipment customization); Take 10 and DC 30 apply to the customization procedure.'],
+  'Tech Specialist': ['OTHER_SYSTEM', 'equipment, droid and vehicle customization traits.'],
+  'Superior Tech': ['OTHER_SYSTEM', 'advanced customization traits in place of Tech Specialist traits.'],
+  'Biotech Specialist': ['OTHER_SYSTEM', 'Yuuzhan Vong biotech customization traits.'],
+  'Starship Designer': ['OTHER_SYSTEM', 'starship design and construction procedure.'],
+  'Starship Tactics': ['OTHER_SYSTEM', 'starship maneuver suite entitlement (its own subsystem, like Force powers).'],
+  'Linguist': ['OTHER_SYSTEM', 'bonus languages.'],
+  'Instinctive Perception': ['INCIDENTAL', 'temporary Force Point; a worse Perception reroll is only the trigger.'],
+  // Flagged by the signals and read: these stay mandatory because the printed benefit itself changes a combat or skill mechanic.
+  'A Few Maneuvers': ['DIRECT', 'dodge bonus to the piloted vehicle\'s Reflex Defense; missile/torpedo miss rider.'],
+  'Acrobatic Strike': ['DIRECT', 'competence bonus on an attack after a successful tumble (Acrobatics).'],
+  'Bad Feeling': ['DIRECT', 'surprise-round action economy.'],
+  'Biotech Surgery': ['DIRECT', 'enables a Treat Injury surgery application (DC 20, -5 self-installation).'],
+  'Bowcaster Marksman': ['DIRECT', 'damage bonus on a bowcaster hit equal to the Force Point added to the attack.'],
+  'Combat Trickery': ['DIRECT', 'Deception check against Will Defense makes the target flat-footed.'],
+  'Disturbing Presence': ['DIRECT', 'Deception check to move through threatened squares without provoking.'],
+  'Droid Focus': ['DIRECT', 'skill bonuses and defense bonuses against a chosen droid degree.'],
+  'Droid Shield Mastery': ['DIRECT', 'automatic Endurance success and fewer swift actions to restore shield rating.'],
+  'Expert Briber': ['DIRECT', 'Persuasion Haggle DC change (printed-text conflict tracked separately).'],
+  'Force Sensitivity': ['DIRECT', 'Use the Force check permission and class skill.'],
+  'Friends in Low Places': ['DIRECT', 'Gather Information substitution for Knowledge (Bureaucracy) on licenses; the cost-multiplier part is outside scope.'],
+  'Gungan Weapon Master': ['DIRECT', 'Force Point die step on attack rolls with an atlatl or cesta.'],
+  'Hold Together': ['DIRECT', 'reaction that delays damage to a vehicle until the end of the round.'],
+  'Imperceptible Liar': ['DIRECT', 'Force Point die step on Deception checks.'],
+  'Instinctive Attack': ['DIRECT', 'attack reroll, keep better, when a Force Point is spent on the attack.'],
+  'Instinctive Defense': ['DIRECT', '+2 to all Defenses for a Force Point.'],
+  'Knife Trick': ['DIRECT', 'threaten with a concealed weapon; draw and make an attack of opportunity.'],
+  'Master Tracker': ['DIRECT', 'Force Point die step on Survival checks.'],
+  'Nature Specialist': ['DIRECT', 'Force Point die step on Knowledge (Life Sciences) checks.'],
+  'Rapid Assault': ['DIRECT', 'two attacks as a standard action for a Force Point.'],
+  'Risk Taker': ['DIRECT', 'Climb fall threshold and Jump distance after a failed Jump.'],
+  'Scavenger': ['DIRECT', 'enables a Perception scavenging application.'],
+  'Sharp Senses': ['DIRECT', 'Force Point die step on Perception checks.'],
+  'Strong in the Force': ['DIRECT', 'Force Point die on attack rolls, skill checks and ability checks.'],
+  'Trample': ['DIRECT', 'mount attack during a Mounted Charge against each enemy charged through.'],
+  'Turn and Burn': ['DIRECT', 'Withdraw movement and threatened-square rider.']
+});
+
+const SKILL_NAMES = 'Acrobatics|Climb|Deception|Endurance|Gather Information|Initiative|Jump|Knowledge|Mechanics|Perception|Persuasion|Pilot|Ride|Stealth|Survival|Swim|Treat Injury|Use Computer|Use the Force';
+const BENEFIT_SKILL = new RegExp(`\\b(${SKILL_NAMES})\\b|\\bskills?\\b|Take 10|Take 20|\\btrained\\b|class skill|Intimidate|Change Attitude|surgery|Repair Droid`, 'i');
+const BENEFIT_COMBAT = /\battack|damage|Defense\b|Defenses\b|threshold|condition track|hit points|\bHP\b|full attack|\bcharg|grapple|\bgrab|autofire|critical|\brage|second wind|proficien|weapon|armor|\bcover\b|concealment|reaction|surprise round|\baim|dodge|prone|flat-footed|unarmed|Withdraw|Bantha Rush|Cleave|mind-affecting/i;
+const BENEFIT_OTHER = /Force power|Force suite|Force talent|\blicen[cs]e|Black Market|organization|language|Tech Specialist|biotech|starship maneuver|credits|\bcost\b|follower|droid degree|Force Point/i;
+export function benefitSignals(text) {
+  return { combat: BENEFIT_COMBAT.test(text), skill: BENEFIT_SKILL.test(text), otherSystem: BENEFIT_OTHER.test(text) };
+}
+
 function domainsOf(row) {
   if (DOMAIN_OVERRIDES[row.name]) return { domains: [...DOMAIN_OVERRIDES[row.name]], basis: ['published rule shape (override)'] };
   const tags = row.semanticTags ?? [], carriers = row.packCarriers ?? [], types = (row.effects ?? []).map((e) => e.type ?? '');
@@ -110,12 +170,19 @@ export function buildInventory(matrix = JSON.parse(fs.readFileSync(MATRIX, 'utf8
   for (const row of matrix.rows) {
     const { domains, basis } = domainsOf(row);
     const c = row.convergence ?? {};
+    const behavior = (row.rulesShape ?? []).length ? row.rulesShape : [benefits.byId.get(row.canonicalId) || benefits.byName.get(row.name) || ''].filter(Boolean);
+    const signals = benefitSignals(behavior.join(' '));
+    const review = SCOPE_REVIEW[row.name];
+    const scope = !domains.length ? { tier: 'OUTSIDE_DOMAINS', basis: 'no combat or skill domain evidence' }
+      : review ? { tier: review[0], basis: `scope review: ${review[1]}` }
+        : { tier: 'DIRECT', basis: signals.combat || signals.skill ? 'printed benefit modifies combat or skill mechanics' : 'printed benefit reviewed: direct (see domain basis)' };
     const { classification, provisional } = classify(row);
     const entry = {
       canonicalId: row.canonicalId, name: row.name, source: { book: row.book ?? null, page: row.page ?? null, contentStatus: row.contentStatus ?? null },
       domains, domainBasis: basis,
       // certified rule shape where the matrix has one; otherwise the shipped benefit text, flagged as uncertified
-      publishedBehavior: (row.rulesShape ?? []).length ? row.rulesShape : [benefits.byId.get(row.canonicalId) || benefits.byName.get(row.name) || ''].filter(Boolean),
+      scope, benefitSignals: signals,
+      publishedBehavior: behavior,
       publishedBehaviorSource: (row.rulesShape ?? []).length ? 'certified rule shape (matrix)' : 'pack benefit text (no certified rule shape)',
       runtimeOwners: uniq([...(row.namedEngineConsumers ?? []), ...(row.effects ?? []).flatMap((e) => [...(e.owners ?? []), e.consumerFunction])]),
       implementation: { packCarriers: row.packCarriers ?? [], liveHookModules: row.liveHookModules ?? [], automationStatus: row.automationStatus },
@@ -125,12 +192,13 @@ export function buildInventory(matrix = JSON.parse(fs.readFileSync(MATRIX, 'utf8
       openItems: { gaps: c.gaps ?? [], rulesQuestions: c.rulesQuestions ?? [], featOpenItems: c.featOpenItems ?? [], foundryTestsRequired: (c.foundryTestsRequired ?? []).length, liveFoundryValidation: c.liveFoundryValidation ?? 'NOT_PERFORMED' },
       nextAction: c.nextAction ?? null
     };
-    (domains.length ? feats : deferred).push(entry);
+    (scope.tier === 'DIRECT' ? feats : deferred).push(entry);
   }
   const count = (list, key) => list.reduce((acc, f) => ({ ...acc, [f[key]]: (acc[f[key]] ?? 0) + 1 }), {});
   const scoped = (d) => feats.filter((f) => f.domains.includes(d));
   const totals = {
     registry: matrix.rows.length, scoped: feats.length, deferred: deferred.length,
+    deferredByTier: count(deferred.map((f) => ({ tier: f.scope.tier })), 'tier'),
     combat: scoped('combat').length, skill: scoped('skill').length, both: feats.filter((f) => f.domains.length === 2).length,
     byClassification: count(feats, 'classification'),
     combatByClassification: count(scoped('combat'), 'classification'), skillByClassification: count(scoped('skill'), 'classification'),
@@ -155,7 +223,8 @@ export function renderMarkdown(inv) {
     `Generated by \`${inv.generator}\` from \`${inv.source}\` (\`--write\`); do not edit by hand. JSON: \`data/audits/feat-scope/combat-skill-feat-inventory.json\`.`,
     'Classification is derived from the matrix\'s convergence review and rules coverage, never assigned by hand. `PENDING_REVIEW` feats have not been rules-reviewed; their hint comes from automation evidence only and is never counted as complete.', '',
     '## Totals', '',
-    `- Registry ${t.registry}: ${t.scoped} in scope (combat ${t.combat}, skill ${t.skill}, both ${t.both}); ${t.deferred} in the deferred backlog.`,
+    `- Registry ${t.registry}: ${t.scoped} mandatory in scope (combat ${t.combat}, skill ${t.skill}, both ${t.both}); ${t.deferred} in the deferred backlog (${Object.entries(t.deferredByTier).map(([k, v]) => `${k} ${v}`).join(', ')}).`,
+    '- Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.',
     `- In scope by classification: ${order.filter((k) => t.byClassification[k]).map((k) => `${k} ${t.byClassification[k]}`).join(', ')}.`,
     `- Combat: ${order.filter((k) => t.combatByClassification[k]).map((k) => `${k} ${t.combatByClassification[k]}`).join(', ')}.`,
     `- Skill: ${order.filter((k) => t.skillByClassification[k]).map((k) => `${k} ${t.skillByClassification[k]}`).join(', ')}.`,
@@ -167,8 +236,8 @@ export function renderMarkdown(inv) {
     ...order.flatMap((k) => inv.feats.filter((f) => f.classification === k).map(row)), '',
     '## Deferred backlog (outside Combat and Skills)', '',
     'Kept in the registry; still subject to every integrity and regression check. Not implemented in this scope.', '',
-    '| Feat | Classification | Published behavior |', '|---|---|---|',
-    ...inv.deferredBacklog.map((f) => `| ${esc(f.name)} | ${f.classification}${f.provisional ? ` (hint: ${f.provisional})` : ''} | ${esc(f.publishedBehavior[0] ?? '')} |`), ''
+    '| Feat | Scope | Why not mandatory | Classification | Published behavior |', '|---|---|---|---|---|',
+    ...inv.deferredBacklog.map((f) => `| ${esc(f.name)} | ${f.scope.tier} | ${esc(f.scope.basis)} | ${f.classification}${f.provisional ? ` (hint: ${f.provisional})` : ''} | ${esc(f.publishedBehavior[0] ?? '')} |`), ''
   ].join('\n');
 }
 

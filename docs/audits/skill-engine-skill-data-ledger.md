@@ -6,11 +6,11 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 ## Totals
 
 - Skills: 25 (18 Table 4-2 rows with seven Knowledge disciplines). Class-access disagreements with Table 4-2: none.
-- Skill Use source entries: 140 = 138 pack records + 2 source-only.
-- Pack records: 64 fixed DC, 74 table/opposed/variable DC; 48 trained-only; 3 in the unreachable generic Knowledge bucket.
+- Skill Use source entries: 147 = 145 pack records + 2 source-only.
+- Pack records: 65 fixed DC, 80 table/opposed/variable DC; 50 trained-only; 3 in the unreachable generic Knowledge bucket.
 - Audit findings on records: 13 corrected, 6 recorded without correction.
-- Virtual uses: 17. Published applications with no record (gaps): 19.
-- Legacy `scripts/skills/skill-uses.js` methods: 68, all accounted for (pack 49, gap 13, virtual 4, unverified 2).
+- Virtual uses: 17. Published applications with no record (gaps): 14.
+- Legacy `scripts/skills/skill-uses.js` methods: 68, all accounted for (pack 52, gap 10, virtual 4, unverified 2).
 
 ## Skills
 
@@ -20,9 +20,9 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 | climb | str | yes | yes | Scout, Soldier | yes | 8 | 0 | Extreme Conditions (situational modifier) |
 | deception | cha | yes | no | Noble, Scoundrel | yes | 10 | 0 | - |
 | endurance | con | yes | yes | Jedi, Scout, Soldier | yes | 7 | 0 | - |
-| gatherInformation | cha | yes | no | Noble, Scoundrel | yes | 5 | 0 | Find a Good Score |
+| gatherInformation | cha | yes | no | Noble, Scoundrel | yes | 6 | 0 | - |
 | initiative | dex | yes | yes | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 3 | 0 | - |
-| jump | str | yes | yes | Jedi, Scout, Soldier | yes | 1 | 0 | High Jump, Jump Down |
+| jump | str | yes | yes | Jedi, Scout, Soldier | yes | 2 | 0 | Jump Down |
 | knowledgeBureaucracy | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
 | knowledgeGalacticLore | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
 | knowledgeLifeSciences | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
@@ -30,16 +30,16 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 | knowledgeSocialSciences | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
 | knowledgeTactics | int | yes | no | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 0 | 4 | - |
 | knowledgeTechnology | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
-| mechanics | int | no (Aid Another yes) | no | Jedi, Scoundrel, Scout, Soldier | yes | 17 | 1 | Booby Trap, Hot Shot |
+| mechanics | int | no (Aid Another yes) | no | Jedi, Scoundrel, Scout, Soldier | yes | 18 | 1 | Booby Trap |
 | perception | wis | yes | no | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 9 | 0 | Quick Search |
-| persuasion | cha | yes | no | Noble, Scoundrel | yes | 4 | 0 | Improvised Communication |
+| persuasion | cha | yes | no | Noble, Scoundrel | yes | 5 | 0 | - |
 | pilot | dex | yes | no | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 4 | 0 | Fly Casual |
-| ride | dex | yes | yes | Noble, Scout | yes | 0 | 0 | Guide with Knees, Stay in Saddle, Use Mount as Cover, Soft Fall, Leap, Control Mount in Battle, Fast Mount or Dismount |
+| ride | dex | yes | yes | Noble, Scout | yes | 1 | 0 | Guide with Knees, Stay in Saddle, Use Mount as Cover, Soft Fall, Leap, Control Mount in Battle |
 | stealth | dex | yes | yes | Scoundrel, Scout | yes | 8 | 0 | - |
 | survival | wis | yes | no | Scout | yes | 4 | 0 | Know Direction, Extended Survival |
 | swim | str | yes | yes | Scout, Soldier | yes | 1 | 0 | - |
 | treatInjury | wis | yes | no | Noble, Soldier | yes | 8 | 0 | - |
-| useComputer | int | yes | no | Noble, Scoundrel, Soldier | yes | 18 | 0 | Use Sensors / Use Communications |
+| useComputer | int | yes | no | Noble, Scoundrel, Soldier | yes | 20 | 0 | Use Sensors |
 | useTheForce | cha | feat-gated | no | Jedi | yes | 16 | 0 | - |
 
 ## Skill Uses (pack records)
@@ -186,6 +186,13 @@ Common to every row: modifiers are the canonical skill total (ModifierEngine typ
 | Treat Disease (trained, medical kit, 8 hours) | treatInjury | trained | 8 hours | table: Disease DC | as named: trained, medical kit, 8 hours | skill check; outcome resolved at the table | reachable | - |
 | Treat Poison (trained, medical kit) | treatInjury | trained | full-round | table: Poison DC | as named: trained, medical kit | skill check; outcome resolved at the table | reachable | - |
 | Treat Radiation (trained, medical kit, 8 hours) | treatInjury | trained | 8 hours | table: Radiation DC | as named: trained, medical kit, 8 hours | skill check; outcome resolved at the table | reachable | - |
+| High Jump | jump | untrained ok | part of movement | table: height in meters × 12 with a running start (double without one; half with a suitable pole) | - | skill check; outcome resolved at the table | reachable | - |
+| Fast Mount or Dismount | ride | untrained ok | swift action on success (otherwise the normal move action) | 20 | - | skill check; outcome resolved at the table | reachable | - |
+| Find a Good Score | gatherInformation | trained | 1 hour | table: 10 + character level | - | skill check; outcome resolved at the table | reachable | - |
+| Hot Shot | mechanics | trained | 1 hour | table: 20, +5 per weapon size category above Tiny | - | skill check; outcome resolved at the table | reachable | - |
+| Improvised Communication | persuasion | untrained ok | move action | table: 20 − the target's Intelligence modifier (−5 with prearranged signals) | - | skill check; outcome resolved at the table | reachable | - |
+| Use Communications: Hail | useComputer | untrained ok | swift action | table: 5 (0 with shared IFF encryption) | - | skill check; outcome resolved at the table | reachable | - |
+| Use Communications: Secure | useComputer | untrained ok | move action | table: opposed: both operators check; the higher result is the DC to intercept | - | skill check; outcome resolved at the table | reachable | - |
 
 ## Source-only entries
 
@@ -214,32 +221,27 @@ Common to every row: modifiers are the canonical skill total (ModifierEngine typ
 
 ## Gaps (published, no record; not authored)
 
-- High Jump (jump; Core p.68; P0-147)
-- Jump Down (jump; Core p.68 + errata; P0-147)
-- Guide with Knees (ride; Core pp.72-73; P0-146)
-- Stay in Saddle (ride; Core pp.72-73; P0-146)
-- Use Mount as Cover (ride; Core pp.72-73; P0-146)
-- Soft Fall (ride; Core pp.72-73; P0-146)
-- Leap (ride; Core pp.72-73; P0-146)
-- Control Mount in Battle (ride; Core pp.72-73; P0-146)
-- Fast Mount or Dismount (ride; Core pp.72-73; P0-146)
-- Know Direction (survival; Core pp.73-74)
-- Fly Casual (pilot; Scum and Villainy p.20; P0-036)
-- Find a Good Score (gatherInformation; Scum and Villainy pp.19-20; P0-036)
-- Booby Trap (mechanics; Scum and Villainy pp.19-20; P0-036)
-- Hot Shot (mechanics; Scum and Villainy pp.19-20; P0-036)
-- Quick Search (perception; Scum and Villainy pp.19-20; P0-036, P0-042)
-- Improvised Communication (persuasion; Force Unleashed Campaign Guide p.31; P0-045)
-- Extended Survival (survival; Force Unleashed Campaign Guide p.31; P0-045)
-- Extreme Conditions (situational modifier) (climb; Force Unleashed Campaign Guide p.29; P0-046)
-- Use Sensors / Use Communications (useComputer; Starships of the Galaxy p.19; P0-056)
+- Jump Down (jump; Core p.68 + errata; P0-147): DC 15 and the margin rule are verified; the action time is not.
+- Guide with Knees (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Stay in Saddle (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Use Mount as Cover (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Soft Fall (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Leap (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Control Mount in Battle (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Know Direction (survival; Core pp.73-74): DC and time are not transcribed in the verified evidence.
+- Fly Casual (pilot; Scum and Villainy p.20; P0-036, P0-042): an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed.
+- Booby Trap (mechanics; Scum and Villainy pp.19-20; P0-036): the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use).
+- Quick Search (perception; Scum and Villainy pp.19-20; P0-036, P0-042): verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation.
+- Extended Survival (survival; Force Unleashed Campaign Guide p.31; P0-045): DC 20 and the effect are verified; the setup time is not.
+- Extreme Conditions (situational modifier) (climb; Force Unleashed Campaign Guide p.29; P0-046): a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check.
+- Use Sensors (useComputer; Starships of the Galaxy p.19; P0-056): a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll.
 
 ## Legacy `scripts/skills/skill-uses.js` accounting
 
 | Method | Now | Target | Resolved |
 |---|---|---|---|
 | JumpUses.longJump | pack | Jump long (DC formula) | yes |
-| JumpUses.highJump | gap | High Jump | yes |
+| JumpUses.highJump | pack | High Jump | yes |
 | JumpUses.jumpDown | gap | Jump Down | yes |
 | KnowledgeUses.commonKnowledge | virtual | <knowledge>-common-knowledge | yes |
 | KnowledgeUses.expertKnowledge | virtual | <knowledge>-expert-knowledge | yes |
@@ -260,7 +262,7 @@ Common to every row: modifiers are the canonical skill total (ModifierEngine typ
 | PersuasionUses.haggle | pack | Haggle (reduce or add 50% price) | yes |
 | PersuasionUses.intimidate | pack | Intimidate to coerce (full-round) | yes |
 | PersuasionUses.bribery | pack | Bribery (officials) | yes |
-| PersuasionUses.improvisedCommunication | gap | Improvised Communication | yes |
+| PersuasionUses.improvisedCommunication | pack | Improvised Communication | yes |
 | PilotUses.engageTheEnemy | pack | Start battle while piloting (use Pilot for Initiative) | yes |
 | PilotUses.increaseVehicleSpeed | pack | Increase vehicle speed (trained, swift) | yes |
 | PilotUses.flyCasual | gap | Fly Casual | yes |
@@ -271,7 +273,7 @@ Common to every row: modifiers are the canonical skill total (ModifierEngine typ
 | RideUses.softFall | gap | Soft Fall | yes |
 | RideUses.leap | gap | Leap | yes |
 | RideUses.controlMountInBattle | gap | Control Mount in Battle | yes |
-| RideUses.fastMountOrDismount | gap | Fast Mount or Dismount | yes |
+| RideUses.fastMountOrDismount | pack | Fast Mount or Dismount | yes |
 | SurvivalUses.basicSurvival | pack | Basic survival (24h) | yes |
 | SurvivalUses.endureExtremeTemperatures | pack | Endure Extreme Temperatures (Requires Field Kit) | yes |
 | SurvivalUses.knowDirection | gap | Know Direction | yes |

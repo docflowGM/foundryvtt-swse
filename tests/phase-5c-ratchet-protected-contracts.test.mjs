@@ -11,7 +11,22 @@ const manifest = L.loadManifest();
 assert.equal(manifest.schema, 'phase-5c-protected-combat-contracts/1');
 assert.match(manifest.baselineCommit, /^[0-9a-f]{40}$/, 'baseline is a fixed commit, not a moving ref');
 assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest globs equal the checker globs');
-assert.deepEqual(manifest.exceptions, [], 'no exceptions at introduction; an exception is owner-approved, never self-granted');
+// Exceptions: none at introduction; certification amendment P5C-RATCHET-AMEND-01 (owner authorization 2026-12-09, recorded in
+// docs/audits/phase-5c-immutable-combat-contract-ratchet.md) admits the Skill Engine cutover and main-branch protected changes, each
+// by exact content. Every exception must be complete, documented, protected, and still needed (a stale exception would silently widen).
+const ratchetDoc = fs.readFileSync(path.join(L.ROOT, 'docs/audits/phase-5c-immutable-combat-contract-ratchet.md'), 'utf8');
+const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01'];
+assert.equal(new Set(manifest.exceptions.map((e) => e.path)).size, manifest.exceptions.length, 'one exception per path');
+for (const e of manifest.exceptions) {
+  assert.ok(APPROVED_AMENDMENTS.includes(e.approvalRef), `${e.path}: exception cites an owner-approved amendment`);
+  assert.ok(e.approvedBy && /project owner/.test(e.approvedBy), `${e.path}: approvedBy names the project owner`);
+  assert.ok(typeof e.reason === 'string' && e.reason.length > 20, `${e.path}: the change is justified`);
+  assert.ok(e.sha256 === null || /^[0-9a-f]{64}$/.test(e.sha256), `${e.path}: exact content hash (null only for an approved removal)`);
+  assert.ok(e.path in manifest.protectedFiles, `${e.path}: exceptions cover baseline-protected files only`);
+  assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
+  assert.ok(ratchetDoc.includes(`\`${e.path}\``), `${e.path}: listed in the amendment record`);
+}
+for (const ref of APPROVED_AMENDMENTS) assert.ok(ratchetDoc.includes(`## Certification amendment ${ref}`), `${ref} is recorded`);
 for (const f of ['data/audits/phase-5c-ratchet/protected-combat-contracts.json', 'data/audits/phase-5c-ratchet/combat-invariant-goldens.json',
   'tools/phase-5c-ratchet/protected-contracts.mjs', 'tools/phase-5c-ratchet/feat-contract-validator.mjs',
   'tests/helpers/phase-5c-combat-invariants.mjs', 'tests/phase-5c-ratchet-protected-contracts.test.mjs', 'tests/phase-5c-ratchet-feat-contracts.test.mjs',
@@ -63,10 +78,15 @@ assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/ok.js', 'if (CombatOp
 
 // Exceptions: only an exact-content, approval-referenced exception excuses a protected change.
 const edited = new Map(tree); edited.set(RES, Buffer.from('changed'));
-const withEx = (ex) => L.compareToManifest({ ...manifest, exceptions: [ex] }, edited).map((v) => v.kind);
+const withEx = (ex) => L.compareToManifest({ ...manifest, exceptions: [...manifest.exceptions, ex] }, edited).map((v) => v.kind);
 assert.deepEqual(withEx({ path: RES, sha256: L.sha256('changed') }), ['PROTECTED_FILE_MODIFIED'], 'an exception without approval reference does not excuse');
 assert.deepEqual(withEx({ path: RES, sha256: L.sha256('other'), approvalRef: 'X', approvedBy: 'owner' }), ['PROTECTED_FILE_MODIFIED'], 'an exception for different content does not excuse');
 assert.deepEqual(withEx({ path: RES, sha256: L.sha256('changed'), approvalRef: 'ENGINE-GAP-1', approvedBy: 'project owner' }), [], 'an exact approved exception excuses');
+// An amended (excepted) file is still guarded: any further edit to it, or restoring a removed one, is detected.
+for (const e of manifest.exceptions) {
+  const kinds = mutate((t) => (e.sha256 === null ? t.set(e.path, 'restored') : t.set(e.path, Buffer.concat([t.get(e.path), Buffer.from('\n// drift\n')]))));
+  assert.ok(kinds.length > 0, `${e.path}: a change beyond the amended content is detected`);
+}
 
 // The certified-executable registry is append-only (it grows with certifying corrections; nothing is withdrawn).
 assert.ok(!manifest.governanceFiles.includes(L.REGISTRY_PATH), 'registry entries are added with the certifying correction');

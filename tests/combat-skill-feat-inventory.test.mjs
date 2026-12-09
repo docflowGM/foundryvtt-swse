@@ -2,7 +2,7 @@
 // current, partitions the registry exactly, pins the derivation of every classification, and keeps the deferred backlog intact in the registry.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildInventory, renderMarkdown, classify, DOMAIN_OVERRIDES } from '../tools/feat-scope/combat-skill-feat-inventory.mjs';
+import { buildInventory, renderMarkdown, classify, DOMAIN_OVERRIDES, SCOPE_REVIEW, benefitSignals } from '../tools/feat-scope/combat-skill-feat-inventory.mjs';
 
 const root = new URL('../', import.meta.url);
 const matrix = JSON.parse(fs.readFileSync(new URL('data/audits/architecture-census/implementation/feat-mechanical-matrix.json', root), 'utf8'));
@@ -24,9 +24,31 @@ ok('inventory JSON and markdown are current');
   assert.deepEqual(new Set(ids), new Set(matrix.rows.map((r) => r.canonicalId)));
   assert.equal(inv.totals.scoped + inv.totals.deferred, 353);
   for (const f of inv.feats) assert.ok(f.domains.length >= 1 && f.domains.every((d) => d === 'combat' || d === 'skill'), f.name);
-  for (const f of inv.deferredBacklog) assert.deepEqual(f.domains, [], f.name);
+  for (const f of inv.deferredBacklog) {
+    if (f.scope.tier === 'OUTSIDE_DOMAINS') assert.deepEqual(f.domains, [], f.name);
+    else assert.ok(['INCIDENTAL', 'OTHER_SYSTEM'].includes(f.scope.tier) && SCOPE_REVIEW[f.name]?.[0] === f.scope.tier, `${f.name}: deferral is a recorded scope decision`);
+  }
+  for (const f of inv.feats) assert.equal(f.scope.tier, 'DIRECT', f.name);
   for (const name of Object.keys(DOMAIN_OVERRIDES)) assert.ok(matrix.rows.some((r) => r.name === name), `override names a real feat: ${name}`);
   ok(`registry partitioned: ${inv.totals.scoped} in scope (combat ${inv.totals.combat}, skill ${inv.totals.skill}, both ${inv.totals.both}) + ${inv.totals.deferred} deferred`);
+}
+
+// 2b. Scope validated against the printed benefit (owner direction 2026-12-09), not tags alone: every feat whose benefit names another
+// subsystem, or does not show its tagged domain, carries a recorded scope decision; every recorded decision names a real, domain-tagged feat.
+{
+  for (const f of [...inv.feats, ...inv.deferredBacklog].filter((x) => x.domains.length)) {
+    const sig = benefitSignals(f.publishedBehavior.join(' '));
+    assert.deepEqual(f.benefitSignals, sig, f.name);
+    const flagged = sig.otherSystem || (!sig.combat && !sig.skill) || (f.domains.includes('combat') && !sig.combat) || (f.domains.includes('skill') && !sig.skill);
+    if (flagged) assert.ok(SCOPE_REVIEW[f.name], `${f.name}: flagged by its printed benefit; record a scope decision`);
+  }
+  for (const [name, [tier, reason]] of Object.entries(SCOPE_REVIEW)) {
+    const f = [...inv.feats, ...inv.deferredBacklog].find((x) => x.name === name);
+    assert.ok(f && f.domains.length, `scope review names a domain-tagged feat: ${name}`);
+    assert.ok(['DIRECT', 'INCIDENTAL', 'OTHER_SYSTEM'].includes(tier) && reason.length > 10, name);
+    assert.equal(f.scope.tier, tier, name);
+  }
+  ok(`scope validated: ${inv.totals.scoped} mandatory; deferred ${JSON.stringify(inv.totals.deferredByTier)}`);
 }
 
 // 3. Traceability: identity, published behavior and classification on every scoped feat

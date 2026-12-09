@@ -56,3 +56,14 @@ skills) was ruled on 2026-12-09; its live check is item E1 below.
 | # | Check | Expected | Result |
 |---|---|---|---|
 | E1 | Create a level-1 Jedi in chargen, open the skill training step | Jump and Mechanics are offered as class skills, and neither is trained until chosen | NOT RUN |
+
+## F. Skill Use parity and Take 10/20 enforcement (Stage 6b)
+
+| # | Check | Expected | Result |
+|---|---|---|---|
+| F1 | Roll Acrobatics with Take 10, then Take 20 | Both are refused with a reason; a normal roll works | NOT RUN |
+| F2 | Roll "Climb at full speed (accelerated)" with Take 20; then with Take 10 | Take 20 is refused; Take 10 is allowed | NOT RUN |
+| F3 | Roll "Increase vehicle speed (trained, swift)" with Take 10 | Refused with a reason | NOT RUN |
+| F4 | Skill Uses panel: Jump, Ride, Gather Information, Mechanics, Persuasion, Use Computer | High Jump, Fast Mount or Dismount, Find a Good Score, Hot Shot, Improvised Communication, Use Communications: Hail and Secure appear in the existing panel, with their printed DC or DC text | NOT RUN |
+| F5 | Roll Find a Good Score and Hot Shot untrained | Refused as trained-only | NOT RUN |
+| F6 | Roll Fast Mount or Dismount | Chat card verdict uses DC 20; variable-DC uses show no false verdict | NOT RUN |

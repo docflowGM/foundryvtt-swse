@@ -55,7 +55,134 @@
     "scripts/engine/species/rage-engine.js": "Species Rage resource authority (not a combat calculation contract). The owner directed Extra Rage deduplication \"through its existing Rage authority\"; listed here so moving it into the protected set is an explicit owner choice.",
     "scripts/engine/feat/**, scripts/engine/feats/**": "Feat-side modules (name-keyed fallbacks, normalization hooks, feat runtime middleware). Feat-owned; still bound by the frozen registration and patch lists below."
   },
-  "exceptions": [],
+  "exceptions": [
+    {
+      "path": "scripts/actors/derived/derived-calculator.js",
+      "sha256": "04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Skill Engine cutover 1b+2 (34b7aa81b): skill totals come from the one skill ledger instead of a local calculator; defenses, BAB and HP paths unchanged."
+    },
+    {
+      "path": "scripts/combat/rolls/enhanced-rolls.js",
+      "sha256": "cea3958db330f92be7a4b159bab8cc0e044262e81a505993f4a562a3742b3162",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (merged to main at 560490975, PR #1190; recertification authorized 2026-12-09)",
+      "reason": "Main (88959b13b, Command System) plus cutover 3/4a (564e5ce1d, 38b25d98d): SWSERoll.rollSkill delegates to the canonical skill check and permission gate; the duplicate training check and skill math were removed."
+    },
+    {
+      "path": "scripts/combat/systems/grappling-system.js",
+      "sha256": "0176afde37e51f5e0fbf156fa2bda41380e08cefdad46f90453ed6b74032cf8e",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 4a/4 (38b25d98d, 2ae2c96e2): opposed grapple checks use the canonical skill check, and rerolls resolve before the grapple consumer reads the result."
+    },
+    {
+      "path": "scripts/combat/utils/combat-actions-mapper.js",
+      "sha256": "57da76a9a5c6e43ceedad749d052277812e14fba1dc6d881a396a1caf7c82642",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Stage 6 (da9712544): forwards dcText so table-DC Skill Uses do not show a false fixed DC."
+    },
+    {
+      "path": "scripts/engine/combat/combat-executor.js",
+      "sha256": "9015b2e7c864f0ff3abccc0cc3c56049e2736dce4cebe26a803f80630567e3ca",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (merged to main at 560490975, PR #1190; recertification authorized 2026-12-09)",
+      "reason": "Main (d90ad30fa, Command System/Dice Console): /swse initiative launcher over the canonical workflow. Not changed on this branch."
+    },
+    {
+      "path": "scripts/engine/combat/combat-roll-math.js",
+      "sha256": "25ac32ede88795e46834b38d0c11fdc4e5acb143cfa0c5045d10403c62dee86b",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change."
+    },
+    {
+      "path": "scripts/engine/combat/damage-packet-builder.js",
+      "sha256": "d7a0abe9b768bb80253133fd60193e27eaece002fedd6f8dcf1bb6b887c2f56b",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 5a (d235206d7): area-attack cover damage negation moved unchanged from the retired skill-feat-runtime-patches.js into its only consumer."
+    },
+    {
+      "path": "scripts/engine/combat/fire-state-store.js",
+      "sha256": "1729a50fd29219f33ac93071462a30731fed16ccc970b93814c33a679abbe257",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 4a/4: weapon-mount check uses the canonical skill check (rollSkill / rollSkillWithConfig) and names its result consumer."
+    },
+    {
+      "path": "scripts/engine/combat/reactions/reaction-registry.js",
+      "sha256": "5c945595b5d5d08ef97542b90642c087aea7f6d40676d57822305db488d61ae7",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 4a/4: reaction skill checks use the canonical skill check; rerolls resolve before the reaction consumes the result."
+    },
+    {
+      "path": "scripts/engine/combat/sith-lord-temptation-service.js",
+      "sha256": "fe5a4dd7cfa1f3b9c422eef9dbb3911000bc5d907b17d3eb238146cbff0c3379",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 4 (2ae2c96e2): names its result consumer so rerolls resolve first."
+    },
+    {
+      "path": "scripts/engine/combat/subsystems/vehicle/index.js",
+      "sha256": null,
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (merged to main at 560490975, PR #1190; recertification authorized 2026-12-09)",
+      "reason": "Main (1cf96ed1c, D-13(A)): verified-dead barrel retired. Not changed on this branch."
+    },
+    {
+      "path": "scripts/engine/effects/modifiers/ModifierEngine.js",
+      "sha256": "675f1bd64bc730d6a2d0cedb579a8e27b44aaae17408614020916b6750684fe8",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 1b+2 (34b7aa81b): skill modifiers aggregate through the skill ledger with the shared stacking authority."
+    },
+    {
+      "path": "scripts/engine/effects/modifiers/ModifierTypes.js",
+      "sha256": "f6d3ddab60a77455a2457e8ac58bd080ed300a386dc0cf76a24106de252101b1",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 1a (787d31857): circumstance stacking per Core p.241 (same circumstance counts once; different circumstances from one source stack), AUD-RQ-SKL-004."
+    },
+    {
+      "path": "scripts/engine/effects/modifiers/ModifierUtils.js",
+      "sha256": "64b0c00b3f089c77d47f29c69b9987b13a4b0b590d812e8425663fb2832657ae",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 1a (787d31857): the same Core p.241 stacking in the shared modifier utilities."
+    },
+    {
+      "path": "scripts/rolls/roll-config.js",
+      "sha256": "9d48ebe28192ce21f87c61cda33367d6ccb257320ad05a4e8d5943d62d76f2f6",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 1b+2 (34b7aa81b): Use the Force skill checks may Take 10 but never Take 20 (AUD-RQ-SKL-001, Core pp.60/77), mirroring the permission gate."
+    },
+    {
+      "path": "scripts/rolls/skills-reference.js",
+      "sha256": null,
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Stage 5b (7bea3803c): unimported dormant reference module retired."
+    },
+    {
+      "path": "scripts/rolls/skills.js",
+      "sha256": "1ebc8b0a8bc8cff22d6c786f41a3224b493f08a724fc88da6d245000530aaba5",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (merged to main at 560490975, PR #1190; recertification authorized 2026-12-09)",
+      "reason": "Main (699d62436, Command System) plus cutover 3-6: the one canonical skill check (ledger total, permission gate, final result after rerolls, FP die upgrades, Master Saboteur reroll, Aid Another context)."
+    },
+    {
+      "path": "scripts/ui/chat/chat-interaction-bridge.js",
+      "sha256": "76b83633bd72be6e6250f0b40201814718fad5c7d7d81b3e972d1a78bb07cf9e",
+      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
+      "reason": "Cutover 3 (e2c284b0a): the species reroll chat button is retired; species rerolls run inside the canonical skill check before the result is final."
+    }
+  ],
   "middlewareRegistrations": [
     "scripts/engine/feats/combat-feat-damage-runtime-patches.js::registerAttackModifierMiddleware::combat-feat-damage",
     "scripts/engine/feats/core-attack-option-runtime-patches.js::registerAttackModifierMiddleware::core-attack-option",

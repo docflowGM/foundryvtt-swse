@@ -24,9 +24,9 @@ const bySource = new Map(source.map((e) => [e.application, e]));
   const packText = fs.readFileSync(new URL('packs/extraskilluses.db', root), 'utf8');
   const result = reconcileExtraSkillUses({ packText, source });
   assert.equal(result.text, packText, 'run tools/skill-engine/reconcile-extra-skill-uses.mjs --write');
-  assert.equal(result.records, 138);
+  assert.equal(result.records, 145, '138 reconciled records + 7 published applications added 2026-12-09');
   assert.deepEqual(result.sourceOnly, ['Situational modifiers', 'Saber Lock (Requires Block Talent)']);
-  ok('extraskilluses pack reconciled with data/extraskilluses.json (138 records; 2 source-only entries recorded)');
+  ok('extraskilluses pack reconciled with data/extraskilluses.json (145 records; 2 source-only entries recorded)');
 }
 
 // 2. Field rules: a number is a fixed DC; any other wording has no fixed DC and is carried verbatim
@@ -40,7 +40,7 @@ const bySource = new Map(source.map((e) => [e.application, e]));
     else { assert.equal(doc.system.dc, null, doc.name); assert.equal(doc.system.dcText, String(src.DC).trim(), doc.name); }
     assert.equal(doc.system.time, src.time, `${doc.name}: source action time`);
   }
-  assert.equal(pack.filter((d) => d.system.dc != null).length, 64);
+  assert.equal(pack.filter((d) => d.system.dc != null).length, 65, '64 + Fast Mount or Dismount (DC 20), added 2026-12-09');
   ok('every record: fixed DC only where the source states one number; source DC wording and action time verbatim');
 }
 
@@ -220,7 +220,7 @@ const checkDc = (use) => SkillUseFilter._parseDc(use.dc ?? use.DC ?? use.system?
   assert.equal(fs.readFileSync(new URL('data/audits/skill-engine/skill-data-ledger.json', root), 'utf8'), JSON.stringify(ledger, null, 2) + '\n', 'run tools/skill-engine/skill-data-ledger.mjs --write');
   assert.equal(fs.readFileSync(new URL('docs/audits/skill-engine-skill-data-ledger.md', root), 'utf8'), renderMarkdown(ledger));
   const t = ledger.totals;
-  assert.equal(t.skills, 25); assert.equal(t.skillUseSourceEntries, 140); assert.equal(t.packRecords + t.sourceOnly, 140);
+  assert.equal(t.skills, 25); assert.equal(t.skillUseSourceEntries, 147); assert.equal(t.packRecords + t.sourceOnly, 147);
   assert.equal(t.legacyMethods, 68); assert.equal(t.legacyResolved, 68, 'every skill-uses.js application is accounted for');
   assert.deepEqual(t.classAccessDisagreements, [], 'packs/classes.db matches Table 4-2 with the October 2008 errata (owner ruling SKL-CUT-RD-004)');
   const { CANONICAL_SKILL_DEFS } = await import('../scripts/utils/skill-normalization.js');
@@ -232,7 +232,7 @@ const checkDc = (use) => SkillUseFilter._parseDc(use.dc ?? use.DC ?? use.system?
     if (typeof ref.untrained === 'boolean') assert.equal(CANONICAL_SKILL_DEFS[k].untrained, ref.untrained, `${k} untrained`);
     assert.equal(ACP_AFFECTED_SKILLS.includes(k), ref.acp, `${k} ACP`);
   }
-  ok(`skill data ledger current: 25 skills, 140 Skill Use entries, ${t.virtualUses} virtual uses, ${t.gaps} gaps, 68/68 legacy methods accounted for`);
+  ok(`skill data ledger current: 25 skills, 147 Skill Use entries, ${t.virtualUses} virtual uses, ${t.gaps} gaps, 68/68 legacy methods accounted for`);
 }
 
 console.log(`skill engine cutover stage 6 skill uses: ${checks} checks passed`);

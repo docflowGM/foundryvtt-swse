@@ -39,7 +39,8 @@
     "application": "Climb at full speed (accelerated)",
     "DC": "+5",
     "time": "full-round",
-    "effect": "Add +5 DC to climb at full speed"
+    "effect": "Add +5 DC to climb at full speed",
+    "take20": false
   },
   {
     "application": "Catch self when falling",
@@ -307,7 +308,8 @@
     "DC": 20,
     "time": "swift",
     "effect": "Increase speed by +1 sq for next turn; every +5 over DC adds another +1",
-    "trainedOnly": true
+    "trainedOnly": true,
+    "take10": false
   },
   {
     "application": "Avoid collision (reaction)",
@@ -895,5 +897,87 @@
     "DC": "observer/GM adjudicated",
     "time": "as part of concealing/using device",
     "effect": "Hide the presence of a concealed communications device such as an Earbud Comlink."
+  },
+  {
+    "packId": "76649b601d964814",
+    "application": "High Jump",
+    "skill": "jump",
+    "trainedOnly": false,
+    "DC": "height in meters × 12 with a running start (double without one; half with a suitable pole)",
+    "time": "part of movement",
+    "effect": "Jump vertically; the height jumped counts against your movement.",
+    "sourcebook": "Saga Edition Core Rulebook",
+    "page": 68
+  },
+  {
+    "packId": "c4332ca91ef5101c",
+    "application": "Fast Mount or Dismount",
+    "skill": "ride",
+    "skillLabel": "Ride",
+    "trainedOnly": false,
+    "DC": 20,
+    "time": "swift action on success (otherwise the normal move action)",
+    "actionType": "swift",
+    "effect": "Mount or dismount as a swift action; on a failed check it takes the normal move action.",
+    "sourcebook": "Saga Edition Core Rulebook",
+    "page": 72
+  },
+  {
+    "packId": "79356343fdad8c19",
+    "application": "Find a Good Score",
+    "skill": "gatherInformation",
+    "trainedOnly": true,
+    "DC": "10 + character level",
+    "time": "1 hour",
+    "effect": "Locate profitable work. The result tier sets compensation and availability (resolved at the table).",
+    "sourcebook": "Scum and Villainy",
+    "page": 19
+  },
+  {
+    "packId": "9e38db933b381e23",
+    "application": "Hot Shot",
+    "skill": "mechanics",
+    "trainedOnly": true,
+    "DC": "20, +5 per weapon size category above Tiny",
+    "time": "1 hour",
+    "effect": "Requires a tool kit. Boosts an energy weapon (+3 damage) with mishap and explosion risks. The weapon effect is resolved at the table; Foundry does not apply it.",
+    "sourcebook": "Scum and Villainy",
+    "page": 20
+  },
+  {
+    "packId": "a0a57a249b584ce3",
+    "application": "Improvised Communication",
+    "skill": "persuasion",
+    "trainedOnly": false,
+    "DC": "20 − the target's Intelligence modifier (−5 with prearranged signals)",
+    "time": "move action",
+    "actionType": "move",
+    "effect": "Communicate nonverbally with a target you can see. The GM decides what can plausibly be conveyed.",
+    "sourcebook": "The Force Unleashed Campaign Guide",
+    "page": 31
+  },
+  {
+    "packId": "4b0452dcb833220d",
+    "application": "Use Communications: Hail",
+    "skill": "useComputer",
+    "trainedOnly": false,
+    "DC": "5 (0 with shared IFF encryption)",
+    "time": "swift action",
+    "actionType": "swift",
+    "effect": "Hail another vessel. A willing recipient's operator can open communications as a reaction.",
+    "sourcebook": "Starships of the Galaxy",
+    "page": 19
+  },
+  {
+    "packId": "c6b06c63db1c0f82",
+    "application": "Use Communications: Secure",
+    "skill": "useComputer",
+    "trainedOnly": false,
+    "DC": "opposed: both operators check; the higher result is the DC to intercept",
+    "time": "move action",
+    "actionType": "move",
+    "effect": "Both system operators make Use Computer checks; the higher result becomes the DC to intercept the communication.",
+    "sourcebook": "Starships of the Galaxy",
+    "page": 19
   }
 ]

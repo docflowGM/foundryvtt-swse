@@ -616,23 +616,24 @@ export class SkillFeatResolver {
   static async offerRerollsBeforeResolution(actor, options = [], { message = null, consumer = 'This action', confirm = null } = {}) {
     const applied = [];
     if (!actor || !message || !Array.isArray(options) || !options.length) return applied;
-    const ask = confirm ?? (async (config) => {
-      const { SWSEDialogV2 } = await import('/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js');
-      return SWSEDialogV2.confirm(config);
-    });
+    // Foundry's own confirmation dialog (no engine -> UI module import); without one, nothing is offered.
+    const ask = confirm ?? globalThis.foundry?.applications?.api?.DialogV2?.confirm?.bind(globalThis.foundry.applications.api.DialogV2);
+    if (typeof ask !== 'function') return applied;
     for (const option of options) {
       const current = finalSkillCheckTotal(message);
       const keepBetter = this._normalizeOutcome(option.outcome) === 'keepBetter';
+      const title = `${option.label ?? option.sourceName ?? 'Reroll'}: reroll?`;
       const use = await ask({
-        title: `${option.label ?? option.sourceName ?? 'Reroll'}: reroll?`,
+        title,
+        window: { title },
         content: `<div class="swse-skill-reroll-offer"><p>${escapeOfferText(consumer)} resolves with this check's result: <strong>${current ?? '?'}</strong>.</p>`
           + `<p>Reroll with <strong>${escapeOfferText(option.sourceName ?? option.label ?? 'Reroll')}</strong> first? `
           + `${keepBetter ? 'You keep the better result.' : 'You must accept the new result, even if it is worse.'}</p></div>`,
-        yes: () => true,
-        no: () => false,
-        defaultYes: false
+        no: { default: true },
+        rejectClose: false,
+        modal: true
       });
-      if (!use) continue;
+      if (use !== true) continue;
       const result = await this.applyRerollOption(actor, option, { message });
       if (result) applied.push(result);
     }

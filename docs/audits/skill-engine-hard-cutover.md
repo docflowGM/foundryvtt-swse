@@ -464,6 +464,47 @@ against Table 4-2. For each of the 140 Skill Use source entries (138 pack record
   - Hyperspace Savant declared context;
   - ledger currency and Table 4-2 against the runtime definitions.
 
+### Stage 6b (Skill Use parity and Take 10/20 enforcement, owner direction 2026-12-09) — done
+
+The owner directed that the 19 Skill Use gaps be reviewed one by one, that legitimate ones be closed through the existing Skill Use path,
+and that published Take 10/20 prohibitions be enforced in the canonical permission authority, not shown only as warnings.
+
+- **Take 10/20 enforcement (`scripts/engine/skills/rules/take-x-rule.js`, the `takeXRule` link of `SkillEnforcementEngine`).** Two sources,
+  both mechanical refusals:
+  - whole-skill prohibitions in `SKILL_TAKE_X_PROHIBITIONS`, which holds only Acrobatics (Core p.63: no Take 10 or Take 20);
+  - per-application prohibitions carried on the Skill Use record (`take10: false` / `take20: false`, read by `skillUseProhibits`).
+    "Climb at full speed (accelerated)" refuses Take 20 and "Increase vehicle speed (trained, swift)" refuses Take 10, as printed.
+
+  Refusal codes: `Take10ProhibitedForSkill`, `Take20ProhibitedForSkill`, `Take10ProhibitedForSkillUse`, `Take20ProhibitedForSkillUse`. The
+  reconciler copies a source `false` onto the pack record. A Take mode with no published prohibition is unchanged.
+- **Seven gaps closed as pack records** (source `data/extraskilluses.json`; the reconciler now creates a pack record for a source entry
+  with a `packId` and no record, with the same field shape):
+  - High Jump (Jump, Core p.68);
+  - Fast Mount or Dismount (Ride, DC 20, Core p.72);
+  - Find a Good Score (Gather Information, trained, Scum and Villainy p.19);
+  - Hot Shot (Mechanics, trained, Scum and Villainy p.20);
+  - Improvised Communication (Persuasion, Force Unleashed Campaign Guide p.31);
+  - Use Communications: Hail and Use Communications: Secure (Use Computer, Starships of the Galaxy p.19).
+
+  Each carries its printed DC, or a `dcText` when the DC is variable or opposed, and its action time. None adds a new registry or action;
+  all roll through `SkillUseFilter.rollSkillUseApplication` and `rollSkillCheck`.
+- **Fourteen gaps stay recorded, each with a reason in the ledger:**
+  - Jump Down;
+  - the six other Ride tasks;
+  - Know Direction;
+  - Fly Casual;
+  - Booby Trap;
+  - Quick Search, which needs a check-modifier input in the protected roll path;
+  - Extended Survival;
+  - Extreme Conditions, a modifier rather than a use;
+  - Use Sensors.
+
+  They are table-resolved with the printed rules until authored. None claims automation.
+- **Tests:** `skill-engine-take-x-published-prohibitions` (3 checks: the Acrobatics refusal at the gate, record-level refusals limited to
+  their own mode and record, and pack prohibitions matching the source) and `skill-engine-skill-use-gap-closure` (3 checks: the seven
+  records exist with their citations and no false fixed DCs, the registry normalizes them like every other record, and trained-only use is
+  decided by the canonical gate). The ledger currency check in `skill-engine-cutover-stage6-skill-uses` covers the remaining gap list.
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -514,6 +555,10 @@ against Table 4-2. For each of the 140 Skill Use source entries (138 pack record
 | `talent-feat-pass3a-skill-convergence`, `talent-feat-pass3b-exact-mechanic-convergence` (standalone run) | Not a defect | Fail when run directly because TCA-01 changed `packs/talents.db` | Run against the certified pack view by `tools/run-rolling-tests.mjs` (`CERTIFIED_PACK_VIEW_TESTS`); pass in CI |
 | `progression-data-jedi-class-skills` (Jedi list) | Incorrect legacy expectation (owner ruling SKL-CUT-RD-004, 2026-12-09) | Asserted the first-printing Jedi list and "Jedi must not grant Jump, Mechanics"; the owner ruled that the October 2008 errata governs | Jedi `class_skills` in `packs/classes.db` and the core class-skill authority gain Jump and Mechanics; the test now asserts both are granted, and still asserts Stealth, Climb, Persuasion and Swim are not |
 | `skill-engine-cutover-stage6-skill-uses` (class access) | Pin of a deferred question, now ruled | Pinned Jump and Mechanics as the only class-access disagreements pending SKL-CUT-RD-004 | Pin now requires no disagreements |
+| `phase-5c-ratchet-protected-contracts` and CI step 14 (resolution) | Owner-authorized recertification (2026-12-09) | 18 protected files differ from baseline `325c5ee8f` (15 from this cutover, 3 from `main`); the governance test asserted `exceptions == []`, and its synthetic exception checks replaced the exception list | Certification amendment P5C-RATCHET-AMEND-01: 18 exact-content manifest exceptions with approval and reason; baseline hashes, registrations, patches and 34 goldens unchanged and still verified; the test now validates every exception (approved, justified, exact, not stale, documented) and checks that further edits to excepted files are detected; the synthetic checks append to the real list. Record: `docs/audits/phase-5c-immutable-combat-contract-ratchet.md` |
+| `skill-engine-cutover-stage6-skill-uses` (record counts) | Expected (Stage 6b gap closure) | Pinned 138 pack records, 140 source entries and 64 fixed DCs | Seven gap applications became pack records; the pins are now 145, 147 and 65 (Fast Mount or Dismount has the fixed DC 20), each with a message naming the change |
+| `skill-engine-take-x-published-prohibitions`, `skill-engine-skill-use-gap-closure` (new) | New coverage | Take 10/20 prohibitions were descriptive only; the gap applications had no records | Added; both pass |
+| `combat-skill-feat-inventory` (scope check 2b, new) | New coverage (owner scope direction 2026-12-09) | Every feat with a combat or skill keyword was mandatory | Each deferred feat must be outside both domains or carry a recorded scope review (INCIDENTAL or OTHER_SYSTEM) |
 
 ## 4. Completion criteria (owner list)
 

@@ -14,7 +14,10 @@
 //   system.skill, system.skillLabel, system.tags   only when the source names an explicit `skill` (check-ownership corrections, e.g.
 //                  master audit P0-149: Avoid Feint is an Initiative check); the label is taken from the pack's other records of that skill
 //   system.trainedOnly  only when the source states an explicit `trainedOnly` (e.g. P0-152, P0-154)
+//   system.take10, system.take20  only when the source states an explicit `false` (a published prohibition, enforced by takeXRule)
 // Every other byte of every record is unchanged. Deterministic. `--check` fails when the pack differs from what it would write.
+// A source entry carrying a fixed `packId` (a published application added from verified evidence, e.g. master audit P0-036 / P0-045 /
+// P0-056 / P0-146 / P0-147) is created as a pack record when the pack lacks it, with the same field shape as the existing records.
 //
 // Usage: node tools/skill-engine/reconcile-extra-skill-uses.mjs --write | --check
 import fs from 'node:fs';
@@ -64,15 +67,38 @@ export function reconcileExtraSkillUses({ packText = fs.readFileSync(PACK, 'utf8
       next.tags = (doc.system.tags ?? []).map((t) => (t === doc.system.skill ? src.skill : t));
     }
     if (typeof src.trainedOnly === 'boolean') next.trainedOnly = src.trainedOnly;
-    const pick = (s) => ({ dc: s.dc ?? null, dcText: s.dcText, time: s.time, skill: s.skill, skillLabel: s.skillLabel, tags: s.tags, trainedOnly: s.trainedOnly });
+    for (const mode of ['take10', 'take20']) if (src[mode] === false) next[mode] = false;
+    const pick = (s) => ({ dc: s.dc ?? null, dcText: s.dcText, time: s.time, skill: s.skill, skillLabel: s.skillLabel, tags: s.tags, trainedOnly: s.trainedOnly, take10: s.take10, take20: s.take20 });
     const before = pick(doc.system);
     const after = pick(next);
     if (JSON.stringify(before) === JSON.stringify(after)) return line;
     changes.push({ line: index + 1, _id: doc._id, application: doc.system.application, before, after });
     return JSON.stringify({ ...doc, system: next });
   });
+  const created = [];
+  const ids = new Set(lines.filter(Boolean).map((l) => JSON.parse(l)._id));
+  for (const src of source) {
+    if (matched.has(src.application) || typeof src.packId !== 'string') continue;
+    if (!/^[0-9a-f]{16}$/.test(src.packId) || ids.has(src.packId)) throw new Error(`invalid or duplicate packId for ${src.application}`);
+    const skillLabel = labels.get(src.skill) ?? src.skillLabel;
+    if (!skillLabel) throw new Error(`no pack label for skill ${src.skill} (${src.application}); give skillLabel in the source entry`);
+    const { dc, dcText } = reconcileDcFields(src.DC);
+    const system = { skill: src.skill, skillLabel, application: src.application, trainedOnly: src.trainedOnly === true,
+      requiresForceSensitivity: false, actionType: src.actionType ?? 'standard', actionTypeRaw: src.time ?? null, dc, ...(dcText === undefined ? {} : { dcText }),
+      target: '', effect: src.effect ?? '', description: src.effect ?? '', special: '', category: 'skill-use', tags: [src.skill],
+      sourcebook: src.sourcebook ?? null, page: src.page ?? null, time: src.time ?? null };
+    for (const mode of ['take10', 'take20']) if (src[mode] === false) system[mode] = false;
+    const stamp = '2026-12-09T00:00:00.000Z';
+    created.push(JSON.stringify({ _id: src.packId, name: src.application, type: 'extra-skill-use', img: 'icons/svg/skill.svg', system, effects: [], folder: null,
+      sort: 1000 + created.length, ownership: { default: 0 }, flags: {}, _stats: { created: stamp, modified: stamp, lastModifiedBy: null } }));
+    changes.push({ _id: src.packId, application: src.application, created: true });
+    matched.add(src.application);
+  }
+  const trailing = out.length && out[out.length - 1] === '' ? out.pop() : null;
+  out.push(...created);
+  if (trailing !== null) out.push(trailing);
   const sourceOnly = source.filter((e) => !matched.has(e.application)).map((e) => e.application);
-  return { text: out.join('\n'), changes, sourceOnly, records: matched.size };
+  return { text: out.join('\n'), changes, sourceOnly, records: matched.size, created: created.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

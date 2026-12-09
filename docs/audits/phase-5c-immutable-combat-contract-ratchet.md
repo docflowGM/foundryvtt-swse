@@ -115,3 +115,54 @@ Evasion on miss, attack-option dedupe by id, action costs and consumption, Rage 
 - Layer B checks shape and consumer. It is not execution proof; certification still needs the per-feat regression test it requires.
 - `rage-engine.js` is deliberately outside the protected set for now (see `outOfScopeAuthorities`). Owner ruling 2026-12-04: its public
   mechanical contract and resource invariants are protected once the Extra Rage correction is accepted, through a reviewed baseline update.
+
+## Certification amendment P5C-RATCHET-AMEND-01 (2026-12-09)
+
+**Authority.** Owner authorization of 2026-12-09 ("controlled, evidence-backed recertification of the Phase 5C protected-contract baseline
+for the V2 Skill Engine architectural changes"; it does not permit weakening combat regression protections).
+
+**What it preserves.** The baseline commit (`325c5ee8f298`), all 227 baseline hashes, the 16 frozen registrations, the 51 frozen static
+patches and the 34 goldens are unchanged. `--verify-baseline` still recomputes every hash from the baseline commit, so the historical
+certification evidence stays verifiable. No golden changed, so no `goldenUpdates` record is needed.
+
+**Mechanism (established governance path, step 2 of the runbook).** Eighteen `exceptions[]` entries in the manifest, one per changed
+protected file, each matching the exact current content (`sha256: null` for an approved removal), with `approvalRef:
+P5C-RATCHET-AMEND-01`, `approvedBy` and a `reason`. Any further edit to one of these files changes its hash and fails the ratchet
+again. Every other protected file must still match the baseline. New middleware registrations and static reassignments are still
+rejected (none were added). Governance files are absent on `main`, so on PR #1193 they are a first introduction (accepted by
+`governanceDiff`); later edits on `main` need the `phase-5c-ratchet-baseline-update` label and owner review as before.
+
+**Governance test amendment.** `tests/phase-5c-ratchet-protected-contracts.test.mjs` asserted `exceptions == []` ("none at
+introduction"). It now asserts that every exception cites an approved amendment, names the project owner, is justified, has an exact
+hash, covers a baseline-protected file, is not stale (its content differs from the baseline), and is listed in this record. All
+detection assertions (modified, removed or added file; new middleware; monkey patch; tampered baseline; inexact or unapproved exception;
+label scope; append-only registry and goldens) are unchanged.
+
+**Combat invariant verification.** Layer C (`tests/phase-5c-ratchet-combat-invariants.test.mjs`): 34 of 34 goldens pass unchanged on the
+real engines. Layer B (`feat-contract-validator.mjs --check`): all 94 certified-executable declarations conform. The only arithmetic change
+in a protected file is the owner-approved Core p.241 circumstance stacking (AUD-RQ-SKL-004); the circumstance same-source golden passes
+unchanged.
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/actors/derived/derived-calculator.js` | modified | cutover | Skill Engine cutover 1b+2 (34b7aa81b): skill totals come from the one skill ledger instead of a local calculator; defenses, BAB and HP paths unchanged. |
+| `scripts/combat/rolls/enhanced-rolls.js` | modified | main + cutover | Main (88959b13b, Command System) plus cutover 3/4a (564e5ce1d, 38b25d98d): SWSERoll.rollSkill delegates to the canonical skill check and permission gate; the duplicate training check and skill math were removed. |
+| `scripts/combat/systems/grappling-system.js` | modified | cutover | Cutover 4a/4 (38b25d98d, 2ae2c96e2): opposed grapple checks use the canonical skill check, and rerolls resolve before the grapple consumer reads the result. |
+| `scripts/combat/utils/combat-actions-mapper.js` | modified | cutover | Stage 6 (da9712544): forwards dcText so table-DC Skill Uses do not show a false fixed DC. |
+| `scripts/engine/combat/combat-executor.js` | modified | main | Main (d90ad30fa, Command System/Dice Console): /swse initiative launcher over the canonical workflow. Not changed on this branch. |
+| `scripts/engine/combat/combat-roll-math.js` | modified | cutover | Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change. |
+| `scripts/engine/combat/damage-packet-builder.js` | modified | cutover | Cutover 5a (d235206d7): area-attack cover damage negation moved unchanged from the retired skill-feat-runtime-patches.js into its only consumer. |
+| `scripts/engine/combat/fire-state-store.js` | modified | cutover | Cutover 4a/4: weapon-mount check uses the canonical skill check (rollSkill / rollSkillWithConfig) and names its result consumer. |
+| `scripts/engine/combat/reactions/reaction-registry.js` | modified | cutover | Cutover 4a/4: reaction skill checks use the canonical skill check; rerolls resolve before the reaction consumes the result. |
+| `scripts/engine/combat/sith-lord-temptation-service.js` | modified | cutover | Cutover 4 (2ae2c96e2): names its result consumer so rerolls resolve first. |
+| `scripts/engine/combat/subsystems/vehicle/index.js` | removed | main | Main (1cf96ed1c, D-13(A)): verified-dead barrel retired. Not changed on this branch. |
+| `scripts/engine/effects/modifiers/ModifierEngine.js` | modified | cutover | Cutover 1b+2 (34b7aa81b): skill modifiers aggregate through the skill ledger with the shared stacking authority. |
+| `scripts/engine/effects/modifiers/ModifierTypes.js` | modified | cutover | Cutover 1a (787d31857): circumstance stacking per Core p.241 (same circumstance counts once; different circumstances from one source stack), AUD-RQ-SKL-004. |
+| `scripts/engine/effects/modifiers/ModifierUtils.js` | modified | cutover | Cutover 1a (787d31857): the same Core p.241 stacking in the shared modifier utilities. |
+| `scripts/rolls/roll-config.js` | modified | cutover | Cutover 1b+2 (34b7aa81b): Use the Force skill checks may Take 10 but never Take 20 (AUD-RQ-SKL-001, Core pp.60/77), mirroring the permission gate. |
+| `scripts/rolls/skills-reference.js` | removed | cutover | Stage 5b (7bea3803c): unimported dormant reference module retired. |
+| `scripts/rolls/skills.js` | modified | main + cutover | Main (699d62436, Command System) plus cutover 3-6: the one canonical skill check (ledger total, permission gate, final result after rerolls, FP die upgrades, Master Saboteur reroll, Aid Another context). |
+| `scripts/ui/chat/chat-interaction-bridge.js` | modified | cutover | Cutover 3 (e2c284b0a): the species reroll chat button is retired; species rerolls run inside the canonical skill check before the result is final. |
+
+**Follow-up (runbook step 5).** After PR #1193 merges, advance `baselineCommit` to the merge commit with `--emit-baseline` (reviewed and
+committed by hand, in a PR with the baseline-update label), drop the absorbed exceptions, and set the goldens' `baselineCommit` to match.

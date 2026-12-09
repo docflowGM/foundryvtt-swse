@@ -5,13 +5,14 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 ## Totals
 
-- Registry 353: 338 in scope (combat 264, skill 124, both 50); 15 in the deferred backlog.
-- In scope by classification: VERIFIED 25, ADVISORY 13, PARTIAL 67, NEEDS_CORRECTION 30, MISSING 12, BLOCKED 19, PENDING_REVIEW 172.
-- Combat: VERIFIED 20, ADVISORY 13, PARTIAL 45, NEEDS_CORRECTION 30, MISSING 12, BLOCKED 19, PENDING_REVIEW 125.
-- Skill: VERIFIED 5, ADVISORY 1, PARTIAL 28, NEEDS_CORRECTION 1, MISSING 1, BLOCKED 2, PENDING_REVIEW 86.
-- Complete (VERIFIED + ADVISORY): 38 of 338. Live Foundry validated: 0.
+- Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
+- Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
+- In scope by classification: VERIFIED 25, ADVISORY 13, PARTIAL 65, NEEDS_CORRECTION 30, MISSING 12, BLOCKED 19, PENDING_REVIEW 159.
+- Combat: VERIFIED 20, ADVISORY 13, PARTIAL 44, NEEDS_CORRECTION 30, MISSING 12, BLOCKED 19, PENDING_REVIEW 119.
+- Skill: VERIFIED 5, ADVISORY 1, PARTIAL 27, NEEDS_CORRECTION 1, MISSING 1, BLOCKED 2, PENDING_REVIEW 73.
+- Complete (VERIFIED + ADVISORY): 38 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 33, IMPLEMENTED_UNVERIFIED 107, MISSING 28, ADVISORY 4.
+- PENDING_REVIEW hints: PARTIAL 31, IMPLEMENTED_UNVERIFIED 100, MISSING 24, ADVISORY 4.
 - Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012.
 
 ## In-scope feats
@@ -74,14 +75,12 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Flawless Pilot | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, _rerollOutcomeUpgrade | feat-m1c-skill-family.test.mjs | - |
 | Focused Rage | skill | PARTIAL | skill-rage | scripts/apps/progression-framework/shell/mentor-choice-reaction-router.js, scripts/engine/combat/features/combat-feature-active-state-service.js | feat-m1c-skill-family.test.mjs | - |
 | Forceful Blast | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
-| Forceful Recovery | combat | PARTIAL | resource-second-wind | scripts/governance/actor-engine/damage-condition-orchestration.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-b4-second-wind-family.test.mjs | - |
 | Forest Stalker | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, _rerollOutcomeUpgrade | feat-m1c-skill-family.test.mjs | - |
 | Galactic Alliance Military Training | combat | PARTIAL | resource-damage | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | feat-b4b-damage-ct-rules.test.mjs | ECG-022 |
 | Hijkata Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
 | Hunter's Instincts | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, _rerollOutcomeUpgrade | feat-m1c-skill-family.test.mjs | - |
 | Improved Disarm | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combined-feat-action-resolver.js | feat-b2a-attack-options.test.mjs | - |
 | Improved Opportunistic Trickery | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
-| Instinctive Perception | skill | PARTIAL | skill-reroll | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Ion Shielding | combat | PARTIAL | resource-damage | scripts/engine/feats/droid-combat-runtime-patches.js, getDroidThresholdRiders | feat-b4b-damage-ct-rules.test.mjs | - |
 | Justice Seeker | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | K'tara Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs, feat-b2c-attack-option-fields.test.mjs | ECG-014 |
@@ -196,7 +195,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Assured Attack | combat | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
 | Bad Feeling | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Binary Mind | combat | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
-| Biotech Specialist | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Biotech Surgery | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Bone Crusher | combat | PENDING_REVIEW (hint: MISSING) | - | scripts/engine/feats/feat-action-listeners.js, scripts/engine/feats/grapple-expanded-runtime-patches.js | - | - |
 | Bothan Will | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | - |
@@ -207,7 +205,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Clawed Subspecies | combat | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Close Combat Escape | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Combat Trickery | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Confident Success | skill | PENDING_REVIEW (hint: MISSING) | - | scripts/engine/feats/force-point-feat-actions.js | - | - |
 | Coordinated Attack | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Coordinated Barrage | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Cut the Red Tape | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/skills/skill-feat-resolver.js, resolveSkillUseSubstitution | - | - |
@@ -233,7 +230,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Experienced Medic | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Expert Briber | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Expert Droid Repair | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Fast Swimmer | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Fatal Hit | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Feat of Strength | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Fleet-Footed | combat | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
@@ -248,7 +244,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Grapple Resistance | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-feat-actions.js | - | - |
 | Gungan Weapon Master | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/feats/force-point-feat-actions.js | - | - |
 | Gunnery Specialist | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/customization/modification-v2-runtime/modification-effects.js, scripts/engine/feats/meta-resource-feat-resolver.js | - | - |
-| Hasty Modification | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hideous Visage | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hold Together | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hyperblazer | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -270,7 +265,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Knock Heads | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js | - | - |
 | Lasting Influence | skill | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
 | Lightning Draw | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Linguist | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Logic Upgrade: Self-Defense | combat | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
 | Logic Upgrade: Skill Swap | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/feats/droid-combat-runtime-patches.js | - | - |
 | Logic Upgrade: Tactician | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -316,7 +310,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Sharp Senses | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Shield Surge | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/combat/features/combat-feature-classifier.js | - | - |
 | Shrewd Bargainer | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js | - | - |
-| Signature Device | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Silver Tongue | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Sith Military Training | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Skill Challenge: Catastrophic Avoidance | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/skill-challenges/SkillChallengeConstants.js | - | - |
@@ -325,20 +318,13 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Skill Focus | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | - |
 | Skill Training | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/apps/progression-framework/shell/invalidation-preview.js, scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js | - | - |
 | Slippery Maneuver | combat | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
-| Spacer's Surge | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/abilities/passive/passive-adapter.js | - | - |
 | Stand Tall | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Starship Designer | combat+skill | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
-| Starship Tactics | skill | PENDING_REVIEW (hint: MISSING) | - | scripts/apps/progression-framework/shell/conditional-step-resolver.js | - | - |
 | Stay Up | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/damage-resolution-engine.js, scripts/engine/feats/feat-action-listeners.js | - | - |
 | Strong Bellow | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
-| Superior Tech | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Suppression Fire | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Sure Climber | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Surgical Expertise | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Survivor of Ryloth | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/skills/skill-feat-resolver.js, resolveSkillUseSubstitution | - | - |
 | Tactical Advantage | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/starship/enhanced-commander.js | - | - |
-| Tactical Genius | combat+skill | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
-| Tech Specialist | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Trample | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Triple Attack | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/multi-attack.js, scripts/combat/systems/enhanced-combat-system.js | - | - |
 | Tumble Defense | combat+skill | PENDING_REVIEW (hint: MISSING) | - | - | - | - |
@@ -361,20 +347,35 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 Kept in the registry; still subject to every integrity and regression check. Not implemented in this scope.
 
-| Feat | Classification | Published behavior |
-|---|---|---|
-| Adaptable Talent | PENDING_REVIEW (hint: ADVISORY) | Choose one talent you qualify for from a class you possess. |
-| Force Boon | VERIFIED | Gain three additional Force Points at each level. |
-| Force Readiness | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Spend Force Points as a free action even when it is not your turn. |
-| Force Regimen Mastery | PENDING_REVIEW (hint: ADVISORY) | Learn Force regimens equal to 1 + Wisdom modifier, minimum 1. |
-| Force Training | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Gain Force powers equal to 1 + Wisdom modifier, minimum 1; duplicate powers are allowed. |
-| Fringe Benefits | PENDING_REVIEW (hint: MISSING) | Whenever you buy goods on the black market, reduce the cost multiplier by 2, minimum x1. |
-| Jedi Familiarity | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Once per encounter, when an ally's Force power or Force talent targets or affects you, gain one temporary Force Point. |
-| Jedi Heritage | PENDING_REVIEW (hint: MISSING) | For determining Force powers gained from Force Training, treat Wisdom as 4 points higher. |
-| Keen Scent | PENDING_REVIEW (hint: PARTIAL) | The range of your Scent ability increases to 20 squares. |
-| Leader of Droids | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | When you provide a beneficial mind-affecting effect to allies, choose a number of allied droids equal to your Intelligence modifier, minimum 1. |
-| Natural Leader | PENDING_REVIEW (hint: MISSING) | Become leader of an organization of your design. |
-| Officer Candidacy Training | PENDING_REVIEW (hint: MISSING) | Gain +2 to Rank and Privilege organization score. |
-| Recurring Success | PENDING_REVIEW (hint: ADVISORY) | Choose one feat or talent that can normally be used only once per encounter; you may use it one additional time per encounter. |
-| Unleashed | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Spend a Destiny Point to activate Unleashed abilities. |
-| Unswerving Resolve | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | When a fear or mind-affecting effect targets you and fails to affect you, gain a temporary Force Point. |
+| Feat | Scope | Why not mandatory | Classification | Published behavior |
+|---|---|---|---|---|
+| Adaptable Talent | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: ADVISORY) | Choose one talent you qualify for from a class you possess. |
+| Biotech Specialist | OTHER_SYSTEM | scope review: Yuuzhan Vong biotech customization traits. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Modify Yuuzhan Vong biotech devices, armor, weapons, or vehicles with one of the printed biotech traits. |
+| Confident Success | INCIDENTAL | scope review: Force Point resource gain; a Gather Information success is only the trigger. | PENDING_REVIEW (hint: MISSING) | Whenever you successfully use Gather Information to Learn Secret Information, gain 1 Force Point. |
+| Fast Swimmer | INCIDENTAL | scope review: swim speed +2 squares (movement); the printed benefit changes no check, attack or defense. | PENDING_REVIEW (hint: PARTIAL) | Your swim speed increases by 2 squares. |
+| Force Boon | OUTSIDE_DOMAINS | no combat or skill domain evidence | VERIFIED | Gain three additional Force Points at each level. |
+| Force Readiness | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Spend Force Points as a free action even when it is not your turn. |
+| Force Regimen Mastery | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: ADVISORY) | Learn Force regimens equal to 1 + Wisdom modifier, minimum 1. |
+| Force Training | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Gain Force powers equal to 1 + Wisdom modifier, minimum 1; duplicate powers are allowed. |
+| Forceful Recovery | INCIDENTAL | scope review: returns an expended Force power to the Force suite; catching a second wind is only the trigger. | PARTIAL | Whenever you catch a second wind, choose one expended Force power and return it to your Force suite. |
+| Fringe Benefits | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: MISSING) | Whenever you buy goods on the black market, reduce the cost multiplier by 2, minimum x1. |
+| Hasty Modification | OTHER_SYSTEM | scope review: Tech Specialist trait exchange (equipment customization); the Mechanics check is the customization procedure. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Spend 1 minute and make DC 20 Mechanics to exchange one Tech Specialist trait on equipment or a droid for another. |
+| Instinctive Perception | INCIDENTAL | scope review: temporary Force Point; a worse Perception reroll is only the trigger. | PARTIAL | Whenever you reroll Perception and keep the second result, if the second result is lower than the first, gain 1 temporary Force Point. |
+| Jedi Familiarity | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Once per encounter, when an ally's Force power or Force talent targets or affects you, gain one temporary Force Point. |
+| Jedi Heritage | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: MISSING) | For determining Force powers gained from Force Training, treat Wisdom as 4 points higher. |
+| Keen Scent | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: PARTIAL) | The range of your Scent ability increases to 20 squares. |
+| Leader of Droids | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | When you provide a beneficial mind-affecting effect to allies, choose a number of allied droids equal to your Intelligence modifier, minimum 1. |
+| Linguist | OTHER_SYSTEM | scope review: bonus languages. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Gain bonus languages equal to 1 + Intelligence bonus, minimum 1. |
+| Natural Leader | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: MISSING) | Become leader of an organization of your design. |
+| Officer Candidacy Training | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: MISSING) | Gain +2 to Rank and Privilege organization score. |
+| Recurring Success | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: ADVISORY) | Choose one feat or talent that can normally be used only once per encounter; you may use it one additional time per encounter. |
+| Signature Device | OTHER_SYSTEM | scope review: Tech Specialist signature item (equipment customization); Take 10 and DC 30 apply to the customization procedure. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Designate one weapon, armor, vehicle, or other item as your signature item. |
+| Spacer's Surge | INCIDENTAL | scope review: temporary Force Point; a natural 20 on a Pilot check is only the trigger. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Whenever you roll a natural 20 on a Pilot check, gain 1 temporary Force Point; it expires at encounter end if unused. |
+| Starship Designer | OTHER_SYSTEM | scope review: starship design and construction procedure. | PENDING_REVIEW (hint: MISSING) | Design a starship from scratch using the printed time/DC/cost scaling procedure. |
+| Starship Tactics | OTHER_SYSTEM | scope review: starship maneuver suite entitlement (its own subsystem, like Force powers). | PENDING_REVIEW (hint: MISSING) | Add starship maneuvers equal to 1 + Wisdom modifier, minimum 1. |
+| Superior Tech | OTHER_SYSTEM | scope review: advanced customization traits in place of Tech Specialist traits. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Choose one category: armor, weapons, droids, vehicles, or devices; install advanced traits for that category in place of normal Tech Specialist traits. |
+| Sure Climber | INCIDENTAL | scope review: natural climb speed (movement mode); the printed benefit changes no check, attack or defense. | PENDING_REVIEW (hint: PARTIAL) | When not distracted or threatened, gain a natural climb speed of 4 squares. |
+| Tactical Genius | INCIDENTAL | scope review: starship maneuver recovery; a natural 20 on an attack roll is only the trigger. | PENDING_REVIEW (hint: MISSING) | Regain all spent starship maneuvers at the end of any round in which you roll a natural 20 on an attack roll. |
+| Tech Specialist | OTHER_SYSTEM | scope review: equipment, droid and vehicle customization traits. | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Modify a device, armor, weapon, droid, or vehicle with one special trait unless otherwise noted. |
+| Unleashed | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | Spend a Destiny Point to activate Unleashed abilities. |
+| Unswerving Resolve | OUTSIDE_DOMAINS | no combat or skill domain evidence | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | When a fear or mind-affecting effect targets you and fails to affect you, gain a temporary Force Point. |
