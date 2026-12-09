@@ -376,6 +376,12 @@ async function handleCombatEnd(combat, options, userId) {
             // FUCG p.85 Temptation of the Dark Side: temporary powers/talents end with the encounter (one client acts).
             if (isResponsibleGmForCombatEnd()) await TemptationOfTheDarkSide.endEncounter(actor, { combatId: combat?.id ?? null });
 
+            // Channel Rage (Galaxy of Intrigue p.16): the +5 Will Defense lasts until the end of the encounter.
+            if (isResponsibleGmForCombatEnd()) {
+                const { RageEngine } = await import("/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js");
+                if (RageEngine.isChannelingRage(actor)) await RageEngine.endRage(actor);
+            }
+
             // Reset species encounter traits
             await SpeciesRerollHandler.resetEncounterTraits(actor);
             SWSELogger.log(`Reset species traits for ${actor.name}`);

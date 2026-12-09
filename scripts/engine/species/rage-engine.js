@@ -229,6 +229,10 @@ export class RageEngine {
 
   static async startRage(actor, { mode = "rage" } = {}) {
     if (!actor?.update) return null;
+    const channel = mode === "channelRage" || mode === "channel";
+    if (channel && !hasFeat(actor, "Channel Rage")) {
+      return { blocked: true, mode, reason: "Channel Rage requires the Channel Rage feat.", usesPerDay: this.getRageUsesPerDay(actor), usesSpent: this.getRageUseLedger(actor).spent };
+    }
     const availability = this.canStartRage(actor);
     if (!availability.allowed) {
       return { blocked: true, mode, reason: availability.reason, usesPerDay: availability.ledger?.max ?? this.getRageUsesPerDay(actor), usesSpent: availability.ledger?.spent ?? 0 };
