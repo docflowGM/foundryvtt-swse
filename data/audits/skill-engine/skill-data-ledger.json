@@ -14,10 +14,7 @@
     "auditRecorded": 6,
     "virtualUses": 17,
     "gaps": 19,
-    "classAccessDisagreements": [
-      "jump",
-      "mechanics"
-    ],
+    "classAccessDisagreements": [],
     "legacyMethods": 68,
     "legacyResolved": 68,
     "legacyByKind": {
@@ -191,13 +188,12 @@
           "Soldier"
         ],
         "classesDb": [
+          "Jedi",
           "Scout",
           "Soldier"
         ],
-        "agrees": false,
-        "missing": [
-          "Jedi"
-        ],
+        "agrees": true,
+        "missing": [],
         "extra": []
       },
       "skillUses": 1,
@@ -412,14 +408,13 @@
           "Soldier"
         ],
         "classesDb": [
+          "Jedi",
           "Scoundrel",
           "Scout",
           "Soldier"
         ],
-        "agrees": false,
-        "missing": [
-          "Jedi"
-        ],
+        "agrees": true,
+        "missing": [],
         "extra": []
       },
       "skillUses": 17,

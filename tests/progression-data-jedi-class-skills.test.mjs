@@ -28,8 +28,12 @@ for (const [className, expected] of Object.entries(CORE_CLASS_SKILL_AUTHORITY)) 
 test('Jedi Shadow Stealth is not a free Jedi class skill', () => {
   const jedi = classes.find(cls => cls.name === 'Jedi');
   const names = jedi.system.class_skills.map(ref => skillNameById.get(ref) ?? ref);
-  for (const nonJediSkill of ['Stealth', 'Climb', 'Jump', 'Mechanics', 'Persuasion', 'Swim']) {
+  for (const nonJediSkill of ['Stealth', 'Climb', 'Persuasion', 'Swim']) {
     assert.ok(!names.includes(nonJediSkill), `Jedi must not grant ${nonJediSkill}`);
+  }
+  // October 2008 errata (owner ruling SKL-CUT-RD-004): Jump and Mechanics are Jedi class skills.
+  for (const errataSkill of ['Jump', 'Mechanics']) {
+    assert.ok(names.includes(errataSkill), `Jedi grants ${errataSkill} per the October 2008 errata`);
   }
   assert.ok(names.includes('Use the Force'));
   const ssot = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/archetypes.json'), 'utf8'));

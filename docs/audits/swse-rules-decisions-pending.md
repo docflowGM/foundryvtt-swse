@@ -5332,3 +5332,14 @@ action-economy implications be checked before this becomes an implementation rul
   `tests/skill-engine-cutover-stage6-skill-uses.test.mjs` (the ledger reports Jump and Mechanics as the only class-access disagreements)
   until ruled.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### SKL-CUT-RD-004 Jedi class skills: RULED (owner, 2026-12-09; entry above preserved unchanged)
+- **Ruling:** option (a). The official *Star Wars Saga Edition Errata* (October 2008; corrections against Core Rulebook pp. 38, 59 and
+  62) takes precedence over the first printing. Jump and Mechanics are Jedi class skills. Being a class skill does not make a skill
+  trained.
+- **Implementation:** the Jedi `class_skills` in `packs/classes.db` gain Jump and Mechanics (the `packs/skills.db` flags already agreed);
+  `tools/lib/core-class-skills-authority.mjs` records the errata; `tests/progression-data-jedi-class-skills.test.mjs` now asserts both are
+  granted (its first-printing assertion is recorded in the cutover failure ledger); the skill data ledger reports no class-access
+  disagreements and `tests/skill-engine-cutover-stage6-skill-uses.test.mjs` pins that. Chargen, level-up, skill training and Skill Use
+  permission read class skills from `packs/classes.db` through ClassesRegistry, so no consumer holds a separate copy.
+- **Status:** resolved · **Implementing commit:** recorded in the Skill Engine cutover log (`docs/audits/skill-engine-hard-cutover.md`).

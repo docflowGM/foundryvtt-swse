@@ -33,7 +33,7 @@ workstream (`feature/phase-5c-mechanical-convergence`, PR #1191, merged at `2810
 | 3 | One skill-check entry point over RollCore (final result, rerolls, Force Points, dispatch) | done (synchronous callers move with step 4) |
 | 4 | Convert R0 consumers | in progress (4a done: talents, grapple, Block/Deflect, Atlas, weapon mount; 4b: vehicles, poison, customization, prerequisites) |
 | 5 | Delete legacy skill paths | done (5a, TCA-01, 5b below). `scripts/skills/skill-uses.js` retired in stage 6 once every application was accounted for |
-| 6 | Repository-owned data | done (stage 6 below); one rules question deferred (SKL-CUT-RD-004) and 19 published applications recorded as gaps |
+| 6 | Repository-owned data | done (stage 6 below); SKL-CUT-RD-004 ruled 2026-12-09 (errata governs; Jump and Mechanics are Jedi class skills) and 19 published applications recorded as gaps |
 | E | Skill tab and Skill Uses functional-parity verification (below; part of the cutover acceptance) | after steps 1-6 |
 
 ### Owner clarification (2026-12-08): preserve the existing Skill tab UX
@@ -419,7 +419,7 @@ against Table 4-2. For each of the 140 Skill Use source entries (138 pack record
   no-Take-10 rule are table-applied and labelled as such.
 - **Class access.** The `packs/skills.db` Ride flag now includes Scout, agreeing with Table 4-2 and `packs/classes.db`, and correcting what
   `SkillNormalizer.isClassSkillFor` reported. Jedi Jump and Mechanics disagree between the two packs (first printing vs October 2008
-  errata). Which text governs is a rules decision: **SKL-CUT-RD-004**, deferred.
+  errata). Which text governs was a rules decision, **SKL-CUT-RD-004**; the owner ruled on 2026-12-09 that the errata governs, and `packs/classes.db` now grants both.
 - **Hyperspace Savant (`pilotOfVehicle`).** No character data can verify that the roller is piloting. Under the Hybrid Tabletop Adjudication
   Policy, the Skill Use seam (`SkillUseFilter.rollSkillUseApplication`) asks the player to declare the context with Foundry's own
   `DialogV2.confirm`, only when a substitution is waiting on it (`SkillFeatResolver.getUndeclaredSubstitutionContexts`). A confirmed
@@ -512,6 +512,8 @@ against Table 4-2. For each of the 140 Skill Use source entries (138 pack record
 | `skill-engine-r0-caller-census` (stale review decisions, line shifts) | Expected (generated evidence) | Three REVIEWED decisions named `skill-uses.js` sites; sheet line numbers moved | Decisions removed (the tool requires it), census regenerated |
 | `h1-module-review-current`, `h1-implementation-queue-complete` (package map and sizes) | Expected (module retired) | `R-HOLD-LEGACY-SKILL-USES` no longer classifies a live file; P02 7→6, P13 54→55 | Entry proposed RETIRE with the ledger as its comparison; rule removed from P02; sizes recomputed from the ledger |
 | `talent-feat-pass3a-skill-convergence`, `talent-feat-pass3b-exact-mechanic-convergence` (standalone run) | Not a defect | Fail when run directly because TCA-01 changed `packs/talents.db` | Run against the certified pack view by `tools/run-rolling-tests.mjs` (`CERTIFIED_PACK_VIEW_TESTS`); pass in CI |
+| `progression-data-jedi-class-skills` (Jedi list) | Incorrect legacy expectation (owner ruling SKL-CUT-RD-004, 2026-12-09) | Asserted the first-printing Jedi list and "Jedi must not grant Jump, Mechanics"; the owner ruled that the October 2008 errata governs | Jedi `class_skills` in `packs/classes.db` and the core class-skill authority gain Jump and Mechanics; the test now asserts both are granted, and still asserts Stealth, Climb, Persuasion and Swim are not |
+| `skill-engine-cutover-stage6-skill-uses` (class access) | Pin of a deferred question, now ruled | Pinned Jump and Mechanics as the only class-access disagreements pending SKL-CUT-RD-004 | Pin now requires no disagreements |
 
 ## 4. Completion criteria (owner list)
 

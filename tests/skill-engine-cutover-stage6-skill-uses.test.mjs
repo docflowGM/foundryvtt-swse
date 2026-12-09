@@ -222,7 +222,7 @@ const checkDc = (use) => SkillUseFilter._parseDc(use.dc ?? use.DC ?? use.system?
   const t = ledger.totals;
   assert.equal(t.skills, 25); assert.equal(t.skillUseSourceEntries, 140); assert.equal(t.packRecords + t.sourceOnly, 140);
   assert.equal(t.legacyMethods, 68); assert.equal(t.legacyResolved, 68, 'every skill-uses.js application is accounted for');
-  assert.deepEqual(t.classAccessDisagreements, ['jump', 'mechanics'], 'only the deferred Jedi errata question (SKL-CUT-RD-004)');
+  assert.deepEqual(t.classAccessDisagreements, [], 'packs/classes.db matches Table 4-2 with the October 2008 errata (owner ruling SKL-CUT-RD-004)');
   const { CANONICAL_SKILL_DEFS } = await import('../scripts/utils/skill-normalization.js');
   const { ACP_AFFECTED_SKILLS } = await import('../scripts/engine/effects/armor-usage-resolver.js');
   const defs = Object.keys(CANONICAL_SKILL_DEFS).filter((k) => !CANONICAL_SKILL_DEFS[k]._consolidated);

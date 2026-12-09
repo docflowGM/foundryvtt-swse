@@ -48,5 +48,11 @@ a Scout with Hyperspace Savant, a Jedi, a droid, a vehicle with crew stations, a
 
 ## Not covered here
 
-Combat feat behavior is tracked in the Phase 5C live checklist and `docs/audits/combat-skill-feat-inventory.md`. Open rules questions
-(SKL-CUT-RD-004 Jedi class skills) are not testable until ruled.
+Combat feat behavior is tracked in the Phase 5C live checklist and `docs/audits/combat-skill-feat-inventory.md`. SKL-CUT-RD-004 (Jedi class
+skills) was ruled on 2026-12-09; its live check is item E1 below.
+
+## E. Owner-ruled data corrections
+
+| # | Check | Expected | Result |
+|---|---|---|---|
+| E1 | Create a level-1 Jedi in chargen, open the skill training step | Jump and Mechanics are offered as class skills, and neither is trained until chosen | NOT RUN |

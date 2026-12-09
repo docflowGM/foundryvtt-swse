@@ -5,7 +5,7 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 
 ## Totals
 
-- Skills: 25 (18 Table 4-2 rows with seven Knowledge disciplines). Class-access disagreements with Table 4-2: jump, mechanics.
+- Skills: 25 (18 Table 4-2 rows with seven Knowledge disciplines). Class-access disagreements with Table 4-2: none.
 - Skill Use source entries: 140 = 138 pack records + 2 source-only.
 - Pack records: 64 fixed DC, 74 table/opposed/variable DC; 48 trained-only; 3 in the unreachable generic Knowledge bucket.
 - Audit findings on records: 13 corrected, 6 recorded without correction.
@@ -22,7 +22,7 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 | endurance | con | yes | yes | Jedi, Scout, Soldier | yes | 7 | 0 | - |
 | gatherInformation | cha | yes | no | Noble, Scoundrel | yes | 5 | 0 | Find a Good Score |
 | initiative | dex | yes | yes | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 3 | 0 | - |
-| jump | str | yes | yes | Jedi, Scout, Soldier | no (missing Jedi; extra -) | 1 | 0 | High Jump, Jump Down |
+| jump | str | yes | yes | Jedi, Scout, Soldier | yes | 1 | 0 | High Jump, Jump Down |
 | knowledgeBureaucracy | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
 | knowledgeGalacticLore | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
 | knowledgeLifeSciences | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
@@ -30,7 +30,7 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 | knowledgeSocialSciences | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
 | knowledgeTactics | int | yes | no | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 0 | 4 | - |
 | knowledgeTechnology | int | yes | no | Jedi, Noble, Scoundrel, Scout | yes | 0 | 2 | - |
-| mechanics | int | no (Aid Another yes) | no | Jedi, Scoundrel, Scout, Soldier | no (missing Jedi; extra -) | 17 | 1 | Booby Trap, Hot Shot |
+| mechanics | int | no (Aid Another yes) | no | Jedi, Scoundrel, Scout, Soldier | yes | 17 | 1 | Booby Trap, Hot Shot |
 | perception | wis | yes | no | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 9 | 0 | Quick Search |
 | persuasion | cha | yes | no | Noble, Scoundrel | yes | 4 | 0 | Improvised Communication |
 | pilot | dex | yes | no | Jedi, Noble, Scoundrel, Scout, Soldier | yes | 4 | 0 | Fly Casual |
