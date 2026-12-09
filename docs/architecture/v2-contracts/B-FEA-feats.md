@@ -1,5 +1,34 @@
 # B-FEA — Feats domain contract (Level B, with Level C)
 
+> **Reconciled 2026-12-09 (Skill Engine hard cutover and Phase 5C feat convergence, PR #1193).** Section 0 states the current feat
+> architecture; sections 1–12 are the Phase 2 audit at `f734b4d`, kept as historical evidence. Where they disagree, section 0 and the
+> generated evidence it names describe the code. No `FOUNDRY_TESTED` claim (`A-13`).
+
+## 0. Current architecture
+
+- **Identity and provenance:** `data/canonical/feats.json` (353 canonical identities, `OPERATIONAL_CANONICAL_SSOT`) → generated
+  `packs/feats.db`; `FeatRegistry` resolves by canonical id. Certified source evidence is in each identity's `certifiedPublications`.
+- **Mechanics are typed declarations read by the owning authority.** There is no feat runtime of its own:
+  - skill effects (`skillCheckBonuses` incl. team feats, `skillRerolls`, `skillRerollOutcomeUpgrades`, `skillUseSubstitutions`,
+    `SKILL_FORCE_POINT_DIE_UPGRADE`) → Skill Engine (`SkillFeatResolver`, skill ledger; see `B-SKL` §0);
+  - static numeric modifiers and EffectIntents → `ModifierEngine` → `DerivedCalculator` with the shared stacking rules;
+  - attack/damage/defense options → combat authorities (`combat-roll-math.js`, `CombatOptionResolver`, damage packet builder);
+  - executable activations → `data/audits/phase-5c-ratchet/executable-feat-declarations.json` validated by
+    `tools/phase-5c-ratchet/feat-contract-validator.mjs`.
+- **Retired since the audit:** U-FEA-01 (team feat skill bonuses now apply through `SkillFeatResolver.buildTeamFeatBonuses` and the ledger;
+  ECG-008 competence stacking closed by `P5C-RATCHET-AMEND-02`), U-FEA-02 (`skill-feat-runtime-patches.js` and the four skill normalization
+  hook modules deleted after parity accounting; their behaviors are pack carriers read by the Skill Engine), the Bone Crusher listener, and
+  F-FEA-007 for skills (no real-world "daily" limit is enforced; other frequencies are labelled for table tracking).
+- **Still live debt (`A-09`):** `register-feat-runtime.js` registers the remaining combat/grapple/Force Point/droid/weapon-family
+  normalization hooks and runtime patches. Retire each family only after parity with canonical declarations is shown.
+- **Certification:** per effect (automated, declared context, manual resolution, unresolved) in
+  `data/audits/phase-5c-ratchet/feat-convergence-review.json`, derived to `COMPLETE_AUTO` / `COMPLETE_HYBRID` / `COMPLETE_MANUAL` /
+  `PARTIAL` / `BLOCKED` in the generated `feat-mechanical-matrix` and `data/audits/feat-scope/combat-skill-feat-inventory.json`. Engine
+  gaps: `docs/audits/phase-5c-engine-contract-gaps.md`. Rules questions: `docs/audits/swse-rules-decisions-pending.md`.
+- **Next workstream:** `docs/handoffs/SWSE-V2-COMBAT-FEATS-TALENTS-HANDOFF.md`.
+
+## Historical audit (commit `f734b4d`)
+
 **Contract level:** B (domain). **Domain:** `feats`. **Audited commit:** `f734b4d` (HEAD `2beb7cb` adds only census artefacts; no runtime code differs). **Sidecar:** `data/audits/architecture-census/contracts/domains/feats.json`.
 Level A invariants are referenced by ID (`A-xx`) from [`A-global-invariants.md`](A-global-invariants.md) and are not restated. No claim in this document is `live-foundry-verified`.
 

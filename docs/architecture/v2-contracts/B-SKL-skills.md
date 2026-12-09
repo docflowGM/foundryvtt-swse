@@ -1,5 +1,41 @@
 # B-SKL — Skills, skill uses and skill challenges
 
+> **Reconciled 2026-12-09 (Skill Engine hard cutover, PR #1193).** Sections 1–4, 9 and 12 describe the code after the cutover; the
+> sections below them are the Phase 2 audit at commit `f734b4d`, kept as historical evidence (several of its modules no longer exist; see
+> §0). Cutover record: `docs/audits/skill-engine-hard-cutover.md`. No `FOUNDRY_TESTED` claim (`A-13`).
+
+## 0. Current architecture (post-cutover)
+
+One calculation authority, one permission authority, one execution path, one final result.
+
+| Responsibility | Owner | Notes |
+|---|---|---|
+| Static skill total and typed contributions | `DerivedCalculator` (actor-core, `A-03`) → `system.derived.skills[key]` (`total`, `contributions` with applied and suppressed receipts) | ability, training/ranks, half level, Skill Focus (competence, Core p.88; ECG-008), occupation, species, ModifierEngine modifiers, condition penalty; stacked once by `resolveSkillLedger` |
+| Ledger contract and stacking | `scripts/engine/skills/contract/skill-ledger.js` (`createLedgerEntry`, `ledgerEntryFromModifier`, `contributionKey`, `resolveSkillLedger`, `resolveSkillCheckLedger`) over `ModifierUtils.resolveStacking` | one identity function and one stacking rule set shared with every other target |
+| Declaration schema | `scripts/engine/skills/contract/skill-effect-schema.js` | typed SkillEffect declarations for feats, talents, species, equipment |
+| Feat/talent/species skill effects | `SkillFeatResolver` (`scripts/engine/skills/skill-feat-resolver.js`): `skillCheckBonuses` (incl. team feats), `skillRerolls`, `skillRerollOutcomeUpgrades`, `skillUseSubstitutions`, `SKILL_FORCE_POINT_DIE_UPGRADE` | reads canonical record carriers; returns candidates to the ledger, never a separate total |
+| Permission | `SkillEnforcementEngine` (`skill-enforcement-engine.js`) with `rules/training-rule.js`, `retry-rule.js`, `take-x-rule.js`, `environment-rule.js` | considered-trained, untrained use, trained-only Skill Use applications, retry, Take 10/Take 20 restrictions from declared facts; the Skill tab badge and the vehicle crew router ask the same gate |
+| Execution | `rollSkill` / `rollSkillCheck` (`scripts/rolls/skills.js`) → RollCore (`scripts/engine/roll/roll-core.js`) | single entry: Skill tab, Skill Uses, `SWSERoll.rollSkill`, Command System (`/swse roll skill`, `/swse skills`), Dice Console, talents, combat wrappers, vehicles, poison, customization, prerequisites; Force Point spent once per check |
+| Final result | `scripts/engine/skills/skill-check-result.js` (`applySkillCheckReroll`, `authoritativeSkillCheckMessage`, `finalSkillCheckTotal`, `markSkillCheckResultConsumed`, `postSkillChallengeReviewForResult`) | rerolls supersede; one use of a grant per check; Take 10/20 has no reroll |
+| Skill Uses (sheet dispatch, pack-backed) | `SkillUseFilter` (`scripts/utils/skill-use-filter.js`), `ExtraSkillUseRegistry` (`scripts/utils/extra-skill-use-registry.js`) | 25 canonical skills; Skill Use applications converged in Stage 6; gaps listed in the cutover record |
+| Key canonicalization | `scripts/utils/skill-normalization.js` (`canonicalizeSkillKey`, `CANONICAL_SKILL_DEFS`) | |
+| House rules, ranked skills, retries, challenges | `SkillRules`, `ranked-skills-engine.js`, `SkillAttemptRegistry`, `scripts/engine/skill-challenges/**` | unchanged boundaries |
+
+**Retired by the cutover (no importer remains):** `scripts/skills/skill-uses.js` (R-SKL-10; CR-SKL-01/02 closed), `scripts/rolls/skills-reference.js`,
+`SkillFeatRuleResolver` (`engine/skills/skill-feat-rule-resolver.js`), the private `engine/skills/extra-skill-use-registry.js` (R-SKL-06;
+F-SKL-003 closed), the skill feat normalization hooks and `skill-feat-runtime-patches.js`, and the staged contract modules
+`skill-check-contract.js` / `skill-interaction-contract.js` (`AD-017`).
+
+**Dependency edges:** `rolls → skills` and `actor-core → skills` are the approved single-path edges (`AD-017`); no further growth.
+
+**Open:** skill-side engine gaps ECG-026 (raw ActiveEffect skill keys have no reader) and ECG-003 (species bonus type; approved in principle, awaiting implementation); rules questions
+AUD-RQ-SKL-002 (Skilled Advisor), RECON-007, SPECIES-RD-013; Skill Use applications without a live Skill Use (cutover record, Stage 6b);
+Foundry acceptance rows E1 and F1–F6 of `docs/audits/skill-engine-foundry-v13-acceptance-checklist.md`.
+
+---
+
+## Historical audit (commit `f734b4d`, pre-cutover)
+
 **Contract level:** B. **Audited commit:** `f734b4d`. **Sidecar:** `data/audits/architecture-census/contracts/domains/skills.json`. Level-A IDs referenced, not restated. No `FOUNDRY_TESTED` claim (`A-13`).
 
 ## 1. Purpose and boundaries
