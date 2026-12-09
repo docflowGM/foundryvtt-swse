@@ -12,24 +12,24 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **52** of 353.
+Complete (rules coverage): **53** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
 | COMPLETE_AUTO | 23 |
 | COMPLETE_HYBRID | 5 |
-| COMPLETE_MANUAL | 24 |
+| COMPLETE_MANUAL | 25 |
 | PARTIAL | 66 |
 | BLOCKED | 83 |
-| NOT_ASSESSED | 152 |
+| NOT_ASSESSED | 151 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 36 |
 | DECLARED_CONTEXT | 5 |
-| MANUAL_RESOLUTION | 45 |
+| MANUAL_RESOLUTION | 46 |
 | UNRESOLVED | 189 |
-| NOT_ASSESSED | 199 |
+| NOT_ASSESSED | 198 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -98,6 +98,7 @@ Manual effects held back by a missing standard: 6.
 | Dual Weapon Mastery II | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DUAL_WEAPON_MASTERY_PENALTY:-=UNRESOLVED; multiAttackRules=UNRESOLVED |
 | Dual Weapon Mastery III | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DUAL_WEAPON_MASTERY_PENALTY:-=UNRESOLVED; multiAttackRules=UNRESOLVED |
 | Echani Training | PARTIAL | CANONICAL_BASE_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:echaniSingleUnarmedStrike=UNRESOLVED(accepted DECLARED_CONTEXT); manual:echaniFollowUpTrip=MANUAL_RESOLUTION |
+| Elder's Knowledge | COMPLETE_MANUAL | none | skillUseSubstitutions=MANUAL_RESOLUTION |
 | Experienced Medic | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Expert Briber | COMPLETE_MANUAL | DESCRIPTION_ERROR_SOURCE_INTERNAL_CONFLICT | skillUseRules=MANUAL_RESOLUTION |
 | Expert Droid Repair | COMPLETE_MANUAL | DESCRIPTION_ERROR_NONCANONICAL_MINIMUM | skillUseRules=MANUAL_RESOLUTION |
@@ -248,7 +249,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **204** of 353 (unreviewed 149); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **205** of 353 (unreviewed 148); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -260,8 +261,8 @@ Reviewed feats: **204** of 353 (unreviewed 149); convergence effects: 474. Open 
 | RULES_DECISION_REQUIRED | 27 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
-| MANUAL_RESOLUTION | 31 |
-| UNREVIEWED | 152 |
+| MANUAL_RESOLUTION | 32 |
+| UNREVIEWED | 151 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -273,8 +274,8 @@ Reviewed feats: **204** of 353 (unreviewed 149); convergence effects: 474. Open 
 | RULES_DECISION_REQUIRED | 34 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
-| MANUAL_RESOLUTION | 51 |
-| UNREVIEWED | 199 |
+| MANUAL_RESOLUTION | 52 |
+| UNREVIEWED | 198 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -336,6 +337,7 @@ Reviewed feats: **204** of 353 (unreviewed 149); convergence effects: 474. Open 
 | Dual Weapon Mastery II | ENGINE_CONTRACT_GAP | weapon-rule | hook:DUAL_WEAPON_MASTERY_PENALTY:-=ENGINE_CONTRACT_GAP; multiAttackRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part D (declaration reader in multi-attack, retiring the identity table). |
 | Dual Weapon Mastery III | ENGINE_CONTRACT_GAP | weapon-rule | hook:DUAL_WEAPON_MASTERY_PENALTY:-=ENGINE_CONTRACT_GAP; multiAttackRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part D (declaration reader in multi-attack, retiring the identity table). |
 | Echani Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:echaniSingleUnarmedStrike=PARTIALLY_CERTIFIED; manual:echaniFollowUpTrip=MANUAL_RESOLUTION | ECG-014 |  | Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle. |
+| Elder's Knowledge | MANUAL_RESOLUTION | skill-substitution | skillUseSubstitutions=MANUAL_RESOLUTION |  |  | WS1-A5: certified manual resolution. The printed substitution (once per encounter, a Knowledge [social sciences] or [galactic lore] check stands in for a Wisdom or Wisdom-related check) is made at the table; the declaration is inert in the engine. Live Foundry: confirm the sheet shows the feat with no 'applied' claim. |
 | Experienced Medic | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Surgery on a number of creatures equal to your Intelligence bonus (minimum 2) simultaneously, with a separate Treat Injury check for each.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Expert Briber | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Expert Droid Repair | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
@@ -492,7 +494,7 @@ Reviewed feats: **204** of 353 (unreviewed 149); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 109 |
 
-Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 210 are named by any test).
+Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 211 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
