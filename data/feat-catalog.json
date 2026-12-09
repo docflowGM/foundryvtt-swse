@@ -9988,12 +9988,6 @@
             "id": "cut-the-red-tape-gather-information-with-bureaucracy",
             "fromSkill": "gatherInformation",
             "toSkill": "knowledgeBureaucracy",
-            "applications": [
-              "Gather Information",
-              "Quick Intel",
-              "Find Black Market Object",
-              "Analysis"
-            ],
             "description": "Use Knowledge (Bureaucracy) for Gather Information skill uses."
           }
         ],
@@ -52318,12 +52312,6 @@
             "id": "informer-gather-information-with-perception",
             "fromSkill": "gatherInformation",
             "toSkill": "perception",
-            "applications": [
-              "Gather Information",
-              "Learn Secret Information",
-              "Find Black Market Object",
-              "Analysis"
-            ],
             "description": "Use Perception for Gather Information checks and related applications."
           }
         ],

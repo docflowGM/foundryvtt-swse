@@ -779,7 +779,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 209
+   "featsWithATestNamingThem": 210
   },
   "paritySplit": {
    "equivalent": 12,
@@ -9867,8 +9867,7 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "fromSkill",
-      "toSkill",
-      "applications"
+      "toSkill"
      ],
      "fieldsUnreadByContract": []
     }
@@ -9918,7 +9917,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-gather-information-substitution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25534,8 +25535,7 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "fromSkill",
-      "toSkill",
-      "applications"
+      "toSkill"
      ],
      "fieldsUnreadByContract": []
     },
@@ -25620,7 +25620,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-tags-pass2-owner-adjudication.test.mjs"
+     "feat-tags-pass2-owner-adjudication.test.mjs",
+     "skill-gather-information-substitution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
