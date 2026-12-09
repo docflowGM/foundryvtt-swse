@@ -2229,7 +2229,8 @@
       "mechanicalFieldsUnread": [
         "skillKey",
         "applications",
-        "dcModifier"
+        "dcModifier",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",

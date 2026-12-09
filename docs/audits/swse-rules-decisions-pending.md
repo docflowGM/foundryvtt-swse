@@ -5436,3 +5436,7 @@ action-economy implications be checked before this becomes an implementation rul
 - **Recommended ruling:** none.
 - **Implementation impact:** nothing reads the declaration (table-resolved); the declared applications are not changed until ruled, and the feat is not certified.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### Resolution record — AUD-RQ-SKL-006 (2026-12-09; original entry above preserved unchanged)
+- **Resolved by the certified canonical record, not by a new ruling:** `data/canonical/feats.json` certifies for Expert Briber (Galaxy of Intrigue p.27) that direct PDF inspection confirms the detailed rule is Haggle-only, and that the "Haggle or Bribery" wording is a repository error. Under the owner's canonical-authority clarification (2026-12-09), a source-certified discrepancy between the canonical rules and production metadata is a data-correction task.
+- **Applied:** the pack benefit, summary and declaration now say Haggle only (reduce by 10 the DC to reduce the price). Status: resolved; implemented as manual resolution in this workstream's commit.

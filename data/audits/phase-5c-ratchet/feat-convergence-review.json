@@ -3281,6 +3281,91 @@
           "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       }
+    },
+    "029c3935e9bed6eb": {
+      "name": "Expert Droid Repair",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.",
+          "workflow": "The player declares the droids repaired (up to the Intelligence bonus) and rolls Mechanics once per droid through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Clone Wars Campaign Guide p.29) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "a6890bb21adad47e": {
+      "name": "Expert Briber",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.",
+          "workflow": "The GM sets the Haggle DC at the table and applies the 10-point reduction; the Persuasion check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Galaxy of Intrigue p.27) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "77dba0a49c63e42d": {
+      "name": "Biotech Surgery",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.",
+          "workflow": "The player and GM track the procedure time and apply DC 20, the -5 self-installation penalty and the Surgical Expertise time at the table; the Treat Injury check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Legacy Era Campaign Guide p.35) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "2def724bf673c2fc": {
+      "name": "Impersonate",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.",
+          "workflow": "The GM sets the Deception DC to the Moderate level for the impersonation; the check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Scum and Villainy p.23) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "80c52cf7838095c1": {
+      "name": "Return Fire",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "manual:benefit": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.",
+          "workflow": "The player declares the reaction when an enemy misses them, makes the single ranged attack through the normal attack procedure, and tracks the once-per-encounter or Combat Reflexes uses at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Legacy Era Campaign Guide p.37) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
     }
   }
 }
