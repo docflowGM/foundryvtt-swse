@@ -667,7 +667,7 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 41,
-    "UNREVIEWED": 207
+    "UNREVIEWED": 208
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
@@ -683,7 +683,7 @@
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 35,
     "UNRESOLVED": 189,
-    "NOT_ASSESSED": 207
+    "NOT_ASSESSED": 208
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -695,7 +695,7 @@
    ],
    "reviewedFeats": 193,
    "unreviewedFeats": 160,
-   "effects": 472,
+   "effects": 473,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -773,13 +773,13 @@
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 473,
+   "effectsTotal": 474,
    "effectsWithUnreadFields": 245,
    "featsWithUnreadFields": 209,
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 196
+   "featsWithATestNamingThem": 201
   },
   "paritySplit": {
    "equivalent": 12,
@@ -13162,7 +13162,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-reroll-upgrade-providers.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -15662,7 +15663,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -15735,13 +15738,15 @@
       "skillKey",
       "applications",
       "targetType",
-      "targetCountFormula"
+      "targetCountFormula",
+      "automation"
      ],
      "fieldsUnreadByContract": [
       "skillKey",
       "applications",
       "targetType",
-      "targetCountFormula"
+      "targetCountFormula",
+      "automation"
      ]
     }
    ],
@@ -15795,12 +15800,15 @@
        "skillKey",
        "applications",
        "targetType",
-       "targetCountFormula"
+       "targetCountFormula",
+       "automation"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -17211,7 +17219,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-reroll-upgrade-providers.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -18015,7 +18024,7 @@
     "foundryTestsRequired": [
      "patience skill roll while raging in a live world"
     ],
-    "nextAction": "the -5 patience/concentration rule depends on the declared requiresPatience context flag (DECLARED_CONTEXT); the 'cannot use patience skills while raging' restriction for characters without Focused Rage is GM-enforced (rage condition note). Next workstream: decide whether the Skill Engine permission authority should enforce it (needs a per-skill patience classification with source evidence; protected rage-engine.js out of scope for PR #1193).",
+    "nextAction": "WS1-A3: the -5 applies through the Skill Engine when the check is declared as requiring patience (DECLARED_CONTEXT; which skills need patience is a table/GM call, no published list). The rage condition note now names Focused Rage as the source of the exception. Interface need for the later UI refactor: a 'requires patience/concentration' declaration on skill rolls. The restriction for characters without Focused Rage stays GM-enforced.",
     "problems": []
    },
    "certification": {
@@ -18049,7 +18058,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "powerful-rage-strength-check.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19378,7 +19388,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-reroll-upgrade-providers.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -20196,9 +20207,9 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "3b9b60551a3379ce:skillUseRules:REDUCE_RUSH_PENALTY_OR_TIME:-",
+     "effectId": "3b9b60551a3379ce:skillUseRules:ACCELERATE_SKILL_ACTION:-",
      "carrier": "skillUseRules",
-     "type": "REDUCE_RUSH_PENALTY_OR_TIME",
+     "type": "ACCELERATE_SKILL_ACTION",
      "id": null,
      "source": "pack",
      "contract": "skillUseRules carrier (owner = its literal consumers)",
@@ -20206,10 +20217,16 @@
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
-      "skills"
+      "skills",
+      "oncePer",
+      "actionStep",
+      "automation"
      ],
      "fieldsUnreadByContract": [
-      "skills"
+      "skills",
+      "oncePer",
+      "actionStep",
+      "automation"
      ]
     }
    ],
@@ -20258,14 +20275,19 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
-      "effectId": "3b9b60551a3379ce:skillUseRules:REDUCE_RUSH_PENALTY_OR_TIME:-",
+      "effectId": "3b9b60551a3379ce:skillUseRules:ACCELERATE_SKILL_ACTION:-",
       "unread": [
-       "skills"
+       "skills",
+       "oncePer",
+       "actionStep",
+       "automation"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22375,7 +22397,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-reroll-upgrade-providers.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -24308,9 +24331,9 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "58d3d0aece0f3bdc:skillUseRules:SKILL_AIDS_SKILL_USE:-",
+     "effectId": "58d3d0aece0f3bdc:skillUseRules:DECEPTION_WITH_SLEIGHT_OF_HAND:-",
      "carrier": "skillUseRules",
-     "type": "SKILL_AIDS_SKILL_USE",
+     "type": "DECEPTION_WITH_SLEIGHT_OF_HAND",
      "id": null,
      "source": "pack",
      "contract": "skillUseRules carrier (owner = its literal consumers)",
@@ -24320,12 +24343,16 @@
      "fieldsDeclared": [
       "fromSkill",
       "toSkill",
-      "applications"
+      "applications",
+      "action",
+      "automation"
      ],
      "fieldsUnreadByContract": [
       "fromSkill",
       "toSkill",
-      "applications"
+      "applications",
+      "action",
+      "automation"
      ]
     }
    ],
@@ -24374,16 +24401,20 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
-      "effectId": "58d3d0aece0f3bdc:skillUseRules:SKILL_AIDS_SKILL_USE:-",
+      "effectId": "58d3d0aece0f3bdc:skillUseRules:DECEPTION_WITH_SLEIGHT_OF_HAND:-",
       "unread": [
        "fromSkill",
        "toSkill",
-       "applications"
+       "applications",
+       "action",
+       "automation"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25996,11 +26027,13 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "skill",
-      "targetEffects"
+      "targetEffects",
+      "automation"
      ],
      "fieldsUnreadByContract": [
       "skill",
-      "targetEffects"
+      "targetEffects",
+      "automation"
      ]
     }
    ],
@@ -26052,12 +26085,15 @@
       "effectId": "f0afba1763ddff90:skillUseRules:INTIMIDATE_DEBUFF_ON_SUCCESS:-",
       "unread": [
        "skill",
-       "targetEffects"
+       "targetEffects",
+       "automation"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -34429,7 +34465,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-reroll-upgrade-providers.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -34564,7 +34601,8 @@
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs",
-     "skill-reroll-family-source-fidelity.test.mjs"
+     "skill-reroll-family-source-fidelity.test.mjs",
+     "skill-reroll-upgrade-providers.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -36267,6 +36305,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
+    "modifiers",
     "skillCheckBonuses",
     "rules"
    ],
@@ -36313,6 +36352,32 @@
      ]
     },
     {
+     "effectId": "e9d1e9099a3e4ecc:modifiers:untyped:-",
+     "carrier": "modifiers",
+     "type": "untyped",
+     "id": null,
+     "source": "pack",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
+     "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
+      "scripts/engine/effects/modifiers/ModifierEngine.js"
+     ],
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+     "ownerHint": "ModifierEngine",
+     "fieldsDeclared": [
+      "target",
+      "value",
+      "enabled",
+      "priority",
+      "conditions",
+      "mechanicsMode",
+      "applicationScope",
+      "staticSheetPolicy",
+      "requiresRuntimeContext"
+     ],
+     "fieldsUnreadByContract": []
+    },
+    {
      "effectId": "e9d1e9099a3e4ecc:skillCheckBonuses:untyped:powerful-rage-strength-skills",
      "carrier": "skillCheckBonuses",
      "type": "untyped",
@@ -36349,6 +36414,15 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
+      "key": "modifiers:ability.str",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
+     {
       "key": "rules:RAGE_STRENGTH_SKILL_BONUS:-",
       "status": "UNREVIEWED",
       "gaps": [],
@@ -36380,7 +36454,7 @@
     "foundryTestsRequired": [
      "Climb roll while raging in a live world"
     ],
-    "nextAction": "Strength-based skill bonus (Climb, Jump, Swim +4 while raging; TFU p.34) already applied through abilityMeta.skillCheckBonuses (requiresContextFlags raging) via the Skill Engine ledger; do not reimplement. Plain Strength ability checks get no bonus: no ability-check path reads it (open). Finding (2026-12-09, not fixed: protected rage-engine.js out of scope for PR #1193): RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus return getRageAttackDamageBonus instead of the printed value and have no caller (dead duplicate; retire after parity check), and getCurrentRageConditionNotes says the patience/concentration restriction is suppressed by Powerful Rage, which the printed rule does not establish. Next workstream: retire the duplicate helper and correct the note under a protected-contract amendment.",
+    "nextAction": "WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4.",
     "problems": []
    },
    "certification": {
@@ -36393,6 +36467,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ModifierEngine",
      "RageEngine rule contract",
      "SkillFeatResolver"
     ],
@@ -36407,7 +36482,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "powerful-rage-strength-check.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -36422,7 +36498,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/species/rage-engine.js, scripts/actors/derived/derived-calculator.js)"
+    "owner-engine behavior test (scripts/engine/species/rage-engine.js, scripts/engine/abilities/passive/passive-adapter.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",

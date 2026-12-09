@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 473,
+    "effects": 474,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 182,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 186,
+      "ALIGNED": 187,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 468,
+      "STATIC": 469,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -2248,7 +2248,8 @@
         "skillKey",
         "applications",
         "targetType",
-        "targetCountFormula"
+        "targetCountFormula",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -2805,15 +2806,18 @@
       "basis": "declared fields read by the designated contract"
     },
     {
-      "effectId": "3b9b60551a3379ce:skillUseRules:REDUCE_RUSH_PENALTY_OR_TIME:-",
+      "effectId": "3b9b60551a3379ce:skillUseRules:ACCELERATE_SKILL_ACTION:-",
       "feat": "Gearhead",
       "canonicalId": "3b9b60551a3379ce",
       "carrier": "skillUseRules",
-      "type": "REDUCE_RUSH_PENALTY_OR_TIME",
+      "type": "ACCELERATE_SKILL_ACTION",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "skills"
+        "skills",
+        "oncePer",
+        "actionStep",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -3303,17 +3307,19 @@
       "basis": "declared fields read by the designated contract"
     },
     {
-      "effectId": "58d3d0aece0f3bdc:skillUseRules:SKILL_AIDS_SKILL_USE:-",
+      "effectId": "58d3d0aece0f3bdc:skillUseRules:DECEPTION_WITH_SLEIGHT_OF_HAND:-",
       "feat": "Improved Sleight of Hand",
       "canonicalId": "58d3d0aece0f3bdc",
       "carrier": "skillUseRules",
-      "type": "SKILL_AIDS_SKILL_USE",
+      "type": "DECEPTION_WITH_SLEIGHT_OF_HAND",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
         "fromSkill",
         "toSkill",
-        "applications"
+        "applications",
+        "action",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -3600,7 +3606,8 @@
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
         "skill",
-        "targetEffects"
+        "targetEffects",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -5052,6 +5059,21 @@
       "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
       "basis": "reader exists but does not read declared field(s): skillKeys"
+    },
+    {
+      "effectId": "e9d1e9099a3e4ecc:modifiers:untyped:-",
+      "feat": "Powerful Rage",
+      "canonicalId": "e9d1e9099a3e4ecc",
+      "carrier": "modifiers",
+      "type": "untyped",
+      "subtype": "PASSIVE/MODIFIER",
+      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
+      "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "e9d1e9099a3e4ecc:skillCheckBonuses:untyped:powerful-rage-strength-skills",

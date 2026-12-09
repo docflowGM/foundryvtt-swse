@@ -6822,7 +6822,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "the -5 patience/concentration rule depends on the declared requiresPatience context flag (DECLARED_CONTEXT); the 'cannot use patience skills while raging' restriction for characters without Focused Rage is GM-enforced (rage condition note). Next workstream: decide whether the Skill Engine permission authority should enforce it (needs a per-skill patience classification with source evidence; protected rage-engine.js out of scope for PR #1193)."
+      "nextAction": "WS1-A3: the -5 applies through the Skill Engine when the check is declared as requiring patience (DECLARED_CONTEXT; which skills need patience is a table/GM call, no published list). The rage condition note now names Focused Rage as the source of the exception. Interface need for the later UI refactor: a 'requires patience/concentration' declaration on skill rolls. The restriction for characters without Focused Rage stays GM-enforced."
     },
     {
       "canonicalId": "f2cbe2ac10195858",
@@ -9136,8 +9136,7 @@
         "tag:deception",
         "tag:stealth",
         "tag:perception",
-        "carrier:skillUseRules",
-        "rule:SKILL_AIDS_SKILL_USE"
+        "carrier:skillUseRules"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -13524,6 +13523,9 @@
       "runtimeOwners": [
         "scripts/engine/species/rage-engine.js",
         "hasPowerfulRage",
+        "scripts/engine/abilities/passive/passive-adapter.js",
+        "scripts/engine/effects/modifiers/ModifierEngine.js",
+        "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
         "scripts/actors/derived/derived-calculator.js",
         "scripts/combat/active-effects-manager.js",
         "scripts/combat/rolls/damage.js",
@@ -13531,6 +13533,7 @@
       ],
       "implementation": {
         "packCarriers": [
+          "modifiers",
           "skillCheckBonuses",
           "rules"
         ],
@@ -13555,7 +13558,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "Strength-based skill bonus (Climb, Jump, Swim +4 while raging; TFU p.34) already applied through abilityMeta.skillCheckBonuses (requiresContextFlags raging) via the Skill Engine ledger; do not reimplement. Plain Strength ability checks get no bonus: no ability-check path reads it (open). Finding (2026-12-09, not fixed: protected rage-engine.js out of scope for PR #1193): RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus return getRageAttackDamageBonus instead of the printed value and have no caller (dead duplicate; retire after parity check), and getCurrentRageConditionNotes says the patience/concentration restriction is suppressed by Powerful Rage, which the printed rule does not establish. Next workstream: retire the duplicate helper and correct the note under a protected-contract amendment."
+      "nextAction": "WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4."
     },
     {
       "canonicalId": "c180eee7d3bc29b2",
