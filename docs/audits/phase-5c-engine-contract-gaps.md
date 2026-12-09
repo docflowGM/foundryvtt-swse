@@ -1287,3 +1287,14 @@ inventing one would be designing the contract. Specs follow the contract the gen
   `dieUpgradeSteps`, `requiresContext`) read from `getForcePointDieUpgrade`, then append four declarations.
 - **Status:** ENGINE_CONTRACT_GAP (certification only); the four feats stay pending review meanwhile. Live Foundry still needs a Force Point spend on a
   Perception check to show a d10.
+
+## Resolution record — skill reroll outcome upgrades now reach species rerolls; PARTIAL scope text awaits an amendment (feat workstream 1, 2026-12-09; entries above preserved unchanged)
+- **Defect corrected:** Flawless Pilot, Forest Stalker, Hunter's Instincts, Perfect Intuition and Perfect Swimmer ("whenever you reroll <skill>, always keep
+  the better result", even if several reroll abilities apply) upgraded only rerolls offered through `SkillFeatResolver`. A species-granted must-accept skill
+  reroll (`SpeciesRerollHandler.offerReroll`) ignored them. It now asks `SkillFeatResolver.getRerollOutcomeUpgradeSource` and keeps the better result.
+  Other providers were checked: implant rerolls are already keep-better, talent rerolls go through the resolver, Force Adept and Jedi prestige talent rolls
+  already pass `keepBetterSource`, and weapon-modification rerolls are attack rerolls. Test: `tests/species-reroll-outcome-upgrade.test.mjs`.
+- **Not counted complete:** the five certified declarations (B1, append-only) still carry the scope text "rerolls granted by other systems are not upgraded
+  yet". That text is now out of date, but rewriting a certified entry is refused by the protected-contract check, and a second entry for the same selector is a
+  duplicate. **Proposed amendment (not applied):** a forward-amendment mechanism that lets a later entry supersede a certified scope text without erasing it
+  (as `P5C-RATCHET-AMEND-02` did for other data), then the five feats certify as complete. They stay PARTIAL meanwhile.

@@ -17296,7 +17296,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "skill-reroll-upgrade-providers.test.mjs"
+     "skill-reroll-upgrade-providers.test.mjs",
+     "species-reroll-outcome-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -19463,7 +19464,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "skill-reroll-upgrade-providers.test.mjs"
+     "skill-reroll-upgrade-providers.test.mjs",
+     "species-reroll-outcome-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -22472,7 +22474,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "skill-reroll-upgrade-providers.test.mjs"
+     "skill-reroll-upgrade-providers.test.mjs",
+     "species-reroll-outcome-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -34570,7 +34573,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "skill-reroll-upgrade-providers.test.mjs"
+     "skill-reroll-upgrade-providers.test.mjs",
+     "species-reroll-outcome-upgrade.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
