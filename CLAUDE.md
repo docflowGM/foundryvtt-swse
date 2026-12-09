@@ -175,9 +175,14 @@ Related: the species source research (Phase 4-B audit) is local-only material an
 
 ---
 
-## SWSE V2 — Addendum: Autonomous Combat + Skills feat completion (owner direction, 2026-12-09)
+## SWSE V2 — Combat + Skills feat workstream method (owner direction, 2026-12-09)
 
-**Scope:** branch `claude/skill-engine-hard-cutover`, PR #1193. Systematically complete the remaining Combat and Skill feats by mechanical
+**Supersession (owner directive, 2026-12-09).** This addendum was first written for PR #1193. That PR is closed out as the Skill Engine
+release; do **not** continue the feat backlog on `claude/skill-engine-hard-cutover`. The method below applies to the follow-up feat (and,
+if approved, talent) workstream, started from `main` in smaller per-family PRs. Its starting point, inventory and open problems are in
+`docs/handoffs/SWSE-V2-COMBAT-FEATS-TALENTS-HANDOFF.md`.
+
+**Scope:** systematically complete the remaining Combat and Skill feats by mechanical
 category, using the canonical 353-feat registry, the feat convergence matrix, source certifications and published rules. Do not restart
 the audit or rebuild the registry. The inventory counts (about 323 in scope) are a baseline, not presumed completion totals. Do not expand
 into the 30 deferred feats unless an in-scope implementation depends on one.
@@ -273,4 +278,4 @@ A consolidated report at the end of the session.
 
 **Priority:** maximize verified, canonical, mechanically correct completion. Finish coherent families rather than scattering partial work.
 Prioritize missing, incorrect and partial feats before certifying pending-review feats. Never sacrifice source accuracy, architecture or
-regression coverage for speed. Do not merge PR #1193.
+regression coverage for speed. Never merge a workstream PR without the owner's final approval.
