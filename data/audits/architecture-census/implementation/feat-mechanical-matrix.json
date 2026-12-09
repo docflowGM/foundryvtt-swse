@@ -779,7 +779,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 194
+   "featsWithATestNamingThem": 196
   },
   "paritySplit": {
    "equivalent": 12,
@@ -16677,9 +16677,9 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_10_OR_20_ON_STRENGTH_CHECK:-",
+     "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_20_ON_STRENGTH_CHECK:-",
      "carrier": "skillUseRules",
-     "type": "TAKE_10_OR_20_ON_STRENGTH_CHECK",
+     "type": "TAKE_20_ON_STRENGTH_CHECK",
      "id": null,
      "source": "pack",
      "contract": "skillUseRules carrier (owner = its literal consumers)",
@@ -16688,13 +16688,21 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "oncePer",
-      "skills",
-      "ability"
+      "action",
+      "ability",
+      "requiresTrained",
+      "ignoresDistractedOrThreatened",
+      "secondUse",
+      "automation"
      ],
      "fieldsUnreadByContract": [
       "oncePer",
-      "skills",
-      "ability"
+      "action",
+      "ability",
+      "requiresTrained",
+      "ignoresDistractedOrThreatened",
+      "secondUse",
+      "automation"
      ]
     }
    ],
@@ -16743,16 +16751,22 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
-      "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_10_OR_20_ON_STRENGTH_CHECK:-",
+      "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_20_ON_STRENGTH_CHECK:-",
       "unread": [
        "oncePer",
-       "skills",
-       "ability"
+       "action",
+       "ability",
+       "requiresTrained",
+       "ignoresDistractedOrThreatened",
+       "secondUse",
+       "automation"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-take-x-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -37354,7 +37368,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-take-x-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

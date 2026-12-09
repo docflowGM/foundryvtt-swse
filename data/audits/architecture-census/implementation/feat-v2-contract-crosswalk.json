@@ -2347,17 +2347,21 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_10_OR_20_ON_STRENGTH_CHECK:-",
+      "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_20_ON_STRENGTH_CHECK:-",
       "feat": "Feat of Strength",
       "canonicalId": "9af3ba38a2c671b8",
       "carrier": "skillUseRules",
-      "type": "TAKE_10_OR_20_ON_STRENGTH_CHECK",
+      "type": "TAKE_20_ON_STRENGTH_CHECK",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
         "oncePer",
-        "skills",
-        "ability"
+        "action",
+        "ability",
+        "requiresTrained",
+        "ignoresDistractedOrThreatened",
+        "secondUse",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
