@@ -4345,7 +4345,7 @@
       "source": "Galaxy of Intrigue",
       "slug": "channel-rage",
       "featType": "general",
-      "subType": "STATE",
+      "subType": "MODIFIER",
       "prerequisites": "Rage Species Trait",
       "prerequisite": "Rage Species Trait",
       "prerequisitesText": "Rage Species Trait",
@@ -4380,6 +4380,27 @@
       "costNumeric": 0,
       "executionModel": "PASSIVE",
       "abilityMeta": {
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "type": "untyped",
+            "enabled": true,
+            "priority": 500,
+            "description": "Channel Rage: +5 Will Defense until the end of the encounter.",
+            "conditions": [
+              {
+                "type": "ACTOR_FLAG",
+                "value": "rageChannelActive"
+              }
+            ],
+            "mechanicsMode": "conditional",
+            "applicationScope": "defense",
+            "staticSheetPolicy": "include",
+            "requiresRuntimeContext": false,
+            "conditionSummary": "Only while channeling Rage (RageEngine sets rageChannelActive)."
+          }
+        ],
         "status": "rage_rule_phase9",
         "description": "Channel Rage: alternate Rage mode grants +5 Will Defense instead of normal Rage.",
         "rules": [

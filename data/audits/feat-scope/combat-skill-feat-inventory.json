@@ -15,19 +15,19 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 123,
+      "PENDING_REVIEW": 122,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
-      "PARTIAL": 65,
+      "PARTIAL": 66,
       "BLOCKED": 27,
       "VERIFIED": 27,
       "ADVISORY": 24
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 97,
+      "PENDING_REVIEW": 96,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
-      "PARTIAL": 44,
+      "PARTIAL": 45,
       "BLOCKED": 24,
       "VERIFIED": 21,
       "ADVISORY": 14
@@ -42,7 +42,7 @@
       "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 30,
+      "PARTIAL": 29,
       "IMPLEMENTED_UNVERIFIED": 90,
       "ADVISORY": 3
     },
@@ -2513,20 +2513,24 @@
         "Using this benefit counts as using your rage ability for that day."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/abilities/passive/passive-adapter.js",
+        "scripts/engine/effects/modifiers/ModifierEngine.js",
+        "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers"
+      ],
       "implementation": {
         "packCarriers": [
+          "modifiers",
           "rules"
         ],
         "liveHookModules": [],
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
+        "reviewed": true,
+        "family": "skill-rage",
         "convergenceStatus": "UNREVIEWED",
         "rulesCoverage": "NOT_ASSESSED",
         "verification": "UNVERIFIED"
@@ -2538,7 +2542,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling."
     },
     {
       "canonicalId": "a945e2f5ffb5a7ed",

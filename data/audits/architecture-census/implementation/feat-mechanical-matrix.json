@@ -667,7 +667,7 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 51,
-    "UNREVIEWED": 198
+    "UNREVIEWED": 199
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
@@ -683,7 +683,7 @@
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 45,
     "UNRESOLVED": 189,
-    "NOT_ASSESSED": 198
+    "NOT_ASSESSED": 199
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,9 +693,9 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 203,
-   "unreviewedFeats": 150,
-   "effects": 473,
+   "reviewedFeats": 204,
+   "unreviewedFeats": 149,
+   "effects": 474,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -773,13 +773,13 @@
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 474,
+   "effectsTotal": 475,
    "effectsWithUnreadFields": 245,
    "featsWithUnreadFields": 209,
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 207
+   "featsWithATestNamingThem": 208
   },
   "paritySplit": {
    "equivalent": 12,
@@ -6874,6 +6874,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
+    "modifiers",
     "rules"
    ],
    "packRuleTypes": [
@@ -6920,6 +6921,32 @@
       "target",
       "value"
      ]
+    },
+    {
+     "effectId": "14f0d916e9228368:modifiers:untyped:-",
+     "carrier": "modifiers",
+     "type": "untyped",
+     "id": null,
+     "source": "pack",
+     "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
+     "owners": [
+      "scripts/engine/abilities/passive/passive-adapter.js",
+      "scripts/engine/effects/modifiers/ModifierEngine.js"
+     ],
+     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+     "ownerHint": "ModifierEngine",
+     "fieldsDeclared": [
+      "target",
+      "value",
+      "enabled",
+      "priority",
+      "conditions",
+      "mechanicsMode",
+      "applicationScope",
+      "staticSheetPolicy",
+      "requiresRuntimeContext"
+     ],
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
@@ -6929,13 +6956,22 @@
    },
    "convergence": {
     "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
+    "reviewed": true,
+    "family": "skill-rage",
     "rulesCoverage": "NOT_ASSESSED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
+     {
+      "key": "modifiers:defense.will",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
      {
       "key": "rules:RAGE_ALTERNATE_MODE:-",
       "status": "UNREVIEWED",
@@ -6949,7 +6985,7 @@
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling.",
     "problems": []
    },
    "certification": {
@@ -6962,6 +6998,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ModifierEngine",
      "RageEngine rule contract"
     ],
     "everyEffectHasConsumer": false,
@@ -6976,7 +7013,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "channel-rage-will-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -6990,7 +7029,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -51040,10 +51079,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "channel-rage-will-defense.test.mjs",
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-m1c-skill-family.test.mjs",
-     "feat-tags-semantic-authority.test.mjs"
+     "feat-m1c-skill-family.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
