@@ -12,24 +12,24 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **47** of 353.
+Complete (rules coverage): **52** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
 | COMPLETE_AUTO | 23 |
 | COMPLETE_HYBRID | 5 |
-| COMPLETE_MANUAL | 19 |
+| COMPLETE_MANUAL | 24 |
 | PARTIAL | 66 |
 | BLOCKED | 83 |
-| NOT_ASSESSED | 157 |
+| NOT_ASSESSED | 152 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 36 |
 | DECLARED_CONTEXT | 5 |
-| MANUAL_RESOLUTION | 40 |
+| MANUAL_RESOLUTION | 45 |
 | UNRESOLVED | 189 |
-| NOT_ASSESSED | 203 |
+| NOT_ASSESSED | 198 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -60,6 +60,7 @@ Manual effects held back by a missing standard: 6.
 | Bantha Rush | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:banthaRush=UNRESOLVED |
 | Battering Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:RIDER_EFFECT:-=UNRESOLVED |
 | Binary Mind | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | defenseRiders=UNRESOLVED |
+| Biotech Surgery | COMPLETE_MANUAL | DESCRIPTION_PARTIAL_MISSING_SPECIAL_CLAUSES | skillUseRules=MANUAL_RESOLUTION |
 | Blaster Barrage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:blasterBarrage=UNRESOLVED |
 | Bone Crusher | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | riderRules=UNRESOLVED |
 | Bowcaster Marksman | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:bowcasterMarksman=UNRESOLVED(accepted AUTOMATED) |
@@ -98,6 +99,8 @@ Manual effects held back by a missing standard: 6.
 | Dual Weapon Mastery III | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DUAL_WEAPON_MASTERY_PENALTY:-=UNRESOLVED; multiAttackRules=UNRESOLVED |
 | Echani Training | PARTIAL | CANONICAL_BASE_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:echaniSingleUnarmedStrike=UNRESOLVED(accepted DECLARED_CONTEXT); manual:echaniFollowUpTrip=MANUAL_RESOLUTION |
 | Experienced Medic | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
+| Expert Briber | COMPLETE_MANUAL | DESCRIPTION_ERROR_SOURCE_INTERNAL_CONFLICT | skillUseRules=MANUAL_RESOLUTION |
+| Expert Droid Repair | COMPLETE_MANUAL | DESCRIPTION_ERROR_NONCANONICAL_MINIMUM | skillUseRules=MANUAL_RESOLUTION |
 | Extra Rage | COMPLETE_AUTO | DESCRIPTION_PARTIAL_MISSING_REPEATABILITY | rules:RAGE_USES_BONUS:-=AUTOMATED |
 | Extra Second Wind | PARTIAL | DESCRIPTION_PARTIAL_MISSING_SPECIAL | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=UNRESOLVED(accepted AUTOMATED) |
 | Far Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:farShot=UNRESOLVED(accepted AUTOMATED) |
@@ -123,6 +126,7 @@ Manual effects held back by a missing standard: 6.
 | Hijkata Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:hijkataCounterattack=UNRESOLVED(accepted AUTOMATED) |
 | Hobbling Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:hobblingStrike=UNRESOLVED |
 | Hunter's Instincts | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Impersonate | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Impetuous Move | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=UNRESOLVED |
 | Improved Bantha Rush | PARTIAL | SUMMARY_ERROR | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=UNRESOLVED |
 | Improved Charge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedCharge=UNRESOLVED |
@@ -187,6 +191,7 @@ Manual effects held back by a missing standard: 6.
 | Resolute Stance | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Resurgence | COMPLETE_MANUAL | SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION |
 | Resurgent Vitality | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=AUTOMATED |
+| Return Fire | COMPLETE_MANUAL | DESCRIPTION_PARTIAL_MISSING_MULTIPLE_SPECIAL_CLAUSES | manual:benefit=MANUAL_RESOLUTION |
 | Riflemaster | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED(accepted AUTOMATED); hook:BRACE_AUTOFIRE_ALLOWED:-=UNRESOLVED; hook:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED; hook:EFFECTIVE_WEAPON_SIZE:-=UNRESOLVED; weaponPropertyRules=UNRESOLVED |
 | Running Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:runningAttack=UNRESOLVED |
 | Scavenger | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
@@ -243,7 +248,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **203** of 353 (unreviewed 150); convergence effects: 473. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -255,8 +260,8 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | RULES_DECISION_REQUIRED | 27 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
-| MANUAL_RESOLUTION | 26 |
-| UNREVIEWED | 157 |
+| MANUAL_RESOLUTION | 31 |
+| UNREVIEWED | 152 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -268,8 +273,8 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | RULES_DECISION_REQUIRED | 34 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
-| MANUAL_RESOLUTION | 46 |
-| UNREVIEWED | 203 |
+| MANUAL_RESOLUTION | 51 |
+| UNREVIEWED | 198 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -291,6 +296,7 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | Bantha Rush | DATA_MIGRATION_REQUIRED | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:banthaRush=DATA_MIGRATION_REQUIRED |  |  | Portable-declaration pass (dual representation). |
 | Battering Attack | ENGINE_CONTRACT_GAP | rider-effect | rules:RIDER_EFFECT:-=ENGINE_CONTRACT_GAP | ECG-014 |  | ECG-014 on-hit routing (prone). |
 | Binary Mind | RULES_DECISION_REQUIRED | species-feat | defenseRiders=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
+| Biotech Surgery | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Blaster Barrage | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:blasterBarrage=ENGINE_CONTRACT_GAP | ECG-014 |  | Lane C: ECG-014 part B. |
 | Bone Crusher | ENGINE_CONTRACT_GAP | grapple-rider | riderRules=ENGINE_CONTRACT_GAP | ECG-020 |  | general workstream: ECG-020 convergence; live Foundry test. |
 | Bowcaster Marksman | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:bowcasterMarksman=CERTIFIED_OFFLINE | ECG-018 |  |  |
@@ -330,6 +336,8 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | Dual Weapon Mastery III | ENGINE_CONTRACT_GAP | weapon-rule | hook:DUAL_WEAPON_MASTERY_PENALTY:-=ENGINE_CONTRACT_GAP; multiAttackRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part D (declaration reader in multi-attack, retiring the identity table). |
 | Echani Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:echaniSingleUnarmedStrike=PARTIALLY_CERTIFIED; manual:echaniFollowUpTrip=MANUAL_RESOLUTION | ECG-014 |  | Follow-up trip MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. FOUNDRY_TEST: dialog toggle. |
 | Experienced Medic | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Surgery on a number of creatures equal to your Intelligence bonus (minimum 2) simultaneously, with a separate Treat Injury check for each.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
+| Expert Briber | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
+| Expert Droid Repair | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Extra Rage | CORRECTED_AND_TESTED | resource-rage | rules:RAGE_USES_BONUS:-=CORRECTED_AND_TESTED |  |  |  |
 | Extra Second Wind | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED | ECG-006 |  | general workstream: ECG-006 (approved 2026-12-05) |
 | Far Shot | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:farShot=PARTIALLY_CERTIFIED |  |  | KotOR combined-feat clause not declared |
@@ -355,6 +363,7 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | Hijkata Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:hijkataCounterattack=PARTIALLY_CERTIFIED |  |  | once-per-encounter attack-penalty rider is a manual target effect (batch 2b) |
 | Hobbling Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:hobblingStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Hunter's Instincts | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
+| Impersonate | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Impetuous Move | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=ENGINE_CONTRACT_GAP | ECG-021 |  | ECG-021 part A (selection input; UI refactor or general workstream). |
 | Improved Bantha Rush | DATA_MIGRATION_REQUIRED | rider-effect | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=DATA_MIGRATION_REQUIRED |  |  | Portable-declaration pass. |
 | Improved Charge | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:improvedCharge=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
@@ -420,6 +429,7 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | Resolute Stance | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
 | Resurgence | MANUAL_RESOLUTION | resource-second-wind | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION |  | AUD-RQ-FEA-012 | Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-012). Cleanup: the inert moveAction write. |
 | Resurgent Vitality | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values. |
+| Return Fire | MANUAL_RESOLUTION | skill-use | manual:benefit=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Riflemaster | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:BRACE_AUTOFIRE_ALLOWED:-=ENGINE_CONTRACT_GAP; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=DATA_MIGRATION_REQUIRED; hook:EFFECTIVE_WEAPON_SIZE:-=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-018, ECG-019 |  | ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll. |
 | Running Attack | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:runningAttack=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Scavenger | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (1 hour scavenging: Perception check x 30 credits of raw materials, applied only toward one object being built, one scavenge per object.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
@@ -481,7 +491,7 @@ Reviewed feats: **198** of 353 (unreviewed 155); convergence effects: 473. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 109 |
 
-Engine-contract evidence: 474 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 205 are named by any test).
+Engine-contract evidence: 474 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 207 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
@@ -660,7 +670,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Erratic Target | Scavenger's Guide to Droids 22 | Droid, equipped with hovering locomotion or flying locomotion, Dexterity 13, Dodge. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | gmManaged, archived_riderRules | archived_riderRules carrier (owner = its literal consumers); gmManaged carrier (owner = its literal consumers); rule type MOBILITY_DODGE_TRADEOFF (owner = its literal consumers) | control,max,requiresMovementSquares,defense,valueFormula,duration | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Exotic Weapon Proficiency | Core 84 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | proficiencyGrants | proficiencyGrants carrier (owner = its literal consumers) | targetFromSelectedChoice | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Experienced Medic | Clone Wars 29 | Trained in Treat Injury. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,targetCountFormula | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Expert Briber | Galaxy of Intrigue 27 | Charisma 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,dcModifier | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Expert Briber | Galaxy of Intrigue 27 | Charisma 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,dcModifier,automation | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Expert Droid Repair | Clone Wars 29 | Trained in Mechanics. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,targetType,targetCountFormula,automation | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Extra Rage | Core 85 | Rage species trait. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | rules | RageEngine rule contract | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Extra Second Wind | Core 85 | Trained in Endurance. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | resourceRules | MetaResourceFeatResolver / resource adapters | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |

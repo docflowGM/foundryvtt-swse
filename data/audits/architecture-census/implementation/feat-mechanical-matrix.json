@@ -654,8 +654,8 @@
     "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 26,
-    "UNREVIEWED": 157
+    "MANUAL_RESOLUTION": 31,
+    "UNREVIEWED": 152
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 34,
@@ -666,24 +666,24 @@
     "RULES_DECISION_REQUIRED": 34,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
-    "MANUAL_RESOLUTION": 46,
-    "UNREVIEWED": 203
+    "MANUAL_RESOLUTION": 51,
+    "UNREVIEWED": 198
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 19,
+    "COMPLETE_MANUAL": 24,
     "PARTIAL": 66,
     "BLOCKED": 83,
-    "NOT_ASSESSED": 157
+    "NOT_ASSESSED": 152
    },
-   "rulesCoverageComplete": 47,
+   "rulesCoverageComplete": 52,
    "effectResolution": {
     "AUTOMATED": 36,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 40,
+    "MANUAL_RESOLUTION": 45,
     "UNRESOLVED": 189,
-    "NOT_ASSESSED": 203
+    "NOT_ASSESSED": 198
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 198,
-   "unreviewedFeats": 155,
+   "reviewedFeats": 203,
+   "unreviewedFeats": 150,
    "effects": 473,
    "openGaps": [
     "ECG-001",
@@ -779,7 +779,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 205
+   "featsWithATestNamingThem": 207
   },
   "paritySplit": {
    "equivalent": 12,
@@ -5499,28 +5499,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_PARTIAL_MISSING_SPECIAL_CLAUSES",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM track the procedure time and apply DC 20, the -5 self-installation penalty and the Surgical Expertise time at the table; the Treat Injury check runs through the normal Skill Engine roll.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A5: the certified canonicalRulesShape (Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
     "problems": []
    },
    "certification": {
@@ -5548,7 +5552,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -15612,12 +15618,14 @@
      "fieldsDeclared": [
       "skillKey",
       "applications",
-      "dcModifier"
+      "dcModifier",
+      "automation"
      ],
      "fieldsUnreadByContract": [
       "skillKey",
       "applications",
-      "dcModifier"
+      "dcModifier",
+      "automation"
      ]
     }
    ],
@@ -15627,28 +15635,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR_SOURCE_INTERNAL_CONFLICT",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The GM sets the Haggle DC at the table and applies the 10-point reduction; the Persuasion check runs through the normal Skill Engine roll.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A5: the certified canonicalRulesShape (Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
     "problems": []
    },
    "certification": {
@@ -15670,7 +15682,8 @@
       "unread": [
        "skillKey",
        "applications",
-       "dcModifier"
+       "dcModifier",
+       "automation"
       ]
      }
     ],
@@ -15768,28 +15781,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR_NONCANONICAL_MINIMUM",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares the droids repaired (up to the Intelligence bonus) and rolls Mechanics once per droid through the normal Skill Engine roll.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A5: the certified canonicalRulesShape (Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
     "problems": []
    },
    "certification": {
@@ -22902,28 +22919,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The GM sets the Deception DC to the Moderate level for the impersonation; the check runs through the normal Skill Engine roll.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A5: the certified canonicalRulesShape (Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
     "problems": []
    },
    "certification": {
@@ -39944,28 +39965,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_PARTIAL_MISSING_MULTIPLE_SPECIAL_CLAUSES",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "manual:benefit",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares the reaction when an enemy misses them, makes the single ranged attack through the normal attack procedure, and tracks the once-per-encounter or Combat Reflexes uses at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A5: the certified canonicalRulesShape (Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
     "problems": []
    },
    "certification": {
@@ -39981,7 +40006,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-use-declarations-printed-rules.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

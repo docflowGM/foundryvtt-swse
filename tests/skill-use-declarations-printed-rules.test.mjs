@@ -25,4 +25,11 @@ for (const t of ['ACCELERATE_SKILL_ACTION', 'DECEPTION_WITH_SLEIGHT_OF_HAND', 'I
 assert.equal(rules('Droidcraft')[0].duration, '10 minutes'); assert.equal(rules('Surgical Expertise')[0].duration, '10 minutes');
 assert.equal(rules('Experienced Medic')[0].targetCountFormula, 'max(2,int.mod)');
 assert.equal(rules('Scavenger')[0].valueFormula, 'checkTotal * 30 credits');
+// WS1-A5 (certified canonicalRulesShape): Expert Briber is Haggle-only; Expert Droid Repair has no minimum; Biotech Surgery keeps the Surgical Expertise time; Return Fire grants no attack bonus.
+const brib = rules('Expert Briber')[0]; assert.deepEqual(brib.applications, ['Haggle']); assert.equal(brib.dcModifier, -10);
+assert.ok(!/minimum 2/i.test(PACK.find((d) => d.name === 'Expert Droid Repair').system.benefit), 'no invented minimum in the benefit text');
+assert.ok(!/bribery/i.test(PACK.find((d) => d.name === 'Expert Briber').system.benefit), 'Expert Briber benefit text is Haggle-only');
+assert.ok(rules('Biotech Surgery').some((r) => r.requiresFeat === 'Surgical Expertise' && r.duration === '10 minutes'));
+assert.ok((PACK.find((d) => d.name === 'Return Fire').system.abilityMeta.modifiers ?? []).every((m) => m.enabled === false && m.value === 0), 'Return Fire carries no attack bonus (the printed rule has none)');
+assert.ok(!src.includes('SKILL_USE_DC_ADJUSTMENT') && !src.includes('ENABLE_SKILL_APPLICATION') && !src.includes('DECEPTION_IMPERSONATE_SPECIFIC_PERSON'), 'no runtime reads the new manual declarations');
 console.log('skill-use-declarations-printed-rules OK');

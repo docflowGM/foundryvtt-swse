@@ -923,7 +923,7 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Trained<br>in<br>Mechanics</p>\n<p><strong>Effect:</strong> You can use<br>Repair Droid<br>to a number of Droids equal to your<br>Intelligence<br>modifier (Minimum 2) simultaneously. You make<br>Mechanics<br>checks for each Droid as normal.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Trained<br>in<br>Mechanics</p>\n<p><strong>Effect:</strong> You can use<br>Repair Droid<br>to a number of Droids equal to your<br>Intelligence<br>modifier simultaneously. You make<br>Mechanics<br>checks for each Droid as normal.</p>",
       "source": "Clone Wars Campaign Guide",
       "slug": "expert-droid-repair",
       "featType": "general",
@@ -941,7 +941,7 @@
         ],
         "_source": "canonical-csv"
       },
-      "benefit": "You can use Repair Droid to a number of Droids equal to your Intelligence modifier (Minimum 2) simultaneously. You make Mechanics checks for each Droid as normal.",
+      "benefit": "You can use Repair Droid to a number of Droids equal to your Intelligence modifier simultaneously. You make Mechanics checks for each Droid as normal.",
       "effect": "You can use\nRepair Droid\nto a number of Droids equal to your\nIntelligence\nmodifier (Minimum 2) simultaneously. You make\nMechanics\nchecks for each Droid as normal.",
       "normalText": "",
       "special": "",
@@ -26032,6 +26032,17 @@
             "description": "Install a Bio-Implant on a living being with a DC 20 Treat Injury check."
           },
           {
+            "type": "SKILL_USE_TIME_OVERRIDE",
+            "skillKey": "treatInjury",
+            "applications": [
+              "install bio-implant"
+            ],
+            "requiresFeat": "Surgical Expertise",
+            "duration": "10 minutes",
+            "automation": "manual",
+            "description": "With Surgical Expertise, install a Bio-Implant in 10 minutes instead of 1 hour."
+          },
+          {
             "type": "SELF_APPLICATION_PENALTY",
             "skillKey": "treatInjury",
             "applications": [
@@ -26964,7 +26975,7 @@
         "modifiers": [
           {
             "target": "attack",
-            "value": 2,
+            "value": 0,
             "type": "untyped",
             "predicates": [
               "attack.with-ranged"
@@ -34933,11 +34944,11 @@
       "prerequisites": "Charisma 13",
       "prerequisite": "Charisma 13",
       "prerequisitesText": "Charisma 13",
-      "benefit": "When using the Haggle or Bribery applications of the Persuasion skill, you reduce the DC to reduce the price of the item haggled over by 10.",
-      "effect": "When using the\nHaggle\nor\nBribery\napplications of the\nPersuasion\nskill, you reduce the DC to reduce the price of the item haggled over by 10.",
+      "benefit": "When using the Haggle application of the Persuasion skill, you reduce the DC to reduce the price of the item haggled over by 10.",
+      "effect": "When using the\nHaggle\napplication of the\nPersuasion\nskill, you reduce the DC to reduce the price of the item haggled over by 10.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Reduce the time and cost of Bribery attempts.",
+      "shortSummary": "Reduce by 10 the DC to reduce the price when haggling.",
       "sourcebook": "Galaxy of Intrigue",
       "page": 27,
       "referenceBooks": [
@@ -34984,22 +34995,22 @@
         "staticSheetPolicy": "skill_use_context_only",
         "requiresRuntimeContext": true,
         "requiresSelectedChoice": false,
-        "conditionSummary": "Reduce Haggle/Bribery DCs by 10 where the skill use is applicable.",
+        "conditionSummary": "Reduce the DC to reduce the price of the item haggled over by 10 (Haggle application).",
         "predicateRequirements": [],
         "metadataPhase": "phase11-feat-implementation-continuation",
         "metadataNotes": "Phase 11 uses refreshed descriptions to replace manual/scaffold metadata with executable defense/skill/attack-option rules or explicit safe metadata for future hooks.",
         "status": "skill_use_rule_phase11",
-        "description": "Reduce Haggle/Bribery DCs by 10 where the skill use is applicable.",
+        "description": "Reduce the DC to reduce the price of the item haggled over by 10 (Haggle application).",
         "skillUseRules": [
           {
             "type": "SKILL_USE_DC_ADJUSTMENT",
             "skillKey": "persuasion",
             "applications": [
-              "Haggle",
-              "Bribery"
+              "Haggle"
             ],
             "dcModifier": -10,
-            "description": "Reduce the DC for Haggle or Bribery applications by 10."
+            "automation": "manual",
+            "description": "When using the Haggle application of Persuasion, reduce by 10 the DC to reduce the price of the item haggled over (Galaxy of Intrigue p.27; the chapter summary's broader wording is not the rule)."
           }
         ]
       },
