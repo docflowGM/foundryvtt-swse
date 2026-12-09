@@ -64,8 +64,8 @@
             "skillKey": "perception",
             "evenWhenThreatenedOrRushed": true,
             "description": "May Take 10 on Perception checks even when threatened or rushed.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "facts.threatened / facts.rushed"
           }
         ],
         "rules": [

@@ -665,36 +665,33 @@
     "ENGINE_CONTRACT_GAP": 74,
     "RULES_DECISION_REQUIRED": 34,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
-    "FOUNDRY_TEST_REQUIRED": 3,
-    "MANUAL_RESOLUTION": 42,
+    "FOUNDRY_TEST_REQUIRED": 4,
+    "MANUAL_RESOLUTION": 41,
     "UNREVIEWED": 207
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
-    "COMPLETE_HYBRID": 3,
+    "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 14,
-    "PARTIAL": 68,
+    "PARTIAL": 66,
     "BLOCKED": 83,
     "NOT_ASSESSED": 162
    },
-   "rulesCoverageComplete": 40,
+   "rulesCoverageComplete": 42,
    "effectResolution": {
     "AUTOMATED": 36,
-    "DECLARED_CONTEXT": 3,
-    "MANUAL_RESOLUTION": 33,
-    "UNRESOLVED": 193,
+    "DECLARED_CONTEXT": 5,
+    "MANUAL_RESOLUTION": 35,
+    "UNRESOLVED": 189,
     "NOT_ASSESSED": 207
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
     "Deft Charge hook:ATTACK_OPTION:deftCharge: noFalseAutomation/noConflictingCode",
     "Improved Opportunistic Trickery rules:ATTACK_OPTION:improvedOpportunisticTrickery: noConflictingCode",
-    "Mounted Regiment teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
     "Opportunistic Trickery rules:ATTACK_OPTION:opportunisticTrickery: noConflictingCode",
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
-    "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy",
-    "Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
-    "Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode"
+    "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
    "reviewedFeats": 193,
    "unreviewedFeats": 160,
@@ -32136,7 +32133,7 @@
     "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "skill-team",
-    "rulesCoverage": "PARTIAL",
+    "rulesCoverage": "COMPLETE_HYBRID",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -32151,12 +32148,8 @@
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "UNRESOLVED",
-       "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [],
-       "remainderStandardsMissing": [
-        "remainderResolution"
-       ]
+       "category": "DECLARED_CONTEXT",
+       "remainder": "MANUAL_RESOLUTION"
       }
      },
      {
@@ -32169,12 +32162,7 @@
       "adjudication": "MANUAL_RESOLUTION",
       "workflow": "When the mount is attacked, the rider rolls Ride through the normal skill roll (once per round); if the result exceeds the mount Reflex Defense, the GM uses it as the mount Reflex Defense against that attack. The attack path does not consume it automatically (optional future: declared target-defense override).",
       "resolution": {
-       "category": "UNRESOLVED",
-       "manualStandardsMissing": [
-        "canonicalAccuracy",
-        "noFalseAutomation",
-        "noConflictingCode"
-       ]
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -32213,7 +32201,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-team-secondary-clauses.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -50681,7 +50670,7 @@
     "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "skill-team",
-    "rulesCoverage": "PARTIAL",
+    "rulesCoverage": "COMPLETE_HYBRID",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
@@ -50696,12 +50685,8 @@
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "UNRESOLVED",
-       "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [],
-       "remainderStandardsMissing": [
-        "remainderResolution"
-       ]
+       "category": "DECLARED_CONTEXT",
+       "remainder": "MANUAL_RESOLUTION"
       }
      },
      {
@@ -50714,12 +50699,7 @@
       "adjudication": "MANUAL_RESOLUTION",
       "workflow": "The GM confirms the other vehicle is piloted by an ally with Unified Squadron; the pilot succeeds on the Avoid Collision check without rolling. Recording the success in Foundry is optional.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "manualStandardsMissing": [
-        "canonicalAccuracy",
-        "noFalseAutomation",
-        "noConflictingCode"
-       ]
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -50759,7 +50739,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "skill-team-secondary-clauses.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -52713,11 +52694,11 @@
       "skillKey",
       "evenWhenThreatenedOrRushed",
       "automation",
-      "manualResolution"
+      "declaredInput"
      ],
      "fieldsUnreadByContract": [
       "automation",
-      "manualResolution"
+      "declaredInput"
      ]
     }
    ],
@@ -52755,20 +52736,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "MANUAL_RESOLUTION",
+      "status": "FOUNDRY_TEST_REQUIRED",
       "evidence": null,
-      "note": "Take 10 on Perception even when threatened or rushed (Galaxy at War). The skill dialog always offers Take 10; threatened/rushed is a circumstance the table declares and no numeric consequence is missing, so the ECG-010 Take 10 part is withdrawn under the gap-retention rule.",
+      "note": "WS1-A3: executed offline by the existing Skill Engine gate (take-x-rule.js via SkillEnforcementEngine): threatened and rushed are declared facts; the feat lifts only those two, only on Perception; distracted still blocks (tests/skill-team-secondary-clauses.test.mjs). The pack carrier was mislabeled manual. Certification awaits (a) a contract type for Take 10 exceptions in the protected feat-contract validator (owner amendment) and (b) a live Foundry check that the roll dialog offers the facts.",
       "gaps": [],
       "rules": [],
-      "adjudication": "MANUAL_RESOLUTION",
-      "workflow": "When threatened or rushed, the table enforces the normal Take 10 restriction; a character with Wary Sentries may still choose Take 10 in the skill dialog for Perception.",
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
-       "manualStandardsMissing": [
-        "canonicalAccuracy",
-        "noFalseAutomation",
-        "noConflictingCode"
-       ]
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
@@ -52799,7 +52775,7 @@
       "effectId": "0053d97632b02e4a:teamworkRules:TAKE_10_ALLOWED:-",
       "unread": [
        "automation",
-       "manualResolution"
+       "declaredInput"
       ]
      }
     ],

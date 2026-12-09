@@ -7314,12 +7314,12 @@
       "consumerFunction": "collectTakeXExceptions",
       "mechanicalFieldsUnread": [
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "reader exists but does not read declared field(s): automation, manualResolution"
+      "basis": "reader exists but does not read declared field(s): automation, declaredInput"
     },
     {
       "effectId": "252b67d6e31c377e:rules:ATTACK_ABILITY_SUBSTITUTION:-",
