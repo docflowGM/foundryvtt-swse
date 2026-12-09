@@ -636,7 +636,6 @@
    "runtimeHandlers": [
     "scripts/combat/systems/grappling-system.js",
     "scripts/engine/combat/grapple-state-engine.js",
-    "scripts/engine/feats/feat-action-listeners.js",
     "scripts/engine/feats/grapple-feat-normalization-hooks.js",
     "scripts/engine/feats/grapple-runtime-patches.js"
    ]
@@ -1119,7 +1118,6 @@
     "scripts/engine/combat/unarmed-attack-helper.js",
     "scripts/engine/feats/droid-combat-feat-normalization-hooks.js",
     "scripts/engine/feats/droid-combat-runtime-patches.js",
-    "scripts/engine/feats/feat-action-listeners.js",
     "scripts/engine/feats/grapple-feat-normalization-hooks.js",
     "scripts/engine/feats/grapple-runtime-patches.js"
    ]

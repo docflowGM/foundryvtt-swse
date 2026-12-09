@@ -1,6 +1,7 @@
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { ForcePowerEffectsEngine } from "/systems/foundryvtt-swse/scripts/engine/force/force-power-effects-engine.js";
+import { ForcePointFeatRules } from "/systems/foundryvtt-swse/scripts/engine/feats/force-point-feat-rules.js";
 
 /**
  * Force V2 Checkpoint 03D -- maintained Force power instances.
@@ -143,6 +144,14 @@ export function conditionalDefenseBonuses(target, { descriptors = [] } = {}) {
       || gate === 'against-will-targeting'
       || (gate === 'against-mind-affecting-and-fear' && mindOrFear);
     if (applies) out.push({ defense: intent.target, amount: Number(intent.amount) || 0, gate, label: effect.label ?? effect.name ?? '' });
+  }
+  // Unstoppable Force (Clone Wars CG p.31): +5 insight to Fortitude and Will Defense against any attack or effect requiring a Use the
+  // Force check. Every Force power is activated with a Use the Force check, so it always applies here. Its insight type does not
+  // collide with the bonuses above (Resist Force and Valor print untyped bonuses), and the feat rule returns one +5 however many
+  // copies an actor holds. Other Use the Force effects (outside a Force power activation) stay table-resolved.
+  for (const defense of ['fortitude', 'will']) {
+    const amount = ForcePointFeatRules.getUseTheForceDefenseBonus(target, { defense, requiresUseTheForceCheck: true });
+    if (amount) out.push({ defense, amount, gate: 'against-use-the-force-check', bonusType: 'insight', label: 'Unstoppable Force' });
   }
   return out;
 }

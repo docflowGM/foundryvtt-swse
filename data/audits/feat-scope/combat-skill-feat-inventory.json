@@ -15,39 +15,39 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 159,
-      "MISSING": 12,
+      "PENDING_REVIEW": 137,
+      "MISSING": 24,
       "NEEDS_CORRECTION": 30,
-      "PARTIAL": 65,
-      "BLOCKED": 19,
+      "PARTIAL": 67,
+      "BLOCKED": 26,
       "VERIFIED": 25,
-      "ADVISORY": 13
+      "ADVISORY": 14
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 119,
-      "MISSING": 12,
+      "PENDING_REVIEW": 102,
+      "MISSING": 24,
       "NEEDS_CORRECTION": 30,
-      "PARTIAL": 44,
-      "BLOCKED": 19,
+      "PARTIAL": 45,
+      "BLOCKED": 23,
       "VERIFIED": 20,
       "ADVISORY": 13
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 73,
-      "MISSING": 1,
-      "PARTIAL": 27,
+      "PENDING_REVIEW": 65,
+      "MISSING": 2,
+      "PARTIAL": 29,
+      "BLOCKED": 6,
       "VERIFIED": 5,
-      "ADVISORY": 1,
-      "NEEDS_CORRECTION": 1,
-      "BLOCKED": 2
+      "ADVISORY": 2,
+      "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
       "PARTIAL": 31,
       "IMPLEMENTED_UNVERIFIED": 100,
-      "MISSING": 24,
+      "MISSING": 2,
       "ADVISORY": 4
     },
-    "complete": 38,
+    "complete": 39,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -69,13 +69,15 @@
       "ECG-019",
       "ECG-020",
       "ECG-021",
-      "ECG-022"
+      "ECG-022",
+      "ECG-025"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
       "AUD-RQ-FEA-010",
       "AUD-RQ-FEA-011",
-      "AUD-RQ-FEA-012"
+      "AUD-RQ-FEA-012",
+      "AUD-RQ-FEA-013"
     ]
   },
   "feats": [
@@ -1178,7 +1180,8 @@
       "domainBasis": [
         "tag:damage",
         "carrier:damageRerolls",
-        "rule:DAMAGE_DIE_REROLL"
+        "rule:DAMAGE_DIE_REROLL",
+        "family:damage-reroll"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -1202,13 +1205,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "damage-reroll",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -1218,7 +1220,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "implement a lowest-die reroll in the damage roll authority."
     },
     {
       "canonicalId": "52f1a7f7eb33a1f4",
@@ -1846,23 +1848,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "species-feat",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "77dba0a49c63e42d",
@@ -2000,7 +2003,8 @@
         "tag:grapple",
         "tag:restrain",
         "tag:damage",
-        "rule:MOVE_GRAPPLED_TARGET_CT_ON_DAMAGE"
+        "rule:MOVE_GRAPPLED_TARGET_CT_ON_DAMAGE",
+        "family:grapple-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -2016,7 +2020,6 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/feats/feat-action-listeners.js",
         "scripts/engine/feats/grapple-expanded-runtime-patches.js",
         "scripts/engine/feats/grapple-feat-actions.js",
         "scripts/governance/actor-engine/hp-recompute-hooks.js"
@@ -2031,23 +2034,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "grapple-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-020"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
     },
     {
       "canonicalId": "d40dea327376ec90",
@@ -2246,7 +2250,8 @@
       "domainBasis": [
         "tag:nonlethal",
         "tag:damage",
-        "carrier:damageResolutionRules"
+        "carrier:damageResolutionRules",
+        "family:damage-resolution"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -2271,13 +2276,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "damage-resolution",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2287,7 +2291,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "damage resolution: attacker choice at the killing blow."
     },
     {
       "canonicalId": "0d4d7c147c48cdab",
@@ -2403,13 +2407,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "movement-action",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -2419,7 +2422,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT."
     },
     {
       "canonicalId": "62fdf44c56b24507",
@@ -3706,13 +3709,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-procedure",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -3722,7 +3724,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "source verification of the Special (census class CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED)."
     },
     {
       "canonicalId": "1f404db00518aeed",
@@ -3829,23 +3831,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "species-feat",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "6e47c132fbedde08",
@@ -3991,7 +3994,8 @@
       ],
       "domainBasis": [
         "tag:surprise_round",
-        "tag:precision"
+        "tag:precision",
+        "family:attack-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -4016,13 +4020,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "attack-rider",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -4032,7 +4035,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "on-hit rider through the attack outcome authority (ECG-014 family)."
     },
     {
       "canonicalId": "e4de79f4993a6690",
@@ -7230,13 +7233,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "commerce",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -7246,7 +7248,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "none (manual)."
     },
     {
       "canonicalId": "8b2f7862b3c76e61",
@@ -10226,23 +10228,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "species-feat",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "1f594024b4757109",
@@ -10337,23 +10340,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "droid-feat",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "d48614f7ae500a5b",
@@ -11971,7 +11975,8 @@
         "tag:defense",
         "tag:evasion",
         "carrier:conditionalDefenseBonuses",
-        "rule:CONDITIONAL_DEFENSE_BONUS"
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -11997,23 +12002,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A)."
     },
     {
       "canonicalId": "821e127ba3b83c1a",
@@ -12901,7 +12907,8 @@
       "domainBasis": [
         "tag:grapple",
         "tag:restrain",
-        "tag:sustained_damage"
+        "tag:sustained_damage",
+        "family:grapple-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -12932,23 +12939,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "grapple-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-020"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
     },
     {
       "canonicalId": "47c92eae6c1a0b84",
@@ -13233,7 +13241,8 @@
       "domainBasis": [
         "tag:defense",
         "tag:damage_reduction",
-        "rule:DEFENSE_BONUS_AGAINST_POISON"
+        "rule:DEFENSE_BONUS_AGAINST_POISON",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -13258,13 +13267,12 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -13274,7 +13282,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "poison authority: read the holder bonus and halve damage."
     },
     {
       "canonicalId": "3f76464c43c73f84",
@@ -13845,23 +13853,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "species-feat",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "44705a692e2f01a6",
@@ -13995,7 +14004,8 @@
       "domainBasis": [
         "tag:grapple",
         "tag:restrain",
-        "tag:damage"
+        "tag:damage",
+        "family:grapple-rider"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -14025,23 +14035,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "grapple-rider",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-020"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
     },
     {
       "canonicalId": "4be60753991eec43",
@@ -14870,7 +14881,8 @@
         "tag:fighting_defensively",
         "tag:defense",
         "carrier:conditionalDefenseBonuses",
-        "rule:CONDITIONAL_DEFENSE_BONUS"
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -14895,23 +14907,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A)."
     },
     {
       "canonicalId": "005e922d0430d86b",
@@ -18699,6 +18712,7 @@
       "domainBasis": [
         "tag:melee",
         "tag:attack_of_opportunity",
+        "family:defense-rider",
         "tag:acrobatics"
       ],
       "scope": {
@@ -18727,23 +18741,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "defense-rider",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "6342effd242f0b61",
@@ -19011,6 +19026,7 @@
         "tag:defense",
         "carrier:conditionalDefenseBonuses",
         "rule:CONDITIONAL_DEFENSE_BONUS",
+        "family:conditional-defense",
         "tag:use_the_force"
       ],
       "scope": {
@@ -19028,7 +19044,8 @@
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
         "scripts/engine/feats/force-point-feat-actions.js",
-        "scripts/engine/feats/force-point-feat-rules.js"
+        "scripts/engine/feats/force-point-feat-rules.js",
+        "scripts/engine/force/force-power-maintenance.js"
       ],
       "implementation": {
         "packCarriers": [
@@ -19039,14 +19056,15 @@
         ],
         "automationStatus": "INACTIVE_NO_READER"
       },
-      "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "testEvidence": [
+        "tests/feat-unstoppable-force-defense.test.mjs"
+      ],
+      "classification": "PARTIAL",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -19056,7 +19074,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: Layer B contract for conditional Force defense bonuses, then live Foundry test."
     },
     {
       "canonicalId": "0214e9586b6c8bb5",
@@ -19138,6 +19156,7 @@
         "tag:defense",
         "carrier:conditionalDefenseBonuses",
         "rule:CONDITIONAL_DEFENSE_BONUS",
+        "family:conditional-defense",
         "tag:deception",
         "tag:persuasion"
       ],
@@ -19163,23 +19182,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part B."
     },
     {
       "canonicalId": "d7736c072de9b86c",
@@ -19564,7 +19584,8 @@
         "tag:fighting_defensively",
         "tag:defense",
         "carrier:conditionalDefenseBonuses",
-        "rule:CONDITIONAL_DEFENSE_BONUS"
+        "rule:CONDITIONAL_DEFENSE_BONUS",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -19590,23 +19611,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A)."
     },
     {
       "canonicalId": "0053d97632b02e4a",
@@ -20033,23 +20055,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-use-access",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-013"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
     },
     {
       "canonicalId": "daf0594fbb48e61e",

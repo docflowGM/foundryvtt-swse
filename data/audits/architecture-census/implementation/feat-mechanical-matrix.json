@@ -650,41 +650,43 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 57,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 35,
-    "RULES_DECISION_REQUIRED": 19,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 1,
-    "MANUAL_RESOLUTION": 19,
-    "UNREVIEWED": 189
+    "ENGINE_CONTRACT_GAP": 42,
+    "RULES_DECISION_REQUIRED": 26,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 6,
+    "FOUNDRY_TEST_REQUIRED": 1,
+    "MANUAL_RESOLUTION": 21,
+    "UNREVIEWED": 167
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 34,
     "CORRECTED_AND_TESTED": 8,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 64,
-    "RULES_DECISION_REQUIRED": 25,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
-    "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 39,
-    "UNREVIEWED": 237
+    "ENGINE_CONTRACT_GAP": 71,
+    "RULES_DECISION_REQUIRED": 32,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 10,
+    "FOUNDRY_TEST_REQUIRED": 2,
+    "MANUAL_RESOLUTION": 41,
+    "UNREVIEWED": 215
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 3,
-    "COMPLETE_MANUAL": 13,
+    "COMPLETE_MANUAL": 14,
     "PARTIAL": 66,
-    "BLOCKED": 59,
-    "NOT_ASSESSED": 189
+    "BLOCKED": 80,
+    "NOT_ASSESSED": 167
    },
-   "rulesCoverageComplete": 39,
+   "rulesCoverageComplete": 40,
    "effectResolution": {
     "AUTOMATED": 36,
     "DECLARED_CONTEXT": 2,
-    "MANUAL_RESOLUTION": 31,
-    "UNRESOLVED": 166,
-    "NOT_ASSESSED": 237
+    "MANUAL_RESOLUTION": 32,
+    "UNRESOLVED": 187,
+    "NOT_ASSESSED": 215
    },
    "manualEffectsFailingStandards": [
+    "Cybernetic Surgery manual:benefit: canonicalAccuracy",
     "Deft Charge hook:ATTACK_OPTION:deftCharge: noFalseAutomation/noConflictingCode",
     "Improved Opportunistic Trickery rules:ATTACK_OPTION:improvedOpportunisticTrickery: noConflictingCode",
     "Mounted Regiment teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
@@ -694,8 +696,8 @@
     "Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
     "Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode"
    ],
-   "reviewedFeats": 167,
-   "unreviewedFeats": 186,
+   "reviewedFeats": 189,
+   "unreviewedFeats": 164,
    "effects": 472,
    "openGaps": [
     "ECG-001",
@@ -716,13 +718,15 @@
     "ECG-019",
     "ECG-020",
     "ECG-021",
-    "ECG-022"
+    "ECG-022",
+    "ECG-025"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
     "AUD-RQ-FEA-010",
     "AUD-RQ-FEA-011",
-    "AUD-RQ-FEA-012"
+    "AUD-RQ-FEA-012",
+    "AUD-RQ-FEA-013"
    ],
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
@@ -776,7 +780,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 191
+   "featsWithATestNamingThem": 193
   },
   "paritySplit": {
    "equivalent": 12,
@@ -3691,28 +3695,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "damage-reroll",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "damageRerolls",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "implement a lowest-die reroll in the damage roll authority.",
     "problems": []
    },
    "certification": {
@@ -5217,28 +5224,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "species-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "defenseRiders",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Binary Mind: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {
@@ -5735,7 +5749,6 @@
     "riderRules"
    ],
    "namedEngineConsumers": [
-    "scripts/engine/feats/feat-action-listeners.js",
     "scripts/engine/feats/grapple-expanded-runtime-patches.js",
     "scripts/engine/feats/grapple-feat-actions.js",
     "scripts/governance/actor-engine/hp-recompute-hooks.js"
@@ -5774,28 +5787,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Galaxy of Intrigue p.25 (text matches). EXECUTES once through the damage-packet path (grapple-expanded-runtime-patches.js wraps DamageSystem.applyPacketToActor: any damage to a grappled/pinned target from the holder shifts it -1 CT). DEFECT FIXED 2026-12-09: FeatActionListeners also shifted on the swse.grappleManeuver hook, so Throw/Crush moved the target -2; the listener was retired (tests/feat-bone-crusher-single-application.test.mjs). Identity-gated with a hook-added grappleRules fallback; pack/hook rule convergence is ECG-020.",
+      "gaps": [
+       "ECG-020"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-020"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-020 convergence; live Foundry test.",
     "problems": []
    },
    "certification": {
@@ -5820,7 +5840,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-bone-crusher-single-application.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -6324,28 +6346,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "damage-resolution",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "damageResolutionRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Legacy Era CG p.35 (text matches). On a killing blow the attacker may choose 0 HP, Unconscious, instead. damageResolutionRules has no reader (grep 2026-12-09); the damage authority offers no choice. Needs a declared attacker choice at the killing-blow branch of damage resolution.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "damage resolution: attacker choice at the killing blow.",
     "problems": []
    },
    "certification": {
@@ -6629,28 +6654,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "movement-action",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "movementRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Scum and Villainy p.21 (text matches). Move up to twice your speed as a move action (movement is table-resolved, rules-coverage policy), then -1 step on the Condition Track: a deterministic state change with no action that applies it (movementRules unread, grep 2026-12-09). ActorEngine.applyConditionShift exists for it.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT.",
     "problems": []
    },
    "certification": {
@@ -9939,28 +9967,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-procedure",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "manual:benefit",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Core p.83. Installation is a GM-adjudicated procedure: ImplantRules/ImplantEffectRules explicitly do not install implants or run Cybernetic Surgery. The DC 20 Treat Injury check rolls through the canonical skill check.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "After 1 hour of uninterrupted surgery, roll Treat Injury DC 20 (trained). Success installs the device; failure leaves it uninstalled and you may retry after another hour. Installing a prosthesis on yourself: -5 on the check; no Rhen-Orm Biocomputer or Subelectronic Converter on yourself. The GM adds the device.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "manualStandardsMissing": [
+        "canonicalAccuracy"
+       ]
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "source verification of the Special (census class CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED).",
     "problems": []
    },
    "certification": {
@@ -10234,28 +10269,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "species-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Darkness Dweller: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {
@@ -10666,28 +10708,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "attack-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "Scum and Villainy p.21 (text matches). Surprise round + flat-footed target + damage + attack roll exceeds Fortitude (+ size: Colossal +50, Gargantuan +20, Huge +10, Large +5) -> Prone. Surprise round and flat-footed are declarable; the comparison and Prone are deterministic. riderRules has no reader (grep 2026-12-09).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "on-hit rider through the attack outcome authority (ECG-014 family).",
     "problems": []
    },
    "certification": {
@@ -19547,28 +19592,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "commerce",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "commerceRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Scum and Villainy p.21 (text matches). The system has no license-acquisition or Black Market purchase workflow (store and TransactionEngine price at list; \"black market\" appears only in GM generation data, grep 2026-12-09), so both clauses are resolved where the table resolves licenses and Black Market prices.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When acquiring a license for a Restricted or Military object, you may roll Gather Information instead of Knowledge (Bureaucracy). When buying such an item on the Black Market, reduce its cost multiplier by 1; the GM sets the price before the purchase.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "none (manual).",
     "problems": []
    },
    "certification": {
@@ -27533,28 +27582,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "species-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillFollowupRules",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Lasting Influence: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {
@@ -28086,28 +28142,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "droid-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "activeRules",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Logic Upgrade: Self-Defense: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {
@@ -32234,28 +32297,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "conditionalDefenseBonuses",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Moving Target: printed typed defense bonus after a declarable action or movement (ECG-025 part A). The rider resolver in defense-avoidance-runtime-patches.js has no caller, so no defense changes; the pack modifier is disabled metadata. Nothing claims automation.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A).",
     "problems": []
    },
    "certification": {
@@ -34729,28 +34799,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Scavenger's Guide to Droids p.24 (text matches). Partly executes: GrappleFeatActions.pincer maintains the Pin and offers Crush for a holder with a claw or hand appendage. Maintaining the Pin beyond 1 round and the swift-action subsequent checks are table-tracked timing (ECG-020 part C reclassification). Pack declaration unread (ECG-020 convergence).",
+      "gaps": [
+       "ECG-020"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-020"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-020 convergence; live Foundry test.",
     "problems": []
    },
    "certification": {
@@ -35640,28 +35717,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "passiveStateRules",
-      "status": "UNREVIEWED",
+      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "evidence": null,
+      "note": "KOTOR CG p.34 (text matches). +5 Fortitude against poison attacks; half damage if the poison succeeds. Both are deterministic for the poison authority (Stage 4b consumers), but nothing reads passiveStateRules or the feat (grep 2026-12-09).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "poison authority: read the holder bonus and halve damage.",
     "problems": []
    },
    "certification": {
@@ -36973,28 +37053,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "species-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Quick Comeback: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {
@@ -37344,28 +37431,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "grapple-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "riderRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Legacy Era CG p.36 (text matches). EXECUTES once: the Crush maneuver (crushPinnedOpponent, replaced whole by grapple-runtime-patches.js) applies -1 CT via ActorEngine.applyConditionShift when the attacker has the feat, in addition to the Crush damage. Identity/rule-gated; the pack declaration is unread (ECG-020 convergence). Crush damage itself carries ECG-020 part E.",
+      "gaps": [
+       "ECG-020"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-020"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-020 convergence; live Foundry test.",
     "problems": []
    },
    "certification": {
@@ -39352,28 +39446,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "conditionalDefenseBonuses",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Resolute Stance: printed typed defense bonus after a declarable action or movement (ECG-025 part A). The rider resolver in defense-avoidance-runtime-patches.js has no caller, so no defense changes; the pack modifier is disabled metadata. Nothing claims automation.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A).",
     "problems": []
    },
    "certification": {
@@ -50020,28 +50121,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "defense-rider",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "SOURCE_INTERNAL_CONFLICT_AND_PREREQUISITE_LINE_ERROR",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "passiveStateRules",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Tumble Defense: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {
@@ -50974,7 +51082,8 @@
    ],
    "namedEngineConsumers": [
     "scripts/engine/feats/force-point-feat-actions.js",
-    "scripts/engine/feats/force-point-feat-rules.js"
+    "scripts/engine/feats/force-point-feat-rules.js",
+    "scripts/engine/force/force-power-maintenance.js"
    ],
    "prerequisites": "None.",
    "semanticTags": [
@@ -51017,28 +51126,31 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "FOUNDRY_TEST_REQUIRED",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "conditionalDefenseBonuses",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": "tests/feat-unstoppable-force-defense.test.mjs",
+      "note": "Clone Wars CG p.31 (text matches). EXECUTES for Force powers: the +5 insight to Fortitude and Will joins conditionalDefenseBonuses (force-power-maintenance.js), which the Force executor uses to compare a Force power against the target defense and lists on the card. Not registry-certified: the Layer B registry (protected feat-contract-validator.mjs) has no contract for conditional Force defense bonuses and the declaration is hook-normalized (DEFENSE_BONUS_VS_USE_THE_FORCE_EFFECT), not a pack carrier; owner question raised. Use the Force effects outside a Force power activation are compared at the table, where the +5 is applied manually. The pack modifier (attack +2, enabled:false) is disabled metadata and never applied.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: Layer B contract for conditional Force defense bonuses, then live Foundry test.",
     "problems": []
    },
    "certification": {
@@ -51066,7 +51178,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-unstoppable-force-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -51436,28 +51550,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "conditionalDefenseBonuses",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Clone Wars CG p.32 (text matches). +5 insight Will against Deception and Persuasion checks. Table-compared checks (Skill Use dcText \"target Will Defense\") apply it manually; the one automated comparison, SithLordTemptationService (protected), omits it (ECG-025 part B). Pack modifier disabled metadata.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part B.",
     "problems": []
    },
    "certification": {
@@ -52429,28 +52550,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "conditionalDefenseBonuses",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Wary Defender: printed typed defense bonus after a declarable action or movement (ECG-025 part A). The rider resolver in defense-avoidance-runtime-patches.js has no caller, so no defense changes; the pack modifier is disabled metadata. Nothing claims automation.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A).",
     "problems": []
    },
    "certification": {
@@ -53562,28 +53690,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "skill-use-access",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseAccess",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Wilderness First Aid: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-013"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-013"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013).",
     "problems": []
    },
    "certification": {

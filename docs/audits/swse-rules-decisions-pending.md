@@ -5343,3 +5343,26 @@ action-economy implications be checked before this becomes an implementation rul
   disagreements and `tests/skill-engine-cutover-stage6-skill-uses.test.mjs` pins that. Chargen, level-up, skill training and Skill Use
   permission read class skills from `packs/classes.db` through ClassesRegistry, so no consumer holds a separate copy.
 - **Status:** resolved · **Implementing commit:** recorded in the Skill Engine cutover log (`docs/audits/skill-engine-hard-cutover.md`).
+
+## AUD-RQ-FEA-013 — Combat + Skills feats whose printed Benefit is not available or not consistent in the repository (registered 2026-12-09, Combat + Skills feat batch 5a)
+- **Decision ID:** AUD-RQ-FEA-013 · **Rules domain:** feats (species, droid and defense feats) · **Decision authority:** project owner
+- **Evidence:** the canonical feat census (`pub.content.status`) classes each feat below as not source-verified. The repository holds only a
+  one-line summary or an inconsistent record, so the complete printed Benefit (conditions, values, duration, limits) cannot be confirmed:
+
+  | Feat | Source (book, page) | Census class | What the repository has |
+  |---|---|---|---|
+  | Binary Mind | Rebellion Era CG p.31 | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | "Enemies must roll twice, keeping the lower result, on Mind-Affecting effects" |
+  | Darkness Dweller | Rebellion Era CG p.31 | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | "Impose a penalty to Stealth checks made when close to you" (no value or range) |
+  | Lasting Influence | Rebellion Era CG p.34 | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | "After a successful Persuasion check, gain a bonus to future Persuasion checks" (no value or duration) |
+  | Quick Comeback | Rebellion Era CG p.34 | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | "Recover quickly after being moved down the Condition Track by damage"; a runtime handler (`QUICK_COMEBACK_SINGLE_SWIFT_RECOVERY`, damage-resolution-engine.js) encodes a single swift-action recovery whose source is not verified |
+  | Logic Upgrade: Self-Defense | KOTOR CG p.34 | DESCRIPTION_ERROR | "+2 to the Defense of your choice for 1 round"; the inventory summary adds once per encounter, a reaction and a morale type |
+  | Tumble Defense | KOTOR CG p.35 | SOURCE_INTERNAL_CONFLICT_AND_PREREQUISITE_LINE_ERROR | the Benefit (add BAB to the Tumble DC; AoO on failure; not while flat-footed) conflicts with another part of the source, and the prerequisite line is wrong |
+  | Wilderness First Aid | Unknown Regions p.28 | no canonical content record | Benefit present in the pack only |
+
+- **Confirmed behavior:** only what each summary states. Nothing beyond it is implemented or claimed.
+- **Unresolved question:** for each feat, what is the complete printed Benefit (and, for Tumble Defense, which part of the source governs)?
+- **Options:** supply the printed Benefit text per feat (source verification), or rule which conflicting text governs. **Recommended ruling:** none.
+- **Implementation impact:** each feat stays `DEFERRED_RULES_REVIEW` in `data/audits/phase-5c-ratchet/feat-convergence-review.json` and
+  cannot reach a COMPLETE coverage status. Existing runtime behavior is unchanged: Quick Comeback's handler and the unconsumed Tumble Defense
+  resolver are left as they are until the text is verified.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

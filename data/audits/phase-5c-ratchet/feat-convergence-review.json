@@ -2823,6 +2823,301 @@
         }
       },
       "nextAction": "Owner policy on unread duplicates; cleanup migration."
+    },
+    "33905755bbb1ca10": {
+      "name": "Binary Mind",
+      "family": "species-feat",
+      "effects": {
+        "defenseRiders": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Binary Mind: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "eaf7079b977d60b7": {
+      "name": "Darkness Dweller",
+      "family": "species-feat",
+      "effects": {
+        "riderRules": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Darkness Dweller: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "ad740c563485664d": {
+      "name": "Lasting Influence",
+      "family": "species-feat",
+      "effects": {
+        "skillFollowupRules": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Lasting Influence: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "21a0af5ef58172a0": {
+      "name": "Quick Comeback",
+      "family": "species-feat",
+      "effects": {
+        "riderRules": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Quick Comeback: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "191aacaecaa92ce1": {
+      "name": "Logic Upgrade: Self-Defense",
+      "family": "droid-feat",
+      "effects": {
+        "activeRules": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Logic Upgrade: Self-Defense: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "1e21ddf471811265": {
+      "name": "Tumble Defense",
+      "family": "defense-rider",
+      "effects": {
+        "passiveStateRules": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Tumble Defense: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "171f0d8d997c8bbc": {
+      "name": "Wilderness First Aid",
+      "family": "skill-use-access",
+      "effects": {
+        "skillUseAccess": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-013"
+          ],
+          "note": "Wilderness First Aid: the complete printed Benefit is not verified in the repository (AUD-RQ-FEA-013). Nothing beyond the summary is implemented or claimed; no new handler added."
+        }
+      },
+      "nextAction": "owner: supply/verify printed Benefit (AUD-RQ-FEA-013)."
+    },
+    "0a6c87a410bee1f2": {
+      "name": "Unstoppable Force",
+      "family": "conditional-defense",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "evidence": "tests/feat-unstoppable-force-defense.test.mjs",
+          "note": "Clone Wars CG p.31 (text matches). EXECUTES for Force powers: the +5 insight to Fortitude and Will joins conditionalDefenseBonuses (force-power-maintenance.js), which the Force executor uses to compare a Force power against the target defense and lists on the card. Not registry-certified: the Layer B registry (protected feat-contract-validator.mjs) has no contract for conditional Force defense bonuses and the declaration is hook-normalized (DEFENSE_BONUS_VS_USE_THE_FORCE_EFFECT), not a pack carrier; owner question raised. Use the Force effects outside a Force power activation are compared at the table, where the +5 is applied manually. The pack modifier (attack +2, enabled:false) is disabled metadata and never applied."
+        }
+      },
+      "nextAction": "owner: Layer B contract for conditional Force defense bonuses, then live Foundry test."
+    },
+    "d6e528de87b25b95": {
+      "name": "Wary Defender",
+      "family": "conditional-defense",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Wary Defender: printed typed defense bonus after a declarable action or movement (ECG-025 part A). The rider resolver in defense-avoidance-runtime-patches.js has no caller, so no defense changes; the pack modifier is disabled metadata. Nothing claims automation."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A)."
+    },
+    "63dbb0e9623f7fce": {
+      "name": "Resolute Stance",
+      "family": "conditional-defense",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Resolute Stance: printed typed defense bonus after a declarable action or movement (ECG-025 part A). The rider resolver in defense-avoidance-runtime-patches.js has no caller, so no defense changes; the pack modifier is disabled metadata. Nothing claims automation."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A)."
+    },
+    "34071c4705615ce8": {
+      "name": "Moving Target",
+      "family": "conditional-defense",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Moving Target: printed typed defense bonus after a declarable action or movement (ECG-025 part A). The rider resolver in defense-avoidance-runtime-patches.js has no caller, so no defense changes; the pack modifier is disabled metadata. Nothing claims automation."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part A (shared with ECG-016 part A)."
+    },
+    "53f600d68f3afdc3": {
+      "name": "Unwavering Resolve",
+      "family": "conditional-defense",
+      "effects": {
+        "conditionalDefenseBonuses": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Clone Wars CG p.32 (text matches). +5 insight Will against Deception and Persuasion checks. Table-compared checks (Skill Use dcText \"target Will Defense\") apply it manually; the one automated comparison, SithLordTemptationService (protected), omits it (ECG-025 part B). Pack modifier disabled metadata."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part B."
+    },
+    "eccb2b4dbdbfa324": {
+      "name": "Bone Crusher",
+      "family": "grapple-rider",
+      "effects": {
+        "riderRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "note": "Galaxy of Intrigue p.25 (text matches). EXECUTES once through the damage-packet path (grapple-expanded-runtime-patches.js wraps DamageSystem.applyPacketToActor: any damage to a grappled/pinned target from the holder shifts it -1 CT). DEFECT FIXED 2026-12-09: FeatActionListeners also shifted on the swse.grappleManeuver hook, so Throw/Crush moved the target -2; the listener was retired (tests/feat-bone-crusher-single-application.test.mjs). Identity-gated with a hook-added grappleRules fallback; pack/hook rule convergence is ECG-020."
+        }
+      },
+      "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
+    },
+    "931fae85d3d53c07": {
+      "name": "Rancor Crush",
+      "family": "grapple-rider",
+      "effects": {
+        "riderRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "note": "Legacy Era CG p.36 (text matches). EXECUTES once: the Crush maneuver (crushPinnedOpponent, replaced whole by grapple-runtime-patches.js) applies -1 CT via ActorEngine.applyConditionShift when the attacker has the feat, in addition to the Crush damage. Identity/rule-gated; the pack declaration is unread (ECG-020 convergence). Crush damage itself carries ECG-020 part E."
+        }
+      },
+      "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
+    },
+    "09d4eedfce05c6a3": {
+      "name": "Pincer",
+      "family": "grapple-rider",
+      "effects": {
+        "riderRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-020"
+          ],
+          "note": "Scavenger's Guide to Droids p.24 (text matches). Partly executes: GrappleFeatActions.pincer maintains the Pin and offers Crush for a holder with a claw or hand appendage. Maintaining the Pin beyond 1 round and the swift-action subsequent checks are table-tracked timing (ECG-020 part C reclassification). Pack declaration unread (ECG-020 convergence)."
+        }
+      },
+      "nextAction": "general workstream: ECG-020 convergence; live Foundry test."
+    },
+    "adc9cac4d22b3090": {
+      "name": "Assured Attack",
+      "family": "damage-reroll",
+      "effects": {
+        "damageRerolls": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling."
+        }
+      },
+      "nextAction": "implement a lowest-die reroll in the damage roll authority."
+    },
+    "f4e8244a4c8bb9a0": {
+      "name": "Brink of Death",
+      "family": "damage-resolution",
+      "effects": {
+        "damageResolutionRules": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "note": "Legacy Era CG p.35 (text matches). On a killing blow the attacker may choose 0 HP, Unconscious, instead. damageResolutionRules has no reader (grep 2026-12-09); the damage authority offers no choice. Needs a declared attacker choice at the killing-blow branch of damage resolution."
+        }
+      },
+      "nextAction": "damage resolution: attacker choice at the killing blow."
+    },
+    "cbea70febcf834cd": {
+      "name": "Burst of Speed",
+      "family": "movement-action",
+      "effects": {
+        "movementRules": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "note": "Scum and Villainy p.21 (text matches). Move up to twice your speed as a move action (movement is table-resolved, rules-coverage policy), then -1 step on the Condition Track: a deterministic state change with no action that applies it (movementRules unread, grep 2026-12-09). ActorEngine.applyConditionShift exists for it."
+        }
+      },
+      "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT."
+    },
+    "75ce7688bdfb0b23": {
+      "name": "Deceptive Drop",
+      "family": "attack-rider",
+      "effects": {
+        "riderRules": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "note": "Scum and Villainy p.21 (text matches). Surprise round + flat-footed target + damage + attack roll exceeds Fortitude (+ size: Colossal +50, Gargantuan +20, Huge +10, Large +5) -> Prone. Surprise round and flat-footed are declarable; the comparison and Prone are deterministic. riderRules has no reader (grep 2026-12-09)."
+        }
+      },
+      "nextAction": "on-hit rider through the attack outcome authority (ECG-014 family)."
+    },
+    "2624254a23604d5b": {
+      "name": "Poison Resistance",
+      "family": "conditional-defense",
+      "effects": {
+        "passiveStateRules": {
+          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+          "note": "KOTOR CG p.34 (text matches). +5 Fortitude against poison attacks; half damage if the poison succeeds. Both are deterministic for the poison authority (Stage 4b consumers), but nothing reads passiveStateRules or the feat (grep 2026-12-09)."
+        }
+      },
+      "nextAction": "poison authority: read the holder bonus and halve damage."
+    },
+    "e18eecc0f21a95f4": {
+      "name": "Friends in Low Places",
+      "family": "commerce",
+      "effects": {
+        "commerceRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and rules-coverage model 2026-12-07 (CLAUDE.md)",
+          "note": "Scum and Villainy p.21 (text matches). The system has no license-acquisition or Black Market purchase workflow (store and TransactionEngine price at list; \"black market\" appears only in GM generation data, grep 2026-12-09), so both clauses are resolved where the table resolves licenses and Black Market prices.",
+          "workflow": "When acquiring a license for a Restricted or Military object, you may roll Gather Information instead of Knowledge (Bureaucracy). When buying such an item on the Black Market, reduce its cost multiplier by 1; the GM sets the price before the purchase.",
+          "noFalseAutomation": "No license or Black Market workflow exists, so nothing claims to apply either clause.",
+          "noConflictingCode": "commerceRules has no reader; no store, transaction or generation code reads the feat (grep 2026-12-09)."
+        }
+      },
+      "nextAction": "none (manual)."
+    },
+    "b3965f7a31f310ec": {
+      "name": "Cybernetic Surgery",
+      "family": "skill-procedure",
+      "effects": {
+        "manual:benefit": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and rules-coverage model 2026-12-07 (CLAUDE.md)",
+          "note": "Core p.83. Installation is a GM-adjudicated procedure: ImplantRules/ImplantEffectRules explicitly do not install implants or run Cybernetic Surgery. The DC 20 Treat Injury check rolls through the canonical skill check.",
+          "workflow": "After 1 hour of uninterrupted surgery, roll Treat Injury DC 20 (trained). Success installs the device; failure leaves it uninstalled and you may retry after another hour. Installing a prosthesis on yourself: -5 on the check; no Rhen-Orm Biocomputer or Subelectronic Converter on yourself. The GM adds the device.",
+          "noFalseAutomation": "Implant modules state they do not run the procedure; no card claims installation.",
+          "noConflictingCode": "No handler installs a device or applies the check result (ImplantRules header; grep 2026-12-09)."
+        }
+      },
+      "nextAction": "source verification of the Special (census class CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED)."
     }
   }
 }

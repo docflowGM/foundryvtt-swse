@@ -510,6 +510,32 @@ and that published Take 10/20 prohibitions be enforced in the canonical permissi
   records exist with their citations and no false fixed DCs, the registry normalizes them like every other record, and trained-only use is
   decided by the canonical gate). The ledger currency check in `skill-engine-cutover-stage6-skill-uses` covers the remaining gap list.
 
+
+### Combat + Skills feat batch 5a (missing-implementation feats, 2026-12-09)
+
+The batch covered 22 of the 24 pending feats that the inventory marked as missing an implementation. Slippery Maneuver (it depends on
+Dodge, which is unreviewed) and Metamorph (its runtime values need verifying) move to the next batch. Per-feat findings are in
+`data/audits/phase-5c-ratchet/feat-convergence-review.json`.
+
+- **Defect fixed (duplicate handler retired).** Bone Crusher moved a grappled target −2 steps on a Throw or Crush instead of −1:
+  - the damage-packet path (`grapple-expanded-runtime-patches.js`) applied one shift;
+  - `FeatActionListeners` applied a second on `swse.grappleManeuver`.
+
+  The listener and its now-unused helpers were removed. `tests/feat-bone-crusher-single-application.test.mjs` was failure-first: it failed
+  with two shifts before the change.
+- **Implemented.** Unstoppable Force's +5 insight to Fortitude and Will now joins `conditionalDefenseBonuses`. The Force executor already
+  uses it to compare a Force power against the target's defense. Before this, `ForcePointFeatRules.getUseTheForceDefenseBonus` computed the
+  bonus and nothing read it (`tests/feat-unstoppable-force-defense.test.mjs`). It is not registry-certified: Layer B has no contract for
+  conditional Force defense bonuses, and the validator is protected.
+- **Complete:** Friends in Low Places (COMPLETE_MANUAL; no license or Black Market workflow exists).
+- **Engine gaps:**
+  - ECG-025, new: Wary Defender, Resolute Stance, Moving Target and Unwavering Resolve;
+  - ECG-020: Bone Crusher, Rancor Crush and Pincer, which execute but carry unread pack declarations.
+- **Automatable, not implemented:** Assured Attack, Brink of Death, Burst of Speed, Deceptive Drop and Poison Resistance.
+- **Source evidence missing (AUD-RQ-FEA-013):** Binary Mind, Darkness Dweller, Lasting Influence, Quick Comeback, Logic Upgrade:
+  Self-Defense, Tumble Defense and Wilderness First Aid.
+- **Manual, but the Special is not source-verified:** Cybernetic Surgery. It stays PARTIAL until the Special is verified.
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -567,6 +593,7 @@ and that published Take 10/20 prohibitions be enforced in the canonical permissi
 | `skill-engine-b1-contract`, `skill-engine-b1b-interaction`, `skill-engine-b1c-acceptance-criteria` (staged contracts retired) | Expected (owner architecture ruling 2026-12-09) | Unit tests for the never-wired `skill-check-contract.js` and `skill-interaction-contract.js` | Modules deleted. Their assertions map to live-authority tests (stage-a doc K.2a). The SkillEffect schema, ledger and representative-declaration checks are kept. The acceptance coverage map now points criteria 7-8 at the cutover final/immediate-result tests |
 | CI step "architecture ratchet" (resolution) | Owner-approved limits (AD-017, 2026-12-09) | `testOnlyRuntimeModules` 181 > 179; `rolls -> skills` 6 > 4; `actor-core -> skills` 5 > 4; aggregate 622 > 621 | Test-only count restored by deleting the two staged modules; the K.2 exception is not applied. Per-pair limits raised only for the three verified authority edges; `skills -> progression` 6→5 and `rolls -> feats` 4→3 lowered to measured; aggregate 622 |
 | `skill-engine-skill-use-gap-closure` (check 5, new) | New coverage (owner check 2026-12-09) | Gap count reported inconsistently (12 vs 14) | Pins 19 rows → 7 records → 14 categorized identities |
+| `feat-bone-crusher-single-application` (new, failure-first) | Defect: duplicate handler | Bone Crusher shifted the target −2 on one Throw or Crush | `FeatActionListeners._registerBoneCrusher` retired; the damage-packet path is the single authority |
 
 ## 4. Completion criteria (owner list)
 

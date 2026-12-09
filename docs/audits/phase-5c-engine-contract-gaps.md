@@ -1161,3 +1161,28 @@ inventing one would be designing the contract. Specs follow the contract the gen
   required before these feats can complete?
 - **Impact:** none of the affected feats is COMPLETE today, so no status changes either way.
 - **Status:** awaiting owner designation.
+
+## ECG-025 — Conditional and timed defense bonuses with no applier (Combat + Skills feat batch 5a) (registered 2026-12-09)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Same root as ECG-016 part A (no defense-modifier vocabulary for a timed
+  self effect), reached by actions and movement instead of attack options.
+- **Part A — timed self defense bonuses after an action or movement (declared context).**
+  - `defense-avoidance-runtime-patches.js` builds the riders: `resolveFightDefensivelyRiders` (Fight Defensively) and
+    `resolveMovingTargetRiders` (3+ squares moved). They are installed on `CombatOptionResolver`, but no caller exists (grep 2026-12-09), so
+    no defense changes.
+  - Feats affected (printed values):
+    - Wary Defender (Clone Wars CG p.32): +2 competence to Fortitude and Will when you Fight Defensively, until the beginning of your next turn.
+    - Resolute Stance (Galaxy of Intrigue p.28): +2 morale to Will when you Fight Defensively; +5 morale to Will until the start of your
+      next turn if you make no attacks until your next turn.
+    - Moving Target (Rebellion Era CG p.29): +1 dodge to Reflex until the start of your next turn if you end your turn 3+ squares from where
+      you started.
+  - The trigger (Fight Defensively, distance moved, "no attacks") is table-declarable under the hybrid policy. The bonuses are deterministic
+    typed numbers, so the gap is retained.
+- **Part B — a bonus against a specific incoming check, at an automated comparison.**
+  - Unwavering Resolve (Clone Wars CG p.32): +5 insight to Will against Deception and Persuasion checks.
+  - `SithLordTemptationService` (protected) compares a Persuasion check against the target's Will automatically and omits this bonus.
+  - Every other Deception or Persuasion check against Will is compared at the table (Skill Use `dcText`), where the bonus is applied
+    manually.
+- **Not part of this gap:** Unstoppable Force. Its +5 insight now feeds `conditionalDefenseBonuses`, which the Force executor already uses
+  for a Force power against a defense (`tests/feat-unstoppable-force-defense.test.mjs`).
+- **Needed (general workstream):** one timed defense-modifier contract (EffectIntent or ModifierEngine input, with expiry) shared with
+  ECG-016 part A. The Temptation comparison reads the target's conditional bonuses. No per-feat handlers.
