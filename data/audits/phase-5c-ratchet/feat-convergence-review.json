@@ -748,7 +748,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -767,7 +768,7 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (Medical Team: +4 extra HP on the declared aided Treat Injury healing, distinct from any check bonus) (V2 Skill Engine R-11). Deterministic (+4 extra HP restored when aiding an ally with the feat on Treat Injury). Blocked like the Aid Another overrides: no Aid Another execution path (ECG-011), and no aid-to-healing link."
+          "note": "WS1-A2: the aid check bonus is implemented only for the four skill feats; Medical Team's +4 hit points restored has no executor: no Treat Injury healing authority exists in V2 (searched scripts/ for a restore-HP path). The aid bonus on the Treat Injury check itself is the ordinary +2 (the feat provides no check bonus). Options for the owner (architecture, not rules): a Treat Injury healing authority, or designate MANUAL_RESOLUTION for the extra 4 HP (the table adds 4 to the HP restored). Not self-designated. See also AUD-RQ-SKL-004."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -830,12 +831,15 @@
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "RULES_DECISION_REQUIRED",
           "gaps": [
             "ECG-010"
           ],
-          "note": "ECG-010 retained for this part only, as a V2 Skill Engine requirement. HP-Q2 decided 2026-12-07: the Skill Engine accepts a declared Stealth movement circumstance and applies the published movement penalty and this -2 reduction (Skill Engine TODO §11.1). Not implemented in the legacy SkillFeatResolver.",
-          "adjudication": "DECLARED_CONTEXT"
+          "note": "HP-Q2 approved a declared Stealth movement band. The engine part is blocked by a source gap, not by architecture: the printed penalty for moving more than your speed is not legible in the repository corpus (AUD-RQ-SKL-005). The -10 band and the -2 reduction are confirmed. Not implemented, so no partial band is shipped.",
+          "adjudication": "DECLARED_CONTEXT",
+          "rules": [
+            "AUD-RQ-SKL-005"
+          ]
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -854,7 +858,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -894,7 +899,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -913,7 +919,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"

@@ -1256,3 +1256,11 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Team feats:** the ECG-008 clause is lifted from the 13 team-feat reviews. Feats that also cite ECG-010 or ECG-011 keep those.
 - **Registry note:** the 13 certified registry entries keep their "PARTIAL … ECG-008" scope text. The registry is append-only (an entry on
   the PR base cannot change), so that text stays as historical evidence. The current status is in the convergence review.
+
+## Resolution record — ECG-011 / ECG-010 progress (feat workstream 1, 2026-12-09; entries above preserved unchanged)
+- **ECG-011 (skill bonus part): implemented offline, certification pending.** `SkillFeatResolver.buildAidAnotherBonuses` (unprotected) applies a declared
+  `aidedByAlly` input as one untyped +2, or +4 for Technical Experts, Slicer Team, Tireless Squad and Wilderness Specialists on their skill. Test:
+  `tests/skill-team-aid-another.test.mjs`. Certifying the four effects needs a new contract type in the protected feat-contract validator: a
+  governance amendment for the owner. Medical Team's +4 hit points has no executor (no Treat Injury healing authority): owner decision needed.
+  Interface need for the UI refactor: an "aided by an ally" input on the skill roll prompt.
+- **ECG-010 (Covert Operatives): blocked by a source gap**, AUD-RQ-SKL-005 (the first Stealth movement penalty value is not legible offline).

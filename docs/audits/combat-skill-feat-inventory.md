@@ -13,7 +13,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 - Complete (VERIFIED + ADVISORY): 39 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
 - PENDING_REVIEW hints: PARTIAL 30, IMPLEMENTED_UNVERIFIED 99, ADVISORY 4.
-- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014.
+- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
 
 ## In-scope feats
 
@@ -67,7 +67,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Bowcaster Marksman | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Conditioning | combat+skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, getSkillRerollOptions | feat-m1c-skill-family.test.mjs | - |
 | Cornered | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
-| Covert Operatives | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-010 |
+| Covert Operatives | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-010, AUD-RQ-SKL-005 |
 | Cybernetic Surgery | skill | PARTIAL | skill-procedure | - | - | - |
 | Disabler | combat | PARTIAL | weapon-rule | scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/abilities/passive/rule-types.js | feat-b3a-weapon-rules.test.mjs | ECG-019 |
 | Droid Focus | combat+skill | PARTIAL | droid-combat | scripts/engine/feats/droid-combat-runtime-patches.js, getDroidFocusBonuses | - | - |

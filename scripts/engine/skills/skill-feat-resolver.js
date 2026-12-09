@@ -309,6 +309,9 @@ export class SkillFeatResolver {
     // positionally verified.
     for (const bonus of this.buildTeamFeatBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
 
+    // Aid Another (declared input, ECG-011 narrowed by the owner): the table declares the check was aided by an ally.
+    for (const bonus of this.buildAidAnotherBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
+
     // `bonuses` are candidates: the skill check stacks them ONCE with every other contribution (resolveSkillCheckLedger in rollSkill).
     // `total` is the same authority's view of these candidates alone (typed stacking, Core p.241), never added to a check by itself.
     return {
@@ -376,6 +379,46 @@ export class SkillFeatResolver {
         rule
       };
     });
+  }
+
+  /** Core Rulebook, Aid Another: a successful aid check grants the aided ally a +2 bonus on her check (no bonus type is printed). */
+  static AID_ANOTHER_BASE_BONUS = 2;
+
+  /** The table declared that this check was aided by an ally (`aidedByAlly`). Player-declared; the GM may overrule. One aid only. */
+  static isAidedByAllyDeclared(context = {}) {
+    const v = context?.aidedByAlly ?? context?.workflowContext?.aidedByAlly;
+    return v === true || v === 'true' || v === 1 || v === '1';
+  }
+
+  /**
+   * Aid Another bonus for a declared aided check: +2, or the largest AID_ANOTHER_BONUS_OVERRIDE (teamworkRules, Galaxy at War team feats:
+   * "+4 instead of +2" when the aided ally, this actor, has the feat) for the skill. One entry, untyped; the skill ledger stacks it with
+   * the other contributions. Several simultaneous aiders are not modeled (the printed rules do not say whether they stack).
+   */
+  static buildAidAnotherBonuses(actor, skillKey, context = {}) {
+    if (!this.isAidedByAllyDeclared(context)) return [];
+    const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
+    let best = { value: this.AID_ANOTHER_BASE_BONUS, sourceName: 'Aid Another', sourceId: 'aid-another', ruleId: null };
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.teamworkRules;
+      if (!Array.isArray(rules)) continue;
+      for (const rule of rules) {
+        if (compactKey(rule?.type) !== 'aidanotherbonusoverride') continue;
+        if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        const value = Number(rule.bonus);
+        if (Number.isFinite(value) && value > best.value) best = { value, sourceName: item.name, sourceId: item.id ?? 'aid-another', ruleId: rule.id ?? null };
+      }
+    }
+    return [{
+      id: 'aid-another',
+      sourceId: best.sourceId,
+      sourceName: best.sourceName,
+      type: 'untyped',
+      value: best.value,
+      aidSource: 'player-declared',
+      description: `Aid Another: +${best.value} (declared: the check was aided by an ally; the GM may overrule)`,
+      rule: { id: best.ruleId ?? 'aid-another', type: 'AID_ANOTHER' }
+    }];
   }
 
   /** Plain-language form of a declarable circumstance (`requiresContextFlags`) shown on a declared reroll option. */

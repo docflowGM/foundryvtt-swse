@@ -5983,7 +5983,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -6681,7 +6681,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -6766,7 +6766,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -7486,7 +7486,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
