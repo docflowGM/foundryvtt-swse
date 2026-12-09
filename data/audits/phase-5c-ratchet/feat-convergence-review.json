@@ -950,13 +950,13 @@
     "e9d1e9099a3e4ecc": {
       "name": "Powerful Rage",
       "family": "skill-rage",
-      "nextAction": "rage batch: RAGE_STRENGTH_SKILL_BONUS rule (Strength ability checks while raging)",
+      "nextAction": "Strength-based skill bonus (Climb, Jump, Swim +4 while raging; TFU p.34) already applied through abilityMeta.skillCheckBonuses (requiresContextFlags raging) via the Skill Engine ledger; do not reimplement. Plain Strength ability checks get no bonus: no ability-check path reads it (open). Finding (2026-12-09, not fixed: protected rage-engine.js out of scope for PR #1193): RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus return getRageAttackDamageBonus instead of the printed value and have no caller (dead duplicate; retire after parity check), and getCurrentRageConditionNotes says the patience/concentration restriction is suppressed by Powerful Rage, which the printed rule does not establish. Next workstream: retire the duplicate helper and correct the note under a protected-contract amendment.",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "c2da9691c1bb9742": {
       "name": "Focused Rage",
       "family": "skill-rage",
-      "nextAction": "rage batch: RAGE_ALLOW_PATIENCE_SKILLS permission",
+      "nextAction": "the -5 patience/concentration rule depends on the declared requiresPatience context flag (DECLARED_CONTEXT); the 'cannot use patience skills while raging' restriction for characters without Focused Rage is GM-enforced (rage condition note). Next workstream: decide whether the Skill Engine permission authority should enforce it (needs a per-skill patience classification with source evidence; protected rage-engine.js out of scope for PR #1193).",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0ac76f1c0c1677cb": {
