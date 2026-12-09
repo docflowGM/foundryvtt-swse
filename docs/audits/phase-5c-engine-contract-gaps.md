@@ -1330,3 +1330,14 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Bothan Will duration:** "until the start of your next turn" after a failed attack or skill check against Will is a timed effect (the Instinctive Defense
   EffectIntent pattern) that needs a trigger (a declared or detected failed attack). The trigger is part of the ECG-025 amendment.
 - **Status:** ENGINE_CONTRACT_GAP; Bothan Will and Warrior Heritage stay PARTIAL/pending.
+
+## Inborn Resilience — subtype correction and live-acceptance item (2026-12-09; no new gap)
+
+- **Defect corrected:** the feat was typed `STATE` but declares only choice-driven targets (`targetFromSelectedChoice`, no `target`). The passive contract
+  validator throws on that shape, the ability coordinator logs a warning and skips the feat, so the feat never applied. It is now `MODIFIER`, the shape Skill
+  Focus uses. `tests/inborn-resilience-defense.test.mjs` runs all six registry options (`data/feat-choice-options.json`, `defense_reallocation`) through the
+  real PassiveAdapter, ModifierEngine and DefenseCalculator: -1 to the reduced Defense, +1 to the increased one, the third unchanged. With Zabrak's +1
+  species bonus to all Defenses ("Superior Defenses") that is the certified +0 and +2.
+- **Not verified offline:** the generic choice UI must store the selected option as an object carrying `decrease` and `increase` in `system.selectedChoice`
+  (`FeatChoiceResolver.buildChoicePatch` writes that path). If it stores only the option's value string, the target would not resolve. Live Foundry must
+  confirm the stored shape and the sheet totals. The feat stays pending review until then.
