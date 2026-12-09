@@ -5426,3 +5426,13 @@ action-economy implications be checked before this becomes an implementation rul
 - **Recommended ruling:** none. The owner can read the value from the printed page.
 - **Implementation impact:** the declared Stealth movement band (HP-Q2) and the Covert Operatives reduction stay unimplemented until the value is supplied.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-006 — Expert Briber: the printed Benefit and the chapter summary disagree (registered 2026-12-09, feat workstream 1, skill-use feats)
+- **Decision ID:** AUD-RQ-SKL-006 · **Rules domain:** skills (Persuasion) · **Feature:** Expert Briber · **Source:** Galaxy of Intrigue p.27 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the detailed printed Benefit reduces by 10 the DC to reduce the price of the item haggled over when using the Haggle application of Persuasion. The chapter summary describes the feat more broadly as reducing the time and cost of bribery attempts.
+- **Confirmed behavior:** the Haggle application: DC to reduce the price is reduced by 10.
+- **Unresolved question:** whether the feat also applies to a "Bribery" application or to time, as the summary says. The pack declaration currently lists both Haggle and Bribery.
+- **Options:** (a) the detailed Benefit only (Haggle price DC -10); (b) the summary's broader reading. Both are printed in the same source.
+- **Recommended ruling:** none.
+- **Implementation impact:** nothing reads the declaration (table-resolved); the declared applications are not changed until ruled, and the feat is not certified.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

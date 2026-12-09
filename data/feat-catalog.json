@@ -1007,8 +1007,9 @@
               "Repair Droid"
             ],
             "targetType": "droid",
-            "targetCountFormula": "max(2,int.mod)",
-            "description": "Use Repair Droid on a number of droids equal to your Intelligence modifier, minimum 2, simultaneously."
+            "targetCountFormula": "int.mod",
+            "automation": "manual",
+            "description": "Repair a number of droids simultaneously equal to your Intelligence bonus; make Mechanics checks separately for each droid (Clone Wars Campaign Guide p.29; the printed feat states no minimum)."
           }
         ]
       },
@@ -12897,12 +12898,15 @@
         "implementationStatus": "gearhead_metadata_phase13",
         "skillUseRules": [
           {
-            "type": "REDUCE_RUSH_PENALTY_OR_TIME",
+            "type": "ACCELERATE_SKILL_ACTION",
             "skills": [
               "mechanics",
               "useComputer"
             ],
-            "description": "Make Mechanics and Use Computer checks more quickly with reduced rushing penalties where the skill use supports it."
+            "oncePer": "encounter",
+            "actionStep": "full-round to standard, standard to move, move to swift; checks needing several swift actions need one fewer; checks longer than a full round take half the time at -10",
+            "automation": "manual",
+            "description": "Once per encounter, Mechanics and Use Computer checks use a faster action: full-round becomes standard, standard becomes move, move becomes swift; checks requiring multiple swift actions require one fewer; checks taking more than a full round take half the normal time at a -10 penalty on the check (Knights of the Old Republic Campaign Guide p.33)."
           }
         ]
       },
@@ -18448,13 +18452,15 @@
         ],
         "skillUseRules": [
           {
-            "type": "SKILL_AIDS_SKILL_USE",
+            "type": "DECEPTION_WITH_SLEIGHT_OF_HAND",
             "fromSkill": "deception",
             "toSkill": "stealth",
             "applications": [
               "sleight of hand"
             ],
-            "description": "Use Deception to aid Stealth checks made for sleight of hand."
+            "action": "swift",
+            "automation": "manual",
+            "description": "Before the Stealth check for Sleight of Hand, you can make a Deception check as a swift action; the opposed Perception check of anyone attempting to notice must exceed both your Deception check and your Stealth check (Unknown Regions p.26)."
           },
           {
             "type": "STEALTH_DRAW_OR_PASS_HIDDEN_OBJECT",
@@ -50569,7 +50575,7 @@
       "source": "The Force Unleashed Campaign Guide",
       "slug": "powerful-rage",
       "featType": "general",
-      "subType": "STATE",
+      "subType": "MODIFIER",
       "prerequisites": "Rage Species Trait",
       "prerequisite": "Rage Species Trait",
       "prerequisitesText": "Rage Species Trait",
@@ -50609,6 +50615,27 @@
       "abilityMeta": {
         "status": "rage_rule_phase9",
         "description": "Powerful Rage: +4 on Strength checks and Strength-based skill checks while raging.",
+        "modifiers": [
+          {
+            "target": "ability.str",
+            "value": 4,
+            "type": "untyped",
+            "enabled": true,
+            "priority": 500,
+            "description": "Powerful Rage: +4 on Strength checks while raging.",
+            "conditions": [
+              {
+                "type": "ACTOR_FLAG",
+                "value": "rageActive"
+              }
+            ],
+            "mechanicsMode": "conditional",
+            "applicationScope": "ability_check_roll",
+            "staticSheetPolicy": "include",
+            "requiresRuntimeContext": false,
+            "conditionSummary": "Only while raging; Strength ability checks (Strength-based skills are covered by skillCheckBonuses)."
+          }
+        ],
         "skillCheckBonuses": [
           {
             "id": "powerful-rage-strength-skills",
@@ -51959,15 +51986,17 @@
               {
                 "target": "skills",
                 "value": -5,
-                "duration": "1 round"
+                "duration": "untilEndOfYourNextTurn"
               },
               {
                 "target": "attack",
                 "value": -2,
-                "duration": "1 round"
+                "duration": "untilEndOfYourNextTurn",
+                "condition": "while you are within its line of sight"
               }
             ],
-            "description": "Successful intimidate imposes -5 skill checks and -2 attack for one round."
+            "automation": "manual",
+            "description": "On a successful Intimidate, instead of the normal results the creature takes a -5 penalty to all skill checks (including Use the Force) and a -2 penalty to all attacks when you are within its line of sight, until the end of your next turn (Unknown Regions p.27)."
           }
         ]
       },
