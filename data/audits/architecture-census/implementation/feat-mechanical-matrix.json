@@ -648,42 +648,42 @@
    "byFeatStatus": {
     "CERTIFIED_OFFLINE": 22,
     "CORRECTED_AND_TESTED": 7,
-    "PARTIALLY_CERTIFIED": 57,
+    "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
     "ENGINE_CONTRACT_GAP": 45,
     "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 21,
-    "UNREVIEWED": 163
+    "UNREVIEWED": 162
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 34,
-    "CORRECTED_AND_TESTED": 8,
+    "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
     "ENGINE_CONTRACT_GAP": 75,
     "RULES_DECISION_REQUIRED": 33,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
-    "FOUNDRY_TEST_REQUIRED": 2,
+    "FOUNDRY_TEST_REQUIRED": 3,
     "MANUAL_RESOLUTION": 42,
-    "UNREVIEWED": 209
+    "UNREVIEWED": 207
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 3,
     "COMPLETE_MANUAL": 14,
-    "PARTIAL": 67,
+    "PARTIAL": 68,
     "BLOCKED": 83,
-    "NOT_ASSESSED": 163
+    "NOT_ASSESSED": 162
    },
    "rulesCoverageComplete": 40,
    "effectResolution": {
     "AUTOMATED": 36,
-    "DECLARED_CONTEXT": 2,
+    "DECLARED_CONTEXT": 3,
     "MANUAL_RESOLUTION": 33,
-    "UNRESOLVED": 192,
-    "NOT_ASSESSED": 209
+    "UNRESOLVED": 193,
+    "NOT_ASSESSED": 207
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -781,7 +781,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 196
+   "featsWithATestNamingThem": 194
   },
   "paritySplit": {
    "equivalent": 12,
@@ -8143,6 +8143,7 @@
      "ownerHint": "SkillFeatResolver",
      "fieldsDeclared": [
       "skillKeys",
+      "requiresTrained",
       "outcome"
      ],
      "fieldsUnreadByContract": []
@@ -8185,7 +8186,7 @@
     "foundryTestsRequired": [
      "chat reroll button on a Climb roll in a live world"
     ],
-    "nextAction": "printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract",
+    "nextAction": "second clause (once per encounter, Strength modifier to Fortitude Defense as a Reaction): shared conditional-defense integration, ECG-025 part A (protected defense files; owner amendment).",
     "problems": []
    },
    "certification": {
@@ -8205,7 +8206,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs",
+     "skill-reroll-family-source-fidelity.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -33165,37 +33167,46 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "PARTIALLY_CERTIFIED",
     "reviewed": true,
     "family": "skill-reroll",
-    "rulesCoverage": "NOT_ASSESSED",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillRerolls",
-      "status": "UNREVIEWED",
+      "status": "CORRECTED_AND_TESTED",
+      "evidence": "skill-reroll-family-source-fidelity.test.mjs",
+      "scope": "complete for the printed benefit: the reroll (keepBetter) with declared context. The subspecies selection is descriptive; the usual Nikto species traits are separate species effects.",
+      "foundryTestRequired": "chat reroll button on a Survival roll in a live world: label states the declaration; clicking it rerolls and keeps the better result",
       "gaps": [],
       "rules": [],
+      "adjudication": "DECLARED_CONTEXT",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "DECLARED_CONTEXT"
       }
      },
      {
       "key": "conditionNotes",
-      "status": "UNREVIEWED",
+      "status": "FOUNDRY_TEST_REQUIRED",
+      "evidence": null,
+      "note": "Display-only GM note read by effects/adapters/item-note-adapter.js; it carries no mechanic beyond the certified reroll. Its rendering can only be verified on a live sheet.",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying",
+    "foundryTestsRequired": [
+     "chat reroll button on a Survival roll in a live world: label states the declaration; clicking it rerolls and keeps the better result"
+    ],
+    "nextAction": "live Foundry check of the declared reroll button and the note rendering.",
     "problems": []
    },
    "certification": {
@@ -33222,7 +33233,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "skill-reroll-family-source-fidelity.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -34542,7 +34555,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs",
+     "skill-reroll-family-source-fidelity.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
