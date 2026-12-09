@@ -58,10 +58,10 @@
   "exceptions": [
     {
       "path": "scripts/actors/derived/derived-calculator.js",
-      "sha256": "04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
-      "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Skill Engine cutover 1b+2 (34b7aa81b): skill totals come from the one skill ledger instead of a local calculator; defenses, BAB and HP paths unchanged."
+      "sha256": "cc8bc6ef1a56b291b3778612de2708bba7b94ac19afa5748bc77903e0a1c5cda",
+      "approvalRef": "P5C-RATCHET-AMEND-02",
+      "approvedBy": "project owner (ECG-008 protected correction authorized 2026-12-09)",
+      "reason": "Skill Engine cutover 1b+2 (34b7aa81b, certified under P5C-RATCHET-AMEND-01 at sha256 04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a) plus ECG-008 (P5C-RATCHET-AMEND-02): the Skill Focus contribution carries its printed competence type (Core p.88), so only the highest competence bonus to a skill applies."
     },
     {
       "path": "scripts/combat/rolls/enhanced-rolls.js",

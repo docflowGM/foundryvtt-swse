@@ -679,13 +679,10 @@
     "0053d97632b02e4a": {
       "name": "Wary Sentries",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -703,13 +700,10 @@
     "0e9aa3d941f4eb80": {
       "name": "Mounted Regiment",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -727,13 +721,10 @@
     "125c328c4573890a": {
       "name": "Ascension Specialists",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -746,13 +737,10 @@
     "18779d9a72b47a12": {
       "name": "Technical Experts",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:technical-experts-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -768,13 +756,10 @@
     "1d27dfb8ce491836": {
       "name": "Medical Team",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -790,13 +775,10 @@
     "55483fd350b3ba28": {
       "name": "Aquatic Specialists",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -809,13 +791,10 @@
     "72183c573d1cc44e": {
       "name": "Unhindered Approach",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -828,13 +807,10 @@
     "752b00692fa5376b": {
       "name": "Nimble Team",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -847,13 +823,10 @@
     "75daa55c22ffed5e": {
       "name": "Covert Operatives",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:covert-operatives-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -870,13 +843,10 @@
     "77c897590b4000f6": {
       "name": "Slicer Team",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -892,13 +862,10 @@
     "b1970c18996d44dd": {
       "name": "Unified Squadron",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -916,13 +883,10 @@
     "b648515a5e8dd612": {
       "name": "Tireless Squad",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
@@ -938,13 +902,10 @@
     "daf0594fbb48e61e": {
       "name": "Wilderness Specialists",
       "family": "skill-team",
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:wilderness-specialists-team-skill-bonus": {
-          "gaps": [
-            "ECG-008"
-          ],
-          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking is ECG-008 (protected skills.js).",
+          "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {

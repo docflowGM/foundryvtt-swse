@@ -57,7 +57,6 @@
       "ECG-005",
       "ECG-006",
       "ECG-007",
-      "ECG-008",
       "ECG-010",
       "ECG-011",
       "ECG-014",
@@ -822,15 +821,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "859d6b9f49118499",
@@ -1157,15 +1154,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "adc9cac4d22b3090",
@@ -3333,7 +3328,6 @@
       },
       "openItems": {
         "gaps": [
-          "ECG-008",
           "ECG-010"
         ],
         "rulesQuestions": [],
@@ -3341,7 +3335,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "d9ecf143e6a9f889",
@@ -11193,7 +11187,6 @@
       },
       "openItems": {
         "gaps": [
-          "ECG-008",
           "ECG-011"
         ],
         "rulesQuestions": [],
@@ -11201,7 +11194,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "3a847230d573a623",
@@ -11958,15 +11951,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "34071c4705615ce8",
@@ -12378,15 +12369,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "513f0d9e7eb6965b",
@@ -16535,7 +16524,6 @@
       },
       "openItems": {
         "gaps": [
-          "ECG-008",
           "ECG-011"
         ],
         "rulesQuestions": [],
@@ -16543,7 +16531,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "03e16cbf16cdc81d",
@@ -17960,7 +17948,6 @@
       },
       "openItems": {
         "gaps": [
-          "ECG-008",
           "ECG-011"
         ],
         "rulesQuestions": [],
@@ -17968,7 +17955,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "b0feacaeae4860e9",
@@ -18224,7 +18211,6 @@
       },
       "openItems": {
         "gaps": [
-          "ECG-008",
           "ECG-011"
         ],
         "rulesQuestions": [],
@@ -18232,7 +18218,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "203f7fa521105d0b",
@@ -18886,15 +18872,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "b1970c18996d44dd",
@@ -18949,15 +18933,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "fa8a56961708bbdc",
@@ -19695,15 +19677,13 @@
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-008"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "252b67d6e31c377e",
@@ -20138,7 +20118,6 @@
       },
       "openItems": {
         "gaps": [
-          "ECG-008",
           "ECG-011"
         ],
         "rulesQuestions": [],
@@ -20146,7 +20125,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
+      "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted)."
     },
     {
       "canonicalId": "caad1a8c13bf01a1",

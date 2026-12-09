@@ -646,7 +646,9 @@ export class DerivedCalculator {
         // Skill Focus is one contribution per skill, by identity: the sheet checkbox and the Skill Focus feat's modifier are the same
         // contribution, and further Skill Focus copies for the same skill are duplicates (never a second +5).
         const focusBonus = skill.focused ? 5 : 0;
-        add({ sourceId: 'skill-focus', ruleId: 'skill-focus', sourceName: 'Skill Focus', value: focusBonus, origin: 'focus' });
+        // Printed type (Core p.88): a +5 COMPETENCE bonus, so it does not stack with another competence bonus to the same skill (team feats,
+        // equipment); only the highest applies (ECG-008, owner-approved acceptance requirement of the V2 Skill Engine).
+        add({ sourceId: 'skill-focus', ruleId: 'skill-focus', sourceName: 'Skill Focus', type: 'competence', value: focusBonus, origin: 'focus' });
 
         // Occupation bonus (only to untrained checks)
         let hasOccupationBonus = false;

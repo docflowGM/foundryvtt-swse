@@ -13,7 +13,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 - Complete (VERIFIED + ADVISORY): 39 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
 - PENDING_REVIEW hints: PARTIAL 30, IMPLEMENTED_UNVERIFIED 99, ADVISORY 4.
-- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014.
+- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014.
 
 ## In-scope feats
 
@@ -60,14 +60,14 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Wicked Strike | combat | ADVISORY | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Aiming Accuracy | combat | PARTIAL | attack-option | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/combat/combat-option-resolver.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Anointed Hunter | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-018 |
-| Aquatic Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
+| Aquatic Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Artillery Shot | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | - |
-| Ascension Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
+| Ascension Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Bantha Herder | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Bowcaster Marksman | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Conditioning | combat+skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, getSkillRerollOptions | feat-m1c-skill-family.test.mjs | - |
 | Cornered | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
-| Covert Operatives | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008, ECG-010 |
+| Covert Operatives | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-010 |
 | Cybernetic Surgery | skill | PARTIAL | skill-procedure | - | - | - |
 | Disabler | combat | PARTIAL | weapon-rule | scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/abilities/passive/rule-types.js | feat-b3a-weapon-rules.test.mjs | ECG-019 |
 | Droid Focus | combat+skill | PARTIAL | droid-combat | scripts/engine/feats/droid-combat-runtime-patches.js, getDroidFocusBonuses | - | - |
@@ -91,11 +91,11 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Martial Arts II | combat | PARTIAL | passive-defense-state + unarmed-damage | scripts/engine/combat/unarmed-attack-helper.js, scripts/engine/abilities/passive/rule-types.js | feat-m1c-passive-defense-family.test.mjs | AUD-RQ-FEA-003 |
 | Martial Arts III | combat | PARTIAL | passive-defense-state + unarmed-damage | scripts/engine/combat/unarmed-attack-helper.js, scripts/engine/abilities/passive/rule-types.js | feat-m1c-passive-defense-family.test.mjs | AUD-RQ-FEA-003 |
 | Master of Disguise | skill | PARTIAL | skill | scripts/actors/derived/defense-calculator.js, scripts/actors/derived/skill-focus-identity.js | feat-m1c-skill-family.test.mjs | - |
-| Medical Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008, ECG-011 |
+| Medical Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |
 | Mighty Throw | combat | PARTIAL | weapon-rule | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b3a-weapon-rules.test.mjs | - |
-| Mounted Regiment | combat+skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
+| Mounted Regiment | combat+skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Nikto Survival | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, getSkillRerollOptions | - | - |
-| Nimble Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
+| Nimble Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Opportunistic Trickery | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, AUD-RQ-FEA-007 |
 | Perfect Intuition | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, _rerollOutcomeUpgrade | feat-m1c-skill-family.test.mjs | - |
 | Perfect Swimmer | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, _rerollOutcomeUpgrade | feat-m1c-skill-family.test.mjs | - |
@@ -107,22 +107,22 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Riflemaster | combat | PARTIAL | weapon-rule | scripts/engine/feats/riflemaster-runtime-patches.js, scripts/engine/abilities/passive/rule-types.js | feat-b3a-weapon-rules.test.mjs | ECG-018, ECG-019 |
 | Separatist Military Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Slammer | combat+skill | PARTIAL | attack-option | scripts/engine/combat/unarmed-attack-helper.js, scripts/engine/feats/grapple-feat-actions.js | feat-b2c-attack-option-fields.test.mjs | ECG-014 |
-| Slicer Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008, ECG-011 |
+| Slicer Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |
 | Sniper Shot | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-016 |
 | Sport Hunter | combat | PARTIAL | attack-option | scripts/engine/feats/sport-hunter-runtime-patches.js, scripts/engine/abilities/passive/rule-types.js | feat-b2a-attack-options.test.mjs | - |
 | Staggering Attack | combat+skill | PARTIAL | attack-option | scripts/engine/feats/weapon-armor-rider-runtime-patches.js, scripts/engine/combat/combat-option-resolver.js | feat-b2b-on-hit-attack-options.test.mjs | ECG-014 |
 | Strafe | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | - |
 | Strong in the Force | combat+skill | PARTIAL | resource-force-points | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | feat-m1c-resource-family.test.mjs | - |
 | Tae-Jitsu Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
-| Technical Experts | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008, ECG-011 |
-| Tireless Squad | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008, ECG-011 |
+| Technical Experts | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |
+| Tireless Squad | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |
 | Tool Frenzy | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-014, ECG-016 |
 | Trench Warrior | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
-| Unhindered Approach | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
-| Unified Squadron | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
+| Unhindered Approach | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
+| Unified Squadron | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Unstoppable Force | combat+skill | PARTIAL | conditional-defense | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | tests/feat-unstoppable-force-defense.test.mjs | - |
-| Wary Sentries | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008 |
-| Wilderness Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-008, ECG-011 |
+| Wary Sentries | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
+| Wilderness Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |
 | Wrruushi Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-014 |
 | Zero Range | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-004 |
 | Advantageous Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/damage-timing-rider-adapter.js, scripts/engine/feats/combat-feat-damage-rule-resolver.js | - | ECG-007 |

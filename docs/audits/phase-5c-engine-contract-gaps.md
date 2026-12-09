@@ -1242,3 +1242,17 @@ inventing one would be designing the contract. Specs follow the contract the gen
     review.
 - **Needed:** each remaining writer moves to an EffectIntent once its ruling or typing is settled. No reader of the raw keys is added,
   because that would be a parallel bucket.
+
+## ECG-008 implementation record (2026-12-09; the ECG-008 entry and its resolution record above are preserved unchanged)
+- **Landed in the V2 Skill Engine.** `DerivedCalculator` types the Skill Focus contribution `competence` (Core p.88, printed). The skill
+  ledger stacks the static contributions and the roll-time team-feat bonuses together over the shared authority, where competence is
+  highest-only.
+  - Skill Focus +5 with Wary Sentries +3 gives +5.
+  - With four declared allies, the team bonus is +7 and replaces Skill Focus.
+  - There is no special-casing of the 13 feat names.
+- **Evidence:** `tests/skill-engine-ecg008-competence-stacking.test.mjs` (real DerivedCalculator and real `rollSkill`; failure-first). The
+  contract-gap spec and `tests/feat-ecg008-spec-is-failure-first.test.mjs` are retired as their own header directs.
+- **Protected change:** certification amendment P5C-RATCHET-AMEND-02 (`docs/audits/phase-5c-immutable-combat-contract-ratchet.md`).
+- **Team feats:** the ECG-008 clause is lifted from the 13 team-feat reviews. Feats that also cite ECG-010 or ECG-011 keep those.
+- **Registry note:** the 13 certified registry entries keep their "PARTIAL … ECG-008" scope text. The registry is append-only (an entry on
+  the PR base cannot change), so that text stays as historical evidence. The current status is in the convergence review.

@@ -166,3 +166,29 @@ unchanged.
 
 **Follow-up (runbook step 5).** After PR #1193 merges, advance `baselineCommit` to the merge commit with `--emit-baseline` (reviewed and
 committed by hand, in a PR with the baseline-update label), drop the absorbed exceptions, and set the goldens' `baselineCommit` to match.
+
+## Certification amendment P5C-RATCHET-AMEND-02 (2026-12-09)
+
+**Authority.** The owner directive of 2026-12-09 ("FINALIZE SKILL ENGINE…", section 1) authorizes a controlled Phase 5C amendment for the
+ECG-008 Skill Focus competence correction, ruled 2026-12-05. It is not blanket permission to alter protected files.
+
+**What it preserves.**
+- The baseline commit, all 227 baseline hashes, the frozen registrations, the static patches and the goldens are unchanged.
+- Amendment 01 and its table above are unchanged.
+- The previously certified content of `scripts/actors/derived/derived-calculator.js` under amendment 01 (sha256
+  `04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a`, the Skill Engine cutover state) is preserved in git history and
+  recorded here.
+
+**Mechanism.** The single existing exception for that file now cites `approvalRef: P5C-RATCHET-AMEND-02` with the exact new content hash.
+`tests/phase-5c-ratchet-protected-contracts.test.mjs` lists the amendment as approved. Every detection assertion is unchanged.
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/actors/derived/derived-calculator.js` | modified | ECG-008 | The derived Skill Focus contribution is typed `competence` (Core p.88, printed). The shared stacking authority keeps only the highest competence bonus to a skill (Skill Focus vs team feats or equipment). Before this, Skill Focus +5 and Wary Sentries +3 summed to +8. |
+
+**Evidence.**
+- `tests/skill-engine-ecg008-competence-stacking.test.mjs`, failure-first: without the change it fails at the competence-type check. It
+  uses the real DerivedCalculator and the real `rollSkill`.
+- Layer C goldens: unchanged. The defense, BAB and HP paths are not touched.
+- The ECG-008 contract-gap spec and its guard are retired as their header directs.
+

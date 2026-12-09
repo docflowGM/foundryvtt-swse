@@ -287,3 +287,9 @@ The policy text is in `CLAUDE.md`. For the Skill Engine it means:
 - **HP-Q2:** the V2 Skill Engine accepts a **declared Stealth movement circumstance** and applies the published movement penalty plus
   qualifying feat adjustments (Covert Operatives −2), with no canvas or token verification. This supersedes "open question HP-Q2" in
   section 11 and is a required Skill Engine capability (R-6). Not implemented in the legacy `SkillFeatResolver`.
+
+## Status update — ECG-008 (2026-12-09)
+The ECG-008 spec and guard listed above have flipped as planned.
+- The contract now lives in `tests/skill-engine-ecg008-competence-stacking.test.mjs` (rolling suite).
+- The spec and guard files are retired.
+- The resolution is recorded in `docs/audits/phase-5c-engine-contract-gaps.md` ("ECG-008 implementation record").

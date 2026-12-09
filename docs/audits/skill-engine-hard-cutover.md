@@ -618,6 +618,8 @@ Dodge, which is unreviewed) and Metamorph (its runtime values need verifying) mo
 | `feat-bone-crusher-single-application` (new, failure-first) | Defect: duplicate handler | Bone Crusher shifted the target −2 on one Throw or Crush | `FeatActionListeners._registerBoneCrusher` retired; the damage-packet path is the single authority |
 | `weapon-3gate-ledger` (rolling suite at afe07e670) | Expected (generated evidence) | The ledger lists the tests that cite consumer modules; the new `feat-unstoppable-force-defense` test was missing | Regenerated (`tools/audit-weapon-v2-3gate-field-consumers.mjs`); no behavior change |
 | `talent-use-the-force-penalty-applies` (new, failure-first) | Defect: unread skill key (pre-existing on main) | Four talents announced a −5 Use the Force penalty that never applied | One EffectIntent builder; ECG-026 records the remaining writers |
+| `skill-engine-ecg008-competence-stacking` (new, failure-first; replaces the ECG-008 spec and guard) | Defect: Skill Engine acceptance requirement unmet (ECG-008) | The derived Skill Focus contribution was untyped, so Skill Focus +5 and a team feat +3 summed to +8 | Skill Focus typed competence (Core p.88); highest competence only. Protected change: amendment P5C-RATCHET-AMEND-02 |
+| `phase-5c-ratchet-protected-contracts` (approved amendments) | Expected (owner-authorized amendment) | P5C-RATCHET-AMEND-02 added to the approved list; every detection assertion unchanged | Recorded in the ratchet document |
 
 ## 4. Completion criteria (owner list)
 

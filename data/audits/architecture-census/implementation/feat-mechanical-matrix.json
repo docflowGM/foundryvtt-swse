@@ -707,7 +707,6 @@
     "ECG-005",
     "ECG-006",
     "ECG-007",
-    "ECG-008",
     "ECG-010",
     "ECG-011",
     "ECG-014",
@@ -2671,17 +2670,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -2700,14 +2695,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -3544,17 +3537,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -3573,14 +3562,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -9106,17 +9093,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -9139,14 +9122,13 @@
      }
     ],
     "gaps": [
-     "ECG-008",
      "ECG-010"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). ECG-010 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -30300,17 +30282,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -30332,14 +30310,13 @@
      }
     ],
     "gaps": [
-     "ECG-008",
      "ECG-011"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -32163,17 +32140,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -32198,14 +32171,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -33374,17 +33345,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -33403,14 +33370,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -43504,17 +43469,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -43536,14 +43497,13 @@
      }
     ],
     "gaps": [
-     "ECG-008",
      "ECG-011"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -48233,17 +48193,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -48265,14 +48221,13 @@
      }
     ],
     "gaps": [
-     "ECG-008",
      "ECG-011"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -48907,17 +48862,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -48939,14 +48890,13 @@
      }
     ],
     "gaps": [
-     "ECG-008",
      "ECG-011"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -50526,17 +50476,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -50555,14 +50501,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -50723,17 +50667,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -50758,14 +50698,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -52778,17 +52716,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -52813,14 +52747,12 @@
       }
      }
     ],
-    "gaps": [
-     "ECG-008"
-    ],
+    "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
@@ -53919,17 +53851,13 @@
       "evidence": "feat-m1c-skill-family.test.mjs",
       "scope": "PARTIAL: the scaling bonus is DECLARED_CONTEXT — computed at check time from the qualifying-ally count the player declares in the skill-roll prompt (accepted primary input under the owner hybrid policy 2026-12-05; positional verification optional, not required). Competence stacking with Skill Focus is not applied by the protected skill roll (untyped sum) — ECG-008. The secondary clause (teamworkRules) is classified separately.",
       "foundryTestRequired": "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll",
-      "gaps": [
-       "ECG-008"
-      ],
+      "gaps": [],
       "rules": [],
       "adjudication": "DECLARED_CONTEXT",
       "resolution": {
        "category": "UNRESOLVED",
        "acceptedPart": "DECLARED_CONTEXT",
-       "openItems": [
-        "ECG-008"
-       ],
+       "openItems": [],
        "remainderStandardsMissing": [
         "remainderResolution"
        ]
@@ -53951,14 +53879,13 @@
      }
     ],
     "gaps": [
-     "ECG-008",
      "ECG-011"
     ],
     "rulesQuestions": [],
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
     "problems": []
    },
    "certification": {
