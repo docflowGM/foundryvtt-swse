@@ -15,12 +15,12 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 117,
+      "PENDING_REVIEW": 116,
       "MISSING": 30,
       "NEEDS_CORRECTION": 31,
       "PARTIAL": 66,
       "BLOCKED": 27,
-      "VERIFIED": 27,
+      "VERIFIED": 28,
       "ADVISORY": 25
     },
     "combatByClassification": {
@@ -33,20 +33,20 @@
       "ADVISORY": 14
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 50,
+      "PENDING_REVIEW": 49,
       "MISSING": 6,
       "PARTIAL": 27,
       "ADVISORY": 12,
       "BLOCKED": 7,
-      "VERIFIED": 7,
+      "VERIFIED": 8,
       "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
       "PARTIAL": 25,
-      "IMPLEMENTED_UNVERIFIED": 89,
+      "IMPLEMENTED_UNVERIFIED": 88,
       "ADVISORY": 3
     },
-    "complete": 52,
+    "complete": 53,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -14553,24 +14553,25 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "testEvidence": [
+        "recall-knowledge-reroll.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
-        "reviewed": false,
+        "reviewed": true,
         "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": null
     },
     {
       "canonicalId": "5ba03b04f0f1c7d7",

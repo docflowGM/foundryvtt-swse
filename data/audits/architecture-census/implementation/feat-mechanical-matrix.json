@@ -646,7 +646,7 @@
   "feats": 353,
   "convergence": {
    "byFeatStatus": {
-    "CERTIFIED_OFFLINE": 22,
+    "CERTIFIED_OFFLINE": 23,
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
@@ -655,10 +655,10 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 147
+    "UNREVIEWED": 146
    },
    "byEffectStatus": {
-    "CERTIFIED_OFFLINE": 34,
+    "CERTIFIED_OFFLINE": 35,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
@@ -667,23 +667,23 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 194
+    "UNREVIEWED": 193
    },
    "rulesCoverage": {
-    "COMPLETE_AUTO": 23,
+    "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
     "BLOCKED": 87,
-    "NOT_ASSESSED": 147
+    "NOT_ASSESSED": 146
    },
-   "rulesCoverageComplete": 53,
+   "rulesCoverageComplete": 54,
    "effectResolution": {
-    "AUTOMATED": 36,
+    "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 46,
     "UNRESOLVED": 193,
-    "NOT_ASSESSED": 194
+    "NOT_ASSESSED": 193
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 209,
-   "unreviewedFeats": 144,
+   "reviewedFeats": 210,
+   "unreviewedFeats": 143,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -38820,28 +38820,33 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
+    "status": "CERTIFIED_OFFLINE",
+    "reviewed": true,
     "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "rulesCoverage": "COMPLETE_AUTO",
     "featOpenItems": [],
     "sourceStatus": "MISSING_CANONICAL_REPO_RECORD",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillRerolls",
-      "status": "UNREVIEWED",
+      "status": "CERTIFIED_OFFLINE",
+      "evidence": "recall-knowledge-reroll.test.mjs",
+      "scope": "complete for the printed benefit: a keep-better reroll on a trained Knowledge skill only. The once-per-day limit is tracked by the player/GM (owner HP-Q3, 2026-12-07): it is labelled on the offered reroll, never enforced or claimed as enforced.",
+      "foundryTestRequired": "chat reroll button on a trained Knowledge roll in a live world: label states once per day; clicking keeps the better result",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "AUTOMATED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
-    "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "foundryTestsRequired": [
+     "chat reroll button on a trained Knowledge roll in a live world: label states once per day; clicking keeps the better result"
+    ],
+    "nextAction": null,
     "problems": []
    },
    "certification": {
@@ -38863,7 +38868,7 @@
      "combat-tab-ux-contract.test.mjs",
      "feat-registry-canonical-identity.test.mjs",
      "feat-tags-semantic-authority.test.mjs",
-     "skill-engine-cutover-stage5-parity.test.mjs"
+     "recall-knowledge-reroll.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
