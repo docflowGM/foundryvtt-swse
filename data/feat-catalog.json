@@ -2996,7 +2996,7 @@
       "executionModel": "PASSIVE",
       "abilityMeta": {
         "status": "skill_reroll_phase8",
-        "description": "Conditioning: reroll Strength- and Constitution-based skill checks; accept the reroll result.",
+        "description": "Conditioning: reroll Strength- and Constitution-based skill checks for skills you are trained in; accept the reroll result.",
         "skillRerolls": [
           {
             "id": "conditioning",
@@ -3006,9 +3006,10 @@
               "swim",
               "endurance"
             ],
+            "requiresTrained": true,
             "outcome": "keepSecond",
             "label": "Conditioning",
-            "description": "Conditioning: reroll Strength- and Constitution-based skill checks; accept the reroll result."
+            "description": "Conditioning: reroll Strength- and Constitution-based skill checks for skills you are trained in; accept the reroll result."
           }
         ],
         "mechanicsMode": "conditional",
@@ -20431,9 +20432,9 @@
             "requiresContextFlags": [
               "nativeEnvironment"
             ],
-            "outcome": "keepSecond",
+            "outcome": "keepBetter",
             "label": "Nikto Survival",
-            "description": "Reroll Survival checks in native environment; GM/context determines native environment."
+            "description": "Reroll Survival checks in native environment, taking the better result; GM/context determines native environment."
           }
         ],
         "conditionNotes": [

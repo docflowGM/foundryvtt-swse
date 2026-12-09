@@ -378,9 +378,23 @@ export class SkillFeatResolver {
     });
   }
 
-  static getSkillRerollOptions(actor, skillKey, context = {}) {
+  /** Plain-language form of a declarable circumstance (`requiresContextFlags`) shown on a declared reroll option. */
+  static DECLARED_REROLL_CONTEXT_TEXT = Object.freeze({
+    nativeEnvironment: 'operating in an environment advantageous to your native subspecies'
+  });
+
+  /**
+   * Reroll options valid for this check right now. With `includeUndeclared` (the posted-check buttons), a rule whose ONLY unmet gate is a
+   * declarable circumstance (`requiresContextFlags`; Hybrid Tabletop Adjudication Policy) is also returned, carrying `declarationRequired`
+   * so the card says the player is declaring it. Character-data gates (`requiresTrained`, skill, other context) are never declarable.
+   */
+  static getSkillRerollOptions(actor, skillKey, context = {}, { includeUndeclared = false } = {}) {
     const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
     const options = [];
+    const declared = new Set([
+      ...(Array.isArray(context?.flags) ? context.flags : []),
+      ...(Array.isArray(context?.contextFlags) ? context.contextFlags : [])
+    ].map(String));
 
     for (const item of this.getSkillItems(actor)) {
       const rules = item?.system?.abilityMeta?.skillRerolls;
@@ -388,7 +402,11 @@ export class SkillFeatResolver {
 
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
-        if (!this._ruleMatchesContext(rule, context, item)) continue;
+        const required = Array.isArray(rule.requiresContextFlags) ? rule.requiresContextFlags.map(String) : [];
+        const missing = required.filter(flag => !declared.has(flag));
+        const declarable = includeUndeclared && missing.length > 0;
+        const matchContext = declarable ? { ...context, contextFlags: [...declared, ...missing] } : context;
+        if (!this._ruleMatchesContext(rule, matchContext, item)) continue;
         // "a check in which you are trained" (e.g. Recall): the one training authority decides
         if (rule.requiresTrained === true && !isConsideredTrained(actor, normalizedSkill)) continue;
 
@@ -400,7 +418,8 @@ export class SkillFeatResolver {
           outcome: this._normalizeOutcome(rule.outcome),
           skillKey: normalizedSkill,
           description: rule.description ?? item.system?.description?.value ?? '',
-          oncePer: rule.oncePer ?? null
+          oncePer: rule.oncePer ?? null,
+          ...(declarable ? { declarationRequired: missing } : {})
         });
       }
     }
@@ -518,7 +537,7 @@ export class SkillFeatResolver {
   }
 
   static buildRerollChatOptions(actor, skillKey, roll, context = {}) {
-    return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context), roll);
+    return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context, { includeUndeclared: true }), roll);
   }
 
   /** Map reroll options (feat, talent or implant grants) onto chat reroll buttons, dropping encounter grants already used. */
@@ -540,11 +559,19 @@ export class SkillFeatResolver {
       return true; // Available
     });
 
+    const labelOf = (option) => {
+      let label = option.label;
+      if (option.oncePer && option.oncePer !== 'encounter') label = `${option.label ?? option.sourceName ?? 'Reroll'} (once per ${option.oncePer}: track at the table)`;
+      if (Array.isArray(option.declarationRequired) && option.declarationRequired.length) {
+        const conditions = option.declarationRequired.map(flag => this.DECLARED_REROLL_CONTEXT_TEXT[flag] ?? flag).join('; ');
+        label = `${label ?? option.sourceName ?? 'Reroll'} (declare: ${conditions}; player-declared, GM may overrule)`;
+      }
+      return label;
+    };
+
     return availableOptions.map(option => ({
       ...option,
-      label: option.oncePer && option.oncePer !== 'encounter'
-        ? `${option.label ?? option.sourceName ?? 'Reroll'} (once per ${option.oncePer}: track at the table)`
-        : option.label,
+      label: labelOf(option),
       actorId: actor?.id ?? '',
       originalTotal: roll.total,
       formula: roll.formula ?? '1d20',

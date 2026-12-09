@@ -962,8 +962,16 @@
     "0ac76f1c0c1677cb": {
       "name": "Conditioning",
       "family": "skill-reroll",
-      "nextAction": "printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "nextAction": "second clause (once per encounter, Strength modifier to Fortitude Defense as a Reaction): shared conditional-defense integration, ECG-025 part A (protected defense files; owner amendment).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "corrected": [
+        "skillRerolls"
+      ],
+      "effects": {
+        "skillRerolls": {
+          "note": "WS1-A1: the printed trained-only restriction (KOTOR Campaign Guide) is now enforced through rule.requiresTrained and the Skill Engine training authority; tests/skill-reroll-family-source-fidelity.test.mjs. The certified declaration entry (B1) is append-only and keeps its original scope text; this note supersedes its \"trained-only not enforced\" remark."
+        }
+      }
     },
     "5a2ba2f28bc5ee01": {
       "name": "Perfect Intuition",
@@ -1024,8 +1032,21 @@
     "6179746c48e30c26": {
       "name": "Nikto Survival",
       "family": "skill-reroll",
-      "nextAction": "source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "corrected": [
+        "skillRerolls"
+      ],
+      "effects": {
+        "skillRerolls": {
+          "note": "Reroll keeps the better result (Unknown Regions p.28). Native environment is a player-declared circumstance offered on the posted check; GM may overrule.",
+          "adjudication": "DECLARED_CONTEXT"
+        },
+        "conditionNotes": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "note": "Display-only GM note read by effects/adapters/item-note-adapter.js; it carries no mechanic beyond the certified reroll. Its rendering can only be verified on a live sheet."
+        }
+      },
+      "nextAction": "live Foundry check of the declared reroll button and the note rendering."
     },
     "f4f3706e393976b3": {
       "name": "Droid Focus",

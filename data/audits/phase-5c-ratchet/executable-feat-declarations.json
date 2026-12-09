@@ -624,6 +624,23 @@
       "foundryTestRequired": "Swim roll with another reroll source in a live world shows \"Keep better result\""
     },
     {
+      "feat": "Nikto Survival",
+      "canonicalId": "6179746c48e30c26",
+      "test": "skill-reroll-family-source-fidelity.test.mjs",
+      "certifiedIn": "WS1-A1",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "nikto-survival"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "correction": "WS1-A1: outcome was keepSecond (must accept the reroll); the printed rule is 'reroll any Survival check, taking the better result' (Unknown Regions p.28). Native environment is a player-declared circumstance: the posted check offers the reroll labelled as player-declared.",
+      "expected": "when operating in an environment advantageous to the native subspecies, reroll a Survival check and take the better result; the circumstance is declared by the player (GM may overrule), never verified by the engine (Unknown Regions p.28)",
+      "scope": "complete for the printed benefit: the reroll (keepBetter) with declared context. The subspecies selection is descriptive; the usual Nikto species traits are separate species effects.",
+      "foundryTestRequired": "chat reroll button on a Survival roll in a live world: label states the declaration; clicking it rerolls and keeps the better result"
+    },
+    {
       "feat": "Flawless Pilot",
       "canonicalId": "87969fb8b12ff507",
       "test": "feat-m1c-skill-family.test.mjs",

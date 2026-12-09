@@ -3029,7 +3029,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract"
+      "nextAction": "second clause (once per encounter, Strength modifier to Fortitude Defense as a Reaction): shared conditional-defense integration, ECG-025 part A (protected defense files; owner amendment)."
     },
     {
       "canonicalId": "c120ef1fe27225af",
@@ -12298,23 +12298,25 @@
         ],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
+      "testEvidence": [
+        "skill-reroll-family-source-fidelity.test.mjs"
+      ],
       "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "skill-reroll",
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "convergenceStatus": "PARTIALLY_CERTIFIED",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying"
+      "nextAction": "live Foundry check of the declared reroll button and the note rendering."
     },
     {
       "canonicalId": "752b00692fa5376b",
