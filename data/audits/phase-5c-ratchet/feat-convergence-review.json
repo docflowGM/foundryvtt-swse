@@ -3448,6 +3448,51 @@
           "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
         }
       }
+    },
+    "baff0da30d0bc8ee": {
+      "name": "Force of Personality",
+      "family": "defense-best-ability",
+      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
+      "effects": {
+        "defenseAbilityRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-028"
+          ],
+          "adjudication": "AUTO",
+          "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
+        }
+      }
+    },
+    "25aaf859b6109c02": {
+      "name": "Predictive Defense",
+      "family": "defense-best-ability",
+      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
+      "effects": {
+        "defenseAbilityRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-028"
+          ],
+          "adjudication": "AUTO",
+          "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
+        }
+      }
+    },
+    "a65c4d3ad1c3202f": {
+      "name": "Resilient Strength",
+      "family": "defense-best-ability",
+      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
+      "effects": {
+        "defenseAbilityRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-028"
+          ],
+          "adjudication": "AUTO",
+          "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
+        }
+      }
     }
   }
 }
