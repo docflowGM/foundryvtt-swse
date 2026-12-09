@@ -33,3 +33,33 @@ assert.equal(chan.ref, base.ref); assert.equal(chan.fort, base.fort);
 assert.equal(probe(['Channel Rage'], {}).will, base.will, 'Channel Rage: nothing when not channeling');
 assert.equal(probe([], { rageChannelActive: true }).will, base.will, 'the flag alone (no feat) gives nothing');
 console.log('channel-rage-will-defense OK');
+
+// Activation + expiry (RageEngine): requires the feat, spends the day's Rage use, sets the flag, and ends with the encounter.
+{
+  const { registerFoundryPathLoader } = await import('./helpers/foundry-shim/register.mjs');
+  const { installFoundryShimGlobals } = await import('./helpers/foundry-shim/globals.mjs');
+  globalThis.window = globalThis.window || {}; registerFoundryPathLoader(); installFoundryShimGlobals();
+  const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+  const { RageEngine } = await import('/systems/foundryvtt-swse/scripts/engine/species/rage-engine.js');
+  const mk = (feat) => {
+    const a = { id: 'r1', update() {}, items: feat ? [{ type: 'feat', name: 'Channel Rage', system: {} }] : [], system: { attributes: { con: { base: 12 } }, details: { species: 'Wookiee' } }, flags: { 'foundryvtt-swse': {} } };
+    a.getFlag = (s, k) => a.flags[s]?.[k];
+    return a;
+  };
+  const apply = (a) => async (_x, upd) => { for (const [k, v] of Object.entries(upd)) if (k.startsWith('flags.foundryvtt-swse.')) a.flags['foundryvtt-swse'][k.slice(22)] = v; };
+  const noFeat = mk(false); ActorEngine.updateActor = apply(noFeat);
+  const blocked = await RageEngine.startRage(noFeat, { mode: 'channelRage' });
+  assert.equal(blocked.blocked, true, 'cannot channel without the Channel Rage feat');
+  assert.equal(noFeat.flags['foundryvtt-swse'].rageChannelActive, undefined);
+  const a = mk(true); ActorEngine.updateActor = apply(a);
+  const r = await RageEngine.startRage(a, { mode: 'channelRage' });
+  assert.equal(r.mode, 'channelRage'); assert.equal(r.usesSpent, 1, 'counts as the day\'s Rage use');
+  assert.equal(a.flags['foundryvtt-swse'].rageChannelActive, true);
+  assert.notEqual(a.flags['foundryvtt-swse'].rageActive, true, 'not a normal Rage');
+  assert.equal((await RageEngine.startRage(a, { mode: 'channelRage' })).blocked, true, 'already active');
+  await RageEngine.endRage(a);
+  assert.equal(a.flags['foundryvtt-swse'].rageChannelActive, false, 'ends cleanly');
+  assert.equal(a.flags['foundryvtt-swse'].rageAftereffectActive, undefined, 'channeling carries no Rage aftereffect');
+  const src = (await import('node:fs')).readFileSync('scripts/infrastructure/hooks/combat-hooks.js', 'utf8');
+  assert.match(src, /isChannelingRage\(actor\)\) await RageEngine\.endRage/, 'combat end ends Channel Rage');
+}
