@@ -686,13 +686,9 @@
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "MANUAL_RESOLUTION",
-          "adjudication": "MANUAL_RESOLUTION",
-          "note": "Take 10 on Perception even when threatened or rushed (Galaxy at War). The skill dialog always offers Take 10; threatened/rushed is a circumstance the table declares and no numeric consequence is missing, so the ECG-010 Take 10 part is withdrawn under the gap-retention rule.",
-          "workflow": "When threatened or rushed, the table enforces the normal Take 10 restriction; a character with Wary Sentries may still choose Take 10 in the skill dialog for Perception.",
-          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
-          "gaps": [],
-          "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "WS1-A3: executed offline by the existing Skill Engine gate (take-x-rule.js via SkillEnforcementEngine): threatened and rushed are declared facts; the feat lifts only those two, only on Perception; distracted still blocks (tests/skill-team-secondary-clauses.test.mjs). The pack carrier was mislabeled manual. Certification awaits (a) a contract type for Take 10 exceptions in the protected feat-contract validator (owner amendment) and (b) a live Foundry check that the roll dialog offers the facts."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -704,7 +700,14 @@
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
-          "adjudication": "DECLARED_CONTEXT"
+          "adjudication": "DECLARED_CONTEXT",
+          "remainderResolution": {
+            "workflow": "The competence scaling is computed from the declared ally count; the only remaining clause is the secondary benefit, tracked and resolved at the table as the teamworkRules effect above (workflow recorded there).",
+            "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+            "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+            "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+            "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+          }
         },
         "teamworkRules": {
           "status": "MANUAL_RESOLUTION",
@@ -713,7 +716,9 @@
           "workflow": "When the mount is attacked, the rider rolls Ride through the normal skill roll (once per round); if the result exceeds the mount Reflex Defense, the GM uses it as the mount Reflex Defense against that attack. The attack path does not consume it automatically (optional future: declared target-defense override).",
           "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
           "gaps": [],
-          "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -871,7 +876,14 @@
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
-          "adjudication": "DECLARED_CONTEXT"
+          "adjudication": "DECLARED_CONTEXT",
+          "remainderResolution": {
+            "workflow": "The competence scaling is computed from the declared ally count; the only remaining clause is the secondary benefit, tracked and resolved at the table as the teamworkRules effect above (workflow recorded there).",
+            "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+            "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+            "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+            "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+          }
         },
         "teamworkRules": {
           "status": "MANUAL_RESOLUTION",
@@ -880,7 +892,9 @@
           "workflow": "The GM confirms the other vehicle is piloted by an ally with Unified Squadron; the pilot succeeds on the Avoid Collision check without rolling. Recording the success in Foundry is optional.",
           "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
           "gaps": [],
-          "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): vehicles piloted by allies -> NOT_APPLICABLE"

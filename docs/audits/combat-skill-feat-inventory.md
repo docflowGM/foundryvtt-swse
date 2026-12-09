@@ -7,10 +7,10 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 25, ADVISORY 14, PARTIAL 67, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 27, PENDING_REVIEW 133.
-- Combat: VERIFIED 20, ADVISORY 13, PARTIAL 45, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 24, PENDING_REVIEW 98.
-- Skill: VERIFIED 5, ADVISORY 2, PARTIAL 29, NEEDS_CORRECTION 1, MISSING 2, BLOCKED 7, PENDING_REVIEW 64.
-- Complete (VERIFIED + ADVISORY): 39 of 323. Live Foundry validated: 0.
+- In scope by classification: VERIFIED 27, ADVISORY 14, PARTIAL 65, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 27, PENDING_REVIEW 133.
+- Combat: VERIFIED 21, ADVISORY 13, PARTIAL 44, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 24, PENDING_REVIEW 98.
+- Skill: VERIFIED 7, ADVISORY 2, PARTIAL 27, NEEDS_CORRECTION 1, MISSING 2, BLOCKED 7, PENDING_REVIEW 64.
+- Complete (VERIFIED + ADVISORY): 41 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
 - PENDING_REVIEW hints: PARTIAL 30, IMPLEMENTED_UNVERIFIED 99, ADVISORY 4.
 - Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
@@ -34,6 +34,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Improved Defenses | combat | VERIFIED | passive-defense-modifier | scripts/engine/abilities/passive/passive-adapter.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-m1c-passive-defense-family.test.mjs | - |
 | K'thri Training | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | - |
 | Mind of Reason | skill | VERIFIED | skill | scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js | feat-m1c-skill-family.test.mjs | - |
+| Mounted Regiment | combat+skill | VERIFIED | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Opportunistic Shooter | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
 | Pall of the Dark Side | skill | VERIFIED | skill | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | feat-m1c-skill-family.test.mjs | - |
 | Powerful Charge | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-handlers.js | feat-m1c-core-attack-options.test.mjs | - |
@@ -41,6 +42,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Resurgent Vitality | combat | VERIFIED | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | feat-b4-second-wind-family.test.mjs | - |
 | Swarm | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
 | Toughness | combat | VERIFIED | resource-hit-points | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-m1c-resource-family.test.mjs | - |
+| Unified Squadron | skill | VERIFIED | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Unstoppable Combatant | combat | VERIFIED | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | feat-b4-second-wind-family.test.mjs | - |
 | Veteran Spacer | skill | VERIFIED | skill | scripts/actors/derived/defense-calculator.js, scripts/actors/derived/derived-calculator.js | feat-m1c-skill-family.test.mjs | - |
 | Vitality Surge | combat | VERIFIED | resource-second-wind | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-b4-second-wind-family.test.mjs | - |
@@ -93,7 +95,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Master of Disguise | skill | PARTIAL | skill | scripts/actors/derived/defense-calculator.js, scripts/actors/derived/skill-focus-identity.js | feat-m1c-skill-family.test.mjs | - |
 | Medical Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |
 | Mighty Throw | combat | PARTIAL | weapon-rule | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b3a-weapon-rules.test.mjs | - |
-| Mounted Regiment | combat+skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Nikto Survival | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, getSkillRerollOptions | skill-reroll-family-source-fidelity.test.mjs | - |
 | Nimble Team | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Opportunistic Trickery | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, AUD-RQ-FEA-007 |
@@ -119,7 +120,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Tool Frenzy | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-014, ECG-016 |
 | Trench Warrior | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Unhindered Approach | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
-| Unified Squadron | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Unstoppable Force | combat+skill | PARTIAL | conditional-defense | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | tests/feat-unstoppable-force-defense.test.mjs | - |
 | Wary Sentries | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
 | Wilderness Specialists | skill | PARTIAL | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | ECG-011 |

@@ -12,36 +12,33 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **40** of 353.
+Complete (rules coverage): **42** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
 | COMPLETE_AUTO | 23 |
-| COMPLETE_HYBRID | 3 |
+| COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 14 |
-| PARTIAL | 68 |
+| PARTIAL | 66 |
 | BLOCKED | 83 |
 | NOT_ASSESSED | 162 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 36 |
-| DECLARED_CONTEXT | 3 |
-| MANUAL_RESOLUTION | 33 |
-| UNRESOLVED | 193 |
+| DECLARED_CONTEXT | 5 |
+| MANUAL_RESOLUTION | 35 |
+| UNRESOLVED | 189 |
 | NOT_ASSESSED | 207 |
 
-Manual effects held back by a missing standard: 9.
+Manual effects held back by a missing standard: 6.
 
 - Cybernetic Surgery manual:benefit: canonicalAccuracy
 - Deft Charge hook:ATTACK_OPTION:deftCharge: noFalseAutomation/noConflictingCode
 - Improved Opportunistic Trickery rules:ATTACK_OPTION:improvedOpportunisticTrickery: noConflictingCode
-- Mounted Regiment teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode
 - Opportunistic Trickery rules:ATTACK_OPTION:opportunisticTrickery: noConflictingCode
 - Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy
 - Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy
-- Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode
-- Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode
 
 | Feat | Rules coverage | Source status | Effects (resolution) |
 | --- | --- | --- | --- |
@@ -155,7 +152,7 @@ Manual effects held back by a missing standard: 9.
 | Mind of Reason | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
 | Mobility | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=UNRESOLVED; hook:MOVEMENT_DEFENSE_ADVISORY:mobility=UNRESOLVED |
 | Momentum Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:momentumStrike=UNRESOLVED |
-| Mounted Regiment | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Mounted Regiment | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=DECLARED_CONTEXT+manual remainder; teamworkRules=MANUAL_RESOLUTION |
 | Moving Target | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Nikto Survival | PARTIAL | none | skillRerolls=DECLARED_CONTEXT; conditionNotes=UNRESOLVED |
 | Nimble Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
@@ -220,7 +217,7 @@ Manual effects held back by a missing standard: 9.
 | Triple Crit | BLOCKED | PREREQUISITE_AND_SPECIAL_RESTORE | rules:WEAPON_CRITICAL_MULTIPLIER_MIN:triple_crit_critical_x3=UNRESOLVED |
 | Tumble Defense | BLOCKED | SOURCE_INTERNAL_CONFLICT_AND_PREREQUISITE_LINE_ERROR | passiveStateRules=UNRESOLVED |
 | Unhindered Approach | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
-| Unified Squadron | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Unified Squadron | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=DECLARED_CONTEXT+manual remainder; teamworkRules=MANUAL_RESOLUTION |
 | Unstoppable Combatant | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=AUTOMATED |
 | Unstoppable Force | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Unwavering Resolve | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
@@ -265,8 +262,8 @@ Reviewed feats: **193** of 353 (unreviewed 160); convergence effects: 472. Open 
 | ENGINE_CONTRACT_GAP | 74 |
 | RULES_DECISION_REQUIRED | 34 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
-| FOUNDRY_TEST_REQUIRED | 3 |
-| MANUAL_RESOLUTION | 42 |
+| FOUNDRY_TEST_REQUIRED | 4 |
+| MANUAL_RESOLUTION | 41 |
 | UNREVIEWED | 207 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
@@ -455,7 +452,7 @@ Reviewed feats: **193** of 353 (unreviewed 160); convergence effects: 472. Open 
 | Veteran Spacer | CORRECTED_AND_TESTED | skill | skillCheckBonuses=CORRECTED_AND_TESTED |  |  |  |
 | Vitality Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
 | Wary Defender | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
-| Wary Sentries | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Wary Sentries | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=FOUNDRY_TEST_REQUIRED |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Weapon Finesse | RULES_DECISION_REQUIRED | attack-ability-substitution | rules:ATTACK_ABILITY_SUBSTITUTION:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Weapon Focus | PARTIALLY_CERTIFIED | selected-choice-weapon-modifier | modifiers:attack.bonus=PARTIALLY_CERTIFIED | ECG-005 |  | general workstream: ECG-005 (same-choice duplicate dedupe) |
 | Wicked Strike | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:wickedStrike=MANUAL_RESOLUTION | ECG-014 |  | MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: half-damage application. |
@@ -899,7 +896,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Vitality Surge | Rebellion Era 30 | Extra Second Wind. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Warrior Heritage | Rebellion Era 36 | Gungan species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | modifiers | ModifierEngine | - | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Wary Defender | Clone Wars 32 | None. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | conditionalDefenseBonuses | ForceExecutor | targets,value,bonusType,requiresContextFlags,duration | DefenseAvoidanceFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven) |
-| Wary Sentries | Galaxy at War 30 | Trained in Perception. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Wary Sentries | Galaxy at War 30 | Trained in Perception. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | automation,declaredInput | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Weapon Finesse | Core 89 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | rule type ATTACK_ABILITY_SUBSTITUTION (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Weapon Focus | Core 89 | Proficient with selected exotic weapon or weapon group. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | modifiers | ModifierEngine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Weapon Proficiency | Core 89 | None; choose a weapon group. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | - | - | - | - | EQUIVALENT | single pack-carried declaration with literal runtime consumers; no live hook competes |

@@ -18,26 +18,26 @@
       "PENDING_REVIEW": 133,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
-      "PARTIAL": 67,
+      "PARTIAL": 65,
       "BLOCKED": 27,
-      "VERIFIED": 25,
+      "VERIFIED": 27,
       "ADVISORY": 14
     },
     "combatByClassification": {
       "PENDING_REVIEW": 98,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
-      "PARTIAL": 45,
+      "PARTIAL": 44,
       "BLOCKED": 24,
-      "VERIFIED": 20,
+      "VERIFIED": 21,
       "ADVISORY": 13
     },
     "skillByClassification": {
       "PENDING_REVIEW": 64,
       "MISSING": 2,
-      "PARTIAL": 29,
+      "PARTIAL": 27,
       "BLOCKED": 7,
-      "VERIFIED": 5,
+      "VERIFIED": 7,
       "ADVISORY": 2,
       "NEEDS_CORRECTION": 1
     },
@@ -46,7 +46,7 @@
       "IMPLEMENTED_UNVERIFIED": 99,
       "ADVISORY": 4
     },
-    "complete": 39,
+    "complete": 41,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -11945,12 +11945,12 @@
       "testEvidence": [
         "feat-m1c-skill-family.test.mjs"
       ],
-      "classification": "PARTIAL",
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "skill-team",
         "convergenceStatus": "PARTIALLY_CERTIFIED",
-        "rulesCoverage": "PARTIAL",
+        "rulesCoverage": "COMPLETE_HYBRID",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -18929,12 +18929,12 @@
       "testEvidence": [
         "feat-m1c-skill-family.test.mjs"
       ],
-      "classification": "PARTIAL",
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "skill-team",
         "convergenceStatus": "PARTIALLY_CERTIFIED",
-        "rulesCoverage": "PARTIAL",
+        "rulesCoverage": "COMPLETE_HYBRID",
         "verification": "UNVERIFIED"
       },
       "openItems": {
