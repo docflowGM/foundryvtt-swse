@@ -45275,7 +45275,7 @@
       "source": "Rebellion Era Campaign Guide",
       "slug": "bothan-will",
       "featType": "species",
-      "subType": "MODIFIER",
+      "subType": "STATE",
       "prerequisites": "Bothan",
       "prerequisite": "Bothan",
       "prerequisitesText": "Bothan",
@@ -45311,11 +45311,11 @@
         "modifiers": [
           {
             "target": "defense.will",
-            "type": "untyped",
-            "value": 1,
+            "type": "circumstance",
+            "value": 2,
             "enabled": true,
             "priority": 500,
-            "description": "Migrated from AE system.defenses.will.misc",
+            "description": "Bothan Will: +2 circumstance bonus to Will Defense until the start of your next turn after an attack or skill check against your Will Defense fails to equal or exceed it",
             "predicates": [
               "trigger.enemy-failed-will"
             ],

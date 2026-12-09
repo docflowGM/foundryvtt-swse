@@ -750,14 +750,14 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "d40dea327376ec90:modifiers:untyped:-",
+      "effectId": "d40dea327376ec90:modifiers:circumstance:-",
       "feat": "Bothan Will",
       "canonicalId": "d40dea327376ec90",
       "carrier": "modifiers",
-      "type": "untyped",
-      "subtype": "PASSIVE/MODIFIER",
+      "type": "circumstance",
+      "subtype": "PASSIVE/STATE",
       "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
-      "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+      "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",

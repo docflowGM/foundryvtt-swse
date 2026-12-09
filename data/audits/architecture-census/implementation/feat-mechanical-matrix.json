@@ -781,7 +781,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 214
+   "featsWithATestNamingThem": 216
   },
   "paritySplit": {
    "equivalent": 12,
@@ -5895,17 +5895,18 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "d40dea327376ec90:modifiers:untyped:-",
+     "effectId": "d40dea327376ec90:modifiers:circumstance:-",
      "carrier": "modifiers",
-     "type": "untyped",
+     "type": "circumstance",
      "id": null,
      "source": "pack",
      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
      "owners": [
-      "scripts/engine/abilities/passive/passive-adapter.js",
-      "scripts/engine/effects/modifiers/ModifierEngine.js"
+      "scripts/engine/combat/combat-option-resolver.js",
+      "scripts/actors/derived/defense-calculator.js",
+      "scripts/actors/derived/derived-calculator.js"
      ],
-     "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+     "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
      "ownerHint": "ModifierEngine",
      "fieldsDeclared": [
       "target",
@@ -5968,7 +5969,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "bothan-will-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -5982,7 +5985,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
+    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -52719,7 +52722,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "bothan-will-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
