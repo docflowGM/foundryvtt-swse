@@ -15,18 +15,18 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 116,
+      "PENDING_REVIEW": 113,
       "MISSING": 30,
-      "NEEDS_CORRECTION": 31,
+      "NEEDS_CORRECTION": 34,
       "PARTIAL": 66,
       "BLOCKED": 27,
       "VERIFIED": 28,
       "ADVISORY": 25
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 96,
+      "PENDING_REVIEW": 93,
       "MISSING": 26,
-      "NEEDS_CORRECTION": 31,
+      "NEEDS_CORRECTION": 34,
       "PARTIAL": 45,
       "BLOCKED": 24,
       "VERIFIED": 21,
@@ -43,7 +43,7 @@
     },
     "pendingReviewProvisional": {
       "PARTIAL": 25,
-      "IMPLEMENTED_UNVERIFIED": 88,
+      "IMPLEMENTED_UNVERIFIED": 85,
       "ADVISORY": 3
     },
     "complete": 53,
@@ -70,7 +70,8 @@
       "ECG-022",
       "ECG-025",
       "ECG-026",
-      "ECG-027"
+      "ECG-027",
+      "ECG-028"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
@@ -6891,7 +6892,8 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "carrier:defenseAbilityRules"
+        "carrier:defenseAbilityRules",
+        "family:defense-best-ability"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -6918,23 +6920,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "defense-best-ability",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-028"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier."
     },
     {
       "canonicalId": "ddbeb23013d9e917",
@@ -13637,7 +13640,8 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "carrier:defenseAbilityRules"
+        "carrier:defenseAbilityRules",
+        "family:defense-best-ability"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -13666,23 +13670,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "defense-best-ability",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-028"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier."
     },
     {
       "canonicalId": "dec7203bc81176dc",
@@ -14826,7 +14831,8 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "carrier:defenseAbilityRules"
+        "carrier:defenseAbilityRules",
+        "family:defense-best-ability"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -14855,23 +14861,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "defense-best-ability",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-028"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier."
     },
     {
       "canonicalId": "63dbb0e9623f7fce",

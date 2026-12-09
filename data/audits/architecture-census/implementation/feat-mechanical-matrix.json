@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 49,
+    "ENGINE_CONTRACT_GAP": 52,
     "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 146
+    "UNREVIEWED": 143
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 78,
+    "ENGINE_CONTRACT_GAP": 81,
     "RULES_DECISION_REQUIRED": 34,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 193
+    "UNREVIEWED": 190
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
-    "BLOCKED": 87,
-    "NOT_ASSESSED": 146
+    "BLOCKED": 90,
+    "NOT_ASSESSED": 143
    },
    "rulesCoverageComplete": 54,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 46,
-    "UNRESOLVED": 193,
-    "NOT_ASSESSED": 193
+    "UNRESOLVED": 196,
+    "NOT_ASSESSED": 190
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 210,
-   "unreviewedFeats": 143,
+   "reviewedFeats": 213,
+   "unreviewedFeats": 140,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -717,7 +717,8 @@
     "ECG-022",
     "ECG-025",
     "ECG-026",
-    "ECG-027"
+    "ECG-027",
+    "ECG-028"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -780,7 +781,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 211
+   "featsWithATestNamingThem": 214
   },
   "paritySplit": {
    "equivalent": 12,
@@ -18498,28 +18499,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "defense-best-ability",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "defenseAbilityRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-028"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-028"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
     "problems": []
    },
    "certification": {
@@ -18537,7 +18546,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "defense-best-ability-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -36814,28 +36825,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "defense-best-ability",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "defenseAbilityRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-028"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-028"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
     "problems": []
    },
    "certification": {
@@ -36853,7 +36872,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "defense-best-ability-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -39532,28 +39553,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "defense-best-ability",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "defenseAbilityRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it.",
+      "gaps": [
+       "ECG-028"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-028"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
     "problems": []
    },
    "certification": {
@@ -39571,7 +39600,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "defense-best-ability-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

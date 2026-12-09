@@ -1306,3 +1306,14 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Proposal (documented, not built):** the roll prompt already collects declared circumstances for rerolls and substitutions; offering the same declaration
   for a skill-check bonus (here "creating a forged document") would let the existing resolver apply the +5. Not implemented: it is a UI/declaration change.
   The feat stays PARTIAL meanwhile; the description now matches the certified text.
+
+## ECG-028 — Best-of-two-abilities defense feats have no certification contract type (feat workstream 1, 2026-12-09; nothing above changed)
+- **Feats (Galaxy at War):** Force of Personality (Will: Wisdom or Charisma, p.23), Predictive Defense (Reflex: Dexterity or Intelligence, p.25),
+  Resilient Strength (Fortitude: Strength or Constitution, p.25). Certified shape for each: use either modifier to determine that defense.
+- **Runtime evidence (offline):** `DefenseCalculator` reads `abilityMeta.defenseAbilityRules` (`USE_BETTER_ABILITY`) and uses the better modifier once, for
+  that defense only. Test: `tests/defense-best-ability-feats.test.mjs` (real pack records and the real calculator: +4 when the alternate ability is better,
+  no loss when the default is better, never summed, other defenses unchanged, nothing without the feat).
+- **Why not complete:** the executable registry has no `defense.betterAbility` contract type in the protected feat-contract validator.
+- **Proposed amendment (not applied):** add `defense.betterAbility` (carrier `defenseAbilityRules`, type `USE_BETTER_ABILITY`, fields `defense`, `abilities`),
+  read from `collectDefenseAbilityRule`, then append three declarations.
+- **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs the defense shown on the sheet with a higher Charisma than Wisdom.
