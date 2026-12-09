@@ -1264,3 +1264,13 @@ inventing one would be designing the contract. Specs follow the contract the gen
   governance amendment for the owner. Medical Team's +4 hit points has no executor (no Treat Injury healing authority): owner decision needed.
   Interface need for the UI refactor: an "aided by an ally" input on the skill roll prompt.
 - **ECG-010 (Covert Operatives): blocked by a source gap**, AUD-RQ-SKL-005 (the first Stealth movement penalty value is not legible offline).
+
+## Proposed designation, awaiting owner — team-feat movement clauses (feat workstream 1, 2026-12-09; nothing above changed)
+- **Feats / clauses (Galaxy at War):** Ascension Specialists (climb at half speed as a move action, full speed as a full-round action), Aquatic Specialists
+  (the same for swimming), Unhindered Approach (+1 square of jump distance), Nimble Team (Tumble 1 extra square).
+- **Evidence:** no V2 consumer exists for skill movement rates or skill distances (`SKILL_MOVEMENT_RATE`, `SKILL_DISTANCE_BONUS`,
+  `TUMBLE_EXTRA_DISTANCE` are read by no module; skill-uses Jump/Tumble take distance as a parameter). Squares moved is a table fact.
+- **Proposal (not self-designated):** MANUAL_RESOLUTION under the owner policy of 2026-12-07 (special movement and distance the table adjudicates),
+  with the printed text as the workflow. Building a movement authority only for four clauses is not proposed. If the owner designates it, the
+  five standards are met with the evidence already recorded (no handler reads the declarations).
+- **Status:** awaiting owner designation. The four feats stay PARTIAL meanwhile; their competence scaling is certified.
