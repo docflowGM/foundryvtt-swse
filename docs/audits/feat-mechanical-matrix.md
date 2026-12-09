@@ -19,17 +19,17 @@ Complete (rules coverage): **40** of 353.
 | COMPLETE_AUTO | 23 |
 | COMPLETE_HYBRID | 3 |
 | COMPLETE_MANUAL | 14 |
-| PARTIAL | 66 |
-| BLOCKED | 80 |
-| NOT_ASSESSED | 167 |
+| PARTIAL | 67 |
+| BLOCKED | 83 |
+| NOT_ASSESSED | 163 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 36 |
 | DECLARED_CONTEXT | 2 |
-| MANUAL_RESOLUTION | 32 |
-| UNRESOLVED | 187 |
-| NOT_ASSESSED | 215 |
+| MANUAL_RESOLUTION | 33 |
+| UNRESOLVED | 192 |
+| NOT_ASSESSED | 209 |
 
 Manual effects held back by a missing standard: 9.
 
@@ -91,6 +91,7 @@ Manual effects held back by a missing standard: 9.
 | Destructive Force | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:destructiveForce=MANUAL_RESOLUTION |
 | Disabler | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED(accepted AUTOMATED); hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius=MANUAL_RESOLUTION; hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8=UNRESOLVED; hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate=UNRESOLVED; weaponPropertyRules=UNRESOLVED |
 | Disarming Charm | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED; skillCheckBonuses=AUTOMATED |
+| Dodge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=UNRESOLVED |
 | Dreadful Countenance | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE | skillRerolls=AUTOMATED; skillRerolls=AUTOMATED |
 | Dreadful Rage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=UNRESOLVED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=UNRESOLVED |
 | Droid Hunter | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:droidHunterDamage=AUTOMATED; rules:ATTACK_OPTION:droidHunterIonDamage=AUTOMATED |
@@ -148,9 +149,11 @@ Manual effects held back by a missing standard: 9.
 | Mechanical Martial Arts | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:mechanicalMartialArts=UNRESOLVED; hook:UNARMED_HIT_RIDER:mechanicalMartialArtsOrganicMeleePenalty=UNRESOLVED |
 | Medical Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
 | Melee Defense | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:meleeDefense=UNRESOLVED; conditions=UNRESOLVED |
+| Metamorph | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | activeRules=UNRESOLVED |
 | Mighty Swing | BLOCKED | CANONICAL_BASE_TEXT_PRESENT_NONSTACKING_REQUIRED | rules:ATTACK_OPTION:mightySwing=UNRESOLVED |
 | Mighty Throw | PARTIAL | SUMMARY_PARTIAL | rules:ATTACK_OPTION:mightyThrow=UNRESOLVED(accepted AUTOMATED); rules:RANGE_EXTENSION_NOTE:-=MANUAL_RESOLUTION |
 | Mind of Reason | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
+| Mobility | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=UNRESOLVED; hook:MOVEMENT_DEFENSE_ADVISORY:mobility=UNRESOLVED |
 | Momentum Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:momentumStrike=UNRESOLVED |
 | Mounted Regiment | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
 | Moving Target | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
@@ -190,6 +193,7 @@ Manual effects held back by a missing standard: 9.
 | Separatist Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:separatistMilitaryTraining=UNRESOLVED(accepted AUTOMATED) |
 | Slammer | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:slammer=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=UNRESOLVED |
 | Slicer Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Slippery Maneuver | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | dodgeRules=UNRESOLVED; movementRules=MANUAL_RESOLUTION |
 | Sniper | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:sniper=UNRESOLVED; hook:IGNORE_SOFT_COVER:-=UNRESOLVED |
 | Sniper Shot | PARTIAL | PREREQUISITE_LINE_ERROR | rules:ATTACK_OPTION:sniperShot=UNRESOLVED(accepted DECLARED_CONTEXT) |
 | Sport Hunter | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=NOT_ASSESSED; rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank=UNRESOLVED(accepted AUTOMATED); rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim=UNRESOLVED(accepted AUTOMATED); rules:WEAPON_DAMAGE_DICE_REROLL:sportHunterSportingBlasterPistolRerollOnes=NOT_ASSESSED |
@@ -236,7 +240,7 @@ Manual effects held back by a missing standard: 9.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **189** of 353 (unreviewed 164); convergence effects: 472. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **193** of 353 (unreviewed 160); convergence effects: 472. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-008, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -244,12 +248,12 @@ Reviewed feats: **189** of 353 (unreviewed 164); convergence effects: 472. Open 
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 57 |
 | DATA_MIGRATION_REQUIRED | 4 |
-| ENGINE_CONTRACT_GAP | 42 |
-| RULES_DECISION_REQUIRED | 26 |
+| ENGINE_CONTRACT_GAP | 45 |
+| RULES_DECISION_REQUIRED | 27 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
 | MANUAL_RESOLUTION | 21 |
-| UNREVIEWED | 167 |
+| UNREVIEWED | 163 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -257,12 +261,12 @@ Reviewed feats: **189** of 353 (unreviewed 164); convergence effects: 472. Open 
 | CORRECTED_AND_TESTED | 8 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 7 |
-| ENGINE_CONTRACT_GAP | 71 |
-| RULES_DECISION_REQUIRED | 32 |
+| ENGINE_CONTRACT_GAP | 75 |
+| RULES_DECISION_REQUIRED | 33 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 2 |
-| MANUAL_RESOLUTION | 41 |
-| UNREVIEWED | 215 |
+| MANUAL_RESOLUTION | 42 |
+| UNREVIEWED | 209 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -312,6 +316,7 @@ Reviewed feats: **189** of 353 (unreviewed 164); convergence effects: 472. Open 
 | Destructive Force | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:destructiveForce=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION (HP-D1); declaration die wording correction for the portable-declaration pass; ECG-014 part F presentation. |
 | Disabler | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:WEAPON_TEMPLATE_MUTATION:disablerIonGrenadeBurstRadius=MANUAL_RESOLUTION; hook:WEAPON_DAMAGE_DIE_SIZE_SET:disablerIonPistolDamageD8=ENGINE_CONTRACT_GAP; hook:WEAPON_PROPERTY_OVERRIDE:disablerIonRifleAccurate=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-019 |  | ECG-019 part A (Ion Rifle Accurate); part E (inert duplicate). Burst radius manual. Live Foundry roll. |
 | Disarming Charm | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE; skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
+| Dodge | ENGINE_CONTRACT_GAP | conditional-defense | modifiers:defense.reflex=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part C (Phase 5C amendment for attacks.js). |
 | Dreadful Countenance | CERTIFIED_OFFLINE | skill | skillRerolls=CERTIFIED_OFFLINE; skillRerolls=CERTIFIED_OFFLINE |  |  |  |
 | Dreadful Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 (hook value 5 source verification); duplicate rule is harmless (engine takes max) |
 | Droid Focus | UNREVIEWED | droid-combat | hook:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree=UNREVIEWED; skillCheckBonuses=UNREVIEWED; riderRules=UNREVIEWED |  |  | droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there |
@@ -371,9 +376,11 @@ Reviewed feats: **189** of 353 (unreviewed 164); convergence effects: 472. Open 
 | Mechanical Martial Arts | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:mechanicalMartialArts=ENGINE_CONTRACT_GAP; hook:UNARMED_HIT_RIDER:mechanicalMartialArtsOrganicMeleePenalty=ENGINE_CONTRACT_GAP | ECG-014 |  | Lane C: ECG-014 part B. |
 | Medical Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-008, ECG-011 |  | V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Melee Defense | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:meleeDefense=ENGINE_CONTRACT_GAP; conditions=DATA_MIGRATION_REQUIRED | ECG-016, ECG-017 |  | ECG-016 part A; ECG-017; drop the unread resource field in the portable-declaration pass, then certify. |
+| Metamorph | RULES_DECISION_REQUIRED | species-feat | activeRules=RULES_DECISION_REQUIRED | ECG-026 | AUD-RQ-FEA-014 | owner: AUD-RQ-FEA-014; then route the values through EffectIntent (ECG-026). |
 | Mighty Swing | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:mightySwing=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Mighty Throw | PARTIALLY_CERTIFIED | weapon-rule | rules:ATTACK_OPTION:mightyThrow=PARTIALLY_CERTIFIED; rules:RANGE_EXTENSION_NOTE:-=MANUAL_RESOLUTION |  |  | Canonical accuracy: SUMMARY_PARTIAL. Live Foundry roll. |
 | Mind of Reason | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
+| Mobility | ENGINE_CONTRACT_GAP | conditional-defense | modifiers:defense.reflex=ENGINE_CONTRACT_GAP; hook:MOVEMENT_DEFENSE_ADVISORY:mobility=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part C. |
 | Momentum Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:momentumStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Mounted Regiment | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION | ECG-008 |  | V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Moving Target | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
@@ -414,6 +421,7 @@ Reviewed feats: **189** of 353 (unreviewed 164); convergence effects: 472. Open 
 | Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | Slammer | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:slammer=PARTIALLY_CERTIFIED; hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=ENGINE_CONTRACT_GAP | ECG-014 |  | ECG-014 part E; declare the Crush Special. |
 | Slicer Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-008, ECG-011 |  | V2 Skill Engine integration (skill refactor): ECG-008 competence stacking is an acceptance requirement; ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Slippery Maneuver | ENGINE_CONTRACT_GAP | conditional-defense | dodgeRules=ENGINE_CONTRACT_GAP; movementRules=MANUAL_RESOLUTION | ECG-025 |  | general workstream: ECG-025 part C (Dodge applier) for the two-opponent clause. |
 | Sniper | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:sniper=ENGINE_CONTRACT_GAP; hook:IGNORE_SOFT_COVER:-=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B. |
 | Sniper Shot | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:sniperShot=PARTIALLY_CERTIFIED | ECG-016 |  | ECG-016 part A. FOUNDRY_TEST: dialog selection. |
 | Sport Hunter | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNREVIEWED; rules:ATTACK_OPTION:sportHunterSlugthrowerPistolPointBlank=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:sportHunterSportingBlasterRifleAim=PARTIALLY_CERTIFIED; rules:WEAPON_DAMAGE_DICE_REROLL:sportHunterSportingBlasterPistolRerollOnes=UNREVIEWED |  |  | weapon batch: WEAPON_DAMAGE_DIE_SIZE_STEP (slugthrower rifle) and WEAPON_DAMAGE_DICE_REROLL (sporting blaster pistol) |

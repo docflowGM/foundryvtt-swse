@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "c599faf7b08c145a1f24291089d48146976c2f04",
+ "reachabilityCommit": "afe07e670c117ca938a2836b32f2d59ade1ff3db",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -256,7 +256,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 295,
+   "line": 313,
    "kind": "canonicalEntry",
    "enclosing": "promptAdeptNegotiator",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -266,7 +266,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 478,
+   "line": 496,
    "kind": "canonicalEntry",
    "enclosing": "promptAdversaryLore",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -276,7 +276,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 710,
+   "line": 728,
    "kind": "canonicalEntry",
    "enclosing": "promptVisionaryAttack",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -286,7 +286,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 732,
+   "line": 750,
    "kind": "canonicalEntry",
    "enclosing": "promptVisionaryDefense",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -296,7 +296,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 759,
+   "line": 777,
    "kind": "canonicalEntry",
    "enclosing": "promptWatchCircleInitiate",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -306,7 +306,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 784,
+   "line": 802,
    "kind": "canonicalEntry",
    "enclosing": "promptAcrobaticRecovery",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -316,7 +316,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 936,
+   "line": 954,
    "kind": "canonicalEntry",
    "enclosing": "promptGrenadeDefense",
    "responsibility": "SKILL_CHECK_CANONICAL",

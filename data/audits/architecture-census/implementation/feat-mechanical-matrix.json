@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 57,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 42,
-    "RULES_DECISION_REQUIRED": 26,
+    "ENGINE_CONTRACT_GAP": 45,
+    "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 21,
-    "UNREVIEWED": 167
+    "UNREVIEWED": 163
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 34,
     "CORRECTED_AND_TESTED": 8,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 71,
-    "RULES_DECISION_REQUIRED": 32,
+    "ENGINE_CONTRACT_GAP": 75,
+    "RULES_DECISION_REQUIRED": 33,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 2,
-    "MANUAL_RESOLUTION": 41,
-    "UNREVIEWED": 215
+    "MANUAL_RESOLUTION": 42,
+    "UNREVIEWED": 209
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 3,
     "COMPLETE_MANUAL": 14,
-    "PARTIAL": 66,
-    "BLOCKED": 80,
-    "NOT_ASSESSED": 167
+    "PARTIAL": 67,
+    "BLOCKED": 83,
+    "NOT_ASSESSED": 163
    },
    "rulesCoverageComplete": 40,
    "effectResolution": {
     "AUTOMATED": 36,
     "DECLARED_CONTEXT": 2,
-    "MANUAL_RESOLUTION": 32,
-    "UNRESOLVED": 187,
-    "NOT_ASSESSED": 215
+    "MANUAL_RESOLUTION": 33,
+    "UNRESOLVED": 192,
+    "NOT_ASSESSED": 209
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -696,8 +696,8 @@
     "Unified Squadron teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode",
     "Wary Sentries teamworkRules: canonicalAccuracy/noFalseAutomation/noConflictingCode"
    ],
-   "reviewedFeats": 189,
-   "unreviewedFeats": 164,
+   "reviewedFeats": 193,
+   "unreviewedFeats": 160,
    "effects": 472,
    "openGaps": [
     "ECG-001",
@@ -719,14 +719,16 @@
     "ECG-020",
     "ECG-021",
     "ECG-022",
-    "ECG-025"
+    "ECG-025",
+    "ECG-026"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
     "AUD-RQ-FEA-010",
     "AUD-RQ-FEA-011",
     "AUD-RQ-FEA-012",
-    "AUD-RQ-FEA-013"
+    "AUD-RQ-FEA-013",
+    "AUD-RQ-FEA-014"
    ],
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
@@ -12799,28 +12801,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "modifiers:defense.reflex",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Dodge (Core p.84, text matches): +1 dodge Reflex against the designated opponent. The pack modifier is predicate-gated (defense.designated-dodge-target) and correctly excluded from static Reflex, but the protected attack-time Reflex (resolveTargetContext) never evaluates conditional passive Reflex modifiers and no designation record exists (ECG-025 part C). The modifier is also typed untyped instead of dodge (recorded in ECG-025 part C). Nothing claims automation: the static sheet is unchanged.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part C (Phase 5C amendment for attacks.js).",
     "problems": []
    },
    "certification": {
@@ -30643,28 +30652,39 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "species-feat",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "activeRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": [],
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Metamorph (Scum and Villainy p.23, text matches). It executes through SpeciesActivatedAbilityEngine.useShapeshift: the size override plus the listed values. Whether the size change applies or only the listed values is a ruling (AUD-RQ-FEA-014). The Stealth value is written to an unread key (ECG-026), so the announced +/-5 never applies; the Reflex value goes to the species bucket; the rounds-per-day budget is not tracked. The pack activeRules declaration has no reader and misstates the Large effects (grapple size +5; omits Stealth, DT, reach, carrying capacity). Runtime unchanged until ruled.",
+      "gaps": [
+       "ECG-026"
+      ],
+      "rules": [
+       "AUD-RQ-FEA-014"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-026"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-014"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: AUD-RQ-FEA-014; then route the values through EffectIntent (ECG-026).",
     "problems": []
    },
    "certification": {
@@ -31381,37 +31401,49 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "modifiers:defense.reflex",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Mobility (Core p.86, text matches): +5 dodge Reflex against attacks of opportunity provoked by movement. The predicate movement.opportunity-attack-from-movement exists but the attack-time Reflex never evaluates it (ECG-025 part C); the modifier is typed untyped instead of dodge. The static sheet is correctly unchanged.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
       "key": "hook:MOVEMENT_DEFENSE_ADVISORY:mobility",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The hook-written advisory rule (area-explosives-feat-normalization-hooks.js) restates the +5 dodge with the correct dodge type, but its defenseModifier is read by no attack-of-opportunity workflow (ECG-025 part C). One applier must own the bonus so the pack modifier and this rule are never both applied.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part C.",
     "problems": []
    },
    "certification": {
@@ -43644,37 +43676,48 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "conditional-defense",
+    "rulesCoverage": "PARTIAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "dodgeRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Slippery Maneuver (Scum and Villainy p.24, text matches): Dodge applies against two opponents. Depends on Dodge, which has no attack-time applier (ECG-025 part C); dodgeRules has no reader (grep 2026-12-09).",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
       "key": "movementRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Scum and Villainy p.24 (text matches). Movement distance and attacks of opportunity are table-adjudicated: the AoO reaction asks the GM/player to confirm Withdraw/Tumble exceptions (combat-actions-mapper.js) and no engine enforces Withdraw distance.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "When you Withdraw from a target against whom you use Dodge, move up to your full Speed instead of the normal Withdraw distance. You still provoke an attack of opportunity if you must move more than 1 square to escape a threatened area.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "general workstream: ECG-025 part C (Dodge applier) for the two-opponent clause.",
     "problems": []
    },
    "certification": {

@@ -536,6 +536,28 @@ Dodge, which is unreviewed) and Metamorph (its runtime values need verifying) mo
   Self-Defense, Tumble Defense and Wilderness First Aid.
 - **Manual, but the Special is not source-verified:** Cybernetic Surgery. It stays PARTIAL until the Special is verified.
 
+### Combat + Skills feat batch 5b (Dodge family, Metamorph, Skill Engine interaction review, 2026-12-09)
+
+- **Defect fixed (Skill Engine interaction).** Four talents announced a −5 Use the Force penalty that never applied: Consular's Vitality,
+  Visionary Attack, Visionary Defense and Grenade Defense.
+  - They wrote the raw ActiveEffect change `system.skills.useTheForce.bonus`, and no skill reader consumes it. This is pre-existing on
+    `main`, where neither the former roll path nor `DerivedCalculator` read the key.
+  - Now one EffectIntent builder (`useTheForcePenaltyEffect`) writes a typed penalty, which ModifierEngine collects into the skill ledger.
+    Visionary Attack and Visionary Defense are cumulative (−10).
+  - `tests/talent-use-the-force-penalty-applies.test.mjs` is failure-first: check 1 reproduces the unread raw change.
+- **ECG-026, new:** the remaining writers of unread skill keys are Skilled Advisor (AUD-RQ-SKL-002), Shapeshift and Energy Surge (species
+  bonus typing, ECG-003), and Metamorph (AUD-RQ-FEA-014). None is changed until ruled or typed. No reader of the raw keys is added, because
+  that would be a parallel bucket.
+- **ECG-025 part C, new:** Dodge, Mobility and Slippery Maneuver's two-opponent clause.
+  - The predicates exist in `passive-state.js`, but the protected attack-time Reflex never evaluates conditional passive Reflex modifiers.
+  - Both pack modifiers are typed `untyped` instead of dodge.
+  - The fix needs a Phase 5C amendment.
+- **Manual (Slippery Maneuver, Withdraw at full Speed):** no Withdraw movement automation exists. The AoO reaction already asks the table to
+  confirm Withdraw exceptions.
+- **Ruling needed:** Metamorph (AUD-RQ-FEA-014): does the size change itself apply, or only the listed values? The runtime does both.
+- **Generated evidence:** `data/audits/weapon-v2-3gate-field-consumers.json` regenerated. Its evidence-test list now names the batch 5a
+  test, which failed `weapon-3gate-ledger` at afe07e670 (stale generated evidence, not a behavior change).
+
 ## 3. Failure ledger
 
 | Test / check | Classification | Detail | Resolution |
@@ -594,6 +616,8 @@ Dodge, which is unreviewed) and Metamorph (its runtime values need verifying) mo
 | CI step "architecture ratchet" (resolution) | Owner-approved limits (AD-017, 2026-12-09) | `testOnlyRuntimeModules` 181 > 179; `rolls -> skills` 6 > 4; `actor-core -> skills` 5 > 4; aggregate 622 > 621 | Test-only count restored by deleting the two staged modules; the K.2 exception is not applied. Per-pair limits raised only for the three verified authority edges; `skills -> progression` 6→5 and `rolls -> feats` 4→3 lowered to measured; aggregate 622 |
 | `skill-engine-skill-use-gap-closure` (check 5, new) | New coverage (owner check 2026-12-09) | Gap count reported inconsistently (12 vs 14) | Pins 19 rows → 7 records → 14 categorized identities |
 | `feat-bone-crusher-single-application` (new, failure-first) | Defect: duplicate handler | Bone Crusher shifted the target −2 on one Throw or Crush | `FeatActionListeners._registerBoneCrusher` retired; the damage-packet path is the single authority |
+| `weapon-3gate-ledger` (rolling suite at afe07e670) | Expected (generated evidence) | The ledger lists the tests that cite consumer modules; the new `feat-unstoppable-force-defense` test was missing | Regenerated (`tools/audit-weapon-v2-3gate-field-consumers.mjs`); no behavior change |
+| `talent-use-the-force-penalty-applies` (new, failure-first) | Defect: unread skill key (pre-existing on main) | Four talents announced a −5 Use the Force penalty that never applied | One EffectIntent builder; ECG-026 records the remaining writers |
 
 ## 4. Completion criteria (owner list)
 

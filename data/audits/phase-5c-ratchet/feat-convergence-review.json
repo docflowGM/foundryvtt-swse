@@ -3118,6 +3118,81 @@
         }
       },
       "nextAction": "source verification of the Special (census class CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED)."
+    },
+    "45366d4f3a5e443d": {
+      "name": "Dodge",
+      "family": "conditional-defense",
+      "effects": {
+        "modifiers:defense.reflex": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Dodge (Core p.84, text matches): +1 dodge Reflex against the designated opponent. The pack modifier is predicate-gated (defense.designated-dodge-target) and correctly excluded from static Reflex, but the protected attack-time Reflex (resolveTargetContext) never evaluates conditional passive Reflex modifiers and no designation record exists (ECG-025 part C). The modifier is also typed untyped instead of dodge (recorded in ECG-025 part C). Nothing claims automation: the static sheet is unchanged."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part C (Phase 5C amendment for attacks.js)."
+    },
+    "ff8eaa4e2f6d1cf1": {
+      "name": "Mobility",
+      "family": "conditional-defense",
+      "effects": {
+        "modifiers:defense.reflex": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Mobility (Core p.86, text matches): +5 dodge Reflex against attacks of opportunity provoked by movement. The predicate movement.opportunity-attack-from-movement exists but the attack-time Reflex never evaluates it (ECG-025 part C); the modifier is typed untyped instead of dodge. The static sheet is correctly unchanged."
+        },
+        "hook:MOVEMENT_DEFENSE_ADVISORY:mobility": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "The hook-written advisory rule (area-explosives-feat-normalization-hooks.js) restates the +5 dodge with the correct dodge type, but its defenseModifier is read by no attack-of-opportunity workflow (ECG-025 part C). One applier must own the bonus so the pack modifier and this rule are never both applied."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part C."
+    },
+    "03e16cbf16cdc81d": {
+      "name": "Slippery Maneuver",
+      "family": "conditional-defense",
+      "effects": {
+        "dodgeRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "Slippery Maneuver (Scum and Villainy p.24, text matches): Dodge applies against two opponents. Depends on Dodge, which has no attack-time applier (ECG-025 part C); dodgeRules has no reader (grep 2026-12-09)."
+        },
+        "movementRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and rules-coverage model 2026-12-07 (CLAUDE.md)",
+          "note": "Scum and Villainy p.24 (text matches). Movement distance and attacks of opportunity are table-adjudicated: the AoO reaction asks the GM/player to confirm Withdraw/Tumble exceptions (combat-actions-mapper.js) and no engine enforces Withdraw distance.",
+          "workflow": "When you Withdraw from a target against whom you use Dodge, move up to your full Speed instead of the normal Withdraw distance. You still provoke an attack of opportunity if you must move more than 1 square to escape a threatened area.",
+          "noFalseAutomation": "No Withdraw movement automation exists, so nothing claims to apply the full-Speed clause.",
+          "noConflictingCode": "movementRules (WITHDRAW_FULL_SPEED_FROM_DODGE_TARGET) has no reader; the only Withdraw rider (mobility-positioning-feat-normalization-hooks.js, +1 square) belongs to a different feat (grep 2026-12-09)."
+        }
+      },
+      "nextAction": "general workstream: ECG-025 part C (Dodge applier) for the two-opponent clause."
+    },
+    "f59c9679c02b8896": {
+      "name": "Metamorph",
+      "family": "species-feat",
+      "effects": {
+        "activeRules": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-014"
+          ],
+          "gaps": [
+            "ECG-026"
+          ],
+          "note": "Metamorph (Scum and Villainy p.23, text matches). It executes through SpeciesActivatedAbilityEngine.useShapeshift: the size override plus the listed values. Whether the size change applies or only the listed values is a ruling (AUD-RQ-FEA-014). The Stealth value is written to an unread key (ECG-026), so the announced +/-5 never applies; the Reflex value goes to the species bucket; the rounds-per-day budget is not tracked. The pack activeRules declaration has no reader and misstates the Large effects (grapple size +5; omits Stealth, DT, reach, carrying capacity). Runtime unchanged until ruled."
+        }
+      },
+      "nextAction": "owner: AUD-RQ-FEA-014; then route the values through EffectIntent (ECG-026)."
     }
   }
 }

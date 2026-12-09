@@ -15,36 +15,35 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 137,
-      "MISSING": 24,
-      "NEEDS_CORRECTION": 30,
+      "PENDING_REVIEW": 133,
+      "MISSING": 26,
+      "NEEDS_CORRECTION": 31,
       "PARTIAL": 67,
-      "BLOCKED": 26,
+      "BLOCKED": 27,
       "VERIFIED": 25,
       "ADVISORY": 14
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 102,
-      "MISSING": 24,
-      "NEEDS_CORRECTION": 30,
+      "PENDING_REVIEW": 98,
+      "MISSING": 26,
+      "NEEDS_CORRECTION": 31,
       "PARTIAL": 45,
-      "BLOCKED": 23,
+      "BLOCKED": 24,
       "VERIFIED": 20,
       "ADVISORY": 13
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 65,
+      "PENDING_REVIEW": 64,
       "MISSING": 2,
       "PARTIAL": 29,
-      "BLOCKED": 6,
+      "BLOCKED": 7,
       "VERIFIED": 5,
       "ADVISORY": 2,
       "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 31,
-      "IMPLEMENTED_UNVERIFIED": 100,
-      "MISSING": 2,
+      "PARTIAL": 30,
+      "IMPLEMENTED_UNVERIFIED": 99,
       "ADVISORY": 4
     },
     "complete": 39,
@@ -70,14 +69,16 @@
       "ECG-020",
       "ECG-021",
       "ECG-022",
-      "ECG-025"
+      "ECG-025",
+      "ECG-026"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
       "AUD-RQ-FEA-010",
       "AUD-RQ-FEA-011",
       "AUD-RQ-FEA-012",
-      "AUD-RQ-FEA-013"
+      "AUD-RQ-FEA-013",
+      "AUD-RQ-FEA-014"
     ]
   },
   "feats": [
@@ -4749,7 +4750,8 @@
       ],
       "domainBasis": [
         "tag:defense",
-        "tag:evasion"
+        "tag:evasion",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -4780,23 +4782,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part C (Phase 5C amendment for attacks.js)."
     },
     {
       "canonicalId": "357807a5ceb77203",
@@ -11316,23 +11319,26 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "species-feat",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
-        "rulesQuestions": [],
+        "gaps": [
+          "ECG-026"
+        ],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-014"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: AUD-RQ-FEA-014; then route the values through EffectIntent (ECG-026)."
     },
     {
       "canonicalId": "dd2c0e394cdf08ba",
@@ -11603,7 +11609,8 @@
         "tag:attack_of_opportunity",
         "tag:defense",
         "tag:evasion",
-        "rule:MOVEMENT_DEFENSE_ADVISORY"
+        "rule:MOVEMENT_DEFENSE_ADVISORY",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -11634,23 +11641,24 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part C."
     },
     {
       "canonicalId": "cf278001c780f3f9",
@@ -16552,7 +16560,8 @@
         "tag:defense",
         "tag:evasion",
         "tag:attack_of_opportunity",
-        "carrier:dodgeRules"
+        "carrier:dodgeRules",
+        "family:conditional-defense"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -16579,23 +16588,24 @@
         "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "MISSING",
+      "classification": "MISSING",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "conditional-defense",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "PARTIAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "general workstream: ECG-025 part C (Dodge applier) for the two-opponent clause."
     },
     {
       "canonicalId": "56367f3943ee8c17",

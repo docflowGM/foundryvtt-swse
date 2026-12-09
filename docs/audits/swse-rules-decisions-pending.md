@@ -5366,3 +5366,43 @@ action-economy implications be checked before this becomes an implementation rul
   cannot reach a COMPLETE coverage status. Existing runtime behavior is unchanged: Quick Comeback's handler and the unconsumed Tumble Defense
   resolver are left as they are until the text is verified.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-014 — Metamorph: does the size change itself apply, or only the listed modifiers? (registered 2026-12-09, Combat + Skills feat batch 5b)
+- **Decision ID:** AUD-RQ-FEA-014 · **Rules domain:** feats (species) · **Feature:** Metamorph · **Source:** Scum and Villainy p.23
+  (text matches) · **Decision authority:** project owner
+- **Evidence (paraphrased):** as a full-round action while using Shapeshift, increase or decrease your size by one step, for a number of
+  rounds per day equal to your Constitution score.
+  - If you become Small: +1 size bonus to Reflex, +5 size bonus on Stealth, carrying capacity three-quarters.
+  - If you become Large: −1 Reflex, −5 Stealth, carrying capacity doubled, +5 size bonus to Damage Threshold, reach +1 square.
+- **Confirmed behavior:** the listed values, the full-round action, the Shapeshift prerequisite, and the Constitution-score rounds per day.
+- **Unresolved question:** the listed values equal the standard Small and Large size consequences. Should Metamorph:
+  - (a) change the character's size category, so that every size-derived rule follows (the listed values among them) and nothing is added
+    a second time; or
+  - (b) apply only the listed modifiers, leaving the size category unchanged for other rules (grapple size, weapon size, squeezing)?
+- **Secondary question:** the text names only the Small and Large results (it assumes a Medium base). How do other base sizes resolve?
+- **Current runtime (`SpeciesActivatedAbilityEngine.useShapeshift`):** it does both. It overrides `system.traits.size` and adds the listed
+  values.
+  - The size helpers read `system.size` before `traits.size`, so whether the override takes effect depends on the actor's data. Under (a)
+    it double-counts.
+  - The Stealth value is written to an unread key (ECG-026), so it never applies, although the chat card announces it.
+  - The Reflex value is written to `defenses.reflex.species` (species bucket, not size).
+  - The rounds-per-day budget is not tracked: each use lasts Constitution rounds.
+- **Options:** (a) or (b) as above. **Recommended ruling:** none.
+- **Implementation impact:** Metamorph stays `DEFERRED_RULES_REVIEW` in `feat-convergence-review.json`. The runtime is left unchanged until
+  ruled, because changing it means choosing (a) or (b).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-002 — Skilled Advisor: which Skill Check receives the bonus? (registered 2026-12-09, Skill Engine interaction review)
+- **Decision ID:** AUD-RQ-SKL-002 · **Rules domain:** talents (skills) · **Feature:** Skilled Advisor · **Source:** Saga Edition Core Rulebook p.40 (repository talent record) · **Decision authority:** project owner
+- **Evidence (repository talent text, paraphrased):** a full-round action advising an ally grants a +5 bonus on their next Skill Check
+  (+10 if you spend a Force Point). The ally must be able to hear and understand you. You cannot advise yourself. Mind-Affecting.
+- **Confirmed behavior:** +5 (+10 with a Force Point), a full-round action, an ally only, Mind-Affecting.
+- **Unresolved question:** the bonus applies to "their next Skill Check".
+  - Is it the ally's next check of any skill, consumed when made?
+  - Or a skill named when advising? The current code asks for a skill and applies the bonus to it for one round.
+- **Current runtime:** writes `system.skills.<chosen>.bonus`, which no skill reader consumes (ECG-026). The bonus never applies, although
+  the chat card announces it.
+- **Options:** (a) next check of any skill, consumed on use; (b) the skill named when advising, consumed on use; (c) the named skill for one
+  round (current code). **Recommended ruling:** none.
+- **Implementation impact:** the effect stays as is until ruled. It then moves to an EffectIntent (one-shot or timed, per the ruling).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

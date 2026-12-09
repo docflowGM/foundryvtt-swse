@@ -1186,3 +1186,59 @@ inventing one would be designing the contract. Specs follow the contract the gen
   for a Force power against a defense (`tests/feat-unstoppable-force-defense.test.mjs`).
 - **Needed (general workstream):** one timed defense-modifier contract (EffectIntent or ModifierEngine input, with expiry) shared with
   ECG-016 part A. The Temptation comparison reads the target's conditional bonuses. No per-feat handlers.
+
+## ECG-025 part C — Attacker-specific and movement-provoked dodge bonuses are never evaluated at attack time (Combat + Skills feat batch 5b) (registered 2026-12-09; the ECG-025 entry above is preserved unchanged)
+- **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Every file on the path is protected (`rolls/attacks.js`, `passive-state.js`,
+  `ModifierEngine.js`, `defense-calculator.js`), so the fix needs a Phase 5C amendment. The current owner authorization covers only the
+  Skill Engine changes.
+- **Feats affected (printed values):**
+  - Dodge (Core p.84): during your turn, designate an opponent; +1 dodge to Reflex against that opponent's attacks; a new opponent can be
+    chosen on any action.
+  - Mobility (Core p.86): +5 dodge to Reflex against attacks of opportunity provoked by moving into or out of a threatened area.
+  - Both lose dodge bonuses whenever the defender loses its Dexterity bonus to Reflex. Dodge bonuses stack.
+  - Slippery Maneuver (Scum and Villainy p.24): Dodge applies against two opponents. It depends on Dodge.
+- **What exists:**
+  - `passive-state.js` defines the predicates `defense.designated-dodge-target` (true when the defense context names the attacker as the
+    designated opponent) and `movement.opportunity-attack-from-movement` (an attack of opportunity that movement provoked). Both fail
+    closed without context.
+  - The pack modifiers carry those predicates with `staticSheetPolicy: exclude`, so the static Reflex is correctly unaffected.
+- **What is missing:**
+  - The target-side defense used for hit determination (`resolveTargetContext` / `getTargetDefense` in `attacks.js`) adds cover, the held
+    weapon's passive adjustment and Familiar Foe's attacker-named bonus. It never evaluates the defender's conditional passive Reflex
+    modifiers, so neither predicate is ever asked. No defender-side record of the designated opponent exists either. Familiar Foe's
+    observer record (`class-target-observation.js`) is the existing pattern.
+  - Typing defect, recorded and not fixed here because nothing reads the modifier: both pack modifiers are `type: untyped`. The printed
+    text says dodge, and `DefenseCalculator`'s flat-footed total strips only dodge-typed Reflex.
+- **Hybrid policy:** designation, and "this attack of opportunity was provoked by movement", are table-declarable. The +1 and +5 are
+  deterministic typed numbers, so the gap is retained.
+- **Needed (general workstream):**
+  - the attack-time Reflex reads the defender's conditional passive Reflex modifiers through `PassiveState` with the declared context
+    (attacker, designated opponent, AoO-from-movement);
+  - a defender-side designation record (Familiar Foe pattern);
+  - the pack modifiers retyped to `dodge`.
+  - No per-feat handlers.
+
+## ECG-026 — Timed effects that write skill keys no skill reader consumes (Skill Engine interaction review, 2026-12-09)
+- **Status:** ENGINE_CONTRACT_GAP (partly fixed). Pre-existing on `main`: neither the former roll path nor `DerivedCalculator` read these
+  keys.
+- **Root cause:**
+  - The canonical skill schema is `{trained, miscMod, focused, selectedAbility}`. The skill total reads the ability, `miscMod`, species
+    passive bonuses and ModifierEngine modifiers.
+  - A raw ActiveEffect change to `system.skills.<skill>.bonus` or `system.skills.<skill>.species` is folded into actor data by Foundry and
+    then never read. The chat card still announces the bonus or penalty: false automation.
+- **Fixed in this batch:**
+  - The −5 Use the Force penalty of Consular's Vitality, Visionary Attack, Visionary Defense and Grenade Defense is now one EffectIntent
+    builder (`useTheForcePenaltyEffect`, `consular-talent-actions.js`). ModifierEngine collects it into the skill ledger as a typed penalty.
+  - Evidence: `tests/talent-use-the-force-penalty-applies.test.mjs` (failure-first; cumulative −10 for Visionary Attack and Defense).
+- **Remaining writers (not changed; each needs a ruling or another gap first):**
+  - Skilled Advisor (`consular-talent-actions.js`): `system.skills.<chosen>.bonus` +5/+10 for one round. The printed text grants the bonus
+    "on their next Skill Check", which raises the question of whether it is any skill and consumed on use. See AUD-RQ-SKL-002.
+  - Shapeshift (species, `species-activated-ability-engine.js`): `system.skills.deception.species` +10. The printed bonus applies to Deception checks
+    "made to disguise appearance" only (a Skill Use context, not the skill total) and is a species bonus (ECG-003: no species
+    ModifierType).
+  - Energy Surge (species, Aleena): `system.skills.{acrobatics,initiative,pilot,ride,stealth}.species` +2. Species bonus typing again
+    (ECG-003).
+  - Metamorph (feat): `system.skills.stealth.species` ±5. See AUD-RQ-FEA-014 (size-change semantics) and the Metamorph entry in the feat
+    review.
+- **Needed:** each remaining writer moves to an EffectIntent once its ruling or typing is settled. No reader of the raw keys is added,
+  because that would be a parallel bucket.

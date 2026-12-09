@@ -14,6 +14,24 @@ import { getTalentAbilityMod as getAbilityMod } from "/systems/foundryvtt-swse/s
 const NS = 'foundryvtt-swse';
 const ADEP_FLAG = 'adeptNegotiatorCondition';
 
+/**
+ * The -5 Use the Force penalty "until the beginning/start of your next turn" taken by Consular's Vitality (Clone Wars CG p.21), Visionary
+ * Attack (KOTOR CG p.24, cumulative), Visionary Defense (KOTOR CG p.25, cumulative) and Grenade Defense (Jedi Academy Training Manual p.14).
+ * Written as an EffectIntent (typed penalty to skill.useTheForce), which ModifierEngine collects into the skill ledger. The former raw
+ * ActiveEffect change `system.skills.useTheForce.bonus` had no reader, so the penalty announced in chat was never applied.
+ */
+export function useTheForcePenaltyEffect(name, flags = {}) {
+  return {
+    name,
+    icon: 'icons/svg/downgrade.svg',
+    changes: [],
+    disabled: false,
+    duration: { rounds: 1, turns: 1 },
+    flags: { [NS]: { ...flags, effectIntent: { category: 'skill', target: 'useTheForce', operation: 'decrease', amount: 5,
+      bonusType: 'untyped', application: 'always', scope: 'self', transfer: true } } }
+  };
+}
+
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -566,7 +584,7 @@ export class ConsularTalentActions {
       await ActorEngine.updateActor(ally.actor, { 'system.hp.temp': Math.max(currentTemp, amount) }, { source: 'consulars-vitality' });
       await createEffectOnActor(ally.actor, { name: `Consular's Vitality (${actor.name})`, icon: 'icons/svg/heal.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: "Consular's Vitality", sourceActorId: actor.id, bonusHitPoints: amount, expiresBeginningOfSourceNextTurn: true } } }, { source: 'consulars-vitality' });
     }
-    await createEffectOnActor(actor, { name: "Consular's Vitality UTF Penalty", icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: "Consular's Vitality", useTheForcePenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'consulars-vitality' });
+    await createEffectOnActor(actor, useTheForcePenaltyEffect("Consular's Vitality UTF Penalty", { talentName: "Consular's Vitality", useTheForcePenalty: -5, expiresBeginningOfSourceNextTurn: true }), { source: 'consulars-vitality' });
     await postCard(actor, "Consular's Vitality", `<p><strong>${esc(ally?.name ?? 'Ally')}</strong> gains ${amount} Bonus Hit Points until the beginning of your next turn.</p><p>${esc(actor.name)} takes a -5 penalty on Use the Force checks until the beginning of their next turn.</p>`, { talentName: "Consular's Vitality", bonusHitPoints: amount });
     return { success: true, bonusHitPoints: amount };
   }
@@ -711,7 +729,7 @@ export class ConsularTalentActions {
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? 0) || 0;
     const success = roll.success === true;
-    await createEffectOnActor(actor, { name: 'Visionary Attack UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Visionary Attack', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'visionary-attack' });
+    await createEffectOnActor(actor, useTheForcePenaltyEffect('Visionary Attack UTF Penalty', { talentName: 'Visionary Attack', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true }), { source: 'visionary-attack' });
     await postCard(actor, 'Visionary Attack', `<p>${esc(actor.name)} expends <strong>${esc(farseeing.name)}</strong> and rolls Use the Force against <strong>${esc(target.name)}</strong> (${total} vs Will DC ${dc}).</p>${success ? '<p><strong>Success:</strong> the attacker may reroll the missed attack roll. This attack can only benefit from Visionary Attack once.</p>' : '<p><strong>Failure:</strong> no reroll is granted.</p>'}<p>${esc(actor.name)} takes a cumulative -5 penalty on Use the Force checks until the beginning of their next turn.</p>`, { talentName: 'Visionary Attack', success });
     return { success, roll: total, dc };
   }
@@ -736,7 +754,7 @@ export class ConsularTalentActions {
     if (success && protectedTarget.actor) {
       await createEffectOnActor(protectedTarget.actor, { name: `Visionary Defense (${actor.name})`, icon: 'icons/svg/shield.svg', changes: [], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Visionary Defense', sourceActorId: actor.id, forceReflexBonus: 5, oneAttackOnly: true, attackerName: attacker.name } } }, { source: 'visionary-defense' });
     }
-    await createEffectOnActor(actor, { name: 'Visionary Defense UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Visionary Defense', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true } } }, { source: 'visionary-defense' });
+    await createEffectOnActor(actor, useTheForcePenaltyEffect('Visionary Defense UTF Penalty', { talentName: 'Visionary Defense', cumulativeUtfPenalty: -5, expiresBeginningOfSourceNextTurn: true }), { source: 'visionary-defense' });
     await postCard(actor, 'Visionary Defense', `<p>${esc(actor.name)} expends <strong>${esc(farseeing.name)}</strong> and rolls Use the Force against <strong>${esc(attacker.name)}</strong> (${total} vs Will DC ${dc}).</p>${success ? `<p><strong>Success:</strong> ${esc(protectedTarget.name)} gains a +5 Force bonus to Reflex Defense against this attack only.</p>` : '<p><strong>Failure:</strong> no Reflex bonus is granted.</p>'}<p>${esc(actor.name)} takes a cumulative -5 penalty on Use the Force checks until the beginning of their next turn.</p>`, { talentName: 'Visionary Defense', success });
     return { success, roll: total, dc };
   }
@@ -937,7 +955,7 @@ export class ConsularTalentActions {
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? roll.total ?? 0) || 0;
     const success = total >= choice.dc;
-    await createEffectOnActor(actor, { name: 'Grenade Defense UTF Penalty', icon: 'icons/svg/downgrade.svg', changes: [{ key: 'system.skills.useTheForce.bonus', mode: 2, value: '-5', priority: 20 }], disabled: false, duration: { rounds: 1, turns: 1 }, flags: { 'foundryvtt-swse': { talentName: 'Grenade Defense', useTheForcePenalty: -5, expiresStartOfSourceNextTurn: true } } }, { source: 'grenade-defense' });
+    await createEffectOnActor(actor, useTheForcePenaltyEffect('Grenade Defense UTF Penalty', { talentName: 'Grenade Defense', useTheForcePenalty: -5, expiresStartOfSourceNextTurn: true }), { source: 'grenade-defense' });
     await postCard(actor, 'Grenade Defense', '<p>' + esc(actor.name) + ' rolls Use the Force against the incoming grenade attack (' + total + ' vs DC ' + choice.dc + ').</p>' + (success ? '<p><strong>Success:</strong> the grenade is hurled aside and the attack is negated.</p>' : '<p><strong>Failure:</strong> the grenade attack is not negated.</p>') + '<p>Regardless of outcome, ' + esc(actor.name) + ' takes -5 on Use the Force checks until the start of their next turn.</p>', { talentName: 'Grenade Defense', success, dc: choice.dc });
     return { success, roll: total, dc: choice.dc };
   }
