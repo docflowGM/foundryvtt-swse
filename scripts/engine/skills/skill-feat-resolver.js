@@ -512,6 +512,11 @@ export class SkillFeatResolver {
     return true;
   }
 
+  /** Name of the feat that upgrades every reroll of this skill to keep-the-better-result, or null. Public read for reroll providers outside this resolver. */
+  static getRerollOutcomeUpgradeSource(actor, skillKey) {
+    return this._rerollOutcomeUpgrade(actor, this.normalizeSkillKey(skillKey) ?? skillKey);
+  }
+
   static _rerollOutcomeUpgrade(actor, skillKey) {
     for (const item of this.getSkillItems(actor)) {
       const rules = item?.system?.abilityMeta?.skillRerollOutcomeUpgrades;
