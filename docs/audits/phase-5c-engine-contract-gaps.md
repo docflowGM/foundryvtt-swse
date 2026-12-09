@@ -1317,3 +1317,16 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Proposed amendment (not applied):** add `defense.betterAbility` (carrier `defenseAbilityRules`, type `USE_BETTER_ABILITY`, fields `defense`, `abilities`),
   read from `collectDefenseAbilityRule`, then append three declarations.
 - **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs the defense shown on the sheet with a higher Charisma than Wisdom.
+
+## ECG-025 part D — Contextual defense modifiers (Bothan Will, Warrior Heritage) have no production context supplier (registered 2026-12-09; ECG-025 and its parts are preserved unchanged)
+
+- **Evidence:** `DefenseCalculator.calculate` reads contextual PASSIVE/STATE defense modifiers only when a non-empty `context` is passed. The only production
+  caller (`derived-calculator.js`) passes none, and nothing at attack resolution calls it with an attack context. The numbers are correct when a context is
+  supplied (`tests/bothan-will-defense.test.mjs`), but no live total includes them. Scion of Dorin has the same limitation.
+- **Corrected data (no rules question):** Bothan Will (Rebellion Era Campaign Guide p.31, certified) is +2 circumstance Will Defense until the start of your next
+  turn. The pack carried a migrated legacy +1 untyped modifier and the `MODIFIER` subtype, which the contextual reader ignores. It is now +2 circumstance, `STATE`.
+- **Note for the integration:** Warrior Heritage's predicate (`weapon.atlatl-or-cesta-equipped`) reads `context.weapon` as well as the actor's readied weapons.
+  In a defense context `weapon` would be the attacker's weapon, so the integration must not supply the attacker's weapon under that key.
+- **Bothan Will duration:** "until the start of your next turn" after a failed attack or skill check against Will is a timed effect (the Instinctive Defense
+  EffectIntent pattern) that needs a trigger (a declared or detected failed attack). The trigger is part of the ECG-025 amendment.
+- **Status:** ENGINE_CONTRACT_GAP; Bothan Will and Warrior Heritage stay PARTIAL/pending.

@@ -2079,9 +2079,10 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/abilities/passive/passive-adapter.js",
-        "scripts/engine/effects/modifiers/ModifierEngine.js",
-        "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers"
+        "scripts/engine/combat/combat-option-resolver.js",
+        "scripts/actors/derived/defense-calculator.js",
+        "scripts/actors/derived/derived-calculator.js",
+        "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)"
       ],
       "implementation": {
         "packCarriers": [
