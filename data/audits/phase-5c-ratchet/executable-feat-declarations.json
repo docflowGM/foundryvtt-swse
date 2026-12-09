@@ -1528,6 +1528,22 @@
       "certifiedIn": "B4b",
       "evidenceLevel": "OFFLINE_TESTED",
       "foundryTestRequired": "derived damage threshold on the sheet and threshold application from a chat damage card in a live world; actor reload"
+    },
+    {
+      "feat": "Recall",
+      "canonicalId": "c352f81dde5c9dff",
+      "test": "recall-knowledge-reroll.test.mjs",
+      "certifiedIn": "WS1-A7",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "skillRerolls",
+      "selector": {
+        "id": "recall"
+      },
+      "contract": "skill.reroll",
+      "consumer": "skill.reroll",
+      "expected": "once per day, reroll any Knowledge skill check in which you are trained and keep the better result (The Force Unleashed Campaign Guide p.35)",
+      "scope": "complete for the printed benefit: a keep-better reroll on a trained Knowledge skill only. The once-per-day limit is tracked by the player/GM (owner HP-Q3, 2026-12-07): it is labelled on the offered reroll, never enforced or claimed as enforced.",
+      "foundryTestRequired": "chat reroll button on a trained Knowledge roll in a live world: label states once per day; clicking keeps the better result"
     }
   ]
 }
