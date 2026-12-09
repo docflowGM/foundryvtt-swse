@@ -5406,3 +5406,23 @@ action-economy implications be checked before this becomes an implementation rul
   round (current code). **Recommended ruling:** none.
 - **Implementation impact:** the effect stays as is until ruled. It then moves to an EffectIntent (one-shot or timed, per the ruling).
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-004 — Aid Another: do several simultaneous aiders stack? (registered 2026-12-09, feat workstream 1, team feats)
+- **Decision ID:** AUD-RQ-SKL-004 · **Rules domain:** skills (Aid Another) · **Feature:** Aid Another (Skill Check or Ability Check) and the Galaxy at War team-feat riders (Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists, Medical Team) · **Source:** Saga Edition Core Rulebook, Aid Another (p.151, the page the Core text cites); Scavenger's Guide to Droids (HKB-3 droid text) · **Decision authority:** project owner
+- **Evidence (paraphrased):** a successful aid check (10 or higher) grants the aided character "a +2 bonus on her check"; no bonus type is printed. The team feats replace +2 with +4 when the aided ally has the feat. The Core text read offline does not say whether two aiders each grant the bonus. The HKB-3 droid entry says multiple droids "stack" their aid bonuses, which suggests stacking is not the default.
+- **Confirmed behavior:** one successful aid grants +2 (+4 with the team feat), untyped.
+- **Unresolved question:** may one check receive aid from more than one ally, and if so do the bonuses stack?
+- **Options:** none established by the sources read.
+- **Recommended ruling:** none.
+- **Implementation impact:** the Skill Engine accepts a single declared `aidedByAlly` input (one aid). Multiple aiders are not modeled until ruled.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-005 — Stealth: the printed penalty for moving more than your speed (registered 2026-12-09, feat workstream 1, Covert Operatives)
+- **Decision ID:** AUD-RQ-SKL-005 · **Rules domain:** skills (Stealth) · **Feature:** Covert Operatives secondary clause (reduce Stealth movement penalties by 2) · **Source:** Saga Edition Core Rulebook, Stealth skill (Sneak); Galaxy at War p.64 area (Covert Operatives) · **Decision authority:** project owner
+- **Evidence (paraphrased):** Core: moving more than your speed in a round imposes a penalty on Stealth; moving more than twice your speed imposes a -10 penalty. In the only offline copy of the Core text the first value is not legible (OCR). The owner already approved supporting a declared movement band (HP-Q2).
+- **Confirmed behavior:** more than twice speed = -10; Covert Operatives reduces the penalties by 2.
+- **Unresolved question:** the printed value of the penalty for moving more than your speed (not more than twice). It is not confirmed from the page, and the engine must not assume it.
+- **Options:** none: a legibility gap, not a conflict.
+- **Recommended ruling:** none. The owner can read the value from the printed page.
+- **Implementation impact:** the declared Stealth movement band (HP-Q2) and the Covert Operatives reduction stay unimplemented until the value is supplied.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

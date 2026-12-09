@@ -77,7 +77,8 @@
       "AUD-RQ-FEA-011",
       "AUD-RQ-FEA-012",
       "AUD-RQ-FEA-013",
-      "AUD-RQ-FEA-014"
+      "AUD-RQ-FEA-014",
+      "AUD-RQ-SKL-005"
     ]
   },
   "feats": [
@@ -3330,7 +3331,9 @@
         "gaps": [
           "ECG-010"
         ],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-SKL-005"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"

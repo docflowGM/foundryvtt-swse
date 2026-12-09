@@ -5027,8 +5027,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Mechanics.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -25844,8 +25844,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Use Computer.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -39185,8 +39185,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Endurance.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -47338,8 +47338,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Survival.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
