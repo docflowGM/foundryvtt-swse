@@ -1298,3 +1298,11 @@ inventing one would be designing the contract. Specs follow the contract the gen
   yet". That text is now out of date, but rewriting a certified entry is refused by the protected-contract check, and a second entry for the same selector is a
   duplicate. **Proposed amendment (not applied):** a forward-amendment mechanism that lets a later entry supersede a certified scope text without erasing it
   (as `P5C-RATCHET-AMEND-02` did for other data), then the five feats certify as complete. They stay PARTIAL meanwhile.
+
+## Interface need — declared skill circumstance for numeric bonuses (feat workstream 1, 2026-12-09; nothing above changed)
+- **Evidence:** Master of Disguise (Galaxy of Intrigue p.28) gives +5 insight to Deception checks that create a deceptive appearance or a forged document. Only
+  Deceptive Appearance is a registered Skill Use; a forgery check is an ordinary Deception roll, so the bonus never reaches it. The rush clause (-2 instead of
+  the normal -10) modifies a -10 that no engine applies, so it is table-resolved.
+- **Proposal (documented, not built):** the roll prompt already collects declared circumstances for rerolls and substitutions; offering the same declaration
+  for a skill-check bonus (here "creating a forged document") would let the existing resolver apply the +5. Not implemented: it is a UI/declaration change.
+  The feat stays PARTIAL meanwhile; the description now matches the certified text.
