@@ -280,7 +280,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Improved Sleight of Hand | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Improvised Weapon Mastery | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/apps/progression-framework/shell/invalidation-preview.js, scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js | - | - |
 | Impulsive Flight | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/droid-combat-runtime-patches.js, getDroidMovementRiders | - | - |
-| Inborn Resilience | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | - | - |
+| Inborn Resilience | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | - |
 | Increased Agility | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Increased Resistance | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js | - | - |
 | Indomitable Personality | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |

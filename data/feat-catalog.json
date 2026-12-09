@@ -33514,7 +33514,7 @@
       "source": "Rebellion Era Campaign Guide",
       "slug": "inborn-resilience",
       "featType": "species",
-      "subType": "STATE",
+      "subType": "MODIFIER",
       "prerequisites": "Zabrak",
       "prerequisite": "Zabrak",
       "prerequisitesText": "Zabrak",
