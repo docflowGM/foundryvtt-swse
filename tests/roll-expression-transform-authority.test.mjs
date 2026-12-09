@@ -419,8 +419,12 @@ ok('FORCE POINT: transform-validation gate runs before the spend, both structura
 // proof they still call the same real production entry points)
 {
   const fs = await import('node:fs');
+  // Skill Engine hard cutover step 3: species and feat skill rerolls execute through the one final-result authority
+  // (skill-check-result.js), which calls the real RollEngine.safeRoll() path (failure ledger: incorrect legacy expectation).
   const speciesReroll = fs.readFileSync(new URL('../scripts/species/species-reroll-handler.js', import.meta.url), 'utf8');
-  assert.match(speciesReroll, /RollEngine\.safeRoll\(/, 'species reroll handler must still call the real RollEngine.safeRoll() path, untouched by this phase');
+  assert.match(speciesReroll, /applySkillCheckReroll\(/, 'species reroll handler must reroll through the skill check final-result authority');
+  const skillCheckResult = fs.readFileSync(new URL('../scripts/engine/skills/skill-check-result.js', import.meta.url), 'utf8');
+  assert.match(skillCheckResult, /RollEngine\.safeRoll\(/, 'the skill reroll authority must still call the real RollEngine.safeRoll() path');
   const houserules = fs.readFileSync(new URL('../scripts/houserules/houserule-mechanics.js', import.meta.url), 'utf8');
   assert.match(houserules, /baseRoll\.formula\.replace\(\/d\(\\d\+\)\/g, 'd\$1x'\)/, 'the existing exploding-critical-damage house rule (already using canonical Foundry "x" syntax) is untouched by this phase');
 }

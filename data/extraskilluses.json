@@ -39,7 +39,8 @@
     "application": "Climb at full speed (accelerated)",
     "DC": "+5",
     "time": "full-round",
-    "effect": "Add +5 DC to climb at full speed"
+    "effect": "Add +5 DC to climb at full speed",
+    "take20": false
   },
   {
     "application": "Catch self when falling",
@@ -93,13 +94,15 @@
     "application": "Create a diversion to hide (standard)",
     "DC": "opposed by targets' Will",
     "time": "standard plus move to reach hiding spot",
-    "effect": "On success you may attempt a Stealth check (Dex-based) while targets are aware"
+    "effect": "On success you may attempt a Stealth check (Dex-based) while targets are aware",
+    "skill": "deception"
   },
   {
     "application": "Create a diversion to hide item (standard)",
     "DC": "opposed by targets' Will",
     "time": "standard",
-    "effect": "Attempt to hide an item while targets distracted; must reach hiding place in a move action"
+    "effect": "Attempt to hide an item while targets distracted; must reach hiding place in a move action",
+    "skill": "deception"
   },
   {
     "application": "Gather Information (general)",
@@ -129,7 +132,8 @@
     "application": "Identify item function",
     "DC": 20,
     "time": "variable",
-    "effect": "Learn primary function; +1 fact per +5 over DC"
+    "effect": "Learn primary function; +1 fact per +5 over DC",
+    "skill": "gatherInformation"
   },
   {
     "application": "Knowledge (common)",
@@ -141,13 +145,15 @@
     "application": "Knowledge (expert/trained)",
     "DC": "15-25",
     "time": "instant",
-    "effect": "Specialist knowledge (Tactics, Tech, etc.)"
+    "effect": "Specialist knowledge (Tactics, Tech, etc.)",
+    "trainedOnly": true
   },
   {
     "application": "Anticipate Enemy Strategy (Knowledge Tactics, trained)",
     "DC": "target's Will",
     "time": "move action",
-    "effect": "Predict if target will attack/move/use special strategies"
+    "effect": "Predict if target will attack/move/use special strategies",
+    "trainedOnly": true
   },
   {
     "application": "Jump long (DC formula)",
@@ -301,7 +307,9 @@
     "application": "Increase vehicle speed (trained, swift)",
     "DC": 20,
     "time": "swift",
-    "effect": "Increase speed by +1 sq for next turn; every +5 over DC adds another +1"
+    "effect": "Increase speed by +1 sq for next turn; every +5 over DC adds another +1",
+    "trainedOnly": true,
+    "take10": false
   },
   {
     "application": "Avoid collision (reaction)",
@@ -319,7 +327,9 @@
     "application": "Start battle while piloting (use Pilot for Initiative)",
     "DC": "use Pilot mod + vehicle size & DEX",
     "time": "initiative roll",
-    "effect": "Pilot skill can substitute for Initiative when trained"
+    "effect": "Pilot skill can substitute for Initiative when trained",
+    "skill": "pilot",
+    "trainedOnly": true
   },
   {
     "application": "Sneak (opposed)",
@@ -373,14 +383,16 @@
     "application": "Create defensive position (trained)",
     "DC": 20,
     "time": "10 minutes",
-    "effect": "Prepare 20×20 area: allies get +2 Ref; opponents -5 Stealth within area; no Perception penalty while sleeping"
+    "effect": "Prepare 20×20 area: allies get +2 Ref; opponents -5 Stealth within area; no Perception penalty while sleeping",
+    "skill": "survival",
+    "trainedOnly": true
   },
   {
     "application": "Endure Extreme Temperatures (Requires Field Kit)",
     "DC": 20,
     "time": "once per day",
     "effect": "Ignore the effects of Extreme Cold or Extreme Heat for the next 24 hours on success; requires a Field Kit.",
-    "skill": "Survival"
+    "skill": "survival"
   },
   {
     "application": "Track (trained)",
@@ -691,7 +703,8 @@
     "application": "Avoid Feint",
     "DC": "Opposed by opponent's Deception check",
     "time": "reaction when opponent attempts feint",
-    "effect": "If Initiative check meets or beats opponent's Deception result, their Feint fails"
+    "effect": "If Initiative check meets or beats opponent's Deception result, their Feint fails",
+    "skill": "initiative"
   },
   {
     "application": "Saber Lock (Requires Block Talent)",
@@ -709,7 +722,9 @@
     "application": "Cross Difficult Terrain (Trained Only)",
     "DC": 15,
     "time": "part of movement",
-    "effect": "Move through Difficult Terrain at normal Speed instead of half speed"
+    "effect": "Move through Difficult Terrain at normal Speed instead of half speed",
+    "skill": "acrobatics",
+    "trainedOnly": true
   },
   {
     "application": "Escape Bonds",
@@ -727,7 +742,9 @@
     "application": "Reduce Falling Damage (Trained Only)",
     "DC": "15 (regular falls or falling objects) / 20 (guide descent from great distances)",
     "time": "reaction when falling",
-    "effect": "Treat fall as 3 meters shorter (add 3 more meters per 10 above DC 15); land on feet if no damage. DC 20 for great distances lets you adjust landing target by 1 square per 60 meters fallen"
+    "effect": "Treat fall as 3 meters shorter (add 3 more meters per 10 above DC 15); land on feet if no damage. DC 20 for great distances lets you adjust landing target by 1 square per 60 meters fallen",
+    "skill": "acrobatics",
+    "trainedOnly": true
   },
   {
     "application": "Stand up from Prone (Trained Only)",
@@ -880,5 +897,87 @@
     "DC": "observer/GM adjudicated",
     "time": "as part of concealing/using device",
     "effect": "Hide the presence of a concealed communications device such as an Earbud Comlink."
+  },
+  {
+    "packId": "76649b601d964814",
+    "application": "High Jump",
+    "skill": "jump",
+    "trainedOnly": false,
+    "DC": "height in meters × 12 with a running start (double without one; half with a suitable pole)",
+    "time": "part of movement",
+    "effect": "Jump vertically; the height jumped counts against your movement.",
+    "sourcebook": "Saga Edition Core Rulebook",
+    "page": 68
+  },
+  {
+    "packId": "c4332ca91ef5101c",
+    "application": "Fast Mount or Dismount",
+    "skill": "ride",
+    "skillLabel": "Ride",
+    "trainedOnly": false,
+    "DC": 20,
+    "time": "swift action on success (otherwise the normal move action)",
+    "actionType": "swift",
+    "effect": "Mount or dismount as a swift action; on a failed check it takes the normal move action.",
+    "sourcebook": "Saga Edition Core Rulebook",
+    "page": 72
+  },
+  {
+    "packId": "79356343fdad8c19",
+    "application": "Find a Good Score",
+    "skill": "gatherInformation",
+    "trainedOnly": true,
+    "DC": "10 + character level",
+    "time": "1 hour",
+    "effect": "Locate profitable work. The result tier sets compensation and availability (resolved at the table).",
+    "sourcebook": "Scum and Villainy",
+    "page": 19
+  },
+  {
+    "packId": "9e38db933b381e23",
+    "application": "Hot Shot",
+    "skill": "mechanics",
+    "trainedOnly": true,
+    "DC": "20, +5 per weapon size category above Tiny",
+    "time": "1 hour",
+    "effect": "Requires a tool kit. Boosts an energy weapon (+3 damage) with mishap and explosion risks. The weapon effect is resolved at the table; Foundry does not apply it.",
+    "sourcebook": "Scum and Villainy",
+    "page": 20
+  },
+  {
+    "packId": "a0a57a249b584ce3",
+    "application": "Improvised Communication",
+    "skill": "persuasion",
+    "trainedOnly": false,
+    "DC": "20 − the target's Intelligence modifier (−5 with prearranged signals)",
+    "time": "move action",
+    "actionType": "move",
+    "effect": "Communicate nonverbally with a target you can see. The GM decides what can plausibly be conveyed.",
+    "sourcebook": "The Force Unleashed Campaign Guide",
+    "page": 31
+  },
+  {
+    "packId": "4b0452dcb833220d",
+    "application": "Use Communications: Hail",
+    "skill": "useComputer",
+    "trainedOnly": false,
+    "DC": "5 (0 with shared IFF encryption)",
+    "time": "swift action",
+    "actionType": "swift",
+    "effect": "Hail another vessel. A willing recipient's operator can open communications as a reaction.",
+    "sourcebook": "Starships of the Galaxy",
+    "page": 19
+  },
+  {
+    "packId": "c6b06c63db1c0f82",
+    "application": "Use Communications: Secure",
+    "skill": "useComputer",
+    "trainedOnly": false,
+    "DC": "opposed: both operators check; the higher result is the DC to intercept",
+    "time": "move action",
+    "actionType": "move",
+    "effect": "Both system operators make Use Computer checks; the higher result becomes the DC to intercept the communication.",
+    "sourcebook": "Starships of the Galaxy",
+    "page": 19
   }
 ]

@@ -48,7 +48,8 @@ const { all, feats, talents, failures, gateCounts, perFieldCounts } = scanAttack
   gateFieldDisposition: ATTACK_OPTION_GATE_FIELD_DISPOSITION
 });
 
-assert.equal(all.length, 134, `expected exactly 134 real ATTACK_OPTION records (86 feats + 48 talents; Phase 5C removed the noncanonical Saber Throw and Improved Grapple) as of this audit; found ${all.length} -- if this legitimately changed (new content shipped), update this expectation deliberately rather than silently loosening it`);
+// Phase 5C batch 2c/3a owner ruling: 133 -> 134 because Mighty Throw's ATTACK_ABILITY_BONUS weapon rule was migrated to a passive ATTACK_OPTION (attackAbilityBonus minimum 0) so a Strength penalty is never added (owner ruling 2026-12-07; docs/audits/swse-rules-decisions-pending.md). New content shipped deliberately, not a loosened expectation.
+assert.equal(all.length, 134, `expected exactly 134 real ATTACK_OPTION records (86 feats + 48 talents; Mighty Throw migrated to a passive option 2026-12-07; Phase 5C removed the noncanonical Saber Throw and Improved Grapple) as of this audit; found ${all.length} -- if this legitimately changed (new content shipped), update this expectation deliberately rather than silently loosening it`);
 ok(`extractor discovers exactly 134 real ATTACK_OPTION records (${feats.length} feats, ${talents.length} talents)`);
 
 if (failures.length) {

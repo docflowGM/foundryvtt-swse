@@ -1,0 +1,179 @@
+# SWSE V2 — Handoff: Combat + Skills feats (and possibly talents)
+
+**For:** a new Claude session with no access to earlier conversations. **Written:** 2026-12-09, at the close of PR #1193 (V2 Skill Engine
+hard cutover and architectural consolidation). **Read first:** `CLAUDE.md` (standing rules; they are mandatory), then
+`docs/architecture/ARCHITECTURE.md` (architecture entry point).
+
+Do not restart the audits. Everything below points to committed evidence; regenerate generated files rather than recounting by hand.
+
+---
+
+## A. Project history (why this workstream exists)
+
+1. **V2 architectural realignment** (PRs up to #1190): one authority per responsibility (ActorEngine, TransactionEngine, DerivedCalculator,
+   ProgressionFinalizer, RollCore, SWSEChat, HouseRuleService). Verified map: `docs/architecture/V2-REALIGNMENT-END-STATE.md`; Level A/B
+   contracts in `docs/architecture/v2-contracts/`; decisions in `DECISIONS.md` (append-only).
+2. **Phase 5C feat convergence:** a canonical 353-feat registry (`data/canonical/feats.json`), an immutable combat-contract ratchet
+   protecting 227 certified combat files, and a per-feat, per-effect convergence review. Owner policies: hybrid tabletop adjudication
+   (declared context and manual resolution are valid implementations) and "rules coverage, not automation" (both in `CLAUDE.md`).
+3. **Skill Engine hard cutover** (PR #1193): one skill calculation, permission, execution and final-result path; legacy skill calculators,
+   patches and handlers deleted; canonical skill data converged (25 skills, Skill Use applications). Record:
+   `docs/audits/skill-engine-hard-cutover.md`.
+4. During #1193 a Combat + Skills feat completion workstream ran in batches (5a, 5b, the ECG-008 batch). The owner then closed #1193 as the
+   Skill Engine release and moved the remaining feat work here, to be done in **smaller PRs** on top of the finished Skill Engine.
+
+## B. Repository state
+
+- **Repository:** `docflowGM/foundryvtt-swse`. **Default branch:** `main`.
+- **Merged foundations:** PR #1190 (V2 consolidation, Command System, Dice Console; merge `560490975`) and PR #1193 (this cutover). Find the
+  #1193 merge commit with `git log --merges --grep '#1193' origin/main` (or the squash commit titled for #1193).
+- **Start new work from** the latest `origin/main` after #1193 merges. Suggested first branch: `claude/feat-workstream-1-skill-team-feats`
+  (one branch per family PR).
+- **Authoritative documents:** `CLAUDE.md`; `docs/architecture/ARCHITECTURE.md`; `docs/architecture/v2-contracts/B-FEA-feats.md` §0,
+  `B-SKL-skills.md` §0, `B-TAL-talents.md`, `B-CMB-combat.md`; `docs/audits/phase-5c-engine-contract-gaps.md` (ECG register);
+  `docs/audits/swse-rules-decisions-pending.md` (rules register, append-only); `docs/audits/phase-5c-immutable-combat-contract-ratchet.md`.
+- **Authoritative evidence (generated, never hand-edited):**
+  - `data/audits/phase-5c-ratchet/feat-convergence-review.json` (the hand-maintained per-feat review: effects, owners, gaps, nextAction);
+  - `data/audits/architecture-census/implementation/feat-mechanical-matrix.json` and `docs/audits/feat-mechanical-matrix.md` (derived);
+  - `data/audits/feat-scope/combat-skill-feat-inventory.json` and its `.md` (derived scope and status inventory);
+  - `data/audits/phase-5c-ratchet/executable-feat-declarations.json` (append-only registry of executable declarations).
+
+## C. Feat inventory (from `combat-skill-feat-inventory.json` at the close of #1193)
+
+Domain counts overlap; status counts are mutually exclusive and count each feat once.
+
+| Measure | Count |
+|---|---|
+| Canonical feat identities | 353 |
+| In scope (Combat and/or Skills) | 323 |
+| Deferred (out of scope) | 30 — outside domains 15, other system 8, incidental 7 |
+| Combat-related / skill-related / both | 257 / 110 / 44 (overlapping) |
+| VERIFIED (complete, verified) | 25 |
+| ADVISORY (complete as manual/advisory) | 14 |
+| **Complete total** | **39** |
+| MISSING (no runtime implementation) | 26 |
+| NEEDS_CORRECTION (incorrect implementation) | 31 |
+| PARTIAL | 67 |
+| BLOCKED (rules evidence or owner ruling needed) | 27 |
+| PENDING_REVIEW (not yet reviewed) | 133 — provisional: 99 implemented-unverified, 30 partial, 4 advisory |
+| Live Foundry validated | 0 |
+
+The inventory's `nextAction` per feat is the work queue. Regenerate after every change (section I).
+
+## D. Remaining feat work (known open problems)
+
+| Feats | Problem | IDs |
+|---|---|---|
+| Dodge, Mobility, Slippery Maneuver | attacker-specific and movement-provoked dodge bonuses never evaluated at attack time; Dodge/Mobility data typed untyped instead of dodge; every file on the path is protected (`attacks.js`, `passive-state.js`, `defense-calculator.js`) | ECG-025 part C |
+| Moving Target, Wary Defender, Resolute Stance | conditional/timed defense bonuses calculated but not consumed by the final defense authority; shared with fighting defensively | ECG-025 part A, ECG-016 part A |
+| Unwavering Resolve | conditional defense bonus with no applier | ECG-025 part B |
+| Metamorph | whether it changes size category or only applies listed bonuses (double-count risk); its Stealth ±5 never applies | AUD-RQ-FEA-014, ECG-026 |
+| Powerful Rage | Climb/Jump/Swim +4 while raging works (do not reimplement). Plain Strength ability checks get nothing; `RageEngine.getStrengthCheckBonus` returns the rage attack bonus and has no caller; the rage condition note wrongly says Powerful Rage suppresses the patience restriction. Protected `rage-engine.js` | review JSON `e9d1e9099a3e4ecc` |
+| Focused Rage | −5 rule depends on the declared `requiresPatience` flag; the no-feat restriction is GM-enforced | review JSON `c2da9691c1bb9742` |
+| Controlled Rage, Dreadful Rage | rules decisions | AUD-RQ-FEA-004, AUD-RQ-FEA-003 |
+| Unstoppable Force | the feat-contract validator (protected) has no contract type for conditional Force defense bonuses | Layer B contract needed |
+| Pin, Trip, Throw, Crush, Bone Crusher, Pincer, Rancor Crush, Stava Training | grapple outcomes not executed; declarations unread; grapple damage omits ½ heroic level | ECG-020 (A–E), ECG-015 |
+| 13 team feats (e.g. Wary Sentries) | ECG-008 competence stacking fixed (`P5C-RATCHET-AMEND-02`); still PARTIAL: live Foundry tests, ECG-010/011 where cited | ECG-010, ECG-011 |
+| Binary Mind, Darkness Dweller, Lasting Influence, Quick Comeback, Logic Upgrade: Self-Defense, Tumble Defense, Wilderness First Aid | no verified printed Benefit | AUD-RQ-FEA-013 |
+| Skilled Advisor | scope of "+5 on their next Skill Check" | AUD-RQ-SKL-002 |
+| Shapeshift, Energy Surge (and four talents' former paths) | raw ActiveEffect skill keys have no reader; species bonus type missing | ECG-026, ECG-003 (approved in principle) |
+| Thick Skin, Scion of Dorin | species ModifierType | ECG-003 |
+| Power Attack; Rapid Shot, Deadeye, Burst Fire, Rapid Strike, Mighty Swing; Weapon Focus; Extra Second Wind; Advantageous Attack | attack-option slider bound; exclusivity/non-stacking; same-choice duplicates; nonheroic Second Wind input; full heroic level damage | ECG-001, ECG-004, ECG-005, ECG-006, ECG-007 |
+| On-hit riders (Battering Attack, Deceptive Drop, Blaster Barrage, Flash and Clear, …) | on-hit effects cannot reach execution surfaces | ECG-014 |
+| Precise Shot, Sniper, Heavy Hitter, Acrobatic Strike | attack dialog context flags / attack-margin inputs | ECG-018 |
+| Dual Weapon Mastery I–III, Wookiee Grip | flag-only weapon rules; identity-keyed penalties | ECG-019 |
+| Impetuous Move, Regenerative Healing | Second Wind choices with no input/executor | ECG-021 |
+| 17 BLOCKED feats with AUD-RQ-FEA-003 residual decisions (Critical Strike, Great Cleave, Weapon Finesse, …; plus Dreadful Rage) | normalization hooks vs pack rules | AUD-RQ-FEA-003 |
+| Duplicate handlers | `register-feat-runtime.js` still registers combat/grapple/Force Point/droid/weapon-family normalization hooks and runtime patches (`A-09`) | B-FEA §0 |
+
+Full per-feat lists by status: the inventory `.md`, or filter `feats[].classification` in the JSON.
+
+## E. Talents: coordinate, do not merge
+
+Why coordinate: both add mechanical modifications, depend on canonical source records, flow into the same authorities (Skill Engine,
+DerivedCalculator/ModifierEngine, combat), need prerequisite and stacking enforcement, and need per-effect provenance and certification.
+
+Why not merge: talents have their own identity contract (`docs/audits/talent-phase-3f-identity-contract.md`), talent trees
+(`data/audits/talent-canonical-tree-registry.json`), tree-access and prerequisite rules, progression steps and certification corpus
+(`data/audits/talent-certification/`, `docs/audits/talent-certification-amendment-01.md`, the pass 3a/3b owner packets). Do not reuse feat
+statuses or registries for talents.
+
+**Recommendation:** begin with feats (families 1–8 below). Before any talent implementation, review the existing talent certification
+corpus and propose scope to the owner; do not start an exhaustive talent audit.
+
+## F. Rules and source authority
+
+- Precedence: published SWSE rules and official errata → explicit owner rulings (rules register, `CLAUDE.md`) → certified source records
+  (`certifiedPublications` in `data/canonical/feats.json`). Code and older audits are evidence of behavior, never of correctness.
+- Example of a ruling: the October 2008 errata governs over the first printing (SKL-CUT-RD-004, Jedi class skills).
+- **Never adjudicate.** An ambiguity, conflict or missing value goes to `docs/audits/swse-rules-decisions-pending.md` as
+  `DEFERRED_RULES_REVIEW` (fields per `CLAUDE.md` §5, no recommended ruling), the mechanic stays unimplemented, and work continues on
+  other feats. Batch questions into one consolidated list for the owner.
+
+## G. Architectural integration requirements
+
+- **DerivedCalculator / ModifierEngine:** static numeric effects are typed modifiers or EffectIntents; stacking only through
+  `ModifierUtils.resolveStacking` / `STACKING_RULES`. No feat-local totals.
+- **Skill Engine:** skill effects are pack carriers read by `SkillFeatResolver`; checks run only through `rollSkill`; permission only through
+  `SkillEnforcementEngine`; results only through `skill-check-result.js`.
+- **Combat:** attack/damage through `combat-roll-math.js`, `CombatOptionResolver`, the damage packet builder; defenses through
+  `DefenseCalculator`. Protected files need an owner-authorized `P5C-RATCHET-AMEND-xx` with failure-first proof.
+- **ActorEngine:** every committed write. **Progression:** acquisition and prerequisites (`PrerequisiteEvaluator`).
+- **RollCore:** dice and Force Point spending (once per check). **Force:** `force-points-service.js`, Force engine.
+- **Vehicles and equipment:** existing vehicle/crew and equipment authorities; crew skills through the Skill Engine.
+- No new feat or talent runtime, registry, ledger or roller. Retire a duplicate handler only after parity is shown.
+
+## H. Roadmap (one PR per family)
+
+1. Skill feats and team feats (remaining PENDING_REVIEW skill feats; ECG-010/011).
+2. Attack and damage feats (ECG-001, ECG-004, ECG-005, ECG-007, ECG-018, ECG-019).
+3. Defensive feats (ECG-025 A/B/C, ECG-016, ECG-003) — one shared defense integration, not per-feat patches.
+4. Combat action and movement feats (ECG-021, Burst of Speed, Charge family).
+5. Grapple and condition-track feats (ECG-020, ECG-015).
+6. Vehicle combat feats.
+7. Force-related combat/skill feats (Unstoppable Force contract type).
+8. Cross-domain interactions (ordering, stacking, resource costs, duplicate prevention).
+9. Talent integrations, only if the owner approves scope (section E).
+
+Within each family: missing → incorrect → partial → pending review → regression of completed feats.
+
+## I. Validation and merge strategy
+
+Run before each commit (focused) and before each PR (full):
+
+```bash
+node tools/run-rolling-tests.mjs
+```
+```bash
+node tools/phase-5c-ratchet/protected-contracts.mjs --check --verify-baseline --base-ref origin/main
+```
+```bash
+node tools/phase-5c-ratchet/feat-contract-validator.mjs --check
+```
+```bash
+npm install --prefix /tmp/census-deps --no-save --no-audit --no-fund acorn@8.18.0 acorn-walk@8.3.5
+```
+```bash
+NODE_TOOLS=/tmp/census-deps node tools/architecture-census/check-architecture.mjs
+```
+```bash
+node tools/architecture-census/tracker.mjs check
+```
+
+- Talent-pack certification tests need the runner's certified pack view; run them through `run-rolling-tests.mjs`, not directly.
+- Regenerate derived evidence after editing the review JSON or data (matrix, inventory, skill-check caller census, weapon 3-gate ledger);
+  the generators are `tools/architecture-census/build-census.mjs`, `feat-mechanical-matrix.mjs`, `skill-check-callers.mjs`, `tools/feat-scope/combat-skill-feat-inventory.mjs` and `tools/audit-weapon-v2-3gate-field-consumers.mjs` (see the CI workflow `rolling-system-validation.yml` for the exact steps).
+- Ratchet limits only go down unless the owner records a `DECISIONS.md` entry. Protected combat files need an owner amendment.
+- A feat is complete only when its whole applicable mechanic is verified (metadata tests alone never qualify). Certification is derived
+  from effect findings, never assigned by hand. `FOUNDRY_TESTED` only from a live Foundry v13 run.
+- Smaller PRs per family; green GitHub CI before review; never merge without the owner's approval.
+
+## J. Unresolved decisions carried forward
+
+- **Rules (owner):** AUD-RQ-FEA-003 residuals, AUD-RQ-FEA-004, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-002, and every other
+  `DEFERRED_RULES_REVIEW` entry in the rules register (e.g. RECON-007, SPECIES-RD-013, TPS-RD-001, WEALTH-Q1).
+- **Architecture/governance (owner):** protected-contract amendments for ECG-025 (attack-time defenses) and the RageEngine findings; a
+  validator contract type for conditional Force defense bonuses (Unstoppable Force); ECG-003 implementation in ModifierTypes; the remaining
+  ECG entries.
+- **Live Foundry v13 acceptance (not performed):** `docs/audits/skill-engine-foundry-v13-acceptance-checklist.md` (rows E1, F1–F6 and the
+  rest), `docs/audits/post-merge-foundry-acceptance-register.md`, and the feat `FOUNDRY_TEST` items in the inventory.

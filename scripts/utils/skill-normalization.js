@@ -10,6 +10,8 @@ function athleticsConsolidationActive() {
   return HouseRuleService.getBoolean('athleticsConsolidation', false);
 }
 
+// Knowledge disciplines are usable untrained: Common Knowledge (DC 10) has no training gate; Expert Knowledge is a trained-only Skill Use
+// (Core Rulebook printed p.68; AUD-RQ-SKL-003; docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md). Skill Engine cutover, stage 6.
 const CANONICAL_SKILL_DEFS = {
   acrobatics: { label: 'Acrobatics', defaultAbility: 'dex', untrained: true, armorPenalty: true },
   climb: { label: 'Climb', defaultAbility: 'str', untrained: true, armorPenalty: true },
@@ -18,18 +20,20 @@ const CANONICAL_SKILL_DEFS = {
   gatherInformation: { label: 'Gather Information', defaultAbility: 'cha', untrained: true, armorPenalty: false },
   initiative: { label: 'Initiative', defaultAbility: 'dex', untrained: true, armorPenalty: true },
   jump: { label: 'Jump', defaultAbility: 'str', untrained: true, armorPenalty: true },
-  knowledgeBureaucracy: { label: 'Knowledge (Bureaucracy)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  knowledgeGalacticLore: { label: 'Knowledge (Galactic Lore)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  knowledgeLifeSciences: { label: 'Knowledge (Life Sciences)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  knowledgePhysicalSciences: { label: 'Knowledge (Physical Sciences)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  knowledgeSocialSciences: { label: 'Knowledge (Social Sciences)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  knowledgeTactics: { label: 'Knowledge (Tactics)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  knowledgeTechnology: { label: 'Knowledge (Technology)', defaultAbility: 'int', untrained: false, armorPenalty: false },
-  mechanics: { label: 'Mechanics', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgeBureaucracy: { label: 'Knowledge (Bureaucracy)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgeGalacticLore: { label: 'Knowledge (Galactic Lore)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgeLifeSciences: { label: 'Knowledge (Life Sciences)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgePhysicalSciences: { label: 'Knowledge (Physical Sciences)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgeSocialSciences: { label: 'Knowledge (Social Sciences)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgeTactics: { label: 'Knowledge (Tactics)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  knowledgeTechnology: { label: 'Knowledge (Technology)', defaultAbility: 'int', untrained: true, armorPenalty: false },
+  // Mechanics is trained-only; untrained Aid Another on a Mechanics check is permitted (Core p.62 Table 4-2, October 2008 errata; master audit
+  // P0-143). Ride takes the armor check penalty (Table 4-2). Skill Engine cutover, stage 6.
+  mechanics: { label: 'Mechanics', defaultAbility: 'int', untrained: false, untrainedAidAnother: true, armorPenalty: false },
   perception: { label: 'Perception', defaultAbility: 'wis', untrained: true, armorPenalty: false },
   persuasion: { label: 'Persuasion', defaultAbility: 'cha', untrained: true, armorPenalty: false },
   pilot: { label: 'Pilot', defaultAbility: 'dex', untrained: true, armorPenalty: false },
-  ride: { label: 'Ride', defaultAbility: 'dex', untrained: true, armorPenalty: false },
+  ride: { label: 'Ride', defaultAbility: 'dex', untrained: true, armorPenalty: true },
   stealth: { label: 'Stealth', defaultAbility: 'dex', untrained: true, armorPenalty: true },
   survival: { label: 'Survival', defaultAbility: 'wis', untrained: true, armorPenalty: false },
   swim: { label: 'Swim', defaultAbility: 'str', untrained: true, armorPenalty: true },

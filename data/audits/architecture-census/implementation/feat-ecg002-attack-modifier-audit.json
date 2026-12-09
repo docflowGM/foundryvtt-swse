@@ -1,0 +1,2511 @@
+{
+ "schema": "feat-ecg002-attack-modifier-audit/1",
+ "evidenceOnly": true,
+ "generatedBy": "tools/architecture-census/feat-ecg002-attack-modifier-audit.mjs",
+ "rollPredicates": [
+  "attack.weapon-matches-selected-choice",
+  "attack.with-ranged",
+  "attack.with-melee",
+  "range.within-point-blank"
+ ],
+ "summary": {
+  "modifiers": 131,
+  "byClass": {
+   "SKIPPED_DISABLED": 128,
+   "WOULD_APPLY": 1,
+   "SKIPPED_UNEVALUATED_PREDICATE": 2
+  },
+  "wouldApply": [
+   "Point-Blank Shot [feats.db] (DUPLICATE_IF_ENABLED)"
+  ],
+  "byPack": {
+   "feats.db": 102,
+   "talents.db": 29
+  }
+ },
+ "rows": [
+  {
+   "feat": "Spray Shot",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/area-explosives-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Improved Charge",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/core-attack-option-action-economy.js",
+    "scripts/engine/feats/core-attack-option-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Battering Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "target.is-prone"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/grapple-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Expert Droid Repair",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Slippery Maneuver",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Flurry",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/features/combat-feature-handlers.js",
+    "scripts/engine/feats/core-attack-option-action-economy.js",
+    "scripts/engine/feats/core-attack-option-normalization-hooks.js",
+    "scripts/engine/feats/core-attack-option-runtime-patches.js",
+    "scripts/rolls/roll-config.js"
+   ]
+  },
+  {
+   "feat": "Point-Blank Shot",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack.bonus",
+   "type": "untyped",
+   "value": 1,
+   "predicates": [
+    "attack.with-ranged",
+    "range.within-point-blank"
+   ],
+   "enabled": true,
+   "class": "WOULD_APPLY",
+   "reason": "enabled, non-zero, all predicates roll-evaluable: would start applying under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/features/combat-feature-classifier.js",
+    "scripts/engine/combat/features/combat-feature-passive-rider-service.js",
+    "scripts/engine/feat/scoped-combat-feat-resolver.js"
+   ],
+   "probes": [
+    {
+     "context": "ranged",
+     "base": 7,
+     "withFeat": 8,
+     "delta": 1
+    }
+   ],
+   "currentAttackApplication": "APPLIED_BY_ANOTHER_PATH",
+   "duplicationRisk": "DUPLICATE_IF_ENABLED",
+   "decisionNeeded": "gate or retire the other applicator in the same change (as M1B-1 did for damage)"
+  },
+  {
+   "feat": "Fast Surge",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "RULE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "turn.on-current-turn"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/meta-resource-feat-resolver.js",
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Pitiless Warrior",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Pincer",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/grapple-legality-engine.js",
+    "scripts/engine/combat/grapple-state-engine.js",
+    "scripts/engine/feats/grapple-feat-actions.js",
+    "scripts/engine/feats/grapple-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Unstoppable Force",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.fortitude",
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/force-point-feat-normalization-hooks.js",
+    "scripts/engine/feats/force-point-feat-rules.js"
+   ]
+  },
+  {
+   "feat": "Zero Range",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/rebellion-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Rapid Reaction",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/attack-options-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Accelerated Strike",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/melee-close-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Staggering Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit",
+    "attack.with-melee",
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/weapon-armor-rider-normalization-hooks.js",
+    "scripts/engine/feats/weapon-armor-rider-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Strong Bellow",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "movement.while-moving",
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Vehicular Combat",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/attack-negation-feat-normalization-hooks.js",
+    "scripts/engine/feats/starship-vehicle-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Damage Conversion",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/damage-resolution-engine.js",
+    "scripts/engine/combat/droid-combat-action-adapter.js",
+    "scripts/engine/feats/condition-track-feat-normalization-hooks.js",
+    "scripts/engine/feats/droid-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Tool Frenzy",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/droid-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Weapon Finesse",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-melee"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/combat-option-resolver.js",
+    "scripts/engine/feats/weapon-foundation-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Predictive Defense",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Adaptable Talent",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Fortifying Recovery",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Flèche",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/galaxy-intrigue-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Relentless Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/remaining-weapon-armor-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Cleave",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/core-combat-reaction-normalization-hooks.js",
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js",
+    "scripts/engine/feats/rebellion-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Moving Target",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Double Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "turn.on-current-turn"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/combat/multi-attack.js",
+    "scripts/combat/rolls/attacks.js",
+    "scripts/engine/combat/combined-full-attack-planner.js",
+    "scripts/engine/combat/features/combat-feature-classifier.js",
+    "scripts/engine/combat/features/combat-feature-handlers.js",
+    "scripts/engine/combat/features/combat-feature-legacy-action-bridge.js",
+    "scripts/engine/combat/full-attack-card-renderer.js",
+    "scripts/engine/combat/full-attack-executor.js",
+    "scripts/engine/combat/workflow/combat-action-normalizer.js",
+    "scripts/rolls/roll-config.js"
+   ]
+  },
+  {
+   "feat": "Triple Crit",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/weapon-leftover-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Throw",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/combat/systems/grappling-system.js",
+    "scripts/engine/combat/grapple-state-engine.js",
+    "scripts/engine/feats/grapple-feat-normalization-hooks.js",
+    "scripts/engine/feats/grapple-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Acrobatic Strike",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/combat-mobility-power-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Opportunistic Shooter",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/ranged-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Separatist Military Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "proximity.ally-nearby"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/legacy-clone-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Pinpoint Accuracy",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/damage-resolution-engine.js",
+    "scripts/engine/feats/condition-track-feat-actions.js",
+    "scripts/engine/feats/condition-track-feat-normalization-hooks.js",
+    "scripts/engine/feats/droid-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Resurgent Vitality",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Collateral Damage",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/weapon-armor-rider-normalization-hooks.js",
+    "scripts/engine/feats/weapon-armor-rider-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Attack Combo (Fire and Strike)",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit",
+    "attack.with-melee",
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/damage-threshold-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Unwavering Resolve",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Recurring Success",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Sniper",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/sniper-normalization-hooks.js",
+    "scripts/engine/feats/sniper-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Recovering Surge",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "RULE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Vehicular Surge",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Attack Combo (Melee)",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit",
+    "attack.with-melee"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/damage-threshold-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Whirlwind Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/area-explosives-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Forceful Recovery",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "RULE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/meta-resource-feat-resolver.js",
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Flood of Fire",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/area-explosives-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Resolute Stance",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Swarm",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-melee"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Triple Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/combat/multi-attack.js",
+    "scripts/combat/rolls/attacks.js",
+    "scripts/engine/combat/combined-full-attack-planner.js",
+    "scripts/engine/combat/features/combat-feature-classifier.js",
+    "scripts/engine/combat/features/combat-feature-handlers.js",
+    "scripts/engine/combat/features/combat-feature-legacy-action-bridge.js",
+    "scripts/engine/combat/full-attack-card-renderer.js",
+    "scripts/engine/combat/workflow/combat-action-normalizer.js",
+    "scripts/rolls/roll-config.js"
+   ]
+  },
+  {
+   "feat": "Tae-Jitsu Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit",
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unarmed-style-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Hijkata Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 1,
+   "predicates": [
+    "attack.with-melee",
+    "proximity.ally-nearby",
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unarmed-style-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Deadly Sniper",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/force-scoundrel-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Grand Army of the Republic Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/remaining-weapon-armor-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Crush",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/combat/systems/grappling-system.js",
+    "scripts/engine/combat/grapple-state-engine.js",
+    "scripts/engine/combat/unarmed-attack-helper.js",
+    "scripts/engine/feats/droid-combat-feat-normalization-hooks.js",
+    "scripts/engine/feats/droid-combat-runtime-patches.js",
+    "scripts/engine/feats/grapple-feat-normalization-hooks.js",
+    "scripts/engine/feats/grapple-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Trench Warrior",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Return Fire",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/return-fire-feat-normalization-hooks.js",
+    "scripts/engine/feats/return-fire-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Halt",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "target.is-prone"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unknown-regions-combat-feat-normalization-hooks.js",
+    "scripts/engine/feats/unknown-regions-weapon-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Great Cleave",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/core-combat-reaction-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Steadying Position",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex",
+    "target.is-prone"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/mobility-positioning-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Frightening Cleave",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/core-combat-reaction-normalization-hooks.js",
+    "scripts/engine/feats/core-combat-reaction-runtime-patches.js",
+    "scripts/engine/feats/unknown-regions-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Opportunistic Trickery",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Power Blast",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/features/combat-feature-classifier.js",
+    "scripts/engine/combat/features/combat-feature-handlers.js",
+    "scripts/engine/feats/combat-mobility-power-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Sniper Shot",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Mighty Throw",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/ranged-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Erratic Target",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/droid-combat-action-adapter.js",
+    "scripts/engine/combat/features/combat-feature-trigger-service.js",
+    "scripts/engine/feats/droid-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Force Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/force-point-feat-rules.js"
+   ]
+  },
+  {
+   "feat": "Slammer",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-melee"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/unarmed-attack-helper.js",
+    "scripts/engine/feats/droid-combat-feat-normalization-hooks.js",
+    "scripts/engine/feats/grapple-feat-actions.js",
+    "scripts/engine/feats/grapple-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Devastating Bellow",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Vitality Surge",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "RULE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/meta-resource-feat-resolver.js",
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Heavy Hitter",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unknown-regions-combat-feat-normalization-hooks.js",
+    "scripts/engine/feats/unknown-regions-weapon-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Rapport",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Fight Through Pain",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js",
+    "scripts/engine/feats/meta-resource-feat-resolver.js"
+   ]
+  },
+  {
+   "feat": "Resilient Strength",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Expert Briber",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Superior Tech",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Logic Upgrade: Tactician",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Trip",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/combat/systems/grappling-system.js",
+    "scripts/engine/combat/grapple-state-engine.js",
+    "scripts/engine/feats/grapple-feat-normalization-hooks.js",
+    "scripts/engine/feats/grapple-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Savage Attack",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/weapon-armor-rider-normalization-hooks.js",
+    "scripts/engine/feats/weapon-armor-rider-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Lasting Influence",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Droidcraft",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "K'thri Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unarmed-style-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Teräs Käsi Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Instinctive Defense",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "RESOURCE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unknown-regions-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Rebel Military Training",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/rebellion-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Attack Combo (Ranged)",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit",
+    "attack.with-ranged"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/damage-threshold-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Mission Specialist",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Force of Personality",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Improved Opportunistic Trickery",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Regenerative Healing",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/meta-resource-feat-resolver.js",
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js",
+    "scripts/engine/feats/second-wind-rider-runtime-patches.js"
+   ]
+  },
+  {
+   "feat": "Pin",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Withdrawal Strike",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/remaining-weapon-armor-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Burst of Speed",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "turn.once-per-round"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Acrobatic Dodge",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.with-melee"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/unknown-regions-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Wary Defender",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.fortitude",
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/defense-avoidance-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Indomitable Personality",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.will"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/galaxy-intrigue-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Bowcaster Marksman",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Brilliant Defense",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "defense.reflex"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Weapon Proficiency",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/combat/combined-feat-action-resolver.js"
+   ]
+  },
+  {
+   "feat": "Follow Through",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/rebellion-combat-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Strafe",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "movement.while-moving"
+   ],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/area-explosives-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Unstoppable Combatant",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "RULE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/second-wind-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Bantha Rush",
+   "pack": "feats.db",
+   "itemType": "feat",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/engine/feats/core-attack-option-action-economy.js",
+    "scripts/engine/feats/core-attack-option-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Force Warning",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Insight of the Force",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Immovable",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "ACTION",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Mobile Combatant",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "ACTION",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Exposing Strike",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "ACTION",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Share Force Secret",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Share Talent",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Sense Deception",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Transfer Power",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Apprentice Boon",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Acrobatic Recovery",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "ACTION",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Impart Knowledge",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Scholarly Knowledge",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Deflect",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": [
+    "scripts/combat/rolls/attacks.js",
+    "scripts/engine/combat/action/action-economy-persistence.js",
+    "scripts/engine/combat/damage-type-rules.js",
+    "scripts/engine/combat/reactions/reaction-engine.js",
+    "scripts/engine/combat/reactions/reaction-registry.js",
+    "scripts/engine/feats/attack-negation-feat-normalization-hooks.js"
+   ]
+  },
+  {
+   "feat": "Close Maneuvering",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "ACTION",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "movement.while-moving"
+   ],
+   "enabled": true,
+   "class": "SKIPPED_UNEVALUATED_PREDICATE",
+   "reason": "predicate(s) movement.while-moving not evaluated by modifierAppliesToWeaponRoll (default: false); no change",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Share Force Technique",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Precision",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Force Revive",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Cortosis Gauntlet Block",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Quick Modification",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Improved Quick Draw (lightsabers)",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Riposte",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Call Weapon",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Perfect Attunement",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Improved Battle Meditation",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "ACTION",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Shoto Focus",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Mobile Attack (lightsabers)",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "ACTIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Guardian Strike",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 0,
+   "predicates": [],
+   "enabled": false,
+   "class": "SKIPPED_DISABLED",
+   "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
+   "runtimeHandlers": []
+  },
+  {
+   "feat": "Forceful Warrior",
+   "pack": "talents.db",
+   "itemType": "talent",
+   "modifierIndex": 0,
+   "executionModel": "PASSIVE",
+   "subType": "STATE",
+   "target": "attack",
+   "type": "untyped",
+   "value": 2,
+   "predicates": [
+    "attack.when-hit"
+   ],
+   "enabled": true,
+   "class": "SKIPPED_UNEVALUATED_PREDICATE",
+   "reason": "predicate(s) attack.when-hit not evaluated by modifierAppliesToWeaponRoll (default: false); no change",
+   "runtimeHandlers": []
+  }
+ ]
+}

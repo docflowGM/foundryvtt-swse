@@ -11,7 +11,10 @@ import {
 } from '../scripts/engine/combat/class-master-saboteur-reroll.js';
 import {ActionEngine} from '../scripts/engine/combat/action/action-engine-v2.js';
 
-const source=fs.readFileSync(new URL('../scripts/skills/skill-uses.js',import.meta.url),'utf8');
+// Skill Engine cutover stage 6: the unimported scripts/skills/skill-uses.js these tests used to read is retired (every application is accounted
+// for in docs/audits/skill-engine-skill-data-ledger.md). The production contracts are asserted on the live dispatcher and the RollCore check.
+const source=fs.readFileSync(new URL('../scripts/utils/skill-use-filter.js',import.meta.url),'utf8');
+const rollSource=fs.readFileSync(new URL('../scripts/rolls/skills.js',import.meta.url),'utf8');
 const owner=level=>({
   name:'Saboteur test actor',
   items:[{id:'class',type:'class',name:'Saboteur',system:{level}}],
@@ -116,38 +119,34 @@ test('real V2 ActionEngine permits the two swift payments through ordinary conve
 test('Master Saboteur applies to explosives; Quick Sabotage does not',()=>{
   const a=owner(10);
   assert.equal(canMasterSaboteurReroll(a,'handle-explosives'),true);
-  const skillUses=source.slice(source.indexOf('  static async handleExplosives('),source.indexOf('  /**\n   * JURY-RIG'));
-  assert.match(skillUses,/application:'handle-explosives'/);
-  assert.match(skillUses,/const roll=masterSaboteurRoll\.roll/);
-  assert.match(skillUses,/const failureMargin = dc - checkResult/);
-  assert.doesNotMatch(skillUses,/executeQuickSabotage|planQuickSabotage|ActionEconomyConsumption\.spend/);
-  assert.match(skillUses,/Action: Full-Round Action/);
+  assert.equal(fs.existsSync(new URL('../scripts/skills/skill-uses.js',import.meta.url)),false,'legacy skill-uses.js retired');
+  // Master Saboteur keys off the identified application in the one RollCore check (handle-explosives included) ...
+  assert.match(rollSource,/canMasterSaboteurReroll\(actor, saboteurUse\.application\)/);
+  assert.match(rollSource,/baseDice: masterSaboteurDice \? '2d20kh1' : '1d20'/);
+  // ... while Quick Sabotage is planned only for disable-device.
+  assert.match(source,/saboteurApplication\?\.application === 'disable-device'\s*\?\s*planQuickSabotage/);
 });
 
 test('production Disable Device cost and reroll live in one callback with auditable order',()=>{
-  const start=source.indexOf('  static async disableDevice(');
-  const end=source.indexOf('  static async handleExplosives(',start);
+  const start=source.indexOf('static async rollSkillUseApplication(');
+  const end=source.indexOf('static async _dispatchRestoreShieldRating(',start);
   assert.ok(start>=0&&end>start);
   const code=source.slice(start,end);
   for(const fragment of [
-    'const quickSabotage=planQuickSabotage(actor,complexity);',
-    "const performCheck=async()=>{",
-    "application:'disable-device'",
-    "const roll=masterSaboteurRoll.roll;",
-    "const masterSaboteur=masterSaboteurRerollSummary(masterSaboteurRoll);",
-    "const checkResult = roll.total + mechanicsBonus;",
-    'const springsOrFails = (dc - checkResult) >= 5;',
-    "action: quickSabotage.actionLabel,",
-    "masterSaboteur,",
-    "spend:(owner,type,meta)=>ActionEconomyConsumption.spend(owner,type,meta)",
-    "perform:performCheck",
+    'planQuickSabotage(actor, saboteurApplication.complexity)',
+    'const perform = async () => {',
+    'const roll = await rollSkillCheck(actor, skillKey, {',
+    "actionType: quickSabotage?.quick ? 'swift'",
+    'return executeQuickSabotage({',
+    'spend: (owner, type, metadata) => ActionEconomyConsumption.spend(owner, type, metadata),',
+    'perform,',
   ])assert.ok(code.includes(fragment),'Missing production convergence: '+fragment);
-  assert.ok(code.indexOf('perform:performCheck')>code.indexOf('const performCheck=async()=>{'));
+  assert.ok(code.indexOf('return executeQuickSabotage({')>code.indexOf('const perform = async () => {'));
   // The callback is handed to the cost owner, not invoked before spending.
-  assert.doesNotMatch(code,/await performCheck\(\)/);
-  assert.ok(code.includes('if(!quickSabotage.quick)return performCheck();'));
-  assert.match(code,/Master Saboteur d20: \$\{masterSaboteur\.original\}/);
-  assert.match(code,/Required: \$\{usesImprovisedTools \? 'Improvised Tools \(Quick Sabotage\)' : 'Security Kit'\}/);
+  assert.ok(code.indexOf('return perform();')>code.indexOf('return executeQuickSabotage({'),'perform runs directly only when not quick');
+  assert.match(code,/if \(quickSabotage\?\.quick\) \{\s*return executeQuickSabotage/);
+  // Master Saboteur is part of the same RollCore check (one d20 expression), never a second roller.
+  assert.match(rollSource,/masterSaboteur: masterSaboteurEvidence/);
 });
 
 test('both source-branch regression test suites remain available in combined branch',()=>{

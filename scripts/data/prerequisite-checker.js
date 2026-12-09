@@ -365,17 +365,6 @@ export class PrerequisiteChecker {
     }
 
     /**
-     * Get the effective total for a skill, checking all component keys when consolidated.
-     */
-    static _actorSkillTotal(actor, skillKey) {
-        if (skillKey === 'athletics') {
-            const vals = this._ATHLETICS_COMPONENTS.map(k => Number(actor.system?.skills?.[k]?.total ?? 0));
-            return Math.max(...vals, Number(actor.system?.skills?.athletics?.total ?? 0));
-        }
-        return Number(actor.system?.skills?.[skillKey]?.total ?? actor.system?.skills?.[skillKey]?.value ?? 0);
-    }
-
-    /**
      * Get effective skill ranks, checking all component keys when consolidated.
      */
     static _actorSkillRanks(actor, skillKey) {

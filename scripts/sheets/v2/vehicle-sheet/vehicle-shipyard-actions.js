@@ -22,7 +22,7 @@ const REASON_TEXT = {
   EP_EXCEEDED: 'Not enough unused emplacement points.',
   INSTALLATION_IN_PROGRESS: 'Another installation action is in progress on this vehicle.',
   STORE_CONTAINS_UNVERIFIED_ENTRIES: 'The installation records failed verification; new work is blocked.',
-  MECHANICS_BONUS_UNKNOWN: 'No Mechanics skill total is available for the installing character.',
+  SKILL_CHECK_NOT_COMPLETED: 'The Mechanics check was not completed (no installing character, or the check was cancelled or not allowed).',
   TRANSACTION_FAILED: 'The transaction failed; nothing was charged.',
   WEAPON_MOUNT_UNCERTIFIED: 'A weapon needs a mount certified by the GM (mount, firing arc, operator and reason).',
   WEAPON_MOUNT_ARC_INVALID: 'That firing arc is not valid.',

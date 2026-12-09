@@ -121,86 +121,83 @@ export class ModifierUtils {
   static resolveStacking(modifiers) {
     if (!Array.isArray(modifiers) || modifiers.length === 0) return [];
 
-    // Step 1: Filter to enabled only
-    const enabled = modifiers.filter(m => m && m.enabled === true);
+    // Step 1: enabled only, then drop duplicate application of one contribution (identity, not a stacking rule)
+    const enabled = this.dedupeContributions(modifiers.filter(m => m && m.enabled === true));
     if (enabled.length === 0) return [];
 
     // Step 2: Group by type
     const byType = this.groupByType(enabled);
-
     const resolved = [];
+    const best = (mods) => mods.reduce((a, m) => (Number(m.value) > Number(a.value) ? m : a));
 
-    // Step 3: Apply stacking rules per type
+    // Step 3: Apply stacking rules per type (SWSE Core p.241). Selection is by signed value, never by magnitude.
     for (const [type, modsOfType] of byType.entries()) {
       if (modsOfType.length === 0) continue;
-
       const rule = STACKING_RULES[type] || 'stack';
 
       switch (rule) {
+        case 'highestOnly':
+          resolved.push(best(modsOfType));
+          break;
+
+        case 'lowestOnly':
+          // Restriction caps: the lowest cap is the most restrictive.
+          resolved.push(modsOfType.reduce((a, m) => (Number(m.value) < Number(a.value) ? m : a)));
+          break;
+
+        case 'stackUnlessSameCircumstance': {
+          // Different circumstances stack; one circumstance credited more than once counts once (best value).
+          // A modifier without a circumstance identity is its own circumstance; grouping by sourceId is not the rule.
+          const byCircumstance = new Map();
+          for (const m of modsOfType) {
+            const key = m.circumstance ? `c:${m.circumstance}` : `u:${this.contributionKey(m) ?? m.id}`;
+            if (!byCircumstance.has(key)) byCircumstance.set(key, []);
+            byCircumstance.get(key).push(m);
+          }
+          for (const group of byCircumstance.values()) resolved.push(best(group));
+          break;
+        }
+
         case 'stack':
-          // Untyped and dodge: all stack
-          resolved.push(...modsOfType);
-          break;
-
-        case 'highestOnly': {
-          // Competence, enhancement, morale, insight, armor, and equipment: only highest applies
-          let highest = modsOfType[0];
-          for (const mod of modsOfType) {
-            if (Math.abs(mod.value) > Math.abs(highest.value)) {
-              highest = mod;
-            }
-          }
-          resolved.push(highest);
-          break;
-        }
-
-        case 'lowestOnly': {
-          // Restriction caps are positive limits; the lowest cap is the most restrictive.
-          let lowest = modsOfType[0];
-          for (const mod of modsOfType) {
-            if (Number(mod.value) < Number(lowest.value)) {
-              lowest = mod;
-            }
-          }
-          resolved.push(lowest);
-          break;
-        }
-
-        case 'stackUnlessSameSource': {
-          // Circumstance, penalty: stack unless same sourceId
-          const bySource = this.groupBySource(modsOfType);
-
-          for (const [sourceId, modsFromSource] of bySource.entries()) {
-            if (modsFromSource.length === 1) {
-              // Single modifier from this source: take it
-              resolved.push(modsFromSource[0]);
-            } else {
-              // Multiple from same source: take highest
-              let highest = modsFromSource[0];
-              for (const mod of modsFromSource) {
-                if (Math.abs(mod.value) > Math.abs(highest.value)) {
-                  highest = mod;
-                }
-              }
-              resolved.push(highest);
-            }
-          }
-          break;
-        }
-
         case 'meta':
-          // Meta-modifiers (dexterity loss) handled specially
-          // For now, include them
-          resolved.push(...modsOfType);
-          break;
-
         default:
-          // Unknown rule: default to stack
           resolved.push(...modsOfType);
       }
     }
 
     return resolved;
+  }
+
+  /**
+   * Contribution identity: sourceId + ruleId + target + application + instance. Null without a ruleId (never merged).
+   * Display names never take part.
+   * @param {Modifier} m
+   * @returns {string|null}
+   */
+  static contributionKey(m) {
+    if (!m || !m.ruleId) return null;
+    return [m.sourceId ?? '', m.ruleId, m.target ?? '', m.application ?? '', m.instance ?? ''].join('\u0000');
+  }
+
+  /**
+   * Remove duplicate application of one contribution (same contributionKey). The first occurrence is kept; a duplicate with a
+   * different value or type is a producer defect and is reported, not silently summed.
+   * @param {Modifier[]} modifiers
+   * @returns {Modifier[]}
+   */
+  static dedupeContributions(modifiers) {
+    const seen = new Map();
+    const out = [];
+    for (const m of modifiers) {
+      const key = this.contributionKey(m);
+      if (key === null) { out.push(m); continue; }
+      const prior = seen.get(key);
+      if (!prior) { seen.set(key, m); out.push(m); continue; }
+      if (prior.value !== m.value || prior.type !== m.type) {
+        console.warn('[ModifierUtils] conflicting modifiers share one contribution identity; first kept', { kept: prior.id, dropped: m.id, key });
+      }
+    }
+    return out;
   }
 
   /**

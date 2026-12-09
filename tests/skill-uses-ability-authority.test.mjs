@@ -25,23 +25,12 @@ import { readFile } from 'node:fs/promises';
 // tests/skill-roll-dialog-base-authority.test.mjs for similarly heavy
 // production files).
 
-const source = await readFile(new URL('../scripts/skills/skill-uses.js', import.meta.url), 'utf8');
+// Skill Engine cutover stage 6: scripts/skills/skill-uses.js was never imported at runtime and is retired. Its six call sites left with it;
+// every application it implemented is accounted for in docs/audits/skill-engine-skill-data-ledger.md (pack record, virtual use, or gap).
+// This guard now holds the retirement: the module must not come back as a second, unreviewed skill-application implementation.
+import { existsSync } from 'node:fs';
+assert.equal(existsSync(new URL('../scripts/skills/skill-uses.js', import.meta.url)), false, 'skill-uses.js stays retired');
+const index = await readFile(new URL('../index.js', import.meta.url), 'utf8');
+assert.doesNotMatch(index, /skills\/skill-uses\.js/, 'index.js must not import the retired module');
 
-assert.doesNotMatch(
-  source,
-  /\.system\.abilities\?\.(con|int)\?\./,
-  'skill-uses.js must not read actor/target.system.abilities directly for con/int'
-);
-
-assert.match(
-  source,
-  /import \{ SchemaAdapters \} from "\/systems\/foundryvtt-swse\/scripts\/utils\/schema-adapters\.js";/,
-  'skill-uses.js must import SchemaAdapters'
-);
-
-const getAbilityModCalls = (source.match(/SchemaAdapters\.getAbilityMod\(/g) || []).length;
-const getAbilityScoreCalls = (source.match(/SchemaAdapters\.getAbilityScore\(/g) || []).length;
-assert.equal(getAbilityModCalls, 3, 'expected the three .mod sites (target Int, actor Con x2) to route through SchemaAdapters.getAbilityMod()');
-assert.equal(getAbilityScoreCalls, 3, 'expected the three .total/score sites (actor Con) to route through SchemaAdapters.getAbilityScore()');
-
-console.log('skill-uses.js ability-authority source-contract guard passed.');
+console.log('skill-uses.js retirement guard passed.');

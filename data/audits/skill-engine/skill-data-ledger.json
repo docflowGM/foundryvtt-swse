@@ -1,0 +1,5442 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/skill-engine/skill-data-ledger.mjs",
+  "totals": {
+    "skills": 25,
+    "skillUseSourceEntries": 147,
+    "packRecords": 145,
+    "sourceOnly": 2,
+    "fixedDc": 65,
+    "tableDc": 80,
+    "trainedOnly": 50,
+    "unreachable": 3,
+    "auditCorrected": 13,
+    "auditRecorded": 6,
+    "virtualUses": 17,
+    "gaps": 14,
+    "gapsByCategory": {
+      "EXECUTABLE_BLOCKED_SOURCE": 10,
+      "EXECUTABLE_BLOCKED_ENGINE": 1,
+      "SKILL_MODIFIER": 2,
+      "DOMAIN_WORKFLOW": 1
+    },
+    "classAccessDisagreements": [],
+    "legacyMethods": 68,
+    "legacyResolved": 68,
+    "legacyByKind": {
+      "pack": 52,
+      "gap": 10,
+      "virtual": 4,
+      "unverified": 2
+    }
+  },
+  "skills": [
+    {
+      "key": "acrobatics",
+      "ability": "dex",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Scoundrel"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Scoundrel"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 12,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "climb",
+      "ability": "str",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 8,
+      "virtualUses": 0,
+      "gaps": [
+        "Extreme Conditions (situational modifier)"
+      ]
+    },
+    {
+      "key": "deception",
+      "ability": "cha",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Noble",
+          "Scoundrel"
+        ],
+        "classesDb": [
+          "Noble",
+          "Scoundrel"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 10,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "endurance",
+      "ability": "con",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 7,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "gatherInformation",
+      "ability": "cha",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Noble",
+          "Scoundrel"
+        ],
+        "classesDb": [
+          "Noble",
+          "Scoundrel"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 6,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "initiative",
+      "ability": "dex",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 3,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "jump",
+      "ability": "str",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 2,
+      "virtualUses": 0,
+      "gaps": [
+        "Jump Down"
+      ]
+    },
+    {
+      "key": "knowledgeBureaucracy",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 2,
+      "gaps": []
+    },
+    {
+      "key": "knowledgeGalacticLore",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 2,
+      "gaps": []
+    },
+    {
+      "key": "knowledgeLifeSciences",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 2,
+      "gaps": []
+    },
+    {
+      "key": "knowledgePhysicalSciences",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 2,
+      "gaps": []
+    },
+    {
+      "key": "knowledgeSocialSciences",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 2,
+      "gaps": []
+    },
+    {
+      "key": "knowledgeTactics",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 4,
+      "gaps": []
+    },
+    {
+      "key": "knowledgeTechnology",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 0,
+      "virtualUses": 2,
+      "gaps": []
+    },
+    {
+      "key": "mechanics",
+      "ability": "int",
+      "untrained": false,
+      "untrainedAidAnother": true,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 18,
+      "virtualUses": 1,
+      "gaps": [
+        "Booby Trap"
+      ]
+    },
+    {
+      "key": "perception",
+      "ability": "wis",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 9,
+      "virtualUses": 0,
+      "gaps": [
+        "Quick Search"
+      ]
+    },
+    {
+      "key": "persuasion",
+      "ability": "cha",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Noble",
+          "Scoundrel"
+        ],
+        "classesDb": [
+          "Noble",
+          "Scoundrel"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 5,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "pilot",
+      "ability": "dex",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Jedi",
+          "Noble",
+          "Scoundrel",
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 4,
+      "virtualUses": 0,
+      "gaps": [
+        "Fly Casual"
+      ]
+    },
+    {
+      "key": "ride",
+      "ability": "dex",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Noble",
+          "Scout"
+        ],
+        "classesDb": [
+          "Noble",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 1,
+      "virtualUses": 0,
+      "gaps": [
+        "Guide with Knees",
+        "Stay in Saddle",
+        "Use Mount as Cover",
+        "Soft Fall",
+        "Leap",
+        "Control Mount in Battle"
+      ]
+    },
+    {
+      "key": "stealth",
+      "ability": "dex",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Scoundrel",
+          "Scout"
+        ],
+        "classesDb": [
+          "Scoundrel",
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 8,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "survival",
+      "ability": "wis",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Scout"
+        ],
+        "classesDb": [
+          "Scout"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 4,
+      "virtualUses": 0,
+      "gaps": [
+        "Know Direction",
+        "Extended Survival"
+      ]
+    },
+    {
+      "key": "swim",
+      "ability": "str",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": true,
+      "classAccess": {
+        "table42": [
+          "Scout",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Scout",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 1,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "treatInjury",
+      "ability": "wis",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Noble",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Noble",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 8,
+      "virtualUses": 0,
+      "gaps": []
+    },
+    {
+      "key": "useComputer",
+      "ability": "int",
+      "untrained": true,
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Noble",
+          "Scoundrel",
+          "Soldier"
+        ],
+        "classesDb": [
+          "Noble",
+          "Scoundrel",
+          "Soldier"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 20,
+      "virtualUses": 0,
+      "gaps": [
+        "Use Sensors"
+      ]
+    },
+    {
+      "key": "useTheForce",
+      "ability": "cha",
+      "untrained": "feat-gated",
+      "untrainedAidAnother": false,
+      "armorCheckPenalty": false,
+      "classAccess": {
+        "table42": [
+          "Jedi"
+        ],
+        "classesDb": [
+          "Jedi"
+        ],
+        "agrees": true,
+        "missing": [],
+        "extra": []
+      },
+      "skillUses": 16,
+      "virtualUses": 0,
+      "gaps": []
+    }
+  ],
+  "skillUses": [
+    {
+      "id": "0143ad0e19d24f79",
+      "application": "Low or High Gravity Environments (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "as action causing penalty",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "01dde9b124374d12",
+      "application": "Disable Device — Simple",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; Quick Sabotage action economy via the shared planner",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "025b15d9808f404a",
+      "application": "Disable Device — Complex",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; Quick Sabotage action economy via the shared planner",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "033de5f64933492a",
+      "application": "Modify droid — locomotion",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 day",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "050cf1d79fb842e6",
+      "application": "Breath Control (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "maintained",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "0b156458ded048a8",
+      "application": "Catch self when falling",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "immediate",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "wall DC + 20"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-153"
+        ],
+        "status": "recorded",
+        "note": "Printed DC is surface DC +10 or +20 by case; the record states +20 only."
+      }
+    },
+    {
+      "id": "0fabea7f99c6471b",
+      "application": "Telepathy — Same Region/Quadrant (Use the Force)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "108de38a75354221",
+      "application": "Telepathy — Different Region/Quadrant (Use the Force)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 30
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "115f8a91c3ba4686",
+      "application": "Initiative (take 10 when appropriate)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "initiative",
+      "skillLabel": "Initiative",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "initiative roll",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "N/A"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "12229dc9b0184903",
+      "application": "Sense Force — Detect Yuuzhan Vong (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "135dd3569b934413",
+      "application": "Create defensive position (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "survival",
+      "skillLabel": "Survival",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "10 minutes",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-029"
+        ],
+        "status": "corrected",
+        "note": "Stealth -> Survival, trained-only (Clone Wars Campaign Guide p.28)."
+      }
+    },
+    {
+      "id": "14863d7758554504",
+      "application": "Revivify (trained, medkit, within 1 round of death)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "trained-only",
+      "requirements": [
+        "as named: trained, medkit, within 1 round of death"
+      ],
+      "timing": "full-round",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "1a2f09f4118e464c",
+      "application": "Ignore Thirst",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "daily after 3× CON score hours",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (first day, +2 per day thereafter)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "1a8648e519764c79",
+      "application": "Sense Surroundings — Yuuzhan Vong (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "swift action",
+      "dc": {
+        "mode": "fixed",
+        "value": 30
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "1b09fcd260f049f2",
+      "application": "Deceptive Appearance (disguise)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "Simple 1 min / Moderate 10 min / Difficult 1 hr / Incredible 1 day / Outrageous 2 weeks",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed by Perception"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "1b38eb4ce1134d39",
+      "application": "Refit antiquated vehicle/weapon",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "days to months by size",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "GM/Mechanics"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "1f5c31ab6c384f1b",
+      "application": "Dogfight (standard)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "pilot",
+      "skillLabel": "Pilot",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed Pilot vs Pilot with -5 penalty"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "21b8ed99bf4046f1",
+      "application": "First Aid (requires medpac)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "as named: requires medpac"
+      ],
+      "timing": "full-round",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "22cb3a66f71449d1",
+      "application": "Place Other in Force Trance (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "25b5ad989f3d4926",
+      "application": "Tumble (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "part of move action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "28d1257260a8479c",
+      "application": "Drop (plant small item quickly)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "swift/standard depending",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "S&V 20 example"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "2b1c243395004342",
+      "application": "Reduce Falling Damage (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "reaction when falling",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "15 (regular falls or falling objects) / 20 (guide descent from great distances)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-026"
+        ],
+        "status": "corrected",
+        "note": "Climb -> Acrobatics (Core p.63)."
+      }
+    },
+    {
+      "id": "2d5304d76a6b4634",
+      "application": "Long-Range Spotter (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "as part of ally's attack",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "2f56982a4e6e480c",
+      "application": "Sense Force — Disturbances (Use the Force, Trained Only, Automatic)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "full-round to determine distance/direction",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "302b949d5ca44df2",
+      "application": "Copy/reprogram code cylinder or access card",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "10 minutes",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "20/30/35 (admin/encrypted military/encrypted Imperial)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "3595fdd24aca4b4a",
+      "application": "Regulate power (vehicle)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "3 swift actions",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "365c06a0646f4ee6",
+      "application": "Disable Device — Tricky",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; Quick Sabotage action economy via the shared planner",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "3cfb6f8fa64642ab",
+      "application": "Snipe (from hiding, standard+move)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard + move",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Must have been hidden; Stealth move action at -10"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "3f28f2c0832a41a0",
+      "application": "Climb rope with bracing or knotted rope",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "advance on success",
+      "dc": {
+        "mode": "fixed",
+        "value": 5
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "40d3cef8b9d24639",
+      "application": "Recharge shields (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "3 swift actions",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [
+        "restores 5 shield rating"
+      ],
+      "owningDomain": "shields: ActorEngine.rechargeShields via SkillUseFilter dispatch",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "aba9c6329f20406a",
+      "application": "Restore Shields (Droid)",
+      "source": {
+        "sourcebook": "Saga Edition Core Rulebook",
+        "page": 197,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "roller is a droid",
+        "shield generator installed"
+      ],
+      "timing": "3 swift actions",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [
+        "restores 5 shield rating"
+      ],
+      "owningDomain": "shields: ActorEngine.rechargeShields via SkillUseFilter dispatch",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "40d882660ae54a87",
+      "application": "Conceal item on self (standard)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "size-based: item 1 size smaller = -5, 2 sizes smaller = +0, etc."
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "44445c41c2d24eeb",
+      "application": "Perform Surgery (trained, surgery kit, 1 hour)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "trained-only",
+      "requirements": [
+        "as named: trained, surgery kit, 1 hour"
+      ],
+      "timing": "1 hour",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "44f65d6310a6485f",
+      "application": "Identify item function",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "gatherInformation",
+      "skillLabel": "Gather Information",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "variable",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-037"
+        ],
+        "status": "corrected",
+        "note": "Generic Knowledge -> Gather Information (Scum and Villainy p.20)."
+      }
+    },
+    {
+      "id": "4546c09c5ca04d0a",
+      "application": "Escape Bonds",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "Standard (Grapple) / Full-Round (Net or tight space) / 1 minute (ropes/cuffs/manacles)",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Ropes: opponent's DEX check +10 / Net: 15 / Binder Cuffs: 25 / Grapple: opponent's Grapple check / Tight space: 20"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "4ab0235afaf9416d",
+      "application": "Cross Difficult Terrain (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "part of movement",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-027"
+        ],
+        "status": "corrected",
+        "note": "Survival -> Acrobatics (Core p.63)."
+      }
+    },
+    {
+      "id": "4bb485dd34390008",
+      "application": "Detect Hyperspace Travel",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "reaction",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "4e32cb220ab94aa3",
+      "application": "Access information — Secret (helpful computer)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 day (8 hours)",
+      "dc": {
+        "mode": "fixed",
+        "value": 30
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "4f195245f32949ee",
+      "application": "Eavesdrop",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (normal) / 15 (noisy areas) / 25 (loud areas like droid factory)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "4fe1e2efcc174b5b",
+      "application": "Force Trance (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "full-round action to enter; swift action to exit",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "522ca22b020f492b",
+      "application": "Bribery (officials)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "persuasion",
+      "skillLabel": "Persuasion",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "variable",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10/20/30 with risk modifiers"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "525e10a8d50544a9",
+      "application": "Increase vehicle speed (trained, swift)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "pilot",
+      "skillLabel": "Pilot",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "swift",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 prohibited (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-145",
+          "P0-154"
+        ],
+        "status": "corrected",
+        "note": "trainedOnly true. The errata free-action variant during all-out movement is not represented (table resolves it)."
+      }
+    },
+    {
+      "id": "54cc43b847d04d8b",
+      "application": "Disable or erase program (requires helpful attitude)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "as named: requires helpful attitude"
+      ],
+      "timing": "10 minutes",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5588434ff0b442c0",
+      "application": "Shut down unwilling droid (while grabbed)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard while grabbed",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Mechanics vs droid's Will"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "568ce4c0d78a49d3",
+      "application": "Fall Prone (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "free action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5a795525d62c4bc2",
+      "application": "Modify droid — appendage/accessory",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 hour or 10 mins",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "20/15 Mechanics"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5b5e539200aa4fd7",
+      "application": "Avoid collision (reaction)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "pilot",
+      "skillLabel": "Pilot",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "reaction",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5ce16b1b5d814282",
+      "application": "Sense Surroundings (Use the Force)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "swift action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5d62a312c9c44308",
+      "application": "Ignore Hunger",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "daily after CON modifier days",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (first day, +2 per day thereafter)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5ea0dcdb16f94311",
+      "application": "Notice Targets",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "reaction to detect / standard action to actively search",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Opposed by Stealth (if hiding) or target size (-15 Colossal to 25 Fine); -5 per 10 squares distance (character scale) or -5 per square (starship scale); -5 concealment/-10 total concealment"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5f28867060ea4e5a",
+      "application": "Search Area",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "15 (standard 1 square/cubic meter) / 5 with -10 penalty (quick 5 square/cubic meter survey)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "5faea650d93f4533",
+      "application": "To leave no trace of tampering",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "additional",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "+5 to disable DC"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "64dbf45e28df49d1",
+      "application": "Swim/Tread Water",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "swim",
+      "skillLabel": "Swim",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "per hour of swimming/treading water",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "15 (swimming) / 10 (treading water) (+2 per consecutive hour)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-150"
+        ],
+        "status": "recorded",
+        "note": "Conflates hourly Endurance DC 15 exhaustion with Swim movement DCs; splitting needs authored values for both records."
+      }
+    },
+    {
+      "id": "68caf80f84624fe9",
+      "application": "Basic survival (24h)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "survival",
+      "skillLabel": "Survival",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 check = 24h",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "694401d691eb4464",
+      "application": "Surface with handholds/footholds",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "advance on success",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "6a842a2e5e814166",
+      "application": "Search Character",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Opposed by Stealth (+10 bonus if physically touching willing/pinned/helpless target)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "6bb074a7ee4b44e8",
+      "application": "Access information — Specific",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "10 minutes",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "6d0b05dd04aa428f",
+      "application": "Access information — General",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 minute (10 rounds)",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "6dc191dbb4664ce6",
+      "application": "Forced March",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "per hour after 8 hours of walking",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (+2 per hour after the first)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "6ebfcd2c0ea66eb1",
+      "application": "Handle Explosives / Set Detonator",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "DC 10 or chosen disarm DC - 5"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "6f7c7f7d435f42c7",
+      "application": "Pick pocket (standard)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed: target Perception +5"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "70699a91dca34a14",
+      "application": "Search Your Feelings (Use the Force)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "73edbb8fcd04457a",
+      "application": "Quick Intel (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "gatherInformation",
+      "skillLabel": "Gather Information",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "halves Gather Info time",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "trained use"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "75f9eb01abab193e",
+      "application": "Find Remote Activation Code",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "varies",
+      "dc": {
+        "mode": "fixed",
+        "value": 30
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "77a3e15bc52449e9",
+      "application": "Jump long (DC formula)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "jump",
+      "skillLabel": "Jump",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "part of movement",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "distance_meters × 3 (double without run-up)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-147"
+        ],
+        "status": "recorded",
+        "note": "DC depends on distance and run-up; no fixed DC is sent to the check."
+      }
+    },
+    {
+      "id": "7da7b490c8b7182f",
+      "application": "Issue Routine Command",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed when commands conflict"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "80ae9e15cc8c4c46",
+      "application": "Move Light Object — Catch Thrown Weapon (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "reaction (readied action)",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "equals attack roll of thrown weapon"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "80cd697dc9a048d6",
+      "application": "Run",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round action; CON score rounds without check",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (+1 per round after CON score rounds)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "8412bc49513b455b",
+      "application": "Climb slope/knotted rope (easy)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "advance on success",
+      "dc": {
+        "mode": "fixed",
+        "value": 0
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "851c96f9572e4e26",
+      "application": "Intimidate to coerce (full-round)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "persuasion",
+      "skillLabel": "Persuasion",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed Will or GM-set"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "890e8e8a796b4db9",
+      "application": "Anticipate Enemy Strategy (Knowledge Tactics, trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "knowledge",
+      "skillLabel": "Knowledge",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "move action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "target's Will"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "unreachable bucket (superseded by per-discipline virtual uses)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-015",
+          "P0-030"
+        ],
+        "status": "corrected",
+        "note": "trainedOnly true. Unreachable generic bucket; the Knowledge (Tactics) virtual use is the live authority."
+      }
+    },
+    {
+      "id": "8aa5f1ef71f64395",
+      "application": "Stand up from Prone (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "swift action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "8cde09d62500431b",
+      "application": "Find Black Market Object",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "gatherInformation",
+      "skillLabel": "Gather Information",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1/2/5/10 days",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10/15/20/25 (Licensed/Restricted/Military/Illegal)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "8fde220e490e4058",
+      "application": "Nimble Charge (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "as part of charge",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "25 (Charge through low objects/difficult terrain) / 35 (combined with Cross Difficult Terrain)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "92c1b27713924ab1",
+      "application": "Deceptive Information",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "Simple: 1 standard; Moderate: full-round; Difficult+: 1 min+",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Simple +5, Moderate +0, Difficult -5, Incredible -10, Outrageous -20"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-148"
+        ],
+        "status": "corrected",
+        "note": "The +5 difficulty modifier is no longer stored as DC 5; compared against Will Defense at the table."
+      }
+    },
+    {
+      "id": "943f10a30ede41d6",
+      "application": "Sleight of Hand (palm/perform)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed Perception"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "94594e5ac3934b68",
+      "application": "Knowledge (expert/trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "knowledge",
+      "skillLabel": "Knowledge",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "instant",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "15-25"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "unreachable bucket (superseded by per-discipline virtual uses)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-014",
+          "P0-152"
+        ],
+        "status": "corrected",
+        "note": "trainedOnly true. Source time \"instant\" vs printed swift action is recorded; the record sits in the unreachable generic Knowledge bucket and the per-discipline virtual Expert Knowledge (swift) is the live authority."
+      }
+    },
+    {
+      "id": "970dcb52b1d040ee",
+      "application": "Astrogate (plot hyperspace route)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 minute; DC30 1 hour if no data",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10-30 by data age (applies Use Computer as principal)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "970fc8f0e7544ce9",
+      "application": "Fighting Defensively (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "passive",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "—"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-owned (reference only)",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-028",
+          "P0-139"
+        ],
+        "status": "recorded",
+        "note": "Combat-owned (Core p.152 Fight Defensively); the audit directs not to move it into a skill. Reference only."
+      }
+    },
+    {
+      "id": "9936cc29431e4ae7",
+      "application": "Escape Artist (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "Move (Grapple) / Standard (Net or tight space) / 5 rounds (ropes/cuffs/manacles)",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Base DC +10 to reduce escape time"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "993b1200e3334677",
+      "application": "Cheat (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "as gambling action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed Perception"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "9ae7fb004f876364",
+      "application": "Access/Reprogram Electronic Device",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round action or more",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "by device/security level"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "9f99a0bd0f4b4f49",
+      "application": "Avoid Feint",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "initiative",
+      "skillLabel": "Initiative",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "reaction when opponent attempts feint",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Opposed by opponent's Deception check"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-149"
+        ],
+        "status": "corrected",
+        "note": "Deception -> Initiative (defender rolls Initiative against the Deception result)."
+      }
+    },
+    {
+      "id": "a0c386e9aa154895",
+      "application": "Sense Force — Detect Force-users (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "a2de2a6ef415402b",
+      "application": "Repair droid (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "1 hour",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "a81d7784414242a1",
+      "application": "Telepathy — Same Planet (Use the Force)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "ab737079069145aa",
+      "application": "Gather Information (general)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "gatherInformation",
+      "skillLabel": "Gather Information",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1d6 hours per check",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "ab7b3976aff44e17",
+      "application": "Modify droid — processor",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 day",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "20 Use Computer + 20 Mechanics"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "abe571d205664078",
+      "application": "Balance",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "move action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (8-15 cm wide) / 15 (4-7 cm wide) / 20 (less than 4 cm wide); +5 if slippery/unstable; catch ledge DC 15 on failure"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "ac35450e35e54389",
+      "application": "Access information — Private",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "1 hour",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "adb7c2bc5eb647ea",
+      "application": "Jury-rig (trained, temporary repair)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "aec5258d91f84cc5",
+      "application": "Long-Term Care (8 hours per day max)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "8 hours continuous",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "—"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "b0603b15c28d466b",
+      "application": "Sneak (opposed)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "move or standard to hide",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed by Perception"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "b38c868b613b490a",
+      "application": "Critical Care (multiple medpacs in 24 hours)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "trained-only",
+      "requirements": [
+        "as named: multiple medpacs in 24 hours"
+      ],
+      "timing": "1 minute",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "b71bacd7ffb81571",
+      "application": "Build Object (Requires Tool Kit)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [
+        "as named: Requires Tool Kit"
+      ],
+      "timing": "variable",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "GM-determined"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "b9a1e6711ba545e2",
+      "application": "Move Light Object — Projectile (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "ba5d4b7321064fc8",
+      "application": "Conceal large item (in compartment)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "stealth",
+      "skillLabel": "Stealth",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "variable",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Stealth vs Perception +10 if adjacent"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "bbd0b90ae3544307",
+      "application": "Sense Deception",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "reaction",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Opposed by Deception check result"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "bd9ced6815f46ce0",
+      "application": "Cover Tracks (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "part of access attempt",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "+5 to related access DCs"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "beb43b30aa2c4510",
+      "application": "Improve Access (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "vs computer's Will (attitude modifiers apply)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "bf36ca2e70844205",
+      "application": "Alternate Story (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "variable",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "GM-determined"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "c11d0c7d29084aca",
+      "application": "Start battle while piloting (use Pilot for Initiative)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "pilot",
+      "skillLabel": "Pilot",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "initiative roll",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "use Pilot mod + vehicle size & DEX"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-154"
+        ],
+        "status": "corrected",
+        "note": "Initiative -> Pilot, trained-only (Pilot substitutes for Initiative)."
+      }
+    },
+    {
+      "id": "c70f9417e6e945b5",
+      "application": "Start Battle",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "initiative",
+      "skillLabel": "Initiative",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "at start of combat",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Initiative check (standard); Vehicle size modifier: -10 Colossal to -1 Large"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-151"
+        ],
+        "status": "corrected",
+        "note": "No fixed DC 10: an order-setting roll, not a difficulty check."
+      }
+    },
+    {
+      "id": "c7d4be3521364642",
+      "application": "Innuendo (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "varies",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (simple) to 25 (complex)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "c7d57c3b6d4b4eca",
+      "application": "Track (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "survival",
+      "skillLabel": "Survival",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "per tracking check",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10/20/30 depending on surface"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "ca1f404b35274333",
+      "application": "Move Light Object (Use the Force, Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "trained-only",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "move action",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "ce0e8cd646b24b49",
+      "application": "Analysis (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "gatherInformation",
+      "skillLabel": "Gather Information",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "post-gather",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "commsdeception01",
+      "application": "Hide Communication Device",
+      "source": {
+        "sourcebook": "Galaxy of Intrigue",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "as part of concealing/using device",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "observer/GM adjudicated"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "commsdecrypt01",
+      "application": "Decrypt Scrambled Transmission",
+      "source": {
+        "sourcebook": "Saga Edition Core Rulebook",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "GM-adjudicated action",
+      "dc": {
+        "mode": "fixed",
+        "value": 30
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "commsintercept01",
+      "application": "Intercept Communications",
+      "source": {
+        "sourcebook": "Starships of the Galaxy / Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "commsjam01",
+      "application": "Overcome Communication Jamming",
+      "source": {
+        "sourcebook": "Galaxy at War",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "each minute while transmitting",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed by jammer / Com Scrambler +10"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "d475a9e9eb11458d",
+      "application": "Telepathy — Same System (Use the Force)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useTheForce",
+      "skillLabel": "Use the Force",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "Force Sensitivity (Use the Force access)"
+      ],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "Force: Use the Force check; any power effect stays Force-domain",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "d78dd9b09d9942b7",
+      "application": "Zero-Gravity Environments (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "swift action or no penalty",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "d8748f2eeed641ee",
+      "application": "Knowledge (common)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "knowledge",
+      "skillLabel": "Knowledge",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "instant",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "unreachable bucket (superseded by per-discipline virtual uses)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-152"
+        ],
+        "status": "recorded",
+        "note": "Unreachable generic bucket; each discipline has a virtual Common Knowledge use (DC 10, untrained)."
+      }
+    },
+    {
+      "id": "daa402db3a0f4cf4",
+      "application": "Hold Breath",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "after CON score rounds of holding breath",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (+2 per additional round)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "dbd5dfc6061d4603",
+      "application": "Feint (standard)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed (Deception vs target Initiative)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "dc8f188f05b0432f",
+      "application": "Astrogate — reduce travel time (risk/reward)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "pre-declared",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "add +5 per desired reduction step (Use Computer applied)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e05accd6744045a8",
+      "application": "Listen for Distant/Ambient Noises",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard action",
+      "dc": {
+        "mode": "fixed",
+        "value": 10
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e1dc3349e0b54040",
+      "application": "Uneven surface / narrow handholds",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "advance",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e2fbb4c544f84a45",
+      "application": "Reprogram droid (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "10 minutes",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "droid's Will"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e4aef2550fef473f",
+      "application": "Overhang/ceiling with handholds",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "advance",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e4bc78721366402b",
+      "application": "Sleep in Armor",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "endurance",
+      "skillLabel": "Endurance",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full rest period",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 (Light) / 15 (Medium) / 20 (Heavy)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e83f159eb2154088",
+      "application": "Group Feint (full-round)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed (single Deception roll) ; -5 per extra target"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "combat-adjacent: rolled here, consequence resolved by the combat workflow or the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e91500124cef42d2",
+      "application": "Endure Extreme Temperatures (Requires Field Kit)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "survival",
+      "skillLabel": "Survival",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [
+        "as named: Requires Field Kit"
+      ],
+      "timing": "once per day",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "e995bc90954548c6",
+      "application": "Create a diversion to hide (standard)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard plus move to reach hiding spot",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed by targets' Will"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-149"
+        ],
+        "status": "corrected",
+        "note": "Stealth -> Deception."
+      }
+    },
+    {
+      "id": "eb6f45da27244b01",
+      "application": "Create a diversion to hide item (standard)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "deception",
+      "skillLabel": "Deception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "standard",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed by targets' Will"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-149"
+        ],
+        "status": "corrected",
+        "note": "Stealth -> Deception."
+      }
+    },
+    {
+      "id": "f04eb682d9eb4df4",
+      "application": "Climb at full speed (accelerated)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "+5"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 20 prohibited (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": {
+        "refs": [
+          "P0-153"
+        ],
+        "status": "recorded",
+        "note": "Printed rule is a -5 check penalty; the record says +5 DC (same pass/fail outcome). Shown as text, not applied."
+      }
+    },
+    {
+      "id": "f1349eca0bdc44d0",
+      "application": "Haggle (reduce or add 50% price)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "persuasion",
+      "skillLabel": "Persuasion",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "as interaction",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "GM-determined Persuasion/Haggle table"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "f24d61fcf6ee42df",
+      "application": "Persuasion (change attitude, full-round)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "persuasion",
+      "skillLabel": "Persuasion",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "target Will with attitude modifiers (-10 to +0)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "f373c7b6a0e449dd",
+      "application": "Catch Item (Trained Only)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "acrobatics",
+      "skillLabel": "Acrobatics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "free action after successful Disarm",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "Take 10 and Take 20 prohibited for Acrobatics (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "f4441cadd04c40c8",
+      "application": "Sense Influence",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "full-round action",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "f453451de1f34d88",
+      "application": "Rough natural rock / tree",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "climb",
+      "skillLabel": "Climb",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "advance",
+      "dc": {
+        "mode": "fixed",
+        "value": 15
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "f70ca69fd15a4058",
+      "application": "Repair object (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "1 hour",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "fb21853f7df44eda",
+      "application": "Backtrail (trained)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "varies",
+      "dc": {
+        "mode": "fixed",
+        "value": 25
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "feb2092822834109",
+      "application": "Avoid Surprise",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "perception",
+      "skillLabel": "Perception",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "reaction at start of battle",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Special (GM-determined)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "medical-treat-disease",
+      "application": "Treat Disease (trained, medical kit, 8 hours)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "trained-only",
+      "requirements": [
+        "as named: trained, medical kit, 8 hours"
+      ],
+      "timing": "8 hours",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Disease DC"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "medical-treat-poison",
+      "application": "Treat Poison (trained, medical kit)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "trained-only",
+      "requirements": [
+        "as named: trained, medical kit"
+      ],
+      "timing": "full-round",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Poison DC"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "medical-treat-radiation",
+      "application": "Treat Radiation (trained, medical kit, 8 hours)",
+      "source": {
+        "sourcebook": "Saga Edition",
+        "page": null,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "treatInjury",
+      "skillLabel": "Treat Injury",
+      "training": "trained-only",
+      "requirements": [
+        "as named: trained, medical kit, 8 hours"
+      ],
+      "timing": "8 hours",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "Radiation DC"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "76649b601d964814",
+      "application": "High Jump",
+      "source": {
+        "sourcebook": "Saga Edition Core Rulebook",
+        "page": 68,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "jump",
+      "skillLabel": "Jump",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "part of movement",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "height in meters × 12 with a running start (double without one; half with a suitable pole)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "c4332ca91ef5101c",
+      "application": "Fast Mount or Dismount",
+      "source": {
+        "sourcebook": "Saga Edition Core Rulebook",
+        "page": 72,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "ride",
+      "skillLabel": "Ride",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "swift action on success (otherwise the normal move action)",
+      "dc": {
+        "mode": "fixed",
+        "value": 20
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "79356343fdad8c19",
+      "application": "Find a Good Score",
+      "source": {
+        "sourcebook": "Scum and Villainy",
+        "page": 19,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "gatherInformation",
+      "skillLabel": "Gather Information",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "1 hour",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "10 + character level"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "9e38db933b381e23",
+      "application": "Hot Shot",
+      "source": {
+        "sourcebook": "Scum and Villainy",
+        "page": 20,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "mechanics",
+      "skillLabel": "Mechanics",
+      "training": "trained-only",
+      "requirements": [],
+      "timing": "1 hour",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "20, +5 per weapon size category above Tiny"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "a0a57a249b584ce3",
+      "application": "Improvised Communication",
+      "source": {
+        "sourcebook": "The Force Unleashed Campaign Guide",
+        "page": 31,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "persuasion",
+      "skillLabel": "Persuasion",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "move action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "20 − the target's Intelligence modifier (−5 with prearranged signals)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "4b0452dcb833220d",
+      "application": "Use Communications: Hail",
+      "source": {
+        "sourcebook": "Starships of the Galaxy",
+        "page": 19,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "swift action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "5 (0 with shared IFF encryption)"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    },
+    {
+      "id": "c6b06c63db1c0f82",
+      "application": "Use Communications: Secure",
+      "source": {
+        "sourcebook": "Starships of the Galaxy",
+        "page": 19,
+        "sourceText": "data/extraskilluses.json"
+      },
+      "skill": "useComputer",
+      "skillLabel": "Use Computer",
+      "training": "untrained allowed (subject to the skill)",
+      "requirements": [],
+      "timing": "move action",
+      "dc": {
+        "mode": "table",
+        "value": null,
+        "text": "opposed: both operators check; the higher result is the DC to intercept"
+      },
+      "modifiers": "canonical skill total (ModifierEngine typed stacking); no use-specific modifier is applied",
+      "rerolls": "skill-level grants only (SkillFeatResolver.getSkillRerollOptions for the owning skill)",
+      "take10or20": "general Take 10/20 rules (enforced by takeXRule)",
+      "resources": [],
+      "owningDomain": "skill check; outcome resolved at the table",
+      "runtimeStatus": "reachable (Skill Uses panel of the owning skill)",
+      "sourceMatches": true,
+      "audit": null
+    }
+  ],
+  "sourceOnly": [
+    {
+      "application": "Situational modifiers",
+      "DC": "apply modifiers per table (+5 helpless, -5 evenly matched, -10 if you are disadvantaged)",
+      "note": "source text only; no pack record (not a rollable application: a modifier note and a talent-gated Use the Force option)"
+    },
+    {
+      "application": "Saber Lock (Requires Block Talent)",
+      "DC": "Opposed by opponent's Initiative check (triggered when Use the Force block equals incoming attack exactly)",
+      "note": "source text only; no pack record (not a rollable application: a modifier note and a talent-gated Use the Force option)"
+    }
+  ],
+  "virtualUses": [
+    {
+      "key": "knowledgeBureaucracy-common-knowledge",
+      "skill": "knowledgeBureaucracy",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeGalacticLore-common-knowledge",
+      "skill": "knowledgeGalacticLore",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeLifeSciences-common-knowledge",
+      "skill": "knowledgeLifeSciences",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgePhysicalSciences-common-knowledge",
+      "skill": "knowledgePhysicalSciences",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeSocialSciences-common-knowledge",
+      "skill": "knowledgeSocialSciences",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeTactics-common-knowledge",
+      "skill": "knowledgeTactics",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeTechnology-common-knowledge",
+      "skill": "knowledgeTechnology",
+      "label": "Common Knowledge",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "no action / GM adjudicated",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeBureaucracy-expert-knowledge",
+      "skill": "knowledgeBureaucracy",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeGalacticLore-expert-knowledge",
+      "skill": "knowledgeGalacticLore",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeLifeSciences-expert-knowledge",
+      "skill": "knowledgeLifeSciences",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgePhysicalSciences-expert-knowledge",
+      "skill": "knowledgePhysicalSciences",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeSocialSciences-expert-knowledge",
+      "skill": "knowledgeSocialSciences",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeTactics-expert-knowledge",
+      "skill": "knowledgeTactics",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledgeTechnology-expert-knowledge",
+      "skill": "knowledgeTechnology",
+      "label": "Expert Knowledge (Trained Only)",
+      "dc": null,
+      "dcText": "15-25",
+      "trainedOnly": true,
+      "time": "swift action",
+      "source": "Core p.68"
+    },
+    {
+      "key": "knowledge-tactics-anticipate-enemy-strategy",
+      "skill": "knowledgeTactics",
+      "label": "Anticipate Enemy Strategy (Trained Only)",
+      "dc": null,
+      "dcText": "target's Will Defense or 10 + target CL",
+      "trainedOnly": true,
+      "time": "move action",
+      "source": "Clone Wars Campaign Guide p.27"
+    },
+    {
+      "key": "knowledge-tactics-battlefield-tactics",
+      "skill": "knowledgeTactics",
+      "label": "Battlefield Tactics (Trained Only)",
+      "dc": 20,
+      "trainedOnly": true,
+      "time": "3 swift actions on consecutive rounds",
+      "source": "Clone Wars Campaign Guide"
+    },
+    {
+      "key": "mechanics-aid-another",
+      "skill": "mechanics",
+      "label": "Aid Another (Mechanics)",
+      "dc": 10,
+      "trainedOnly": false,
+      "time": "standard action",
+      "source": "Core Aid Another + October 2008 errata (untrained Aid Another)"
+    }
+  ],
+  "gaps": [
+    {
+      "application": "Jump Down",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "jump",
+      "source": "Core p.68 + errata",
+      "audit": [
+        "P0-147"
+      ],
+      "reason": "DC 15 and the margin rule are verified; the action time is not."
+    },
+    {
+      "application": "Guide with Knees",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "ride",
+      "source": "Core pp.72-73",
+      "audit": [
+        "P0-146"
+      ],
+      "reason": "Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Stay in Saddle",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "ride",
+      "source": "Core pp.72-73",
+      "audit": [
+        "P0-146"
+      ],
+      "reason": "Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Use Mount as Cover",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "ride",
+      "source": "Core pp.72-73",
+      "audit": [
+        "P0-146"
+      ],
+      "reason": "Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Soft Fall",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "ride",
+      "source": "Core pp.72-73",
+      "audit": [
+        "P0-146"
+      ],
+      "reason": "Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Leap",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "ride",
+      "source": "Core pp.72-73",
+      "audit": [
+        "P0-146"
+      ],
+      "reason": "Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Control Mount in Battle",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "ride",
+      "source": "Core pp.72-73",
+      "audit": [
+        "P0-146"
+      ],
+      "reason": "Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Know Direction",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "survival",
+      "source": "Core pp.73-74",
+      "audit": [],
+      "reason": "DC and time are not transcribed in the verified evidence."
+    },
+    {
+      "application": "Fly Casual",
+      "category": "SKILL_MODIFIER",
+      "skill": "pilot",
+      "source": "Scum and Villainy p.20",
+      "audit": [
+        "P0-036",
+        "P0-042"
+      ],
+      "reason": "an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed."
+    },
+    {
+      "application": "Booby Trap",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "mechanics",
+      "source": "Scum and Villainy pp.19-20",
+      "audit": [
+        "P0-036"
+      ],
+      "reason": "the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use)."
+    },
+    {
+      "application": "Quick Search",
+      "category": "EXECUTABLE_BLOCKED_ENGINE",
+      "skill": "perception",
+      "source": "Scum and Villainy pp.19-20",
+      "audit": [
+        "P0-036",
+        "P0-042"
+      ],
+      "reason": "verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation."
+    },
+    {
+      "application": "Extended Survival",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
+      "skill": "survival",
+      "source": "Force Unleashed Campaign Guide p.31",
+      "audit": [
+        "P0-045"
+      ],
+      "reason": "DC 20 and the effect are verified; the setup time is not."
+    },
+    {
+      "application": "Extreme Conditions (situational modifier)",
+      "category": "SKILL_MODIFIER",
+      "skill": "climb",
+      "source": "Force Unleashed Campaign Guide p.29",
+      "audit": [
+        "P0-046"
+      ],
+      "reason": "a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check."
+    },
+    {
+      "application": "Use Sensors",
+      "category": "DOMAIN_WORKFLOW",
+      "skill": "useComputer",
+      "source": "Starships of the Galaxy p.19",
+      "audit": [
+        "P0-056"
+      ],
+      "reason": "a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll."
+    }
+  ],
+  "legacyMethods": [
+    {
+      "method": "JumpUses.longJump",
+      "kind": "pack",
+      "target": "Jump long (DC formula)",
+      "resolved": true
+    },
+    {
+      "method": "JumpUses.highJump",
+      "kind": "pack",
+      "target": "High Jump",
+      "resolved": true
+    },
+    {
+      "method": "JumpUses.jumpDown",
+      "kind": "gap",
+      "target": "Jump Down",
+      "resolved": true
+    },
+    {
+      "method": "KnowledgeUses.commonKnowledge",
+      "kind": "virtual",
+      "target": "<knowledge>-common-knowledge",
+      "resolved": true
+    },
+    {
+      "method": "KnowledgeUses.expertKnowledge",
+      "kind": "virtual",
+      "target": "<knowledge>-expert-knowledge",
+      "resolved": true
+    },
+    {
+      "method": "KnowledgeUses.anticipateEnemyStrategy",
+      "kind": "virtual",
+      "target": "knowledge-tactics-anticipate-enemy-strategy",
+      "resolved": true
+    },
+    {
+      "method": "KnowledgeUses.battlefieldTactics",
+      "kind": "virtual",
+      "target": "knowledge-tactics-battlefield-tactics",
+      "resolved": true
+    },
+    {
+      "method": "MechanicsUses.disableDevice",
+      "kind": "pack",
+      "target": "Disable Device — Simple",
+      "resolved": true
+    },
+    {
+      "method": "MechanicsUses.handleExplosives",
+      "kind": "pack",
+      "target": "Handle Explosives / Set Detonator",
+      "resolved": true
+    },
+    {
+      "method": "MechanicsUses.juryRig",
+      "kind": "pack",
+      "target": "Jury-rig (trained, temporary repair)",
+      "resolved": true
+    },
+    {
+      "method": "MechanicsUses.repair",
+      "kind": "pack",
+      "target": "Repair object (trained)",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.avoidSurprise",
+      "kind": "pack",
+      "target": "Avoid Surprise",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.eavesdrop",
+      "kind": "pack",
+      "target": "Eavesdrop",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.noticeTargets",
+      "kind": "pack",
+      "target": "Notice Targets",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.search",
+      "kind": "pack",
+      "target": "Search Area",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.senseDeception",
+      "kind": "pack",
+      "target": "Sense Deception",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.senseInfluence",
+      "kind": "pack",
+      "target": "Sense Influence",
+      "resolved": true
+    },
+    {
+      "method": "PerceptionUses.longRangeSpotter",
+      "kind": "pack",
+      "target": "Long-Range Spotter (Trained Only)",
+      "resolved": true
+    },
+    {
+      "method": "PersuasionUses.changeAttitude",
+      "kind": "pack",
+      "target": "Persuasion (change attitude, full-round)",
+      "resolved": true
+    },
+    {
+      "method": "PersuasionUses.haggle",
+      "kind": "pack",
+      "target": "Haggle (reduce or add 50% price)",
+      "resolved": true
+    },
+    {
+      "method": "PersuasionUses.intimidate",
+      "kind": "pack",
+      "target": "Intimidate to coerce (full-round)",
+      "resolved": true
+    },
+    {
+      "method": "PersuasionUses.bribery",
+      "kind": "pack",
+      "target": "Bribery (officials)",
+      "resolved": true
+    },
+    {
+      "method": "PersuasionUses.improvisedCommunication",
+      "kind": "pack",
+      "target": "Improvised Communication",
+      "resolved": true
+    },
+    {
+      "method": "PilotUses.engageTheEnemy",
+      "kind": "pack",
+      "target": "Start battle while piloting (use Pilot for Initiative)",
+      "resolved": true
+    },
+    {
+      "method": "PilotUses.increaseVehicleSpeed",
+      "kind": "pack",
+      "target": "Increase vehicle speed (trained, swift)",
+      "resolved": true
+    },
+    {
+      "method": "PilotUses.flyCasual",
+      "kind": "gap",
+      "target": "Fly Casual",
+      "resolved": true
+    },
+    {
+      "method": "PilotUses.starshipStealth",
+      "kind": "unverified",
+      "target": "Starship Stealth (no verified source in the repository; not authored)",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.guideWithKnees",
+      "kind": "gap",
+      "target": "Guide with Knees",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.stayInSaddle",
+      "kind": "gap",
+      "target": "Stay in Saddle",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.useMountAsCover",
+      "kind": "gap",
+      "target": "Use Mount as Cover",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.softFall",
+      "kind": "gap",
+      "target": "Soft Fall",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.leap",
+      "kind": "gap",
+      "target": "Leap",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.controlMountInBattle",
+      "kind": "gap",
+      "target": "Control Mount in Battle",
+      "resolved": true
+    },
+    {
+      "method": "RideUses.fastMountOrDismount",
+      "kind": "pack",
+      "target": "Fast Mount or Dismount",
+      "resolved": true
+    },
+    {
+      "method": "SurvivalUses.basicSurvival",
+      "kind": "pack",
+      "target": "Basic survival (24h)",
+      "resolved": true
+    },
+    {
+      "method": "SurvivalUses.endureExtremeTemperatures",
+      "kind": "pack",
+      "target": "Endure Extreme Temperatures (Requires Field Kit)",
+      "resolved": true
+    },
+    {
+      "method": "SurvivalUses.knowDirection",
+      "kind": "gap",
+      "target": "Know Direction",
+      "resolved": true
+    },
+    {
+      "method": "SurvivalUses.track",
+      "kind": "pack",
+      "target": "Track (trained)",
+      "resolved": true
+    },
+    {
+      "method": "SurvivalUses.createDefensivePosition",
+      "kind": "pack",
+      "target": "Create defensive position (trained)",
+      "resolved": true
+    },
+    {
+      "method": "SurvivalUses.extendedSurvival",
+      "kind": "gap",
+      "target": "Extended Survival",
+      "resolved": true
+    },
+    {
+      "method": "SwimUses.swim",
+      "kind": "pack",
+      "target": "Swim/Tread Water",
+      "resolved": true
+    },
+    {
+      "method": "SwimUses.holdBreach",
+      "kind": "pack",
+      "target": "Hold Breath",
+      "resolved": true
+    },
+    {
+      "method": "TreatInjuryUses.firstAid",
+      "kind": "pack",
+      "target": "First Aid (requires medpac)",
+      "resolved": true
+    },
+    {
+      "method": "TreatInjuryUses.longTermCare",
+      "kind": "pack",
+      "target": "Long-Term Care (8 hours per day max)",
+      "resolved": true
+    },
+    {
+      "method": "TreatInjuryUses.performSurgery",
+      "kind": "pack",
+      "target": "Perform Surgery (trained, surgery kit, 1 hour)",
+      "resolved": true
+    },
+    {
+      "method": "TreatInjuryUses.revivify",
+      "kind": "pack",
+      "target": "Revivify (trained, medkit, within 1 round of death)",
+      "resolved": true
+    },
+    {
+      "method": "TreatInjuryUses.treatDisease",
+      "kind": "pack",
+      "target": "Treat Disease (trained, medical kit, 8 hours)",
+      "resolved": true
+    },
+    {
+      "method": "TreatInjuryUses.treatPoison",
+      "kind": "pack",
+      "target": "Treat Poison (trained, medical kit)",
+      "resolved": true
+    },
+    {
+      "method": "UseComputerUses.accessInformation",
+      "kind": "pack",
+      "target": "Access information — General",
+      "resolved": true
+    },
+    {
+      "method": "UseComputerUses.improveAccess",
+      "kind": "pack",
+      "target": "Improve Access (trained)",
+      "resolved": true
+    },
+    {
+      "method": "UseComputerUses.issueRoutineCommand",
+      "kind": "pack",
+      "target": "Issue Routine Command",
+      "resolved": true
+    },
+    {
+      "method": "UseComputerUses.backtrail",
+      "kind": "pack",
+      "target": "Backtrail (trained)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.forceTrance",
+      "kind": "pack",
+      "target": "Force Trance (Use the Force, Trained Only)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.moveLightObject",
+      "kind": "pack",
+      "target": "Move Light Object (Use the Force, Trained Only)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.searchYourFeelings",
+      "kind": "pack",
+      "target": "Search Your Feelings (Use the Force)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.senseForce",
+      "kind": "pack",
+      "target": "Sense Force — Disturbances (Use the Force, Trained Only, Automatic)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.senseSurroundings",
+      "kind": "pack",
+      "target": "Sense Surroundings (Use the Force)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.telepathy",
+      "kind": "pack",
+      "target": "Telepathy — Same Planet (Use the Force)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.placeOtherInForceTrance",
+      "kind": "pack",
+      "target": "Place Other in Force Trance (Use the Force, Trained Only)",
+      "resolved": true
+    },
+    {
+      "method": "UseTheForceUses.breathControl",
+      "kind": "pack",
+      "target": "Breath Control (Use the Force, Trained Only)",
+      "resolved": true
+    },
+    {
+      "method": "AcrobaticsUses.balance",
+      "kind": "pack",
+      "target": "Balance",
+      "resolved": true
+    },
+    {
+      "method": "AcrobaticsUses.tumble",
+      "kind": "pack",
+      "target": "Tumble (Trained Only)",
+      "resolved": true
+    },
+    {
+      "method": "ClimbUses.climbSurface",
+      "kind": "pack",
+      "target": "Surface with handholds/footholds",
+      "resolved": true
+    },
+    {
+      "method": "DeceptionUses.makeDeceptionCheck",
+      "kind": "pack",
+      "target": "Deceptive Appearance (disguise)",
+      "resolved": true
+    },
+    {
+      "method": "EnduranceUses.forcedMarch",
+      "kind": "pack",
+      "target": "Forced March",
+      "resolved": true
+    },
+    {
+      "method": "EnduranceUses.holdBreathe",
+      "kind": "pack",
+      "target": "Hold Breath",
+      "resolved": true
+    },
+    {
+      "method": "GatherInformationUses.learnNewsAndRumors",
+      "kind": "pack",
+      "target": "Gather Information (general)",
+      "resolved": true
+    },
+    {
+      "method": "GatherInformationUses.locateIndividual",
+      "kind": "unverified",
+      "target": "Locate Individual (no verified source text in the repository; covered by the general Gather Information check at the table)",
+      "resolved": true
+    }
+  ]
+}

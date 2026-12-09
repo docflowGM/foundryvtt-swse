@@ -26,6 +26,7 @@ import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system
 import { BABCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/bab-calculator.js";
 import { DefenseCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
+import { createLedgerEntry, ledgerEntryFromModifier, resolveSkillLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { DerivedOverrideEngine } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/derived-override-engine.js";
 import { swseLogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
@@ -523,7 +524,6 @@ export class DerivedCalculator {
       const hasForceTreatment = hasTalentNamed('Force Treatment');
       const hasForcePersuasion = hasTalentNamed('Force Persuasion');
       const hasInsightOfTheForce = hasTalentNamed('Insight of the Force');
-      const skillFocusModifierBonuses = this._getSkillFocusModifierBonusesBySkill(allModifiers);
       const logicUpgradeSkillSwapTargets = this._getLogicUpgradeSkillSwapTargetSet(actor);
       const passiveStateSkillModifiers = this._getPassiveStateSkillModifiers(actor);
 
@@ -537,17 +537,13 @@ export class DerivedCalculator {
       // Phase 3 stores passive bonuses in flags.foundryvtt-swse.speciesPassiveBonuses as {target: [{value, type, trait, conditions}]}
       // Extract skill bonuses and sum them by skill key
       const speciesPassiveBonuses = actor.flags?.['foundryvtt-swse']?.speciesPassiveBonuses || {};
-      const speciesSkillBonuses = {};
+      const speciesSkillContributions = {};
+      const addSpeciesContribution = (target, bonus, sourceId) => {
+        if (!target) return;
+        (speciesSkillContributions[target] ??= []).push({ ...bonus, sourceId: bonus?.sourceId || sourceId, sourceName: bonus?.trait || bonus?.label || sourceId });
+      };
       for (const [target, bonuses] of Object.entries(speciesPassiveBonuses)) {
-        if (Array.isArray(bonuses)) {
-          for (const bonus of bonuses) {
-            // Sum bonuses by skill key (target could be "athleticism", "piloting", etc.)
-            if (!speciesSkillBonuses[target]) {
-              speciesSkillBonuses[target] = 0;
-            }
-            speciesSkillBonuses[target] += bonus.value || 0;
-          }
-        }
+        if (Array.isArray(bonuses)) for (const bonus of bonuses) addSpeciesContribution(target, bonus, `species:${bonus?.trait || 'trait'}`);
       }
 
       // GM/compendium-granted special ability items can carry the same passive skill
@@ -556,13 +552,11 @@ export class DerivedCalculator {
       for (const item of actor.items || []) {
         const itemBonuses = item?.flags?.['foundryvtt-swse']?.passiveSkillBonuses || item?.system?.specialAbility?.passiveSkillBonuses || [];
         if (!Array.isArray(itemBonuses)) continue;
-        for (const bonus of itemBonuses) {
-          const target = bonus?.target;
-          if (!target) continue;
-          if (!speciesSkillBonuses[target]) speciesSkillBonuses[target] = 0;
-          speciesSkillBonuses[target] += Number(bonus.value || 0);
-        }
+        for (const bonus of itemBonuses) addSpeciesContribution(bonus?.target, bonus, `item:${item?.id || item?.name}`);
       }
+      // Static modifiers per target BEFORE stacking: the skill ledger resolves stacking once over every contribution.
+      const staticModifiersByTarget = await ModifierEngine.getStaticModifiersByTarget(actor, { signature: modifierSignature });
+      const isSkillFocusModifier = (mod) => /skill\s*focus|skill[_-]?focus/i.test(`${mod?.sourceName || ''} ${mod?.description || ''} ${mod?.id || ''} ${mod?.sourceId || ''}`);
 
       for (const [skillKey, skillDef] of Object.entries(skillData)) {
         const skill = normalizedSkills[skillKey];
@@ -604,17 +598,19 @@ export class DerivedCalculator {
           ? 0
           : ((updates['system.derived.attributes']?.[abilityKey]?.mod) || 0);
 
-        // Calculate total bonus
+        // Skill Engine V2 (hard cutover): the skill total is ONE typed contribution list resolved once by the skill ledger over the shared
+        // stacking authority (ModifierUtils, Core p.241). No bucket is pre-summed outside it.
         const skillMiscMod = Number.isFinite(Number(skill.miscMod)) ? Number(skill.miscMod) : 0;
-        let total = abilityMod + skillMiscMod;
+        const ledgerTarget = `skill.${skillKey}`;
+        const contributions = [];
+        const add = (data) => { if (data && Number(data.value) !== 0) contributions.push(createLedgerEntry({ target: ledgerTarget, type: 'untyped', ...data })); };
+        const addModifier = (mod, origin) => { const e = ledgerEntryFromModifier(mod, { target: ledgerTarget, origin }); if (e) contributions.push(e); };
 
-        // Add species trait bonus
-        const speciesBonus = speciesSkillBonuses[skillKey] || 0;
-        total += speciesBonus;
+        add({ sourceId: 'ability', sourceName: `${String(abilityKey).toUpperCase()} modifier`, value: abilityMod, origin: 'ability', component: `ability.${abilityKey}` });
+        add({ sourceId: 'misc', sourceName: 'Misc', value: skillMiscMod, origin: 'misc' });
+        for (const bonus of speciesSkillContributions[skillKey] || []) addModifier(bonus, 'species');
 
-        // Add training/rank bonus.
-        // Under ranked mode: use ranks directly; under standard mode: use trained +5 bonus.
-        // Store the exact contribution values so the sheet math display mirrors this calculator.
+        // Training / ranks. Under ranked mode: ranks directly; under standard mode: trained +5.
         const logicUpgradeSkillSwap = logicUpgradeSkillSwapTargets.has(this._normalizeChoiceKey(skillKey));
         const rankedMode = isRankedModeEnabled();
         let isTrained = Boolean(
@@ -630,7 +626,6 @@ export class DerivedCalculator {
         let rankBonus = 0;
         if (rankedMode) {
           rankBonus = ranks;
-          total += rankBonus;
           isTrained = Boolean(
             deriveTrainedFromRanks(ranks) ||
             logicUpgradeSkillSwap ||
@@ -639,91 +634,65 @@ export class DerivedCalculator {
             (hasForceTreatment && skillKey === 'treatInjury') ||
             (hasForcePersuasion && skillKey === 'persuasion')
           );
+          add({ sourceId: 'ranks', sourceName: 'Ranks', value: rankBonus, origin: 'training' });
         } else if (isTrained) {
           trainedBonus = 5;
-          total += trainedBonus;
+          add({ sourceId: 'training', sourceName: 'Trained', value: trainedBonus, origin: 'training' });
         }
 
-        // Add half level (gated by disableHalfLevelSkillBonus rule).
         const halfLevelBonus = SkillRules.isHalfLevelSkillBonusEnabled() ? halfLevel : 0;
-        total += halfLevelBonus;
+        add({ sourceId: 'half-level', sourceName: '1/2 character level', value: halfLevelBonus, origin: 'level' });
 
-        // Add skill focus bonus. A focused checkbox is the sheet-level
-        // representation of Skill Focus, while the Skill Focus feat may also
-        // contribute a selected-choice passive modifier. Treat those as the
-        // same source so checking Focus on a skill that already has the feat
-        // never double-counts the +5 competence bonus.
+        // Skill Focus is one contribution per skill, by identity: the sheet checkbox and the Skill Focus feat's modifier are the same
+        // contribution, and further Skill Focus copies for the same skill are duplicates (never a second +5).
         const focusBonus = skill.focused ? 5 : 0;
-        total += focusBonus;
+        // Printed type (Core p.88): a +5 COMPETENCE bonus, so it does not stack with another competence bonus to the same skill (team feats,
+        // equipment); only the highest applies (ECG-008, owner-approved acceptance requirement of the V2 Skill Engine).
+        add({ sourceId: 'skill-focus', ruleId: 'skill-focus', sourceName: 'Skill Focus', type: 'competence', value: focusBonus, origin: 'focus' });
 
-        // Apply occupation bonus (only to untrained checks)
+        // Occupation bonus (only to untrained checks)
         let hasOccupationBonus = false;
         let occupationBonusValue = 0;
         if (!isTrained && occupationBonus?.skills?.includes(skillKey)) {
           occupationBonusValue = Number(occupationBonus.value || 2) || 0;
-          total += occupationBonusValue;
+          add({ sourceId: 'occupation', sourceName: 'Occupation', value: occupationBonusValue, origin: 'occupation' });
           hasOccupationBonus = true;
         }
 
-        // Add feat/equipment/other modifiers from ModifierEngine (SSOT integration).
-        // Skill Focus is a non-stacking feat: at most one +5 applies regardless of
-        // how many Skill Focus feat copies target the same skill. Also, if the
-        // focused checkbox is ticked that IS the Skill Focus; suppress any passive
-        // Skill Focus modifier to avoid a second +5.
-        const rawFeatBonus = Number(modifierMap[`skill.${skillKey}`] || 0) || 0;
-        // Always compute the total SF modifier contribution (not gated on checkbox).
-        const skillFocusModifierBonus = skillFocusModifierBonuses[skillKey] || 0;
-        // If checkbox is ticked: remove ALL SF modifiers (checkbox already added +5 above).
-        // If checkbox is not ticked: cap SF contribution at 5 (non-stackable).
-        const effectiveSFBonus = skill.focused
-          ? 0
-          : (skillFocusModifierBonus > 0 ? Math.min(skillFocusModifierBonus, 5) : 0);
-        // Some older modifier aggregates expose Skill Focus in allModifiers but not in
-        // modifierMap. Only subtract the Focus piece when the aggregate actually contains it;
-        // otherwise a display/audit pass can accidentally turn an absent +5 into a -5.
-        const nonFocusModifierBonus = (skillFocusModifierBonus > 0 && rawFeatBonus >= skillFocusModifierBonus)
-          ? rawFeatBonus - skillFocusModifierBonus
-          : rawFeatBonus;
-        let featBonus = nonFocusModifierBonus + effectiveSFBonus;
-        // 3N-DC P0 (F-ACT-015): single canonical Skill Focus non-stacking. This is the former runtime `computeAll()` wrapper in
-        // force-suite-runtime-repairs.js, folded in verbatim: a focused skill whose actor owns the Skill Focus feat for it never also keeps a
-        // second +5 from the modifier aggregate that the Skill Focus recognizer above did not identify.
-        let duplicateSkillFocusSuppressed = 0;
-        if (skill.focused && focusBonus > 0 && featBonus >= 5 && actorHasSkillFocusForSkill(actor, skillKey)) {
-          duplicateSkillFocusSuppressed = 5;
-          featBonus -= duplicateSkillFocusSuppressed;
+        // Feat / equipment / effect modifiers from ModifierEngine, unstacked (the ledger stacks them with everything else).
+        let skillFocusModifierSeen = skill.focused === true;
+        for (const mod of staticModifiersByTarget.get(ledgerTarget) || []) {
+          if (isSkillFocusModifier(mod)) {
+            if (skillFocusModifierSeen) continue;
+            skillFocusModifierSeen = true;
+          }
+          addModifier(mod, 'modifierEngine');
         }
-        total += featBonus;
 
-        // PHASE 4: Get state-dependent modifiers for this skill.
-        // The expensive actor item/meta scan is precomputed once per derived pass;
-        // each skill only evaluates the already-normalized state modifier entries.
-        let stateBonus = 0;
+        // Passive STATE modifiers whose predicates hold for this skill.
         try {
           const skillContext = { skillName: skillKey };
-          const skillTarget = `skill.${skillKey}`;
           for (const entry of passiveStateSkillModifiers) {
-            if (!entry.targets.has('skill') && !entry.targets.has(skillTarget) && !entry.targets.has('skill.bonus')) continue;
+            if (!entry.targets.has('skill') && !entry.targets.has(ledgerTarget) && !entry.targets.has('skill.bonus')) continue;
             if (!ModifierEngine.isModifierAllowedInContext(actor, entry.modifier, skillContext, { staticSheet: true })) continue;
-            const predicatesMatch = evaluateStatePredicates(actor, entry.predicates, skillContext);
-            if (predicatesMatch && entry.value) stateBonus += entry.value;
+            if (!evaluateStatePredicates(actor, entry.predicates, skillContext)) continue;
+            addModifier({ ...entry.modifier, value: entry.value, sourceId: entry.modifier.sourceId || entry.sourceId }, 'passiveState');
           }
         } catch (err) {
           swseLogger.error(`Error evaluating PASSIVE/STATE for skill ${skillKey}:`, err);
         }
 
-        total += stateBonus;
-
-        // Apply armor check penalty (if skill is affected by armor)
-        // 3N-DC P0: the armor check penalty is applied ONCE, as typed modifiers from ModifierEngine (armor-usage-resolver: resolveArmorUsageEffects).
-        // This pass used to read a persisted `system.armor.checkPenalty` / `system.derived.armor.checkPenalty` (no live writer; legacy data only) and
-        // add it again, so an actor carrying that stale field counted the penalty twice. The breakdown keeps its `armor` row at 0 (the real penalty is
-        // inside the modifier-engine part) so consumers' shape is unchanged.
+        // The armor check penalty is a typed ModifierEngine modifier (armor-usage-resolver); the breakdown keeps its row at 0.
         const armorPenalty = 0;
+        const conditionPenalty = Number(actor.system.derived?.damage?.conditionPenalty || 0) || 0;
+        if (conditionPenalty < 0) add({ sourceId: 'condition-track', sourceName: 'Condition track', type: 'penalty', value: conditionPenalty, origin: 'condition' });
 
-        // Apply condition track penalty
-        const conditionPenalty = actor.system.derived?.damage?.conditionPenalty || 0;
-        total += conditionPenalty;
+        const resolvedLedger = resolveSkillLedger(contributions);
+        const total = resolvedLedger.total;
+        const sumOrigin = (...origins) => resolvedLedger.entries.filter((e) => origins.includes(e.origin)).reduce((n, e) => n + e.effectiveValue, 0);
+        const speciesBonus = sumOrigin('species');
+        const featBonus = sumOrigin('modifierEngine');
+        const stateBonus = sumOrigin('passiveState');
 
         // Determine if skill can be used untrained
         let canUseUntrained = skillDef.untrained;
@@ -732,29 +701,26 @@ export class DerivedCalculator {
         }
 
         const skillBreakdown = [
-          { key: 'ability', label: `${String(abilityKey).toUpperCase()} modifier`, value: abilityMod, source: 'ability' },
-          { key: 'misc', label: 'Misc', value: skillMiscMod, source: 'actor.system.skills' },
+          { key: 'ability', label: `${String(abilityKey).toUpperCase()} modifier`, value: sumOrigin('ability'), source: 'ability' },
+          { key: 'misc', label: 'Misc', value: sumOrigin('misc'), source: 'actor.system.skills' },
           { key: 'species', label: 'Species / special ability', value: speciesBonus, source: 'species' },
-          { key: 'trained', label: rankedMode ? 'Ranks' : 'Trained', value: rankedMode ? rankBonus : trainedBonus, source: rankedMode ? 'ranks' : 'training' },
-          { key: 'halfLevel', label: '1/2 character level', value: halfLevelBonus, source: 'level' },
-          { key: 'focus', label: 'Skill Focus', value: focusBonus, source: 'focus' },
-          { key: 'occupation', label: 'Occupation', value: occupationBonusValue, source: 'occupation' },
+          { key: 'trained', label: rankedMode ? 'Ranks' : 'Trained', value: sumOrigin('training'), source: rankedMode ? 'ranks' : 'training' },
+          { key: 'halfLevel', label: '1/2 character level', value: sumOrigin('level'), source: 'level' },
+          { key: 'focus', label: 'Skill Focus', value: sumOrigin('focus'), source: 'focus' },
+          { key: 'occupation', label: 'Occupation', value: sumOrigin('occupation'), source: 'occupation' },
           { key: 'modifiers', label: 'Feat / equipment / effects', value: featBonus, source: 'modifier-engine' },
           { key: 'state', label: 'Passive state', value: stateBonus, source: 'passive-state' },
           { key: 'armor', label: 'Armor check penalty', value: armorPenalty, source: 'armor' },
-          { key: 'condition', label: 'Condition track', value: conditionPenalty, source: 'condition-track' }
+          { key: 'condition', label: 'Condition track', value: sumOrigin('condition'), source: 'condition-track' }
         ];
+        // Plain-data receipts (applied and suppressed) for the sheet and for roll-time resolution, which adds its own entries to these.
+        const skillContributions = resolvedLedger.entries.map((e) => ({
+          sourceId: e.sourceId, ruleId: e.ruleId, sourceName: e.sourceName, type: e.type, value: e.value, origin: e.origin,
+          circumstance: e.circumstance, application: e.application, instance: e.instance, component: e.component, constrains: e.constrains,
+          note: e.note, applied: e.applied, suppressedBy: e.suppressedBy, effectiveValue: e.effectiveValue, cappedBy: e.cappedBy
+        }));
+        const duplicateSkillFocusSuppressed = 0;
         const breakdownTotal = skillBreakdown.reduce((sum, part) => sum + (Number(part.value) || 0), 0);
-        if (Math.abs(breakdownTotal - total) > 0.001) {
-          swseLogger.warn('[DerivedCalculator] Skill math breakdown mismatch', {
-            actorId: actor?.id,
-            actorName: actor?.name,
-            skillKey,
-            total,
-            breakdownTotal,
-            breakdown: skillBreakdown
-          });
-        }
 
         updates['system.derived.skills'][skillKey] = {
           total: total,
@@ -780,6 +746,7 @@ export class DerivedCalculator {
           armorPenalty: armorPenalty,
           conditionPenalty: conditionPenalty,
           breakdown: skillBreakdown,
+          contributions: skillContributions,
           math: {
             total,
             parts: skillBreakdown,

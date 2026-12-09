@@ -15,8 +15,8 @@ assert.deepEqual(m.rows.map((r) => r.canonicalId).sort(), canon.map((i) => i.can
 const packs = fs.readFileSync('packs/feats.db', 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 assert.equal(packs.length, 353);
 const packRuleFeats = packs.filter((p) => Array.isArray(p.system?.abilityMeta?.rules) && p.system.abilityMeta.rules.length).length;
-assert.equal(m.summary.withPackRules, packRuleFeats, 'matrix pack-rule population equals the pack (127)');
-assert.equal(packRuleFeats, 127);
+assert.equal(m.summary.withPackRules, packRuleFeats, 'matrix pack-rule population equals the pack (140)');
+assert.equal(packRuleFeats, 140); // 140: Skill Engine cutover stage 5b gave Imperceptible Liar its one read SKILL_FORCE_POINT_DIE_UPGRADE rule (its die size sat in an unread resourceRules shape). 127 until Phase 5C batch 2a removed Advantageous Attack's only (invented) rule (ECG-007) -> 126; +13 Team Feats TEAM_FEAT_SKILL_BONUS (AUD-RQ-FEA-003/EXP-1) -> 139
 assert.ok(m.rows.every((r) => r.dispositionStatus === 'PROPOSED'), 'every disposition is PROPOSED until execution is verified');
 // Not an operational authority: no runtime/generator file may reference the matrix or its tool.
 const offenders = [];

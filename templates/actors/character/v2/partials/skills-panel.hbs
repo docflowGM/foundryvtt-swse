@@ -220,6 +220,8 @@
                 <div class="extra-use-meta">
                   {{#if use.dc}}
                     <span class="extra-use-dc" title='{{localize "SWSE.CharacterSheet.Tooltips.DifficultyClass"}}'>{{use.dc}}</span>
+                  {{else if use.dcText}}
+                    <span class="extra-use-dc" title='{{localize "SWSE.CharacterSheet.Tooltips.DifficultyClass"}}'>{{use.dcText}}</span>
                   {{/if}}
                   {{#if use.actionTypeLabel.label}}
                     <span class="action-type-tag {{use.actionType}}" title='{{localize "SWSE.CharacterSheet.Tooltips.ActionType" action=use.actionTypeLabel.label}}'>

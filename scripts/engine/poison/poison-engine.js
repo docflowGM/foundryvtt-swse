@@ -392,11 +392,12 @@ export class PoisonEngine {
     if (!targets.length) return { success: false, reason: 'No matching active poison' };
     const instance = targets[0];
     const poison = PoisonRegistry.get(instance.poisonKey) ?? instance.definition ?? null;
-    const skill = skillKey || poison?.treatment?.skill || 'treatInjury';
-    const mod = this._getSkillTotal(actor, skill);
-    const roll = await new Roll(`1d20 + ${mod}`).evaluate({ async: true });
-    const result = await this.treatPoison(targetActor, { poisonInstanceId: instance.id, healer: actor, rollTotal: roll.total });
+    const skill = this._canonicalSkillKey(skillKey || poison?.treatment?.skill || 'treatInjury');
     const dc = this._getTreatmentDC({ poison, instance, sourceActor: this._resolveActor(instance.sourceActorUuid || instance.sourceActorId), healer: actor });
+    // the canonical skill check (permission gate, typed bonuses, rerolls offered before the treatment resolves)
+    const roll = await this._rollSkillCheck(actor, skill, { dc, sourceName: 'Treat Poison', resultConsumer: 'Treat Poison' });
+    if (!roll) return { success: false, reason: 'The treatment skill check was not completed', skill };
+    const result = await this.treatPoison(targetActor, { poisonInstanceId: instance.id, healer: actor, rollTotal: roll.total });
     const kitNote = this._treatmentKitNote(actor, poison);
     await this._postUtilityChat(actor, `<h2>Treat Poison</h2><p><strong>${escapeHtml(actor.name)}</strong> attempts to treat <strong>${escapeHtml(instance.poisonName)}</strong> on <strong>${escapeHtml(targetActor.name)}</strong>.</p><p><strong>${escapeHtml(skill)}</strong>: ${roll.total} vs DC ${escapeHtml(dc)} — ${result.success ? '<strong>treated</strong>' : 'not treated'}.</p>${kitNote ? `<p>${kitNote}</p>` : ''}`);
     return { ...result, roll, skill };
@@ -464,8 +465,8 @@ export class PoisonEngine {
     if (!this._hasOwnedTalent(actor, 'Modify Poison')) return { success: false, reason: `${poison.name} cannot normally be delivered as ${chosen}.` };
     if (!['contact', 'ingested', 'inhaled'].includes(chosen)) return { success: false, reason: 'Modify Poison supports Contact, Ingested, and Inhaled delivery methods.' };
     const dc = this._getTreatmentDC({ poison, sourceActor: actor });
-    const mod = this._getSkillTotal(actor, 'knowledgeLifeSciences');
-    const roll = await new Roll(`1d20 + ${mod}`).evaluate({ async: true });
+    const roll = await this._rollSkillCheck(actor, 'knowledgeLifeSciences', { dc, sourceName: 'Modify Poison', resultConsumer: 'Modify Poison' });
+    if (!roll) return { success: false, reason: 'The Modify Poison check was not completed' };
     const success = roll.total >= dc;
     await this._postUtilityChat(actor, `<h2>Modify Poison</h2><p><strong>${escapeHtml(actor.name)}</strong> modifies <strong>${escapeHtml(poison.name)}</strong> for ${escapeHtml(chosen)} delivery.</p><p><strong>Knowledge (Life Sciences):</strong> ${roll.total} vs DC ${escapeHtml(dc)} — ${success ? '<strong>success</strong>' : 'fails'}.</p>`);
     return success ? { success: true, roll, dc } : { success: false, reason: 'Modify Poison check failed', roll, dc };
@@ -772,12 +773,17 @@ export class PoisonEngine {
     });
   }
 
-  static _getSkillTotal(actor, skillKey) {
+  /** Poison records name skills loosely ('treat-injury', 'Treat Injury'); the Skill Engine uses camelCase keys. */
+  static _canonicalSkillKey(skillKey) {
     const key = normalizePoisonKey(skillKey).replace(/-/g, '');
     const aliases = { treatinjury: 'treatInjury', usetheforce: 'useTheForce', knowledgelifesciences: 'knowledgeLifeSciences' };
-    const canonical = aliases[key] || skillKey;
-    const skill = actor?.system?.derived?.skills?.[canonical] || actor?.system?.skills?.[canonical] || actor?.system?.skills?.[key];
-    return Number(skill?.total ?? skill?.mod ?? skill?.value ?? 0) || 0;
+    return aliases[key] || skillKey;
+  }
+
+  /** Seam: the canonical skill check entry point (rollSkill); returns the check's final Roll, or null when blocked/cancelled. */
+  static async _rollSkillCheck(actor, skillKey, options = {}) {
+    const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+    return rollSkill(actor, skillKey, options);
   }
 
   static async _postUtilityChat(actor, content) {

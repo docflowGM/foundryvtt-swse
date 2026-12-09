@@ -13,7 +13,7 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 //   actor -> ActorActionResolver -> ActionRegistry -> ActionEntitlement
 //   -> ActionDefinition -> ActionAvailabilityEngine
 //
-// This file reconciles THAT seam for all 134 real records: does owning
+// This file reconciles THAT seam for all 133 real records: does owning
 // the real source item produce the expected entitlement and canonical
 // definition, does a non-owning actor get nothing, do duplicate grants of
 // the same logical action collapse to one definition without losing
@@ -57,6 +57,7 @@ function collectRecords(relPath, itemType) {
   return out;
 }
 const records = [...collectRecords('packs/feats.db', 'feat'), ...collectRecords('packs/talents.db', 'talent')];
+// Phase 5C batch 2c/3a owner ruling: 133 -> 134 because Mighty Throw's ATTACK_ABILITY_BONUS weapon rule was migrated to a passive ATTACK_OPTION (attackAbilityBonus minimum 0) so a Strength penalty is never added (owner ruling 2026-12-07; docs/audits/swse-rules-decisions-pending.md). New content shipped deliberately, not a loosened expectation.
 assert.equal(records.length, 134, `expected 134 real ATTACK_OPTION records; found ${records.length}`);
 
 function itemsCollection(items) {

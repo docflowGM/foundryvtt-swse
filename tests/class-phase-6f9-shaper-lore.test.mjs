@@ -52,7 +52,9 @@ test('canonical skill roll adds Shaper Lore once, with audit evidence',()=>{
  const code=source(path.join(root,'scripts/rolls/skills.js'));
  assert.match(code,/const shaperLore = shaperLoreBonus\(actor,effectiveSkillKey,/);
  assert.match(code,/biotechDevice:options\?\.biotechDevice === true/);
- assert.match(code,/baseBonus: canonicalTotal[\s\S]{0,220}\+ shaperLore,/);
+ // Skill Engine hard cutover: Shaper Lore enters the check as exactly one ledger contribution, stacked once with everything else
+ assert.equal((code.match(/sourceId: 'shaper-lore'[^\n]*value: Number\(shaperLore \|\| 0\)/g)||[]).length,1);
+ assert.match(code,/baseBonus: checkLedger\.total,/);
  assert.match(code,/situationalMods: rollResult\.modifierTotal/);
  assert.match(code,/classSkillBonuses: shaperLore \? \[\{name:'Shaper Lore',value:shaperLore\}\] : \[\]/);
  assert.match(code,/Shaper Lore \+\$\{shaperLore\}/);

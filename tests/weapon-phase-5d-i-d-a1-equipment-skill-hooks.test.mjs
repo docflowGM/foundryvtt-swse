@@ -94,8 +94,10 @@ ok('Ascension Gun -5 is a real penalty: kept alongside equipment bonuses, only f
   assert.equal(await delta(a, 'stealth', CONCEAL, { hookItemId: 'd1' }), 10, 'Defender\'s +5 is an undescribed (untyped) bonus: it stacks with the best equipment bonus (Core Rulebook p.241)');
   const plain = gear('p1', [{ skill: 'stealth', useKey: 'conceal-item-on-self', mode: 'modifies', bonus: { type: 'untyped', value: 2 } }]);
   assert.equal(await delta(mkActor([hold, plain]), 'stealth', CONCEAL, { hookItemId: 'w1' }), 7, 'a genuinely untyped legacy bonus still stacks with the best equipment bonus');
-  const st = resolveEquipmentForSkillUse(a, CONCEAL, { skill: 'stealth', context: { hookItemId: 'w1' } });
-  assert.ok(st.skippedSkillModifiers.some((s) => s.reason === 'superseded-equipment-bonus'), 'the losing equipment bonus is reported, not silently dropped');
+  // Skill Engine hard cutover: stacking is decided once by the skill ledger, which reports the loser on the check's receipts
+  const rr = await roll(a, 'stealth', CONCEAL, { hookItemId: 'w1' });
+  assert.ok(rr.ctx.skillLedger.some((e) => e.origin === 'equipment' && e.type === 'equipment' && e.applied === false && e.suppressedBy),
+    'the losing equipment bonus is reported, not silently dropped');
 }
 ok('equipment bonuses take the best one, genuinely untyped bonuses stack, losers are reported');
 
@@ -183,7 +185,7 @@ ok('the holo roll breakdown lists the equipment modifier with its source');
   assert.ok(!/(Hold-out|Contact Stunner|Ascension|Magna|Ryyk|Defender|weapon-hold|weapon-ascension)/i.test(code), 'no weapon name or identity literal in resolver code');
   const hooks = getEquipmentSkillHooks(mkActor([weapon('w1', 'weapon-hold-out-blaster-pistol')]), { skill: 'stealth' });
   assert.equal(hooks.length, 1); assert.equal(hooks[0].origin, 'canonical-weapon');
-  assert.deepEqual(resolveSkillModifiersFromHooks([], {}), { modifiers: [], total: 0, skipped: [] });
+  assert.deepEqual(resolveSkillModifiersFromHooks([], {}), { modifiers: [], skipped: [] });
 }
 ok('hooks derive from registry operation keys by canonical identity; no weapon names in code');
 

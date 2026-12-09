@@ -1202,6 +1202,7 @@
         "tests/customization-bay-foundation-contract.test.mjs",
         "tests/customization-bay-scroll-responsive-contract.test.mjs",
         "tests/droid-synthetic-token-mutation-targeting.test.mjs",
+        "tests/feat-unstoppable-force-defense.test.mjs",
         "tests/force-targeting-regression.test.mjs",
         "tests/force-v2-03d-maintained-effects.test.mjs",
         "tests/gm-existing-npc-allies-assignment.test.mjs",

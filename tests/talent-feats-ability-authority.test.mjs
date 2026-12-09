@@ -33,7 +33,6 @@ import { installFoundryShimGlobals } from './helpers/foundry-shim/globals.mjs';
 
 const files = {
   lightsaberFormEngine: '../scripts/engine/talent/lightsaber-form-engine.js',
-  skillFeatRuntimePatches: '../scripts/engine/feats/skill-feat-runtime-patches.js',
   combatOptionResolver: '../scripts/engine/combat/combat-option-resolver.js',
   featGrantEntitlementResolver: '../scripts/engine/progression/feats/feat-grant-entitlement-resolver.js',
   skillFeatResolver: '../scripts/engine/skills/skill-feat-resolver.js'
@@ -43,9 +42,10 @@ for (const [key, rel] of Object.entries(files)) {
   source[key] = await readFile(new URL(rel, import.meta.url), 'utf8');
 }
 
-// lightsaber-form-engine.js and skill-feat-runtime-patches.js: their
-// actorAbilityMod() helpers now delegate entirely to SchemaAdapters.
-for (const key of ['lightsaberFormEngine', 'skillFeatRuntimePatches']) {
+// lightsaber-form-engine.js: its actorAbilityMod() helper now delegates entirely to SchemaAdapters.
+// (skill-feat-runtime-patches.js was retired by the Skill Engine hard cutover, stage 5b: it was never registered, and its
+// helper's only callers were its own dormant bridges. Its absence is guarded in tests/skill-engine-cutover-stage5-parity.test.mjs.)
+for (const key of ['lightsaberFormEngine']) {
   assert.match(source[key], /SchemaAdapters\.getAbilityMod\(actor, key\)/, `${key}: actorAbilityMod() must delegate to SchemaAdapters.getAbilityMod()`);
   assert.doesNotMatch(source[key], /system\.abilities\?\.\[key\]\?\.mod/, `${key}: must not read system.abilities directly for the ability-mod lookup`);
 }
@@ -92,10 +92,9 @@ installFoundryShimGlobals({
 });
 const imports = await Promise.all([
   import('/systems/foundryvtt-swse/scripts/engine/talent/lightsaber-form-engine.js'),
-  import('/systems/foundryvtt-swse/scripts/engine/feats/skill-feat-runtime-patches.js'),
   import('/systems/foundryvtt-swse/scripts/engine/progression/feats/feat-grant-entitlement-resolver.js'),
   import('/systems/foundryvtt-swse/scripts/engine/skills/skill-feat-resolver.js')
 ]);
-assert.ok(imports.every(m => m && typeof m === 'object'), 'all four fixed modules must still import cleanly');
+assert.ok(imports.every(m => m && typeof m === 'object'), 'all three remaining fixed modules must still import cleanly');
 
-console.log('Talent/feats ability-authority guards passed (lightsaber-form-engine, skill-feat-runtime-patches, combat-option-resolver, feat-grant-entitlement-resolver, skill-feat-resolver).');
+console.log('Talent/feats ability-authority guards passed (lightsaber-form-engine, combat-option-resolver, feat-grant-entitlement-resolver, skill-feat-resolver).');

@@ -94,29 +94,7 @@ export class SkillEnforcementEngine {
   }
 
   /**
-   * GET MODIFIERS ONLY
-   *
-   * Useful for UI tooltip previews.
-   *
-   * @param {Actor} actor
-   * @param {string} skillKey
-   * @param {Object} context
-   * @returns {Array} Penalties array
-   */
-  static getModifiers(actor, skillKey, context = {}) {
-    const result = this.evaluate({ actor, skillKey, context });
-    return result.penalties;
-  }
-
-  /**
-   * DEBUG TRACE MODE
-   *
-   * Returns full rule-by-rule trace for debugging.
-   *
-   * @param {Actor} actor
-   * @param {string} skillKey
-   * @param {Object} context
-   * @returns {Object} Full decision with diagnostics
+   * Full evaluation with diagnostics (rules triggered, blocking rule).
    */
   static trace(actor, skillKey, context = {}) {
     return this.evaluate({ actor, skillKey, context, telemetry: true });
@@ -131,6 +109,7 @@ export class SkillEnforcementEngine {
   static _createBaseResult() {
     return {
       allowed: true,
+      trained: null,
       warnings: [],
       penalties: [],
       substitutions: [],

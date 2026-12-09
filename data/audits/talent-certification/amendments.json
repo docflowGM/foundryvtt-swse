@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "authority": "Talent certification ladder: forward amendments to the certified production talent pack",
+  "ownerDecision": "2026-12-08: Option A, controlled forward recertification of packs/talents.db (Skill Engine V2 hard cutover, PR #1193). Historical certification (Phase 3B ... Phase 12 final) stays valid evidence of what was certified at that time; current production data is certified against its current rules contract.",
+  "base": {
+    "certifiedState": "Talent Phase 12 final postState",
+    "legacyViewGitBlob": "17e62815f67a42d0b7dca67bca9d75328a4a7f7f",
+    "legacyViewGitBlobEvidence": "data/audits/talent-phase-12-final-dry-run-report.json postState.talents",
+    "snapshot": "data/audits/talent-certification/talents.phase12-certified.db.gz",
+    "snapshotSha256": "6528414864ccdafe518b25a404459949bc9e32b3afdb1bf648b64a3b458c2edb"
+  },
+  "amendments": [
+    {
+      "id": "TCA-01",
+      "date": "2026-12-08",
+      "authorization": "Project owner, 2026-12-08 (Option A); Acute Senses scope per owner ruling on SKL-CUT-RD-003",
+      "purpose": "Replace dormant, unread skillRules declarations with canonical V2 Skill Engine declarations (abilityMeta.skillRerolls / abilityMeta.skillUseSubstitutions) read by SkillFeatResolver.",
+      "records": [
+        {
+          "_id": "89914a75353f8810",
+          "name": "Hyperspace Savant",
+          "line": 448,
+          "field": "system.abilityMeta",
+          "previous": {
+            "skillRules": [
+              {
+                "type": "SKILL_SUBSTITUTION",
+                "id": "hyperspace-savant",
+                "fromSkill": "useComputer",
+                "toSkill": "pilot",
+                "uses": [
+                  "astrogate",
+                  "useSensors"
+                ],
+                "requiresRole": "pilotOfVehicle"
+              }
+            ]
+          },
+          "current": {
+            "skillUseSubstitutions": [
+              {
+                "id": "hyperspace-savant",
+                "fromSkill": "useComputer",
+                "toSkill": "pilot",
+                "applications": [
+                  "Astrogate",
+                  "Sensor"
+                ],
+                "requiresContextFlags": [
+                  "pilotOfVehicle"
+                ],
+                "description": "Hyperspace Savant: use Pilot for a Use Computer check to astrogate or operate sensors while you are the pilot of a vehicle (declared context: pilotOfVehicle)."
+              }
+            ]
+          },
+          "source": {
+            "book": "Knights of the Old Republic Campaign Guide",
+            "page": 29,
+            "evidence": "data/audits/talent-phase-2-knights-of-the-old-republic-campaign-guide-content.json (canonicalDescription)",
+            "text": "You can substitute your Pilot skill for any Use Computer check made to astrogate or operate sensors while you are the pilot of a vehicle.",
+            "acquisitionPrerequisite": "Trained in Pilot"
+          },
+          "notes": "Substitution of Pilot for Use Computer, limited to astrogation and sensor applications. \"While you are the pilot of a vehicle\" is a declared context (hybrid adjudication policy): requiresContextFlags [\"pilotOfVehicle\"]. The previous rule's requiresRole had no reader."
+        },
+        {
+          "_id": "b9169c3ac22d4652",
+          "name": "Expert Rider",
+          "line": 639,
+          "field": "system.abilityMeta",
+          "previous": {
+            "skillRules": [
+              {
+                "type": "SKILL_REROLL",
+                "id": "expert-rider",
+                "skill": "ride",
+                "mustKeepReroll": true
+              }
+            ]
+          },
+          "current": {
+            "skillRerolls": [
+              {
+                "id": "expert-rider",
+                "skillKey": "ride",
+                "outcome": "keepSecond",
+                "label": "Expert Rider",
+                "description": "Reroll any Ride check; the reroll must be accepted even if it is worse."
+              }
+            ]
+          },
+          "source": {
+            "book": "Unknown Regions",
+            "page": 22,
+            "evidence": "data/audits/talent-phase-2-unknown-regions-content.json (canonicalDescription)",
+            "text": "You can reroll any Ride check, but the result of the reroll must be accepted even if it is worse.",
+            "acquisitionPrerequisite": "Trained in the Ride skill"
+          },
+          "notes": "The previous rule (SKILL_REROLL, mustKeepReroll) was read only by the never-registered SkillFeatRuleResolver, which ignored mustKeepReroll (it would have kept the better result). The new grant is a must-accept (keepSecond) reroll of Ride checks read by SkillFeatResolver.getSkillRerollOptions."
+        },
+        {
+          "_id": "e15a3408b9474354",
+          "name": "Jury-Rigger",
+          "line": 820,
+          "field": "system.abilityMeta",
+          "previous": {
+            "skillRules": [
+              {
+                "type": "SKILL_REROLL",
+                "id": "jury-rigger",
+                "skill": "mechanics",
+                "context": "juryRig",
+                "mustKeepReroll": true
+              }
+            ]
+          },
+          "current": {
+            "skillRerolls": [
+              {
+                "id": "jury-rigger",
+                "skillKey": "mechanics",
+                "applicationIncludes": [
+                  "jury"
+                ],
+                "outcome": "keepSecond",
+                "label": "Jury-Rigger",
+                "description": "Reroll a Mechanics check made to jury-rig; the reroll must be accepted even if it is worse."
+              }
+            ]
+          },
+          "source": {
+            "book": "Saga Edition Core Rulebook",
+            "page": 50,
+            "evidence": "data/audits/talent-phase-2-core-content-certification.json (benefit)",
+            "text": "You may reroll any Mechanics check made to accomplish a jury-rigged repair (see the Mechanics skill, page 68). You must, however, accept the result of the reroll.",
+            "acquisitionPrerequisite": null
+          },
+          "notes": "The previous rule's string context \"juryRig\" could never match in the dormant reader (it iterated the string character by character). The new grant is a must-accept reroll of Mechanics checks whose skill-use application names a jury-rig (applicationIncludes [\"jury\"]; the live Skill Use is \"Jury-rig (trained, temporary repair)\")."
+        },
+        {
+          "_id": "f0166d26d9f6252a",
+          "name": "Acute Senses",
+          "line": 871,
+          "field": "system.abilityMeta",
+          "previous": {
+            "skillRules": [
+              {
+                "type": "SKILL_REROLL",
+                "id": "acute-senses",
+                "skills": [
+                  "perception",
+                  "useComputer"
+                ],
+                "context": [
+                  "perception",
+                  "useSensorsPerceiveEnemyShips"
+                ],
+                "mustKeepReroll": true
+              }
+            ]
+          },
+          "current": {
+            "skillRerolls": [
+              {
+                "id": "acute-senses",
+                "skillKey": "perception",
+                "outcome": "keepSecond",
+                "label": "Acute Senses",
+                "description": "Reroll any Perception check; the reroll must be accepted even if it is worse."
+              }
+            ]
+          },
+          "source": {
+            "book": "Saga Edition Core Rulebook",
+            "page": 49,
+            "evidence": "data/audits/talent-phase-2-core-content-certification.json (benefit)",
+            "text": "You may choose to reroll any Perception check, but the result of the reroll must be accepted even if it is worse.",
+            "acquisitionPrerequisite": null
+          },
+          "notes": "Owner ruling 2026-12-08 on SKL-CUT-RD-003: the Core Rulebook text is the authority, so the grant is a must-accept Perception reroll only. The previous rule also listed useComputer (context useSensorsPerceiveEnemyShips), taken from the record's combat-action text. That extension is not granted and stays in the rules register for separate review."
+        }
+      ],
+      "resultingPackSha256": "815ef7416ff7f6e306ec7914da9efbb784483ae5466b404a297e402022109c7b"
+    }
+  ]
+}

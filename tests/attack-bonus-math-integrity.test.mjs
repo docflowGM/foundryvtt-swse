@@ -976,17 +976,20 @@ ok('unified typed attack-modifier stacking: Charge is COMPETENCE per published S
   const crystalVsChargeResult = resolveAttackBonus(actor, strongAliasSaber, null, { attackType: 'melee', situationalContributions: [chargeContribution] });
   assert.equal(crystalVsChargeResult.total, baselineSaber.total + 6, 'interpreter contract: weapon contribution (+6 competence) vs Charge (+2 competence): only the higher applies');
 
-  // Truthful suppression reason: a suppressed CIRCUMSTANCE/same-source
-  // contribution (stackUnlessSameSource) must never be mislabeled
-  // "highestOnly".
-  const circumstanceA = makeMod({ source: MSource.FEAT, sourceId: 'prime-shot', sourceName: 'Prime Shot A', target: 'global.attack', type: MType.CIRCUMSTANCE, value: 1 });
-  const circumstanceB = makeMod({ source: MSource.FEAT, sourceId: 'prime-shot', sourceName: 'Prime Shot B', target: 'global.attack', type: MType.CIRCUMSTANCE, value: 3 });
+  // Truthful suppression reason: a suppressed CIRCUMSTANCE contribution must cite the rule that suppressed it, never "highestOnly".
+  // AUD-RQ-SKL-004 (Core p.241, owner-verified): circumstance bonuses from genuinely different circumstances stack, even from one source;
+  // one circumstance credited twice counts once (best value). (Skill Engine hard cutover: the former same-source expectation is withdrawn.)
+  const circumstanceA = makeMod({ source: MSource.FEAT, sourceId: 'prime-shot', sourceName: 'Prime Shot A', target: 'global.attack', type: MType.CIRCUMSTANCE, value: 1, circumstance: 'aimedLastRound' });
+  const circumstanceB = makeMod({ source: MSource.FEAT, sourceId: 'prime-shot', sourceName: 'Prime Shot B', target: 'global.attack', type: MType.CIRCUMSTANCE, value: 3, circumstance: 'aimedLastRound' });
+  const circumstanceC = makeMod({ source: MSource.FEAT, sourceId: 'prime-shot', sourceName: 'Prime Shot C', target: 'global.attack', type: MType.CIRCUMSTANCE, value: 2, circumstance: 'higherGround' });
   const sameSourceWeapon = meleeWeapon({ proficient: true });
   const sameSourceResult = resolveAttackBonus(actor, sameSourceWeapon, null, { attackType: 'melee', situationalContributions: [circumstanceA, circumstanceB] });
-  assert.equal(sameSourceResult.total, plainMelee.total + 3, 'two circumstance contributions from the SAME source: only the higher (+3) applies (stackUnlessSameSource)');
+  assert.equal(sameSourceResult.total, plainMelee.total + 3, 'one circumstance credited twice: only the higher (+3) applies (stackUnlessSameCircumstance)');
+  const twoCircumstances = resolveAttackBonus(actor, sameSourceWeapon, null, { attackType: 'melee', situationalContributions: [circumstanceB, circumstanceC] });
+  assert.equal(twoCircumstances.total, plainMelee.total + 5, 'two different circumstances from one source stack (+3 + +2)');
   const suppressedCircumstance = sameSourceResult.typedModifierLedger.find(e => e.label === 'Prime Shot A');
   assert.equal(suppressedCircumstance?.applied, false);
-  assert.ok(String(suppressedCircumstance?.reason || '').includes('stackUnlessSameSource'), 'a suppressed circumstance/same-source contribution must cite stackUnlessSameSource');
+  assert.ok(String(suppressedCircumstance?.reason || '').includes('stackUnlessSameCircumstance'), 'a suppressed circumstance contribution must cite stackUnlessSameCircumstance');
   assert.ok(!String(suppressedCircumstance?.reason || '').includes('highestOnly'), 'must NOT be mislabeled highestOnly -- the reason must reflect the ACTUAL rule that suppressed it');
 
   // SUM(applied ledger) === final atk modifier, via the full
@@ -1014,7 +1017,7 @@ ok('unified typed attack-modifier stacking: Charge is COMPETENCE per published S
   assert.equal(compositionCases[0].atkBonus, standardKyberResult.total);
   assert.equal(compositionCases[6].atkBonus, aliasResult.total);
 }
-ok('WeaponsEngine attack.bonus modifiers, generator-native schema (round 7): the standard/self-built lightsaber crystal +1 is now attunement-gated end to end and no longer double-counted against a real crystal\'s own ATTACK_BONUS record (Ilum/Mephite/Standard-Synthetic/Kathracite each exactly +1, never +2); the generator\'s virtual Standard Kyber baseline is distinguished from a real named crystal by crystal IDENTITY, not by an empty modifiers array, so an alternate nonattack crystal (Sigil) never regains the generic +1 its own chosen benefit replaced; a non-attuned wielder (the builder\'s attunedBy null, a different actor entirely, or no builtBy/attunedBy at all) receives no crystal attack benefit from any crystal; every non-(ATTACK_BONUS-with-target-attack) real crystal record shape still contributes exactly zero to attack for an ATTUNED creator specifically; Heart of the Guardian/Hurikane CONDITIONAL_ATTACK records fail closed to +0 with no resolvable target even when attuned (see Section 8b/8c for their target-qualification matrix); weapon enhancement and nonproficiency remain exactly-once structural terms; a second equipped weapon never receives the first weapon\'s attunement/crystal contributions; the interpreter\'s bonusType support and the attack.bonus/global.attack alias normalization are proven via explicitly-labeled interpreter-contract tests, separate from the shipped-crystal RAW tests; a stackUnlessSameSource circumstance suppression is never mislabeled highestOnly; and ledger-sum parity holds throughout, including through the dialog/roll shared composition seam');
+ok('WeaponsEngine attack.bonus modifiers, generator-native schema (round 7): the standard/self-built lightsaber crystal +1 is now attunement-gated end to end and no longer double-counted against a real crystal\'s own ATTACK_BONUS record (Ilum/Mephite/Standard-Synthetic/Kathracite each exactly +1, never +2); the generator\'s virtual Standard Kyber baseline is distinguished from a real named crystal by crystal IDENTITY, not by an empty modifiers array, so an alternate nonattack crystal (Sigil) never regains the generic +1 its own chosen benefit replaced; a non-attuned wielder (the builder\'s attunedBy null, a different actor entirely, or no builtBy/attunedBy at all) receives no crystal attack benefit from any crystal; every non-(ATTACK_BONUS-with-target-attack) real crystal record shape still contributes exactly zero to attack for an ATTUNED creator specifically; Heart of the Guardian/Hurikane CONDITIONAL_ATTACK records fail closed to +0 with no resolvable target even when attuned (see Section 8b/8c for their target-qualification matrix); weapon enhancement and nonproficiency remain exactly-once structural terms; a second equipped weapon never receives the first weapon\'s attunement/crystal contributions; the interpreter\'s bonusType support and the attack.bonus/global.attack alias normalization are proven via explicitly-labeled interpreter-contract tests, separate from the shipped-crystal RAW tests; a stackUnlessSameCircumstance circumstance suppression is never mislabeled highestOnly; and ledger-sum parity holds throughout, including through the dialog/roll shared composition seam');
 
 {
   const { computeFinalAttackComposition } = await import('/systems/foundryvtt-swse/scripts/combat/rolls/attacks.js');

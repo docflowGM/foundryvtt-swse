@@ -99,7 +99,7 @@ const origs = {
   RE: RollEngine.safeRoll, post: SWSEChat.postRoll, spendAmmo: AmmoSystem.spendForWorkflow, upd: ActorEngine.updateOwnedItems, econ: ActionEconomyConsumption.spend, consume: AmmoSystem.consumeAmmunition,
   create: ActorEngine.createEmbeddedDocuments, del: ActorEngine.deleteEmbeddedDocuments, updEmb: ActorEngine.updateEmbeddedDocuments, createFx: ActorEngine.createActiveEffects, applyDmg: ActorEngine.applyDamage,
   ct: ActorEngine.setConditionStep, persist: ActorEngine.setConditionPersistent,
-  bonus: SWSEGrappling._rollGrappleBonus, SW: globalThis.SWSE, rollSkill: SWSERoll.rollSkill,
+  bonus: SWSEGrappling._rollGrappleBonus, SW: globalThis.SWSE, rollSkill: SWSEGrappling._rollSkillCheck,
 };
 let posted = [];
 const stubRoll = async (f) => {

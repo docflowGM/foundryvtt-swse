@@ -358,7 +358,7 @@ export class LightsaberTalentActions {
       customModifier: Number(modResult.customModifier || 0) + penalty + weaponMods.flat + weaponMods.equipmentBonus + ((choice.lightsaberSpecialist && hasTalent(actor, 'Lightsaber Specialist')) ? 2 : 0),
       dc: choice.dc,
       source: 'block-talent',
-      skillUse: { key: 'block', label: 'Block' },
+      resultConsumer: 'Block', skillUse: { key: 'block', label: 'Block' },
       // Verified incoming attack (AttackEventAuthority) or an explicitly manual, GM-adjudicated DC that unlocks no regimen entitlement.
       reactionEvent: (attackEvent && !protect) ? { id: attackEvent.id, attackerId: attackEvent.attackerId, attackType: attackEvent.attackType, attackTotal: attackEvent.attackTotal, verified: true } : null,
       manualAttackDc: !attackEvent && !protect,
@@ -442,7 +442,7 @@ export class LightsaberTalentActions {
       customModifier: Number(modResult.customModifier || 0) + penalty + weaponMods.flat + weaponMods.equipmentBonus + ((choice.lightsaberSpecialist && hasTalent(actor, 'Lightsaber Specialist')) ? 2 : 0),
       dc: choice.dc,
       source: 'deflect-talent',
-      skillUse: { key: 'deflect', label: 'Deflect' },
+      resultConsumer: 'Deflect', skillUse: { key: 'deflect', label: 'Deflect' },
       // Verified incoming attack (AttackEventAuthority) or an explicitly manual, GM-adjudicated DC that unlocks no regimen entitlement.
       reactionEvent: (attackEvent && !protect) ? { id: attackEvent.id, attackerId: attackEvent.attackerId, attackType: attackEvent.attackType, attackTotal: attackEvent.attackTotal, verified: true } : null,
       manualAttackDc: !attackEvent && !protect,
@@ -515,7 +515,7 @@ export class LightsaberTalentActions {
     if (choice.pullBack) {
       const modResult = await LIGHTSABER_TALENT_IO.showRollModifiersDialog({ title: 'Lightsaber Throw Pull-Back - DC 20 Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
       if (modResult !== null) {
-        pullBackResult = await LIGHTSABER_TALENT_IO.rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: 20, source: 'lightsaber-throw-pullback', skillUse: { key: 'lightsaber-throw-pullback', label: 'Lightsaber Throw Pull-Back' }, sourceElement });
+        pullBackResult = await LIGHTSABER_TALENT_IO.rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: 20, source: 'lightsaber-throw-pullback', resultConsumer: 'Lightsaber Throw Pull-Back', skillUse: { key: 'lightsaber-throw-pullback', label: 'Lightsaber Throw Pull-Back' }, sourceElement });
       }
     }
     await postCard(actor, 'Lightsaber Throw', `<p>${esc(actor.name)} may throw a lightsaber as a Standard Action using normal thrown-weapon range penalties.</p>${choice.pullBack ? `<p><strong>Pull-back:</strong> DC 20 Use the Force ${pullBackResult ? (pullBackResult.success ? 'succeeded' : 'failed') : 'was not rolled'}.</p>` : '<p>If the target is within 6 squares, the lightsaber can be pulled back as a Swift Action with DC 20 Use the Force.</p>'}`, { talentName: 'Lightsaber Throw', pullBack: choice.pullBack, pullBackSuccess: pullBackResult?.success ?? null });
@@ -628,7 +628,7 @@ export class LightsaberTalentActions {
       if (choice.pullBack) {
         const modResult = await LIGHTSABER_TALENT_IO.showRollModifiersDialog({ title: 'Improved Lightsaber Throw Pull-Back - DC 20 Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
         if (modResult !== null) {
-          pullBackResult = await LIGHTSABER_TALENT_IO.rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: 20, source: 'improved-lightsaber-throw-pullback', skillUse: { key: 'improved-lightsaber-throw-pullback', label: 'Improved Lightsaber Throw Pull-Back' }, sourceElement });
+          pullBackResult = await LIGHTSABER_TALENT_IO.rollSkillCheck(actor, 'useTheForce', { ...modResult, dc: 20, source: 'improved-lightsaber-throw-pullback', resultConsumer: 'Improved Lightsaber Throw Pull-Back', skillUse: { key: 'improved-lightsaber-throw-pullback', label: 'Improved Lightsaber Throw Pull-Back' }, sourceElement });
         }
       }
       await postCard(actor, 'Improved Lightsaber Throw', `<p>${esc(actor.name)} throws a lightsaber through <strong>${esc(choice.targetName)}</strong>.</p><p><strong>Area Attack:</strong> make one ranged attack roll and compare it to each target's Reflex Defense. Success deals normal lightsaber damage; failure deals half damage.</p>${hasTalent(actor, 'Thrown Lightsaber Mastery') ? '<p><strong>Thrown Lightsaber Mastery:</strong> targets successfully struck move at half Speed until the beginning of your next turn.</p>' : ''}${choice.pullBack ? `<p><strong>Pull-back:</strong> DC 20 Use the Force ${pullBackResult ? (pullBackResult.success ? 'succeeded' : 'failed') : 'was not rolled'}.</p>` : ''}`, { talentName: 'Improved Lightsaber Throw', forcePointSpent: true, areaAttack: true, targetName: choice.targetName, pullBackSuccess: pullBackResult?.success ?? null });

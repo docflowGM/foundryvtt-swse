@@ -5069,7 +5069,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "HOLD_FOR_RULES_REVIEW",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -5079,17 +5079,16 @@
    ],
    "review": {
     "purpose": "",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C115 (1 modules)",
-    "v2Equivalent": "none identified; pack data (packs/feats.db abilityMeta.rules) is the only runtime representation of these feats today",
-    "uniqueBehaviorOrData": "stamps/applies feat rule shapes (see docs/audits/feat-hook-registration-evidence.md); registering it would change runtime behavior",
-    "supportingEvidence": "rule R-FEAT-UNREGISTERED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C115 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-FEAT-UNREGISTERED",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Is this feat module intentionally unregistered (superseded) or an omission from register-feat-runtime.js? Registration is a feat-authority decision (AUD-RQ-FEA-003)."
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/feats/remaining-weapon-armor-feat-normalization-hooks.js",
@@ -5299,7 +5298,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "HOLD_FOR_RULES_REVIEW",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -5309,17 +5308,16 @@
    ],
    "review": {
     "purpose": "",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C120 (1 modules)",
-    "v2Equivalent": "none identified; pack data (packs/feats.db abilityMeta.rules) is the only runtime representation of these feats today",
-    "uniqueBehaviorOrData": "stamps/applies feat rule shapes (see docs/audits/feat-hook-registration-evidence.md); registering it would change runtime behavior",
-    "supportingEvidence": "rule R-FEAT-UNREGISTERED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C120 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-FEAT-UNREGISTERED",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Is this feat module intentionally unregistered (superseded) or an omission from register-feat-runtime.js? Registration is a feat-authority decision (AUD-RQ-FEA-003)."
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/feats/skill-feat-expanded-normalization-hooks.js",
@@ -5338,7 +5336,7 @@
    ],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "HOLD_FOR_RULES_REVIEW",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -5348,17 +5346,16 @@
    ],
    "review": {
     "purpose": "",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C121 (1 modules)",
-    "v2Equivalent": "none identified; pack data (packs/feats.db abilityMeta.rules) is the only runtime representation of these feats today",
-    "uniqueBehaviorOrData": "stamps/applies feat rule shapes (see docs/audits/feat-hook-registration-evidence.md); registering it would change runtime behavior",
-    "supportingEvidence": "rule R-FEAT-UNREGISTERED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C121 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-FEAT-UNREGISTERED",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Is this feat module intentionally unregistered (superseded) or an omission from register-feat-runtime.js? Registration is a feat-authority decision (AUD-RQ-FEA-003)."
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/feats/skill-feat-normalization-hooks.js",
@@ -5375,7 +5372,7 @@
    "citedByFindings": [],
    "routingPackage": "PKG-E2",
    "reviewPriority": "NORMAL",
-   "disposition": "HOLD_FOR_RULES_REVIEW",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -5385,17 +5382,16 @@
    ],
    "review": {
     "purpose": "",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 2; globals: 0; settings registered: 0; component C122 (1 modules)",
-    "v2Equivalent": "none identified; pack data (packs/feats.db abilityMeta.rules) is the only runtime representation of these feats today",
-    "uniqueBehaviorOrData": "stamps/applies feat rule shapes (see docs/audits/feat-hook-registration-evidence.md); registering it would change runtime behavior",
-    "supportingEvidence": "rule R-FEAT-UNREGISTERED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C122 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-FEAT-UNREGISTERED",
+   "dispositionRule": "R-RETIRED-EXECUTED",
    "dispositionConfidence": "HIGH",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Is this feat module intentionally unregistered (superseded) or an omission from register-feat-runtime.js? Registration is a feat-authority decision (AUD-RQ-FEA-003)."
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/engine/feats/sport-hunter-normalization-hooks.js",
@@ -18183,7 +18179,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "RETAIN_AS_DEVELOPMENT_EVIDENCE",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18193,14 +18189,14 @@
    ],
    "review": {
     "purpose": "============================================== SWSE SKILLS - DATA MODEL & CALCULATIONS Quick reference for implementation ==============================================",
-    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 2; hooks: 0; globals: 0; settings registered: 0; component C169 (1 modules)",
-    "v2Equivalent": "header describes itself as a \"quick reference for implementation\" of the skills data model; no importer. The live roller is scripts/rolls/skills.js",
-    "uniqueBehaviorOrData": "reference/documentation of skill calculations; no runtime behavior depends on it",
-    "supportingEvidence": "rule R-RETAIN-SKILLS-REFERENCE; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 1; hooks: 0; globals: 0; settings registered: 0; component C169 (1 modules)",
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
     "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-RETAIN-SKILLS-REFERENCE",
-   "dispositionConfidence": "MEDIUM",
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
    "ownerDecisionRequired": false,
    "executionAuthorized": false
   },
@@ -18504,7 +18500,7 @@
    ],
    "routingPackage": "PKG-H1",
    "reviewPriority": "NORMAL",
-   "disposition": "HOLD_FOR_RULES_REVIEW",
+   "disposition": "RETIRE",
    "dispositionOptions": [
     "INTEGRATE",
     "REPLACE",
@@ -18515,16 +18511,15 @@
    "review": {
     "purpose": "Consolidated Skill Uses System Implements all Star Wars Saga Edition skill applications for: - Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride Each skill is implemented as its own class for modularity while keeping everythin",
     "consumersAndRegistrations": "live importers: 0; tests: 0; tools: 0; runtime string refs: 0; hooks: 0; globals: 0; settings registered: 0; component C177 (1 modules)",
-    "v2Equivalent": "nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check",
-    "uniqueBehaviorOrData": "about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set",
-    "supportingEvidence": "rule R-HOLD-LEGACY-SKILL-USES; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
-    "regressionRisk": "requires owner decision before any change"
+    "v2Equivalent": "a live authority or the direct module paths replace it (see tests/d13a-retired-legacy-surfaces.test.mjs for the per-file reason)",
+    "uniqueBehaviorOrData": "none: verified before deletion (no static, dynamic or template importer; no test, system.json or macro/global use)",
+    "supportingEvidence": "rule R-RETIRED-EXECUTED; static reachability from index.js: NOT LIVE; see module-disposition-evidence.json",
+    "regressionRisk": "none from retention"
    },
-   "dispositionRule": "R-HOLD-LEGACY-SKILL-USES",
-   "dispositionConfidence": "MEDIUM",
-   "ownerDecisionRequired": true,
-   "executionAuthorized": false,
-   "ownerQuestion": "Which skill applications in the hard-coded classes are authoritative and missing from the extraskilluses data and registry? Compare application by application before any wiring or retirement; no DC or action cost from this file is to be used without a source check."
+   "dispositionRule": "R-RETIRED-EXECUTED",
+   "dispositionConfidence": "HIGH",
+   "ownerDecisionRequired": false,
+   "executionAuthorized": false
   },
   {
    "path": "scripts/species/species-languages.js",
@@ -19502,10 +19497,10 @@
  ],
  "reviewSummary": {
   "ACTIVE_CURRENT_AUTHORITY": 1,
-  "HOLD_FOR_RULES_REVIEW": 225,
+  "HOLD_FOR_RULES_REVIEW": 220,
   "INTEGRATE": 125,
   "REPLACE": 36,
-  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 73,
-  "RETIRE": 15
+  "RETAIN_AS_DEVELOPMENT_EVIDENCE": 72,
+  "RETIRE": 21
  }
 }

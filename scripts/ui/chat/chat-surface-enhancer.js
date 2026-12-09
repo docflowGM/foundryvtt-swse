@@ -26,7 +26,6 @@ export const SWSE_CHAT_SURFACE_SELECTOR = [
   '.damage-log-container',
   '.swse-level-up-summary',
   '.swse-progression-session',
-  '.swse-species-reroll-card',
   '.swse-ability-card',
   '.swse-ability-chat-card',
   '[data-swse-event-id]',
@@ -161,7 +160,6 @@ function classifyLegacySurface(surface) {
   if (classes.contains('swse-attack-card')) return 'attack';
   if (classes.contains('swse-damage-card') || classes.contains('damage-log-container')) return 'damage';
   if (classes.contains('swse-ability-card') || classes.contains('swse-ability-chat-card')) return 'ability';
-  if (classes.contains('swse-species-reroll-card')) return 'species';
   if (classes.contains('swse-level-up-summary') || classes.contains('swse-progression-session')) return 'summary';
   if (surface.querySelector?.('.dice-total, .roll-total')) return 'roll';
   return 'system';

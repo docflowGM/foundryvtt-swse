@@ -1501,7 +1501,6 @@
 .chat-message .damage-log-container[data-swse-chat-legacy-v2="true"],
 .chat-message .swse-level-up-summary[data-swse-chat-legacy-v2="true"],
 .chat-message .swse-progression-session[data-swse-chat-legacy-v2="true"],
-.chat-message .swse-species-reroll-card[data-swse-chat-legacy-v2="true"],
 .chat-message .swse-ability-card[data-swse-chat-legacy-v2="true"],
 .chat-message .swse-ability-chat-card[data-swse-chat-legacy-v2="true"] {
   --rail: var(--swse-chat-v2-accent);

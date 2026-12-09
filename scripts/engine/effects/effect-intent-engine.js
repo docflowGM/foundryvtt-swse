@@ -376,14 +376,14 @@ export const EFFECT_WIZARD_CONDITION_GROUPS = Object.freeze([
 
 export const EFFECT_WIZARD_STACKING_HELP = Object.freeze({
   [ModifierType.UNTYPED]: 'Untyped bonuses stack with everything unless a specific rule says otherwise.',
-  [ModifierType.CIRCUMSTANCE]: 'Circumstance bonuses usually stack with other bonus types, but only the largest circumstance bonus applies.',
+  [ModifierType.CIRCUMSTANCE]: 'Circumstance bonuses from different circumstances stack; the same circumstance counts only once.',
   [ModifierType.COMPETENCE]: 'Competence bonuses do not stack with other competence bonuses; keep the largest.',
   [ModifierType.ENHANCEMENT]: 'Enhancement bonuses do not stack with other enhancement bonuses; keep the largest.',
   [ModifierType.EQUIPMENT]: 'Equipment bonuses do not stack with other equipment bonuses; keep the largest.',
   [ModifierType.INSIGHT]: 'Insight bonuses do not stack with other insight bonuses; keep the largest.',
   [ModifierType.MORALE]: 'Morale bonuses do not stack with other morale bonuses; keep the largest.',
   [ModifierType.DODGE]: 'Dodge bonuses stack, but can be lost when the character is denied Dexterity to Reflex.',
-  [ModifierType.PENALTY]: 'Penalties stack unless a rule names the same source and says otherwise.'
+  [ModifierType.PENALTY]: 'All independently applicable penalties stack, regardless of source.'
 });
 
 

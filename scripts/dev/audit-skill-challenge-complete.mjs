@@ -72,7 +72,8 @@ check('roll-adapter:review-card', rollAdapter.includes('postRollReviewCardFromSk
 check('roll-adapter:gm-only', rollAdapter.includes('Only a GM can resolve Skill Challenge roll submissions'), 'GM review actions are GM-gated.');
 
 const skills = read('scripts/rolls/skills.js');
-check('skill-roll:wired', skills.includes('SkillChallengeRollAdapter') && skills.includes('postRollReviewCardFromSkillRoll'), 'Normal skill rolls feed the adapter after canonical skill math posts.');
+const checkResult = read('scripts/engine/skills/skill-check-result.js');
+check('skill-roll:wired', skills.includes('postSkillChallengeReviewForResult(') && checkResult.includes('SkillChallengeRollAdapter') && checkResult.includes('postRollReviewCardFromSkillRoll'), 'Normal skill rolls feed the adapter from the final result (after any reroll).');
 
 const chatBridge = read('scripts/ui/chat/chat-interaction-bridge.js');
 check('chat-bridge:wired', chatBridge.includes('data-skill-challenge-chat-action') && chatBridge.includes('SkillChallengeRollAdapter'), 'Chat buttons resolve through the adapter.');

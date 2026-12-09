@@ -192,7 +192,7 @@
                     </div>
 
                     <div class="extra-use-meta">
-                      <span class="extra-use-dc">{{#if use.dc}}DC {{use.dc}}{{else}}DC —{{/if}}</span>
+                      <span class="extra-use-dc">{{#if use.dc}}DC {{use.dc}}{{else if use.dcText}}DC: {{use.dcText}}{{else}}DC —{{/if}}</span>
                       <span class="extra-use-time {{use.timeClass}}">{{#if use.timeLabel}}{{use.timeLabel}}{{else}}—{{/if}}</span>
                     </div>
 

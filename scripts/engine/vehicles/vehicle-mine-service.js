@@ -179,10 +179,10 @@ export async function adjudicateEntry({ scene, mineId, actor, user = globalThis.
 const rollNoticeCheck = async (kind, who, vehicle, user) => {
   if (kind === 'pilot') {
     const { rollSkill } = await import("/systems/foundryvtt-swse/scripts/rolls/skills.js");
-    return Number((await rollSkill(who, 'perception', { vehicleContext: { vehicleId: vehicle.id, vehicleName: vehicle.name, purpose: 'notice-space-mine' } }))?.total);
+    return Number((await rollSkill(who, 'perception', { resultConsumer: 'Notice space mine', vehicleContext: { vehicleId: vehicle.id, vehicleName: vehicle.name, purpose: 'notice-space-mine' } }))?.total);
   }
   const { VehicleOperatingContextService } = await import("/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-operating-context-service.js");
-  return Number((await VehicleOperatingContextService.rollSensorCheck(vehicle, { crewActor: who, skill: 'useComputer', user }))?.result?.total);
+  return Number((await VehicleOperatingContextService.rollSensorCheck(vehicle, { crewActor: who, skill: 'useComputer', user, resultConsumer: 'Notice space mine' }))?.result?.total);
 };
 
 export async function attemptNotice({ scene, mineId, vehicle, kind, crewActor = null, user = globalThis.game?.user ?? null, rollNotice = rollNoticeCheck } = {}) {

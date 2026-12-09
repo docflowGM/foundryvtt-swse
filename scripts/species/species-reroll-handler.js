@@ -7,10 +7,9 @@
  * Structure: [{scope, target, frequency, outcome, sourceTraitName, sourceTraitId}]
  */
 
-import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { SPECIES_TRAIT_TYPES, FREQUENCIES, SKILL_DISPLAY_NAMES } from "/systems/foundryvtt-swse/scripts/species/species-trait-types.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
-import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
+import { applySkillCheckReroll } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { registerChatInteractionBridge } from "/systems/foundryvtt-swse/scripts/ui/chat/chat-interaction-bridge.js";
 import { SWSEDialogV2 } from "/systems/foundryvtt-swse/scripts/apps/dialogs/swse-dialog-v2.js";
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
@@ -154,46 +153,27 @@ export class SpeciesRerollHandler {
       return null;
     }
 
-    // Perform the reroll
-    const newRoll = await this._performReroll(actor, originalRoll, options);
-
-    if (newRoll) {
-      // Determine which roll to use based on outcome semantics
-      let finalRoll = newRoll;
-      if (reroll.outcome === 'keep_better' && newRoll.total < originalRoll.total) {
-        finalRoll = originalRoll;
-      }
-
-      // Send reroll notification to chat
-      await this._sendRerollMessage(actor, skillKey, originalRoll, newRoll, finalRoll, traitName, mustAcceptWorse);
-
-      return finalRoll;
-    }
-
-    return null;
-  }
-
-  /**
-   * Perform the actual reroll
-   * @private
-   */
-  static async _performReroll(actor, originalRoll, options) {
-    try {
-      // Extract the formula from the original roll
-      const formula = originalRoll.formula || '1d20';
-
-      // Create and evaluate a new roll
-      const newRoll = await RollEngine.safeRoll(formula);
-      if (!newRoll) {
-        SWSELogger.warn('SpeciesRerollHandler | Failed to perform reroll');
-        return null;
-      }
-
-      return newRoll;
-    } catch (err) {
-      SWSELogger.error('SpeciesRerollHandler | Error performing reroll:', err);
+    // One final result (skill-check-result.js): with the posted check message, the reroll becomes the check's authoritative
+    // message and the original is marked superseded. Without a message (a caller outside rollSkill) nothing can be superseded.
+    if (!options.message) {
+      SWSELogger.warn('SpeciesRerollHandler | offerReroll needs the posted skill check message; reroll not applied');
       return null;
     }
+    const result = await applySkillCheckReroll({
+      actor,
+      message: options.message,
+      skillKey,
+      skillLabel: options.skillLabel ?? this._getSkillDisplayName(skillKey),
+      sourceName: traitName,
+      outcome: mustAcceptWorse ? 'mustAccept' : (reroll.outcome === 'keep_better' ? 'keepBetter' : 'mustAccept'),
+      rerollKey: `species:${reroll.id ?? reroll.sourceTraitId ?? traitName}`
+    });
+    if (!result) return null;
+
+    // A once-per-encounter grant is spent when it is used (getApplicableRerolls already hides a spent one).
+    if (this._isLimitedRerollGrant(reroll)) await this._markTraitUsed(actor, reroll.id ?? reroll.sourceTraitId);
+
+    return result;
   }
 
   /**
@@ -225,31 +205,6 @@ export class SpeciesRerollHandler {
     await ActorEngine.unsetActorFlag(actor, 'foundryvtt-swse', 'usedSpeciesTraits', {
       meta: { guardKey: 'species-reroll-reset' }
     });
-  }
-
-  /**
-   * Send a chat message about the reroll
-   * @private
-   */
-  static async _sendRerollMessage(actor, skillKey, originalRoll, newRoll, finalRoll, traitName, acceptWorse) {
-    const usedNew = finalRoll === newRoll;
-    const skillName = this._getSkillDisplayName(skillKey);
-
-    const content = `
-      <div class="swse-species-reroll-card">
-        <div class="swse-holo-header">
-          <i class="fa-solid fa-dice"></i> ${traitName} - Reroll
-        </div>
-        <table class="swse-holo-breakdown">
-          <tr><td>Skill</td><td>${skillName}</td></tr>
-          <tr><td>Original Roll</td><td>${originalRoll.total}</td></tr>
-          <tr><td>Reroll</td><td>${newRoll.total}</td></tr>
-          <tr><td>Result</td><td><strong>${finalRoll.total}</strong> ${acceptWorse ? '(must accept)' : usedNew ? '(chose reroll)' : '(kept original)'}</td></tr>
-        </table>
-      </div>
-    `;
-
-    await SWSEChat.postHTML({ actor, content, flavor: `Species Reroll: ${skillName}` });
   }
 
   /**
@@ -286,107 +241,6 @@ export class SpeciesRerollHandler {
     };
 
     return displayNames[skillKey] || skillKey;
-  }
-
-  /**
-   * Add reroll button to chat card if applicable
-   * This is called when creating skill check chat messages
-   * @param {string} content - The chat message content
-   * @param {Actor} actor - The actor who made the roll
-   * @param {string} skillKey - The skill that was rolled
-   * @param {Roll} roll - The roll result
-   * @returns {string} Modified content with reroll button if applicable
-   */
-  static addRerollButton(content, actor, skillKey, roll) {
-    const rerollTraits = this.getApplicableRerolls(actor, skillKey);
-
-    if (rerollTraits.length === 0) {
-      return content;
-    }
-
-    const trait = rerollTraits[0];
-    const traitName = trait.name || 'Species Ability';
-
-    // Add a reroll button to the content
-    const buttonHtml = `
-      <div class="species-reroll-section">
-        <button class="species-reroll-btn"
-                data-actor-id="${actor.id}"
-                data-skill="${skillKey}"
-                data-trait-id="${trait.id}"
-                data-roll-total="${roll.total}">
-          <i class="fa-solid fa-dice"></i> ${traitName}: Reroll
-        </button>
-      </div>
-    `;
-
-    // Append button before closing div
-    return content + buttonHtml;
-  }
-
-  /**
-   * Resolve a species reroll chat button. Chat bridge delegates here so the
-   * render hook remains UI-only and this domain helper owns reroll behavior.
-   */
-  static async resolveChatRerollButton(button, { message = null } = {}) {
-    if (!(button instanceof HTMLElement)) return null;
-
-    const actorId = button.dataset.actorId;
-    const skillKey = button.dataset.skill;
-    const traitId = button.dataset.traitId;
-    const originalTotal = Number.parseInt(button.dataset.rollTotal, 10);
-
-    const actor = game.actors.get(actorId);
-    if (!actor) {
-      ui.notifications.error('Actor not found');
-      return null;
-    }
-
-    if (!actor.isOwner) {
-      ui.notifications.warn('You do not control this actor');
-      return null;
-    }
-
-    const rerollTraits = this.getApplicableRerolls(actor, skillKey);
-    const trait = rerollTraits.find(t => t.id === traitId);
-
-    if (!trait) {
-      ui.notifications.warn('Reroll ability no longer available');
-      return null;
-    }
-
-    const mod = actor.system.skills?.[skillKey]?.total || 0;
-    const fullFormula = `1d20 + ${mod}`;
-    const newRoll = await RollEngine.safeRoll(fullFormula);
-    if (!newRoll) {
-      ui.notifications.error('Reroll failed');
-      return null;
-    }
-
-    const acceptWorse = trait.acceptWorse !== false;
-    let finalRoll = newRoll;
-    if (!acceptWorse && newRoll.total < originalTotal) {
-      finalRoll = { total: originalTotal };
-    }
-
-    if (trait.type === SPECIES_TRAIT_TYPES.ONCE_PER_ENCOUNTER) {
-      await this._markTraitUsed(actor, trait.id);
-    }
-
-    button.disabled = true;
-    button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll Used';
-
-    await this._sendRerollMessage(
-      actor,
-      skillKey,
-      { total: originalTotal },
-      newRoll,
-      finalRoll,
-      trait.name || 'Species Ability',
-      acceptWorse
-    );
-
-    return { actor, skillKey, trait, message, originalTotal, newRoll, finalRoll };
   }
 
   /**
@@ -509,11 +363,13 @@ export class SpeciesRerollHandler {
     return 'must_accept';
   }
 
+  static _isLimitedRerollGrant(reroll) {
+    return reroll?.type === SPECIES_TRAIT_TYPES.ONCE_PER_ENCOUNTER || reroll?.frequency === FREQUENCIES.ONCE_PER_ENCOUNTER;
+  }
+
   static _isRerollGrantUsed(actor, reroll) {
     if (!actor || !reroll) return false;
-    const limited = reroll.type === SPECIES_TRAIT_TYPES.ONCE_PER_ENCOUNTER
-      || reroll.frequency === FREQUENCIES.ONCE_PER_ENCOUNTER;
-    if (!limited) return false;
+    if (!this._isLimitedRerollGrant(reroll)) return false;
 
     const used = actor.getFlag?.('foundryvtt-swse', 'usedSpeciesTraits');
     return Array.isArray(used) && used.includes(reroll.id ?? reroll.sourceTraitId);

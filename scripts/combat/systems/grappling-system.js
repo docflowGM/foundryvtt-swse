@@ -726,11 +726,22 @@ export class SWSEGrappling {
     });
   }
 
+  /**
+   * Skill Engine cutover (stage 4): grapple escape checks are canonical skill checks (rollSkill, or rollSkillWithConfig when the
+   * dialog is wanted). Returns the check's Roll (`.total`), or null when it was cancelled or blocked by the permission gate.
+   */
+  static async _rollSkillCheck(actor, skillKey, { showDialog = true, ...options } = {}) {
+    const { rollSkill, rollSkillWithConfig } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+    // the escape resolves with the returned result, so reroll grants are offered before it does (rollSkill resultConsumer)
+    const rollOptions = { resultConsumer: options.sourceName ?? 'Grapple escape', ...options };
+    return showDialog ? rollSkillWithConfig(actor, skillKey, rollOptions) : rollSkill(actor, skillKey, rollOptions);
+  }
+
   /** Phase 5D-I-C-B: escape a weapon control against its declared DC (skill check for Acrobatics, Strength check for the break-free route). */
   static async _escapeAgainstDc(escaper, grappler, route, options = {}) {
     let total = null;
     if (route.mode === 'acrobatics') {
-      const skillResult = await SWSERoll.rollSkill(escaper, 'acrobatics', { showDialog: options.showDialog !== false, actionType: options.actionType ?? 'standard', sourceType: 'combat.grapple.escape', sourceLabel: 'Escape Hold', skillUse: { key: 'escape-grapple', label: 'Escape Hold' }, useKey: 'escape-grapple' });
+      const skillResult = await this._rollSkillCheck(escaper, 'acrobatics', { showDialog: options.showDialog !== false, sourceName: 'Escape Hold', skillUse: { key: 'escape-grapple', label: 'Escape Hold' }, useKey: 'escape-grapple' });
       if (!skillResult) return null;
       total = Number(skillResult.total ?? skillResult.roll?.total ?? 0);
     } else {
@@ -771,11 +782,9 @@ export class SWSEGrappling {
   }
 
   static async _escapeWithAcrobatics(escaper, grappler, options = {}) {
-    const skillResult = await SWSERoll.rollSkill(escaper, 'acrobatics', {
+    const skillResult = await this._rollSkillCheck(escaper, 'acrobatics', {
       showDialog: options.showDialog !== false,
-      actionType: options.actionType ?? 'standard',
-      sourceType: 'combat.grapple.escape',
-      sourceLabel: 'Escape Grapple',
+      sourceName: 'Escape Grapple',
       skillUse: { key: 'escape-grapple', label: 'Escape Grapple' },
       useKey: 'escape-grapple'
     });

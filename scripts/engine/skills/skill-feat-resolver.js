@@ -7,11 +7,13 @@
  * the skill use being attempted or to the roll that was just produced.
  */
 
-import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
-import { RollEngine } from "/systems/foundryvtt-swse/scripts/engine/roll-engine.js";
+import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
+import { applySkillCheckReroll, finalSkillCheckTotal, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
 import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
+import { isConsideredTrained } from "/systems/foundryvtt-swse/scripts/engine/skills/rules/training-rule.js";
 import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-engine.js";
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
+import { canonicalFeatIdentity, canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/utils/canonical-ability-identity.js";
 
 const SKILL_ALIASES = Object.freeze({
   acrobatics: 'acrobatics',
@@ -269,13 +271,22 @@ export class SkillFeatResolver {
   static getSkillCheckBonuses(actor, skillKey, context = {}) {
     const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
     const bonuses = [];
+    // Lifecycle (Phase 5C): a feat identity that carries a TEAM_FEAT_SKILL_BONUS rule for this skill already includes the printed base +3, so a
+    // legacy embedded copy of the same feat (static +3 competence, pre-scaling shape) must not add it a second time.
+    const scaledTeam = this.collectTeamFeatSkillRules(actor, normalizedSkill);
+    const scaledTeamIdentities = new Set(scaledTeam.map(r => r.featIdentity));
+    const scaledTeamSlugs = new Set(scaledTeam.map(r => r.featSlug));
 
     for (const item of this.getSkillItems(actor)) {
       const rules = item?.system?.abilityMeta?.skillCheckBonuses;
       if (!Array.isArray(rules)) continue;
+      // An item without a canonical identity (pre-canonical legacy copy) is the same feat as a canonical instance with the same slug.
+      const supersededByTeamRule = item?.type === 'feat' && (scaledTeamIdentities.has(this.featIdentity(item))
+        || (!canonicalFeatIdentity(item) && scaledTeamSlugs.has(this.featSlug(item))));
 
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        if (supersededByTeamRule && rule.type === 'competence') continue;
         if (!this._ruleMatchesContext(rule, context, item)) continue;
 
         const value = this._resolveRuleValue(actor, rule);
@@ -293,10 +304,78 @@ export class SkillFeatResolver {
       }
     }
 
+    // Galaxy at War Team Feats (TEAM_FEAT_SKILL_BONUS rules): +baseValue, +perMatchingAllyWithinRange per other ally within rangeSquares who
+    // has the same feat, capped at maxValue. The ally count is player-declared through the skill roll's prompt (TeamFeatRuntime); it is not
+    // positionally verified.
+    for (const bonus of this.buildTeamFeatBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
+
+    // `bonuses` are candidates: the skill check stacks them ONCE with every other contribution (resolveSkillCheckLedger in rollSkill).
+    // `total` is the same authority's view of these candidates alone (typed stacking, Core p.241), never added to a check by itself.
     return {
-      total: bonuses.reduce((sum, bonus) => sum + Number(bonus.value || 0), 0),
+      total: resolveSkillCheckLedger({ target: `skill.${normalizedSkill}`, staticContributions: [], rollTime: bonuses.map((b) => ({
+        sourceId: String(b.sourceId ?? b.id), ruleId: b.rule?.id ?? b.id ?? null, sourceName: b.sourceName, type: b.type, value: Number(b.value) })) }).total,
       bonuses
     };
+  }
+
+  /** Feat identity for duplicate-grant control: the canonical identityKey, else the item name (legacy/homebrew copies). */
+  static featIdentity(item) {
+    return canonicalFeatIdentity(item) ?? `slug:${this.featSlug(item)}`;
+  }
+
+  static featSlug(item) {
+    return String(canonicalFeatSlug(item) ?? String(item?.name ?? '').replace(/\([^)]*\)/g, '')).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
+  static collectTeamFeatSkillRules(actor, skillKey = null) {
+    const rules = [];
+    const seen = new Set();
+    for (const item of this.getSkillItems(actor)) {
+      if (item?.type !== 'feat') continue;
+      const featIdentity = this.featIdentity(item);
+      for (const rule of Array.isArray(item?.system?.abilityMeta?.rules) ? item.system.abilityMeta.rules : []) {
+        if (rule?.type !== 'TEAM_FEAT_SKILL_BONUS') continue;
+        if (skillKey && !this._ruleMatchesSkill(rule, skillKey)) continue;
+        // A non-repeatable feat counts once: duplicate embedded copies of the same identity grant the scaling bonus once.
+        const featSlug = this.featSlug(item);
+        const key = `${canonicalFeatIdentity(item) ? featIdentity : `slug:${featSlug}`}|${rule.id ?? ''}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rules.push({ ...rule, sourceId: item.id, sourceName: item.name, featIdentity, featSlug });
+      }
+    }
+    return rules;
+  }
+
+  /** Keys under which a team rule's declared ally count is stored; the roll prompt writes with these same keys. */
+  static teamFeatCountKeys(rule) {
+    return [rule.id, rule.sourceId, rule.sourceName, rule.label].map(compactKey).filter(Boolean);
+  }
+
+  static teamFeatAllyCount(rule, context = {}) {
+    const counts = context.teamFeatAllyCounts ?? {};
+    for (const key of this.teamFeatCountKeys(rule)) {
+      if (Object.prototype.hasOwnProperty.call(counts, key)) return Math.max(0, Math.floor(Number(counts[key]) || 0));
+    }
+    return Math.max(0, Math.floor(Number(context.teamFeatAllyCount) || 0));
+  }
+
+  static buildTeamFeatBonuses(actor, skillKey, context = {}) {
+    return this.collectTeamFeatSkillRules(actor, skillKey).map(rule => {
+      const allyCount = this.teamFeatAllyCount(rule, context);
+      const value = Math.min(Number(rule.maxValue), Number(rule.baseValue) + allyCount * Number(rule.perMatchingAllyWithinRange));
+      return {
+        id: rule.id,
+        sourceId: rule.sourceId,
+        sourceName: rule.sourceName,
+        type: rule.bonusType,
+        value,
+        allyCount,
+        allyCountSource: 'player-declared',
+        description: `${rule.sourceName}: +${value} ${rule.bonusType} (${allyCount} matching allies within ${rule.rangeSquares} squares, declared)`,
+        rule
+      };
+    });
   }
 
   static getSkillRerollOptions(actor, skillKey, context = {}) {
@@ -310,6 +389,8 @@ export class SkillFeatResolver {
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
         if (!this._ruleMatchesContext(rule, context, item)) continue;
+        // "a check in which you are trained" (e.g. Recall): the one training authority decides
+        if (rule.requiresTrained === true && !isConsideredTrained(actor, normalizedSkill)) continue;
 
         options.push({
           id: rule.id ?? `${item.id}-${options.length}`,
@@ -324,7 +405,57 @@ export class SkillFeatResolver {
       }
     }
 
+    // "Whenever you reroll <skill>, always keep the better result" (skillRerollOutcomeUpgrades): upgrades a reroll the actor already has;
+    // it never grants one. Applies to the reroll options offered here.
+    const upgrade = this._rerollOutcomeUpgrade(actor, normalizedSkill);
+    if (upgrade) for (const option of options) if (option.outcome !== 'keepBetter') { option.outcome = 'keepBetter'; option.outcomeUpgradedBy = upgrade; }
+
     return options;
+  }
+
+  /**
+   * A feat rule of type SKILL_FORCE_POINT_DIE_UPGRADE for this skill: the largest `dieUpgradeSteps` applies to a Force Point spent on the
+   * check (RollCore reads `context.forcePointDieUpgrade`). Moved unchanged from the retired rebellion-species-skill-feat-runtime-patches.js.
+   */
+  static getForcePointDieUpgrade(actor, skillKey, context = {}) {
+    const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
+    const rules = [];
+    for (const item of this.getSkillItems(actor)) {
+      if (item?.type !== 'feat') continue;
+      for (const rule of Array.isArray(item?.system?.abilityMeta?.rules) ? item.system.abilityMeta.rules : []) {
+        if (compactKey(rule?.type) !== 'skillforcepointdieupgrade') continue;
+        if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        if (!this._ruleContextGatesMatch(rule, context)) continue;
+        rules.push({ ...rule, sourceName: item.name, sourceId: item.id });
+      }
+    }
+    if (!rules.length) return null;
+    const best = rules.reduce((winner, rule) => Number(rule.dieUpgradeSteps ?? 0) > Number(winner.dieUpgradeSteps ?? 0) ? rule : winner, rules[0]);
+    return { steps: Number(best.dieUpgradeSteps ?? 0) || 0, source: best.sourceName ?? best.label, sourceId: best.sourceId, rule: best };
+  }
+
+  /** `requiresContext` gates ({ key: expected }): a boolean gate must be affirmed; any other value must match the context value. */
+  static _ruleContextGatesMatch(rule, context = {}) {
+    const gates = rule?.requiresContext ?? (rule?.context && typeof rule.context === 'object' && !Array.isArray(rule.context) ? rule.context : {});
+    for (const [key, expected] of Object.entries(gates)) {
+      const actual = context[key] ?? context.workflowContext?.[key] ?? context.skillUse?.[key] ?? context.skillUse?.system?.[key];
+      if (typeof expected === 'boolean') {
+        const affirmed = actual === true || actual === 'true' || actual === 1 || actual === '1';
+        if (affirmed !== expected) return false;
+        continue;
+      }
+      if (compactKey(actual) !== compactKey(expected)) return false;
+    }
+    return true;
+  }
+
+  static _rerollOutcomeUpgrade(actor, skillKey) {
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.skillRerollOutcomeUpgrades;
+      if (!Array.isArray(rules)) continue;
+      if (rules.some(rule => this._ruleMatchesSkill(rule, skillKey) && this._normalizeOutcome(rule.outcome) === 'keepBetter')) return item.name;
+    }
+    return null;
   }
 
   static resolveSkillUseSubstitution(actor, skillUse = {}, currentSkillKey = null, context = {}) {
@@ -355,13 +486,50 @@ export class SkillFeatResolver {
     return null;
   }
 
-  static buildRerollChatOptions(actor, skillKey, roll, context = {}) {
-    const options = this.getSkillRerollOptions(actor, skillKey, context);
-    if (!options.length || !roll) return [];
+  /**
+   * Substitutions that would apply to this skill use if the player or GM declared their required context (Hybrid Tabletop Adjudication
+   * Policy: situational facts are declared, the engine executes the consequence). Example: Hyperspace Savant needs `pilotOfVehicle`, which
+   * no character data can verify. Returns [] when a substitution already applies or none is waiting on context. Read-only.
+   */
+  static getUndeclaredSubstitutionContexts(actor, skillUse = {}, currentSkillKey = null, context = {}) {
+    if (this.resolveSkillUseSubstitution(actor, skillUse, currentSkillKey, context)) return [];
+    const normalizedCurrent = this.normalizeSkillKey(currentSkillKey) ?? this.resolveSkillUseSkillKey(skillUse);
+    const declared = new Set([
+      ...(Array.isArray(context?.flags) ? context.flags : []),
+      ...(Array.isArray(context?.contextFlags) ? context.contextFlags : [])
+    ].map(String));
+    const pending = [];
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.skillUseSubstitutions;
+      if (!Array.isArray(rules)) continue;
+      for (const rule of rules) {
+        const required = Array.isArray(rule.requiresContextFlags) ? rule.requiresContextFlags.map(String) : [];
+        const missing = required.filter(flag => !declared.has(flag));
+        if (!missing.length) continue;
+        if (rule.fromSkill && normalizedCurrent && !this._skillMatchesAny(normalizedCurrent, [rule.fromSkill])) continue;
+        const withFlags = { ...context, skillUse, contextFlags: [...declared, ...missing] };
+        if (!this._ruleMatchesContext(rule, withFlags, item)) continue;
+        const toSkill = this.normalizeSkillKey(rule.toSkill);
+        if (!toSkill) continue;
+        pending.push({ sourceName: item.name, sourceId: item.id, flags: missing, toSkill, description: rule.description ?? null });
+      }
+    }
+    return pending;
+  }
 
-    // Filter: exclude encounter-limited rerolls that have already been used
+  static buildRerollChatOptions(actor, skillKey, roll, context = {}) {
+    return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context), roll);
+  }
+
+  /** Map reroll options (feat, talent or implant grants) onto chat reroll buttons, dropping encounter grants already used. */
+  static toRerollChatOptions(actor, options, roll) {
+    if (!Array.isArray(options) || !options.length || !roll) return [];
+
+    // Filter: exclude encounter-limited rerolls that have already been used. Only the encounter limit is enforced (EncounterUseTracker);
+    // any other printed frequency (e.g. once per day) has no in-game clock authority, so it is labelled for the table to track and never
+    // claimed as enforced (owner direction 2026-12-07: once-per-use limits players can track need no dedicated automation).
     const availableOptions = options.filter(option => {
-      if (!option.oncePer) return true; // No limit, always available
+      if (option.oncePer !== 'encounter') return true;
 
       // Sync check: is it used this encounter?
       const activeCombatId = game.combat?.started ? game.combat.id : null;
@@ -374,6 +542,9 @@ export class SkillFeatResolver {
 
     return availableOptions.map(option => ({
       ...option,
+      label: option.oncePer && option.oncePer !== 'encounter'
+        ? `${option.label ?? option.sourceName ?? 'Reroll'} (once per ${option.oncePer}: track at the table)`
+        : option.label,
       actorId: actor?.id ?? '',
       originalTotal: roll.total,
       formula: roll.formula ?? '1d20',
@@ -396,69 +567,77 @@ export class SkillFeatResolver {
       return null;
     }
 
-    const formula = button.dataset.formula || '1d20';
-    const originalTotal = Number(button.dataset.originalTotal || 0);
-    const outcome = this._normalizeOutcome(button.dataset.outcome);
-    const skillKey = button.dataset.skillKey || '';
-    const sourceName = button.dataset.sourceName || 'Reroll';
-    const ruleId = button.dataset.ruleId;
-    const oncePer = button.dataset.oncePer;
+    const option = {
+      ruleId: button.dataset.ruleId,
+      sourceId: button.dataset.sourceId,
+      sourceName: button.dataset.sourceName || 'Reroll',
+      skillKey: button.dataset.skillKey || '',
+      outcome: button.dataset.outcome,
+      oncePer: button.dataset.oncePer,
+      formula: button.dataset.formula || null
+    };
+    const result = await this.applyRerollOption(actor, option, { message });
+    if (!result) return null;
 
-    // Check encounter-use limit before executing reroll
-    if (oncePer === 'encounter') {
-      const allowed = await EncounterUseTracker.checkAndMarkUsed(
-        actor,
-        `reroll-skill-${ruleId}`,
-        { oncePer }
-      );
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll used';
+    await postSkillChallengeReviewForResult({ actor, message: result.newMessage, skillKey: option.skillKey, skillLabel: this.getSkillLabel(option.skillKey) });
+
+    return { actor, message, newMessage: result.newMessage, skillKey: option.skillKey, sourceName: option.sourceName,
+      originalTotal: result.currentTotal ?? Number(button.dataset.originalTotal || 0),
+      newRoll: result.newRoll, finalTotal: result.finalTotal, outcome: result.outcome };
+  }
+
+  /**
+   * Apply one reroll grant (a chat reroll option: feat, talent or implant) to a posted skill check. Spends an encounter-limited grant,
+   * then rerolls through the final-result authority (skill-check-result.js), which compares against the check's CURRENT result.
+   */
+  static async applyRerollOption(actor, option = {}, { message = null } = {}) {
+    const sourceName = option.sourceName || 'Reroll';
+    const ruleId = option.ruleId ?? option.id;
+    if (option.oncePer === 'encounter') {
+      const allowed = await EncounterUseTracker.checkAndMarkUsed(actor, `reroll-skill-${ruleId}`, { oncePer: option.oncePer });
       if (!allowed.allowed) {
         ui?.notifications?.warn?.(`${sourceName}: ${allowed.reason}`);
         return null;
       }
     }
-
-
-    const newRoll = await RollEngine.safeRoll(formula, actor.getRollData?.() ?? {}, {
-      actor,
-      domain: `skill.${skillKey}`,
-      context: { skillKey, rerollSource: sourceName, sourceMessageId: message?.id ?? null }
+    return applySkillCheckReroll({
+      actor, message, skillKey: option.skillKey, skillLabel: this.getSkillLabel(option.skillKey), sourceName,
+      outcome: this._normalizeOutcome(option.outcome),
+      formula: option.formula || null, rerollKey: `feat:${ruleId || option.sourceId || sourceName}`
     });
+  }
 
-    if (!newRoll) {
-      ui?.notifications?.error?.('Skill reroll failed.');
-      return null;
+  /**
+   * Immediate-result consumers (rollSkill `resultConsumer`): an action that resolves with the check's result as soon as rollSkill
+   * returns gets the actor's reroll grants offered BEFORE it resolves, one confirmation per grant. Returns the applied reroll results.
+   */
+  static async offerRerollsBeforeResolution(actor, options = [], { message = null, consumer = 'This action', confirm = null } = {}) {
+    const applied = [];
+    if (!actor || !message || !Array.isArray(options) || !options.length) return applied;
+    // Foundry's own confirmation dialog (no engine -> UI module import); without one, nothing is offered.
+    const ask = confirm ?? globalThis.foundry?.applications?.api?.DialogV2?.confirm?.bind(globalThis.foundry.applications.api.DialogV2);
+    if (typeof ask !== 'function') return applied;
+    for (const option of options) {
+      const current = finalSkillCheckTotal(message);
+      const keepBetter = this._normalizeOutcome(option.outcome) === 'keepBetter';
+      const title = `${option.label ?? option.sourceName ?? 'Reroll'}: reroll?`;
+      const use = await ask({
+        title,
+        window: { title },
+        content: `<div class="swse-skill-reroll-offer"><p>${escapeOfferText(consumer)} resolves with this check's result: <strong>${current ?? '?'}</strong>.</p>`
+          + `<p>Reroll with <strong>${escapeOfferText(option.sourceName ?? option.label ?? 'Reroll')}</strong> first? `
+          + `${keepBetter ? 'You keep the better result.' : 'You must accept the new result, even if it is worse.'}</p></div>`,
+        no: { default: true },
+        rejectClose: false,
+        modal: true
+      });
+      if (use !== true) continue;
+      const result = await this.applyRerollOption(actor, option, { message });
+      if (result) applied.push(result);
     }
-
-    const finalTotal = outcome === 'keepBetter'
-      ? Math.max(originalTotal, Number(newRoll.total ?? 0))
-      : Number(newRoll.total ?? 0);
-    const usedNew = finalTotal === Number(newRoll.total ?? 0);
-
-    button.disabled = true;
-    button.innerHTML = '<i class="fa-solid fa-check"></i> Reroll used';
-
-    const content = `
-      <div class="swse-chat-card swse-skill-reroll-card">
-        <header class="card-header">
-          <h3>${sourceName}: Reroll</h3>
-          <div class="card-subtitle">${this.getSkillLabel(skillKey)}</div>
-        </header>
-        <div class="card-content">
-          <div><strong>Original:</strong> ${originalTotal}</div>
-          <div><strong>Reroll:</strong> ${newRoll.total}</div>
-          <div><strong>Result:</strong> ${finalTotal} ${outcome === 'keepBetter' ? (usedNew ? '(reroll kept)' : '(original kept)') : '(must accept reroll)'}</div>
-        </div>
-      </div>
-    `;
-
-    await SWSEChat.postHTML({
-      actor,
-      content,
-      rolls: [newRoll.toJSON()],
-      flags: { 'foundryvtt-swse': { skillReroll: true, sourceName, skillKey, outcome, originalTotal, finalTotal } }
-    });
-
-    return { actor, message, skillKey, sourceName, originalTotal, newRoll, finalTotal, outcome };
+    return applied;
   }
 
   static _ruleMatchesSkill(rule, skillKey) {
@@ -604,3 +783,7 @@ export class SkillFeatResolver {
 }
 
 export default SkillFeatResolver;
+
+function escapeOfferText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}

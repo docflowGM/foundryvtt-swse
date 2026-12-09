@@ -531,6 +531,21 @@ export class ModifierEngine {
    *   items/effects scan-sort-join isn't repeated for the same actor state.
    * @returns {Object<string, number>} Map of target → total modifier value
    */
+  /**
+   * The static-sheet modifiers that apply to the actor, grouped by target, BEFORE stacking: context-allowed for a static sheet and with
+   * their conditions met. Consumers that combine these with contributions of their own (the skill ledger) resolve stacking once over the
+   * whole set, rather than adding a pre-stacked aggregate to other buckets.
+   * @param {Actor} actor
+   * @param {object} [options] - { signature }
+   * @returns {Promise<Map<string, Modifier[]>>}
+   */
+  static async getStaticModifiersByTarget(actor, options = {}) {
+    const allModifiers = await this.getAllModifiers(actor, { signature: options.signature });
+    const staticModifiers = allModifiers.filter(mod => this.isModifierAllowedInContext(actor, mod, {}, { staticSheet: true })
+      && ConditionEvaluator.evaluateAll(actor, mod.conditions));
+    return ModifierUtils.groupByTarget(staticModifiers);
+  }
+
   static async aggregateAll(actor, options = {}) {
     const cacheKey = options.signature !== undefined ? options.signature : this._actorModifierSourceSignature(actor);
     if (cacheKey && this._aggregateCache.has(cacheKey)) {
@@ -539,24 +554,11 @@ export class ModifierEngine {
     }
     ActorPerfDiagnostics.recordModifierCacheEvent('aggregate', 'miss');
 
-    const allModifiers = await this.getAllModifiers(actor, { signature: cacheKey });
+    const byTarget = await this.getStaticModifiersByTarget(actor, { signature: cacheKey });
     const aggregated = {};
 
-    // Group by target
-    const staticModifiers = allModifiers.filter(mod => this.isModifierAllowedInContext(actor, mod, {}, { staticSheet: true }));
-    const byTarget = ModifierUtils.groupByTarget(staticModifiers);
-
-    // For each target, evaluate conditions, resolve stacking and sum
-    for (const [target, modsForTarget] of byTarget.entries()) {
-      // PHASE 2: Filter modifiers based on conditions
-      const applicableModifiers = modsForTarget.filter(mod =>
-        ConditionEvaluator.evaluateAll(actor, mod.conditions)
-      );
-
-      if (applicableModifiers.length === 0) {
-        continue; // No applicable modifiers for this target
-      }
-
+    // For each target, resolve stacking and sum
+    for (const [target, applicableModifiers] of byTarget.entries()) {
       const resolved = ModifierUtils.resolveStacking(applicableModifiers);
       const total = ModifierUtils.sumModifiers(resolved);
 

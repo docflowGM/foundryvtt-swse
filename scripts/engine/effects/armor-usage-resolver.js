@@ -51,8 +51,12 @@ import {
 // The SWSE RAW-affected-skill list for armor/shield Armor Check Penalty.
 // Do not invent another affected-skill list -- every ACP consumer in this
 // codebase must use exactly this set.
+// Source: Core Rulebook Table 4-2 (printed p.62), ACP column = Yes for
+// Acrobatics, Climb, Endurance, Initiative, Jump, Ride, Stealth and Swim
+// (verified in docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md 1A).
+// Ride was missing until Skill Engine cutover Stage 6.
 export const ACP_AFFECTED_SKILLS = Object.freeze([
-  'acrobatics', 'climb', 'endurance', 'initiative', 'jump', 'stealth', 'swim'
+  'acrobatics', 'climb', 'endurance', 'initiative', 'jump', 'ride', 'stealth', 'swim'
 ]);
 
 function normalizePenalty(value) {

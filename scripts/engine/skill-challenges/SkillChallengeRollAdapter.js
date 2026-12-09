@@ -4,6 +4,7 @@ import { SkillChallengeState } from './SkillChallengeState.js';
 import { SkillChallengeFeatHooks } from './SkillChallengeFeatHooks.js';
 import { SkillChallengeStore } from './SkillChallengeStore.js';
 import { SWSEChat } from '/systems/foundryvtt-swse/scripts/chat/swse-chat.js';
+import { finalSkillCheckTotal, isSkillCheckSuperseded } from '/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js';
 
 function cleanString(value, fallback = '') {
   const text = String(value ?? '').trim();
@@ -33,16 +34,16 @@ function skillLabelFor(skillSlug = '', explicitLabel = '') {
   return cleanString(explicitLabel) || cleanString(globalThis.CONFIG?.SWSE?.skills?.[skillSlug]?.label) || titleCase(skillSlug || 'Skill');
 }
 
+// The check's final result (after any reroll), from the one final-result authority.
 function rollTotalFromMessage(message = {}) {
-  const roll = message?.rolls?.[0];
-  return numberOrNull(roll?.total ?? message?.flags?.['foundryvtt-swse']?.total ?? message?.flags?.['foundryvtt-swse']?.rollTotal);
+  return finalSkillCheckTotal(message);
 }
 
 function normalizeRollContext(input = {}) {
   const message = input.message ?? null;
   const flags = message?.flags?.['foundryvtt-swse'] ?? message?.flags?.foundryvttSwse ?? {};
   const skillSlug = cleanString(input.skillSlug ?? flags.skillKey ?? flags.skillSlug ?? flags.skill ?? flags.rollData?.skill);
-  const total = numberOrNull(input.total ?? flags.total ?? flags.rollTotal ?? rollTotalFromMessage(message));
+  const total = numberOrNull(input.total ?? (message ? rollTotalFromMessage(message) : null) ?? flags.total ?? flags.rollTotal);
   const actor = input.actor ?? (flags.actorId ? globalThis.game?.actors?.get?.(flags.actorId) : null);
   const actorId = cleanString(input.actorId ?? actor?.id ?? flags.actorId ?? message?.speaker?.actor);
   const tokenId = cleanString(input.tokenId ?? flags.tokenId ?? message?.speaker?.token);
@@ -188,6 +189,12 @@ export class SkillChallengeRollAdapter {
     const challengeId = cleanString(button?.dataset?.challengeId);
     const flags = message?.flags?.['foundryvtt-swse'] ?? {};
     const rollContext = normalizeRollContext(flags.skillChallengeRollContext ?? {});
+    // A review card for a roll that was rerolled afterwards is stale: the reroll posts its own review card from the final result.
+    const sourceRoll = rollContext.rollMessageId ? globalThis.game?.messages?.get?.(rollContext.rollMessageId) : null;
+    if (sourceRoll && isSkillCheckSuperseded(sourceRoll)) {
+      globalThis.ui?.notifications?.warn?.('This roll was rerolled. Resolve the newer Skill Challenge review card, which uses the final result.');
+      return null;
+    }
     const challenge = await SkillChallengeStore.getById(challengeId);
 
     if (!challenge) {

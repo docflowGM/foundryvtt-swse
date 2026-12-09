@@ -26,6 +26,13 @@ import { TransactionEngine } from "/systems/foundryvtt-swse/scripts/engine/store
 import { StoreAcquisitionService } from "/systems/foundryvtt-swse/scripts/engine/store/acquisition-service.js";
 import { VehicleInstallationService } from "/systems/foundryvtt-swse/scripts/engine/vehicles/vehicle-installation-service.js";
 
+/** The canonical skill check entry point (loaded on demand: it needs the live game). Returns the check's final Roll, or null. */
+async function canonicalSkillCheck(actor, skillKey, options) {
+  if (!actor) return null;
+  const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+  return rollSkill(actor, skillKey, options);
+}
+
 export const DESIGN_PROPOSALS_FLAG_PATH = `flags.foundryvtt-swse.${VEHICLE_DESIGN_PROJECTS_FLAG}`;
 export { PROJECT_STATUS, describeProject };
 
@@ -169,18 +176,19 @@ export class CustomVehicleConstructionService {
   }
 
   /**
-   * The design Mechanics check. Players never type a total: the service rolls 1d20 + the designer's Mechanics total;
-   * a GM may enter a table roll. Either way the design time must be complete.
+   * The design Mechanics check. Players never type a total: the service makes the designer's canonical Mechanics skill check
+   * (rollSkill; `roller` is that seam and returns the check's Roll); a GM may enter a table roll. Either way the design time
+   * must be complete.
    */
   static async recordDesignCheck(args) { return this.#exclusive(args?.designerActor, () => this.#check(args)); }
   static async #check({ designerActor, designId, total, roller = null }) {
     const f = this.#find(designerActor, designId); if (f.error) return { success: false, reasons: [f.error] };
     let checkTotal = total, roll = null;
     if (!(isGM() && Number.isFinite(total))) {
-      const bonus = designerActor?.system?.skills?.mechanics?.total;
-      if (!Number.isFinite(bonus)) return { success: false, reasons: ['MECHANICS_BONUS_UNKNOWN'] };
-      roll = roller ? await roller() : (await new Roll('1d20').evaluate()).total;
-      checkTotal = roll + bonus;
+      const check = await (roller ?? canonicalSkillCheck)(designerActor, 'mechanics', { sourceName: 'Vehicle design', resultConsumer: 'Vehicle design check' });
+      if (!Number.isFinite(Number(check?.total))) return { success: false, reasons: ['SKILL_CHECK_NOT_COMPLETED'] };
+      roll = check;
+      checkTotal = Number(check.total);
     }
     const r = recordProjectCheck(f.project, { total: checkTotal, at: Date.now() });
     if (!r.ok) return { success: false, reasons: r.reasons };

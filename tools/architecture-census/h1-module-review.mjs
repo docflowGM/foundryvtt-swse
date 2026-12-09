@@ -269,8 +269,11 @@ const CURATED = [
     question: 'How do Force Techniques and Force Secrets attach to a power at use time in the live pipeline (ENHANCEMENT_CONTRACT_REFS covers specific contracts only)? Whether the legacy selection prompt is superseded is a rules/mechanics question; defer to the rules owner rather than retiring. The dark-side auto-increase belongs to the house-rule family decision.'
   },
   {
-    id: 'R-HOLD-LEGACY-SKILL-USES', proposed: 'HOLD_FOR_RULES_REVIEW', confidence: 'MEDIUM', ownerDecision: true,
-    paths: ['scripts/skills/skill-uses.js'], replacement: 'scripts/engine/skills/extra-skill-use-registry.js',
+    // Skill Engine cutover stage 6: the application-by-application comparison this entry asked for is the skill data ledger
+    // (docs/audits/skill-engine-skill-data-ledger.md): all 68 methods map to a pack record, a virtual use, a recorded gap or an unverified
+    // application, and none of the file's literal DCs was used. The owner held the file only until that accounting existed; it is retired.
+    id: 'R-HOLD-LEGACY-SKILL-USES', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: true,
+    paths: ['scripts/skills/skill-uses.js'], replacement: 'scripts/utils/extra-skill-use-registry.js',
     v2: 'nothing imports skill-uses.js; live skill uses are data-driven (extraskilluses and skills compendia plus extra-skill-use-registry and utils/skill-use-filter.js), and skill-use-filter.js records that rolling a second, incompatible total through the old MechanicsUses convenience service was deliberately replaced by the RollCore skill check',
     unique: 'about 3,400 lines of hard-coded skill-application classes (Jump, Knowledge, Mechanics, Perception, Persuasion, Pilot, Ride, Survival, Swim, Treat Injury, Use Computer, Use the Force, ...) with literal DCs, action costs and chat output: mechanics content that has never been rules-reviewed against the data-driven set',
     question: 'Which skill applications in the hard-coded classes are authoritative and missing from the extraskilluses data and registry? Compare application by application before any wiring or retirement; no DC or action cost from this file is to be used without a source check.'
@@ -516,10 +519,13 @@ const CURATED = [
     question: 'Macro-global policy (owner): is game.swse.rolls a supported macro surface? If yes, expose only calls that route to the live roll engine/ForceExecutor, never the legacy rollForcePower. If no, retire together with the namespace.'
   },
   {
-    id: 'R-RETAIN-SKILLS-REFERENCE', proposed: 'RETAIN_AS_DEVELOPMENT_EVIDENCE', confidence: 'MEDIUM', ownerDecision: false,
+    // Retired by the Skill Engine hard cutover (stage 5b, owner direction 2026-12-08: keep only if it is a reference and not a runtime
+    // authority). The file held a second skill calculator, a fake Actor class and its own 1d20 roller, with rules errors; R-RETIRED-EXECUTED
+    // now classifies the path, and this entry stays as the record.
+    id: 'R-RETAIN-SKILLS-REFERENCE', proposed: 'RETIRE', confidence: 'HIGH', ownerDecision: false,
     paths: ['scripts/rolls/skills-reference.js'],
-    v2: 'header describes itself as a "quick reference for implementation" of the skills data model; no importer. The live roller is scripts/rolls/skills.js',
-    unique: 'reference/documentation of skill calculations; no runtime behavior depends on it',
+    v2: 'no importer; the live skill total is DerivedCalculator through the skill modifier ledger and the live roller is scripts/rolls/skills.js',
+    unique: 'none: a second skill calculator and roller (untrained Use the Force total 0, cover/concealment as +2 skill bonuses), not a reference',
     question: null
   },
   {

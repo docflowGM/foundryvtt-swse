@@ -14,9 +14,10 @@ import { RageEngine } from "/systems/foundryvtt-swse/scripts/engine/species/rage
 import { showRollModifiersDialog } from "/systems/foundryvtt-swse/scripts/rolls/roll-config.js";
 import { ImplantEffectRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantEffectRules.js";
 import { TeamFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/team-feat-runtime-patches.js";
-import { RebellionSpeciesSkillFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/rebellion-species-skill-feat-runtime-patches.js";
 import { resolveEquipmentForSkillUse } from "/systems/foundryvtt-swse/scripts/engine/equipment/equipment-skill-hook-resolver.js";
 import { shaperLoreBonus } from "/systems/foundryvtt-swse/scripts/engine/skills/class-shaper-lore.js";
+import { authoritativeSkillCheckMessage, markSkillCheckResultConsumed, postSkillChallengeReviewForResult } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-check-result.js";
+import { resolveSkillCheckLedger } from "/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js";
 import { spendMasterOfMovement } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-of-movement.js";
 import { observedSkillBonus, observedSkillRerolls, soleTargetedActor } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
 import { canMasterSaboteurReroll } from "/systems/foundryvtt-swse/scripts/engine/combat/class-master-saboteur-reroll.js";
@@ -135,7 +136,7 @@ function buildAthleticsRollSkill(actor, derivedSkills = {}) {
 const escapeHtml = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 async function resolveEquipmentSkillModifiers(actor, effectiveSkillKey, skillContext) {
-  const empty = { modifiers: [], total: 0, skipped: [], notes: [] };
+  const empty = { modifiers: [], skipped: [], notes: [] };
   try {
     const skillUse = skillContext.skillUse ?? {};
     const resolve = () => resolveEquipmentForSkillUse(actor, skillUse, { skill: effectiveSkillKey, context: skillContext });
@@ -152,7 +153,7 @@ async function resolveEquipmentSkillModifiers(actor, effectiveSkillKey, skillCon
       }
     }
     const notes = state.skippedSkillModifiers.filter((e) => ['item-context-missing', 'terrain-unstated'].includes(e.reason)).map((e) => `${e.label}: ${e.value > 0 ? '+' : ''}${e.value} not applied (${e.reason === 'terrain-unstated' ? 'terrain not stated' : 'no item selected'})`);
-    return { modifiers: state.skillModifiers, total: state.skillModifierTotal, skipped: state.skippedSkillModifiers, notes };
+    return { modifiers: state.skillModifiers, skipped: state.skippedSkillModifiers, notes };
   } catch (err) {
     swseLogger.warn('Equipment skill modifiers failed; continuing without them.', err);
     return empty;
@@ -219,9 +220,15 @@ export async function rollSkill(actor, skillKey, options = {}) {
     + (Number(skill.miscMod) || 0);
   const canonicalTotal = Number.isFinite(Number(derivedSkill?.total)) ? Number(derivedSkill.total) : fallbackTotal;
 
-  const isTrained = derivedSkill?.trained === true || skill.trained === true;
-  const skillDef = skillConfig || {};
-  const permission = SkillEnforcementEngine.evaluate({ actor, skillKey: effectiveSkillKey, actionType: 'check', context: { isTrained, skillDef } });
+  // The one permission authority (SkillEnforcementEngine): considered-trained, trained-only skills and applications, retry, and Take 10/20
+  // legality with declared circumstances (options.facts) and published exceptions.
+  const requestedCheckMode = String(options?.checkMode || (options?.take20 === true ? 'take20' : options?.take10 === true ? 'take10' : 'roll')).toLowerCase();
+  const permission = SkillEnforcementEngine.evaluate({
+    actor,
+    skillKey: effectiveSkillKey,
+    actionType: requestedCheckMode === 'take10' || requestedCheckMode === 'take20' ? requestedCheckMode : 'check',
+    context: { skillDef: skillConfig || {}, skillUse: options?.skillUse ?? null, facts: options?.facts ?? {}, retryAttempt: options?.retryAttempt === true, aidAnother: options?.aidAnother === true }
+  });
 
   if (!permission.allowed) {
     ui.notifications.warn(`${permission.reason}`);
@@ -243,7 +250,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     swseLogger.warn('Team feat prompt failed; continuing with base Team Feat bonuses only.', err);
   }
 
-  const forcePointDieUpgrade = RebellionSpeciesSkillFeatRuntime.getForcePointDieUpgrade(actor, effectiveSkillKey, skillContext);
+  const forcePointDieUpgrade = SkillFeatResolver.getForcePointDieUpgrade(actor, effectiveSkillKey, skillContext);
   if (forcePointDieUpgrade) skillContext.forcePointDieUpgrade = forcePointDieUpgrade;
 
   const featSkillBonuses = SkillFeatResolver.getSkillCheckBonuses(actor, effectiveSkillKey, skillContext);
@@ -259,7 +266,9 @@ export async function rollSkill(actor, skillKey, options = {}) {
   const observedSuspect = observedTargetActor ? observedSkillBonus(actor, effectiveSkillKey, observedTargetActor) : 0;
   const observedScoreReroll = observedTargetActor !== null && String(options?.checkMode || 'roll').toLowerCase() === 'roll'
     && observedSkillRerolls(actor, effectiveSkillKey, observedTargetActor);
-  const skillCheckMode = String(options?.checkMode || (options?.take20 === true ? 'take20' : options?.take10 === true ? 'take10' : 'roll')).toLowerCase();
+  const skillCheckMode = requestedCheckMode;
+  const keepBetterSource = skillCheckMode === 'roll' && typeof options?.keepBetterSource === 'string' && options.keepBetterSource.trim()
+    ? options.keepBetterSource.trim() : null;
   const skillTakeXValue = skillCheckMode === 'take20' ? 20 : skillCheckMode === 'take10' ? 10 : 10;
   const skillIsTakeX = skillCheckMode === 'take10' || skillCheckMode === 'take20';
 
@@ -288,14 +297,35 @@ export async function rollSkill(actor, skillKey, options = {}) {
   }
 
   const domain = `skill.${effectiveSkillKey}`;
+  // Skill Engine V2: ONE resolution of the check's bonus. Static contributions (derived receipts) and roll-time contributions are stacked
+  // together by the skill ledger over the shared stacking authority; nothing is added outside it.
+  const rollTimeContributions = [
+    ...featSkillBonuses.bonuses.map((b) => ({ sourceId: b.sourceId, ruleId: b.rule?.id ?? b.id ?? null, sourceName: b.sourceName, type: b.type, value: Number(b.value), origin: 'featRoll' })),
+    ...equipmentSkill.modifiers.map((m) => ({ sourceId: String(m.itemId ?? m.source), ruleId: m.ruleId, sourceName: m.label, type: m.type, value: Number(m.value), origin: 'equipment', application: m.useKey ?? null })),
+    { sourceId: 'shaper-lore', sourceName: 'Shaper Lore', type: 'untyped', value: Number(shaperLore || 0), origin: 'classRider' },
+    { sourceId: 'targeted-suspect', sourceName: 'Targeted Suspect', type: 'untyped', value: Number(observedSuspect || 0), origin: 'classRider' },
+    { sourceId: 'custom', sourceName: 'Custom modifier', type: 'untyped', value: Number(options?.customModifier || 0), origin: 'custom' }
+  ];
+  const checkLedger = resolveSkillCheckLedger({
+    target: domain,
+    staticContributions: Array.isArray(derivedSkill?.contributions) ? derivedSkill.contributions : null,
+    fallbackTotal: canonicalTotal,
+    rollTime: rollTimeContributions
+  });
+  const ledgerSum = (origin) => checkLedger.entries.filter((e) => e.origin === origin).reduce((n, e) => n + e.effectiveValue, 0);
+  featSkillBonuses.total = ledgerSum('featRoll');
+  equipmentSkill.total = ledgerSum('equipment');
   const rollResult = await RollCore.execute({
     actor,
     domain,
-    baseBonus: canonicalTotal + observedSuspect + Number(options?.customModifier || 0) + Number(featSkillBonuses.total || 0) + Number(equipmentSkill.total || 0) + shaperLore,
+    baseBonus: checkLedger.total,
     rollOptions: {
       baseDice: masterSaboteurDice ? '2d20kh1' : '1d20',
       // Score and Master of Movement use the same keep-better primitive (two d20s, keep the higher)
       ...((observedScoreReroll || masterOfMovement) ? { baseDice: '2d20kh1' } : {}),
+      // A caller-owned "roll twice, keep the better result" (talents such as Difficult to Sense) uses the same primitive: one
+      // canonical check with two d20s, never two separately-computed totals.
+      ...(keepBetterSource ? { baseDice: '2d20kh1' } : {}),
       useForce: options?.useForcePoint === true,
       forcePointDieUpgradeSteps: forcePointDieUpgrade?.steps ?? 0,
       forcePointDieUpgradeSource: forcePointDieUpgrade?.source ?? null,
@@ -305,7 +335,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
     },
     context: {
       skillKey: effectiveSkillKey,
-      trained: isTrained,
+      trained: permission.trained === true,
       skillUse: skillContext.skillUse,
       useKey: skillContext.useKey,
       // Verified Block/Deflect reaction evidence and the player's temporary-point choice (never trusted without re-verification in ForcePointsService)
@@ -343,17 +373,24 @@ export async function rollSkill(actor, skillKey, options = {}) {
     const total = chatRoll?.total ?? rollResult.finalTotal ?? 'unknown';
     const resultRiders = buildSkillResultRiders(actor, effectiveSkillKey, total, skillContext);
     const resultRiderText = resultRiders.length ? ` ${resultRiders.map(rider => rider.text).join(' ')}` : '';
-    const flavor = `${actor.name} used ${skillLabel} and got ${total}.${shaperLore ? ` Shaper Lore +${shaperLore} (biotech device).` : ""}${resultRiderText}${masterSaboteurDice ? ' Master Saboteur: rolled twice, kept the higher d20.' : ''}`;
+    const flavor = `${actor.name} used ${skillLabel} and got ${total}.${shaperLore ? ` Shaper Lore +${shaperLore} (biotech device).` : ""}${resultRiderText}${masterSaboteurDice ? ' Master Saboteur: rolled twice, kept the higher d20.' : ''}${keepBetterSource ? ` ${keepBetterSource}: rolled twice, kept the higher d20.` : ''}`;
+    const sourcePrefix = typeof options?.sourceName === 'string' && options.sourceName.trim() ? `${options.sourceName.trim()} — ` : '';
 
-    const rerollOptions = [
+    // A Take 10 / Take 20 result has no die to reroll. The Memory Implant Knowledge reroll (owner ruling SKL-CUT-RD-002) is a real
+    // keep-better reroll button resolved by the same canonical reroll authority as feat and talent rerolls.
+    const rerollOptions = skillIsTakeX ? [] : [
       ...SkillFeatResolver.buildRerollChatOptions(actor, effectiveSkillKey, chatRoll, skillContext),
-      ...ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey, chatRoll)
+      ...SkillFeatResolver.toRerollChatOptions(actor, ImplantEffectRules.buildKnowledgeRerollOptions(actor, effectiveSkillKey), chatRoll)
     ];
+    // Immediate-result consumer (Block, Deflect, a talent, a grapple escape...): the caller resolves with the returned result, so the
+    // reroll grants are offered before return instead of as chat buttons, and the final result is then locked against later rerolls.
+    const resultConsumer = typeof options?.resultConsumer === 'string' && options.resultConsumer.trim() ? options.resultConsumer.trim() : null;
+    const chatRerollOptions = resultConsumer ? [] : rerollOptions;
 
-    await SWSEChat.postRoll({
+    const checkMessage = await SWSEChat.postRoll({
       roll: chatRoll,
       actor,
-      flavor,
+      flavor: `${sourcePrefix}${flavor}`,
       flags: {
         'foundryvtt-swse': {
           skillRoll: true,
@@ -368,7 +405,13 @@ export async function rollSkill(actor, skillKey, options = {}) {
           teamFeatAllyCounts: skillContext.teamFeatAllyCounts ?? null,
           forcePointDieUpgrade: forcePointDieUpgrade ?? null,
           skillResultRiders: resultRiders,
-          rerollOptions
+          rerollOptions: chatRerollOptions,
+          // the check's final-result record (skill-check-result.js): a reroll re-evaluates checkFormula and supersedes this message
+          skillCheckResult: true,
+          actorId: actor.id ?? null,
+          skillLabel,
+          dc: options?.dc ?? null,
+          checkFormula: chatRoll.formula ?? null
         }
       },
       context: {
@@ -376,10 +419,13 @@ export async function rollSkill(actor, skillKey, options = {}) {
         label: skillLabel,
         skillKey: effectiveSkillKey,
         abilityKey,
-        trained: isTrained,
+        trained: permission.trained === true,
         // the displayed Base is the DERIVED skill total only: the custom modifier, feat bonuses and gear modifiers are listed separately on the card, so
         // every modifier appears exactly once (Base + the listed lines = the rolled bonus)
-        baseBonus: canonicalTotal,
+        baseBonus: checkLedger.total - ['featRoll', 'equipment', 'classRider', 'custom'].reduce((n, o) => n + ledgerSum(o), 0),
+        // every contribution with its applied / suppressed state (one resolution)
+        skillLedger: checkLedger.entries.map((e) => ({ sourceName: e.sourceName, type: e.type, value: e.value, origin: e.origin,
+          applied: e.applied, suppressedBy: e.suppressedBy, effectiveValue: e.effectiveValue, note: e.note })),
         // Display class-granted skill bonuses by provenance, separately
         // from other situational modifiers, feat and equipment sources.
         situationalMods: rollResult.modifierTotal,
@@ -395,7 +441,7 @@ export async function rollSkill(actor, skillKey, options = {}) {
         teamFeatAllyCounts: skillContext.teamFeatAllyCounts ?? null,
         forcePointDieUpgrade: forcePointDieUpgrade ?? null,
         skillResultRiders: resultRiders,
-        rerollOptions,
+        rerollOptions: chatRerollOptions,
         masterSaboteur: masterSaboteurEvidence,
         dc: options?.dc ?? null,
         sourceElement: options?.sourceElement ?? null,
@@ -406,11 +452,24 @@ export async function rollSkill(actor, skillKey, options = {}) {
       }
     });
 
-    const applicableRerolls = SpeciesRerollHandler.getApplicableRerolls(actor, effectiveSkillKey);
-    if (applicableRerolls.length > 0) {
-      const rerollResult = await SpeciesRerollHandler.offerReroll(actor, effectiveSkillKey, chatRoll, { skillKey: effectiveSkillKey });
-      if (rerollResult && rerollResult.total !== chatRoll.total) return rerollResult;
+    // A species reroll supersedes the posted check (one final result); the Skill Challenge review card is posted once, from that
+    // final result, after any reroll was resolved. Direct callers receive the final result: a reroll's Roll when it stands, the
+    // earlier Roll when keep-better kept it.
+    let finalRoll = chatRoll;
+    const adopt = (reroll) => {
+      if (reroll?.newRoll && reroll.finalTotal === Number(reroll.newRoll.total)) finalRoll = reroll.newRoll;
+    };
+    if (!skillIsTakeX && SpeciesRerollHandler.getApplicableRerolls(actor, effectiveSkillKey).length > 0) {
+      adopt(await SpeciesRerollHandler.offerReroll(actor, effectiveSkillKey, chatRoll, { skillKey: effectiveSkillKey, skillLabel, message: checkMessage }));
     }
+    if (resultConsumer) {
+      const applied = await SkillFeatResolver.offerRerollsBeforeResolution(actor, rerollOptions, { message: checkMessage, consumer: resultConsumer });
+      for (const reroll of applied) adopt(reroll);
+      await markSkillCheckResultConsumed(checkMessage, resultConsumer);
+    }
+    await postSkillChallengeReviewForResult({ actor, message: authoritativeSkillCheckMessage(checkMessage), skillKey: effectiveSkillKey, skillLabel, dc: options?.dc ?? null })
+      .catch((err) => console.warn('[SWSE] Skill Challenge review card failed', err));
+    return finalRoll;
   }
 
   return chatRoll;
@@ -437,7 +496,8 @@ export async function rollSkillWithConfig(actor, skillKey, options = {}) {
       }
     });
     if (chosen === null || chosen === undefined) return null;
-    return await rollSkill(actor, skillKey, { ...chosen, customModifier: Number(chosen.customModifier || 0), useForcePoint: chosen.useForcePoint === true });
+    // The caller's options (DC, Skill Use, source) are kept; the dialog's choices override only the fields it collected.
+    return await rollSkill(actor, skillKey, { ...options, ...chosen, customModifier: Number(chosen.customModifier || 0), useForcePoint: chosen.useForcePoint === true });
   } catch (error) {
     swseLogger.error('Failed to open skill roll config', error);
     throw error; // a failure must not read as a cancelled dialog

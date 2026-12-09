@@ -606,14 +606,14 @@ export function resolveAttackBonus(actor, weapon, actionId = null, context = {})
   // Math Integrity Freeze, Attack Bonus round 4: the suppression reason
   // must describe the ACTUAL stacking rule that suppressed this
   // contribution (per STACKING_RULES[type]), not a hardcoded "highestOnly"
-  // string -- circumstance, for example, uses stackUnlessSameSource, and a
+  // string -- circumstance, for example, uses stackUnlessSameCircumstance, and a
   // suppressed circumstance contribution must never be mislabeled as
   // highestOnly.
   const describeStackingSuppression = (type) => {
     const rule = getStackingRule(type);
     if (rule === 'highestOnly') return `suppressed: another ${type} contribution has an equal or higher value and already applies (highestOnly stacking)`;
     if (rule === 'lowestOnly') return `suppressed: another ${type} contribution has an equal or lower value and already applies (lowestOnly stacking)`;
-    if (rule === 'stackUnlessSameSource') return `suppressed: another ${type} contribution from the same source already applies (stackUnlessSameSource stacking)`;
+    if (rule === 'stackUnlessSameCircumstance') return `suppressed: another ${type} contribution for the same circumstance has an equal or higher value and already applies (stackUnlessSameCircumstance stacking)`;
     return `suppressed: another ${type} contribution already applies (${rule} stacking)`;
   };
   const suppressedTypedModifiers = typedAttackModifierPool

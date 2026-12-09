@@ -81,6 +81,7 @@ import { XP_LEVEL_THRESHOLDS } from "/systems/foundryvtt-swse/scripts/engine/sha
 import { PANEL_REGISTRY } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PANEL_REGISTRY.js";
 import { PostRenderAssertions } from "/systems/foundryvtt-swse/scripts/sheets/v2/context/PostRenderAssertions.js";
 import { buildHpViewModel, buildDefensesViewModel, buildHeaderHpSegments } from "/systems/foundryvtt-swse/scripts/sheets/v2/character-sheet/context.js";
+import { SkillEnforcementEngine } from "/systems/foundryvtt-swse/scripts/engine/skills/skill-enforcement-engine.js";
 import { rollSkillCheck } from "/systems/foundryvtt-swse/scripts/rolls/skills.js";
 import { SkillUseFilter } from "/systems/foundryvtt-swse/scripts/utils/skill-use-filter.js";
 import { CustomLanguageDialog } from "/systems/foundryvtt-swse/scripts/apps/progression-framework/dialogs/custom-language-dialog.js";
@@ -1018,7 +1019,9 @@ export class SWSEV2CharacterLikeSheet extends SWSEV2ActorSheetBase {
           const timeLabel = this._getTimeLabel(use.time);
           const actionType = this._classifyActionType(use);
           const actionTypeLabel = this._getActionTypeLabel(use);
-          const isBlocked = use.trainedOnly && !skill.trained;
+          // availability comes from the one permission authority (considered-trained, trained-only applications)
+          const usePermission = use.trainedOnly ? SkillEnforcementEngine.evaluate({ actor, skillKey: skill.key, context: { skillUse: use } }) : null;
+          const isBlocked = usePermission ? !usePermission.allowed : false;
           const blockedReason = isBlocked ? "Requires training" : "";
           const sourceType =
             use.sourceType ??
@@ -1035,6 +1038,8 @@ export class SWSEV2CharacterLikeSheet extends SWSEV2ActorSheetBase {
             label: use.label,
             name: use.name,
             dc: use.dc,
+            // source DC wording for opposed or variable checks (no fixed DC); displayed in place of the number
+            dcText: use.dcText ?? null,
             time: use.time,
             description: use.description || use.effect || '',
             effect: use.effect,
@@ -6400,7 +6405,7 @@ const forcePoints = [];
    */
   _classifyActionType(use) {
     const label = String(use.label || '').toLowerCase();
-    const dc = String(use.dc || '').toLowerCase();
+    const dc = String(use.dcText || use.dc || '').toLowerCase();
     const effect = String(use.effect || '').toLowerCase();
     const time = String(use.time || '').toLowerCase();
 
@@ -6530,13 +6535,7 @@ const forcePoints = [];
       return null;
     }
 
-    const trainedOnly = selectedUse.trainedOnly === true;
-    const trained = this.actor?.system?.skills?.[skillKey]?.trained === true;
-    if (trainedOnly && !trained) {
-      ui?.notifications?.warn?.(`${selectedUse.label ?? selectedUse.name ?? "This use"} requires training.`);
-      return null;
-    }
-
+    // trained-only applications are enforced by the skill check's permission gate (SkillEnforcementEngine), not here
     const payload = {
       ...options,
       skillUse: selectedUse,

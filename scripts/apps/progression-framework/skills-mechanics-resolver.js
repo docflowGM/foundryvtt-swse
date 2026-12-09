@@ -9,8 +9,11 @@
  * Purpose: Prevent scattered per-template logic and ensure consistency
  * across all skill references in the progression framework.
  *
- * This resolver is the ONLY place where these mechanics are defined.
+ * Armor check penalty applicability is owned by armor-usage-resolver.js
+ * (ACP_AFFECTED_SKILLS); this resolver re-exposes it for progression display.
  */
+
+import { ACP_AFFECTED_SKILLS } from "/systems/foundryvtt-swse/scripts/engine/effects/armor-usage-resolver.js";
 
 // ============================================================================
 // ARMOR CHECK PENALTY MAPPING
@@ -21,13 +24,9 @@
  * Canonical source: SWSE core rules.
  * Return true if the skill is penalized by armor worn.
  */
-const ARMOR_CHECK_PENALTY_SKILLS = new Set([
-  'acrobatics',
-  'climb',
-  'jump',
-  'stealth',
-  'swim',
-]);
+// Routed to the single ACP authority (Core Table 4-2); this module no longer
+// keeps its own list, which had drifted (missing endurance, initiative, ride).
+const ARMOR_CHECK_PENALTY_SKILLS = new Set(ACP_AFFECTED_SKILLS);
 
 /**
  * Check if a skill is affected by armor check penalty

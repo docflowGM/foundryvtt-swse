@@ -1,0 +1,648 @@
+{
+ "schema": 1,
+ "generator": "tools/architecture-census/skill-check-callers.mjs",
+ "reachabilityCommit": "a1c95f9b0341c875b3297dbc599410d2d91ee832",
+ "sites": [
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 365,
+   "kind": "independentD20",
+   "enclosing": "grappleCheck",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 366,
+   "kind": "independentD20",
+   "enclosing": "grappleCheck",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 613,
+   "kind": "independentD20",
+   "enclosing": "_opposedGrappleForManeuver",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 614,
+   "kind": "independentD20",
+   "enclosing": "_opposedGrappleForManeuver",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 737,
+   "kind": "canonicalEntry",
+   "enclosing": "_rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 749,
+   "kind": "independentD20",
+   "enclosing": "_escapeAgainstDc",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 766,
+   "kind": "independentD20",
+   "enclosing": "_escapeWithGrapple",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 767,
+   "kind": "independentD20",
+   "enclosing": "_escapeWithGrapple",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/combat/systems/grappling-system.js",
+   "line": 793,
+   "kind": "independentD20",
+   "enclosing": "_escapeWithAcrobatics",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/fire-state-store.js",
+   "line": 660,
+   "kind": "canonicalEntry",
+   "enclosing": "mountOnHost",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 790,
+   "kind": "independentD20",
+   "enclosing": "swseResolveDeepSpaceGambit",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "reviewed": "the attacker rerolls the attack d20 and keeps the worse result: an attack reroll, combat scope",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 832,
+   "kind": "canonicalEntry",
+   "enclosing": "swseResolveIntimidatingDefense",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 913,
+   "kind": "canonicalEntry",
+   "enclosing": "swseResolveFeignHarmlessness",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 971,
+   "kind": "canonicalEntry",
+   "enclosing": "swseResolvePrimitiveBlock",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 1037,
+   "kind": "canonicalEntry",
+   "enclosing": "block",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/reactions/reaction-registry.js",
+   "line": 1064,
+   "kind": "canonicalEntry",
+   "enclosing": "deflect",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/sith-lord-temptation-service.js",
+   "line": 107,
+   "kind": "canonicalEntry",
+   "enclosing": "sameTurn",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "combat",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/combat/vehicles/utils/vehicle-calculations.js",
+   "line": 75,
+   "kind": "rawSkillTotalRead",
+   "enclosing": "computeVehicleReflexDefense",
+   "responsibility": "SKILL_TOTAL_READ",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/customization/modification-v2-runtime/modification-install-service.js",
+   "line": 259,
+   "kind": "canonicalEntry",
+   "enclosing": "defaultRollMechanics",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "customization-workbench",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/customization/tech-specialist-modification-service.js",
+   "line": 438,
+   "kind": "canonicalEntry",
+   "enclosing": "rollMechanics",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "customization-workbench",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/force/force-executor.js",
+   "line": 285,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "_executeForcePowerBase",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/force/force-power-maintenance.js",
+   "line": 80,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollUseTheForce",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "force-executor",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/poison/poison-engine.js",
+   "line": 169,
+   "kind": "independentD20",
+   "enclosing": "resolvePoisonAttack",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "poison",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/poison/poison-engine.js",
+   "line": 786,
+   "kind": "canonicalEntry",
+   "enclosing": "_rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "poison",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/skills/skill-check-result.js",
+   "line": 110,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "applySkillCheckReroll",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
+   "domainOwner": "skill-engine",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 313,
+   "kind": "canonicalEntry",
+   "enclosing": "promptAdeptNegotiator",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 496,
+   "kind": "canonicalEntry",
+   "enclosing": "promptAdversaryLore",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 728,
+   "kind": "canonicalEntry",
+   "enclosing": "promptVisionaryAttack",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 750,
+   "kind": "canonicalEntry",
+   "enclosing": "promptVisionaryDefense",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 777,
+   "kind": "canonicalEntry",
+   "enclosing": "promptWatchCircleInitiate",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 802,
+   "kind": "canonicalEntry",
+   "enclosing": "promptAcrobaticRecovery",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/consular-talent-actions.js",
+   "line": 954,
+   "kind": "canonicalEntry",
+   "enclosing": "promptGrenadeDefense",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/force-adept-talent-actions.js",
+   "line": 112,
+   "kind": "canonicalEntry",
+   "enclosing": "rollTalentSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/guardian-spirit-actions.js",
+   "line": 230,
+   "kind": "canonicalEntry",
+   "enclosing": "crucialAdviceReroll",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
+   "line": 149,
+   "kind": "canonicalEntry",
+   "enclosing": "rerollSkillKeepBetter",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/jedi-prestige-talent-actions.js",
+   "line": 420,
+   "kind": "canonicalEntry",
+   "enclosing": "promptSenseDeception",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sentinel-talent-actions.js",
+   "line": 350,
+   "kind": "canonicalEntry",
+   "enclosing": "promptForceHaze",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/sentinel-talent-actions.js",
+   "line": 397,
+   "kind": "canonicalEntry",
+   "enclosing": "promptDampenPresence",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 185,
+   "kind": "canonicalEntry",
+   "enclosing": "rollTalentSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 411,
+   "kind": "independentD20",
+   "enclosing": "promptDarkSideReroll",
+   "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 412,
+   "kind": "independentD20",
+   "enclosing": "promptDarkSideReroll",
+   "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 657,
+   "kind": "independentD20",
+   "enclosing": "promptEmbraceTheDarkSide",
+   "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/custom-vehicle-construction-service.js",
+   "line": 33,
+   "kind": "canonicalEntry",
+   "enclosing": "canonicalSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-installation-service.js",
+   "line": 39,
+   "kind": "canonicalEntry",
+   "enclosing": "canonicalSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-mine-service.js",
+   "line": 49,
+   "kind": "independentD20",
+   "enclosing": "deploy",
+   "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-mine-service.js",
+   "line": 114,
+   "kind": "independentD20",
+   "enclosing": "detonate",
+   "responsibility": "NOT_SKILL_COMBAT",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-mine-service.js",
+   "line": 182,
+   "kind": "canonicalEntry",
+   "enclosing": "rollNoticeCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 38,
+   "kind": "canonicalEntry",
+   "enclosing": "rollPilotCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 41,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollPilotCheck",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 55,
+   "kind": "canonicalEntry",
+   "enclosing": "rollAstrogationCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/vehicles/vehicle-operating-context-service.js",
+   "line": 69,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSensorCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/rolls/force-powers.js",
+   "line": 174,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "narrateForcePowerResult",
+   "responsibility": "FORCE_POWER_CHECK",
+   "domainOwner": "skill-engine",
+   "moduleReach": "unreachable-importers-only",
+   "status": "DORMANT"
+  },
+  {
+   "file": "scripts/rolls/skills.js",
+   "line": 488,
+   "kind": "rollCoreSkillDomain",
+   "enclosing": "rollSkillWithConfig",
+   "responsibility": "SKILL_CHECK_ROLLCORE",
+   "domainOwner": "skill-engine",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/rolls/skills.js",
+   "line": 500,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkillWithConfig",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "skill-engine",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6525,
+   "kind": "canonicalEntry",
+   "enclosing": "_runCanonicalSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "actor-shell",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6587,
+   "kind": "skillUseEntry",
+   "enclosing": "_runCanonicalExtraSkillUse",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "actor-shell",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6590,
+   "kind": "canonicalEntry",
+   "enclosing": "_runCanonicalExtraSkillUse",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "actor-shell",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 6967,
+   "kind": "canonicalEntry",
+   "enclosing": "_executeSkillActionCombatWorkflow",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "actor-shell",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/sheets/v2/character-like-sheet.js",
+   "line": 7219,
+   "kind": "canonicalEntry",
+   "enclosing": "_runCanonicalCombatAction",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "actor-shell",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
+   "line": 221,
+   "kind": "canonicalEntry",
+   "enclosing": "rollVehicleCrewSkill",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/sheets/v2/vehicle-sheet/crew-skill-router.js",
+   "line": 285,
+   "kind": "skillUseEntry",
+   "enclosing": "rollVehicleRechargeShields",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "vehicles",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/ui/shell/AtlasSurfaceController.js",
+   "line": 129,
+   "kind": "canonicalEntry",
+   "enclosing": "_attemptFact",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "holopad-shell",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/utils/skill-use-filter.js",
+   "line": 339,
+   "kind": "skillUseEntry",
+   "enclosing": "rollSkillUseApplication",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "skill-engine",
+   "moduleReach": "reachable",
+   "status": "VERIFIED_CALLER"
+  },
+  {
+   "file": "scripts/utils/skill-use-filter.js",
+   "line": 406,
+   "kind": "canonicalEntry",
+   "enclosing": "perform",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "skill-engine",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  }
+ ]
+}

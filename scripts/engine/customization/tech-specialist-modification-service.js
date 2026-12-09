@@ -435,7 +435,7 @@ async function rollMechanics(actor, { dc, take10 = false, trait } = {}) {
     await chatTake10(actor, total, dc, trait);
     return { total, success: total >= dc, take10: true };
   }
-  const roll = await rollSkill(actor, 'mechanics', { dc, showDialog: false, skillUse: { key: 'tech-specialist-modification', label: 'Tech Specialist Modification' } });
+  const roll = await rollSkill(actor, 'mechanics', { dc, showDialog: false, resultConsumer: 'Tech Specialist modification', skillUse: { key: 'tech-specialist-modification', label: 'Tech Specialist Modification' } });
   const total = Number(roll?.total ?? 0);
   return { total, success: total >= dc, take10: false };
 }

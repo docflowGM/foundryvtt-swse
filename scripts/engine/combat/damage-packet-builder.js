@@ -8,8 +8,76 @@ import { RecurringDamageEngine } from "/systems/foundryvtt-swse/scripts/engine/c
 import { damageTypesFromContext } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
 import { buildDamageComponents } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-component-rules.js";
 import { enhanceWeaponDamagePacket } from "/systems/foundryvtt-swse/scripts/engine/combat/builders/weapon-damage-packet-builder.js";
-import { SkillFeatRuntime } from "/systems/foundryvtt-swse/scripts/engine/feats/skill-feat-runtime-patches.js";
 import { resolveSaboteurDestructive } from "/systems/foundryvtt-swse/scripts/engine/combat/class-saboteur-destructive.js";
+
+// Area attack cover damage negation (an ability rule of type AREA_ATTACK_COVER_DAMAGE_NEGATION on the target): a combat damage-disposition
+// rule, owned here with its only consumer. Moved unchanged from the retired skill-feat-runtime-patches.js (Skill Engine cutover, stage 5).
+function normalizeRuleKey(value = '') {
+  return String(value ?? '').trim().replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').replace(/[^a-zA-Z0-9-]/g, '')
+    .replace(/-+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+}
+
+function contextAffirms(value) {
+  return value === true || value === 'true' || value === 1 || value === '1';
+}
+
+function isAreaAttackContext(context = {}, options = {}) {
+  const attack = context.attack ?? {};
+  const ruleData = context.ruleData ?? {};
+  const tags = asArray(context.contextTags).map(normalizeRuleKey);
+  return attack.isArea === true
+    || contextAffirms(context.areaAttack)
+    || contextAffirms(context.isAreaAttack)
+    || contextAffirms(ruleData.areaAttack)
+    || contextAffirms(options.areaAttack)
+    || tags.includes('area-attack')
+    || tags.includes('areaattack');
+}
+
+function hasCoverContext(context = {}, options = {}) {
+  const defense = context.defense ?? {};
+  const targetContext = context.targetContext ?? options.targetContext ?? {};
+  const coverValue = context.cover ?? options.cover ?? defense.cover ?? targetContext.cover ?? context.targetCover ?? options.targetCover;
+  if (contextAffirms(coverValue) || contextAffirms(context.hasCover) || contextAffirms(options.hasCover)) return true;
+  const coverText = normalizeRuleKey(coverValue ?? context.coverState ?? options.coverState ?? targetContext.coverState ?? '');
+  return ['cover', 'improved-cover', 'total-cover', 'partial-cover'].includes(coverText) || coverText.endsWith('-cover');
+}
+
+function areaAttackCoverDamageRules(actor, context = {}) {
+  const rules = [];
+  let items = [];
+  try { items = Array.from(actor?.items ?? []); } catch (_err) { items = []; }
+  for (const item of items) {
+    if (!['feat', 'talent', 'species', 'class'].includes(item?.type) || item?.system?.disabled === true) continue;
+    for (const rule of asArray(item?.system?.abilityMeta?.rules)) {
+      if (normalizeRuleKey(rule?.type) !== 'area-attack-cover-damage-negation') continue;
+      rules.push({ ...rule, source: rule.source ?? item?.name, sourceName: item?.name, sourceId: item?.id });
+    }
+  }
+  return rules
+    .filter(rule => rule.requiresCover !== true || hasCoverContext(context))
+    .filter(rule => rule.appliesToAreaAttacks !== true || isAreaAttackContext(context));
+}
+
+export function resolveAreaAttackCoverDamageDisposition(actor, context = {}, { disposition = null, options = {} } = {}) {
+  if (!actor || !isAreaAttackContext(context, options) || !hasCoverContext(context, options)) return null;
+  const rules = areaAttackCoverDamageRules(actor, context);
+  if (!rules.length) return null;
+  const source = rules[0]?.source ?? rules[0]?.label ?? 'Advantageous Cover';
+  return {
+    ...(disposition ?? {}),
+    damageAllowed: false,
+    multiplier: 0,
+    reason: `${source}: cover negates area attack damage.`,
+    hit: disposition?.hit ?? context?.damage?.hit,
+    areaAttack: true,
+    advantageousCover: true,
+    cover: true,
+    source,
+    sourceId: rules[0]?.sourceId ?? null,
+    rule: rules[0]
+  };
+}
 
 function idOf(doc) {
   return doc?.id ?? doc?._id ?? null;
@@ -114,7 +182,7 @@ export function resolveDamageDisposition(workflowContext = null, options = {}) {
     };
   }
 
-  const coverNegation = SkillFeatRuntime.resolveAreaAttackCoverDamageDisposition(
+  const coverNegation = resolveAreaAttackCoverDamageDisposition(
     options.target ?? options.targetActor ?? context.target ?? context.targetActor ?? null,
     context,
     { options }

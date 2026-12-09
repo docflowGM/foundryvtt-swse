@@ -91,7 +91,7 @@ const origs = {
   RE: RollEngine.safeRoll, post: SWSEChat.postRoll, spendAmmo: AmmoSystem.spendForWorkflow, upd: ActorEngine.updateOwnedItems, econ: ActionEconomyConsumption.spend, consume: AmmoSystem.consumeAmmunition,
   create: ActorEngine.createEmbeddedDocuments, del: ActorEngine.deleteEmbeddedDocuments, updEmb: ActorEngine.updateEmbeddedDocuments, createFx: ActorEngine.createActiveEffects, applyDmg: ActorEngine.applyDamage,
   ct: ActorEngine.setConditionStep, persist: ActorEngine.setConditionPersistent,
-  bonus: SWSEGrappling._rollGrappleBonus, SW: globalThis.SWSE, rollSkill: SWSERoll.rollSkill,
+  bonus: SWSEGrappling._rollGrappleBonus, SW: globalThis.SWSE, rollSkill: SWSEGrappling._rollSkillCheck,
 };
 let posted = [];
 const stubRoll = async (f) => {
@@ -274,13 +274,15 @@ try {
   ok('escape options of a whip-held target: opposed grapple check or Acrobatics DC 15');
 
   // 16: Acrobatics escape resolves against the DC (not an opposed roll): 14 fails, 15 frees and clears BOTH states
-  SWSERoll.rollSkill = async () => ({ total: 14 });
+  // Skill Engine cutover: the escape check is the canonical skill check through the SWSEGrappling._rollSkillCheck seam (it returns
+  // the check's Roll); the retired SWSERoll.rollSkill wrapper returned null after posting (failure ledger).
+  SWSEGrappling._rollSkillCheck = async () => ({ total: 14 });
   let res = await SWSEGrappling.escapeGrapple(T, A, { escapeMode: 'acrobatics', skipLegalityConfirm: true });
   assert.equal(res.escaped, false); assert.equal(res.dc, 15); assert.equal(stateOf(T), 'grappled');
-  SWSERoll.rollSkill = async () => ({ total: 15 });
+  SWSEGrappling._rollSkillCheck = async () => ({ total: 15 });
   res = await SWSEGrappling.escapeGrapple(T, A, { escapeMode: 'acrobatics', skipLegalityConfirm: true });
   assert.equal(res.escaped, true); assert.equal(stateOf(T), null); assert.equal(stateOf(A), null); assert.equal(GrappleStateEngine.getControlRecords(T).length, 0);
-  SWSERoll.rollSkill = origs.rollSkill;
+  SWSEGrappling._rollSkillCheck = origs.rollSkill;
   ok('Acrobatics escape is DC 15 (14 fails, 15 succeeds) and ending the state ends the control record with it');
 }
 

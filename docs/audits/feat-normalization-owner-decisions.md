@@ -1,6 +1,6 @@
 # AUD-RQ-FEA-003 — reduced owner-decision list (generated)
 
-From 93 raw differences, 5 are semantically equivalent and 59 are representation/consumer questions (see the reconciliation report). The feats below are the ones where the two representations state different mechanics or one carries mechanics the other lacks. No recommendation is made; published text is authoritative.
+From 93 raw differences, 5 are semantically equivalent and 65 are representation/consumer questions (see the reconciliation report). The feats below are the ones where the two representations state different mechanics or one carries mechanics the other lacks. No recommendation is made; published text is authoritative.
 
 | Feat | Class | What differs | Publication |
 | --- | --- | --- | --- |

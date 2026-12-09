@@ -347,7 +347,7 @@ export class SentinelTalentActions {
     const fp = await beginContractedForcePoint(actor, "sentinel:promptForceHaze", {}, { label: "promptForceHaze" });
     if (!fp.ok) return null;
     return fp.settle(async () => {
-      const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, source: 'force-haze', skillUse: { key: 'force-haze', label: 'Force Haze' }, sourceElement, showRollCompanion: true });
+      const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, source: 'force-haze', resultConsumer: 'Force Haze', skillUse: { key: 'force-haze', label: 'Force Haze' }, sourceElement, showRollCompanion: true });
       if (!roll) return null;
       const total = Number(roll.roll?.total ?? roll.total ?? 0) || 0;
       const chosenTokens = choice.tokenIds.map(id => canvas?.tokens?.get?.(id)).filter(Boolean);
@@ -394,7 +394,7 @@ export class SentinelTalentActions {
     const dc = target.actor ? getDefense(target.actor, 'will') + (getLevel(target.actor) > getLevel(actor) ? 5 : 0) : 10;
     const modResult = await showRollModifiersDialog({ title: 'Dampen Presence — Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'dampen-presence', skillUse: { key: 'dampen-presence', label: 'Dampen Presence' }, targetContext: { targetName: target.name, willDefense: dc }, sourceElement });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, dc, source: 'dampen-presence', resultConsumer: 'Dampen Presence', skillUse: { key: 'dampen-presence', label: 'Dampen Presence' }, targetContext: { targetName: target.name, willDefense: dc }, sourceElement });
     if (!roll) return null;
     const total = Number(roll.roll?.total ?? roll.total ?? 0) || 0;
     const success = total > dc;

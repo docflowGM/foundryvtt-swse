@@ -82,4 +82,200 @@ Only an explicit ruling from the project owner, or an already documented and app
 
 ---
 
+## SWSE V2 — Hybrid Tabletop Adjudication Policy (owner direction, 2026-12-05)
+
+**Applies to:** Phase 5C and every later V2 refactor (Skill Engine included). SWSE supports mixed digital and physical play: with or without
+a canvas, tokens, combat tracker, targeted actors or automated positioning.
+
+**Core principle:** players and GMs establish situational facts. V2 authorities execute the mechanical consequences of those facts.
+
+Implementation categories:
+1. **AUTO** — the engine has reliable inputs and calculates or executes the mechanic.
+2. **DECLARED_CONTEXT** — a player or GM supplies or confirms the circumstances, then the engine calculates or executes the effect.
+3. **MANUAL_RESOLUTION** — resolved at the table when reliable automatic execution is unnecessary, inappropriate or impractical. This is an
+   intentional design outcome, not automatically an engine defect.
+
+Requirements:
+- Never require a canvas, token, target actor or active combat tracker merely to use a feat.
+- Allow situational conditions to be declared when reliable game-state data is unavailable. Prefer optional suggestions from existing state
+  over mandatory verification.
+- Preserve GM authority to adjudicate exceptional situations.
+- Make each condition's source explicit: verified, player-declared or GM-confirmed.
+- Prevent duplicate application when automated and declared contexts coexist.
+- Keep enforcing deterministic mechanics: typed stacking, numerical bonuses, damage calculations, resource costs.
+- Do not build substantial geometry, timing or simulation infrastructure solely to automate situational prerequisites.
+
+Engine gaps:
+- Retain an engine gap where the engine cannot correctly execute an agreed numerical or state-changing consequence that the project intends
+  to support.
+- Do not retain a gap solely because Foundry cannot independently verify a circumstance the table can declare.
+
+Certification: a mechanic implemented with declared context or intentional manual resolution can count as correctly implemented when all of
+these hold:
+- the printed rules are represented accurately;
+- the required player/GM action is clear;
+- every automated calculation is correct;
+- the system does not falsely claim automated enforcement;
+- offline tests cover the calculation or the declared-context handling;
+- the required live Foundry tests are recorded and completed before final certification.
+
+Intentional manual operation stays distinct from missing implementation. Never silently reclassify an unresolved defect as manual: record
+the accepted workflow, its limitations and the owner authority for it.
+
+**Objective:** a faithful SWSE rules assistant, not a mandatory simulation of the entire tabletop environment.
+
+
+## SWSE V2 — Rules coverage, not automation (owner direction, 2026-12-07)
+
+**Goal:** 100% rules coverage, not 100% automation. Success is measured by how many feats faithfully implement their published rules through an approved execution method, not by how many run custom code.
+
+**Effect categories** (tracked per benefit, never per feat):
+- **Automated:** Foundry calculates and applies the mechanic.
+- **Declared context:** the player/GM establishes eligibility; Foundry calculates the consequence.
+- **Manual resolution:** the player/GM performs the mechanic using the published rules.
+- **Unresolved:** missing, incorrect, or lacking rules evidence.
+
+The first three are valid implementations; only the fourth is unfinished work.
+
+**Five standards for certifying an effect as intentionally manual.** All five are required:
+1. **Canonical accuracy:** the complete published rule is verified, including limitations, conditions and errata.
+2. **Explicit resolution:** a player or GM can resolve it with the available rules and ordinary tabletop procedures.
+3. **No false automation:** Foundry never suggests it applied a benefit when it only displayed instructions.
+4. **No conflicting code:** no runtime handler can double-apply, override or contradict the manual benefit.
+5. **Recorded authority:** the audit says why manual resolution is appropriate and whether it is an approved design decision.
+
+**Feat certification** is derived from effect-level findings and is never assigned by hand. Live Foundry validation is a separate evidence dimension.
+- `COMPLETE_AUTO`: every mechanic is correctly automated and verified.
+- `COMPLETE_HYBRID`: automated, declared and manual components together cover the complete rule.
+- `COMPLETE_MANUAL`: no dedicated automation is required; the complete rule is resolved at the table.
+- `PARTIAL`: some mechanics are accepted, others remain unresolved.
+- `BLOCKED`: missing rules evidence, incorrect calculations, or required mechanical contracts.
+
+`COMPLETE_MANUAL` counts toward the finished total.
+
+**Do not create engine-contract gaps solely because a feat references** any of the following. They may not need dedicated automation:
+- positioning, distance or line of sight that the table can adjudicate;
+- encounter timing or once-per-use limits that players can track;
+- additional attacks that can be resolved through normal attack procedures;
+- special movement or target selection that the GM can determine;
+- narrative or situational circumstances that cannot reliably be inferred from character data.
+
+**Calculation defects remain real defects.** Examples: a typed bonus that stacks incorrectly, a penalty that never applies, or a wrong numerical benefit. These are never excused because a GM could correct them by hand.
+
+**Simplest correct implementation:**
+- use existing V2 mechanics;
+- accept declared circumstances;
+- certify genuinely sufficient manual resolution;
+- reserve engineering for calculations, state changes and rule interactions that benefit from execution;
+- document interface needs for the future UI refactor without implementing them now.
+
+---
+
 Related: the species source research (Phase 4-B audit) is local-only material and is not committed; see `docs/audits/swse-rules-decisions-pending.md` for open rulings.
+
+---
+
+## SWSE V2 — Combat + Skills feat workstream method (owner direction, 2026-12-09)
+
+**Supersession (owner directive, 2026-12-09).** This addendum was first written for PR #1193. That PR is closed out as the Skill Engine
+release; do **not** continue the feat backlog on `claude/skill-engine-hard-cutover`. The method below applies to the follow-up feat (and,
+if approved, talent) workstream, started from `main` in smaller per-family PRs. Its starting point, inventory and open problems are in
+`docs/handoffs/SWSE-V2-COMBAT-FEATS-TALENTS-HANDOFF.md`.
+
+**Scope:** systematically complete the remaining Combat and Skill feats by mechanical
+category, using the canonical 353-feat registry, the feat convergence matrix, source certifications and published rules. Do not restart
+the audit or rebuild the registry. The inventory counts (about 323 in scope) are a baseline, not presumed completion totals. Do not expand
+into the 30 deferred feats unless an in-scope implementation depends on one.
+
+**Category order** (unless dependencies justify another):
+- A. Skill feats: training/focus, considered-trained, check bonuses, substitutions, rerolls, Take 10/20/retry, Aid Another/teamwork, skill
+  action economy, Force Points on skill checks, Skill Use permissions. Everything through the canonical Skill Engine.
+- B. Attack and damage: attack and damage modifiers, extra dice, specialization/proficiency, criticals, range, multiple attacks, weapon
+  categories, special attack options.
+- C. Defense: Reflex/Fortitude/Will, DR/DT, fighting defensively, cover/concealment, defensive reactions, avoidance, condition mitigation,
+  movement- or circumstance-triggered defense. Includes the shared integration for Wary Defender, Resolute Stance and Moving Target
+  (ECG-025). Fix the shared integration, not one-off patches.
+- D. Combat actions and action economy: action types, Charge/Withdraw, Disarm/Grapple, AoO, Ready/Delay, special attacks, action
+  substitutions. Action and resource costs enforced.
+- E. Movement and positioning: tactical movement, threatened squares, terrain, prone, position-dependent modifiers, mounted combat.
+- F. Vehicle and starship: through the existing Vehicle, Crew, Combat and Skill authorities. Never duplicated.
+- G. Cross-domain: combat/skills/Force Points/talents/species/equipment/conditions/teamwork. Verify ordering, stacking, resource costs and
+  duplicate prevention.
+
+**Within each category:**
+1. Missing runtime implementations first.
+2. Verified mechanical errors next.
+3. Then partial implementations.
+4. Then pending rules review.
+5. Then regression checks of completed feats.
+
+**Per feat:**
+- (A) Establish canonical behavior from the certified source.
+- (B) Identify the owning V2 authority.
+- (C) Inspect declarations, consumers and tests.
+- (D) Implement through canonical declarations and generic consumers. Change shared authorities only when the integration requires it.
+- (E) Test eligibility, activation and rejection, numbers, stacking, costs, conditions, interactions and no double application.
+- (F) Record source, effect, owner, tests and limitations.
+- A feat is complete only when its complete applicable mechanic is verified. A metadata test alone never qualifies.
+
+**Automation levels** (visible in certification):
+- fully automated;
+- player-declared;
+- GM-adjudicated;
+- manual/table-resolved.
+
+A tooltip is not an implementation when the engine could and should enforce the mechanic.
+
+**Continuous execution:**
+- Cycle: select a family → review evidence → implement → test → focused validators → update matrix → commit → push → next family.
+- Do not stop after a feat, family, commit or category, and do not ask whether to proceed.
+- Blockers:
+  - rules ambiguity → register it, preserve evidence, leave it unimplemented, continue;
+  - major architectural change → document the proposal and alternatives, never bypass protected contracts, continue on unrelated feats;
+  - test failure → fix regressions before committing, never weaken tests.
+- Stop the workstream only if safe progress is genuinely impossible.
+
+**Duplicates:** retire handlers that duplicate V2 functionality once parity is shown. Domain owners:
+- ActorEngine: mutations.
+- TransactionEngine: credits and purchases.
+- DerivedCalculator: derived statistics.
+- ProgressionEngine: advancement.
+- Skill Engine: skill checks.
+- Combat authorities: combat resolution.
+- Vehicle authorities: vehicle and crew outcomes.
+
+No new feat runtime.
+
+**Tracking:** a rolling completion matrix by category, recording per feat:
+- id and name;
+- category;
+- source;
+- original and new status;
+- mechanical owner;
+- implementation;
+- tests;
+- automation level;
+- remaining issues.
+
+Status totals are mutually exclusive and each feat is counted once. Effects are never counted as complete feats.
+
+**Regression:**
+- focused tests after each family;
+- the broader Combat + Skills suite at category checkpoints;
+- the full rolling suite after shared-authority changes.
+
+Preserve identities, provenance, certification history, combat invariants, Skill Engine single authority, advancement legality, equipment,
+species and vehicle integration, and the existing UX.
+
+**Checkpoints** (after each category; not requests for permission):
+- reviewed, verified-complete, corrected, partial and rules-blocked counts;
+- remaining count;
+- files;
+- tests;
+- commit SHA and push status.
+
+A consolidated report at the end of the session.
+
+**Priority:** maximize verified, canonical, mechanically correct completion. Finish coherent families rather than scattering partial work.
+Prioritize missing, incorrect and partial feats before certifying pending-review feats. Never sacrifice source accuracy, architecture or
+regression coverage for speed. Never merge a workstream PR without the owner's final approval.

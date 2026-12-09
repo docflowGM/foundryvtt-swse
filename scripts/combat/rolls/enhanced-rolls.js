@@ -20,8 +20,6 @@ import { computeAttackBonus, computeDamageBonus, getCoverBonus, getConcealmentMi
 import { getHalfCharacterLevel } from "/systems/foundryvtt-swse/scripts/actors/derived/level-split.js";
 import { ForcePointsService } from "/systems/foundryvtt-swse/scripts/engine/force/force-points-service.js";
 import { AmmoSystem } from "/systems/foundryvtt-swse/scripts/engine/inventory/ammo-system.js";
-import { ResolutionContext } from "/systems/foundryvtt-swse/scripts/engine/resolution/resolution-context.js";
-import { RULES } from "/systems/foundryvtt-swse/scripts/engine/execution/rules/rule-enum.js";
 import {
   ROLL_HOOKS,
   callPreRollHook,
@@ -41,7 +39,6 @@ import { registerCommandRoller } from "/systems/foundryvtt-swse/scripts/commands
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
-import { rollSkillCheck as canonicalRollSkillCheck } from "/systems/foundryvtt-swse/scripts/rolls/skills.js";
 // Phase 2 rolling-system alignment: SWSE does not use a critical-confirmation
 // roll. AttackOutcomeResolver (Phase 1) is the single authority for natural-1/
 // natural-20/critical-threat interpretation; it replaces the old confirmation-
@@ -165,9 +162,6 @@ function resolveTargetContext(options = {}, fallbackTarget = null, coverBonus = 
  *
  * // Roll with dialog for modifiers
  * const result = await SWSERoll.rollAttack(actor, weapon, { showDialog: true });
- *
- * // Roll a skill check
- * const result = await SWSERoll.rollSkill(actor, 'acrobatics');
  *
  * // Roll bulk attacks against multiple targets
  * const results = await SWSERoll.rollBulkAttack(actor, weapon, targets);
@@ -1276,90 +1270,8 @@ export class SWSERoll {
   /* ========================================================================== */
   /* SKILL CHECKS                                                               */
   /* ========================================================================== */
-
-  /**
-   * Roll a skill check through the canonical RollCore + SWSEChat pipeline.
-   * This preserves the public SWSERoll API for legacy callers while ensuring
-   * skill rolls use the same holo chat card and modifier dialog flow as v2 sheets.
-   * @param {Actor} actor - The actor making the check
-   * @param {string} skillKey - The skill key (e.g., 'acrobatics', 'perception')
-   * @param {Object} [options={}] - Skill check options
-   * @param {boolean} [options.showDialog=false] - Show modifiers dialog
-   * @param {number} [options.dc] - DC to compare against
-   * @returns {Promise<Object|null>} Skill check result
-   */
-  static async rollSkill(actor, skillKey, options = {}) {
-    const skill = actor?.system?.skills?.[skillKey];
-    if (!skill) {
-      ui.notifications.warn(`Skill ${skillKey} not found.`);
-      return null;
-    }
-
-    const requiresTraining = skill.untrained === false;
-    if (requiresTraining && !skill.trained) {
-      const context = new ResolutionContext(actor);
-      if (!context.hasRule(RULES.TREAT_SKILL_AS_TRAINED, { skillId: skillKey })) {
-        ui.notifications.warn(`${skillKey} .`);
-        return null;
-      }
-    }
-
-    try {
-      let modifiers = {
-        customModifier: Number(options?.customModifier || 0),
-        useForcePoint: options?.useForcePoint === true
-      };
-
-      if (options.showDialog) {
-        const dialogResult = await showRollModifiersDialog({
-          title: `${skill.label ?? skillKey} Check`,
-          rollType: 'skill',
-          actor,
-          skillKey,
-          showCover: false,
-          showConcealment: false
-        });
-
-        if (!dialogResult) {return null;}
-        modifiers = {
-          customModifier: Number(dialogResult.customModifier || 0),
-          useForcePoint: dialogResult.useForcePoint === true
-        };
-      }
-
-      const result = await canonicalRollSkillCheck(actor, skillKey, {
-        dc: options?.dc,
-        customModifier: modifiers.customModifier,
-        useForcePoint: modifiers.useForcePoint,
-        mode: options?.mode,
-        take10: options?.take10 === true,
-        skillUse: options?.skillUse,
-        useKey: options?.useKey,
-        actionType: options?.actionType,
-        sourceType: options?.sourceType,
-        sourceLabel: options?.sourceLabel
-      });
-
-      if (!result?.roll) {
-        return null;
-      }
-
-      const derivedSkill = actor.system?.derived?.skills?.[skillKey] ?? null;
-      return {
-        roll: result.roll,
-        total: result.roll.total,
-        d20: result.roll.dice?.[0]?.results?.[0]?.result ?? null,
-        skillTotal: Number(derivedSkill?.total ?? skill.total ?? 0),
-        dc: typeof options?.dc === 'number' ? options.dc : null,
-        success: result.success,
-        modifiers
-      };
-    } catch (err) {
-      swseLogger.error('Skill roll failed:', err);
-      ui.notifications.error('Skill roll failed. Check console for details.');
-      return null;
-    }
-  }
+  // Skill Engine hard cutover: SWSERoll.rollSkill was removed. Skill checks have one entry point, rollSkill / rollSkillWithConfig in
+  // scripts/rolls/skills.js (it returned null to every caller after posting the card since 325c5ee8f).
 
   /* ========================================================================== */
   /* ABILITY ROLLS                                                              */

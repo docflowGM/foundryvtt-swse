@@ -141,13 +141,15 @@ async function rollForcePointBonus(actor) {
   return { roll, formula, total: Number(roll?.total ?? 0) || 0 };
 }
 
+// Skill Engine cutover (stage 4): the talent's "roll twice, keep the better" check is ONE canonical skill check with two d20s
+// (rollSkill keepBetterSource): permission gate, typed ledger, roll-time bonuses and the final result apply once. rollSkill posts
+// the card, naming the talent. Null when the check was blocked.
 async function rerollSkillKeepBetter(actor, skillKey, title, sourceElement = null) {
-  const total = Number(actor?.system?.derived?.skills?.[skillKey]?.total ?? actor?.system?.skills?.[skillKey]?.total ?? 0) || 0;
-  const first = await RollEngine.safeRoll(`1d20 + ${total}`);
-  const second = await RollEngine.safeRoll(`1d20 + ${total}`);
-  const best = Number(second?.total ?? -Infinity) > Number(first?.total ?? -Infinity) ? second : first;
-  await postCard(actor, title, `<p>${esc(actor.name)} rolls twice and keeps the better result.</p><p><strong>Rolls:</strong> ${first?.total ?? '?'} and ${second?.total ?? '?'}. <strong>Kept:</strong> ${best?.total ?? '?'}.</p>`, { skillKey, first: first?.total ?? null, second: second?.total ?? null, kept: best?.total ?? null });
-  return { success: true, first, second, kept: best };
+  const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+  const kept = await rollSkill(actor, skillKey, { sourceName: title, resultConsumer: title, keepBetterSource: title, sourceElement });
+  if (!kept) return null;
+  const d20 = kept.dice?.[0]?.results?.map(r => Number(r.result)) ?? [];
+  return { success: true, first: { total: d20[0] ?? null }, second: { total: d20[1] ?? null }, kept, d20 };
 }
 
 export class JediPrestigeTalentActions {
@@ -415,7 +417,7 @@ export class JediPrestigeTalentActions {
   static async promptSenseDeception(actor, options = {}) {
     const modResult = await showRollModifiersDialog({ title: 'Sense Deception — Use the Force', rollType: 'force', actor, skillKey: 'useTheForce', sourceElement: options?.sourceElement ?? null, showCover: false, showConcealment: false });
     if (modResult === null) return null;
-    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, source: 'sense-deception', skillUse: { key: 'sense-deception', label: 'Sense Deception' }, sourceElement: options?.sourceElement ?? null });
+    const roll = await rollSkillCheck(actor, 'useTheForce', { ...modResult, source: 'sense-deception', resultConsumer: 'Sense Deception', skillUse: { key: 'sense-deception', label: 'Sense Deception' }, sourceElement: options?.sourceElement ?? null });
     if (!roll) return null;
     const will = Number(actor?.system?.defenses?.will?.total ?? actor?.system?.derived?.defenses?.will?.total ?? 10) || 10;
     const replacement = Math.max(will, Number(roll.roll?.total ?? 0) || 0);

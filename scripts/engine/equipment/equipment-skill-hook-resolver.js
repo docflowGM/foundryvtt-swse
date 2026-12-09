@@ -404,12 +404,10 @@ export function resolveSkillModifiersFromHooks(hooks = [], { actor = null, conte
     }
     applicable.push(entry);
   }
-  const modifiers = [];
-  const equipment = applicable.filter((e) => e.type === 'equipment').sort((a, b) => b.value - a.value);
-  if (equipment.length) { modifiers.push(equipment[0]); for (const loser of equipment.slice(1)) skipped.push({ ...loser, reason: 'superseded-equipment-bonus' }); }
-  for (const e of applicable) if (e.type !== 'equipment') modifiers.push(e);
-  const slim = ({ hook, ...rest }) => rest; // provenance only: never carry the hook (it holds the item system) into chat flags
-  return { modifiers: modifiers.map(slim), total: modifiers.reduce((sum, e) => sum + e.value, 0), skipped: skipped.map(slim) };
+  // Candidates only: stacking (equipment best only, penalties stack, ...) is decided once by the skill ledger over the shared stacking
+  // authority, together with every other contribution to the check (Skill Engine hard cutover). No selection here.
+  const slim = ({ hook, ...rest }) => ({ ...rest, ruleId: hook?.canonicalKey ?? hook?.useKey ?? hook?.skill ?? null }); // never carry the hook (it holds the item system) into chat flags
+  return { modifiers: applicable.map(slim), skipped: skipped.map(({ hook, ...rest }) => rest) };
 }
 
 export function resolveEquipmentForSkillUse(actorOrItems = null, skillUse = {}, { skill = '', context = {} } = {}) {
@@ -459,7 +457,6 @@ export function resolveEquipmentForSkillUse(actorOrItems = null, skillUse = {}, 
     equipmentBonus,
     equipmentBonusValue: equipmentBonus?.value ?? 0,
     skillModifiers: skillModifiers.modifiers,
-    skillModifierTotal: skillModifiers.total,
     skippedSkillModifiers: skillModifiers.skipped,
     notes,
     summary: summarizeSkillUseEquipment({ availableHooks, missingRequirements, equipmentBonus, chosenConsumable })

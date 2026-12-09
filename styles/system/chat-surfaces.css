@@ -40,7 +40,6 @@
 .chat-message .swse-damage-card,
 .chat-message .swse-level-up-summary,
 .chat-message .swse-progression-session,
-.chat-message .swse-species-reroll-card,
 .chat-message [data-swse-chat-surface] {
   position: relative;
   overflow: hidden;
@@ -93,7 +92,6 @@
 .chat-message .swse-chat-card button,
 .chat-message .swse-attack-card button,
 .chat-message .swse-damage-card button,
-.chat-message .species-reroll-btn,
 .chat-message .swse-roll-damage,
 .chat-message .swse-roll-damage-btn,
 .chat-message .swse-apply-damage-btn {
@@ -107,7 +105,6 @@
 .chat-message .swse-chat-card button:hover,
 .chat-message .swse-attack-card button:hover,
 .chat-message .swse-damage-card button:hover,
-.chat-message .species-reroll-btn:hover,
 .chat-message .swse-roll-damage:hover,
 .chat-message .swse-roll-damage-btn:hover,
 .chat-message .swse-apply-damage-btn:hover {

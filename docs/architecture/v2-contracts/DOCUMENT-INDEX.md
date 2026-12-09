@@ -24,7 +24,10 @@ where a document disagrees with a v2 contract or a `DECISIONS.md` ruling, the co
 | `scripts/governance/PHASE-5A-SUGGESTION-MENTOR-AUDIT.md` | HISTORICAL EVIDENCE | B-MEN-mentor-suggestion.md |
 | `docs/audits/talent-phase-3f-identity-contract.md` | CERTIFICATION EVIDENCE (never delete) | B-TAL-talents.md |
 | `docs/custom-talent-tree-workbench-phase-0.md` | DESIGN NOTE (A-09 status: workbench is a pending integration; see B-TAL) | B-TAL-talents.md |
-| `docs/architecture/ARCHITECTURE.md` | CONSTITUTIONAL DOCUMENT - partly stale | docs/architecture/v2-contracts/A-global-invariants.md (Level-A IDs) and DECISIONS.md AD-001..AD-016 |
+| `docs/architecture/ARCHITECTURE.md` | ARCHITECTURAL ENTRY POINT (reconciled 2026-12-09, PR #1193; stale paths CR-01..CR-05 corrected) | docs/architecture/v2-contracts/A-global-invariants.md (Level-A IDs), Level B contracts and DECISIONS.md AD-001..AD-017 |
 | `docs/architecture/ENGINE-ARCHITECTURE.md` | CONSTITUTIONAL DOCUMENT - partly stale | docs/architecture/v2-contracts/A-global-invariants.md (Level-A IDs) and DECISIONS.md AD-001..AD-016 |
 | `docs/architecture/progression-architecture.md` | CONSTITUTIONAL DOCUMENT - partly stale | B-PRG-progression.md and DECISIONS.md AD-005 |
 | `docs/audits/chat-feat-implementation-addendum-2026-07-06.json` | HISTORICAL EVIDENCE (JSON; not annotated in place) | B-FEA-feats.md |
+| `docs/architecture/v2-contracts/B-SKL-skills.md` | LEVEL B CONTRACT (section 0 reconciled with the Skill Engine cutover 2026-12-09; rest historical) | itself; cutover record docs/audits/skill-engine-hard-cutover.md |
+| `docs/architecture/v2-contracts/B-FEA-feats.md` | LEVEL B CONTRACT (section 0 reconciled 2026-12-09; rest historical) | itself; feat convergence evidence under data/audits/phase-5c-ratchet/ |
+| `docs/handoffs/SWSE-V2-COMBAT-FEATS-TALENTS-HANDOFF.md` | WORKSTREAM HANDOFF (remaining Combat + Skills feats; talents if approved) | ARCHITECTURE.md, B-FEA-feats.md, B-TAL-talents.md |

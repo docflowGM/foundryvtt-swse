@@ -1,62 +1,20 @@
 /**
- * Rule Pipeline Composer
- *
- * Composable, ordered rule execution.
- * Each rule reads actor + context, returns partial result.
- * Early block stops pipeline.
- *
- * Order matters:
- * 1. Training (hard blocks)
- * 2. Substitution (rewrite skill)
- * 3. Retry (gated attempts)
- * 4. Conditions (status effects)
- * 5. Armor (equipment penalties)
- * 6. Environment (lighting, terrain, concealment)
- * 7. Feats/Species (gating, bonuses)
+ * Skill permission pipeline (Skill Engine V2: the one permission authority, run by SkillEnforcementEngine).
+ * Order: training (decides `trained` for later rules), retry, Take 10/20 legality, environment notes. Rules return the result; a block
+ * stops the pipeline. Penalties are not decided here: they are contributions in the skill ledger.
  */
-
 import { trainingRule } from "./training-rule.js";
-import { substitutionRule } from "./substitution-rule.js";
 import { retryRule } from "./retry-rule.js";
-import { conditionRule } from "./condition-rule.js";
-import { armorRule } from "./armor-rule.js";
+import { takeXRule } from "./take-x-rule.js";
 import { environmentRule } from "./environment-rule.js";
-import { featSpeciesRule } from "./feat-species-rule.js";
 
-const RULES = [
-  trainingRule,
-  substitutionRule,
-  retryRule,
-  conditionRule,
-  armorRule,
-  environmentRule,
-  featSpeciesRule
-];
+const RULES = [trainingRule, retryRule, takeXRule, environmentRule];
 
-/**
- * Run all rules in order.
- *
- * @param {Object} payload - Rule execution context
- * @param {Actor} payload.actor
- * @param {string} payload.skillKey
- * @param {string} payload.actionType
- * @param {Object} payload.context
- * @param {Object} payload.registry - SkillAttemptRegistry (injected)
- * @param {Object} payload.result - Result object to populate
- *
- * @returns {Object} Final result
- */
 export function runRulePipeline(payload) {
   let result = payload.result;
-
   for (const rule of RULES) {
     result = rule(payload, result);
-
-    // Hard stop on block
-    if (!result.allowed) {
-      break;
-    }
+    if (!result.allowed) break;
   }
-
   return result;
 }

@@ -1,0 +1,194 @@
+# Phase 5C — Immutable V2 Combat Contract Ratchet
+
+Owner directive (2026-12-04): **the existing V2 combat schemas and execution contracts are immutable to the Phase 5C feat workstream.** Feat
+definitions, projections and adapters conform to them. Dependency is one-way: published rules → canonical feat declarations
+(`data/canonical/feats.json`) → deterministic projection → existing V2 engines. This ratchet enforces that in CI. It does **not** stop the
+general architectural workstream from making separately approved combat changes; those arrive through an explicit baseline update.
+
+Baseline: `325c5ee8f298f5bf1959f5a70637c70fa6ef61eb` (Phase 5C-M1A head on `refactor/coordinated-backlog-completion`, CI green).
+
+## Layer A — protected-source boundary (`tools/phase-5c-ratchet/protected-contracts.mjs`)
+- Manifest `data/audits/phase-5c-ratchet/protected-combat-contracts.json`: 227 protected files (sha256 of the baseline commit's git blobs), the
+  reviewed public interface of 15 core authorities, the frozen list of resolver middleware / feat-modifier-contributor registrations (16), and the
+  frozen list of static reassignments onto protected classes (51). These last two are baseline debt that can shrink but not grow.
+- Protected paths: `scripts/engine/combat/**`, `scripts/engine/effects/modifiers/**`, `scripts/engine/abilities/passive/**`,
+  `scripts/engine/abilities/attack-option/**`, the ability execution coordinator/router, `defense-calculator.js`, `derived-calculator.js`,
+  `scripts/items/weapon-runtime/**`, `weapon-branch-resolver.js`, `scripts/combat/**`, `scripts/rolls/**`, `roll-engine.js`,
+  `chat-interaction-bridge.js`, `scripts/governance/actor-engine/**`.
+- Fails on every branch (universal enforcement, owner ruling 2026-12-04; `--report` only for local inspection) on: a modified, added or removed protected file; any new
+  `register*Middleware` / `registerFeatModifierContributor`; any new reassignment / `defineProperty` / `assign` onto `CombatOptionResolver`,
+  `ModifierEngine`, `ModifierUtils`, `DamagePacketRules`, `ActionEngine`, `ActionEconomyConsumption`, `ReactionEngine`, `DefenseCalculator`,
+  `DerivedCalculator`, `PassiveAdapter`, `ActorEngine`, `DamageEngine`, `RollEngine`.
+- Tamper resistance: `--verify-baseline` recomputes every hash, the registration list and the patch list from the baseline commit (CI fetches it),
+  so a hash cannot be regenerated to hide a change. `--base-ref` fails if any governance file (manifest, goldens, registry, checker, validator,
+  ratchet tests and helper) differs from the PR base, and if a certified-executable registry entry present on the base was removed or
+  changed (the registry is append-only; new certifications are added with the correction that certifies them): the feat branch cannot edit its own ratchet or approve its own exception. An exception
+  must match the exact file content and carry `approvalRef` and `approvedBy`, and it can only enter through a separately reviewed change.
+- The tool never writes the manifest; `--emit-baseline <commit>` prints a candidate for owner review.
+
+## Approved protected changes and baseline updates (governance path)
+Enforcement does not depend on branch names. A separately approved protected change (for example ECG-001, owned by the general
+architectural workstream) enters only through the manifest:
+1. **Exception** for the PR that makes the change: `exceptions[]` entry `{ path, sha256 (exact new content), approvalRef (e.g. ECG-001),
+   approvedBy }`. Any other content still fails.
+2. **Baseline advance** after the change has merged and passed: `baselineCommit` moves to that commit, hashes, registration and patch lists are
+   regenerated from it with `--emit-baseline <commit>` (printed, reviewed, committed by hand), exceptions it absorbs are removed, and
+   `--verify-baseline` recomputes everything from the new commit.
+Either edits governance files. That fails unless the pull request carries the label **`phase-5c-ratchet-baseline-update`**, read from the GitHub
+event payload (`GITHUB_EVENT_PATH`), never from the branch name. The workflow re-runs on `labeled`/`unlabeled`. The label only downgrades
+*governance-file* differences to "REVIEW REQUIRED (general architectural authority)"; protected files must still match the manifest, the
+baseline must verify, the certified registry stays append-only and golden changes still need approved records. The label is a declaration, not
+an approval: anyone with triage rights can add it, so the real gate is required Code Owner review (next section).
+
+## Goldens: correct invariants vs preserved behavior
+`combat-invariant-goldens.json` classifies every invariant:
+- `PRESERVED_BASELINE_BEHAVIOR`: frozen to detect drift; not a rules-correctness certification. **All 34 invariants currently have this
+  status.** None is cited against a published source in this workstream: Targeted Area is `SOURCE_VERIFICATION_REQUIRED`
+  (`docs/audits/feat-normalization-owner-decisions.md`), and the critical multiplier value is preserved, not certified (the standing project
+  rule covers only "no confirmation roll").
+- `SOURCE_CITED_CORRECT` (requires `sourceOrRuling`) and `KNOWN_DEFECT` (requires `defectRef`) are available for the owner to assign.
+An approved, source-backed correction may change a golden. It must append a `goldenUpdates` record `{ invariant, from, to, approvalRef,
+approvedBy, sourceOrRuling, failureFirstTest }`. `from`/`to` must equal the base and head values exactly, the failure-first test must exist,
+and records are append-only. This is enforced by `goldenUpdateProblems` in the checker (against the PR base) and by the Layer C test.
+
+## Required repository settings (the owner applies these; this workstream does not change repository settings)
+`.github/CODEOWNERS` lists the general architectural authority (currently the repository owner) for every protected glob, every governance
+file, the certified registry, the gap register, this document, the CI workflow and CODEOWNERS itself. Two facts limit what it does today:
+1. **It is not active yet for the integration branch.** GitHub reads CODEOWNERS from the PR's *target* branch. The file exists only on the
+   feat branch, so it protects nothing until it lands on `refactor/coordinated-backlog-completion` (and later `main`). It should land through
+   the general workstream, together with the first reviewed baseline update (runbook below), not through a feat PR.
+2. **CODEOWNERS only requests reviewers; it enforces nothing.** Enforcement needs a branch-protection rule or ruleset. GitHub does not let a PR
+   author approve their own PR. If `@docflowGM` is the only human with write access and opens these PRs, then "Require review from Code
+   Owners" would block every PR. Choose one:
+   - **(a) A second reviewer exists:** add that account or team to CODEOWNERS. Enable: require a PR, 1 approval, Require review from Code
+     Owners, dismiss stale approvals, require approval of the latest push.
+   - **(b) Sole maintainer:** do *not* enable "Require review from Code Owners". The gate is then (i) the required status check
+     `rolling-system-validation` (the ratchet runs in it), (ii) the `phase-5c-ratchet-baseline-update` label, which only the owner applies, and
+     (iii) the owner being the only one who can merge. Restrict merge/push to the owner, give no bypass to automation, and block force pushes
+     and deletions. In this mode CODEOWNERS only routes notifications. The real approval is the owner's own act of labelling and merging.
+   In both modes, require `rolling-system-validation` with "require branches to be up to date".
+
+## Baseline-update runbook (approved protected change, e.g. ECG-001 / ECG-002)
+Owner: the general architectural workstream. The feat workstream supplies evidence and specs but never opens this PR.
+1. **Implement** the approved change on the general branch. Move the matching failure-first spec into the rolling suite as a `*.test.mjs`
+   (ECG-001: `tests/contract-gap-specs/ecg-001-power-attack-max-bound.spec.mjs`) and delete its failure-first guard. Run the full suite: every
+   Layer C golden must still pass unchanged, unless step 3 applies.
+2. **Exception for the integrating PR:** for each changed protected file, add an `exceptions[]` entry to the manifest:
+   `{ path, sha256 (exact new content), approvalRef: "ECG-00x", approvedBy: "project owner" }`. Get the hash with
+   `node -e "console.log(require('crypto').createHash('sha256').update(require('fs').readFileSync('<path>')).digest('hex'))"`.
+   A new middleware registration or static reassignment is not covered by an exception; it needs an owner decision first.
+3. **Golden changes (only if the approved change alters a frozen invariant):** change the value and append a `goldenUpdates` record
+   `{ invariant, from, to, approvalRef, approvedBy, sourceOrRuling, failureFirstTest }`. If the owner certifies it against a source, set its
+   `classification` to `SOURCE_CITED_CORRECT` with `sourceOrRuling`. Neither ECG-001 nor ECG-002 is expected to change any of the 34 goldens.
+4. **Open the PR with the label `phase-5c-ratchet-baseline-update`.** CI then reports the governance edits as "REVIEW REQUIRED" and still
+   enforces everything else. The owner reviews and merges.
+5. **Baseline advance** (a later PR, same label): after merge, run `node tools/phase-5c-ratchet/protected-contracts.mjs --emit-baseline <merged
+   commit>`. Review the diff against the committed manifest, commit it by hand, and drop the exceptions it absorbs. Set the goldens'
+   `baselineCommit` to the same commit (the Layer C test requires equality). CI then re-derives every hash with `--verify-baseline`.
+6. **Feat-side follow-up** (feat workstream, ordinary PR): declare the new field on the canonical record and regenerate the pack. Add the
+   certification to the registry and flip the gap-evidence tests (ECG-001: `feat-m1b-power-attack-contract-gap.test.mjs`; ECG-002: gate the
+   name-keyed PBS attack branch in the same release).
+Protecting RageEngine (owner ruling, after Extra Rage is accepted) uses the same steps 4–5, with `rage-engine.js` added to `PROTECTED_GLOBS`.
+
+## Layer B — contract compatibility (`tools/phase-5c-ratchet/feat-contract-validator.mjs`)
+Vocabularies are read at run time from the real readers: roll-path damage targets (`DAMAGE_TARGET_ALIASES`) and predicates (the `case` labels
+of `modifierAppliesToWeaponRoll`), `ModifierType` values and `VALID_TARGET_PATTERNS`, target literals read by ModifierEngine/DefenseCalculator/
+DerivedCalculator, every field CombatOptionResolver reads from an attack option and the control literals it compares, and the `RAGE_*` types and
+fields RageEngine reads. Every declaration in `executable-feat-declarations.json` must conform, resolve to exactly one generated declaration in
+`packs/feats.db`, match its canonical identity, name an identified V2 consumer and have a regression test. Non-numeric values in numeric option
+fields (sentinels such as `max: "BAB"`) and fields no reader reads (such as `maxBound`) are rejected. `--report` summarizes all 353 feats
+(baseline: 70 of 380 shipped declarations conform; the rest are migration inventory, not failures).
+
+## Layer C — behavioral invariants (`tests/phase-5c-ratchet-combat-invariants.test.mjs`)
+34 scenarios executed on the real engines, frozen in `combat-invariant-goldens.json`: attack/damage totals, damage formula, extra weapon dice and
+die steps, Rapid Shot and Martial Arts II, critical multiplier, typed stacking (competence/force highest-only, dodge/untyped stack,
+circumstance same-source), passive defense aggregation, Targeted Area per-target packet (+5 once, before Improved Evasion, other targets 0),
+Evasion on miss, attack-option dedupe by id, action costs and consumption, Rage base uses and duration.
+
+## Known limitations
+- CI cannot see a protected change already on the base branch (governance diffs compare with the base). Baseline verification still recomputes
+  every hash from the fixed baseline commit.
+- Exceptions, baseline updates and golden updates are only truly owner-gated when the repository settings above are applied. Until then
+  CODEOWNERS only requests review.
+- A label read from the event payload reflects the labels at that event; the workflow re-runs on label changes for that reason.
+- Static scanning detects reassignments by name pattern. Aliasing (`const R = CombatOptionResolver; R.x = …`) is not detected; review still applies.
+- Layer B checks shape and consumer. It is not execution proof; certification still needs the per-feat regression test it requires.
+- `rage-engine.js` is deliberately outside the protected set for now (see `outOfScopeAuthorities`). Owner ruling 2026-12-04: its public
+  mechanical contract and resource invariants are protected once the Extra Rage correction is accepted, through a reviewed baseline update.
+
+## Certification amendment P5C-RATCHET-AMEND-01 (2026-12-09)
+
+**Authority.** Owner authorization of 2026-12-09 ("controlled, evidence-backed recertification of the Phase 5C protected-contract baseline
+for the V2 Skill Engine architectural changes"; it does not permit weakening combat regression protections).
+
+**What it preserves.** The baseline commit (`325c5ee8f298`), all 227 baseline hashes, the 16 frozen registrations, the 51 frozen static
+patches and the 34 goldens are unchanged. `--verify-baseline` still recomputes every hash from the baseline commit, so the historical
+certification evidence stays verifiable. No golden changed, so no `goldenUpdates` record is needed.
+
+**Mechanism (established governance path, step 2 of the runbook).** Eighteen `exceptions[]` entries in the manifest, one per changed
+protected file, each matching the exact current content (`sha256: null` for an approved removal), with `approvalRef:
+P5C-RATCHET-AMEND-01`, `approvedBy` and a `reason`. Any further edit to one of these files changes its hash and fails the ratchet
+again. Every other protected file must still match the baseline. New middleware registrations and static reassignments are still
+rejected (none were added). Governance files are absent on `main`, so on PR #1193 they are a first introduction (accepted by
+`governanceDiff`); later edits on `main` need the `phase-5c-ratchet-baseline-update` label and owner review as before.
+
+**Governance test amendment.** `tests/phase-5c-ratchet-protected-contracts.test.mjs` asserted `exceptions == []` ("none at
+introduction"). It now asserts that every exception cites an approved amendment, names the project owner, is justified, has an exact
+hash, covers a baseline-protected file, is not stale (its content differs from the baseline), and is listed in this record. All
+detection assertions (modified, removed or added file; new middleware; monkey patch; tampered baseline; inexact or unapproved exception;
+label scope; append-only registry and goldens) are unchanged.
+
+**Combat invariant verification.** Layer C (`tests/phase-5c-ratchet-combat-invariants.test.mjs`): 34 of 34 goldens pass unchanged on the
+real engines. Layer B (`feat-contract-validator.mjs --check`): all 94 certified-executable declarations conform. The only arithmetic change
+in a protected file is the owner-approved Core p.241 circumstance stacking (AUD-RQ-SKL-004); the circumstance same-source golden passes
+unchanged.
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/actors/derived/derived-calculator.js` | modified | cutover | Skill Engine cutover 1b+2 (34b7aa81b): skill totals come from the one skill ledger instead of a local calculator; defenses, BAB and HP paths unchanged. |
+| `scripts/combat/rolls/enhanced-rolls.js` | modified | main + cutover | Main (88959b13b, Command System) plus cutover 3/4a (564e5ce1d, 38b25d98d): SWSERoll.rollSkill delegates to the canonical skill check and permission gate; the duplicate training check and skill math were removed. |
+| `scripts/combat/systems/grappling-system.js` | modified | cutover | Cutover 4a/4 (38b25d98d, 2ae2c96e2): opposed grapple checks use the canonical skill check, and rerolls resolve before the grapple consumer reads the result. |
+| `scripts/combat/utils/combat-actions-mapper.js` | modified | cutover | Stage 6 (da9712544): forwards dcText so table-DC Skill Uses do not show a false fixed DC. |
+| `scripts/engine/combat/combat-executor.js` | modified | main | Main (d90ad30fa, Command System/Dice Console): /swse initiative launcher over the canonical workflow. Not changed on this branch. |
+| `scripts/engine/combat/combat-roll-math.js` | modified | cutover | Cutover 1a (787d31857): explanation labels renamed stackUnlessSameSource -> stackUnlessSameCircumstance (Core p.241, AUD-RQ-SKL-004); no arithmetic change. |
+| `scripts/engine/combat/damage-packet-builder.js` | modified | cutover | Cutover 5a (d235206d7): area-attack cover damage negation moved unchanged from the retired skill-feat-runtime-patches.js into its only consumer. |
+| `scripts/engine/combat/fire-state-store.js` | modified | cutover | Cutover 4a/4: weapon-mount check uses the canonical skill check (rollSkill / rollSkillWithConfig) and names its result consumer. |
+| `scripts/engine/combat/reactions/reaction-registry.js` | modified | cutover | Cutover 4a/4: reaction skill checks use the canonical skill check; rerolls resolve before the reaction consumes the result. |
+| `scripts/engine/combat/sith-lord-temptation-service.js` | modified | cutover | Cutover 4 (2ae2c96e2): names its result consumer so rerolls resolve first. |
+| `scripts/engine/combat/subsystems/vehicle/index.js` | removed | main | Main (1cf96ed1c, D-13(A)): verified-dead barrel retired. Not changed on this branch. |
+| `scripts/engine/effects/modifiers/ModifierEngine.js` | modified | cutover | Cutover 1b+2 (34b7aa81b): skill modifiers aggregate through the skill ledger with the shared stacking authority. |
+| `scripts/engine/effects/modifiers/ModifierTypes.js` | modified | cutover | Cutover 1a (787d31857): circumstance stacking per Core p.241 (same circumstance counts once; different circumstances from one source stack), AUD-RQ-SKL-004. |
+| `scripts/engine/effects/modifiers/ModifierUtils.js` | modified | cutover | Cutover 1a (787d31857): the same Core p.241 stacking in the shared modifier utilities. |
+| `scripts/rolls/roll-config.js` | modified | cutover | Cutover 1b+2 (34b7aa81b): Use the Force skill checks may Take 10 but never Take 20 (AUD-RQ-SKL-001, Core pp.60/77), mirroring the permission gate. |
+| `scripts/rolls/skills-reference.js` | removed | cutover | Stage 5b (7bea3803c): unimported dormant reference module retired. |
+| `scripts/rolls/skills.js` | modified | main + cutover | Main (699d62436, Command System) plus cutover 3-6: the one canonical skill check (ledger total, permission gate, final result after rerolls, FP die upgrades, Master Saboteur reroll, Aid Another context). |
+| `scripts/ui/chat/chat-interaction-bridge.js` | modified | cutover | Cutover 3 (e2c284b0a): the species reroll chat button is retired; species rerolls run inside the canonical skill check before the result is final. |
+
+**Follow-up (runbook step 5).** After PR #1193 merges, advance `baselineCommit` to the merge commit with `--emit-baseline` (reviewed and
+committed by hand, in a PR with the baseline-update label), drop the absorbed exceptions, and set the goldens' `baselineCommit` to match.
+
+## Certification amendment P5C-RATCHET-AMEND-02 (2026-12-09)
+
+**Authority.** The owner directive of 2026-12-09 ("FINALIZE SKILL ENGINE…", section 1) authorizes a controlled Phase 5C amendment for the
+ECG-008 Skill Focus competence correction, ruled 2026-12-05. It is not blanket permission to alter protected files.
+
+**What it preserves.**
+- The baseline commit, all 227 baseline hashes, the frozen registrations, the static patches and the goldens are unchanged.
+- Amendment 01 and its table above are unchanged.
+- The previously certified content of `scripts/actors/derived/derived-calculator.js` under amendment 01 (sha256
+  `04534743f6c1882b34d21d8103b133151e3d166b3a727462d093821af80a446a`, the Skill Engine cutover state) is preserved in git history and
+  recorded here.
+
+**Mechanism.** The single existing exception for that file now cites `approvalRef: P5C-RATCHET-AMEND-02` with the exact new content hash.
+`tests/phase-5c-ratchet-protected-contracts.test.mjs` lists the amendment as approved. Every detection assertion is unchanged.
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/actors/derived/derived-calculator.js` | modified | ECG-008 | The derived Skill Focus contribution is typed `competence` (Core p.88, printed). The shared stacking authority keeps only the highest competence bonus to a skill (Skill Focus vs team feats or equipment). Before this, Skill Focus +5 and Wary Sentries +3 summed to +8. |
+
+**Evidence.**
+- `tests/skill-engine-ecg008-competence-stacking.test.mjs`, failure-first: without the change it fails at the competence-type check. It
+  uses the real DerivedCalculator and the real `rollSkill`.
+- Layer C goldens: unchanged. The defense, BAB and HP paths are not touched.
+- The ECG-008 contract-gap spec and its guard are retired as their header directs.
+

@@ -372,7 +372,7 @@ const areaVehicleOrdnance = vehicleParsed.filter(e => e.parsed.manualFamily && !
 const areaReport = {
   currentAuthorities: [
     'combat-actions.db ruleData (areaAttack/halfDamageOnMiss/evasionApplies) + contextTags (autofire/burstFire/areaAttack)',
-    'damage-packet-builder.js resolveDamageDisposition() (area/autofire/burstFire flags, half-on-miss, cover negation via SkillFeatRuntime)',
+    'damage-packet-builder.js resolveDamageDisposition() (area/autofire/burstFire flags, half-on-miss, cover negation via resolveAreaAttackCoverDamageDisposition)',
     'scripts/engine/feats/area-explosives-feat-normalization-hooks.js + weapon-autofire-feat-normalization-hooks.js (feat runtime patches)',
     'weapon properties (Autofire, Area Effect, Grenade, Launcher) on weapon packs',
     'Force power tags (area/burst) on forcepowers.db',

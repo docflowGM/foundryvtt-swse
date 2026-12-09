@@ -302,6 +302,40 @@ export class SkillUseFilter {
    * @param {Object} options - Additional options for the roll
    * @returns {Promise<Roll>} The resulting roll
    */
+  /** Plain-language questions for declared context flags; any other flag is shown by name. */
+  static DECLARED_CONTEXT_QUESTIONS = Object.freeze({
+    pilotOfVehicle: 'Are you the pilot of a vehicle for this check?'
+  });
+
+  /**
+   * Ask the player to declare the circumstances a skill-use substitution requires, using Foundry's own confirm dialog. Returns the options,
+   * with the declared flags added to `contextFlags` (and listed in `declaredContextFlags`) when confirmed. Never prompts when the caller
+   * supplies `promptDeclaredContext: false`, when no substitution is waiting on context, or when no dialog API exists (then nothing is applied).
+   * @private
+   */
+  static async _collectDeclaredSubstitutionContext(actor, skillUse, skillKey, options = {}) {
+    if (options?.promptDeclaredContext === false) return options;
+    const pending = SkillFeatResolver.getUndeclaredSubstitutionContexts?.(actor, skillUse, skillKey, options) ?? [];
+    const confirm = options?.confirmDeclaredContext
+      ?? globalThis.foundry?.applications?.api?.DialogV2?.confirm?.bind(globalThis.foundry.applications.api.DialogV2);
+    if (!pending.length || typeof confirm !== 'function') return options;
+    const declared = [];
+    for (const entry of pending) {
+      const flags = entry.flags.filter((flag) => !declared.includes(flag));
+      if (!flags.length) continue;
+      const questions = flags.map((flag) => this.DECLARED_CONTEXT_QUESTIONS[flag] ?? `Declare: ${flag}?`);
+      const toLabel = SkillFeatResolver.getSkillLabel?.(entry.toSkill) ?? entry.toSkill;
+      const yes = await confirm({
+        window: { title: `${entry.sourceName}: declare circumstances` },
+        content: `<p>${questions.join('<br>')}</p><p>If yes, ${entry.sourceName} lets you use ${toLabel} for this check (player-declared; the GM may overrule).</p>`
+      });
+      if (yes === true) declared.push(...flags);
+    }
+    if (!declared.length) return options;
+    const contextFlags = [...new Set([...(Array.isArray(options.contextFlags) ? options.contextFlags : []), ...declared])];
+    return { ...options, contextFlags, declaredContextFlags: declared };
+  }
+
   static async rollSkillUseApplication(actor, skillUse, options = {}) {
     if (!actor || !skillUse) {
       ui.notifications.warn('Invalid actor or skill use application');
@@ -323,7 +357,11 @@ export class SkillUseFilter {
       skillKey = 'athletics';
     }
 
+    // Declared context (Hybrid Tabletop Adjudication Policy): a substitution waiting on a circumstance no character data can verify (e.g.
+    // Hyperspace Savant's pilotOfVehicle) is offered to the player to declare; the engine then applies the published substitution.
+    options = await this._collectDeclaredSubstitutionContext(actor, skillUse, skillKey, options);
     const substitution = SkillFeatResolver.resolveSkillUseSubstitution(actor, skillUse, skillKey, options);
+    if (substitution && options.declaredContextFlags?.length) substitution.contextSource = 'player-declared';
     if (substitution?.skillKey) {
       skillKey = athleticsConsolidationActive() && isAthleticsComponentKey(substitution.skillKey) ? 'athletics' : substitution.skillKey;
       ui?.notifications?.info?.(`${substitution.sourceName}: using ${SkillFeatResolver.getSkillLabel(skillKey)} for this skill use.`);
@@ -367,6 +405,8 @@ export class SkillUseFilter {
     const perform = async () => {
       const roll = await rollSkillCheck(actor, skillKey, {
         ...options,
+        // a shield-restoring use resolves with the returned result (_dispatchRestoreShieldRating), so its rerolls come first
+        ...(SkillUseFilter.getRestoreShieldRatingAmount(skillUse) > 0 ? { resultConsumer: skillUse?.label ?? skillUse?.name ?? 'Restore shields' } : {}),
         dc,
         skillUse,
         substitution,

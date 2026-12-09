@@ -178,19 +178,11 @@ function darkSideDevoteeLevel(actor) {
   return Math.max(1, Number(direct || characterLevel(actor) || 1) || 1);
 }
 
-function skillTotal(actor, key) {
-  const camel = String(key ?? '');
-  const lower = camel.toLowerCase();
-  const variants = [camel, lower, camel.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`), camel.replace(/[A-Z]/g, m => `_${m.toLowerCase()}`)];
-  for (const variant of variants) {
-    const value = actor?.system?.derived?.skills?.[variant]?.total
-      ?? actor?.system?.derived?.skillsByKey?.[variant]?.total
-      ?? actor?.system?.skills?.[variant]?.total
-      ?? actor?.system?.skills?.[variant]?.mod
-      ?? actor?.system?.skills?.[variant]?.value;
-    if (Number.isFinite(Number(value))) return Number(value);
-  }
-  return 0;
+// Skill Engine cutover (stage 4): a talent's skill check is a canonical skill check (rollSkill posts the card with the talent
+// named): permission gate, typed ledger, roll-time bonuses and the final result apply once. Null when the check was blocked.
+async function rollTalentSkill(actor, skillKey, title, { dc = null } = {}) {
+  const { rollSkill } = await import('/systems/foundryvtt-swse/scripts/rolls/skills.js');
+  return rollSkill(actor, skillKey, { sourceName: title, resultConsumer: title, ...(dc !== null ? { dc } : {}) });
 }
 
 function isLightSidePower(power) {
@@ -384,9 +376,11 @@ export class SithTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
 
-      const utf = useTheForceTotal(actor);
       const sithLevel = sithClassLevel(actor);
-      const checkRoll = await RollEngine.safeRoll(`1d20 + ${utf}`, actor?.getRollData?.() ?? {}, { actor, domain: 'sith-talent.dark-healing-field' });
+      // Skill Engine cutover (stage 4): the Use the Force check is a canonical skill check (rollSkill posts its card). A blocked
+      // check returns null, so the Force Point is returned and nothing is applied.
+      const checkRoll = await rollTalentSkill(actor, 'useTheForce', 'Dark Healing Field');
+      if (!checkRoll) return null;
       const checkTotal = Number(checkRoll?.total ?? 0) || 0;
       const rows = [];
       let totalDamage = 0;
@@ -399,12 +393,6 @@ export class SithTalentActions {
         if (damage > 0) await ActorEngine.applyDamage(target, { amount: damage, type: 'force', source: 'Dark Healing Field', sourceActor: actor, options: { bypassThreshold: false } });
         rows.push(`<li><strong>${esc(target.name)}</strong>: UTF ${checkTotal || '?'} vs Fortitude ${fortitude}; ${hit ? 'hit' : 'miss, half damage'}; ${damage} Force damage.</li>`);
       }
-      await SWSEChat.postRoll({
-        actor,
-        roll: checkRoll,
-        flavor: 'Dark Healing Field — Use the Force',
-        context: { category: 'talent', type: 'sith-talent', itemName: 'Dark Healing Field', totalLabel: 'Use the Force' }
-      });
       const healed = await applyHealing(actor, Math.floor(totalDamage / 2));
       await ActorEngine.updateActorFlags(actor, NS, 'encounterUses.darkHealingField', { encounterId: enc, used: true, targetCount: targets.length, totalDamage, healed, usedAt: Date.now() }, { recalc: false });
       return postCard(actor, 'Dark Healing Field', `<p>${esc(actor.name)} drains life energy from up to three creatures.</p><ul>${rows.join('')}</ul><p><strong>Total damage:</strong> ${totalDamage}. <strong>Healing applied:</strong> ${healed} HP.</p>`, { targetCount: targets.length, totalDamage, healed });
@@ -542,8 +530,8 @@ export class SithTalentActions {
   static async promptCharmBeast(actor) {
     if (!hasTalent(actor, 'Charm Beast')) return postCard(actor, 'Charm Beast', '<p>This actor does not have Charm Beast.</p>');
     const target = selectedTargetActors()[0] ?? null;
-    const utf = useTheForceTotal(actor);
-    const roll = await rollAndPost(actor, 'Charm Beast — Use the Force as Persuasion', `1d20 + ${utf}`, { totalLabel: 'Use the Force' });
+    const roll = await rollTalentSkill(actor, 'useTheForce', 'Charm Beast');
+    if (!roll) return null;
     const targetNote = target ? `<p><strong>Target:</strong> ${esc(target.name)}${isBeastActor(target) ? '' : ' <em>(GM: verify this is an eligible undomesticated beast with Int 2 or less)</em>'}</p>` : '<p>No target selected; GM/player must verify the eligible beast and attitude context.</p>';
     return postCard(actor, 'Charm Beast', `${targetNote}<p>${esc(actor.name)} may use Use the Force in place of Persuasion to change the attitude of an eligible undomesticated creature, and does not take the normal -5 language penalty.</p><p><strong>Use the Force result:</strong> ${roll?.total ?? '?'}</p>`, { targetActorId: target?.id ?? null, useTheForceTotal: roll?.total ?? null });
   }
@@ -577,9 +565,9 @@ export class SithTalentActions {
       ]
     });
     if (!task) return null;
-    const utf = useTheForceTotal(actor);
     const will = defenseTotal(target, 'will');
-    const roll = await rollAndPost(actor, 'Entreat Beast — Use the Force vs Will', `1d20 + ${utf}`, { totalLabel: 'Use the Force', targetDefense: will });
+    const roll = await rollTalentSkill(actor, 'useTheForce', 'Entreat Beast', { dc: will });
+    if (!roll) return null;
     const success = Number(roll?.total ?? 0) >= will;
     return postCard(actor, 'Entreat Beast', `<p>${esc(actor.name)} entreats <strong>${esc(target.name)}</strong> to perform: <strong>${esc(task)}</strong>.</p><p><strong>Use the Force:</strong> ${roll?.total ?? '?'} vs Will ${will}; ${success ? 'success' : 'failure'}.</p><p>Range, line of sight, size, attitude, and the exact task outcome remain GM/player adjudicated.</p>`, { targetActorId: target.id, task, success, useTheForceTotal: roll?.total ?? null });
   }
@@ -594,14 +582,9 @@ export class SithTalentActions {
     if (!hasTalent(actor, 'Wild Sense')) return postCard(actor, 'Wild Sense', '<p>This actor does not have Wild Sense.</p>');
     const target = await chooseTargetActor('Wild Sense', 'beast');
     if (!target) return null;
-    const perception = skillTotal(target, 'perception');
-    const roll = await RollEngine.safeRoll(`1d20 + ${perception}`, target?.getRollData?.() ?? {}, { actor: target, domain: 'sith-talent.wild-sense.perception' });
-    await SWSEChat.postRoll({
-      actor: target,
-      roll,
-      flavor: 'Wild Sense — Beast Perception',
-      context: { category: 'talent', type: 'beastwarden-talent', itemName: 'Wild Sense', totalLabel: 'Beast Perception' }
-    });
+    // The beast's own Perception check, through the canonical skill check (rollSkill posts its card).
+    const roll = await rollTalentSkill(target, 'perception', 'Wild Sense');
+    if (!roll) return null;
     await ActorEngine.updateActorFlags(actor, NS, 'wildSense', { targetActorId: target.id, targetName: target.name, perceptionTotal: roll?.total ?? null, round: game?.combat?.round ?? null, turn: game?.combat?.turn ?? null, expires: 'end-of-turn', usedAt: Date.now() }, { recalc: false });
     return postCard(actor, 'Wild Sense', `<p>${esc(actor.name)} touches the mind of <strong>${esc(target.name)}</strong>.</p><p><strong>${esc(target.name)} Perception:</strong> ${roll?.total ?? '?'}</p><p>${esc(actor.name)} perceives what the beast perceives and is considered to have line of sight to anything the beast has line of sight to until the end of this turn.</p><p>Beast attitude, 12-square range, and line of sight remain GM/player adjudicated.</p>`, { targetActorId: target.id, perceptionTotal: roll?.total ?? null });
   }

@@ -32,7 +32,7 @@ const EFFECTS_BY_IMPLANT_ID = Object.freeze({
     id: 'implant-memory',
     label: 'Memory Implant',
     knowledgeSkillReroll: true,
-    summary: 'Allows Knowledge skill reroll handling while installed and active.'
+    summary: 'Reroll any Knowledge check and keep the better result while installed and active.'
   },
   'implant-nerve-reinforcement': {
     id: 'implant-nerve-reinforcement',
@@ -170,18 +170,23 @@ export class ImplantEffectRules {
     return this.getEffectSummary(actor).ignoreWeaponProficiencyPenalty === true;
   }
 
-  static buildKnowledgeRerollOptions(actor, skillKey, roll = null) {
+  /**
+   * Memory Implant (KOTOR Campaign Guide; owner ruling SKL-CUT-RD-002, 2026-12-08): reroll any Knowledge check, keep the better result.
+   * No frequency limit is printed, so none is applied (oncePer: null). Returns reroll options in the SkillFeatResolver option shape;
+   * the chat button resolves through the canonical reroll authority (applySkillCheckReroll), which allows each grant once per check.
+   */
+  static buildKnowledgeRerollOptions(actor, skillKey) {
     if (!this.getEffectSummary(actor).knowledgeSkillReroll) return [];
     if (!/^knowledge/i.test(String(skillKey ?? ''))) return [];
     return [{
       id: 'implant-memory-knowledge-reroll',
+      sourceId: 'implant-memory-knowledge-reroll',
+      sourceName: 'Memory Implant',
       label: 'Memory Implant',
-      source: 'Memory Implant',
-      type: 'implant',
-      mode: 'reroll_take_better',
-      oncePerCheck: true,
-      total: roll?.total ?? null,
-      note: 'Memory Implant permits a Knowledge reroll; take the better result if your table applies the source rule.'
+      outcome: 'keepBetter',
+      skillKey,
+      description: 'Reroll a Knowledge check and keep the better result.',
+      oncePer: null
     }];
   }
 
