@@ -7,13 +7,13 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 27, ADVISORY 25, PARTIAL 66, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 27, PENDING_REVIEW 121.
+- In scope by classification: VERIFIED 27, ADVISORY 25, PARTIAL 66, NEEDS_CORRECTION 31, MISSING 30, BLOCKED 27, PENDING_REVIEW 117.
 - Combat: VERIFIED 21, ADVISORY 14, PARTIAL 45, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 24, PENDING_REVIEW 96.
-- Skill: VERIFIED 7, ADVISORY 12, PARTIAL 27, NEEDS_CORRECTION 1, MISSING 2, BLOCKED 7, PENDING_REVIEW 54.
+- Skill: VERIFIED 7, ADVISORY 12, PARTIAL 27, NEEDS_CORRECTION 1, MISSING 6, BLOCKED 7, PENDING_REVIEW 50.
 - Complete (VERIFIED + ADVISORY): 52 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 29, IMPLEMENTED_UNVERIFIED 89, ADVISORY 3.
-- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
+- PENDING_REVIEW hints: PARTIAL 25, IMPLEMENTED_UNVERIFIED 89, ADVISORY 3.
+- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
 
 ## In-scope feats
 
@@ -179,13 +179,17 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Dual Weapon Mastery I | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js, scripts/engine/combat/combined-feat-action-resolver.js | - | ECG-019 |
 | Dual Weapon Mastery II | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js | - | ECG-019 |
 | Dual Weapon Mastery III | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js | - | ECG-019 |
+| Imperceptible Liar | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
+| Master Tracker | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
 | Mobility | combat | MISSING | conditional-defense | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | ECG-025 |
 | Moving Target | combat | MISSING | conditional-defense | - | - | ECG-025 |
+| Nature Specialist | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
 | Pin | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020 |
 | Pincer | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | ECG-020 |
 | Poison Resistance | combat | MISSING | conditional-defense | - | - | - |
 | Rancor Crush | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | - | ECG-020 |
 | Resolute Stance | combat | MISSING | conditional-defense | - | - | ECG-025 |
+| Sharp Senses | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
 | Slippery Maneuver | combat | MISSING | conditional-defense | - | - | ECG-025 |
 | Stava Training | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, ECG-015 |
 | Steadying Position | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
@@ -268,7 +272,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Hideous Visage | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hold Together | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hyperblazer | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Imperceptible Liar | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Imperial Military Training | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Implant Training | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Improved Sleight of Hand | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -286,7 +289,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Lightning Draw | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Logic Upgrade: Skill Swap | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/feats/droid-combat-runtime-patches.js | - | - |
 | Logic Upgrade: Tactician | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Master Tracker | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Meat Shield | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Mission Specialist | skill | PENDING_REVIEW (hint: ADVISORY) | - | - | - | - |
 | Mon Calamari Shipwright | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -294,7 +296,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Mounted Defense | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Multi-Grab | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | - |
 | Multi-Targeting | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/droid-combat-runtime-patches.js, getAimActionRiders | - | - |
-| Nature Specialist | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Never Surrender | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Opportunistic Retreat | combat | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Pitiless Warrior | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
@@ -315,7 +316,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Savage Attack | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/weapon-armor-rider-runtime-patches.js | - | - |
 | Sensor Link | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/feats/droid-combat-runtime-patches.js | - | - |
 | Shake It Off | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/condition-track-feat-actions.js, scripts/engine/abilities/passive/passive-adapter.js | - | - |
-| Sharp Senses | skill | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Shield Surge | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/combat/features/combat-feature-classifier.js | - | - |
 | Shrewd Bargainer | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js | - | - |
 | Sith Military Training | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
