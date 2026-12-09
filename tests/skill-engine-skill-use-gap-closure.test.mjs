@@ -69,4 +69,27 @@ assert.equal(GAPS.length, 14);
 for (const g of GAPS) assert.ok(typeof g.reason === 'string' && g.reason.length > 20, `${g.application}: reason recorded`);
 ok(`remaining gaps (${GAPS.length}) each carry their blocking reason`);
 
+// 5. Reconciliation with the Stage 6 gap list (owner check 2026-12-09: no inflated or concealed count). Stage 6 listed 19 gap rows; one row
+//    was "Use Sensors / Use Communications". The seven added records closed five rows outright and the Communications half of that row.
+//    19 rows - 5 closed = 14 remaining identities, and each carries exactly one category.
+{
+  const { GAP_CATEGORIES } = await import('../tools/skill-engine/skill-data-ledger.mjs');
+  const STAGE6_ROWS = ['High Jump', 'Jump Down', 'Guide with Knees', 'Stay in Saddle', 'Use Mount as Cover', 'Soft Fall', 'Leap', 'Control Mount in Battle',
+    'Fast Mount or Dismount', 'Know Direction', 'Fly Casual', 'Find a Good Score', 'Booby Trap', 'Hot Shot', 'Quick Search', 'Improvised Communication',
+    'Extended Survival', 'Extreme Conditions (situational modifier)', 'Use Sensors / Use Communications'];
+  assert.equal(STAGE6_ROWS.length, 19);
+  const closed = ['High Jump', 'Fast Mount or Dismount', 'Find a Good Score', 'Hot Shot', 'Improvised Communication'];
+  const split = { 'Use Sensors / Use Communications': { closedBy: ['Use Communications: Hail', 'Use Communications: Secure'], remains: 'Use Sensors' } };
+  const expected = STAGE6_ROWS.filter((r) => !closed.includes(r)).map((r) => split[r]?.remains ?? r).sort();
+  assert.deepEqual(GAPS.map((g) => g.application).sort(), expected, 'remaining gap identities are exactly the unclosed Stage 6 rows');
+  assert.deepEqual([...closed, ...Object.values(split).flatMap((s) => s.closedBy)].sort(), Object.keys(ADDED).sort(), 'the seven records are exactly the closed rows');
+  for (const g of GAPS) assert.ok(GAP_CATEGORIES.includes(g.category), `${g.application}: one category`);
+  const by = Object.fromEntries(GAP_CATEGORIES.map((c) => [c, GAPS.filter((g) => g.category === c).map((g) => g.application)]));
+  assert.deepEqual(by.EXECUTABLE_BLOCKED_ENGINE, ['Quick Search']);
+  assert.deepEqual(by.SKILL_MODIFIER.sort(), ['Extreme Conditions (situational modifier)', 'Fly Casual']);
+  assert.deepEqual(by.DOMAIN_WORKFLOW, ['Use Sensors']);
+  assert.equal(by.EXECUTABLE_BLOCKED_SOURCE.length, 10);
+  ok('gap accounting reconciles: 19 Stage 6 rows -> 7 records (5 rows + the Communications half of one) -> 14 categorized identities');
+}
+
 console.log(`skill use gap closure: ${checks} checks passed`);

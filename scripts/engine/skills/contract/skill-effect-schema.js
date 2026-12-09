@@ -74,7 +74,7 @@ export const SkillActionCost = Object.freeze({
   FULL_ROUND: 'full-round', STANDARD: 'standard', MOVE: 'move', SWIFT: 'swift', REACTION: 'reaction', FREE: 'free', PASSIVE: 'passive'
 });
 
-/** Who pays a declaration's cost: the owner of the source document, or an interaction role (skill-interaction-contract roles). */
+/** Who pays a declaration's cost: the owner of the source document, the operator of the check, or a named payer. */
 export const CostPayer = Object.freeze({ SOURCE_OWNER: 'sourceOwner', OPERATOR: 'operator', PAYER: 'payer' });
 /** `onNatural` reads the natural die of the FINAL attempt (master audit P0-206: a modified total of 20 is not a natural 20). */
 export const OutcomeTrigger = Object.freeze({ ON_SUCCESS: 'onSuccess', ON_FAILURE: 'onFailure', BY_MARGIN: 'byMargin', ON_NATURAL: 'onNatural' });

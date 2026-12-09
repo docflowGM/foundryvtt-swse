@@ -9,7 +9,7 @@ Evidence: `docs/audits/SWSE_Skill_Ecosystem_Canonical_Audit_Master.md` (1A, P0 f
 - Skill Use source entries: 147 = 145 pack records + 2 source-only.
 - Pack records: 65 fixed DC, 80 table/opposed/variable DC; 50 trained-only; 3 in the unreachable generic Knowledge bucket.
 - Audit findings on records: 13 corrected, 6 recorded without correction.
-- Virtual uses: 17. Published applications with no record (gaps): 14.
+- Virtual uses: 17. Published applications with no record (gaps): 14 (EXECUTABLE_BLOCKED_SOURCE 10, EXECUTABLE_BLOCKED_ENGINE 1, SKILL_MODIFIER 2, DOMAIN_WORKFLOW 1).
 - Legacy `scripts/skills/skill-uses.js` methods: 68, all accounted for (pack 52, gap 10, virtual 4, unverified 2).
 
 ## Skills
@@ -221,20 +221,20 @@ Common to every row: modifiers are the canonical skill total (ModifierEngine typ
 
 ## Gaps (published, no record; not authored)
 
-- Jump Down (jump; Core p.68 + errata; P0-147): DC 15 and the margin rule are verified; the action time is not.
-- Guide with Knees (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
-- Stay in Saddle (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
-- Use Mount as Cover (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
-- Soft Fall (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
-- Leap (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
-- Control Mount in Battle (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
-- Know Direction (survival; Core pp.73-74): DC and time are not transcribed in the verified evidence.
-- Fly Casual (pilot; Scum and Villainy p.20; P0-036, P0-042): an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed.
-- Booby Trap (mechanics; Scum and Villainy pp.19-20; P0-036): the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use).
-- Quick Search (perception; Scum and Villainy pp.19-20; P0-036, P0-042): verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation.
-- Extended Survival (survival; Force Unleashed Campaign Guide p.31; P0-045): DC 20 and the effect are verified; the setup time is not.
-- Extreme Conditions (situational modifier) (climb; Force Unleashed Campaign Guide p.29; P0-046): a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check.
-- Use Sensors (useComputer; Starships of the Galaxy p.19; P0-056): a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll.
+- Jump Down [EXECUTABLE_BLOCKED_SOURCE] (jump; Core p.68 + errata; P0-147): DC 15 and the margin rule are verified; the action time is not.
+- Guide with Knees [EXECUTABLE_BLOCKED_SOURCE] (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Stay in Saddle [EXECUTABLE_BLOCKED_SOURCE] (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Use Mount as Cover [EXECUTABLE_BLOCKED_SOURCE] (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Soft Fall [EXECUTABLE_BLOCKED_SOURCE] (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Leap [EXECUTABLE_BLOCKED_SOURCE] (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Control Mount in Battle [EXECUTABLE_BLOCKED_SOURCE] (ride; Core pp.72-73; P0-146): Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.
+- Know Direction [EXECUTABLE_BLOCKED_SOURCE] (survival; Core pp.73-74): DC and time are not transcribed in the verified evidence.
+- Fly Casual [SKILL_MODIFIER] (pilot; Scum and Villainy p.20; P0-036, P0-042): an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed.
+- Booby Trap [EXECUTABLE_BLOCKED_SOURCE] (mechanics; Scum and Villainy pp.19-20; P0-036): the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use).
+- Quick Search [EXECUTABLE_BLOCKED_ENGINE] (perception; Scum and Villainy pp.19-20; P0-036, P0-042): verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation.
+- Extended Survival [EXECUTABLE_BLOCKED_SOURCE] (survival; Force Unleashed Campaign Guide p.31; P0-045): DC 20 and the effect are verified; the setup time is not.
+- Extreme Conditions (situational modifier) [SKILL_MODIFIER] (climb; Force Unleashed Campaign Guide p.29; P0-046): a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check.
+- Use Sensors [DOMAIN_WORKFLOW] (useComputer; Starships of the Galaxy p.19; P0-056): a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll.
 
 ## Legacy `scripts/skills/skill-uses.js` accounting
 

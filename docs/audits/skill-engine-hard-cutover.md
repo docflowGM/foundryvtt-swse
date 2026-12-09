@@ -488,18 +488,23 @@ and that published Take 10/20 prohibitions be enforced in the canonical permissi
 
   Each carries its printed DC, or a `dcText` when the DC is variable or opposed, and its action time. None adds a new registry or action;
   all roll through `SkillUseFilter.rollSkillUseApplication` and `rollSkillCheck`.
-- **Fourteen gaps stay recorded, each with a reason in the ledger:**
-  - Jump Down;
-  - the six other Ride tasks;
-  - Know Direction;
-  - Fly Casual;
-  - Booby Trap;
-  - Quick Search, which needs a check-modifier input in the protected roll path;
-  - Extended Survival;
-  - Extreme Conditions, a modifier rather than a use;
-  - Use Sensors.
+- **Fourteen gaps stay recorded, each with a reason and exactly one category in the ledger.** Stage 6 listed 19 gap rows, one of them
+  "Use Sensors / Use Communications". The seven records closed five rows outright, plus the Communications half of that row, so
+  19 - 5 = 14 identities remain:
+  - **Executable Skill Use, blocked on source evidence (10).** A value the record needs is not in the verified evidence:
+    - Jump Down (action time);
+    - the six other Ride tasks (per-task DCs and actions);
+    - Know Direction (DC and time);
+    - Booby Trap (DC formula);
+    - Extended Survival (setup time).
+  - **Executable Skill Use, blocked on an engine input (1).** Quick Search is fully verified, but the canonical check has no Skill Use
+    check-modifier input for its −10 (protected roll path).
+  - **Skill modifier, not a roll (2).** Fly Casual (Pilot substituted for a Deception check) and Extreme Conditions (+5 Climb DC per
+    declared condition).
+  - **Owned by another domain's workflow (1).** Use Sensors belongs to the vehicle crew/operator workflow.
 
-  They are table-resolved with the printed rules until authored. None claims automation.
+  None is an existing combat action. Until authored, each is resolved at the table with the printed rule, and none claims automation.
+  `skill-engine-skill-use-gap-closure` check 5 pins this reconciliation.
 - **Tests:** `skill-engine-take-x-published-prohibitions` (3 checks: the Acrobatics refusal at the gate, record-level refusals limited to
   their own mode and record, and pack prohibitions matching the source) and `skill-engine-skill-use-gap-closure` (3 checks: the seven
   records exist with their citations and no false fixed DCs, the registry normalizes them like every other record, and trained-only use is
@@ -559,6 +564,9 @@ and that published Take 10/20 prohibitions be enforced in the canonical permissi
 | `skill-engine-cutover-stage6-skill-uses` (record counts) | Expected (Stage 6b gap closure) | Pinned 138 pack records, 140 source entries and 64 fixed DCs | Seven gap applications became pack records; the pins are now 145, 147 and 65 (Fast Mount or Dismount has the fixed DC 20), each with a message naming the change |
 | `skill-engine-take-x-published-prohibitions`, `skill-engine-skill-use-gap-closure` (new) | New coverage | Take 10/20 prohibitions were descriptive only; the gap applications had no records | Added; both pass |
 | `combat-skill-feat-inventory` (scope check 2b, new) | New coverage (owner scope direction 2026-12-09) | Every feat with a combat or skill keyword was mandatory | Each deferred feat must be outside both domains or carry a recorded scope review (INCIDENTAL or OTHER_SYSTEM) |
+| `skill-engine-b1-contract`, `skill-engine-b1b-interaction`, `skill-engine-b1c-acceptance-criteria` (staged contracts retired) | Expected (owner architecture ruling 2026-12-09) | Unit tests for the never-wired `skill-check-contract.js` and `skill-interaction-contract.js` | Modules deleted. Their assertions map to live-authority tests (stage-a doc K.2a). The SkillEffect schema, ledger and representative-declaration checks are kept. The acceptance coverage map now points criteria 7-8 at the cutover final/immediate-result tests |
+| CI step "architecture ratchet" (resolution) | Owner-approved limits (AD-017, 2026-12-09) | `testOnlyRuntimeModules` 181 > 179; `rolls -> skills` 6 > 4; `actor-core -> skills` 5 > 4; aggregate 622 > 621 | Test-only count restored by deleting the two staged modules; the K.2 exception is not applied. Per-pair limits raised only for the three verified authority edges; `skills -> progression` 6→5 and `rolls -> feats` 4→3 lowered to measured; aggregate 622 |
+| `skill-engine-skill-use-gap-closure` (check 5, new) | New coverage (owner check 2026-12-09) | Gap count reported inconsistently (12 vs 14) | Pins 19 rows → 7 records → 14 categorized identities |
 
 ## 4. Completion criteria (owner list)
 

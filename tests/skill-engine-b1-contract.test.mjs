@@ -11,7 +11,6 @@ globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; }
 
 const S = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-effect-schema.js');
 const L = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-ledger.js');
-const C = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-check-contract.js');
 const { STACKING_RULES } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierTypes.js');
 
 let n = 0;
@@ -149,64 +148,11 @@ t('ledger entries are validated and immutable; facts carry provenance', () => {
   assert.ok(Object.isFrozen(e) && Object.isFrozen(e.facts));
 });
 
-// ---- Request / decision / result ---------------------------------------------------------------------------------------
-const actor = { id: 'actor-1' };
-t('request: canonical skill, mode, origin, context provenance; declared value governs a verified prefill', () => {
-  const req = C.createSkillCheckRequest({ actor, skill: 'stealth', mode: 'roll', dc: 15, origin: 'sheet', context: { movedMoreThanSpeed: { value: false, provenance: 'player-declared', verifiedValue: true } } });
-  assert.equal(req.context.movedMoreThanSpeed.value, false);
-  assert.equal(req.context.movedMoreThanSpeed.verifiedValue, true);
-  assert.ok(Object.isFrozen(req) && Object.isFrozen(req.context));
-  assert.equal(req.actor, actor, 'actor referenced, not copied');
-  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'Stealth', origin: 'sheet' }), /canonical skill key/);
-  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', mode: 'take15', origin: 'sheet' }), /request\.mode/);
-  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', origin: 'macro' }), /request\.origin/);
-  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', origin: 'sheet', context: { threatened: { value: true } } }), /provenance/);
-  assert.throws(() => C.createSkillCheckRequest({ actor, skill: 'stealth', origin: 'sheet', options: { customModifier: { value: 2 } } }), /customModifier/);
-});
-
-t('decision: considered-trained needs its source; refusals need reasons', () => {
-  assert.throws(() => C.createPermissionDecision({ allowed: true, trainedState: 'considered-trained' }), /trainedSource/);
-  assert.throws(() => C.createPermissionDecision({ allowed: false, trainedState: 'untrained' }), /explain a refusal/);
-  const d = C.createPermissionDecision({ allowed: true, trainedState: 'considered-trained', trainedSource: 'talent.example' });
-  assert.equal(d.modeAllowed, true);
-});
-
-t('result: one finalTotal from the standing attempt of the reroll lineage', () => {
-  const request = C.createSkillCheckRequest({ actor, skill: 'perception', dc: 20, origin: 'sheet' });
-  const decision = C.createPermissionDecision({ allowed: true, trainedState: 'trained' });
-  const ledger = L.resolveSkillLedger([L.createLedgerEntry({ sourceId: 'ability', type: 'untyped', value: 8 })]);
-  const rerolled = C.createSkillCheckResult({ request, decision, ledger, attempts: [{ natural: 9, dieTotal: 9 }, { natural: 14, dieTotal: 14, source: 'feat.example-reroll' }] });
-  assert.equal(rerolled.finalIndex, 1);
-  assert.equal(rerolled.finalTotal, 22);
-  assert.equal(rerolled.success, true);
-  assert.equal(rerolled.margin, 2);
-  const keptEarlier = C.createSkillCheckResult({ request, decision, ledger, attempts: [{ natural: 15, dieTotal: 15, kept: true }, { natural: 3, dieTotal: 3 }] });
-  assert.equal(keptEarlier.finalTotal, 23);
-  assert.ok(Object.isFrozen(rerolled.attempts));
-  const refused = C.createPermissionDecision({ allowed: false, reasons: ['trained only'], trainedState: 'untrained' });
-  assert.throws(() => C.createSkillCheckResult({ request, decision: refused, ledger, attempts: [{ dieTotal: 1 }] }), /refused check produces no result/);
-});
-
-t('check kinds: device and abstract-crew checks need no rolling actor; skill checks need a canonical skill', () => {
-  const dev = C.createSkillCheckRequest({ checkKind: 'device', interactionId: 'equipment.example-device-check', origin: 'gm' });
-  assert.equal(dev.actor, null);
-  assert.equal(dev.checkKind, 'device');
-  assert.throws(() => C.createSkillCheckRequest({ checkKind: 'skill', origin: 'sheet', actor }), /canonical skill key/);
-  assert.throws(() => C.createSkillCheckRequest({ checkKind: 'ability', origin: 'sheet' }), /request\.actor/);
-  assert.throws(() => C.createSkillCheckRequest({ checkKind: 'weather', actor, skill: 'stealth', origin: 'sheet' }), /checkKind/);
-});
-
-t('finality: a pending result carries no outcomes; results echo check kind and interaction', () => {
-  const request = C.createSkillCheckRequest({ actor, skill: 'pilot', interactionId: 'pilot.example-use', origin: 'vehicle' });
-  const decision = C.createPermissionDecision({ allowed: true, trainedState: 'trained' });
-  const ledger = L.resolveSkillLedger([L.createLedgerEntry({ sourceId: 'ability', type: 'untyped', value: 3 })]);
-  const pending = C.createSkillCheckResult({ request, decision, ledger, attempts: [{ natural: 20, dieTotal: 20 }], finality: 'pending' });
-  assert.equal(pending.finality, 'pending');
-  assert.equal(pending.interactionId, 'pilot.example-use');
-  assert.throws(() => C.createSkillCheckResult({ request, decision, ledger, attempts: [{ dieTotal: 20 }], finality: 'pending', outcomes: [{ owner: 'o' }] }), /only from a final result/);
-  assert.equal(C.createSkillCheckResult({ request, decision, ledger, attempts: [{ dieTotal: 5 }] }).finality, 'final');
-});
-
+// ---- Request / decision / result: retired 2026-12-09 (owner architecture ruling) ----------------------------------------
+// The staged skill-check-contract.js was never wired; the cutover's live authorities replaced it. Its assertions now live in:
+//   finality and reroll lineage -> skill-engine-cutover-final-result; idempotent outcome consumption -> skill-engine-cutover-immediate-result;
+//   considered-trained source and refusal reasons -> skill-engine-s2-considered-trained-gate (SkillEnforcementEngine);
+//   canonical skill key and fact provenance -> the SkillEffect schema checks above.
 t('ledger entries keep the declaration ruleId for provenance', () => {
   assert.equal(L.createLedgerEntry({ sourceId: 'item-1', ruleId: 'example-source.rule-1', type: 'competence', value: 2 }).ruleId, 'example-source.rule-1');
 });

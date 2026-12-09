@@ -1,5 +1,5 @@
 // Skill Engine V2 — contract acceptance criteria (owner list, Stage A section K.4) before any live consumer.
-// Criteria 4-6 are tested here; 1-3 and 7-8 are tested in the B1 / B1b tests, and this file asserts those named checks still exist so the
+// Criteria 4-6 are tested here; 1-3 are tested in the B1 test and 7-8 in the cutover final/immediate-result tests, and this file asserts those named checks still exist so the
 // coverage map below cannot silently rot. Pure unit tests; non-mutating; no actor documents.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,7 +12,6 @@ installFoundryShimGlobals();
 globalThis.Hooks ??= { on() {}, once() {}, callAll() {}, call() { return true; } };
 
 const S = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-effect-schema.js');
-const I = await import('/systems/foundryvtt-swse/scripts/engine/skills/contract/skill-interaction-contract.js');
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -43,8 +42,6 @@ t('5: action costs are exactly the action-economy authority vocabulary', () => {
   assert.deepEqual(Object.values(S.SkillActionCost).sort(), authority, 'SkillActionCost equals the normalized action types of ActionEconomyConsumption');
   ok(env('override', { actionCost: 'swift' }));
   bad(env('override', { actionCost: 'Swift Action' }), /actionCost must be one of/);
-  assert.equal(I.validateSkillInteraction({ schema: 1, interactionId: 'perception.example', source: { kind: 'skillApplication', identity: 'perception.example' },
-    checkPlan: { mode: 'single', checks: [{ stepId: 's', checkKind: 'skill', skill: 'perception' }] }, resultRoute: { kind: 'check-only' }, time: { actionCost: 'two swift' } }).errors.some((e) => /time\.actionCost must be one of/.test(e)), true);
   ok(env('override', { time: { publishedElapsedTime: '1 minute', gmAdjudicated: true } }));
   bad(env('override', { time: '1 minute' }), /DECISION-001/);
 });
@@ -109,15 +106,19 @@ t('6: every value expression found in repository data has a grammar-v1 form with
 });
 
 // ---- coverage map for criteria tested elsewhere -------------------------------------------------------------------------------
-t('coverage map: criteria 1-3 and 7-8 keep their named checks in the B1 / B1b tests', () => {
+// Criteria 7-8 moved to the live authorities when the staged SkillInteraction contract was retired (owner architecture ruling
+// 2026-12-09): multi-check play is the Skill Challenge review on final results; idempotent outcome dispatch is
+// markSkillCheckResultConsumed on the authoritative message.
+t('coverage map: criteria 1-3 and 7-8 keep their named checks in the B1 and cutover tests', () => {
   const b1 = fs.readFileSync('tests/skill-engine-b1-contract.test.mjs', 'utf8');
-  const b1b = fs.readFileSync('tests/skill-engine-b1b-interaction.test.mjs', 'utf8');
+  const fin = fs.readFileSync('tests/skill-engine-cutover-final-result.test.mjs', 'utf8');
+  const imm = fs.readFileSync('tests/skill-engine-cutover-immediate-result.test.mjs', 'utf8');
   const map = [
     ['1 context-fact identities and provenance', b1, /provenance/],
     ['2 published source identity and rule identity', b1, /ruleId/],
     ['3 skill and application scope', b1, /canonical skill key/],
-    ['7 multi-check interaction support', b1b, /check plans: none has no checks, single has one, staged has two or more/],
-    ['8 final results and idempotent outcome dispatch', b1b, /outcome dispatch key: final results only/]
+    ['7 multi-check play reads final results (Skill Challenge review)', fin, /Skill ?Challenge/i],
+    ['8 final results and idempotent outcome consumption', imm, /markSkillCheckResultConsumed/]
   ];
   for (const [criterion, text, re] of map) assert.match(text, re, `criterion ${criterion}`);
 });

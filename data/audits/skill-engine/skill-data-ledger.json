@@ -14,6 +14,12 @@
     "auditRecorded": 6,
     "virtualUses": 17,
     "gaps": 14,
+    "gapsByCategory": {
+      "EXECUTABLE_BLOCKED_SOURCE": 10,
+      "EXECUTABLE_BLOCKED_ENGINE": 1,
+      "SKILL_MODIFIER": 2,
+      "DOMAIN_WORKFLOW": 1
+    },
     "classAccessDisagreements": [],
     "legacyMethods": 68,
     "legacyResolved": 68,
@@ -4884,6 +4890,7 @@
   "gaps": [
     {
       "application": "Jump Down",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "jump",
       "source": "Core p.68 + errata",
       "audit": [
@@ -4893,6 +4900,7 @@
     },
     {
       "application": "Guide with Knees",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "ride",
       "source": "Core pp.72-73",
       "audit": [
@@ -4902,6 +4910,7 @@
     },
     {
       "application": "Stay in Saddle",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "ride",
       "source": "Core pp.72-73",
       "audit": [
@@ -4911,6 +4920,7 @@
     },
     {
       "application": "Use Mount as Cover",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "ride",
       "source": "Core pp.72-73",
       "audit": [
@@ -4920,6 +4930,7 @@
     },
     {
       "application": "Soft Fall",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "ride",
       "source": "Core pp.72-73",
       "audit": [
@@ -4929,6 +4940,7 @@
     },
     {
       "application": "Leap",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "ride",
       "source": "Core pp.72-73",
       "audit": [
@@ -4938,6 +4950,7 @@
     },
     {
       "application": "Control Mount in Battle",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "ride",
       "source": "Core pp.72-73",
       "audit": [
@@ -4947,6 +4960,7 @@
     },
     {
       "application": "Know Direction",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "survival",
       "source": "Core pp.73-74",
       "audit": [],
@@ -4954,6 +4968,7 @@
     },
     {
       "application": "Fly Casual",
+      "category": "SKILL_MODIFIER",
       "skill": "pilot",
       "source": "Scum and Villainy p.20",
       "audit": [
@@ -4964,6 +4979,7 @@
     },
     {
       "application": "Booby Trap",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "mechanics",
       "source": "Scum and Villainy pp.19-20",
       "audit": [
@@ -4973,6 +4989,7 @@
     },
     {
       "application": "Quick Search",
+      "category": "EXECUTABLE_BLOCKED_ENGINE",
       "skill": "perception",
       "source": "Scum and Villainy pp.19-20",
       "audit": [
@@ -4983,6 +5000,7 @@
     },
     {
       "application": "Extended Survival",
+      "category": "EXECUTABLE_BLOCKED_SOURCE",
       "skill": "survival",
       "source": "Force Unleashed Campaign Guide p.31",
       "audit": [
@@ -4992,6 +5010,7 @@
     },
     {
       "application": "Extreme Conditions (situational modifier)",
+      "category": "SKILL_MODIFIER",
       "skill": "climb",
       "source": "Force Unleashed Campaign Guide p.29",
       "audit": [
@@ -5001,6 +5020,7 @@
     },
     {
       "application": "Use Sensors",
+      "category": "DOMAIN_WORKFLOW",
       "skill": "useComputer",
       "source": "Starships of the Galaxy p.19",
       "audit": [

@@ -684,6 +684,26 @@ architecture workstream applies it in the approved baseline and records it in `d
 Until the architecture workstream applies the exception, CI on #1192 fails at the architecture ratchet. That failure is reported as a
 failure at every checkpoint.
 
+### K.2a Retirement of the staged request/interaction contracts (owner architecture ruling, 2026-12-09)
+
+The owner ruled that the K.2 exception is not applied and the test-only limit stays at 179. The two staged modules it covered were
+deleted instead: `scripts/engine/skills/contract/skill-check-contract.js` and `scripts/engine/skills/contract/skill-interaction-contract.js`.
+Before deletion they had no runtime importer, no dynamic import and no string reference outside the contract folder and three tests.
+`skill-effect-schema.js` and `skill-ledger.js` stay, because the live skill total and skill check consume them.
+
+The cutover's live authorities replaced the staged objects. The requirements are preserved as follows:
+
+| Staged requirement | Live authority | Test |
+|---|---|---|
+| One final total per check; a reroll supersedes, never edits | `skill-check-result.js` (`authoritativeSkillCheckMessage`, `finalSkillCheckTotal`, `rerollFinalTotal`) | `skill-engine-cutover-final-result` |
+| Outcomes only from a final result; idempotent outcome dispatch | `markSkillCheckResultConsumed`; rerolls offered before resolution | `skill-engine-cutover-immediate-result` |
+| Considered-trained needs its source; a refusal states its reason | `SkillEnforcementEngine.evaluate` rule chain | `skill-engine-s2-considered-trained-gate`, `skill-engine-s5-take-x-legality-at-gate` |
+| Canonical skill keys; context facts carry provenance | `skill-effect-schema.js`; declared contexts marked `player-declared` at the Skill Use seam | `skill-engine-b1-contract`, `skill-engine-cutover-stage6-skill-uses` |
+| Multi-check interactions | Skill Challenge review reads final results | `skill-engine-cutover-final-result` |
+
+Not carried forward: staged `checkPlan` objects and device or abstract-crew request envelopes. No live consumer needed them. Should a
+future UI refactor need staged multi-check plans, it is designed against the live result authority and is not revived from these modules.
+
 ### K.3 B2 preparation: stacking authority points the exact change must cover
 
 - **SE-F8 / S4:** `STACKING_RULES` lacks `equipment`, `armor` and `restriction`. The published stacking behavior of equipment and armor

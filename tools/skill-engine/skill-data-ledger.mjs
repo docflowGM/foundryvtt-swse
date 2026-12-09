@@ -79,18 +79,26 @@ const COMBAT_ADJACENT = new Set(['Feint (standard)', 'Group Feint (full-round)',
 // Dismount, Find a Good Score, Hot Shot, Improvised Communication, Use Communications: Hail and Secure; packIds in data/extraskilluses.json).
 // The rest stay here: a value the record needs is not verified in the repository, or the rule needs an interface the Skill Use contract
 // does not have yet. None is silently treated as implemented.
+// Gap categories (owner direction 2026-12-09: distinguish missing executable Skill Uses from modifiers, actions owned elsewhere and
+// table-resolved applications; never inflate or conceal the count). Every gap carries exactly one category.
+//   EXECUTABLE_BLOCKED_SOURCE  a real Skill Use roll; a value the record needs (DC, time, formula) is not in the verified evidence.
+//   EXECUTABLE_BLOCKED_ENGINE  a real Skill Use roll, fully verified; the Skill Use contract lacks an input it needs.
+//   SKILL_MODIFIER             not a roll: a substitution or a situational modifier on another check.
+//   DOMAIN_WORKFLOW            a roll owned by another domain's workflow (vehicle crew), not a generic Skill Use.
+// Until authored, each is resolved at the table with the printed rule; none claims automation.
+export const GAP_CATEGORIES = Object.freeze(['EXECUTABLE_BLOCKED_SOURCE', 'EXECUTABLE_BLOCKED_ENGINE', 'SKILL_MODIFIER', 'DOMAIN_WORKFLOW']);
 const RIDE_REASON = 'Core pp.72-73 per-task Ride DC table: the per-task DCs and actions are not transcribed in the verified evidence.';
 export const GAPS = [
-  { application: 'Jump Down', skill: 'jump', source: 'Core p.68 + errata', audit: ['P0-147'], reason: 'DC 15 and the margin rule are verified; the action time is not.' },
+  { application: 'Jump Down', category: 'EXECUTABLE_BLOCKED_SOURCE', skill: 'jump', source: 'Core p.68 + errata', audit: ['P0-147'], reason: 'DC 15 and the margin rule are verified; the action time is not.' },
   ...['Guide with Knees', 'Stay in Saddle', 'Use Mount as Cover', 'Soft Fall', 'Leap', 'Control Mount in Battle']
-    .map((application) => ({ application, skill: 'ride', source: 'Core pp.72-73', audit: ['P0-146'], reason: RIDE_REASON })),
-  { application: 'Know Direction', skill: 'survival', source: 'Core pp.73-74', audit: [], reason: 'DC and time are not transcribed in the verified evidence.' },
-  { application: 'Fly Casual', skill: 'pilot', source: 'Scum and Villainy p.20', audit: ['P0-036', 'P0-042'], reason: 'an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed.' },
-  { application: 'Booby Trap', skill: 'mechanics', source: 'Scum and Villainy pp.19-20', audit: ['P0-036'], reason: 'the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use).' },
-  { application: 'Quick Search', skill: 'perception', source: 'Scum and Villainy pp.19-20', audit: ['P0-036', 'P0-042'], reason: 'verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation.' },
-  { application: 'Extended Survival', skill: 'survival', source: 'Force Unleashed Campaign Guide p.31', audit: ['P0-045'], reason: 'DC 20 and the effect are verified; the setup time is not.' },
-  { application: 'Extreme Conditions (situational modifier)', skill: 'climb', source: 'Force Unleashed Campaign Guide p.29', audit: ['P0-046'], reason: 'a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check.' },
-  { application: 'Use Sensors', skill: 'useComputer', source: 'Starships of the Galaxy p.19', audit: ['P0-056'], reason: 'a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll.' }
+    .map((application) => ({ application, category: 'EXECUTABLE_BLOCKED_SOURCE', skill: 'ride', source: 'Core pp.72-73', audit: ['P0-146'], reason: RIDE_REASON })),
+  { application: 'Know Direction', category: 'EXECUTABLE_BLOCKED_SOURCE', skill: 'survival', source: 'Core pp.73-74', audit: [], reason: 'DC and time are not transcribed in the verified evidence.' },
+  { application: 'Fly Casual', category: 'SKILL_MODIFIER', skill: 'pilot', source: 'Scum and Villainy p.20', audit: ['P0-036', 'P0-042'], reason: 'an alternate-skill authorization (Pilot for a Deception check), not a roll of its own; needs a substitution declaration, and the Deception basis values are not transcribed.' },
+  { application: 'Booby Trap', category: 'EXECUTABLE_BLOCKED_SOURCE', skill: 'mechanics', source: 'Scum and Villainy pp.19-20', audit: ['P0-036'], reason: 'the DC formula from desired damage dice is not verified (master audit: exact formula must be verified before use).' },
+  { application: 'Quick Search', category: 'EXECUTABLE_BLOCKED_ENGINE', skill: 'perception', source: 'Scum and Villainy pp.19-20', audit: ['P0-036', 'P0-042'], reason: 'verified (trained, full-round, -10 on the check); the canonical skill check has no Skill Use check-modifier input yet, and showing -10 without applying it would be false automation.' },
+  { application: 'Extended Survival', category: 'EXECUTABLE_BLOCKED_SOURCE', skill: 'survival', source: 'Force Unleashed Campaign Guide p.31', audit: ['P0-045'], reason: 'DC 20 and the effect are verified; the setup time is not.' },
+  { application: 'Extreme Conditions (situational modifier)', category: 'SKILL_MODIFIER', skill: 'climb', source: 'Force Unleashed Campaign Guide p.29', audit: ['P0-046'], reason: 'a declared situational DC modifier (+5 per condition), not a roll; needs a declared-context modifier on the Climb check.' },
+  { application: 'Use Sensors', category: 'DOMAIN_WORKFLOW', skill: 'useComputer', source: 'Starships of the Galaxy p.19', audit: ['P0-056'], reason: 'a sensor-operator family with range and power-state penalties; belongs to the crew/operator workflow (master audit P0-056), not a generic roll.' }
 ];
 
 // Virtual uses the registry builds at read time (scripts/utils/extra-skill-use-registry.js). Actor-dependent feat/talent virtual uses
@@ -237,6 +245,7 @@ export function buildSkillDataLedger() {
     auditRecorded: skillUses.filter((u) => u.audit?.status === 'recorded').length,
     virtualUses: VIRTUAL_USES.length,
     gaps: GAPS.length,
+    gapsByCategory: Object.fromEntries(GAP_CATEGORIES.map((c) => [c, GAPS.filter((g) => g.category === c).length])),
     classAccessDisagreements: skills.filter((s) => !s.classAccess.agrees).map((s) => s.key),
     legacyMethods: legacy.length,
     legacyResolved: legacy.filter((l) => l.resolved).length,
@@ -257,7 +266,7 @@ export function renderMarkdown(ledger) {
     `- Skill Use source entries: ${t.skillUseSourceEntries} = ${t.packRecords} pack records + ${t.sourceOnly} source-only.`,
     `- Pack records: ${t.fixedDc} fixed DC, ${t.tableDc} table/opposed/variable DC; ${t.trainedOnly} trained-only; ${t.unreachable} in the unreachable generic Knowledge bucket.`,
     `- Audit findings on records: ${t.auditCorrected} corrected, ${t.auditRecorded} recorded without correction.`,
-    `- Virtual uses: ${t.virtualUses}. Published applications with no record (gaps): ${t.gaps}.`,
+    `- Virtual uses: ${t.virtualUses}. Published applications with no record (gaps): ${t.gaps} (${Object.entries(t.gapsByCategory).map(([c, n]) => `${c} ${n}`).join(', ')}).`,
     `- Legacy \`scripts/skills/skill-uses.js\` methods: ${t.legacyMethods}, all accounted for (${Object.entries(t.legacyByKind).map(([k, v]) => `${k} ${v}`).join(', ')}).`, '',
     '## Skills', '',
     '| Skill | Ability | Untrained | ACP | Table 4-2 classes | classes.db agrees | Uses | Virtual | Gaps |', '|---|---|---|---|---|---|---|---|---|',
@@ -268,7 +277,7 @@ export function renderMarkdown(ledger) {
     ...ledger.skillUses.map((u) => `| ${esc(u.application)} | ${u.skill} | ${u.training === 'trained-only' ? 'trained' : 'untrained ok'} | ${esc(u.timing)} | ${u.dc.mode === 'fixed' ? u.dc.value : `table: ${esc(u.dc.text)}`} | ${esc([...u.requirements, ...u.resources].join('; ') || '-')} | ${esc(u.owningDomain)} | ${u.runtimeStatus.startsWith('reachable') ? 'reachable' : 'unreachable bucket'} | ${u.audit ? `${u.audit.refs.join('/')} ${u.audit.status}: ${esc(u.audit.note)}` : '-'} |`), '',
     '## Source-only entries', '', ...ledger.sourceOnly.map((s) => `- ${s.application} — ${s.note}`), '',
     '## Virtual uses (registry, read time)', '', ...ledger.virtualUses.map((v) => `- \`${v.key}\` (${v.skill}): ${v.label}; DC ${v.dc ?? v.dcText}; ${v.trainedOnly ? 'trained-only' : 'untrained allowed'}; ${v.time}; ${v.source}`), '',
-    '## Gaps (published, no record; not authored)', '', ...ledger.gaps.map((g) => `- ${g.application} (${g.skill}; ${g.source}${g.audit.length ? `; ${g.audit.join(', ')}` : ''}): ${g.reason}`), '',
+    '## Gaps (published, no record; not authored)', '', ...ledger.gaps.map((g) => `- ${g.application} [${g.category}] (${g.skill}; ${g.source}${g.audit.length ? `; ${g.audit.join(', ')}` : ''}): ${g.reason}`), '',
     '## Legacy `scripts/skills/skill-uses.js` accounting', '', '| Method | Now | Target | Resolved |', '|---|---|---|---|',
     ...ledger.legacyMethods.map((l) => `| ${l.method} | ${l.kind} | ${esc(l.target)} | ${l.resolved ? 'yes' : 'NO'} |`), ''
   ];
