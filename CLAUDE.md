@@ -172,3 +172,105 @@ The first three are valid implementations; only the fourth is unfinished work.
 ---
 
 Related: the species source research (Phase 4-B audit) is local-only material and is not committed; see `docs/audits/swse-rules-decisions-pending.md` for open rulings.
+
+---
+
+## SWSE V2 — Addendum: Autonomous Combat + Skills feat completion (owner direction, 2026-12-09)
+
+**Scope:** branch `claude/skill-engine-hard-cutover`, PR #1193. Systematically complete the remaining Combat and Skill feats by mechanical
+category, using the canonical 353-feat registry, the feat convergence matrix, source certifications and published rules. Do not restart
+the audit or rebuild the registry. The inventory counts (about 323 in scope) are a baseline, not presumed completion totals. Do not expand
+into the 30 deferred feats unless an in-scope implementation depends on one.
+
+**Category order** (unless dependencies justify another):
+- A. Skill feats: training/focus, considered-trained, check bonuses, substitutions, rerolls, Take 10/20/retry, Aid Another/teamwork, skill
+  action economy, Force Points on skill checks, Skill Use permissions. Everything through the canonical Skill Engine.
+- B. Attack and damage: attack and damage modifiers, extra dice, specialization/proficiency, criticals, range, multiple attacks, weapon
+  categories, special attack options.
+- C. Defense: Reflex/Fortitude/Will, DR/DT, fighting defensively, cover/concealment, defensive reactions, avoidance, condition mitigation,
+  movement- or circumstance-triggered defense. Includes the shared integration for Wary Defender, Resolute Stance and Moving Target
+  (ECG-025). Fix the shared integration, not one-off patches.
+- D. Combat actions and action economy: action types, Charge/Withdraw, Disarm/Grapple, AoO, Ready/Delay, special attacks, action
+  substitutions. Action and resource costs enforced.
+- E. Movement and positioning: tactical movement, threatened squares, terrain, prone, position-dependent modifiers, mounted combat.
+- F. Vehicle and starship: through the existing Vehicle, Crew, Combat and Skill authorities. Never duplicated.
+- G. Cross-domain: combat/skills/Force Points/talents/species/equipment/conditions/teamwork. Verify ordering, stacking, resource costs and
+  duplicate prevention.
+
+**Within each category:**
+1. Missing runtime implementations first.
+2. Verified mechanical errors next.
+3. Then partial implementations.
+4. Then pending rules review.
+5. Then regression checks of completed feats.
+
+**Per feat:**
+- (A) Establish canonical behavior from the certified source.
+- (B) Identify the owning V2 authority.
+- (C) Inspect declarations, consumers and tests.
+- (D) Implement through canonical declarations and generic consumers. Change shared authorities only when the integration requires it.
+- (E) Test eligibility, activation and rejection, numbers, stacking, costs, conditions, interactions and no double application.
+- (F) Record source, effect, owner, tests and limitations.
+- A feat is complete only when its complete applicable mechanic is verified. A metadata test alone never qualifies.
+
+**Automation levels** (visible in certification):
+- fully automated;
+- player-declared;
+- GM-adjudicated;
+- manual/table-resolved.
+
+A tooltip is not an implementation when the engine could and should enforce the mechanic.
+
+**Continuous execution:**
+- Cycle: select a family → review evidence → implement → test → focused validators → update matrix → commit → push → next family.
+- Do not stop after a feat, family, commit or category, and do not ask whether to proceed.
+- Blockers:
+  - rules ambiguity → register it, preserve evidence, leave it unimplemented, continue;
+  - major architectural change → document the proposal and alternatives, never bypass protected contracts, continue on unrelated feats;
+  - test failure → fix regressions before committing, never weaken tests.
+- Stop the workstream only if safe progress is genuinely impossible.
+
+**Duplicates:** retire handlers that duplicate V2 functionality once parity is shown. Domain owners:
+- ActorEngine: mutations.
+- TransactionEngine: credits and purchases.
+- DerivedCalculator: derived statistics.
+- ProgressionEngine: advancement.
+- Skill Engine: skill checks.
+- Combat authorities: combat resolution.
+- Vehicle authorities: vehicle and crew outcomes.
+
+No new feat runtime.
+
+**Tracking:** a rolling completion matrix by category, recording per feat:
+- id and name;
+- category;
+- source;
+- original and new status;
+- mechanical owner;
+- implementation;
+- tests;
+- automation level;
+- remaining issues.
+
+Status totals are mutually exclusive and each feat is counted once. Effects are never counted as complete feats.
+
+**Regression:**
+- focused tests after each family;
+- the broader Combat + Skills suite at category checkpoints;
+- the full rolling suite after shared-authority changes.
+
+Preserve identities, provenance, certification history, combat invariants, Skill Engine single authority, advancement legality, equipment,
+species and vehicle integration, and the existing UX.
+
+**Checkpoints** (after each category; not requests for permission):
+- reviewed, verified-complete, corrected, partial and rules-blocked counts;
+- remaining count;
+- files;
+- tests;
+- commit SHA and push status.
+
+A consolidated report at the end of the session.
+
+**Priority:** maximize verified, canonical, mechanically correct completion. Finish coherent families rather than scattering partial work.
+Prioritize missing, incorrect and partial feats before certifying pending-review feats. Never sacrifice source accuracy, architecture or
+regression coverage for speed. Do not merge PR #1193.
