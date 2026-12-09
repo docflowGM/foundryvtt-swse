@@ -3371,6 +3371,23 @@
       "name": "Channel Rage",
       "family": "skill-rage",
       "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling."
+    },
+    "6ba02f4dd4c3bfe5": {
+      "name": "Elder's Knowledge",
+      "family": "skill-substitution",
+      "nextAction": "WS1-A5: certified manual resolution. The printed substitution (once per encounter, a Knowledge [social sciences] or [galactic lore] check stands in for a Wisdom or Wisdom-related check) is made at the table; the declaration is inert in the engine. Live Foundry: confirm the sheet shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseSubstitutions": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per encounter the player swaps a Knowledge (social sciences) or Knowledge (galactic lore) check for a Wisdom or Wisdom-related check. Which checks count as Wisdom-related, and the once-per-encounter use, are tracked at the table; no computable numeric consequence for the engine.",
+          "workflow": "The player announces the substitution, rolls the Knowledge check through the normal Skill Engine, and uses that result in place of the Wisdom or Wisdom-related check; the once-per-encounter use is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Certified record carries no rules shape (page-correction record only), so the printed text was read: reference/sourcebooks Unknown Regions p.24, Elder's Knowledge Benefit matches the pack benefit. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "The carrier declares fromAbility/toSkillOptions, which resolveSkillUseSubstitution never reads (it needs fromSkill/toSkill), so nothing is substituted and Foundry claims nothing (tests/elders-knowledge-manual-resolution.test.mjs).",
+          "noConflictingCode": "The only consumer skips the rule; the feat's other metadata modifier is disabled and metadata-only."
+        }
+      }
     }
   }
 }

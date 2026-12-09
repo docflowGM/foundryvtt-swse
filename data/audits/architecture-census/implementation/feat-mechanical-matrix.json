@@ -654,8 +654,8 @@
     "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 31,
-    "UNREVIEWED": 152
+    "MANUAL_RESOLUTION": 32,
+    "UNREVIEWED": 151
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 34,
@@ -666,24 +666,24 @@
     "RULES_DECISION_REQUIRED": 34,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
-    "MANUAL_RESOLUTION": 51,
-    "UNREVIEWED": 199
+    "MANUAL_RESOLUTION": 52,
+    "UNREVIEWED": 198
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 23,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 24,
+    "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
     "BLOCKED": 83,
-    "NOT_ASSESSED": 152
+    "NOT_ASSESSED": 151
    },
-   "rulesCoverageComplete": 52,
+   "rulesCoverageComplete": 53,
    "effectResolution": {
     "AUTOMATED": 36,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 45,
+    "MANUAL_RESOLUTION": 46,
     "UNRESOLVED": 189,
-    "NOT_ASSESSED": 199
+    "NOT_ASSESSED": 198
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 204,
-   "unreviewedFeats": 149,
+   "reviewedFeats": 205,
+   "unreviewedFeats": 148,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -779,7 +779,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 210
+   "featsWithATestNamingThem": 211
   },
   "paritySplit": {
    "equivalent": 12,
@@ -15070,28 +15070,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-substitution",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseSubstitutions",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Once per encounter the player swaps a Knowledge (social sciences) or Knowledge (galactic lore) check for a Wisdom or Wisdom-related check. Which checks count as Wisdom-related, and the once-per-encounter use, are tracked at the table; no computable numeric consequence for the engine.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player announces the substitution, rolls the Knowledge check through the normal Skill Engine, and uses that result in place of the Wisdom or Wisdom-related check; the once-per-encounter use is tracked at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A5: certified manual resolution. The printed substitution (once per encounter, a Knowledge [social sciences] or [galactic lore] check stands in for a Wisdom or Wisdom-related check) is made at the table; the declaration is inert in the engine. Live Foundry: confirm the sheet shows the feat with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -15116,7 +15120,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "elders-knowledge-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

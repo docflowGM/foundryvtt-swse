@@ -15,13 +15,13 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 122,
+      "PENDING_REVIEW": 121,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
       "PARTIAL": 66,
       "BLOCKED": 27,
       "VERIFIED": 27,
-      "ADVISORY": 24
+      "ADVISORY": 25
     },
     "combatByClassification": {
       "PENDING_REVIEW": 96,
@@ -33,20 +33,20 @@
       "ADVISORY": 14
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 55,
+      "PENDING_REVIEW": 54,
       "MISSING": 2,
       "PARTIAL": 27,
-      "ADVISORY": 11,
+      "ADVISORY": 12,
       "BLOCKED": 7,
       "VERIFIED": 7,
       "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
       "PARTIAL": 29,
-      "IMPLEMENTED_UNVERIFIED": 90,
+      "IMPLEMENTED_UNVERIFIED": 89,
       "ADVISORY": 3
     },
-    "complete": 51,
+    "complete": 52,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -5631,13 +5631,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-substitution",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -5647,7 +5646,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A5: certified manual resolution. The printed substitution (once per encounter, a Knowledge [social sciences] or [galactic lore] check stands in for a Wisdom or Wisdom-related check) is made at the table; the declaration is inert in the engine. Live Foundry: confirm the sheet shows the feat with no 'applied' claim."
     },
     {
       "canonicalId": "99e4f98cbcbdd9e1",
