@@ -20,5 +20,9 @@ assert.equal(sleight.type, 'DECEPTION_WITH_SLEIGHT_OF_HAND'); assert.equal(sleig
 // No false automation: nothing under scripts/ reads any of these declaration types.
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(js|mjs)$/.test(e.name) ? [`${d}/${e.name}`] : []);
 const src = walk(new URL('../scripts', import.meta.url).pathname).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-for (const t of ['ACCELERATE_SKILL_ACTION', 'DECEPTION_WITH_SLEIGHT_OF_HAND', 'INTIMIDATE_DEBUFF_ON_SUCCESS', 'MULTI_TARGET_SKILL_USE', 'REDUCE_RUSH_PENALTY_OR_TIME', 'SKILL_AIDS_SKILL_USE']) assert.ok(!src.includes(t), `no runtime reads ${t}`);
+for (const t of ['ACCELERATE_SKILL_ACTION', 'DECEPTION_WITH_SLEIGHT_OF_HAND', 'INTIMIDATE_DEBUFF_ON_SUCCESS', 'MULTI_TARGET_SKILL_USE', 'REDUCE_RUSH_PENALTY_OR_TIME', 'SKILL_AIDS_SKILL_USE', 'SKILL_USE_TIME_OVERRIDE', 'PERSUASION_STANDARD_ACTION', 'SCAVENGE_MATERIALS']) assert.ok(!src.includes(t), `no runtime reads ${t}`);
+// Manual-resolution certifications (WS1-A4): Droidcraft, Surgical Expertise (10 minutes), Experienced Medic (Int bonus, minimum 2), Silver Tongue (standard action), Scavenger.
+assert.equal(rules('Droidcraft')[0].duration, '10 minutes'); assert.equal(rules('Surgical Expertise')[0].duration, '10 minutes');
+assert.equal(rules('Experienced Medic')[0].targetCountFormula, 'max(2,int.mod)');
+assert.equal(rules('Scavenger')[0].valueFormula, 'checkTotal * 30 credits');
 console.log('skill-use-declarations-printed-rules OK');
