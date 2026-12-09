@@ -32828,7 +32828,7 @@
       "effect": "Once per encounter as a\nFull-Round Action\n, you can\nTake 20\non a\nStrength\ncheck or\nStrength\n-based\nSkill Check\n(You must be\nTrained\nin that\nSkill\n), even if distracted or threatened.",
       "normalText": "You may not Take 20 when distracted or threatened, or in a single round.",
       "special": "After using this Feat for the first time in a given encounter, make a DC 15 Endurance check (As a Free Action). If the check succeeds, you can use this Feat once more during the same encounter.",
-      "shortSummary": "Take 10 or Take 20 on one Strength check or related Skill Check per encounter.",
+      "shortSummary": "Once per encounter, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened; a DC 15 Endurance check allows one more use.",
       "sourcebook": "Legacy Era Campaign Guide",
       "page": 35,
       "referenceBooks": [
@@ -32859,12 +32859,12 @@
         "staticSheetPolicy": "skill_use_context_only",
         "requiresRuntimeContext": true,
         "requiresSelectedChoice": false,
-        "conditionSummary": "Feat of Strength: once per encounter Take 10 or Take 20 on one Strength check or Strength-related skill check.",
+        "conditionSummary": "Feat of Strength: once per encounter, as a full-round action, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened.",
         "predicateRequirements": [],
         "metadataPhase": "phase16-next-feat-batch",
         "metadataNotes": "Phase 16 applies the latest user triage, implements another description-guided feat batch, and keeps positioning/GM-heavy rules as explicit metadata instead of false numeric bonuses.",
         "implementationStatus": "skill_use_resource_metadata_phase16",
-        "description": "Feat of Strength: once per encounter Take 10 or Take 20 on one Strength check or Strength-related skill check.",
+        "description": "Feat of Strength: once per encounter, as a full-round action, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened; after the first use, a DC 15 Endurance check (free action) allows one more use that encounter.",
         "modifiers": [
           {
             "target": "metadata",
@@ -32872,7 +32872,7 @@
             "type": "untyped",
             "enabled": false,
             "priority": 500,
-            "description": "Feat of Strength: once per encounter Take 10 or Take 20 on one Strength check or Strength-related skill check.",
+            "description": "Feat of Strength: once per encounter, as a full-round action, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened; after the first use, a DC 15 Endurance check (free action) allows one more use that encounter.",
             "mechanicsMode": "metadata_only",
             "applicationScope": "strength_check_skill_use_context",
             "staticSheetPolicy": "exclude",
@@ -32881,15 +32881,19 @@
         ],
         "skillUseRules": [
           {
-            "type": "TAKE_10_OR_20_ON_STRENGTH_CHECK",
+            "type": "TAKE_20_ON_STRENGTH_CHECK",
             "oncePer": "encounter",
-            "skills": [
-              "climb",
-              "jump",
-              "swim"
-            ],
+            "action": "full-round",
             "ability": "str",
-            "description": "Once per encounter, Take 10 or Take 20 on a Strength check or Strength-related skill check where allowed by the feat."
+            "requiresTrained": true,
+            "ignoresDistractedOrThreatened": true,
+            "secondUse": {
+              "check": "endurance",
+              "dc": 15,
+              "action": "free"
+            },
+            "automation": "manual",
+            "description": "Once per encounter, as a full-round action, Take 20 on a single Strength check or Strength-based skill check (trained in the skill), even if distracted or threatened. After the first use in an encounter, a DC 15 Endurance check (free action) allows one more use that encounter."
           }
         ]
       },
