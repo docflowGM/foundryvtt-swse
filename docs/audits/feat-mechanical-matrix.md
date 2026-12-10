@@ -12,23 +12,23 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **65** of 353.
+Complete (rules coverage): **72** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
-| COMPLETE_AUTO | 24 |
+| COMPLETE_AUTO | 31 |
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 36 |
 | PARTIAL | 66 |
-| BLOCKED | 102 |
+| BLOCKED | 95 |
 | NOT_ASSESSED | 120 |
 
 | Effect resolution | Effects |
 | --- | ---: |
-| AUTOMATED | 37 |
+| AUTOMATED | 44 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 59 |
-| UNRESOLVED | 212 |
+| UNRESOLVED | 205 |
 | NOT_ASSESSED | 161 |
 
 Manual effects held back by a missing standard: 6.
@@ -124,7 +124,7 @@ Manual effects held back by a missing standard: 6.
 | Focused Rage | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:RAGE_ALLOW_PATIENCE_SKILLS:-=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
 | Follow Through | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |
 | Force Boon | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.forcePoints:MAX_BONUS=AUTOMATED |
-| Force of Personality | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=UNRESOLVED |
+| Force of Personality | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=AUTOMATED |
 | Forceful Blast | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION |
 | Forceful Recovery | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE=UNRESOLVED(accepted AUTOMATED) |
 | Forest Stalker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
@@ -138,7 +138,7 @@ Manual effects held back by a missing standard: 6.
 | Hijkata Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:hijkataCounterattack=UNRESOLVED(accepted AUTOMATED) |
 | Hobbling Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:hobblingStrike=UNRESOLVED |
 | Hunter's Instincts | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
-| Imperceptible Liar | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die=UNRESOLVED |
+| Imperceptible Liar | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die=AUTOMATED |
 | Impersonate | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Impetuous Move | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=UNRESOLVED |
 | Improved Bantha Rush | PARTIAL | SUMMARY_ERROR | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=UNRESOLVED |
@@ -163,7 +163,7 @@ Manual effects held back by a missing standard: 6.
 | Martial Arts II | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=AUTOMATED; rules:UNARMED_DAMAGE_STEP:-=UNRESOLVED |
 | Martial Arts III | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=AUTOMATED; rules:UNARMED_DAMAGE_STEP:-=UNRESOLVED |
 | Master of Disguise | PARTIAL | DESCRIPTION_ERROR | skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
-| Master Tracker | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die=UNRESOLVED |
+| Master Tracker | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die=AUTOMATED |
 | Mechanical Martial Arts | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:mechanicalMartialArts=UNRESOLVED; hook:UNARMED_HIT_RIDER:mechanicalMartialArtsOrganicMeleePenalty=UNRESOLVED |
 | Medical Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
 | Melee Defense | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:meleeDefense=UNRESOLVED; conditions=UNRESOLVED |
@@ -176,7 +176,7 @@ Manual effects held back by a missing standard: 6.
 | Mounted Defense | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | actionRules=MANUAL_RESOLUTION |
 | Mounted Regiment | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=DECLARED_CONTEXT+manual remainder; teamworkRules=MANUAL_RESOLUTION |
 | Moving Target | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
-| Nature Specialist | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die=UNRESOLVED |
+| Nature Specialist | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die=AUTOMATED |
 | Nikto Survival | PARTIAL | none | skillRerolls=DECLARED_CONTEXT; conditionNotes=UNRESOLVED |
 | Nimble Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
 | Opportunistic Retreat | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |
@@ -198,7 +198,7 @@ Manual effects held back by a missing standard: 6.
 | Powerful Charge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:powerfulCharge=AUTOMATED |
 | Powerful Rage | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:ability.str=NOT_ASSESSED; rules:RAGE_STRENGTH_SKILL_BONUS:-=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
 | Precise Shot | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:preciseShot=UNRESOLVED |
-| Predictive Defense | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=UNRESOLVED |
+| Predictive Defense | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=AUTOMATED |
 | Prime Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:primeShot=UNRESOLVED(accepted AUTOMATED) |
 | Primitive Warrior | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:WEAPON_DAMAGE_DIE_STEP:-=AUTOMATED; conditionNotes=UNRESOLVED |
 | Quick Comeback | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | riderRules=UNRESOLVED |
@@ -211,7 +211,7 @@ Manual effects held back by a missing standard: 6.
 | Recall | COMPLETE_AUTO | MISSING_CANONICAL_REPO_RECORD | skillRerolls=AUTOMATED |
 | Recovering Surge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=AUTOMATED |
 | Regenerative Healing | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.secondWind:DELAYED_HEALING_ON_USE=UNRESOLVED |
-| Resilient Strength | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=UNRESOLVED |
+| Resilient Strength | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=AUTOMATED |
 | Resolute Stance | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Resurgence | COMPLETE_MANUAL | SOURCE_INTERNAL_CONFLICT_DETAILED_RULE_PREFERRED | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION |
 | Resurgent Vitality | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=AUTOMATED |
@@ -222,7 +222,7 @@ Manual effects held back by a missing standard: 6.
 | Scion of Dorin | BLOCKED | SUMMARY_ERROR_AND_DESCRIPTION_INCOMPLETE | modifiers:defense.fortitude=UNRESOLVED |
 | Separatist Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:separatistMilitaryTraining=UNRESOLVED(accepted AUTOMATED) |
 | Shake It Off | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=UNRESOLVED |
-| Sharp Senses | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=UNRESOLVED |
+| Sharp Senses | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=AUTOMATED |
 | Shrewd Bargainer | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | socialRules=MANUAL_RESOLUTION |
 | Silver Tongue | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Slammer | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:slammer=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=UNRESOLVED |
@@ -280,15 +280,15 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 23 |
+| CERTIFIED_OFFLINE | 30 |
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 58 |
 | DATA_MIGRATION_REQUIRED | 4 |
-| ENGINE_CONTRACT_GAP | 62 |
+| ENGINE_CONTRACT_GAP | 55 |
 | RULES_DECISION_REQUIRED | 29 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
@@ -297,11 +297,11 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 
 | Effect status | Effects |
 | --- | ---: |
-| CERTIFIED_OFFLINE | 35 |
+| CERTIFIED_OFFLINE | 42 |
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 11 |
-| ENGINE_CONTRACT_GAP | 91 |
+| ENGINE_CONTRACT_GAP | 84 |
 | RULES_DECISION_REQUIRED | 36 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
@@ -393,7 +393,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Focused Rage | PARTIALLY_CERTIFIED | skill-rage | rules:RAGE_ALLOW_PATIENCE_SKILLS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | WS1-A3: the -5 applies through the Skill Engine when the check is declared as requiring patience (DECLARED_CONTEXT; which skills need patience is a table/GM call, no published list). The rage condition note now names Focused Rage as the source of the exception. Interface need for the later UI refactor: a 'requires patience/concentration' declaration on skill rolls. The restriction for characters without Focused Rage stays GM-enforced. |
 | Follow Through | MANUAL_RESOLUTION | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |  |  | none (manual). |
 | Force Boon | CORRECTED_AND_TESTED | resource-force-points | resourceRules.forcePoints:MAX_BONUS=CORRECTED_AND_TESTED |  |  |  |
-| Force of Personality | ENGINE_CONTRACT_GAP | defense-best-ability | defenseAbilityRules=ENGINE_CONTRACT_GAP | ECG-028 |  | WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier. |
+| Force of Personality | CERTIFIED_OFFLINE | defense-best-ability | defenseAbilityRules=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Forceful Blast | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). pack-vs-hook representation under AUD-RQ-FEA-003 reconciliation. PREREQUISITE_ERROR owned by the prerequisite census. |
 | Forceful Recovery | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE=PARTIALLY_CERTIFIED |  |  | FOUNDRY_TEST: Force tab recovery after a Second Wind. |
 | Forest Stalker | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
@@ -407,7 +407,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Hijkata Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:hijkataCounterattack=PARTIALLY_CERTIFIED |  |  | once-per-encounter attack-penalty rider is a manual target effect (batch 2b) |
 | Hobbling Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:hobblingStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Hunter's Instincts | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
-| Imperceptible Liar | ENGINE_CONTRACT_GAP | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die=ENGINE_CONTRACT_GAP | ECG-027 |  | WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10). |
+| Imperceptible Liar | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Impersonate | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Impetuous Move | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=ENGINE_CONTRACT_GAP | ECG-021 |  | ECG-021 part A (selection input; UI refactor or general workstream). |
 | Improved Bantha Rush | DATA_MIGRATION_REQUIRED | rider-effect | rules:BANTHA_RUSH_PUSH_DISTANCE:-=MANUAL_RESOLUTION; hook:ATTACK_OPTION:improvedBanthaRush=DATA_MIGRATION_REQUIRED |  |  | Portable-declaration pass. |
@@ -433,7 +433,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Martial Arts II | PARTIALLY_CERTIFIED | passive-defense-state + unarmed-damage | modifiers:defense.reflex=CERTIFIED_OFFLINE; rules:UNARMED_DAMAGE_STEP:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer |
 | Martial Arts III | PARTIALLY_CERTIFIED | passive-defense-state + unarmed-damage | modifiers:defense.reflex=CERTIFIED_OFFLINE; rules:UNARMED_DAMAGE_STEP:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 unarmed die-step representation; then certify through the unarmed damage consumer |
 | Master of Disguise | PARTIALLY_CERTIFIED | skill | skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | WS1-A8: description corrected to the certified shape (tests/master-of-disguise.test.mjs). Open: (1) the +5 reaches only the registered Deceptive Appearance use; no Forged Document skill use exists, so a forgery check needs a declared-context input on the Deception roll (interface need recorded in the gaps doc); (2) the -2 rush clause replaces a -10 the engine never applies, so it is table-resolved and not yet certified as manual. |
-| Master Tracker | ENGINE_CONTRACT_GAP | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die=ENGINE_CONTRACT_GAP | ECG-027 |  | WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10). |
+| Master Tracker | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Mechanical Martial Arts | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:mechanicalMartialArts=ENGINE_CONTRACT_GAP; hook:UNARMED_HIT_RIDER:mechanicalMartialArtsOrganicMeleePenalty=ENGINE_CONTRACT_GAP | ECG-014 |  | Lane C: ECG-014 part B. |
 | Medical Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-011 |  | ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Melee Defense | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:meleeDefense=ENGINE_CONTRACT_GAP; conditions=DATA_MIGRATION_REQUIRED | ECG-016, ECG-017 |  | ECG-016 part A; ECG-017; drop the unread resource field in the portable-declaration pass, then certify. |
@@ -446,7 +446,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Mounted Defense | MANUAL_RESOLUTION | combat-reaction-manual | actionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Mounted Regiment | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Moving Target | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
-| Nature Specialist | ENGINE_CONTRACT_GAP | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die=ENGINE_CONTRACT_GAP | ECG-027 |  | WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10). |
+| Nature Specialist | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Nikto Survival | PARTIALLY_CERTIFIED | skill-reroll | skillRerolls=CORRECTED_AND_TESTED; conditionNotes=FOUNDRY_TEST_REQUIRED |  |  | live Foundry check of the declared reroll button and the note rendering. |
 | Nimble Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Opportunistic Retreat | MANUAL_RESOLUTION | combat-reaction-manual | hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
@@ -468,7 +468,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Powerful Charge | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:powerfulCharge=CERTIFIED_OFFLINE |  |  |  |
 | Powerful Rage | PARTIALLY_CERTIFIED | skill-rage | modifiers:ability.str=UNREVIEWED; rules:RAGE_STRENGTH_SKILL_BONUS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4. |
 | Precise Shot | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:preciseShot=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B (convergence). |
-| Predictive Defense | ENGINE_CONTRACT_GAP | defense-best-ability | defenseAbilityRules=ENGINE_CONTRACT_GAP | ECG-028 |  | WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier. |
+| Predictive Defense | CERTIFIED_OFFLINE | defense-best-ability | defenseAbilityRules=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Prime Shot | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:primeShot=CORRECTED_AND_TESTED | ECG-018 |  |  |
 | Primitive Warrior | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_STEP:-=CERTIFIED_OFFLINE; conditionNotes=FOUNDRY_TEST_REQUIRED |  |  | Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll. |
 | Quick Comeback | RULES_DECISION_REQUIRED | species-feat | riderRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
@@ -481,7 +481,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Recall | CERTIFIED_OFFLINE |  | skillRerolls=CERTIFIED_OFFLINE |  |  |  |
 | Recovering Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
 | Regenerative Healing | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:DELAYED_HEALING_ON_USE=ENGINE_CONTRACT_GAP | ECG-021 |  | ECG-021 part B (general workstream; spec ready). |
-| Resilient Strength | ENGINE_CONTRACT_GAP | defense-best-ability | defenseAbilityRules=ENGINE_CONTRACT_GAP | ECG-028 |  | WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier. |
+| Resilient Strength | CERTIFIED_OFFLINE | defense-best-ability | defenseAbilityRules=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Resolute Stance | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
 | Resurgence | MANUAL_RESOLUTION | resource-second-wind | resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION |  | AUD-RQ-FEA-012 | Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-012). Cleanup: the inert moveAction write. |
 | Resurgent Vitality | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values. |
@@ -492,7 +492,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Scion of Dorin | ENGINE_CONTRACT_GAP | conditional-defense-state | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 |
 | Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | Shake It Off | RULES_DECISION_REQUIRED | condition-track-actions | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-015 | owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat. |
-| Sharp Senses | ENGINE_CONTRACT_GAP | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=ENGINE_CONTRACT_GAP | ECG-027 |  | WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10). |
+| Sharp Senses | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Shrewd Bargainer | MANUAL_RESOLUTION | species-feat-manual | socialRules=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Silver Tongue | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Intimidate a creature or change its attitude as a standard action instead of a full-round action.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Slammer | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:slammer=PARTIALLY_CERTIFIED; hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=ENGINE_CONTRACT_GAP | ECG-014 |  | ECG-014 part E; declare the Crush Special. |

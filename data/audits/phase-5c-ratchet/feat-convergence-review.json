@@ -3405,107 +3405,37 @@
     "ec8b6bb889f65dea": {
       "name": "Imperceptible Liar",
       "family": "skill-force-point-die",
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
-      "effects": {
-        "rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-027"
-          ],
-          "adjudication": "AUTO",
-          "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "d133d3fad058c35f": {
       "name": "Master Tracker",
       "family": "skill-force-point-die",
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
-      "effects": {
-        "rules:SKILL_FORCE_POINT_DIE_UPGRADE:master-tracker-force-point-die": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-027"
-          ],
-          "adjudication": "AUTO",
-          "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "f965ca153bb13aaf": {
       "name": "Nature Specialist",
       "family": "skill-force-point-die",
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
-      "effects": {
-        "rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-027"
-          ],
-          "adjudication": "AUTO",
-          "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "2357f4a68fe571fb": {
       "name": "Sharp Senses",
       "family": "skill-force-point-die",
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10).",
-      "effects": {
-        "rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-027"
-          ],
-          "adjudication": "AUTO",
-          "note": "The upgrade is read by SkillFeatResolver.getForcePointDieUpgrade and applied through RollCore and the Force Point spend coordinator (ForcePointsService.upgradeDieSize: d6 to d10, d8 to d12). Skill-gated, largest step only, verified offline. ECG-027 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "baff0da30d0bc8ee": {
       "name": "Force of Personality",
       "family": "defense-best-ability",
-      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
-      "effects": {
-        "defenseAbilityRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-028"
-          ],
-          "adjudication": "AUTO",
-          "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "25aaf859b6109c02": {
       "name": "Predictive Defense",
       "family": "defense-best-ability",
-      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
-      "effects": {
-        "defenseAbilityRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-028"
-          ],
-          "adjudication": "AUTO",
-          "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "a65c4d3ad1c3202f": {
       "name": "Resilient Strength",
       "family": "defense-best-ability",
-      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier.",
-      "effects": {
-        "defenseAbilityRules": {
-          "status": "ENGINE_CONTRACT_GAP",
-          "gaps": [
-            "ECG-028"
-          ],
-          "adjudication": "AUTO",
-          "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
-        }
-      }
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     "859d6b9f49118499": {
       "name": "Armor Proficiency (Heavy)",

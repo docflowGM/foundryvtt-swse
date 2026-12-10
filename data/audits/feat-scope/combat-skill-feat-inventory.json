@@ -16,37 +16,37 @@
     "both": 44,
     "byClassification": {
       "PENDING_REVIEW": 91,
-      "MISSING": 33,
-      "NEEDS_CORRECTION": 41,
+      "MISSING": 29,
+      "NEEDS_CORRECTION": 38,
       "PARTIAL": 65,
       "BLOCKED": 29,
-      "VERIFIED": 28,
+      "VERIFIED": 35,
       "ADVISORY": 36
     },
     "combatByClassification": {
       "PENDING_REVIEW": 71,
       "MISSING": 29,
-      "NEEDS_CORRECTION": 41,
+      "NEEDS_CORRECTION": 38,
       "PARTIAL": 44,
       "BLOCKED": 26,
-      "VERIFIED": 21,
+      "VERIFIED": 24,
       "ADVISORY": 25
     },
     "skillByClassification": {
       "PENDING_REVIEW": 39,
-      "MISSING": 6,
+      "MISSING": 2,
       "PARTIAL": 27,
       "NEEDS_CORRECTION": 4,
       "ADVISORY": 19,
       "BLOCKED": 7,
-      "VERIFIED": 8
+      "VERIFIED": 12
     },
     "pendingReviewProvisional": {
       "PARTIAL": 19,
       "IMPLEMENTED_UNVERIFIED": 69,
       "ADVISORY": 3
     },
-    "complete": 64,
+    "complete": 71,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -70,8 +70,6 @@
       "ECG-022",
       "ECG-025",
       "ECG-026",
-      "ECG-027",
-      "ECG-028",
       "ECG-029",
       "ECG-030",
       "ECG-031",
@@ -6930,25 +6928,25 @@
         "liveHookModules": [],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "defense-best-ability-feats.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "defense-best-ability",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-028"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "ddbeb23013d9e917",
@@ -8429,25 +8427,25 @@
         ],
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
-      "testEvidence": [],
-      "classification": "MISSING",
+      "testEvidence": [
+        "skill-force-point-die-upgrade.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "skill-force-point-die",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-027"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "7de37c473be72f87",
@@ -11007,25 +11005,25 @@
         ],
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
-      "testEvidence": [],
-      "classification": "MISSING",
+      "testEvidence": [
+        "skill-force-point-die-upgrade.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "skill-force-point-die",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-027"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "e85f36d48d9c6989",
@@ -12199,25 +12197,25 @@
         ],
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
-      "testEvidence": [],
-      "classification": "MISSING",
+      "testEvidence": [
+        "skill-force-point-die-upgrade.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "skill-force-point-die",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-027"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "8a86aa95c54f6dad",
@@ -13683,25 +13681,25 @@
         ],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "defense-best-ability-feats.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "defense-best-ability",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-028"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "dec7203bc81176dc",
@@ -14874,25 +14872,25 @@
         ],
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
-      "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "testEvidence": [
+        "defense-best-ability-feats.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "defense-best-ability",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-028"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A9: implemented and tested offline (tests/defense-best-ability-feats.test.mjs); certification needs a `defense.betterAbility` contract type in the protected feat-contract validator (ECG-028, owner amendment). Live Foundry: confirm the sheet defense uses the higher modifier."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "63dbb0e9623f7fce",
@@ -15868,25 +15866,25 @@
         ],
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
-      "testEvidence": [],
-      "classification": "MISSING",
+      "testEvidence": [
+        "skill-force-point-die-upgrade.test.mjs"
+      ],
+      "classification": "VERIFIED",
       "review": {
         "reviewed": true,
         "family": "skill-force-point-die",
-        "convergenceStatus": "ENGINE_CONTRACT_GAP",
-        "rulesCoverage": "BLOCKED",
+        "convergenceStatus": "CERTIFIED_OFFLINE",
+        "rulesCoverage": "COMPLETE_AUTO",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [
-          "ECG-027"
-        ],
+        "gaps": [],
         "rulesQuestions": [],
         "featOpenItems": [],
-        "foundryTestsRequired": 0,
+        "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10)."
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
     },
     {
       "canonicalId": "e3b2b8360fb05d82",

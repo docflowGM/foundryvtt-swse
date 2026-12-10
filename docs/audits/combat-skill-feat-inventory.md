@@ -7,13 +7,13 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 28, ADVISORY 36, PARTIAL 65, NEEDS_CORRECTION 41, MISSING 33, BLOCKED 29, PENDING_REVIEW 91.
-- Combat: VERIFIED 21, ADVISORY 25, PARTIAL 44, NEEDS_CORRECTION 41, MISSING 29, BLOCKED 26, PENDING_REVIEW 71.
-- Skill: VERIFIED 8, ADVISORY 19, PARTIAL 27, NEEDS_CORRECTION 4, MISSING 6, BLOCKED 7, PENDING_REVIEW 39.
-- Complete (VERIFIED + ADVISORY): 64 of 323. Live Foundry validated: 0.
+- In scope by classification: VERIFIED 35, ADVISORY 36, PARTIAL 65, NEEDS_CORRECTION 38, MISSING 29, BLOCKED 29, PENDING_REVIEW 91.
+- Combat: VERIFIED 24, ADVISORY 25, PARTIAL 44, NEEDS_CORRECTION 38, MISSING 29, BLOCKED 26, PENDING_REVIEW 71.
+- Skill: VERIFIED 12, ADVISORY 19, PARTIAL 27, NEEDS_CORRECTION 4, MISSING 2, BLOCKED 7, PENDING_REVIEW 39.
+- Complete (VERIFIED + ADVISORY): 71 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
 - PENDING_REVIEW hints: PARTIAL 19, IMPLEMENTED_UNVERIFIED 69, ADVISORY 3.
-- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005.
+- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005.
 
 ## In-scope feats
 
@@ -30,17 +30,24 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Fast Surge | combat | VERIFIED | resource-second-wind | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-b4-second-wind-family.test.mjs | - |
 | Fight Through Pain | combat | VERIFIED | resource-damage-threshold | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/engine/abilities/passive/passive-adapter.js | feat-b4b-damage-threshold.test.mjs | - |
 | Flèche | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | - |
+| Force of Personality | combat | VERIFIED | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | defense-best-ability-feats.test.mjs | - |
+| Imperceptible Liar | skill | VERIFIED | skill-force-point-die | - | skill-force-point-die-upgrade.test.mjs | - |
 | Improved Damage Threshold | combat | VERIFIED | resource-damage-threshold | scripts/engine/combat/features/combat-feature-classifier.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-b4b-damage-threshold.test.mjs | - |
 | Improved Defenses | combat | VERIFIED | passive-defense-modifier | scripts/engine/abilities/passive/passive-adapter.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-m1c-passive-defense-family.test.mjs | - |
 | K'thri Training | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | - |
+| Master Tracker | skill | VERIFIED | skill-force-point-die | - | skill-force-point-die-upgrade.test.mjs | - |
 | Mind of Reason | skill | VERIFIED | skill | scripts/actors/derived/derived-calculator.js, scripts/combat/active-effects-manager.js | feat-m1c-skill-family.test.mjs | - |
 | Mounted Regiment | combat+skill | VERIFIED | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
+| Nature Specialist | skill | VERIFIED | skill-force-point-die | - | skill-force-point-die-upgrade.test.mjs | - |
 | Opportunistic Shooter | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
 | Pall of the Dark Side | skill | VERIFIED | skill | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | feat-m1c-skill-family.test.mjs | - |
 | Powerful Charge | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-handlers.js | feat-m1c-core-attack-options.test.mjs | - |
+| Predictive Defense | combat | VERIFIED | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | defense-best-ability-feats.test.mjs | - |
 | Recall | skill | VERIFIED | - | scripts/engine/skills/skill-feat-resolver.js, getSkillRerollOptions | recall-knowledge-reroll.test.mjs | - |
 | Recovering Surge | combat | VERIFIED | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | feat-b4-second-wind-family.test.mjs | - |
+| Resilient Strength | combat | VERIFIED | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | defense-best-ability-feats.test.mjs | - |
 | Resurgent Vitality | combat | VERIFIED | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | feat-b4-second-wind-family.test.mjs | - |
+| Sharp Senses | skill | VERIFIED | skill-force-point-die | - | skill-force-point-die-upgrade.test.mjs | - |
 | Swarm | combat | VERIFIED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | - |
 | Toughness | combat | VERIFIED | resource-hit-points | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-m1c-resource-family.test.mjs | - |
 | Unified Squadron | skill | VERIFIED | skill-team | scripts/engine/skills/skill-feat-resolver.js, collectTeamFeatSkillRules | feat-m1c-skill-family.test.mjs | - |
@@ -162,7 +169,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Extra Second Wind | combat | NEEDS_CORRECTION | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | feat-m1c-resource-family.test.mjs | ECG-006 |
 | Flash and Clear | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Flood of Fire | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
-| Force of Personality | combat | NEEDS_CORRECTION | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | - | ECG-028 |
 | Heavy Hitter | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, ECG-018 |
 | Impetuous Move | combat | NEEDS_CORRECTION | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | - | ECG-021 |
 | Improved Bantha Rush | combat | NEEDS_CORRECTION | rider-effect | scripts/engine/feats/core-attack-option-action-economy.js, scripts/engine/combat/combat-option-resolver.js | - | - |
@@ -175,13 +181,11 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Pitiless Warrior | combat | NEEDS_CORRECTION | bonus-hit-points | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | ECG-033 |
 | Power Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-001 |
 | Precise Shot | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-018 |
-| Predictive Defense | combat | NEEDS_CORRECTION | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | - | ECG-028 |
 | Quick Draw | combat | NEEDS_CORRECTION | action-speed | scripts/engine/combat/combined-feat-action-resolver.js | - | ECG-030 |
 | Rapid Shot | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/combat/rolls/attacks.js, scripts/engine/combat/combat-option-resolver.js | - | ECG-004 |
 | Rapid Strike | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-004 |
 | Rebel Military Training | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-016 |
 | Regenerative Healing | combat | NEEDS_CORRECTION | resource-second-wind | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | ECG-021 |
-| Resilient Strength | combat | NEEDS_CORRECTION | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | - | ECG-028 |
 | Scion of Dorin | combat | NEEDS_CORRECTION | conditional-defense-state | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | tests/feat-m1c-passive-defense-family.test.mjs | ECG-003 |
 | Sniper | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-018 |
 | Staggering Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/feats/weapon-armor-rider-runtime-patches.js | - | ECG-014, AUD-RQ-FEA-006 |
@@ -202,17 +206,13 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Dual Weapon Mastery I | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js, scripts/engine/combat/combined-feat-action-resolver.js | - | ECG-019 |
 | Dual Weapon Mastery II | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js | - | ECG-019 |
 | Dual Weapon Mastery III | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js | - | ECG-019 |
-| Imperceptible Liar | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
-| Master Tracker | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
 | Mobility | combat | MISSING | conditional-defense | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | ECG-025 |
 | Moving Target | combat | MISSING | conditional-defense | - | - | ECG-025 |
-| Nature Specialist | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
 | Pin | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020 |
 | Pincer | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | ECG-020 |
 | Poison Resistance | combat | MISSING | conditional-defense | - | - | - |
 | Rancor Crush | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | - | ECG-020 |
 | Resolute Stance | combat | MISSING | conditional-defense | - | - | ECG-025 |
-| Sharp Senses | skill | MISSING | skill-force-point-die | - | - | ECG-027 |
 | Slippery Maneuver | combat | MISSING | conditional-defense | - | - | ECG-025 |
 | Stava Training | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, ECG-015 |
 | Steadying Position | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |

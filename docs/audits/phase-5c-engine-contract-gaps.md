@@ -1430,3 +1430,10 @@ Verified facts (read from source; probe described below):
 - **Expiry:** `handleCombatEnd` (`deleteCombat`) clears Channel Rage, species traits and encounter-use counters but nothing resets `system.hp.temp` at encounter end, so the printed "lost at the end of the encounter" is currently enforced by no one.
 - **Implications:** Pitiless Warrior, Fortifying Recovery, Vehicular Surge and Wroshyr Rage have no grant path; existing talent actions already grant into `hp.temp` without expiry; the modifier-domain branch and the unconditional `hp.bonus` write are dead-or-harmful code.
 - **Proposed single authority (not applied, needs the protected-file amendment):** (1) `system.hp.temp` is the only bonus-HP pool; (2) one grant helper on `ActorEngine` (`amount`, `source`, max-not-sum, records source and encounter id in a flag); (3) `handleCombatEnd` clears pools whose recorded encounter ended; (4) remove the `bonusHitPoints` modifier branch from `DamageResolutionEngine` and the unconditional `hp.bonus` write from the orchestration; (5) `hp.bonus` stays solely the max-HP ledger input. Pitiless Warrior additionally needs a declared "reduced a target to 0 HP" input or a hook in the damage path. Existing talent actions would migrate to the helper after parity tests.
+
+## ECG-027 / ECG-028 — resolution record (2026-12-10; the entries above are preserved unchanged)
+The owner authorized Amendment 01 A1 and A2 (P5C-RATCHET-AMEND-03, separate governance PR). The validator now has `skill.forcePointDie` (ECG-027: Sharp Senses, Master Tracker,
+Nature Specialist, Imperceptible Liar) and `defense.betterAbility` (ECG-028: Force of Personality, Predictive Defense, Resilient Strength), each parsed from the live reader. The
+seven declarations are certified in `executable-feat-declarations.json` (certifiedIn "AMEND-01 (A1/A2, owner-authorized 2026-12-10)"). Runtime code is unchanged. Live Foundry
+validation remains owed. The module-level `collectDefenseAbilityRule`/`resolveDefenseAbility` pair in `defense-calculator.js` has no caller; the live reader is the
+`_getDefenseSourceProfile` loop (a protected-file cleanup candidate, not changed).

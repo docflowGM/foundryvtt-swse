@@ -7,16 +7,16 @@
     "effects": 443,
     "byClassification": {
       "PENDING_REVIEW": 91,
-      "MISSING": 33,
-      "NEEDS_CORRECTION": 41,
+      "MISSING": 29,
+      "NEEDS_CORRECTION": 38,
       "PARTIAL": 65,
       "BLOCKED": 29,
-      "VERIFIED": 28,
+      "VERIFIED": 35,
       "ADVISORY": 36
     },
     "byMode": {
-      "UNRESOLVED": 271,
-      "AUTOMATED": 42,
+      "UNRESOLVED": 264,
+      "AUTOMATED": 49,
       "MANUAL": 65,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 39
@@ -59,16 +59,15 @@
       "feats": 19,
       "effects": 21,
       "byMode": {
-        "AUTOMATED": 3,
+        "AUTOMATED": 7,
         "AUTOMATED_PARTIAL": 3,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 1,
-        "UNRESOLVED": 14
+        "UNRESOLVED": 10
       },
       "openGaps": [
         "ECG-006",
-        "ECG-014",
-        "ECG-027"
+        "ECG-014"
       ],
       "openRulesQuestions": [
         "AUD-RQ-FEA-003",
@@ -347,19 +346,18 @@
       "feats": 32,
       "effects": 39,
       "byMode": {
-        "AUTOMATED": 8,
+        "AUTOMATED": 11,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 2,
         "MANUAL": 0,
-        "UNRESOLVED": 29
+        "UNRESOLVED": 26
       },
       "openGaps": [
         "ECG-003",
         "ECG-014",
         "ECG-016",
         "ECG-017",
-        "ECG-025",
-        "ECG-028"
+        "ECG-025"
       ],
       "openRulesQuestions": [
         "AUD-RQ-FEA-013"
@@ -1063,15 +1061,13 @@
       "ruleType": "SKILL_FORCE_POINT_DIE_UPGRADE",
       "family": "F02",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-027"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -1443,15 +1439,13 @@
       "ruleType": "SKILL_FORCE_POINT_DIE_UPGRADE",
       "family": "F02",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-027"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -1503,15 +1497,13 @@
       "ruleType": "SKILL_FORCE_POINT_DIE_UPGRADE",
       "family": "F02",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-027"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -1561,15 +1553,13 @@
       "ruleType": "SKILL_FORCE_POINT_DIE_UPGRADE",
       "family": "F02",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-027"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -9034,17 +9024,15 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/actors/derived/defense-calculator.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-028"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -9559,17 +9547,15 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/actors/derived/defense-calculator.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-028"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
@@ -9623,17 +9609,15 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "ENGINE_CONTRACT_GAP",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "VERIFIED",
+      "effectStatus": "CERTIFIED_OFFLINE",
+      "executionMode": "AUTOMATED",
       "consumers": [
         "scripts/actors/derived/defense-calculator.js"
       ],
       "consumerPresent": true,
-      "missing": "engine contract / consumer or certification contract type",
-      "gaps": [
-        "ECG-028"
-      ],
+      "missing": null,
+      "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
