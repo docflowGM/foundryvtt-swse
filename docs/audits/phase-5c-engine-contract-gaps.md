@@ -1367,3 +1367,18 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Proposed amendment (not applied):** add `action.speedMutation` (carrier `attackOptionRules`, type `ACTION_SPEED_MUTATION`, fields `actionId`,
   `baseActionCost`, `mutatedActionCost`) read from `resolveActionCost`, then declare Quick Draw.
 - **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs a real draw in combat.
+
+## ECG-031 — Double Attack / Triple Attack: working planner, no multi-attack contract type (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feats:** Double Attack (Core Rulebook p.84), Triple Attack (p.89). Owner ruling F-CMB-007: Double = two attacks at -5 (full-round); Triple = three attacks
+  at -10, requires Double for the same weapon group.
+- **Evidence (offline, `tests/double-triple-attack-shipped-records.test.mjs`):** the shipped pack records, with their canonical identity flag and a stored
+  weapon-group choice, run through the real `buildFullAttackSequence`: 2 attacks at -5 and 3 at -10, the feat covers only its chosen group, Triple needs Double
+  for the same group, and a second Double Attack selection covers another group. Planner coverage with hand-built feats is in
+  `tests/multiattack-single-sequence-authority.test.mjs`.
+- **Why not complete:** (1) the protected feat-contract validator has no multi-attack contract type; (2) the pack `combatActions` card is a manual note whose
+  `combatActionCardNotes` text is stale (says sequencing is not automated); (3) the canonical record flags that the prerequisite line omits "proficient with
+  the chosen weapon" (`PREREQUISITE_LINE_ERROR`); that prerequisite reconciliation is not done.
+- **Proposed amendment (not applied):** add `attack.multiAttackPackage` (carrier `combatActions`, ids `double-attack-full-attack` / `triple-attack-full-attack`)
+  read from `actorEntitledToMultiAttackPackage` and `buildFullAttackSequence`, then declare both feats.
+- **Status:** ENGINE_CONTRACT_GAP (certification) plus two data corrections pending. Live Foundry still needs a real Double/Triple Full Attack.

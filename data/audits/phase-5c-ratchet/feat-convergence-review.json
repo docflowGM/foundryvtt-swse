@@ -3567,6 +3567,36 @@
           "note": "Core Rulebook p.87. The pack actionRules DRAW_OR_HOLSTER_AS_SWIFT declaration is read by no code; the live rule is the ACTION_SPEED_MUTATION that the registered createItem hook writes (attack-options-feat-normalization-hooks.js) and resolveActionCost / EquipmentStateCoordinator price as swift (verified offline from the shipped record). ECG-030 stays registered only for CERTIFICATION: the protected validator has no action-speed contract type, and the inert pack declaration is not the carrier that runs."
         }
       }
+    },
+    "357807a5ceb77203": {
+      "name": "Double Attack",
+      "family": "multi-attack-package",
+      "nextAction": "WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack.",
+      "effects": {
+        "combatActions": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-031"
+          ],
+          "adjudication": "AUTO",
+          "note": "The pack combatActions card is a manual action note shown by the combat action browser; the executing authority is buildFullAttackSequence (extra attack, -5 per package, scoped to the chosen weapon group, Triple requires Double for the same group, repeatable per group), verified offline from the shipped record. ECG-031 stays registered only for CERTIFICATION: the protected validator has no multi-attack contract type. The card's combatActionCardNotes text is stale (says sequencing is not automated) and should be corrected in the canonical record (not done here)."
+        }
+      }
+    },
+    "648a4f16669056f0": {
+      "name": "Triple Attack",
+      "family": "multi-attack-package",
+      "nextAction": "WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack.",
+      "effects": {
+        "combatActions": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-031"
+          ],
+          "adjudication": "AUTO",
+          "note": "The pack combatActions card is a manual action note shown by the combat action browser; the executing authority is buildFullAttackSequence (extra attack, -5 per package, scoped to the chosen weapon group, Triple requires Double for the same group, repeatable per group), verified offline from the shipped record. ECG-031 stays registered only for CERTIFICATION: the protected validator has no multi-attack contract type. The card's combatActionCardNotes text is stale (says sequencing is not automated) and should be corrected in the canonical record (not done here)."
+        }
+      }
     }
   }
 }
