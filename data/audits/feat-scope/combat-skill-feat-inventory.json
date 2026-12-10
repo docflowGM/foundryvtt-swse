@@ -15,38 +15,38 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 133,
+      "PENDING_REVIEW": 130,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
       "PARTIAL": 67,
-      "BLOCKED": 27,
+      "BLOCKED": 28,
       "VERIFIED": 25,
-      "ADVISORY": 14
+      "ADVISORY": 16
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 98,
+      "PENDING_REVIEW": 96,
       "MISSING": 26,
       "NEEDS_CORRECTION": 31,
       "PARTIAL": 45,
       "BLOCKED": 24,
       "VERIFIED": 20,
-      "ADVISORY": 13
+      "ADVISORY": 15
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 64,
+      "PENDING_REVIEW": 61,
       "MISSING": 2,
       "PARTIAL": 29,
-      "BLOCKED": 7,
+      "BLOCKED": 8,
       "VERIFIED": 5,
-      "ADVISORY": 2,
+      "ADVISORY": 4,
       "NEEDS_CORRECTION": 1
     },
     "pendingReviewProvisional": {
       "PARTIAL": 30,
-      "IMPLEMENTED_UNVERIFIED": 99,
+      "IMPLEMENTED_UNVERIFIED": 96,
       "ADVISORY": 4
     },
-    "complete": 39,
+    "complete": 41,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -69,7 +69,8 @@
       "ECG-021",
       "ECG-022",
       "ECG-025",
-      "ECG-026"
+      "ECG-026",
+      "ECG-034"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
@@ -77,7 +78,8 @@
       "AUD-RQ-FEA-011",
       "AUD-RQ-FEA-012",
       "AUD-RQ-FEA-013",
-      "AUD-RQ-FEA-014"
+      "AUD-RQ-FEA-014",
+      "AUD-RQ-SKL-007"
     ]
   },
   "feats": [
@@ -10404,23 +10406,26 @@
         "automationStatus": "HOOK_DEPENDENT"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-use",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
-        "rulesQuestions": [],
+        "gaps": [
+          "ECG-034"
+        ],
+        "rulesQuestions": [
+          "AUD-RQ-SKL-007"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment"
     },
     {
       "canonicalId": "a75d5d6b3ce5bc6f",
@@ -14421,13 +14426,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-use",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14437,7 +14441,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry acceptance of the manual presentation only"
     },
     {
       "canonicalId": "b4c1dbb468777c09",
@@ -15282,13 +15286,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "skill-use",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -15298,7 +15301,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "live Foundry acceptance of the manual presentation only"
     },
     {
       "canonicalId": "4d6a68d553fb0449",

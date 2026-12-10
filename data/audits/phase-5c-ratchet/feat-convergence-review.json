@@ -3154,6 +3154,61 @@
         }
       },
       "nextAction": "owner: AUD-RQ-FEA-014; then route the values through EffectIntent (ECG-026)."
+    },
+    "6ef0920984de0ed0": {
+      "name": "Risk Taker",
+      "family": "skill-use",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Climb fall threshold 10 instead of 5, and a Force Point added to a failed Jump's distance, are table-resolved.",
+          "workflow": "The player or GM applies the published rule: a Climb check fails by 10 or more before the character falls (normally 5 or more). After a Jump that would not land on a safe or solid surface, the player may spend a Force Point as a free action and add its roll to the distance jumped, landing in the first available safe square. The Force Point is spent through the normal Force Point flow.",
+          "authorizedBy": "Owner rules-coverage policy (CLAUDE.md, 2026-12-07): the complete published rule is resolved at the table; recorded in the F05 skill-use workstream, 2026-12-10, pending the owner's review of the draft PR.",
+          "sourceVerification": "Canonical record (Galaxy at War p.25) status CANONICAL_TEXT_MATCHES_RULE; the shipped description matches the three certified rule-shape lines.",
+          "noFalseAutomation": "No code reads the RISK_TAKER_CLIMB_JUMP declaration, so Foundry never says it moved a fall threshold or extended a jump. The skill roll shows the unmodified Climb or Jump result.",
+          "noConflictingCode": "No scripts/ module references RISK_TAKER_CLIMB_JUMP and the Skill Engine applies no Climb fall threshold or jump-distance rule, so nothing can double-apply or contradict the manual benefit (tests/f05-skill-use-manual-resolution.test.mjs)."
+        }
+      },
+      "nextAction": "live Foundry acceptance of the manual presentation only"
+    },
+    "f5be1207aa6b1817": {
+      "name": "Read the Winds",
+      "family": "skill-use",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Ignoring Concealment and Cover on Perception checks against targets within 10 squares is table-resolved; the Skill Engine applies no cover or concealment numbers.",
+          "workflow": "The player or GM treats Concealment and Cover as absent for the character's Perception checks against targets within 10 squares, and applies the ordinary rules beyond that range. Any concealment or cover the table would otherwise impose is simply not applied.",
+          "authorizedBy": "Owner rules-coverage policy (CLAUDE.md, 2026-12-07): the complete published rule is resolved at the table; recorded in the F05 skill-use workstream, 2026-12-10, pending the owner's review of the draft PR.",
+          "sourceVerification": "Canonical record (Rebellion Era Campaign Guide p.34) certifies the rule shape 'for Perception checks against targets within 10 squares, ignore concealment and cover'; the record's status only notes the old short summary, and the shipped description and the corrected benefit text both carry that rule.",
+          "noFalseAutomation": "No code reads IGNORE_COVER_AND_CONCEALMENT, so Foundry never claims it removed a penalty. The old benefit line 'Detect hidden enemies' was misleading and has been corrected to the printed rule.",
+          "noConflictingCode": "The only environment hook (environmentRule) emits an informational warning and no numeric penalty, so no handler can apply a concealment or cover number that contradicts the manual benefit (tests/f05-skill-use-manual-resolution.test.mjs)."
+        }
+      },
+      "nextAction": "live Foundry acceptance of the manual presentation only"
+    },
+    "d48614f7ae500a5b": {
+      "name": "Logic Upgrade: Skill Swap",
+      "family": "skill-use",
+      "effects": {
+        "skillUseRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-034"
+          ],
+          "note": "DerivedCalculator treats the chosen skill as trained permanently (+5), contradicting the printed 'remains untrained'; no swap state exists. Protected file; amendment proposed in ECG-034."
+        },
+        "hook:DROID_SKILL_SWAP_ACTION:logicUpgradeSkillSwapAction": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-SKL-007"
+          ],
+          "note": "the certified rule does not say what the swap grants, how long it lasts, or how it ends; swappedInCountsAsTrained false and original-skill suppression flags have no consumer"
+        }
+      },
+      "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment"
     }
   }
 }
