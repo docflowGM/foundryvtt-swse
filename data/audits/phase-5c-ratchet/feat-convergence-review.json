@@ -3612,6 +3612,67 @@
           "note": "Unknown Regions p.27 (certified record has no rules shape; printed text read from the corpus). The ATTACK_REROLL declaration is consumed by MetaResourceFeatResolver, but it models a SEPARATE Force Point spent at reroll time with no Force Point die. The printed rule rerolls when you use a Force Point on the attack, keeps the better result and applies the Force Point die to it. The Force Point die and spend belong to the protected attack roll flow (enhanced-rolls.js), so the correction needs an owner amendment (ECG-032). Runtime unchanged."
         }
       }
+    },
+    "df58db54c4b53539": {
+      "name": "Shrewd Bargainer",
+      "family": "species-feat-manual",
+      "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "socialRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Whenever you make a Persuasion check against a target's Will Defense, the target does not receive the benefit of insight or morale bonuses to its Will Defense.",
+          "workflow": "The player (or GM) compares the Persuasion check with the target's Will Defense computed without its insight and morale bonuses; the Skill Engine rolls the check as usual.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.35): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "90a258aae2583994": {
+      "name": "Survivor of Ryloth",
+      "family": "species-feat-manual",
+      "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "skillUseSubstitutions": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per hour in extreme heat or cold the character makes a Survival check; the character and up to 10 allies use its result in place of their Fortitude Defenses against the environment's hourly attack roll.",
+          "workflow": "The GM runs the hourly environmental attack; the player makes one Survival check per hour through the Skill Engine and the table applies the result to the character and up to 10 allies. The once-per-hour limit is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.36): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        },
+        "skillUseEffects": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per hour in extreme heat or cold the character makes a Survival check; the character and up to 10 allies use its result in place of their Fortitude Defenses against the environment's hourly attack roll.",
+          "workflow": "The GM runs the hourly environmental attack; the player makes one Survival check per hour through the Skill Engine and the table applies the result to the character and up to 10 allies. The once-per-hour limit is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.36): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "0214e9586b6c8bb5": {
+      "name": "Unwavering Focus",
+      "family": "species-feat-manual",
+      "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "archived_reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "When a mind-affecting effect targets the character with a skill check against Will Defense, the player may, as a reaction, impose a -2 penalty on that skill check.",
+          "workflow": "The player declares the reaction and the -2 is applied to the other creature's skill check at the table; the reaction is tracked in the normal action economy.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.36): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
     }
   }
 }
