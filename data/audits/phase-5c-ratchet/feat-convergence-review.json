@@ -3500,12 +3500,15 @@
       "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
       "effects": {
         "proficiencyGrants": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Legacy duplicate carrier: UnlockAdapter normalizes proficiencyGrants into a grant only when abilityMeta.grants is absent, so with grants present this declaration is read by nothing. Retire it once proficiency.armor certifies the grants carrier."
+        },
+        "grants": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-029"
           ],
-          "adjudication": "AUTO",
-          "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
+          "note": "The canonical v2 carrier: UnlockAdapter registers the heavy-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3)."
         }
       }
     },
@@ -3515,12 +3518,15 @@
       "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
       "effects": {
         "proficiencyGrants": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Legacy duplicate carrier: UnlockAdapter normalizes proficiencyGrants into a grant only when abilityMeta.grants is absent, so with grants present this declaration is read by nothing. Retire it once proficiency.armor certifies the grants carrier."
+        },
+        "grants": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-029"
           ],
-          "adjudication": "AUTO",
-          "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
+          "note": "The canonical v2 carrier: UnlockAdapter registers the light-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3)."
         }
       }
     },
@@ -3530,12 +3536,15 @@
       "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
       "effects": {
         "proficiencyGrants": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Legacy duplicate carrier: UnlockAdapter normalizes proficiencyGrants into a grant only when abilityMeta.grants is absent, so with grants present this declaration is read by nothing. Retire it once proficiency.armor certifies the grants carrier."
+        },
+        "grants": {
           "status": "ENGINE_CONTRACT_GAP",
           "gaps": [
             "ECG-029"
           ],
-          "adjudication": "AUTO",
-          "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
+          "note": "The canonical v2 carrier: UnlockAdapter registers the medium-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3)."
         }
       }
     },

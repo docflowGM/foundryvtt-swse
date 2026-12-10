@@ -1,0 +1,165 @@
+{
+  "schema": "swse-feat-executable-declarations-amendment-prep/1",
+  "note": "PREPARED ONLY. These entries are NOT in executable-feat-declarations.json (append-only, protected) and are read by nothing. They become real only after the protected validator amendment A1-A3 is authorized and applied.",
+  "entries": [
+    {
+      "feat": "Sharp Senses",
+      "canonicalId": "2357f4a68fe571fb",
+      "test": "skill-force-point-die-upgrade.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "rules",
+      "selector": {
+        "id": "sharp-senses-force-point-die"
+      },
+      "contract": "skill.forcePointDie",
+      "consumer": "skill.forcePointDie",
+      "expected": "whenever you spend a Force Point to add to Perception, increase the Force Point die type by two steps (d6 to d10, d8 to d12)",
+      "foundryTestRequired": "Force Point spend on a Perception check in a live world shows the upgraded die"
+    },
+    {
+      "feat": "Master Tracker",
+      "canonicalId": "d133d3fad058c35f",
+      "test": "skill-force-point-die-upgrade.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "rules",
+      "selector": {
+        "id": "master-tracker-force-point-die"
+      },
+      "contract": "skill.forcePointDie",
+      "consumer": "skill.forcePointDie",
+      "expected": "whenever you spend a Force Point to add to Survival, increase the Force Point die type by two steps (d6 to d10, d8 to d12)",
+      "foundryTestRequired": "Force Point spend on a Survival check in a live world shows the upgraded die"
+    },
+    {
+      "feat": "Nature Specialist",
+      "canonicalId": "f965ca153bb13aaf",
+      "test": "skill-force-point-die-upgrade.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "rules",
+      "selector": {
+        "id": "nature-specialist-force-point-die"
+      },
+      "contract": "skill.forcePointDie",
+      "consumer": "skill.forcePointDie",
+      "expected": "whenever you spend a Force Point to add to Knowledge (Life Sciences), increase the Force Point die type by two steps (d6 to d10, d8 to d12)",
+      "foundryTestRequired": "Force Point spend on a Knowledge (Life Sciences) check in a live world shows the upgraded die"
+    },
+    {
+      "feat": "Imperceptible Liar",
+      "canonicalId": "ec8b6bb889f65dea",
+      "test": "skill-force-point-die-upgrade.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "rules",
+      "selector": {
+        "id": "imperceptible-liar-force-point-die"
+      },
+      "contract": "skill.forcePointDie",
+      "consumer": "skill.forcePointDie",
+      "expected": "whenever you spend a Force Point to add to Deception, increase the Force Point die type by two steps (d6 to d10, d8 to d12)",
+      "foundryTestRequired": "Force Point spend on a Deception check in a live world shows the upgraded die"
+    },
+    {
+      "feat": "Force of Personality",
+      "canonicalId": "baff0da30d0bc8ee",
+      "test": "defense-best-ability-feats.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "defenseAbilityRules",
+      "selector": {
+        "defense": "will"
+      },
+      "contract": "defense.betterAbility",
+      "consumer": "defense.betterAbility",
+      "expected": "use the better of WIS or CHA modifier for Will Defense, once, for that defense only",
+      "foundryTestRequired": "sheet shows the defense using the higher ability in a live world"
+    },
+    {
+      "feat": "Predictive Defense",
+      "canonicalId": "25aaf859b6109c02",
+      "test": "defense-best-ability-feats.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "defenseAbilityRules",
+      "selector": {
+        "defense": "reflex"
+      },
+      "contract": "defense.betterAbility",
+      "consumer": "defense.betterAbility",
+      "expected": "use the better of DEX or INT modifier for Reflex Defense, once, for that defense only",
+      "foundryTestRequired": "sheet shows the defense using the higher ability in a live world"
+    },
+    {
+      "feat": "Resilient Strength",
+      "canonicalId": "a65c4d3ad1c3202f",
+      "test": "defense-best-ability-feats.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "defenseAbilityRules",
+      "selector": {
+        "defense": "fortitude"
+      },
+      "contract": "defense.betterAbility",
+      "consumer": "defense.betterAbility",
+      "expected": "use the better of CON or STR modifier for Fortitude Defense, once, for that defense only",
+      "foundryTestRequired": "sheet shows the defense using the higher ability in a live world"
+    },
+    {
+      "feat": "Armor Proficiency (Light)",
+      "canonicalId": "773ec00effc7e96f",
+      "test": "armor-proficiency-feats.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "grants",
+      "selector": {
+        "proficiencies": [
+          "light"
+        ],
+        "proficiencyType": "armor"
+      },
+      "contract": "proficiency.armor",
+      "consumer": "proficiency.armor",
+      "expected": "proficiency with light armor: no Armor Check Penalty on skill and attack rolls for armor it covers; lower categories do not cover higher ones",
+      "foundryTestRequired": "sheet comparison with and without the feat in a live world"
+    },
+    {
+      "feat": "Armor Proficiency (Medium)",
+      "canonicalId": "d445051370a88a7f",
+      "test": "armor-proficiency-feats.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "grants",
+      "selector": {
+        "proficiencies": [
+          "medium"
+        ],
+        "proficiencyType": "armor"
+      },
+      "contract": "proficiency.armor",
+      "consumer": "proficiency.armor",
+      "expected": "proficiency with medium armor: no Armor Check Penalty on skill and attack rolls for armor it covers; lower categories do not cover higher ones",
+      "foundryTestRequired": "sheet comparison with and without the feat in a live world"
+    },
+    {
+      "feat": "Armor Proficiency (Heavy)",
+      "canonicalId": "859d6b9f49118499",
+      "test": "armor-proficiency-feats.test.mjs",
+      "certifiedIn": "AMEND-01 (PREPARED, NOT APPLIED)",
+      "evidenceLevel": "OFFLINE_TESTED",
+      "carrier": "grants",
+      "selector": {
+        "proficiencies": [
+          "heavy"
+        ],
+        "proficiencyType": "armor"
+      },
+      "contract": "proficiency.armor",
+      "consumer": "proficiency.armor",
+      "expected": "proficiency with heavy armor: no Armor Check Penalty on skill and attack rolls for armor it covers; lower categories do not cover higher ones",
+      "foundryTestRequired": "sheet comparison with and without the feat in a live world"
+    }
+  ]
+}
