@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 58,
+    "ENGINE_CONTRACT_GAP": 59,
     "RULES_DECISION_REQUIRED": 28,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 136
+    "UNREVIEWED": 135
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 87,
+    "ENGINE_CONTRACT_GAP": 88,
     "RULES_DECISION_REQUIRED": 35,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 183
+    "UNREVIEWED": 182
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
-    "BLOCKED": 97,
-    "NOT_ASSESSED": 136
+    "BLOCKED": 98,
+    "NOT_ASSESSED": 135
    },
    "rulesCoverageComplete": 54,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 46,
-    "UNRESOLVED": 203,
-    "NOT_ASSESSED": 183
+    "UNRESOLVED": 204,
+    "NOT_ASSESSED": 182
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 220,
-   "unreviewedFeats": 133,
+   "reviewedFeats": 221,
+   "unreviewedFeats": 132,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -721,7 +721,8 @@
     "ECG-028",
     "ECG-029",
     "ECG-030",
-    "ECG-031"
+    "ECG-031",
+    "ECG-032"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -25774,28 +25775,36 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "attack-reroll",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": null,
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "attackRerolls",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Unknown Regions p.27 (certified record has no rules shape; printed text read from the corpus). The ATTACK_REROLL declaration is consumed by MetaResourceFeatResolver, but it models a SEPARATE Force Point spent at reroll time with no Force Point die. The printed rule rerolls when you use a Force Point on the attack, keeps the better result and applies the Force Point die to it. The Force Point die and spend belong to the protected attack roll flow (enhanced-rolls.js), so the correction needs an owner amendment (ECG-032). Runtime unchanged.",
+      "gaps": [
+       "ECG-032"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-032"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: protected-contract amendment for ECG-032 (attack-time Force Point reroll). Confirmed by code reading, not yet by a failing spec: the reroll button spends a separate Force Point, applies no Force Point die to the better result, and checks neither weapon proficiency nor droid status. Live Foundry: attack with a Force Point and compare the card with the printed rule.",
     "problems": []
    },
    "certification": {

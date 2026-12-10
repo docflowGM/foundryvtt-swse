@@ -1382,3 +1382,22 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Proposed amendment (not applied):** add `attack.multiAttackPackage` (carrier `combatActions`, ids `double-attack-full-attack` / `triple-attack-full-attack`)
   read from `actorEntitledToMultiAttackPackage` and `buildFullAttackSequence`, then declare both feats.
 - **Status:** ENGINE_CONTRACT_GAP (certification) plus two data corrections pending. Live Foundry still needs a real Double/Triple Full Attack.
+
+## ECG-032 — Instinctive Attack: the reroll is a separate Force Point spend with no Force Point die (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feat:** Instinctive Attack (Unknown Regions p.27). Printed: prerequisite "Proficient in weapon used, living character (not a droid)"; Benefit: "When you use a
+  Force Point when making an attack, you can reroll the attack and take the better result. Apply the results of the die from the Force Point to the better
+  result." The certified record has no rules shape (printed text read from `reference/sourcebooks/Unknown Regions_djvu.txt`, which the owner directive allows when
+  the record is incomplete).
+- **Current behavior (code reading, `meta-resource-feat-resolver.js` `getAttackRerollRules` / `resolveFullAttackRerollButton`, the single-attack equivalent):**
+  1. the feat adds a reroll option whose cost is `forcePoint`: the reroll spends a SEPARATE Force Point (`ActorEngine.spendForcePoints`) at button time, not the one
+     used on the attack;
+  2. the better of the two totals is kept, but no Force Point die is applied to it;
+  3. no weapon-proficiency check and no droid exclusion are applied when the option is offered (the rule carries no `requires...` fields).
+- **Why it is not fixed here:** the Force Point die and spend on an attack live in the protected attack roll flow (`scripts/combat/rolls/enhanced-rolls.js`). A correct
+  implementation offers the reroll only when the attack used a Force Point, spends nothing extra, rerolls the d20, keeps the better result and adds the existing
+  Force Point die once. That needs the protected flow to expose the Force Point attack state, so it requires an owner-approved amendment. No interpretation is
+  chosen here beyond the printed words.
+- **Proposed amendment (not applied):** expose "this attack used a Force Point" and its die on the attack result; let the reroll option consume that state; gate on
+  proficiency with the weapon used and exclude droids through the existing prerequisite authority. Add a failure-first spec in `tests/contract-gap-specs/` with the guard.
+- **Status:** ENGINE_CONTRACT_GAP (a real defect, not only certification). Live Foundry: attack with a Force Point and compare.
