@@ -16,18 +16,18 @@
     "both": 44,
     "byClassification": {
       "PENDING_REVIEW": 91,
-      "MISSING": 32,
+      "MISSING": 33,
       "NEEDS_CORRECTION": 41,
-      "PARTIAL": 66,
+      "PARTIAL": 65,
       "BLOCKED": 29,
       "VERIFIED": 28,
       "ADVISORY": 36
     },
     "combatByClassification": {
       "PENDING_REVIEW": 71,
-      "MISSING": 28,
+      "MISSING": 29,
       "NEEDS_CORRECTION": 41,
-      "PARTIAL": 45,
+      "PARTIAL": 44,
       "BLOCKED": 26,
       "VERIFIED": 21,
       "ADVISORY": 25
@@ -2539,22 +2539,24 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PARTIAL",
+      "classification": "MISSING",
       "review": {
         "reviewed": true,
         "family": "skill-rage",
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-025"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling."
+      "nextAction": "WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling."
     },
     {
       "canonicalId": "a945e2f5ffb5a7ed",

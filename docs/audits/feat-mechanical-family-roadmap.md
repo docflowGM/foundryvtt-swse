@@ -9,14 +9,14 @@ Scope: 323 feats, 443 reviewed or unreviewed effects. Execution modes: UNRESOLVE
 | Family | Feats | Effects | Automated | Declared | Manual | Unresolved | Unreviewed | Open gaps | Open rulings |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | F01 HP, bonus HP, temporary HP and healing | 8 | 8 | 3 | 0 | 0 | 5 | 1 | ECG-021, ECG-033 | AUD-RQ-FEA-016 |
-| F02 Resources: Force Points, Second Wind, Rage | 19 | 21 | 6 | 0 | 1 | 14 | 5 | ECG-006, ECG-014, ECG-027 | AUD-RQ-FEA-003, AUD-RQ-FEA-004, AUD-RQ-FEA-012 |
+| F02 Resources: Force Points, Second Wind, Rage | 19 | 21 | 6 | 0 | 1 | 14 | 4 | ECG-006, ECG-014, ECG-027 | AUD-RQ-FEA-003, AUD-RQ-FEA-004, AUD-RQ-FEA-012 |
 | F03 Grants: feat, proficiency, ability unlocks | 9 | 13 | 0 | 0 | 0 | 13 | 7 | ECG-029 | - |
 | F04 Prerequisites, training permissions, progression | 4 | 4 | 2 | 1 | 0 | 1 | 0 | ECG-014, ECG-016, ECG-018 | - |
 | F05 Skill bonuses, substitutions, special skill uses | 40 | 48 | 8 | 0 | 16 | 24 | 22 | - | AUD-RQ-FEA-003, AUD-RQ-FEA-013 |
 | F06 Skill rerolls, retries, outcome upgrades, team aid | 30 | 45 | 9 | 20 | 2 | 14 | 6 | ECG-010, ECG-011, ECG-032 | AUD-RQ-SKL-005 |
 | F07 Attack bonuses, penalties, conditional attack modifiers | 74 | 89 | 22 | 9 | 21 | 37 | 5 | ECG-001, ECG-002, ECG-004, ECG-005, ECG-014, ECG-015, ECG-016, ECG-018 | AUD-RQ-FEA-003, AUD-RQ-FEA-007 |
 | F08 Damage bonuses, extra dice, DR and damage thresholds | 21 | 34 | 8 | 1 | 8 | 17 | 8 | ECG-014, ECG-020, ECG-022 | AUD-RQ-FEA-003, AUD-RQ-FEA-011 |
-| F09 Defense bonuses and conditional defenses | 32 | 39 | 8 | 2 | 0 | 29 | 16 | ECG-003, ECG-014, ECG-016, ECG-017, ECG-025, ECG-028 | AUD-RQ-FEA-013 |
+| F09 Defense bonuses and conditional defenses | 32 | 39 | 8 | 2 | 0 | 29 | 15 | ECG-003, ECG-014, ECG-016, ECG-017, ECG-025, ECG-028 | AUD-RQ-FEA-013 |
 | F10 Combat actions, action economy, multi-attack | 41 | 49 | 0 | 0 | 7 | 42 | 31 | ECG-014, ECG-019, ECG-030, ECG-031 | - |
 | F11 Conditions, Condition Track and recovery | 13 | 13 | 0 | 0 | 0 | 13 | 5 | ECG-025 | AUD-RQ-FEA-015 |
 | F12 Reactions, triggers, attacks of opportunity, on-hit riders | 11 | 11 | 0 | 0 | 2 | 9 | 3 | ECG-014, ECG-020 | AUD-RQ-FEA-013 |

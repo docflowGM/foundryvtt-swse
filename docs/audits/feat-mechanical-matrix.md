@@ -20,16 +20,16 @@ Complete (rules coverage): **65** of 353.
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 36 |
 | PARTIAL | 66 |
-| BLOCKED | 101 |
-| NOT_ASSESSED | 121 |
+| BLOCKED | 102 |
+| NOT_ASSESSED | 120 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 37 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 59 |
-| UNRESOLVED | 210 |
-| NOT_ASSESSED | 163 |
+| UNRESOLVED | 212 |
+| NOT_ASSESSED | 161 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -72,6 +72,7 @@ Manual effects held back by a missing standard: 6.
 | Burst Fire | BLOCKED | PREREQUISITE_AND_ERRATA_SPECIAL_RESTORE | rules:ATTACK_OPTION:burstFire=UNRESOLVED |
 | Burst of Speed | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | movementRules=UNRESOLVED |
 | Careful Shot | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:carefulShot=AUTOMATED |
+| Channel Rage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.will=UNRESOLVED; rules:RAGE_ALTERNATE_MODE:-=UNRESOLVED |
 | Charging Fire | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:chargingFire=UNRESOLVED |
 | Cleave | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |
 | Collateral Damage | COMPLETE_MANUAL | CANONICAL_ERRATA_APPLIED | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |
@@ -287,25 +288,25 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 58 |
 | DATA_MIGRATION_REQUIRED | 4 |
-| ENGINE_CONTRACT_GAP | 61 |
+| ENGINE_CONTRACT_GAP | 62 |
 | RULES_DECISION_REQUIRED | 29 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
 | MANUAL_RESOLUTION | 43 |
-| UNREVIEWED | 121 |
+| UNREVIEWED | 120 |
 
 | Effect status | Effects |
 | --- | ---: |
 | CERTIFIED_OFFLINE | 35 |
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
-| DATA_MIGRATION_REQUIRED | 10 |
-| ENGINE_CONTRACT_GAP | 90 |
+| DATA_MIGRATION_REQUIRED | 11 |
+| ENGINE_CONTRACT_GAP | 91 |
 | RULES_DECISION_REQUIRED | 36 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
 | MANUAL_RESOLUTION | 65 |
-| UNREVIEWED | 163 |
+| UNREVIEWED | 161 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -339,7 +340,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Burst Fire | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:burstFire=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Burst of Speed | AUTOMATABLE_NOT_IMPLEMENTED | movement-action | movementRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | add a Burst of Speed action that spends the move action and applies -1 CT. |
 | Careful Shot | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:carefulShot=CERTIFIED_OFFLINE |  |  |  |
-| Channel Rage | UNREVIEWED | skill-rage | modifiers:defense.will=UNREVIEWED; rules:RAGE_ALTERNATE_MODE:-=UNREVIEWED |  |  | WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling. |
+| Channel Rage | ENGINE_CONTRACT_GAP | skill-rage | modifiers:defense.will=ENGINE_CONTRACT_GAP; rules:RAGE_ALTERNATE_MODE:-=DATA_MIGRATION_REQUIRED | ECG-025 |  | WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling. |
 | Charging Fire | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:chargingFire=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2. |
 | Cleave | MANUAL_RESOLUTION | rider-effect | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |  |  | none (manual). |
 | Collateral Damage | MANUAL_RESOLUTION | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |  |  | none (manual). |
