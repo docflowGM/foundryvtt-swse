@@ -2892,6 +2892,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-grants-carrier.test.mjs",
      "npc-v2-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -3051,10 +3052,10 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
      "galactic-profile-end-to-end.test.mjs",
-     "npc-pr1158-review-corrections.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "npc-pr1158-review-corrections.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3213,6 +3214,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
      "galactic-profile-end-to-end.test.mjs",
      "npc-v2-convergence.test.mjs"
@@ -15387,10 +15389,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-grants-carrier.test.mjs",
      "equipment-skill-hook-roll-regression.test.mjs",
      "talent-phase-3b-source-text-corrections.test.mjs",
-     "weapon-phase-5d-a-attack-consumption.test.mjs",
-     "weapon-phase-5d-f-multiattack-convergence.test.mjs"
+     "weapon-phase-5d-a-attack-consumption.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -53209,9 +53211,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "equipment-e4c1-wp5-c1-attack-gate-and-firestate.test.mjs",
-     "equipment-e4c1-wp5-c2-attack-integrity.test.mjs"
+     "equipment-e4c1-wp5-c1-attack-gate-and-firestate.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
