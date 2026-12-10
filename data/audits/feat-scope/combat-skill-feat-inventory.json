@@ -15,20 +15,20 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 94,
+      "PENDING_REVIEW": 91,
       "MISSING": 32,
-      "NEEDS_CORRECTION": 39,
+      "NEEDS_CORRECTION": 41,
       "PARTIAL": 66,
-      "BLOCKED": 28,
+      "BLOCKED": 29,
       "VERIFIED": 28,
       "ADVISORY": 36
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 74,
+      "PENDING_REVIEW": 71,
       "MISSING": 28,
-      "NEEDS_CORRECTION": 39,
+      "NEEDS_CORRECTION": 41,
       "PARTIAL": 45,
-      "BLOCKED": 25,
+      "BLOCKED": 26,
       "VERIFIED": 21,
       "ADVISORY": 25
     },
@@ -43,7 +43,7 @@
     },
     "pendingReviewProvisional": {
       "PARTIAL": 19,
-      "IMPLEMENTED_UNVERIFIED": 72,
+      "IMPLEMENTED_UNVERIFIED": 69,
       "ADVISORY": 3
     },
     "complete": 64,
@@ -75,7 +75,8 @@
       "ECG-029",
       "ECG-030",
       "ECG-031",
-      "ECG-032"
+      "ECG-032",
+      "ECG-033"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
@@ -85,6 +86,7 @@
       "AUD-RQ-FEA-013",
       "AUD-RQ-FEA-014",
       "AUD-RQ-FEA-015",
+      "AUD-RQ-FEA-016",
       "AUD-RQ-SKL-005"
     ]
   },
@@ -7185,23 +7187,26 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "bonus-hit-points",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
-        "rulesQuestions": [],
+        "gaps": [
+          "ECG-033"
+        ],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-016"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033); timing is AUD-RQ-FEA-016."
     },
     {
       "canonicalId": "e18eecc0f21a95f4",
@@ -13154,23 +13159,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "bonus-hit-points",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-033"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033)."
     },
     {
       "canonicalId": "05459ac4d439f229",
@@ -19375,23 +19381,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "bonus-hit-points",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-033"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033)."
     },
     {
       "canonicalId": "423c5fffe7abe449",

@@ -20,16 +20,16 @@ Complete (rules coverage): **65** of 353.
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 36 |
 | PARTIAL | 66 |
-| BLOCKED | 98 |
-| NOT_ASSESSED | 124 |
+| BLOCKED | 101 |
+| NOT_ASSESSED | 121 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 37 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 59 |
-| UNRESOLVED | 204 |
-| NOT_ASSESSED | 169 |
+| UNRESOLVED | 207 |
+| NOT_ASSESSED | 166 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -127,6 +127,7 @@ Manual effects held back by a missing standard: 6.
 | Forceful Blast | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION |
 | Forceful Recovery | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE=UNRESOLVED(accepted AUTOMATED) |
 | Forest Stalker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Fortifying Recovery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER=UNRESOLVED |
 | Friends in Low Places | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | commerceRules=MANUAL_RESOLUTION |
 | Galactic Alliance Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=UNRESOLVED(accepted AUTOMATED) |
 | Grazing Shot | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION |
@@ -188,6 +189,7 @@ Manual effects held back by a missing standard: 6.
 | Pincer | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | riderRules=UNRESOLVED |
 | Pinpoint Accuracy | COMPLETE_MANUAL | SOURCE_INTERNAL_CONFLICT | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION; hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock=MANUAL_RESOLUTION |
 | Pistoleer | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED; rules:ATTACK_OPTION:pistoleerHoldOut=UNRESOLVED(accepted DECLARED_CONTEXT); hook:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED |
+| Pitiless Warrior | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO=UNRESOLVED |
 | Point-Blank Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:attack.bonus=UNRESOLVED; modifiers:damage.ranged=AUTOMATED |
 | Poison Resistance | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | passiveStateRules=UNRESOLVED |
 | Power Attack | BLOCKED | DESCRIPTION_PARTIAL_MISSING_SPECIAL | rules:ATTACK_OPTION:powerAttack=UNRESOLVED |
@@ -259,6 +261,7 @@ Manual effects held back by a missing standard: 6.
 | Unstoppable Force | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Unwavering Focus | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | archived_reactionRules=MANUAL_RESOLUTION |
 | Unwavering Resolve | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
+| Vehicular Surge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=UNRESOLVED |
 | Veteran Spacer | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
 | Vitality Surge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=AUTOMATED |
 | Wary Defender | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
@@ -276,7 +279,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **232** of 353 (unreviewed 121); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -284,12 +287,12 @@ Reviewed feats: **232** of 353 (unreviewed 121); convergence effects: 474. Open 
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 58 |
 | DATA_MIGRATION_REQUIRED | 4 |
-| ENGINE_CONTRACT_GAP | 59 |
-| RULES_DECISION_REQUIRED | 28 |
+| ENGINE_CONTRACT_GAP | 61 |
+| RULES_DECISION_REQUIRED | 29 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
 | MANUAL_RESOLUTION | 43 |
-| UNREVIEWED | 124 |
+| UNREVIEWED | 121 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -297,12 +300,12 @@ Reviewed feats: **232** of 353 (unreviewed 121); convergence effects: 474. Open 
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 7 |
-| ENGINE_CONTRACT_GAP | 88 |
-| RULES_DECISION_REQUIRED | 35 |
+| ENGINE_CONTRACT_GAP | 90 |
+| RULES_DECISION_REQUIRED | 36 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
 | MANUAL_RESOLUTION | 65 |
-| UNREVIEWED | 169 |
+| UNREVIEWED | 166 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -393,6 +396,7 @@ Reviewed feats: **232** of 353 (unreviewed 121); convergence effects: 474. Open 
 | Forceful Blast | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:forcefulBlast=MANUAL_RESOLUTION; hook:GRENADE_DAMAGE_RIDER:forcefulBlast=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION for the movement; ECG-014 part F (clear instruction text). pack-vs-hook representation under AUD-RQ-FEA-003 reconciliation. PREREQUISITE_ERROR owned by the prerequisite census. |
 | Forceful Recovery | PARTIALLY_CERTIFIED | resource-second-wind | resourceRules.secondWind:REGAIN_FORCE_POWER_ON_USE=PARTIALLY_CERTIFIED |  |  | FOUNDRY_TEST: Force tab recovery after a Second Wind. |
 | Forest Stalker | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
+| Fortifying Recovery | RULES_DECISION_REQUIRED | bonus-hit-points | resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER=RULES_DECISION_REQUIRED | ECG-033 | AUD-RQ-FEA-016 | WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033); timing is AUD-RQ-FEA-016. |
 | Friends in Low Places | MANUAL_RESOLUTION | commerce | commerceRules=MANUAL_RESOLUTION |  |  | none (manual). |
 | Galactic Alliance Military Training | PARTIALLY_CERTIFIED | resource-damage | resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=PARTIALLY_CERTIFIED | ECG-022 |  | ECG-022 part A (general workstream). |
 | Grazing Shot | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION | ECG-014 |  | MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card. |
@@ -455,6 +459,7 @@ Reviewed feats: **232** of 353 (unreviewed 121); convergence effects: 474. Open 
 | Pincer | ENGINE_CONTRACT_GAP | grapple-rider | riderRules=ENGINE_CONTRACT_GAP | ECG-020 |  | general workstream: ECG-020 convergence; live Foundry test. |
 | Pinpoint Accuracy | MANUAL_RESOLUTION | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION; hook:AIMING_ACCURACY_DAMAGE_RIDER:pinpointAccuracyRecoverBlock=MANUAL_RESOLUTION |  | AUD-RQ-FEA-011 | Accepted MANUAL_RESOLUTION (AUD-RQ-FEA-011). Automation candidate: existing Recover-block path (see note). |
 | Pistoleer | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; rules:ATTACK_OPTION:pistoleerHoldOut=PARTIALLY_CERTIFIED; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B. FOUNDRY_TEST: live roll with the middleware. |
+| Pitiless Warrior | ENGINE_CONTRACT_GAP | bonus-hit-points | resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO=ENGINE_CONTRACT_GAP | ECG-033 |  | WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033). |
 | Point-Blank Shot | PARTIALLY_CERTIFIED | conditional-attack-damage-modifier | modifiers:attack.bonus=ENGINE_CONTRACT_GAP; modifiers:damage.ranged=CORRECTED_AND_TESTED | ECG-002 |  | general workstream: ECG-002 |
 | Poison Resistance | AUTOMATABLE_NOT_IMPLEMENTED | conditional-defense | passiveStateRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | poison authority: read the holder bonus and halve damage. |
 | Power Attack | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:powerAttack=ENGINE_CONTRACT_GAP | ECG-001 |  | general workstream: ECG-001 |
@@ -526,6 +531,7 @@ Reviewed feats: **232** of 353 (unreviewed 121); convergence effects: 474. Open 
 | Unstoppable Force | FOUNDRY_TEST_REQUIRED | conditional-defense | conditionalDefenseBonuses=FOUNDRY_TEST_REQUIRED |  |  | owner: Layer B contract for conditional Force defense bonuses, then live Foundry test. |
 | Unwavering Focus | MANUAL_RESOLUTION | species-feat-manual | archived_reactionRules=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Unwavering Resolve | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part B. |
+| Vehicular Surge | ENGINE_CONTRACT_GAP | bonus-hit-points | resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=ENGINE_CONTRACT_GAP | ECG-033 |  | WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033). |
 | Veteran Spacer | CORRECTED_AND_TESTED | skill | skillCheckBonuses=CORRECTED_AND_TESTED |  |  |  |
 | Vitality Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
 | Wary Defender | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
