@@ -7,13 +7,13 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 28, ADVISORY 36, PARTIAL 66, NEEDS_CORRECTION 39, MISSING 32, BLOCKED 28, PENDING_REVIEW 94.
-- Combat: VERIFIED 21, ADVISORY 25, PARTIAL 45, NEEDS_CORRECTION 39, MISSING 28, BLOCKED 25, PENDING_REVIEW 74.
+- In scope by classification: VERIFIED 28, ADVISORY 36, PARTIAL 66, NEEDS_CORRECTION 41, MISSING 32, BLOCKED 29, PENDING_REVIEW 91.
+- Combat: VERIFIED 21, ADVISORY 25, PARTIAL 45, NEEDS_CORRECTION 41, MISSING 28, BLOCKED 26, PENDING_REVIEW 71.
 - Skill: VERIFIED 8, ADVISORY 19, PARTIAL 27, NEEDS_CORRECTION 4, MISSING 6, BLOCKED 7, PENDING_REVIEW 39.
 - Complete (VERIFIED + ADVISORY): 64 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 19, IMPLEMENTED_UNVERIFIED 72, ADVISORY 3.
-- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005.
+- PENDING_REVIEW hints: PARTIAL 19, IMPLEMENTED_UNVERIFIED 69, ADVISORY 3.
+- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005.
 
 ## In-scope feats
 
@@ -173,6 +173,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Mechanical Martial Arts | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Melee Defense | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-016, ECG-017 |
 | Mighty Swing | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-handlers.js | - | ECG-004 |
+| Pitiless Warrior | combat | NEEDS_CORRECTION | bonus-hit-points | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | ECG-033 |
 | Power Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-001 |
 | Precise Shot | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-018 |
 | Predictive Defense | combat | NEEDS_CORRECTION | defense-best-ability | scripts/actors/derived/defense-calculator.js, collectDefenseAbilityRule | - | ECG-028 |
@@ -187,6 +188,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Staggering Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/feats/weapon-armor-rider-runtime-patches.js | - | ECG-014, AUD-RQ-FEA-006 |
 | Teräs Käsi Training | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Thick Skin | combat | NEEDS_CORRECTION | passive-defense-modifier | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | tests/feat-m1c-passive-defense-family.test.mjs | ECG-003 |
+| Vehicular Surge | combat | NEEDS_CORRECTION | bonus-hit-points | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | ECG-033 |
 | Weapon Focus | combat | NEEDS_CORRECTION | selected-choice-weapon-modifier | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | feat-m1c-weapon-focus.test.mjs | ECG-005 |
 | Acrobatic Strike | combat+skill | MISSING | rider-effect | - | - | - |
 | Assured Attack | combat | MISSING | damage-reroll | - | - | - |
@@ -230,6 +232,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Deadly Sniper | combat | BLOCKED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | AUD-RQ-FEA-003 |
 | Dreadful Rage | combat | BLOCKED | resource-rage | scripts/engine/species/rage-engine.js, getRageAttackDamageBonus | - | AUD-RQ-FEA-003 |
 | Flurry | combat | BLOCKED | attack-option | scripts/engine/combat/features/combat-feature-handlers.js, scripts/engine/feats/core-attack-option-action-economy.js | - | AUD-RQ-FEA-003 |
+| Fortifying Recovery | combat | BLOCKED | bonus-hit-points | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | ECG-033, AUD-RQ-FEA-016 |
 | Great Cleave | combat | BLOCKED | extra-attack | scripts/engine/feats/core-combat-reaction-runtime-patches.js, hasGreatCleave | - | AUD-RQ-FEA-003 |
 | Hobbling Strike | combat | BLOCKED | attack-option | scripts/engine/feats/weapon-armor-rider-runtime-patches.js, scripts/engine/combat/combat-option-resolver.js | - | AUD-RQ-FEA-003 |
 | Improved Charge | combat | BLOCKED | attack-option | scripts/engine/feats/core-attack-option-action-economy.js, scripts/engine/combat/combat-option-resolver.js | - | AUD-RQ-FEA-003 |
@@ -275,7 +278,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Feat of Strength | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Fleet-Footed | combat | PENDING_REVIEW (hint: PARTIAL) | - | - | - | - |
 | Force Sensitivity | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-roll-math.js, scripts/engine/combat/damage-item-dice-contributions.js | - | - |
-| Fortifying Recovery | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Frightening Cleave | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/feats/core-combat-reaction-runtime-patches.js, hasFrighteningCleave | - | - |
 | Gearhead | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Grab Back | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | - |
@@ -309,7 +311,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Multi-Grab | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | - |
 | Multi-Targeting | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/droid-combat-runtime-patches.js, getAimActionRiders | - | - |
 | Never Surrender | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Pitiless Warrior | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Quick Skill | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/skills/rules/take-x-rule.js, collectTakeXExceptions | - | - |
 | Rapid Assault | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/apps/combat-action-browser.js, scripts/core/swse-data.js | - | - |
 | Rapport | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -336,7 +337,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Turn and Burn | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/feats/droid-combat-runtime-patches.js | - | - |
 | Vehicle Systems Expertise | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Vehicular Combat | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/vehicles/utils/vehicle-calculations.js, scripts/engine/abilities/AbilityExecutionRouter.js | - | - |
-| Vehicular Surge | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Warrior Heritage | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | - | - |
 | Weapon Proficiency | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combined-feat-action-resolver.js | - | - |
 | Whirlwind Attack | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/feats/area-explosives-runtime-patches.js, getSpecialAreaAttackActions | - | - |

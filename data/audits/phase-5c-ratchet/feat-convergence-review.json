@@ -3819,6 +3819,53 @@
           "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       }
+    },
+    "08896a9f860ebca9": {
+      "name": "Pitiless Warrior",
+      "family": "bonus-hit-points",
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "effects": {
+        "resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-033"
+          ],
+          "rules": [],
+          "note": "Gain bonus Hit Points equal to 5 + one-half your level when you reduce a target to 0 HP. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
+        }
+      }
+    },
+    "28a02f0e5412dd53": {
+      "name": "Fortifying Recovery",
+      "family": "bonus-hit-points",
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033); timing is AUD-RQ-FEA-016.",
+      "effects": {
+        "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER": {
+          "status": "RULES_DECISION_REQUIRED",
+          "gaps": [
+            "ECG-033"
+          ],
+          "rules": [
+            "AUD-RQ-FEA-016"
+          ],
+          "note": "Gain bonus Hit Points equal to 2 x Constitution bonus (minimum 2) when taking the Recover action. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
+        }
+      }
+    },
+    "5e471161ad85b040": {
+      "name": "Vehicular Surge",
+      "family": "bonus-hit-points",
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "effects": {
+        "resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-033"
+          ],
+          "rules": [],
+          "note": "When a piloted Colossal-or-smaller vehicle is below half HP, once per day as a swift action give it bonus Hit Points equal to one-quarter of its maximum. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
+        }
+      }
     }
   }
 }

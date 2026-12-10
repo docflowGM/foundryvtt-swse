@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 59,
-    "RULES_DECISION_REQUIRED": 28,
+    "ENGINE_CONTRACT_GAP": 61,
+    "RULES_DECISION_REQUIRED": 29,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 43,
-    "UNREVIEWED": 124
+    "UNREVIEWED": 121
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 88,
-    "RULES_DECISION_REQUIRED": 35,
+    "ENGINE_CONTRACT_GAP": 90,
+    "RULES_DECISION_REQUIRED": 36,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 65,
-    "UNREVIEWED": 169
+    "UNREVIEWED": 166
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 36,
     "PARTIAL": 66,
-    "BLOCKED": 98,
-    "NOT_ASSESSED": 124
+    "BLOCKED": 101,
+    "NOT_ASSESSED": 121
    },
    "rulesCoverageComplete": 65,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 59,
-    "UNRESOLVED": 204,
-    "NOT_ASSESSED": 169
+    "UNRESOLVED": 207,
+    "NOT_ASSESSED": 166
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 232,
-   "unreviewedFeats": 121,
+   "reviewedFeats": 235,
+   "unreviewedFeats": 118,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -722,7 +722,8 @@
     "ECG-029",
     "ECG-030",
     "ECG-031",
-    "ECG-032"
+    "ECG-032",
+    "ECG-033"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -732,6 +733,7 @@
     "AUD-RQ-FEA-013",
     "AUD-RQ-FEA-014",
     "AUD-RQ-FEA-015",
+    "AUD-RQ-FEA-016",
     "AUD-RQ-SKL-005"
    ],
    "resolvedRulesQuestionsReferenced": [
@@ -19631,28 +19633,39 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "bonus-hit-points",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER",
-      "status": "UNREVIEWED",
-      "gaps": [],
-      "rules": [],
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Gain bonus Hit Points equal to 2 x Constitution bonus (minimum 2) when taking the Recover action. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "gaps": [
+       "ECG-033"
+      ],
+      "rules": [
+       "AUD-RQ-FEA-016"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-033"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-016"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033); timing is AUD-RQ-FEA-016.",
     "problems": []
    },
    "certification": {
@@ -35706,28 +35719,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "bonus-hit-points",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "Gain bonus Hit Points equal to 5 + one-half your level when you reduce a target to 0 HP. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "gaps": [
+       "ECG-033"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-033"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033).",
     "problems": []
    },
    "certification": {
@@ -52423,28 +52443,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "bonus-hit-points",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "When a piloted Colossal-or-smaller vehicle is below half HP, once per day as a swift action give it bonus Hit Points equal to one-quarter of its maximum. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "gaps": [
+       "ECG-033"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-033"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033).",
     "problems": []
    },
    "certification": {
