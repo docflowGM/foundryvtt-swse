@@ -20,16 +20,16 @@ Complete (rules coverage): **54** of 353.
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 25 |
 | PARTIAL | 66 |
-| BLOCKED | 93 |
-| NOT_ASSESSED | 140 |
+| BLOCKED | 94 |
+| NOT_ASSESSED | 139 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 37 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 46 |
-| UNRESOLVED | 199 |
-| NOT_ASSESSED | 187 |
+| UNRESOLVED | 200 |
+| NOT_ASSESSED | 186 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -208,6 +208,7 @@ Manual effects held back by a missing standard: 6.
 | Scavenger | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Scion of Dorin | BLOCKED | SUMMARY_ERROR_AND_DESCRIPTION_INCOMPLETE | modifiers:defense.fortitude=UNRESOLVED |
 | Separatist Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:separatistMilitaryTraining=UNRESOLVED(accepted AUTOMATED) |
+| Shake It Off | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=UNRESOLVED |
 | Sharp Senses | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=UNRESOLVED |
 | Silver Tongue | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Slammer | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:slammer=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=UNRESOLVED |
@@ -260,7 +261,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **216** of 353 (unreviewed 137); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **217** of 353 (unreviewed 136); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -269,11 +270,11 @@ Reviewed feats: **216** of 353 (unreviewed 137); convergence effects: 474. Open 
 | PARTIALLY_CERTIFIED | 58 |
 | DATA_MIGRATION_REQUIRED | 4 |
 | ENGINE_CONTRACT_GAP | 55 |
-| RULES_DECISION_REQUIRED | 27 |
+| RULES_DECISION_REQUIRED | 28 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
 | MANUAL_RESOLUTION | 32 |
-| UNREVIEWED | 140 |
+| UNREVIEWED | 139 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -282,11 +283,11 @@ Reviewed feats: **216** of 353 (unreviewed 137); convergence effects: 474. Open 
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 7 |
 | ENGINE_CONTRACT_GAP | 84 |
-| RULES_DECISION_REQUIRED | 34 |
+| RULES_DECISION_REQUIRED | 35 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
 | MANUAL_RESOLUTION | 52 |
-| UNREVIEWED | 187 |
+| UNREVIEWED | 186 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -459,6 +460,7 @@ Reviewed feats: **216** of 353 (unreviewed 137); convergence effects: 474. Open 
 | Scavenger | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (1 hour scavenging: Perception check x 30 credits of raw materials, applied only toward one object being built, one scavenge per object.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Scion of Dorin | ENGINE_CONTRACT_GAP | conditional-defense-state | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 |
 | Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE | ECG-018 |  |  |
+| Shake It Off | RULES_DECISION_REQUIRED | condition-track-actions | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-015 | owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat. |
 | Sharp Senses | ENGINE_CONTRACT_GAP | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=ENGINE_CONTRACT_GAP | ECG-027 |  | WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10). |
 | Silver Tongue | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Intimidate a creature or change its attitude as a standard action instead of a full-round action.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Slammer | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:slammer=PARTIALLY_CERTIFIED; hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=ENGINE_CONTRACT_GAP | ECG-014 |  | ECG-014 part E; declare the Crush Special. |

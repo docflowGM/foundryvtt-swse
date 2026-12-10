@@ -15,20 +15,20 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 110,
+      "PENDING_REVIEW": 109,
       "MISSING": 30,
       "NEEDS_CORRECTION": 37,
       "PARTIAL": 66,
-      "BLOCKED": 27,
+      "BLOCKED": 28,
       "VERIFIED": 28,
       "ADVISORY": 25
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 90,
+      "PENDING_REVIEW": 89,
       "MISSING": 26,
       "NEEDS_CORRECTION": 37,
       "PARTIAL": 45,
-      "BLOCKED": 24,
+      "BLOCKED": 25,
       "VERIFIED": 21,
       "ADVISORY": 14
     },
@@ -43,7 +43,7 @@
     },
     "pendingReviewProvisional": {
       "PARTIAL": 25,
-      "IMPLEMENTED_UNVERIFIED": 82,
+      "IMPLEMENTED_UNVERIFIED": 81,
       "ADVISORY": 3
     },
     "complete": 53,
@@ -81,6 +81,7 @@
       "AUD-RQ-FEA-012",
       "AUD-RQ-FEA-013",
       "AUD-RQ-FEA-014",
+      "AUD-RQ-FEA-015",
       "AUD-RQ-SKL-005"
     ]
   },
@@ -15801,23 +15802,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "BLOCKED",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "condition-track-actions",
+        "convergenceStatus": "RULES_DECISION_REQUIRED",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
         "gaps": [],
-        "rulesQuestions": [],
+        "rulesQuestions": [
+          "AUD-RQ-FEA-015"
+        ],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat."
     },
     {
       "canonicalId": "2357f4a68fe571fb",

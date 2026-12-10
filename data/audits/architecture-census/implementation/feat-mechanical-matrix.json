@@ -651,11 +651,11 @@
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
     "ENGINE_CONTRACT_GAP": 55,
-    "RULES_DECISION_REQUIRED": 27,
+    "RULES_DECISION_REQUIRED": 28,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 140
+    "UNREVIEWED": 139
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
@@ -663,27 +663,27 @@
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
     "ENGINE_CONTRACT_GAP": 84,
-    "RULES_DECISION_REQUIRED": 34,
+    "RULES_DECISION_REQUIRED": 35,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 187
+    "UNREVIEWED": 186
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
-    "BLOCKED": 93,
-    "NOT_ASSESSED": 140
+    "BLOCKED": 94,
+    "NOT_ASSESSED": 139
    },
    "rulesCoverageComplete": 54,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 46,
-    "UNRESOLVED": 199,
-    "NOT_ASSESSED": 187
+    "UNRESOLVED": 200,
+    "NOT_ASSESSED": 186
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 216,
-   "unreviewedFeats": 137,
+   "reviewedFeats": 217,
+   "unreviewedFeats": 136,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -728,6 +728,7 @@
     "AUD-RQ-FEA-012",
     "AUD-RQ-FEA-013",
     "AUD-RQ-FEA-014",
+    "AUD-RQ-FEA-015",
     "AUD-RQ-SKL-005"
    ],
    "resolvedRulesQuestionsReferenced": [
@@ -41822,28 +41823,35 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "condition-track-actions",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "Core Rulebook p.88: two swift actions instead of three for +1 condition-track step. The cost and the step run through ConditionTrackFeatActions.shakeItOff and ActorEngine.applyConditionShift (verified offline, no combat in the fixture). Whether the Recover action's persistent-condition prohibition and consecutive-round spending apply is a ruling (AUD-RQ-FEA-015); runtime unchanged until ruled.",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-FEA-015"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      }
     ],
     "gaps": [],
-    "rulesQuestions": [],
+    "rulesQuestions": [
+     "AUD-RQ-FEA-015"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat.",
     "problems": []
    },
    "certification": {
@@ -41862,7 +41870,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-tags-skill-completeness.test.mjs"
+     "feat-tags-skill-completeness.test.mjs",
+     "shake-it-off-condition-recovery.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
