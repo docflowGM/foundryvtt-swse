@@ -18631,7 +18631,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "defense-best-ability-feats.test.mjs"
+     "defense-best-ability-feats.test.mjs",
+     "feat-validator-amendment-01-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -22864,6 +22865,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-mechanical-matrix-current.test.mjs",
+     "feat-validator-amendment-01-contracts.test.mjs",
      "skill-engine-cutover-stage5-parity.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"
     ],
@@ -30107,6 +30109,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-validator-amendment-01-contracts.test.mjs",
      "skill-engine-cutover-stage5-parity.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"
     ],
@@ -33213,6 +33216,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-validator-amendment-01-contracts.test.mjs",
      "skill-engine-cutover-stage5-parity.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"
     ],
@@ -37000,7 +37004,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "defense-best-ability-feats.test.mjs"
+     "defense-best-ability-feats.test.mjs",
+     "feat-validator-amendment-01-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -39742,7 +39747,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "defense-best-ability-feats.test.mjs"
+     "defense-best-ability-feats.test.mjs",
+     "feat-validator-amendment-01-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -42126,6 +42132,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-validator-amendment-01-contracts.test.mjs",
      "skill-engine-cutover-stage5-parity.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"
     ],
