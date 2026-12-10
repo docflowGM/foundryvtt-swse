@@ -20,16 +20,16 @@ Complete (rules coverage): **54** of 353.
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 25 |
 | PARTIAL | 66 |
-| BLOCKED | 94 |
-| NOT_ASSESSED | 139 |
+| BLOCKED | 95 |
+| NOT_ASSESSED | 138 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 37 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 46 |
-| UNRESOLVED | 200 |
-| NOT_ASSESSED | 186 |
+| UNRESOLVED | 201 |
+| NOT_ASSESSED | 185 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -191,6 +191,7 @@ Manual effects held back by a missing standard: 6.
 | Prime Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:primeShot=UNRESOLVED(accepted AUTOMATED) |
 | Primitive Warrior | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:WEAPON_DAMAGE_DIE_STEP:-=AUTOMATED; conditionNotes=UNRESOLVED |
 | Quick Comeback | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | riderRules=UNRESOLVED |
+| Quick Draw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | actionRules=UNRESOLVED |
 | Rancor Crush | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | riderRules=UNRESOLVED |
 | Rapid Shot | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidShot=UNRESOLVED |
 | Rapid Strike | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidStrike=UNRESOLVED |
@@ -261,7 +262,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **217** of 353 (unreviewed 136); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **218** of 353 (unreviewed 135); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -269,12 +270,12 @@ Reviewed feats: **217** of 353 (unreviewed 136); convergence effects: 474. Open 
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 58 |
 | DATA_MIGRATION_REQUIRED | 4 |
-| ENGINE_CONTRACT_GAP | 55 |
+| ENGINE_CONTRACT_GAP | 56 |
 | RULES_DECISION_REQUIRED | 28 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
 | MANUAL_RESOLUTION | 32 |
-| UNREVIEWED | 139 |
+| UNREVIEWED | 138 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -282,12 +283,12 @@ Reviewed feats: **217** of 353 (unreviewed 136); convergence effects: 474. Open 
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 7 |
-| ENGINE_CONTRACT_GAP | 84 |
+| ENGINE_CONTRACT_GAP | 85 |
 | RULES_DECISION_REQUIRED | 35 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
 | MANUAL_RESOLUTION | 52 |
-| UNREVIEWED | 186 |
+| UNREVIEWED | 185 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -443,6 +444,7 @@ Reviewed feats: **217** of 353 (unreviewed 136); convergence effects: 474. Open 
 | Prime Shot | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:primeShot=CORRECTED_AND_TESTED | ECG-018 |  |  |
 | Primitive Warrior | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_STEP:-=CERTIFIED_OFFLINE; conditionNotes=FOUNDRY_TEST_REQUIRED |  |  | Canonical accuracy: DESCRIPTION_INCOMPLETE_SUMMARY_ONLY (source text). Live Foundry roll. |
 | Quick Comeback | RULES_DECISION_REQUIRED | species-feat | riderRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
+| Quick Draw | ENGINE_CONTRACT_GAP | action-speed | actionRules=ENGINE_CONTRACT_GAP | ECG-030 |  | WS1-A11: works offline (tests/quick-draw-shipped-record.test.mjs plus the coordinator tests); certification needs an action-speed contract type in the protected feat-contract validator (ECG-030, owner amendment). Live Foundry: add the feat to an actor, draw and holster in combat, confirm a swift action is spent. |
 | Rancor Crush | ENGINE_CONTRACT_GAP | grapple-rider | riderRules=ENGINE_CONTRACT_GAP | ECG-020 |  | general workstream: ECG-020 convergence; live Foundry test. |
 | Rapid Shot | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidShot=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |

@@ -1353,3 +1353,17 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Proposed amendment (not applied):** add `proficiency.armor` (carrier `proficiencyGrants`, type `ARMOR_PROFICIENCY`, field `armorCategory`) read from
   `collectActorArmorProficiencies`, then append three declarations citing this test.
 - **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs a sheet comparison with and without the feat.
+
+## ECG-030 — Quick Draw: the live carrier is a createItem normalizer, and there is no action-speed contract type (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feat:** Quick Draw (Core Rulebook p.87): draw or holster a weapon as a swift action instead of a move action.
+- **Evidence (offline, `tests/quick-draw-shipped-record.test.mjs`):** the shipped record changes no cost by itself (its `actionRules` DRAW_OR_HOLSTER_AS_SWIFT
+  has no reader). The registered `createItem` hook (`attack-options-feat-normalization-hooks.js`) writes one `ACTION_SPEED_MUTATION` rule once, and the real
+  `resolveActionCost` then prices draw and holster as swift (base move). Coordinator pricing is covered by `weapon-readiness-production-path` and
+  `equipment-e4c1-wp4/wp5`.
+- **Why not complete:** (1) the executable registry has no contract type for action-speed mutations in the protected feat-contract validator; (2) the
+  certifiable carrier would be the pack declaration, which today is inert while a runtime hook supplies the real rule. Aligning them (declare the real rule in
+  the pack and retire the hook) is a canonical-data change that should follow the amendment, with parity tests.
+- **Proposed amendment (not applied):** add `action.speedMutation` (carrier `attackOptionRules`, type `ACTION_SPEED_MUTATION`, fields `actionId`,
+  `baseActionCost`, `mutatedActionCost`) read from `resolveActionCost`, then declare Quick Draw.
+- **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs a real draw in combat.
