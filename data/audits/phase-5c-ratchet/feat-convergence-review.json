@@ -3538,6 +3538,20 @@
           "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
         }
       }
+    },
+    "3036290329d5b3e6": {
+      "name": "Shake It Off",
+      "family": "condition-track-actions",
+      "nextAction": "owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat.",
+      "effects": {
+        "resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-015"
+          ],
+          "note": "Core Rulebook p.88: two swift actions instead of three for +1 condition-track step. The cost and the step run through ConditionTrackFeatActions.shakeItOff and ActorEngine.applyConditionShift (verified offline, no combat in the fixture). Whether the Recover action's persistent-condition prohibition and consecutive-round spending apply is a ruling (AUD-RQ-FEA-015); runtime unchanged until ruled."
+        }
+      }
     }
   }
 }
