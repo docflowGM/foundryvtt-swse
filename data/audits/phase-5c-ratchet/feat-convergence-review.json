@@ -3370,7 +3370,20 @@
     "14f0d916e9228368": {
       "name": "Channel Rage",
       "family": "skill-rage",
-      "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling."
+      "nextAction": "WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling.",
+      "effects": {
+        "rules:RAGE_ALTERNATE_MODE:-": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "The RAGE_ALTERNATE_MODE rule is read by no runtime code: activation is gated by the Channel Rage feat name and mode 'channelRage' in RageEngine.startRage (tested), and the +5 is the separate defense.will modifier. The declaration is an inert duplicate representation; not removed here (portable-declaration pass)."
+        },
+        "modifiers:defense.will": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "The +5 Will Defense modifier (ACTOR_FLAG rageChannelActive, PASSIVE/MODIFIER) is applied once to DefenseCalculator and tested (tests/channel-rage-will-defense.test.mjs), but the feat-contract validator's modifiers.defenseState contract accepts neither a `conditions` field nor the MODIFIER subtype, so it cannot be certified without the protected conditional-defense amendment."
+        }
+      }
     },
     "6ba02f4dd4c3bfe5": {
       "name": "Elder's Knowledge",

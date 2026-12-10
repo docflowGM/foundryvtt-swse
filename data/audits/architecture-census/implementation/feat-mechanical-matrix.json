@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 61,
+    "ENGINE_CONTRACT_GAP": 62,
     "RULES_DECISION_REQUIRED": 29,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 43,
-    "UNREVIEWED": 121
+    "UNREVIEWED": 120
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
-    "DATA_MIGRATION_REQUIRED": 10,
-    "ENGINE_CONTRACT_GAP": 90,
+    "DATA_MIGRATION_REQUIRED": 11,
+    "ENGINE_CONTRACT_GAP": 91,
     "RULES_DECISION_REQUIRED": 36,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 65,
-    "UNREVIEWED": 163
+    "UNREVIEWED": 161
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 36,
     "PARTIAL": 66,
-    "BLOCKED": 101,
-    "NOT_ASSESSED": 121
+    "BLOCKED": 102,
+    "NOT_ASSESSED": 120
    },
    "rulesCoverageComplete": 65,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 59,
-    "UNRESOLVED": 210,
-    "NOT_ASSESSED": 163
+    "UNRESOLVED": 212,
+    "NOT_ASSESSED": 161
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -7005,37 +7005,47 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
+    "status": "ENGINE_CONTRACT_GAP",
     "reviewed": true,
     "family": "skill-rage",
-    "rulesCoverage": "NOT_ASSESSED",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "modifiers:defense.will",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The +5 Will Defense modifier (ACTOR_FLAG rageChannelActive, PASSIVE/MODIFIER) is applied once to DefenseCalculator and tested (tests/channel-rage-will-defense.test.mjs), but the feat-contract validator's modifiers.defenseState contract accepts neither a `conditions` field nor the MODIFIER subtype, so it cannot be certified without the protected conditional-defense amendment.",
+      "gaps": [
+       "ECG-025"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
       "key": "rules:RAGE_ALTERNATE_MODE:-",
-      "status": "UNREVIEWED",
+      "status": "DATA_MIGRATION_REQUIRED",
+      "evidence": null,
+      "note": "The RAGE_ALTERNATE_MODE rule is read by no runtime code: activation is gated by the Channel Rage feat name and mode 'channelRage' in RageEngine.startRage (tested), and the +5 is the separate defense.will modifier. The declaration is an inert duplicate representation; not removed here (portable-declaration pass).",
       "gaps": [],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "DATA_MIGRATION_REQUIRED"
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-025"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "WS1-A6 (2026-12-09): the +5 Will Defense now reaches DefenseCalculator through the shared passive-modifier path (modifier on defense.will, ACTOR_FLAG rageChannelActive, subType MODIFIER; tests/channel-rage-will-defense.test.mjs); the unused RageEngine.getChannelRageDefenseModifiers helper is retired. Remaining before certification: the RAGE_ALTERNATE_MODE activation (RageEngine.startRage('channelRage') spends the Rage use and sets the flag) has no offline test, and the once-per-day/encounter-end expiry is tracked by RageEngine flags; Foundry: confirm the Will Defense on the sheet while channeling.",
+    "nextAction": "WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling.",
     "problems": []
    },
    "certification": {

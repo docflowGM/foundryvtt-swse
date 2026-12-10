@@ -7,9 +7,9 @@
     "effects": 443,
     "byClassification": {
       "PENDING_REVIEW": 91,
-      "MISSING": 32,
+      "MISSING": 33,
       "NEEDS_CORRECTION": 41,
-      "PARTIAL": 66,
+      "PARTIAL": 65,
       "BLOCKED": 29,
       "VERIFIED": 28,
       "ADVISORY": 36
@@ -75,7 +75,7 @@
         "AUD-RQ-FEA-004",
         "AUD-RQ-FEA-012"
       ],
-      "unreviewedEffects": 5,
+      "unreviewedEffects": 4,
       "effectsWithConsumer": 12,
       "topCarriers": [
         [
@@ -364,7 +364,7 @@
       "openRulesQuestions": [
         "AUD-RQ-FEA-013"
       ],
-      "unreviewedEffects": 16,
+      "unreviewedEffects": 15,
       "effectsWithConsumer": 23,
       "topCarriers": [
         [
@@ -1035,12 +1035,12 @@
       "ruleType": "RAGE_ALTERNATE_MODE",
       "family": "F02",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PARTIAL",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "DATA_MIGRATION_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": "canonical data correction",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -8937,16 +8937,18 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PARTIAL",
-      "effectStatus": "UNREVIEWED",
+      "featClassification": "MISSING",
+      "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js"
       ],
       "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
+      "missing": "engine contract / consumer or certification contract type",
+      "gaps": [
+        "ECG-025"
+      ],
       "rulesQuestions": [],
       "requiredTests": [
         "canonical identity/provenance stability",
