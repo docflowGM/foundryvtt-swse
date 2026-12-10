@@ -15,35 +15,35 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 113,
+      "PENDING_REVIEW": 110,
       "MISSING": 30,
-      "NEEDS_CORRECTION": 34,
+      "NEEDS_CORRECTION": 37,
       "PARTIAL": 66,
       "BLOCKED": 27,
       "VERIFIED": 28,
       "ADVISORY": 25
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 93,
+      "PENDING_REVIEW": 90,
       "MISSING": 26,
-      "NEEDS_CORRECTION": 34,
+      "NEEDS_CORRECTION": 37,
       "PARTIAL": 45,
       "BLOCKED": 24,
       "VERIFIED": 21,
       "ADVISORY": 14
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 49,
+      "PENDING_REVIEW": 46,
       "MISSING": 6,
       "PARTIAL": 27,
+      "NEEDS_CORRECTION": 4,
       "ADVISORY": 12,
       "BLOCKED": 7,
-      "VERIFIED": 8,
-      "NEEDS_CORRECTION": 1
+      "VERIFIED": 8
     },
     "pendingReviewProvisional": {
       "PARTIAL": 25,
-      "IMPLEMENTED_UNVERIFIED": 85,
+      "IMPLEMENTED_UNVERIFIED": 82,
       "ADVISORY": 3
     },
     "complete": 53,
@@ -71,7 +71,8 @@
       "ECG-025",
       "ECG-026",
       "ECG-027",
-      "ECG-028"
+      "ECG-028",
+      "ECG-029"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
@@ -882,23 +883,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "armor-proficiency",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-029"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet."
     },
     {
       "canonicalId": "773ec00effc7e96f",
@@ -950,23 +952,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "armor-proficiency",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-029"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet."
     },
     {
       "canonicalId": "d445051370a88a7f",
@@ -1018,23 +1021,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "armor-proficiency",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-029"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet."
     },
     {
       "canonicalId": "fb64065b4a779cd8",

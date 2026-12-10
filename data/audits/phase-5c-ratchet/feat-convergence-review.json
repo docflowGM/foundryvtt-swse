@@ -3493,6 +3493,51 @@
           "note": "DefenseCalculator uses the better of the two printed ability modifiers once for the named defense (verified offline). ECG-028 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for it."
         }
       }
+    },
+    "859d6b9f49118499": {
+      "name": "Armor Proficiency (Heavy)",
+      "family": "armor-proficiency",
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
+      "effects": {
+        "proficiencyGrants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-029"
+          ],
+          "adjudication": "AUTO",
+          "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
+        }
+      }
+    },
+    "773ec00effc7e96f": {
+      "name": "Armor Proficiency (Light)",
+      "family": "armor-proficiency",
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
+      "effects": {
+        "proficiencyGrants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-029"
+          ],
+          "adjudication": "AUTO",
+          "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
+        }
+      }
+    },
+    "d445051370a88a7f": {
+      "name": "Armor Proficiency (Medium)",
+      "family": "armor-proficiency",
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
+      "effects": {
+        "proficiencyGrants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-029"
+          ],
+          "adjudication": "AUTO",
+          "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants."
+        }
+      }
     }
   }
 }

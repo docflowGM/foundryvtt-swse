@@ -1341,3 +1341,15 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Not verified offline:** the generic choice UI must store the selected option as an object carrying `decrease` and `increase` in `system.selectedChoice`
   (`FeatChoiceResolver.buildChoicePatch` writes that path). If it stores only the option's value string, the target would not resolve. Live Foundry must
   confirm the stored shape and the sheet totals. The feat stays pending review until then.
+
+## ECG-029 — Armor proficiency grants have no certifiable contract type (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feats:** Armor Proficiency (Light), (Medium), (Heavy) — `proficiencyGrants` carrier (type `ARMOR_PROFICIENCY`).
+- **Evidence (offline, `tests/armor-proficiency-feats.test.mjs`):** the real pack records, run through the UNLOCK grant ledger and the real
+  `resolveArmorUsageEffects` / `DerivedCalculator` / `DefenseCalculator`, give: no Armor Check Penalty on skill checks or attack rolls for armor of the
+  granted category (listed penalty applies once without the feat); a lower category does not cover a higher one; the armor's Fortitude equipment bonus
+  counts only for a proficient wearer.
+- **Why not complete:** the executable registry has no contract type for proficiency grants in the protected feat-contract validator.
+- **Proposed amendment (not applied):** add `proficiency.armor` (carrier `proficiencyGrants`, type `ARMOR_PROFICIENCY`, field `armorCategory`) read from
+  `collectActorArmorProficiencies`, then append three declarations citing this test.
+- **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs a sheet comparison with and without the feat.
