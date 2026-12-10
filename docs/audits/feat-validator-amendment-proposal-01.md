@@ -17,9 +17,19 @@ feat's complete applicable rule, based on the current convergence review.
 | A1 | `skill.forcePointDie` (`rules` / `SKILL_FORCE_POINT_DIE_UPGRADE`; fields `skillKeys`, `dieUpgradeSteps`, `requiresContext`) — ECG-027 | Sharp Senses, Master Tracker, Nature Specialist, Imperceptible Liar | `SkillFeatResolver.getForcePointDieUpgrade` → RollCore → `ForcePointsService.upgradeDieSize` | `tests/skill-force-point-die-upgrade.test.mjs` | Yes, if no other effect is open on each feat (to be confirmed per feat when declared) |
 | A2 | `defense.betterAbility` (`defenseAbilityRules` / `USE_BETTER_ABILITY`; fields `defense`, `abilities`) — ECG-028 | Force of Personality, Predictive Defense, Resilient Strength | `DefenseCalculator` via `collectDefenseAbilityRule` | `tests/defense-best-ability-feats.test.mjs` | Yes, same condition |
 | A3 | `proficiency.armor` (`proficiencyGrants` / `ARMOR_PROFICIENCY`; field `armorCategory`) — ECG-029 | Armor Proficiency (Light), (Medium), (Heavy) | `collectActorArmorProficiencies`, `resolveArmorUsageEffects`, `DefenseCalculator` | `tests/armor-proficiency-feats.test.mjs` | Yes, same condition |
-| A4 | `skill.aidAnotherBonus` (declared `aidedByAlly` input; +2, or +4 for four feats) — ECG-011 skill part | Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists (skill bonus only) | `SkillFeatResolver.buildAidAnotherBonuses` | `tests/skill-team-aid-another.test.mjs` | **Not alone.** The movement clauses (Section D, item 4) and, for some, other effects are still open |
+| A4 | `skill.aidAnotherBonus` (declared `aidedByAlly` input; +2, or +4 for these four feats) — ECG-011 skill part | Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists (Aid Another +4 skill bonus only) | `SkillFeatResolver.buildAidAnotherBonuses` | `tests/skill-team-aid-another.test.mjs` | **Not alone.** Their only open effect is `teamworkRules` (ECG-011), but three things must hold first: the contract type, a player-facing `aidedByAlly` input on the roll prompt (interface need, not built), and the multiple-aider stacking ruling AUD-RQ-SKL-004. These four feats have **no** movement clauses |
 | A5 | `skill.take10Exception` (Take 10 permission exception) | Quick Skill (Take 10 when rushed) | `SkillEnforcementEngine` permission gate | Quick Skill test from the skill-use batch | Partly: its once-per-encounter and half-time Take 20 clauses are table-resolved and need their five-standards record |
-| A6 | Forward supersession of certified scope text (as `P5C-RATCHET-AMEND-02` did) | Flawless Pilot, Forest Stalker, Hunter's Instincts, Perfect Intuition, Perfect Swimmer | `SkillFeatResolver.getRerollOutcomeUpgradeSource`, `SpeciesRerollHandler.offerReroll` | `tests/species-reroll-outcome-upgrade.test.mjs` | Yes, once the stale "not upgraded yet" scope text is superseded without erasing it |
+| A6 | *Moved to Section A-gov below: a governance mechanism, not a mechanical contract type* | | | | |
+
+## Section A-gov — Append-only supersession mechanism (separate governance review)
+
+| Item | Detail |
+|---|---|
+| Mechanism | A forward amendment lets a later entry supersede certified scope text without erasing it, as `P5C-RATCHET-AMEND-02` did for other data |
+| Feats affected | Flawless Pilot, Forest Stalker, Hunter's Instincts, Perfect Intuition, Perfect Swimmer |
+| Real consumer / tests | `SkillFeatResolver.getRerollOutcomeUpgradeSource`, `SpeciesRerollHandler.offerReroll`; `tests/species-reroll-outcome-upgrade.test.mjs` |
+| Why separate | It changes how append-only certification history is amended, which is an audit-trail decision independent of any mechanical contract type |
+| Completes feats? | Yes for these five once the stale "not upgraded yet" scope text is superseded and the history is preserved |
 
 ## Section B — Data or registration correction required before certification
 
@@ -56,5 +66,19 @@ Talent implementation (not started, per owner direction). Channel Rage: its Will
 ## What approval would change
 
 - Approving Section A (A1–A3, A6 and the Take 10/Aid Another types) is the batch with the largest potential count change. Candidate feats: A1 4, A2 3,
-  A3 3, A6 5, plus the partial effects of A4/A5. Actual completions are recalculated from evidence after each declaration is appended, not assumed.
+  A3 3, A-gov 5, and A4/A5 only after their conditions above are met. Actual completions are recalculated from evidence after each declaration is appended, not assumed.
 - Section B is data work that follows the owner's go-ahead on the data change; Section C and D change no count until separately approved.
+
+## Approval matrix
+
+| Protected change | Affected feats | Expected completion impact | Regression requirements |
+|---|---|---|---|
+| A1 `skill.forcePointDie` type | Sharp Senses, Master Tracker, Nature Specialist, Imperceptible Liar | Up to 4, per-feat check of other open effects | protected-contract check, feat-contract validator, `skill-force-point-die-upgrade` test, rolling suite |
+| A2 `defense.betterAbility` type | Force of Personality, Predictive Defense, Resilient Strength | Up to 3 | same, plus `defense-best-ability-feats` test |
+| A3 `proficiency.armor` type | Armor Proficiency (Light/Medium/Heavy) | Up to 3 | same, plus `armor-proficiency-feats` test |
+| A4 Aid Another type (+ input, AUD-RQ-SKL-004) | Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists | 0 until the input exists and the stacking ruling is made | `skill-team-aid-another` test, ruling record |
+| A5 Take 10 exception type | Quick Skill | 0 until its table-resolved clauses are certified | Skill enforcement tests |
+| A-gov supersession mechanism | Five keep-better reroll feats | Up to 5 | audit-trail check that original entries are preserved; `species-reroll-outcome-upgrade` test |
+| B (data, no protected change) | Quick Draw, Double Attack, Triple Attack | 0 until their contract types (action speed, multi-attack) are approved | parity tests, `build-canonical-feats --check` |
+| C (held) | Instinctive Attack, conditional-defense family, Medical Team, Extra Second Wind | none until separately approved | per-change failure-first tests plus full rolling suite |
+| D (deferred) | rulings and movement-clause designation | none | owner ruling recorded in the register |
