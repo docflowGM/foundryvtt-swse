@@ -92,6 +92,23 @@ export async function loadContracts() {
     'skill.rerollUpgrade': { carrier: 'skillRerollOutcomeUpgrades', fields: [...new Set([...fieldsOf(skillSrc, ['_ruleMatchesSkill']), 'outcome'])].sort() },
     'skill.teamBonus': { carrier: 'rules', ruleType: 'TEAM_FEAT_SKILL_BONUS', fields: [...new Set(['type', ...fieldsOf(skillSrc, ['_ruleMatchesSkill', 'collectTeamFeatSkillRules', 'teamFeatCountKeys', 'buildTeamFeatBonuses'])])].filter((f) => !['sourceId', 'sourceName'].includes(f)).sort() }
   };
+  // AMENDMENT 01 (A1, owner-authorized 2026-12-10): Force Point die upgrade. Read by SkillFeatResolver.getForcePointDieUpgrade, which the protected
+  // skill roll (scripts/rolls/skills.js) calls to step up the Force Point die on a skill check. Field read-set parsed from the reader methods.
+  if (!rollSrc.includes('SkillFeatResolver.getForcePointDieUpgrade(')) throw new Error('scripts/rolls/skills.js no longer calls SkillFeatResolver.getForcePointDieUpgrade (skill.forcePointDie contract source moved?)');
+  if (!/compactKey\(rule\?\.type\) !== 'skillforcepointdieupgrade'/.test(functionBody(skillSrc, 'getForcePointDieUpgrade', 'static ') ?? '')) throw new Error('getForcePointDieUpgrade no longer selects SKILL_FORCE_POINT_DIE_UPGRADE');
+  skillContracts['skill.forcePointDie'] = { carrier: 'rules', ruleType: 'SKILL_FORCE_POINT_DIE_UPGRADE', fields: [...new Set(['type', 'requiresContext', 'context', ...fieldsOf(skillSrc, ['getForcePointDieUpgrade', '_ruleMatchesSkill', '_ruleContextGatesMatch'])])].filter((f) => !['sourceId', 'sourceName'].includes(f)).sort() };
+  // AMENDMENT 01 (A2, owner-authorized 2026-12-10): better-of-abilities defense. The LIVE reader is DefenseCalculator._getDefenseSourceProfile
+  // (abilityMeta.defenseAbilityRules -> profile.defenseAbilityRules), consumed by _resolveDefenseAbilityFromProfile in calculate() for each of
+  // the three defenses. (The module-level collectDefenseAbilityRule/resolveDefenseAbility pair has no caller and is deliberately NOT used as the source.)
+  const defenseSrc = read('scripts/actors/derived/defense-calculator.js');
+  const profileBody = functionBody(defenseSrc, '_getDefenseSourceProfile', 'static ');
+  const ruleStart = profileBody?.indexOf('const abilityRules = item?.system?.abilityMeta?.defenseAbilityRules;') ?? -1;
+  if (ruleStart < 0) throw new Error('_getDefenseSourceProfile no longer reads abilityMeta.defenseAbilityRules (defense.betterAbility contract source moved?)');
+  const ruleRegion = profileBody.slice(ruleStart, profileBody.indexOf("executionModel === 'PASSIVE'", ruleStart));
+  if (!/toUpperCase\(\) !== 'USE_BETTER_ABILITY'/.test(ruleRegion)) throw new Error('_getDefenseSourceProfile no longer selects USE_BETTER_ABILITY');
+  const calcBody = functionBody(defenseSrc, 'calculate', 'static async ') ?? functionBody(defenseSrc, 'calculate', 'static ') ?? '';
+  for (const d of ['reflex', 'fortitude', 'will']) if (!new RegExp(`_resolveDefenseAbilityFromProfile\\(actor, '${d}'`).test(calcBody)) throw new Error(`DefenseCalculator.calculate no longer resolves ${d} through _resolveDefenseAbilityFromProfile`);
+  const defenseContracts = { 'defense.betterAbility': { carrier: 'defenseAbilityRules', ruleType: 'USE_BETTER_ABILITY', defenses: ['fortitude', 'reflex', 'will'], fields: [...new Set(['type', ...[...ruleRegion.matchAll(/\brule\??\.(\w+)/g)].map((m) => m[1])])].sort() } };
   if (!/static getSkillCheckBonuses[\s\S]*?this\.buildTeamFeatBonuses\(/.test(skillSrc)) throw new Error('getSkillCheckBonuses no longer appends buildTeamFeatBonuses (skill.teamBonus contract source moved?)');
   if (!/rule\?\.type !== 'TEAM_FEAT_SKILL_BONUS'/.test(functionBody(skillSrc, 'collectTeamFeatSkillRules', 'static ') ?? '')) throw new Error('collectTeamFeatSkillRules no longer selects TEAM_FEAT_SKILL_BONUS');
   // Weapon rules (abilityMeta.rules typed weapon rules): CombatOptionResolver.collectWeaponRuleModifiers switches on rule.type; each case
@@ -128,6 +145,7 @@ export async function loadContracts() {
     rageFields,
     resourceReadSets,
     skillContracts,
+    defenseContracts,
     weaponRuleTypes,
     weaponRuleNumeric: WEAPON_RULE_NUMERIC,
     consumers: {
@@ -135,6 +153,8 @@ export async function loadContracts() {
       'skill.reroll': 'scripts/rolls/skills.js buildRerollChatOptions <- SkillFeatResolver.getSkillRerollOptions (abilityMeta.skillRerolls)',
       'skill.rerollUpgrade': 'SkillFeatResolver.getSkillRerollOptions outcome upgrade (abilityMeta.skillRerollOutcomeUpgrades; never grants a reroll)',
       'skill.teamBonus': 'scripts/rolls/skills.js featSkillBonuses <- SkillFeatResolver.getSkillCheckBonuses -> buildTeamFeatBonuses (abilityMeta.rules TEAM_FEAT_SKILL_BONUS; ally count player-declared via the roll prompt)',
+      'skill.forcePointDie': 'scripts/rolls/skills.js <- SkillFeatResolver.getForcePointDieUpgrade (abilityMeta.rules SKILL_FORCE_POINT_DIE_UPGRADE; steps the Force Point die on the matching skill check)',
+      'defense.betterAbility': 'DefenseCalculator.calculate -> _resolveDefenseAbilityFromProfile <- _getDefenseSourceProfile (abilityMeta.defenseAbilityRules USE_BETTER_ABILITY; the better named ability modifier, used once)',
       'resource.forcePointMax': 'ForcePointsService.getMax + calculateMaxForcePointsForBuildPlan <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointMaxBonus (one contribution per non-repeatable feat identity)',
       'resource.forcePointDie': 'ForcePointsService.getDieSize/getScalingDice <- MetaResourceFeatResolver/ForcePointFeatRules.getForcePointDieSize',
       'resource.secondWind': 'SecondWindRules.calculateMaxUses/canUseSecondWind (damage-condition-orchestration apply/reset, progression mannequin) <- MetaResourceFeatResolver.getSecondWindRules',
@@ -253,6 +273,20 @@ export function validateDeclaration(C, contract, decl) {
       for (const f of ['baseValue', 'perMatchingAllyWithinRange', 'maxValue', 'rangeSquares']) if (!isNum(decl[f])) problems.push(`team rule field "${f}" must be a finite number`);
       if (!C.modifierTypes.includes(decl.bonusType)) problems.push(`bonusType "${decl.bonusType}" is not a ModifierType`);
     }
+    if (contract === 'skill.forcePointDie') {
+      if (decl.type !== sc.ruleType) problems.push(`rule.type "${decl.type}" is not ${sc.ruleType}`);
+      if (!isNum(decl.dieUpgradeSteps) || decl.dieUpgradeSteps <= 0) problems.push('dieUpgradeSteps must be a finite positive number');
+      if (!(Array.isArray(decl.skillKeys) ? decl.skillKeys.length > 0 && decl.skillKeys.every((k) => typeof k === 'string' && k) : typeof decl.skillKeys === 'string' && decl.skillKeys)) problems.push('skillKeys must name the skill(s) the upgrade applies to (a missing scope would upgrade every skill)');
+    }
+  } else if (contract.startsWith('defense.')) {
+    const dc = C.defenseContracts[contract];
+    if (!dc) return [`unknown defense contract "${contract}"`];
+    const allowed = new Set([...dc.fields, ...DISPLAY_FIELDS]);
+    for (const k of Object.keys(decl)) if (!allowed.has(k)) problems.push(`unsupported executable field "${k}" (not read by DefenseCalculator._getDefenseSourceProfile)`);
+    if (decl.type !== dc.ruleType) problems.push(`rule.type "${decl.type}" is not ${dc.ruleType}`);
+    if (!dc.defenses.includes(String(decl.defense ?? '').toLowerCase())) problems.push(`defense "${decl.defense}" is not one DefenseCalculator resolves (${dc.defenses.join('/')})`);
+    const abil = Array.isArray(decl.abilities) ? decl.abilities.map((a) => String(a ?? '').toLowerCase().slice(0, 3)) : [];
+    if (abil.length < 2 || abil.some((a) => !ABILITY_KEYS.includes(a))) problems.push('abilities must name at least two ability keys (the better modifier is used)');
   } else if (contract.startsWith('resource.')) {
     const rs = C.resourceReadSets[contract];
     if (!rs) return [`unknown resource contract "${contract}"`];
@@ -307,6 +341,7 @@ export function checkRegistry(C, registry, pack, canonical) {
     const sub = record.system?.subType; const model = record.system?.executionModel;
     if (entry.consumer === 'modifiers.engine' && !(model === 'PASSIVE' && sub === 'MODIFIER')) failures.push(`${label}: modifiers.engine requires PASSIVE/MODIFIER (record is ${model}/${sub})`);
     if (entry.consumer.startsWith('skill.') && (entry.contract !== entry.consumer || entry.carrier !== C.skillContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.skillContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
+    if (entry.consumer.startsWith('defense.') && (entry.contract !== entry.consumer || entry.carrier !== C.defenseContracts[entry.consumer]?.carrier)) failures.push(`${label}: ${entry.consumer} reads abilityMeta.${C.defenseContracts[entry.consumer]?.carrier} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer.startsWith('resource.') && (entry.contract !== entry.consumer || entry.carrier !== `resourceRules.${C.resourceReadSets[entry.consumer]?.key}`)) failures.push(`${label}: ${entry.consumer} reads resourceRules.${C.resourceReadSets[entry.consumer]?.key} under contract ${entry.consumer} (entry has ${entry.carrier} / ${entry.contract})`);
     if (entry.consumer === 'modifiers.defenseState' && !(model === 'PASSIVE' && sub === 'STATE' && [].concat(matches[0].target).every((t) => String(t).startsWith('defense')))) failures.push(`${label}: modifiers.defenseState requires PASSIVE/STATE and a defense target (record is ${model}/${sub})`);
   }
