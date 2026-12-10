@@ -7,13 +7,13 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 28, ADVISORY 25, PARTIAL 66, NEEDS_CORRECTION 34, MISSING 30, BLOCKED 27, PENDING_REVIEW 113.
-- Combat: VERIFIED 21, ADVISORY 14, PARTIAL 45, NEEDS_CORRECTION 34, MISSING 26, BLOCKED 24, PENDING_REVIEW 93.
-- Skill: VERIFIED 8, ADVISORY 12, PARTIAL 27, NEEDS_CORRECTION 1, MISSING 6, BLOCKED 7, PENDING_REVIEW 49.
+- In scope by classification: VERIFIED 28, ADVISORY 25, PARTIAL 66, NEEDS_CORRECTION 37, MISSING 30, BLOCKED 27, PENDING_REVIEW 110.
+- Combat: VERIFIED 21, ADVISORY 14, PARTIAL 45, NEEDS_CORRECTION 37, MISSING 26, BLOCKED 24, PENDING_REVIEW 90.
+- Skill: VERIFIED 8, ADVISORY 12, PARTIAL 27, NEEDS_CORRECTION 4, MISSING 6, BLOCKED 7, PENDING_REVIEW 46.
 - Complete (VERIFIED + ADVISORY): 53 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 25, IMPLEMENTED_UNVERIFIED 85, ADVISORY 3.
-- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
+- PENDING_REVIEW hints: PARTIAL 25, IMPLEMENTED_UNVERIFIED 82, ADVISORY 3.
+- Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-SKL-005.
 
 ## In-scope feats
 
@@ -139,6 +139,9 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Wrruushi Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2c-attack-option-fields.test.mjs | ECG-014 |
 | Zero Range | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-004 |
 | Advantageous Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/damage-timing-rider-adapter.js, scripts/engine/feats/combat-feat-damage-rule-resolver.js | - | ECG-007 |
+| Armor Proficiency (Heavy) | combat+skill | NEEDS_CORRECTION | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | ECG-029 |
+| Armor Proficiency (Light) | combat+skill | NEEDS_CORRECTION | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | ECG-029 |
+| Armor Proficiency (Medium) | combat+skill | NEEDS_CORRECTION | armor-proficiency | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | ECG-029 |
 | Bantha Rush | combat | NEEDS_CORRECTION | rider-effect | scripts/engine/feats/core-attack-option-action-economy.js, scripts/engine/combat/combat-option-resolver.js | - | - |
 | Blaster Barrage | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Burst Fire | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/combat/rolls/attacks.js, scripts/combat/rolls/enhanced-rolls.js | - | ECG-004 |
@@ -235,9 +238,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Acrobatic Dodge | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Advantageous Cover | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/damage-packet-builder.js | - | - |
 | Ample Foraging | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js | - | - |
-| Armor Proficiency (Heavy) | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | - |
-| Armor Proficiency (Light) | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | - |
-| Armor Proficiency (Medium) | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/unlock/unlock-adapter.js, _normalizeUnlockAbility | - | - |
 | Bad Feeling | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Bothan Will | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | - | - |
 | Brilliant Defense | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |

@@ -650,40 +650,40 @@
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
-    "ENGINE_CONTRACT_GAP": 52,
+    "ENGINE_CONTRACT_GAP": 55,
     "RULES_DECISION_REQUIRED": 27,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
     "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 143
+    "UNREVIEWED": 140
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 7,
-    "ENGINE_CONTRACT_GAP": 81,
+    "ENGINE_CONTRACT_GAP": 84,
     "RULES_DECISION_REQUIRED": 34,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
     "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 190
+    "UNREVIEWED": 187
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
     "COMPLETE_MANUAL": 25,
     "PARTIAL": 66,
-    "BLOCKED": 90,
-    "NOT_ASSESSED": 143
+    "BLOCKED": 93,
+    "NOT_ASSESSED": 140
    },
    "rulesCoverageComplete": 54,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 46,
-    "UNRESOLVED": 196,
-    "NOT_ASSESSED": 190
+    "UNRESOLVED": 199,
+    "NOT_ASSESSED": 187
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 213,
-   "unreviewedFeats": 140,
+   "reviewedFeats": 216,
+   "unreviewedFeats": 137,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -718,7 +718,8 @@
     "ECG-025",
     "ECG-026",
     "ECG-027",
-    "ECG-028"
+    "ECG-028",
+    "ECG-029"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -2840,21 +2841,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "armor-proficiency",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "proficiencyGrants",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants.",
+      "gaps": [
+       "ECG-029"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -2867,10 +2874,12 @@
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-029"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
     "problems": []
    },
    "certification": {
@@ -2890,6 +2899,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-feats.test.mjs",
      "npc-v2-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -2999,21 +3009,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "armor-proficiency",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "proficiencyGrants",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants.",
+      "gaps": [
+       "ECG-029"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -3026,10 +3042,12 @@
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-029"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
     "problems": []
    },
    "certification": {
@@ -3049,10 +3067,10 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-feats.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
      "galactic-profile-end-to-end.test.mjs",
-     "npc-pr1158-review-corrections.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "npc-pr1158-review-corrections.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3161,21 +3179,27 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "ENGINE_CONTRACT_GAP",
+    "reviewed": true,
+    "family": "armor-proficiency",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "proficiencyGrants",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "The proficiency check (armor-data-resolver) feeds ACP removal for skills and attacks and the Fortitude equipment bonus gate (verified offline). ECG-029 stays registered only for CERTIFICATION: the protected feat-contract validator has no contract type for proficiency grants.",
+      "gaps": [
+       "ECG-029"
+      ],
       "rules": [],
+      "adjudication": "AUTO",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      },
      {
@@ -3188,10 +3212,12 @@
       }
      }
     ],
-    "gaps": [],
+    "gaps": [
+     "ECG-029"
+    ],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
     "problems": []
    },
    "certification": {
@@ -3211,6 +3237,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-feats.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
      "galactic-profile-end-to-end.test.mjs",
      "npc-v2-convergence.test.mjs"
