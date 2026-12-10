@@ -3552,6 +3552,21 @@
           "note": "Core Rulebook p.88: two swift actions instead of three for +1 condition-track step. The cost and the step run through ConditionTrackFeatActions.shakeItOff and ActorEngine.applyConditionShift (verified offline, no combat in the fixture). Whether the Recover action's persistent-condition prohibition and consecutive-round spending apply is a ruling (AUD-RQ-FEA-015); runtime unchanged until ruled."
         }
       }
+    },
+    "44705a692e2f01a6": {
+      "name": "Quick Draw",
+      "family": "action-speed",
+      "nextAction": "WS1-A11: works offline (tests/quick-draw-shipped-record.test.mjs plus the coordinator tests); certification needs an action-speed contract type in the protected feat-contract validator (ECG-030, owner amendment). Live Foundry: add the feat to an actor, draw and holster in combat, confirm a swift action is spent.",
+      "effects": {
+        "actionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-030"
+          ],
+          "adjudication": "AUTO",
+          "note": "Core Rulebook p.87. The pack actionRules DRAW_OR_HOLSTER_AS_SWIFT declaration is read by no code; the live rule is the ACTION_SPEED_MUTATION that the registered createItem hook writes (attack-options-feat-normalization-hooks.js) and resolveActionCost / EquipmentStateCoordinator price as swift (verified offline from the shipped record). ECG-030 stays registered only for CERTIFICATION: the protected validator has no action-speed contract type, and the inert pack declaration is not the carrier that runs."
+        }
+      }
     }
   }
 }

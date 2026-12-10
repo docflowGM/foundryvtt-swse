@@ -15,18 +15,18 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 109,
+      "PENDING_REVIEW": 108,
       "MISSING": 30,
-      "NEEDS_CORRECTION": 37,
+      "NEEDS_CORRECTION": 38,
       "PARTIAL": 66,
       "BLOCKED": 28,
       "VERIFIED": 28,
       "ADVISORY": 25
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 89,
+      "PENDING_REVIEW": 88,
       "MISSING": 26,
-      "NEEDS_CORRECTION": 37,
+      "NEEDS_CORRECTION": 38,
       "PARTIAL": 45,
       "BLOCKED": 25,
       "VERIFIED": 21,
@@ -43,7 +43,7 @@
     },
     "pendingReviewProvisional": {
       "PARTIAL": 25,
-      "IMPLEMENTED_UNVERIFIED": 81,
+      "IMPLEMENTED_UNVERIFIED": 80,
       "ADVISORY": 3
     },
     "complete": 53,
@@ -72,7 +72,8 @@
       "ECG-026",
       "ECG-027",
       "ECG-028",
-      "ECG-029"
+      "ECG-029",
+      "ECG-030"
     ],
     "openRulesQuestions": [
       "AUD-RQ-FEA-004",
@@ -13928,23 +13929,24 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "NEEDS_CORRECTION",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "action-speed",
+        "convergenceStatus": "ENGINE_CONTRACT_GAP",
+        "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
       "openItems": {
-        "gaps": [],
+        "gaps": [
+          "ECG-030"
+        ],
         "rulesQuestions": [],
         "featOpenItems": [],
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A11: works offline (tests/quick-draw-shipped-record.test.mjs plus the coordinator tests); certification needs an action-speed contract type in the protected feat-contract validator (ECG-030, owner amendment). Live Foundry: add the feat to an actor, draw and holster in combat, confirm a swift action is spent."
     },
     {
       "canonicalId": "95020f2ce5ad0e88",
