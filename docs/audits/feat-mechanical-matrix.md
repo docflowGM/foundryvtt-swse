@@ -12,24 +12,24 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **54** of 353.
+Complete (rules coverage): **57** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
 | COMPLETE_AUTO | 24 |
 | COMPLETE_HYBRID | 5 |
-| COMPLETE_MANUAL | 25 |
+| COMPLETE_MANUAL | 28 |
 | PARTIAL | 66 |
 | BLOCKED | 98 |
-| NOT_ASSESSED | 135 |
+| NOT_ASSESSED | 132 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 37 |
 | DECLARED_CONTEXT | 5 |
-| MANUAL_RESOLUTION | 46 |
+| MANUAL_RESOLUTION | 50 |
 | UNRESOLVED | 204 |
-| NOT_ASSESSED | 182 |
+| NOT_ASSESSED | 178 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -213,6 +213,7 @@ Manual effects held back by a missing standard: 6.
 | Separatist Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:separatistMilitaryTraining=UNRESOLVED(accepted AUTOMATED) |
 | Shake It Off | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=UNRESOLVED |
 | Sharp Senses | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=UNRESOLVED |
+| Shrewd Bargainer | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | socialRules=MANUAL_RESOLUTION |
 | Silver Tongue | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Slammer | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:slammer=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=UNRESOLVED |
 | Slicer Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
@@ -228,6 +229,7 @@ Manual effects held back by a missing standard: 6.
 | Strafe | BLOCKED | SOURCE_INTERNAL_CONFLICT_AND_SUMMARY_ERROR | rules:ATTACK_OPTION:strafe=UNRESOLVED; hook:AUTOFIRE_SHAPE_MUTATION:strafe=UNRESOLVED |
 | Strong in the Force | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.forcePoints:DIE_SIZE=UNRESOLVED(accepted AUTOMATED) |
 | Surgical Expertise | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
+| Survivor of Ryloth | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillUseSubstitutions=MANUAL_RESOLUTION; skillUseEffects=MANUAL_RESOLUTION |
 | Swarm | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:swarm=AUTOMATED |
 | Tae-Jitsu Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:taeJitsuCritical=UNRESOLVED(accepted AUTOMATED) |
 | Targeted Area | BLOCKED | none | rules:ATTACK_OPTION:targetedArea=UNRESOLVED; hook:ATTACK_OPTION:targetedArea=UNRESOLVED |
@@ -247,6 +249,7 @@ Manual effects held back by a missing standard: 6.
 | Unified Squadron | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=DECLARED_CONTEXT+manual remainder; teamworkRules=MANUAL_RESOLUTION |
 | Unstoppable Combatant | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=AUTOMATED |
 | Unstoppable Force | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
+| Unwavering Focus | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | archived_reactionRules=MANUAL_RESOLUTION |
 | Unwavering Resolve | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Veteran Spacer | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
 | Vitality Surge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=AUTOMATED |
@@ -265,7 +268,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **224** of 353 (unreviewed 129); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-027, ECG-028, ECG-029, ECG-030, ECG-031, ECG-032. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -277,8 +280,8 @@ Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open 
 | RULES_DECISION_REQUIRED | 28 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
 | FOUNDRY_TEST_REQUIRED | 1 |
-| MANUAL_RESOLUTION | 32 |
-| UNREVIEWED | 135 |
+| MANUAL_RESOLUTION | 35 |
+| UNREVIEWED | 132 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -290,8 +293,8 @@ Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open 
 | RULES_DECISION_REQUIRED | 35 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 10 |
 | FOUNDRY_TEST_REQUIRED | 4 |
-| MANUAL_RESOLUTION | 52 |
-| UNREVIEWED | 182 |
+| MANUAL_RESOLUTION | 56 |
+| UNREVIEWED | 178 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -469,6 +472,7 @@ Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open 
 | Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | Shake It Off | RULES_DECISION_REQUIRED | condition-track-actions | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-015 | owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat. |
 | Sharp Senses | ENGINE_CONTRACT_GAP | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=ENGINE_CONTRACT_GAP | ECG-027 |  | WS1-A6: implemented and tested offline (tests/skill-force-point-die-upgrade.test.mjs); certification needs a new `skill.forcePointDie` contract type in the protected feat-contract validator (ECG-027, owner amendment). Live Foundry: spend a Force Point on the skill check and confirm the die is one size class up (d6 to d10). |
+| Shrewd Bargainer | MANUAL_RESOLUTION | species-feat-manual | socialRules=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Silver Tongue | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Intimidate a creature or change its attitude as a standard action instead of a full-round action.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Slammer | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:slammer=PARTIALLY_CERTIFIED; hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=ENGINE_CONTRACT_GAP | ECG-014 |  | ECG-014 part E; declare the Crush Special. |
 | Slicer Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:slicer-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-011 |  | ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
@@ -484,6 +488,7 @@ Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open 
 | Strafe | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:strafe=MANUAL_RESOLUTION; hook:AUTOFIRE_SHAPE_MUTATION:strafe=MANUAL_RESOLUTION |  |  | Accepted MANUAL_RESOLUTION (hybrid policy, area geometry); the source-conflict status is owned by the source census. |
 | Strong in the Force | PARTIALLY_CERTIFIED | resource-force-points | resourceRules.forcePoints:DIE_SIZE=PARTIALLY_CERTIFIED |  |  | audit Force Point spend consumers for the attack/skill/ability context before adding a die-size gate |
 | Surgical Expertise | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Surgery takes 10 minutes instead of 1 hour.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
+| Survivor of Ryloth | MANUAL_RESOLUTION | species-feat-manual | skillUseSubstitutions=MANUAL_RESOLUTION; skillUseEffects=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Swarm | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:swarm=CORRECTED_AND_TESTED |  |  |  |
 | Tae-Jitsu Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:taeJitsuCritical=PARTIALLY_CERTIFIED |  |  | primary-adversary Dodge designation is a manual target effect (batch 2b) |
 | Targeted Area | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:targetedArea=RULES_DECISION_REQUIRED; hook:ATTACK_OPTION:targetedArea=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
@@ -503,6 +508,7 @@ Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open 
 | Unified Squadron | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Unstoppable Combatant | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
 | Unstoppable Force | FOUNDRY_TEST_REQUIRED | conditional-defense | conditionalDefenseBonuses=FOUNDRY_TEST_REQUIRED |  |  | owner: Layer B contract for conditional Force defense bonuses, then live Foundry test. |
+| Unwavering Focus | MANUAL_RESOLUTION | species-feat-manual | archived_reactionRules=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Unwavering Resolve | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part B. |
 | Veteran Spacer | CORRECTED_AND_TESTED | skill | skillCheckBonuses=CORRECTED_AND_TESTED |  |  |  |
 | Vitality Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
@@ -526,7 +532,7 @@ Reviewed feats: **221** of 353 (unreviewed 132); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 109 |
 
-Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 217 are named by any test).
+Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 220 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 

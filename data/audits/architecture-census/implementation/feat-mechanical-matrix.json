@@ -654,8 +654,8 @@
     "RULES_DECISION_REQUIRED": 28,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 32,
-    "UNREVIEWED": 135
+    "MANUAL_RESOLUTION": 35,
+    "UNREVIEWED": 132
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
@@ -666,24 +666,24 @@
     "RULES_DECISION_REQUIRED": 35,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
-    "MANUAL_RESOLUTION": 52,
-    "UNREVIEWED": 182
+    "MANUAL_RESOLUTION": 56,
+    "UNREVIEWED": 178
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 25,
+    "COMPLETE_MANUAL": 28,
     "PARTIAL": 66,
     "BLOCKED": 98,
-    "NOT_ASSESSED": 135
+    "NOT_ASSESSED": 132
    },
-   "rulesCoverageComplete": 54,
+   "rulesCoverageComplete": 57,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 46,
+    "MANUAL_RESOLUTION": 50,
     "UNRESOLVED": 204,
-    "NOT_ASSESSED": 182
+    "NOT_ASSESSED": 178
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 221,
-   "unreviewedFeats": 132,
+   "reviewedFeats": 224,
+   "unreviewedFeats": 129,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -786,7 +786,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 217
+   "featsWithATestNamingThem": 220
   },
   "paritySplit": {
    "equivalent": 12,
@@ -42349,28 +42349,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "species-feat-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "socialRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Whenever you make a Persuasion check against a target's Will Defense, the target does not receive the benefit of insight or morale bonuses to its Will Defense.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player (or GM) compares the Persuasion check with the target's Will Defense computed without its insight and morale bonuses; the Skill Engine rolls the check as usual.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -42398,7 +42402,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "rec-species-manual-resolution-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -47403,37 +47409,45 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "species-feat-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseSubstitutions",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Once per hour in extreme heat or cold the character makes a Survival check; the character and up to 10 allies use its result in place of their Fortitude Defenses against the environment's hourly attack roll.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The GM runs the hourly environmental attack; the player makes one Survival check per hour through the Skill Engine and the table applies the result to the character and up to 10 allies. The once-per-hour limit is tracked at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      },
      {
       "key": "skillUseEffects",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Once per hour in extreme heat or cold the character makes a Survival check; the character and up to 10 allies use its result in place of their Fortitude Defenses against the environment's hourly attack roll.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The GM runs the hourly environmental attack; the player makes one Survival check per hour through the Skill Engine and the table applies the result to the character and up to 10 allies. The once-per-hour limit is tracked at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -47470,7 +47484,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "rec-species-manual-resolution-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -51748,28 +51764,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "species-feat-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "archived_reactionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "When a mind-affecting effect targets the character with a skill check against Will Defense, the player may, as a reaction, impose a -2 penalty on that skill check.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares the reaction and the -2 is applied to the other creature's skill check at the table; the reaction is tracked in the normal action economy.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -51797,7 +51817,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "rec-species-manual-resolution-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
