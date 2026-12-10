@@ -3597,6 +3597,21 @@
           "note": "The pack combatActions card is a manual action note shown by the combat action browser; the executing authority is buildFullAttackSequence (extra attack, -5 per package, scoped to the chosen weapon group, Triple requires Double for the same group, repeatable per group), verified offline from the shipped record. ECG-031 stays registered only for CERTIFICATION: the protected validator has no multi-attack contract type. The card's combatActionCardNotes text is stale (says sequencing is not automated) and should be corrected in the canonical record (not done here)."
         }
       }
+    },
+    "70f27646ad28816a": {
+      "name": "Instinctive Attack",
+      "family": "attack-reroll",
+      "nextAction": "owner: protected-contract amendment for ECG-032 (attack-time Force Point reroll). Confirmed by code reading, not yet by a failing spec: the reroll button spends a separate Force Point, applies no Force Point die to the better result, and checks neither weapon proficiency nor droid status. Live Foundry: attack with a Force Point and compare the card with the printed rule.",
+      "effects": {
+        "attackRerolls": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-032"
+          ],
+          "adjudication": "AUTO",
+          "note": "Unknown Regions p.27 (certified record has no rules shape; printed text read from the corpus). The ATTACK_REROLL declaration is consumed by MetaResourceFeatResolver, but it models a SEPARATE Force Point spent at reroll time with no Force Point die. The printed rule rerolls when you use a Force Point on the attack, keeps the better result and applies the Force Point die to it. The Force Point die and spend belong to the protected attack roll flow (enhanced-rolls.js), so the correction needs an owner amendment (ECG-032). Runtime unchanged."
+        }
+      }
     }
   }
 }
