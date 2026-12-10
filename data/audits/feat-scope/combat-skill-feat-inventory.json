@@ -15,38 +15,38 @@
     "skill": 110,
     "both": 44,
     "byClassification": {
-      "PENDING_REVIEW": 102,
+      "PENDING_REVIEW": 94,
       "MISSING": 32,
       "NEEDS_CORRECTION": 39,
       "PARTIAL": 66,
       "BLOCKED": 28,
       "VERIFIED": 28,
-      "ADVISORY": 28
+      "ADVISORY": 36
     },
     "combatByClassification": {
-      "PENDING_REVIEW": 82,
+      "PENDING_REVIEW": 74,
       "MISSING": 28,
       "NEEDS_CORRECTION": 39,
       "PARTIAL": 45,
       "BLOCKED": 25,
       "VERIFIED": 21,
-      "ADVISORY": 17
+      "ADVISORY": 25
     },
     "skillByClassification": {
-      "PENDING_REVIEW": 43,
+      "PENDING_REVIEW": 39,
       "MISSING": 6,
       "PARTIAL": 27,
       "NEEDS_CORRECTION": 4,
-      "ADVISORY": 15,
+      "ADVISORY": 19,
       "BLOCKED": 7,
       "VERIFIED": 8
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 20,
-      "IMPLEMENTED_UNVERIFIED": 79,
+      "PARTIAL": 19,
+      "IMPLEMENTED_UNVERIFIED": 72,
       "ADVISORY": 3
     },
-    "complete": 56,
+    "complete": 64,
     "withoutCertifiedRuleShape": 21,
     "liveFoundryValidated": 0,
     "openGaps": [
@@ -1607,13 +1607,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -1623,7 +1622,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "982b00394a73719e",
@@ -4212,13 +4211,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -4228,7 +4226,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "8baf83743668f63a",
@@ -4670,13 +4668,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -4686,7 +4683,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "2866d953b4b6245d",
@@ -5515,13 +5512,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -5531,7 +5527,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "f362e5a4ad0a98bd",
@@ -11894,13 +11890,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -11910,7 +11905,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "0e9aa3d941f4eb80",
@@ -12438,13 +12433,12 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -12454,7 +12448,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "4595bed5d4117164",
@@ -14183,13 +14177,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -14199,7 +14192,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "94b8751efb03536a",
@@ -17073,13 +17066,12 @@
         "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "classification": "ADVISORY",
       "review": {
-        "reviewed": false,
-        "family": null,
-        "convergenceStatus": "UNREVIEWED",
-        "rulesCoverage": "NOT_ASSESSED",
+        "reviewed": true,
+        "family": "combat-reaction-manual",
+        "convergenceStatus": "MANUAL_RESOLUTION",
+        "rulesCoverage": "COMPLETE_MANUAL",
         "verification": "UNVERIFIED"
       },
       "openItems": {
@@ -17089,7 +17081,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine"
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "836f80dd762cf155",

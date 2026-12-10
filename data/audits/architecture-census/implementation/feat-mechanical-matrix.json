@@ -654,8 +654,8 @@
     "RULES_DECISION_REQUIRED": 28,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
     "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 35,
-    "UNREVIEWED": 132
+    "MANUAL_RESOLUTION": 43,
+    "UNREVIEWED": 124
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 35,
@@ -666,24 +666,24 @@
     "RULES_DECISION_REQUIRED": 35,
     "AUTOMATABLE_NOT_IMPLEMENTED": 10,
     "FOUNDRY_TEST_REQUIRED": 4,
-    "MANUAL_RESOLUTION": 56,
-    "UNREVIEWED": 178
+    "MANUAL_RESOLUTION": 65,
+    "UNREVIEWED": 169
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 24,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 28,
+    "COMPLETE_MANUAL": 36,
     "PARTIAL": 66,
     "BLOCKED": 98,
-    "NOT_ASSESSED": 132
+    "NOT_ASSESSED": 124
    },
-   "rulesCoverageComplete": 57,
+   "rulesCoverageComplete": 65,
    "effectResolution": {
     "AUTOMATED": 37,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 50,
+    "MANUAL_RESOLUTION": 59,
     "UNRESOLVED": 204,
-    "NOT_ASSESSED": 178
+    "NOT_ASSESSED": 169
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 224,
-   "unreviewedFeats": 129,
+   "reviewedFeats": 232,
+   "unreviewedFeats": 121,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -786,7 +786,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 180,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 220
+   "featsWithATestNamingThem": 228
   },
   "paritySplit": {
    "equivalent": 12,
@@ -4568,28 +4568,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "You may always take a move action during a surprise round, even if surprised; if not surprised, it is in addition to your normal surprise-round actions.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The GM and player apply the surprise-round action allowance at the table; the encounter flow tracks who is surprised.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -4607,7 +4611,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -11320,28 +11326,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "After successfully dealing damage with an attack of opportunity, you may immediately make a Persuasion check to Intimidate that opponent as a free action.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player rolls the Intimidate use through the normal Skill tab; the AoO itself is resolved through the normal attack procedure.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -11368,7 +11378,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -12601,28 +12613,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "On a successful DC 15 Deception check you may move through an enemy threatened area or fighting space as part of a move action without provoking; each such square costs 2 squares of movement.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player rolls the Deception check normally through the Skill tab and the GM applies the movement at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -12651,7 +12667,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -14813,28 +14831,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "When an area attack targeting you misses, once per turn you may move 2 squares as a reaction; this movement does not provoke attacks of opportunity.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares the reaction and moves the token (or states the movement) at the table; once-per-turn use is tracked in the normal action economy.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -14859,7 +14881,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32180,28 +32204,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "While riding a beast or speeder bike, once per encounter you may redirect an attack made against you to the mount or vehicle, deciding after the attack roll result is known.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares the redirect and the GM resolves the attack against the mount or vehicle at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -32228,7 +32256,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33879,37 +33909,45 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "The registered normalizer writes an advisory rider with the same rule; no combat consumer reads it.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Same table procedure; the rider is stored metadata only.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      },
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Once per turn when an opponent provokes an attack of opportunity from you, you may sacrifice that attack to move up to half your speed without provoking.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares the sacrifice and moves at the table; once-per-turn use is tracked in the normal action economy.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -33946,7 +33984,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -38059,28 +38099,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "reactionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Once per encounter you may use two different reactions in response to the same trigger.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player declares both reactions; each is resolved through its own normal procedure and the once-per-encounter use is tracked at the table.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -38105,7 +38149,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -45378,28 +45424,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "combat-reaction-manual",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "actionRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Once per encounter when you take damage, each ally within 6 squares and line of sight may, as a reaction, make one attack against the creature that damaged you.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "Each ally makes the attack through the normal attack procedure; distance, line of sight and the once-per-encounter use are table facts.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
     "problems": []
    },
    "certification": {
@@ -45427,7 +45477,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "table-resolved-combat-feats.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

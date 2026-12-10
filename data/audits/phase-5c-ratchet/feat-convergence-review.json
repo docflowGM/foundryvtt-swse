@@ -3673,6 +3673,152 @@
           "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       }
+    },
+    "37aa58a3833bf34a": {
+      "name": "Bad Feeling",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "actionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "You may always take a move action during a surprise round, even if surprised; if not surprised, it is in addition to your normal surprise-round actions.",
+          "workflow": "The GM and player apply the surprise-round action allowance at the table; the encounter flow tracks who is surprised.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and surprise are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, The Force Unleashed Campaign Guide) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "44cce39d67c0979d": {
+      "name": "Duck and Cover",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "When an area attack targeting you misses, once per turn you may move 2 squares as a reaction; this movement does not provoke attacks of opportunity.",
+          "workflow": "The player declares the reaction and moves the token (or states the movement) at the table; once-per-turn use is tracked in the normal action economy.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning and once-per-turn limits are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "513f0d9e7eb6965b": {
+      "name": "Opportunistic Retreat",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per turn when an opponent provokes an attack of opportunity from you, you may sacrifice that attack to move up to half your speed without provoking.",
+          "workflow": "The player declares the sacrifice and moves at the table; once-per-turn use is tracked in the normal action economy.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning, movement distance and once-per-turn limits are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        },
+        "hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "The registered normalizer writes an advisory rider with the same rule; no combat consumer reads it.",
+          "workflow": "Same table procedure; the rider is stored metadata only.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): the rider is never read, so it applies nothing.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "25ba21b021086a71": {
+      "name": "Disturbing Presence",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "On a successful DC 15 Deception check you may move through an enemy threatened area or fighting space as part of a move action without provoking; each such square costs 2 squares of movement.",
+          "workflow": "The player rolls the Deception check normally through the Skill tab and the GM applies the movement at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): the Deception check uses the ordinary skill roll; movement geometry is a table fact.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Galaxy of Intrigue) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "12d064d086102ff0": {
+      "name": "Rapid Reaction",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per encounter you may use two different reactions in response to the same trigger.",
+          "workflow": "The player declares both reactions; each is resolved through its own normal procedure and the once-per-encounter use is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): reaction timing and once-per-encounter limits are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Rebellion Era Campaign Guide) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "51a2fdd9a7965111": {
+      "name": "Stand Tall",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "actionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per encounter when you take damage, each ally within 6 squares and line of sight may, as a reaction, make one attack against the creature that damaged you.",
+          "workflow": "Each ally makes the attack through the normal attack procedure; distance, line of sight and the once-per-encounter use are table facts.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): additional attacks resolve through normal attack procedures.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Galaxy of Intrigue) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "acb7efcc70769b9f": {
+      "name": "Mounted Defense",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "actionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "While riding a beast or speeder bike, once per encounter you may redirect an attack made against you to the mount or vehicle, deciding after the attack roll result is known.",
+          "workflow": "The player declares the redirect and the GM resolves the attack against the mount or vehicle at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): target selection and once-per-encounter use are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Threats of the Galaxy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "691b3a9309b28e60": {
+      "name": "Demoralizing Strike",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "After successfully dealing damage with an attack of opportunity, you may immediately make a Persuasion check to Intimidate that opponent as a free action.",
+          "workflow": "The player rolls the Intimidate use through the normal Skill tab; the AoO itself is resolved through the normal attack procedure.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): the free check uses the ordinary skill roll.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Galaxy of Intrigue) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
     }
   }
 }
