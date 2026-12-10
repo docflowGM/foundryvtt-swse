@@ -1401,3 +1401,11 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Proposed amendment (not applied):** expose "this attack used a Force Point" and its die on the attack result; let the reroll option consume that state; gate on
   proficiency with the weapon used and exclude droids through the existing prerequisite authority. Add a failure-first spec in `tests/contract-gap-specs/` with the guard.
 - **Status:** ENGINE_CONTRACT_GAP (a real defect, not only certification). Live Foundry: attack with a Force Point and compare.
+
+## ECG-031 resolution record — Double/Triple Attack data corrections (2026-12-10; the ECG-031 entry above is preserved unchanged)
+- **Not changed (held for an owner source ruling):** Triple Attack's structured BAB (+9) disagrees with its printed line (+11). That disagreement is a held
+  prerequisite-source question (PRQ-SRC, enforced by `tests/canonical-prerequisite-index.test.mjs`). An earlier attempt in this batch to set it to +11 was reverted:
+  choosing a value is a rules decision, not a data correction.
+- **Corrected:** the stale `combatActionCardNotes` on both feats (they claimed sequencing is not automated) now describe the Full Attack planner.
+- **Still open:** "proficient with the chosen weapon" is a choice-dependent prerequisite that the structured prerequisite format does not express; it stays in the
+  description text only. The `attack.multiAttackPackage` contract type is still unapproved (Section B/A of amendment proposal 01), so both feats stay unchanged in status.

@@ -12142,7 +12142,7 @@
           }
         ],
         "combatActionCardSource": "phase-t13-ability-combat-action-cards",
-        "combatActionCardNotes": "Action card only; execution remains manual until multi-attack sequencing is automated."
+        "combatActionCardNotes": "The Full Attack planner (scripts/combat/multi-attack.js) adds the extra attack and the -5 penalty for the chosen weapon group."
       },
       "choiceMeta": {
         "resolution": "immediate",
@@ -21946,7 +21946,7 @@
           }
         ],
         "combatActionCardSource": "phase-t13-ability-combat-action-cards",
-        "combatActionCardNotes": "Action card only; execution remains manual until multi-attack sequencing is automated."
+        "combatActionCardNotes": "The Full Attack planner (scripts/combat/multi-attack.js) adds the second extra attack and a further -5 penalty; it requires Double Attack for the same weapon group."
       },
       "choiceMeta": {
         "resolution": "immediate",
