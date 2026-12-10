@@ -5450,3 +5450,13 @@ action-economy implications be checked before this becomes an implementation rul
 - **Recommended ruling:** none.
 - **Implementation impact:** `ConditionTrackFeatActions.shakeItOff` currently spends both swift actions at once and does not check a persistent condition (it does not apply the Recover prohibition). Only the persistent-condition check and the two-round spend are blocked; the two-swift cost and the +1 step are implemented and tested (`tests/shake-it-off-condition-recovery.test.mjs`). The feat is not certified.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-016 — Fortifying Recovery: when is the Recover action "taken" for the bonus Hit Points? (registered 2026-12-10, Combat + Skills feat batch 7)
+- **Decision ID:** AUD-RQ-FEA-016 · **Rules domain:** feat / condition track / hit points · **Feature:** Fortifying Recovery · **Source:** Galaxy at War (feat); Recover action, Saga Edition Core Rulebook p.148-149 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the certified record says: when taking the Recover action, gain Bonus Hit Points equal to 2 x Constitution bonus (minimum 2); damage removes them first, leftovers are lost at encounter end, and Bonus Hit Points do not stack. The Recover action costs three swift actions, spent in the same round or across consecutive rounds, to move +1 step.
+- **Confirmed behavior:** the amount (2 x Constitution bonus, minimum 2), damage-first absorption, encounter-end expiry and non-stacking.
+- **Unresolved question:** whether the bonus is gained each time a swift action is spent toward Recover, once when the action is begun, or once when the three swift actions complete the step.
+- **Options (source-supported):** (a) once, when the Recover action completes; (b) once, when it is begun. Both fit the printed words "when you take the Recover Action".
+- **Recommended ruling:** none.
+- **Implementation impact:** `ConditionTrackFeatActions.recover` (unprotected) has no bonus-Hit-Point step. Granting is blocked on this timing; the grant carrier question is recorded separately as ECG-033.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
