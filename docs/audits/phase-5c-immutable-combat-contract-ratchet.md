@@ -192,3 +192,31 @@ ECG-008 Skill Focus competence correction, ruled 2026-12-05. It is not blanket p
 - Layer C goldens: unchanged. The defense, BAB and HP paths are not touched.
 - The ECG-008 contract-gap spec and its guard are retired as their header directs.
 
+
+## Feat-validator amendment P5C-RATCHET-AMEND-03 — Amendment 01, A1 and A2 (2026-12-10)
+
+**Authority.** Owner authorization of 2026-12-10 ("APPROVED — Amendment 01 A1 and A2"): add the `skill.forcePointDie` and `defense.betterAbility`
+contract types to the Layer B validator, through this separately reviewable governance commit. It is not blanket permission to alter other
+protected files. A3, A4, A5, A-gov, protected runtime changes and all rules questions remain unapproved.
+
+**Governance files changed:** `tools/phase-5c-ratchet/feat-contract-validator.mjs` and its test `tests/phase-5c-ratchet-feat-contracts.test.mjs` (the contract-list assertion). The ratchet waives a governance-file change only on a pull
+request carrying the `phase-5c-ratchet-baseline-update` label (applied by the owner); the baseline commit, the 227 protected hashes, the
+registrations, the static patches, the goldens and amendments 01 and 02 are unchanged.
+
+**What the amendment adds (both parsed from the live readers, never hand-listed):**
+- `skill.forcePointDie` — carrier `abilityMeta.rules`, rule type `SKILL_FORCE_POINT_DIE_UPGRADE`. Reader: `SkillFeatResolver.getForcePointDieUpgrade`, called by
+  `scripts/rolls/skills.js`. Field set = the reader's `rule.*` reads plus the skill-scope and context-gate readers. Requires a positive `dieUpgradeSteps`
+  and an explicit `skillKeys` scope (an unscoped rule would upgrade every skill). Loader guards fail if the roll stops calling the resolver.
+- `defense.betterAbility` — carrier `abilityMeta.defenseAbilityRules`, rule type `USE_BETTER_ABILITY`. Reader: the `defenseAbilityRules` loop in
+  `DefenseCalculator._getDefenseSourceProfile`, consumed by `_resolveDefenseAbilityFromProfile` for each of reflex/fortitude/will in `calculate`. Requires a
+  named defense and at least two ability keys.
+- Registry route check: a `defense.*` entry must use its contract's carrier.
+
+**Finding recorded, not fixed (protected file):** the module-level `collectDefenseAbilityRule` and `resolveDefenseAbility` in `defense-calculator.js` have
+no caller; the live path is the profile loop. They are a dead duplicate of the live reader and a cleanup candidate for a later protected amendment. The
+validator deliberately does not read them.
+
+**Evidence.** `tests/feat-validator-amendment-01-contracts.test.mjs` (this amendment): shipped declarations conform; each shape the reader would
+ignore is rejected. The registry-level assertions (wrong carrier rejected; the seven feats certified) ship with the certifications in the feat PR that
+stacks on this one. Existing evidence: `tests/skill-force-point-die-upgrade.test.mjs`,
+`tests/defense-best-ability-feats.test.mjs`. The existing 96 registry entries are unaffected (new contract keys only).
