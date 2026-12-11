@@ -24,6 +24,7 @@ import { getClassData } from "/systems/foundryvtt-swse/scripts/engine/progressio
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
 import { getReflexSizeModifier } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
+import { ModifierUtils } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
 import { isEnergyShieldItem, isArmorItemEquipped, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 import { ImplantRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantRules.js";
 import { actorHasGrappleState } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-query.js";
@@ -419,6 +420,7 @@ export class DefenseCalculator {
     const defenseArmorRules = new Set();
     const defenseAbilityRules = new Map();
     const passiveStateDefenseModifiers = [];
+    const contextualDefenseModifiers = [];
     let hasArmorSpecialistArmorMastery = false;
     let hasKnightArmorMastery = false;
 
@@ -502,6 +504,16 @@ export class DefenseCalculator {
           }
         }
       }
+      // ECG-025 part C: attack-time contextual defense modifiers (Dodge, Mobility). Collected for any PASSIVE feat regardless of subType, but ONLY
+      // read by getContextualReflexBonus: the static path above never sees them, so the sheet Reflex Defense is unchanged.
+      if (type === 'feat' && item?.system?.executionModel === 'PASSIVE' && Array.isArray(item?.system?.abilityMeta?.modifiers)) {
+        for (const modifier of item.system.abilityMeta.modifiers) {
+          if (!modifier || modifier.enabled === false || modifier.requiresRuntimeContext !== true || String(modifier.staticSheetPolicy || 'include') === 'include') continue;
+          const targets = (Array.isArray(modifier.target) ? modifier.target : [modifier.target]).map(t => String(t || ''));
+          if (!targets.includes('defense.reflex')) continue;
+          contextualDefenseModifiers.push({ modifier: { ...modifier, sourceName: item.name, sourceId: item.id ?? item._id ?? item.name, ruleId: modifier.ruleId ?? `contextual-defense:${item.name}` }, predicates: Array.isArray(modifier.predicates) ? modifier.predicates : [], value: Number(modifier.value || 0) || 0 });
+        }
+      }
     }
 
     const profile = {
@@ -510,6 +522,7 @@ export class DefenseCalculator {
       defenseArmorRules,
       defenseAbilityRules,
       passiveStateDefenseModifiers,
+      contextualDefenseModifiers,
       hasArmorSpecialistArmorMastery,
       hasKnightArmorMastery
     };
@@ -594,6 +607,34 @@ export class DefenseCalculator {
       return stateBonus;
     } catch (err) {
       swseLogger.error('DefenseCalculator._sumPassiveStateDefenseModifiers:', err);
+      return 0;
+    }
+  }
+
+  /**
+   * ECG-025 part C: Reflex Defense bonus that exists only against one incoming attack (Dodge against a designated opponent, Mobility against an
+   * attack of opportunity provoked by movement). The caller supplies the declared/verified context; the actor's stored Reflex is never changed.
+   * Predicates are evaluated by PassiveState; bonuses stack by type through the shared stacking authority (dodge bonuses stack). Dodge-typed bonuses
+   * are lost when the defender loses its Dexterity bonus to Reflex Defense (context.deniedDexBonus), as the printed Dodge and Mobility text states.
+   * @returns {number}
+   */
+  static getContextualReflexBonus(actor, context = {}) {
+    try {
+      const entries = this._getDefenseSourceProfile(actor)?.contextualDefenseModifiers ?? [];
+      if (!entries.length) return 0;
+      const ctx = { ...context, defenseType: 'reflex' };
+      const dodgeSelected = ctx.designatedDodgeTarget === true || !!ctx.dodgeTargetId;
+      const allowed = [];
+      for (const entry of entries) {
+        const modifier = { ...entry.modifier, enabled: true, choiceResolved: entry.modifier.requiresSelectedChoice === true ? dodgeSelected : entry.modifier.choiceResolved };
+        if (ctx.deniedDexBonus === true && String(modifier.type || modifier.bonusType).toLowerCase() === 'dodge') continue;
+        if (!ModifierEngine.isModifierAllowedInContext(actor, modifier, ctx, { staticSheet: false })) continue;
+        if (!evaluateStatePredicates(actor, entry.predicates, ctx)) continue;
+        allowed.push({ ...modifier, value: entry.value });
+      }
+      return ModifierUtils.sumModifiers(ModifierUtils.resolveStacking(allowed));
+    } catch (err) {
+      swseLogger.error('DefenseCalculator.getContextualReflexBonus:', err);
       return 0;
     }
   }
@@ -725,6 +766,16 @@ export class DefenseCalculator {
     const adjustments = options?.adjustments ?? {};
     const fortAdjust = Number(adjustments.fort ?? 0) || 0;
     const refAdjust = Number(adjustments.ref ?? 0) || 0;
+    // ECG-025A: the dodge-typed share of the Reflex adjustment (e.g. a timed Moving Target bonus carried by an EffectIntent). The adjustment arrives as
+    // one stacked number, so the flat-footed calculation below needs the dodge share separately to strip it (dodge bonuses are lost with the Dex bonus).
+    let refDodgeAdjust = 0;
+    if (adjustments.refDodge !== undefined) refDodgeAdjust = Number(adjustments.refDodge) || 0;
+    else if (refAdjust !== 0) {
+      try {
+        const reflexMods = (await ModifierEngine.getStaticModifiersByTarget(actor)).get('defense.reflex') ?? [];
+        refDodgeAdjust = ModifierUtils.sumModifiers(ModifierUtils.resolveStacking(reflexMods.filter(m => m?.type === 'dodge')));
+      } catch (err) { swseLogger.warn('DefenseCalculator: could not resolve the dodge share of the Reflex adjustment', err); }
+    }
     const willAdjust = Number(adjustments.will ?? 0) || 0;
 
     const fortStateBonus = this._sumPassiveStateDefenseModifiers(actor, defenseProfile, 'fortitude', context) + getSystemActiveDefenseBonus(actor, 'fortitude');
@@ -929,7 +980,7 @@ export class DefenseCalculator {
     // already strips the positive Dex bonus on its own, so if this actor is
     // also Pinned (which strips the same Dex bonus from reflexTotal above),
     // subtracting it again here would double-count the same removal.
-    const flatFootedTotal = Math.max(1, reflexTotalBeforePin - Math.max(0, reflexAbilityMod) - Math.max(0, reflexDodgeBonus));
+    const flatFootedTotal = Math.max(1, reflexTotalBeforePin - Math.max(0, reflexAbilityMod) - Math.max(0, reflexDodgeBonus) - Math.max(0, refDodgeAdjust));
 
     return {
       fortitude: {

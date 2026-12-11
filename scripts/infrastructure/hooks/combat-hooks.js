@@ -15,6 +15,7 @@ import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-e
  */
 
 import { HooksRegistry } from "/systems/foundryvtt-swse/scripts/infrastructure/hooks/hooks-registry.js";
+import { registerTimedDefenseBonusHooks } from "/systems/foundryvtt-swse/scripts/engine/feats/timed-defense-bonuses.js";
 import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 import { SpeciesRerollHandler } from "/systems/foundryvtt-swse/scripts/species/species-reroll-handler.js";
 import { NativeProjectileService } from "/systems/foundryvtt-swse/scripts/visual/native-projectile-service.js";
@@ -60,6 +61,9 @@ export function registerCombatHooks() {
     // Check if automation is enabled
     const automationEnabled = HouseRuleService.isEnabled('enableAutomation');
     const conditionRecoveryEnabled = HouseRuleService.isEnabled('autoConditionRecovery');
+
+    // ECG-025A: timed defense bonuses declared by feats (Wary Defender) when the Fight Defensively stance effect is created
+    registerTimedDefenseBonusHooks(HooksRegistry);
 
     // Combat creation
     HooksRegistry.register('createCombat', handleCombatCreate, {

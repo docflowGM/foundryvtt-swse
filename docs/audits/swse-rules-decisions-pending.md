@@ -5459,6 +5459,23 @@ action-economy implications be checked before this becomes an implementation rul
 - **Options (source-supported):** (a) once, when the Recover action completes; (b) once, when it is begun. Both fit the printed words "when you take the Recover Action".
 - **Recommended ruling:** none.
 - **Implementation impact:** `ConditionTrackFeatActions.recover` (unprotected) has no bonus-Hit-Point step. Granting is blocked on this timing; the grant carrier question is recorded separately as ECG-033.
+
+## ECG-025A-001 — Resolute Stance: duration of the +2 morale Will bonus (registered 2026-12-11, ECG-025 part A)
+- **Decision ID:** ECG-025A-001 · **Rules domain:** feats (defense) · **Feature:** Resolute Stance · **Source:** Galaxy of Intrigue p.28 (certified canonical record) · **Decision authority:** project owner
+- **Evidence (paraphrased):** when you Fight Defensively you gain a +2 morale bonus to Will Defense. If you make no attacks until your next turn you gain a +5 morale bonus to Will Defense until the start of your next turn. The record prints a duration only for the +5.
+- **Confirmed behavior:** +2 morale to Will when Fighting Defensively; +5 morale to Will until the start of your next turn when no attacks are made. Same-type morale bonuses do not stack (highest applies).
+- **Unresolved question:** how long does the +2 last? The text gives no duration for it.
+- **Options:** none source-supported beyond the silence of the text. **Recommended ruling:** none.
+- **Implementation impact:** the +5 is implemented through the timed-defense applier. The +2 is not applied automatically (no duration is assumed); it stays table-resolved. Resolute Stance is therefore PARTIAL until ruled.
+
+## AUD-RQ-FEA-018 — Dodge: when does a designation end, and when may it be declared? (registered 2026-12-11, ECG-025 part C)
+- **Decision ID:** AUD-RQ-FEA-018 · **Rules domain:** feats (combat) · **Feature:** Dodge (with Slippery Maneuver) · **Source:** Saga Edition Core Rulebook p.84; Scum and Villainy p.24 · **Decision authority:** project owner
+- **Evidence (paraphrased):** during your turn you designate an opponent and gain +1 dodge to Reflex against attacks from that opponent; you can select a new opponent on any action; the bonus is lost whenever you lose your Dexterity bonus; dodge bonuses stack. Slippery Maneuver applies Dodge against attacks from two opponents.
+- **Confirmed behavior:** +1 dodge, per designated opponent, vs that opponent's attacks only; replaced by a new selection; lost with the Dex bonus; stacks with other dodge bonuses (Mobility +5 against movement-provoked attacks of opportunity); two designations with Slippery Maneuver.
+- **Unresolved question:** the text does not state when a designation ends (until replaced, end of the turn, end of the encounter) nor whether it can be made only on your own turn when the attack comes later. It also does not say whether the bonus applies to non-attack Reflex comparisons (area effects, Force powers).
+- **Options:** none supported beyond the printed text.
+- **Current runtime (ECG-025 part C):** no automatic expiry and no turn check. The designation is a declared fact (player-declared or GM-confirmed) kept per encounter (or `table` scope with no combat) until replaced or cleared; the bonus is applied only at attack-roll hit determination. These are table-adjudicated, not rulings. **Recommended ruling:** none.
+- **Implementation impact:** expiry and non-attack Reflex comparisons stay unimplemented until ruled. Dodge/Mobility are not certified by this entry.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
 
 ## AUD-RQ-TAL-001 — Indomitable: interaction with persistent conditions and the per-day use count (registered 2026-12-11, unified feat/talent campaign, F11)
@@ -5492,3 +5509,14 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation impact:** the runtime swap state is blocked (ECG-034). The protected derived-skill code currently treats the chosen
   skill as trained, which the certified text contradicts. The feat stays unresolved; no speculative mechanic added.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### ECG-025A-001 Resolute Stance — RESOLVED (owner adjudication, 2026-12-11, PR #1200 review)
+- **Ruling:** the +2 morale to Will is not given an independent printed duration. By owner adjudication grounded in the printed wording ("when you Fight Defensively"), it follows the lifecycle of the Fight Defensively action: it starts with the stance and ends at the start of the actor's next turn. The conditional +5 (no attacks) supersedes the +2 (same type, never +7) and keeps its printed until-start-of-next-turn expiration. If the actor attacks afterwards, the +5 is retracted.
+- **Not a printed +2 duration:** recorded as an owner adjudication.
+- **Implementation:** canonical entry carries `duration: untilStartOfNextTurn` (data/canonical/feats.json, pack rebuilt); `timed-defense-bonuses.js` (`retractTimedDefenseBonuses`, `swse.attack-resolved` hook); tests in `tests/ecg-025a-timed-defense-bonuses.test.mjs`. Implementing commit: the ECG-025 PR #1200 head following 2a78f207.
+
+### AUD-RQ-FEA-018 Dodge — RESOLVED (owner ruling, 2026-12-11, PR #1200 review)
+- **Ruling:** one designated opponent (two with Slippery Maneuver), designated on the owner's own turn; a new designation may replace the existing one with any action, no extra action cost. It stays in effect between turns against that opponent's Reflex-targeting attacks until replaced or the encounter ends; it is not expired at the end of the owner's turn. Without a combat tracker, explicit GM/player declaration is allowed. Own-turn timing is enforced when a started combat reliably names the current combatant; invalid selections fail closed. Dex denial respected; Dodge and Mobility dodge bonuses stack.
+- **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
+- **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
+- **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).

@@ -7,8 +7,8 @@
     "effects": 443,
     "byClassification": {
       "PENDING_REVIEW": 88,
-      "MISSING": 28,
-      "NEEDS_CORRECTION": 38,
+      "MISSING": 24,
+      "NEEDS_CORRECTION": 42,
       "PARTIAL": 66,
       "BLOCKED": 30,
       "VERIFIED": 35,
@@ -169,7 +169,7 @@
         "AUD-RQ-SKL-007"
       ],
       "unreviewedEffects": 18,
-      "effectsWithConsumer": 16,
+      "effectsWithConsumer": 17,
       "topCarriers": [
         [
           "skillUseRules",
@@ -459,7 +459,7 @@
         "AUD-RQ-FEA-015"
       ],
       "unreviewedEffects": 5,
-      "effectsWithConsumer": 7,
+      "effectsWithConsumer": 12,
       "topCarriers": [
         [
           "conditionalDefenseBonuses",
@@ -3448,8 +3448,11 @@
       "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
       "missing": "not yet reviewed against the printed rule",
       "gaps": [],
       "rulesQuestions": [],
@@ -11514,8 +11517,11 @@
       "featClassification": "PARTIAL",
       "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
       "missing": "live Foundry acceptance",
       "gaps": [],
       "rulesQuestions": [],
@@ -11524,7 +11530,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 4
@@ -11605,11 +11611,14 @@
       "ruleType": null,
       "family": "F11",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
       "missing": "engine contract / consumer or certification contract type",
       "gaps": [
         "ECG-025"
@@ -11620,7 +11629,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 4
@@ -11695,11 +11704,14 @@
       "ruleType": null,
       "family": "F11",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
       "missing": "engine contract / consumer or certification contract type",
       "gaps": [
         "ECG-025"
@@ -11710,7 +11722,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 4
@@ -11725,11 +11737,14 @@
       "ruleType": null,
       "family": "F11",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
       "missing": "engine contract / consumer or certification contract type",
       "gaps": [
         "ECG-025"
@@ -11740,7 +11755,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 4
@@ -11819,11 +11834,14 @@
       "ruleType": null,
       "family": "F11",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
+      "featClassification": "NEEDS_CORRECTION",
       "effectStatus": "ENGINE_CONTRACT_GAP",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
       "missing": "engine contract / consumer or certification contract type",
       "gaps": [
         "ECG-025"
@@ -11834,7 +11852,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 4
