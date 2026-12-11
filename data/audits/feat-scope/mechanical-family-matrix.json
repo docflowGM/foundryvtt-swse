@@ -75,7 +75,7 @@
         "AUD-RQ-FEA-012"
       ],
       "unreviewedEffects": 4,
-      "effectsWithConsumer": 12,
+      "effectsWithConsumer": 13,
       "topCarriers": [
         [
           "rules",
@@ -1531,8 +1531,10 @@
       "featClassification": "PENDING_REVIEW",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/force-point-feat-rules.js"
+      ],
+      "consumerPresent": true,
       "missing": "not yet reviewed against the printed rule",
       "gaps": [],
       "rulesQuestions": [],
@@ -1541,7 +1543,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/force-point-feat-rules.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0

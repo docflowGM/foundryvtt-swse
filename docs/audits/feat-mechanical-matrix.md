@@ -561,18 +561,18 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 475. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 476 effect entries; 203 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 173 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 268 are named by any test).
+Engine-contract evidence: 476 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 269 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 127, schema static fail 219 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 229 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 230 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
 | INACTIVE_NO_READER | 25 |
 | MANUAL_ADJUDICATED | 7 |
-| PARTIAL_UNCONSUMED_DECLARATION | 63 |
+| PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
 | Verification status | Feats |
 | --- | ---: |
@@ -588,9 +588,9 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 | Proposed disposition | Feats |
 | --- | ---: |
 | IMPLEMENT | 62 |
-| KEEP | 229 |
+| KEEP | 230 |
 | MANUAL | 7 |
-| MERGE | 34 |
+| MERGE | 33 |
 | MIGRATE | 21 |
 
 Disposition legend: **KEEP** single declaration with consumers; **MERGE** two live authorities for one rule key; **MIGRATE** hook-only live rule to move into the canonical definition; **IMPLEMENT** declared with no literal consumer; **MANUAL** no mechanical carrier (adjudicated). RETIRE applies to hook modules (see the registered/unregistered table in the audit), not to feats.
@@ -778,7 +778,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Grapple Resistance | Legacy Era 36 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | grappleRules | grappleRules carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Grazing Shot | Galaxy of Intrigue 27 | Point Blank Shot. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | followupAttack | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Great Cleave | Core 85 | Strength 13, Power Attack, Cleave, base attack bonus +4. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | rule type EXTRA_ATTACK_LIMIT_OVERRIDE (owner = its literal consumers) | baseFeat | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Gungan Weapon Master | Rebellion Era 33 | Gungan species. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type FORCE_POINT_DIE_STEP (owner = its literal consumers) | value,domains,weaponNames | ForcePointFeatNormalization.normalize, SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/feats/force-point-feat-actions.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
+| Gungan Weapon Master | Rebellion Era 33 | Gungan species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | rule type FORCE_POINT_DIE_STEP (owner = its literal consumers) | - | ForcePointFeatNormalization.normalize, SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Gunnery Specialist | Clone Wars 31 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | attackRerolls, proficiencyRules | attackRerolls carrier (owner = its literal consumers); proficiencyRules carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Halt | Unknown Regions 26 |  | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Hasty Modification | Scum and Villainy 22 | Tech Specialist. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | customizationCapabilities | customizationCapabilities carrier (owner = its literal consumers) | requiresDedicatedUi | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |

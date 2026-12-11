@@ -12,7 +12,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 - Skill: VERIFIED 12, ADVISORY 21, PARTIAL 27, NEEDS_CORRECTION 5, MISSING 1, BLOCKED 8, PENDING_REVIEW 36.
 - Complete (VERIFIED + ADVISORY): 73 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 20, IMPLEMENTED_UNVERIFIED 65, ADVISORY 3.
+- PENDING_REVIEW hints: PARTIAL 19, IMPLEMENTED_UNVERIFIED 66, ADVISORY 3.
 - Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007.
 
 ## In-scope feats
@@ -286,7 +286,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Grab Back | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | - |
 | Grand Army of the Republic Training | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/actors/derived/defense-calculator.js, calculate | - | - |
 | Grapple Resistance | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-feat-actions.js | - | - |
-| Gungan Weapon Master | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/feats/force-point-feat-actions.js | - | - |
+| Gungan Weapon Master | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | - | - |
 | Gunnery Specialist | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/customization/modification-v2-runtime/modification-effects.js, scripts/engine/feats/meta-resource-feat-resolver.js | - | - |
 | Hideous Visage | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hold Together | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |

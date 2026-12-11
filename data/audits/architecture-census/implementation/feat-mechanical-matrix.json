@@ -749,9 +749,9 @@
   },
   "byDisposition": {
    "IMPLEMENT": 62,
-   "KEEP": 229,
+   "KEEP": 230,
    "MANUAL": 7,
-   "MERGE": 34,
+   "MERGE": 33,
    "MIGRATE": 21
   },
   "withAnyPackCarrier": 341,
@@ -762,12 +762,12 @@
   "structuralCertified": 9,
   "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 229,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 230,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
    "INACTIVE_NO_READER": 25,
    "MANUAL_ADJUDICATED": 7,
-   "PARTIAL_UNCONSUMED_DECLARATION": 63
+   "PARTIAL_UNCONSUMED_DECLARATION": 62
   },
   "byVerification": {
    "CONSISTENT_WITH_PRINT": 14,
@@ -779,20 +779,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 219,
-   "schemaPassStatic": 127,
+   "schemaFailStatic": 218,
+   "schemaPassStatic": 128,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 476,
-   "effectsWithUnreadFields": 239,
-   "featsWithUnreadFields": 203,
-   "featsWithoutAnyConsumerForSomeEffect": 173,
-   "featsWithDualPathRisk": 55,
+   "effectsWithUnreadFields": 238,
+   "featsWithUnreadFields": 202,
+   "featsWithoutAnyConsumerForSomeEffect": 172,
+   "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 268
+   "featsWithATestNamingThem": 269
   },
   "paritySplit": {
    "equivalent": 12,
@@ -21312,9 +21312,7 @@
    "hookAddedRuleCount": 0,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [
-    "FORCE_POINT_DIE_STEP"
-   ],
+   "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/feats/force-point-feat-actions.js"
@@ -21336,22 +21334,20 @@
      "id": null,
      "source": "pack",
      "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/force-point-feat-rules.js"
+     ],
+     "consumerFunction": "getForcePointDieSize",
      "ownerHint": null,
      "fieldsDeclared": [
       "value",
       "domains",
       "weaponNames"
      ],
-     "fieldsUnreadByContract": [
-      "value",
-      "domains",
-      "weaponNames"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -21383,7 +21379,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -21393,19 +21389,12 @@
     "designatedExecutionAuthority": [
      "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "f916516eeeaae10b:rules:FORCE_POINT_DIE_STEP:-",
-      "unread": [
-       "value",
-       "domains",
-       "weaponNames"
-      ]
-     }
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
+    "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
+    "testsNamingFeat": [
+     "feat-f02-gungan-weapon-master-fp-die.test.mjs"
     ],
-    "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -21419,12 +21408,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/force-point-feat-rules.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "MERGE",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "an engine handler keyed on the feat's name (scripts/engine/feats/force-point-feat-actions.js) is the working authority; the hook/pack rule type is redundant data with no literal reader",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -46889,6 +46878,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f02-gungan-weapon-master-fp-die.test.mjs",
      "feat-m1c-resource-family.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"

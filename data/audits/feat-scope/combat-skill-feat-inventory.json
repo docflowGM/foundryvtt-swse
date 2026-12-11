@@ -42,8 +42,8 @@
       "VERIFIED": 12
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 20,
-      "IMPLEMENTED_UNVERIFIED": 65,
+      "PARTIAL": 19,
+      "IMPLEMENTED_UNVERIFIED": 66,
       "ADVISORY": 3
     },
     "complete": 73,
@@ -7814,7 +7814,9 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/feats/force-point-feat-actions.js"
+        "scripts/engine/feats/force-point-feat-actions.js",
+        "scripts/engine/feats/force-point-feat-rules.js",
+        "getForcePointDieSize"
       ],
       "implementation": {
         "packCarriers": [
@@ -7824,11 +7826,11 @@
           "ForcePointFeatNormalization.normalize",
           "SpeciesOriginFeatNormalization.normalize"
         ],
-        "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "PENDING_REVIEW",
-      "provisional": "PARTIAL",
+      "provisional": "IMPLEMENTED_UNVERIFIED",
       "review": {
         "reviewed": false,
         "family": null,
