@@ -25,7 +25,10 @@ const byUuid = (u) => { const m = /\.(feats|talents)\.Item\.(.+)$/.exec(u); retu
 let seq = 0;
 const embedded = (rec, uuid, type) => ({ ...JSON.parse(JSON.stringify(rec)), type, _id: `E${++seq}`, id: `E${seq}`, flags: { ...(rec.flags ?? {}), core: { sourceId: uuid } } });
 const leafItems = (c) => (c.type === 'feat' || c.type === 'talent') ? [embedded(byUuid(c.uuid), c.uuid, c.type)] : [];
-function actorSatisfying(conditions) {
+// EXT-6: nested all/any: a satisfying actor meets every `all` member and the first member of each `any`.
+const satisfyingLeaves = (conds) => conds.flatMap((c) => c.type === 'all' ? satisfyingLeaves(c.conditions) : c.type === 'any' ? satisfyingLeaves(c.conditions.slice(0, 1)) : [c]);
+function actorSatisfying(rawConditions) {
+  const conditions = satisfyingLeaves(rawConditions);
   const sys = { attributes: {}, skills: {}, abilities: {}, bab: 0, level: 20, species: '' }; const items = [];
   for (const c of conditions) {
     if (c.type === 'attribute') sys.attributes[c.ability] = { base: Math.max(c.min, 10) + 4 };
