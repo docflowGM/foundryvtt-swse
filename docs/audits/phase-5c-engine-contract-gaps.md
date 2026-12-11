@@ -1271,3 +1271,183 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Landed:** `DefenseCalculator.getContextualReflexBonus` (PassiveState predicates, typed stacking, Dex-denial strips dodge); `resolveTargetContext`/`getTargetDefense` add it at hit determination; defender-side record in `scripts/engine/combat/dodge-designation.js` (capacity 2 with Slippery Maneuver); Dodge and Mobility modifiers retyped `dodge` in the canonical corpus.
 - **Declared inputs:** designation (`designateDodgeOpponents`), `movementProvoked` on the attack options with `attackOfOpportunity`, denied-Dex flags (`deniedDexBonus`, `targetFlatFooted`, derived flags). UI to declare them is an interface need for the UI refactor.
 - **Evidence:** `tests/ecg025c-designated-dodge-and-aoo.test.mjs` (failure-first). Open rules question: AUD-RQ-FEA-018.
+## Resolution record — ECG-011 / ECG-010 progress (feat workstream 1, 2026-12-09; entries above preserved unchanged)
+- **ECG-011 (skill bonus part): implemented offline, certification pending.** `SkillFeatResolver.buildAidAnotherBonuses` (unprotected) applies a declared
+  `aidedByAlly` input as one untyped +2, or +4 for Technical Experts, Slicer Team, Tireless Squad and Wilderness Specialists on their skill. Test:
+  `tests/skill-team-aid-another.test.mjs`. Certifying the four effects needs a new contract type in the protected feat-contract validator: a
+  governance amendment for the owner. Medical Team's +4 hit points has no executor (no Treat Injury healing authority): owner decision needed.
+  Interface need for the UI refactor: an "aided by an ally" input on the skill roll prompt.
+- **ECG-010 (Covert Operatives): blocked by a source gap**, AUD-RQ-SKL-005 (the first Stealth movement penalty value is not legible offline).
+
+## Proposed designation, awaiting owner — team-feat movement clauses (feat workstream 1, 2026-12-09; nothing above changed)
+- **Feats / clauses (Galaxy at War):** Ascension Specialists (climb at half speed as a move action, full speed as a full-round action), Aquatic Specialists
+  (the same for swimming), Unhindered Approach (+1 square of jump distance), Nimble Team (Tumble 1 extra square).
+- **Evidence:** no V2 consumer exists for skill movement rates or skill distances (`SKILL_MOVEMENT_RATE`, `SKILL_DISTANCE_BONUS`,
+  `TUMBLE_EXTRA_DISTANCE` are read by no module; skill-uses Jump/Tumble take distance as a parameter). Squares moved is a table fact.
+- **Proposal (not self-designated):** MANUAL_RESOLUTION under the owner policy of 2026-12-07 (special movement and distance the table adjudicates),
+  with the printed text as the workflow. Building a movement authority only for four clauses is not proposed. If the owner designates it, the
+  five standards are met with the evidence already recorded (no handler reads the declarations).
+- **Status:** awaiting owner designation. The four feats stay PARTIAL meanwhile; their competence scaling is certified.
+
+## ECG-027 — Skill Force Point die upgrades have no certification contract type (feat workstream 1, 2026-12-09; nothing above changed)
+- **Feats:** Sharp Senses (Perception), Master Tracker (Survival), Nature Specialist (Knowledge [Life Sciences]), Imperceptible Liar (Deception).
+  Certified shape for each: whenever you spend a Force Point to add to that skill check, increase the die type by two steps (d6 to d10, d8 to d12).
+- **Runtime evidence (offline):** the rule `SKILL_FORCE_POINT_DIE_UPGRADE` in `abilityMeta.rules` is read by `SkillFeatResolver.getForcePointDieUpgrade`
+  (largest step applies, skill-gated). `scripts/rolls/skills.js` passes the steps to RollCore, which forwards them to the Force Point spend
+  coordinator, whose `ForcePointsService.upgradeDieSize` applies them. Test: `tests/skill-force-point-die-upgrade.test.mjs`.
+- **Why they are not counted complete:** the executable registry only certifies effects whose contract type exists in the protected feat-contract
+  validator, and it has no `skill.forcePointDie` type. A new contract type is a governance amendment for the owner.
+- **Proposed amendment (not applied):** add `skill.forcePointDie` (carrier `rules`, rule type `SKILL_FORCE_POINT_DIE_UPGRADE`, fields `skillKeys`,
+  `dieUpgradeSteps`, `requiresContext`) read from `getForcePointDieUpgrade`, then append four declarations.
+- **Status:** ENGINE_CONTRACT_GAP (certification only); the four feats stay pending review meanwhile. Live Foundry still needs a Force Point spend on a
+  Perception check to show a d10.
+
+## Resolution record — skill reroll outcome upgrades now reach species rerolls; PARTIAL scope text awaits an amendment (feat workstream 1, 2026-12-09; entries above preserved unchanged)
+- **Defect corrected:** Flawless Pilot, Forest Stalker, Hunter's Instincts, Perfect Intuition and Perfect Swimmer ("whenever you reroll <skill>, always keep
+  the better result", even if several reroll abilities apply) upgraded only rerolls offered through `SkillFeatResolver`. A species-granted must-accept skill
+  reroll (`SpeciesRerollHandler.offerReroll`) ignored them. It now asks `SkillFeatResolver.getRerollOutcomeUpgradeSource` and keeps the better result.
+  Other providers were checked: implant rerolls are already keep-better, talent rerolls go through the resolver, Force Adept and Jedi prestige talent rolls
+  already pass `keepBetterSource`, and weapon-modification rerolls are attack rerolls. Test: `tests/species-reroll-outcome-upgrade.test.mjs`.
+- **Not counted complete:** the five certified declarations (B1, append-only) still carry the scope text "rerolls granted by other systems are not upgraded
+  yet". That text is now out of date, but rewriting a certified entry is refused by the protected-contract check, and a second entry for the same selector is a
+  duplicate. **Proposed amendment (not applied):** a forward-amendment mechanism that lets a later entry supersede a certified scope text without erasing it
+  (as `P5C-RATCHET-AMEND-02` did for other data), then the five feats certify as complete. They stay PARTIAL meanwhile.
+
+## Interface need — declared skill circumstance for numeric bonuses (feat workstream 1, 2026-12-09; nothing above changed)
+- **Evidence:** Master of Disguise (Galaxy of Intrigue p.28) gives +5 insight to Deception checks that create a deceptive appearance or a forged document. Only
+  Deceptive Appearance is a registered Skill Use; a forgery check is an ordinary Deception roll, so the bonus never reaches it. The rush clause (-2 instead of
+  the normal -10) modifies a -10 that no engine applies, so it is table-resolved.
+- **Proposal (documented, not built):** the roll prompt already collects declared circumstances for rerolls and substitutions; offering the same declaration
+  for a skill-check bonus (here "creating a forged document") would let the existing resolver apply the +5. Not implemented: it is a UI/declaration change.
+  The feat stays PARTIAL meanwhile; the description now matches the certified text.
+
+## ECG-028 — Best-of-two-abilities defense feats have no certification contract type (feat workstream 1, 2026-12-09; nothing above changed)
+- **Feats (Galaxy at War):** Force of Personality (Will: Wisdom or Charisma, p.23), Predictive Defense (Reflex: Dexterity or Intelligence, p.25),
+  Resilient Strength (Fortitude: Strength or Constitution, p.25). Certified shape for each: use either modifier to determine that defense.
+- **Runtime evidence (offline):** `DefenseCalculator` reads `abilityMeta.defenseAbilityRules` (`USE_BETTER_ABILITY`) and uses the better modifier once, for
+  that defense only. Test: `tests/defense-best-ability-feats.test.mjs` (real pack records and the real calculator: +4 when the alternate ability is better,
+  no loss when the default is better, never summed, other defenses unchanged, nothing without the feat).
+- **Why not complete:** the executable registry has no `defense.betterAbility` contract type in the protected feat-contract validator.
+- **Proposed amendment (not applied):** add `defense.betterAbility` (carrier `defenseAbilityRules`, type `USE_BETTER_ABILITY`, fields `defense`, `abilities`),
+  read from `collectDefenseAbilityRule`, then append three declarations.
+- **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs the defense shown on the sheet with a higher Charisma than Wisdom.
+
+## ECG-025 part D — Contextual defense modifiers (Bothan Will, Warrior Heritage) have no production context supplier (registered 2026-12-09; ECG-025 and its parts are preserved unchanged)
+
+- **Evidence:** `DefenseCalculator.calculate` reads contextual PASSIVE/STATE defense modifiers only when a non-empty `context` is passed. The only production
+  caller (`derived-calculator.js`) passes none, and nothing at attack resolution calls it with an attack context. The numbers are correct when a context is
+  supplied (`tests/bothan-will-defense.test.mjs`), but no live total includes them. Scion of Dorin has the same limitation.
+- **Corrected data (no rules question):** Bothan Will (Rebellion Era Campaign Guide p.31, certified) is +2 circumstance Will Defense until the start of your next
+  turn. The pack carried a migrated legacy +1 untyped modifier and the `MODIFIER` subtype, which the contextual reader ignores. It is now +2 circumstance, `STATE`.
+- **Note for the integration:** Warrior Heritage's predicate (`weapon.atlatl-or-cesta-equipped`) reads `context.weapon` as well as the actor's readied weapons.
+  In a defense context `weapon` would be the attacker's weapon, so the integration must not supply the attacker's weapon under that key.
+- **Bothan Will duration:** "until the start of your next turn" after a failed attack or skill check against Will is a timed effect (the Instinctive Defense
+  EffectIntent pattern) that needs a trigger (a declared or detected failed attack). The trigger is part of the ECG-025 amendment.
+- **Status:** ENGINE_CONTRACT_GAP; Bothan Will and Warrior Heritage stay PARTIAL/pending.
+
+## Inborn Resilience — subtype correction and live-acceptance item (2026-12-09; no new gap)
+
+- **Defect corrected:** the feat was typed `STATE` but declares only choice-driven targets (`targetFromSelectedChoice`, no `target`). The passive contract
+  validator throws on that shape, the ability coordinator logs a warning and skips the feat, so the feat never applied. It is now `MODIFIER`, the shape Skill
+  Focus uses. `tests/inborn-resilience-defense.test.mjs` runs all six registry options (`data/feat-choice-options.json`, `defense_reallocation`) through the
+  real PassiveAdapter, ModifierEngine and DefenseCalculator: -1 to the reduced Defense, +1 to the increased one, the third unchanged. With Zabrak's +1
+  species bonus to all Defenses ("Superior Defenses") that is the certified +0 and +2.
+- **Not verified offline:** the generic choice UI must store the selected option as an object carrying `decrease` and `increase` in `system.selectedChoice`
+  (`FeatChoiceResolver.buildChoicePatch` writes that path). If it stores only the option's value string, the target would not resolve. Live Foundry must
+  confirm the stored shape and the sheet totals. The feat stays pending review until then.
+
+## ECG-029 — Armor proficiency grants have no certifiable contract type (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feats:** Armor Proficiency (Light), (Medium), (Heavy) — `proficiencyGrants` carrier (type `ARMOR_PROFICIENCY`).
+- **Evidence (offline, `tests/armor-proficiency-feats.test.mjs`):** the real pack records, run through the UNLOCK grant ledger and the real
+  `resolveArmorUsageEffects` / `DerivedCalculator` / `DefenseCalculator`, give: no Armor Check Penalty on skill checks or attack rolls for armor of the
+  granted category (listed penalty applies once without the feat); a lower category does not cover a higher one; the armor's Fortitude equipment bonus
+  counts only for a proficient wearer.
+- **Why not complete:** the executable registry has no contract type for proficiency grants in the protected feat-contract validator.
+- **Proposed amendment (not applied):** add `proficiency.armor` (carrier `proficiencyGrants`, type `ARMOR_PROFICIENCY`, field `armorCategory`) read from
+  `collectActorArmorProficiencies`, then append three declarations citing this test.
+- **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs a sheet comparison with and without the feat.
+
+## ECG-030 — Quick Draw: the live carrier is a createItem normalizer, and there is no action-speed contract type (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feat:** Quick Draw (Core Rulebook p.87): draw or holster a weapon as a swift action instead of a move action.
+- **Evidence (offline, `tests/quick-draw-shipped-record.test.mjs`):** the shipped record changes no cost by itself (its `actionRules` DRAW_OR_HOLSTER_AS_SWIFT
+  has no reader). The registered `createItem` hook (`attack-options-feat-normalization-hooks.js`) writes one `ACTION_SPEED_MUTATION` rule once, and the real
+  `resolveActionCost` then prices draw and holster as swift (base move). Coordinator pricing is covered by `weapon-readiness-production-path` and
+  `equipment-e4c1-wp4/wp5`.
+- **Why not complete:** (1) the executable registry has no contract type for action-speed mutations in the protected feat-contract validator; (2) the
+  certifiable carrier would be the pack declaration, which today is inert while a runtime hook supplies the real rule. Aligning them (declare the real rule in
+  the pack and retire the hook) is a canonical-data change that should follow the amendment, with parity tests.
+- **Proposed amendment (not applied):** add `action.speedMutation` (carrier `attackOptionRules`, type `ACTION_SPEED_MUTATION`, fields `actionId`,
+  `baseActionCost`, `mutatedActionCost`) read from `resolveActionCost`, then declare Quick Draw.
+- **Status:** ENGINE_CONTRACT_GAP (certification only). Live Foundry still needs a real draw in combat.
+
+## ECG-031 — Double Attack / Triple Attack: working planner, no multi-attack contract type (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feats:** Double Attack (Core Rulebook p.84), Triple Attack (p.89). Owner ruling F-CMB-007: Double = two attacks at -5 (full-round); Triple = three attacks
+  at -10, requires Double for the same weapon group.
+- **Evidence (offline, `tests/double-triple-attack-shipped-records.test.mjs`):** the shipped pack records, with their canonical identity flag and a stored
+  weapon-group choice, run through the real `buildFullAttackSequence`: 2 attacks at -5 and 3 at -10, the feat covers only its chosen group, Triple needs Double
+  for the same group, and a second Double Attack selection covers another group. Planner coverage with hand-built feats is in
+  `tests/multiattack-single-sequence-authority.test.mjs`.
+- **Why not complete:** (1) the protected feat-contract validator has no multi-attack contract type; (2) the pack `combatActions` card is a manual note whose
+  `combatActionCardNotes` text is stale (says sequencing is not automated); (3) the canonical record flags that the prerequisite line omits "proficient with
+  the chosen weapon" (`PREREQUISITE_LINE_ERROR`); that prerequisite reconciliation is not done.
+- **Proposed amendment (not applied):** add `attack.multiAttackPackage` (carrier `combatActions`, ids `double-attack-full-attack` / `triple-attack-full-attack`)
+  read from `actorEntitledToMultiAttackPackage` and `buildFullAttackSequence`, then declare both feats.
+- **Status:** ENGINE_CONTRACT_GAP (certification) plus two data corrections pending. Live Foundry still needs a real Double/Triple Full Attack.
+
+## ECG-032 — Instinctive Attack: the reroll is a separate Force Point spend with no Force Point die (Combat + Skills feat batch 6) (registered 2026-12-10)
+
+- **Feat:** Instinctive Attack (Unknown Regions p.27). Printed: prerequisite "Proficient in weapon used, living character (not a droid)"; Benefit: "When you use a
+  Force Point when making an attack, you can reroll the attack and take the better result. Apply the results of the die from the Force Point to the better
+  result." The certified record has no rules shape (printed text read from `reference/sourcebooks/Unknown Regions_djvu.txt`, which the owner directive allows when
+  the record is incomplete).
+- **Current behavior (code reading, `meta-resource-feat-resolver.js` `getAttackRerollRules` / `resolveFullAttackRerollButton`, the single-attack equivalent):**
+  1. the feat adds a reroll option whose cost is `forcePoint`: the reroll spends a SEPARATE Force Point (`ActorEngine.spendForcePoints`) at button time, not the one
+     used on the attack;
+  2. the better of the two totals is kept, but no Force Point die is applied to it;
+  3. no weapon-proficiency check and no droid exclusion are applied when the option is offered (the rule carries no `requires...` fields).
+- **Why it is not fixed here:** the Force Point die and spend on an attack live in the protected attack roll flow (`scripts/combat/rolls/enhanced-rolls.js`). A correct
+  implementation offers the reroll only when the attack used a Force Point, spends nothing extra, rerolls the d20, keeps the better result and adds the existing
+  Force Point die once. That needs the protected flow to expose the Force Point attack state, so it requires an owner-approved amendment. No interpretation is
+  chosen here beyond the printed words.
+- **Proposed amendment (not applied):** expose "this attack used a Force Point" and its die on the attack result; let the reroll option consume that state; gate on
+  proficiency with the weapon used and exclude droids through the existing prerequisite authority. Add a failure-first spec in `tests/contract-gap-specs/` with the guard.
+- **Status:** ENGINE_CONTRACT_GAP (a real defect, not only certification). Live Foundry: attack with a Force Point and compare.
+
+## ECG-031 resolution record — Double/Triple Attack data corrections (2026-12-10; the ECG-031 entry above is preserved unchanged)
+- **Not changed (held for an owner source ruling):** Triple Attack's structured BAB (+9) disagrees with its printed line (+11). That disagreement is a held
+  prerequisite-source question (PRQ-SRC, enforced by `tests/canonical-prerequisite-index.test.mjs`). An earlier attempt in this batch to set it to +11 was reverted:
+  choosing a value is a rules decision, not a data correction.
+- **Corrected:** the stale `combatActionCardNotes` on both feats (they claimed sequencing is not automated) now describe the Full Attack planner.
+- **Still open:** "proficient with the chosen weapon" is a choice-dependent prerequisite that the structured prerequisite format does not express; it stays in the
+  description text only. The `attack.multiAttackPackage` contract type is still unapproved (Section B/A of amendment proposal 01), so both feats stay unchanged in status.
+
+## ECG-033 — Bonus Hit Point feats have no grant executor, and two bonus-HP carriers exist (Combat + Skills feat batch 7) (registered 2026-12-10)
+- **Feats (certified shapes):** Pitiless Warrior (on reducing a target to 0 HP, 5 + one-half level), Fortifying Recovery (on Recover, 2 x Constitution bonus, min 2; timing is AUD-RQ-FEA-016), Vehicular Surge (vehicle below half HP, once per day, one-quarter max HP) and Wroshyr Rage (on entering rage, 10 + one-half level; its text is summary-only). All: damage removes bonus HP first, leftovers expire at encounter end, bonus HP do not stack.
+- **Evidence:** the pack declarations (`resourceRules.bonusHitPoints`, `recoverAction`) are read by no module: no grant trigger consumes them. Damage already absorbs bonus HP, but through two carriers: `DamageResolutionEngine` reads the `bonusHitPoints` modifier domain (written back to `system.hp.bonus`), while talent actions (Vital Encouragement, Consular's Vitality, Power of Hatred) write `system.hp.temp`, which `TempHPResolver` absorbs. Nothing was found that clears either pool at encounter end.
+- **Why not implemented:** a grant executor must choose the carrier and the expiry mechanism, and Pitiless Warrior's trigger lives in the damage pipeline (protected). Picking one would add a third path or settle an architecture question for the owner.
+- **Proposed (not applied):** treat `system.hp.temp` as the single bonus-HP pool (matching the existing talent actions, max-not-sum for non-stacking), add one shared grant helper through `ActorEngine`, and decide the encounter-end expiry hook. Pitiless Warrior would additionally need a declared "reduced a target to 0 HP" input or a hook in the protected damage path.
+- **Status:** ENGINE_CONTRACT_GAP; the four feats stay unchanged. Live Foundry would need a bonus-HP grant visible on the sheet and absorbing damage.
+
+## ECG-029 correction record — the armor-proficiency consumer is the `grants` carrier, not `proficiencyGrants` (2026-12-10; the ECG-029 entry above is preserved unchanged)
+- **Finding:** each Armor Proficiency record carries two declarations. `abilityMeta.grants` (`category: PROFICIENCY`, `proficiencyType: armor`) is the canonical v2 contract read by `UnlockAdapter`, which places the category in `_unlockGrants.proficiencies.armor`; `collectActorArmorProficiencies` then reads it (and also, redundantly, the feat name). `abilityMeta.proficiencyGrants` is a legacy duplicate that `UnlockAdapter._normalizeUnlockAbility` converts to a grant only when `grants` is absent, so it is read by nothing here.
+- **Consequence for amendment proposal 01 A3:** the contract type should certify the `grants` carrier (selector `{proficiencyType: armor, proficiencies: [<category>]}`), not `proficiencyGrants`; the legacy carrier is then a retirement candidate and the feat-name haystack in `collectActorArmorProficiencies` is a second path to reconcile. Completion needs both effects resolved. The convergence review now lists both effects for the three feats.
+
+## ECG-033 trace record — bonus-HP carriers (2026-12-10; the ECG-033 entry above is preserved unchanged)
+Verified facts (read from source; probe described below):
+- **`system.hp.temp`** is the working bonus-HP pool. It is read by `TempHPResolver` (absorption after SR/DR), persisted by `damage-condition-orchestration` (`updates['system.hp.temp']`), shown on the sheet (`concept-context`, resource bars) and written by every existing grant (Vital Encouragement, Consular's Vitality, Power of Hatred) through `ActorEngine.updateActor`, non-stacking by `Math.max`.
+- **`system.hp.bonus`** is a different concept: a **maximum-HP ledger contribution** (`hp-accounting.js`: "bonus: system.hp.bonus already included" in the stored maximum; `hp-recompute-hooks` recomputes when it changes). It is not a damage-absorbing pool.
+- **Modifier domain `bonusHitPoints`**: read only by `DamageResolutionEngine.resolveDamage`; no producer was found (nothing in `scripts/` registers a modifier in that domain). It therefore always yields 0.
+- **Latent defect (resolution values verified by a probe; the write follows from reading the orchestration code; not fixed):** `resolveDamage` initializes `bonusHpAfter: 0`, so the field is never `undefined`, and `damage-condition-orchestration` writes `system.hp.bonus = resolution.bonusHpAfter` after every damage application. Probe: an actor with `system.hp.bonus = 5` taking 4 damage resolves with `bonusHpBefore: 0, bonusHpAfter: 0`, so the orchestration's `!== undefined` guard passes and it writes `system.hp.bonus = 0`, which `hp-recompute-hooks` treats as a change to a max-HP contribution. Both files are in the protected-contract set; no fix applied.
+- **Expiry:** `handleCombatEnd` (`deleteCombat`) clears Channel Rage, species traits and encounter-use counters but nothing resets `system.hp.temp` at encounter end, so the printed "lost at the end of the encounter" is currently enforced by no one.
+- **Implications:** Pitiless Warrior, Fortifying Recovery, Vehicular Surge and Wroshyr Rage have no grant path; existing talent actions already grant into `hp.temp` without expiry; the modifier-domain branch and the unconditional `hp.bonus` write are dead-or-harmful code.
+- **Proposed single authority (not applied, needs the protected-file amendment):** (1) `system.hp.temp` is the only bonus-HP pool; (2) one grant helper on `ActorEngine` (`amount`, `source`, max-not-sum, records source and encounter id in a flag); (3) `handleCombatEnd` clears pools whose recorded encounter ended; (4) remove the `bonusHitPoints` modifier branch from `DamageResolutionEngine` and the unconditional `hp.bonus` write from the orchestration; (5) `hp.bonus` stays solely the max-HP ledger input. Pitiless Warrior additionally needs a declared "reduced a target to 0 HP" input or a hook in the damage path. Existing talent actions would migrate to the helper after parity tests.
+
+## ECG-027 / ECG-028 — resolution record (2026-12-10; the entries above are preserved unchanged)
+The owner authorized Amendment 01 A1 and A2 (P5C-RATCHET-AMEND-03, separate governance PR). The validator now has `skill.forcePointDie` (ECG-027: Sharp Senses, Master Tracker,
+Nature Specialist, Imperceptible Liar) and `defense.betterAbility` (ECG-028: Force of Personality, Predictive Defense, Resilient Strength), each parsed from the live reader. The
+seven declarations are certified in `executable-feat-declarations.json` (certifiedIn "AMEND-01 (A1/A2, owner-authorized 2026-12-10)"). Runtime code is unchanged. Live Foundry
+validation remains owed. The module-level `collectDefenseAbilityRule`/`resolveDefenseAbility` pair in `defense-calculator.js` has no caller; the live reader is the
+`_getDefenseSourceProfile` loop (a protected-file cleanup candidate, not changed).

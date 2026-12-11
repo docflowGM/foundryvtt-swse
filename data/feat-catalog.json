@@ -64,8 +64,8 @@
             "skillKey": "perception",
             "evenWhenThreatenedOrRushed": true,
             "description": "May Take 10 on Perception checks even when threatened or rushed.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "facts.threatened / facts.rushed"
           }
         ],
         "rules": [
@@ -782,11 +782,11 @@
       "prerequisites": "Zabrak",
       "prerequisite": "Zabrak",
       "prerequisitesText": "Zabrak",
-      "benefit": "Impose a penalty to Skill Checks for Mind-Affecting effects that target you.",
+      "benefit": "Whenever you are targeted by a mind-affecting effect that requires a skill check against your Will Defense, as a reaction you can impose a -2 penalty to that skill check.",
       "effect": "Whenever you are targeted by a\nMind-Affecting\neffect that requires a\nSkill Check\nagainst your\nWill Defense\n, as a\nReaction\nyou can impose a -2 penalty to that\nSkill Check\n.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Impose a penalty to Skill Checks for Mind-Affecting effects that target you.",
+      "shortSummary": "Whenever you are targeted by a mind-affecting effect that requires a skill check against your Will Defense, as a reaction you can impose a -2 penalty to that skill check.",
       "sourcebook": "Rebellion Era Campaign Guide",
       "page": 36,
       "tags": [
@@ -923,7 +923,7 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Trained<br>in<br>Mechanics</p>\n<p><strong>Effect:</strong> You can use<br>Repair Droid<br>to a number of Droids equal to your<br>Intelligence<br>modifier (Minimum 2) simultaneously. You make<br>Mechanics<br>checks for each Droid as normal.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Trained<br>in<br>Mechanics</p>\n<p><strong>Effect:</strong> You can use<br>Repair Droid<br>to a number of Droids equal to your<br>Intelligence<br>modifier simultaneously. You make<br>Mechanics<br>checks for each Droid as normal.</p>",
       "source": "Clone Wars Campaign Guide",
       "slug": "expert-droid-repair",
       "featType": "general",
@@ -941,7 +941,7 @@
         ],
         "_source": "canonical-csv"
       },
-      "benefit": "You can use Repair Droid to a number of Droids equal to your Intelligence modifier (Minimum 2) simultaneously. You make Mechanics checks for each Droid as normal.",
+      "benefit": "You can use Repair Droid to a number of Droids equal to your Intelligence modifier simultaneously. You make Mechanics checks for each Droid as normal.",
       "effect": "You can use\nRepair Droid\nto a number of Droids equal to your\nIntelligence\nmodifier (Minimum 2) simultaneously. You make\nMechanics\nchecks for each Droid as normal.",
       "normalText": "",
       "special": "",
@@ -1007,8 +1007,9 @@
               "Repair Droid"
             ],
             "targetType": "droid",
-            "targetCountFormula": "max(2,int.mod)",
-            "description": "Use Repair Droid on a number of droids equal to your Intelligence modifier, minimum 2, simultaneously."
+            "targetCountFormula": "int.mod",
+            "automation": "manual",
+            "description": "Repair a number of droids simultaneously equal to your Intelligence bonus; make Mechanics checks separately for each droid (Clone Wars Campaign Guide p.29; the printed feat states no minimum)."
           }
         ]
       },
@@ -2996,7 +2997,7 @@
       "executionModel": "PASSIVE",
       "abilityMeta": {
         "status": "skill_reroll_phase8",
-        "description": "Conditioning: reroll Strength- and Constitution-based skill checks; accept the reroll result.",
+        "description": "Conditioning: reroll Strength- and Constitution-based skill checks for skills you are trained in; accept the reroll result.",
         "skillRerolls": [
           {
             "id": "conditioning",
@@ -3006,9 +3007,10 @@
               "swim",
               "endurance"
             ],
+            "requiresTrained": true,
             "outcome": "keepSecond",
             "label": "Conditioning",
-            "description": "Conditioning: reroll Strength- and Constitution-based skill checks; accept the reroll result."
+            "description": "Conditioning: reroll Strength- and Constitution-based skill checks for skills you are trained in; accept the reroll result."
           }
         ],
         "mechanicsMode": "conditional",
@@ -4343,7 +4345,7 @@
       "source": "Galaxy of Intrigue",
       "slug": "channel-rage",
       "featType": "general",
-      "subType": "STATE",
+      "subType": "MODIFIER",
       "prerequisites": "Rage Species Trait",
       "prerequisite": "Rage Species Trait",
       "prerequisitesText": "Rage Species Trait",
@@ -4378,6 +4380,27 @@
       "costNumeric": 0,
       "executionModel": "PASSIVE",
       "abilityMeta": {
+        "modifiers": [
+          {
+            "target": "defense.will",
+            "value": 5,
+            "type": "untyped",
+            "enabled": true,
+            "priority": 500,
+            "description": "Channel Rage: +5 Will Defense until the end of the encounter.",
+            "conditions": [
+              {
+                "type": "ACTOR_FLAG",
+                "value": "rageChannelActive"
+              }
+            ],
+            "mechanicsMode": "conditional",
+            "applicationScope": "defense",
+            "staticSheetPolicy": "include",
+            "requiresRuntimeContext": false,
+            "conditionSummary": "Only while channeling Rage (RageEngine sets rageChannelActive)."
+          }
+        ],
         "status": "rage_rule_phase9",
         "description": "Channel Rage: alternate Rage mode grants +5 Will Defense instead of normal Rage.",
         "rules": [
@@ -5026,8 +5049,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Mechanics.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -9965,12 +9988,6 @@
             "id": "cut-the-red-tape-gather-information-with-bureaucracy",
             "fromSkill": "gatherInformation",
             "toSkill": "knowledgeBureaucracy",
-            "applications": [
-              "Gather Information",
-              "Quick Intel",
-              "Find Black Market Object",
-              "Analysis"
-            ],
             "description": "Use Knowledge (Bureaucracy) for Gather Information skill uses."
           }
         ],
@@ -12896,12 +12913,15 @@
         "implementationStatus": "gearhead_metadata_phase13",
         "skillUseRules": [
           {
-            "type": "REDUCE_RUSH_PENALTY_OR_TIME",
+            "type": "ACCELERATE_SKILL_ACTION",
             "skills": [
               "mechanics",
               "useComputer"
             ],
-            "description": "Make Mechanics and Use Computer checks more quickly with reduced rushing penalties where the skill use supports it."
+            "oncePer": "encounter",
+            "actionStep": "full-round to standard, standard to move, move to swift; checks needing several swift actions need one fewer; checks longer than a full round take half the time at -10",
+            "automation": "manual",
+            "description": "Once per encounter, Mechanics and Use Computer checks use a faster action: full-round becomes standard, standard becomes move, move becomes swift; checks requiring multiple swift actions require one fewer; checks taking more than a full round take half the normal time at a -10 penalty on the check (Knights of the Old Republic Campaign Guide p.33)."
           }
         ]
       },
@@ -18447,13 +18467,15 @@
         ],
         "skillUseRules": [
           {
-            "type": "SKILL_AIDS_SKILL_USE",
+            "type": "DECEPTION_WITH_SLEIGHT_OF_HAND",
             "fromSkill": "deception",
             "toSkill": "stealth",
             "applications": [
               "sleight of hand"
             ],
-            "description": "Use Deception to aid Stealth checks made for sleight of hand."
+            "action": "swift",
+            "automation": "manual",
+            "description": "Before the Stealth check for Sleight of Hand, you can make a Deception check as a swift action; the opposed Perception check of anyone attempting to notice must exceed both your Deception check and your Stealth check (Unknown Regions p.26)."
           },
           {
             "type": "STEALTH_DRAW_OR_PASS_HIDDEN_OBJECT",
@@ -20431,9 +20453,9 @@
             "requiresContextFlags": [
               "nativeEnvironment"
             ],
-            "outcome": "keepSecond",
+            "outcome": "keepBetter",
             "label": "Nikto Survival",
-            "description": "Reroll Survival checks in native environment; GM/context determines native environment."
+            "description": "Reroll Survival checks in native environment, taking the better result; GM/context determines native environment."
           }
         ],
         "conditionNotes": [
@@ -21924,7 +21946,7 @@
           }
         ],
         "combatActionCardSource": "phase-t13-ability-combat-action-cards",
-        "combatActionCardNotes": "Action card only; execution remains manual until multi-attack sequencing is automated."
+        "combatActionCardNotes": "The Full Attack planner (scripts/combat/multi-attack.js) adds the second extra attack and a further -5 penalty; it requires Double Attack for the same weapon group."
       },
       "choiceMeta": {
         "resolution": "immediate",
@@ -25843,8 +25865,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Use Computer.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -26023,6 +26045,17 @@
             "dc": 20,
             "duration": "1 hour",
             "description": "Install a Bio-Implant on a living being with a DC 20 Treat Injury check."
+          },
+          {
+            "type": "SKILL_USE_TIME_OVERRIDE",
+            "skillKey": "treatInjury",
+            "applications": [
+              "install bio-implant"
+            ],
+            "requiresFeat": "Surgical Expertise",
+            "duration": "10 minutes",
+            "automation": "manual",
+            "description": "With Surgical Expertise, install a Bio-Implant in 10 minutes instead of 1 hour."
           },
           {
             "type": "SELF_APPLICATION_PENALTY",
@@ -26957,7 +26990,7 @@
         "modifiers": [
           {
             "target": "attack",
-            "value": 2,
+            "value": 0,
             "type": "untyped",
             "predicates": [
               "attack.with-ranged"
@@ -29798,11 +29831,11 @@
       "prerequisites": "Twi'lek",
       "prerequisite": "Twi'lek",
       "prerequisitesText": "Twi'lek",
-      "benefit": "Make Survival checks to resist Extreme Heat and Extreme Cold.",
+      "benefit": "Once per hour when you and your allies are in an environment of extreme heat or cold, you can make a Survival check. You and up to 10 allies can use the results of the Survival check in place of your Fortitude Defenses when the extreme heat or cold makes its hourly attack roll against your Fortitude Defenses.",
       "effect": "Once per hour when you and your allies are in an environment of\nExtreme Heat\nor\nExtreme Cold\n, you can make a\nSurvival\ncheck. You and up to 10 allies can use the results of the\nSurvival\ncheck in place of your\nFortitude Defense\nwhen the\nExtreme Heat\nor\nExtreme Cold\nmakes its hourly attack roll against your\nFortitude Defenses\n.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Make Survival checks to resist Extreme Heat and Extreme Cold.",
+      "shortSummary": "Once per hour when you and your allies are in an environment of extreme heat or cold, you can make a Survival check. You and up to 10 allies can use the results of the Survival check in place of your Fortitude Defenses when the extreme heat or cold makes its hourly attack roll against your Fortitude Defenses.",
       "sourcebook": "Rebellion Era Campaign Guide",
       "page": 36,
       "tags": [
@@ -32827,7 +32860,7 @@
       "effect": "Once per encounter as a\nFull-Round Action\n, you can\nTake 20\non a\nStrength\ncheck or\nStrength\n-based\nSkill Check\n(You must be\nTrained\nin that\nSkill\n), even if distracted or threatened.",
       "normalText": "You may not Take 20 when distracted or threatened, or in a single round.",
       "special": "After using this Feat for the first time in a given encounter, make a DC 15 Endurance check (As a Free Action). If the check succeeds, you can use this Feat once more during the same encounter.",
-      "shortSummary": "Take 10 or Take 20 on one Strength check or related Skill Check per encounter.",
+      "shortSummary": "Once per encounter, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened; a DC 15 Endurance check allows one more use.",
       "sourcebook": "Legacy Era Campaign Guide",
       "page": 35,
       "referenceBooks": [
@@ -32858,12 +32891,12 @@
         "staticSheetPolicy": "skill_use_context_only",
         "requiresRuntimeContext": true,
         "requiresSelectedChoice": false,
-        "conditionSummary": "Feat of Strength: once per encounter Take 10 or Take 20 on one Strength check or Strength-related skill check.",
+        "conditionSummary": "Feat of Strength: once per encounter, as a full-round action, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened.",
         "predicateRequirements": [],
         "metadataPhase": "phase16-next-feat-batch",
         "metadataNotes": "Phase 16 applies the latest user triage, implements another description-guided feat batch, and keeps positioning/GM-heavy rules as explicit metadata instead of false numeric bonuses.",
         "implementationStatus": "skill_use_resource_metadata_phase16",
-        "description": "Feat of Strength: once per encounter Take 10 or Take 20 on one Strength check or Strength-related skill check.",
+        "description": "Feat of Strength: once per encounter, as a full-round action, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened; after the first use, a DC 15 Endurance check (free action) allows one more use that encounter.",
         "modifiers": [
           {
             "target": "metadata",
@@ -32871,7 +32904,7 @@
             "type": "untyped",
             "enabled": false,
             "priority": 500,
-            "description": "Feat of Strength: once per encounter Take 10 or Take 20 on one Strength check or Strength-related skill check.",
+            "description": "Feat of Strength: once per encounter, as a full-round action, Take 20 on one Strength check or trained Strength-based skill check, even if distracted or threatened; after the first use, a DC 15 Endurance check (free action) allows one more use that encounter.",
             "mechanicsMode": "metadata_only",
             "applicationScope": "strength_check_skill_use_context",
             "staticSheetPolicy": "exclude",
@@ -32880,15 +32913,19 @@
         ],
         "skillUseRules": [
           {
-            "type": "TAKE_10_OR_20_ON_STRENGTH_CHECK",
+            "type": "TAKE_20_ON_STRENGTH_CHECK",
             "oncePer": "encounter",
-            "skills": [
-              "climb",
-              "jump",
-              "swim"
-            ],
+            "action": "full-round",
             "ability": "str",
-            "description": "Once per encounter, Take 10 or Take 20 on a Strength check or Strength-related skill check where allowed by the feat."
+            "requiresTrained": true,
+            "ignoresDistractedOrThreatened": true,
+            "secondUse": {
+              "check": "endurance",
+              "dc": 15,
+              "action": "free"
+            },
+            "automation": "manual",
+            "description": "Once per encounter, as a full-round action, Take 20 on a single Strength check or Strength-based skill check (trained in the skill), even if distracted or threatened. After the first use in an encounter, a DC 15 Endurance check (free action) allows one more use that encounter."
           }
         ]
       },
@@ -33477,7 +33514,7 @@
       "source": "Rebellion Era Campaign Guide",
       "slug": "inborn-resilience",
       "featType": "species",
-      "subType": "STATE",
+      "subType": "MODIFIER",
       "prerequisites": "Zabrak",
       "prerequisite": "Zabrak",
       "prerequisitesText": "Zabrak",
@@ -34922,11 +34959,11 @@
       "prerequisites": "Charisma 13",
       "prerequisite": "Charisma 13",
       "prerequisitesText": "Charisma 13",
-      "benefit": "When using the Haggle or Bribery applications of the Persuasion skill, you reduce the DC to reduce the price of the item haggled over by 10.",
-      "effect": "When using the\nHaggle\nor\nBribery\napplications of the\nPersuasion\nskill, you reduce the DC to reduce the price of the item haggled over by 10.",
+      "benefit": "When using the Haggle application of the Persuasion skill, you reduce the DC to reduce the price of the item haggled over by 10.",
+      "effect": "When using the\nHaggle\napplication of the\nPersuasion\nskill, you reduce the DC to reduce the price of the item haggled over by 10.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Reduce the time and cost of Bribery attempts.",
+      "shortSummary": "Reduce by 10 the DC to reduce the price when haggling.",
       "sourcebook": "Galaxy of Intrigue",
       "page": 27,
       "referenceBooks": [
@@ -34973,22 +35010,22 @@
         "staticSheetPolicy": "skill_use_context_only",
         "requiresRuntimeContext": true,
         "requiresSelectedChoice": false,
-        "conditionSummary": "Reduce Haggle/Bribery DCs by 10 where the skill use is applicable.",
+        "conditionSummary": "Reduce the DC to reduce the price of the item haggled over by 10 (Haggle application).",
         "predicateRequirements": [],
         "metadataPhase": "phase11-feat-implementation-continuation",
         "metadataNotes": "Phase 11 uses refreshed descriptions to replace manual/scaffold metadata with executable defense/skill/attack-option rules or explicit safe metadata for future hooks.",
         "status": "skill_use_rule_phase11",
-        "description": "Reduce Haggle/Bribery DCs by 10 where the skill use is applicable.",
+        "description": "Reduce the DC to reduce the price of the item haggled over by 10 (Haggle application).",
         "skillUseRules": [
           {
             "type": "SKILL_USE_DC_ADJUSTMENT",
             "skillKey": "persuasion",
             "applications": [
-              "Haggle",
-              "Bribery"
+              "Haggle"
             ],
             "dcModifier": -10,
-            "description": "Reduce the DC for Haggle or Bribery applications by 10."
+            "automation": "manual",
+            "description": "When using the Haggle application of Persuasion, reduce by 10 the DC to reduce the price of the item haggled over (Galaxy of Intrigue p.27; the chapter summary's broader wording is not the rule)."
           }
         ]
       },
@@ -38519,7 +38556,7 @@
       "prerequisites": "Trained in Deception, Charisma 13",
       "prerequisite": "Trained in Deception, Charisma 13",
       "prerequisitesText": "Trained in Deception, Charisma 13",
-      "benefit": "You gain a +5 insight bonus to your Deception check when creating a Deceptive Appearance. In addition, you can rush the process by taking a -2 penalty to the Deception check.",
+      "benefit": "You gain a +5 insight bonus to your Deception check when creating a deceptive appearance or a forged document. In addition, you can rush the process by taking a penalty of -2 to the Deception check. Normal: When you rush the creation of a deceptive appearance or forged document, you take a -10 penalty to your Deception check.",
       "effect": "You gain a +5 insight bonus to your\nDeception\ncheck when creating a\nDeceptive Appearance\n. In addition, you can rush the process by taking a -2 penalty to the\nDeception\ncheck.",
       "normalText": "When you rush the creation of a Deceptive Appearance, you take a -10 penalty to your Deception check.",
       "special": "",
@@ -39184,8 +39221,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Endurance.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -45238,7 +45275,7 @@
       "source": "Rebellion Era Campaign Guide",
       "slug": "bothan-will",
       "featType": "species",
-      "subType": "MODIFIER",
+      "subType": "STATE",
       "prerequisites": "Bothan",
       "prerequisite": "Bothan",
       "prerequisitesText": "Bothan",
@@ -45274,11 +45311,11 @@
         "modifiers": [
           {
             "target": "defense.will",
-            "type": "untyped",
-            "value": 1,
+            "type": "circumstance",
+            "value": 2,
             "enabled": true,
             "priority": 500,
-            "description": "Migrated from AE system.defenses.will.misc",
+            "description": "Bothan Will: +2 circumstance bonus to Will Defense until the start of your next turn after an attack or skill check against your Will Defense fails to equal or exceed it",
             "predicates": [
               "trigger.enemy-failed-will"
             ],
@@ -47337,8 +47374,8 @@
             "bonus": 4,
             "requiresAllyHasFeat": true,
             "description": "Aid Another provides +4 instead of +2 when assisting an ally with this feat on Survival.",
-            "automation": "manual",
-            "manualResolution": true
+            "automation": "declared",
+            "declaredInput": "aidedByAlly"
           }
         ],
         "rules": [
@@ -48457,11 +48494,11 @@
       "prerequisites": "Quarren",
       "prerequisite": "Quarren",
       "prerequisitesText": "Quarren",
-      "benefit": "Suppress opponents' insight and morale bonuses to Will Defense.",
+      "benefit": "Whenever you make a Persuasion check against a target's Will Defense, the target does not receive the benefit of insight or morale bonuses to its Will Defense.",
       "effect": "Whenever you make\nPersuasion\nchecks against a target's\nWill Defense\n, the target does not receive the benefit of insight or morale bonuses to its\nWill Defense\n.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Suppress opponents' insight and morale bonuses to Will Defense.",
+      "shortSummary": "Whenever you make a Persuasion check against a target's Will Defense, the target does not receive the benefit of insight or morale bonuses to its Will Defense.",
       "sourcebook": "Rebellion Era Campaign Guide",
       "page": 35,
       "tags": [
@@ -50564,7 +50601,7 @@
       "source": "The Force Unleashed Campaign Guide",
       "slug": "powerful-rage",
       "featType": "general",
-      "subType": "STATE",
+      "subType": "MODIFIER",
       "prerequisites": "Rage Species Trait",
       "prerequisite": "Rage Species Trait",
       "prerequisitesText": "Rage Species Trait",
@@ -50604,6 +50641,27 @@
       "abilityMeta": {
         "status": "rage_rule_phase9",
         "description": "Powerful Rage: +4 on Strength checks and Strength-based skill checks while raging.",
+        "modifiers": [
+          {
+            "target": "ability.str",
+            "value": 4,
+            "type": "untyped",
+            "enabled": true,
+            "priority": 500,
+            "description": "Powerful Rage: +4 on Strength checks while raging.",
+            "conditions": [
+              {
+                "type": "ACTOR_FLAG",
+                "value": "rageActive"
+              }
+            ],
+            "mechanicsMode": "conditional",
+            "applicationScope": "ability_check_roll",
+            "staticSheetPolicy": "include",
+            "requiresRuntimeContext": false,
+            "conditionSummary": "Only while raging; Strength ability checks (Strength-based skills are covered by skillCheckBonuses)."
+          }
+        ],
         "skillCheckBonuses": [
           {
             "id": "powerful-rage-strength-skills",
@@ -51954,15 +52012,17 @@
               {
                 "target": "skills",
                 "value": -5,
-                "duration": "1 round"
+                "duration": "untilEndOfYourNextTurn"
               },
               {
                 "target": "attack",
                 "value": -2,
-                "duration": "1 round"
+                "duration": "untilEndOfYourNextTurn",
+                "condition": "while you are within its line of sight"
               }
             ],
-            "description": "Successful intimidate imposes -5 skill checks and -2 attack for one round."
+            "automation": "manual",
+            "description": "On a successful Intimidate, instead of the normal results the creature takes a -5 penalty to all skill checks (including Use the Force) and a -2 penalty to all attacks when you are within its line of sight, until the end of your next turn (Unknown Regions p.27)."
           }
         ]
       },
@@ -52252,12 +52312,6 @@
             "id": "informer-gather-information-with-perception",
             "fromSkill": "gatherInformation",
             "toSkill": "perception",
-            "applications": [
-              "Gather Information",
-              "Learn Secret Information",
-              "Find Black Market Object",
-              "Analysis"
-            ],
             "description": "Use Perception for Gather Information checks and related applications."
           }
         ],

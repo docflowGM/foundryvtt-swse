@@ -198,6 +198,7 @@
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
+      "added": true,
       "sha256": "14d4622569d3230518e18052fbab4bf6c57a4f897244f1d520f75169928a36c1",
       "approvalRef": "P5C-RATCHET-AMEND-07",
       "approvedBy": "project owner (ECG-025 Part C governance workstream and branch approved 2026-12-11)",

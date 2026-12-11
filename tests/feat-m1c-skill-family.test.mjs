@@ -105,10 +105,12 @@ for (const [name, skill] of [['Perfect Intuition', 'initiative'], ['Perfect Swim
   assert.equal(up[0].outcomeUpgradedBy, name, `${name}: upgrade is attributed`);
 }
 // Real-feat interaction: Conditioning's Swim reroll (accept second) becomes keep-better with Perfect Swimmer.
-assert.deepEqual(opts(actor('Conditioning', 'Perfect Swimmer'), 'swim').map((o) => o.outcome), ['keepBetter'], 'Conditioning + Perfect Swimmer: keep better');
+// Conditioning applies only to skills the actor is trained in (printed: "for skills that you are trained in"), so the actor is trained in Swim.
+const trainedIn = (a, ...skills) => { a.system.skills = Object.fromEntries(skills.map((k) => [k, { trained: true }])); return a; };
+assert.deepEqual(opts(trainedIn(actor('Conditioning', 'Perfect Swimmer'), 'swim'), 'swim').map((o) => o.outcome), ['keepBetter'], 'Conditioning + Perfect Swimmer: keep better');
 // Conditioning alone (canonical rules shape): reroll Strength- and Constitution-based skill checks, must accept the reroll.
 for (const skill of ['climb', 'jump', 'swim', 'endurance']) {
-  assert.deepEqual(opts(actor('Conditioning'), skill).map((o) => o.outcome), ['keepSecond'], `Conditioning: ${skill} reroll, accept the second result`);
+  assert.deepEqual(opts(trainedIn(actor('Conditioning'), skill), skill).map((o) => o.outcome), ['keepSecond'], `Conditioning: ${skill} reroll, accept the second result`);
 }
 assert.equal(opts(actor('Conditioning'), 'perception').length, 0, 'Conditioning: no reroll on a non-Str/Con skill');
 // Instinctive Perception's benefit is a temporary Force Point when a Perception reroll lowers the result; it grants no reroll.

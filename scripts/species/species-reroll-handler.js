@@ -129,8 +129,12 @@ export class SpeciesRerollHandler {
     const reroll = rerollTraits[0];
     const traitName = reroll.sourceTraitName || 'Species Ability';
 
-    // Phase 3 outcome semantics: 'keep_better' or 'must_accept'
-    const mustAcceptWorse = reroll.outcome === 'must_accept';
+    // Phase 3 outcome semantics: 'keep_better' or 'must_accept'. Flawless Pilot / Forest Stalker / Hunter's Instincts / Perfect Intuition /
+    // Perfect Swimmer: "whenever you reroll <skill>, always keep the better result", even if another reroll ability applies. They upgrade
+    // this reroll as they upgrade the ones SkillFeatResolver offers (lazy import: SkillFeatResolver is a much larger module graph).
+    const { SkillFeatResolver } = await import('/systems/foundryvtt-swse/scripts/engine/skills/skill-feat-resolver.js');
+    const outcomeUpgradedBy = SkillFeatResolver.getRerollOutcomeUpgradeSource(actor, skillKey);
+    const mustAcceptWorse = reroll.outcome === 'must_accept' && !outcomeUpgradedBy;
 
     const content = `
       <div class="species-reroll-dialog">
@@ -165,7 +169,7 @@ export class SpeciesRerollHandler {
       skillKey,
       skillLabel: options.skillLabel ?? this._getSkillDisplayName(skillKey),
       sourceName: traitName,
-      outcome: mustAcceptWorse ? 'mustAccept' : (reroll.outcome === 'keep_better' ? 'keepBetter' : 'mustAccept'),
+      outcome: mustAcceptWorse ? 'mustAccept' : ((reroll.outcome === 'keep_better' || outcomeUpgradedBy) ? 'keepBetter' : 'mustAccept'),
       rerollKey: `species:${reroll.id ?? reroll.sourceTraitId ?? traitName}`
     });
     if (!result) return null;
