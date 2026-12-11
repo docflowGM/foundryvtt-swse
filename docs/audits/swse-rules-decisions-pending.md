@@ -5520,3 +5520,63 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
+
+## AUD-RQ-EEW-001 — Informer: table and entry list different prerequisites (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-001 · **Rules domain:** feat prerequisites · **Feature:** Informer (canonical id `f313d17068d1cdea`) · **Source:** The Force Unleashed Campaign Guide, entry p.33 (repository audit); feat table (Table 2-1), page not confirmed · **Decision authority:** project owner
+- **Evidence (paraphrased):** the feat table row lists "Trained in the Perception skill, Skill Focus (Perception)"; the feat entry lists only "Trained in the Perception skill". Exact text and quotations: `docs/audits/engine-extension-rules-review-packet.md` section A.
+- **Confirmed behavior:** both statements require training in Perception.
+- **Unresolved question:** whether Skill Focus (Perception) is also a prerequisite.
+- **Options (source-supported):** (a) the entry governs (trained only); (b) the table governs (trained plus Skill Focus). Both are printed in the same book.
+- **Recommended ruling:** none.
+- **Implementation impact:** canonical prerequisite record and index for Informer (eligibility only). The benefit itself is separately blocked (EXT-1).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-002 — Starship Tactics: scope of the Gunnery Specialist "[gunner] maneuvers only" restriction (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-002 · **Rules domain:** feat / starship maneuvers · **Feature:** Starship Tactics (`376d805d1b73f7e6`, Starships of the Galaxy p.20) with Gunnery Specialist (`70962165bed8e5ed`, Clone Wars Campaign Guide p.31) · **Decision authority:** project owner
+- **Evidence (paraphrased):** Gunnery Specialist satisfies the Starship Tactics prerequisites but, without Pilot training and Vehicular Combat, limits the holder to [gunner] maneuvers "when you select starship maneuvers for Starship Tactics". Starship Tactics also grants maneuvers automatically when the Wisdom modifier permanently increases. Full quotations: rules packet section A.
+- **Confirmed behavior:** the restriction applies when selecting maneuvers for the feat; the base feat grants 1 + Wisdom modifier per taking and a Wisdom-increase top-up.
+- **Unresolved question:** whether the restriction reaches the automatic Wisdom-increase gains; whether it is evaluated per taking of the feat or continuously; how it behaves once the character later has Pilot training and Vehicular Combat.
+- **Options (source-supported):** (a) literal "when you select" (selection events only); (b) a character-level qualification applying to every maneuver gained through the feat. Neither is stated.
+- **Recommended ruling:** none.
+- **Implementation impact:** the gunner restriction in the progression picker and in `StarshipManeuversEngine` / `starship-maneuver-hooks.js` is blocked. The unrestricted base feat is not blocked. Pack record defect D1 (merged Gunnery clause, missing Wisdom sentence, p.30 vs p.20) is a separate source correction.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-003 — Tactical Genius: end-of-round timing and the scope of "an attack roll" (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-003 · **Rules domain:** feat / starship maneuvers · **Feature:** Tactical Genius (`da8e272f5dae09b9`) · **Source:** Starships of the Galaxy p.21 (feat); Chapter 2 "Regaining Starship Maneuvers" (page not confirmed) · **Decision authority:** project owner
+- **Evidence (paraphrased):** the feat restores all spent starship maneuvers at the end of any round in which the holder rolls a natural 20 on an attack roll; its Normal line says only a natural 20 on a Pilot check to activate a maneuver restores them normally, at the end of the holder's turn.
+- **Confirmed behavior:** trigger is a natural 20 on an attack roll; printed timing is the end of the round.
+- **Unresolved question:** the audit finds the words explicit; the owner is asked to confirm the literal reading (end of the round, after all combatants have acted; any attack roll, not only starship-scale or Pilot-based attacks) and whether the base Pilot-check trigger still applies to the holder.
+- **Options (source-supported):** the literal reading only; no other reading is supported by the text.
+- **Recommended ruling:** none.
+- **Implementation impact:** no consumer exists. A round-end recovery trigger or a declared table recovery is blocked on confirmation; `SuiteInstanceRecovery` is the existing recovery authority.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-004 — Vehicle Systems Expertise: failed DC 30 one-swift attempt (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-004 · **Rules domain:** feat / vehicle actions · **Feature:** Vehicle Systems Expertise (`d7736c072de9b86c`, Legacy Era Campaign Guide p.37); base actions Recharge Shields and Reroute Power (Core Rulebook, p.172 per the repository catalog, not independently confirmed) · **Decision authority:** project owner
+- **Evidence (paraphrased):** the actions cost two swift actions instead of three; once per encounter either may be attempted as one swift action with a DC 30 Mechanics check. The base actions cost three swift actions on the same or consecutive turns with a DC 20 Mechanics check. The text is silent about failure.
+- **Confirmed behavior:** two-swift cost; once-per-encounter one-swift attempt at DC 30.
+- **Unresolved question:** whether a failed attempt uses up the once-per-encounter option; whether it produces any part of the base effect or can be completed by further swift actions; whether the DC 20 check still applies on the two-swift use.
+- **Options (source-supported):** none established by the certified text.
+- **Recommended ruling:** none.
+- **Implementation impact:** the two-swift cost is resolvable from the declaration alone; enforcement of the once-per-encounter limit and any failure branch are blocked. Related, no failure branch: Mon Calamari Shipwright, Droid Shield Mastery.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-005 — Never Surrender: DC basis, "first time" accounting, and threshold consequences (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-005 · **Rules domain:** feat / damage · **Feature:** Never Surrender (`8a86aa95c54f6dad`) · **Source:** Galaxy at War p.24 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the first time in an encounter the holder would be reduced to 0 HP, they may make an Endurance check as a reaction against a DC equal to the damage being dealt; on success they are reduced to 1 HP instead.
+- **Confirmed behavior:** reaction, Endurance check, 1 HP on success, first occurrence per encounter.
+- **Unresolved question:** (a) whether the DC uses the raw incoming damage or the damage reaching Hit Points after shield rating, damage reduction and temporary hit points; (b) whether a declined or failed attempt uses up "the first time"; (c) whether the damage threshold and condition track effects of the original hit still apply; (d) reaction eligibility states.
+- **Options (source-supported):** none established by the certified text.
+- **Recommended ruling:** none.
+- **Implementation impact:** blocks finalizing the pre-0-HP interception design (EXT-3). Nothing is implemented.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-EEW-006 — Deflection bonus: stacking text of Core Rulebook p.241 not available in the project TXT (registered 2026-12-11, Engine Contract Extension workstream)
+- **Decision ID:** AUD-RQ-EEW-006 · **Rules domain:** modifier typing and stacking · **Feature:** deflection bonuses (Lightsaber Defense, Jar'Kai, Makashi, Vigilance, Shield Gauntlet Defense, Wan-Shen Defense) and Flood of Fire's reference to deflection bonuses · **Source:** Core Rulebook p.241 "Stacking Bonuses" (heading only in the TXT); the individual talent texts · **Decision authority:** project owner
+- **Evidence (paraphrased):** the talents print a "deflection bonus" to Reflex Defense; the code and AUD-RQ-SKL-004 cite p.241 for stacking but record only the citation. The project TXT has the heading and index entry, not the paragraph.
+- **Confirmed behavior:** the printed values and that Lightsaber Defense's bonus rises by +1 per additional taking (maximum +3).
+- **Unresolved question:** how deflection bonuses stack with each other and with the in-source "increase" effects; this cannot be answered until the printed paragraph is checked.
+- **Options (source-supported):** none can be listed without the printed text.
+- **Recommended ruling:** none. The printed page is needed.
+- **Implementation impact:** blocks adding a `deflection` modifier type and its stacking rule (EXT-5); the existing `force` type is unaffected.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
