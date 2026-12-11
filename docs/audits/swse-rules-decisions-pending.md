@@ -5479,4 +5479,16 @@ action-economy implications be checked before this becomes an implementation rul
 - **Options (source-supported):** none established by the certified text alone.
 - **Recommended ruling:** none.
 - **Implementation impact:** no Hardiness executor; `ConditionTrackFeatActions.recover` and `shakeItOff` are unchanged.
+
+## AUD-RQ-SKL-007 — Logic Upgrade: Skill Swap: what the swap grants, how long it lasts, how it ends (registered 2026-12-10, F05 skill-use workstream)
+- **Decision ID:** AUD-RQ-SKL-007 · **Rules domain:** feats (skills) · **Feature:** Logic Upgrade: Skill Swap · **Source:** Scavenger's Guide to Droids p.22 (canonical record, status DESCRIPTION_ERROR_MAJOR_MECHANICS_CONTRADICTION) · **Decision authority:** project owner
+- **Evidence (canonical record, paraphrased):** choose a skill you are not trained in, other than Use the Force. As a full-round action swap it
+  for one trained skill. The original skill's benefit is lost while swapped. The swapped-in skill remains untrained: no trained bonus, no
+  trained-only options, normal half-level plus ability. If you later become trained in the selected skill, choose another. Repeatable for different skills.
+- **Confirmed behavior:** full-round action; original trained skill loses its benefit while swapped; the swapped-in skill is not treated as trained.
+- **Unresolved question:** the certified shape does not say (a) what the swap gives a droid whose swapped-in skill stays untrained (use of the
+  skill at all, as opposed to nothing?), (b) how long a swap lasts, or (c) how or at what action cost it is reversed.
+- **Options:** none supported by the certified evidence. **Recommended ruling:** none.
+- **Implementation impact:** the runtime swap state is blocked (ECG-034). The protected derived-skill code currently treats the chosen
+  skill as trained, which the certified text contradicts. The feat stays unresolved; no speculative mechanic added.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

@@ -12,24 +12,24 @@ Method: for each of the 353 canonical feats the tool reads `packs/feats.db` (all
 
 Success is measured by feats that faithfully implement their published rules through an approved execution method, not by feats that run custom code. Effect categories: **AUTOMATED** (registry-certified execution), **DECLARED_CONTEXT** (registry-certified; the table establishes eligibility), **MANUAL_RESOLUTION** (the table performs the published rule; must meet all five standards: canonicalAccuracy, explicitResolution, noFalseAutomation, noConflictingCode, recordedAuthority), **UNRESOLVED**. Feat status is derived from its effects. Live Foundry validation is a separate dimension (not performed for any feat).
 
-Complete (rules coverage): **72** of 353.
+Complete (rules coverage): **74** of 353.
 
 | Feat rules coverage | Feats |
 | --- | ---: |
 | COMPLETE_AUTO | 31 |
 | COMPLETE_HYBRID | 5 |
-| COMPLETE_MANUAL | 36 |
+| COMPLETE_MANUAL | 38 |
 | PARTIAL | 66 |
-| BLOCKED | 95 |
-| NOT_ASSESSED | 120 |
+| BLOCKED | 96 |
+| NOT_ASSESSED | 117 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 44 |
 | DECLARED_CONTEXT | 5 |
-| MANUAL_RESOLUTION | 63 |
-| UNRESOLVED | 201 |
-| NOT_ASSESSED | 161 |
+| MANUAL_RESOLUTION | 65 |
+| UNRESOLVED | 203 |
+| NOT_ASSESSED | 157 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -156,6 +156,7 @@ Manual effects held back by a missing standard: 6.
 | Knife Trick | COMPLETE_MANUAL | CANONICAL_ERRATA_APPLIED | rules:THREATEN_WITH_CONCEALED_WEAPON:-=MANUAL_RESOLUTION; rules:ATTACK_OPTION:knifeTrick=MANUAL_RESOLUTION |
 | Lasting Influence | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillFollowupRules=UNRESOLVED |
 | Logic Upgrade: Self-Defense | BLOCKED | DESCRIPTION_ERROR | activeRules=UNRESOLVED |
+| Logic Upgrade: Skill Swap | BLOCKED | DESCRIPTION_ERROR_MAJOR_MECHANICS_CONTRADICTION | hook:DROID_SKILL_SWAP_ACTION:logicUpgradeSkillSwapAction=UNRESOLVED; skillUseRules=UNRESOLVED |
 | Long Haft Strike | BLOCKED | DESCRIPTION_ERROR_CONTAMINATED_WITH_HOMEBREW | rules:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED |
 | Mandalorian Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:mandalorianTrainingChargingFire=UNRESOLVED(accepted AUTOMATED) |
 | Maniacal Charge | BLOCKED | none | rules:ATTACK_OPTION:maniacalCharge=UNRESOLVED; actionRules=UNRESOLVED |
@@ -207,6 +208,7 @@ Manual effects held back by a missing standard: 6.
 | Rapid Reaction | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | reactionRules=MANUAL_RESOLUTION |
 | Rapid Shot | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidShot=UNRESOLVED |
 | Rapid Strike | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidStrike=UNRESOLVED |
+| Read the Winds | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillUseRules=MANUAL_RESOLUTION |
 | Rebel Military Training | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:rebelMilitaryTraining=UNRESOLVED |
 | Recall | COMPLETE_AUTO | MISSING_CANONICAL_REPO_RECORD | skillRerolls=AUTOMATED |
 | Recovering Surge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=AUTOMATED |
@@ -217,6 +219,7 @@ Manual effects held back by a missing standard: 6.
 | Resurgent Vitality | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=AUTOMATED |
 | Return Fire | COMPLETE_MANUAL | DESCRIPTION_PARTIAL_MISSING_MULTIPLE_SPECIAL_CLAUSES | manual:benefit=MANUAL_RESOLUTION |
 | Riflemaster | PARTIAL | PREREQUISITE_ERROR | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED(accepted AUTOMATED); hook:BRACE_AUTOFIRE_ALLOWED:-=UNRESOLVED; hook:WEAPON_PROPERTY_OVERRIDE:-=UNRESOLVED; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=UNRESOLVED; hook:EFFECTIVE_WEAPON_SIZE:-=UNRESOLVED; weaponPropertyRules=UNRESOLVED |
+| Risk Taker | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Running Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:runningAttack=UNRESOLVED |
 | Scavenger | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Scion of Dorin | BLOCKED | SUMMARY_ERROR_AND_DESCRIPTION_INCOMPLETE | modifiers:defense.fortitude=UNRESOLVED |
@@ -280,7 +283,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -289,11 +292,11 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | PARTIALLY_CERTIFIED | 58 |
 | DATA_MIGRATION_REQUIRED | 4 |
 | ENGINE_CONTRACT_GAP | 55 |
-| RULES_DECISION_REQUIRED | 29 |
+| RULES_DECISION_REQUIRED | 30 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 2 |
-| MANUAL_RESOLUTION | 43 |
-| UNREVIEWED | 120 |
+| MANUAL_RESOLUTION | 45 |
+| UNREVIEWED | 117 |
 
 | Effect status | Effects |
 | --- | ---: |
@@ -301,12 +304,12 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
 | DATA_MIGRATION_REQUIRED | 11 |
-| ENGINE_CONTRACT_GAP | 84 |
-| RULES_DECISION_REQUIRED | 36 |
+| ENGINE_CONTRACT_GAP | 85 |
+| RULES_DECISION_REQUIRED | 37 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 5 |
-| MANUAL_RESOLUTION | 69 |
-| UNREVIEWED | 161 |
+| MANUAL_RESOLUTION | 71 |
+| UNREVIEWED | 157 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -426,6 +429,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Knife Trick | MANUAL_RESOLUTION | attack-option | rules:THREATEN_WITH_CONCEALED_WEAPON:-=MANUAL_RESOLUTION; rules:ATTACK_OPTION:knifeTrick=MANUAL_RESOLUTION |  |  | Accepted MANUAL_RESOLUTION (owner, 2026-12-07). Prerequisite text reconciliation belongs to the prerequisite census. |
 | Lasting Influence | RULES_DECISION_REQUIRED | species-feat | skillFollowupRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
 | Logic Upgrade: Self-Defense | RULES_DECISION_REQUIRED | droid-feat | activeRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
+| Logic Upgrade: Skill Swap | RULES_DECISION_REQUIRED | skill-use | hook:DROID_SKILL_SWAP_ACTION:logicUpgradeSkillSwapAction=RULES_DECISION_REQUIRED; skillUseRules=ENGINE_CONTRACT_GAP | ECG-034 | AUD-RQ-SKL-007 | owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment |
 | Long Haft Strike | DATA_MIGRATION_REQUIRED | weapon-rule | rules:WEAPON_PROPERTY_OVERRIDE:-=DATA_MIGRATION_REQUIRED |  |  | Data: retire/realign the unread declaration; canonical text cleanup (homebrew contamination). Mechanic owned by the weapon relation. |
 | Mandalorian Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:mandalorianTrainingChargingFire=PARTIALLY_CERTIFIED |  |  | the +2 morale bonus to Will Defense is not declared (defense batch) |
 | Maniacal Charge | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:maniacalCharge=ENGINE_CONTRACT_GAP; actionRules=ENGINE_CONTRACT_GAP | ECG-014 |  | Owner source verification (Unknown Regions p.27); ECG-014 part E. |
@@ -477,6 +481,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Rapid Reaction | MANUAL_RESOLUTION | combat-reaction-manual | reactionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Rapid Shot | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidShot=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
+| Read the Winds | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | live Foundry acceptance of the manual presentation only |
 | Rebel Military Training | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:rebelMilitaryTraining=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A. |
 | Recall | CERTIFIED_OFFLINE |  | skillRerolls=CERTIFIED_OFFLINE |  |  |  |
 | Recovering Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
@@ -487,6 +492,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Resurgent Vitality | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST; cleanup: the legacy hp-recompute fallback values. |
 | Return Fire | MANUAL_RESOLUTION | skill-use | manual:benefit=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Riflemaster | PARTIALLY_CERTIFIED | weapon-rule | rules:WEAPON_DAMAGE_DIE_SIZE_STEP:-=PARTIALLY_CERTIFIED; hook:BRACE_AUTOFIRE_ALLOWED:-=ENGINE_CONTRACT_GAP; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; hook:WEAPON_DAMAGE_DIE_SIZE_STEP:-=DATA_MIGRATION_REQUIRED; hook:EFFECTIVE_WEAPON_SIZE:-=ENGINE_CONTRACT_GAP; weaponPropertyRules=ENGINE_CONTRACT_GAP | ECG-018, ECG-019 |  | ECG-019 parts A/B/C/E (central Accurate executor, brace and effective-size consumers, duplicate step); live Foundry roll. |
+| Risk Taker | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | live Foundry acceptance of the manual presentation only |
 | Running Attack | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:runningAttack=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Scavenger | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (1 hour scavenging: Perception check x 30 credits of raw materials, applied only toward one object being built, one scavenge per object.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Scion of Dorin | ENGINE_CONTRACT_GAP | conditional-defense-state | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 |
@@ -555,7 +561,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 475 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 230 are named by any test).
+Engine-contract evidence: 475 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 233 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 121, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
