@@ -825,26 +825,45 @@ function evalWeaponChoice(snapshot, req, opts) {
 }
 
 /**
- * Evaluate an OR group — any condition that passes satisfies it.
+ * Does one member of a logic group hold? A member is a requirement object, or an array (an AND group of members).
+ * Fail closed: an advisory/unresolved member never counts as satisfied.
+ */
+function memberHolds(snapshot, member, opts) {
+  if (Array.isArray(member)) {
+    return member.length > 0 && member.every((m) => memberHolds(snapshot, m, opts));
+  }
+  const r = evaluatePrerequisite(snapshot, member, opts);
+  return r.passed === true && r.unresolved !== true && r.advisory !== true;
+}
+
+function groupLabels(members) {
+  return members
+    .map((m) => (Array.isArray(m) ? `(${groupLabels(m)})` : (m?.name || m?.type || '')))
+    .filter(Boolean)
+    .join(', ');
+}
+
+function logicResult(req, passed, failMessage) {
+  return { passed, advisory: false, unresolved: false, requirement: req, message: passed ? '' : failMessage };
+}
+
+/**
+ * Evaluate an OR group — any member that holds satisfies it.
+ * `conditions` is the flat form. `groups` is a list of AND groups: the OR passes when every member of ANY one group holds
+ * (never a mix of members across groups). Members may themselves be `all`/`any`/`or` groups (nesting).
  */
 function evalOr(snapshot, req, opts) {
-  const conditions = req.conditions || req.groups?.flat() || [];
-  for (const cond of conditions) {
-    const r = evaluatePrerequisite(snapshot, cond, opts);
-    if (r.passed) {
-      return { passed: true, advisory: false, unresolved: false, requirement: req, message: '' };
-    }
-  }
-  const labels = conditions.map((c) => c.name || c.type || '').filter(Boolean).join(', ');
-  return {
-    passed: false,
-    advisory: false,
-    unresolved: false,
-    requirement: req,
-    message: labels
-      ? `Requires one of: ${labels}`
-      : 'Requires at least one of several prerequisites',
-  };
+  const members = req.conditions || req.groups || [];
+  const passed = members.some((m) => memberHolds(snapshot, m, opts));
+  const labels = groupLabels(members);
+  return logicResult(req, passed, labels ? `Requires one of: ${labels}` : 'Requires at least one of several prerequisites');
+}
+
+/** Evaluate an AND group — every member must hold. An empty group fails closed. */
+function evalAll(snapshot, req, opts) {
+  const members = req.conditions || [];
+  const passed = members.length > 0 && members.every((m) => memberHolds(snapshot, m, opts));
+  return logicResult(req, passed, `Requires all of: ${groupLabels(members)}`);
 }
 
 /**
@@ -928,6 +947,8 @@ const EVALUATORS = {
   melee_weapon_or_group: evalChoiceProvider,
   // ── Logic ──
   or: evalOr,
+  any: evalOr,
+  all: evalAll,
   // ── Unknown / advisory ──
   unknown: evalUnknown,
   table_state: evalUnknown,
