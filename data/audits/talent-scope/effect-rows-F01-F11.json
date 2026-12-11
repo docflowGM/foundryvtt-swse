@@ -1,0 +1,4143 @@
+{
+ "schema": "unified-effect-rows/1",
+ "note": "Derived by tools/talent-scope/effect-rows.mjs from certified production rules text. Planning view only; phrase extraction, not verified mechanics. Regenerate with --write.",
+ "clusters": [
+  "F01",
+  "F11"
+ ],
+ "totals": {
+  "effects": 222,
+  "features": {
+   "feats": 30,
+   "talents": 101
+  },
+  "byFamily": {
+   "F01": 114,
+   "F11": 108
+  },
+  "byKind": {
+   "BONUS_HIT_POINTS": 66,
+   "HEAL_HIT_POINTS": 17,
+   "SECOND_WIND": 31,
+   "CONDITION_TRACK_STEP": 88,
+   "PERSISTENT_CONDITION": 20
+  },
+  "withStructuredRuleDeclared": 68
+ },
+ "rows": [
+  {
+   "effectId": "001ae84d5862af55:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "001ae84d5862af55",
+   "name": "Oath of Duty",
+   "tree": "8048efd85ae61101",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "When an ally within 12 squares of you and within your line of sight hits with a lightsaber attack, you gain bonus hit points equal to 3 x your class level until the end of your next turn.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "001ae84d5862af55:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "001ae84d5862af55",
+   "name": "Oath of Duty",
+   "tree": "8048efd85ae61101",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the bonus hit points first, and any bonus hit points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "001ae84d5862af55:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "001ae84d5862af55",
+   "name": "Oath of Duty",
+   "tree": "8048efd85ae61101",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus hit points from different sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "005e922d0430d86b:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "005e922d0430d86b",
+   "name": "Resurgence",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Trained in Endurance Effect: When you catch your Second Wind , you immediately gain a Move Action to be used immediately.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:GRANT_MOVE_ACTION_ON_USE=MANUAL_RESOLUTION/MANUAL"
+   ]
+  },
+  {
+   "effectId": "008b28849b74234d:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "008b28849b74234d",
+   "name": "Dark Healing",
+   "tree": "d1037bc7a08ea80b",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "You can spend a Force Point to heal wounds by drawing life energy from another creature within 6 squares of you.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "03593bdccdd70fa2:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "03593bdccdd70fa2",
+   "name": "Galactic Alliance Military Training",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: None Effect: You do not move down the Condition Track the first time an attack exceeds your Damage Threshold in an encounter.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=PARTIALLY_CERTIFIED/AUTOMATED_PARTIAL"
+   ]
+  },
+  {
+   "effectId": "038fcce2b039ece5:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "038fcce2b039ece5",
+   "name": "Hardiness",
+   "tree": "92c32621101a11f9",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "You can spend a Force Point to reduce the number of Swift Actions it takes you to move +1 step along to Condition Track by one.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "05d8053002347946:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "05d8053002347946",
+   "name": "Fast Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: None Effect: On your turn, you can catch a Second Wind as a Free Action instead of a Swift Action .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:ACTION_COST=PARTIALLY_CERTIFIED/AUTOMATED_PARTIAL"
+   ]
+  },
+  {
+   "effectId": "07cd591fb8dccb39:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "07cd591fb8dccb39",
+   "name": "Skill Confidence",
+   "tree": "04a6f32128cc4b98",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you roll a natural 19 or a natural 20 on a skill check with that skill, you gain the benefits of the Critical Skill Success talent and also gain bonus hit points equal to your Charisma modifier.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "08896a9f860ebca9:BONUS_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "08896a9f860ebca9",
+   "name": "Pitiless Warrior",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Prerequisites: Trandoshan Effect: Whenever you reduce a target to 0 Hit Points, you gain a number of Bonus Hit Points equal to 5 + one-half your Character Level.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "08896a9f860ebca9:BONUS_HIT_POINTS:2",
+   "featureType": "FEAT",
+   "canonicalId": "08896a9f860ebca9",
+   "name": "Pitiless Warrior",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "08896a9f860ebca9:BONUS_HIT_POINTS:3",
+   "featureType": "FEAT",
+   "canonicalId": "08896a9f860ebca9",
+   "name": "Pitiless Warrior",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "08e904def2f9ea5c:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "08e904def2f9ea5c",
+   "name": "Esoteric Technique",
+   "tree": "a3d0b7c9a6d041f2",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "When you spend a Force Point to activate a Force technique or Force secret, you gain bonus hit points equal to 10 + your class level until the end of the encounter.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "09e7eeda16a7814f:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "09e7eeda16a7814f",
+   "name": "Weapons Power Surge",
+   "tree": "73814706c00849c6",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per encounter, as a free action, you can increase the damage dealt by one of your weapons by 1 or 2 damage dice in exchange for moving -1 step on the condition track for each die increased.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "0cd242fd0b3f8062:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "0cd242fd0b3f8062",
+   "name": "Grizzled Warrior",
+   "tree": "96c390430d7a4975",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "You immediately gain a number of bonus hit points equal to your Constitution score.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "0d58e041b9bf0be8:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "0d58e041b9bf0be8",
+   "name": "Murderous Arts I",
+   "tree": "186daeee7bd65a69",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When your successful attack causes an opponent to move -1 step along the condition track, that opponent immediately takes an additional 1d6 damage.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "0dde210ea6d197ef:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "0dde210ea6d197ef",
+   "name": "Resilience",
+   "tree": "10c843cef8ce2798",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "You can spend a Force Point as a swift action to move +2 steps along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1215e1c464a087b0:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "1215e1c464a087b0",
+   "name": "Vital Encouragement",
+   "tree": "6629c34384c4ca53",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "As a free action, you gain bonus hit points equal to 10 + one-half your heroic level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1215e1c464a087b0:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "1215e1c464a087b0",
+   "name": "Vital Encouragement",
+   "tree": "6629c34384c4ca53",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from bonus hit points first, and any bonus hit points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1250a3dac18104eb:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "1250a3dac18104eb",
+   "name": "Lingering Debilitation",
+   "tree": "cb6f775cd227a3e3",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per encounter, when you successfully use Debilitating Shot to move a target character -1 step on the condition track, the target suffers a persistent condition requiring 4 hours of rest or a DC 25 Treat Injury check to remove.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1250a3dac18104eb:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "1250a3dac18104eb",
+   "name": "Lingering Debilitation",
+   "tree": "cb6f775cd227a3e3",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "Once per encounter, when you successfully use Debilitating Shot to move a target character -1 step on the condition track, the target suffers a persistent condition requiring 4 hours of rest or a DC 25 Treat Injury check to remove.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "147f70a2b815f34e:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "147f70a2b815f34e",
+   "name": "Aggressive Surge",
+   "tree": "5a30489609182e8c",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Once per encounter when you catch a Second Wind, you can make a Charge attack as a Free Action, provided that you can make a charge attack against a legal target at the time you catch a Second Wind.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "192279eaa0b61d36:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "192279eaa0b61d36",
+   "name": "Dark Preservation",
+   "tree": "de95d37c72b1c4cd",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever an effect would normally move you down the condition track, you may spend a Force Point and increase your Dark Side Score by 1 to negate that movement down the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1a9091174116f6ff:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "1a9091174116f6ff",
+   "name": "Strong Bellow",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Ithorian Effect: Once per encounter when you use your Bellow ability, you move one less step down the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.phase10Special:REDUCE_BELLOW_CONDITION_TRACK_COST=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "1d0291d930abda15:BONUS_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "1d0291d930abda15",
+   "name": "Wrruushi Training",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Prerequisites: Constitution 13, Martial Arts I , Wookiee Effect: Once per round when you make a successful Unarmed Attack , you gain a number of Bonus Hit Points equal to your Constitution modifier.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:ATTACK_OPTION:wrruushiFortitudeStrike=PARTIALLY_CERTIFIED/DECLARED_CONTEXT",
+    "hitRiderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "1d0291d930abda15:BONUS_HIT_POINTS:2",
+   "featureType": "FEAT",
+   "canonicalId": "1d0291d930abda15",
+   "name": "Wrruushi Training",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:ATTACK_OPTION:wrruushiFortitudeStrike=PARTIALLY_CERTIFIED/DECLARED_CONTEXT",
+    "hitRiderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "1d0291d930abda15:BONUS_HIT_POINTS:3",
+   "featureType": "FEAT",
+   "canonicalId": "1d0291d930abda15",
+   "name": "Wrruushi Training",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:ATTACK_OPTION:wrruushiFortitudeStrike=PARTIALLY_CERTIFIED/DECLARED_CONTEXT",
+    "hitRiderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "1d0291d930abda15:CONDITION_TRACK_STEP:4",
+   "featureType": "FEAT",
+   "canonicalId": "1d0291d930abda15",
+   "name": "Wrruushi Training",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Special: If you have the Wrruushi Expertise Talent, once per encounter when you score a Critical Hit with an Unarmed Attack against an enemy, you can deal normal damage and move the target an additional -2 steps down the Condition Track , regardless of the damage result.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:ATTACK_OPTION:wrruushiFortitudeStrike=PARTIALLY_CERTIFIED/DECLARED_CONTEXT",
+    "hitRiderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "1d27dfb8ce491836:HEAL_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "1d27dfb8ce491836",
+   "name": "Medical Team",
+   "tree": null,
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Additionally, when you use the Aid Another Action to assist an ally who has this Feat with a Treat Injury check to restore Hit Points, your ally restores an extra 4 Hit Points to the target.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:TEAM_FEAT_SKILL_BONUS:medical-team-team-skill-bonus=PARTIALLY_CERTIFIED/DECLARED_CONTEXT",
+    "teamworkRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "1fc568c1bbdd94e0:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "1fc568c1bbdd94e0",
+   "name": "Noble Sacrifice",
+   "tree": "a2c6962521c29361",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you successfully use Recruit Enemy on a target, if that target is reduced to 0 Hit Points or moved to the bottom of the Condition Track, as a Reaction you can grant yourself and all allies within line of sight a number of Bonus Hit Points equal to 10 + your Class Level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1fc568c1bbdd94e0:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "1fc568c1bbdd94e0",
+   "name": "Noble Sacrifice",
+   "tree": "a2c6962521c29361",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1fc568c1bbdd94e0:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "1fc568c1bbdd94e0",
+   "name": "Noble Sacrifice",
+   "tree": "a2c6962521c29361",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "1fc568c1bbdd94e0:BONUS_HIT_POINTS:4",
+   "featureType": "TALENT",
+   "canonicalId": "1fc568c1bbdd94e0",
+   "name": "Noble Sacrifice",
+   "tree": "a2c6962521c29361",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "No Bonus Hit Points may be granted if you or an ally reduce the target to 0 Hit Points or move it to the bottom of the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "21a0af5ef58172a0:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "21a0af5ef58172a0",
+   "name": "Quick Comeback",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Gamorrean Effect: Whenever you are moved down the Condition Track by an attack that deals damage that equals or exceeds your Damage Threshold , until the end of your next turn you can move +1 step on the Condition Track as a single Swift Action .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "riderRules=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "2739921a657a49a496885c456bcace65:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "2739921a657a49a496885c456bcace65",
+   "name": "Soft Reset",
+   "tree": "9fe73a3703fa45fca628fd43cae6bf7f",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If you are moved to the bottom of the condition track by any means other than taking damage exceeding your damage threshold, you automatically move +1 step along the condition track after being disabled for 2 rounds.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "28a02f0e5412dd53:BONUS_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "28a02f0e5412dd53",
+   "name": "Fortifying Recovery",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Prerequisites: Constitution 13 Effect: When you take the Recover Action, you also gain a number of Bonus Hit Points equal to 2 x your Constitution bonus (Minimum 2).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "28a02f0e5412dd53:BONUS_HIT_POINTS:3",
+   "featureType": "FEAT",
+   "canonicalId": "28a02f0e5412dd53",
+   "name": "Fortifying Recovery",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the Bonus Hit Points first, and any Bonus Hit Points remaining at the end of encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "28a02f0e5412dd53:BONUS_HIT_POINTS:4",
+   "featureType": "FEAT",
+   "canonicalId": "28a02f0e5412dd53",
+   "name": "Fortifying Recovery",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "28a02f0e5412dd53:HEAL_HIT_POINTS:2",
+   "featureType": "FEAT",
+   "canonicalId": "28a02f0e5412dd53",
+   "name": "Fortifying Recovery",
+   "tree": null,
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Prerequisites: Constitution 13 Effect: When you take the Recover Action, you also gain a number of Bonus Hit Points equal to 2 x your Constitution bonus (Minimum 2).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "2ed1a3257175feb9:BONUS_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "2ed1a3257175feb9",
+   "name": "Wroshyr Rage",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Prerequisites: Wookiee Effect: When you first enter your Rage, you gain a number of Bonus Hit Points equal to 10 + one-half your level.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:RAGE_BONUS_HIT_POINTS:-=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "2ed1a3257175feb9:BONUS_HIT_POINTS:2",
+   "featureType": "FEAT",
+   "canonicalId": "2ed1a3257175feb9",
+   "name": "Wroshyr Rage",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:RAGE_BONUS_HIT_POINTS:-=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "2ed1a3257175feb9:BONUS_HIT_POINTS:3",
+   "featureType": "FEAT",
+   "canonicalId": "2ed1a3257175feb9",
+   "name": "Wroshyr Rage",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "rules:RAGE_BONUS_HIT_POINTS:-=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "2fdf215a5da99e00:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "2fdf215a5da99e00",
+   "name": "Adrenaline Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "The target must be willing to receive this implant, which grants the target 10 bonus hit points at the start of each of its turns.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "2fdf215a5da99e00:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "2fdf215a5da99e00",
+   "name": "Adrenaline Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "These bonus hit points do not accumulate.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "2fdf215a5da99e00:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "2fdf215a5da99e00",
+   "name": "Adrenaline Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the bonus hit points first, and any bonus hit points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "2fdf215a5da99e00:BONUS_HIT_POINTS:4",
+   "featureType": "TALENT",
+   "canonicalId": "2fdf215a5da99e00",
+   "name": "Adrenaline Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus hit points from different sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "2fdf215a5da99e00:CONDITION_TRACK_STEP:5",
+   "featureType": "TALENT",
+   "canonicalId": "2fdf215a5da99e00",
+   "name": "Adrenaline Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of the encounter, any target that benefits from one or more of these talents immediately moves -3 steps down the condition track, and the condition becomes persistent.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "2fdf215a5da99e00:PERSISTENT_CONDITION:6",
+   "featureType": "TALENT",
+   "canonicalId": "2fdf215a5da99e00",
+   "name": "Adrenaline Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "The persistent condition can only be removed after 8 hours of rest, or by performing successful surgery (as per the application of the Treat Injury skill) on the target.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "3036290329d5b3e6:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "3036290329d5b3e6",
+   "name": "Shake It Off",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Reference Book: Star Wars Saga Edition Core Rulebook Prerequisites: Constitution 13, Trained in Endurance Effect: You can spend two Swift Actions instead of three to move +1 step along the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "3036290329d5b3e6:CONDITION_TRACK_STEP:2",
+   "featureType": "FEAT",
+   "canonicalId": "3036290329d5b3e6",
+   "name": "Shake It Off",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Normal: It takes three Swift Actions to move +1 step up along the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=RULES_DECISION_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "3684019966515ceb:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "3684019966515ceb",
+   "name": "Force Fighter",
+   "tree": "b7fb2b10740923f6",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Whenever you spend a Force Point to add to an attack roll, you heal a number of Hit Points equal to the Force Point result if the attack hits.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "36f8497081dce05a:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "36f8497081dce05a",
+   "name": "Fast Repairs",
+   "tree": "f1657b1d23a4c7dc",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you jury-rig an object or vehicle, the vehicle gains a number of temporary hit points equal to the result of your Mechanics check.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "36f8497081dce05a:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "36f8497081dce05a",
+   "name": "Fast Repairs",
+   "tree": "f1657b1d23a4c7dc",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from these temporary hit points first, and temporary hit points go away at the conclusion of the encounter.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "3713870862584269:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "3713870862584269",
+   "name": "Soothe",
+   "tree": "a2a7a376e4905da9",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When using Vital Transfer to heal somebody, you can move the target +1 step on the Condition Track instead of healing damage.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "3713870862584269:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "3713870862584269",
+   "name": "Soothe",
+   "tree": "a2a7a376e4905da9",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When doing so, you move -1 step on the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "37ee909a7de54768:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "37ee909a7de54768",
+   "name": "Channel Anger",
+   "tree": "96ef43a3054dcb58",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of this duration, you move -1 step along the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "3fa908b70c8d97a6:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "3fa908b70c8d97a6",
+   "name": "Resist Enervation",
+   "tree": "b7fb2b10740923f6",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever an effect would move you down the Condition Track, you can spend a Force Point to negate that movement down the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "40508f87f3a8f33f:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "40508f87f3a8f33f",
+   "name": "Inspire Zeal",
+   "tree": "72d32ebcbb607314",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever an ally within line of sight of you makes an attack that moves an opponent down the Condition Track (such as dealing damage that equals of exceeds the target's Damage Threshold), that ally moves the target an additional -1 step down the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "438abc85b1f7d25d:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "438abc85b1f7d25d",
+   "name": "Hold Steady",
+   "tree": "3b30dd12884bb2e4",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per encounter, as a standard action, you move all members of your squad +1 step on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "43a4b873d9a9984d:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "43a4b873d9a9984d",
+   "name": "Ion Shielding",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: ( Droid and Strength 13) or ( Cyborg Hybrid and Constitution 13) Effect: If the Ion damage (Before being halved) equals or exceeds your Damage Threshold , you move only -1 step on the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT=DATA_MIGRATION_REQUIRED/UNRESOLVED",
+    "resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "43a4b873d9a9984d:CONDITION_TRACK_STEP:2",
+   "featureType": "FEAT",
+   "canonicalId": "43a4b873d9a9984d",
+   "name": "Ion Shielding",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Normal: If the Ion damage (Before being halved) equals or exceeds your Damage Threshold , you normally move -2 steps on the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT=DATA_MIGRATION_REQUIRED/UNRESOLVED",
+    "resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "43ac0c4b1759507a:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "43ac0c4b1759507a",
+   "name": "Recruit Enemy",
+   "tree": "a2c6962521c29361",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Make a Persuasion check against the target's Will Defense; if your result equals or exceeds the target's Will Defense, instead of dealing full damage, you deal half damage to the target and move it -1 step on the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4788389dadb5cb0a:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "4788389dadb5cb0a",
+   "name": "Stay Up",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Trained in Endurance Effect: Once per encounter, when you would normally take damage from an attack, you can instead choose to take half damage and move -1 step along the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "reactionRules=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "47f21e32233bb910:HEAL_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "47f21e32233bb910",
+   "name": "Resurgent Vitality",
+   "tree": null,
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Prerequisites: Wookiee Effect: Whenever you catch a Second Wind , you regain an additional number of Hit Points equal to twice your Constitution bonus (minimum +2).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "47f21e32233bb910:SECOND_WIND:2",
+   "featureType": "FEAT",
+   "canonicalId": "47f21e32233bb910",
+   "name": "Resurgent Vitality",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Wookiee Effect: Whenever you catch a Second Wind , you regain an additional number of Hit Points equal to twice your Constitution bonus (minimum +2).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:EXTRA_HEALING_CON_MOD_MULTIPLIER=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "4a78bd6bfe03eb8c:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "4a78bd6bfe03eb8c",
+   "name": "Crippling Hit",
+   "tree": "43ead399d82b8142",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever you make an attack that causes a vehicle to move -1 or more steps down the condition track, you may also cause it to lose one of the following systems: hyperdrive, one weapon or weapon battery, or communications.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4a78bd6bfe03eb8c:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "4a78bd6bfe03eb8c",
+   "name": "Crippling Hit",
+   "tree": "43ead399d82b8142",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "The system remains inoperative until the target regains all steps on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4bdb0bda258c609e:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "4bdb0bda258c609e",
+   "name": "Thrive on Chaos",
+   "tree": "bf3b07c1687a3ca2",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "When an enemy or ally within 20 squares of you is reduced to 0 Hit Points, you gain Bonus Hit Points equal to 5 + one-half your Character Level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4bdb0bda258c609e:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "4bdb0bda258c609e",
+   "name": "Thrive on Chaos",
+   "tree": "bf3b07c1687a3ca2",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4bdb0bda258c609e:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "4bdb0bda258c609e",
+   "name": "Thrive on Chaos",
+   "tree": "bf3b07c1687a3ca2",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4e57ee834c301ad8:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "4e57ee834c301ad8",
+   "name": "Extra Second Wind",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Reference Book: Star Wars Saga Edition Core Rulebook Prerequisites: Trained in Endurance Effect: You can catch your Second Wind one additional time per day, but you can still only catch a Second Wind once per encounter.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED/AUTOMATED_PARTIAL"
+   ]
+  },
+  {
+   "effectId": "4e57ee834c301ad8:SECOND_WIND:2",
+   "featureType": "FEAT",
+   "canonicalId": "4e57ee834c301ad8",
+   "name": "Extra Second Wind",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Normal: A hero can normally catch his or her Second Wind only once per day.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED/AUTOMATED_PARTIAL"
+   ]
+  },
+  {
+   "effectId": "4e57ee834c301ad8:SECOND_WIND:3",
+   "featureType": "FEAT",
+   "canonicalId": "4e57ee834c301ad8",
+   "name": "Extra Second Wind",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Special: You can take this Feat multiple times; each time you take this Feat, you can catch a Second Wind one additional time per day.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED/AUTOMATED_PARTIAL"
+   ]
+  },
+  {
+   "effectId": "4e57ee834c301ad8:SECOND_WIND:4",
+   "featureType": "FEAT",
+   "canonicalId": "4e57ee834c301ad8",
+   "name": "Extra Second Wind",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "A Nonheroic character that takes this Feat for the first time can catch a Second Wind once per day.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:EXTRA_DAILY_USE_MULTIPLIER=PARTIALLY_CERTIFIED/AUTOMATED_PARTIAL"
+   ]
+  },
+  {
+   "effectId": "4ebb3a798e36afe6:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "4ebb3a798e36afe6",
+   "name": "Progenitor's Call",
+   "tree": "d2e4cd882822dcf2",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If you succeed, the target is confused by the call, moving -1 persistent step down the condition track and losing its standard action on its next turn.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4ebb3a798e36afe6:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "4ebb3a798e36afe6",
+   "name": "Progenitor's Call",
+   "tree": "d2e4cd882822dcf2",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "If you succeed, the target is confused by the call, moving -1 persistent step down the condition track and losing its standard action on its next turn.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "4ebb3a798e36afe6:PERSISTENT_CONDITION:3",
+   "featureType": "TALENT",
+   "canonicalId": "4ebb3a798e36afe6",
+   "name": "Progenitor's Call",
+   "tree": "d2e4cd882822dcf2",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "A creature can only be affected by this power once per encounter, and the persistent condition can be removed with a DC 15 Treat Injury check or by resting for 8 hours.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "51a8e7a193955f11:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "51a8e7a193955f11",
+   "name": "Power of Hatred",
+   "tree": "4d5ac20318ef56b6",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Each ally within your line of sight who has fewer than half its normal hit points gains bonus hit points equal to your character level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "51a8e7a193955f11:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "51a8e7a193955f11",
+   "name": "Power of Hatred",
+   "tree": "4d5ac20318ef56b6",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the bonus hit points first, and any bonus hit points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "51a8e7a193955f11:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "51a8e7a193955f11",
+   "name": "Power of Hatred",
+   "tree": "4d5ac20318ef56b6",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus hit points from different sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "52f51a77fd60f56f:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "52f51a77fd60f56f",
+   "name": "Debilitating Shot",
+   "tree": "cb6f775cd227a3e3",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If you aim before making a ranged attack and the attack hits, move the target -1 step along the condition track in addition to dealing damage.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "562148487d7aa43c:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "562148487d7aa43c",
+   "name": "Dedicated Guardian",
+   "tree": "798ed0945cbdac1c",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Take the Pain: Whenever your Dedicated Protector target would move down the condition track, you can, as a reaction, choose to move the same number of steps down the condition track instead (preventing the ally from moving down the track).",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "5731c9fdc0b11421:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "5731c9fdc0b11421",
+   "name": "Force Repair",
+   "tree": "a7dc5adf97fd6a67",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you receive bonus hit points from any source, you gain additional bonus hit points equal to your Charisma modifier (minimum +1).",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "5731c9fdc0b11421:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "5731c9fdc0b11421",
+   "name": "Force Repair",
+   "tree": "a7dc5adf97fd6a67",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "You can use the Force Trance application of the Use the Force skill to recover hit points through natural healing.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "58e37d40d3aa7d4b:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "58e37d40d3aa7d4b",
+   "name": "Precision Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of the encounter, any target that benefits from one or more of these talents immediately moves -3 steps down the condition track, and the condition becomes persistent.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "58e37d40d3aa7d4b:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "58e37d40d3aa7d4b",
+   "name": "Precision Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "The persistent condition can only be removed after 8 hours of rest, or by performing successful surgery (as per the application of the Treat Injury skill) on the target.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "5ba03b04f0f1c7d7:CONDITION_TRACK_STEP:2",
+   "featureType": "FEAT",
+   "canonicalId": "5ba03b04f0f1c7d7",
+   "name": "Recovering Surge",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: None Effect: When you catch a Second Wind , you move +1 step on the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "5ba03b04f0f1c7d7:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "5ba03b04f0f1c7d7",
+   "name": "Recovering Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: None Effect: When you catch a Second Wind , you move +1 step on the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:CONDITION_RECOVERY_ON_USE=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "5cd160036d6bba05:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "5cd160036d6bba05",
+   "name": "Just What Is Needed",
+   "tree": "a0d6323d6c1bf911",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Whenever you use the Repair application of the Mechanics skill, you restore an extra 1d8 Hit Points with a successful Mechanics check, in addition to what you would normally restore.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "5e471161ad85b040:BONUS_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "5e471161ad85b040",
+   "name": "Vehicular Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Prerequisites: Trained in Pilot Effect: If the Vehicle you Pilot is Colossal or smaller and is reduced to fewer than one-half its maximum Hit Points, once per day as a Swift Action your Vehicle gains a number of Bonus Hit Points equal to one-quarter its maximum Hit Point total.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "5e471161ad85b040:BONUS_HIT_POINTS:2",
+   "featureType": "FEAT",
+   "canonicalId": "5e471161ad85b040",
+   "name": "Vehicular Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "5e471161ad85b040:BONUS_HIT_POINTS:3",
+   "featureType": "FEAT",
+   "canonicalId": "5e471161ad85b040",
+   "name": "Vehicular Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "5ea7a0fd9015b29c:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "5ea7a0fd9015b29c",
+   "name": "Vehicle Mechanic",
+   "tree": "ad499981ddb8450e",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per day you can spend three swift actions in successive rounds to make a DC 20 Mechanics check to restore 1d8 hit points to a vehicle and move it +1 step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "5ea7a0fd9015b29c:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "5ea7a0fd9015b29c",
+   "name": "Vehicle Mechanic",
+   "tree": "ad499981ddb8450e",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Once per day you can spend three swift actions in successive rounds to make a DC 20 Mechanics check to restore 1d8 hit points to a vehicle and move it +1 step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "627b92fefdc552d2:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "627b92fefdc552d2",
+   "name": "Forceful Recovery",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Force Sensitivity , Force Training Effect: Whenever you catch a Second Wind , choose one expended Force Power and return that power to your Force Power Suite .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6cb7efd0785d4114:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "6cb7efd0785d4114",
+   "name": "Bando Gora Surge",
+   "tree": "b7fb2b10740923f6",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you move up the Condition Track by any means, you gain Bonus Hit Points equal to 5 + your Heroic Level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6cb7efd0785d4114:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "6cb7efd0785d4114",
+   "name": "Bando Gora Surge",
+   "tree": "b7fb2b10740923f6",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points are consumed before regular Hit Points, and unused Bonus Hit Points go away at the end of the encounter.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6cb7efd0785d4114:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "6cb7efd0785d4114",
+   "name": "Bando Gora Surge",
+   "tree": "b7fb2b10740923f6",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points from multiple sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6cf364c5b9556770:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "6cf364c5b9556770",
+   "name": "Stay in the Fight",
+   "tree": "a2c6962521c29361",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "If you successfully use Recruit Enemy on a target and that target can catch a second wind, the target can do so immediately as a reaction.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6e3c1c77acfb0141:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "6e3c1c77acfb0141",
+   "name": "Improved Jury-Rig",
+   "tree": "7f37422819d7be6f",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Additionally, you are not required to make a Skill Check to successfully Jury-Rig a device or Vehicle, and the device or Vehicle moves +3 steps on the Condition Track instead of +2.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6e638242c0af18df:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "6e638242c0af18df",
+   "name": "Tae-Jitsu Expertise",
+   "tree": "8633ecbf7151fbb6",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If your attack roll equals or exceeds the target's threshold, the target is moved -1 step on the condition track, regardless of the damage result of your attack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "6f32f14243bd4856:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "6f32f14243bd4856",
+   "name": "Sickening Blast",
+   "tree": "8a61bf426391431b",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When you use the Force blast power, if your Use the Force check exceeds the target's Fortitude Defense, you can choose to move the target -1 step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "744c2eaaa48e15af:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "744c2eaaa48e15af",
+   "name": "Malkite Techniques",
+   "tree": "c55b003333ff082d",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If the attack succeeds, the target takes damage equal to 1d6 + one-half your heroic level and moves -1 step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "74fb6b37af983a4c:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "74fb6b37af983a4c",
+   "name": "Hunter's Mark",
+   "tree": "a47ed82a822e3962",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If you aim before making a ranged attack (see Aim, page 154), you move the target -1 step along the condition track if the attack hits (see Conditions, page 148).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "77d09ca0a54f4c36:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "77d09ca0a54f4c36",
+   "name": "Power Surge",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of a power surge, you move -1 persistent step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "77d09ca0a54f4c36:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "77d09ca0a54f4c36",
+   "name": "Power Surge",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "At the end of a power surge, you move -1 persistent step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7acc479dee2d3b10:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "7acc479dee2d3b10",
+   "name": "Adept Negotiator",
+   "tree": "e99cfa9db8493573",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Make a Persuasion check; if the result equals or exceeds the target's Will Defense, it moves -1 step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7b921008eb97b266:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "7b921008eb97b266",
+   "name": "Cycle of Harmony",
+   "tree": "9a5efe5d0e9b43a1",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "The ally you designate gains bonus hit points equal to 5 + your Charisma modifier (minimum +1).",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7b921008eb97b266:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "7b921008eb97b266",
+   "name": "Cycle of Harmony",
+   "tree": "9a5efe5d0e9b43a1",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from bonus hit points first, and any bonus hit points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7bc10cb88a6a0c92:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "7bc10cb88a6a0c92",
+   "name": "Relentless",
+   "tree": "a47ed82a822e3962",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Any attack or effect originating from the target that would normally move you along the Condition Track does not, in fact, move you along the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7d0259a008e5d68f:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "7d0259a008e5d68f",
+   "name": "Force Exertion",
+   "tree": "d3661aa9906bdc79",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Doing so moves you -1 persistent step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7d0259a008e5d68f:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "7d0259a008e5d68f",
+   "name": "Force Exertion",
+   "tree": "d3661aa9906bdc79",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "Doing so moves you -1 persistent step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7d0259a008e5d68f:PERSISTENT_CONDITION:3",
+   "featureType": "TALENT",
+   "canonicalId": "7d0259a008e5d68f",
+   "name": "Force Exertion",
+   "tree": "d3661aa9906bdc79",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "This persistent condition is removed by resting for 1 minute.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "7f4edcb8aa830972:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "7f4edcb8aa830972",
+   "name": "Hard Target",
+   "tree": "798ed0945cbdac1c",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "You can catch a second wind as a reaction instead of as a swift action.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "83dce0bf42928741:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "83dce0bf42928741",
+   "name": "Force Revive",
+   "tree": "dfc4142435b4356d",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "When an ally affected by your Battle Mediation is reduced to O hit points, you can spend a Force Point as a reaction, allowing that ally to take its Second Wind as a reaction immediately (though the target still falls unconscious before the Second Wind is triggered).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "856812052aa6c6d2:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "856812052aa6c6d2",
+   "name": "Vehicular Boost",
+   "tree": "e32009b1b0aee8c9",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "As a Standard Action, you can make a DC 15 Mechanics check to grant one Vehicle you occupy a number of Bonus Hit Points equal to 5 x your Class Level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "856812052aa6c6d2:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "856812052aa6c6d2",
+   "name": "Vehicular Boost",
+   "tree": "e32009b1b0aee8c9",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "856812052aa6c6d2:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "856812052aa6c6d2",
+   "name": "Vehicular Boost",
+   "tree": "e32009b1b0aee8c9",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points from multiple sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "878d89b7232413cf:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "878d89b7232413cf",
+   "name": "Set for Stun",
+   "tree": "7c7a8730e1b4381a",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If the stun damage on your next attack exceeds the target's damage threshold, you move the target -3 steps along the condition track instead of the normal -2.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "89a8c710bb68901c:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "89a8c710bb68901c",
+   "name": "Dark Healing Field",
+   "tree": "d1037bc7a08ea80b",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "You can spend a Force Point to heal wounds by drawing life energy from up to three targeted creatures within 12 squares of you.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "8ed2a9fd50053e3b:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "8ed2a9fd50053e3b",
+   "name": "Retaliation",
+   "tree": "0ffc37dac946477d",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever you move down the condition track as a result of taking damage that equals or exceeds your damage threshold, the next time you hit and damage a creature or a droid with a melee or a ranged attack before the end of your next turn, you automatically move the target -1 step on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "916b0a6197bf85a6:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "916b0a6197bf85a6",
+   "name": "Tough as Nails",
+   "tree": "798ed0945cbdac1c",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "You can catch a Second Wind one extra time per day.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "916b0a6197bf85a6:SECOND_WIND:2",
+   "featureType": "TALENT",
+   "canonicalId": "916b0a6197bf85a6",
+   "name": "Tough as Nails",
+   "tree": "798ed0945cbdac1c",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "If you have this Talent and the Extra Second Wind feat, you can catch your Second Wind a total of three times per day.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9211e3f6268b3413:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "9211e3f6268b3413",
+   "name": "Keep it Together",
+   "tree": "7c47d36dc1f77d9c",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever you successfully jury-rig a device or vehicle, the vehicle does not move -5 steps along the condition track at the end of the encounter, though it does move -2 persistent steps down the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9211e3f6268b3413:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "9211e3f6268b3413",
+   "name": "Keep it Together",
+   "tree": "7c47d36dc1f77d9c",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "Whenever you successfully jury-rig a device or vehicle, the vehicle does not move -5 steps along the condition track at the end of the encounter, though it does move -2 persistent steps down the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9292819462b46074:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "9292819462b46074",
+   "name": "Stunning Strike",
+   "tree": "67fdd8dce9abd6c1",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When you damage an opponent with a melee attack, your opponents move an additional -1 step along the Condition Track if your damage roll result equals or exceeds the target's Damage Threshold.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "931fae85d3d53c07:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "931fae85d3d53c07",
+   "name": "Rancor Crush",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Strength 15, Crush , Pin , Base Attack Bonus +1 Effect: When you successfully Pin an enemy with the Pin Feat and use the Crush Feat at the same time, the enemy moves -1 step down the Condition Track in addition to taking damage.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "riderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "931fae85d3d53c07:CONDITION_TRACK_STEP:2",
+   "featureType": "FEAT",
+   "canonicalId": "931fae85d3d53c07",
+   "name": "Rancor Crush",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Normal: The Crush Feat deals damage to a Grappled enemy but does not move the enemy down the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "riderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "94b1951d4795f602:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "94b1951d4795f602",
+   "name": "Resilience Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of the encounter, any target that benefits from one or more of these talents immediately moves -3 steps down the condition track, and the condition becomes persistent.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "94b1951d4795f602:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "94b1951d4795f602",
+   "name": "Resilience Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "The persistent condition can only be removed after 8 hours of rest, or by performing successful surgery (as per the application of the Treat Injury skill) on the target.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "974c24246ed2b972:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "974c24246ed2b972",
+   "name": "Distress to Discord",
+   "tree": "da34105c875650ae",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Whenever an ally within your line of sight takes its second wind, all enemies within 2 squares of that ally lose their Dexterity bonuses to Reflex Defense until the end of your next turn.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "98c720992c5b428e:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "98c720992c5b428e",
+   "name": "Focus Terror",
+   "tree": "4d5ac20318ef56b6",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "All allies within 12 squares of you and in your line of sight move +2 steps along the condition track, but suffer a -2 penalty on attack rolls and skill checks for a number of rounds equal to your character level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9ae263137f27e220:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "9ae263137f27e220",
+   "name": "Capture Droid",
+   "tree": "7f37422819d7be6f",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If your result equals or exceeds the Droid's Will Defense, the Droid moves +2 steps on the Condition Track, regains 1d8 Hit Points, becomes your ally, and it's Attitude toward you immediately shifts to Friendly.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9ae263137f27e220:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "9ae263137f27e220",
+   "name": "Capture Droid",
+   "tree": "7f37422819d7be6f",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "If your result equals or exceeds the Droid's Will Defense, the Droid moves +2 steps on the Condition Track, regains 1d8 Hit Points, becomes your ally, and it's Attitude toward you immediately shifts to Friendly.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9c0c0966b7c7c30e:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "9c0c0966b7c7c30e",
+   "name": "Unstoppable",
+   "tree": "12a2a02b0901605d",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "You can sometimes shrug off the effect of debilitating attacks, Once per encounter, if you are hit by an attack that would normally knock you down the condition track, you can reduce the number of steps you move down the condition track by 1 step (to a minimum of 0).",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9c9e98a70538855c:PERSISTENT_CONDITION:1",
+   "featureType": "FEAT",
+   "canonicalId": "9c9e98a70538855c",
+   "name": "Slammer",
+   "tree": null,
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "If you also exceed the target's Damage Threshold , it has a Persistent Condition that can only be removed with 8 hours of rest or a DC 20 Treat Injury check.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "hook:SPECIAL_UNARMED_ATTACK_ACTION:slammerAppendageCrushAttack=ENGINE_CONTRACT_GAP/UNRESOLVED",
+    "rules:ATTACK_OPTION:slammer=PARTIALLY_CERTIFIED/DECLARED_CONTEXT"
+   ]
+  },
+  {
+   "effectId": "9dc39670f94a6ef2:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "9dc39670f94a6ef2",
+   "name": "Master Negotiator",
+   "tree": "e99cfa9db8493573",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If you successfully use the Adept Negotiator Talent, your target moves an additional -1 step along the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "9e4345faaaa94dd8:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "9e4345faaaa94dd8",
+   "name": "Dastardly Strike",
+   "tree": "67b59e020c1660eb",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever you make a successful attack against an opponent that is denied its Dexterity bonus to Reflex Defense, the target moves -1 step along the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a12f6fd51e121a30:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "a12f6fd51e121a30",
+   "name": "Vitality Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Extra Second Wind Effect: You can catch a Second Wind even if you are not at or below half your maximum Hit Points.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "a12f6fd51e121a30:SECOND_WIND:2",
+   "featureType": "FEAT",
+   "canonicalId": "a12f6fd51e121a30",
+   "name": "Vitality Surge",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Normal: Without this Feat, you can catch a Second Wind only if you are at or below half your maximum Hit Points.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "a49074cc564848bb:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "a49074cc564848bb",
+   "name": "Fear Me!",
+   "tree": "c1be604242cb328f",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per encounter, as a reaction to one of your minions being moved down the condition track, you can reduce the number of steps the minion moves down the condition track by 1.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a49074cc564848bb:HEAL_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "a49074cc564848bb",
+   "name": "Fear Me!",
+   "tree": "c1be604242cb328f",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Additionally, the target regains hit points equal to your heroic level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a594f0b9ff786a6c:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "a594f0b9ff786a6c",
+   "name": "Preserving Shot",
+   "tree": "df6678946610c554",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Instead of dealing full damage, you instead deal half damage to your target and move it -1 step along on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a68be9fa4ffe98af:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "a68be9fa4ffe98af",
+   "name": "Zone of Recuperation",
+   "tree": "383ff8d392488cf8",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Any ally who catches a Second Wind while within your Safe Zone regains a number of additional Hit Points equal to your Class Level.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a68be9fa4ffe98af:SECOND_WIND:2",
+   "featureType": "TALENT",
+   "canonicalId": "a68be9fa4ffe98af",
+   "name": "Zone of Recuperation",
+   "tree": "383ff8d392488cf8",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Any ally who catches a Second Wind while within your Safe Zone regains a number of additional Hit Points equal to your Class Level.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a691cc0212b6176c:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "a691cc0212b6176c",
+   "name": "Force Recovery",
+   "tree": "d3661aa9906bdc79",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Whenever you use your second wind, you regain additional hit points equal to 1d6 per Force Point you possess, to a maximum of 10d6.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a691cc0212b6176c:SECOND_WIND:2",
+   "featureType": "TALENT",
+   "canonicalId": "a691cc0212b6176c",
+   "name": "Force Recovery",
+   "tree": "d3661aa9906bdc79",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Whenever you use your second wind, you regain additional hit points equal to 1d6 per Force Point you possess, to a maximum of 10d6.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a7aea0411eb4fbc0:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "a7aea0411eb4fbc0",
+   "name": "Champion",
+   "tree": "13776eed744d410c",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Champion's Pride: When you use your second wind, you move +1 step on the condition track and remove one fear effect or mind-affecting effect in addition to the normal benefit of second wind.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "a7aea0411eb4fbc0:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "a7aea0411eb4fbc0",
+   "name": "Champion",
+   "tree": "13776eed744d410c",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Champion's Pride: When you use your second wind, you move +1 step on the condition track and remove one fear effect or mind-affecting effect in addition to the normal benefit of second wind.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ad2b32e5dfa38a3f:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "ad2b32e5dfa38a3f",
+   "name": "Sadistic Strike",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: None Effect: When you deliver a Coup de Grace to a Helpless creature, all opponents within line of sight move -1 step on the Condition Track until the end of encounter.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.conditionTrack:MOVE_TARGET_CT_ON_COUP_DE_GRACE=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "ad4d87fb9aebe330:PERSISTENT_CONDITION:1",
+   "featureType": "TALENT",
+   "canonicalId": "ad4d87fb9aebe330",
+   "name": "Sly Combatant",
+   "tree": "7c6d007b549c4a4a",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "If you successfully deal damage as a result of the attack, that enemy gains a persistent condition that can be removed only with a successful DC 25 Treat Injury check to perform surgery.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ae97654ded718351:HEAL_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "ae97654ded718351",
+   "name": "Fight to the Death",
+   "tree": "61db5e2c0c44ef67",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "All allies within 6 squares of you heal damage equal to your heroic level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "af5caa92d8fc0e3a:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "af5caa92d8fc0e3a",
+   "name": "Mounted Combat",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If the check fails, your Mount's Speed does not increase and it moves -1 step on the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "reactionRules=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "b2a9f60d6647fcc4:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "b2a9f60d6647fcc4",
+   "name": "Shoulder to Shoulder",
+   "tree": "cb3751283ea8fa3d",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you begin your turn adjacent to an ally, you gain a number of bonus Hit Points equal to your Heroic Level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "b2a9f60d6647fcc4:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "b2a9f60d6647fcc4",
+   "name": "Shoulder to Shoulder",
+   "tree": "cb3751283ea8fa3d",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the bonus Hit Points first, and any bonus Hit Points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "b2a9f60d6647fcc4:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "b2a9f60d6647fcc4",
+   "name": "Shoulder to Shoulder",
+   "tree": "cb3751283ea8fa3d",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points from various sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "b7d5a1bc3d40b964:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "b7d5a1bc3d40b964",
+   "name": "Keep It Together",
+   "tree": "b17c1515c06361d6",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per encounter, when a vehicle you're piloting takes damage that equals or exceeds its damage threshold, your vehicle avoids moving down the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "b8aaf500d3069938:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "b8aaf500d3069938",
+   "name": "Indomitable",
+   "tree": "798ed0945cbdac1c",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Once per day as a swift action, you can move +5 steps along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "b8aaf500d3069938:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "b8aaf500d3069938",
+   "name": "Indomitable",
+   "tree": "798ed0945cbdac1c",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "This does not remove any persistent conditions affecting you.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "bb16070b5fdfccf4:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "bb16070b5fdfccf4",
+   "name": "Mon Calamari Shipwright",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Mon Calamari Effect: You need spend only two Swift Actions to move a Vehicle you occupy +1 step on the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "actionRules=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "bc7647fb4684b80f:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "bc7647fb4684b80f",
+   "name": "Battlefield Remedy",
+   "tree": "96c390430d7a4975",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When you succeed on a Treat Injury check to administer First Aid, the tended creature also moves +1 step on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "be1346b0cfb5ea78:HEAL_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "be1346b0cfb5ea78",
+   "name": "Regenerative Healing",
+   "tree": null,
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Prerequisites: Trandoshan Effect: Once per day when you catch a Second Wind , you can regain no Hit Points immediately and instead regain 5 Hit Points at the end of each of your turns until you reach full Hit Points or until the end of the encounter (whichever comes first).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:DELAYED_HEALING_ON_USE=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "be1346b0cfb5ea78:SECOND_WIND:2",
+   "featureType": "FEAT",
+   "canonicalId": "be1346b0cfb5ea78",
+   "name": "Regenerative Healing",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Trandoshan Effect: Once per day when you catch a Second Wind , you can regain no Hit Points immediately and instead regain 5 Hit Points at the end of each of your turns until you reach full Hit Points or until the end of the encounter (whichever comes first).",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:DELAYED_HEALING_ON_USE=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "bebc181408831371:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "bebc181408831371",
+   "name": "Master Mender",
+   "tree": "cdbee578d65154fc",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever you temporarily mend a biotech device using the Treat Injury skill (see page 32), the mended device moves +4 steps on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "bebc181408831371:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "bebc181408831371",
+   "name": "Master Mender",
+   "tree": "cdbee578d65154fc",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "In addition, the mended device only moves -3 steps down the condition track at the end of the scene or encounter, and is only disabled if this reduction brings it to -5 steps on the track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "bffc3826d39f3946:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "bffc3826d39f3946",
+   "name": "Guard's Endurance",
+   "tree": "c92c2cbc79b8a515",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Whenever you begin your turn adjacent to the target of your Ward talent (see below), you gain bonus hit points equal to your character level until the start of your next turn.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "bffc3826d39f3946:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "bffc3826d39f3946",
+   "name": "Guard's Endurance",
+   "tree": "c92c2cbc79b8a515",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the bonus hit points first, and any bonus hit points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "bffc3826d39f3946:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "bffc3826d39f3946",
+   "name": "Guard's Endurance",
+   "tree": "c92c2cbc79b8a515",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus hit points from different sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c2447676a43a70a2:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "c2447676a43a70a2",
+   "name": "Luck Favors the Bold",
+   "tree": "b7a1211d08826500",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "If at least one enemy within your line of sight is aware of you and you do not have Cover against that enemy, at the start of your turn if you are conscious you gain a number of Bonus Hit Points equal to 5 + one-half your Heroic Level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c2447676a43a70a2:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "c2447676a43a70a2",
+   "name": "Luck Favors the Bold",
+   "tree": "b7a1211d08826500",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter are lost.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c2447676a43a70a2:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "c2447676a43a70a2",
+   "name": "Luck Favors the Bold",
+   "tree": "b7a1211d08826500",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c5410351fc7c7aa7:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "c5410351fc7c7aa7",
+   "name": "Durable",
+   "tree": "c4e48efaad1f49af",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "The first time during an encounter that you would be moved to the bottom of the condition track by any effect, you instead stop at the -10 step.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c5410351fc7c7aa7:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "c5410351fc7c7aa7",
+   "name": "Durable",
+   "tree": "c4e48efaad1f49af",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Additionally, if a single attack causes you to move multiple steps down the condition track, you can spend a Force Point as a reaction to only move -1 step down the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c5a043b596f544d0:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "c5a043b596f544d0",
+   "name": "Master Manipulator",
+   "tree": "0ffc37dac946477d",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "That ally moves +5 steps on the condition track and gains a +2 morale bonus to attack rolls and skill checks until the end of your next turn.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c87b8389c8ca6ea9:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "c87b8389c8ca6ea9",
+   "name": "Consular's Vitality",
+   "tree": "e99cfa9db8493573",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Once per round as a swift action, you grant one ally within 12 squares of you (and in your line of sight) bonus hit points equal to 5 + your Charisma modifier.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c87b8389c8ca6ea9:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "c87b8389c8ca6ea9",
+   "name": "Consular's Vitality",
+   "tree": "e99cfa9db8493573",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "These bonus hit points last until the beginning of your next turn (at which point any remaining bonus hit points are lost), and any damage dealt to that ally comes out of bonus hit points first.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c9433c6bcb4133d5:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "c9433c6bcb4133d5",
+   "name": "Triage Scan",
+   "tree": "a212850887fe41da",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "If the check succeeds, you know if the organic characters within 6 squares and within your line of sight are below one half of their hit points and at what step they are along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "c980750800b91061:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "c980750800b91061",
+   "name": "Stay in the Fight",
+   "tree": "61b74c82cb56876c",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "When you do so, you also grant the target a number of bonus hit points equal to 10 + your class level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "cb0dcc59f7ced910:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "cb0dcc59f7ced910",
+   "name": "Strength Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of the encounter, any target that benefits from one or more of these talents immediately moves -3 steps down the condition track, and the condition becomes persistent.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "cb0dcc59f7ced910:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "cb0dcc59f7ced910",
+   "name": "Strength Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "The persistent condition can only be removed after 8 hours of rest, or by performing successful surgery (as per the application of the Treat Injury skill) on the target.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "cbea70febcf834cd:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "cbea70febcf834cd",
+   "name": "Burst of Speed",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of your movement, you move -1 step along the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "movementRules=FOUNDRY_TEST_REQUIRED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "cccea4e91352482a:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "cccea4e91352482a",
+   "name": "Tested in Battle",
+   "tree": "96c390430d7a4975",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When you catch a second wind, you move +2 steps on the condition track in addition to regaining hit points.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "cccea4e91352482a:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "cccea4e91352482a",
+   "name": "Tested in Battle",
+   "tree": "96c390430d7a4975",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "When you catch a second wind, you move +2 steps on the condition track in addition to regaining hit points.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "cddfb9833c7d3344:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "cddfb9833c7d3344",
+   "name": "Channel Vitality",
+   "tree": "a3d0b7c9a6d041f2",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "As a swift action, you can move -1 step down the condition track to gain a temporary Force Point.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ce009e054ef1681f:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "ce009e054ef1681f",
+   "name": "Implant Training",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Must possess an Implant Effect: You are not moved an extra step down the Condition Track when you would normally be moved down the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY=UNREVIEWED/UNRESOLVED",
+    "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "ce009e054ef1681f:CONDITION_TRACK_STEP:2",
+   "featureType": "FEAT",
+   "canonicalId": "ce009e054ef1681f",
+   "name": "Implant Training",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Normal: Characters with an Implant move one extra step down the Condition Track when moved down the Condition Track for any reason, and take a -2 penalty to their Will Defense without this Feat.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.defense:SUPPRESS_IMPLANT_WILL_PENALTY=UNREVIEWED/UNRESOLVED",
+    "resourceRules.conditionTrack:SUPPRESS_EXTRA_IMPLANT_CT_STEP=UNREVIEWED/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "ce987679b604f25b:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "ce987679b604f25b",
+   "name": "Grand Leader",
+   "tree": "9253ace716c3e966",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "As a Swift Action, once per encounter, you can grant bonus Hit Points equal to 5 + one-half your Character Level to allies within 20 squares of you and in your line of sight.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ce987679b604f25b:BONUS_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "ce987679b604f25b",
+   "name": "Grand Leader",
+   "tree": "9253ace716c3e966",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the bonus Hit Points first, and any bonus Hit Points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ce987679b604f25b:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "ce987679b604f25b",
+   "name": "Grand Leader",
+   "tree": "9253ace716c3e966",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Bonus Hit Points from multiple sources do not stack.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d091b5f6b34b4967:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "d091b5f6b34b4967",
+   "name": "Rising Panic",
+   "tree": "427213bd55e04e27",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "On success, move the target -1 step on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d091b5f6b34b4967:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "d091b5f6b34b4967",
+   "name": "Rising Panic",
+   "tree": "427213bd55e04e27",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "A target moved to the bottom of the track by this talent does not fall unconscious, but must spend its actions fleeing combat for one minute or until it moves up the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d32459fe16029f2a:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "d32459fe16029f2a",
+   "name": "Dull the Pain",
+   "tree": "a212850887fe41da",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "As a full-round action, you can make a DC 15 Treat Injury check on an adjacent living creature to move it +1 step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d350b28e72652d29:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "d350b28e72652d29",
+   "name": "Wicked Strike",
+   "tree": "d1037bc7a08ea80b",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When you score a critical hit with a Lightsaber, you may spend a Force Point to move the target -2 steps along the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d46612d82307f0db:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "d46612d82307f0db",
+   "name": "Drain Knowledge",
+   "tree": "de95d37c72b1c4cd",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Additionally, your target moves -1 persistent step along the condition track, and the persistent condition can be removed only by resting for 8 hours.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d46612d82307f0db:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "d46612d82307f0db",
+   "name": "Drain Knowledge",
+   "tree": "de95d37c72b1c4cd",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "Additionally, your target moves -1 persistent step along the condition track, and the persistent condition can be removed only by resting for 8 hours.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d6d3b0a2ec01ca9a:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "d6d3b0a2ec01ca9a",
+   "name": "Speed Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of the encounter, any target that benefits from one or more of these talents immediately moves -3 steps down the condition track, and the condition becomes persistent.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d6d3b0a2ec01ca9a:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "d6d3b0a2ec01ca9a",
+   "name": "Speed Implant",
+   "tree": "d8a71a6c5b2b7581",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "The persistent condition can only be removed after 8 hours of rest, or by performing successful surgery (as per the application of the Treat Injury skill) on the target.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d6e7f7178e643717:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "d6e7f7178e643717",
+   "name": "Bolster Ally",
+   "tree": "72d32ebcbb607314",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "As a Standard Action, you can bolster an ally within line of sight, moving them +1 step along the Condition Track, and giving them a number of Bonus Hit Points equal to their Character Level, if they're at one-half their maximum Hit Points or less.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d6e7f7178e643717:BONUS_HIT_POINTS:3",
+   "featureType": "TALENT",
+   "canonicalId": "d6e7f7178e643717",
+   "name": "Bolster Ally",
+   "tree": "72d32ebcbb607314",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "Damage is subtracted from the Bonus Hit Points first, and any Bonus Hit Points remaining at the end of the encounter go away.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "d6e7f7178e643717:CONDITION_TRACK_STEP:2",
+   "featureType": "TALENT",
+   "canonicalId": "d6e7f7178e643717",
+   "name": "Bolster Ally",
+   "tree": "72d32ebcbb607314",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "As a Standard Action, you can bolster an ally within line of sight, moving them +1 step along the Condition Track, and giving them a number of Bonus Hit Points equal to their Character Level, if they're at one-half their maximum Hit Points or less.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "da9e6511f3ae8435:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "da9e6511f3ae8435",
+   "name": "System Hit",
+   "tree": "43ead399d82b8142",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Whenever you deal damage to a Vehicle that equals or exceeds its Damage Threshold, you move that Vehicle an additional -1 step on the Condition Track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ddece484fcea9c84:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "ddece484fcea9c84",
+   "name": "Medical Miracle",
+   "tree": "61725c845d26ade0",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "If the check is successful, that target immediately uses its second wind, even if it is above half hit points.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "df6c20e602190daa:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "df6c20e602190daa",
+   "name": "Ride the Current",
+   "tree": "4509306f66d744bf",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Additionally, if you have not yet taken your second wind, you can do so immediately as a part of this reaction.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "e55e9497ecf6303d:BONUS_HIT_POINTS:1",
+   "featureType": "TALENT",
+   "canonicalId": "e55e9497ecf6303d",
+   "name": "Droid Mettle",
+   "tree": "9688ed3500084dca",
+   "family": "F01",
+   "kind": "BONUS_HIT_POINTS",
+   "evidence": "That droid ally gains bonus hit points equal to 10 + your class level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "e9a5fe40ce95a053:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "e9a5fe40ce95a053",
+   "name": "Hotwired Processor",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When the hotwiring ends, you move -1 persistent step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "e9a5fe40ce95a053:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "e9a5fe40ce95a053",
+   "name": "Hotwired Processor",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "When the hotwiring ends, you move -1 persistent step along the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "eb503c1c3fb945a6:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "eb503c1c3fb945a6",
+   "name": "Power Boost",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "At the end of a power boost, you move -1 persistent step on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "eb503c1c3fb945a6:CONDITION_TRACK_STEP:3",
+   "featureType": "TALENT",
+   "canonicalId": "eb503c1c3fb945a6",
+   "name": "Power Boost",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "You can use both Power Surge and Power Boost at the same time, but you must move -2 persistent steps on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "eb503c1c3fb945a6:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "eb503c1c3fb945a6",
+   "name": "Power Boost",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "At the end of a power boost, you move -1 persistent step on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "eb503c1c3fb945a6:PERSISTENT_CONDITION:4",
+   "featureType": "TALENT",
+   "canonicalId": "eb503c1c3fb945a6",
+   "name": "Power Boost",
+   "tree": "cec49bc60d1646b1",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "You can use both Power Surge and Power Boost at the same time, but you must move -2 persistent steps on the condition track.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ec12ce36ff7048f2:HEAL_HIT_POINTS:2",
+   "featureType": "TALENT",
+   "canonicalId": "ec12ce36ff7048f2",
+   "name": "Seize the Moment",
+   "tree": "da34105c875650ae",
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Furthermore, when your ally takes its second wind, it regains a number of additional hit points equal to your class level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ec12ce36ff7048f2:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "ec12ce36ff7048f2",
+   "name": "Seize the Moment",
+   "tree": "da34105c875650ae",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Once per turn as a reaction, when an enemy is reduced to 0 hit points or is moved down the condition track by any means, you allow one ally within your line of sight to take its second wind immediately (as a free action).",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "ec12ce36ff7048f2:SECOND_WIND:3",
+   "featureType": "TALENT",
+   "canonicalId": "ec12ce36ff7048f2",
+   "name": "Seize the Moment",
+   "tree": "da34105c875650ae",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Furthermore, when your ally takes its second wind, it regains a number of additional hit points equal to your class level.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "eccb2b4dbdbfa324:CONDITION_TRACK_STEP:1",
+   "featureType": "FEAT",
+   "canonicalId": "eccb2b4dbdbfa324",
+   "name": "Bone Crusher",
+   "tree": null,
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "Prerequisites: Crush , Pin Effect: When you deal damage to a Grappled opponent, the opponent also moves -1 step along the Condition Track .",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "riderRules=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "eea7ea6dc3bd0313:SECOND_WIND:1",
+   "featureType": "TALENT",
+   "canonicalId": "eea7ea6dc3bd0313",
+   "name": "Force Stabilize",
+   "tree": "9a5efe5d0e9b43a1",
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "You can designate an ally within 12 squares of you and in your line of sight once per turn as a swift action; that ally immediately takes its second wind if it has not yet done so in this encounter.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "efd3308a8ccc22c6:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "efd3308a8ccc22c6",
+   "name": "Severing Strike",
+   "tree": "b3c5d90b5036f39b",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When lightsaber damage equals or exceeds both the target's current hit points and damage threshold, you may deal half damage instead, move the target -1 step on the condition track, and sever one arm or leg.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "efd3308a8ccc22c6:PERSISTENT_CONDITION:2",
+   "featureType": "TALENT",
+   "canonicalId": "efd3308a8ccc22c6",
+   "name": "Severing Strike",
+   "tree": "b3c5d90b5036f39b",
+   "family": "F11",
+   "kind": "PERSISTENT_CONDITION",
+   "evidence": "The injury is a persistent condition that can be removed by successful surgery; a cybernetic replacement negates these reductions and penalties.",
+   "runtimeDeclared": {
+    "structuredRule": false,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "f401ac70ee67def1:HEAL_HIT_POINTS:1",
+   "featureType": "FEAT",
+   "canonicalId": "f401ac70ee67def1",
+   "name": "Impetuous Move",
+   "tree": null,
+   "family": "F01",
+   "kind": "HEAL_HIT_POINTS",
+   "evidence": "Prerequisites: Constitution 13 Effect: When you catch a Second Wind , you can choose to regain only half of the Hit Points you normally would with a Second Wind and immediately Move up to half of your Speed.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "f401ac70ee67def1:SECOND_WIND:2",
+   "featureType": "FEAT",
+   "canonicalId": "f401ac70ee67def1",
+   "name": "Impetuous Move",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Constitution 13 Effect: When you catch a Second Wind , you can choose to regain only half of the Hit Points you normally would with a Second Wind and immediately Move up to half of your Speed.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=ENGINE_CONTRACT_GAP/UNRESOLVED"
+   ]
+  },
+  {
+   "effectId": "fa20a7209820d512:CONDITION_TRACK_STEP:1",
+   "featureType": "TALENT",
+   "canonicalId": "fa20a7209820d512",
+   "name": "Slowing Stun",
+   "tree": "2d164f62e17bed8c",
+   "family": "F11",
+   "kind": "CONDITION_TRACK_STEP",
+   "evidence": "When you move a target at least -1 step along the condition track with an attack, its speed is halved until all conditions are removed.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": true,
+    "actionCard": true,
+    "manualFlag": true
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": null
+  },
+  {
+   "effectId": "fa8a56961708bbdc:SECOND_WIND:1",
+   "featureType": "FEAT",
+   "canonicalId": "fa8a56961708bbdc",
+   "name": "Unstoppable Combatant",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Prerequisites: Extra Second Wind Effect: You can catch more than one Second Wind per encounter.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  },
+  {
+   "effectId": "fa8a56961708bbdc:SECOND_WIND:2",
+   "featureType": "FEAT",
+   "canonicalId": "fa8a56961708bbdc",
+   "name": "Unstoppable Combatant",
+   "tree": null,
+   "family": "F01",
+   "kind": "SECOND_WIND",
+   "evidence": "Normal: Even if you can catch multiple Second Winds per day, without this Feat you are limited to one Second Wind per encounter.",
+   "runtimeDeclared": {
+    "structuredRule": true,
+    "namedHandler": false,
+    "actionCard": false,
+    "manualFlag": false
+   },
+   "status": "EXTRACTED_NOT_VERIFIED",
+   "featMatrix": [
+    "resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=CERTIFIED_OFFLINE/AUTOMATED"
+   ]
+  }
+ ]
+}

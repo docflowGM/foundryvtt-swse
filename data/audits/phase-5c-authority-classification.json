@@ -18,7 +18,7 @@
   "GENERATED_RUNTIME_INDEX": 1,
   "GENERATED_COMPATIBILITY": 3,
   "MIGRATION_ALIAS_ONLY": 2,
-  "HISTORICAL_AUDIT_EVIDENCE": 746,
+  "HISTORICAL_AUDIT_EVIDENCE": 747,
   "DEAD_REMOVE": 0,
   "OTHER_DOMAIN_DATA": 31,
   "REFERENCE_BEARING_DOMAIN_DATA": 14
@@ -2352,6 +2352,11 @@
   },
   {
    "path": "data/audits/talent-phase-3g-source-corrections.json",
+   "class": "HISTORICAL_AUDIT_EVIDENCE",
+   "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
+  },
+  {
+   "path": "data/audits/talent-scope/effect-rows-F01-F11.json",
    "class": "HISTORICAL_AUDIT_EVIDENCE",
    "note": "Certified audit evidence; never read by runtime or generators except as one-time/consolidation provenance."
   },
