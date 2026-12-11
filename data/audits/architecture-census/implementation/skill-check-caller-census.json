@@ -425,6 +425,26 @@
    "status": "CANDIDATE"
   },
   {
+   "file": "scripts/engine/talent/treat-injury-talent-actions.js",
+   "line": 21,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/treat-injury-talent-actions.js",
+   "line": 23,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
    "file": "scripts/engine/vehicles/custom-vehicle-construction-service.js",
    "line": 33,
    "kind": "canonicalEntry",
