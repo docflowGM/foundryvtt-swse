@@ -310,7 +310,12 @@ export async function buildMatrix() {
     const hookAdded = hookWritten(liveRules, packRules).length;
     const typeSet = [...new Set(liveRules.map((r) => r?.type).filter(Boolean))].sort();
     const typesWithoutLiteralConsumer = typeSet.filter((t) => consumersOf(t).length === 0);
-    const carrierConsumers = Object.fromEntries(carriers.map((c) => [c, consumersOf(c).length]));
+    // passiveStateRules is a shared carrier whose rule types have different readers: a literal `.passiveStateRules` in any runtime file proves
+    // nothing about THIS feat's rule types, so its consumption is the union of readers of the types it actually declares (never the carrier name).
+    const carrierReaders = (c) => c === 'passiveStateRules'
+      ? [...new Set((Array.isArray(am[c]) ? am[c] : []).map((r) => r?.type).filter(Boolean).flatMap((t) => consumersOf(t)))]
+      : consumersOf(c);
+    const carrierConsumers = Object.fromEntries(carriers.map((c) => [c, carrierReaders(c).length]));
     const carriersWithoutConsumer = carriers.filter((c) => carrierConsumers[c] === 0);
     const named = namedConsumers(name);
     const structured = id.structure?.structuralStatus ?? null;

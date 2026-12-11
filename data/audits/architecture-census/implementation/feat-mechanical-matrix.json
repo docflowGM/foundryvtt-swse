@@ -744,8 +744,8 @@
    "problems": []
   },
   "byDisposition": {
-   "IMPLEMENT": 60,
-   "KEEP": 232,
+   "IMPLEMENT": 61,
+   "KEEP": 231,
    "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
@@ -758,10 +758,10 @@
   "structuralCertified": 9,
   "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 232,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 231,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
-   "INACTIVE_NO_READER": 23,
+   "INACTIVE_NO_READER": 24,
    "MANUAL_ADJUDICATED": 7,
    "PARTIAL_UNCONSUMED_DECLARATION": 62
   },
@@ -50520,7 +50520,9 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [],
+   "carriersWithoutConsumer": [
+    "passiveStateRules"
+   ],
    "namedEngineConsumers": [],
    "prerequisites": "SOURCE CONFLICT: detailed prerequisite is proficient with melee weapon used; table also lists Dexterity 13.",
    "semanticTags": [
@@ -50551,7 +50553,7 @@
      ]
     }
    ],
-   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
+   "automationStatus": "INACTIVE_NO_READER",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -50627,9 +50629,9 @@
     "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "KEEP",
+   "disposition": "IMPLEMENT",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
+   "dispositionBasis": "declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven)",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },

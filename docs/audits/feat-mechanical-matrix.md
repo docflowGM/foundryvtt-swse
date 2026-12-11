@@ -567,10 +567,10 @@ Four-condition certification (rules / schema / execution / lifecycle): **0 feats
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 232 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 231 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
-| INACTIVE_NO_READER | 23 |
+| INACTIVE_NO_READER | 24 |
 | MANUAL_ADJUDICATED | 7 |
 | PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
@@ -587,8 +587,8 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 
 | Proposed disposition | Feats |
 | --- | ---: |
-| IMPLEMENT | 60 |
-| KEEP | 232 |
+| IMPLEMENT | 61 |
+| KEEP | 231 |
 | MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
@@ -969,7 +969,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Trip | Core 88 | Base attack bonus +1. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type GRAPPLE_RIDER (owner = its literal consumers) | trigger,effect,endsGrapple | GrappleFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Triple Attack | Core 89 | Base attack bonus +11, Double Attack (chosen weapon), proficient with chosen weapon. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | combatActions, combatActionCardSource, combatActionCardNotes | combatActionCardNotes carrier (owner = its literal consumers); combatActionCardSource carrier (owner = its literal consumers); combatActions carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: combatActionCardSource, combatActionCardNotes (static scan; generic dispatch unproven) |
 | Triple Crit | Core 89 | Proficient with chosen weapon, base attack bonus +8. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | rule type WEAPON_CRITICAL_MULTIPLIER_MIN (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Tumble Defense | Knights of the Old Republic 35 | SOURCE CONFLICT: detailed prerequisite is proficient with melee weapon used; table also lists Dexterity 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | value | DefenseAvoidanceFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Tumble Defense | Knights of the Old Republic 35 | SOURCE CONFLICT: detailed prerequisite is proficient with melee weapon used; table also lists Dexterity 13. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | value | DefenseAvoidanceFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven) |
 | Turn and Burn | Scavenger's Guide to Droids 25 | Droid, equipped with hovering, flying, wheeled, or tracked locomotion, Dexterity 13. | MERGE | HOOK_DEPENDENT | UNVERIFIED | actionRules | combat action eligibility / reaction engine; rule type WITHDRAW_ACTION_RIDER (owner = its literal consumers) | normalThreatenedSquaresWithoutOpportunity,normalMovementLimit / clearThreatenedSquares,movement | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Unhindered Approach | Galaxy at War 30 | Trained in Jump. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,extraSquares,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Unified Squadron | Galaxy at War 30 | Trained in Pilot. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,application,requiresAlliedVehiclePilotHasFeat,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
