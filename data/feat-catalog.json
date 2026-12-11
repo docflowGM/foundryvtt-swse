@@ -8916,6 +8916,10 @@
             "target": "defense.fortitude",
             "value": 5,
             "description": "+5 Fortitude Defense against Poison."
+          },
+          {
+            "type": "HALF_DAMAGE_FROM_POISON",
+            "description": "If a Poison attack succeeds against you, you take only half damage (HP damage only; Condition Track scope is AUD-RQ-FEA-019)."
           }
         ]
       },
