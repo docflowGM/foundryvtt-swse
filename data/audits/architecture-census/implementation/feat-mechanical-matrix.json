@@ -788,7 +788,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 239
+   "featsWithATestNamingThem": 244
   },
   "paritySplit": {
    "equivalent": 12,
@@ -2264,7 +2264,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -8167,7 +8169,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -9978,6 +9982,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-gather-information-substitution.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -12528,7 +12534,9 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "combat-action-eligibility.test.mjs"
+     "combat-action-eligibility.test.mjs",
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -13694,7 +13702,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -16925,6 +16935,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
      "skill-take-x-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -20457,6 +20468,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -22030,7 +22042,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22707,7 +22721,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24595,6 +24611,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -25730,6 +25747,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-tags-pass2-owner-adjudication.test.mjs",
      "skill-gather-information-substitution.test.mjs"
     ],
@@ -26285,6 +26304,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -37686,6 +37706,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-take-x-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
