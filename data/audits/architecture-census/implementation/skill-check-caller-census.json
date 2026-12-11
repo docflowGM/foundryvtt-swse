@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+ "reachabilityCommit": "d2c0d63f0a300fea34e179987c8f5b082cf2a759",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -236,7 +236,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 786,
+   "line": 808,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",

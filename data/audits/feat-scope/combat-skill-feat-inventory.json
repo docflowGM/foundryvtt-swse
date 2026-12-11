@@ -13289,13 +13289,16 @@
         "If the poison attack succeeds, take only half damage."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/poison/poison-engine.js",
+        "_poisonResistance"
+      ],
       "implementation": {
         "packCarriers": [
           "passiveStateRules"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "MISSING",
@@ -18777,7 +18780,7 @@
         "liveHookModules": [
           "DefenseAvoidanceFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "BLOCKED",

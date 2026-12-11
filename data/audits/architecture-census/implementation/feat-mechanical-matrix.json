@@ -744,8 +744,8 @@
    "problems": []
   },
   "byDisposition": {
-   "IMPLEMENT": 62,
-   "KEEP": 230,
+   "IMPLEMENT": 60,
+   "KEEP": 232,
    "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
@@ -758,10 +758,10 @@
   "structuralCertified": 9,
   "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 230,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 232,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
-   "INACTIVE_NO_READER": 25,
+   "INACTIVE_NO_READER": 23,
    "MANUAL_ADJUDICATED": 7,
    "PARTIAL_UNCONSUMED_DECLARATION": 62
   },
@@ -775,20 +775,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 219,
-   "schemaPassStatic": 127,
+   "schemaFailStatic": 218,
+   "schemaPassStatic": 128,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 475,
-   "effectsWithUnreadFields": 238,
-   "featsWithUnreadFields": 202,
-   "featsWithoutAnyConsumerForSomeEffect": 173,
+   "effectsWithUnreadFields": 237,
+   "featsWithUnreadFields": 201,
+   "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 238
+   "featsWithATestNamingThem": 239
   },
   "paritySplit": {
    "equivalent": 12,
@@ -35974,9 +35974,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "passiveStateRules"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "Constitution 13.",
    "semanticTags": [
@@ -35995,20 +35993,19 @@
      "id": null,
      "source": "pack",
      "contract": "passiveStateRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/poison/poison-engine.js"
+     ],
+     "consumerFunction": "_poisonResistance",
      "ownerHint": null,
      "fieldsDeclared": [
       "target",
       "value"
      ],
-     "fieldsUnreadByContract": [
-      "target",
-      "value"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -36043,7 +36040,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -36053,18 +36050,12 @@
     "designatedExecutionAuthority": [
      "passiveStateRules carrier (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "2624254a23604d5b:passiveStateRules:DEFENSE_BONUS_AGAINST_POISON:-",
-      "unread": [
-       "target",
-       "value"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "poison-resistance-engine.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -36078,12 +36069,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/poison/poison-engine.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -50529,9 +50520,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "passiveStateRules"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "SOURCE CONFLICT: detailed prerequisite is proficient with melee weapon used; table also lists Dexterity 13.",
    "semanticTags": [
@@ -50562,7 +50551,7 @@
      ]
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -50638,9 +50627,9 @@
     "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
