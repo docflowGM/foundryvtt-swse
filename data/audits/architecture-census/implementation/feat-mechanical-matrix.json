@@ -788,7 +788,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 250
+   "featsWithATestNamingThem": 253
   },
   "paritySplit": {
    "equivalent": 12,
@@ -21423,6 +21423,7 @@
      "consumerFunction": "modificationAttackRerollRules",
      "ownerHint": null,
      "fieldsDeclared": [
+      "cost",
       "oncePer",
       "outcome",
       "requiresVehicleWeapon"
@@ -21499,7 +21500,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-f03-grants-talent-evidence.test.mjs"
+     "feat-f03-grants-talent-evidence.test.mjs",
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -25895,6 +25897,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs",
      "phase5-full-attack-message-state.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -43053,7 +43056,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43180,7 +43185,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43305,7 +43312,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

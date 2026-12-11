@@ -90,10 +90,18 @@ function textIncludesAny(text, values = []) {
   return wanted.some(value => text.includes(value));
 }
 
+// A weapon mounted on a vehicle (vehicleMount, set by the vehicle weapon import/installation authorities), owned by a vehicle actor, or
+// described as a vehicle weapon is a Vehicle Weapon.
+function isVehicleWeapon(weapon = null, text = '') {
+  if (weapon?.system?.vehicleMount && typeof weapon.system.vehicleMount === 'object') return true;
+  if (weapon?.parent?.type === 'vehicle' || weapon?.actor?.type === 'vehicle') return true;
+  return String(text ?? '').includes('vehicle');
+}
+
 function attackRerollRuleMatches(rule = {}, weapon = null, context = {}) {
   if (rule.requiresAttackType && getAttackType(weapon, context) !== String(rule.requiresAttackType).toLowerCase()) return false;
   const text = getWeaponText(weapon);
-  if (rule.requiresVehicleWeapon && !text.includes('vehicle')) return false;
+  if (rule.requiresVehicleWeapon && !isVehicleWeapon(weapon, text)) return false;
   if (rule.requiresWeaponText && !textIncludesAny(text, rule.requiresWeaponText)) return false;
   if (rule.requiresDamageType && !textIncludesAny(text, rule.requiresDamageType)) return false;
   if (rule.excludesDamageType && textIncludesAny(text, rule.excludesDamageType)) return false;
@@ -407,7 +415,8 @@ export class MetaResourceFeatResolver {
           sourceId: item.id,
           sourceName: item.name,
           label: rule.label ?? item.name,
-          cost: rule.cost ?? 'forcePoint',
+          // No printed cost is never an invented Force Point cost: a declaration pays a Force Point only when it says so (Instinctive Attack).
+          cost: rule.cost ?? 'none',
           outcome: this.normalizeRerollOutcome(rule.outcome),
           description: rule.description ?? item.system?.description?.value ?? '',
           rule
