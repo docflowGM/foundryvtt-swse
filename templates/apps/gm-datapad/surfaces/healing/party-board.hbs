@@ -53,6 +53,15 @@
               </select>
             </label>
             <label class="combat-recovery-status-select">
+              <span>Treating actor (optional, for talent riders)</span>
+              <select name="combatRecoveryTreater">
+                <option value="">None / GM adjudicated</option>
+                {{#each combatRecovery.organicActors}}
+                <option value="{{this.id}}">{{this.name}}</option>
+                {{/each}}
+              </select>
+            </label>
+            <label class="combat-recovery-status-select">
               <span>Repair Workflow</span>
               <select name="combatRecoveryRepairWorkflow">
                 {{#each combatRecovery.repairWorkflows}}
