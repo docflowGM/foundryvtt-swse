@@ -17,7 +17,8 @@ const chain = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/audits/talent-cer
 // 1
 {
   const r = verifyTalentCertificationAmendments();
-  assert.equal(r.amendedRecords, 5, 'four TCA-01 records plus the TCA-02 Resilience note');
+  assert.equal(r.amendedRecords, 6, 'four TCA-01 records plus the TCA-02 Resilience note and the TCA-03 Tested in Battle declaration');
+  assert.deepEqual(chain.amendments[2].records.map((x) => x.name), ['Tested in Battle'], 'TCA-03 amends only Tested in Battle');
   assert.deepEqual(chain.amendments[1].records.map((x) => x.name), ['Resilience'], 'TCA-02 amends only Resilience');
   assert.deepEqual(Object.keys(chain.amendments[1].records[0].current), ['notes'], 'TCA-02 changes the note text only');
   const names = chain.amendments[0].records.map((x) => x.name).sort();

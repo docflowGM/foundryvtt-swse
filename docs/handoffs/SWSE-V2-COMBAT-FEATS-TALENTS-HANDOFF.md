@@ -209,3 +209,15 @@ Recorded so a new session can resume. These are owner directions; the CLAUDE.md 
 - **Hardiness, Indomitable, Hold Steady, Regroup, Tested in Battle, Dull the Pain, Battlefield Remedy, Resist Enervation, Dark Preservation, Soft Reset:** no executing handler found; several records declare
   no executionModel. Not classified broken or manual yet (a missing declaration is not proof of a missing mechanic); each needs a per-effect review or an approved manual-resolution record.
 - `talents.js` TALENT_EFFECTS carries a stale wrong description for Hardiness ("+2 Fortitude"); it has no effects attached, so it is inert.
+
+### K.2 Condition Track talent dispositions (2026-12-11, certified text read from the pack; sourcebooks not reopened)
+
+| Talent | Certified text (summary) | Disposition | Why |
+|---|---|---|---|
+| Tested in Battle (GaW p.22) | Second Wind also moves +2 steps | **Implemented** (TCA-03) | Declared on the existing `resourceRules.secondWind` `CONDITION_RECOVERY_ON_USE` carrier; `MetaResourceFeatResolver.getSecondWindRules` now also reads talents; `ActorEngine.applySecondWind` already consumes it. Test: `tests/tested-in-battle-second-wind.test.mjs`. |
+| Hold Steady / Regroup | group +1 step, standard action, once per encounter | Implemented (this PR) | Shared `declaredGroupConditionShift`. |
+| Dull the Pain (FUCG p.102) | Full-round, DC 15 Treat Injury on an adjacent living creature, +1 step | **Not implemented, proposal** | No Treat Injury task action (First Aid etc.) exists as an engine authority to hook; it needs a Treat Injury action surface (Skill Engine check + full-round cost + `applyConditionShift`). Candidate for table resolution if the owner approves; not yet certified manual. |
+| Battlefield Remedy (GaW p.21) | Successful First Aid also moves the tended creature +1 step | **Not implemented, proposal** | Same missing First Aid action surface. |
+| Resist Enervation (CWCG p.56), Dark Preservation (LECG p.55) | When an effect would move you down the track, spend a Force Point (Dark Preservation also +1 Dark Side Score) to negate it | **Blocked on protected interception** | Negation must intercept `ActorEngine.applyConditionShift`/damage CT movement (protected `scripts/governance/actor-engine/**`). Current records carry a reaction "Use / Note" manual card that spends nothing, so these are not certified manual yet (five standards unmet: Force Point and Dark Side Score are not debited). Needs an owner decision: protected interception amendment, or approved manual resolution. |
+| Soft Reset (FUCG p.47) | If moved to the bottom of the track by other than damage over threshold, +1 step after 2 rounds disabled | **Blocked** | Needs a Condition Track lifecycle timer (round tracking, source of the move). No such authority exists; record owner direction before building one. |
+| Indomitable, Hardiness | | Deferred | AUD-RQ-TAL-001 / 002. |

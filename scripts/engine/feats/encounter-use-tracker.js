@@ -86,7 +86,9 @@ export class EncounterUseTracker {
     // value with the active combat id, so the sentinel never matches and the use is available again.
     const usageFlag = { ...(actor.getFlag(this.FLAG_SCOPE, this.FLAG_KEY) || {}), [featureKey]: '__cleared__' };
     try {
-      await actor.setFlag(this.FLAG_SCOPE, this.FLAG_KEY, usageFlag);
+      // Lazy import: a static import would close an import cycle (ActorEngine reaches this tracker); the write must still go through ActorEngine.
+      const { ActorEngine } = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js");
+      await ActorEngine.updateActorFlags(actor, this.FLAG_SCOPE, this.FLAG_KEY, usageFlag, { recalc: false });
       return true;
     } catch (err) {
       console.error(`[EncounterUseTracker] Failed to clear ${featureKey}:`, err);

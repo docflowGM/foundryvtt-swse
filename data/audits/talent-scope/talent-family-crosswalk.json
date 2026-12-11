@@ -55,7 +55,7 @@
   },
   "F10": {
    "label": "Combat actions, action economy, multi-attack",
-   "primary": 607,
+   "primary": 606,
    "anyEffect": 636
   },
   "F11": {
@@ -85,7 +85,7 @@
   },
   "F16": {
    "label": "Cross-domain, stacking and unclassified",
-   "primary": 147,
+   "primary": 148,
    "anyEffect": 302
   }
  },
@@ -18507,7 +18507,7 @@
    "id": "cccea4e91352482a",
    "name": "Tested in Battle",
    "treeId": "96c390430d7a4975",
-   "primaryFamily": "F10",
+   "primaryFamily": "F16",
    "families": [
     "F10",
     "F13",
@@ -18516,6 +18516,7 @@
    "familyBasis": "declared carriers/rule types",
    "carriers": [
     "combatActions",
+    "resourceRules",
     "rules"
    ],
    "ruleTypes": [
