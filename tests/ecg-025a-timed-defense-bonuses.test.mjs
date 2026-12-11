@@ -81,10 +81,19 @@ const total = async (a, key) => { const m = await ModifierEngine.aggregateAll(a)
 {
   created.length = 0;
   const a = actor([MOVING]);
-  await T.applyTimedDefenseBonuses(a, 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed' });
+  await T.applyTimedDefenseBonuses(a, 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: true });
   const { d } = await total(a);
   assert.equal(d.reflex.total, 16, '10 + dex 5 + 1 dodge');
   assert.equal(d.flatFooted.total, 10, 'flat-footed loses Dex bonus AND the dodge bonus');
+}
+
+// 4b. gm-confirmed needs a real GM: a user-supplied source string alone is not authority.
+{
+  created.length = 0;
+  const denied = await T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: false });
+  assert.equal(denied.reason, 'gm-authority-required');
+  assert.equal(created.length, 0);
+  assert.equal((await T.applyTimedDefenseBonuses(actor([MOVING]), 'movedAtLeast3SquaresThisTurn', { source: 'gm-confirmed', isGM: true })).applied.length, 1);
 }
 
 // 5. Rejections: unknown source, no actor, disabled feat, wrong circumstance.

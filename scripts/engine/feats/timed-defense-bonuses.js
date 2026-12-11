@@ -72,9 +72,11 @@ const isLive = (effect, key) => effect?.disabled !== true && effect?.flags?.[NS]
  * Apply every timed bonus the declared circumstance triggers. Idempotent per (feat, entry, defense): a bonus already active is not applied again,
  * so a verified and a declared context for the same circumstance cannot double up.
  */
-export async function applyTimedDefenseBonuses(actor, contextFlag, { source = 'player-declared', combat = null } = {}) {
+export async function applyTimedDefenseBonuses(actor, contextFlag, { source = 'player-declared', combat = null, isGM = globalThis.game?.user?.isGM === true } = {}) {
   const applied = [], skipped = [];
   if (!actor || !TIMED_DEFENSE_SOURCES.includes(source)) return { applied, skipped, reason: !actor ? 'no-actor' : 'bad-source' };
+  // `gm-confirmed` is authenticated by the acting user being a GM, not by the string alone
+  if (source === 'gm-confirmed' && isGM !== true) return { applied, skipped, reason: 'gm-authority-required' };
   const fresh = [];
   for (const row of collectTimedDefenseBonuses(actor, contextFlag)) {
     if (Array.from(actor.effects ?? []).some((e) => isLive(e, row.key))) { skipped.push({ key: row.key, reason: 'already-active' }); continue; }

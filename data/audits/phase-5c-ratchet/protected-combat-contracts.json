@@ -199,7 +199,7 @@
     {
       "path": "scripts/engine/combat/dodge-designation.js",
       "added": true,
-      "sha256": "f550dfba3dde8eef9abacace599e97cc37b89373baeb2d5606b8db1105b11b8f",
+      "sha256": "de93f82949fe02eec637743f49da0b9241bbd2db614bd6db2a7b986855aef20d",
       "approvalRef": "P5C-RATCHET-AMEND-07",
       "approvedBy": "project owner (ECG-025 Part C governance workstream and branch approved 2026-12-11)",
       "reason": "ECG-025 part C: new defender-side Dodge designation record (Familiar Foe pattern; Slippery Maneuver capacity two), persisted through ActorEngine."

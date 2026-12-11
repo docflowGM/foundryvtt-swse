@@ -80,7 +80,7 @@ await assert.rejects(D.designateDodgeOpponents({ defender: d1, opponents: [], so
 assert.equal(writes.length, 0, 'nothing written on a rejected plan');
 await D.designateDodgeOpponents({ defender: d1, opponents: [foe], source: 'player-declared', deps });
 assert.deepEqual(writes[0][3].table.map((r) => r.targetId), ['Actor.foe']);
-await D.designateDodgeOpponents({ defender: actor('d2', ['Dodge'], designation('foe')), opponents: [other], source: 'gm-confirmed', deps });
+await D.designateDodgeOpponents({ defender: actor('d2', ['Dodge'], designation('foe')), opponents: [other], source: 'gm-confirmed', isGM: true, deps });
 assert.deepEqual(writes[1][3].table.map((r) => r.targetId), ['Actor.other'], 'a new declaration replaces the old one');
 
 console.log('ecg025c designated dodge and AoO: ok');
@@ -96,7 +96,10 @@ console.log('ecg025c designated dodge and AoO: ok');
   const off = D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'player-declared', combat: combat(foe2) });
   assert.equal(off.ok, false, 'off-turn player declaration fails closed');
   assert.match(off.errors.join(';'), /own turn/);
-  assert.equal(D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'gm-confirmed', combat: combat(foe2) }).ok, true, 'GM-confirmed adjudication is accepted');
+  assert.equal(D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'gm-confirmed', combat: combat(foe2), isGM: true }).ok, true, 'GM-confirmed adjudication by a real GM is accepted off-turn');
+  const fake = D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'gm-confirmed', combat: combat(foe2), isGM: false });
+  assert.equal(fake.ok, false, 'a user-supplied gm-confirmed source without GM authority is rejected');
+  assert.match(fake.errors.join(';'), /Only a GM/);
   assert.equal(D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'player-declared', combat: null }).ok, true, 'no combat tracker: table declaration accepted');
   // persists between turns: stored under the encounter id, still active when another actor is the current combatant
   const stored = actor('meS', ['Dodge'], { dodgeDesignations: { c1: [{ targetId: idOf(foe), source: 'player-declared' }] } });

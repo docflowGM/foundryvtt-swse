@@ -62,12 +62,14 @@ export function isDesignatedDodgeOpponent(defender, attacker, combat = globalThi
 }
 
 /** Pure validation. The declared list REPLACES the scope's designations ("select a new opponent on any action"). */
-export function planDodgeDesignation({ defender, opponents, source, combat = globalThis.game?.combat } = {}) {
+export function planDodgeDesignation({ defender, opponents, source, combat = globalThis.game?.combat, isGM = globalThis.game?.user?.isGM === true } = {}) {
   const errors = [];
   const capacity = dodgeDesignationCapacity(defender);
   if (!defender) errors.push('A defending actor is required');
   else if (!capacity) errors.push('Dodge is not owned');
   if (!DODGE_SOURCES.includes(source)) errors.push('The designation must be declared by the player or confirmed by the GM');
+  // a `gm-confirmed` source is authenticated by the acting user being a GM, never by the string alone (owner decision 2026-12-11)
+  if (source === 'gm-confirmed' && isGM !== true) errors.push('Only a GM can confirm a designation');
   const turnActor = combat?.started === true ? combat?.combatant?.actor : null;
   const turnId = observationIdentity(turnActor);
   if (source === 'player-declared' && turnId && defender && turnId !== observationIdentity(defender)) errors.push('Dodge can be designated only on your own turn');
@@ -94,8 +96,8 @@ async function engineOf(deps) {
 }
 
 /** Declare (replace) the designated opponents. Persisted through ActorEngine; nothing is written on a rejected plan. */
-export async function designateDodgeOpponents({ defender, opponents, source, combat = globalThis.game?.combat, deps = {} } = {}) {
-  const plan = planDodgeDesignation({ defender, opponents, source, combat });
+export async function designateDodgeOpponents({ defender, opponents, source, combat = globalThis.game?.combat, deps = {}, isGM = globalThis.game?.user?.isGM === true } = {}) {
+  const plan = planDodgeDesignation({ defender, opponents, source, combat, isGM });
   if (!plan.ok) throw new Error(plan.errors.join('; '));
   const engine = await engineOf(deps);
   const store = { ...readStore(defender), [plan.scope]: plan.records };
