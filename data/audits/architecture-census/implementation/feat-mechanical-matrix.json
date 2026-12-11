@@ -792,7 +792,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 269
+   "featsWithATestNamingThem": 270
   },
   "paritySplit": {
    "equivalent": 12,
@@ -11584,7 +11584,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "desperate-gambit-reflex-penalty.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
