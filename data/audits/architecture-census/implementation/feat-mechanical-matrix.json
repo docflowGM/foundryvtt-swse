@@ -788,7 +788,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 173,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 238
+   "featsWithATestNamingThem": 239
   },
   "paritySplit": {
    "equivalent": 12,
@@ -21477,7 +21477,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "source-corrections-starship-tactics-make-a-break.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -45770,6 +45772,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "source-corrections-starship-tactics-make-a-break.test.mjs",
      "starship-maneuver-wis-canonical-reader.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -52336,7 +52339,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "mentor-survey-prestige.test.mjs"
+     "mentor-survey-prestige.test.mjs",
+     "source-corrections-starship-tactics-make-a-break.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
