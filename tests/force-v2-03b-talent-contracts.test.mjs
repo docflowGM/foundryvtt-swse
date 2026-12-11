@@ -190,5 +190,34 @@ try {
     assert.equal(receipts(a).at(-1).state, 'rolled-back');
     check('end to end: Channel Anger and Aversion pay through their contracts, apply, finalize; a failed effect refunds');
   }
+  {
+    // Resilience (Core Rulebook p.40): "spend a Force Point as a swift action to move +2 steps along the condition track". Before this fix the
+    // handler spent no Force Point and posted a Full-Round Action card.
+    globalThis.game.combat = null;
+    assert.equal(ABILITY_OPTION_CONTRACTS['consular:promptResilience'].actionCost, 'swift');
+    const { ConsularTalentActions } = await import('/systems/foundryvtt-swse/scripts/engine/talent/consular-talent-actions.js');
+    const { ConditionEngine } = await import('/systems/foundryvtt-swse/scripts/engine/combat/ConditionEngine.js');
+    let step = 3; const applied = [];
+    ConditionEngine.calculateConditionStep = () => ({ currentStep: step });
+    ConditionEngine.applyConditionStep = async (_a, n) => { applied.push(n); step = n; return { newStep: n }; };
+    const a = mk('jedi', [talent('Resilience')]);
+    const before = a.system.forcePoints.value;
+    const ok = await ConsularTalentActions.promptResilience(a);
+    assert.equal(ok.success, true); assert.deepEqual(applied, [1], 'moved +2 steps (3 -> 1)');
+    assert.equal(a.system.forcePoints.value, before - 1, 'one Force Point spent');
+    assert.equal(receipts(a).at(-1).abilitySourceRef, 'consular:promptResilience');
+    assert.equal(receipts(a).at(-1).state, 'finalized');
+    // at the top of the track nothing is spent
+    step = 0; const fpNow = a.system.forcePoints.value;
+    await ConsularTalentActions.promptResilience(a);
+    assert.equal(a.system.forcePoints.value, fpNow, 'no Force Point spent when no recovery is possible');
+    // a failed step change refunds the Force Point
+    step = 3; ConditionEngine.applyConditionStep = async () => { throw new Error('ct write failed'); };
+    await assert.rejects(ConsularTalentActions.promptResilience(a), /ct write failed/);
+    assert.equal(a.system.forcePoints.value, fpNow, 'failed effect: Force Point returned');
+    // unowned talent
+    const b = mk('b', []); assert.equal(await ConsularTalentActions.promptResilience(b), null);
+    check('Resilience spends one Force Point as a Swift Action through its contract, moves +2 steps, refunds on failure');
+  }
 } catch (e) { console.error(e); process.exit(1); }
 console.log(`ALL ${passed} PASSED`);

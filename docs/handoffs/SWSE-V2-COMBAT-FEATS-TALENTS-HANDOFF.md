@@ -199,3 +199,13 @@ Recorded so a new session can resume. These are owner directions; the CLAUDE.md 
 - **Owner decisions pending as of this checkpoint:** one protected amendment covering a damage-die reroll executor, on-hit riders (ECG-014) and conditional defense
   (ECG-025); whether the four team-feat movement clauses (Ascension Specialists, Aquatic Specialists, Nimble Team, Unhindered Approach) are certified manual resolution.
 - **Done so far in this campaign:** PR #1198 (Burst of Speed action, Assured Attack declaration correction), stacked on #1196.
+
+### K.1 Talent findings (F11 Condition Track talents, 2026-12-11)
+
+- **Resilience (Core p.40), fixed:** `ConsularTalentActions.promptResilience` spent no Force Point and posted a Full-Round Action card; the certified rule is "spend a Force Point as a swift action
+  to move +2 steps". It now pays through the contracted Force Point path (`consular:promptResilience`, swift) and refunds on failure (tests/force-v2-03b-talent-contracts.test.mjs).
+- **Focus Terror (Sith, open):** `SithTalentActions.promptFocusTerror` writes `system.conditionTrack.current` directly through `ActorEngine.updateActor` (not `applyConditionShift`, so persistence
+  rules are bypassed) and does not debit the printed Swift Action. Same missing-action-debit pattern is likely across the hand-written `prompt*` talent handlers (candidate F10 sweep).
+- **Hardiness, Indomitable, Hold Steady, Regroup, Tested in Battle, Dull the Pain, Battlefield Remedy, Resist Enervation, Dark Preservation, Soft Reset:** no executing handler found; several records declare
+  no executionModel. Not classified broken or manual yet (a missing declaration is not proof of a missing mechanic); each needs a per-effect review or an approved manual-resolution record.
+- `talents.js` TALENT_EFFECTS carries a stale wrong description for Hardiness ("+2 Fortitude"); it has no effects attached, so it is inert.

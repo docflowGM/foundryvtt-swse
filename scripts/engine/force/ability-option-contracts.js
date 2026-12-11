@@ -83,6 +83,8 @@ export const ABILITY_OPTION_CONTRACTS = Object.freeze({
   ...talentActivation('sith:Channel Anger', 'channel-anger', 'swift', 'Core Rulebook p.213 (Channel Anger)'),
   ...talentActivation('sith:Bonded Mount', 'bonded-mount', 'full-round', 'Jedi Academy Training Manual p.18 (Bonded Mount)'),
   ...talentActivation('force-executor-option:Aversion', 'aversion', 'swift', 'Clone Wars Campaign Guide p.53 (Aversion)'),
+  // Core Rulebook p.40 (Jedi Guardian, Resilience): "You can spend a Force Point as a swift action to move +2 steps along the condition track."
+  ...talentActivation('consular:promptResilience', 'resilience', 'swift', 'Saga Edition Core Rulebook p.40 (Resilience, Jedi Guardian)'),
   ...talentActivation('force-executor-option:Illusion', 'illusion', 'standard', 'Force Unleashed Campaign Guide p.87 (Illusion)'),
 
   // ---- attack-event triggered (verified attack-event records, never a client claim)
