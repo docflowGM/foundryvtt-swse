@@ -414,6 +414,66 @@ export class ConditionTrackFeatActions {
   }
 
   /**
+   * Shared executor for once-per-encounter actions that move a DECLARED group along the Condition Track (Hold Steady, Regroup, Focus Terror).
+   * One authority for: action cost, once-per-encounter limit, per-member permission, per-member failure isolation and rollback.
+   *
+   * Ordering: validate -> spend action -> record use -> apply per member. A member whose update is refused or throws is reported in `failed`
+   * and never aborts the others. When NO member could be updated, the action and the encounter use are rolled back so a total failure
+   * cannot silently consume them; a partial failure keeps them (the action happened) and is reported as `partial`.
+   *
+   * def: { name, useKey, cost, steps, members, afterEach?(member, shiftResult) }   (steps > 0 improves the track)
+   * `afterEach` runs for every applied member, including members already at the top of the track when `riderForAtTop` is set.
+   */
+  static async declaredGroupConditionShift(actor, def) {
+    const { name, useKey, cost, steps, afterEach = null, riderForAtTop = false } = def ?? {};
+    const members = [...new Map((def?.members ?? []).filter(Boolean).map(t => [t.id ?? t.name, t])).values()];
+    if (!members.length) return { success: false, reason: 'no-declared-members' };
+
+    const inCombat = !!activeCombatId();
+    if (inCombat && !EncounterUseTracker.canUse(actor, useKey, { oncePer: 'encounter' })) return { success: false, reason: 'used-this-encounter' };
+
+    let actionResult = { allowed: true, consumed: {} };
+    if (def.consumeActionCost !== false) {
+      actionResult = await consumeActionCost(actor, cost, { source: name, feat: name });
+      if (!actionResult.allowed) return { success: false, reason: 'insufficient-action', violations: actionResult.violations ?? [], actionResult };
+    }
+    const spentAction = Object.values(actionResult.consumed ?? {}).some(v => Number(v) > 0);
+    if (inCombat) await EncounterUseTracker.markUsed(actor, useKey, { oncePer: 'encounter' });
+
+    const moved = []; const skipped = []; const failed = [];
+    for (const member of members) {
+      try {
+        if (member.canUserModify?.(game?.user, 'update') === false) { failed.push({ id: member.id ?? null, name: member.name, reason: 'permission' }); continue; }
+        const before = actorCurrentCondition(member);
+        let result = null;
+        if (before <= 0) {
+          skipped.push({ id: member.id ?? null, name: member.name, reason: 'already at the top of the track' });
+          if (!riderForAtTop) continue;
+        } else {
+          result = await ActorEngine.applyConditionShift(member, -steps, name);
+        }
+        if (afterEach) await afterEach(member, result);
+        if (before > 0) moved.push({ id: member.id ?? null, name: member.name, conditionBefore: before, conditionAfter: result?.newCondition ?? null, applied: result?.applied ?? -steps });
+      } catch (err) {
+        failed.push({ id: member.id ?? null, name: member.name, reason: String(err?.message ?? err) });
+      }
+    }
+
+    const applied = moved.length + (riderForAtTop ? skipped.length : 0);
+    if (applied === 0 && failed.length > 0) {
+      let rolledBackAction = false;
+      if (spentAction && inCombat) {
+        const combatId = activeCombatId();
+        const last = ActionEconomyPersistence.getTurnState(actor, combatId)?.history?.at?.(-1);
+        if (last?.metadata?.source === name) rolledBackAction = (await ActionEconomyPersistence.undoLast(actor, combatId))?.allowed === true;
+      }
+      if (inCombat) await EncounterUseTracker.clearUse(actor, useKey);
+      return { success: false, reason: 'no-member-updated', failed, rolledBack: { action: rolledBackAction, use: inCombat }, actionResult };
+    }
+    return { success: true, talent: name, moved, skipped, failed, partial: failed.length > 0, actionResult, source: name };
+  }
+
+  /**
    * Hold Steady / Regroup: as a Standard Action, once per encounter, move each declared group member +1 step up the Condition Track.
    * `targets` are the declared actors (the user's own group). Members already at the top of the track are skipped without effect.
    */
@@ -421,28 +481,13 @@ export class ConditionTrackFeatActions {
     const def = GROUP_CONDITION_RECOVERY[talentName];
     if (!actor || !def) return { success: false, reason: 'Unknown group recovery talent' };
     if (!actorHasTalentNamed(actor, talentName)) return { success: false, reason: `Actor does not have ${talentName}` };
-    const members = [...new Map((targets ?? []).filter(Boolean).map(t => [t.id ?? t.name, t])).values()];
-    if (!members.length) return { success: false, reason: `Declare at least one of the ${def.groupLabel}` };
-
+    if (!(targets ?? []).filter(Boolean).length) return { success: false, reason: `Declare at least one of the ${def.groupLabel}` };
     const useKey = `group-condition-recovery-${talentName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-    if (activeCombatId() && !EncounterUseTracker.canUse(actor, useKey, { oncePer: 'encounter' })) {
-      return { success: false, reason: 'used-this-encounter' };
-    }
-    let actionResult = { allowed: true, consumed: { standard: 0 } };
-    if (options.consumeActionCost !== false) {
-      actionResult = await consumeActionCost(actor, { standard: 1 }, { source: talentName, feat: talentName });
-      if (!actionResult.allowed) return { success: false, reason: 'Insufficient standard action', violations: actionResult.violations ?? [], actionResult };
-    }
-    if (activeCombatId()) await EncounterUseTracker.markUsed(actor, useKey, { oncePer: 'encounter' });
-
-    const moved = []; const skipped = [];
-    for (const member of members) {
-      const before = actorCurrentCondition(member);
-      if (before <= 0) { skipped.push({ id: member.id ?? null, name: member.name, reason: 'already at the top of the track' }); continue; }
-      const result = await ActorEngine.applyConditionShift(member, -def.steps, talentName);
-      moved.push({ id: member.id ?? null, name: member.name, conditionBefore: before, applied: result?.applied ?? -def.steps });
-    }
-    return { success: true, talent: talentName, moved, skipped, actionResult, source: talentName };
+    const result = await this.declaredGroupConditionShift(actor, {
+      name: talentName, useKey, cost: { standard: 1 }, steps: def.steps, members: targets, consumeActionCost: options.consumeActionCost
+    });
+    if (result.reason === 'insufficient-action') return { ...result, reason: 'Insufficient standard action' };
+    return result;
   }
 
   static canGroupConditionRecovery(actor, talentName) {

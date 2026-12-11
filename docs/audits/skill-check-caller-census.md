@@ -65,10 +65,10 @@ Rows marked (reviewed) were read by hand; the note is in the JSON.
 | CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/guardian-spirit-actions.js:230` | `crucialAdviceReroll` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/jedi-prestige-talent-actions.js:149` | `rerollSkillKeepBetter` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/jedi-prestige-talent-actions.js:420` | `promptSenseDeception` | reachable |
-| CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/sith-talent-actions.js:185` | `rollTalentSkill` | reachable |
-| CANDIDATE | SKILL_CHECK_BYPASS | talent-actions | independentD20 | `scripts/engine/talent/sith-talent-actions.js:411` | `promptDarkSideReroll` | reachable |
+| CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/sith-talent-actions.js:186` | `rollTalentSkill` | reachable |
 | CANDIDATE | SKILL_CHECK_BYPASS | talent-actions | independentD20 | `scripts/engine/talent/sith-talent-actions.js:412` | `promptDarkSideReroll` | reachable |
-| CANDIDATE | SKILL_CHECK_BYPASS | talent-actions | independentD20 | `scripts/engine/talent/sith-talent-actions.js:657` | `promptEmbraceTheDarkSide` | reachable |
+| CANDIDATE | SKILL_CHECK_BYPASS | talent-actions | independentD20 | `scripts/engine/talent/sith-talent-actions.js:413` | `promptDarkSideReroll` | reachable |
+| CANDIDATE | SKILL_CHECK_BYPASS | talent-actions | independentD20 | `scripts/engine/talent/sith-talent-actions.js:658` | `promptEmbraceTheDarkSide` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/custom-vehicle-construction-service.js:33` | `canonicalSkillCheck` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-installation-service.js:39` | `canonicalSkillCheck` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | vehicles | canonicalEntry | `scripts/engine/vehicles/vehicle-mine-service.js:182` | `rollNoticeCheck` | reachable |

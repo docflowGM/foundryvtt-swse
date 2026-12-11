@@ -773,16 +773,16 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 226,
-   "schemaPassStatic": 120,
+   "schemaFailStatic": 225,
+   "schemaPassStatic": 121,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 475,
-   "effectsWithUnreadFields": 245,
-   "featsWithUnreadFields": 209,
+   "effectsWithUnreadFields": 244,
+   "featsWithUnreadFields": 208,
    "featsWithoutAnyConsumerForSomeEffect": 179,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
@@ -6691,9 +6691,7 @@
       "action",
       "conditionTrackCost"
      ],
-     "fieldsUnreadByContract": [
-      "action"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -6731,7 +6729,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -6742,14 +6740,7 @@
      "movementRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "cbea70febcf834cd:movementRules:MOVE_UP_TO_DOUBLE_SPEED:-",
-      "unread": [
-       "action"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "burst-of-speed-action.test.mjs"

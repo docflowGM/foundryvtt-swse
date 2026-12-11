@@ -180,6 +180,34 @@
         }
       ],
       "resultingPackSha256": "815ef7416ff7f6e306ec7914da9efbb784483ae5466b404a297e402022109c7b"
+    },
+    {
+      "id": "TCA-02",
+      "date": "2026-12-11",
+      "authorization": "Project owner directive 2026-12-11 (F01/F11 continuation, step 4): correct Resilience's stale Full-Round Action metadata through the talent amendment process",
+      "purpose": "Make the player-facing abilityMeta note agree with the certified rule and the corrected executor (Force Point spent as a swift action; ConsularTalentActions.promptResilience). Note text only; no mechanics key changed.",
+      "records": [
+        {
+          "_id": "0dde210ea6d197ef",
+          "name": "Resilience",
+          "line": 44,
+          "field": "system.abilityMeta",
+          "previous": {
+            "notes": "Full-round action to move +2 steps up the condition track. This is an action, not a Fortitude modifier."
+          },
+          "current": {
+            "notes": "Spend a Force Point as a swift action to move +2 steps up the condition track (Saga Edition Core Rulebook, Jedi Guardian talent tree). This is an action, not a Fortitude modifier."
+          },
+          "source": {
+            "book": "Saga Edition Core Rulebook",
+            "page": 40,
+            "evidence": "data/canonical/talents.json (Resilience benefit)",
+            "text": "You can spend a Force Point as a swift action to move +2 steps along the condition track."
+          },
+          "notes": "Only system.abilityMeta.notes changes. The mechanicsMode / manualResolution flags and the historical flags.foundryvtt-swse.jediTreeCleanup.reason text are untouched (the amendment mechanism covers abilityMeta only); whether the record should now declare executable rather than manual metadata is a separate review."
+        }
+      ],
+      "resultingPackSha256": "d433504e83b8402d2a693c816fbeec4c47698aef161981b0e2b3fb83a02e3360"
     }
   ]
 }
