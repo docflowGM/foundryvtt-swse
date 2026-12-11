@@ -737,8 +737,8 @@
    "problems": []
   },
   "byDisposition": {
-   "IMPLEMENT": 68,
-   "KEEP": 224,
+   "IMPLEMENT": 63,
+   "KEEP": 229,
    "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
@@ -751,10 +751,10 @@
   "structuralCertified": 9,
   "withNamedEngineConsumer": 109,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 224,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 229,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
-   "INACTIVE_NO_READER": 32,
+   "INACTIVE_NO_READER": 27,
    "MANUAL_ADJUDICATED": 7,
    "PARTIAL_UNCONSUMED_DECLARATION": 61
   },
@@ -768,20 +768,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 226,
-   "schemaPassStatic": 120,
+   "schemaFailStatic": 220,
+   "schemaPassStatic": 126,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 473,
-   "effectsWithUnreadFields": 245,
-   "featsWithUnreadFields": 209,
-   "featsWithoutAnyConsumerForSomeEffect": 180,
-   "featsWithDualPathRisk": 54,
+   "effectsWithUnreadFields": 239,
+   "featsWithUnreadFields": 203,
+   "featsWithoutAnyConsumerForSomeEffect": 174,
+   "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 196
+   "featsWithATestNamingThem": 200
   },
   "paritySplit": {
    "equivalent": 12,
@@ -12149,9 +12149,7 @@
       "value",
       "requiresContextFlags"
      ],
-     "fieldsUnreadByContract": [
-      "requiresContextFlags"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -12203,7 +12201,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -12214,14 +12212,7 @@
      "SkillFeatResolver"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "9567c9e2fe8416e6:skillCheckBonuses:circumstance:disarming-charm-deception",
-      "unread": [
-       "requiresContextFlags"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs"
@@ -13453,7 +13444,10 @@
      "id": null,
      "source": "pack",
      "contract": "riderRules carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
      "consumerFunction": null,
      "ownerHint": null,
      "fieldsDeclared": [
@@ -13463,8 +13457,6 @@
       "requiresAttackerSelectedChoice"
      ],
      "fieldsUnreadByContract": [
-      "value",
-      "targets",
       "requiresAttackerType",
       "requiresAttackerSelectedChoice"
      ]
@@ -13550,7 +13542,7 @@
      "riderRules carrier (owner = its literal consumers)",
      "rule type DROID_FOCUS_CONTEXT_BONUS (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
+    "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [
      {
       "effectId": "f4f3706e393976b3:rules:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree",
@@ -13564,8 +13556,6 @@
      {
       "effectId": "f4f3706e393976b3:riderRules:CONDITIONAL_DEFENSE_BONUS:-",
       "unread": [
-       "value",
-       "targets",
        "requiresAttackerType",
        "requiresAttackerSelectedChoice"
       ]
@@ -32258,9 +32248,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "conditionalDefenseBonuses"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "Dodge.",
    "semanticTags": [
@@ -32279,7 +32267,10 @@
      "id": null,
      "source": "pack",
      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
      "consumerFunction": null,
      "ownerHint": "ForceExecutor",
      "fieldsDeclared": [
@@ -32289,16 +32280,10 @@
       "requiresContextFlags",
       "duration"
      ],
-     "fieldsUnreadByContract": [
-      "targets",
-      "value",
-      "bonusType",
-      "requiresContextFlags",
-      "duration"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -32337,7 +32322,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -32347,21 +32332,12 @@
     "designatedExecutionAuthority": [
      "ForceExecutor"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "34071c4705615ce8:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
-      "unread": [
-       "targets",
-       "value",
-       "bonusType",
-       "requiresContextFlags",
-       "duration"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "ecg-025a-timed-defense-bonuses.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32375,12 +32351,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -39407,9 +39383,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "conditionalDefenseBonuses"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "Base attack bonus +1.",
    "semanticTags": [
@@ -39429,7 +39403,10 @@
      "id": null,
      "source": "pack",
      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
      "consumerFunction": null,
      "ownerHint": "ForceExecutor",
      "fieldsDeclared": [
@@ -39438,15 +39415,10 @@
       "bonusType",
       "requiresContextFlags"
      ],
-     "fieldsUnreadByContract": [
-      "targets",
-      "value",
-      "bonusType",
-      "requiresContextFlags"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -39485,7 +39457,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -39495,20 +39467,12 @@
     "designatedExecutionAuthority": [
      "ForceExecutor"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "63dbb0e9623f7fce:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
-      "unread": [
-       "targets",
-       "value",
-       "bonusType",
-       "requiresContextFlags"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "ecg-025a-timed-defense-bonuses.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -39522,12 +39486,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -51068,9 +51032,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "conditionalDefenseBonuses"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/feats/force-point-feat-actions.js",
     "scripts/engine/feats/force-point-feat-rules.js",
@@ -51094,7 +51056,10 @@
      "id": null,
      "source": "pack",
      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
      "consumerFunction": null,
      "ownerHint": "ForceExecutor",
      "fieldsDeclared": [
@@ -51103,15 +51068,10 @@
       "bonusType",
       "requiresContextFlags"
      ],
-     "fieldsUnreadByContract": [
-      "targets",
-      "value",
-      "bonusType",
-      "requiresContextFlags"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -51146,7 +51106,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -51156,20 +51116,11 @@
     "designatedExecutionAuthority": [
      "ForceExecutor"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "0a6c87a410bee1f2:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
-      "unread": [
-       "targets",
-       "value",
-       "bonusType",
-       "requiresContextFlags"
-      ]
-     }
-    ],
-    "dualPathRisk": "NONE_DETECTED",
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
+    "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "ecg-025b-check-specific-defense.test.mjs",
      "feat-unstoppable-force-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -51185,12 +51136,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -51497,9 +51448,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "conditionalDefenseBonuses"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "Trained in Perception.",
    "semanticTags": [
@@ -51518,7 +51467,10 @@
      "id": null,
      "source": "pack",
      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
      "consumerFunction": null,
      "ownerHint": "ForceExecutor",
      "fieldsDeclared": [
@@ -51527,15 +51479,10 @@
       "bonusType",
       "requiresContextFlags"
      ],
-     "fieldsUnreadByContract": [
-      "targets",
-      "value",
-      "bonusType",
-      "requiresContextFlags"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -51574,7 +51521,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -51584,20 +51531,12 @@
     "designatedExecutionAuthority": [
      "ForceExecutor"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "53f600d68f3afdc3:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
-      "unread": [
-       "targets",
-       "value",
-       "bonusType",
-       "requiresContextFlags"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "ecg-025b-check-specific-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -51611,12 +51550,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -52496,9 +52435,7 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "conditionalDefenseBonuses"
-   ],
+   "carriersWithoutConsumer": [],
    "namedEngineConsumers": [],
    "prerequisites": "None.",
    "semanticTags": [
@@ -52516,7 +52453,10 @@
      "id": null,
      "source": "pack",
      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
-     "owners": [],
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
      "consumerFunction": null,
      "ownerHint": "ForceExecutor",
      "fieldsDeclared": [
@@ -52526,16 +52466,10 @@
       "requiresContextFlags",
       "duration"
      ],
-     "fieldsUnreadByContract": [
-      "targets",
-      "value",
-      "bonusType",
-      "requiresContextFlags",
-      "duration"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -52574,7 +52508,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -52584,21 +52518,12 @@
     "designatedExecutionAuthority": [
      "ForceExecutor"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "d6e528de87b25b95:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
-      "unread": [
-       "targets",
-       "value",
-       "bonusType",
-       "requiresContextFlags",
-       "duration"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "ecg-025a-timed-defense-bonuses.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52612,12 +52537,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: conditionalDefenseBonuses (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },

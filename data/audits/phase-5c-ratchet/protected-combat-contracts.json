@@ -181,6 +181,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-01",
       "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
       "reason": "Cutover 3 (e2c284b0a): the species reroll chat button is retired; species rerolls run inside the canonical skill check before the result is final."
+    },
+    {
+      "path": "scripts/actors/derived/defense-calculator.js",
+      "sha256": "2d729c604095048bad38141025516d5ee67e83cf20e8b7506071a8c0a5bb1290",
+      "approvalRef": "P5C-RATCHET-AMEND-06",
+      "approvedBy": "project owner (ECG-025 part A approved in principle and branch authorized 2026-12-11)",
+      "reason": "ECG-025 part A: flat-footed Reflex now also strips the dodge-typed share of the Reflex adjustment (timed Moving Target and any other dodge-typed EffectIntent/ModifierEngine Reflex bonus), per Core flat-footed rule that dodge bonuses are lost with the Dexterity bonus. Calculation only; no signature or middleware change."
     }
   ],
   "middlewareRegistrations": [

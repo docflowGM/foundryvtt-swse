@@ -24,6 +24,7 @@ import { getClassData } from "/systems/foundryvtt-swse/scripts/engine/progressio
 import { evaluateStatePredicates } from "/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-state.js";
 import { getReflexSizeModifier } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
 import { ModifierEngine } from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js";
+import ModifierUtils from "/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierUtils.js";
 import { isEnergyShieldItem, isArmorItemEquipped, resolveArmorData } from "/systems/foundryvtt-swse/scripts/items/armor-data-resolver.js";
 import { ImplantRules } from "/systems/foundryvtt-swse/scripts/engine/implants/ImplantRules.js";
 import { actorHasGrappleState } from "/systems/foundryvtt-swse/scripts/engine/combat/grapple-state-query.js";
@@ -725,6 +726,16 @@ export class DefenseCalculator {
     const adjustments = options?.adjustments ?? {};
     const fortAdjust = Number(adjustments.fort ?? 0) || 0;
     const refAdjust = Number(adjustments.ref ?? 0) || 0;
+    // ECG-025A: the dodge-typed share of the Reflex adjustment (e.g. a timed Moving Target bonus carried by an EffectIntent). The adjustment arrives as
+    // one stacked number, so the flat-footed calculation below needs the dodge share separately to strip it (dodge bonuses are lost with the Dex bonus).
+    let refDodgeAdjust = 0;
+    if (adjustments.refDodge !== undefined) refDodgeAdjust = Number(adjustments.refDodge) || 0;
+    else if (refAdjust !== 0) {
+      try {
+        const reflexMods = (await ModifierEngine.getStaticModifiersByTarget(actor)).get('defense.reflex') ?? [];
+        refDodgeAdjust = ModifierUtils.sumModifiers(ModifierUtils.resolveStacking(reflexMods.filter(m => m?.type === 'dodge')));
+      } catch (err) { swseLogger.warn('DefenseCalculator: could not resolve the dodge share of the Reflex adjustment', err); }
+    }
     const willAdjust = Number(adjustments.will ?? 0) || 0;
 
     const fortStateBonus = this._sumPassiveStateDefenseModifiers(actor, defenseProfile, 'fortitude', context) + getSystemActiveDefenseBonus(actor, 'fortitude');
@@ -929,7 +940,7 @@ export class DefenseCalculator {
     // already strips the positive Dex bonus on its own, so if this actor is
     // also Pinned (which strips the same Dex bonus from reflexTotal above),
     // subtracting it again here would double-count the same removal.
-    const flatFootedTotal = Math.max(1, reflexTotalBeforePin - Math.max(0, reflexAbilityMod) - Math.max(0, reflexDodgeBonus));
+    const flatFootedTotal = Math.max(1, reflexTotalBeforePin - Math.max(0, reflexAbilityMod) - Math.max(0, reflexDodgeBonus) - Math.max(0, refDodgeAdjust));
 
     return {
       fortitude: {

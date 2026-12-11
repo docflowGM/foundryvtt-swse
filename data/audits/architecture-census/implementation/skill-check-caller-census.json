@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "a1c95f9b0341c875b3297dbc599410d2d91ee832",
+ "reachabilityCommit": "06eabd9219ac3b10d07ba42efa4d71367925c15a",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -166,7 +166,7 @@
   },
   {
    "file": "scripts/engine/combat/sith-lord-temptation-service.js",
-   "line": 107,
+   "line": 112,
    "kind": "canonicalEntry",
    "enclosing": "sameTurn",
    "responsibility": "SKILL_CHECK_CANONICAL",

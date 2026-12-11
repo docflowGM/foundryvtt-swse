@@ -234,3 +234,17 @@ stacks on this one. Existing evidence: `tests/skill-force-point-die-upgrade.test
 **Design note.** The reader lives in `scripts/engine/feats/` (unprotected) because it reads feat declarations (`abilityMeta.conditionalDefenseBonuses`) and delegates all stacking to the protected `ModifierUtils.resolveStacking`; it calculates no defense and adds no protected file. It does not read Unstoppable Force (own consumer) and fails closed on unknown context flags.
 
 **Evidence.** `tests/ecg-025b-check-specific-defense.test.mjs` (failure-first: Persuasion 18 beats printed Will 15 before the change; fails against 15 + 5). Table-compared checks use the same reader with a declared source (`player-declared` / `gm-confirmed`); the declaring UI is a future UI-refactor item.
+
+## Certification amendment P5C-RATCHET-AMEND-06 (2026-12-11)
+
+**Authority.** Owner approval in principle of the ECG-025 initiative (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`, Part 2 part A) and the owner's 2026-12-11 directive naming branch `claude/phase5c-ecg025a-timed-defenses`. Not blanket permission to alter other protected files.
+
+**What it preserves.** Baseline commit, all 227 baseline hashes, frozen registrations and static patches, and the 34 goldens are unchanged (no `goldenUpdates` record needed). No middleware registration or static reassignment was added. No file other than the one below is touched.
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/actors/derived/defense-calculator.js` | modified | ECG-025 part A | Timed defense bonuses (Wary Defender, Resolute Stance, Moving Target) are carried by the existing lifecycle-stamped EffectIntent and reach Reflex/Fortitude/Will through `ModifierEngine` typed stacking and `DerivedCalculator` adjustments, which already work. The one defect: `DefenseCalculator.calculate` received the Reflex adjustment as a single stacked number, so a dodge-typed bonus survived into the flat-footed total (Dex 20, +1 dodge: flat-footed 11 instead of 10). It now takes the dodge-typed share (`options.adjustments.refDodge`, else resolved from the ModifierEngine static modifiers) and strips it with the Dexterity bonus. |
+
+**Design note.** The applier is `scripts/engine/feats/timed-defense-bonuses.js` (unprotected, no defense arithmetic). It reads `abilityMeta.conditionalDefenseBonuses` entries that print `duration: untilStartOfNextTurn`, and on a declared circumstance (`fightingDefensively`, `fightingDefensivelyNoAttacks`, `movedAtLeast3SquaresThisTurn`) creates one EffectIntent per defense via `ActorEngine.createActiveEffects`; `EffectIntentEngine` expires it at the owner's next turn start. The condition source is recorded (`verified` for the canonical Fight Defensively stance effect, `player-declared`, `gm-confirmed`) and a bonus already active is never applied twice. Entries with no printed duration (Resolute Stance's +2) are not applied: ECG-025A-001, `DEFERRED_RULES_REVIEW`. Out of combat there is no turn boundary, so the effect persists until removed by the table.
+
+**Evidence.** `tests/ecg-025a-timed-defense-bonuses.test.mjs` (failure-first: flat-footed 11 before the change, 10 after). Layer C goldens and Layer B validator unchanged. The declare-context UI is future UI-refactor work (API: `applyTimedDefenseBonuses(actor, contextFlag, { source })`).

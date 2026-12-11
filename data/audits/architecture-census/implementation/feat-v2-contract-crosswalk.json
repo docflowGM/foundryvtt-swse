@@ -6,9 +6,9 @@
   "summary": {
     "effects": 473,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 182,
+      "CONTRACT_EXTENSION_REQUIRED": 176,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 186,
+      "ALIGNED": 192,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -1659,13 +1659,11 @@
       "type": "circumstance",
       "contract": "skillCheckBonuses carrier (owner = its literal consumers)",
       "consumerFunction": "computeAll",
-      "mechanicalFieldsUnread": [
-        "requiresContextFlags"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "ADAPTER_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "reader exists but does not read declared field(s): requiresContextFlags"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "6557f371e55b900a:rules:AREA_SKILL_ATTACK_ACTION:distractingDroidPersuasionPulse",
@@ -1879,15 +1877,13 @@
       "contract": "riderRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "value",
-        "targets",
         "requiresAttackerType",
         "requiresAttackerSelectedChoice"
       ],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "reader exists but does not read declared field(s): requiresAttackerType, requiresAttackerSelectedChoice"
     },
     {
       "effectId": "f4f3706e393976b3:choiceKind:carrier:-",
@@ -4486,17 +4482,11 @@
       "type": "CONDITIONAL_DEFENSE_BONUS",
       "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
       "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "targets",
-        "value",
-        "bonusType",
-        "requiresContextFlags",
-        "duration"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "821e127ba3b83c1a:actionRules:MULTI_TARGET_GRAB:-",
@@ -5424,16 +5414,11 @@
       "type": "CONDITIONAL_DEFENSE_BONUS",
       "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
       "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "targets",
-        "value",
-        "bonusType",
-        "requiresContextFlags"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "005e922d0430d86b:resourceRules:carrier:-",
@@ -7083,16 +7068,11 @@
       "type": "CONDITIONAL_DEFENSE_BONUS",
       "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
       "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "targets",
-        "value",
-        "bonusType",
-        "requiresContextFlags"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "98d9c2c211a7a458:resourceRules:carrier:-",
@@ -7148,16 +7128,11 @@
       "type": "CONDITIONAL_DEFENSE_BONUS",
       "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
       "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "targets",
-        "value",
-        "bonusType",
-        "requiresContextFlags"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "d7736c072de9b86c:actionRules:VEHICLE_SYSTEM_ACTION_ECONOMY:-",
@@ -7278,17 +7253,11 @@
       "type": "CONDITIONAL_DEFENSE_BONUS",
       "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
       "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "targets",
-        "value",
-        "bonusType",
-        "requiresContextFlags",
-        "duration"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "0053d97632b02e4a:rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus",

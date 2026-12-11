@@ -5406,3 +5406,12 @@ action-economy implications be checked before this becomes an implementation rul
   round (current code). **Recommended ruling:** none.
 - **Implementation impact:** the effect stays as is until ruled. It then moves to an EffectIntent (one-shot or timed, per the ruling).
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## ECG-025A-001 — Resolute Stance: duration of the +2 morale Will bonus (registered 2026-12-11, ECG-025 part A)
+- **Decision ID:** ECG-025A-001 · **Rules domain:** feats (defense) · **Feature:** Resolute Stance · **Source:** Galaxy of Intrigue p.28 (certified canonical record) · **Decision authority:** project owner
+- **Evidence (paraphrased):** when you Fight Defensively you gain a +2 morale bonus to Will Defense. If you make no attacks until your next turn you gain a +5 morale bonus to Will Defense until the start of your next turn. The record prints a duration only for the +5.
+- **Confirmed behavior:** +2 morale to Will when Fighting Defensively; +5 morale to Will until the start of your next turn when no attacks are made. Same-type morale bonuses do not stack (highest applies).
+- **Unresolved question:** how long does the +2 last? The text gives no duration for it.
+- **Options:** none source-supported beyond the silence of the text. **Recommended ruling:** none.
+- **Implementation impact:** the +5 is implemented through the timed-defense applier. The +2 is not applied automatically (no duration is assumed); it stays table-resolved. Resolute Stance is therefore PARTIAL until ruled.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
