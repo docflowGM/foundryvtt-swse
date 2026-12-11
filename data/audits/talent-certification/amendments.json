@@ -242,6 +242,69 @@
         }
       ],
       "resultingPackSha256": "45214fa9f2165b40108785f00a1f11388d1def844ed3a53349472976f31c3c5f"
+    },
+    {
+      "id": "TCA-04",
+      "date": "2026-12-11",
+      "authorization": "Project owner (Doc), 2026-12-11: explicit canonical source correction for Make a Break for It; no additional PDF upload required",
+      "purpose": "Correct the combat action card's action classification from move to swift. The printed talent uses a swift action. Metadata correction only; no printed text, cost, once-per-encounter limit or other mechanic changed, and no new action-consumption code.",
+      "records": [
+        {
+          "_id": "294bad1c8a7b4132",
+          "name": "Make a Break for It",
+          "line": 131,
+          "field": "system.abilityMeta",
+          "previous": {
+            "combatActions": [
+              {
+                "id": "make-a-break-for-it",
+                "name": "Make a Break for It",
+                "label": "Make a Break for It",
+                "actionType": "move",
+                "cost": 1,
+                "manualResolution": true,
+                "resolutionMode": "manual",
+                "useLabel": "Use / Note",
+                "description": "Once per encounter while aboard a vehicle, move without provoking attacks of opportunity.",
+                "notes": "Once per encounter while aboard a vehicle, move without provoking attacks of opportunity.",
+                "resources": [
+                  "Once per encounter",
+                  "Aboard vehicle"
+                ]
+              }
+            ]
+          },
+          "current": {
+            "combatActions": [
+              {
+                "id": "make-a-break-for-it",
+                "name": "Make a Break for It",
+                "label": "Make a Break for It",
+                "actionType": "swift",
+                "cost": 1,
+                "manualResolution": true,
+                "resolutionMode": "manual",
+                "useLabel": "Use / Note",
+                "description": "Once per encounter while aboard a vehicle, move without provoking attacks of opportunity.",
+                "notes": "Once per encounter while aboard a vehicle, move without provoking attacks of opportunity.",
+                "resources": [
+                  "Once per encounter",
+                  "Aboard vehicle"
+                ]
+              }
+            ]
+          },
+          "source": {
+            "book": "Scum and Villainy",
+            "page": 16,
+            "evidence": "data/audits/talent-phase-2-scum-and-villainy-content.json (canonicalDescription); packs/talents.db system.benefit (certified text)",
+            "text": "Once per encounter, while on or in a vehicle, you can move up to one-half your speed or move the vehicle up to one-half its speed if you are the pilot, as a swift action. This movement does not provoke attacks of opportunity.",
+            "acquisitionPrerequisite": "Spacehound, Stellar Warrior"
+          },
+          "notes": "Only combatActions[0].actionType changed (move -> swift). The talent's tags already carry swift_action. The action remains a manual-resolution card (manualResolution true); Foundry does not claim to enforce it."
+        }
+      ],
+      "resultingPackSha256": "5b944f453e7c6399d8bd53440b8a1e855e658c2a4185370b0bc0db4232f7f0d9"
     }
   ]
 }

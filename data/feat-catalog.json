@@ -12372,7 +12372,7 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "<p><strong>Prerequisites:</strong> Vehicular Combat<br>,<br>Trained<br>in<br>Pilot</p>\n<p><strong>Effect:</strong> You add to your<br>Starship Maneuver Suite<br>a number of<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). You can add the same<br>Starship Maneuver<br>more than once.</p>\n<p><strong>Special:</strong> You can take this Feat more than once. Each time you take this Feat, you add to your<br>Starship Maneuver Suite<br>a number of new<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). A character with the<br>Gunnery Specialist<br>Feat can take this Feat without meeting the other requirements but if they do not possess the other requirements they can only select [<br>Gunner<br>]<br>Starship Maneuvers<br>when they select this Feat.</p>",
+      "description": "<p><strong>Prerequisites:</strong> Vehicular Combat<br>,<br>Trained<br>in<br>Pilot</p>\n<p><strong>Effect:</strong> You add to your<br>Starship Maneuver Suite<br>a number of<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). You can add the same<br>Starship Maneuver<br>more than once.</p>\n<p><strong>Special:</strong> You can take this Feat more than once. Each time you take this Feat, you add to your<br>Starship Maneuver Suite<br>a number of new<br>Starship Maneuvers<br>equal to 1 + your<br>Wisdom<br>modifier (minimum 1). If your<br>Wisdom<br>modifier permanently increases, you immediately gain a number of<br>Starship Maneuvers<br>equal to the number of<br>Starship Tactics<br>Feats you have taken.</p>",
       "source": "Starships of the Galaxy",
       "slug": "starship-tactics",
       "featType": "general",
@@ -12383,7 +12383,7 @@
       "benefit": "You add to your Starship Maneuver Suite a number of Starship Maneuvers equal to 1 + your Wisdom modifier (minimum 1). You can add the same Starship Maneuver more than once.",
       "effect": "You add to your\nStarship Maneuver Suite\na number of\nStarship Maneuvers\nequal to 1 + your\nWisdom\nmodifier (minimum 1). You can add the same\nStarship Maneuver\nmore than once.",
       "normalText": "",
-      "special": "You can take this Feat more than once. Each time you take this Feat, you add to your Starship Maneuver Suite a number of new Starship Maneuvers equal to 1 + your Wisdom modifier (minimum 1). A character with the Gunnery Specialist Feat can take this Feat without meeting the other requirements but if they do not possess the other requirements they can only select [Gunner ] Starship Maneuvers when they select this Feat.",
+      "special": "You can take this Feat more than once. Each time you take this Feat, you add to your Starship Maneuver Suite a number of new Starship Maneuvers equal to 1 + your Wisdom modifier (minimum 1). If your Wisdom modifier permanently increases, you immediately gain a number of Starship Maneuvers equal to the number of Starship Tactics Feats you have taken.",
       "shortSummary": "You are trained to make use of Starship Maneuvers and are skilled at space combat.",
       "sourcebook": "Starships of the Galaxy",
       "page": 20,
