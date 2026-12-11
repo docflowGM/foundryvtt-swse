@@ -227,13 +227,12 @@ export class RageEngine {
     return Array.from(flags);
   }
 
-  static getChannelRageDefenseModifiers(actor) {
-    if (!this.isChannelingRage(actor)) return [];
-    return [{ target: "defense.will", value: 5, type: "rage", source: "Channel Rage" }];
-  }
-
   static async startRage(actor, { mode = "rage" } = {}) {
     if (!actor?.update) return null;
+    const channel = mode === "channelRage" || mode === "channel";
+    if (channel && !hasFeat(actor, "Channel Rage")) {
+      return { blocked: true, mode, reason: "Channel Rage requires the Channel Rage feat.", usesPerDay: this.getRageUsesPerDay(actor), usesSpent: this.getRageUseLedger(actor).spent };
+    }
     const availability = this.canStartRage(actor);
     if (!availability.allowed) {
       return { blocked: true, mode, reason: availability.reason, usesPerDay: availability.ledger?.max ?? this.getRageUsesPerDay(actor), usesSpent: availability.ledger?.spent ?? 0 };
@@ -308,18 +307,6 @@ export class RageEngine {
     return { active: true, roundsRemaining: next };
   }
 
-  static getStrengthCheckBonus(actor, context = {}) {
-    if (!this.isRaging(actor) || !this.hasPowerfulRage(actor)) return 0;
-    const skill = normalizeName(context?.skill ?? context?.skillId ?? context?.ability ?? "");
-    if (skill && !["strength", "str", "climb", "jump", "swim"].includes(skill)) return 0;
-    return this.getRageAttackDamageBonus(actor);
-  }
-
-  static applyStrengthCheckBonus(actor, total, context = {}) {
-    const bonus = this.getStrengthCheckBonus(actor, context);
-    return { total: Number(total || 0) + bonus, bonus, source: bonus ? "Powerful Rage" : null };
-  }
-
   static buildStateSnapshot(actor) {
     return {
       hasRage: this.hasRageTrait(actor),
@@ -339,8 +326,10 @@ export class RageEngine {
       const bonus = this.getRageAttackDamageBonus(actor);
       const duration = Number(actorFlag(actor, "rageRoundsRemaining", this.getRageDurationRounds(actor))) || this.getRageDurationRounds(actor);
       const action = this.getRageActionMode(actor);
-      const restrictionText = this.hasPowerfulRage(actor)
-        ? "Powerful Rage active; concentration/patience restriction suppressed for sheet display."
+      // Focused Rage (Force Unleashed CG p.33) - not Powerful Rage - lets a raging character use skills requiring patience and
+      // concentration at a -5 penalty (the penalty is applied when the check is declared as requiring patience).
+      const restrictionText = hasFeat(actor, "Focused Rage")
+        ? "Focused Rage: skills requiring patience and concentration can be used at a -5 penalty (GM-enforced)."
         : "Cannot use skills requiring patience or concentration (GM-enforced).";
       notes.push({
         id: "rage-active",

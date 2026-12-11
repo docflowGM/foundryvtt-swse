@@ -5406,3 +5406,57 @@ action-economy implications be checked before this becomes an implementation rul
   round (current code). **Recommended ruling:** none.
 - **Implementation impact:** the effect stays as is until ruled. It then moves to an EffectIntent (one-shot or timed, per the ruling).
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-004 — Aid Another: do several simultaneous aiders stack? (registered 2026-12-09, feat workstream 1, team feats)
+- **Decision ID:** AUD-RQ-SKL-004 · **Rules domain:** skills (Aid Another) · **Feature:** Aid Another (Skill Check or Ability Check) and the Galaxy at War team-feat riders (Technical Experts, Slicer Team, Tireless Squad, Wilderness Specialists, Medical Team) · **Source:** Saga Edition Core Rulebook, Aid Another (p.151, the page the Core text cites); Scavenger's Guide to Droids (HKB-3 droid text) · **Decision authority:** project owner
+- **Evidence (paraphrased):** a successful aid check (10 or higher) grants the aided character "a +2 bonus on her check"; no bonus type is printed. The team feats replace +2 with +4 when the aided ally has the feat. The Core text read offline does not say whether two aiders each grant the bonus. The HKB-3 droid entry says multiple droids "stack" their aid bonuses, which suggests stacking is not the default.
+- **Confirmed behavior:** one successful aid grants +2 (+4 with the team feat), untyped.
+- **Unresolved question:** may one check receive aid from more than one ally, and if so do the bonuses stack?
+- **Options:** none established by the sources read.
+- **Recommended ruling:** none.
+- **Implementation impact:** the Skill Engine accepts a single declared `aidedByAlly` input (one aid). Multiple aiders are not modeled until ruled.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-005 — Stealth: the printed penalty for moving more than your speed (registered 2026-12-09, feat workstream 1, Covert Operatives)
+- **Decision ID:** AUD-RQ-SKL-005 · **Rules domain:** skills (Stealth) · **Feature:** Covert Operatives secondary clause (reduce Stealth movement penalties by 2) · **Source:** Saga Edition Core Rulebook, Stealth skill (Sneak); Galaxy at War p.64 area (Covert Operatives) · **Decision authority:** project owner
+- **Evidence (paraphrased):** Core: moving more than your speed in a round imposes a penalty on Stealth; moving more than twice your speed imposes a -10 penalty. In the only offline copy of the Core text the first value is not legible (OCR). The owner already approved supporting a declared movement band (HP-Q2).
+- **Confirmed behavior:** more than twice speed = -10; Covert Operatives reduces the penalties by 2.
+- **Unresolved question:** the printed value of the penalty for moving more than your speed (not more than twice). It is not confirmed from the page, and the engine must not assume it.
+- **Options:** none: a legibility gap, not a conflict.
+- **Recommended ruling:** none. The owner can read the value from the printed page.
+- **Implementation impact:** the declared Stealth movement band (HP-Q2) and the Covert Operatives reduction stay unimplemented until the value is supplied.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-SKL-006 — Expert Briber: the printed Benefit and the chapter summary disagree (registered 2026-12-09, feat workstream 1, skill-use feats)
+- **Decision ID:** AUD-RQ-SKL-006 · **Rules domain:** skills (Persuasion) · **Feature:** Expert Briber · **Source:** Galaxy of Intrigue p.27 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the detailed printed Benefit reduces by 10 the DC to reduce the price of the item haggled over when using the Haggle application of Persuasion. The chapter summary describes the feat more broadly as reducing the time and cost of bribery attempts.
+- **Confirmed behavior:** the Haggle application: DC to reduce the price is reduced by 10.
+- **Unresolved question:** whether the feat also applies to a "Bribery" application or to time, as the summary says. The pack declaration currently lists both Haggle and Bribery.
+- **Options:** (a) the detailed Benefit only (Haggle price DC -10); (b) the summary's broader reading. Both are printed in the same source.
+- **Recommended ruling:** none.
+- **Implementation impact:** nothing reads the declaration (table-resolved); the declared applications are not changed until ruled, and the feat is not certified.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### Resolution record — AUD-RQ-SKL-006 (2026-12-09; original entry above preserved unchanged)
+- **Resolved by the certified canonical record, not by a new ruling:** `data/canonical/feats.json` certifies for Expert Briber (Galaxy of Intrigue p.27) that direct PDF inspection confirms the detailed rule is Haggle-only, and that the "Haggle or Bribery" wording is a repository error. Under the owner's canonical-authority clarification (2026-12-09), a source-certified discrepancy between the canonical rules and production metadata is a data-correction task.
+- **Applied:** the pack benefit, summary and declaration now say Haggle only (reduce by 10 the DC to reduce the price). Status: resolved; implemented as manual resolution in this workstream's commit.
+
+## AUD-RQ-FEA-015 — Shake It Off: does the Recover action's persistent-condition prohibition apply? (registered 2026-12-10, Combat + Skills feat batch 6)
+- **Decision ID:** AUD-RQ-FEA-015 · **Rules domain:** feat / condition track · **Feature:** Shake It Off · **Source:** Saga Edition Core Rulebook p.88 (feat); Recover action, Core Rulebook p.148-149 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the feat lets you spend two swift actions instead of three swift actions to move +1 step along the condition track; its Normal line says it takes three swift actions to move +1 step. The Recover action spends three swift actions, in the same round or across consecutive rounds, to move +1 step, and the printed Recover text says you cannot use the recover action while affected by a persistent condition.
+- **Confirmed behavior:** two swift actions instead of three, for one step up the track.
+- **Unresolved question:** (1) whether the Recover action's persistent-condition prohibition also applies when the step is taken through Shake It Off; (2) whether the two swift actions may be spent across consecutive rounds, as Recover allows for its three.
+- **Options (source-supported):** (a) Shake It Off is the Recover action with a reduced cost, so the prohibition and the consecutive-rounds allowance both carry; (b) the feat text does not mention either, so neither carries. Both readings are consistent with the printed words.
+- **Recommended ruling:** none.
+- **Implementation impact:** `ConditionTrackFeatActions.shakeItOff` currently spends both swift actions at once and does not check a persistent condition (it does not apply the Recover prohibition). Only the persistent-condition check and the two-round spend are blocked; the two-swift cost and the +1 step are implemented and tested (`tests/shake-it-off-condition-recovery.test.mjs`). The feat is not certified.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-FEA-016 — Fortifying Recovery: when is the Recover action "taken" for the bonus Hit Points? (registered 2026-12-10, Combat + Skills feat batch 7)
+- **Decision ID:** AUD-RQ-FEA-016 · **Rules domain:** feat / condition track / hit points · **Feature:** Fortifying Recovery · **Source:** Galaxy at War (feat); Recover action, Saga Edition Core Rulebook p.148-149 · **Decision authority:** project owner
+- **Evidence (paraphrased):** the certified record says: when taking the Recover action, gain Bonus Hit Points equal to 2 x Constitution bonus (minimum 2); damage removes them first, leftovers are lost at encounter end, and Bonus Hit Points do not stack. The Recover action costs three swift actions, spent in the same round or across consecutive rounds, to move +1 step.
+- **Confirmed behavior:** the amount (2 x Constitution bonus, minimum 2), damage-first absorption, encounter-end expiry and non-stacking.
+- **Unresolved question:** whether the bonus is gained each time a swift action is spent toward Recover, once when the action is begun, or once when the three swift actions complete the step.
+- **Options (source-supported):** (a) once, when the Recover action completes; (b) once, when it is begun. Both fit the printed words "when you take the Recover Action".
+- **Recommended ruling:** none.
+- **Implementation impact:** `ConditionTrackFeatActions.recover` (unprotected) has no bonus-Hit-Point step. Granting is blocked on this timing; the grant carrier question is recorded separately as ECG-033.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

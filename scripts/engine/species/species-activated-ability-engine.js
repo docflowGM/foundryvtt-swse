@@ -253,6 +253,14 @@ export class SpeciesActivatedAbilityEngine {
       return { success: false, abilityId: 'rage', ...result };
     }
 
+    if (result?.mode === 'channelRage') {
+      await SWSEChat.postHTML({ actor, content: [
+          `<h2>${escapeHtml(actor.name)} Channels Rage</h2>`,
+          `<p><strong>Bonus:</strong> +5 Will Defense until the end of the encounter (counts as today's Rage use).</p>`,
+          `<p><strong>Uses:</strong> ${result.usesSpent}/${result.usesPerDay} spent today.</p>`
+        ].join('') });
+      return { success: true, abilityId: 'rage', ...result };
+    }
     await SWSEChat.postHTML({ actor, content: [
         `<h2>${escapeHtml(actor.name)} enters Rage</h2>`,
         `<p><strong>Duration:</strong> ${result.duration} round${result.duration === 1 ? '' : 's'}.</p>`,
