@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-11",
+  "scope": "Offline source-evidence tests only. No V2 class, feat choice, owned instance, or gameplay runtime certification.",
+  "testsRun": 2974,
+  "testsPassed": 2974,
+  "historicalTests": 2914,
+  "newThreatsTests": 60,
+  "sourceRecordsNew": 48,
+  "issuesRequireV2Adjudication": true,
+  "repoMutation": false,
+  "foundryRuntimeMutation": false,
+  "results": {
+    "legacy_era": {
+      "tests": 72,
+      "expected": 72,
+      "passed": true
+    },
+    "kotor": {
+      "tests": 285,
+      "expected": 285,
+      "passed": true
+    },
+    "clone_wars": {
+      "tests": 306,
+      "expected": 306,
+      "passed": true
+    },
+    "scum_and_villainy": {
+      "tests": 335,
+      "expected": 335,
+      "passed": true
+    },
+    "force_unleashed": {
+      "tests": 488,
+      "expected": 488,
+      "passed": true
+    },
+    "rebellion_era": {
+      "tests": 282,
+      "expected": 282,
+      "passed": true
+    },
+    "jedi_academy": {
+      "tests": 382,
+      "expected": 382,
+      "passed": true
+    },
+    "core_first_25": {
+      "tests": 216,
+      "expected": 216,
+      "passed": true
+    },
+    "core_closeout_26": {
+      "tests": 17,
+      "expected": 17,
+      "passed": true
+    },
+    "galaxy_intrigue_first_24": {
+      "tests": 235,
+      "expected": 235,
+      "passed": true
+    },
+    "final_28_source_review": {
+      "tests": 296,
+      "expected": 296,
+      "passed": true
+    },
+    "threats_48_source_evidence": {
+      "tests": 60,
+      "expected": 60,
+      "passed": true
+    }
+  }
+}
