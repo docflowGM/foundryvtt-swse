@@ -137,8 +137,12 @@
    "module": "damage-threshold-feat-normalization-hooks.js",
    "registered": true,
    "loadError": null,
-   "featsAppendedWithPackRulesIntact": [],
-   "featsSuppliedIfPackRulesAbsent": []
+   "featsAppendedWithPackRulesIntact": [
+    "Advantageous Cover"
+   ],
+   "featsSuppliedIfPackRulesAbsent": [
+    "Advantageous Cover"
+   ]
   },
   {
    "module": "defense-avoidance-feat-normalization-hooks.js",
@@ -667,7 +671,7 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 4,
     "FOUNDRY_TEST_REQUIRED": 6,
     "MANUAL_RESOLUTION": 71,
-    "UNREVIEWED": 157
+    "UNREVIEWED": 158
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
@@ -683,7 +687,7 @@
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 65,
     "UNRESOLVED": 203,
-    "NOT_ASSESSED": 157
+    "NOT_ASSESSED": 158
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -695,7 +699,7 @@
    ],
    "reviewedFeats": 238,
    "unreviewedFeats": 115,
-   "effects": 474,
+   "effects": 475,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -745,25 +749,25 @@
   },
   "byDisposition": {
    "IMPLEMENT": 60,
-   "KEEP": 232,
+   "KEEP": 231,
    "MANUAL": 7,
-   "MERGE": 33,
+   "MERGE": 34,
    "MIGRATE": 21
   },
   "withAnyPackCarrier": 341,
   "withPackRules": 140,
-  "liveRuleBearing": 163,
+  "liveRuleBearing": 164,
   "liveDuplicateRuleCarriers": 4,
-  "hookAddsRules": 47,
+  "hookAddsRules": 48,
   "structuralCertified": 9,
-  "withNamedEngineConsumer": 111,
+  "withNamedEngineConsumer": 112,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 232,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 231,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
    "INACTIVE_NO_READER": 23,
    "MANUAL_ADJUDICATED": 7,
-   "PARTIAL_UNCONSUMED_DECLARATION": 62
+   "PARTIAL_UNCONSUMED_DECLARATION": 63
   },
   "byVerification": {
    "CONSISTENT_WITH_PRINT": 14,
@@ -775,20 +779,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 218,
-   "schemaPassStatic": 128,
+   "schemaFailStatic": 217,
+   "schemaPassStatic": 129,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 475,
-   "effectsWithUnreadFields": 237,
+   "effectsTotal": 476,
+   "effectsWithUnreadFields": 236,
    "featsWithUnreadFields": 201,
-   "featsWithoutAnyConsumerForSomeEffect": 172,
+   "featsWithoutAnyConsumerForSomeEffect": 169,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 253
+   "featsWithATestNamingThem": 269
   },
   "paritySplit": {
    "equivalent": 12,
@@ -1144,7 +1148,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "f10-encounter-action-adapters.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -1827,12 +1834,16 @@
    ],
    "packRuleTypes": [],
    "packRuleCount": 0,
-   "liveHookModules": [],
-   "liveRuleCount": 0,
-   "hookAddedRuleCount": 0,
+   "liveHookModules": [
+    "DamageThresholdFeatNormalization.normalize"
+   ],
+   "liveRuleCount": 1,
+   "hookAddedRuleCount": 1,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [],
+   "typesWithoutLiteralConsumer": [
+    "AREA_ATTACK_COVER_DAMAGE_NEGATION"
+   ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/combat/damage-packet-builder.js"
@@ -1847,6 +1858,25 @@
    "semanticCertified": true,
    "effects": [
     {
+     "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+     "carrier": "rules",
+     "type": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+     "id": "advantageousCover",
+     "source": "registered-hook",
+     "contract": "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)",
+     "owners": [],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "requiresCover",
+      "appliesToAreaAttacks"
+     ],
+     "fieldsUnreadByContract": [
+      "requiresCover",
+      "appliesToAreaAttacks"
+     ]
+    },
+    {
      "effectId": "289588197d691d64:actionRules:COVER_BENEFIT_UPGRADE:-",
      "carrier": "actionRules",
      "type": "COVER_BENEFIT_UPGRADE",
@@ -1860,7 +1890,7 @@
      "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
+   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -1874,6 +1904,15 @@
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
+     {
+      "key": "hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
      {
       "key": "actionRules",
       "status": "UNREVIEWED",
@@ -1900,18 +1939,29 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "combat action eligibility / reaction engine"
+     "combat action eligibility / reaction engine",
+     "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [],
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "unread": [
+       "requiresCover",
+       "appliesToAreaAttacks"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
    "materialization": {
     "chargenLevelupDragDropGmGrant": "full pack system (declared carriers present)",
-    "npcStatblockImport": "description+choiceMeta only; pack mechanics NOT carried (statblock-authority design suspected)",
+    "npcStatblockImport": "description+choiceMeta only; carries ONLY registered-hook rules",
     "parityAcrossPaths": "DIVERGES_NPC_STATBLOCK"
    },
    "requiredTests": [
@@ -1922,9 +1972,9 @@
     "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "KEEP",
+   "disposition": "MERGE",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
+   "dispositionBasis": "an engine handler keyed on the feat's name (scripts/engine/combat/damage-packet-builder.js) is the working authority; the hook/pack rule type is redundant data with no literal reader",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -2102,6 +2152,7 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
      "feat-b2a-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -7693,7 +7744,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -12813,7 +12866,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -12959,7 +13014,7 @@
      "acquisition-authority.test.mjs",
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "ecg025c-designated-dodge-and-aoo.test.mjs",
-     "feat-choice-persistence-and-scoped-prerequisites.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -13976,17 +14031,16 @@
      "id": null,
      "source": "pack",
      "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/combat-action-feat-actions.js"
+     ],
+     "consumerFunction": "resolveVehicleSystemAction",
      "ownerHint": "combat action eligibility / reaction engine",
      "fieldsDeclared": [
       "skillKey",
       "amount"
      ],
-     "fieldsUnreadByContract": [
-      "skillKey",
-      "amount"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "HOOK_DEPENDENT",
@@ -14041,7 +14095,7 @@
      "combat action eligibility / reaction engine",
      "rule type DROID_SHIELD_RECHARGE_RIDER (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
+    "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [
      {
       "effectId": "d518e8c1220af930:rules:DROID_SHIELD_RECHARGE_RIDER:droidShieldMasteryFastRecharge",
@@ -14050,17 +14104,12 @@
        "normalSwiftActionsRequired",
        "normalEnduranceDC"
       ]
-     },
-     {
-      "effectId": "d518e8c1220af930:actionRules:AUTO_SUCCEED_RECHARGE_SHIELDS:-",
-      "unread": [
-       "skillKey",
-       "amount"
-      ]
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "f10-encounter-action-adapters.test.mjs",
      "feat-f13-movement-claims-and-manual.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -14076,7 +14125,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
+    "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/feats/combat-action-feat-actions.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "MERGE",
@@ -16788,7 +16837,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -17715,6 +17766,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
      "feat-f13-movement-claims-and-manual.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -24949,7 +25001,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -27769,7 +27823,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -28135,7 +28191,9 @@
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
-   "namedEngineConsumers": [],
+   "namedEngineConsumers": [
+    "scripts/engine/feats/combat-action-feat-actions.js"
+   ],
    "prerequisites": "Quick Draw.",
    "semanticTags": [
     "standard_action",
@@ -28204,7 +28262,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "f10-encounter-action-adapters.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -31972,15 +32033,16 @@
      "id": null,
      "source": "pack",
      "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/combat-action-feat-actions.js"
+     ],
+     "consumerFunction": "resolveVehicleSystemAction",
      "ownerHint": "combat action eligibility / reaction engine",
      "fieldsDeclared": [
       "swiftActions",
       "steps"
      ],
      "fieldsUnreadByContract": [
-      "swiftActions",
       "steps"
      ]
     }
@@ -32027,18 +32089,20 @@
     "designatedExecutionAuthority": [
      "combat action eligibility / reaction engine"
     ],
-    "everyEffectHasConsumer": false,
+    "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [
      {
       "effectId": "bb16070b5fdfccf4:actionRules:VEHICLE_CONDITION_RECOVERY_ACTION_ECONOMY:-",
       "unread": [
-       "swiftActions",
        "steps"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "f10-encounter-action-adapters.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32052,7 +32116,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/combat-action-feat-actions.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -32791,7 +32855,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32958,7 +33024,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33357,7 +33425,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -38068,6 +38138,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
      "talent-feat-pass3b-2c-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -41717,7 +41788,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -47098,7 +47171,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -50836,7 +50911,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52118,17 +52195,16 @@
      "id": null,
      "source": "pack",
      "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/combat-action-feat-actions.js"
+     ],
+     "consumerFunction": "resolveVehicleSystemAction",
      "ownerHint": "combat action eligibility / reaction engine",
      "fieldsDeclared": [
       "actions",
       "swiftActions"
      ],
-     "fieldsUnreadByContract": [
-      "actions",
-      "swiftActions"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -52163,7 +52239,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -52173,18 +52249,13 @@
     "designatedExecutionAuthority": [
      "combat action eligibility / reaction engine"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "d7736c072de9b86c:actionRules:VEHICLE_SYSTEM_ACTION_ECONOMY:-",
-      "unread": [
-       "actions",
-       "swiftActions"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "f10-encounter-action-adapters.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52198,7 +52269,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/combat-action-feat-actions.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -53880,7 +53951,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

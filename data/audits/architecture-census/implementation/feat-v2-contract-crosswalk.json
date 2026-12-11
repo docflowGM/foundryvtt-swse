@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 475,
+    "effects": 476,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 174,
-      "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 196,
+      "CONTRACT_EXTENSION_REQUIRED": 172,
+      "ADAPTER_REQUIRED": 65,
+      "ALIGNED": 198,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 470,
+      "STATIC": 471,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -171,6 +171,23 @@
         "attackModifier",
         "bonusType",
         "expires"
+      ],
+      "scopeMetadataUnread": [],
+      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "evidence": "STATIC",
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+    },
+    {
+      "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "feat": "Advantageous Cover",
+      "canonicalId": "289588197d691d64",
+      "carrier": "rules",
+      "type": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+      "contract": "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "requiresCover",
+        "appliesToAreaAttacks"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -1964,15 +1981,12 @@
       "carrier": "actionRules",
       "type": "AUTO_SUCCEED_RECHARGE_SHIELDS",
       "contract": "actionRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "skillKey",
-        "amount"
-      ],
+      "consumerFunction": "resolveVehicleSystemAction",
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "ae4dece84c32c3ac:skillUseRules:SKILL_USE_TIME_OVERRIDE:-",
@@ -4417,15 +4431,14 @@
       "carrier": "actionRules",
       "type": "VEHICLE_CONDITION_RECOVERY_ACTION_ECONOMY",
       "contract": "actionRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
+      "consumerFunction": "resolveVehicleSystemAction",
       "mechanicalFieldsUnread": [
-        "swiftActions",
         "steps"
       ],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "reader exists but does not read declared field(s): steps"
     },
     {
       "effectId": "af5caa92d8fc0e3a:reactionRules:NEGATE_MOUNT_OR_RIDER_HIT_WITH_RIDE:-",
@@ -7177,15 +7190,12 @@
       "carrier": "actionRules",
       "type": "VEHICLE_SYSTEM_ACTION_ECONOMY",
       "contract": "actionRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "actions",
-        "swiftActions"
-      ],
+      "consumerFunction": "resolveVehicleSystemAction",
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "1f2f70d34a17667d:rules:REACTION:-",

@@ -42,8 +42,8 @@
       "VERIFIED": 12
     },
     "pendingReviewProvisional": {
-      "PARTIAL": 19,
-      "IMPLEMENTED_UNVERIFIED": 66,
+      "PARTIAL": 20,
+      "IMPLEMENTED_UNVERIFIED": 65,
       "ADVISORY": 3
     },
     "complete": 73,
@@ -465,7 +465,8 @@
       "domainBasis": [
         "tag:cover",
         "tag:defense",
-        "tag:evasion"
+        "tag:evasion",
+        "rule:AREA_ATTACK_COVER_DAMAGE_NEGATION"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -488,12 +489,14 @@
         "packCarriers": [
           "actionRules"
         ],
-        "liveHookModules": [],
-        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
+        "liveHookModules": [
+          "DamageThresholdFeatNormalization.normalize"
+        ],
+        "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
       "classification": "PENDING_REVIEW",
-      "provisional": "IMPLEMENTED_UNVERIFIED",
+      "provisional": "PARTIAL",
       "review": {
         "reviewed": false,
         "family": null,
@@ -5201,7 +5204,9 @@
       "runtimeOwners": [
         "scripts/engine/combat/droid-combat-action-adapter.js",
         "scripts/engine/feats/droid-combat-runtime-patches.js",
-        "getDroidShieldRiders"
+        "getDroidShieldRiders",
+        "scripts/engine/feats/combat-action-feat-actions.js",
+        "resolveVehicleSystemAction"
       ],
       "implementation": {
         "packCarriers": [
@@ -10296,7 +10301,9 @@
         "Once per encounter, draw a holstered weapon and attack with it as a single standard action."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/combat-action-feat-actions.js"
+      ],
       "implementation": {
         "packCarriers": [
           "actionRules"
@@ -11778,7 +11785,10 @@
         "Normally reroute power takes three swift actions."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/combat-action-feat-actions.js",
+        "resolveVehicleSystemAction"
+      ],
       "implementation": {
         "packCarriers": [
           "actionRules"
@@ -19271,7 +19281,10 @@
         "Once per encounter, attempt either action as one swift action with a DC 30 Mechanics check."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/combat-action-feat-actions.js",
+        "resolveVehicleSystemAction"
+      ],
       "implementation": {
         "packCarriers": [
           "actionRules"

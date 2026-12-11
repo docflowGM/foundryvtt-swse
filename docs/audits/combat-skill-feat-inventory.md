@@ -12,7 +12,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 - Skill: VERIFIED 12, ADVISORY 21, PARTIAL 27, NEEDS_CORRECTION 5, MISSING 1, BLOCKED 8, PENDING_REVIEW 36.
 - Complete (VERIFIED + ADVISORY): 73 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
-- PENDING_REVIEW hints: PARTIAL 19, IMPLEMENTED_UNVERIFIED 66, ADVISORY 3.
+- PENDING_REVIEW hints: PARTIAL 20, IMPLEMENTED_UNVERIFIED 65, ADVISORY 3.
 - Open engine-contract gaps referenced: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007.
 
 ## In-scope feats
@@ -258,7 +258,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Accelerated Strike | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/ability-combat-action-resolver.js, collectRawActionCards | - | - |
 | Acrobatic Ally | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Acrobatic Dodge | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Advantageous Cover | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/damage-packet-builder.js | - | - |
+| Advantageous Cover | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/damage-packet-builder.js | - | - |
 | Ample Foraging | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js | - | - |
 | Bothan Will | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | - | - |
 | Brilliant Defense | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -304,11 +304,11 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Instinctive Defense | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Intimidator | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/unknown-regions-combat-runtime-patches.js | - | - |
 | Knock Heads | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js | - | - |
-| Lightning Draw | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
+| Lightning Draw | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/combat-action-feat-actions.js | - | - |
 | Logic Upgrade: Tactician | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Meat Shield | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Mission Specialist | skill | PENDING_REVIEW (hint: ADVISORY) | - | - | - | - |
-| Mon Calamari Shipwright | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
+| Mon Calamari Shipwright | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/combat-action-feat-actions.js, resolveVehicleSystemAction | - | - |
 | Mounted Combat | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Multi-Grab | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | - |
 | Multi-Targeting | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/droid-combat-runtime-patches.js, getAimActionRiders | - | - |
@@ -335,7 +335,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Tactical Advantage | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/starship/enhanced-commander.js | - | - |
 | Trample | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Turn and Burn | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/droid-combat-action-adapter.js, scripts/engine/feats/droid-combat-runtime-patches.js | - | - |
-| Vehicle Systems Expertise | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
+| Vehicle Systems Expertise | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/combat-action-feat-actions.js, resolveVehicleSystemAction | - | - |
 | Vehicular Combat | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/vehicles/utils/vehicle-calculations.js, scripts/engine/abilities/AbilityExecutionRouter.js | - | - |
 | Warrior Heritage | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | - | - |
 | Weapon Proficiency | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combined-feat-action-resolver.js | - | - |

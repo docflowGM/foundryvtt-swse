@@ -29,7 +29,7 @@ Complete (rules coverage): **74** of 353.
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 65 |
 | UNRESOLVED | 203 |
-| NOT_ASSESSED | 157 |
+| NOT_ASSESSED | 158 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -283,7 +283,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 475. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -309,7 +309,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | AUTOMATABLE_NOT_IMPLEMENTED | 4 |
 | FOUNDRY_TEST_REQUIRED | 6 |
 | MANUAL_RESOLUTION | 71 |
-| UNREVIEWED | 157 |
+| UNREVIEWED | 158 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -555,24 +555,24 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Canonical feats | 353 |
 | With any pack mechanical carrier (modifiers, rules, resourceRules, actionRules, ...) | 341 |
 | With pack `abilityMeta.rules` | 140 |
-| Embedded copy carries rules after registered hooks | 163 |
-| Registered hook APPENDS rules to the pack's rules | 47 |
+| Embedded copy carries rules after registered hooks | 164 |
+| Registered hook APPENDS rules to the pack's rules | 48 |
 | ...of which the embedded copy carries a duplicate rule key (type+id) | 4 |
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
-| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
+| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 112 |
 
-Engine-contract evidence: 475 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 253 are named by any test).
+Engine-contract evidence: 476 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 169 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 269 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 129, schema static fail 217 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 232 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 231 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
 | INACTIVE_NO_READER | 23 |
 | MANUAL_ADJUDICATED | 7 |
-| PARTIAL_UNCONSUMED_DECLARATION | 62 |
+| PARTIAL_UNCONSUMED_DECLARATION | 63 |
 
 | Verification status | Feats |
 | --- | ---: |
@@ -588,9 +588,9 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 | Proposed disposition | Feats |
 | --- | ---: |
 | IMPLEMENT | 60 |
-| KEEP | 232 |
+| KEEP | 231 |
 | MANUAL | 7 |
-| MERGE | 33 |
+| MERGE | 34 |
 | MIGRATE | 21 |
 
 Disposition legend: **KEEP** single declaration with consumers; **MERGE** two live authorities for one rule key; **MIGRATE** hook-only live rule to move into the canonical definition; **IMPLEMENT** declared with no literal consumer; **MANUAL** no mechanical carrier (adjudicated). RETIRE applies to hook modules (see the registered/unregistered table in the audit), not to feats.
@@ -608,7 +608,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | condition-track-feat-normalization-hooks.js | no | 0 | 0 | RETIRE candidate (orphan, stamps no rules) after parity review |
 | core-attack-option-normalization-hooks.js | yes | 3 | 17 | MERGE/MIGRATE rules into the canonical definition, then retire |
 | core-combat-reaction-normalization-hooks.js | yes | 2 | 3 | MERGE/MIGRATE rules into the canonical definition, then retire |
-| damage-threshold-feat-normalization-hooks.js | yes | 0 | 0 | REVIEW: registered but stamps no rules in this harness (non-rule fields or context-gated); classify its non-rule stamps before any retirement |
+| damage-threshold-feat-normalization-hooks.js | yes | 1 | 1 | MERGE/MIGRATE rules into the canonical definition, then retire |
 | defense-avoidance-feat-normalization-hooks.js | yes | 0 | 0 | REVIEW: registered but stamps no rules in this harness (non-rule fields or context-gated); classify its non-rule stamps before any retirement |
 | droid-combat-feat-normalization-hooks.js | yes | 18 | 18 | MERGE/MIGRATE rules into the canonical definition, then retire |
 | dual-weapon-mastery-normalization-hooks.js | yes | 3 | 3 | MERGE/MIGRATE rules into the canonical definition, then retire |
@@ -653,7 +653,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Acrobatic Strike | Core 82 | Trained in Acrobatics. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type RIDER_EFFECT (owner = its literal consumers) | trigger,target,attackModifier,bonusType,expires | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: RIDER_EFFECT (static scan; generic dispatch unproven) |
 | Adaptable Talent | Galaxy of Intrigue 25 | None. | MANUAL | MANUAL_ADJUDICATED | UNVERIFIED | - | - | - | - | EQUIVALENT | no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only |
 | Advantageous Attack | The Force Unleashed 31 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | - | - | - | DamageThresholdFeatNormalization.normalize | EQUIVALENT | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Advantageous Cover | The Force Unleashed 31 | Trained in the Stealth skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Advantageous Cover | The Force Unleashed 31 | Trained in the Stealth skill. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | actionRules | combat action eligibility / reaction engine; rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers) | requiresCover,appliesToAreaAttacks | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/damage-packet-builder.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Aiming Accuracy | Scavenger's Guide to Droids 22 | Droid, Point Blank Shot, Precise Shot, proficient with weapon. | MERGE | HOOK_DEPENDENT | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type AIM_ACTION_VARIANT (owner = its literal consumers) | aimDuration,requiresLineOfSight | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Ample Foraging | Rebellion Era 31 | Ewok species. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | skillUseEffects, gmManaged | gmManaged carrier (owner = its literal consumers); skillUseEffects carrier (owner = its literal consumers) | skill,application,bonus,duration | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: skillUseEffects (static scan; generic dispatch unproven) |
 | Angled Throw | The Force Unleashed 32 | Dexterity 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
@@ -729,7 +729,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Dreadful Rage | Core 84 | Rage species trait, base attack bonus +1. | MERGE | DUPLICATED | DUPLICATE_HARMLESS | rules | RageEngine rule contract | - | RageFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | registered hook appends a rule that duplicates a pack rule key (RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE::); one authority must carry it |
 | Droid Focus | Scavenger's Guide to Droids 22 | Trained in the Mechanics and Use Computer skills. | MIGRATE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | skillCheckBonuses, riderRules, choiceKind | SkillFeatResolver; choiceKind carrier (owner = its literal consumers); riderRules carrier (owner = its literal consumers); rule type DROID_FOCUS_CONTEXT_BONUS (owner = its literal consumers) | allowedDegrees,appliesWhenUsedOnOrAgainstSelectedDegree,defenses,appliesAgainstAttacksAndSkillChecksFromSelectedDegree / requiresAttackerType,requiresAttackerSelectedChoice | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | 1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition |
 | Droid Hunter | Clone Wars 29 | Proficient with weapon used. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Droid Shield Mastery | Scavenger's Guide to Droids 22 | Droid, equipped with shield generator. | MERGE | HOOK_DEPENDENT | UNVERIFIED | actionRules | combat action eligibility / reaction engine; rule type DROID_SHIELD_RECHARGE_RIDER (owner = its literal consumers) | requiresAccessory,normalSwiftActionsRequired,normalEnduranceDC / skillKey,amount | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
+| Droid Shield Mastery | Scavenger's Guide to Droids 22 | Droid, equipped with shield generator. | MERGE | HOOK_DEPENDENT | UNVERIFIED | actionRules | combat action eligibility / reaction engine; rule type DROID_SHIELD_RECHARGE_RIDER (owner = its literal consumers) | requiresAccessory,normalSwiftActionsRequired,normalEnduranceDC | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Droidcraft | Clone Wars 28 | Trained in Mechanics. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | skillKey,applications,duration | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Dual Weapon Mastery I | Core 84 | Dexterity 13, base attack bonus +1. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | multiAttackRules | multiAttackRules carrier (owner = its literal consumers); rule type DUAL_WEAPON_MASTERY_PENALTY (owner = its literal consumers) | level,penalty,appliesTo,requiresProficiency / penalty | DualWeaponMastery.normalization | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/combat/multi-attack.js, scripts/engine/combat/combined-feat-action-resolver.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Dual Weapon Mastery II | Core 84 | Dexterity 15, Dual Weapon Mastery I, base attack bonus +6. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | CONSISTENT_WITH_PRINT | multiAttackRules | multiAttackRules carrier (owner = its literal consumers); rule type DUAL_WEAPON_MASTERY_PENALTY (owner = its literal consumers) | level,penalty,appliesTo,requiresProficiency / penalty | DualWeaponMastery.normalization | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/combat/multi-attack.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
@@ -848,7 +848,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Mission Specialist | Galaxy at War 24 | None. | MANUAL | MANUAL_ADJUDICATED | UNVERIFIED | - | - | - | - | EQUIVALENT | no mechanical carrier, named handler or effect; printed benefit is player/GM-adjudicated or prerequisite-only |
 | Mobility | Core 86 | Dexterity 13, Dodge. | MIGRATE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | modifiers | ModifierEngine; rule type MOVEMENT_DEFENSE_ADVISORY (owner = its literal consumers) | defenseModifier | AreaExplosivesFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | 1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition |
 | Momentum Strike | Threats of the Galaxy 127 | Trained in the Pilot or Ride skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Mon Calamari Shipwright | Rebellion Era 34 | Mon Calamari species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | swiftActions,steps | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Mon Calamari Shipwright | Rebellion Era 34 | Mon Calamari species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | steps | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Mounted Combat | Unknown Regions 27 |  | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | reactionRules | reaction engine | trigger,action,oncePer,skillKey,dc | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Mounted Defense | Threats of the Galaxy 127 | Trained in the Pilot or Ride skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | oncePer,trigger,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Mounted Regiment | Galaxy at War 29 | Trained in Ride. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,trigger,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
@@ -979,7 +979,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Unswerving Resolve | Jedi Academy Training Manual 24 | Base attack bonus +2. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Unwavering Focus | Rebellion Era 36 | Zabrak species. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | gmManaged, archived_reactionRules | archived_reactionRules carrier (owner = its literal consumers); gmManaged carrier (owner = its literal consumers) | value,trigger,action | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: archived_reactionRules (static scan; generic dispatch unproven) |
 | Unwavering Resolve | Clone Wars 32 | Trained in Perception. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | conditionalDefenseBonuses | ForceExecutor | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Vehicle Systems Expertise | Legacy Era 37 | Tech Specialist, trained in the Mechanics skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | actions,swiftActions | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
+| Vehicle Systems Expertise | Legacy Era 37 | Tech Specialist, trained in the Mechanics skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Vehicular Combat | Core 89 | Trained in Pilot. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type PROFICIENCY_GRANT (owner = its literal consumers); rule type REACTION (owner = its literal consumers) | skill,dc,effect / target,condition | - | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/vehicles/utils/vehicle-calculations.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Vehicular Surge | Rebellion Era 30 | Trained in Pilot. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | phase10Special | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Veteran Spacer | Rebellion Era 36 | Duros species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillCheckBonuses | SkillFeatResolver | - | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
