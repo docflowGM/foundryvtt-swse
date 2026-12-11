@@ -77,6 +77,26 @@ export class EncounterUseTracker {
   }
 
   /**
+   * Undo markUsed for the current encounter (rollback of an action that failed after the use was recorded).
+   * @returns {Promise<boolean>}
+   */
+  static async clearUse(actor, featureKey) {
+    if (!actor || !featureKey) return false;
+    // Overwrite with a sentinel instead of deleting: setFlag merges objects, so a deleted key would survive. canUse compares the stored
+    // value with the active combat id, so the sentinel never matches and the use is available again.
+    const usageFlag = { ...(actor.getFlag(this.FLAG_SCOPE, this.FLAG_KEY) || {}), [featureKey]: '__cleared__' };
+    try {
+      // Lazy import: a static import would close an import cycle (ActorEngine reaches this tracker); the write must still go through ActorEngine.
+      const { ActorEngine } = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js");
+      await ActorEngine.updateActorFlags(actor, this.FLAG_SCOPE, this.FLAG_KEY, usageFlag, { recalc: false });
+      return true;
+    } catch (err) {
+      console.error(`[EncounterUseTracker] Failed to clear ${featureKey}:`, err);
+      return false;
+    }
+  }
+
+  /**
    * Atomic check+mark operation.
    * Safe for button click handlers (checks before spending).
    *

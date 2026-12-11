@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { toCertifiedLegacyView } from '../tools/lib/certified-talent-pack-view-core.mjs';
 import { verifyTalentCertificationAmendments } from '../tools/verify-talent-certification-amendments.mjs';
@@ -134,7 +135,17 @@ test('production boundary: packs/talents.db, packs/feats.db and data/feat-catalo
     const certifiedBase = '17e62815f67a42d0b7dca67bca9d75328a4a7f7f';
     const amendedHead = legacyBlob('HEAD', 'packs/talents.db');
     // main carries either the certified base (before this amendment merges) or the amended pack (after it merges)
-    assert.ok([certifiedBase, amendedHead].includes(legacyBlob(main, 'packs/talents.db')), 'main carries the certified or the amended talent pack');
+    // The amendment chain is append-only (TCA-01, TCA-02, ...), so main may carry any prefix of it: its chain must be a prefix of this branch's
+    // chain and its pack must hash to the last amendment main declares.
+    let mainOk = [certifiedBase, amendedHead].includes(legacyBlob(main, 'packs/talents.db'));
+    if (!mainOk) {
+      const mainChain = JSON.parse(execFileSync('git', ['show', `${main}:data/audits/talent-certification/amendments.json`], { maxBuffer: 1 << 26 }).toString('utf8')).amendments;
+      const headChain = JSON.parse(fs.readFileSync('data/audits/talent-certification/amendments.json', 'utf8')).amendments;
+      assert.deepEqual(mainChain.map((a) => a.id), headChain.slice(0, mainChain.length).map((a) => a.id), "main's amendment chain is a prefix of this branch's");
+      const mainPackSha = crypto.createHash('sha256').update(execFileSync('git', ['show', `${main}:packs/talents.db`], { maxBuffer: 1 << 28 })).digest('hex');
+      mainOk = mainChain.length > 0 && mainPackSha === mainChain.at(-1).resultingPackSha256;
+    }
+    assert.ok(mainOk, 'main carries the certified pack or the pack of a prefix of the amendment chain');
   }
 });
 test('final outputs rebuild byte-identically', () => {

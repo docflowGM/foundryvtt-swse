@@ -726,15 +726,23 @@
     "125c328c4573890a": {
       "name": "Ascension Specialists",
       "family": "skill-team",
-      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Deterministic (climb at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Galaxy at War p.28 (certified canonicalRulesShape): climb at half speed as a Move Action or at normal speed as a Full-Round Action. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
+          "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
+          "authorizedBy": "Owner decision 2026-12-11 (manual movement resolution for the four team-feat movement clauses) under the Hybrid Tabletop Adjudication Policy (CLAUDE.md)",
+          "gaps": [],
+          "sourceVerification": "Certified canonicalRulesShape entry in data/canonical/feats.json (owner addendum 2026-12-11: certified canonical text is the rules authority).",
+          "noFalseAutomation": "No runtime handler reads the SKILL_MOVEMENT_RATE declaration, so Foundry never claims to apply it (tests/team-movement-manual-resolution.test.mjs).",
+          "noConflictingCode": "No module in scripts/ reads SKILL_MOVEMENT_RATE; it cannot double-apply, override or contradict the table-resolved benefit.",
+          "limitations": "Foundry does not track or verify the distance; the declaration is inert."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -781,15 +789,23 @@
     "55483fd350b3ba28": {
       "name": "Aquatic Specialists",
       "family": "skill-team",
-      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Deterministic (swim at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Galaxy at War p.28 (certified canonicalRulesShape): swim at half speed as a Move Action or at normal speed as a Full-Round Action. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
+          "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
+          "authorizedBy": "Owner decision 2026-12-11 (manual movement resolution for the four team-feat movement clauses) under the Hybrid Tabletop Adjudication Policy (CLAUDE.md)",
+          "gaps": [],
+          "sourceVerification": "Certified canonicalRulesShape entry in data/canonical/feats.json (owner addendum 2026-12-11: certified canonical text is the rules authority).",
+          "noFalseAutomation": "No runtime handler reads the SKILL_MOVEMENT_RATE declaration, so Foundry never claims to apply it (tests/team-movement-manual-resolution.test.mjs).",
+          "noConflictingCode": "No module in scripts/ reads SKILL_MOVEMENT_RATE; it cannot double-apply, override or contradict the table-resolved benefit.",
+          "limitations": "Foundry does not track or verify the distance; the declaration is inert."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -797,15 +813,23 @@
     "72183c573d1cc44e": {
       "name": "Unhindered Approach",
       "family": "skill-team",
-      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Deterministic (+1 square to total jump distance). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Galaxy at War p.30 (certified canonicalRulesShape): add 1 square to total Jump distance. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
+          "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
+          "authorizedBy": "Owner decision 2026-12-11 (manual movement resolution for the four team-feat movement clauses) under the Hybrid Tabletop Adjudication Policy (CLAUDE.md)",
+          "gaps": [],
+          "sourceVerification": "Certified canonicalRulesShape entry in data/canonical/feats.json (owner addendum 2026-12-11: certified canonical text is the rules authority).",
+          "noFalseAutomation": "No runtime handler reads the SKILL_DISTANCE_BONUS declaration, so Foundry never claims to apply it (tests/team-movement-manual-resolution.test.mjs).",
+          "noConflictingCode": "No module in scripts/ reads SKILL_DISTANCE_BONUS; it cannot double-apply, override or contradict the table-resolved benefit.",
+          "limitations": "Foundry does not track or verify the distance; the declaration is inert."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -813,15 +837,23 @@
     "752b00692fa5376b": {
       "name": "Nimble Team",
       "family": "skill-team",
-      "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+      "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Deterministic (tumble 1 extra square). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here)."
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Galaxy at War p.29 (certified canonicalRulesShape): when using Acrobatics to Tumble, Tumble 1 extra square. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
+          "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
+          "authorizedBy": "Owner decision 2026-12-11 (manual movement resolution for the four team-feat movement clauses) under the Hybrid Tabletop Adjudication Policy (CLAUDE.md)",
+          "gaps": [],
+          "sourceVerification": "Certified canonicalRulesShape entry in data/canonical/feats.json (owner addendum 2026-12-11: certified canonical text is the rules authority).",
+          "noFalseAutomation": "No runtime handler reads the TUMBLE_EXTRA_DISTANCE declaration, so Foundry never claims to apply it (tests/team-movement-manual-resolution.test.mjs).",
+          "noConflictingCode": "No module in scripts/ reads TUMBLE_EXTRA_DISTANCE; it cannot double-apply, override or contradict the table-resolved benefit.",
+          "limitations": "Foundry does not track or verify the distance; the declaration is inert."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -3041,7 +3073,7 @@
       "effects": {
         "damageRerolls": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling."
+          "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling. Data correction 2026-12-11: the declared outcome was keepBetter (contradicting the printed 'must keep the second result, even if worse'); it is now keepSecond (tests/assured-attack-declaration.test.mjs). Executor still absent."
         }
       },
       "nextAction": "implement a lowest-die reroll in the damage roll authority."
@@ -3062,11 +3094,11 @@
       "family": "movement-action",
       "effects": {
         "movementRules": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Scum and Villainy p.21 (text matches). Move up to twice your speed as a move action (movement is table-resolved, rules-coverage policy), then -1 step on the Condition Track: a deterministic state change with no action that applies it (movementRules unread, grep 2026-12-09). ActorEngine.applyConditionShift exists for it."
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "note": "Scum and Villainy p.21 (text matches). Implemented 2026-12-11: ConditionTrackFeatActions.burstOfSpeed reads the movementRules MOVE_UP_TO_DOUBLE_SPEED declaration, spends one Move Action through the real ActionEngine (a Standard Action may stand in, RAW direction) and applies the Condition Track step once through ActorEngine.applyConditionShift (worsening direction); a refused action applies nothing. The distance moved is table-resolved (no canvas or token required). Button in the Condition Track panel. Offline: tests/burst-of-speed-action.test.mjs. Live Foundry must confirm the persisted Move Action and the panel button. Not certified: the protected feat-contract validator has no contract type for movement/condition-track cost actions."
         }
       },
-      "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT."
+      "nextAction": "live Foundry test (Move Action persistence, panel button); a validator contract type for movement/condition-track cost actions needs a protected amendment before certification."
     },
     "75ce7688bdfb0b23": {
       "name": "Deceptive Drop",
@@ -3818,6 +3850,61 @@
           "note": "When a piloted Colossal-or-smaller vehicle is below half HP, once per day as a swift action give it bonus Hit Points equal to one-quarter of its maximum. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
         }
       }
+    },
+    "6ef0920984de0ed0": {
+      "name": "Risk Taker",
+      "family": "skill-use",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Climb fall threshold 10 instead of 5, and a Force Point added to a failed Jump's distance, are table-resolved.",
+          "workflow": "The player or GM applies the published rule: a Climb check fails by 10 or more before the character falls (normally 5 or more). After a Jump that would not land on a safe or solid surface, the player may spend a Force Point as a free action and add its roll to the distance jumped, landing in the first available safe square. The Force Point is spent through the normal Force Point flow.",
+          "authorizedBy": "Owner rules-coverage policy (CLAUDE.md, 2026-12-07): the complete published rule is resolved at the table; recorded in the F05 skill-use workstream, 2026-12-10, pending the owner's review of the draft PR.",
+          "sourceVerification": "Canonical record (Galaxy at War p.25) status CANONICAL_TEXT_MATCHES_RULE; the shipped description matches the three certified rule-shape lines.",
+          "noFalseAutomation": "No code reads the RISK_TAKER_CLIMB_JUMP declaration, so Foundry never says it moved a fall threshold or extended a jump. The skill roll shows the unmodified Climb or Jump result.",
+          "noConflictingCode": "No scripts/ module references RISK_TAKER_CLIMB_JUMP and the Skill Engine applies no Climb fall threshold or jump-distance rule, so nothing can double-apply or contradict the manual benefit (tests/f05-skill-use-manual-resolution.test.mjs)."
+        }
+      },
+      "nextAction": "live Foundry acceptance of the manual presentation only"
+    },
+    "f5be1207aa6b1817": {
+      "name": "Read the Winds",
+      "family": "skill-use",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Ignoring Concealment and Cover on Perception checks against targets within 10 squares is table-resolved; the Skill Engine applies no cover or concealment numbers.",
+          "workflow": "The player or GM treats Concealment and Cover as absent for the character's Perception checks against targets within 10 squares, and applies the ordinary rules beyond that range. Any concealment or cover the table would otherwise impose is simply not applied.",
+          "authorizedBy": "Owner rules-coverage policy (CLAUDE.md, 2026-12-07): the complete published rule is resolved at the table; recorded in the F05 skill-use workstream, 2026-12-10, pending the owner's review of the draft PR.",
+          "sourceVerification": "Canonical record (Rebellion Era Campaign Guide p.34) certifies the rule shape 'for Perception checks against targets within 10 squares, ignore concealment and cover'; the record's status only notes the old short summary, and the shipped description and the corrected benefit text both carry that rule.",
+          "noFalseAutomation": "No code reads IGNORE_COVER_AND_CONCEALMENT, so Foundry never claims it removed a penalty. The old benefit line 'Detect hidden enemies' was misleading and has been corrected to the printed rule.",
+          "noConflictingCode": "The only environment hook (environmentRule) emits an informational warning and no numeric penalty, so no handler can apply a concealment or cover number that contradicts the manual benefit (tests/f05-skill-use-manual-resolution.test.mjs)."
+        }
+      },
+      "nextAction": "live Foundry acceptance of the manual presentation only"
+    },
+    "d48614f7ae500a5b": {
+      "name": "Logic Upgrade: Skill Swap",
+      "family": "skill-use",
+      "effects": {
+        "skillUseRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-034"
+          ],
+          "note": "DerivedCalculator treats the chosen skill as trained permanently (+5), contradicting the printed 'remains untrained'; no swap state exists. Protected file; amendment proposed in ECG-034."
+        },
+        "hook:DROID_SKILL_SWAP_ACTION:logicUpgradeSkillSwapAction": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-SKL-007"
+          ],
+          "note": "the certified rule does not say what the swap grants, how long it lasts, or how it ends; swappedInCountsAsTrained false and original-skill suppression flags have no consumer"
+        }
+      },
+      "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment"
     }
   }
 }

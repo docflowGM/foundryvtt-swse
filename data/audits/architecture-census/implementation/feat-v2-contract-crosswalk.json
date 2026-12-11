@@ -6,9 +6,9 @@
   "summary": {
     "effects": 475,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 182,
+      "CONTRACT_EXTENSION_REQUIRED": 181,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 188,
+      "ALIGNED": 189,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -841,15 +841,12 @@
       "carrier": "movementRules",
       "type": "MOVE_UP_TO_DOUBLE_SPEED",
       "contract": "movementRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "action",
-        "conditionTrackCost"
-      ],
+      "consumerFunction": "burstOfSpeedRule",
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "62fdf44c56b24507:rules:ATTACK_OPTION:carefulShot",

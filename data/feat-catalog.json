@@ -3901,11 +3901,11 @@
       "prerequisites": "Trained in Climb",
       "prerequisite": "Trained in Climb",
       "prerequisitesText": "Trained\nin\nClimb",
-      "benefit": "Gain bonuses on Climb checks when near allies.",
+      "benefit": "Gain a +3 competence bonus on Climb checks, +1 for each ally within 12 squares who also has this feat (maximum +7). Climb at half speed as a Move Action or at normal speed as a Full-Round Action (table-resolved).",
       "effect": "You gain a +3 competence bonus on\nClimb\nchecks. At the time you make a check, for each ally within 12 squares of you who also has this Feat, the competence bonus increases by +1 (to a maximum of +7).\n\nAdditionally, when you climb, you climb at half your speed as a\nMove Action\n(or at your normal speed as a\nFull-Round Action\n).",
       "normalText": "",
       "special": "",
-      "shortSummary": "Gain bonuses on Climb checks when near allies.",
+      "shortSummary": "Gain a +3 competence bonus on Climb checks, +1 for each ally within 12 squares who also has this feat (maximum +7). Climb at half speed as a Move Action or at normal speed as a Full-Round Action (table-resolved).",
       "sourcebook": "Galaxy at War",
       "page": 28,
       "tags": [
@@ -18079,11 +18079,11 @@
       "prerequisites": "Trained in Swim",
       "prerequisite": "Trained in Swim",
       "prerequisitesText": "Trained\nin\nSwim",
-      "benefit": "Gain bonuses on Swim checks when near allies.",
+      "benefit": "Gain a +3 competence bonus on Swim checks, +1 for each ally within 12 squares who also has this feat (maximum +7). Swim at half speed as a Move Action or at normal speed as a Full-Round Action (table-resolved).",
       "effect": "You gain a +3 competence bonus on\nSwim\nchecks. At the time you make a check, for each ally within 12 squares of you who also has this Feat, the competence bonus increases by +1 (to a maximum of +7).\n\nAdditionally, when you\nSwim\n, you swim at half your speed as a\nMove Action\n(or you swim at your full speed as a\nFull-Round Action\n).",
       "normalText": "",
       "special": "",
-      "shortSummary": "Gain bonuses on Swim checks when near allies.",
+      "shortSummary": "Gain a +3 competence bonus on Swim checks, +1 for each ally within 12 squares who also has this feat (maximum +7). Swim at half speed as a Move Action or at normal speed as a Full-Round Action (table-resolved).",
       "sourcebook": "Galaxy at War",
       "page": 28,
       "tags": [
@@ -24707,11 +24707,11 @@
       "prerequisites": "Trained in Jump",
       "prerequisite": "Trained in Jump",
       "prerequisitesText": "Trained\nin\nJump",
-      "benefit": "Gain bonuses on Jump checks checks when near allies.",
+      "benefit": "Gain a +3 competence bonus on Jump checks, +1 for each ally within 12 squares who also has this feat (maximum +7). Add 1 square to your total Jump distance (table-resolved).",
       "effect": "You gain a +3 competence bonus on\nJump\nchecks. At the time you make a check, for each ally within 12 squares of you who also has this Feat, the competence bonus increases by +1 (to a maximum of +7).\n\nAdditionally, when you use the\nJump\nskill, add 1 square to your total jump distance.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Gain bonuses on Jump checks checks when near allies.",
+      "shortSummary": "Gain a +3 competence bonus on Jump checks, +1 for each ally within 12 squares who also has this feat (maximum +7). Add 1 square to your total Jump distance (table-resolved).",
       "sourcebook": "Galaxy at War",
       "page": 30,
       "tags": [
@@ -25155,11 +25155,11 @@
       "prerequisites": "Trained in Acrobatics",
       "prerequisite": "Trained in Acrobatics",
       "prerequisitesText": "Trained\nin\nAcrobatics",
-      "benefit": "Gain bonuses on Acrobatics checks when near allies.",
+      "benefit": "Gain a +3 competence bonus on Acrobatics checks, +1 for each ally within 12 squares who also has this feat (maximum +7). When you use Acrobatics to Tumble, you can Tumble 1 extra square (table-resolved).",
       "effect": "You gain a +3 competence bonus on\nAcrobatics\nchecks. At the time you make a check, for each ally within 12 squares of you who also has this Feat, the competence bonus increases by +1 (to a maximum of +7).\n\nAdditionally, when you use the\nAcrobatics\nskill to\nTumble\n, you can\nTumble\n1 extra square.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Gain bonuses on Acrobatics checks when near allies.",
+      "shortSummary": "Gain a +3 competence bonus on Acrobatics checks, +1 for each ally within 12 squares who also has this feat (maximum +7). When you use Acrobatics to Tumble, you can Tumble 1 extra square (table-resolved).",
       "sourcebook": "Galaxy at War",
       "page": 29,
       "tags": [
@@ -36709,8 +36709,8 @@
             "type": "DAMAGE_DIE_REROLL",
             "trigger": "successfulAttack",
             "target": "lowestDie",
-            "outcome": "keepBetter",
-            "description": "Assured Attack: reroll the lowest damage die when making a successful attack."
+            "outcome": "keepSecond",
+            "description": "Assured Attack: when you deal damage and roll multiple damage dice, reroll the lowest damage die and keep the second result, even if it is worse."
           }
         ],
         "mechanicsMode": "conditional",
@@ -45745,7 +45745,7 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "Swap a Trained Skill for an Untrained Skill on the fly.",
+      "description": "Choose a skill you are not trained in (other than Use the Force). As a full-round action you can swap it for one trained skill; you lose the original trained skill's benefit while swapped, and the swapped-in skill remains untrained.",
       "source": "Scavenger's Guide to Droids",
       "slug": "logic-upgrade-skill-swap",
       "featType": "general",
@@ -45753,10 +45753,10 @@
       "prerequisites": "Droid, Basic Processor",
       "prerequisite": "Droid, Basic Processor",
       "prerequisitesText": "Droid, Basic Processor",
-      "benefit": "Swap a Trained Skill for an Untrained Skill on the fly.",
+      "benefit": "Choose a skill you are not trained in (other than Use the Force). As a full-round action you can swap it for one trained skill; you lose the original trained skill's benefit while swapped, and the swapped-in skill remains untrained.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Choose one untrained non-Use the Force skill; the droid treats that skill as trained.",
+      "shortSummary": "Swap a trained skill for an untrained one as a full-round action; the swapped-in skill remains untrained.",
       "sourcebook": "Scavenger's Guide to Droids",
       "page": 22,
       "tags": [
@@ -45785,12 +45785,12 @@
         "staticSheetPolicy": "include_selected_skill_training",
         "requiresRuntimeContext": false,
         "requiresSelectedChoice": true,
-        "conditionSummary": "Choose one untrained non-Use the Force skill during progression. The selected skill is treated as trained for this droid.",
+        "conditionSummary": "Choose one untrained non-Use the Force skill during progression. The swap is a full-round action and the swapped-in skill remains untrained.",
         "predicateRequirements": [],
         "metadataPhase": "phase22-force-regimen-skill-swap",
         "metadataNotes": "Phase 22 implements Logic Upgrade: Skill Swap as a progression choice instead of a runtime-only deferred placeholder.",
         "implementationStatus": "implemented_phase22_progression_choice",
-        "description": "Choose one untrained non-Use the Force skill. The selected skill is treated as trained for this droid.",
+        "description": "Choose one untrained non-Use the Force skill. As a full-round action the droid can swap it for a trained skill; the swapped-in skill remains untrained.",
         "modifiers": [
           {
             "target": "metadata",
@@ -45812,7 +45812,7 @@
             "excludeSkills": [
               "useTheForce"
             ],
-            "description": "Selected untrained droid skill counts as trained."
+            "description": "Selected untrained droid skill for the full-round swap; the swapped-in skill remains untrained (no trained bonus)."
           }
         ]
       },
@@ -53483,11 +53483,11 @@
       "prerequisites": "Kel Dor",
       "prerequisite": "Kel Dor",
       "prerequisitesText": "Kel Dor",
-      "benefit": "Detect hidden enemies within 10 squares of you.",
+      "benefit": "You ignore Concealment and Cover for the purposes of Perception checks against targets within 10 squares of you.",
       "effect": "You ignore\nConcealment\nand\nCover\nfor the purposes of\nPerception\nchecks against targets within 10 squares of you.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Detect hidden enemies within 10 squares of you.",
+      "shortSummary": "Ignore cover and concealment on Perception checks against targets within 10 squares.",
       "sourcebook": "Rebellion Era Campaign Guide",
       "page": 34,
       "tags": [
