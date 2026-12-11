@@ -11,6 +11,7 @@ const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governanc
 const { ActionEconomyPersistence } = await import('/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js');
 const { ConditionTrackFeatActions } = await import('/systems/foundryvtt-swse/scripts/engine/feats/condition-track-feat-actions.js');
 
+ActorEngine.updateActorFlags = async (a, scope, key, value) => { await a.setFlag(scope, key, value); }; // the tracker's clear goes through the ActorEngine flag boundary
 const calls = []; let failIds = new Set();
 ActorEngine.applyConditionShift = async (a, d, s) => { if (failIds.has(a.id)) throw new Error('update refused'); calls.push({ id: a.id, delta: d, source: s }); return { applied: d, newCondition: Math.max(0, a.system.conditionTrack.current + d) }; };
 const flags = {};
