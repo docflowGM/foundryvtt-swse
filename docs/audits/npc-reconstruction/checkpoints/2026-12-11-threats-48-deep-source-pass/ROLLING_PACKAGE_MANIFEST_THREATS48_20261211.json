@@ -1,0 +1,1620 @@
+{
+  "snapshotDate": "2026-12-11",
+  "sourcebook": "Threats of the Galaxy",
+  "newDeepReviewIdentities": 48,
+  "sourceTier": "pdf_page_surveyed_ocr_clause_transcribed_not_v2_certified",
+  "testsPassed": 2974,
+  "historicalPreservedFiles": 312,
+  "files": [
+    {
+      "path": "README_NPC_CURRENT_CHECKPOINT_20261211.md",
+      "size": 700,
+      "sha256": "d1c539c3bb4b1b9503e98f50a8a44d58a433b1a4661db567ade05a44c84e60a3"
+    },
+    {
+      "path": "README_NPC_TARGET_78_COMPLETE_20261211.md",
+      "size": 686,
+      "sha256": "c0a227b54f73a2b3ae0cf8c11dc6f9d25db93538fd62460c6717133f758f3da3"
+    },
+    {
+      "path": "README_THREATS_48_SOURCE_REVIEW_20261211.md",
+      "size": 1258,
+      "sha256": "30c7c912b833d1319337573efcb5393187ea5b7219c5040ac30dc14adf3451c7"
+    },
+    {
+      "path": "ROLLING_PACKAGE_MANIFEST_20261209.json",
+      "size": 51132,
+      "sha256": "f80a03f3254ede9f4dd3b28fe0edae8434c16cc8e6954a84c5e7d9f85aa5cdef"
+    },
+    {
+      "path": "ROLLING_PACKAGE_MANIFEST_20261211.json",
+      "size": 39592,
+      "sha256": "86942e1e238fe47c94f52efe7b33b588e7572d2c36ded3a64c75a0b1514963d7"
+    },
+    {
+      "path": "ROLLING_PACKAGE_MANIFEST_78_COMPLETE_20261211.json",
+      "size": 83490,
+      "sha256": "42d2471eb04c6e3e7a38e3f82a175c648c9d335cc2f629a28275f113a11e264c"
+    },
+    {
+      "path": "ROLLING_PACKAGE_MANIFEST_GOI_20261211.json",
+      "size": 43331,
+      "sha256": "d6d16d1f41df479f6d4138beb0d9663650cf192d1f27242585ca5f97a7b39448"
+    },
+    {
+      "path": "SWSE_NPC_ROLLING_20261209.md",
+      "size": 55134,
+      "sha256": "b3e43c4ecb605a4b76449ae85e99dc96a1e521adcdefb1e8e691273efac53153"
+    },
+    {
+      "path": "SWSE_NPC_ROLLING_20261211.md",
+      "size": 57512,
+      "sha256": "1042f430fac7c86a33d6989084c6fff407a7ddda3ee647df6e9a7766b93cbe26"
+    },
+    {
+      "path": "SWSE_NPC_ROLLING_20261211_CURRENT.md",
+      "size": 60477,
+      "sha256": "fc85bb795cec40a005ae0f28297396437beebba06dfe399d10f79fbc1134fd07"
+    },
+    {
+      "path": "SWSE_NPC_ROLLING_20261211_TARGET_78_COMPLETE.md",
+      "size": 2170,
+      "sha256": "4612df45b7fa37a618d85795d4cbfb39b660543df3c25a5b24c317e2d5a460de"
+    },
+    {
+      "path": "clone_wars_38_offline_qa_results_20261209.txt",
+      "size": 99,
+      "sha256": "eea24cc7318a3a287cdb43ef7b236b0d6128bdef7af55104151988493f9f51d1"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/CLONE_WARS_JEDI_TRANCHE_01_SOURCE_REVIEW_20261209.md",
+      "size": 7560,
+      "sha256": "f32a2a51207fe324ea259e8e86400d2e1fecd714b14442c061cfb2bb62fcceb9"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/CLONE_WARS_JEDI_TRANCHE_02_SOURCE_REVIEW_20261209.md",
+      "size": 7029,
+      "sha256": "7976deaada7001392b5f1eaf956750ec694605f02fa57ee6c42a9a685c7fbff0"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/CLONE_WARS_PRINT_SOURCE_CLOSEOUT_57_OBSERVED_20261209.md",
+      "size": 8287,
+      "sha256": "f39edb6a999af5c8c29589891b21d0eb9b6876826578172085f4df8b374e114d"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/CLONE_WARS_REPUBLIC_TRANCHE_03_SOURCE_REVIEW_20261209.md",
+      "size": 8841,
+      "sha256": "5ccb2bca36f7d31d13917133f222295a924d45486a21ec6c121af3655520520f"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/SWSE_NPC_Clone_Wars_Source_Grant_Ledger_Print_Closeout_20261209.json",
+      "size": 1365788,
+      "sha256": "a0ea3df3f60dec30bccb128a13d2715f364a0315cc005c016fbbe045218e9a38"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/SWSE_NPC_Clone_Wars_Source_Grant_Ledger_Tranche_01_20261209.json",
+      "size": 264818,
+      "sha256": "2883790fb5a862a3f734e0b4582399b930a2a40daa59ced0500d81816832e407"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/SWSE_NPC_Clone_Wars_Source_Grant_Ledger_Tranche_02_20261209.json",
+      "size": 522857,
+      "sha256": "58e22c0dc541d363dfa1eb5d621896e002fc46d1fc447c965626bb7475c93dcf"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/SWSE_NPC_Clone_Wars_Source_Grant_Ledger_Tranche_03_20261209.json",
+      "size": 873392,
+      "sha256": "05326bd7c622f8141e9a80007c205b4de1f3dec16cff18c230ee4b90b5e6f6d9"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/build_clone_wars_print_closeout.py",
+      "size": 27844,
+      "sha256": "464f2a3c99ae9adeee1b16350e69e5f816457494ece0324e0a10d7a593c20c1c"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/build_clone_wars_tranche01.py",
+      "size": 20499,
+      "sha256": "85b9a9a2ed9c4322746bbd9cf05649e09f9de27ac4549e1470d82c5267e72379"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/build_clone_wars_tranche02.py",
+      "size": 17892,
+      "sha256": "666b2b2e035cd804bbc00ae711186b44531ec8041e83c87912b14fd7594054ac"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/build_clone_wars_tranche03.py",
+      "size": 23526,
+      "sha256": "5fb02d18397c11335b44416da94a01e414e5de9c7a37ed6611c9c7c65e120428"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_12_census_20261209.csv",
+      "size": 1124,
+      "sha256": "918ea2003f4d58ff00c855e82b7e48b903e53880a5d26ca8644a24192c4e4348"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_12_lookup_queue_20261209.json",
+      "size": 4278,
+      "sha256": "9eeb521aea306f941ed30e7796d8392d63a0b6e05aba81d530bf49d951db0f25"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_12_offline_qa_results_20261209.txt",
+      "size": 98,
+      "sha256": "50eeded390f449fe7ecf3baa70884d216c7fe5c57a93535fa0f152554da9ea7d"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_12_pdf_visual_receipts_20261209.json",
+      "size": 11276,
+      "sha256": "181d33ac9cdc609eb91d4e34bb70860719824ffa2d4eb634d6dd03d531619ed1"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_21_census_20261209.csv",
+      "size": 2087,
+      "sha256": "838286fcf0b3d9b1917b4389ef69493be8252a85dc0b40e1ee91c5f0a3ac87b4"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_21_lookup_queue_20261209.json",
+      "size": 8538,
+      "sha256": "a1fa4e0949dd1c63ab9d6c05c4a927c26012e0c85950990caa19082a00585e01"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_21_offline_qa_results_20261209.txt",
+      "size": 99,
+      "sha256": "4d03f078feca89d5fed144112acfea1b0f18ac14c56a2ff6939129909eced88d"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_21_pdf_visual_receipts_20261209.json",
+      "size": 20843,
+      "sha256": "95db550ce04ce62c6c631e5f444e06b25613aa4e10419b8c4cb1969c54feeeae"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_38_census_20261209.csv",
+      "size": 3956,
+      "sha256": "f448ae25dbbdb9fd257efc33a3b0c801bf3c009b789e7e746debbaa2a927b932"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_38_lookup_queue_20261209.json",
+      "size": 10891,
+      "sha256": "afafa02d6aff1b7de0bb8d6a3b30679403bbc2ce3d779736afe4cd59ec152a41"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_38_pdf_visual_receipts_20261209.json",
+      "size": 51427,
+      "sha256": "d01de0f1b33add2f962eb19c32ed8bc97affba66f54aa72ddf99bf9cc2e0cea8"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_commando_special_training_variants_20261209.json",
+      "size": 2276,
+      "sha256": "8b724a7afddb07101a5abccbdf3e268e61ccea3b4d37b047f7eb428d92ea4093"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_kybuck_beast_sidecar_20261209.json",
+      "size": 744,
+      "sha256": "1b4bdd8545c028c2f033c76643f7c3fd6e42eda13ce22141fa97e628fcec53bd"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_print_closeout_census_20261209.csv",
+      "size": 5847,
+      "sha256": "4cccee6b397ba49ee89a866ba69fc4bef492e2f35de8f4db8408c246d5b19434"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_print_closeout_census_discrepancy_20261209.json",
+      "size": 2084,
+      "sha256": "05cd5e0eeda7e62deeb14cfdbafff383c83d19b52a1e48b70cc2cb70379b9c2f"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_print_closeout_lookup_queue_20261209.json",
+      "size": 20832,
+      "sha256": "b8e9129508b548aca7d2d2cc1ee001c3ef5befe9808b2325abef006ee89957f7"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_print_closeout_offline_qa_results_20261209.txt",
+      "size": 1611,
+      "sha256": "4b014e01de005ad069702d828420afb11fe438fd12e90142fe882fdfc5ba4896"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/clone_wars_print_closeout_pdf_receipts_20261209.json",
+      "size": 87756,
+      "sha256": "dabda6119b21a294e10d1ad48a599c2cc5b109c92cc917bfc4a7ebc34a23ed4e"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/run_clone_wars_closeout_regressions.py",
+      "size": 2046,
+      "sha256": "e76ee6128b797689c9f4dc96b1f02efc6e1ff9f8c46748fb5a909692e553aa51"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/test_clone_wars_print_closeout.py",
+      "size": 15860,
+      "sha256": "bce3768c4c96a840dc7c84cbaf1c34c9aa58716cdb690245b03581575e6502fb"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/test_clone_wars_tranche01.py",
+      "size": 11690,
+      "sha256": "d1c808375e632f86dcd49eca5aec02d2cdb6c055654df530b761bb8201d49ee8"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/test_clone_wars_tranche02.py",
+      "size": 11172,
+      "sha256": "8832b8ba6ba66e42220afb0c10a4640a8b33eb2e4d191e1da6c286f4d3d1ea0f"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/test_clone_wars_tranche03.py",
+      "size": 13308,
+      "sha256": "15f1b73df5fbf694f311d508b6f840cdd1ea8d4f70080507ab258e9271ea7fc0"
+    },
+    {
+      "path": "clone_wars_bookfirst/phase1/update_rolling_clone_wars_closeout.py",
+      "size": 7989,
+      "sha256": "d5c58ca92c1f4756a7a2295ec6c0817e6b0e83b52944a7e11a932352a5ee29c9"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/CORE_RULEBOOK_COMPLETE_PRINT_SOURCE_REVIEW_26_20261211.md",
+      "size": 1493,
+      "sha256": "c7c4a1fb0c24da08ec96405021f1a9c7a647755e396d6d5f3aa97efc42ab7382"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/CORE_RULEBOOK_TRANCHE_01_25_PRINT_SOURCE_REVIEW_20261211.md",
+      "size": 7901,
+      "sha256": "7d4195b1e819db734d8ee5911f66b82316ffc07a6b2b70fff088c6bed08720d8"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/SWSE_NPC_Core_Rulebook_Source_Grant_Ledger_25_Observed_20261211.json",
+      "size": 606739,
+      "sha256": "504bc3e30a1d30d85bf0065104e6ad21946326a8486ec7335dc13c7849901807"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/SWSE_NPC_Core_Rulebook_Source_Grant_Ledger_26_Print_Closeout_20261211.json",
+      "size": 614625,
+      "sha256": "064d1f59e1932181c7e52745eca5b6fb12fa4a6a0dff1f0eabb8419d4877a435"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/build_core_25.py",
+      "size": 11257,
+      "sha256": "cfc2658b8f1f532e9ffb21f5dc693cd78da585584ca5e5d16f9298f0b832a953"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_25_cumulative_offline_qa_results_20261211.txt",
+      "size": 2444,
+      "sha256": "4e9af1867cae9a6cb51e346aac1b93385725381a6b5ff8e47cabc87a7db2e329"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_25_inherited_census_discrepancy_20261211.json",
+      "size": 945,
+      "sha256": "653ff364aecccf979132a5ae26bd4fdf33090f093677ff145b4422e689f4e9bf"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_25_observed_census_20261211.csv",
+      "size": 4082,
+      "sha256": "eb973cfd527da1b316301206a0cb4803622f38f515060e406926326e2b151232"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_25_pdf_visual_receipts_20261211.json",
+      "size": 51527,
+      "sha256": "3ad3c68d90383a9552e38a0966c350204e2f9e8cf238e4a5569de0767ca6ca11"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_25_pending_full_canonical_lookup_20261211.json",
+      "size": 15098,
+      "sha256": "7c889b101c88d4ace6246f4ff27c5a57a545acdbcb63482a0669f5ddbdc861ea"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_25_spec.py",
+      "size": 15025,
+      "sha256": "e5215a5af22d62149e91007ec4d78ac85865808ca0894129158f0db8c29eed02"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_26_observed_census_20261211.csv",
+      "size": 2961,
+      "sha256": "d709ac06d9bbae5efd883367ce5d9a19a183d9afc5fb5bf1eeda316a4eb09adf"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_26_pdf_visual_receipts_20261211.json",
+      "size": 52647,
+      "sha256": "8d8a02ef75eee8bf0a6363e7695d1f9c9411f1d05e3d018ba5a66499be4c7c05"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_26_pending_full_canonical_lookup_20261211.json",
+      "size": 15361,
+      "sha256": "cdd8e3f67e5510b670425b02eff3c86e47977549a52165a3ae351d42771d237f"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/core_26_population_reconciliation_20261211.json",
+      "size": 286,
+      "sha256": "ba57c39b46afea3ae436d046d6dc9bcf0ce35bd6eb8677c7e2b59b32ac87831e"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/package_core_25.py",
+      "size": 2758,
+      "sha256": "087505b2a41c18758a25899aa41d123f6a9e6885edc2e5392efbac88d254dc14"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/run_core_25_cumulative_regressions.py",
+      "size": 2871,
+      "sha256": "a7a1ace8e91a52bea0adc3b55f7d8983ebce803db166dfcae7e09426cc564558"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/test_core_complete_26.py",
+      "size": 2873,
+      "sha256": "0814bd94890b17d51212c5025eed69b6faec36f2604cd1ffeb5b7759c3d00629"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/test_core_tranche01.py",
+      "size": 7005,
+      "sha256": "24a1de2d20d81b86163d2641e80b088a991de4d2689f6a336224a1550ccb7c21"
+    },
+    {
+      "path": "core_rulebook_bookfirst/phase1/write_core_25_report.py",
+      "size": 8993,
+      "sha256": "66c463cde5fde3930800c3a64508ba91dcbf955fb7df289501fe01ef2dc794ad"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/FORCE_UNLEASHED_COMPLETE_PRINT_SOURCE_REVIEW_58_OBSERVED_20261209.md",
+      "size": 9372,
+      "sha256": "2605af3fa776a0af0e924b59acfc67b71f7d517eb75a3f74b6686297916eb541"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/FORCE_UNLEASHED_IMPERIAL_TRANCHE_01_23_SOURCE_REVIEW_20261209.md",
+      "size": 6669,
+      "sha256": "9c1787cbc8ed9300b317bde26266991319a8b96a9cdebdfedb66051fe46590a8"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/SWSE_NPC_Force_Unleashed_Source_Grant_Ledger_Complete_Print_Census_20261209.json",
+      "size": 1154148,
+      "sha256": "888f699db23272e40bbcdad864529d477b706a57948bbd3fb8adf65b12e31503"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/SWSE_NPC_Force_Unleashed_Source_Grant_Ledger_Imperial_Tranche_01_23_20261209.json",
+      "size": 429955,
+      "sha256": "d76104612b294bf0dec097f74dec65c4f5b1d27d9b186c6b67c5a92c6d5fddc6"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/build_force_unleashed_imperial_tranche01.py",
+      "size": 20662,
+      "sha256": "87864caf893061f11a0ca7ee957fa7f7ead15b3e7fc44548ef78a8dba758d898"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/build_force_unleashed_print_closeout.py",
+      "size": 24215,
+      "sha256": "33b467bad2c7c0bea7e539caaa97e9f93a984527b11daf8caa8a64eeca0cb671"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_23_census_20261209.csv",
+      "size": 2582,
+      "sha256": "49ccc6db58b367904fbc761af1be63356f76653cc3c2da3c05643b88c919c9ad"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_23_cumulative_offline_qa_results_20261209.txt",
+      "size": 1431,
+      "sha256": "4d19fa91859a173ad347d59d4c3dfaf7cd525953002cbdf5df081d94827296b9"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_23_pdf_visual_receipts_20261209.json",
+      "size": 33958,
+      "sha256": "d8c9aac669cd7e8d432c46b6447a5dfa5b8504159528e8adf4b0faac9c0c9622"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_23_unresolved_lookup_queue_20261209.json",
+      "size": 12956,
+      "sha256": "8d7d972d712841a9d826633a4a7d892c83d96f0449e1bc8b9498566f54fee078"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_58_census_20261209.csv",
+      "size": 6161,
+      "sha256": "8bc00acc2298d2705f2e40fbb33aac6ee1a5944105c13b52fa9cd20393bfc48f"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_58_cumulative_offline_qa_results_20261209.txt",
+      "size": 1714,
+      "sha256": "e82ee80909b3a4eae0c69a2d6e397b24e794043b7561a9a90435d0769a8ebf98"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_58_pdf_visual_receipts_20261209.json",
+      "size": 55689,
+      "sha256": "9a7671cfbb00d8b6e323304b743874bfea6c66025c7fd9795aa98e5e5adc3a59"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_58_population_reconciliation_20261209.json",
+      "size": 3778,
+      "sha256": "a4dfe88051b531c81aef6a4263b7f3ccb664d8cf0ce338b37d36d6202172af0a"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_58_unresolved_lookup_queue_20261209.json",
+      "size": 27749,
+      "sha256": "dd68d0b26ca0db1d0ae0fa415ede50507fdbc1c81d192055388a87badd5e2f7a"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_beast_exclusions_20261209.json",
+      "size": 667,
+      "sha256": "da5de1e9344b2064b603bf1bb33e81c16f5d924618c71dd1f2a2d11f95911e66"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/force_unleashed_closeout_spec.py",
+      "size": 1804,
+      "sha256": "6cb14b42d50abff989c6aeb6a3e018a805659363242460b3130ef505c3374184"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/run_all_local_regressions_force23.py",
+      "size": 2071,
+      "sha256": "de81a075e277a4fb7ce936d9b1a9f78c9bd34969fe9c952ba98e79a30c8fe36a"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/run_all_local_regressions_force58.py",
+      "size": 2390,
+      "sha256": "06b21143064e0f4a8393851008e31ce5c357ff04bbd5b2b21f0341eedce12c0c"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/test_force_unleashed_imperial_tranche01.py",
+      "size": 7137,
+      "sha256": "947dc47f9f82274ff22d55e8732bd37ee97619d790764198512972eb9a70a253"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/test_force_unleashed_print_closeout.py",
+      "size": 10267,
+      "sha256": "12940a21996eec2b6d46064746d3c4b954170a4c81291d373daa15aa52fbb2e4"
+    },
+    {
+      "path": "force_unleashed_bookfirst/phase1/write_force_unleashed_print_closeout_handoff.py",
+      "size": 12334,
+      "sha256": "16b8400da32d0fdc085ac4393bee9ef89340ad624084f074039c0c7bf51406f5"
+    },
+    {
+      "path": "galaxy_at_war_bookfirst/phase1/GALAXY_AT_WAR_PRINT_SOURCE_CLOSEOUT_11_OF_11_20261211.md",
+      "size": 3813,
+      "sha256": "488a049dcd324f25ee4efaa71cd1b592740d5a7fa64110deef28bf7794c54c6b"
+    },
+    {
+      "path": "galaxy_at_war_bookfirst/phase1/galaxy_at_war_11_census_20261211.csv",
+      "size": 1255,
+      "sha256": "f4adfcbfc33f9781c1328fbf320efa1bc1664b3f980b05febfc28c443b6a0919"
+    },
+    {
+      "path": "galaxy_at_war_bookfirst/phase1/galaxy_at_war_11_closeout_source_ledger_20261211.json",
+      "size": 161026,
+      "sha256": "8c22aa50c1e8e252d9953d0ae2657191905ff3ee34dc2d9303603d2c0842961a"
+    },
+    {
+      "path": "galaxy_at_war_bookfirst/phase1/galaxy_at_war_11_pdf_visual_receipts_20261211.json",
+      "size": 18241,
+      "sha256": "dce7450480ae6c8a931cc8c474831eb2bcb18ff0418aeeacf80fa7993a881c2c"
+    },
+    {
+      "path": "galaxy_at_war_bookfirst/phase1/galaxy_at_war_11_unresolved_lookup_queue_20261211.json",
+      "size": 5133,
+      "sha256": "c37314d13811df5dc450f8d2d5f63ce744f038440b1526ebb9e0e298a4fb8fbd"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/GALAXY_OF_INTRIGUE_PRINT_SOURCE_CLOSEOUT_26_OF_26_20261211.md",
+      "size": 2764,
+      "sha256": "65bfc8a44f29110db9bcd5ac24e531f11af4f9229a54be58582ee37f8b217e5d"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/GALAXY_OF_INTRIGUE_TRANCHE_01_24_PRINT_SOURCE_REVIEW_20261211.md",
+      "size": 6904,
+      "sha256": "cee31d6c3fabafdbe344473ca5fac47350ab25ca1010765dd33282df364a254a"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/SWSE_NPC_Galaxy_of_Intrigue_Source_Grant_Ledger_24_20261211.json",
+      "size": 450454,
+      "sha256": "a6f55e3c7c78854f348b0607eaac941880c570c6f864e9829cd69013271b5da5"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/SWSE_NPC_Galaxy_of_Intrigue_Source_Grant_Ledger_Print_Closeout_26_20261211.json",
+      "size": 483629,
+      "sha256": "82643919fa77393fd14f00bda96d18458e9d69e8f942bac73e92be64531cbc32"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/build_goi_tranche01.py",
+      "size": 19184,
+      "sha256": "236a33d6846e827cd1e1d98836a3487d06c048a679534a5b05e23e9ef6af6865"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_24_census_notes_20261211.json",
+      "size": 595,
+      "sha256": "845477f0e518725b4e0a083df2b23810a98e05d16461da4a8768b3abfb17bfbc"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_24_cumulative_offline_qa_results_20261211.txt",
+      "size": 2677,
+      "sha256": "ac2207428da89a5d2e0d219c96f83ba0123293cba553ed4d010c05fa60f5e800"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_24_full_canonical_lookup_queue_20261211.json",
+      "size": 11453,
+      "sha256": "80f0e817e3c35e74c1089b856fa5721e1a1b578788317e7016567aa15c459821"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_24_observed_census_20261211.csv",
+      "size": 2529,
+      "sha256": "bc8952ce81aaeca5171e26d7a3cc34a045b0bc27444cee1f7f1df82c27bb179c"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_24_pdf_visual_receipts_20261211.json",
+      "size": 38585,
+      "sha256": "2743471239788aba54cd0313b547e518e0cdc3620f2fde21982d95c0a3e54b83"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_2_census_20261211.csv",
+      "size": 362,
+      "sha256": "3af9690c52abb1ded7c6840b6985d9818e5daf6c0f90c9aa54f175f188680ba6"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_2_closeout_source_ledger_20261211.json",
+      "size": 34500,
+      "sha256": "148f511f61e156eadc480f61758ce96525262f5abcd36bb2c452daedf8db2784"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_2_pdf_visual_receipts_20261211.json",
+      "size": 3451,
+      "sha256": "b62e1aa90208bfe7c69a48798e5e221c1b9d0d330424d7456ff47426c6bf743c"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/goi_2_unresolved_lookup_queue_20261211.json",
+      "size": 728,
+      "sha256": "c592d52250cba5abac2efb3c5dfe90c7a60cb0b02f01d9866fc1f645c21b635b"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/package_current.py",
+      "size": 2513,
+      "sha256": "8508f2265c269f3a3f0ecebadfcb699c5d17b59d03c19b9147e3431de6edf965"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/run_current_regressions.py",
+      "size": 2934,
+      "sha256": "a940efb49cb11a760f93c9bf0d4b3f58c4ed62fcd0fc5cf8605d91a5d328103f"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/test_goi_tranche01.py",
+      "size": 5669,
+      "sha256": "7adde2b7c62dfc7c49e9b41596615fab30df44520efba70f6402cbd80c1bc097"
+    },
+    {
+      "path": "galaxy_of_intrigue_bookfirst/phase1/write_goi_current_handoff.py",
+      "size": 9750,
+      "sha256": "3a813190f34723e3acde397159c20e82af2e2ab3f0f7fb75dd8c0afb29c9090e"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_559_NonDroid_Sourcebook_Population_Ranking_20261208.json",
+      "size": 5230,
+      "sha256": "bd7a9b9c2b51c040eadac1dc42474cbf8038bd7f1a0ca7d3a5c7430437dd8c89"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_559_Population_Ranking_and_Legacy_Tranche_01_Handoff_20261208.md",
+      "size": 5895,
+      "sha256": "8264cd678dd0369288f0638ff79822b300967748ca035846cc161ce39d05238e"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_Legacy_Era_Blocked_Grant_Queue_Tranche_01_20261208.json",
+      "size": 853,
+      "sha256": "2265aac0b6dfcc2b456e936f8aefb2eedf88b37c85b531dc381ef55e5677fa8b"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_Legacy_Era_BookFirst_Source_Grant_Ledger_Tranche_01_20261208.json",
+      "size": 168482,
+      "sha256": "959ae989b31f9e45617cdb770f17e69cdc35d36c549ff327ff8bae6fcb6e8b1d"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_Legacy_Era_Tranche_01_Census.csv",
+      "size": 1751,
+      "sha256": "62ae52cf085c0bd1e24003b85e3c22b7fe395e24cb8a99db0c35835a81603178"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_Legacy_Tranche_01_Independent_QA_20261208.txt",
+      "size": 2310,
+      "sha256": "467c74a1a3f6a4cb73e2e65d7f2f9cd0f8ce655d729bcc8ccf819fbe3411d096"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_Legacy_Tranche_01_Package_Manifest_20261208.json",
+      "size": 1928,
+      "sha256": "b278cd41857204d7633b5b4f2397620281933231e321b57691415f566309d700"
+    },
+    {
+      "path": "initial_tranche/SWSE_NPC_Legacy_Tranche_01_QA_Summary_20261208.json",
+      "size": 318,
+      "sha256": "529cd55d6d70893e77096c45e37d7fcd495694222dfd48c2816ce5424e41d5ab"
+    },
+    {
+      "path": "initial_tranche/build_legacy_tranche01.py",
+      "size": 21326,
+      "sha256": "774c106a0bbc366835c77aed1e572076afb2827b49519df3c1f9bdb2d60487c4"
+    },
+    {
+      "path": "initial_tranche/package_legacy_tranche01.py",
+      "size": 10440,
+      "sha256": "1654484c4365a9b383bbfde8276c445f191df7cdfde3dc31602e21f927acce4e"
+    },
+    {
+      "path": "initial_tranche/test_legacy_tranche01.py",
+      "size": 6817,
+      "sha256": "e077b9b9db18ab6a0083b6820042f4b42b64b9c16467cdc853fc1694b888c4ce"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/JEDI_ACADEMY_COMPLETE_PRINT_SOURCE_REVIEW_36_CHARACTERS_PLUS_2_GATEKEEPERS_20261209.md",
+      "size": 8967,
+      "sha256": "3026cc5c0d267e9923756acb6d556e509f78a13742c2450145dfc16ea6618a79"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/JEDI_ACADEMY_TRANCHE_01_11_PRINT_SOURCE_REVIEW_20261209.md",
+      "size": 5465,
+      "sha256": "65d3c36448161d372ca393c59523f21e615770aa14b23eaa5c55a8d293e9741a"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/SWSE_NPC_Jedi_Academy_Source_Grant_Ledger_Complete_Print_20261209.json",
+      "size": 1029834,
+      "sha256": "421d513dabed8b352cfacc7c69e5b53116c171a9c98edf57d76003922b0a812c"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/SWSE_NPC_Jedi_Academy_Source_Grant_Ledger_Tranche_01_11_20261209.json",
+      "size": 358488,
+      "sha256": "3dfefbc015022ca76b6b1e4af5e292b7f9c6b93b89fdcfeaef1a40e0ea1655e6"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/build_jedi_academy_closeout.py",
+      "size": 13999,
+      "sha256": "17171908adf54adbcb6d80b4ff6f1d63bf05369222dcd5ef284152a146b5c59c"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/build_jedi_academy_tranche01.py",
+      "size": 9423,
+      "sha256": "ce0489a295e73f6fa4ff750f1afa2d1cb55ffaae006407ecca4cbc07cab1f0d9"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_11_census_20261209.csv",
+      "size": 854,
+      "sha256": "74bdd32971101cba7e91805b3cba7e1683f78a2dc818343e01c4d5f4c75cf44a"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_11_cumulative_offline_qa_results_20261209.txt",
+      "size": 2129,
+      "sha256": "56ec3155b541cd4c2e02874437e1c5389e59e5996d5484b6a7952cb8885e4bf7"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_11_pdf_visual_receipts_20261209.json",
+      "size": 24681,
+      "sha256": "21f88ffbf830d4364094521f40eb26131f79395979c4297c675baadaca602e8a"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_11_pending_lookup_queue_20261209.json",
+      "size": 11262,
+      "sha256": "aef44ed12b28b186bee82444509c5ed1f596ef3307bcf83c51d09b28913b5f2a"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_36_observed_census_20261209.csv",
+      "size": 2742,
+      "sha256": "42cf3c5271bc5e8386d963c76d3f8b7c8ae4701aea05807fc920cea1c0351fc3"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_36_pending_lookup_queue_20261209.json",
+      "size": 30665,
+      "sha256": "3ef19b5f20f3dde0b159cfeabae149ad6e21ca4de49d9027b21c94f93a7af45a"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_36_print_visual_receipts_20261209.json",
+      "size": 76679,
+      "sha256": "33d677c14cdf9bcf7a3a5d8e45ae8b8c519d45055e1f702a5584726b83ef9d68"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_closeout_cumulative_offline_qa_results_20261209.txt",
+      "size": 2345,
+      "sha256": "9de9febc8bb6ee699c37d1be93c756988881d7be1eef811a90fc11b79fed08d6"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_closeout_spec.py",
+      "size": 14463,
+      "sha256": "e54bd9f680560f718a5f6a990d3760b543061c05b61b0c87ff2312a57e5009ba"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_holocron_gatekeepers_2_source_sidecar_20261209.json",
+      "size": 13136,
+      "sha256": "ef1a02819ec74cf865259f00d03ae28c9b1333a9d6ecd7b8e9bfdd066d4d14c1"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/jedi_academy_tranche01_spec.py",
+      "size": 8803,
+      "sha256": "903213e74dc12fdb53e71348a69f7b9b8889f4c3d17766ed880b6de28a2be586"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/package_jedi_tranche01.py",
+      "size": 2583,
+      "sha256": "acff594ad542f713e33a45c2fd179348a994bf0b81833797561882b83dee0d13"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/run_all_local_regressions_jedi11.py",
+      "size": 2566,
+      "sha256": "2608ab5b1662e15be2edc41a0151efbc88a805344f7d5ecde2fe47a57f99278d"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/run_jedi_academy_closeout_regressions.py",
+      "size": 2823,
+      "sha256": "7f8cf1f58b8ccb10001f2c9e8d3804b62baf3f41b1a7f37ad9c937feb87030d8"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/test_jedi_academy_closeout.py",
+      "size": 6660,
+      "sha256": "a94d78d4eed24e7ce341e37912950639cc1dfc482a3969191fcc53027f757205"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/test_jedi_academy_tranche01.py",
+      "size": 6724,
+      "sha256": "a190a7e2b69dd2a2a35c29a285513a1facb4cae4dc6ac1f6f0041a3372cc927d"
+    },
+    {
+      "path": "jedi_academy_bookfirst/phase1/write_jedi_academy_closeout.py",
+      "size": 12182,
+      "sha256": "6b7dc409193993687047d07a45acc812634337ea1b6f0bb27647bfdb72e6ea43"
+    },
+    {
+      "path": "kotor_74_retest_clonewars21_20261209.txt",
+      "size": 99,
+      "sha256": "082f8e5c43d89d9ec2166bd1735e61ad02fb2632185cec40e8568c7d6b68468d"
+    },
+    {
+      "path": "kotor_74_retest_clonewars38_20261209.txt",
+      "size": 99,
+      "sha256": "226dba9da2e3414b0ab665c6e616cff6eff72a61275de1121532b242beba9b1f"
+    },
+    {
+      "path": "kotor_74_retest_clonewars_20261209.txt",
+      "size": 99,
+      "sha256": "e878eda6ff09662e8eba739dfe4f5b8c1f4428847090a6c4305bde5dab556048"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/SWSE_NPC_KOTOR_Source_Grant_Ledger_Tranche_01_20261209.json",
+      "size": 266164,
+      "sha256": "e22f3547286149bdb0e3f3b17f5032458bfa2e5a975995e80c6d72dbedbbffa1"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/build_kotor_tranche01.py",
+      "size": 19164,
+      "sha256": "45487f9e6cff074d65b1dac95bf6219d5a347d63841f84c2f305878f02249220"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/kotor_10_census.csv",
+      "size": 1041,
+      "sha256": "fe2ec39eed8df4d1c7c8b495e2dc1e46992d266716b88864541470ad31c3fa1c"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/kotor_10_offline_qa_results_20261209.txt",
+      "size": 5280,
+      "sha256": "d9dd03f7257b75cef5aa190680f5f8e4c08bdaa25cb722e111b2a193f960c786"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/kotor_10_pdf_visual_receipts_20261209.json",
+      "size": 11931,
+      "sha256": "e6c37929c7a89519d41b52f0f5398b5190fb43ea29a9edc06909dbd55ea15626"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/kotor_core_identity_index_from_legacy.tsv",
+      "size": 6081,
+      "sha256": "90c7226081d5f92868b04dc05ccaf4562bcc81031cb9b63a4234fc3c166da5dd"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/kotor_tranche01_lookup_queue_20261209.json",
+      "size": 15002,
+      "sha256": "cb7a844f88ad78176371cd490954cb84b2284f9103bbd2b6f16e6e74ac6edcd2"
+    },
+    {
+      "path": "kotor_bookfirst/checkpoints/2026-12-09-tranche01-10/test_kotor_tranche01.py",
+      "size": 9956,
+      "sha256": "dd2409fc7469ca62ba94a0874541551ca2319c42187bae2f0b5652a9fcbb4b81"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/KOTOR_COMPLETE_PRINT_SOURCE_REVIEW_20261209.md",
+      "size": 9580,
+      "sha256": "7a3b00161ba580b8920fed9b3a35f57a7df86d958df989e24d86ee87e660f8cd"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/KOTOR_NAMED_SITH_TRANCHE_04_REVIEW_20261209.md",
+      "size": 6602,
+      "sha256": "53603e9eeedc566ed7d7293a588fb17c58ed1600703e32ddbea017a2af9d7669"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/KOTOR_REPUBLIC_TRANCHE_05_REVIEW_20261209.md",
+      "size": 6871,
+      "sha256": "5fb94af16ab323268a15561ecbcd820cf4afb839fdbd6a94a99b479faaf2eaff"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/KOTOR_SITH_PERSONNEL_TRANCHE_03_REVIEW_20261209.md",
+      "size": 5819,
+      "sha256": "a7cacde11c6f3de0a6e411dd6766335ea4b28f1a85fbdc971bfdd7cd7aa006f3"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/SWSE_NPC_KOTOR_Source_Grant_Ledger_Complete_Print_Census_20261209.json",
+      "size": 1917743,
+      "sha256": "1140727fe15451af895d730d8a6acf80045d03d00489d2aca193cd0cb844626e"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/SWSE_NPC_KOTOR_Source_Grant_Ledger_Tranche_02_20261209.json",
+      "size": 432761,
+      "sha256": "b842492ef8553c04edf1c573a6a5394c6112423e818173e8a1a65097a11a85dd"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/SWSE_NPC_KOTOR_Source_Grant_Ledger_Tranche_03_20261209.json",
+      "size": 643394,
+      "sha256": "9a40ad5307b3cb63d9148e956680a9c8ad6688810a7dc6ce85fb0a20e8644388"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/SWSE_NPC_KOTOR_Source_Grant_Ledger_Tranche_04_20261209.json",
+      "size": 953082,
+      "sha256": "f125d1e9ad7004c9f7e12273f300aebf32d6b745c27176858226f1d96466b515"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/SWSE_NPC_KOTOR_Source_Grant_Ledger_Tranche_05_20261209.json",
+      "size": 1234672,
+      "sha256": "1dd6b5814526b849808b27b233f2dc5f839358c40b9b34be53ef0ffc5fe2f19d"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/build_kotor_jedi_chapter.py",
+      "size": 24014,
+      "sha256": "cccebaf53d795f2591092188bac4ccf8597b3fb4ef307109a369f49d27fa10ab"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/continue_kotor_named_sith.py",
+      "size": 21737,
+      "sha256": "e90e9b670a6913f89af389485ab8073c4a7fa99e2ce66b326a7dd7adefe3f7f8"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/continue_kotor_republic.py",
+      "size": 21912,
+      "sha256": "56ccb62c9c8c6e4971703b46e0c479f56580e6a225dd4b08d51d401fe3ad75c2"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/continue_kotor_sith_personnel.py",
+      "size": 18857,
+      "sha256": "586c2279576b63739ab5b23aeb9f84d32219b9e60be817b19d12d16be020e2f5"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/finish_kotor_sourcebook.py",
+      "size": 32634,
+      "sha256": "1e2f8aaa3f4e805017b036f44046ed22beb78c1ed3e1c5b9581543558083173d"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_16_census.csv",
+      "size": 1596,
+      "sha256": "47d9f982e98ff04e569d1dfba436eff415fe8a3d1f01ade0553ecb9794e77696"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_16_offline_qa_results_20261209.txt",
+      "size": 98,
+      "sha256": "44ba50a4adfe3e6d63ed9e89df880f71d954b08bfd3639cfe1a9ab955a73742b"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_16_pdf_visual_receipts_20261209.json",
+      "size": 19044,
+      "sha256": "7762415170ffe121f0590e1fbc1c68889bc7ae1f9b5a5f82e68f680a7b57b86c"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_26_census.csv",
+      "size": 3627,
+      "sha256": "e85e335656553bc1773e803a767a05ac334f30a7d96433b583e6f9316d761709"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_26_offline_qa_results_20261209.txt",
+      "size": 99,
+      "sha256": "55a77d64c45150843a25cdbf3ae440a261f4f4c4347778dc39c4796389a6afdd"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_26_pdf_visual_receipts_20261209.json",
+      "size": 37509,
+      "sha256": "e2226ff7558f21b14e57f5912cc544eff56522908e20688a246b64510340ebdf"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_35_census.csv",
+      "size": 5149,
+      "sha256": "0b0537cad92b7d3a4d66621a9d194e95e4a357c0140fdc186a3ed336a80ea067"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_35_offline_qa_results_20261209.txt",
+      "size": 785,
+      "sha256": "969def21c9dc96c84e622486bbabee5a88be27e31580eb176aff83601b9bb956"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_35_pdf_visual_receipts_20261209.json",
+      "size": 58770,
+      "sha256": "a7320a83992e8aa9e164b8e8bb4d21ac05badd9187c3d1ac34664dc5a31656a4"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_47_census.csv",
+      "size": 6872,
+      "sha256": "634967ccaa5667307f095e12a75c3d29040779c3ca24cf8bdb90aa9b81ec5874"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_47_offline_qa_results_20261209.txt",
+      "size": 99,
+      "sha256": "90acbcc2f415eb9ed26bd0894a27f57fdb287b0fa1844c6f19d8e200842bcb12"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_47_pdf_visual_receipts_20261209.json",
+      "size": 84411,
+      "sha256": "2a7b643817a4fe9efb983ebd37dd771dbd957f369bd0f82f80fbd516c6e02c97"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_complete_lookup_queue_20261209.json",
+      "size": 64088,
+      "sha256": "a9addd8011fc5dbadda4afe79a5df9244c4aadb670720c4a5d56f5b1e5d33376"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_complete_offline_qa_results_20261209.txt",
+      "size": 1127,
+      "sha256": "3552d74c0b43cc4e883ba52e85ad7b7d3927aec1a041768e078a415085c0a3aa"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_complete_pdf_visual_receipts_20261209.json",
+      "size": 140363,
+      "sha256": "01c207ec99a4ac03c902f52333949e19fb1c205e3be6eae32cec4a81135aadb8"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_complete_print_census_20261209.csv",
+      "size": 10708,
+      "sha256": "ce5690bfb7fe3980869f7deb21d9bf6df7fb1cdee26be464976cccb2228f0df6"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_core_identity_index_from_legacy.tsv",
+      "size": 6081,
+      "sha256": "90c7226081d5f92868b04dc05ccaf4562bcc81031cb9b63a4234fc3c166da5dd"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_population_census_reconciliation_20261209.json",
+      "size": 4052,
+      "sha256": "c9d2a93c5b7c2786a16e06efbad8e0e58f10354943541816041d881c3c6e879a"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_test_run_35_20261209.txt",
+      "size": 99,
+      "sha256": "53501b66812316179285151c5ebb0c05c87b8cc70adc99fa61fa88ffaed1f18d"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_tranche02_lookup_queue_20261209.json",
+      "size": 22275,
+      "sha256": "f8a2f0bbd84a4dec8d6de995cf190e3a23a6dd4928bb83f33a54ed50685778bc"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_tranche03_lookup_queue_20261209.json",
+      "size": 21569,
+      "sha256": "150b9771ecb7b8a807b6e7cb2207db9bdec5e12a7cc1dd43172ceed26e563342"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_tranche04_lookup_queue_20261209.json",
+      "size": 32095,
+      "sha256": "cc06f9215eaae0435d720a4054b82c920566fb926d86cb30e30ac90adf40be8a"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/kotor_tranche05_lookup_queue_20261209.json",
+      "size": 39770,
+      "sha256": "a4f9cb3e3891a6b67b923a5593b10ef7e57427b4ecfc26121a886c204830806e"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/render_final_pages.py",
+      "size": 1115,
+      "sha256": "553cb7b1c560836d86ebf5cb0473f3eab09d0aed8c9b5aa6a7bd8e39cedc9944"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/test_kotor_complete.py",
+      "size": 12685,
+      "sha256": "5c11b1853a1143d441002d69c64186a260d9626ba019998af9bde4ff22989a21"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/test_kotor_jedi_chapter.py",
+      "size": 12726,
+      "sha256": "65752dca6e5594d9beb827769863013755b5a62c126958ccc8d3f28b1e994195"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/test_kotor_named_sith.py",
+      "size": 14959,
+      "sha256": "bc92ea7470ce7d871bed9e6ab3793f8a36b133fbb9ed26110e23897f88a52287"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/test_kotor_republic.py",
+      "size": 11481,
+      "sha256": "4aea4e17cb99441fea7b7f85c8aaa8c57ec315d7e082407968fb7ef8263865bf"
+    },
+    {
+      "path": "kotor_bookfirst/phase1/test_kotor_sith_personnel.py",
+      "size": 13457,
+      "sha256": "78296cd5f158abc75011869a5dde467eace65d3cdaddc818f48400317a6a289b"
+    },
+    {
+      "path": "legacy_76_retest_20261209.txt",
+      "size": 98,
+      "sha256": "fef7df0335adf433eebe4a84c7b9fa44b6af6380f969706ed96fd10e7900e088"
+    },
+    {
+      "path": "legacy_76_retest_clonewars21_20261209.txt",
+      "size": 98,
+      "sha256": "c4810ff2013e0782837be3e58eb3c062d3680ec90876ad0aa20c69ed2a11d3a6"
+    },
+    {
+      "path": "legacy_76_retest_clonewars38_20261209.txt",
+      "size": 98,
+      "sha256": "47b569e910c9442800b8bc5494d9644b77bf9e8fd34712e4f298af986cc9b1eb"
+    },
+    {
+      "path": "legacy_76_retest_clonewars_20261209.txt",
+      "size": 98,
+      "sha256": "7028c233e952a8246dec1eb66dfcc8c19e5b7cfa7a292c61bbbda26f486c9c1f"
+    },
+    {
+      "path": "legacy_bookfirst_76/artifacts/SWSE_NPC_559_NonDroid_Sourcebook_Population_Ranking_20261208.json",
+      "size": 5230,
+      "sha256": "bd7a9b9c2b51c040eadac1dc42474cbf8038bd7f1a0ca7d3a5c7430437dd8c89"
+    },
+    {
+      "path": "legacy_bookfirst_76/artifacts/SWSE_NPC_Legacy_Era_BookFirst_Source_Grant_Ledger_Tranche_01_20261208.json",
+      "size": 168482,
+      "sha256": "959ae989b31f9e45617cdb770f17e69cdc35d36c549ff327ff8bae6fcb6e8b1d"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/SWSE_NPC_Legacy_32_of_76_PDF_Continuation_Handoff_20261208.md",
+      "size": 6262,
+      "sha256": "ef8032c52b15502443762570b2cfcf56baf4561d35154cccb586c0bb12614463"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/SWSE_NPC_Legacy_76_BookFirst_Progress_Handoff_20261208.md",
+      "size": 7766,
+      "sha256": "ff930559e76250aa45a8c5c6640ba518720b298b7085dc94ef9af536be8c7532"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/SWSE_NPC_Legacy_76_Manifest_20261208.json",
+      "size": 3666,
+      "sha256": "942092c6bdc36bfedb2f81aa178fa06f3cddc6777575879b5057a5ea40b5b5f7"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/SWSE_NPC_Legacy_76_of_76_PDF_Source_Closeout_Handoff_20261208.md",
+      "size": 7533,
+      "sha256": "32ef65e5e7b47eebaa8acfe0a42066210949bb144e137596060ef33a7b27ae64"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/SWSE_NPC_Legacy_Era_BookFirst_Source_Grant_Ledger_76_20261208.json",
+      "size": 2048227,
+      "sha256": "9c97b92f4d4ab01029044f86b3676d9b3460ee35f2bfcef67548c48565504a45"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/build_legacy_66.py",
+      "size": 6066,
+      "sha256": "ec29b06bd110164f7d74ad4b1b5df6bbf034b8e96ebeab7564d1b3080ba1ca93"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_10_pdf_visual_receipts_23-32.json",
+      "size": 6237,
+      "sha256": "4d58698e02e9a0f2a457428b0e6b05eeab701cc0b402fde16f45c0b5c126f431"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_12_pdf_visual_receipts.json",
+      "size": 2707,
+      "sha256": "c236487726a9b808ea196b6f04bdf6bff73138272581245b3d3b0797dc44aab9"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_32_offline_qa_results.txt",
+      "size": 5059,
+      "sha256": "904f4e901b539a101fb500da5eeecebf19788a6d106a8183bed78f37b636c5eb"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_32_package_manifest.json",
+      "size": 1848,
+      "sha256": "c968e4840368c2bc33320e1277e95efd4d78ae4027678a4dd70993dbe2e2dff6"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_44_pdf_visual_receipts_remaining_20261208.json",
+      "size": 33608,
+      "sha256": "bddda83ed205bb884e68b41c00fd852ea0a9ee1ad78ab9b9d045fae6865275cf"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_66_ocr_source_capture.json",
+      "size": 253072,
+      "sha256": "c7dd9defd6164ae865397b0c118f8fe465b57a2997d1816990ac46dd0a2715d5"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_76_blocked_grants.json",
+      "size": 2409,
+      "sha256": "c1ccbc4b91d1756d4fc9a9b0b06a06a645af22017f260b898a50e3ea0e70a988"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_76_census.csv",
+      "size": 11334,
+      "sha256": "7e802b876d600e0401c697c106b30e9fcec1bc5d226766e35170e6936b0d51f7"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_76_offline_qa_results_20261208.txt",
+      "size": 9115,
+      "sha256": "1b8ce7451cc2f88381011269f29b3ed150b4b302f04a4fe079c5232dba9d439a"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_76_source_closeout_package_manifest_20261208.json",
+      "size": 2324,
+      "sha256": "a5d7b5b22d540fbe1705faf147586b8d1e3bdb6569402dc57a938d3522886f28"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_76_v2_preflight_blocks_20261208.json",
+      "size": 24327,
+      "sha256": "53404fecb0b071514523f74b725ce2a20fd25b0172fcb81cb9f15324e38a72c0"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_compendium_index.tsv",
+      "size": 6081,
+      "sha256": "90c7226081d5f92868b04dc05ccaf4562bcc81031cb9b63a4234fc3c166da5dd"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_prior32_printed_clause_cleanup_receipts_20261208.json",
+      "size": 2690,
+      "sha256": "46ed29c49df6af38b86ddd6331322044b0f1b952e6d811f02a9dfb2e43a09667"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/legacy_remaining_roster.tsv",
+      "size": 2161,
+      "sha256": "f11d9901f2909654c8b0585fabb6a2c0e5826fe84ec6a77fbea9e3c12eb6cb0d"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/qa_results.txt",
+      "size": 3841,
+      "sha256": "e5a5de9c33fb3e98a64d635718d69358bab702f89c3b4c29d61d712a98be7d9a"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/reconcile_legacy_76.py",
+      "size": 18442,
+      "sha256": "94f2229e09058bbdbe1566a2ffd01bdc66071dc2d68750aca0b8aa1e49f59d43"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/test_legacy_76.py",
+      "size": 22251,
+      "sha256": "835a9d35aaa22e2f20c6b9c967381172c4d1cd579e1069faa6ab21415f39f495"
+    },
+    {
+      "path": "legacy_bookfirst_76/phase2/test_legacy_76_closeout.py",
+      "size": 5185,
+      "sha256": "3796cc8b7061044622935820f551a92f7f4065e7c698425c8370819a00e4d2c5"
+    },
+    {
+      "path": "package_rolling_26.py",
+      "size": 3111,
+      "sha256": "bd9e3a8a97a441c3673ee687d805ffccdf0f55d9daf61210de1477c23ca9a5ef"
+    },
+    {
+      "path": "package_rolling_35.py",
+      "size": 3177,
+      "sha256": "3e8e487a1046f1741902699214d7aede7c5cb1366d2469910770b6186b1551e4"
+    },
+    {
+      "path": "package_rolling_47.py",
+      "size": 3265,
+      "sha256": "a5596a4c19df144dbb0e7b02cd3157747794182fffd16bc1a3434dabc9a2fa30"
+    },
+    {
+      "path": "package_rolling_clone_wars_print_closeout.py",
+      "size": 6573,
+      "sha256": "cad564675eee93ad9c742e0fd87488554166cbaf8d973c86c193416bc78217d2"
+    },
+    {
+      "path": "package_rolling_clone_wars_tranche01.py",
+      "size": 4416,
+      "sha256": "f727a6fe1f9d95d3d5540e2c9a73a56e8c807e5630a4238fa097599d530e22e0"
+    },
+    {
+      "path": "package_rolling_clone_wars_tranche02.py",
+      "size": 4787,
+      "sha256": "aaaf2fd566334f4e76ad8d4f63442d0d64b4b9ad1c375d01941ee3a7fd32edc4"
+    },
+    {
+      "path": "package_rolling_clone_wars_tranche03.py",
+      "size": 5233,
+      "sha256": "e48de6f616818dd30b8a1846e6c612adccc601c7d84a02b2af110dc8a62d42f4"
+    },
+    {
+      "path": "package_rolling_force23.py",
+      "size": 5436,
+      "sha256": "37f94ead7aaf9eb4d76aec92299218997bc5659856a6a058a78edfa57a805d5f"
+    },
+    {
+      "path": "package_rolling_force58.py",
+      "size": 6061,
+      "sha256": "884f3bf49d4524b62146f316c75edf25ed95504605c15450b4c6335ae20d0f87"
+    },
+    {
+      "path": "package_rolling_jatm_print_closeout.py",
+      "size": 3149,
+      "sha256": "4840296c380de8d198aa1b10a44a92ef24b2e7f8a9f115b1b59527adf726994e"
+    },
+    {
+      "path": "package_rolling_kotor_print_complete.py",
+      "size": 4814,
+      "sha256": "8efae0c672d24a6b37437b58e618e16c532ee13e7b52a4dd167ce5b08713aef1"
+    },
+    {
+      "path": "package_rolling_scum_print_closeout.py",
+      "size": 4748,
+      "sha256": "3faa361d3d4099a0d1f0495b222d355a55457324546510fbb1d3b5ca7ba28456"
+    },
+    {
+      "path": "package_rolling_scum_tranche01.py",
+      "size": 4772,
+      "sha256": "ebef70b2f25d4489aecfb23db8e67e74cf87db4961866679c397e0165f39cff6"
+    },
+    {
+      "path": "package_rolling_scum_tranche02.py",
+      "size": 5181,
+      "sha256": "b04628101c176d10e151d67e5b19a9ad02bac26070e5872873ce425111e3f764"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/REBELLION_ERA_COMPLETE_PRINT_SOURCE_REVIEW_39_OBSERVED_20261209.md",
+      "size": 6344,
+      "sha256": "24dc064d47f336f88c3aff38c24fe6157036f7e7876dc771d031b4b6635a651f"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/REBELLION_ERA_TRANCHE_01_25_PRINT_SOURCE_REVIEW_20261209.md",
+      "size": 7230,
+      "sha256": "cdc75ba6e72f1bf84d8fa6c5372b6a1a9d5fc127dcca955497be0128dc967ca7"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/SWSE_NPC_Rebellion_Era_Source_Grant_Ledger_Print_Closeout_39_20261209.json",
+      "size": 803650,
+      "sha256": "bf3c4821aba56414dc8433e71095cb08e87dfe07bce90306454b76ff9cd1d025"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/SWSE_NPC_Rebellion_Era_Source_Grant_Ledger_Tranche_01_25_20261209.json",
+      "size": 510665,
+      "sha256": "2d0519d0b21f33a79d35f8c92de1d671d39e6cf4e4e3d7f204e7194d8c143c4c"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/build_rebellion_print_closeout.py",
+      "size": 9979,
+      "sha256": "3bbc7b56fd06b6eab0c49e93d18e6284a64fec9b5bdc9bc35f91f0b374c12bc2"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/build_rebellion_tranche01.py",
+      "size": 11550,
+      "sha256": "44cf8acffbbef92b1f66206e0b9635b51e665e54318ac92262010998a45d9b18"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_25_census_20261209.csv",
+      "size": 1975,
+      "sha256": "8452c60a73af65b1cd922830452ed4e599b27b1515e317c17dc55e28905e2511"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_25_cumulative_offline_qa_results_20261209.txt",
+      "size": 1902,
+      "sha256": "7558a19559b39ee2b974a6521ad67a31a5f121c02188bc1a35ad3e49bb7b31b5"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_25_pdf_visual_receipts_20261209.json",
+      "size": 49108,
+      "sha256": "31680ec3bc2aa1030be57aece91da7eba8107e009e3b1bb0286028b0f5fdaaeb"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_25_previous_archive_integrity_20261209.json",
+      "size": 461,
+      "sha256": "7f0028d9466c9dd0c07b5e706b98cef149b19a51bb3667e456ed3103867487b3"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_25_unresolved_lookup_queue_20261209.json",
+      "size": 10845,
+      "sha256": "9b2938f57229ca43014b6c65fcb1efea0ce3dd1be49b225031ccd52044b742b8"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_39_census_20261209.csv",
+      "size": 2942,
+      "sha256": "555629fe84e4597ff2d393d21eb8b7cf6e5b07233e64d0511a39ebf740bbd6da"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_39_cumulative_offline_qa_results_20261209.txt",
+      "size": 1929,
+      "sha256": "20d6c982f4024ccc6d23fd2fe2f596c1f109ae8fcf3d59a2cf16c272579bba5b"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_39_pdf_visual_receipts_20261209.json",
+      "size": 76756,
+      "sha256": "407a176ecbb1943cd7859d039f8b6a90217640b5df52640e29db13d3dd8a3a1a"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_39_previous_archive_integrity_20261209.json",
+      "size": 428,
+      "sha256": "d0fd38745f68366743022cf30821d52bad34a03d100758be3610fcb81d00a205"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_39_unresolved_lookup_queue_20261209.json",
+      "size": 15842,
+      "sha256": "b17be2457b50c7bc91a7ef2509dc00a27df837afa9e1eb44d1cdf8d473ad77b1"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_closeout_spec.py",
+      "size": 8264,
+      "sha256": "c02ec4cb4f6dd452e0855014e79615376b03d80b344d93b5160d25e1877058be"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/rebellion_tranche01_spec.py",
+      "size": 12591,
+      "sha256": "befed0b29cf82a7c86e9dc39939674dd4161f89adb233e11aed2728faddc57f6"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/run_all_local_regressions_rebellion25.py",
+      "size": 2413,
+      "sha256": "07c08e1f3c14ce0b7dc8c5682ef843b57f879ea7ff6cc34d27538f828b4b8293"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/run_all_local_regressions_rebellion39.py",
+      "size": 2475,
+      "sha256": "76ff6c4f44eb0a6ddfca6a367979d23a696cf9be81efdf90a4745f975eeea8b1"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/test_rebellion_print_closeout.py",
+      "size": 8315,
+      "sha256": "abfc99b42b35d56fff99b2ccd9710d78cc356fc1d5874769149912e852a9dbe6"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/test_rebellion_tranche01.py",
+      "size": 7732,
+      "sha256": "169237673a5e2bbb03626147b4762b08a93d4794674074aa9703d3115f10ceca"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/write_rebellion_checkpoint.py",
+      "size": 12688,
+      "sha256": "13d140e8db70fc4c55595686f43d8f5b6702d00e4bed272ef7e8ee0960321f0a"
+    },
+    {
+      "path": "rebellion_bookfirst/phase1/write_rebellion_print_closeout.py",
+      "size": 12026,
+      "sha256": "b60257dc87fba81c65460a46073d19233f0a7eccf7a4783a2a70c9c3d8793e96"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/NPC_SOURCEBOOK_TARGET_78_COMPLETE_20261211.md",
+      "size": 3965,
+      "sha256": "de609f28cb2b9fb32d05c11a607f25c0263b4448a6e4e91acd3729baaa6ce699"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/build_remaining_28.py",
+      "size": 22708,
+      "sha256": "248efa5a4085ab0ec39b133044ba8229d896634804433b521137c23a3c83cf2c"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/package_target_78_complete.py",
+      "size": 4546,
+      "sha256": "ab038d525895725658a25d88a087801b7176cb63f99b82decfa727f141602737"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/remaining_28_cumulative_offline_qa_results_20261211.txt",
+      "size": 3257,
+      "sha256": "f014866f57eaf4832abef7497c817b36878814cba7b21adbb574f8958ff53212"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/run_all_evidence_tests_readonly.py",
+      "size": 2371,
+      "sha256": "d2c77144a89e7e5a783992a73f72a38fd4f4693acbd64219e50dd4230d6a57c4"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/test_remaining_28.py",
+      "size": 12081,
+      "sha256": "6f1544b0df725c2681f993dbdf50642018e8b3e1faecab26df67d7d20246eacb"
+    },
+    {
+      "path": "remaining_28_bookfirst/phase1/write_closeout_reports.py",
+      "size": 14921,
+      "sha256": "a8a72d0d2a36fa676f471182dae2e0e9b15b67ef6c62e86d12544361e73e55a4"
+    },
+    {
+      "path": "scum_bookfirst/phase1/SCUM_AND_VILLAINY_PRINT_SOURCE_CLOSEOUT_52_OBSERVED_20261209.md",
+      "size": 5041,
+      "sha256": "35da961cb62b5fe533e630e9da832b3466e18ae1ee47256831995a631e20c3bc"
+    },
+    {
+      "path": "scum_bookfirst/phase1/SCUM_PRINT_SOURCE_TRANCHE_01_25_REVIEW_20261209.md",
+      "size": 9429,
+      "sha256": "6842f8ef2e5aaa558c10f92943ebf42125e87e8b0aefb3e3aa6aea6c90edc121"
+    },
+    {
+      "path": "scum_bookfirst/phase1/SCUM_PRINT_SOURCE_TRANCHE_02_25_REVIEW_20261209.md",
+      "size": 6349,
+      "sha256": "b3a871f5fc0a88e1c57fa4d6ddf0dfc10f8bd37ccec495d8345340e848edb439"
+    },
+    {
+      "path": "scum_bookfirst/phase1/SWSE_NPC_Scum_Source_Grant_Ledger_Print_Closeout_52_20261209.json",
+      "size": 1234334,
+      "sha256": "5f612579b4ced55d01123d43793323193999be2278edba5814f4cf0ac26af505"
+    },
+    {
+      "path": "scum_bookfirst/phase1/SWSE_NPC_Scum_Source_Grant_Ledger_Tranche_01_25_20261209.json",
+      "size": 610515,
+      "sha256": "ff3966a9d2227e06dc0d50a81bb6810853fd7a1d33ecd2ce9305dfdd63ae11a9"
+    },
+    {
+      "path": "scum_bookfirst/phase1/SWSE_NPC_Scum_Source_Grant_Ledger_Tranche_02_50_20261209.json",
+      "size": 1200927,
+      "sha256": "d14cca710c386fbe7babaae98231bf9a7ed61c7fe58a196462e8d08b76b5d559"
+    },
+    {
+      "path": "scum_bookfirst/phase1/build_scum_print_closeout.py",
+      "size": 11393,
+      "sha256": "16cf309c92179f4becd3a484e6356f042477850babec2d0ca41ad0f1c9bf8b1a"
+    },
+    {
+      "path": "scum_bookfirst/phase1/build_scum_tranche01.py",
+      "size": 26646,
+      "sha256": "62d4a7f485b6c90a976399e8702c027d093ccd48f348ef66655c7a20af4c3fae"
+    },
+    {
+      "path": "scum_bookfirst/phase1/build_scum_tranche02.py",
+      "size": 22822,
+      "sha256": "22beddaa733c059c31c81340815924aee5a957c84524a63b90a2fb0bb08af179"
+    },
+    {
+      "path": "scum_bookfirst/phase1/finish_scum_tranche02_report.py",
+      "size": 9752,
+      "sha256": "a769649700e142627ae2b8515a2c80e3b09bfe251a404f26c5981b98e78ac8bc"
+    },
+    {
+      "path": "scum_bookfirst/phase1/run_all_local_regressions.py",
+      "size": 1863,
+      "sha256": "32f48f257107c6f7e37daac1120f4cf39f9ee9c8d6db33fc9b73cb0093d408b6"
+    },
+    {
+      "path": "scum_bookfirst/phase1/run_all_local_regressions_scum50.py",
+      "size": 2087,
+      "sha256": "8d0a44a58bc8caa382b83781046fb90397ff5aa0e9f066b100b6b6d131e9b65e"
+    },
+    {
+      "path": "scum_bookfirst/phase1/run_all_local_regressions_scum52.py",
+      "size": 1940,
+      "sha256": "5b91f86282b204a42ce04ee7fb94628104c3a49c2add363eafd496382cd5121b"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_25_census_20261209.csv",
+      "size": 2564,
+      "sha256": "ff8ec795535838921fe483871d11a1c602e2861015ea27d88432fb6f296df2a3"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_25_cumulative_offline_qa_results_20261209.txt",
+      "size": 1806,
+      "sha256": "71013399b201a4efa0e1a1f2233f381d1b035b4d9af19521bfb8de9e775c8040"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_25_pdf_visual_receipts_20261209.json",
+      "size": 30511,
+      "sha256": "f572fcec305faca0256ef0959860c0b5380e4bc83f1135cda71dd558b752ef9a"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_25_unresolved_lookup_queue_20261209.json",
+      "size": 27990,
+      "sha256": "bacbae8bdf011d2b9aff480e5429512390c51fc54eefa13d44e9ead9949f8b5f"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_50_census_20261209.csv",
+      "size": 4928,
+      "sha256": "43d9491a0948c9c17eb6d2dbaed6ccbfe82cb1668ccdb6f06a105876028d9a17"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_50_cumulative_offline_qa_results_20261209.txt",
+      "size": 1851,
+      "sha256": "27c083aa7b71e73ace51c7d86e43aa63292584d61d4063e25160e042d288ba18"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_50_pdf_visual_receipts_20261209.json",
+      "size": 66086,
+      "sha256": "57b626692b2812c1f9aace805c7356904e05dff8efaff4b258ef74598716abdd"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_50_unresolved_lookup_queue_20261209.json",
+      "size": 43344,
+      "sha256": "829b0438c0625e8c1357f1edb48fd6ba5f6282cdd85171a21a2e4a564fe99b6b"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_52_census_20261209.csv",
+      "size": 5139,
+      "sha256": "380ae2e00031bfe01a450f573c103eae53bc12eac8827eed7fd5a3e5540300aa"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_52_cumulative_offline_qa_results_20261209.txt",
+      "size": 1181,
+      "sha256": "c53b36f1c6b695ff1ac261b5007b02048180c333a713bdcd0a1c46544d1cb100"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_52_pdf_visual_receipts_20261209.json",
+      "size": 73809,
+      "sha256": "1c52e9c08fe36b391e92d4ac2fcbb9ce279ee4d3da6df0a4785003469603b01b"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_52_population_reconciliation_20261209.json",
+      "size": 714,
+      "sha256": "e8df76b9ef26b07598259d0a5314e112b2265f61b7ba13bc38d332fa2a71499f"
+    },
+    {
+      "path": "scum_bookfirst/phase1/scum_52_unresolved_lookup_queue_20261209.json",
+      "size": 44249,
+      "sha256": "9a1b4d2aed2a2757bf9755531b64cb8fa0c5e49727acaeeda1f6421ddd699728"
+    },
+    {
+      "path": "scum_bookfirst/phase1/test_scum_print_closeout.py",
+      "size": 7667,
+      "sha256": "e301fd47db2a672fb50b932e8fb70054d24e6ab0516f5962917efe37925ab103"
+    },
+    {
+      "path": "scum_bookfirst/phase1/test_scum_tranche01.py",
+      "size": 6923,
+      "sha256": "a24c405743563ecb6e60530481a0b79b4fcddf3897741768cb4f8dd23d774ce2"
+    },
+    {
+      "path": "scum_bookfirst/phase1/test_scum_tranche02.py",
+      "size": 6948,
+      "sha256": "08a55373815a41f8d9874c776ceced2c17de645e82850e772d15f5bbf64810aa"
+    },
+    {
+      "path": "scum_bookfirst/phase1/update_scum_rolling_and_report.py",
+      "size": 8273,
+      "sha256": "f069417ab3104c6a72d14611a37e916e591103a2048775d1c73168278bc84e3e"
+    },
+    {
+      "path": "scum_bookfirst/phase1/write_scum_print_closeout_report.py",
+      "size": 9482,
+      "sha256": "35c0854b976378f998ba89bbad968b03e39161432c746e3536ef74b8e424e48e"
+    },
+    {
+      "path": "threats_bookfirst/phase2/THREATS_48_DEEP_MECHANICS_SOURCE_REVIEW_20261211.md",
+      "size": 8896,
+      "sha256": "51d2a3012c8766cf99f0414b439d62c63318785f7b83687124516341b8a8f2a0"
+    },
+    {
+      "path": "threats_bookfirst/phase2/THREATS_48_DEEP_REVIEW_LEDGER_20261211.json",
+      "size": 244702,
+      "sha256": "8bd93ce4f6e9135473b6375ca2d11ffc5f7ad3f57bd9180aa9f1b1e2701ffdc4"
+    },
+    {
+      "path": "threats_bookfirst/phase2/THREATS_48_HIGH_RISK_PDF_CORRECTIONS_20261211.json",
+      "size": 2084,
+      "sha256": "99e66a3342c39f997611c9dd6f627696b7956f492f98a9c7b790d11265d9eb27"
+    },
+    {
+      "path": "threats_bookfirst/phase2/run_readonly_tests.py",
+      "size": 1934,
+      "sha256": "99f3058aa2b6eabc5759d3348bad9d3ee181cf09f0b5708e7e0cfc83f84773fb"
+    },
+    {
+      "path": "threats_bookfirst/phase2/test_threats48.py",
+      "size": 4537,
+      "sha256": "80ea187caa592a7d865948076f774c76f1eef5fa0ba0bb9246d6b47d36bb2249"
+    },
+    {
+      "path": "threats_bookfirst/phase2/threats_48_census_20261211.csv",
+      "size": 5972,
+      "sha256": "8ddf03f624dbcfacf3ece0e5726a7835ec55e0ef93b83e42cbdc72312ee7ae98"
+    },
+    {
+      "path": "threats_bookfirst/phase2/threats_48_cumulative_qa_20261211.json",
+      "size": 1542,
+      "sha256": "93c57eba59c9e659fc71672ba00deac5ceb08509ecbfa0ca4eda7ae9c3c0d69e"
+    },
+    {
+      "path": "threats_bookfirst/phase2/threats_48_issue_queue_20261211.json",
+      "size": 3725,
+      "sha256": "a07fac1a895eba266d7f1eef0ec393dde3c930e3530d828f28e106a88fc71f0b"
+    },
+    {
+      "path": "threats_bookfirst/phase2/threats_48_receipts_20261211.json",
+      "size": 15882,
+      "sha256": "b4244f029b720f65a47a0d25215913593093cf0b20dd5e30404fbdda5eb92b0c"
+    },
+    {
+      "path": "unknown_regions_bookfirst/phase1/UNKNOWN_REGIONS_PRINT_SOURCE_CLOSEOUT_15_OF_15_20261211.md",
+      "size": 4272,
+      "sha256": "7454516e058676cd9f288356ede006b1dbaa404df0011e8ff504c2f738a3654c"
+    },
+    {
+      "path": "unknown_regions_bookfirst/phase1/unknown_regions_15_census_20261211.csv",
+      "size": 1704,
+      "sha256": "4eae8be941a7eda5332de52f190b08f38e40ac535ab3a379ff149b6382453b07"
+    },
+    {
+      "path": "unknown_regions_bookfirst/phase1/unknown_regions_15_closeout_source_ledger_20261211.json",
+      "size": 369179,
+      "sha256": "2355fe4e98a7cdb0c0c3e5a88625e7458259d77031f03dd1461f0cda2e4145db"
+    },
+    {
+      "path": "unknown_regions_bookfirst/phase1/unknown_regions_15_pdf_visual_receipts_20261211.json",
+      "size": 27409,
+      "sha256": "92c9c1e112c2de48b00d2090121c4442b9825e4870eab8ac9610b6ede42cf265"
+    },
+    {
+      "path": "unknown_regions_bookfirst/phase1/unknown_regions_15_unresolved_lookup_queue_20261211.json",
+      "size": 10460,
+      "sha256": "2d7c45b46df753936223340d98855aa13d8b8b23b8b236c48147eac49ef942fb"
+    },
+    {
+      "path": "write_force23_report_and_handoff.py",
+      "size": 10779,
+      "sha256": "7133cc73d65fba6ed1a3a5e93712bfb5586258811c9a257bd5370e0078a252b1"
+    }
+  ]
+}
