@@ -63,6 +63,13 @@ export function compiledPrerequisiteEntryFor(domain, item) {
  */
 export function compiledLeafToRequirement(leaf, skillKeyOf = (id) => id) {
   switch (leaf?.type) {
+    // EXT-6: nested groups. Any unmappable member makes the whole group null so the caller fails closed (never a partial group).
+    case 'all':
+    case 'any': {
+      const members = Array.isArray(leaf.conditions) ? leaf.conditions.map((c) => compiledLeafToRequirement(c, skillKeyOf)) : [];
+      if (members.length === 0 || members.some((m) => m === null)) return null;
+      return { type: leaf.type, conditions: members };
+    }
     case 'skillTrained': { const key = skillKeyOf(leaf.skill); return key ? { type: 'skill', key, name: key, trained: true } : null; }
     case 'attribute': return { type: 'ability', ability: leaf.ability, min: leaf.min };
     case 'bab': return { type: 'bab', min: leaf.min };

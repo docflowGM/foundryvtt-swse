@@ -20,7 +20,8 @@ export const SCHEMA = 'swse.canonical-prerequisite-index.v1';
 const FEAT_PACK = 'foundryvtt-swse.feats';
 const TALENT_PACK = 'foundryvtt-swse.talents';
 // Grammar supported by production data today (PRQ.0A). New types must be added deliberately, with an evaluator handler, before they can compile.
-const GROUP_TYPES = new Set(['all']);
+// EXT-6: `any` (OR) joins `all` (AND); a group's conditions may themselves be groups (nesting). Evaluator handlers: `all`/`any` in prerequisite-evaluator.js.
+const GROUP_TYPES = new Set(['all', 'any']);
 const LEAF_TYPES = new Set(['skillTrained', 'attribute', 'bab', 'species', 'feat', 'talent']);
 const NONE = (s) => ['', 'none', '—', '-', 'n/a'].includes(String(s ?? '').trim().toLowerCase());
 const load = (p) => fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -44,22 +45,33 @@ export function buildIndex({ feats = load('packs/feats.db'), talents = load('pac
     const entry = { domain, name: rec.name, recordId: rec._id, text: typeof text === 'string' ? text : null, structure: null, state: null, reasons: [] };
     if (st && typeof st === 'object') {
       if (!GROUP_TYPES.has(st.type)) errors.push(`${uuid} (${rec.name}): unsupported group type "${st.type}"`);
-      const leaves = [];
-      for (const c of Array.isArray(st.conditions) ? st.conditions : []) {
-        if (!c || !LEAF_TYPES.has(c.type)) { errors.push(`${uuid} (${rec.name}): unsupported condition type "${c?.type}"`); continue; }
-        const leaf = { ...c, provenance: { source: st._source ?? null } };
-        if (c.type === 'feat' || c.type === 'talent') {
-          const ref = parseUuid(c.uuid);
-          if (!ref) { entry.reasons.push(`${c.type} condition without a canonical UUID (${c.name ?? '?'})`); }
-          else {
-            const expectPack = c.type === 'talent' ? TALENT_PACK : FEAT_PACK;
-            const ids = c.type === 'talent' ? talentIds : featIds;
-            if (ref.pack !== expectPack) entry.reasons.push(`${c.type} condition points at pack ${ref.pack}`);
-            else if (!ids.has(ref.id)) entry.reasons.push(`${c.type} condition targets a missing record (${c.uuid})`);
+      const compileConditions = (conds, group, depth) => {
+        const out = [];
+        for (const c of Array.isArray(conds) ? conds : []) {
+          if (c && GROUP_TYPES.has(c.type) && depth < 8) {
+            // Nested group: provenance is carried by the root structure only; an empty nested group is never satisfiable (fail closed).
+            const inner = compileConditions(c.conditions, c, depth + 1);
+            if (inner.length === 0) entry.reasons.push(`nested ${c.type} group has no conditions`);
+            out.push({ type: c.type, conditions: inner });
+            continue;
           }
+          if (!c || !LEAF_TYPES.has(c.type)) { errors.push(`${uuid} (${rec.name}): unsupported condition type "${c?.type}"`); continue; }
+          const leaf = { ...c, provenance: { source: st._source ?? null } };
+          if (c.type === 'feat' || c.type === 'talent') {
+            const ref = parseUuid(c.uuid);
+            if (!ref) { entry.reasons.push(`${c.type} condition without a canonical UUID (${c.name ?? '?'})`); }
+            else {
+              const expectPack = c.type === 'talent' ? TALENT_PACK : FEAT_PACK;
+              const ids = c.type === 'talent' ? talentIds : featIds;
+              if (ref.pack !== expectPack) entry.reasons.push(`${c.type} condition points at pack ${ref.pack}`);
+              else if (!ids.has(ref.id)) entry.reasons.push(`${c.type} condition targets a missing record (${c.uuid})`);
+            }
+          }
+          out.push(leaf);
         }
-        leaves.push(leaf);
-      }
+        return out;
+      };
+      const leaves = compileConditions(st.conditions, st, 0);
       if (leaves.length === 0) entry.reasons.push('structure has no conditions');
       entry.structure = { type: st.type, conditions: leaves, provenance: { source: st._source ?? null } };
       entry.state = entry.reasons.length ? 'PARTIALLY_COMPILED' : 'COMPILED';
