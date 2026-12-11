@@ -8,7 +8,7 @@
  *    moves +1 step on the condition track."
  *
  * Authorities reused, nothing new: Skill Engine V2 (`rollSkillCheck`), ActionEconomyConsumption (full-round debit with rollback),
- * ActorEngine.applyConditionShift (+1 step = shift -1). Declared context: adjacency is declared by the player/GM (no canvas required).
+ * ActorEngine.applyConditionShift (+1 step = shift -1). Adjacency is table-resolved (owner decision 2026-12-11): the player/GM is responsible for it; the adapter does not check it.
  * Not invented here: equipment/access, persistent-condition and usage-limit rules. A shift is delegated to the Condition Track rules.
  * Target legality reuses the project's existing Treat Injury exclusion (no droids or vehicles; see GMCombatRecoveryService.performTreatInjury).
  */
@@ -46,7 +46,8 @@ async function post(actor, title, body, flags = {}) {
 }
 
 export class TreatInjuryTalentActions {
-  /** Dull the Pain: full-round, DC 15 Treat Injury on a declared adjacent living creature; success moves it +1 step. */
+  /** Dull the Pain: full-round, DC 15 Treat Injury on a declared adjacent living creature; success moves it +1 step. Adjacency is
+   * the player's and GM's responsibility (owner decision 2026-12-11: table-resolved; the adapter does not check it). */
   static async dullThePain(actor, target, options = {}) {
     if (!hasTalent(actor, 'Dull the Pain')) return { success: false, reason: 'no-talent' };
     const illegal = legality(target);
@@ -73,6 +74,11 @@ export class TreatInjuryTalentActions {
     }
     try {
       const shifted = await ActorEngine.applyConditionShift(target, -1, 'Dull the Pain');
+      if (!shifted || !(Number(shifted.applied) < 0)) {
+        // The Condition Track rules refused the step (for example a persistent condition): never report a movement that did not happen.
+        await post(actor, 'Dull the Pain', `<p>The check succeeded but <strong>${esc(target.name)}</strong> did not move along the Condition Track (the Condition Track rules applied no change). The action is spent.</p>`);
+        return { success: false, reason: 'no-condition-change', total, shifted };
+      }
       await post(actor, 'Dull the Pain', `<p>${esc(actor.name)} succeeds on DC 15 Treat Injury; <strong>${esc(target.name)}</strong> moves +1 step along the Condition Track (now step ${shifted?.newCondition ?? '?'}).</p>`, { targetActorId: target.id });
       return { success: true, total, shifted };
     } catch (err) {

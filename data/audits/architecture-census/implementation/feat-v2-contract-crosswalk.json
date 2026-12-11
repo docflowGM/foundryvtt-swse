@@ -6,9 +6,9 @@
   "summary": {
     "effects": 475,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 181,
+      "CONTRACT_EXTENSION_REQUIRED": 180,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 189,
+      "ALIGNED": 190,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -5005,15 +5005,12 @@
       "carrier": "passiveStateRules",
       "type": "DEFENSE_BONUS_AGAINST_POISON",
       "contract": "passiveStateRules carrier (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "target",
-        "value"
-      ],
+      "consumerFunction": "_poisonResistance",
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "3f76464c43c73f84:rules:ATTACK_OPTION:powerAttack",

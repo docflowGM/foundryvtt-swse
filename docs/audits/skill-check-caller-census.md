@@ -60,7 +60,7 @@ Rows marked (reviewed) were read by hand; the note is in the JSON.
 | CANDIDATE | FORCE_POWER_CHECK | force-executor | rollCoreSkillDomain | `scripts/engine/force/force-executor.js:285` | `_executeForcePowerBase` | reachable |
 | CANDIDATE | FORCE_POWER_CHECK | force-executor | rollCoreSkillDomain | `scripts/engine/force/force-power-maintenance.js:80` | `rollUseTheForce` | reachable |
 | CANDIDATE | NOT_SKILL_COMBAT | poison | independentD20 | `scripts/engine/poison/poison-engine.js:169` | `resolvePoisonAttack` | reachable |
-| CANDIDATE | SKILL_CHECK_CANONICAL | poison | canonicalEntry | `scripts/engine/poison/poison-engine.js:786` | `_rollSkillCheck` | reachable |
+| CANDIDATE | SKILL_CHECK_CANONICAL | poison | canonicalEntry | `scripts/engine/poison/poison-engine.js:808` | `_rollSkillCheck` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/force-adept-talent-actions.js:112` | `rollTalentSkill` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/guardian-spirit-actions.js:230` | `crucialAdviceReroll` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | talent-actions | canonicalEntry | `scripts/engine/talent/jedi-prestige-talent-actions.js:149` | `rerollSkillKeepBetter` | reachable |

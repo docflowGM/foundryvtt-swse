@@ -8916,6 +8916,10 @@
             "target": "defense.fortitude",
             "value": 5,
             "description": "+5 Fortitude Defense against Poison."
+          },
+          {
+            "type": "HALF_DAMAGE_FROM_POISON",
+            "description": "If the Poison attack succeeds, take only half damage."
           }
         ]
       },

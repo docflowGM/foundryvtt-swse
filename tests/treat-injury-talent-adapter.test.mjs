@@ -23,25 +23,36 @@ const mk = (id, ct, talents = [], extra = {}) => ({ id, name: id, type: 'charact
 const reset = () => { shifts.length = 0; spent.length = 0; rolled.length = 0; permit = true; failShift = false; rollResult = { total: 17 }; };
 
 // Dull the Pain: full-round, Treat Injury DC 15, +1 step on success
-reset(); let r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3));
+reset(); let r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3), {});
 assert.equal(r.success, true); assert.deepEqual(spent[0], ['full-round', 'Dull the Pain']); assert.deepEqual(rolled[0], ['treatInjury', 15, 'dull-the-pain']); assert.deepEqual(shifts[0], ['p', -1, 'Dull the Pain']);
 // failure: action stays spent, no shift
-reset(); rollResult = { total: 14 }; r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3));
+reset(); rollResult = { total: 14 }; r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3), {});
 assert.equal(r.reason, 'check-failed'); assert.equal(shifts.length, 0); assert.ok(!spent.some((s) => s[0] === 'rollback'), 'a made check keeps the action spent');
 // cancelled roll: action returned
-reset(); rollResult = null; r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3));
+reset(); rollResult = null; r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3), {});
 assert.equal(r.reason, 'roll-cancelled'); assert.deepEqual(spent.at(-1), ['rollback']);
 // no talent, no target, droid, vehicle, no permission, already at top, no action: nothing spent or rolled
-reset(); assert.equal((await T.dullThePain(mk('h', 0), mk('p', 3))).reason, 'no-talent');
-assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), null)).reason, 'illegal-target');
-assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('d', 3, [], { type: 'droid' }))).reason, 'illegal-target');
-assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('v', 3, [], { type: 'vehicle' }))).reason, 'illegal-target');
-assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('x', 3, [], { canUserModify: () => false }))).reason, 'illegal-target');
-assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('top', 0))).reason, 'nothing-to-restore');
+reset(); assert.equal((await T.dullThePain(mk('h', 0), mk('p', 3), {})).reason, 'no-talent');
+assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), null, {})).reason, 'illegal-target');
+assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('d', 3, [], { type: 'droid' }), {})).reason, 'illegal-target');
+assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('v', 3, [], { type: 'vehicle' }), {})).reason, 'illegal-target');
+assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('x', 3, [], { canUserModify: () => false }), {})).reason, 'illegal-target');
+assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('top', 0), {})).reason, 'nothing-to-restore');
 assert.deepEqual([spent.length, rolled.length, shifts.length], [0, 0, 0]);
-permit = false; assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3))).reason, 'insufficient-action'); assert.equal(rolled.length, 0, 'no check without the action');
+permit = false; assert.equal((await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3), {})).reason, 'insufficient-action'); assert.equal(rolled.length, 0, 'no check without the action');
 // update failure after a successful check is reported, not silent
-reset(); failShift = true; r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3)); assert.equal(r.reason, 'update-failed');
+reset(); failShift = true; r = await T.dullThePain(mk('h', 0, ['Dull the Pain']), mk('p', 3), {}); assert.equal(r.reason, 'update-failed');
+
+reset(); const H = () => mk('h', 0, ['Dull the Pain']);
+// the real Skill Engine returns a Roll (a total, no success flag): the DC comparison is the adapter's
+reset(); class FakeRoll { constructor(t) { this._t = t; } get total() { return this._t; } }
+rollResult = new FakeRoll(15); assert.equal((await T.dullThePain(H(), mk('p', 3), {})).success, true, 'total 15 meets DC 15');
+reset(); rollResult = new FakeRoll(14); assert.equal((await T.dullThePain(H(), mk('p', 3), {})).reason, 'check-failed');
+// Condition Track rules refuse the step (applied 0): not reported as a movement
+reset(); const real = ActorEngine.applyConditionShift; ActorEngine.applyConditionShift = async () => ({ applied: 0, newCondition: 3 });
+r = await T.dullThePain(H(), mk('p', 3), {}); assert.equal(r.success, false); assert.equal(r.reason, 'no-condition-change');
+ActorEngine.applyConditionShift = real;
+reset(); failShift = true; r = await T.dullThePain(H(), mk('p', 3), {}); assert.equal(r.success, false); assert.equal(r.reason, 'update-failed'); failShift = false;
 
 // Battlefield Remedy rider: only with the talent, +1 step, no extra check or action
 reset(); assert.equal(await T.afterFirstAidSuccess(mk('m', 0), mk('p', 2)), null);

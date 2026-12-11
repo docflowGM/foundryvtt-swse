@@ -293,8 +293,8 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | DATA_MIGRATION_REQUIRED | 4 |
 | ENGINE_CONTRACT_GAP | 55 |
 | RULES_DECISION_REQUIRED | 30 |
-| AUTOMATABLE_NOT_IMPLEMENTED | 5 |
-| FOUNDRY_TEST_REQUIRED | 2 |
+| AUTOMATABLE_NOT_IMPLEMENTED | 4 |
+| FOUNDRY_TEST_REQUIRED | 3 |
 | MANUAL_RESOLUTION | 45 |
 | UNREVIEWED | 117 |
 
@@ -306,8 +306,8 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | DATA_MIGRATION_REQUIRED | 11 |
 | ENGINE_CONTRACT_GAP | 85 |
 | RULES_DECISION_REQUIRED | 37 |
-| AUTOMATABLE_NOT_IMPLEMENTED | 5 |
-| FOUNDRY_TEST_REQUIRED | 5 |
+| AUTOMATABLE_NOT_IMPLEMENTED | 4 |
+| FOUNDRY_TEST_REQUIRED | 6 |
 | MANUAL_RESOLUTION | 71 |
 | UNREVIEWED | 157 |
 
@@ -466,7 +466,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Pistoleer | PARTIALLY_CERTIFIED | attack-option | rules:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP; rules:ATTACK_OPTION:pistoleerHoldOut=PARTIALLY_CERTIFIED; hook:WEAPON_PROPERTY_OVERRIDE:-=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B. FOUNDRY_TEST: live roll with the middleware. |
 | Pitiless Warrior | ENGINE_CONTRACT_GAP | bonus-hit-points | resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO=ENGINE_CONTRACT_GAP | ECG-033 |  | WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033). |
 | Point-Blank Shot | PARTIALLY_CERTIFIED | conditional-attack-damage-modifier | modifiers:attack.bonus=ENGINE_CONTRACT_GAP; modifiers:damage.ranged=CORRECTED_AND_TESTED | ECG-002 |  | general workstream: ECG-002 |
-| Poison Resistance | AUTOMATABLE_NOT_IMPLEMENTED | conditional-defense | passiveStateRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | poison authority: read the holder bonus and halve damage. |
+| Poison Resistance | FOUNDRY_TEST_REQUIRED | conditional-defense | passiveStateRules=FOUNDRY_TEST_REQUIRED |  |  | live Foundry acceptance of the poison attack flow; AUD-RQ-FEA-017 only if the owner wants Condition Track movement reduced too. |
 | Power Attack | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:powerAttack=ENGINE_CONTRACT_GAP | ECG-001 |  | general workstream: ECG-001 |
 | Power Blast | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:powerBlast=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Powerful Charge | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:powerfulCharge=CERTIFIED_OFFLINE |  |  |  |
@@ -561,16 +561,16 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 475 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 233 are named by any test).
+Engine-contract evidence: 475 effect entries; 207 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 178 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 234 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 121, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 122, schema static fail 224 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 225 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 227 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
-| INACTIVE_NO_READER | 30 |
+| INACTIVE_NO_READER | 28 |
 | MANUAL_ADJUDICATED | 7 |
 | PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
@@ -587,8 +587,8 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 
 | Proposed disposition | Feats |
 | --- | ---: |
-| IMPLEMENT | 67 |
-| KEEP | 225 |
+| IMPLEMENT | 65 |
+| KEEP | 227 |
 | MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
@@ -874,7 +874,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Pistoleer | Galaxy at War 25 | Proficient with weapon used. | MERGE | DUPLICATED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers) | addProperty / removeProperty / excludesWeaponText | Pistoleer.normalization | DIVERGES_NPC_STATBLOCK | registered hook appends a rule that duplicates a pack rule key (WEAPON_PROPERTY_OVERRIDE::); one authority must carry it |
 | Pitiless Warrior | Rebellion Era 34 | Trandoshan species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Point-Blank Shot | Core 87 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | modifiers | ModifierEngine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Poison Resistance | Knights of the Old Republic 34 | Constitution 13. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | target,value | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven) |
+| Poison Resistance | Knights of the Old Republic 34 | Constitution 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Power Attack | Core 87 | Strength 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Power Blast | Knights of the Old Republic 34 | SOURCE CONFLICT: table lists Dexterity 13; detailed feat text has no prerequisite paragraph. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Powerful Charge | Core 87 | Medium or larger size, base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
@@ -969,7 +969,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Trip | Core 88 | Base attack bonus +1. | MERGE | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | rules | rule type GRAPPLE_RIDER (owner = its literal consumers) | trigger,effect,endsGrapple | GrappleFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Triple Attack | Core 89 | Base attack bonus +11, Double Attack (chosen weapon), proficient with chosen weapon. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | combatActions, combatActionCardSource, combatActionCardNotes | combatActionCardNotes carrier (owner = its literal consumers); combatActionCardSource carrier (owner = its literal consumers); combatActions carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: combatActionCardSource, combatActionCardNotes (static scan; generic dispatch unproven) |
 | Triple Crit | Core 89 | Proficient with chosen weapon, base attack bonus +8. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | rule type WEAPON_CRITICAL_MULTIPLIER_MIN (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Tumble Defense | Knights of the Old Republic 35 | SOURCE CONFLICT: detailed prerequisite is proficient with melee weapon used; table also lists Dexterity 13. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | value | DefenseAvoidanceFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven) |
+| Tumble Defense | Knights of the Old Republic 35 | SOURCE CONFLICT: detailed prerequisite is proficient with melee weapon used; table also lists Dexterity 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | value | DefenseAvoidanceFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Turn and Burn | Scavenger's Guide to Droids 25 | Droid, equipped with hovering, flying, wheeled, or tracked locomotion, Dexterity 13. | MERGE | HOOK_DEPENDENT | UNVERIFIED | actionRules | combat action eligibility / reaction engine; rule type WITHDRAW_ACTION_RIDER (owner = its literal consumers) | normalThreatenedSquaresWithoutOpportunity,normalMovementLimit / clearThreatenedSquares,movement | DroidCombatFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/droid-combat-action-adapter.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Unhindered Approach | Galaxy at War 30 | Trained in Jump. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,extraSquares,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Unified Squadron | Galaxy at War 30 | Trained in Pilot. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,application,requiresAlliedVehiclePilotHasFeat,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
