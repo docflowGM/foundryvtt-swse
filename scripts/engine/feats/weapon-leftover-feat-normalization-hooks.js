@@ -102,7 +102,7 @@ function returningBugRules() {
       type: 'return-thrown-weapon-to-hand',
       sourceName: 'Returning Bug',
       weaponFamilies: ['razor-bug', 'thud-bug'],
-      manualResolution: false
+      manualResolution: true
     }],
     source: 'Returning Bug',
     label: 'Returning Bug: missed razor bug or thud bug returns to hand'

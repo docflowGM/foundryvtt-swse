@@ -855,12 +855,12 @@ export const TALENT_EFFECTS = {
 
   'Skirmisher': {
     effects: [],
-    description: "Runtime movement/target-context damage. Do not create a persistent damage effect."
+    description: "Printed (Core p.46): +1 bonus on attack rolls after moving at least 2 squares and ending in a different square, until the start of your next turn. Movement-context ATTACK bonus (not damage); not automated, no persistent effect."
   },
 
   'Improved Skirmisher': {
     effects: [],
-    description: "Runtime movement/target-context damage. Do not create a persistent damage effect."
+    description: "Printed (Scum and Villainy p.15): +1 bonus to all defenses after moving at least 2 squares and ending in a different square, until the start of your next turn. Movement-context DEFENSE bonus (not damage); not automated, no persistent effect."
   },
 
   'Lucky Shot': {

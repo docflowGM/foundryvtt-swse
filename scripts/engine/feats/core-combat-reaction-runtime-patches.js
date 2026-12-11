@@ -223,10 +223,18 @@ async function postCleaveAvailableMessage({ attacker, target, context = {} }) {
     } });
 }
 
+// The Cleave drop window emits this card when Cleave becomes AVAILABLE (trigger targetDroppedToZero), before the player has chosen to use it.
+// The printed trigger is "immediately after you use the Cleave Feat" (Unknown Regions p.24), so the card must not say Cleave was used then.
+function frighteningCleaveLead(actorName, context = {}) {
+  return context?.trigger === 'targetDroppedToZero'
+    ? `<strong>${actorName}</strong> may use Cleave. If Cleave is used, then immediately after:`
+    : `<strong>${actorName}</strong> used Cleave.`;
+}
+
 async function postFrighteningCleaveMessage({ actor, context = {} }) {
   if (!actor || !CoreCombatReactionFeatActions.hasFrighteningCleave(actor)) return null;
   const actorName = actor.name ?? 'Actor';
-  return SWSEChat.postHTML({ speaker: ChatMessage.getSpeaker?.({ actor }) ?? { alias: actorName }, content: `<div class="swse-chat-card swse-frightening-cleave-prompt"><h3>Frightening Cleave</h3><p><strong>${actorName}</strong> used Cleave. Each enemy within 6 squares and line of sight takes a stacking -1 mind-affecting penalty to Reflex Defense, attack rolls, and skill checks against ${actorName} until the end of the encounter, to a maximum penalty of -5.</p><p><em>Apply to visible eligible enemies, or use the emitted <code>swse.frighteningCleaveAvailable</code> event for automation.</em></p></div>`, flags: {
+  return SWSEChat.postHTML({ speaker: ChatMessage.getSpeaker?.({ actor }) ?? { alias: actorName }, content: `<div class="swse-chat-card swse-frightening-cleave-prompt"><h3>Frightening Cleave</h3><p>${frighteningCleaveLead(actorName, context)} Each enemy within 6 squares and line of sight takes a stacking -1 mind-affecting penalty to Reflex Defense, attack rolls, and skill checks against ${actorName} until the end of the encounter, to a maximum penalty of -5.</p><p><em>Nothing has been applied automatically: the player/GM applies the penalty at the table to the eligible enemies (positioning and line of sight are table-adjudicated).</em></p></div>`, flags: {
       'foundryvtt-swse': {
         frighteningCleavePrompt: true,
         actorId: actor.id ?? actor._id ?? null,
