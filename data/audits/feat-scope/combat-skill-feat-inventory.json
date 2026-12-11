@@ -16,8 +16,8 @@
     "both": 44,
     "byClassification": {
       "PENDING_REVIEW": 88,
-      "MISSING": 27,
-      "NEEDS_CORRECTION": 38,
+      "MISSING": 23,
+      "NEEDS_CORRECTION": 42,
       "PARTIAL": 67,
       "BLOCKED": 30,
       "VERIFIED": 35,
@@ -25,8 +25,8 @@
     },
     "combatByClassification": {
       "PENDING_REVIEW": 69,
-      "MISSING": 27,
-      "NEEDS_CORRECTION": 38,
+      "MISSING": 23,
+      "NEEDS_CORRECTION": 42,
       "PARTIAL": 46,
       "BLOCKED": 26,
       "VERIFIED": 24,
@@ -34,9 +34,9 @@
     },
     "skillByClassification": {
       "PENDING_REVIEW": 36,
-      "MISSING": 2,
+      "MISSING": 1,
       "PARTIAL": 27,
-      "NEEDS_CORRECTION": 4,
+      "NEEDS_CORRECTION": 5,
       "ADVISORY": 21,
       "BLOCKED": 8,
       "VERIFIED": 12
@@ -4784,6 +4784,7 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/engine/combat/dodge-designation.js",
         "scripts/engine/effects/effect-intent-engine.js",
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js",
@@ -5064,6 +5065,8 @@
         "scripts/actors/derived/skill-focus-identity.js",
         "scripts/actors/npc/npc-profile-builder.js",
         "getActorFeatItems",
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js",
         "scripts/apps/choices/feat-choice-dialog.js",
         "scripts/apps/progression-framework/steps/feat-step.js",
         "scripts/apps/progression-framework/steps/talent-step.js",
@@ -12015,7 +12018,10 @@
         "If you end your turn at least 3 squares from where you started, gain +1 dodge Reflex Defense until the start of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
@@ -12023,10 +12029,10 @@
         "liveHookModules": [
           "DefenseAvoidanceFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -13310,7 +13316,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "live Foundry acceptance of the poison attack flow; AUD-RQ-FEA-017 only if the owner wants Condition Track movement reduced too."
+      "nextAction": "live Foundry acceptance of the poison attack flow; AUD-RQ-FEA-019 only if the owner wants Condition Track movement reduced too."
     },
     {
       "canonicalId": "3f76464c43c73f84",
@@ -14934,16 +14940,19 @@
         "If you make no attacks until your next turn, gain +5 morale Will Defense until the start of that turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -16602,7 +16611,9 @@
         "You still provoke an AoO if more than 1 square is needed to escape a threatened area."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/combat/dodge-designation.js"
+      ],
       "implementation": {
         "packCarriers": [
           "dodgeRules",
@@ -19072,7 +19083,9 @@
       "runtimeOwners": [
         "scripts/engine/feats/force-point-feat-actions.js",
         "scripts/engine/feats/force-point-feat-rules.js",
-        "scripts/engine/force/force-power-maintenance.js"
+        "scripts/engine/force/force-power-maintenance.js",
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
       ],
       "implementation": {
         "packCarriers": [
@@ -19081,7 +19094,7 @@
         "liveHookModules": [
           "ForcePointFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [
         "tests/feat-unstoppable-force-defense.test.mjs"
@@ -19199,16 +19212,19 @@
         "Gain +5 insight to Will Defense against Deception and Persuasion checks."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
@@ -19627,7 +19643,10 @@
         "When you Fight Defensively, gain +2 competence to Fortitude Defense and Will Defense until the beginning of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
           "conditionalDefenseBonuses"
@@ -19635,10 +19654,10 @@
         "liveHookModules": [
           "DefenseAvoidanceFeatNormalization.normalize"
         ],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "NEEDS_CORRECTION",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",

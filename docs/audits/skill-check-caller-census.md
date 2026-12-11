@@ -54,7 +54,7 @@ Rows marked (reviewed) were read by hand; the note is in the JSON.
 | CANDIDATE | SKILL_CHECK_CANONICAL | combat | canonicalEntry | `scripts/engine/combat/reactions/reaction-registry.js:971` | `swseResolvePrimitiveBlock` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | combat | canonicalEntry | `scripts/engine/combat/reactions/reaction-registry.js:1037` | `block` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | combat | canonicalEntry | `scripts/engine/combat/reactions/reaction-registry.js:1064` | `deflect` | reachable |
-| CANDIDATE | SKILL_CHECK_CANONICAL | combat | canonicalEntry | `scripts/engine/combat/sith-lord-temptation-service.js:107` | `sameTurn` | reachable |
+| CANDIDATE | SKILL_CHECK_CANONICAL | combat | canonicalEntry | `scripts/engine/combat/sith-lord-temptation-service.js:112` | `sameTurn` | reachable |
 | CANDIDATE | SKILL_TOTAL_READ | vehicles | rawSkillTotalRead | `scripts/engine/combat/vehicles/utils/vehicle-calculations.js:75` | `computeVehicleReflexDefense` | reachable |
 | CANDIDATE | SKILL_CHECK_CANONICAL | customization-workbench | canonicalEntry | `scripts/engine/customization/modification-v2-runtime/modification-install-service.js:259` | `defaultRollMechanics` | reachable |
 | CANDIDATE | FORCE_POWER_CHECK | force-executor | rollCoreSkillDomain | `scripts/engine/force/force-executor.js:285` | `_executeForcePowerBase` | reachable |

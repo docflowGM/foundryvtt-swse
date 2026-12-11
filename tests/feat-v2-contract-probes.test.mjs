@@ -22,7 +22,7 @@ assert.ok(!comp.bonus.components['Scoped Feat'], 'scoped fallback silent for the
 const { PassiveAdapter } = await import('/systems/foundryvtt-swse/scripts/engine/abilities/passive/passive-adapter.js');
 const { ModifierEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/modifiers/ModifierEngine.js');
 const reg = (name) => { const a = P.makeActor({ feats: [P.packFeat(name)] }); a._passiveModifiers = {}; PassiveAdapter.register(a, a.items[0]); return ModifierEngine._getPassiveModifiers(a).map((m) => `${m.target}:${m.type}:${m.value}`); };
-assert.deepEqual(reg('Dodge'), ['defense.reflex:untyped:1']);
+assert.deepEqual(reg('Dodge'), ['defense.reflex:dodge:1']);
 // M1C: Martial Arts I-III ship as PASSIVE/STATE so DefenseCalculator's dodge-aware state reader owns the bonus (flat-footed strips it);
 // nothing is registered into the generic ModifierEngine passive pool, so the dodge is applied exactly once.
 for (const n of ['Martial Arts I', 'Martial Arts II', 'Martial Arts III']) assert.deepEqual(reg(n), []);

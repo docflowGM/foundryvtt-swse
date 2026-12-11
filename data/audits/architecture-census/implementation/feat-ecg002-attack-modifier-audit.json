@@ -111,7 +111,9 @@
    "enabled": false,
    "class": "SKIPPED_DISABLED",
    "reason": "enabled:false — modifierAppliesToWeaponRoll returns false; no change under ECG-002",
-   "runtimeHandlers": []
+   "runtimeHandlers": [
+    "scripts/engine/combat/dodge-designation.js"
+   ]
   },
   {
    "feat": "Flurry",

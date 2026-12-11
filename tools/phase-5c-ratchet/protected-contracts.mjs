@@ -158,7 +158,7 @@ export function compareToManifest(manifest, currentFiles /* Map<path, Buffer|str
     if (h !== baseHash && !excused(p, h)) violations.push({ kind: 'PROTECTED_FILE_MODIFIED', path: p, baseline: baseHash, current: h });
   }
   for (const [p, content] of currentFiles) {
-    if (isProtectedPath(p) && !(p in manifest.protectedFiles) && !excused(p, sha256(content))) violations.push({ kind: 'PROTECTED_FILE_ADDED', path: p });
+    if (isProtectedPath(p) && !(p in manifest.protectedFiles) && !(excused(p, sha256(content)) && exceptions.get(p).added === true)) violations.push({ kind: 'PROTECTED_FILE_ADDED', path: p });
   }
   const scripts = [...currentFiles].filter(([p]) => p.startsWith('scripts/') && p.endsWith('.js')).map(([p, c]) => [p, c.toString('utf8')]);
   const { registrations, patches } = scanSources(scripts);

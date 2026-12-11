@@ -53,6 +53,9 @@ import { GrappleStateEngine } from "/systems/foundryvtt-swse/scripts/engine/comb
 import { SchemaAdapters } from "/systems/foundryvtt-swse/scripts/utils/schema-adapters.js";
 import { sceneCommandCoverBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-command-cover.js";
 import { observedAttackBonus, observedReflexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js";
+import { isDesignatedDodgeOpponent } from "/systems/foundryvtt-swse/scripts/engine/combat/dodge-designation.js";
+import { isTargetDeniedDexBonus } from "/systems/foundryvtt-swse/scripts/engine/combat/weapon-target-gate-classifiers.js";
+import { DefenseCalculator } from "/systems/foundryvtt-swse/scripts/actors/derived/defense-calculator.js";
 import { isSuppressCoverContext } from "/systems/foundryvtt-swse/scripts/combat/combat-status.js";
 import { normalizeRangeBand } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/canonical-range.js";
 import { SIZE_RANK } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/condition-policy.js";
@@ -681,6 +684,25 @@ function getTargetDefenseValue(actor, key) {
   return Number.isFinite(number) ? number : null;
 }
 
+/**
+ * ECG-025 part C: Reflex bonuses that exist only against THIS attack -- Dodge against a designated opponent, Mobility against an attack of
+ * opportunity provoked by movement. Declared facts arrive on the attack options (attackerActor, attackOfOpportunity, movementProvoked,
+ * deniedDexBonus); the designation is the defender's own record. The defender's stored Reflex is never changed, and with no attacker or no
+ * declared provocation the predicates fail closed (0).
+ */
+function contextualReflexBonus(target, options = {}) {
+  if (!target) return 0;
+  const attacker = options.attackerActor ?? null;
+  const ctx = options.targetContext ?? {};
+  return DefenseCalculator.getContextualReflexBonus(target, {
+    attacker, attackerId: attacker?.id ?? null,
+    attackOfOpportunity: options.attackOfOpportunity === true,
+    movementProvoked: options.movementProvoked === true,
+    designatedDodgeTarget: isDesignatedDodgeOpponent(target, attacker),
+    deniedDexBonus: isTargetDeniedDexBonus({ ...options, ...ctx, target })
+  });
+}
+
 export function getTargetReflex(actor = null, options = {}) {
   return getTargetDefense(actor, 'reflex', options);
 }
@@ -696,7 +718,7 @@ export function getTargetDefense(actor = null, defenseType = 'reflex', options =
   // alter or cache the actor's permanent derived Reflex Defense.
   const commandCover = sceneCommandCoverBonus(actor, { tokenId: options.tokenId ?? null });
   const otherCover = Math.max(0, Number(options.existingCoverBonus) || 0);
-  return base + Math.max(commandCover, otherCover) + observedReflexBonus(actor, options.attackerActor ?? null); // cover does not stack
+  return base + Math.max(commandCover, otherCover) + observedReflexBonus(actor, options.attackerActor ?? null) + contextualReflexBonus(actor, options); // cover does not stack
 }
 
 export function resolveTargetContext(options = {}, fallbackTarget = null) {
@@ -732,7 +754,8 @@ export function resolveTargetContext(options = {}, fallbackTarget = null) {
   const passive = defenseType === 'reflex' ? (Number(options.passiveDefenseAdjustment ?? 0) || 0) : 0;
   // Familiar Foe: Reflex against attacks made BY the observed opponent only (the attacker is named by the caller, never inferred).
   const observed = defenseType === 'reflex' ? observedReflexBonus(target, options.attackerActor ?? null) : 0;
-  const adjustment = (Number(ctx?.defenseAdjustment ?? 0) || 0) + passive + coverBonus + observed;
+  const contextual = defenseType === 'reflex' ? contextualReflexBonus(target, options) : 0;
+  const adjustment = (Number(ctx?.defenseAdjustment ?? 0) || 0) + passive + coverBonus + observed + contextual;
   const defenseValue = Number.isFinite(base) ? base + adjustment : base;
   return { target, targetName: target?.name ?? '', defenseType, defenseValue,
     mode: target ? 'token' : 'none', adjustment, coverBonus, commandCoverBonus: commandCover };

@@ -12146,7 +12146,7 @@
           }
         ],
         "combatActionCardSource": "phase-t13-ability-combat-action-cards",
-        "combatActionCardNotes": "The Full Attack planner (scripts/combat/multi-attack.js) adds the extra attack and the -5 penalty for the chosen weapon group."
+        "combatActionCardNotes": "Action card only; execution remains manual until multi-attack sequencing is automated."
       },
       "choiceMeta": {
         "resolution": "immediate",
@@ -14996,7 +14996,7 @@
         "modifiers": [
           {
             "target": "defense.reflex",
-            "type": "untyped",
+            "type": "dodge",
             "value": 1,
             "enabled": true,
             "priority": 500,
@@ -21590,7 +21590,8 @@
             "requiresContextFlags": [
               "fightingDefensively"
             ],
-            "description": "When fighting defensively, gain +2 morale Will Defense."
+            "duration": "untilStartOfNextTurn",
+            "description": "When fighting defensively, gain +2 morale Will Defense (duration: owner ruling ECG-025A-001, the lifecycle of the Fight Defensively action)."
           },
           {
             "type": "CONDITIONAL_DEFENSE_BONUS",
@@ -55332,7 +55333,7 @@
         "modifiers": [
           {
             "target": "defense.reflex",
-            "type": "untyped",
+            "type": "dodge",
             "value": 5,
             "enabled": true,
             "priority": 500,

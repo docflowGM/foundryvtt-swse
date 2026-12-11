@@ -3117,10 +3117,10 @@
       "effects": {
         "passiveStateRules": {
           "status": "FOUNDRY_TEST_REQUIRED",
-          "note": "KOTOR CG p.34 (text matches). Implemented offline (tests/poison-resistance-feat.test.mjs): PoisonEngine reads the feat's passiveStateRules carrier; +5 Fortitude Defense against poison attacks (untyped, stacks), and a successful poison attack deals half Hit Point damage rounded down. Condition Track movement and side effects are NOT reduced: AUD-RQ-FEA-017 (DEFERRED_RULES_REVIEW) records that the text says only 'damage'."
+          "note": "KOTOR CG p.34 (text matches). Implemented offline (tests/poison-resistance-feat.test.mjs): PoisonEngine reads the feat's passiveStateRules carrier; +5 Fortitude Defense against poison attacks (untyped, stacks), and a successful poison attack deals half Hit Point damage rounded down. Condition Track movement and side effects are NOT reduced: AUD-RQ-FEA-019 (DEFERRED_RULES_REVIEW) records that the text says only 'damage'."
         }
       },
-      "nextAction": "live Foundry acceptance of the poison attack flow; AUD-RQ-FEA-017 only if the owner wants Condition Track movement reduced too."
+      "nextAction": "live Foundry acceptance of the poison attack flow; AUD-RQ-FEA-019 only if the owner wants Condition Track movement reduced too."
     },
     "e18eecc0f21a95f4": {
       "name": "Friends in Low Places",

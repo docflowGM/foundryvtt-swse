@@ -121,10 +121,10 @@
     },
     {
       "path": "scripts/engine/combat/sith-lord-temptation-service.js",
-      "sha256": "fe5a4dd7cfa1f3b9c422eef9dbb3911000bc5d907b17d3eb238146cbff0c3379",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "sha256": "88c7262e16e54bd5b1e7a2fa1b2214a5ee1f3e1823985112de6b065b943b57c4",
+      "approvalRef": "P5C-RATCHET-AMEND-05",
       "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 4 (2ae2c96e2): names its result consumer so rerolls resolve first."
+      "reason": "ECG-025 part B (owner direction 2026-12-11): the Temptation Persuasion check is compared against Will Defense plus the check-specific bonuses the target holds (Unwavering Resolve, +5 insight vs Deception/Persuasion) through the shared reader; earlier Skill Engine cutover content (AMEND-01) preserved in history."
     },
     {
       "path": "scripts/engine/combat/subsystems/vehicle/index.js",
@@ -181,6 +181,28 @@
       "approvalRef": "P5C-RATCHET-AMEND-01",
       "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
       "reason": "Cutover 3 (e2c284b0a): the species reroll chat button is retired; species rerolls run inside the canonical skill check before the result is final."
+    },
+    {
+      "path": "scripts/actors/derived/defense-calculator.js",
+      "sha256": "efd6382301bc96af5b21dfc6169e87d22571bb9e242699df2d4b97c84744b829",
+      "approvalRef": "P5C-RATCHET-AMEND-06",
+      "approvedBy": "project owner (ECG-025 part A approved in principle and branch authorized 2026-12-11)",
+      "reason": "ECG-025 part A: flat-footed Reflex now also strips the dodge-typed share of the Reflex adjustment (timed Moving Target and any other dodge-typed EffectIntent/ModifierEngine Reflex bonus), per Core flat-footed rule that dodge bonuses are lost with the Dexterity bonus. Calculation only; no signature or middleware change. ECG-025 part C (P5C-RATCHET-AMEND-07), same file: ECG-025 part C: DefenseCalculator.getContextualReflexBonus collects attack-time contextual Reflex modifiers (Dodge, Mobility) from owned PASSIVE feats and evaluates them through PassiveState with typed stacking and Dex-denial; the static Reflex path is unchanged."
+    },
+    {
+      "path": "scripts/combat/rolls/attacks.js",
+      "sha256": "01878ff355e9145a7fd55d3c5de80e85c36d6b4f7edfea7de12a48d523bc5e58",
+      "approvalRef": "P5C-RATCHET-AMEND-07",
+      "approvedBy": "project owner (ECG-025 Part C governance workstream and branch approved 2026-12-11)",
+      "reason": "ECG-025 part C: resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus (designated Dodge opponent, movement-provoked attack of opportunity) to the hit-determination defense."
+    },
+    {
+      "path": "scripts/engine/combat/dodge-designation.js",
+      "added": true,
+      "sha256": "de93f82949fe02eec637743f49da0b9241bbd2db614bd6db2a7b986855aef20d",
+      "approvalRef": "P5C-RATCHET-AMEND-07",
+      "approvedBy": "project owner (ECG-025 Part C governance workstream and branch approved 2026-12-11)",
+      "reason": "ECG-025 part C: new defender-side Dodge designation record (Familiar Foe pattern; Slippery Maneuver capacity two), persisted through ActorEngine."
     }
   ],
   "middlewareRegistrations": [

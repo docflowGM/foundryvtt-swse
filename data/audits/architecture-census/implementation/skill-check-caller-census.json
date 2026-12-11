@@ -166,7 +166,7 @@
   },
   {
    "file": "scripts/engine/combat/sith-lord-temptation-service.js",
-   "line": 107,
+   "line": 112,
    "kind": "canonicalEntry",
    "enclosing": "sameTurn",
    "responsibility": "SKILL_CHECK_CANONICAL",

@@ -504,7 +504,7 @@ export class PoisonEngine {
   /**
    * Poison Resistance (KOTOR Campaign Guide p.34): "+5 bonus to your Fortitude Defense when attacked by Poison. If the attack succeeds, you take
    * only half damage." Read from the feat's passiveStateRules carrier (DEFENSE_BONUS_AGAINST_POISON, HALF_DAMAGE_FROM_POISON), not by name.
-   * Only HP damage is halved; condition-track movement and side effects are untouched (the text says "damage" only; see AUD-RQ-FEA-017).
+   * Only HP damage is halved; condition-track movement and side effects are untouched (the text says "damage" only; see AUD-RQ-FEA-019).
    */
   static _poisonResistance(actor) {
     const out = { fortitudeBonus: 0, halfDamage: false };
