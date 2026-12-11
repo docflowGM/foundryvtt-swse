@@ -5492,3 +5492,20 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation impact:** the runtime swap state is blocked (ECG-034). The protected derived-skill code currently treats the chosen
   skill as trained, which the certified text contradicts. The feat stays unresolved; no speculative mechanic added.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+
+## AUD-RQ-FEA-017 — Assured Attack: which dice are "damage dice" for the lowest-die reroll? (registered 2026-12-11, Amendment 02 Part 1; owner confirmation requested)
+- **Decision ID:** AUD-RQ-FEA-017 · **Rules domain:** feat / damage · **Feature:** Assured Attack · **Source:** Rebellion Era Campaign Guide p.28 · **Decision authority:** project owner
+- **Evidence (paraphrased):** whenever you deal damage to a target with an attack and you roll multiple damage dice, you can reroll the lowest damage die, but you must keep the second result, even if it is worse.
+- **Confirmed behavior:** optional (the player can reroll); applies when more than one damage die is rolled; the lowest die is rerolled; the second result is kept even if worse.
+- **Unresolved question:** whether "damage dice" means every die in the attack's damage roll (weapon, Sneak Attack and other talent dice, extra dice) or only the weapon's own dice, and whether damage riders that are rolled as separate damage events are included. The printed text says "damage dice" and does not say "weapon".
+- **Options (source-supported):** (a) every die rolled in the attack's damage roll; (b) weapon dice only. A separately rolled damage rider is a different roll under either option.
+- **Recommended ruling:** none.
+- **Implementation impact:** the executor currently implements (a), the literal printed term and the owner review of PR #1199 (finding 3), without choosing between sources; confirm or restrict. No other mechanic depends on it.
+- **Status:** `DEFERRED_RULES_REVIEW` (owner confirmation of the interpretation) · **Resolution:** (blank until approved).
+
+### Resolution record — AUD-RQ-FEA-017 (owner ruling 2026-12-11, PR #1199 review; the entry above is preserved unchanged)
+- **Status:** `RESOLVED` · **Decision authority:** project owner · **Ruling date:** 2026-12-11.
+- **Decision:** "damage dice" means ALL damage dice in the same qualifying damage roll. The player may choose whether to reroll, must keep the second result even if worse, and may select from every actual, active die contributing damage to that same attack damage roll, including eligible extra dice from talents and feats. Flat modifiers are not dice; separate damage events and rolls are not part of the roll; there is one reroll opportunity per attack damage roll; attack and check dice are never rerolled. Example: a roll of 2d8 weapon damage plus 1d6 bonus damage qualifies, and if the d6 is lowest the player may reroll the d6.
+- **Implemented in:** `scripts/engine/combat/damage-die-reroll.js` (implementation behavior already matched the ruling), `tests/damage-die-reroll-executor.test.mjs` (one-weapon-die-plus-one-extra-die case, the 2d8+1d6 example, once per roll). PR #1199, commit on `claude/project-thread-3whgc8` following 55917df9e.
+- **Still open (not part of this ruling):** live Foundry v13 evaluated-Roll, chat and Apply Damage behavior (`FOUNDRY_TESTED` not claimed); Assured Attack is not certified complete (needs a validator contract type for damage-die rerolls).

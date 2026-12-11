@@ -15,15 +15,20 @@ assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest glob
 // docs/audits/phase-5c-immutable-combat-contract-ratchet.md) admits the Skill Engine cutover and main-branch protected changes, each
 // by exact content. Every exception must be complete, documented, protected, and still needed (a stale exception would silently widen).
 const ratchetDoc = fs.readFileSync(path.join(L.ROOT, 'docs/audits/phase-5c-immutable-combat-contract-ratchet.md'), 'utf8');
-const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09)
+const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-04']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09)
 assert.equal(new Set(manifest.exceptions.map((e) => e.path)).size, manifest.exceptions.length, 'one exception per path');
 for (const e of manifest.exceptions) {
   assert.ok(APPROVED_AMENDMENTS.includes(e.approvalRef), `${e.path}: exception cites an owner-approved amendment`);
   assert.ok(e.approvedBy && /project owner/.test(e.approvedBy), `${e.path}: approvedBy names the project owner`);
   assert.ok(typeof e.reason === 'string' && e.reason.length > 20, `${e.path}: the change is justified`);
   assert.ok(e.sha256 === null || /^[0-9a-f]{64}$/.test(e.sha256), `${e.path}: exact content hash (null only for an approved removal)`);
-  assert.ok(e.path in manifest.protectedFiles, `${e.path}: exceptions cover baseline-protected files only`);
-  assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
+  if (e.added === true) {
+    // An explicitly authorized NEW protected file (owner amendment): it must be a protected path, absent from the baseline, and carry an exact hash.
+    assert.ok(L.isProtectedPath(e.path) && !(e.path in manifest.protectedFiles) && /^[0-9a-f]{64}$/.test(e.sha256), `${e.path}: an added-file exception names a protected path outside the baseline`);
+  } else {
+    assert.ok(e.path in manifest.protectedFiles, `${e.path}: exceptions cover baseline-protected files only`);
+    assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
+  }
   assert.ok(ratchetDoc.includes(`\`${e.path}\``), `${e.path}: listed in the amendment record`);
 }
 for (const ref of APPROVED_AMENDMENTS) assert.ok(ratchetDoc.includes(`## Certification amendment ${ref}`), `${ref} is recorded`);
@@ -75,6 +80,20 @@ assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/new-contrib.js', "Mod
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/monkey.js', 'const o = CombatOptionResolver.collectAttackModifiers; CombatOptionResolver.collectAttackModifiers = (...a) => o(...a);')), ['NEW_PROTECTED_STATIC_REASSIGNMENT'], 'monkey patch of a protected resolver detected');
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/define.js', "Object.defineProperty(ModifierEngine, 'x', { value: 1 });")), ['NEW_PROTECTED_STATIC_REASSIGNMENT']);
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/ok.js', 'if (CombatOptionResolver.x === 1) {}')), [], 'comparisons are not reassignments');
+
+// P5C-RATCHET-AMEND-04 (owner review of PR #1199): the one explicitly authorized NEW protected file stays hash-checked, and nothing else is admitted.
+const APPROVED_ADDED = 'scripts/engine/combat/damage-die-reroll.js';
+const addedEx = manifest.exceptions.find((e) => e.path === APPROVED_ADDED);
+assert.ok(addedEx && addedEx.added === true && addedEx.approvalRef === 'P5C-RATCHET-AMEND-04', 'the executor is the approved added file under AMEND-04');
+assert.deepEqual(manifest.exceptions.filter((e) => e.added === true).map((e) => e.path), [APPROVED_ADDED], 'AMEND-04 authorizes exactly one added protected file');
+assert.ok(!(APPROVED_ADDED in manifest.protectedFiles), 'the approved added file is not part of the fixed baseline');
+assert.ok(tree.has(APPROVED_ADDED), 'the approved added file exists in the tree');
+assert.deepEqual(mutate(() => {}), [], 'the approved added file at its exact hash is admitted');
+assert.deepEqual(mutate((t) => t.set(APPROVED_ADDED, Buffer.concat([t.get(APPROVED_ADDED), Buffer.from('\n// tweak\n')]))), ['PROTECTED_FILE_ADDED'], 'changing the contents of the approved added file fails the ratchet (the exception is exact-content)');
+assert.deepEqual(mutate((t) => t.delete(APPROVED_ADDED)), [], 'removing the added file is not a violation of the baseline (it was never baseline)');
+assert.deepEqual(mutate((t) => t.set('scripts/engine/combat/another-new-protected.js', 'export const y = 2;')), ['PROTECTED_FILE_ADDED'], 'an unapproved additional protected file is still rejected');
+assert.deepEqual(mutate((t) => t.set('scripts/combat/rolls/another-new-roll.js', 'export const z = 3;')), ['PROTECTED_FILE_ADDED'], 'an unapproved addition under any protected glob is still rejected');
+assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.exceptions.filter((e) => e.path !== APPROVED_ADDED) }, tree).map((v) => v.kind), ['PROTECTED_FILE_ADDED'], 'without its exception the approved file is rejected too');
 
 // Exceptions: only an exact-content, approval-referenced exception excuses a protected change.
 const edited = new Map(tree); edited.set(RES, Buffer.from('changed'));

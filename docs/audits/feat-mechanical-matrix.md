@@ -561,16 +561,16 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 475 effect entries; 208 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 233 are named by any test).
+Engine-contract evidence: 475 effect entries; 207 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 178 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 233 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 121, schema static fail 225 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 122, schema static fail 224 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 225 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 226 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
-| INACTIVE_NO_READER | 30 |
+| INACTIVE_NO_READER | 29 |
 | MANUAL_ADJUDICATED | 7 |
 | PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
@@ -587,8 +587,8 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 
 | Proposed disposition | Feats |
 | --- | ---: |
-| IMPLEMENT | 67 |
-| KEEP | 225 |
+| IMPLEMENT | 66 |
+| KEEP | 226 |
 | MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
@@ -664,7 +664,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Armor Proficiency (Medium) | Core 82 | Armor Proficiency (Light). | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | proficiencyGrants, grants | grants carrier (owner = its literal consumers); proficiencyGrants carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Artillery Shot | Clone Wars 28 | Proficient with weapon used. | MIGRATE | HOOK_DEPENDENT | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type AREA_ATTACK_TEMPLATE_MUTATION (owner = its literal consumers) | areaBonusSquares / requiresAreaAttack,requiresProficientWeapon | AreaExplosivesFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | 1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition |
 | Ascension Specialists | Galaxy at War 28 | Trained in Climb. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,moveActionSpeedFraction,fullRoundSpeedFraction,automation,manualResolution | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Assured Attack | Rebellion Era 28 | None. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | damageRerolls | damageRerolls carrier (owner = its literal consumers) | trigger,target,outcome | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: damageRerolls (static scan; generic dispatch unproven) |
+| Assured Attack | Rebellion Era 28 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | damageRerolls | damageRerolls carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Attack Combo (Fire and Strike) | Legacy Era 34 | Attack Combo (Melee), Attack Combo (Ranged), base attack bonus +9. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Attack Combo (Melee) | Legacy Era 34 | Base attack bonus +3. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Attack Combo (Ranged) | Legacy Era 34 | Base attack bonus +3. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | DamageThresholdFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
