@@ -5480,3 +5480,14 @@ action-economy implications be checked before this becomes an implementation rul
 - **Recommended ruling:** none.
 - **Implementation impact:** no Hardiness executor; `ConditionTrackFeatActions.recover` and `shakeItOff` are unchanged.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+
+## AUD-RQ-FEA-017 — Assured Attack: which dice are "damage dice" for the lowest-die reroll? (registered 2026-12-11, Amendment 02 Part 1; owner confirmation requested)
+- **Decision ID:** AUD-RQ-FEA-017 · **Rules domain:** feat / damage · **Feature:** Assured Attack · **Source:** Rebellion Era Campaign Guide p.28 · **Decision authority:** project owner
+- **Evidence (paraphrased):** whenever you deal damage to a target with an attack and you roll multiple damage dice, you can reroll the lowest damage die, but you must keep the second result, even if it is worse.
+- **Confirmed behavior:** optional (the player can reroll); applies when more than one damage die is rolled; the lowest die is rerolled; the second result is kept even if worse.
+- **Unresolved question:** whether "damage dice" means every die in the attack's damage roll (weapon, Sneak Attack and other talent dice, extra dice) or only the weapon's own dice, and whether damage riders that are rolled as separate damage events are included. The printed text says "damage dice" and does not say "weapon".
+- **Options (source-supported):** (a) every die rolled in the attack's damage roll; (b) weapon dice only. A separately rolled damage rider is a different roll under either option.
+- **Recommended ruling:** none.
+- **Implementation impact:** the executor currently implements (a), the literal printed term and the owner review of PR #1199 (finding 3), without choosing between sources; confirm or restrict. No other mechanic depends on it.
+- **Status:** `DEFERRED_RULES_REVIEW` (owner confirmation of the interpretation) · **Resolution:** (blank until approved).

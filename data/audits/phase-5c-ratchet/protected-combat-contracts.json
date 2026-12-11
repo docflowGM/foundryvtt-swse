@@ -184,10 +184,18 @@
     },
     {
       "path": "scripts/combat/rolls/damage.js",
-      "sha256": "0478cfceb77210a29be56c4923848200071dda8800591843b9c1101fdddce7b9",
+      "sha256": "ba1527aef2c7a315d7784083c97be790dd89fd71d2a72d531ce3d608a8fe3304",
       "approvalRef": "P5C-RATCHET-AMEND-04",
       "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1)",
-      "reason": "Amendment 02 Part 1: one declaration-gated call after the damage roll to the damage-die reroll executor, plus a card flavor line naming the rerolled die. Inert without a damageRerolls declaration; formula composition, critical multiplier, typed modifiers and the Sport Hunter value reroll are unchanged."
+      "reason": "Amendment 02 Part 1: one declaration-gated, player-optional call after the damage roll to the damage-die reroll executor, plus a card flavor line naming the rerolled die. Inert without a damageRerolls declaration; formula composition, critical multiplier, typed modifiers and the Sport Hunter value reroll are unchanged."
+    },
+    {
+      "path": "scripts/engine/combat/damage-die-reroll.js",
+      "added": true,
+      "sha256": "899e14879d123674280541acb59c614540d61a670d9a0c923856d7b35dc5c02d",
+      "approvalRef": "P5C-RATCHET-AMEND-04",
+      "approvedBy": "project owner (damage-die reroll executor approved 2026-12-11, Amendment Proposal 02 Part 1; owner review of PR #1199 requires the executor in the protected damage domain with an explicit file authorization)",
+      "reason": "Amendment 02 Part 1: new protected file, the executor for declared DAMAGE_DIE_REROLL entries (target lowestDie, outcome keepSecond; Assured Attack, Rebellion Era Campaign Guide p.28). Player-optional, all damage dice of the roll eligible, once per roll, both results preserved, fail-closed if the roll cannot recompute its total."
     }
   ],
   "middlewareRegistrations": [

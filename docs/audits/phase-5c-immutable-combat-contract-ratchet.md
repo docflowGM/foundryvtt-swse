@@ -231,13 +231,17 @@ protected files; ECG-025 (Part 2) and ECG-014 B–E are separate and are not cov
 **What it preserves.** The baseline commit, all 227 baseline hashes, the frozen registrations, the static patches, the goldens and amendments 01 to 03
 are unchanged. No middleware registration and no static reassignment onto a protected class was added.
 
-**Mechanism.** One manifest exception cites `approvalRef: P5C-RATCHET-AMEND-04` with the exact content hash. The executor itself lives outside the protected globs (`scripts/engine/feats/damage-die-reroll.js`, no protected-path addition); the proposal named `scripts/engine/combat/`, and keeping it out of the protected tree narrows the governance footprint to the single call site.
-`tests/phase-5c-ratchet-protected-contracts.test.mjs` lists the amendment as approved. Every detection assertion is unchanged.
+**Mechanism.** Two manifest exceptions cite `approvalRef: P5C-RATCHET-AMEND-04` with exact content hashes. The new file's exception carries `"added": true`;
+`tests/phase-5c-ratchet-protected-contracts.test.mjs` accepts an added-file exception only for a protected path that is absent from the baseline and
+carries an exact hash (the `exceptions cover baseline-protected files only` and staleness assertions are unchanged for every other exception) and lists the
+amendment as approved. Every detection assertion is unchanged. (An earlier revision of this PR kept the executor under `scripts/engine/feats/` to avoid a
+new protected path; the owner review of PR #1199 rejected that: damage resolution belongs to the protected damage domain, with the file authorized explicitly.)
 
 | Protected file | Change | Why it was necessary |
 |---|---|---|
-| `scripts/combat/rolls/damage.js` | modified | One declaration-gated call after `RollEngine.safeRoll(formula)` and one card flavor line. Inert without a `damageRerolls` declaration. |
+| `scripts/combat/rolls/damage.js` | modified | One declaration-gated, player-optional call after `RollEngine.safeRoll(formula)` and one card flavor line. Inert without a `damageRerolls` declaration. |
+| `scripts/engine/combat/damage-die-reroll.js` | added | The executor: on the player's explicit choice, the lowest die of the damage roll is rerolled once through RollEngine and the reroll is kept (`keepSecond`). Any decline, cancel or error keeps the original and rolls nothing. |
 
-**Evidence.** `tests/damage-die-reroll-executor.test.mjs` (failure-first: no damage path executed `damageRerolls` before). The Layer C goldens are unchanged
+**Evidence.** `tests/damage-die-reroll-executor.test.mjs` (failure-first: no damage path executed `damageRerolls` before; covers the optional choice, declined/cancelled/error paths, all damage dice eligible, once per roll). The Layer C goldens are unchanged
 because the executor is inert without a declaration. The offline test uses stub dice terms; live Foundry v13 confirmation of the in-place total
 recomputation is a separate, still-open gate (`FOUNDRY_TESTED` is not claimed).

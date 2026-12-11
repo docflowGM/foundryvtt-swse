@@ -195,7 +195,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Vehicular Surge | combat | NEEDS_CORRECTION | bonus-hit-points | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | ECG-033 |
 | Weapon Focus | combat | NEEDS_CORRECTION | selected-choice-weapon-modifier | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | feat-m1c-weapon-focus.test.mjs | ECG-005 |
 | Acrobatic Strike | combat+skill | MISSING | rider-effect | - | - | - |
-| Assured Attack | combat | MISSING | damage-reroll | scripts/engine/feats/damage-die-reroll.js | - | - |
+| Assured Attack | combat | MISSING | damage-reroll | scripts/engine/combat/damage-die-reroll.js | - | - |
 | Battering Attack | combat | MISSING | rider-effect | - | - | ECG-014 |
 | Bone Crusher | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-expanded-runtime-patches.js, scripts/engine/feats/grapple-feat-actions.js | - | ECG-020 |
 | Brink of Death | combat | MISSING | damage-resolution | - | - | - |

@@ -1204,7 +1204,7 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/feats/damage-die-reroll.js"
+        "scripts/engine/combat/damage-die-reroll.js"
       ],
       "implementation": {
         "packCarriers": [

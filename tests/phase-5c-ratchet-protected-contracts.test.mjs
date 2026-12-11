@@ -22,8 +22,13 @@ for (const e of manifest.exceptions) {
   assert.ok(e.approvedBy && /project owner/.test(e.approvedBy), `${e.path}: approvedBy names the project owner`);
   assert.ok(typeof e.reason === 'string' && e.reason.length > 20, `${e.path}: the change is justified`);
   assert.ok(e.sha256 === null || /^[0-9a-f]{64}$/.test(e.sha256), `${e.path}: exact content hash (null only for an approved removal)`);
-  assert.ok(e.path in manifest.protectedFiles, `${e.path}: exceptions cover baseline-protected files only`);
-  assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
+  if (e.added === true) {
+    // An explicitly authorized NEW protected file (owner amendment): it must be a protected path, absent from the baseline, and carry an exact hash.
+    assert.ok(L.isProtectedPath(e.path) && !(e.path in manifest.protectedFiles) && /^[0-9a-f]{64}$/.test(e.sha256), `${e.path}: an added-file exception names a protected path outside the baseline`);
+  } else {
+    assert.ok(e.path in manifest.protectedFiles, `${e.path}: exceptions cover baseline-protected files only`);
+    assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
+  }
   assert.ok(ratchetDoc.includes(`\`${e.path}\``), `${e.path}: listed in the amendment record`);
 }
 for (const ref of APPROVED_AMENDMENTS) assert.ok(ratchetDoc.includes(`## Certification amendment ${ref}`), `${ref} is recorded`);

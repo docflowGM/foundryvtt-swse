@@ -4572,7 +4572,7 @@
       "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
       "consumers": [
-        "scripts/engine/feats/damage-die-reroll.js"
+        "scripts/engine/combat/damage-die-reroll.js"
       ],
       "consumerPresent": true,
       "missing": "runtime implementation",
@@ -4583,7 +4583,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (scripts/engine/feats/damage-die-reroll.js)"
+        "owner-engine behavior test (scripts/engine/combat/damage-die-reroll.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
