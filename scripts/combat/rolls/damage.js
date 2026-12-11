@@ -27,6 +27,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { mergeCombatWorkflowContextIntoRollOptions, summarizeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { buildDamagePacket, resolveDamagePacketType } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
 import { damageTypesFromContext, physicalDamageTypesOf } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-type-rules.js";
+import { collectDamageDieRerollDeclarations, rerollDamageDice, weaponDiceCountOf } from "/systems/foundryvtt-swse/scripts/engine/feats/damage-die-reroll.js";
 import { resolveDamageComposition, buildDamageFormula } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-roll-math.js";
 import { isNpcStatblockMode } from "/systems/foundryvtt-swse/scripts/actors/npc/npc-mode-adapter.js";
 import { isAreaAttack } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-stat-rules.js";
@@ -120,6 +121,16 @@ export async function rollDamage(actor, weapon, context = {}) {
   const roll = await globalThis.SWSE.RollEngine.safeRoll(formula);
   if (roll) {
     roll.swseDamageFormula = formula;
+    // Amendment 02 Part 1: declared damage-die rerolls (Assured Attack). Inert without a declaration.
+    const damageRerolls = collectDamageDieRerollDeclarations(actor);
+    if (damageRerolls.length) {
+      await rerollDamageDice(roll, {
+        declarations: damageRerolls,
+        weaponDiceCount: weaponDiceCountOf(composition),
+        rollDie: async (faces) => (await globalThis.SWSE.RollEngine.safeRoll(`1d${faces}`))?.total,
+        context: { hit: rollContext.hit ?? rollContext.isHit, isHit: rollContext.isHit }
+      });
+    }
   }
 
   // Build flavor text with breakdown
@@ -129,6 +140,10 @@ export async function rollDamage(actor, weapon, context = {}) {
   }
   if (composition.dice.talentBreakdown.length > 0) {
     flavor += ` (${composition.dice.talentBreakdown.join(', ')})`;
+  }
+  if (roll?.swseDamageDiceOriginal) {
+    const o = roll.swseDamageDiceOriginal;
+    flavor += ` [${o.source ?? 'Reroll'}: lowest die ${o.original} rerolled, kept second result]`;
   }
   if (fpBonus !== 0) {
     flavor += ` [FP: +${fpBonus}]`;

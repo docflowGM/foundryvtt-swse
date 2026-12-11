@@ -1203,13 +1203,15 @@
         "Whenever an attack deals damage and rolls multiple damage dice, reroll the lowest damage die and keep the second result even if worse."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/damage-die-reroll.js"
+      ],
       "implementation": {
         "packCarriers": [
           "damageRerolls"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
       "classification": "MISSING",

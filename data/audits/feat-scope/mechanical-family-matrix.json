@@ -214,7 +214,7 @@
         "AUD-RQ-SKL-005"
       ],
       "unreviewedEffects": 6,
-      "effectsWithConsumer": 28,
+      "effectsWithConsumer": 29,
       "topCarriers": [
         [
           "rules",
@@ -4571,8 +4571,10 @@
       "featClassification": "MISSING",
       "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/damage-die-reroll.js"
+      ],
+      "consumerPresent": true,
       "missing": "runtime implementation",
       "gaps": [],
       "rulesQuestions": [],
@@ -4581,7 +4583,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/damage-die-reroll.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0

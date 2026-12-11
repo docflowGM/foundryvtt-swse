@@ -220,3 +220,24 @@ validator deliberately does not read them.
 ignore is rejected. The registry-level assertions (wrong carrier rejected; the seven feats certified) ship with the certifications in the feat PR that
 stacks on this one. Existing evidence: `tests/skill-force-point-die-upgrade.test.mjs`,
 `tests/defense-best-ability-feats.test.mjs`. The existing 96 registry entries are unaffected (new contract keys only).
+
+
+## Certification amendment P5C-RATCHET-AMEND-04 (2026-12-11)
+
+**Authority.** Owner directive of 2026-12-11 approving Amendment Proposal 02 Part 1 (the damage-die reroll capability) for implementation through the
+Phase 5C governance path (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`). It is not blanket permission to alter
+protected files; ECG-025 (Part 2) and ECG-014 B–E are separate and are not covered.
+
+**What it preserves.** The baseline commit, all 227 baseline hashes, the frozen registrations, the static patches, the goldens and amendments 01 to 03
+are unchanged. No middleware registration and no static reassignment onto a protected class was added.
+
+**Mechanism.** One manifest exception cites `approvalRef: P5C-RATCHET-AMEND-04` with the exact content hash. The executor itself lives outside the protected globs (`scripts/engine/feats/damage-die-reroll.js`, no protected-path addition); the proposal named `scripts/engine/combat/`, and keeping it out of the protected tree narrows the governance footprint to the single call site.
+`tests/phase-5c-ratchet-protected-contracts.test.mjs` lists the amendment as approved. Every detection assertion is unchanged.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/damage.js` | modified | One declaration-gated call after `RollEngine.safeRoll(formula)` and one card flavor line. Inert without a `damageRerolls` declaration. |
+
+**Evidence.** `tests/damage-die-reroll-executor.test.mjs` (failure-first: no damage path executed `damageRerolls` before). The Layer C goldens are unchanged
+because the executor is inert without a declaration. The offline test uses stub dice terms; live Foundry v13 confirmation of the in-place total
+recomputation is a separate, still-open gate (`FOUNDRY_TESTED` is not claimed).
