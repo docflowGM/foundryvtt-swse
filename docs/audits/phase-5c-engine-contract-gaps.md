@@ -1265,3 +1265,9 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Team feats:** the ECG-008 clause is lifted from the 13 team-feat reviews. Feats that also cite ECG-010 or ECG-011 keep those.
 - **Registry note:** the 13 certified registry entries keep their "PARTIAL … ECG-008" scope text. The registry is append-only (an entry on
   the PR base cannot change), so that text stays as historical evidence. The current status is in the convergence review.
+
+## ECG-025 part C implementation record (2026-12-11; the ECG-025 part C entry above is preserved unchanged)
+- **Status:** IMPLEMENTED in code, OFFLINE_TESTED, pending the protected amendment `P5C-RATCHET-AMEND-07` review and live Foundry testing. No feat is certified by it.
+- **Landed:** `DefenseCalculator.getContextualReflexBonus` (PassiveState predicates, typed stacking, Dex-denial strips dodge); `resolveTargetContext`/`getTargetDefense` add it at hit determination; defender-side record in `scripts/engine/combat/dodge-designation.js` (capacity 2 with Slippery Maneuver); Dodge and Mobility modifiers retyped `dodge` in the canonical corpus.
+- **Declared inputs:** designation (`designateDodgeOpponents`), `movementProvoked` on the attack options with `attackOfOpportunity`, denied-Dex flags (`deniedDexBonus`, `targetFlatFooted`, derived flags). UI to declare them is an interface need for the UI refactor.
+- **Evidence:** `tests/ecg025c-designated-dodge-and-aoo.test.mjs` (failure-first). Open rules question: AUD-RQ-FEA-018.

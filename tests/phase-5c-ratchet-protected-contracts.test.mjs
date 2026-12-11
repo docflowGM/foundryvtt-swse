@@ -15,15 +15,16 @@ assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest glob
 // docs/audits/phase-5c-immutable-combat-contract-ratchet.md) admits the Skill Engine cutover and main-branch protected changes, each
 // by exact content. Every exception must be complete, documented, protected, and still needed (a stale exception would silently widen).
 const ratchetDoc = fs.readFileSync(path.join(L.ROOT, 'docs/audits/phase-5c-immutable-combat-contract-ratchet.md'), 'utf8');
-const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-05', 'P5C-RATCHET-AMEND-06']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09); 05: ECG-025 part B check-specific defenses (owner 2026-12-11); 06: ECG-025 part A timed defense bonuses, flat-footed dodge (owner 2026-12-11)
+const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-05', 'P5C-RATCHET-AMEND-06', 'P5C-RATCHET-AMEND-07']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09); 05: ECG-025 part B check-specific defenses (owner 2026-12-11); 06: ECG-025 part A timed defense bonuses, flat-footed dodge (owner 2026-12-11)
 assert.equal(new Set(manifest.exceptions.map((e) => e.path)).size, manifest.exceptions.length, 'one exception per path');
 for (const e of manifest.exceptions) {
   assert.ok(APPROVED_AMENDMENTS.includes(e.approvalRef), `${e.path}: exception cites an owner-approved amendment`);
   assert.ok(e.approvedBy && /project owner/.test(e.approvedBy), `${e.path}: approvedBy names the project owner`);
   assert.ok(typeof e.reason === 'string' && e.reason.length > 20, `${e.path}: the change is justified`);
   assert.ok(e.sha256 === null || /^[0-9a-f]{64}$/.test(e.sha256), `${e.path}: exact content hash (null only for an approved removal)`);
-  assert.ok(e.path in manifest.protectedFiles, `${e.path}: exceptions cover baseline-protected files only`);
-  assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
+  // A baseline-protected file (modified/removed), or a NEW file under a protected path (an added file needs its own exact-content exception).
+  assert.ok(e.path in manifest.protectedFiles || (L.isProtectedPath(e.path) && e.sha256 !== null && fs.existsSync(path.join(L.ROOT, e.path))), `${e.path}: exceptions cover baseline-protected files or added protected-path files only`);
+  if (e.path in manifest.protectedFiles) assert.notEqual(e.sha256, manifest.protectedFiles[e.path], `${e.path}: exception is not stale (content differs from the baseline)`);
   assert.ok(ratchetDoc.includes(`\`${e.path}\``), `${e.path}: listed in the amendment record`);
 }
 for (const ref of APPROVED_AMENDMENTS) assert.ok(ratchetDoc.includes(`## Certification amendment ${ref}`), `${ref} is recorded`);

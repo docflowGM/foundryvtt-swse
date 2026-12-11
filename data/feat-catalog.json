@@ -14972,7 +14972,7 @@
         "modifiers": [
           {
             "target": "defense.reflex",
-            "type": "untyped",
+            "type": "dodge",
             "value": 1,
             "enabled": true,
             "priority": 500,
@@ -55274,7 +55274,7 @@
         "modifiers": [
           {
             "target": "defense.reflex",
-            "type": "untyped",
+            "type": "dodge",
             "value": 5,
             "enabled": true,
             "priority": 500,

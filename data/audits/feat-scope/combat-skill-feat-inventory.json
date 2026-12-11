@@ -4763,6 +4763,7 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/engine/combat/dodge-designation.js",
         "scripts/engine/effects/effect-intent-engine.js",
         "scripts/engine/abilities/passive/passive-adapter.js",
         "scripts/engine/effects/modifiers/ModifierEngine.js",
@@ -16566,7 +16567,9 @@
         "You still provoke an AoO if more than 1 square is needed to escape a threatened area."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/combat/dodge-designation.js"
+      ],
       "implementation": {
         "packCarriers": [
           "dodgeRules",

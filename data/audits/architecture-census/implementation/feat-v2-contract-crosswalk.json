@@ -1737,11 +1737,11 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "45366d4f3a5e443d:modifiers:untyped:-",
+      "effectId": "45366d4f3a5e443d:modifiers:dodge:-",
       "feat": "Dodge",
       "canonicalId": "45366d4f3a5e443d",
       "carrier": "modifiers",
-      "type": "untyped",
+      "type": "dodge",
       "subtype": "PASSIVE/MODIFIER",
       "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
       "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
@@ -4358,11 +4358,11 @@
       "basis": "carrier/type is descriptive or GM-adjudicated by design"
     },
     {
-      "effectId": "ff8eaa4e2f6d1cf1:modifiers:untyped:-",
+      "effectId": "ff8eaa4e2f6d1cf1:modifiers:dodge:-",
       "feat": "Mobility",
       "canonicalId": "ff8eaa4e2f6d1cf1",
       "carrier": "modifiers",
-      "type": "untyped",
+      "type": "dodge",
       "subtype": "PASSIVE/MODIFIER",
       "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
       "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",

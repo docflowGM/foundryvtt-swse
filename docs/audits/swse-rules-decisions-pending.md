@@ -5414,4 +5414,13 @@ action-economy implications be checked before this becomes an implementation rul
 - **Unresolved question:** how long does the +2 last? The text gives no duration for it.
 - **Options:** none source-supported beyond the silence of the text. **Recommended ruling:** none.
 - **Implementation impact:** the +5 is implemented through the timed-defense applier. The +2 is not applied automatically (no duration is assumed); it stays table-resolved. Resolute Stance is therefore PARTIAL until ruled.
+
+## AUD-RQ-FEA-018 — Dodge: when does a designation end, and when may it be declared? (registered 2026-12-11, ECG-025 part C)
+- **Decision ID:** AUD-RQ-FEA-018 · **Rules domain:** feats (combat) · **Feature:** Dodge (with Slippery Maneuver) · **Source:** Saga Edition Core Rulebook p.84; Scum and Villainy p.24 · **Decision authority:** project owner
+- **Evidence (paraphrased):** during your turn you designate an opponent and gain +1 dodge to Reflex against attacks from that opponent; you can select a new opponent on any action; the bonus is lost whenever you lose your Dexterity bonus; dodge bonuses stack. Slippery Maneuver applies Dodge against attacks from two opponents.
+- **Confirmed behavior:** +1 dodge, per designated opponent, vs that opponent's attacks only; replaced by a new selection; lost with the Dex bonus; stacks with other dodge bonuses (Mobility +5 against movement-provoked attacks of opportunity); two designations with Slippery Maneuver.
+- **Unresolved question:** the text does not state when a designation ends (until replaced, end of the turn, end of the encounter) nor whether it can be made only on your own turn when the attack comes later. It also does not say whether the bonus applies to non-attack Reflex comparisons (area effects, Force powers).
+- **Options:** none supported beyond the printed text.
+- **Current runtime (ECG-025 part C):** no automatic expiry and no turn check. The designation is a declared fact (player-declared or GM-confirmed) kept per encounter (or `table` scope with no combat) until replaced or cleared; the bonus is applied only at attack-roll hit determination. These are table-adjudicated, not rulings. **Recommended ruling:** none.
+- **Implementation impact:** expiry and non-attack Reflex comparisons stay unimplemented until ruled. Dodge/Mobility are not certified by this entry.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

@@ -248,3 +248,28 @@ stacks on this one. Existing evidence: `tests/skill-force-point-die-upgrade.test
 **Design note.** The applier is `scripts/engine/feats/timed-defense-bonuses.js` (unprotected, no defense arithmetic). It reads `abilityMeta.conditionalDefenseBonuses` entries that print `duration: untilStartOfNextTurn`, and on a declared circumstance (`fightingDefensively`, `fightingDefensivelyNoAttacks`, `movedAtLeast3SquaresThisTurn`) creates one EffectIntent per defense via `ActorEngine.createActiveEffects`; `EffectIntentEngine` expires it at the owner's next turn start. The condition source is recorded (`verified` for the canonical Fight Defensively stance effect, `player-declared`, `gm-confirmed`) and a bonus already active is never applied twice. Entries with no printed duration (Resolute Stance's +2) are not applied: ECG-025A-001, `DEFERRED_RULES_REVIEW`. Out of combat there is no turn boundary, so the effect persists until removed by the table.
 
 **Evidence.** `tests/ecg-025a-timed-defense-bonuses.test.mjs` (failure-first: flat-footed 11 before the change, 10 after). Layer C goldens and Layer B validator unchanged. The declare-context UI is future UI-refactor work (API: `applyTimedDefenseBonuses(actor, contextFlag, { source })`).
+
+## Certification amendment P5C-RATCHET-AMEND-07 — ECG-025 part C, designated Dodge and movement-provoked Mobility (2026-12-11)
+
+**Authority.** Owner direction of 2026-12-11 approving the ECG-025 Part C governance workstream (`claude/phase5c-ecg025c-conditional-dodge`; delivered on the
+combined ECG-025 governance branch per the owner's consolidation directive). It authorizes only the three files below and no other protected change.
+The proposal text is `phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md` (Part 2, item 3) on the amendment 02 branch.
+
+**What it preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens are unchanged (no
+`goldenUpdates` record). No middleware registration or static reassignment is added. `passive-state.js` and `ModifierEngine.js` are not changed: the
+predicates `defense.designated-dodge-target` and `movement.opportunity-attack-from-movement` already existed and are now asked at attack time.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/actors/derived/defense-calculator.js` | modified | New `getContextualReflexBonus(actor, context)`: collects contextual Reflex modifiers of owned PASSIVE feats into a separate profile list (never read by the static calculation), evaluates predicates through PassiveState, stacks by type through ModifierUtils, drops dodge-typed bonuses when the defender loses its Dexterity bonus. |
+| `scripts/combat/rolls/attacks.js` | modified | `resolveTargetContext` and `getTargetDefense` add that bonus to Reflex at hit determination, from declared attack options (`attackerActor`, `attackOfOpportunity`, `movementProvoked`, denied-Dex flags) and the defender's designation record. |
+| `scripts/engine/combat/dodge-designation.js` | added | Defender-side designation record (Familiar Foe pattern), capacity 1 (Dodge) or 2 (with Slippery Maneuver), player-declared or GM-confirmed, no combat tracker required, persisted via ActorEngine. A new protected path needs its own exception. |
+
+**Data (not protected).** The Dodge and Mobility Reflex modifiers are retyped `untyped` to `dodge` (printed text: dodge bonus) through the canonical corpus and
+`tools/build-feat-production.mjs`; the typing defect recorded in the ECG-025 part C gap entry.
+
+**Evidence.** `tests/ecg025c-designated-dodge-and-aoo.test.mjs` (failure-first: without the `attacks.js` change the first assertion, +1 against the designated
+opponent, fails 15 vs 16). Layer C 34 of 34 unchanged; flat-footed dodge authority test unchanged. Not certified: no feat is marked complete by this amendment;
+declaration UI and the "provoked by movement" prompt are interface needs for the UI refactor (the engine reads declared attack options).
+
+**Combined exception.** `scripts/actors/derived/defense-calculator.js` carries parts A and C (one exception per path, `P5C-RATCHET-AMEND-06`, reason covers both); parts C's other files cite `P5C-RATCHET-AMEND-07`.

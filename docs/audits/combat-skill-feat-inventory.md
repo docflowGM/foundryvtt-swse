@@ -132,7 +132,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Charging Fire | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combined-feat-action-resolver.js | - | ECG-016 |
 | Deadeye | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/engine/combat/combat-option-resolver.js, scripts/engine/feats/core-attack-option-action-economy.js | - | ECG-004 |
 | Deft Charge | combat | NEEDS_CORRECTION | action-rule | scripts/engine/feats/core-attack-option-action-economy.js, scripts/engine/combat/combat-option-resolver.js | - | - |
-| Dodge | combat | NEEDS_CORRECTION | conditional-defense | scripts/engine/effects/effect-intent-engine.js, scripts/engine/abilities/passive/passive-adapter.js | - | ECG-025 |
+| Dodge | combat | NEEDS_CORRECTION | conditional-defense | scripts/engine/combat/dodge-designation.js, scripts/engine/effects/effect-intent-engine.js | - | ECG-025 |
 | Extra Second Wind | combat | NEEDS_CORRECTION | resource-second-wind | scripts/governance/actor-engine/hp-recompute-hooks.js, scripts/engine/abilities/passive/passive-adapter.js | feat-m1c-resource-family.test.mjs | ECG-006 |
 | Flash and Clear | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Flood of Fire | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
@@ -174,7 +174,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Poison Resistance | combat | MISSING | conditional-defense | - | - | - |
 | Rancor Crush | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | - | ECG-020 |
 | Resolute Stance | combat | MISSING | conditional-defense | - | - | ECG-025 |
-| Slippery Maneuver | combat | MISSING | conditional-defense | - | - | ECG-025 |
+| Slippery Maneuver | combat | MISSING | conditional-defense | scripts/engine/combat/dodge-designation.js | - | ECG-025 |
 | Stava Training | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, ECG-015 |
 | Steadying Position | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Throw | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020, AUD-RQ-FEA-010 |
