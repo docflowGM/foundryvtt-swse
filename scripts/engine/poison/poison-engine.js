@@ -501,25 +501,6 @@ export class PoisonEngine {
     return poison.attack?.defense || 'fortitude';
   }
 
-  /**
-   * Poison Resistance (KOTOR Campaign Guide p.34): "+5 bonus to your Fortitude Defense when attacked by Poison. If the attack succeeds, you take
-   * only half damage." Read from the feat's passiveStateRules carrier (DEFENSE_BONUS_AGAINST_POISON, HALF_DAMAGE_FROM_POISON), not by name.
-   * Only HP damage is halved; condition-track movement and side effects are untouched (the text says "damage" only; see AUD-RQ-FEA-019).
-   */
-  static _poisonResistance(actor) {
-    const out = { fortitudeBonus: 0, halfDamage: false };
-    for (const item of Array.from(actor?.items ?? [])) {
-      if (item?.type !== 'feat' || item?.system?.disabled === true) continue;
-      const rules = item?.system?.abilityMeta?.passiveStateRules;
-      if (!Array.isArray(rules)) continue;
-      for (const rule of rules) {
-        if (rule?.type === 'DEFENSE_BONUS_AGAINST_POISON' && rule.target === 'defense.fortitude') out.fortitudeBonus += Number(rule.value) || 0;
-        else if (rule?.type === 'HALF_DAMAGE_FROM_POISON') out.halfDamage = true;
-      }
-    }
-    return out;
-  }
-
   static _getDefenseIgnoringPoisonExclusions(actor, defenseKey, poison) {
     const derived = actor.system?.derived?.defenses?.[defenseKey];
     const system = actor.system?.defenses?.[defenseKey];
@@ -529,7 +510,6 @@ export class PoisonEngine {
       const armorBonus = Number(derived?.armorBonus ?? system?.equipment ?? system?.armor ?? system?.armorMastery ?? 0) || 0;
       total -= Math.max(0, armorBonus);
     }
-    if (defenseKey === 'fortitude') total += this._poisonResistance(actor).fortitudeBonus;
     return Math.max(1, total);
   }
 
@@ -538,9 +518,7 @@ export class PoisonEngine {
     if (!hit && !damageData.halfOnMiss) return { applied: false, amount: 0 };
     if (!damageData.formula) return { applied: false, amount: 0 };
     const roll = await new Roll(this._replaceDamageFormula(damageData.formula, sourceActor)).evaluate({ async: true });
-    let amount = hit ? roll.total : Math.floor(roll.total / 2);
-    // Poison Resistance: when a Poison attack succeeds the holder takes half damage (round down, as the halfOnMiss path does).
-    if (hit && this._poisonResistance(targetActor).halfDamage) amount = Math.floor(amount / 2);
+    const amount = hit ? roll.total : Math.floor(roll.total / 2);
     if (amount > 0) await DamageEngine.applyDamage(targetActor, amount, { damageType: 'poison', targetTempHP: true });
     return { applied: amount > 0, amount, formula: damageData.formula, rollTotal: roll.total, halfOnMiss: !hit && damageData.halfOnMiss };
   }

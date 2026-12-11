@@ -73,4 +73,21 @@ reset(); fa = await G.performTreatInjury({ actors: [mk('p', 2)], workflow: 'surg
 assert.equal(shifts.length, 0, 'only First Aid carries the rider');
 reset(); fa = await G.performTreatInjury({ actors: [mk('p', 2)], workflow: 'first-aid', rollTotal: 20 });
 assert.equal(shifts.length, 0, 'no treating actor: no rider');
+
+// Acceptance review (owner): identity-first ownership, verified step, permissions, unresolved treater fails closed
+reset();
+const sid = (id) => ({ flags: { core: { sourceId: `Compendium.foundryvtt-swse.talents.Item.${id}` } } });
+const linked = (name, id) => ({ id: 'm', name: 'm', type: 'character', items: [{ type: 'talent', name, ...sid(id) }], system: { conditionTrack: { current: 0 } } });
+assert.equal((await T.afterFirstAidSuccess(linked('Battlefield Remedy', 'bc7647fb4684b80f'), mk('p', 2))).applied, true, 'canonical identity matches');
+reset();
+assert.equal(await T.afterFirstAidSuccess(linked('Battlefield Remedy', 'd32459fe16029f2a'), mk('p', 2)), null, 'same display name but another talent identity: no rider');
+assert.equal(shifts.length, 0);
+assert.equal(await T.afterFirstAidSuccess({ ...mk('m', 0, ['Battlefield Remedy']), items: [{ type: 'talent', name: 'Battlefield Remedy', system: { disabled: true } }] }, mk('p', 2)), null, 'disabled talent');
+reset(); { const real2 = ActorEngine.applyConditionShift; ActorEngine.applyConditionShift = async () => ({ applied: 0, newCondition: 3 });
+  const noStep = await T.afterFirstAidSuccess(mk('m', 0, ['Battlefield Remedy']), mk('p', 2)); ActorEngine.applyConditionShift = real2;
+  assert.equal(noStep.applied, false); assert.equal(noStep.reason, 'no-condition-change', 'never report a step that did not happen'); }
+reset(); assert.equal((await T.afterFirstAidSuccess(mk('m', 0, ['Battlefield Remedy'], { canUserModify: () => false }), mk('p', 2))).applied, false, 'unauthorized treating actor fails closed');
+assert.equal(shifts.length, 0);
+reset(); fa = await G.performTreatInjury({ actors: [mk('p', 2)], workflow: 'first-aid', rollTotal: 20, treaterId: 'ghost' });
+assert.equal(fa.affected[0].battlefieldRemedy.reason, 'treating-actor-not-found'); assert.equal(shifts.length, 0);
 console.log('treat-injury-talent-adapter OK');

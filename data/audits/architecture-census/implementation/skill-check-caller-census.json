@@ -236,7 +236,7 @@
   },
   {
    "file": "scripts/engine/poison/poison-engine.js",
-   "line": 808,
+   "line": 786,
    "kind": "canonicalEntry",
    "enclosing": "_rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -426,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/treat-injury-talent-actions.js",
-   "line": 21,
+   "line": 26,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -436,7 +436,7 @@
   },
   {
    "file": "scripts/engine/talent/treat-injury-talent-actions.js",
-   "line": 23,
+   "line": 28,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",

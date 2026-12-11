@@ -14,6 +14,11 @@
  */
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
+import { canonicalTalentUuid, sourceUuidOfEmbedded } from "/systems/foundryvtt-swse/scripts/data/talent-source-identity.js";
+
+// Canonical compendium _ids (packs/talents.db). Ownership is identity-first: an item linked to a DIFFERENT compendium talent never satisfies
+// the requirement by display name; only a legacy item with no source link keeps the name match.
+const TALENT_IDS = { 'Dull the Pain': 'd32459fe16029f2a', 'Battlefield Remedy': 'bc7647fb4684b80f' };
 
 // Injectable for offline tests (same pattern as LIGHTSABER_TALENT_IO).
 export const TREAT_INJURY_TALENT_IO = {
@@ -29,7 +34,12 @@ export const TREAT_INJURY_TALENT_IO = {
 };
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const hasTalent = (actor, name) => !!actor?.items?.some?.(i => i?.type === 'talent' && String(i.name).toLowerCase() === name.toLowerCase());
+const hasTalent = (actor, name) => !!actor?.items?.some?.((i) => {
+  if (i?.type !== 'talent' || i?.system?.disabled === true) return false;
+  const linked = sourceUuidOfEmbedded(i);
+  if (linked) return linked === canonicalTalentUuid(TALENT_IDS[name]);
+  return String(i.name).toLowerCase() === name.toLowerCase();
+});
 const ctOf = (a) => Math.max(0, Number(a?.system?.conditionTrack?.current ?? 0) || 0);
 const isDroid = (a) => a?.type === 'droid' || a?.system?.isDroid === true;
 const isVehicle = (a) => a?.type === 'vehicle' || a?.type === 'starship' || a?.system?.isVehicle === true || a?.system?.isStarship === true;
@@ -93,11 +103,17 @@ export class TreatInjuryTalentActions {
    */
   static async afterFirstAidSuccess(treater, tended) {
     if (!treater || !tended || !hasTalent(treater, 'Battlefield Remedy')) return null;
+    if (treater.canUserModify?.(globalThis.game?.user, 'update') === false) return { applied: false, reason: 'You lack permission to act as that treating actor.' };
     const illegal = legality(tended);
     if (illegal) return { applied: false, reason: illegal };
     if (ctOf(tended) <= 0) return { applied: false, reason: 'already at the top of the Condition Track' };
     try {
       const shifted = await ActorEngine.applyConditionShift(tended, -1, 'Battlefield Remedy');
+      if (!shifted || !(Number(shifted.applied) < 0)) {
+        // The Condition Track rules refused the step (for example a persistent condition): never report a movement that did not happen.
+        await post(treater, 'Battlefield Remedy', `<p>First Aid succeeded but <strong>${esc(tended.name)}</strong> did not move along the Condition Track (the Condition Track rules applied no change).</p>`, { targetActorId: tended.id });
+        return { applied: false, reason: 'no-condition-change', shifted };
+      }
       await post(treater, 'Battlefield Remedy', `<p><strong>${esc(tended.name)}</strong> also moves +1 step along the Condition Track from ${esc(treater.name)}'s successful First Aid.</p>`, { targetActorId: tended.id });
       return { applied: true, shifted };
     } catch (err) {

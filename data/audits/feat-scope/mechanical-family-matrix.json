@@ -7,9 +7,9 @@
     "effects": 444,
     "byClassification": {
       "PENDING_REVIEW": 88,
-      "MISSING": 23,
+      "MISSING": 24,
       "NEEDS_CORRECTION": 42,
-      "PARTIAL": 67,
+      "PARTIAL": 66,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 38
@@ -366,7 +366,7 @@
         "AUD-RQ-FEA-013"
       ],
       "unreviewedEffects": 15,
-      "effectsWithConsumer": 24,
+      "effectsWithConsumer": 23,
       "topCarriers": [
         [
           "modifiers",
@@ -9120,14 +9120,12 @@
       "ruleType": null,
       "family": "F09",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PARTIAL",
-      "effectStatus": "FOUNDRY_TEST_REQUIRED",
+      "featClassification": "MISSING",
+      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
       "executionMode": "UNRESOLVED",
-      "consumers": [
-        "scripts/engine/poison/poison-engine.js"
-      ],
-      "consumerPresent": true,
-      "missing": "live Foundry acceptance",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "runtime implementation",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -9135,7 +9133,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (scripts/engine/poison/poison-engine.js)"
+        "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0

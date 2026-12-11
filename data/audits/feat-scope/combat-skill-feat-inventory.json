@@ -16,18 +16,18 @@
     "both": 44,
     "byClassification": {
       "PENDING_REVIEW": 88,
-      "MISSING": 23,
+      "MISSING": 24,
       "NEEDS_CORRECTION": 42,
-      "PARTIAL": 67,
+      "PARTIAL": 66,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 38
     },
     "combatByClassification": {
       "PENDING_REVIEW": 69,
-      "MISSING": 23,
+      "MISSING": 24,
       "NEEDS_CORRECTION": 42,
-      "PARTIAL": 46,
+      "PARTIAL": 45,
       "BLOCKED": 26,
       "VERIFIED": 24,
       "ADVISORY": 27
@@ -13292,23 +13292,20 @@
         "If the poison attack succeeds, take only half damage."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [
-        "scripts/engine/poison/poison-engine.js",
-        "_poisonResistance"
-      ],
+      "runtimeOwners": [],
       "implementation": {
         "packCarriers": [
           "passiveStateRules"
         ],
         "liveHookModules": [],
-        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
+        "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
-      "classification": "PARTIAL",
+      "classification": "MISSING",
       "review": {
         "reviewed": true,
         "family": "conditional-defense",
-        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
+        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
         "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
@@ -13319,7 +13316,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "live Foundry acceptance of the poison attack flow; AUD-RQ-FEA-019 only if the owner wants Condition Track movement reduced too."
+      "nextAction": "poison authority: read the holder bonus and halve damage."
     },
     {
       "canonicalId": "3f76464c43c73f84",
@@ -18783,7 +18780,7 @@
         "liveHookModules": [
           "DefenseAvoidanceFeatNormalization.normalize"
         ],
-        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
+        "automationStatus": "INACTIVE_NO_READER"
       },
       "testEvidence": [],
       "classification": "BLOCKED",

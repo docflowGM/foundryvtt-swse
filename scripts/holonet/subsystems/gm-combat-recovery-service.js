@@ -987,6 +987,8 @@ export class GMCombatRecoveryService {
         if (choice.id === 'first-aid' && treater) {
           const rider = await TreatInjuryTalentActions.afterFirstAidSuccess(treater, actor);
           if (rider) entry.battlefieldRemedy = rider;
+        } else if (choice.id === 'first-aid' && treaterId) {
+          entry.battlefieldRemedy = { applied: false, reason: 'treating-actor-not-found' }; // fail closed: a named treater that cannot be resolved grants nothing
         }
         affected.push(entry);
       } catch (err) {

@@ -7,8 +7,8 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 35, ADVISORY 38, PARTIAL 67, NEEDS_CORRECTION 42, MISSING 23, BLOCKED 30, PENDING_REVIEW 88.
-- Combat: VERIFIED 24, ADVISORY 27, PARTIAL 46, NEEDS_CORRECTION 42, MISSING 23, BLOCKED 26, PENDING_REVIEW 69.
+- In scope by classification: VERIFIED 35, ADVISORY 38, PARTIAL 66, NEEDS_CORRECTION 42, MISSING 24, BLOCKED 30, PENDING_REVIEW 88.
+- Combat: VERIFIED 24, ADVISORY 27, PARTIAL 45, NEEDS_CORRECTION 42, MISSING 24, BLOCKED 26, PENDING_REVIEW 69.
 - Skill: VERIFIED 12, ADVISORY 21, PARTIAL 27, NEEDS_CORRECTION 5, MISSING 1, BLOCKED 8, PENDING_REVIEW 36.
 - Complete (VERIFIED + ADVISORY): 73 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
@@ -135,7 +135,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Perfect Swimmer | skill | PARTIAL | skill-reroll | scripts/engine/skills/skill-feat-resolver.js, _rerollOutcomeUpgrade | feat-m1c-skill-family.test.mjs | - |
 | Pistoleer | combat | PARTIAL | attack-option | scripts/engine/feats/pistoleer-runtime-patches.js, scripts/engine/abilities/passive/rule-types.js | feat-b2c-attack-option-fields.test.mjs | ECG-018 |
 | Point-Blank Shot | combat | PARTIAL | conditional-attack-damage-modifier | scripts/engine/combat/features/combat-feature-classifier.js, scripts/engine/combat/combat-option-resolver.js | feat-m1b-point-blank-shot.test.mjs | ECG-002 |
-| Poison Resistance | combat | PARTIAL | conditional-defense | scripts/engine/poison/poison-engine.js, _poisonResistance | - | - |
 | Powerful Rage | skill | PARTIAL | skill-rage | scripts/engine/species/rage-engine.js, hasPowerfulRage | feat-m1c-skill-family.test.mjs | - |
 | Prime Shot | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Primitive Warrior | combat | PARTIAL | weapon-rule | scripts/engine/combat/combat-option-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-b3a-weapon-rules.test.mjs | - |
@@ -216,6 +215,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Mobility | combat | MISSING | conditional-defense | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | ECG-025 |
 | Pin | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020 |
 | Pincer | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | ECG-020 |
+| Poison Resistance | combat | MISSING | conditional-defense | - | - | - |
 | Rancor Crush | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | - | ECG-020 |
 | Slippery Maneuver | combat | MISSING | conditional-defense | scripts/engine/combat/dodge-designation.js | - | ECG-025 |
 | Stava Training | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, ECG-015 |
