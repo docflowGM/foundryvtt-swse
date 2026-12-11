@@ -24,7 +24,7 @@ const OUT_JSON = path.join(ROOT, 'data/audits/feat-scope/mechanical-family-matri
 const OUT_MD = path.join(ROOT, 'docs/audits/feat-mechanical-family-roadmap.md');
 
 // Family id -> label. Order is the first-match order of FAMILY_RULES below; F16 is the fallback bucket for cross-domain/unclassified effects.
-const FAMILIES = {
+export const FAMILIES = {
   F01: 'HP, bonus HP, temporary HP and healing',
   F02: 'Resources: Force Points, Second Wind, Rage',
   F03: 'Grants: feat, proficiency, ability unlocks',
@@ -62,7 +62,7 @@ const FAMILY_RULES = [
   ['F07', /ATTACK_OPTION|attack|ATTACK|weapon\.rule|attackRerolls|modifiers/i],
 ];
 
-function familyOf(...parts) {
+export function familyOf(...parts) {
   const text = parts.filter(Boolean).join(' ');
   for (const [id, re] of FAMILY_RULES) if (re.test(text)) return id;
   return 'F16';
@@ -244,15 +244,17 @@ function renderMd(d) {
   return L.join('\n');
 }
 
-const mode = process.argv[2];
-const d = build();
-const json = JSON.stringify(d, null, 2) + '\n';
-const md = renderMd(d);
-if (mode === '--write') {
-  fs.writeFileSync(OUT_JSON, json); fs.writeFileSync(OUT_MD, md);
-  console.log(JSON.stringify({ feats: d.totals.scopedFeats, effects: d.totals.effects, byMode: d.totals.byMode, families: Object.fromEntries(Object.entries(d.families).map(([k, v]) => [k, `${v.feats}f/${v.effects}e`])) }));
-} else if (mode === '--check') {
-  const stale = !fs.existsSync(OUT_JSON) || fs.readFileSync(OUT_JSON, 'utf8') !== json || !fs.existsSync(OUT_MD) || fs.readFileSync(OUT_MD, 'utf8') !== md;
-  if (stale) { console.error('STALE: run node tools/feat-scope/mechanical-family-matrix.mjs --write'); process.exit(1); }
-  console.log(`mechanical family matrix OK: ${d.totals.scopedFeats} feats, ${d.totals.effects} effects`);
-} else { console.error('usage: --write | --check'); process.exit(2); }
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const mode = process.argv[2];
+  const d = build();
+  const json = JSON.stringify(d, null, 2) + '\n';
+  const md = renderMd(d);
+  if (mode === '--write') {
+    fs.writeFileSync(OUT_JSON, json); fs.writeFileSync(OUT_MD, md);
+    console.log(JSON.stringify({ feats: d.totals.scopedFeats, effects: d.totals.effects, byMode: d.totals.byMode, families: Object.fromEntries(Object.entries(d.families).map(([k, v]) => [k, `${v.feats}f/${v.effects}e`])) }));
+  } else if (mode === '--check') {
+    const stale = !fs.existsSync(OUT_JSON) || fs.readFileSync(OUT_JSON, 'utf8') !== json || !fs.existsSync(OUT_MD) || fs.readFileSync(OUT_MD, 'utf8') !== md;
+    if (stale) { console.error('STALE: run node tools/feat-scope/mechanical-family-matrix.mjs --write'); process.exit(1); }
+    console.log(`mechanical family matrix OK: ${d.totals.scopedFeats} feats, ${d.totals.effects} effects`);
+  } else { console.error('usage: --write | --check'); process.exit(2); }
+}

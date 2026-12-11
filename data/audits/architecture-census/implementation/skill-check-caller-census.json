@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "016b0cff0568a898be39edb7ef9d0f7e6dc6a8c4",
+ "reachabilityCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -316,7 +316,7 @@
   },
   {
    "file": "scripts/engine/talent/consular-talent-actions.js",
-   "line": 954,
+   "line": 960,
    "kind": "canonicalEntry",
    "enclosing": "promptGrenadeDefense",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -386,20 +386,10 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 185,
+   "line": 186,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 411,
-   "kind": "independentD20",
-   "enclosing": "promptDarkSideReroll",
-   "responsibility": "SKILL_CHECK_BYPASS",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
@@ -416,7 +406,17 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 657,
+   "line": 413,
+   "kind": "independentD20",
+   "enclosing": "promptDarkSideReroll",
+   "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 658,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",

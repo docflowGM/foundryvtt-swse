@@ -651,39 +651,39 @@
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
     "ENGINE_CONTRACT_GAP": 55,
-    "RULES_DECISION_REQUIRED": 29,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 6,
-    "FOUNDRY_TEST_REQUIRED": 1,
-    "MANUAL_RESOLUTION": 43,
-    "UNREVIEWED": 120
+    "RULES_DECISION_REQUIRED": 30,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
+    "FOUNDRY_TEST_REQUIRED": 2,
+    "MANUAL_RESOLUTION": 45,
+    "UNREVIEWED": 117
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 42,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 11,
-    "ENGINE_CONTRACT_GAP": 84,
-    "RULES_DECISION_REQUIRED": 36,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 10,
-    "FOUNDRY_TEST_REQUIRED": 4,
-    "MANUAL_RESOLUTION": 65,
-    "UNREVIEWED": 161
+    "ENGINE_CONTRACT_GAP": 85,
+    "RULES_DECISION_REQUIRED": 37,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
+    "FOUNDRY_TEST_REQUIRED": 5,
+    "MANUAL_RESOLUTION": 71,
+    "UNREVIEWED": 157
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 36,
+    "COMPLETE_MANUAL": 38,
     "PARTIAL": 66,
-    "BLOCKED": 95,
-    "NOT_ASSESSED": 120
+    "BLOCKED": 96,
+    "NOT_ASSESSED": 117
    },
-   "rulesCoverageComplete": 72,
+   "rulesCoverageComplete": 74,
    "effectResolution": {
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 59,
-    "UNRESOLVED": 205,
-    "NOT_ASSESSED": 161
+    "MANUAL_RESOLUTION": 65,
+    "UNRESOLVED": 203,
+    "NOT_ASSESSED": 157
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 235,
-   "unreviewedFeats": 118,
+   "reviewedFeats": 238,
+   "unreviewedFeats": 115,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -721,7 +721,8 @@
     "ECG-030",
     "ECG-031",
     "ECG-032",
-    "ECG-033"
+    "ECG-033",
+    "ECG-034"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -732,7 +733,8 @@
     "AUD-RQ-FEA-014",
     "AUD-RQ-FEA-015",
     "AUD-RQ-FEA-016",
-    "AUD-RQ-SKL-005"
+    "AUD-RQ-SKL-005",
+    "AUD-RQ-SKL-007"
    ],
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
@@ -742,8 +744,8 @@
    "problems": []
   },
   "byDisposition": {
-   "IMPLEMENT": 63,
-   "KEEP": 229,
+   "IMPLEMENT": 62,
+   "KEEP": 230,
    "MANUAL": 7,
    "MERGE": 33,
    "MIGRATE": 21
@@ -754,14 +756,14 @@
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 47,
   "structuralCertified": 9,
-  "withNamedEngineConsumer": 110,
+  "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
-   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 229,
+   "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 230,
    "DUPLICATED": 4,
    "HOOK_DEPENDENT": 25,
-   "INACTIVE_NO_READER": 27,
+   "INACTIVE_NO_READER": 25,
    "MANUAL_ADJUDICATED": 7,
-   "PARTIAL_UNCONSUMED_DECLARATION": 61
+   "PARTIAL_UNCONSUMED_DECLARATION": 62
   },
   "byVerification": {
    "CONSISTENT_WITH_PRINT": 14,
@@ -773,20 +775,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 220,
-   "schemaPassStatic": 126,
+   "schemaFailStatic": 219,
+   "schemaPassStatic": 127,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 475,
-   "effectsWithUnreadFields": 239,
-   "featsWithUnreadFields": 203,
-   "featsWithoutAnyConsumerForSomeEffect": 174,
+   "effectsWithUnreadFields": 238,
+   "featsWithUnreadFields": 202,
+   "featsWithoutAnyConsumerForSomeEffect": 173,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 233
+   "featsWithATestNamingThem": 238
   },
   "paritySplit": {
    "equivalent": 12,
@@ -2689,14 +2691,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (swim at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.28 (certified canonicalRulesShape): swim at half speed as a Move Action or at normal speed as a Full-Round Action. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -2705,7 +2708,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -2736,7 +2739,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -2906,6 +2910,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "npc-v2-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -3076,9 +3081,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs",
-     "npc-pr1158-review-corrections.test.mjs"
+     "galactic-profile-end-to-end.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3248,9 +3253,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "galactic-profile-end-to-end.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3588,14 +3593,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (climb at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.28 (certified canonicalRulesShape): climb at half speed as a Move Action or at normal speed as a Full-Round Action. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -3604,7 +3610,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -3635,7 +3641,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3733,7 +3740,7 @@
       "key": "damageRerolls",
       "status": "AUTOMATABLE_NOT_IMPLEMENTED",
       "evidence": null,
-      "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling.",
+      "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling. Data correction 2026-12-11: the declared outcome was keepBetter (contradicting the printed 'must keep the second result, even if worse'); it is now keepSecond (tests/assured-attack-declaration.test.mjs). Executor still absent.",
       "gaps": [],
       "rules": [],
       "resolution": {
@@ -3772,7 +3779,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "assured-attack-declaration.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -6655,10 +6664,10 @@
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
-   "carriersWithoutConsumer": [
-    "movementRules"
+   "carriersWithoutConsumer": [],
+   "namedEngineConsumers": [
+    "scripts/engine/feats/condition-track-feat-actions.js"
    ],
-   "namedEngineConsumers": [],
    "prerequisites": "Trained in Endurance.",
    "semanticTags": [
     "move_action",
@@ -6676,26 +6685,25 @@
      "id": null,
      "source": "pack",
      "contract": "movementRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/condition-track-feat-actions.js"
+     ],
+     "consumerFunction": "burstOfSpeedRule",
      "ownerHint": null,
      "fieldsDeclared": [
       "action",
       "conditionTrackCost"
      ],
-     "fieldsUnreadByContract": [
-      "action",
-      "conditionTrackCost"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+    "status": "FOUNDRY_TEST_REQUIRED",
     "reviewed": true,
     "family": "movement-action",
     "rulesCoverage": "BLOCKED",
@@ -6705,26 +6713,26 @@
     "effects": [
      {
       "key": "movementRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "FOUNDRY_TEST_REQUIRED",
       "evidence": null,
-      "note": "Scum and Villainy p.21 (text matches). Move up to twice your speed as a move action (movement is table-resolved, rules-coverage policy), then -1 step on the Condition Track: a deterministic state change with no action that applies it (movementRules unread, grep 2026-12-09). ActorEngine.applyConditionShift exists for it.",
+      "note": "Scum and Villainy p.21 (text matches). Implemented 2026-12-11: ConditionTrackFeatActions.burstOfSpeed reads the movementRules MOVE_UP_TO_DOUBLE_SPEED declaration, spends one Move Action through the real ActionEngine (a Standard Action may stand in, RAW direction) and applies the Condition Track step once through ActorEngine.applyConditionShift (worsening direction); a refused action applies nothing. The distance moved is table-resolved (no canvas or token required). Button in the Condition Track panel. Offline: tests/burst-of-speed-action.test.mjs. Live Foundry must confirm the persisted Move Action and the panel button. Not certified: the protected feat-contract validator has no contract type for movement/condition-track cost actions.",
       "gaps": [],
       "rules": [],
       "resolution": {
        "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT.",
+    "nextAction": "live Foundry test (Move Action persistence, panel button); a validator contract type for movement/condition-track cost actions needs a protected amendment before certification.",
     "problems": []
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -6734,18 +6742,12 @@
     "designatedExecutionAuthority": [
      "movementRules carrier (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "cbea70febcf834cd:movementRules:MOVE_UP_TO_DOUBLE_SPEED:-",
-      "unread": [
-       "action",
-       "conditionTrackCost"
-      ]
-     }
-    ],
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "burst-of-speed-action.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -6759,12 +6761,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/condition-track-feat-actions.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "IMPLEMENT",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: movementRules (static scan; generic dispatch unproven)",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -15523,10 +15525,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-grants-carrier.test.mjs",
      "equipment-skill-hook-roll-regression.test.mjs",
      "talent-phase-3b-source-text-corrections.test.mjs",
-     "weapon-phase-5d-a-attack-consumption.test.mjs",
-     "weapon-phase-5d-f-multiattack-convergence.test.mjs"
+     "weapon-phase-5d-a-attack-consumption.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28553,37 +28555,51 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR_MAJOR_MECHANICS_CONTRADICTION",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:DROID_SKILL_SWAP_ACTION:logicUpgradeSkillSwapAction",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "the certified rule does not say what the swap grants, how long it lasts, or how it ends; swappedInCountsAsTrained false and original-skill suppression flags have no consumer",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-SKL-007"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      },
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DerivedCalculator treats the chosen skill as trained permanently (+5), contradicting the printed 'remains untrained'; no swap state exists. Protected file; amendment proposed in ECG-034.",
+      "gaps": [
+       "ECG-034"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-034"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-SKL-007"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment",
     "problems": []
    },
    "certification": {
@@ -28616,7 +28632,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f05-skill-use-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33618,14 +33636,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (tumble 1 extra square). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.29 (certified canonicalRulesShape): when using Acrobatics to Tumble, Tumble 1 extra square. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -33634,7 +33653,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -33665,7 +33684,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "feat-team-legacy-lifecycle.test.mjs"
+     "feat-team-legacy-lifecycle.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -38679,28 +38699,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Ignoring Concealment and Cover on Perception checks against targets within 10 squares is table-resolved; the Skill Engine applies no cover or concealment numbers.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player or GM treats Concealment and Cover as absent for the character's Perception checks against targets within 10 squares, and applies the ordinary rules beyond that range. Any concealment or cover the table would otherwise impose is simply not applied.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry acceptance of the manual presentation only",
     "problems": []
    },
    "certification": {
@@ -38726,7 +38750,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f05-skill-use-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -40779,28 +40805,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Climb fall threshold 10 instead of 5, and a Force Point added to a failed Jump's distance, are table-resolved.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player or GM applies the published rule: a Climb check fails by 10 or more before the character falls (normally 5 or more). After a Jump that would not land on a safe or solid surface, the player may spend a Force Point as a free action and add its roll to the distance jumped, landing in the first available safe square. The Force Point is spent through the normal Force Point flow.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry acceptance of the manual presentation only",
     "problems": []
    },
    "certification": {
@@ -40825,7 +40855,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f05-skill-use-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43969,8 +44001,7 @@
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [
-    "dodgeRules",
-    "movementRules"
+    "dodgeRules"
    ],
    "namedEngineConsumers": [
     "scripts/engine/combat/dodge-designation.js"
@@ -44016,7 +44047,7 @@
      "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "INACTIVE_NO_READER",
+   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -44110,7 +44141,7 @@
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "declared but no literal runtime consumer found: dodgeRules, movementRules (static scan; generic dispatch unproven)",
+   "dispositionBasis": "declared but no literal runtime consumer found: dodgeRules (static scan; generic dispatch unproven)",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -50913,14 +50944,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (+1 square to total jump distance). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.30 (certified canonicalRulesShape): add 1 square to total Jump distance. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -50929,7 +50961,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -50959,7 +50991,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -53565,9 +53598,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "double-triple-attack-shipped-records.test.mjs",
-     "equipment-e4c1-wp5-c1-attack-gate-and-firestate.test.mjs"
+     "double-triple-attack-shipped-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

@@ -1451,3 +1451,21 @@ Nature Specialist, Imperceptible Liar) and `defense.betterAbility` (ECG-028: For
 seven declarations are certified in `executable-feat-declarations.json` (certifiedIn "AMEND-01 (A1/A2, owner-authorized 2026-12-10)"). Runtime code is unchanged. Live Foundry
 validation remains owed. The module-level `collectDefenseAbilityRule`/`resolveDefenseAbility` pair in `defense-calculator.js` has no caller; the live reader is the
 `_getDefenseSourceProfile` loop (a protected-file cleanup candidate, not changed).
+
+## ECG-034 — Logic Upgrade: Skill Swap is granted as permanent training; the printed swap state does not exist (F05 skill-use workstream, 2026-12-10)
+- **Status:** ENGINE_CONTRACT_GAP. Protected owner: `scripts/actors/derived/derived-calculator.js` (protected). Not changed here.
+- **Certified rule (Scavenger's Guide to Droids p.22, canonical record):** choose a skill you are not trained in (not Use the Force); as a
+  full-round action swap it for one trained skill; the original trained skill's benefit is lost while swapped; **the swapped-in skill
+  remains untrained** (no trained bonus, no trained-only options; roll with half level plus ability).
+- **Defect, reproduced against the real `DerivedCalculator.computeAll`:** a droid with Int 10, level 4 and untrained Mechanics totals 2. Add
+  the feat with `selectedChoice: 'mechanics'` and the total is **7**. `_getLogicUpgradeSkillSwapTargetSet` feeds `isTrained` in the skill
+  loop, so the selected skill counts as trained permanently (+5). That contradicts "remains untrained", and no swap state or
+  original-skill suppression exists.
+- **Dormant evidence of intent:** the hook-written `DROID_SKILL_SWAP_ACTION` carries `swappedInCountsAsTrained: false`, a full-round action
+  cost and `suppressesOriginalTrainedSkillBenefitWhileSwapped: true`, exposed through `droid-combat-action-adapter.js`. Nothing consumes the
+  two flags.
+- **Blocked effects:** the swap state, suppression of the original skill, and removal of the unconditional trained bonus. What a swap
+  actually grants if the skill stays untrained, and its duration, are open in AUD-RQ-SKL-007, so the correction cannot be specified yet.
+- **Proposed amendment (not applied):** after the ruling, replace the unconditional `logicUpgradeSkillSwap` training with a declared swap
+  state read by the skill loop. Needs the protected-file amendment process; failure-first test is the reproduction above.
+- **Corrected in this batch (data only):** the feat's pack text and summary said the skill "counts as trained". They now state the printed rule.

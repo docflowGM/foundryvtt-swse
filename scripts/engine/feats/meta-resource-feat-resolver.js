@@ -20,6 +20,13 @@ function normalizeName(value) {
   return String(value ?? '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+// Talents may carry the same abilityMeta.resourceRules carrier as feats (e.g. Tested in Battle, Second Wind condition recovery).
+function getActorTalentItems(actor) {
+  if (!actor?.items) return [];
+  const items = Array.from(actor.items).filter(item => item?.type === 'talent');
+  return items.filter(item => item?.system?.disabled !== true);
+}
+
 function getActorFeatItems(actor) {
   if (!actor?.items) return [];
   const items = typeof actor.items.filter === 'function'
@@ -252,7 +259,7 @@ export class MetaResourceFeatResolver {
       displayNotes: []
     };
 
-    for (const item of getActorFeatItems(actor)) {
+    for (const item of [...getActorFeatItems(actor), ...getActorTalentItems(actor)]) {
       const itemRules = getResourceRules(item, 'secondWind');
       for (const rule of itemRules) {
         switch (rule?.type) {

@@ -887,9 +887,15 @@ export class ConsularTalentActions {
       await postCard(actor, 'Resilience', '<p>No Condition Track recovery was needed.</p>', { talentName: 'Resilience' });
       return { success: false, oldStep, newStep };
     }
-    const result = await ConditionEngine.applyConditionStep(actor, newStep, { source: 'resilience' });
-    await postCard(actor, 'Resilience', '<p>' + esc(actor.name) + ' spends a Full-Round Action to move +2 steps up the Condition Track.</p><p><strong>Condition Track:</strong> ' + oldStep + ' to ' + (result?.newStep ?? newStep) + '.</p>', { talentName: 'Resilience', oldStep, newStep: result?.newStep ?? newStep });
-    return { success: true, oldStep, newStep: result?.newStep ?? newStep };
+    // Printed rule (Core Rulebook p.40): spend a Force Point as a SWIFT action. The cost and the Swift Action go through the contracted
+    // Force Point path (ForcePointsService / ActionEconomyConsumption); a failed step change refunds both.
+    const fp = await beginContractedForcePoint(actor, 'consular:promptResilience', {}, { label: 'Resilience' });
+    if (!fp.ok) return null;
+    return fp.settle(async () => {
+      const result = await ConditionEngine.applyConditionStep(actor, newStep, { source: 'resilience' });
+      await postCard(actor, 'Resilience', '<p>' + esc(actor.name) + ' spends a Force Point as a Swift Action to move +2 steps up the Condition Track.</p><p><strong>Condition Track:</strong> ' + oldStep + ' to ' + (result?.newStep ?? newStep) + '.</p>', { talentName: 'Resilience', oldStep, newStep: result?.newStep ?? newStep });
+      return { success: true, oldStep, newStep: result?.newStep ?? newStep };
+    });
   }
 
   static async promptCloseManeuvering(actor) {

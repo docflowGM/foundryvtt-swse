@@ -8,6 +8,7 @@ import { DSPEngine } from "/systems/foundryvtt-swse/scripts/engine/darkside/dsp-
 
 import { getTalentAbilityMod as abilityMod } from "/systems/foundryvtt-swse/scripts/engine/talent/talent-ability-helpers.js";
 import { isMeleeWeapon as canonicalIsMeleeWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-branch-resolver.js";
+import { ConditionTrackFeatActions } from "/systems/foundryvtt-swse/scripts/engine/feats/condition-track-feat-actions.js";
 import { isResponsibleGM } from "/systems/foundryvtt-swse/scripts/utils/responsible-gm.js";
 import { increaseDarkSideScore } from '/systems/foundryvtt-swse/scripts/engine/darkside/dark-side-score-writer.js';
 
@@ -437,8 +438,8 @@ export class SithTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
     const current = Math.max(0, Number(target?.system?.conditionTrack?.current ?? 0) || 0);
-    const next = Math.min(5, current + 2);
-    await ActorEngine.updateActor(target, { 'system.conditionTrack.current': next }, { source: 'wicked-strike' });
+    const shifted = await ActorEngine.applyConditionShift(target, 2, 'wicked-strike');
+    const next = shifted?.newCondition ?? current;
     return postCard(actor, 'Wicked Strike', `<p>${esc(actor.name)} spends 1 Force Point after a lightsaber critical hit against <strong>${esc(target.name)}</strong>.</p><p><strong>Condition Track:</strong> ${current} → ${next}.</p>`, { targetActorId: target.id, previousCondition: current, newCondition: next });
     });
   }
@@ -624,8 +625,8 @@ export class SithTalentActions {
     const state = actor.getFlag?.(NS, 'channelAnger') ?? null;
     if (!state?.active) return null;
     const before = conditionTrackValue(actor);
-    const after = Math.min(5, before + 1);
-    await ActorEngine.updateActor(actor, { 'system.conditionTrack.current': after }, { meta: { guardKey: 'channel-anger-end' } });
+    const shifted = await ActorEngine.applyConditionShift(actor, 1, 'channel-anger-end');
+    const after = shifted?.newCondition ?? before;
     await ActorEngine.unsetActorFlag(actor, NS, 'channelAnger', { recalc: false });
     return postCard(actor, 'Channel Anger Ends', `<p>${esc(actor.name)}'s rage ends.</p><p><strong>Condition Track:</strong> ${before} → ${after}.</p>`, { beforeCondition: before, afterCondition: after });
   }
@@ -703,20 +704,29 @@ export class SithTalentActions {
 
   static async promptFocusTerror(actor) {
     if (!hasTalent(actor, 'Focus Terror')) return postCard(actor, 'Focus Terror', '<p>This actor does not have Focus Terror.</p>');
-    if (!(await markEncounterUse(actor, 'focusTerror', 'Focus Terror'))) return null;
+    // Certified text (Legacy Era Campaign Guide): once per encounter, swift action; allies move +2 steps up the Condition Track and take -2 on attack
+    // rolls and skill checks for a number of rounds equal to the character level. The shared executor owns the Swift Action, the encounter limit,
+    // permissions, per-target failure isolation and rollback; the -2 penalty flag is the rider read by combat-roll-math.
     const targets = targetListOrManual('Focus Terror');
+    if (!targets.length) {
+      return postCard(actor, 'Focus Terror', `<p>${esc(actor.name)} harnesses allied fear.</p><p>No allies were targeted; apply +2 condition-track improvement and -2 attack/skill penalties manually to eligible allies. Nothing was spent.</p><p>Range and line of sight remain GM/player adjudicated.</p>`, { targetActorIds: [] });
+    }
     const duration = characterLevel(actor);
     const enc = encounterId();
     const round = Number(game?.combat?.round ?? 0) || 0;
-    const rows = [];
-    for (const target of targets) {
-      const before = conditionTrackValue(target);
-      const after = Math.max(0, before - 2);
-      await ActorEngine.updateActor(target, { 'system.conditionTrack.current': after }, { source: 'focus-terror' });
-      await ActorEngine.updateActorFlags(target, NS, 'sithCommander.focusTerror', { encounterId: enc, sourceActorId: actor.id, sourceActorName: actor.name, attackPenalty: -2, skillPenalty: -2, startedRound: round, durationRounds: duration, expiresAfterRound: round + duration, createdAt: Date.now() }, { recalc: false });
-      rows.push(`<li><strong>${esc(target.name)}</strong>: Condition Track ${before} → ${after}; -2 attack rolls and Skill Checks for ${duration} rounds.</li>`);
+    const result = await ConditionTrackFeatActions.declaredGroupConditionShift(actor, {
+      name: 'Focus Terror', useKey: 'sith-focus-terror', cost: { swift: 1 }, steps: 2, members: targets, riderForAtTop: true,
+      afterEach: (target) => ActorEngine.updateActorFlags(target, NS, 'sithCommander.focusTerror', { encounterId: enc, sourceActorId: actor.id, sourceActorName: actor.name, attackPenalty: -2, skillPenalty: -2, startedRound: round, durationRounds: duration, expiresAfterRound: round + duration, createdAt: Date.now() }, { recalc: false })
+    });
+    if (!result.success) {
+      if (result.reason === 'used-this-encounter') { ui?.notifications?.warn?.('Focus Terror has already been used this encounter.'); return postCard(actor, 'Focus Terror', '<p>Focus Terror has already been used this encounter.</p>', { encounterId: enc, used: true }); }
+      if (result.reason === 'insufficient-action') { ui?.notifications?.warn?.(`${actor.name} does not have a Swift Action available for Focus Terror.`); return null; }
+      return postCard(actor, 'Focus Terror', `<p>Focus Terror was not applied: no targeted ally could be updated. The Swift Action and encounter use were not spent.</p><ul>${(result.failed ?? []).map(f => `<li>${esc(f.name)}: ${esc(f.reason)}</li>`).join('')}</ul>`, { failed: result.failed ?? [] });
     }
-    return postCard(actor, 'Focus Terror', `<p>${esc(actor.name)} harnesses allied fear.</p>${rows.length ? `<ul>${rows.join('')}</ul>` : '<p>No allies were targeted; apply +2 condition-track improvement and -2 attack/skill penalties manually to eligible allies.</p>'}<p>Range and line of sight remain GM/player adjudicated.</p>`, { targetActorIds: targets.map(t => t.id), durationRounds: duration });
+    const rows = [...result.moved.map(m => `<li><strong>${esc(m.name)}</strong>: Condition Track ${m.conditionBefore} → ${m.conditionAfter ?? Math.max(0, m.conditionBefore + (Number(m.applied) || 0))}; -2 attack rolls and Skill Checks for ${duration} rounds.</li>`),
+      ...result.skipped.map(m => `<li><strong>${esc(m.name)}</strong>: already at the top of the Condition Track; -2 attack rolls and Skill Checks for ${duration} rounds.</li>`),
+      ...result.failed.map(f => `<li><strong>${esc(f.name)}</strong>: NOT updated (${esc(f.reason)}); apply manually.</li>`)];
+    return postCard(actor, 'Focus Terror', `<p>${esc(actor.name)} harnesses allied fear (Swift Action).</p><ul>${rows.join('')}</ul><p>Range and line of sight remain GM/player adjudicated.</p>`, { targetActorIds: targets.map(t => t.id), durationRounds: duration, partial: result.partial === true });
   }
 
   static async promptInciteRage(actor) {
