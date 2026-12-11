@@ -3041,7 +3041,7 @@
       "effects": {
         "damageRerolls": {
           "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling."
+          "note": "Rebellion Era CG p.28 (text matches). Reroll the lowest damage die once and keep the second result. Deterministic once dice are rolled, but no damage-die reroll executor exists (the reroll supersession authority rerolls whole attack/skill rolls only) and nothing reads damageRerolls (grep 2026-12-09). Not table-certified: a digital damage roll gives the table no single die to reroll without tooling. Data correction 2026-12-11: the declared outcome was keepBetter (contradicting the printed 'must keep the second result, even if worse'); it is now keepSecond (tests/assured-attack-declaration.test.mjs). Executor still absent."
         }
       },
       "nextAction": "implement a lowest-die reroll in the damage roll authority."
@@ -3062,11 +3062,11 @@
       "family": "movement-action",
       "effects": {
         "movementRules": {
-          "status": "AUTOMATABLE_NOT_IMPLEMENTED",
-          "note": "Scum and Villainy p.21 (text matches). Move up to twice your speed as a move action (movement is table-resolved, rules-coverage policy), then -1 step on the Condition Track: a deterministic state change with no action that applies it (movementRules unread, grep 2026-12-09). ActorEngine.applyConditionShift exists for it."
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "note": "Scum and Villainy p.21 (text matches). Implemented 2026-12-11: ConditionTrackFeatActions.burstOfSpeed reads the movementRules MOVE_UP_TO_DOUBLE_SPEED declaration, spends one Move Action through the real ActionEngine (a Standard Action may stand in, RAW direction) and applies the Condition Track step once through ActorEngine.applyConditionShift (worsening direction); a refused action applies nothing. The distance moved is table-resolved (no canvas or token required). Button in the Condition Track panel. Offline: tests/burst-of-speed-action.test.mjs. Live Foundry must confirm the persisted Move Action and the panel button. Not certified: the protected feat-contract validator has no contract type for movement/condition-track cost actions."
         }
       },
-      "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT."
+      "nextAction": "live Foundry test (Move Action persistence, panel button); a validator contract type for movement/condition-track cost actions needs a protected amendment before certification."
     },
     "75ce7688bdfb0b23": {
       "name": "Deceptive Drop",

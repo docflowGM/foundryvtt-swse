@@ -37,6 +37,7 @@ export class ConditionTrackComponent {
     const shakeItOff = ConditionTrackFeatActions.canShakeItOff(actor);
     const quickComeback = ConditionTrackFeatActions.canQuickComeback(actor);
     const recover = ConditionTrackFeatActions.canRecover(actor);
+    const burstOfSpeed = ConditionTrackFeatActions.canBurstOfSpeed(actor);
 
     const steps = this._defineSteps();
     const penaltyText = steps[current]?.penalty || '';
@@ -64,6 +65,12 @@ export class ConditionTrackComponent {
           ${quickComeback.hasRule ? `
             <button class="ct-btn improve quick-comeback" data-ct="quick-comeback" title="Spend 1 Swift Action to move +1 step (Quick Comeback)" ${quickComeback.allowed ? '' : 'disabled'}>
               <i class="fa-solid fa-arrow-up"></i> Quick Comeback (1 Swift)
+            </button>
+          ` : ''}
+
+          ${burstOfSpeed.hasRule ? `
+            <button class="ct-btn worsen burst-of-speed" data-ct="burst-of-speed" title="Move Action: move up to twice your speed, then move -${burstOfSpeed.conditionTrackCost} step on the Condition Track (Burst of Speed)">
+              <i class="fa-solid fa-person-running"></i> Burst of Speed (Move)
             </button>
           ` : ''}
 
@@ -177,7 +184,11 @@ export class ConditionTrackComponent {
       await this._handleQuickComeback(actor);
     }));
 
-    root.querySelectorAll('[data-ct="worsen"]').forEach(el => el.addEventListener('click', async () => {
+    root.querySelectorAll('[data-ct="burst-of-speed"]').forEach(el => el.addEventListener('click', async () => {
+      await this._handleBurstOfSpeed(actor);
+    }));
+
+    root.querySelectorAll('[data-ct="worsen"]:not(.burst-of-speed)').forEach(el => el.addEventListener('click', async () => {
       await ActorEngine.applyConditionShift(actor, 1, 'condition-track-ui');
     }));
 
@@ -211,6 +222,22 @@ export class ConditionTrackComponent {
     } catch (err) {
       console.error('[ConditionTrackComponent] Shake It Off error:', err);
       ui.notifications.error(`Error applying Shake It Off: ${err.message}`);
+    }
+  }
+
+  static async _handleBurstOfSpeed(actor) {
+    try {
+      const result = await ConditionTrackFeatActions.burstOfSpeed(actor);
+      if (!result?.success) {
+        if (result?.reason === 'Insufficient move actions') {
+          return ui.notifications.warn(`${actor.name} does not have a Move Action available for Burst of Speed.`);
+        }
+        return ui.notifications.warn(result?.reason ?? `${actor.name} cannot use Burst of Speed.`);
+      }
+      ui.notifications.info(`Burst of Speed: ${actor.name} may move up to twice their speed (resolve the movement at the table) and moves -1 step on the Condition Track.`);
+    } catch (err) {
+      console.error('[ConditionTrackComponent] Burst of Speed error:', err);
+      ui.notifications.error(`Error applying Burst of Speed: ${err.message}`);
     }
   }
 

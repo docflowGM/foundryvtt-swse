@@ -36709,8 +36709,8 @@
             "type": "DAMAGE_DIE_REROLL",
             "trigger": "successfulAttack",
             "target": "lowestDie",
-            "outcome": "keepBetter",
-            "description": "Assured Attack: reroll the lowest damage die when making a successful attack."
+            "outcome": "keepSecond",
+            "description": "Assured Attack: when you deal damage and roll multiple damage dice, reroll the lowest damage die and keep the second result, even if it is worse."
           }
         ],
         "mechanicsMode": "conditional",

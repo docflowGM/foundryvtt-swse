@@ -73,21 +73,21 @@ function activeRecoverBlock(actor) {
   };
 }
 
-async function consumeSwiftActions(actor, swiftActionCost, metadata = {}) {
+async function consumeActionCost(actor, rawCost, metadata = {}) {
   const combatId = activeCombatId();
   if (!combatId) {
     return {
       allowed: true,
-      consumed: { swift: 0 },
+      consumed: { swift: 0, move: 0 },
       reason: 'NO_ACTIVE_COMBAT'
     };
   }
 
-  const cost = { swift: Math.max(0, Number(swiftActionCost ?? 0) || 0) };
-  if (cost.swift <= 0) {
+  const cost = { swift: Math.max(0, Number(rawCost?.swift ?? 0) || 0), move: Math.max(0, Number(rawCost?.move ?? 0) || 0) };
+  if (cost.swift <= 0 && cost.move <= 0) {
     return {
       allowed: true,
-      consumed: { swift: 0 },
+      consumed: { swift: 0, move: 0 },
       reason: 'NO_ACTION_COST'
     };
   }
@@ -97,12 +97,31 @@ async function consumeSwiftActions(actor, swiftActionCost, metadata = {}) {
   if (!consumeResult.allowed) return consumeResult;
 
   await ActionEconomyPersistence.commitConsumption(actor, combatId, consumeResult, {
-    actionType: 'swift',
+    actionType: cost.move > 0 ? 'move' : 'swift',
     source: metadata.source ?? 'Condition Track Action',
     feat: metadata.feat ?? metadata.source ?? 'Condition Track Action',
     cost
   });
   return consumeResult;
+}
+
+function consumeSwiftActions(actor, swiftActionCost, metadata = {}) {
+  return consumeActionCost(actor, { swift: swiftActionCost }, metadata);
+}
+
+/** Burst of Speed declaration (Scum and Villainy p.21): movementRules MOVE_UP_TO_DOUBLE_SPEED with a Condition Track cost. */
+function burstOfSpeedRule(actor) {
+  try {
+    for (const item of Array.from(actor?.items ?? [])) {
+      if (!['feat', 'talent'].includes(item?.type) || item?.system?.disabled === true) continue;
+      for (const rule of asArray(item?.system?.abilityMeta?.movementRules)) {
+        if (normalizeRuleType(rule?.type) === 'MOVE_UP_TO_DOUBLE_SPEED') return { ...rule, sourceName: item.name, sourceId: item.id };
+      }
+    }
+  } catch (_err) {
+    // Malformed actor/items contribute no movement rule.
+  }
+  return null;
 }
 
 export class ConditionTrackFeatActions {
@@ -330,6 +349,50 @@ export class ConditionTrackFeatActions {
       swiftActionCost: 1,
       hasRule: hasConditionTrackRule(actor, 'QUICK_COMEBACK_SINGLE_SWIFT_RECOVERY'),
       active
+    };
+  }
+
+  /**
+   * Burst of Speed (Scum and Villainy p.21): as a Move Action, move up to twice your speed; at the end of the movement you move -1 step
+   * along the Condition Track (a worsening shift, `+1` in applyConditionShift's direction convention). The distance moved is table-resolved
+   * (Hybrid Tabletop Adjudication Policy: no token or canvas is required); the engine spends the Move Action and applies the Condition
+   * Track step through ActorEngine, once per use. A Standard Action may stand in for the Move Action (ActionEngine RAW direction).
+   */
+  static async burstOfSpeed(actor, options = {}) {
+    if (!actor) return { success: false, reason: 'No actor provided' };
+    const rule = burstOfSpeedRule(actor);
+    if (!rule) return { success: false, reason: 'Actor does not have Burst of Speed' };
+
+    const currentCondition = actorCurrentCondition(actor);
+    const steps = Math.max(0, Number(rule.conditionTrackCost ?? 1) || 0);
+
+    let actionResult = { allowed: true, consumed: { move: 0, swift: 0 } };
+    if (options.consumeActionCost !== false) {
+      actionResult = await consumeActionCost(actor, { move: 1 }, { source: 'Burst of Speed', feat: 'Burst of Speed' });
+      if (!actionResult.allowed) {
+        return { success: false, reason: 'Insufficient move actions', violations: actionResult.violations ?? [], actionResult };
+      }
+    }
+
+    const shift = await ActorEngine.applyConditionShift(actor, steps, 'Burst of Speed');
+    return {
+      success: true,
+      conditionBefore: currentCondition,
+      applied: shift?.applied ?? steps,
+      movementMultiplier: 2,
+      actionCost: options.consumeActionCost === false ? 0 : 1,
+      actionResult,
+      source: 'Burst of Speed'
+    };
+  }
+
+  static canBurstOfSpeed(actor) {
+    const rule = burstOfSpeedRule(actor);
+    return {
+      allowed: !!actor && !!rule,
+      hasRule: !!rule,
+      currentCondition: actorCurrentCondition(actor),
+      conditionTrackCost: rule ? Math.max(0, Number(rule.conditionTrackCost ?? 1) || 0) : 0
     };
   }
 }

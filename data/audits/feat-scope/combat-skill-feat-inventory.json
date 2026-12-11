@@ -16,18 +16,18 @@
     "both": 44,
     "byClassification": {
       "PENDING_REVIEW": 91,
-      "MISSING": 29,
+      "MISSING": 28,
       "NEEDS_CORRECTION": 38,
-      "PARTIAL": 65,
+      "PARTIAL": 66,
       "BLOCKED": 29,
       "VERIFIED": 35,
       "ADVISORY": 36
     },
     "combatByClassification": {
       "PENDING_REVIEW": 71,
-      "MISSING": 29,
+      "MISSING": 28,
       "NEEDS_CORRECTION": 38,
-      "PARTIAL": 44,
+      "PARTIAL": 45,
       "BLOCKED": 26,
       "VERIFIED": 24,
       "ADVISORY": 25
@@ -2404,20 +2404,23 @@
         "At the end of this movement, move -1 step on the condition track."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/condition-track-feat-actions.js",
+        "burstOfSpeedRule"
+      ],
       "implementation": {
         "packCarriers": [
           "movementRules"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED"
       },
       "testEvidence": [],
-      "classification": "MISSING",
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "movement-action",
-        "convergenceStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
         "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
@@ -2428,7 +2431,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "add a Burst of Speed action that spends the move action and applies -1 CT."
+      "nextAction": "live Foundry test (Move Action persistence, panel button); a validator contract type for movement/condition-track cost actions needs a protected amendment before certification."
     },
     {
       "canonicalId": "62fdf44c56b24507",
@@ -16600,7 +16603,7 @@
           "movementRules"
         ],
         "liveHookModules": [],
-        "automationStatus": "INACTIVE_NO_READER"
+        "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
       "classification": "MISSING",

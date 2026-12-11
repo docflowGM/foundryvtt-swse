@@ -7,9 +7,9 @@
     "effects": 443,
     "byClassification": {
       "PENDING_REVIEW": 91,
-      "MISSING": 29,
+      "MISSING": 28,
       "NEEDS_CORRECTION": 38,
-      "PARTIAL": 65,
+      "PARTIAL": 66,
       "BLOCKED": 29,
       "VERIFIED": 35,
       "ADVISORY": 36
@@ -545,7 +545,7 @@
         "AUD-RQ-FEA-010"
       ],
       "unreviewedEffects": 5,
-      "effectsWithConsumer": 6,
+      "effectsWithConsumer": 7,
       "topCarriers": [
         [
           "rules",
@@ -12744,12 +12744,14 @@
       "ruleType": null,
       "family": "F13",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "MISSING",
-      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "runtime implementation",
+      "consumers": [
+        "scripts/engine/feats/condition-track-feat-actions.js"
+      ],
+      "consumerPresent": true,
+      "missing": "live Foundry acceptance",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -12757,7 +12759,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/condition-track-feat-actions.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 1

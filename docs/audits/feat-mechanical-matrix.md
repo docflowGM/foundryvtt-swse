@@ -290,8 +290,8 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | DATA_MIGRATION_REQUIRED | 4 |
 | ENGINE_CONTRACT_GAP | 55 |
 | RULES_DECISION_REQUIRED | 29 |
-| AUTOMATABLE_NOT_IMPLEMENTED | 6 |
-| FOUNDRY_TEST_REQUIRED | 1 |
+| AUTOMATABLE_NOT_IMPLEMENTED | 5 |
+| FOUNDRY_TEST_REQUIRED | 2 |
 | MANUAL_RESOLUTION | 43 |
 | UNREVIEWED | 120 |
 
@@ -303,8 +303,8 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | DATA_MIGRATION_REQUIRED | 11 |
 | ENGINE_CONTRACT_GAP | 84 |
 | RULES_DECISION_REQUIRED | 36 |
-| AUTOMATABLE_NOT_IMPLEMENTED | 10 |
-| FOUNDRY_TEST_REQUIRED | 4 |
+| AUTOMATABLE_NOT_IMPLEMENTED | 9 |
+| FOUNDRY_TEST_REQUIRED | 5 |
 | MANUAL_RESOLUTION | 65 |
 | UNREVIEWED | 161 |
 
@@ -338,7 +338,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Bowcaster Marksman | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:bowcasterMarksman=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | Brink of Death | AUTOMATABLE_NOT_IMPLEMENTED | damage-resolution | damageResolutionRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | damage resolution: attacker choice at the killing blow. |
 | Burst Fire | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:burstFire=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
-| Burst of Speed | AUTOMATABLE_NOT_IMPLEMENTED | movement-action | movementRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | add a Burst of Speed action that spends the move action and applies -1 CT. |
+| Burst of Speed | FOUNDRY_TEST_REQUIRED | movement-action | movementRules=FOUNDRY_TEST_REQUIRED |  |  | live Foundry test (Move Action persistence, panel button); a validator contract type for movement/condition-track cost actions needs a protected amendment before certification. |
 | Careful Shot | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:carefulShot=CERTIFIED_OFFLINE |  |  |  |
 | Channel Rage | ENGINE_CONTRACT_GAP | skill-rage | modifiers:defense.will=ENGINE_CONTRACT_GAP; rules:RAGE_ALTERNATE_MODE:-=DATA_MIGRATION_REQUIRED | ECG-025 |  | WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling. |
 | Charging Fire | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:chargingFire=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2. |
@@ -553,20 +553,20 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Registered hook APPENDS rules to the pack's rules | 47 |
 | ...of which the embedded copy carries a duplicate rule key (type+id) | 4 |
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
-| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 109 |
+| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 180 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 228 are named by any test).
+Engine-contract evidence: 475 effect entries; 209 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 179 feats have an effect with no literal consumer; 54 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 230 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 120, schema static fail 226 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 224 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 225 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
-| INACTIVE_NO_READER | 32 |
+| INACTIVE_NO_READER | 30 |
 | MANUAL_ADJUDICATED | 7 |
-| PARTIAL_UNCONSUMED_DECLARATION | 61 |
+| PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
 | Verification status | Feats |
 | --- | ---: |
@@ -581,8 +581,8 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 
 | Proposed disposition | Feats |
 | --- | ---: |
-| IMPLEMENT | 68 |
-| KEEP | 224 |
+| IMPLEMENT | 67 |
+| KEEP | 225 |
 | MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
@@ -678,7 +678,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Brilliant Defense | Galaxy of Intrigue 25 | Intelligence 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | reactionRules | reaction engine | defense,ability,trigger,action,oncePer,duration | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Brink of Death | Legacy Era 35 | None. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | damageResolutionRules | damageResolutionRules carrier (owner = its literal consumers) | trigger,targetState | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: damageResolutionRules (static scan; generic dispatch unproven) |
 | Burst Fire | Core 82 | Proficient with heavy weapons, proficient with weapon used. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | strengthPenaltyIfBelow,nonVehicleAttackModifierIfStrengthBelow,nonStackingWith | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Burst of Speed | Scum and Villainy 21 | Trained in Endurance. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | movementRules | movementRules carrier (owner = its literal consumers) | action,conditionTrackCost | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: movementRules (static scan; generic dispatch unproven) |
+| Burst of Speed | Scum and Villainy 21 | Trained in Endurance. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | movementRules | movementRules carrier (owner = its literal consumers) | action | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Careful Shot | Core 82 | Point Blank Shot, base attack bonus +2. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Channel Rage | Galaxy of Intrigue 25 | Rage species trait. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | modifiers, rules | ModifierEngine; RageEngine rule contract | mode,target,value | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: RAGE_ALTERNATE_MODE (static scan; generic dispatch unproven) |
 | Charging Fire | Core 82 | Base attack bonus +4. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
@@ -923,7 +923,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Skill Training | Core 88 | None; choose an untrained class skill. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | grants | grants carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Slammer | Scavenger's Guide to Droids 25 | Small or larger droid, at least two suitable appendages, Strength 13. | MERGE | HOOK_DEPENDENT | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type SPECIAL_UNARMED_ATTACK_ACTION (owner = its literal consumers) | requiresMinimumSize,requiresAppendages | DroidCombatFeatNormalization.normalize, GrappleFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | an engine handler keyed on the feat's name (scripts/engine/combat/unarmed-attack-helper.js, scripts/engine/feats/grapple-feat-actions.js) is the working authority; the hook/pack rule type is redundant data with no literal reader |
 | Slicer Team | Galaxy at War 29 | Trained in Use Computer. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | teamworkRules, rules | rule type TEAM_FEAT_SKILL_BONUS (owner = its literal consumers); teamworkRules carrier (owner = its literal consumers) | skillKey,bonus,requiresAllyHasFeat,automation,declaredInput | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Slippery Maneuver | Scum and Villainy 24 | Dodge. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | dodgeRules, movementRules | dodgeRules carrier (owner = its literal consumers); movementRules carrier (owner = its literal consumers) | maxTargets | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: dodgeRules, movementRules (static scan; generic dispatch unproven) |
+| Slippery Maneuver | Scum and Villainy 24 | Dodge. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | dodgeRules, movementRules | dodgeRules carrier (owner = its literal consumers); movementRules carrier (owner = its literal consumers) | maxTargets | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: dodgeRules (static scan; generic dispatch unproven) |
 | Sniper | Core 88 | Point Blank Shot, Precise Shot, base attack bonus +4. | MIGRATE | HOOK_DEPENDENT | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type IGNORE_SOFT_COVER (owner = its literal consumers) | requiresAttackType,coverTypes | Sniper.normalization | DIVERGES_NPC_STATBLOCK | 1 rule(s) exist only because a registered hook stamps them on acquisition; move into the canonical definition |
 | Sniper Shot | Knights of the Old Republic 35 | Proficient with ranged weapon used, excluding heavy weapons. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Spacer's Surge | Rebellion Era 35 | Duros species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | ForcePointFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
