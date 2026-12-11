@@ -437,8 +437,8 @@ export class SithTalentActions {
     if (!fp.ok) return null;
     return fp.settle(async () => {
     const current = Math.max(0, Number(target?.system?.conditionTrack?.current ?? 0) || 0);
-    const next = Math.min(5, current + 2);
-    await ActorEngine.updateActor(target, { 'system.conditionTrack.current': next }, { source: 'wicked-strike' });
+    const shifted = await ActorEngine.applyConditionShift(target, 2, 'wicked-strike');
+    const next = shifted?.newCondition ?? current;
     return postCard(actor, 'Wicked Strike', `<p>${esc(actor.name)} spends 1 Force Point after a lightsaber critical hit against <strong>${esc(target.name)}</strong>.</p><p><strong>Condition Track:</strong> ${current} → ${next}.</p>`, { targetActorId: target.id, previousCondition: current, newCondition: next });
     });
   }
@@ -624,8 +624,8 @@ export class SithTalentActions {
     const state = actor.getFlag?.(NS, 'channelAnger') ?? null;
     if (!state?.active) return null;
     const before = conditionTrackValue(actor);
-    const after = Math.min(5, before + 1);
-    await ActorEngine.updateActor(actor, { 'system.conditionTrack.current': after }, { meta: { guardKey: 'channel-anger-end' } });
+    const shifted = await ActorEngine.applyConditionShift(actor, 1, 'channel-anger-end');
+    const after = shifted?.newCondition ?? before;
     await ActorEngine.unsetActorFlag(actor, NS, 'channelAnger', { recalc: false });
     return postCard(actor, 'Channel Anger Ends', `<p>${esc(actor.name)}'s rage ends.</p><p><strong>Condition Track:</strong> ${before} → ${after}.</p>`, { beforeCondition: before, afterCondition: after });
   }
@@ -711,8 +711,8 @@ export class SithTalentActions {
     const rows = [];
     for (const target of targets) {
       const before = conditionTrackValue(target);
-      const after = Math.max(0, before - 2);
-      await ActorEngine.updateActor(target, { 'system.conditionTrack.current': after }, { source: 'focus-terror' });
+      const shifted = await ActorEngine.applyConditionShift(target, -2, 'focus-terror');
+      const after = shifted?.newCondition ?? before;
       await ActorEngine.updateActorFlags(target, NS, 'sithCommander.focusTerror', { encounterId: enc, sourceActorId: actor.id, sourceActorName: actor.name, attackPenalty: -2, skillPenalty: -2, startedRound: round, durationRounds: duration, expiresAfterRound: round + duration, createdAt: Date.now() }, { recalc: false });
       rows.push(`<li><strong>${esc(target.name)}</strong>: Condition Track ${before} → ${after}; -2 attack rolls and Skill Checks for ${duration} rounds.</li>`);
     }
