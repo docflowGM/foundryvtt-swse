@@ -5520,3 +5520,18 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
+
+## AUD-RQ-PRQ-EXT6-001 — Shield Surge: printed prerequisite wording versus the repository record and the owner's structure (registered 2026-12-11, EXT-6 follow-up)
+- **Decision ID:** AUD-RQ-PRQ-EXT6-001 · **Rules domain:** feats (prerequisites) · **Feature:** Shield Surge · **Source:** Scavenger's Guide to Droids p.25 (record cites p.25; text located in the project TXT).
+- **Evidence (paraphrased):** the printed prerequisite names a Droid, or a cyborg with a scomp link or similar direct data link with the vehicle, plus training in Mechanics. The repository record and the owner's 2026-12-11 structure say "Droid or Cyborg Hybrid, Trained in Mechanics" and omit the data-link qualifier.
+- **Confirmed behavior:** an alternative identity requirement AND Trained in Mechanics; neither identity bypasses Mechanics.
+- **Unresolved question:** whether the data-link qualifier is part of the canonical prerequisite, and what evidence identifies a "cyborg"/Cyborg Hybrid (open under CAE-003). The grammar also has no droid or data-link leaf.
+- **Options (source-supported):** none beyond the printed text.
+- **Recommended ruling:** none.
+- **Implementation impact:** Shield Surge stays uncompiled; the legacy parser still lets a Droid skip Mechanics (pre-existing behavior, not worsened by #1203).
+- **Status:** `DEFERRED_RULES_REVIEW` · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-PRQ-EXT6-001 — owner ruling recorded (2026-12-11, appended; the original entry above is unchanged)
+- **Ruling (project owner):** the direct-data-link requirement is part of Shield Surge's printed prerequisite. Required: droid or cyborg qualification, training in Mechanics, and a scomp link or equivalent direct data link to the vehicle, checked against the specific vehicle at use time. "Cyborg Hybrid" is not substituted for the printed term "cyborg" until the canonical equivalence is established. For project implementation the link is required for either character type.
+- **Disposition:** Shield Surge is NOT compiled into the static prerequisite grammar (no droid/cyborg/data-link leaves, and the link is a contextual equipment check). It stays unresolved until the correct authorities can express it. The earlier "(Droid OR Cyborg Hybrid) AND Mechanics" shape is superseded and must not be compiled. Cyborg evidence remains open under CAE-003.
+- **Status:** ruling recorded; implementation `DEFERRED` pending the authorities above. No code changed.

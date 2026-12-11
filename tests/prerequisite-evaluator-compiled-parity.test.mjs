@@ -25,7 +25,10 @@ const byUuid = (u) => { const m = /\.(feats|talents)\.Item\.(.+)$/.exec(u); retu
 let seq = 0;
 const embedded = (rec, uuid, type) => ({ ...JSON.parse(JSON.stringify(rec)), type, _id: `E${++seq}`, id: `E${seq}`, flags: { ...(rec.flags ?? {}), core: { sourceId: uuid } } });
 const leafItems = (c) => (c.type === 'feat' || c.type === 'talent') ? [embedded(byUuid(c.uuid), c.uuid, c.type)] : [];
-function actorSatisfying(conditions) {
+// EXT-6: compiled structures may nest `all` / `any`; a satisfying actor meets every `all` member and the FIRST member of each `any`.
+const satisfyingLeaves = (conds) => conds.flatMap((c) => c.type === 'all' ? satisfyingLeaves(c.conditions) : c.type === 'any' ? satisfyingLeaves(c.conditions.slice(0, 1)) : [c]);
+function actorSatisfying(rawConditions) {
+  const conditions = satisfyingLeaves(rawConditions);
   const sys = { attributes: {}, skills: {}, abilities: {}, bab: 0, level: 20, species: '' }; const items = [];
   for (const c of conditions) {
     if (c.type === 'attribute') sys.attributes[c.ability] = { base: Math.max(c.min, 10) + 4 };
@@ -45,6 +48,7 @@ const { PrerequisiteEvaluator } = await import('/systems/foundryvtt-swse/scripts
 installCanonicalPrerequisiteIndex(indexJson);
 const toReq = (c) => {
   switch (c.type) {
+    case 'all': case 'any': return { type: c.type, conditions: c.conditions.map(toReq) };
     case 'skillTrained': { const k = PrerequisiteChecker._resolveSkillKeyOrId(c.skill); return { type: 'skill', key: k, name: k, trained: true }; }
     case 'attribute': return { type: 'ability', ability: c.ability, min: c.min };
     case 'bab': return { type: 'bab', min: c.min };
@@ -58,6 +62,9 @@ const facade = (actor, conds, name) => PrerequisiteChecker._evaluateStructuredPr
 let total = 0; const diffs = [];
 for (const [uuid, e] of Object.entries(idx).filter(([, e]) => e.state === 'COMPILED')) {
   const cs = e.structure.conditions;
+  // EXT-6: the legacy structured interpreter (`_evaluateStructuredPrerequisites`) is flat-only; nested all/any entries are covered through the production
+  // compiled path in tests/prerequisite-nested-compiled-records.test.mjs.
+  if (cs.some((c) => c.type === 'all' || c.type === 'any')) continue;
   const variants = [['empty', EMPTY(), cs], ['full', actorSatisfying(cs), cs]];
   if (cs.length > 1) variants.push(['dropLast', actorSatisfying(cs.slice(0, -1)), cs]);
   for (const [label, actor, conds] of variants) {

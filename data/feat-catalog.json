@@ -16018,6 +16018,31 @@
       "prerequisites": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
       "prerequisite": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
       "prerequisitesText": "Double Attack or Dual Weapon Mastery I, Base Attack Bonus +6",
+      "prerequisitesStructured": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "feat",
+                "uuid": "Compendium.foundryvtt-swse.feats.Item.357807a5ceb77203",
+                "name": "Double Attack"
+              },
+              {
+                "type": "feat",
+                "uuid": "Compendium.foundryvtt-swse.feats.Item.84d8866a57381620",
+                "name": "Dual Weapon Mastery I"
+              }
+            ]
+          },
+          {
+            "type": "bab",
+            "min": 6
+          }
+        ],
+        "_source": "ext6-owner-authorized-2026-12-11"
+      },
       "benefit": "If you are wielding two weapons or a weapon with which you can use the Double Attack feat, you may spend a Force Point to make two attacks as a Standard Action.\n\nThe normal penalties due to attacking with two weapons or using Double Attack still apply, and you cannot make more than two attacks regardless of how many extra attacks you can make during a Full Attack Action.",
       "effect": "If you are wielding two weapons or a weapon with which you can use the\nDouble Attack\nfeat, you may spend a\nForce Point\nto make two attacks as a\nStandard Action\n.\n\nThe normal penalties due to attacking with two weapons or using\nDouble Attack\nstill apply, and you cannot make more than two attacks regardless of how many extra attacks you can make during a\nFull Attack\nAction.",
       "normalText": "You can only make multiple attacks with the Full Attack Action (a Full-Round Action).",
