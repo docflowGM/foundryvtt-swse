@@ -86,8 +86,19 @@ function applyAccurateShortRangeBonus(result, weapon, context, label) {
   addAttackBonus(result, 2, label);
 }
 
+// Riflemaster: "with which you are proficient" (Galaxy at War p.25, quoted in the F14 review note): the same declared-context convention the Disabler middleware uses
+// (droid-combat-runtime-patches.js isProficientContext). An attack context that declares the weapon non-proficient gets no feat benefit from
+// this middleware; an undeclared context is treated as proficient (unchanged behavior). The attack dialog does not yet offer the declaration
+// (interface need recorded, not built), and the pack WEAPON_DAMAGE_DIE_SIZE_STEP rule is read by CombatOptionResolver (read-only) with no
+// proficiency input, so the die-size step is not gated by this check.
+function weaponProficiencyDeclaredDenied(context = {}) {
+  const explicit = context.weaponProficient ?? context.isWeaponProficient ?? context.workflowContext?.weaponProficient ?? context.workflowContext?.isWeaponProficient;
+  if (explicit === undefined) return false;
+  return !(explicit === true || explicit === 'true' || explicit === 1 || explicit === '1');
+}
+
 function applyRiflemaster(result, actor, weapon, context = {}) {
-  if (!actor || !weapon || !isRifleAttack(weapon, context)) return result;
+  if (!actor || !weapon || !isRifleAttack(weapon, context) || weaponProficiencyDeclaredDenied(context)) return result;
   const text = weaponText(weapon);
   const hasFeat = actorHasRiflemaster(actor);
   const hasRule = hasRiflemasterRule(actor, 'WEAPON_PROPERTY_OVERRIDE')

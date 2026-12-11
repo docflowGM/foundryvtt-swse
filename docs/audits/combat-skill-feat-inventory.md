@@ -258,7 +258,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Accelerated Strike | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/ability-combat-action-resolver.js, collectRawActionCards | - | - |
 | Acrobatic Ally | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Acrobatic Dodge | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
-| Advantageous Cover | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/damage-packet-builder.js | - | - |
+| Advantageous Cover | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/damage-packet-builder.js | - | - |
 | Ample Foraging | combat+skill | PENDING_REVIEW (hint: PARTIAL) | - | scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js | - | - |
 | Bothan Will | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | - | - |
 | Brilliant Defense | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -286,7 +286,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Grab Back | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | - |
 | Grand Army of the Republic Training | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/actors/derived/defense-calculator.js, calculate | - | - |
 | Grapple Resistance | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-feat-actions.js | - | - |
-| Gungan Weapon Master | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/feats/force-point-feat-actions.js | - | - |
+| Gungan Weapon Master | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/feats/force-point-feat-actions.js, scripts/engine/feats/force-point-feat-rules.js | - | - |
 | Gunnery Specialist | combat+skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/customization/modification-v2-runtime/modification-effects.js, scripts/engine/feats/meta-resource-feat-resolver.js | - | - |
 | Hideous Visage | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Hold Together | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
@@ -329,7 +329,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Skill Challenge: Recovery | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Skill Focus | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | - |
 | Skill Training | skill | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/apps/progression-framework/shell/invalidation-preview.js, scripts/apps/progression-framework/shell/mutation/feat-talent-plan-builder.js | - | - |
-| Stay Up | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/damage-resolution-engine.js, scripts/engine/feats/feat-action-listeners.js | - | - |
+| Stay Up | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/combat/damage-resolution-engine.js | - | - |
 | Strong Bellow | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js | - | - |
 | Suppression Fire | combat | PENDING_REVIEW (hint: IMPLEMENTED_UNVERIFIED) | - | - | - | - |
 | Tactical Advantage | combat | PENDING_REVIEW (hint: PARTIAL) | - | scripts/engine/combat/starship/enhanced-commander.js | - | - |

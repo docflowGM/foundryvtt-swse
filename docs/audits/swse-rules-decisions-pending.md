@@ -5510,6 +5510,16 @@ action-economy implications be checked before this becomes an implementation rul
   skill as trained, which the certified text contradicts. The feat stays unresolved; no speculative mechanic added.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
 
+## AUD-RQ-FEA-019 — Poison Resistance: does "half damage" cover Condition Track movement and other poison effects? (registered 2026-12-11, unified feat/talent campaign, F09)
+- **Decision ID:** AUD-RQ-FEA-019 · **Rules domain:** feat / poison · **Feature:** Poison Resistance · **Source:** Knights of the Old Republic Campaign Guide p.34 (certified record in `data/canonical/feats.json`) · **Decision authority:** project owner
+- **Evidence (paraphrased):** you gain a +5 bonus to your Fortitude Defense when attacked by Poison; if the attack succeeds, you take only half damage.
+- **Confirmed behavior:** +5 to Fortitude Defense against a Poison attack; on a successful Poison attack, half damage. Implemented: the +5 (read from the feat's `passiveStateRules`, `DEFENSE_BONUS_AGAINST_POISON`) and half of the poison's Hit Point damage, rounded down (`HALF_DAMAGE_FROM_POISON`), in `PoisonEngine`.
+- **Unresolved question:** poisons in the engine can also move the target along the Condition Track and apply side effects (skill penalties, Dark Side increases). The printed text says only "damage". Whether any of those are also reduced is not stated.
+- **Options (source-supported):** (a) only Hit Point damage is halved (the literal word); (b) Condition Track steps are also reduced. The certified text supports (a) directly and does not establish (b).
+- **Recommended ruling:** none.
+- **Implementation impact:** Condition Track movement and side effects from a poison attack are currently NOT reduced for a Poison Resistance holder.
+- **Status:** `DEFERRED_RULES_REVIEW` (for the non-Hit-Point portion only) · **Resolution:** (blank until approved).
+
 ### ECG-025A-001 Resolute Stance — RESOLVED (owner adjudication, 2026-12-11, PR #1200 review)
 - **Ruling:** the +2 morale to Will is not given an independent printed duration. By owner adjudication grounded in the printed wording ("when you Fight Defensively"), it follows the lifecycle of the Fight Defensively action: it starts with the stance and ends at the start of the actor's next turn. The conditional +5 (no attacks) supersedes the +2 (same type, never +7) and keeps its printed until-start-of-next-turn expiration. If the actor attacks afterwards, the +5 is retracted.
 - **Not a printed +2 duration:** recorded as an owner adjudication.

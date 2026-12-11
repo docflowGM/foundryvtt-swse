@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "generator": "tools/architecture-census/skill-check-callers.mjs",
- "reachabilityCommit": "aee4ed9d8f36b4bac50b32bc1e876a86a66df44a",
+ "reachabilityCommit": "f734b4d33f0e7603856b262f06dd705cc02ab5b8",
  "sites": [
   {
    "file": "scripts/combat/systems/grappling-system.js",
@@ -326,7 +326,7 @@
   },
   {
    "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 112,
+   "line": 120,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -420,6 +420,26 @@
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/treat-injury-talent-actions.js",
+   "line": 28,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/treat-injury-talent-actions.js",
+   "line": 30,
+   "kind": "canonicalEntry",
+   "enclosing": "rollSkillCheck",
+   "responsibility": "SKILL_CHECK_CANONICAL",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
    "status": "CANDIDATE"

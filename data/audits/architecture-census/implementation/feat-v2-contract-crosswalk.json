@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 475,
+    "effects": 476,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 175,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 195,
+      "ALIGNED": 196,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 470,
+      "STATIC": 471,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -171,6 +171,23 @@
         "attackModifier",
         "bonusType",
         "expires"
+      ],
+      "scopeMetadataUnread": [],
+      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "evidence": "STATIC",
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+    },
+    {
+      "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "feat": "Advantageous Cover",
+      "canonicalId": "289588197d691d64",
+      "carrier": "rules",
+      "type": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+      "contract": "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "requiresCover",
+        "appliesToAreaAttacks"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -2934,16 +2951,12 @@
       "carrier": "rules",
       "type": "FORCE_POINT_DIE_STEP",
       "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
-      "consumerFunction": null,
-      "mechanicalFieldsUnread": [
-        "value",
-        "domains",
-        "weaponNames"
-      ],
+      "consumerFunction": "getForcePointDieSize",
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "CONTRACT_EXTENSION_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "70962165bed8e5ed:attackRerolls:ATTACK_REROLL:gunnerySpecialist.vehicleWeapon",

@@ -90,10 +90,18 @@ function textIncludesAny(text, values = []) {
   return wanted.some(value => text.includes(value));
 }
 
+// A weapon mounted on a vehicle (vehicleMount, set by the vehicle weapon import/installation authorities), owned by a vehicle actor, or
+// described as a vehicle weapon is a Vehicle Weapon.
+function isVehicleWeapon(weapon = null, text = '') {
+  if (weapon?.system?.vehicleMount && typeof weapon.system.vehicleMount === 'object') return true;
+  if (weapon?.parent?.type === 'vehicle' || weapon?.actor?.type === 'vehicle') return true;
+  return String(text ?? '').includes('vehicle');
+}
+
 function attackRerollRuleMatches(rule = {}, weapon = null, context = {}) {
   if (rule.requiresAttackType && getAttackType(weapon, context) !== String(rule.requiresAttackType).toLowerCase()) return false;
   const text = getWeaponText(weapon);
-  if (rule.requiresVehicleWeapon && !text.includes('vehicle')) return false;
+  if (rule.requiresVehicleWeapon && !isVehicleWeapon(weapon, text)) return false;
   if (rule.requiresWeaponText && !textIncludesAny(text, rule.requiresWeaponText)) return false;
   if (rule.requiresDamageType && !textIncludesAny(text, rule.requiresDamageType)) return false;
   if (rule.excludesDamageType && textIncludesAny(text, rule.excludesDamageType)) return false;
@@ -407,7 +415,8 @@ export class MetaResourceFeatResolver {
           sourceId: item.id,
           sourceName: item.name,
           label: rule.label ?? item.name,
-          cost: rule.cost ?? 'forcePoint',
+          // No printed cost is never an invented Force Point cost: a declaration pays a Force Point only when it says so (Instinctive Attack).
+          cost: rule.cost ?? 'none',
           outcome: this.normalizeRerollOutcome(rule.outcome),
           description: rule.description ?? item.system?.description?.value ?? '',
           rule
@@ -587,30 +596,9 @@ export class MetaResourceFeatResolver {
       critMultiplier
     });
 
-    // Apply reflex defense penalty if applicable (Desperate Gambit)
-    if (cost === 'reflexDefensePenalty' && button.dataset.rule) {
-      const ruleData = JSON.parse(button.dataset.rule);
-      const d20 = Number(button.dataset.d20 ?? 0);
-      const isNat1 = d20 === 1;
-      const penaltyValue = isNat1 ? -5 : -2;
-
-      const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
-      const existing = Array.isArray(actor.system?.activeEffects) ? actor.system.activeEffects : [];
-      const effectId = `reflex-penalty-${normalizeName(sourceName)}`;
-      const newEffect = {
-        id: effectId,
-        name: sourceName,
-        target: 'defense.reflex',
-        type: 'untyped',
-        value: penaltyValue,
-        roundsRemaining: 2,
-        enabled: true,
-        sourceId: button.dataset.sourceId,
-        sourceName: sourceName,
-        description: `${sourceName}: ${penaltyValue} to Reflex Defense until end of next turn.${isNat1 ? ' (Natural 1 penalty)' : ''}`
-      };
-      const filtered = existing.filter(effect => !String(effect?.id ?? '').startsWith(effectId));
-      await ActorEngine.updateActor(actor, { 'system.activeEffects': [...filtered, newEffect] });
+    // Desperate Gambit: the Reflex Defense penalty (-2, or -5 when the missed attack was a natural 1) is a managed EffectIntent effect.
+    if (cost === 'reflexDefensePenalty') {
+      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20 });
     }
 
     button.disabled = true;
@@ -830,6 +818,10 @@ export class MetaResourceFeatResolver {
       // The paid reroll has already been rolled: settle the receipt exactly.
       try { await ActorEngine.finalizeForcePointSpend(actor, spend); } catch (error) { console.error('[SWSE] Force Point paid effect applied but finality was not persisted; receipt stays committed for audit.', error); }
     }
+    if (cost === 'reflexDefensePenalty') {
+      const penaltyNatural = Number(button.dataset.originalNaturalD20 ?? activeRevision?.rollResult?.naturalD20);
+      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20: Number.isFinite(penaltyNatural) ? penaltyNatural : null });
+    }
 
     const originalTotal = Number(button.dataset.originalTotal ?? activeRevision?.rollResult?.total ?? 0);
     const rerollTotal = Number(newRoll.total ?? 0);
@@ -925,6 +917,43 @@ export class MetaResourceFeatResolver {
     });
 
     return { ok: true, actor, message, attackInstanceId, revision: persisted.revision, finalTotal, outcome: newOutcome };
+  }
+
+  /**
+   * Desperate Gambit (Scum and Villainy p.21): the reroll of a missed attack costs a -2 penalty to Reflex Defense until the end of your next turn,
+   * or -5 when the first attack missed because of a natural 1. Pure: EffectIntent ActiveEffect data (a typed penalty ModifierEngine reads into
+   * the Reflex Defense; expired by the managed combat-hook lifecycle). The former path wrote a non-expiring legacy `system.activeEffects` entry
+   * and only when a `data-rule` attribute existed, which no reroll button renders, so the penalty was never applied.
+   */
+  static REROLL_REFLEX_PENALTY = Object.freeze({ standard: 2, naturalOne: 5 });
+
+  static buildRerollReflexPenaltyEffect({ sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null } = {}) {
+    const naturalOne = Number(originalNaturalD20) === 1;
+    const amount = naturalOne ? this.REROLL_REFLEX_PENALTY.naturalOne : this.REROLL_REFLEX_PENALTY.standard;
+    return {
+      name: `${sourceName} (reflex)`,
+      icon: 'icons/svg/downgrade.svg',
+      disabled: false,
+      transfer: false,
+      description: `${sourceName}: -${amount} to Reflex Defense until the end of your next turn${naturalOne ? ' (the missed attack was a natural 1)' : ''}.`,
+      changes: [],
+      flags: { 'foundryvtt-swse': {
+        rerollReflexPenaltySource: sourceId ?? null,
+        effectIntent: { version: 1, mode: 'basic', application: 'always', activeState: 'enabled', scope: 'self', operation: 'decrease',
+          category: 'defense', target: 'reflex', amount, bonusType: 'penalty', duration: 'until-end-next-turn', transfer: true,
+          filterType: 'all', filterValue: '', conditions: [], note: `${sourceName}: -${amount} to reflex defense.` }
+      } }
+    };
+  }
+
+  static async applyRerollReflexPenalty(actor, { sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null } = {}) {
+    if (!actor) return { success: false, reason: 'No actor.' };
+    const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
+    const { EffectIntentEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/effect-intent-engine.js');
+    // Not replaced on a second use: the printed text is silent on overlap, and a typed penalty stacks by default.
+    const effect = EffectIntentEngine.stampLifecycle(this.buildRerollReflexPenaltyEffect({ sourceId, sourceName, originalNaturalD20 }), { actor });
+    await ActorEngine.createActiveEffects(actor, [effect], { source: 'meta-resource-feat:applyRerollReflexPenalty' });
+    return { success: true, effect };
   }
 
   static getTemporaryDefenseRules(actor) {

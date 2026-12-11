@@ -855,17 +855,17 @@ export const TALENT_EFFECTS = {
 
   'Skirmisher': {
     effects: [],
-    description: "Runtime movement/target-context damage. Do not create a persistent damage effect."
+    description: "Printed (Core p.46): +1 bonus on attack rolls after moving at least 2 squares and ending in a different square, until the start of your next turn. Movement-context ATTACK bonus (not damage); not automated, no persistent effect."
   },
 
   'Improved Skirmisher': {
     effects: [],
-    description: "Runtime movement/target-context damage. Do not create a persistent damage effect."
+    description: "Printed (Scum and Villainy p.15): +1 bonus to all defenses after moving at least 2 squares and ending in a different square, until the start of your next turn. Movement-context DEFENSE bonus (not damage); not automated, no persistent effect."
   },
 
   'Lucky Shot': {
     effects: [],
-    description: "Runtime reroll/attack option. Do not create a persistent ActiveEffect flag here."
+    description: "Attack reroll talent: not automated (the pack declares no attackRerolls carrier). Do not create a persistent ActiveEffect flag here."
   },
 
   'Gambler': {
@@ -880,7 +880,7 @@ export const TALENT_EFFECTS = {
 
   'Knack': {
     effects: [],
-    description: "Runtime skill reroll option. Do not create a static untrained-skill bonus."
+    description: "Skill reroll talent: not automated (the pack declares no skillRerolls carrier). Do not create a static untrained-skill bonus."
   },
 
   // ============================================================================
@@ -993,7 +993,7 @@ export const TALENT_EFFECTS = {
 
   'Improved Stealth': {
     effects: [],
-    description: "Runtime reroll option for Stealth. Do not create a static Stealth bonus."
+    description: "Stealth reroll talent: not automated (the pack declares no skillRerolls carrier). Do not create a static Stealth bonus."
   },
 
   'Hidden Movement': {
@@ -1023,7 +1023,7 @@ export const TALENT_EFFECTS = {
 
   'Improved Initiative': {
     effects: [],
-    description: "Runtime initiative reroll option. Do not create a static Initiative bonus."
+    description: "Initiative reroll talent: not automated (the pack declares no skillRerolls carrier). Do not create a static Initiative bonus."
   },
 
   // ============================================================================

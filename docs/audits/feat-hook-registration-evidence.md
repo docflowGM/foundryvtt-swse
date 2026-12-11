@@ -8,7 +8,7 @@ A hook module is **registered** when another runtime file under `scripts/` (or `
 | --- | ---: | ---: |
 | Hook modules fired | 40 | 18 |
 | Feats whose hook rules differ from the pack | 99 | 40 |
-| Feats where the hook is the only source of rules | 45 | 23 |
+| Feats where the hook is the only source of rules | 46 | 24 |
 | Feats where a hook stamps other fields but no rules | 102 | 92 |
 
 Of the 99 differing feats, **40** still differ when only registered hooks fire (live divergence) and **59** differ only because of orphan hooks (no runtime effect today; the pack data is the only runtime representation of those feats).
@@ -173,9 +173,9 @@ Of the 99 differing feats, **40** still differ when only registered hooks fire (
 - Wrruushi Training — RUNTIME_CONSUMER_CONFLICT
 - Zero Range — RUNTIME_CONSUMER_CONFLICT
 
-## Hook-only feats: 23 live, 22 orphan-only
+## Hook-only feats: 24 live, 22 orphan-only
 
-Live (a registered hook is the only rule source): Combat Reflexes, Damage Conversion, Deft Charge, Distracting Droid, Droid Focus, Droid Shield Mastery, Dual Weapon Mastery I, Dual Weapon Mastery II, Dual Weapon Mastery III, Erratic Target, Fleet-Footed, Frightening Cleave, Impulsive Flight, Ion Shielding, Leader of Droids, Logic Upgrade: Skill Swap, Mobility, Multi-Targeting, Opportunistic Retreat, Sensor Link, Shield Surge, Tactical Advantage, Turn and Burn
+Live (a registered hook is the only rule source): Advantageous Cover, Combat Reflexes, Damage Conversion, Deft Charge, Distracting Droid, Droid Focus, Droid Shield Mastery, Dual Weapon Mastery I, Dual Weapon Mastery II, Dual Weapon Mastery III, Erratic Target, Fleet-Footed, Frightening Cleave, Impulsive Flight, Ion Shielding, Leader of Droids, Logic Upgrade: Skill Swap, Mobility, Multi-Targeting, Opportunistic Retreat, Sensor Link, Shield Surge, Tactical Advantage, Turn and Burn
 
 ## Owner decisions this evidence raises (no recommendation)
 

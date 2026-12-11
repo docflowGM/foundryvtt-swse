@@ -4,7 +4,7 @@
   "note": "Derived view; the inputs remain the only sources of truth. Family labels are inferred planning groups; completion is never assigned here.",
   "totals": {
     "scopedFeats": 323,
-    "effects": 443,
+    "effects": 444,
     "byClassification": {
       "PENDING_REVIEW": 88,
       "MISSING": 24,
@@ -15,7 +15,7 @@
       "ADVISORY": 38
     },
     "byMode": {
-      "UNRESOLVED": 258,
+      "UNRESOLVED": 259,
       "AUTOMATED": 49,
       "MANUAL": 71,
       "AUTOMATED_PARTIAL": 26,
@@ -75,7 +75,7 @@
         "AUD-RQ-FEA-012"
       ],
       "unreviewedEffects": 4,
-      "effectsWithConsumer": 12,
+      "effectsWithConsumer": 13,
       "topCarriers": [
         [
           "rules",
@@ -297,14 +297,14 @@
     },
     "F08": {
       "label": "Damage bonuses, extra dice, DR and damage thresholds",
-      "feats": 21,
-      "effects": 34,
+      "feats": 22,
+      "effects": 36,
       "byMode": {
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
         "DECLARED_CONTEXT": 1,
         "MANUAL": 8,
-        "UNRESOLVED": 17
+        "UNRESOLVED": 19
       },
       "openGaps": [
         "ECG-014",
@@ -315,7 +315,7 @@
         "AUD-RQ-FEA-003",
         "AUD-RQ-FEA-011"
       ],
-      "unreviewedEffects": 8,
+      "unreviewedEffects": 10,
       "effectsWithConsumer": 20,
       "topCarriers": [
         [
@@ -324,7 +324,7 @@
         ],
         [
           "hook",
-          7
+          8
         ],
         [
           "resourceRules",
@@ -336,7 +336,7 @@
         ],
         [
           "actionRules",
-          1
+          2
         ],
         [
           "damageResolutionRules",
@@ -396,14 +396,14 @@
     },
     "F10": {
       "label": "Combat actions, action economy, multi-attack",
-      "feats": 41,
-      "effects": 49,
+      "feats": 40,
+      "effects": 48,
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 7,
-        "UNRESOLVED": 42
+        "UNRESOLVED": 41
       },
       "openGaps": [
         "ECG-014",
@@ -412,12 +412,12 @@
         "ECG-031"
       ],
       "openRulesQuestions": [],
-      "unreviewedEffects": 31,
+      "unreviewedEffects": 30,
       "effectsWithConsumer": 6,
       "topCarriers": [
         [
           "actionRules",
-          25
+          24
         ],
         [
           "hook",
@@ -1531,8 +1531,10 @@
       "featClassification": "PENDING_REVIEW",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
+      "consumers": [
+        "scripts/engine/feats/force-point-feat-rules.js"
+      ],
+      "consumerPresent": true,
       "missing": "not yet reviewed against the printed rule",
       "gaps": [],
       "rulesQuestions": [],
@@ -1541,7 +1543,7 @@
         "generator determinism",
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
+        "owner-engine behavior test (scripts/engine/feats/force-point-feat-rules.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0
@@ -7960,6 +7962,62 @@
       "featsSharingCapability": 0
     },
     {
+      "canonicalId": "289588197d691d64",
+      "feat": "Advantageous Cover",
+      "book": "The Force Unleashed Campaign Guide",
+      "page": 31,
+      "effectKey": "actionRules",
+      "carrier": "actionRules",
+      "ruleType": null,
+      "family": "F08",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (owner to be designated)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 1
+    },
+    {
+      "canonicalId": "289588197d691d64",
+      "feat": "Advantageous Cover",
+      "book": "The Force Unleashed Campaign Guide",
+      "page": 31,
+      "effectKey": "hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "carrier": "hook",
+      "ruleType": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+      "family": "F08",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (owner to be designated)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
       "canonicalId": "2942c0676644251b",
       "feat": "Tactical Advantage",
       "book": "Scum and Villainy",
@@ -8195,7 +8253,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 0
+      "featsSharingCapability": 1
     },
     {
       "canonicalId": "5bedd71f0eead6b9",
@@ -10204,7 +10262,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "1f594024b4757109",
@@ -10232,7 +10290,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "225c535ebc74e54a",
@@ -10260,7 +10318,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "2866d953b4b6245d",
@@ -10288,35 +10346,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
-    },
-    {
-      "canonicalId": "289588197d691d64",
-      "feat": "Advantageous Cover",
-      "book": "The Force Unleashed Campaign Guide",
-      "page": 31,
-      "effectKey": "actionRules",
-      "carrier": "actionRules",
-      "ruleType": null,
-      "family": "F10",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "357807a5ceb77203",
@@ -10378,7 +10408,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "4330126d10dccd71",
@@ -10408,7 +10438,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "44705a692e2f01a6",
@@ -10438,7 +10468,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "44cce39d67c0979d",
@@ -10494,7 +10524,7 @@
         "owner-engine behavior test (scripts/apps/combat-action-browser.js, scripts/core/swse-data.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "4be60753991eec43",
@@ -10614,7 +10644,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "6342effd242f0b61",
@@ -10670,7 +10700,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "6356fd5ea46b9c6c",
@@ -10788,7 +10818,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "80805c30ea6dd11e",
@@ -10844,7 +10874,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "84d8866a57381620",
@@ -10932,7 +10962,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "acb7efcc70769b9f",
@@ -10960,7 +10990,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "af5caa92d8fc0e3a",
@@ -11016,7 +11046,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "bb16070b5fdfccf4",
@@ -11044,7 +11074,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "c0bd186e6fb23619",
@@ -11072,7 +11102,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "c7c99a77ebee1c0c",
@@ -11188,7 +11218,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "cefb9edb540745d6",
@@ -11244,7 +11274,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "d7736c072de9b86c",
@@ -11272,7 +11302,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "e306ecce877537a9",
@@ -11328,7 +11358,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "e896798c6d194345",
@@ -11356,7 +11386,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "e95252c02d2ae129",
@@ -11384,7 +11414,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "ea684defcd3222ca",
@@ -11472,7 +11502,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 24
+      "featsSharingCapability": 23
     },
     {
       "canonicalId": "047f06ec480d841f",

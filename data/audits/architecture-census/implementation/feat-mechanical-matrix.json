@@ -137,8 +137,12 @@
    "module": "damage-threshold-feat-normalization-hooks.js",
    "registered": true,
    "loadError": null,
-   "featsAppendedWithPackRulesIntact": [],
-   "featsSuppliedIfPackRulesAbsent": []
+   "featsAppendedWithPackRulesIntact": [
+    "Advantageous Cover"
+   ],
+   "featsSuppliedIfPackRulesAbsent": [
+    "Advantageous Cover"
+   ]
   },
   {
    "module": "defense-avoidance-feat-normalization-hooks.js",
@@ -667,7 +671,7 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 5,
     "MANUAL_RESOLUTION": 71,
-    "UNREVIEWED": 157
+    "UNREVIEWED": 158
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
@@ -683,7 +687,7 @@
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 65,
     "UNRESOLVED": 203,
-    "NOT_ASSESSED": 157
+    "NOT_ASSESSED": 158
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -695,7 +699,7 @@
    ],
    "reviewedFeats": 238,
    "unreviewedFeats": 115,
-   "effects": 474,
+   "effects": 475,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -752,9 +756,9 @@
   },
   "withAnyPackCarrier": 341,
   "withPackRules": 140,
-  "liveRuleBearing": 163,
+  "liveRuleBearing": 164,
   "liveDuplicateRuleCarriers": 4,
-  "hookAddsRules": 47,
+  "hookAddsRules": 48,
   "structuralCertified": 9,
   "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
@@ -775,20 +779,20 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 219,
-   "schemaPassStatic": 127,
+   "schemaFailStatic": 218,
+   "schemaPassStatic": 128,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 475,
+   "effectsTotal": 476,
    "effectsWithUnreadFields": 238,
    "featsWithUnreadFields": 202,
-   "featsWithoutAnyConsumerForSomeEffect": 173,
-   "featsWithDualPathRisk": 55,
+   "featsWithoutAnyConsumerForSomeEffect": 172,
+   "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 238
+   "featsWithATestNamingThem": 272
   },
   "paritySplit": {
    "equivalent": 12,
@@ -1144,7 +1148,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -1827,12 +1833,16 @@
    ],
    "packRuleTypes": [],
    "packRuleCount": 0,
-   "liveHookModules": [],
-   "liveRuleCount": 0,
-   "hookAddedRuleCount": 0,
+   "liveHookModules": [
+    "DamageThresholdFeatNormalization.normalize"
+   ],
+   "liveRuleCount": 1,
+   "hookAddedRuleCount": 1,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [],
+   "typesWithoutLiteralConsumer": [
+    "AREA_ATTACK_COVER_DAMAGE_NEGATION"
+   ],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/combat/damage-packet-builder.js"
@@ -1847,6 +1857,25 @@
    "semanticCertified": true,
    "effects": [
     {
+     "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+     "carrier": "rules",
+     "type": "AREA_ATTACK_COVER_DAMAGE_NEGATION",
+     "id": "advantageousCover",
+     "source": "registered-hook",
+     "contract": "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)",
+     "owners": [],
+     "consumerFunction": null,
+     "ownerHint": null,
+     "fieldsDeclared": [
+      "requiresCover",
+      "appliesToAreaAttacks"
+     ],
+     "fieldsUnreadByContract": [
+      "requiresCover",
+      "appliesToAreaAttacks"
+     ]
+    },
+    {
      "effectId": "289588197d691d64:actionRules:COVER_BENEFIT_UPGRADE:-",
      "carrier": "actionRules",
      "type": "COVER_BENEFIT_UPGRADE",
@@ -1860,7 +1889,7 @@
      "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
+   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -1874,6 +1903,15 @@
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
+     {
+      "key": "hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
      {
       "key": "actionRules",
       "status": "UNREVIEWED",
@@ -1900,18 +1938,29 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "combat action eligibility / reaction engine"
+     "combat action eligibility / reaction engine",
+     "rule type AREA_ATTACK_COVER_DAMAGE_NEGATION (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [],
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "289588197d691d64:rules:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover",
+      "unread": [
+       "requiresCover",
+       "appliesToAreaAttacks"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
    "materialization": {
     "chargenLevelupDragDropGmGrant": "full pack system (declared carriers present)",
-    "npcStatblockImport": "description+choiceMeta only; pack mechanics NOT carried (statblock-authority design suspected)",
+    "npcStatblockImport": "description+choiceMeta only; carries ONLY registered-hook rules",
     "parityAcrossPaths": "DIVERGES_NPC_STATBLOCK"
    },
    "requiredTests": [
@@ -1922,9 +1971,9 @@
     "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "KEEP",
+   "disposition": "MERGE",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
+   "dispositionBasis": "an engine handler keyed on the feat's name (scripts/engine/combat/damage-packet-builder.js) is the working authority; the hook/pack rule type is redundant data with no literal reader",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -2102,6 +2151,7 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
      "feat-b2a-attack-options.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -2264,7 +2314,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -2911,7 +2963,8 @@
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "npc-v2-convergence.test.mjs",
+     "talent-f14-armor-talents.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -7368,7 +7421,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f03-grants-consumer-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -7689,7 +7744,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -8167,7 +8224,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -9978,6 +10037,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-gather-information-substitution.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -11073,7 +11134,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f13-movement-claims-and-manual.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -11521,7 +11584,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "desperate-gambit-reflex-penalty.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -12185,9 +12250,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b3a-weapon-rules.test.mjs",
+     "feat-f14-equipment-weapon-feats.test.mjs",
      "feat-phase1-equipment-compatibility.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12528,7 +12593,9 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "combat-action-eligibility.test.mjs"
+     "combat-action-eligibility.test.mjs",
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12801,7 +12868,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -12947,7 +13016,7 @@
      "acquisition-authority.test.mjs",
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "ecg025c-designated-dodge-and-aoo.test.mjs",
-     "feat-choice-persistence-and-scoped-prerequisites.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -13694,7 +13763,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -14046,7 +14117,10 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f13-movement-claims-and-manual.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -15527,8 +15601,8 @@
     "testsNamingFeat": [
      "armor-proficiency-grants-carrier.test.mjs",
      "equipment-skill-hook-roll-regression.test.mjs",
-     "talent-phase-3b-source-text-corrections.test.mjs",
-     "weapon-phase-5d-a-attack-consumption.test.mjs"
+     "feat-f03-grants-consumer-evidence.test.mjs",
+     "feat-f14-equipment-weapon-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -16772,7 +16846,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -16925,6 +17001,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
      "skill-take-x-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -17697,7 +17774,10 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f13-movement-claims-and-manual.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -20040,7 +20120,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "class-phase-6r-satisfied-by-6o.test.mjs"
+     "class-phase-6r-satisfied-by-6o.test.mjs",
+     "feat-f13-movement-claims-and-manual.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -20457,6 +20538,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -21232,9 +21314,7 @@
    "hookAddedRuleCount": 0,
    "packRulesReplacedLive": false,
    "duplicateRuleKeys": [],
-   "typesWithoutLiteralConsumer": [
-    "FORCE_POINT_DIE_STEP"
-   ],
+   "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
     "scripts/engine/feats/force-point-feat-actions.js"
@@ -21256,22 +21336,20 @@
      "id": null,
      "source": "pack",
      "contract": "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
+     "owners": [
+      "scripts/engine/feats/force-point-feat-rules.js"
+     ],
+     "consumerFunction": "getForcePointDieSize",
      "ownerHint": null,
      "fieldsDeclared": [
       "value",
       "domains",
       "weaponNames"
      ],
-     "fieldsUnreadByContract": [
-      "value",
-      "domains",
-      "weaponNames"
-     ]
+     "fieldsUnreadByContract": []
     }
    ],
-   "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION",
+   "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
    "verification": {
     "status": "UNVERIFIED",
     "evidence": "no printed-text comparison or execution proof performed for this feat"
@@ -21303,7 +21381,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "FAIL_STATIC",
+    "schemaCompliance": "PASS_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -21313,19 +21391,12 @@
     "designatedExecutionAuthority": [
      "rule type FORCE_POINT_DIE_STEP (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "f916516eeeaae10b:rules:FORCE_POINT_DIE_STEP:-",
-      "unread": [
-       "value",
-       "domains",
-       "weaponNames"
-      ]
-     }
+    "everyEffectHasConsumer": true,
+    "effectsWithUnreadFields": [],
+    "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
+    "testsNamingFeat": [
+     "feat-f02-gungan-weapon-master-fp-die.test.mjs"
     ],
-    "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -21339,12 +21410,12 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/force-point-feat-rules.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
-   "disposition": "MERGE",
+   "disposition": "KEEP",
    "dispositionStatus": "PROPOSED",
-   "dispositionBasis": "an engine handler keyed on the feat's name (scripts/engine/feats/force-point-feat-actions.js) is the working authority; the hook/pack rule type is redundant data with no literal reader",
+   "dispositionBasis": "single pack-carried declaration with literal runtime consumers; no live hook competes",
    "evidenceLevel": "CODE_VERIFIED_STATIC_AND_OFFLINE_SIMULATION",
    "rulesVerification": "UNVERIFIED"
   },
@@ -21402,6 +21473,7 @@
      "consumerFunction": "modificationAttackRerollRules",
      "ownerHint": null,
      "fieldsDeclared": [
+      "cost",
       "oncePer",
       "outcome",
       "requiresVehicleWeapon"
@@ -21477,7 +21549,10 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f03-grants-talent-evidence.test.mjs",
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22030,7 +22105,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -22707,7 +22784,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23390,7 +23469,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "implant-training-condition-track.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24595,6 +24676,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -24760,7 +24842,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f03-grants-consumer-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24917,7 +25001,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25730,6 +25816,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-skill-clause-coverage.test.mjs",
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "feat-tags-pass2-owner-adjudication.test.mjs",
      "skill-gather-information-substitution.test.mjs"
     ],
@@ -25863,6 +25951,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs",
      "phase5-full-attack-message-state.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -26285,6 +26374,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -27733,7 +27823,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -28168,7 +28260,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -28905,8 +28999,8 @@
     "testsNamingFeat": [
      "_scratch3.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs",
-     "weapon-phase-5d-i-b-wielding-activation-threat.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs",
+     "weapon-phase-5d-h-executable-field-closure.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -32002,7 +32096,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32755,7 +32851,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -32922,7 +33020,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -33321,7 +33421,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -35638,7 +35740,7 @@
      "feat-b2a-attack-options.test.mjs",
      "feat-b2c-attack-option-fields.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -37695,6 +37797,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f05-unreviewed-skill-use-classification.test.mjs",
      "skill-take-x-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -38040,6 +38143,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs",
      "talent-feat-pass3b-2c-owner-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -40381,6 +40485,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f13-movement-claims-and-manual.test.mjs",
      "weapon-phase-5d-i-c-c-reaction-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -40717,8 +40822,8 @@
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -41119,7 +41224,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "stay-up-legacy-listener-retired.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -41688,7 +41795,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43027,7 +43136,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43154,7 +43265,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43279,7 +43392,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -43532,6 +43647,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f03-grants-consumer-evidence.test.mjs",
      "follower-house-rules.test.mjs",
      "modifier-breakdown-builder.test.mjs",
      "npc-v2-convergence.test.mjs"
@@ -46005,8 +46121,7 @@
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
-    "scripts/engine/combat/damage-resolution-engine.js",
-    "scripts/engine/feats/feat-action-listeners.js"
+    "scripts/engine/combat/damage-resolution-engine.js"
    ],
    "prerequisites": "Trained in Endurance.",
    "semanticTags": [
@@ -46095,7 +46210,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "damage-resolution-flags-governed.test.mjs"
+     "damage-resolution-flags-governed.test.mjs",
+     "stay-up-legacy-listener-retired.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -46768,6 +46884,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f02-gungan-weapon-master-fp-die.test.mjs",
      "feat-m1c-resource-family.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs",
      "skill-force-point-die-upgrade.test.mjs"
@@ -47062,7 +47179,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -50802,7 +50921,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52150,7 +52271,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f10-combat-actions-effects.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52336,6 +52459,7 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f03-grants-talent-evidence.test.mjs",
      "mentor-survey-prestige.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -53845,7 +53969,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
