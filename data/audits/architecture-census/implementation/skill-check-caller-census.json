@@ -326,7 +326,7 @@
   },
   {
    "file": "scripts/engine/talent/force-adept-talent-actions.js",
-   "line": 112,
+   "line": 120,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -426,7 +426,7 @@
   },
   {
    "file": "scripts/engine/talent/treat-injury-talent-actions.js",
-   "line": 26,
+   "line": 28,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",
@@ -436,7 +436,7 @@
   },
   {
    "file": "scripts/engine/talent/treat-injury-talent-actions.js",
-   "line": 28,
+   "line": 30,
    "kind": "canonicalEntry",
    "enclosing": "rollSkillCheck",
    "responsibility": "SKILL_CHECK_CANONICAL",

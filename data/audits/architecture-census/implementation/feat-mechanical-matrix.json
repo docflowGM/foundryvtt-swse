@@ -792,7 +792,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 270
+   "featsWithATestNamingThem": 272
   },
   "paritySplit": {
    "equivalent": 12,
@@ -23469,7 +23469,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "implant-training-condition-track.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -41222,7 +41224,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "stay-up-legacy-listener-retired.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -46117,8 +46121,7 @@
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
-    "scripts/engine/combat/damage-resolution-engine.js",
-    "scripts/engine/feats/feat-action-listeners.js"
+    "scripts/engine/combat/damage-resolution-engine.js"
    ],
    "prerequisites": "Trained in Endurance.",
    "semanticTags": [
@@ -46207,7 +46210,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "damage-resolution-flags-governed.test.mjs"
+     "damage-resolution-flags-governed.test.mjs",
+     "stay-up-legacy-listener-retired.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

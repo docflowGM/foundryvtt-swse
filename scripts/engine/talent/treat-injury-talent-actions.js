@@ -1,11 +1,13 @@
 /**
- * Treat Injury talent adapter (F11): Dull the Pain and Battlefield Remedy.
+ * Treat Injury talent adapter (F11): Dull the Pain, Battlefield Remedy and Triage Scan.
  *
  * Certified text (packs/talents.db):
  *  - Dull the Pain (Force Unleashed Campaign Guide p.102): "As a full-round action, you can make a DC 15 Treat Injury check on an adjacent
  *    living creature to move it +1 step along the condition track."
  *  - Battlefield Remedy (Galaxy at War p.21): "When you succeed on a Treat Injury check to administer First Aid, the tended creature also
  *    moves +1 step on the condition track."
+ *  - Triage Scan (Scavenger's Guide to Droids p.26): "As a standard action, you can make a DC 20 Treat Injury check. If the check succeeds, you know if the
+ *    organic characters within 6 squares and within your line of sight are below one half of their hit points and at what step they are along the condition track."
  *
  * Authorities reused, nothing new: Skill Engine V2 (`rollSkillCheck`), ActionEconomyConsumption (full-round debit with rollback),
  * ActorEngine.applyConditionShift (+1 step = shift -1). Adjacency is table-resolved (owner decision 2026-12-11): the player/GM is responsible for it; the adapter does not check it.
@@ -18,7 +20,7 @@ import { canonicalTalentUuid, sourceUuidOfEmbedded } from "/systems/foundryvtt-s
 
 // Canonical compendium _ids (packs/talents.db). Ownership is identity-first: an item linked to a DIFFERENT compendium talent never satisfies
 // the requirement by display name; only a legacy item with no source link keeps the name match.
-const TALENT_IDS = { 'Dull the Pain': 'd32459fe16029f2a', 'Battlefield Remedy': 'bc7647fb4684b80f' };
+const TALENT_IDS = { 'Dull the Pain': 'd32459fe16029f2a', 'Battlefield Remedy': 'bc7647fb4684b80f', 'Triage Scan': 'c9433c6bcb4133d5' };
 
 // Injectable for offline tests (same pattern as LIGHTSABER_TALENT_IO).
 export const TREAT_INJURY_TALENT_IO = {
@@ -95,6 +97,51 @@ export class TreatInjuryTalentActions {
       await post(actor, 'Dull the Pain', `<p>The check succeeded but the Condition Track update for <strong>${esc(target.name)}</strong> FAILED (${esc(err?.message ?? err)}). The action is spent; apply +1 step manually.</p>`);
       return { success: false, reason: 'update-failed', total, error: String(err?.message ?? err) };
     }
+  }
+
+  /**
+   * Triage Scan: standard action, DC 20 Treat Injury; on success the scanner learns, for each ORGANIC creature in the declared set,
+   * whether it is below one half of its hit points and its Condition Track step. Range (6 squares) and line of sight are table-resolved:
+   * the player/GM DECLARES which creatures qualify (hybrid adjudication policy), the adapter does not check them. Droids and vehicles are
+   * not organic and are listed as excluded rather than scanned. Read-only: no actor is modified. The report is whispered to the scanner's
+   * owners/GM so that the information is not broadcast to the table.
+   */
+  static async triageScan(actor, declaredTargets = [], options = {}) {
+    if (!hasTalent(actor, 'Triage Scan')) return { success: false, reason: 'no-talent' };
+    const targets = (Array.isArray(declaredTargets) ? declaredTargets : [declaredTargets]).filter(Boolean);
+    const action = await TREAT_INJURY_TALENT_IO.spendAction(actor, 'standard', { actionName: 'Triage Scan', abilitySourceRef: 'treat-injury:triageScan' });
+    if (action?.permitted === false || action?.allowed === false) return { success: false, reason: 'insufficient-action' };
+
+    let roll;
+    try {
+      roll = await TREAT_INJURY_TALENT_IO.rollSkillCheck(actor, 'treatInjury', {
+        dc: 20, source: 'triage-scan', resultConsumer: 'Triage Scan', skillUse: { key: 'triage-scan', label: 'Triage Scan' },
+        sourceElement: options.sourceElement ?? null
+      });
+    } catch (err) { await action?.rollback?.(); throw err; }
+    if (!roll) { await action?.rollback?.(); return { success: false, reason: 'roll-cancelled' }; }
+
+    const total = Number(roll.total ?? roll.finalTotal ?? roll.kept?.total);
+    const passed = roll.success ?? (Number.isFinite(total) && total >= 20);
+    if (!passed) {
+      await post(actor, 'Triage Scan', `<p>${esc(actor.name)}'s Treat Injury check${Number.isFinite(total) ? ` (${total})` : ''} fails DC 20; nothing is learned and the standard action is spent.</p>`);
+      return { success: false, reason: 'check-failed', total };
+    }
+    const rows = []; const report = [];
+    for (const t of targets) {
+      if (isDroid(t) || isVehicle(t)) { report.push({ id: t.id ?? null, name: t.name, organic: false }); rows.push(`<li><strong>${esc(t.name)}</strong>: not an organic character; not scanned.</li>`); continue; }
+      const hp = Number(t.system?.hp?.value); const max = Number(t.system?.hp?.max);
+      const known = Number.isFinite(hp) && Number.isFinite(max) && max > 0;
+      const below = known ? hp < max / 2 : null;
+      const step = ctOf(t);
+      report.push({ id: t.id ?? null, name: t.name, organic: true, belowHalfHp: below, conditionStep: step });
+      rows.push(`<li><strong>${esc(t.name)}</strong>: ${below === null ? 'hit points unavailable' : below ? 'below one half of its hit points' : 'not below one half of its hit points'}; Condition Track step ${step}.</li>`);
+    }
+    const gmIds = globalThis.game?.users?.filter?.((u) => u.isGM)?.map?.((u) => u.id) ?? [];
+    const owners = globalThis.game?.users?.filter?.((u) => actor.testUserPermission?.(u, 'OWNER'))?.map?.((u) => u.id) ?? [];
+    const whisper = [...new Set([...gmIds, ...owners])];
+    await SWSEChat.postHTML({ actor, whisper: whisper.length ? whisper : null, content: `<section class="swse-chat-card"><header><strong>Triage Scan</strong></header><p>${esc(actor.name)} succeeds on DC 20 Treat Injury (${Number.isFinite(total) ? total : '?'}).</p>${rows.length ? `<ul>${rows.join('')}</ul>` : '<p>No creatures were declared within 6 squares and line of sight.</p>'}</section>`, flags: { 'foundryvtt-swse': { treatInjuryTalent: true, talentName: 'Triage Scan' } } });
+    return { success: true, total, report };
   }
 
   /**

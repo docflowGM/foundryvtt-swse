@@ -62,11 +62,19 @@ function conditionTrackValue(actor) {
   return Math.max(0, Number(actor?.system?.conditionTrack?.current ?? actor?.system?.condition?.track ?? 0) || 0);
 }
 
+/**
+ * Worsen the Condition Track through the single Condition Track authority (ActorEngine.applyConditionShift), never by writing
+ * system.conditionTrack.current: the engine owns the step cap and the implant extra step. Returns the step actually reached and
+ * whether the track really moved, so callers never report a movement that did not happen.
+ */
 async function worsenConditionTrack(actor, steps = 1, source = 'force-adept-talent') {
   const before = conditionTrackValue(actor);
-  const after = Math.min(5, before + Math.max(0, Number(steps) || 0));
-  await ActorEngine.updateActor(actor, { 'system.conditionTrack.current': after }, { source });
-  return { before, after };
+  const requested = Math.max(0, Math.trunc(Number(steps) || 0));
+  if (requested === 0) return { before, after: before, moved: false };
+  const shifted = await ActorEngine.applyConditionShift(actor, requested, source);
+  const applied = Number(shifted?.applied ?? 0) || 0;
+  const after = Number.isFinite(Number(shifted?.newCondition)) ? Number(shifted.newCondition) : before + Math.max(0, applied);
+  return { before, after, moved: applied > 0 };
 }
 
 async function grantTemporaryForcePoint(actor, source, expires = 'end_of_turn') {
@@ -593,7 +601,10 @@ export class ForceAdeptTalentActions {
 
   static async promptChannelVitality(actor) {
     if (!hasTalent(actor, 'Channel Vitality')) return postCard(actor, 'Channel Vitality', '<p>This actor does not have Channel Vitality.</p>');
+    // Printed cost (Channel Vitality): move -1 step down the Condition Track to gain the temporary Force Point. If the Condition Track
+    // authority applies no movement (already at the bottom of the track), the cost was not paid and no Force Point is granted.
     const ct = await worsenConditionTrack(actor, 1, 'channel-vitality');
+    if (!ct.moved) return postCard(actor, 'Channel Vitality', `<p>${esc(actor.name)} did not move down the Condition Track (step ${ct.after}); no temporary Force Point is gained.</p>`, { conditionBefore: ct.before, conditionAfter: ct.after, bonusForcePointGranted: false });
     const fp = await grantTemporaryForcePoint(actor, 'Channel Vitality', 'end_of_turn');
     return postCard(actor, 'Channel Vitality', `<p>${esc(actor.name)} moves -1 step down the Condition Track and gains one temporary Force Point.</p><p><strong>Condition Track:</strong> ${ct.before} → ${ct.after}.</p><p><strong>Bonus Force Points:</strong> ${fp.total} total. This point expires at the end of the current turn if unspent.</p>`, { conditionBefore: ct.before, conditionAfter: ct.after, bonusForcePointGranted: true, expires: 'end_of_turn' });
   }

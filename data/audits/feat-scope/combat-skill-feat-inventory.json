@@ -17211,8 +17211,7 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/engine/combat/damage-resolution-engine.js",
-        "scripts/engine/feats/feat-action-listeners.js"
+        "scripts/engine/combat/damage-resolution-engine.js"
       ],
       "implementation": {
         "packCarriers": [

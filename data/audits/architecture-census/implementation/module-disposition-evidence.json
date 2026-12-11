@@ -42,7 +42,7 @@
    "exportNameCollisionsWithLive": {},
    "liveEquivalentProbe": {
     "pattern": "/DamageApp|damage-app/",
-    "liveHits": 15,
+    "liveHits": 16,
     "examples": [
      "scripts/engine/combat/unarmed-attack-helper.js",
      "scripts/engine/feats/meta-resource-feat-resolver.js",
