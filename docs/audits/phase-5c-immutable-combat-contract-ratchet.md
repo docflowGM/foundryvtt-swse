@@ -220,3 +220,17 @@ validator deliberately does not read them.
 ignore is rejected. The registry-level assertions (wrong carrier rejected; the seven feats certified) ship with the certifications in the feat PR that
 stacks on this one. Existing evidence: `tests/skill-force-point-die-upgrade.test.mjs`,
 `tests/defense-best-ability-feats.test.mjs`. The existing 96 registry entries are unaffected (new contract keys only).
+
+## Certification amendment P5C-RATCHET-AMEND-05 (2026-12-11)
+
+**Authority.** Owner approval in principle of the ECG-025 initiative (`docs/audits/phase-5c-amendment-proposal-02-damage-reroll-and-conditional-defense.md`, Part 2 part B) and the owner's 2026-12-11 directive naming branch `claude/phase5c-ecg025b-check-defenses` for it. Separate from ECG-025 parts A and C. Numbering note: AMEND-03 and AMEND-04 are used by other open PRs; AMEND-05 avoids a collision. The merge order may require renumbering.
+
+**What it preserves.** Baseline commit, all 227 baseline hashes, frozen registrations and static patches, and the 34 goldens are unchanged (no `goldenUpdates` record needed). No middleware registration or static reassignment was added. The prior exception for the file (AMEND-01, sha256 `fe5a4dd7cfa1f3b9c422eef9dbb3911000bc5d907b17d3eb238146cbff0c3379`, the Skill Engine cutover content) is preserved in git history and recorded here; the single exception for the path now cites AMEND-05 (precedent: AMEND-02).
+
+| Protected file | Change | Origin | Why it was necessary |
+|---|---|---|---|
+| `scripts/engine/combat/sith-lord-temptation-service.js` | modified | ECG-025 part B | The only automated Persuasion-vs-Will comparison now adds the bonuses the target holds against that kind of check (Unwavering Resolve, Clone Wars CG p.32: +5 insight to Will against Deception and Persuasion) via `scripts/engine/feats/check-specific-defense.js`, and reports base Will, the bonus rows and the effective Will. |
+
+**Design note.** The reader lives in `scripts/engine/feats/` (unprotected) because it reads feat declarations (`abilityMeta.conditionalDefenseBonuses`) and delegates all stacking to the protected `ModifierUtils.resolveStacking`; it calculates no defense and adds no protected file. It does not read Unstoppable Force (own consumer) and fails closed on unknown context flags.
+
+**Evidence.** `tests/ecg-025b-check-specific-defense.test.mjs` (failure-first: Persuasion 18 beats printed Will 15 before the change; fails against 15 + 5). Table-compared checks use the same reader with a declared source (`player-declared` / `gm-confirmed`); the declaring UI is a future UI-refactor item.

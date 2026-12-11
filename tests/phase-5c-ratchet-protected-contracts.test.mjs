@@ -15,7 +15,7 @@ assert.deepEqual(manifest.protectedGlobs, [...L.PROTECTED_GLOBS], 'manifest glob
 // docs/audits/phase-5c-immutable-combat-contract-ratchet.md) admits the Skill Engine cutover and main-branch protected changes, each
 // by exact content. Every exception must be complete, documented, protected, and still needed (a stale exception would silently widen).
 const ratchetDoc = fs.readFileSync(path.join(L.ROOT, 'docs/audits/phase-5c-immutable-combat-contract-ratchet.md'), 'utf8');
-const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09)
+const APPROVED_AMENDMENTS = ['P5C-RATCHET-AMEND-01', 'P5C-RATCHET-AMEND-02', 'P5C-RATCHET-AMEND-05']; // 02: ECG-008 Skill Focus competence (owner 2026-12-09); 05: ECG-025 part B check-specific defenses (owner 2026-12-11)
 assert.equal(new Set(manifest.exceptions.map((e) => e.path)).size, manifest.exceptions.length, 'one exception per path');
 for (const e of manifest.exceptions) {
   assert.ok(APPROVED_AMENDMENTS.includes(e.approvalRef), `${e.path}: exception cites an owner-approved amendment`);

@@ -1187,6 +1187,15 @@ inventing one would be designing the contract. Specs follow the contract the gen
 - **Needed (general workstream):** one timed defense-modifier contract (EffectIntent or ModifierEngine input, with expiry) shared with
   ECG-016 part A. The Temptation comparison reads the target's conditional bonuses. No per-feat handlers.
 
+## ECG-025 part B — resolution record (2026-12-11, branch `claude/phase5c-ecg025b-check-defenses`; the ECG-025 entry above is preserved unchanged)
+- **Status:** IMPLEMENTED_OFFLINE_TESTED, pending owner review of draft PR (amendment P5C-RATCHET-AMEND-05). Not FOUNDRY_TESTED.
+- **Fixed:** Unwavering Resolve's +5 insight to Will against Deception/Persuasion is read by one shared reader
+  (`scripts/engine/feats/check-specific-defense.js`) and applied at `SithLordTemptationService.activate`, the only automated
+  Persuasion-vs-Will comparison. Typed stacking uses `ModifierUtils.resolveStacking`; the feat is not repeatable; the static sheet Will is unchanged.
+- **Hybrid:** a comparison made at the table passes the check kind with source `player-declared` or `gm-confirmed`; the declaring UI is a future UI item.
+  Other Deception/Persuasion checks against Will remain table-compared (Skill Use `dcText`); they are not automated comparisons.
+- **Not changed:** parts A and C, Unstoppable Force (own consumer, `conditionalDefenseBonuses` in force-power-maintenance).
+
 ## ECG-025 part C — Attacker-specific and movement-provoked dodge bonuses are never evaluated at attack time (Combat + Skills feat batch 5b) (registered 2026-12-09; the ECG-025 entry above is preserved unchanged)
 - **Status:** ENGINE_CONTRACT_GAP — OWNER_APPROVAL_REQUIRED. Every file on the path is protected (`rolls/attacks.js`, `passive-state.js`,
   `ModifierEngine.js`, `defense-calculator.js`), so the fix needs a Phase 5C amendment. The current owner authorization covers only the

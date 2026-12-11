@@ -121,10 +121,10 @@
     },
     {
       "path": "scripts/engine/combat/sith-lord-temptation-service.js",
-      "sha256": "fe5a4dd7cfa1f3b9c422eef9dbb3911000bc5d907b17d3eb238146cbff0c3379",
-      "approvalRef": "P5C-RATCHET-AMEND-01",
+      "sha256": "88c7262e16e54bd5b1e7a2fa1b2214a5ee1f3e1823985112de6b065b943b57c4",
+      "approvalRef": "P5C-RATCHET-AMEND-05",
       "approvedBy": "project owner (controlled recertification authorized 2026-12-09)",
-      "reason": "Cutover 4 (2ae2c96e2): names its result consumer so rerolls resolve first."
+      "reason": "ECG-025 part B (owner direction 2026-12-11): the Temptation Persuasion check is compared against Will Defense plus the check-specific bonuses the target holds (Unwavering Resolve, +5 insight vs Deception/Persuasion) through the shared reader; earlier Skill Engine cutover content (AMEND-01) preserved in history."
     },
     {
       "path": "scripts/engine/combat/subsystems/vehicle/index.js",
