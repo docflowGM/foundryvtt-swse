@@ -749,7 +749,7 @@
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 47,
   "structuralCertified": 9,
-  "withNamedEngineConsumer": 109,
+  "withNamedEngineConsumer": 110,
   "byAutomationStatus": {
    "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 229,
    "DUPLICATED": 4,
@@ -781,7 +781,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 174,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 200
+   "featsWithATestNamingThem": 201
   },
   "paritySplit": {
    "equivalent": 12,
@@ -12728,6 +12728,7 @@
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
    "namedEngineConsumers": [
+    "scripts/engine/combat/dodge-designation.js",
     "scripts/engine/effects/effect-intent-engine.js"
    ],
    "prerequisites": "Dexterity 13.",
@@ -12740,9 +12741,9 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "45366d4f3a5e443d:modifiers:untyped:-",
+     "effectId": "45366d4f3a5e443d:modifiers:dodge:-",
      "carrier": "modifiers",
-     "type": "untyped",
+     "type": "dodge",
      "id": null,
      "source": "pack",
      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
@@ -12823,8 +12824,8 @@
     "testsNamingFeat": [
      "acquisition-authority.test.mjs",
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
-     "feat-choice-persistence-and-scoped-prerequisites.test.mjs",
-     "feat-v2-contract-probes.test.mjs"
+     "ecg025c-designated-dodge-and-aoo.test.mjs",
+     "feat-choice-persistence-and-scoped-prerequisites.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -31338,9 +31339,9 @@
      ]
     },
     {
-     "effectId": "ff8eaa4e2f6d1cf1:modifiers:untyped:-",
+     "effectId": "ff8eaa4e2f6d1cf1:modifiers:dodge:-",
      "carrier": "modifiers",
-     "type": "untyped",
+     "type": "dodge",
      "id": null,
      "source": "pack",
      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
@@ -31442,6 +31443,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-axis-b-shield-authority.test.mjs",
+     "ecg025c-designated-dodge-and-aoo.test.mjs",
      "feat-choice-persistence-and-scoped-prerequisites.test.mjs",
      "vehicle-universal-phase1j.test.mjs"
     ],
@@ -43562,7 +43564,9 @@
     "dodgeRules",
     "movementRules"
    ],
-   "namedEngineConsumers": [],
+   "namedEngineConsumers": [
+    "scripts/engine/combat/dodge-designation.js"
+   ],
    "prerequisites": "Dodge.",
    "semanticTags": [
     "defense",
@@ -43677,7 +43681,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "ecg025c-designated-dodge-and-aoo.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

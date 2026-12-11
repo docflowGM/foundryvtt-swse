@@ -7,9 +7,9 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 25, ADVISORY 14, PARTIAL 67, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 27, PENDING_REVIEW 133.
-- Combat: VERIFIED 20, ADVISORY 13, PARTIAL 45, NEEDS_CORRECTION 31, MISSING 26, BLOCKED 24, PENDING_REVIEW 98.
-- Skill: VERIFIED 5, ADVISORY 2, PARTIAL 29, NEEDS_CORRECTION 1, MISSING 2, BLOCKED 7, PENDING_REVIEW 64.
+- In scope by classification: VERIFIED 25, ADVISORY 14, PARTIAL 67, NEEDS_CORRECTION 35, MISSING 22, BLOCKED 27, PENDING_REVIEW 133.
+- Combat: VERIFIED 20, ADVISORY 13, PARTIAL 45, NEEDS_CORRECTION 35, MISSING 22, BLOCKED 24, PENDING_REVIEW 98.
+- Skill: VERIFIED 5, ADVISORY 2, PARTIAL 29, NEEDS_CORRECTION 2, MISSING 1, BLOCKED 7, PENDING_REVIEW 64.
 - Complete (VERIFIED + ADVISORY): 39 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
 - PENDING_REVIEW hints: PARTIAL 30, IMPLEMENTED_UNVERIFIED 99, ADVISORY 4.
@@ -144,17 +144,21 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Mechanical Martial Arts | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Melee Defense | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-016, ECG-017 |
 | Mighty Swing | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-handlers.js | - | ECG-004 |
+| Moving Target | combat | NEEDS_CORRECTION | conditional-defense | scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js | - | ECG-025 |
 | Power Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-001 |
 | Precise Shot | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-018 |
 | Rapid Shot | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/combat/rolls/attacks.js, scripts/engine/combat/combat-option-resolver.js | - | ECG-004 |
 | Rapid Strike | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-004 |
 | Rebel Military Training | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-016 |
 | Regenerative Healing | combat | NEEDS_CORRECTION | resource-second-wind | scripts/engine/feats/meta-resource-feat-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | ECG-021 |
+| Resolute Stance | combat | NEEDS_CORRECTION | conditional-defense | scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js | - | ECG-025 |
 | Scion of Dorin | combat | NEEDS_CORRECTION | conditional-defense-state | scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js | tests/feat-m1c-passive-defense-family.test.mjs | ECG-003 |
 | Sniper | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-018 |
 | Staggering Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/feats/weapon-armor-rider-runtime-patches.js | - | ECG-014, AUD-RQ-FEA-006 |
 | Teräs Käsi Training | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Thick Skin | combat | NEEDS_CORRECTION | passive-defense-modifier | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | tests/feat-m1c-passive-defense-family.test.mjs | ECG-003 |
+| Unwavering Resolve | combat+skill | NEEDS_CORRECTION | conditional-defense | scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js | - | ECG-025 |
+| Wary Defender | combat | NEEDS_CORRECTION | conditional-defense | scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js | - | ECG-025 |
 | Weapon Focus | combat | NEEDS_CORRECTION | selected-choice-weapon-modifier | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | feat-m1c-weapon-focus.test.mjs | ECG-005 |
 | Acrobatic Strike | combat+skill | MISSING | rider-effect | - | - | - |
 | Assured Attack | combat | MISSING | damage-reroll | - | - | - |
@@ -168,19 +172,15 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Dual Weapon Mastery II | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js | - | ECG-019 |
 | Dual Weapon Mastery III | combat | MISSING | weapon-rule | scripts/combat/multi-attack.js | - | ECG-019 |
 | Mobility | combat | MISSING | conditional-defense | scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js | - | ECG-025 |
-| Moving Target | combat | MISSING | conditional-defense | - | - | ECG-025 |
 | Pin | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020 |
 | Pincer | combat | MISSING | grapple-rider | scripts/engine/feats/grapple-feat-actions.js, scripts/governance/actor-engine/hp-recompute-hooks.js | - | ECG-020 |
 | Poison Resistance | combat | MISSING | conditional-defense | - | - | - |
 | Rancor Crush | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | - | ECG-020 |
-| Resolute Stance | combat | MISSING | conditional-defense | - | - | ECG-025 |
 | Slippery Maneuver | combat | MISSING | conditional-defense | scripts/engine/combat/dodge-designation.js | - | ECG-025 |
 | Stava Training | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014, ECG-015 |
 | Steadying Position | combat | MISSING | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-014 |
 | Throw | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020, AUD-RQ-FEA-010 |
 | Trip | combat | MISSING | grapple-rider | scripts/combat/systems/grappling-system.js, scripts/engine/feats/grapple-runtime-patches.js | tests/feat-b3b-grapple-riders.test.mjs | ECG-020 |
-| Unwavering Resolve | combat+skill | MISSING | conditional-defense | - | - | ECG-025 |
-| Wary Defender | combat | MISSING | conditional-defense | - | - | ECG-025 |
 | Wookiee Grip | combat | MISSING | weapon-rule | - | - | ECG-019 |
 | Angled Throw | combat | BLOCKED | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | AUD-RQ-FEA-003 |
 | Autofire Assault | combat | BLOCKED | attack-option | scripts/engine/feats/weapon-autofire-rider-runtime-patches.js, scripts/engine/combat/combat-option-resolver.js | - | AUD-RQ-FEA-003 |

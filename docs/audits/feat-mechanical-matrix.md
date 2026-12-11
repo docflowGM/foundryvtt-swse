@@ -471,9 +471,9 @@ Reviewed feats: **193** of 353 (unreviewed 160); convergence effects: 472. Open 
 | Registered hook APPENDS rules to the pack's rules | 47 |
 | ...of which the embedded copy carries a duplicate rule key (type+id) | 4 |
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
-| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 109 |
+| Named literally by an engine consumer (outside hooks/patches/UI/progression) | 110 |
 
-Engine-contract evidence: 473 effect entries; 203 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 174 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 200 are named by any test).
+Engine-contract evidence: 473 effect entries; 203 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 174 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 201 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 126, schema static fail 220 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
