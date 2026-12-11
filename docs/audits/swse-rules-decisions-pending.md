@@ -5460,3 +5460,23 @@ action-economy implications be checked before this becomes an implementation rul
 - **Recommended ruling:** none.
 - **Implementation impact:** `ConditionTrackFeatActions.recover` (unprotected) has no bonus-Hit-Point step. Granting is blocked on this timing; the grant carrier question is recorded separately as ECG-033.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-TAL-001 — Indomitable: interaction with persistent conditions and the per-day use count (registered 2026-12-11, unified feat/talent campaign, F11)
+- **Decision ID:** AUD-RQ-TAL-001 · **Rules domain:** talents (Condition Track) · **Feature:** Indomitable (canonical id `b8aaf500d3069938`) · **Source:** certified canonical record (`packs/talents.db`, `data/canonical/talents.json`) · **Decision authority:** project owner
+- **Evidence (paraphrased):** once per day, as a swift action, move +5 steps along the condition track; this does not remove any persistent conditions affecting you; the talent can be selected multiple times, each time granting one additional use per day.
+- **Confirmed behavior:** swift action; +5 steps up the track; persistent conditions are not removed by it; one use per day per selection.
+- **Unresolved question:** the V2 Condition Track models persistence as a single boolean that blocks improvement entirely. The printed text says Indomitable "does not remove" persistent conditions, but does not say whether the +5 steps still apply while a persistent condition is present, or how many of the steps are lost to it.
+- **Options (source-supported):** none established by the certified text alone.
+- **Recommended ruling:** none.
+- **Implementation impact:** an Indomitable executor (swift action, +5 steps, per-day tracking) is not implemented; the per-day clock authority is a separate dependency.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+## AUD-RQ-TAL-002 — Hardiness: reduction of the Recover action and its relation to Shake It Off (registered 2026-12-11, unified feat/talent campaign, F11)
+- **Decision ID:** AUD-RQ-TAL-002 · **Rules domain:** talents (Condition Track) · **Feature:** Hardiness (canonical id `038fcce2b039ece5`) · **Source:** certified canonical record · **Decision authority:** project owner
+- **Evidence (paraphrased):** you can spend a Force Point to reduce the number of Swift Actions it takes you to move +1 step along the Condition Track by one. Shake It Off (Core Rulebook p.88) also reduces that count; its own open question is AUD-RQ-FEA-015.
+- **Confirmed behavior:** a Force Point spend reduces the swift-action count of a +1 step recovery by one.
+- **Unresolved question:** whether the reduction applies per Recover action (and per Force Point), and whether it combines with Shake It Off to reach one Swift Action or is applied to the already reduced count.
+- **Options (source-supported):** none established by the certified text alone.
+- **Recommended ruling:** none.
+- **Implementation impact:** no Hardiness executor; `ConditionTrackFeatActions.recover` and `shakeItOff` are unchanged.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

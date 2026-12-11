@@ -38,6 +38,7 @@ export class ConditionTrackComponent {
     const quickComeback = ConditionTrackFeatActions.canQuickComeback(actor);
     const recover = ConditionTrackFeatActions.canRecover(actor);
     const burstOfSpeed = ConditionTrackFeatActions.canBurstOfSpeed(actor);
+    const groupTalents = ['Hold Steady', 'Regroup'].filter(n => ConditionTrackFeatActions.canGroupConditionRecovery(actor, n).hasRule);
 
     const steps = this._defineSteps();
     const penaltyText = steps[current]?.penalty || '';
@@ -67,6 +68,11 @@ export class ConditionTrackComponent {
               <i class="fa-solid fa-arrow-up"></i> Quick Comeback (1 Swift)
             </button>
           ` : ''}
+
+          ${groupTalents.map(n => `
+            <button class="ct-btn improve group-recovery" data-ct="group-recovery" data-talent="${n}" title="Once per encounter, Standard Action: select the tokens of your ${n === 'Regroup' ? 'squadron vehicles' : 'squad'}, then move each +1 step up the Condition Track (${n})" ${ConditionTrackFeatActions.canGroupConditionRecovery(actor, n).allowed ? '' : 'disabled'}>
+              <i class="fa-solid fa-people-group"></i> ${n} (Standard)
+            </button>`).join('')}
 
           ${burstOfSpeed.hasRule ? `
             <button class="ct-btn worsen burst-of-speed" data-ct="burst-of-speed" title="Move Action: move up to twice your speed, then move -${burstOfSpeed.conditionTrackCost} step on the Condition Track (Burst of Speed)">
@@ -184,6 +190,10 @@ export class ConditionTrackComponent {
       await this._handleQuickComeback(actor);
     }));
 
+    root.querySelectorAll('[data-ct="group-recovery"]').forEach(el => el.addEventListener('click', async ev => {
+      await this._handleGroupRecovery(actor, ev.currentTarget.dataset.talent);
+    }));
+
     root.querySelectorAll('[data-ct="burst-of-speed"]').forEach(el => el.addEventListener('click', async () => {
       await this._handleBurstOfSpeed(actor);
     }));
@@ -222,6 +232,23 @@ export class ConditionTrackComponent {
     } catch (err) {
       console.error('[ConditionTrackComponent] Shake It Off error:', err);
       ui.notifications.error(`Error applying Shake It Off: ${err.message}`);
+    }
+  }
+
+  static async _handleGroupRecovery(actor, talentName) {
+    try {
+      // Squad / squadron membership is declared: the selected tokens are the group.
+      const targets = (globalThis.canvas?.tokens?.controlled ?? []).map(t => t.actor).filter(Boolean);
+      const result = await ConditionTrackFeatActions.groupConditionRecovery(actor, talentName, targets);
+      if (!result?.success) {
+        if (result?.reason === 'used-this-encounter') return ui.notifications.warn(`${talentName} has already been used this encounter.`);
+        if (result?.reason === 'Insufficient standard action') return ui.notifications.warn(`${actor.name} does not have a Standard Action available for ${talentName}.`);
+        return ui.notifications.warn(result?.reason ?? `${actor.name} cannot use ${talentName}.`);
+      }
+      ui.notifications.info(`${talentName}: ${result.moved.length} moved +1 step up the Condition Track${result.skipped.length ? `, ${result.skipped.length} already at the top` : ''}.`);
+    } catch (err) {
+      console.error('[ConditionTrackComponent] group recovery error:', err);
+      ui.notifications.error(`Error applying ${talentName}: ${err.message}`);
     }
   }
 

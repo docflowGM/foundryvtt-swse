@@ -1,4 +1,5 @@
 import { ActorEngine } from "/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js";
+import { EncounterUseTracker } from "/systems/foundryvtt-swse/scripts/engine/feats/encounter-use-tracker.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
 import { ActionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-engine-v2.js";
 import { ActionEconomyPersistence } from "/systems/foundryvtt-swse/scripts/engine/combat/action/action-economy-persistence.js";
@@ -83,8 +84,8 @@ async function consumeActionCost(actor, rawCost, metadata = {}) {
     };
   }
 
-  const cost = { swift: Math.max(0, Number(rawCost?.swift ?? 0) || 0), move: Math.max(0, Number(rawCost?.move ?? 0) || 0) };
-  if (cost.swift <= 0 && cost.move <= 0) {
+  const cost = { swift: Math.max(0, Number(rawCost?.swift ?? 0) || 0), move: Math.max(0, Number(rawCost?.move ?? 0) || 0), standard: Math.max(0, Number(rawCost?.standard ?? 0) || 0) };
+  if (cost.swift <= 0 && cost.move <= 0 && cost.standard <= 0) {
     return {
       allowed: true,
       consumed: { swift: 0, move: 0 },
@@ -97,7 +98,7 @@ async function consumeActionCost(actor, rawCost, metadata = {}) {
   if (!consumeResult.allowed) return consumeResult;
 
   await ActionEconomyPersistence.commitConsumption(actor, combatId, consumeResult, {
-    actionType: cost.move > 0 ? 'move' : 'swift',
+    actionType: cost.standard > 0 ? 'standard' : (cost.move > 0 ? 'move' : 'swift'),
     source: metadata.source ?? 'Condition Track Action',
     feat: metadata.feat ?? metadata.source ?? 'Condition Track Action',
     cost
@@ -122,6 +123,22 @@ function burstOfSpeedRule(actor) {
     // Malformed actor/items contribute no movement rule.
   }
   return null;
+}
+
+/**
+ * Once-per-encounter Standard Action talents that move every member of a declared group +1 step up the Condition Track
+ * (certified text: Hold Steady "all members of your squad", Regroup "all vehicles in your squadron"). Squad / squadron membership has no
+ * authority in the system, so the group is DECLARED by the player/GM (Hybrid Tabletop Adjudication Policy); the engine owns the action
+ * cost, the once-per-encounter limit and the Condition Track step.
+ */
+const GROUP_CONDITION_RECOVERY = Object.freeze({
+  'Hold Steady': Object.freeze({ steps: 1, groupLabel: 'squad members' }),
+  Regroup: Object.freeze({ steps: 1, groupLabel: 'squadron vehicles' })
+});
+
+function actorHasTalentNamed(actor, name) {
+  try { return Array.from(actor?.items ?? []).some(i => i?.type === 'talent' && i?.system?.disabled !== true && i?.name === name); }
+  catch (_err) { return false; }
 }
 
 export class ConditionTrackFeatActions {
@@ -394,6 +411,46 @@ export class ConditionTrackFeatActions {
       currentCondition: actorCurrentCondition(actor),
       conditionTrackCost: rule ? Math.max(0, Number(rule.conditionTrackCost ?? 1) || 0) : 0
     };
+  }
+
+  /**
+   * Hold Steady / Regroup: as a Standard Action, once per encounter, move each declared group member +1 step up the Condition Track.
+   * `targets` are the declared actors (the user's own group). Members already at the top of the track are skipped without effect.
+   */
+  static async groupConditionRecovery(actor, talentName, targets = [], options = {}) {
+    const def = GROUP_CONDITION_RECOVERY[talentName];
+    if (!actor || !def) return { success: false, reason: 'Unknown group recovery talent' };
+    if (!actorHasTalentNamed(actor, talentName)) return { success: false, reason: `Actor does not have ${talentName}` };
+    const members = [...new Map((targets ?? []).filter(Boolean).map(t => [t.id ?? t.name, t])).values()];
+    if (!members.length) return { success: false, reason: `Declare at least one of the ${def.groupLabel}` };
+
+    const useKey = `group-condition-recovery-${talentName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    if (activeCombatId() && !EncounterUseTracker.canUse(actor, useKey, { oncePer: 'encounter' })) {
+      return { success: false, reason: 'used-this-encounter' };
+    }
+    let actionResult = { allowed: true, consumed: { standard: 0 } };
+    if (options.consumeActionCost !== false) {
+      actionResult = await consumeActionCost(actor, { standard: 1 }, { source: talentName, feat: talentName });
+      if (!actionResult.allowed) return { success: false, reason: 'Insufficient standard action', violations: actionResult.violations ?? [], actionResult };
+    }
+    if (activeCombatId()) await EncounterUseTracker.markUsed(actor, useKey, { oncePer: 'encounter' });
+
+    const moved = []; const skipped = [];
+    for (const member of members) {
+      const before = actorCurrentCondition(member);
+      if (before <= 0) { skipped.push({ id: member.id ?? null, name: member.name, reason: 'already at the top of the track' }); continue; }
+      const result = await ActorEngine.applyConditionShift(member, -def.steps, talentName);
+      moved.push({ id: member.id ?? null, name: member.name, conditionBefore: before, applied: result?.applied ?? -def.steps });
+    }
+    return { success: true, talent: talentName, moved, skipped, actionResult, source: talentName };
+  }
+
+  static canGroupConditionRecovery(actor, talentName) {
+    const def = GROUP_CONDITION_RECOVERY[talentName];
+    const hasRule = !!def && actorHasTalentNamed(actor, talentName);
+    const useKey = def ? `group-condition-recovery-${talentName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : null;
+    const used = hasRule && activeCombatId() ? !EncounterUseTracker.canUse(actor, useKey, { oncePer: 'encounter' }) : false;
+    return { hasRule, allowed: hasRule && !used, usedThisEncounter: used };
   }
 }
 
