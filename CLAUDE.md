@@ -279,3 +279,26 @@ A consolidated report at the end of the session.
 **Priority:** maximize verified, canonical, mechanically correct completion. Finish coherent families rather than scattering partial work.
 Prioritize missing, incorrect and partial feats before certifying pending-review feats. Never sacrifice source accuracy, architecture or
 regression coverage for speed. Never merge a workstream PR without the owner's final approval.
+
+
+---
+
+## SWSE V2 — Standing addendum: rules blockers must not stop implementation (owner direction, 2026-12-09)
+
+**Applies to:** all remaining feat and talent implementation work.
+
+**Log it and move on.** When a feat or talent needs a rules interpretation, an architectural decision or an explicit owner ruling, do not stop the
+workstream to ask. Instead:
+1. Record the blocker in the append-only register `docs/audits/swse-rules-decisions-pending.md`: canonical name and ID; sourcebook and printed page;
+   the exact question; what the published rules establish; why implementation cannot safely proceed; which effects are blocked; source-supported
+   interpretations (if any); any V2 authority or protected-contract dependency.
+2. Mark the unresolved effect `DEFERRED_RULES_REVIEW`; keep the feat's implementation status accurate. Never classify it complete.
+3. Implement any independent, unambiguous benefit of the same feat that does not assume the answer.
+4. Move immediately to the next unblocked feat or family. Do not pause or repeatedly ask.
+5. Report new blockers at the next checkpoint in a concise "Owner Decisions Pending" section.
+
+**Boundaries:** never invent an interpretation, assume approval or add speculative mechanics to bypass a blocker. Do not build a new implementation
+because an existing authority needs an amendment. For protected-contract changes, document the proposed amendment and continue unrelated work.
+A deferred feat is a documented dependency, not a failure. Interrupt the owner only when a decision blocks the entire remaining program.
+
+Keep two queues: **Implementation Queue** (source-supported work doable now) and **Owner Decisions Pending**.

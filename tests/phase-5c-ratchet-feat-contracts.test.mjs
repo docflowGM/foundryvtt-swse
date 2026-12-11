@@ -135,7 +135,8 @@ assert.ok(fails({ ...fb, carrier: 'resourceRules.hitPoints' }).some((f) => /expe
 assert.ok(fails({ ...fb, contract: 'resource.secondWind' }).some((f) => /reads resourceRules.forcePoints under contract resource.forcePointMax/.test(f)), 'contract must equal the consumer');
 
 // Skill contracts (batch 1): read-sets parsed from SkillFeatResolver; the protected skill roll (scripts/rolls/skills.js) must still call it.
-assert.deepEqual(Object.keys(C.skillContracts).sort(), ['skill.checkBonus', 'skill.reroll', 'skill.rerollUpgrade', 'skill.teamBonus'], 'skill contracts incl. team scaling (AUD-RQ-FEA-003/EXP-1)');
+assert.deepEqual(Object.keys(C.skillContracts).sort(), ['skill.checkBonus', 'skill.forcePointDie', 'skill.reroll', 'skill.rerollUpgrade', 'skill.teamBonus'], 'skill contracts incl. team scaling (AUD-RQ-FEA-003/EXP-1) and the Amendment 01 A1 Force Point die contract');
+assert.deepEqual(Object.keys(C.defenseContracts), ['defense.betterAbility'], 'defense contracts (Amendment 01 A2)');
 assert.equal(C.skillContracts['skill.teamBonus'].carrier, 'rules');
 for (const f of ['baseValue', 'perMatchingAllyWithinRange', 'maxValue', 'bonusType', 'skillKeys']) assert.ok(C.skillContracts['skill.teamBonus'].fields.includes(f), `team field ${f} parsed from the resolver`);
 assert.ok(!C.skillContracts['skill.teamBonus'].fields.includes('sourceName'), 'resolver-stamped fields are not declaration fields');

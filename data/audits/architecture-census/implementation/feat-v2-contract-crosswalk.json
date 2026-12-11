@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 473,
+    "effects": 475,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 182,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 186,
+      "ALIGNED": 188,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 468,
+      "STATIC": 470,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -750,14 +750,14 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "d40dea327376ec90:modifiers:untyped:-",
+      "effectId": "d40dea327376ec90:modifiers:circumstance:-",
       "feat": "Bothan Will",
       "canonicalId": "d40dea327376ec90",
       "carrier": "modifiers",
-      "type": "untyped",
-      "subtype": "PASSIVE/MODIFIER",
+      "type": "circumstance",
+      "subtype": "PASSIVE/STATE",
       "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
-      "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+      "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -882,6 +882,21 @@
       "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+    },
+    {
+      "effectId": "14f0d916e9228368:modifiers:untyped:-",
+      "feat": "Channel Rage",
+      "canonicalId": "14f0d916e9228368",
+      "carrier": "modifiers",
+      "type": "untyped",
+      "subtype": "PASSIVE/MODIFIER",
+      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
+      "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "a945e2f5ffb5a7ed:rules:ATTACK_OPTION:chargingFire",
@@ -2229,7 +2244,8 @@
       "mechanicalFieldsUnread": [
         "skillKey",
         "applications",
-        "dcModifier"
+        "dcModifier",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -2248,7 +2264,8 @@
         "skillKey",
         "applications",
         "targetType",
-        "targetCountFormula"
+        "targetCountFormula",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -2347,17 +2364,21 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_10_OR_20_ON_STRENGTH_CHECK:-",
+      "effectId": "9af3ba38a2c671b8:skillUseRules:TAKE_20_ON_STRENGTH_CHECK:-",
       "feat": "Feat of Strength",
       "canonicalId": "9af3ba38a2c671b8",
       "carrier": "skillUseRules",
-      "type": "TAKE_10_OR_20_ON_STRENGTH_CHECK",
+      "type": "TAKE_20_ON_STRENGTH_CHECK",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
         "oncePer",
-        "skills",
-        "ability"
+        "action",
+        "ability",
+        "requiresTrained",
+        "ignoresDistractedOrThreatened",
+        "secondUse",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -2801,15 +2822,18 @@
       "basis": "declared fields read by the designated contract"
     },
     {
-      "effectId": "3b9b60551a3379ce:skillUseRules:REDUCE_RUSH_PENALTY_OR_TIME:-",
+      "effectId": "3b9b60551a3379ce:skillUseRules:ACCELERATE_SKILL_ACTION:-",
       "feat": "Gearhead",
       "canonicalId": "3b9b60551a3379ce",
       "carrier": "skillUseRules",
-      "type": "REDUCE_RUSH_PENALTY_OR_TIME",
+      "type": "ACCELERATE_SKILL_ACTION",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
-        "skills"
+        "skills",
+        "oncePer",
+        "actionStep",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -3299,17 +3323,19 @@
       "basis": "declared fields read by the designated contract"
     },
     {
-      "effectId": "58d3d0aece0f3bdc:skillUseRules:SKILL_AIDS_SKILL_USE:-",
+      "effectId": "58d3d0aece0f3bdc:skillUseRules:DECEPTION_WITH_SLEIGHT_OF_HAND:-",
       "feat": "Improved Sleight of Hand",
       "canonicalId": "58d3d0aece0f3bdc",
       "carrier": "skillUseRules",
-      "type": "SKILL_AIDS_SKILL_USE",
+      "type": "DECEPTION_WITH_SLEIGHT_OF_HAND",
       "contract": "skillUseRules carrier (owner = its literal consumers)",
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
         "fromSkill",
         "toSkill",
-        "applications"
+        "applications",
+        "action",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -3384,9 +3410,9 @@
       "canonicalId": "9d70c309eb95da5e",
       "carrier": "modifiers",
       "type": "untyped",
-      "subtype": "PASSIVE/STATE",
+      "subtype": "PASSIVE/MODIFIER",
       "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
-      "consumerFunction": "by target family: attack/damage -> CombatOptionResolver.collectModifierRollBonuses; defense.* -> DefenseCalculator._getStateModifiers; skill.* -> DerivedCalculator._getPassiveStateSkillModifiers (NOT ModifierEngine._getBaseFeatModifiers)",
+      "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -3596,7 +3622,8 @@
       "consumerFunction": null,
       "mechanicalFieldsUnread": [
         "skill",
-        "targetEffects"
+        "targetEffects",
+        "automation"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -5050,6 +5077,21 @@
       "basis": "reader exists but does not read declared field(s): skillKeys"
     },
     {
+      "effectId": "e9d1e9099a3e4ecc:modifiers:untyped:-",
+      "feat": "Powerful Rage",
+      "canonicalId": "e9d1e9099a3e4ecc",
+      "carrier": "modifiers",
+      "type": "untyped",
+      "subtype": "PASSIVE/MODIFIER",
+      "contract": "abilityMeta.modifiers contract (subtype-routed: PASSIVE/MODIFIER -> PassiveAdapter+ModifierEngine; PASSIVE/STATE -> per-target-family readers)",
+      "consumerFunction": "PassiveAdapter.handleModifier -> actor._passiveModifiers -> ModifierEngine._getPassiveModifiers",
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
+    },
+    {
       "effectId": "e9d1e9099a3e4ecc:skillCheckBonuses:untyped:powerful-rage-strength-skills",
       "feat": "Powerful Rage",
       "canonicalId": "e9d1e9099a3e4ecc",
@@ -5983,7 +6025,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -6681,7 +6723,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -6766,7 +6808,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",
@@ -7314,12 +7356,12 @@
       "consumerFunction": "collectTakeXExceptions",
       "mechanicalFieldsUnread": [
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "reader exists but does not read declared field(s): automation, manualResolution"
+      "basis": "reader exists but does not read declared field(s): automation, declaredInput"
     },
     {
       "effectId": "252b67d6e31c377e:rules:ATTACK_ABILITY_SUBSTITUTION:-",
@@ -7486,7 +7528,7 @@
         "bonus",
         "requiresAllyHasFeat",
         "automation",
-        "manualResolution"
+        "declaredInput"
       ],
       "scopeMetadataUnread": [],
       "class": "CONTRACT_EXTENSION_REQUIRED",

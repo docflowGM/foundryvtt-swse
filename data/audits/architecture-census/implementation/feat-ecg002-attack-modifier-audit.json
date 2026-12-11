@@ -1151,7 +1151,7 @@
    "subType": "STATE",
    "target": "attack",
    "type": "untyped",
-   "value": 2,
+   "value": 0,
    "predicates": [
     "attack.with-ranged"
    ],

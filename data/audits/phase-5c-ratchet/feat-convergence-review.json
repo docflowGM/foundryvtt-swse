@@ -686,13 +686,9 @@
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "MANUAL_RESOLUTION",
-          "adjudication": "MANUAL_RESOLUTION",
-          "note": "Take 10 on Perception even when threatened or rushed (Galaxy at War). The skill dialog always offers Take 10; threatened/rushed is a circumstance the table declares and no numeric consequence is missing, so the ECG-010 Take 10 part is withdrawn under the gap-retention rule.",
-          "workflow": "When threatened or rushed, the table enforces the normal Take 10 restriction; a character with Wary Sentries may still choose Take 10 in the skill dialog for Perception.",
-          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
-          "gaps": [],
-          "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "adjudication": "DECLARED_CONTEXT",
+          "note": "WS1-A3: executed offline by the existing Skill Engine gate (take-x-rule.js via SkillEnforcementEngine): threatened and rushed are declared facts; the feat lifts only those two, only on Perception; distracted still blocks (tests/skill-team-secondary-clauses.test.mjs). The pack carrier was mislabeled manual. Certification awaits (a) a contract type for Take 10 exceptions in the protected feat-contract validator (owner amendment) and (b) a live Foundry check that the roll dialog offers the facts."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -704,7 +700,14 @@
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
-          "adjudication": "DECLARED_CONTEXT"
+          "adjudication": "DECLARED_CONTEXT",
+          "remainderResolution": {
+            "workflow": "The competence scaling is computed from the declared ally count; the only remaining clause is the secondary benefit, tracked and resolved at the table as the teamworkRules effect above (workflow recorded there).",
+            "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+            "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+            "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+            "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+          }
         },
         "teamworkRules": {
           "status": "MANUAL_RESOLUTION",
@@ -713,7 +716,9 @@
           "workflow": "When the mount is attacked, the rider rolls Ride through the normal skill roll (once per round); if the result exceeds the mount Reflex Defense, the GM uses it as the mount Reflex Defense against that attack. The attack path does not consume it automatically (optional future: declared target-defense override).",
           "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
           "gaps": [],
-          "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -748,7 +753,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -767,7 +773,7 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (Medical Team: +4 extra HP on the declared aided Treat Injury healing, distinct from any check bonus) (V2 Skill Engine R-11). Deterministic (+4 extra HP restored when aiding an ally with the feat on Treat Injury). Blocked like the Aid Another overrides: no Aid Another execution path (ECG-011), and no aid-to-healing link."
+          "note": "WS1-A2: the aid check bonus is implemented only for the four skill feats; Medical Team's +4 hit points restored has no executor: no Treat Injury healing authority exists in V2 (searched scripts/ for a restore-HP path). The aid bonus on the Treat Injury check itself is the ordinary +2 (the feat provides no check bonus). Options for the owner (architecture, not rules): a Treat Injury healing authority, or designate MANUAL_RESOLUTION for the extra 4 HP (the table adds 4 to the HP restored). Not self-designated. See also AUD-RQ-SKL-004."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -830,12 +836,15 @@
           "adjudication": "DECLARED_CONTEXT"
         },
         "teamworkRules": {
-          "status": "ENGINE_CONTRACT_GAP",
+          "status": "RULES_DECISION_REQUIRED",
           "gaps": [
             "ECG-010"
           ],
-          "note": "ECG-010 retained for this part only, as a V2 Skill Engine requirement. HP-Q2 decided 2026-12-07: the Skill Engine accepts a declared Stealth movement circumstance and applies the published movement penalty and this -2 reduction (Skill Engine TODO §11.1). Not implemented in the legacy SkillFeatResolver.",
-          "adjudication": "DECLARED_CONTEXT"
+          "note": "HP-Q2 approved a declared Stealth movement band. The engine part is blocked by a source gap, not by architecture: the printed penalty for moving more than your speed is not legible in the repository corpus (AUD-RQ-SKL-005). The -10 band and the -2 reduction are confirmed. Not implemented, so no partial band is shipped.",
+          "adjudication": "DECLARED_CONTEXT",
+          "rules": [
+            "AUD-RQ-SKL-005"
+          ]
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -854,7 +863,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -866,7 +876,14 @@
       "effects": {
         "rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus": {
           "note": "Owner-approved scaling (AUD-RQ-FEA-003/EXP-1) certified offline; ally count player-declared (accepted primary input, hybrid policy); competence vs Skill Focus stacking enforced by the V2 Skill Engine ledger (ECG-008 landed 2026-12-09; tests/skill-engine-ecg008-competence-stacking.test.mjs).",
-          "adjudication": "DECLARED_CONTEXT"
+          "adjudication": "DECLARED_CONTEXT",
+          "remainderResolution": {
+            "workflow": "The competence scaling is computed from the declared ally count; the only remaining clause is the secondary benefit, tracked and resolved at the table as the teamworkRules effect above (workflow recorded there).",
+            "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
+            "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+            "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+            "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+          }
         },
         "teamworkRules": {
           "status": "MANUAL_RESOLUTION",
@@ -875,7 +892,9 @@
           "workflow": "The GM confirms the other vehicle is piloted by an ally with Unified Squadron; the pilot succeeds on the Avoid Collision check without rolling. Recording the success in Foundry is optional.",
           "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 (CLAUDE.md)",
           "gaps": [],
-          "standardsNote": "Standard 1 not met: the canonical player-facing description is summary-level (DESCRIPTION_INCOMPLETE_SUMMARY_ONLY), so the complete published rule is not available to the table from the record. Needs description repair from the verified source shape."
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against Galaxy At War_djvu.txt (reference/sourcebooks): the shipped canonical description carries the complete printed Benefit, including this clause; the old census class (summary-level) predates the description repair. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "Foundry never claims to apply this benefit: no runtime handler reads the MOUNT_DEFENSE_RIDE_CHECK_REACTION / AUTO_SUCCEED_SKILL_USE declaration (grep of scripts/ finds none), so selecting or rolling changes no defense or collision number and posts no \"applied\" line (tests/skill-team-secondary-clauses.test.mjs).",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): vehicles piloted by allies -> NOT_APPLICABLE"
@@ -894,7 +913,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -913,7 +933,8 @@
           "gaps": [
             "ECG-011"
           ],
-          "note": "ECG-011 retained, narrowed by the hybrid policy: no automated aid lifecycle is required; a declared \"aided by an ally with the same team feat\" input on the aided check must apply the typed amount (+4 instead of +2) (V2 Skill Engine R-11). Deterministic (ally with the feat => Aid Another bonus +4 instead of +2). Not automatable feat-side: Aid Another has no execution path in V2 — protected aid-another-action-adapter.js posts a guidance card with a static +2 and lists riders as text; no aid roll, DC 10 check or bonus delivery to the ally exists."
+          "note": "WS1-A2: implemented and tested offline. SkillFeatResolver.buildAidAnotherBonuses applies the declared `aidedByAlly` input as one untyped +2, or +4 with this feat on its skill (never +2 and +4; stacks with the competence team bonus through the skill ledger): tests/skill-team-aid-another.test.mjs. ECG-011 stays registered only for CERTIFICATION: the feat-contract validator (protected) has no contract type for a skill aid override, so the effect cannot enter the executable registry without an owner amendment. Open: several simultaneous aiders (AUD-RQ-SKL-004); no roll prompt yet offers the declaration (interface need recorded for the UI refactor: an \"aided by an ally\" checkbox on the skill roll).",
+          "adjudication": "DECLARED_CONTEXT"
         }
       },
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
@@ -944,26 +965,34 @@
     "b531781f373c3031": {
       "name": "Master of Disguise",
       "family": "skill",
-      "nextAction": "rush-penalty clause (-2 instead of -10) has no skill contract field; candidate for the skill-use batch",
+      "nextAction": "WS1-A8: description corrected to the certified shape (tests/master-of-disguise.test.mjs). Open: (1) the +5 reaches only the registered Deceptive Appearance use; no Forged Document skill use exists, so a forgery check needs a declared-context input on the Deception roll (interface need recorded in the gaps doc); (2) the -2 rush clause replaces a -10 the engine never applies, so it is table-resolved and not yet certified as manual.",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "e9d1e9099a3e4ecc": {
       "name": "Powerful Rage",
       "family": "skill-rage",
-      "nextAction": "Strength-based skill bonus (Climb, Jump, Swim +4 while raging; TFU p.34) already applied through abilityMeta.skillCheckBonuses (requiresContextFlags raging) via the Skill Engine ledger; do not reimplement. Plain Strength ability checks get no bonus: no ability-check path reads it (open). Finding (2026-12-09, not fixed: protected rage-engine.js out of scope for PR #1193): RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus return getRageAttackDamageBonus instead of the printed value and have no caller (dead duplicate; retire after parity check), and getCurrentRageConditionNotes says the patience/concentration restriction is suppressed by Powerful Rage, which the printed rule does not establish. Next workstream: retire the duplicate helper and correct the note under a protected-contract amendment.",
+      "nextAction": "WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4.",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "c2da9691c1bb9742": {
       "name": "Focused Rage",
       "family": "skill-rage",
-      "nextAction": "the -5 patience/concentration rule depends on the declared requiresPatience context flag (DECLARED_CONTEXT); the 'cannot use patience skills while raging' restriction for characters without Focused Rage is GM-enforced (rage condition note). Next workstream: decide whether the Skill Engine permission authority should enforce it (needs a per-skill patience classification with source evidence; protected rage-engine.js out of scope for PR #1193).",
+      "nextAction": "WS1-A3: the -5 applies through the Skill Engine when the check is declared as requiring patience (DECLARED_CONTEXT; which skills need patience is a table/GM call, no published list). The rage condition note now names Focused Rage as the source of the exception. Interface need for the later UI refactor: a 'requires patience/concentration' declaration on skill rolls. The restriction for characters without Focused Rage stays GM-enforced.",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
     },
     "0ac76f1c0c1677cb": {
       "name": "Conditioning",
       "family": "skill-reroll",
-      "nextAction": "printed trained-only restriction (if any) needs a skill-trained gate field in the reroll contract",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "nextAction": "second clause (once per encounter, Strength modifier to Fortitude Defense as a Reaction): shared conditional-defense integration, ECG-025 part A (protected defense files; owner amendment).",
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "corrected": [
+        "skillRerolls"
+      ],
+      "effects": {
+        "skillRerolls": {
+          "note": "WS1-A1: the printed trained-only restriction (KOTOR Campaign Guide) is now enforced through rule.requiresTrained and the Skill Engine training authority; tests/skill-reroll-family-source-fidelity.test.mjs. The certified declaration entry (B1) is append-only and keeps its original scope text; this note supersedes its \"trained-only not enforced\" remark."
+        }
+      }
     },
     "5a2ba2f28bc5ee01": {
       "name": "Perfect Intuition",
@@ -1024,8 +1053,21 @@
     "6179746c48e30c26": {
       "name": "Nikto Survival",
       "family": "skill-reroll",
-      "nextAction": "source verification against Unknown Regions p.28 (reroll outcome and native-environment gating) before certifying",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "corrected": [
+        "skillRerolls"
+      ],
+      "effects": {
+        "skillRerolls": {
+          "note": "Reroll keeps the better result (Unknown Regions p.28). Native environment is a player-declared circumstance offered on the posted check; GM may overrule.",
+          "adjudication": "DECLARED_CONTEXT"
+        },
+        "conditionNotes": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "note": "Display-only GM note read by effects/adapters/item-note-adapter.js; it carries no mechanic beyond the certified reroll. Its rendering can only be verified on a live sheet."
+        }
+      },
+      "nextAction": "live Foundry check of the declared reroll button and the note rendering."
     },
     "f4f3706e393976b3": {
       "name": "Droid Focus",
@@ -3154,6 +3196,628 @@
         }
       },
       "nextAction": "owner: AUD-RQ-FEA-014; then route the values through EffectIntent (ECG-026)."
+    },
+    "ae4dece84c32c3ac": {
+      "name": "Droidcraft",
+      "family": "skill-use",
+      "nextAction": "WS1-A4: the published rule (Repair Droid takes 10 minutes instead of 1 hour.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Time/action/count rule with no computable numeric consequence for the engine; the Skill Engine already rolls the underlying check. Repair Droid takes 10 minutes instead of 1 hour.",
+          "workflow": "The player or GM tracks the 10-minute repair time at the table; the Repair Droid check itself runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against reference/sourcebooks (Clone Wars Campaign Guide, Droidcraft): the printed Benefit and Normal text match the pack description. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "f9ae5b531ae01fd0": {
+      "name": "Surgical Expertise",
+      "family": "skill-use",
+      "nextAction": "WS1-A4: the published rule (Surgery takes 10 minutes instead of 1 hour.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Time/action/count rule with no computable numeric consequence for the engine; the Skill Engine already rolls the underlying check. Surgery takes 10 minutes instead of 1 hour.",
+          "workflow": "The player or GM tracks the 10-minute surgery time at the table; the Treat Injury check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against reference/sourcebooks (Saga Edition Core Rulebook p.88, Surgical Expertise): the printed Benefit and Normal text match the pack description. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "5e1e84d933295217": {
+      "name": "Experienced Medic",
+      "family": "skill-use",
+      "nextAction": "WS1-A4: the published rule (Surgery on a number of creatures equal to your Intelligence bonus (minimum 2) simultaneously, with a separate Treat Injury check for each.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Time/action/count rule with no computable numeric consequence for the engine; the Skill Engine already rolls the underlying check. Surgery on a number of creatures equal to your Intelligence bonus (minimum 2) simultaneously, with a separate Treat Injury check for each.",
+          "workflow": "The player declares the creatures operated on (up to Intelligence bonus, minimum 2) and rolls Treat Injury once per creature through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against reference/sourcebooks (Clone Wars Campaign Guide, Experienced Medic): the printed Benefit and Normal text match the pack description. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "8ff15069dbf6270d": {
+      "name": "Silver Tongue",
+      "family": "skill-use",
+      "nextAction": "WS1-A4: the published rule (Intimidate a creature or change its attitude as a standard action instead of a full-round action.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Time/action/count rule with no computable numeric consequence for the engine; the Skill Engine already rolls the underlying check. Intimidate a creature or change its attitude as a standard action instead of a full-round action.",
+          "workflow": "The player takes the Persuasion application as a standard action instead of a full-round action; action economy is tracked at the table and the check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against reference/sourcebooks (Galaxy of Intrigue p.29, Silver Tongue): the printed Benefit and Normal text match the pack description. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "6cf1898b8c3c837c": {
+      "name": "Scavenger",
+      "family": "skill-use",
+      "nextAction": "WS1-A4: the published rule (1 hour scavenging: Perception check x 30 credits of raw materials, applied only toward one object being built, one scavenge per object.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Time/action/count rule with no computable numeric consequence for the engine; the Skill Engine already rolls the underlying check. 1 hour scavenging: Perception check x 30 credits of raw materials, applied only toward one object being built, one scavenge per object.",
+          "workflow": "The player rolls Perception through the normal Skill Engine roll and records the raw-material value toward one object at the table; no credits move on the actor and no transaction is created.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-09) against reference/sourcebooks (Force Unleashed Campaign Guide p.35, Scavenger): the printed Benefit and Normal text match the pack description. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "029c3935e9bed6eb": {
+      "name": "Expert Droid Repair",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Repair Droid on a number of droids equal to your Intelligence bonus simultaneously, with a separate Mechanics check for each droid; no printed minimum.",
+          "workflow": "The player declares the droids repaired (up to the Intelligence bonus) and rolls Mechanics once per droid through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Clone Wars Campaign Guide p.29) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "a6890bb21adad47e": {
+      "name": "Expert Briber",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Haggle application of Persuasion: the DC to reduce the price of the item haggled over is reduced by 10.",
+          "workflow": "The GM sets the Haggle DC at the table and applies the 10-point reduction; the Persuasion check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Galaxy of Intrigue p.27) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "77dba0a49c63e42d": {
+      "name": "Biotech Surgery",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Install a Bio-Implant: 1 uninterrupted hour then a DC 20 Treat Injury check (retry after another hour); -5 on self-installation; 10 minutes with Surgical Expertise.",
+          "workflow": "The player and GM track the procedure time and apply DC 20, the -5 self-installation penalty and the Surgical Expertise time at the table; the Treat Injury check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Legacy Era Campaign Guide p.35) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "2def724bf673c2fc": {
+      "name": "Impersonate",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.",
+          "workflow": "The GM sets the Deception DC to the Moderate level for the impersonation; the check runs through the normal Skill Engine roll.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Scum and Villainy p.23) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "80c52cf7838095c1": {
+      "name": "Return Fire",
+      "family": "skill-use",
+      "nextAction": "WS1-A5: the certified canonicalRulesShape (Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown.",
+      "effects": {
+        "manual:benefit": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Resolved with the printed procedure; the engine has no computable consequence to apply (timing, action, count or table-set DC). Once per encounter as a reaction, a single ranged attack with the chosen weapon or group against an enemy that misses you with a ranged attack (line of sight; not vehicle or heavy weapons; weapon in hand); with Combat Reflexes a number of times per encounter equal to your Dexterity bonus, never more than once during a given enemy turn.",
+          "workflow": "The player declares the reaction when an enemy misses them, makes the single ranged attack through the normal attack procedure, and tracks the once-per-encounter or Combat Reflexes uses at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing, once-per-use limits and additional attacks resolved through normal attack procedures need no dedicated automation; owner canonical-authority clarification 2026-12-09.",
+          "sourceVerification": "Certified canonical record (data/canonical/feats.json certifiedPublications[].content.canonicalRulesShape, Legacy Era Campaign Guide p.37) matches the shipped pack description and declaration after this batch's data corrections; no OCR re-read.",
+          "noFalseAutomation": "No runtime handler reads this declaration type (tests/skill-use-declarations-printed-rules.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "14f0d916e9228368": {
+      "name": "Channel Rage",
+      "family": "skill-rage",
+      "nextAction": "WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling.",
+      "effects": {
+        "rules:RAGE_ALTERNATE_MODE:-": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "The RAGE_ALTERNATE_MODE rule is read by no runtime code: activation is gated by the Channel Rage feat name and mode 'channelRage' in RageEngine.startRage (tested), and the +5 is the separate defense.will modifier. The declaration is an inert duplicate representation; not removed here (portable-declaration pass)."
+        },
+        "modifiers:defense.will": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-025"
+          ],
+          "note": "The +5 Will Defense modifier (ACTOR_FLAG rageChannelActive, PASSIVE/MODIFIER) is applied once to DefenseCalculator and tested (tests/channel-rage-will-defense.test.mjs), but the feat-contract validator's modifiers.defenseState contract accepts neither a `conditions` field nor the MODIFIER subtype, so it cannot be certified without the protected conditional-defense amendment."
+        }
+      }
+    },
+    "6ba02f4dd4c3bfe5": {
+      "name": "Elder's Knowledge",
+      "family": "skill-substitution",
+      "nextAction": "WS1-A5: certified manual resolution. The printed substitution (once per encounter, a Knowledge [social sciences] or [galactic lore] check stands in for a Wisdom or Wisdom-related check) is made at the table; the declaration is inert in the engine. Live Foundry: confirm the sheet shows the feat with no 'applied' claim.",
+      "effects": {
+        "skillUseSubstitutions": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per encounter the player swaps a Knowledge (social sciences) or Knowledge (galactic lore) check for a Wisdom or Wisdom-related check. Which checks count as Wisdom-related, and the once-per-encounter use, are tracked at the table; no computable numeric consequence for the engine.",
+          "workflow": "The player announces the substitution, rolls the Knowledge check through the normal Skill Engine, and uses that result in place of the Wisdom or Wisdom-related check; the once-per-encounter use is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Certified record carries no rules shape (page-correction record only), so the printed text was read: reference/sourcebooks Unknown Regions p.24, Elder's Knowledge Benefit matches the pack benefit. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "The carrier declares fromAbility/toSkillOptions, which resolveSkillUseSubstitution never reads (it needs fromSkill/toSkill), so nothing is substituted and Foundry claims nothing (tests/elders-knowledge-manual-resolution.test.mjs).",
+          "noConflictingCode": "The only consumer skips the rule; the feat's other metadata modifier is disabled and metadata-only."
+        }
+      }
+    },
+    "ec8b6bb889f65dea": {
+      "name": "Imperceptible Liar",
+      "family": "skill-force-point-die",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "d133d3fad058c35f": {
+      "name": "Master Tracker",
+      "family": "skill-force-point-die",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "f965ca153bb13aaf": {
+      "name": "Nature Specialist",
+      "family": "skill-force-point-die",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "2357f4a68fe571fb": {
+      "name": "Sharp Senses",
+      "family": "skill-force-point-die",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "baff0da30d0bc8ee": {
+      "name": "Force of Personality",
+      "family": "defense-best-ability",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "25aaf859b6109c02": {
+      "name": "Predictive Defense",
+      "family": "defense-best-ability",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "a65c4d3ad1c3202f": {
+      "name": "Resilient Strength",
+      "family": "defense-best-ability",
+      "nextAction": "AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet."
+    },
+    "859d6b9f49118499": {
+      "name": "Armor Proficiency (Heavy)",
+      "family": "armor-proficiency",
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
+      "effects": {
+        "proficiencyGrants": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Legacy duplicate carrier: UnlockAdapter normalizes proficiencyGrants into a grant only when abilityMeta.grants is absent, so with grants present this declaration is read by nothing. Retire it once proficiency.armor certifies the grants carrier."
+        },
+        "grants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-029"
+          ],
+          "note": "The canonical v2 carrier: UnlockAdapter registers the heavy-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3)."
+        }
+      }
+    },
+    "773ec00effc7e96f": {
+      "name": "Armor Proficiency (Light)",
+      "family": "armor-proficiency",
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
+      "effects": {
+        "proficiencyGrants": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Legacy duplicate carrier: UnlockAdapter normalizes proficiencyGrants into a grant only when abilityMeta.grants is absent, so with grants present this declaration is read by nothing. Retire it once proficiency.armor certifies the grants carrier."
+        },
+        "grants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-029"
+          ],
+          "note": "The canonical v2 carrier: UnlockAdapter registers the light-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3)."
+        }
+      }
+    },
+    "d445051370a88a7f": {
+      "name": "Armor Proficiency (Medium)",
+      "family": "armor-proficiency",
+      "nextAction": "WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet.",
+      "effects": {
+        "proficiencyGrants": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "note": "Legacy duplicate carrier: UnlockAdapter normalizes proficiencyGrants into a grant only when abilityMeta.grants is absent, so with grants present this declaration is read by nothing. Retire it once proficiency.armor certifies the grants carrier."
+        },
+        "grants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-029"
+          ],
+          "note": "The canonical v2 carrier: UnlockAdapter registers the medium-armor PROFICIENCY grant into _unlockGrants.proficiencies.armor, which collectActorArmorProficiencies reads. Certification needs the proficiency.armor contract type (amendment proposal 01, A3)."
+        }
+      }
+    },
+    "3036290329d5b3e6": {
+      "name": "Shake It Off",
+      "family": "condition-track-actions",
+      "nextAction": "owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat.",
+      "effects": {
+        "resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY": {
+          "status": "RULES_DECISION_REQUIRED",
+          "rules": [
+            "AUD-RQ-FEA-015"
+          ],
+          "note": "Core Rulebook p.88: two swift actions instead of three for +1 condition-track step. The cost and the step run through ConditionTrackFeatActions.shakeItOff and ActorEngine.applyConditionShift (verified offline, no combat in the fixture). Whether the Recover action's persistent-condition prohibition and consecutive-round spending apply is a ruling (AUD-RQ-FEA-015); runtime unchanged until ruled."
+        }
+      }
+    },
+    "44705a692e2f01a6": {
+      "name": "Quick Draw",
+      "family": "action-speed",
+      "nextAction": "WS1-A11: works offline (tests/quick-draw-shipped-record.test.mjs plus the coordinator tests); certification needs an action-speed contract type in the protected feat-contract validator (ECG-030, owner amendment). Live Foundry: add the feat to an actor, draw and holster in combat, confirm a swift action is spent.",
+      "effects": {
+        "actionRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-030"
+          ],
+          "adjudication": "AUTO",
+          "note": "Core Rulebook p.87. The pack actionRules DRAW_OR_HOLSTER_AS_SWIFT declaration is read by no code; the live rule is the ACTION_SPEED_MUTATION that the registered createItem hook writes (attack-options-feat-normalization-hooks.js) and resolveActionCost / EquipmentStateCoordinator price as swift (verified offline from the shipped record). ECG-030 stays registered only for CERTIFICATION: the protected validator has no action-speed contract type, and the inert pack declaration is not the carrier that runs."
+        }
+      }
+    },
+    "357807a5ceb77203": {
+      "name": "Double Attack",
+      "family": "multi-attack-package",
+      "nextAction": "WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack.",
+      "effects": {
+        "combatActions": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-031"
+          ],
+          "adjudication": "AUTO",
+          "note": "The pack combatActions card is a manual action note shown by the combat action browser; the executing authority is buildFullAttackSequence (extra attack, -5 per package, scoped to the chosen weapon group, Triple requires Double for the same group, repeatable per group), verified offline from the shipped record. ECG-031 stays registered only for CERTIFICATION: the protected validator has no multi-attack contract type. The card's combatActionCardNotes text is stale (says sequencing is not automated) and should be corrected in the canonical record (not done here)."
+        }
+      }
+    },
+    "648a4f16669056f0": {
+      "name": "Triple Attack",
+      "family": "multi-attack-package",
+      "nextAction": "WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack.",
+      "effects": {
+        "combatActions": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-031"
+          ],
+          "adjudication": "AUTO",
+          "note": "The pack combatActions card is a manual action note shown by the combat action browser; the executing authority is buildFullAttackSequence (extra attack, -5 per package, scoped to the chosen weapon group, Triple requires Double for the same group, repeatable per group), verified offline from the shipped record. ECG-031 stays registered only for CERTIFICATION: the protected validator has no multi-attack contract type. The card's combatActionCardNotes text is stale (says sequencing is not automated) and should be corrected in the canonical record (not done here)."
+        }
+      }
+    },
+    "70f27646ad28816a": {
+      "name": "Instinctive Attack",
+      "family": "attack-reroll",
+      "nextAction": "owner: protected-contract amendment for ECG-032 (attack-time Force Point reroll). Confirmed by code reading, not yet by a failing spec: the reroll button spends a separate Force Point, applies no Force Point die to the better result, and checks neither weapon proficiency nor droid status. Live Foundry: attack with a Force Point and compare the card with the printed rule.",
+      "effects": {
+        "attackRerolls": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-032"
+          ],
+          "adjudication": "AUTO",
+          "note": "Unknown Regions p.27 (certified record has no rules shape; printed text read from the corpus). The ATTACK_REROLL declaration is consumed by MetaResourceFeatResolver, but it models a SEPARATE Force Point spent at reroll time with no Force Point die. The printed rule rerolls when you use a Force Point on the attack, keeps the better result and applies the Force Point die to it. The Force Point die and spend belong to the protected attack roll flow (enhanced-rolls.js), so the correction needs an owner amendment (ECG-032). Runtime unchanged."
+        }
+      }
+    },
+    "df58db54c4b53539": {
+      "name": "Shrewd Bargainer",
+      "family": "species-feat-manual",
+      "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "socialRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Whenever you make a Persuasion check against a target's Will Defense, the target does not receive the benefit of insight or morale bonuses to its Will Defense.",
+          "workflow": "The player (or GM) compares the Persuasion check with the target's Will Defense computed without its insight and morale bonuses; the Skill Engine rolls the check as usual.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.35): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "90a258aae2583994": {
+      "name": "Survivor of Ryloth",
+      "family": "species-feat-manual",
+      "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "skillUseSubstitutions": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per hour in extreme heat or cold the character makes a Survival check; the character and up to 10 allies use its result in place of their Fortitude Defenses against the environment's hourly attack roll.",
+          "workflow": "The GM runs the hourly environmental attack; the player makes one Survival check per hour through the Skill Engine and the table applies the result to the character and up to 10 allies. The once-per-hour limit is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.36): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        },
+        "skillUseEffects": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per hour in extreme heat or cold the character makes a Survival check; the character and up to 10 allies use its result in place of their Fortitude Defenses against the environment's hourly attack roll.",
+          "workflow": "The GM runs the hourly environmental attack; the player makes one Survival check per hour through the Skill Engine and the table applies the result to the character and up to 10 allies. The once-per-hour limit is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.36): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "0214e9586b6c8bb5": {
+      "name": "Unwavering Focus",
+      "family": "species-feat-manual",
+      "nextAction": "WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "archived_reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "When a mind-affecting effect targets the character with a skill check against Will Defense, the player may, as a reaction, impose a -2 penalty on that skill check.",
+          "workflow": "The player declares the reaction and the -2 is applied to the other creature's skill check at the table; the reaction is tracked in the normal action economy.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): situational circumstances, target selection and once-per-use limits that players can track need no dedicated automation.",
+          "sourceVerification": "Verified by the feat workstream (2026-12-10) against reference/sourcebooks (Rebellion Era Campaign Guide p.36): the printed Benefit matches the corrected pack text. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/rec-species-manual-resolution-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No handler in scripts/ reads this declaration, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "37aa58a3833bf34a": {
+      "name": "Bad Feeling",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "actionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "You may always take a move action during a surprise round, even if surprised; if not surprised, it is in addition to your normal surprise-round actions.",
+          "workflow": "The GM and player apply the surprise-round action allowance at the table; the encounter flow tracks who is surprised.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): encounter timing and surprise are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, The Force Unleashed Campaign Guide) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "44cce39d67c0979d": {
+      "name": "Duck and Cover",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "When an area attack targeting you misses, once per turn you may move 2 squares as a reaction; this movement does not provoke attacks of opportunity.",
+          "workflow": "The player declares the reaction and moves the token (or states the movement) at the table; once-per-turn use is tracked in the normal action economy.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning and once-per-turn limits are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "513f0d9e7eb6965b": {
+      "name": "Opportunistic Retreat",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per turn when an opponent provokes an attack of opportunity from you, you may sacrifice that attack to move up to half your speed without provoking.",
+          "workflow": "The player declares the sacrifice and moves at the table; once-per-turn use is tracked in the normal action economy.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): positioning, movement distance and once-per-turn limits are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        },
+        "hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "The registered normalizer writes an advisory rider with the same rule; no combat consumer reads it.",
+          "workflow": "Same table procedure; the rider is stored metadata only.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): the rider is never read, so it applies nothing.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Scum and Villainy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "25ba21b021086a71": {
+      "name": "Disturbing Presence",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "skillUseRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "On a successful DC 15 Deception check you may move through an enemy threatened area or fighting space as part of a move action without provoking; each such square costs 2 squares of movement.",
+          "workflow": "The player rolls the Deception check normally through the Skill tab and the GM applies the movement at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): the Deception check uses the ordinary skill roll; movement geometry is a table fact.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Galaxy of Intrigue) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "12d064d086102ff0": {
+      "name": "Rapid Reaction",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per encounter you may use two different reactions in response to the same trigger.",
+          "workflow": "The player declares both reactions; each is resolved through its own normal procedure and the once-per-encounter use is tracked at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): reaction timing and once-per-encounter limits are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Rebellion Era Campaign Guide) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "51a2fdd9a7965111": {
+      "name": "Stand Tall",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "actionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "Once per encounter when you take damage, each ally within 6 squares and line of sight may, as a reaction, make one attack against the creature that damaged you.",
+          "workflow": "Each ally makes the attack through the normal attack procedure; distance, line of sight and the once-per-encounter use are table facts.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): additional attacks resolve through normal attack procedures.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Galaxy of Intrigue) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "acb7efcc70769b9f": {
+      "name": "Mounted Defense",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "actionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "While riding a beast or speeder bike, once per encounter you may redirect an attack made against you to the mount or vehicle, deciding after the attack roll result is known.",
+          "workflow": "The player declares the redirect and the GM resolves the attack against the mount or vehicle at the table.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): target selection and once-per-encounter use are table facts.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Threats of the Galaxy) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "691b3a9309b28e60": {
+      "name": "Demoralizing Strike",
+      "family": "combat-reaction-manual",
+      "nextAction": "WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim.",
+      "effects": {
+        "reactionRules": {
+          "status": "MANUAL_RESOLUTION",
+          "adjudication": "MANUAL_RESOLUTION",
+          "note": "After successfully dealing damage with an attack of opportunity, you may immediately make a Persuasion check to Intimidate that opponent as a free action.",
+          "workflow": "The player rolls the Intimidate use through the normal Skill tab; the AoO itself is resolved through the normal attack procedure.",
+          "authorizedBy": "Owner Hybrid Tabletop Adjudication Policy 2026-12-05 and 'Rules coverage, not automation' 2026-12-07 (CLAUDE.md): the free check uses the ordinary skill roll.",
+          "sourceVerification": "Pack text compared with the certified canonical record (CANONICAL_TEXT_MATCHES_RULE, Galaxy of Intrigue) by the feat workstream (2026-12-10); no OCR check was needed. Owner confirmation of the page is not recorded.",
+          "noFalseAutomation": "No runtime handler reads this declaration (tests/table-resolved-combat-feats.test.mjs greps scripts/), so Foundry never claims to apply it.",
+          "noConflictingCode": "No combat, reaction or skill consumer reads this declaration or its normalizer rider, so nothing can double-apply, override or contradict the table-resolved benefit."
+        }
+      }
+    },
+    "08896a9f860ebca9": {
+      "name": "Pitiless Warrior",
+      "family": "bonus-hit-points",
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "effects": {
+        "resourceRules.bonusHitPoints:ON_REDUCE_TARGET_TO_ZERO": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-033"
+          ],
+          "rules": [],
+          "note": "Gain bonus Hit Points equal to 5 + one-half your level when you reduce a target to 0 HP. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
+        }
+      }
+    },
+    "28a02f0e5412dd53": {
+      "name": "Fortifying Recovery",
+      "family": "bonus-hit-points",
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033); timing is AUD-RQ-FEA-016.",
+      "effects": {
+        "resourceRules.recoverAction:BONUS_HIT_POINTS_ON_RECOVER": {
+          "status": "RULES_DECISION_REQUIRED",
+          "gaps": [
+            "ECG-033"
+          ],
+          "rules": [
+            "AUD-RQ-FEA-016"
+          ],
+          "note": "Gain bonus Hit Points equal to 2 x Constitution bonus (minimum 2) when taking the Recover action. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
+        }
+      }
+    },
+    "5e471161ad85b040": {
+      "name": "Vehicular Surge",
+      "family": "bonus-hit-points",
+      "nextAction": "WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033).",
+      "effects": {
+        "resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [
+            "ECG-033"
+          ],
+          "rules": [],
+          "note": "When a piloted Colossal-or-smaller vehicle is below half HP, once per day as a swift action give it bonus Hit Points equal to one-quarter of its maximum. No module reads the declaration; the bonus-HP grant executor and carrier are unresolved (ECG-033)."
+        }
+      }
     },
     "6ef0920984de0ed0": {
       "name": "Risk Taker",

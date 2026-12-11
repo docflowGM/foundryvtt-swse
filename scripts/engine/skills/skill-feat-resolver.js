@@ -309,6 +309,9 @@ export class SkillFeatResolver {
     // positionally verified.
     for (const bonus of this.buildTeamFeatBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
 
+    // Aid Another (declared input, ECG-011 narrowed by the owner): the table declares the check was aided by an ally.
+    for (const bonus of this.buildAidAnotherBonuses(actor, normalizedSkill, context)) bonuses.push(bonus);
+
     // `bonuses` are candidates: the skill check stacks them ONCE with every other contribution (resolveSkillCheckLedger in rollSkill).
     // `total` is the same authority's view of these candidates alone (typed stacking, Core p.241), never added to a check by itself.
     return {
@@ -378,9 +381,63 @@ export class SkillFeatResolver {
     });
   }
 
-  static getSkillRerollOptions(actor, skillKey, context = {}) {
+  /** Core Rulebook, Aid Another: a successful aid check grants the aided ally a +2 bonus on her check (no bonus type is printed). */
+  static AID_ANOTHER_BASE_BONUS = 2;
+
+  /** The table declared that this check was aided by an ally (`aidedByAlly`). Player-declared; the GM may overrule. One aid only. */
+  static isAidedByAllyDeclared(context = {}) {
+    const v = context?.aidedByAlly ?? context?.workflowContext?.aidedByAlly;
+    return v === true || v === 'true' || v === 1 || v === '1';
+  }
+
+  /**
+   * Aid Another bonus for a declared aided check: +2, or the largest AID_ANOTHER_BONUS_OVERRIDE (teamworkRules, Galaxy at War team feats:
+   * "+4 instead of +2" when the aided ally, this actor, has the feat) for the skill. One entry, untyped; the skill ledger stacks it with
+   * the other contributions. Several simultaneous aiders are not modeled (the printed rules do not say whether they stack).
+   */
+  static buildAidAnotherBonuses(actor, skillKey, context = {}) {
+    if (!this.isAidedByAllyDeclared(context)) return [];
+    const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
+    let best = { value: this.AID_ANOTHER_BASE_BONUS, sourceName: 'Aid Another', sourceId: 'aid-another', ruleId: null };
+    for (const item of this.getSkillItems(actor)) {
+      const rules = item?.system?.abilityMeta?.teamworkRules;
+      if (!Array.isArray(rules)) continue;
+      for (const rule of rules) {
+        if (compactKey(rule?.type) !== 'aidanotherbonusoverride') continue;
+        if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
+        const value = Number(rule.bonus);
+        if (Number.isFinite(value) && value > best.value) best = { value, sourceName: item.name, sourceId: item.id ?? 'aid-another', ruleId: rule.id ?? null };
+      }
+    }
+    return [{
+      id: 'aid-another',
+      sourceId: best.sourceId,
+      sourceName: best.sourceName,
+      type: 'untyped',
+      value: best.value,
+      aidSource: 'player-declared',
+      description: `Aid Another: +${best.value} (declared: the check was aided by an ally; the GM may overrule)`,
+      rule: { id: best.ruleId ?? 'aid-another', type: 'AID_ANOTHER' }
+    }];
+  }
+
+  /** Plain-language form of a declarable circumstance (`requiresContextFlags`) shown on a declared reroll option. */
+  static DECLARED_REROLL_CONTEXT_TEXT = Object.freeze({
+    nativeEnvironment: 'operating in an environment advantageous to your native subspecies'
+  });
+
+  /**
+   * Reroll options valid for this check right now. With `includeUndeclared` (the posted-check buttons), a rule whose ONLY unmet gate is a
+   * declarable circumstance (`requiresContextFlags`; Hybrid Tabletop Adjudication Policy) is also returned, carrying `declarationRequired`
+   * so the card says the player is declaring it. Character-data gates (`requiresTrained`, skill, other context) are never declarable.
+   */
+  static getSkillRerollOptions(actor, skillKey, context = {}, { includeUndeclared = false } = {}) {
     const normalizedSkill = this.normalizeSkillKey(skillKey) ?? skillKey;
     const options = [];
+    const declared = new Set([
+      ...(Array.isArray(context?.flags) ? context.flags : []),
+      ...(Array.isArray(context?.contextFlags) ? context.contextFlags : [])
+    ].map(String));
 
     for (const item of this.getSkillItems(actor)) {
       const rules = item?.system?.abilityMeta?.skillRerolls;
@@ -388,7 +445,12 @@ export class SkillFeatResolver {
 
       for (const rule of rules) {
         if (!this._ruleMatchesSkill(rule, normalizedSkill)) continue;
-        if (!this._ruleMatchesContext(rule, context, item)) continue;
+        const required = Array.isArray(rule.requiresContextFlags) ? rule.requiresContextFlags.map(String) : [];
+        const missing = required.filter(flag => !declared.has(flag));
+        // only circumstances listed in DECLARED_REROLL_CONTEXT_TEXT are player-declarable; any other missing flag stays a hard requirement
+        const declarable = includeUndeclared && missing.length > 0 && missing.every(flag => Object.hasOwn(this.DECLARED_REROLL_CONTEXT_TEXT, flag));
+        const matchContext = declarable ? { ...context, contextFlags: [...declared, ...missing] } : context;
+        if (!this._ruleMatchesContext(rule, matchContext, item)) continue;
         // "a check in which you are trained" (e.g. Recall): the one training authority decides
         if (rule.requiresTrained === true && !isConsideredTrained(actor, normalizedSkill)) continue;
 
@@ -400,7 +462,8 @@ export class SkillFeatResolver {
           outcome: this._normalizeOutcome(rule.outcome),
           skillKey: normalizedSkill,
           description: rule.description ?? item.system?.description?.value ?? '',
-          oncePer: rule.oncePer ?? null
+          oncePer: rule.oncePer ?? null,
+          ...(declarable ? { declarationRequired: missing } : {})
         });
       }
     }
@@ -447,6 +510,11 @@ export class SkillFeatResolver {
       if (compactKey(actual) !== compactKey(expected)) return false;
     }
     return true;
+  }
+
+  /** Name of the feat that upgrades every reroll of this skill to keep-the-better-result, or null. Public read for reroll providers outside this resolver. */
+  static getRerollOutcomeUpgradeSource(actor, skillKey) {
+    return this._rerollOutcomeUpgrade(actor, this.normalizeSkillKey(skillKey) ?? skillKey);
   }
 
   static _rerollOutcomeUpgrade(actor, skillKey) {
@@ -518,7 +586,7 @@ export class SkillFeatResolver {
   }
 
   static buildRerollChatOptions(actor, skillKey, roll, context = {}) {
-    return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context), roll);
+    return this.toRerollChatOptions(actor, this.getSkillRerollOptions(actor, skillKey, context, { includeUndeclared: true }), roll);
   }
 
   /** Map reroll options (feat, talent or implant grants) onto chat reroll buttons, dropping encounter grants already used. */
@@ -540,11 +608,19 @@ export class SkillFeatResolver {
       return true; // Available
     });
 
+    const labelOf = (option) => {
+      let label = option.label;
+      if (option.oncePer && option.oncePer !== 'encounter') label = `${option.label ?? option.sourceName ?? 'Reroll'} (once per ${option.oncePer}: track at the table)`;
+      if (Array.isArray(option.declarationRequired) && option.declarationRequired.length) {
+        const conditions = option.declarationRequired.map(flag => this.DECLARED_REROLL_CONTEXT_TEXT[flag] ?? flag).join('; ');
+        label = `${label ?? option.sourceName ?? 'Reroll'} (declare: ${conditions}; player-declared, GM may overrule)`;
+      }
+      return label;
+    };
+
     return availableOptions.map(option => ({
       ...option,
-      label: option.oncePer && option.oncePer !== 'encounter'
-        ? `${option.label ?? option.sourceName ?? 'Reroll'} (once per ${option.oncePer}: track at the table)`
-        : option.label,
+      label: labelOf(option),
       actorId: actor?.id ?? '',
       originalTotal: roll.total,
       formula: roll.formula ?? '1d20',

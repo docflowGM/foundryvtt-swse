@@ -942,6 +942,30 @@ export class MetaResourceFeatResolver {
     return rules;
   }
 
+  /** Pure: ActiveEffect data (EffectIntent) for a SPEND_FOR_TEMP_DEFENSE rule — one per defense target. */
+  static buildTemporaryDefenseEffects(rule) {
+    const duration = /startofnextturn/i.test(String(rule?.duration ?? '').replace(/[-_\s]/g, '')) ? 'until-start-next-turn'
+      : /endofnextturn/i.test(String(rule?.duration ?? '').replace(/[-_\s]/g, '')) ? 'until-end-next-turn' : 'until-start-next-turn';
+    const targets = Array.isArray(rule?.targets) && rule.targets.length ? rule.targets : ['defense.reflex', 'defense.fortitude', 'defense.will'];
+    return targets.map(target => {
+      const defense = String(target).replace(/^defense\./, '');
+      return {
+        name: `${rule.sourceName} (${defense})`,
+        icon: 'icons/svg/aura.svg',
+        disabled: false,
+        transfer: false,
+        description: rule.description || `${rule.sourceName}: +${rule.value} ${defense} defense.`,
+        changes: [],
+        flags: { 'foundryvtt-swse': {
+          temporaryDefenseSource: rule.sourceId ?? null,
+          effectIntent: { version: 1, mode: 'basic', application: 'always', activeState: 'enabled', scope: 'self', operation: 'increase',
+            category: 'defense', target: defense, amount: Number(rule.value || 0), bonusType: 'untyped', duration, transfer: true,
+            filterType: 'all', filterValue: '', conditions: [], note: `${rule.sourceName}: +${rule.value} to ${defense} defense.` }
+        } }
+      };
+    });
+  }
+
   static async applyTemporaryDefenseRule(actor, ruleOrId = null) {
     const rule = typeof ruleOrId === 'object'
       ? ruleOrId
@@ -959,23 +983,16 @@ export class MetaResourceFeatResolver {
       defenseSpend = spend;
     }
 
-    const existing = Array.isArray(actor.system?.activeEffects) ? actor.system.activeEffects : [];
-    const effectId = `temp-defense-${rule.sourceId || normalizeName(rule.sourceName)}`;
-    const targets = Array.isArray(rule.targets) && rule.targets.length ? rule.targets : ['defense.reflex', 'defense.fortitude', 'defense.will'];
-    const newEffects = targets.map(target => ({
-      id: `${effectId}-${normalizeName(target)}`,
-      name: rule.sourceName,
-      target,
-      type: 'untyped',
-      value: Number(rule.value || 0),
-      roundsRemaining: 1,
-      enabled: true,
-      sourceId: rule.sourceId,
-      sourceName: rule.sourceName,
-      description: rule.description || `${rule.sourceName}: +${rule.value} to defenses for 1 round.`
-    }));
-    const filtered = existing.filter(effect => !String(effect?.id ?? '').startsWith(effectId));
-    await ActorEngine.updateActor(actor, { 'system.activeEffects': [...filtered, ...newEffects] });
+    // One managed EffectIntent ActiveEffect per defense (read by ModifierEngine; expired by the combat-hook lifecycle).
+    // The old legacy-array entry had no expiry, so the +2 was permanent.
+    const { EffectIntentEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/effect-intent-engine.js');
+    const effectData = this.buildTemporaryDefenseEffects(rule).map(data => EffectIntentEngine.stampLifecycle(data, { actor }));
+    const staleIds = Array.from(actor.effects ?? [])
+      .filter(effect => effect?.flags?.['foundryvtt-swse']?.temporaryDefenseSource === rule.sourceId)
+      .map(effect => effect.id);
+    if (staleIds.length) await ActorEngine.deleteActiveEffects(actor, staleIds, { source: 'meta-resource-feat:applyTemporaryDefenseRule' });
+    await ActorEngine.createActiveEffects(actor, effectData, { source: 'meta-resource-feat:applyTemporaryDefenseRule' });
+    const newEffects = effectData;
     // The paid defense effect is now applied: settle the receipt exactly.
     if (defenseSpend?.receiptId) { try { await ActorEngine.finalizeForcePointSpend(actor, defenseSpend); } catch (error) { console.error('[SWSE] Force Point paid effect applied but finality was not persisted; receipt stays committed for audit.', error); } }
 
