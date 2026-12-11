@@ -5477,3 +5477,14 @@ action-economy implications be checked before this becomes an implementation rul
 - **Current runtime (ECG-025 part C):** no automatic expiry and no turn check. The designation is a declared fact (player-declared or GM-confirmed) kept per encounter (or `table` scope with no combat) until replaced or cleared; the bonus is applied only at attack-roll hit determination. These are table-adjudicated, not rulings. **Recommended ruling:** none.
 - **Implementation impact:** expiry and non-attack Reflex comparisons stay unimplemented until ruled. Dodge/Mobility are not certified by this entry.
 - **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+
+### ECG-025A-001 Resolute Stance — RESOLVED (owner adjudication, 2026-12-11, PR #1200 review)
+- **Ruling:** the +2 morale to Will is not given an independent printed duration. By owner adjudication grounded in the printed wording ("when you Fight Defensively"), it follows the lifecycle of the Fight Defensively action: it starts with the stance and ends at the start of the actor's next turn. The conditional +5 (no attacks) supersedes the +2 (same type, never +7) and keeps its printed until-start-of-next-turn expiration. If the actor attacks afterwards, the +5 is retracted.
+- **Not a printed +2 duration:** recorded as an owner adjudication.
+- **Implementation:** canonical entry carries `duration: untilStartOfNextTurn` (data/canonical/feats.json, pack rebuilt); `timed-defense-bonuses.js` (`retractTimedDefenseBonuses`, `swse.attack-resolved` hook); tests in `tests/ecg-025a-timed-defense-bonuses.test.mjs`. Implementing commit: the ECG-025 PR #1200 head following 2a78f207.
+
+### AUD-RQ-FEA-018 Dodge — RESOLVED (owner ruling, 2026-12-11, PR #1200 review)
+- **Ruling:** one designated opponent (two with Slippery Maneuver), designated on the owner's own turn; a new designation may replace the existing one with any action, no extra action cost. It stays in effect between turns against that opponent's Reflex-targeting attacks until replaced or the encounter ends; it is not expired at the end of the owner's turn. Without a combat tracker, explicit GM/player declaration is allowed. Own-turn timing is enforced when a started combat reliably names the current combatant; invalid selections fail closed. Dex denial respected; Dodge and Mobility dodge bonuses stack.
+- **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
+- **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
+

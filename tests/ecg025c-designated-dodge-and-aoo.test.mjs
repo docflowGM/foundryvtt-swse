@@ -84,3 +84,24 @@ await D.designateDodgeOpponents({ defender: actor('d2', ['Dodge'], designation('
 assert.deepEqual(writes[1][3].table.map((r) => r.targetId), ['Actor.other'], 'a new declaration replaces the old one');
 
 console.log('ecg025c designated dodge and AoO: ok');
+
+// Owner ruling AUD-RQ-FEA-018 (2026-12-11): own-turn designation, persists between turns until replaced or the encounter ends, fail closed off-turn.
+{
+  const foe2 = { id: 'foe2', name: 'Foe2', uuid: 'Actor.foe2' };
+  const meD = actor('meD', ['Dodge'], {});
+  const idOf = (a) => a.uuid ?? `Actor.${a.id}`;
+  const combat = (currentActor) => ({ id: 'c1', started: true, combatant: { actor: currentActor } });
+  const own = D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'player-declared', combat: combat(meD) });
+  assert.equal(own.ok, true, 'own turn: accepted');
+  const off = D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'player-declared', combat: combat(foe2) });
+  assert.equal(off.ok, false, 'off-turn player declaration fails closed');
+  assert.match(off.errors.join(';'), /own turn/);
+  assert.equal(D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'gm-confirmed', combat: combat(foe2) }).ok, true, 'GM-confirmed adjudication is accepted');
+  assert.equal(D.planDodgeDesignation({ defender: meD, opponents: [foe], source: 'player-declared', combat: null }).ok, true, 'no combat tracker: table declaration accepted');
+  // persists between turns: stored under the encounter id, still active when another actor is the current combatant
+  const stored = actor('meS', ['Dodge'], { dodgeDesignations: { c1: [{ targetId: idOf(foe), source: 'player-declared' }] } });
+  assert.equal(D.isDesignatedDodgeOpponent(stored, foe, combat(foe2)), true, 'designation persists on other actors\' turns');
+  assert.equal(D.isDesignatedDodgeOpponent(stored, foe, { id: 'c2', started: true }), false, 'a different encounter does not inherit it');
+}
+console.log('ecg025c dodge timing ruling ok');
+

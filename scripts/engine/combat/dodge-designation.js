@@ -10,8 +10,10 @@
  * DefenseCalculator.getContextualReflexBonus at attack time; this module only answers "is this attacker a designated opponent?".
  *
  * Hybrid policy: designation is a declared fact (player-declared or GM-confirmed). No canvas, token, target or running combat is required;
- * with no started combat the record is kept in the 'table' scope. Whether it is "your turn" is not verified (table adjudicated).
- * No automatic expiry is implemented (see AUD-RQ-FEA-018 in swse-rules-decisions-pending.md); the table clears or replaces the designation.
+ * with no started combat the record is kept in the 'table' scope.
+ * Owner ruling AUD-RQ-FEA-018 (2026-12-11): the designation is made on the defender's own turn (a new one may replace it with any action, no extra
+ * action cost), stays in effect between turns until replaced or the encounter ends, and is NOT expired at the end of the owner's turn. When a started
+ * combat reliably names another actor as the current combatant, a player-declared change fails closed; a GM-confirmed change is accepted (GM authority).
  */
 import { observationIdentity } from '/systems/foundryvtt-swse/scripts/engine/combat/class-target-observation.js';
 
@@ -66,6 +68,9 @@ export function planDodgeDesignation({ defender, opponents, source, combat = glo
   if (!defender) errors.push('A defending actor is required');
   else if (!capacity) errors.push('Dodge is not owned');
   if (!DODGE_SOURCES.includes(source)) errors.push('The designation must be declared by the player or confirmed by the GM');
+  const turnActor = combat?.started === true ? combat?.combatant?.actor : null;
+  const turnId = observationIdentity(turnActor);
+  if (source === 'player-declared' && turnId && defender && turnId !== observationIdentity(defender)) errors.push('Dodge can be designated only on your own turn');
   const list = arrayOf(opponents);
   if (!list.length) errors.push('At least one opponent is required');
   if (capacity && list.length > capacity) errors.push(`Dodge allows ${capacity} designated opponent${capacity === 1 ? '' : 's'}`);

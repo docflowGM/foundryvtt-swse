@@ -16,7 +16,7 @@ const T = await import('/systems/foundryvtt-swse/scripts/engine/feats/timed-defe
 const cdb = (targets, value, bonusType, flag, duration) => ({ type: 'CONDITIONAL_DEFENSE_BONUS', targets, value, bonusType, requiresContextFlags: [flag], ...(duration ? { duration } : {}) });
 const feat = (id, name, list) => ({ id, name, type: 'feat', system: { abilityMeta: { conditionalDefenseBonuses: list } } });
 const WARY = feat('f1', 'Wary Defender', [cdb(['defense.fortitude', 'defense.will'], 2, 'competence', 'fightingDefensively', 'untilStartOfNextTurn')]);
-const RESOLUTE = feat('f2', 'Resolute Stance', [cdb(['defense.will'], 2, 'morale', 'fightingDefensively'), cdb(['defense.will'], 5, 'morale', 'fightingDefensivelyNoAttacks', 'untilStartOfNextTurn')]);
+const RESOLUTE = feat('f2', 'Resolute Stance', [cdb(['defense.will'], 2, 'morale', 'fightingDefensively', 'untilStartOfNextTurn'), cdb(['defense.will'], 5, 'morale', 'fightingDefensivelyNoAttacks', 'untilStartOfNextTurn')]);
 const MOVING = feat('f3', 'Moving Target', [cdb(['defense.reflex'], 1, 'dodge', 'movedAtLeast3SquaresThisTurn', 'untilStartOfNextTurn')]);
 
 let seq = 0;
@@ -56,16 +56,25 @@ const total = async (a, key) => { const m = await ModifierEngine.aggregateAll(a)
   assert.equal(d.will.total, 13, 'only the higher competence (+3) applies');
 }
 
-// 3. Resolute Stance: the +2 has no printed duration, so nothing is applied (ECG-025A-001, DEFERRED_RULES_REVIEW); the +5 is applied when declared.
+// 3. Resolute Stance (owner ruling ECG-025A-001): +2 morale with the Fight Defensively action (until the start of the next turn), the conditional +5
+//    supersedes it (same type, never +7), and an interrupted no-attacks condition retracts the +5 so no invalid +5 stays active.
 {
   created.length = 0;
   const a = actor([RESOLUTE]);
-  assert.equal((await T.applyTimedDefenseBonuses(a, 'fightingDefensively', { source: 'verified' })).applied.length, 0);
-  assert.equal(created.length, 0);
+  const first = await T.applyTimedDefenseBonuses(a, 'fightingDefensively', { source: 'verified' });
+  assert.equal(first.applied.length, 1);
+  assert.equal(created[0].flags['foundryvtt-swse'].effectIntent.duration, 'until-start-next-turn', '+2 uses the stance lifecycle');
+  assert.equal((await total(a)).d.will.total, 12, '+2 morale to Will');
   const r = await T.applyTimedDefenseBonuses(a, 'fightingDefensivelyNoAttacks', { source: 'player-declared' });
   assert.equal(r.applied.length, 1);
-  const { d } = await total(a);
-  assert.equal(d.will.total, 15, '+5 morale to Will');
+  assert.equal((await total(a)).d.will.total, 15, '+5 supersedes +2 (same type): 15, never 17');
+  // attacking afterwards breaks the no-attacks condition: the +5 is retracted, the +2 remains
+  ActorEngine.deleteActiveEffects = async (act, ids) => { act.effects = act.effects.filter((e) => !ids.includes(e.id)); };
+  await T.handleAttackResolved({ attacker: a });
+  assert.equal(a.effects.length, 1, 'only the +2 remains');
+  assert.equal((await total(a)).d.will.total, 12, 'back to +2 after the +5 is retracted');
+  await T.handleAttackResolved({ attacker: a });
+  assert.equal(a.effects.length, 1, 'idempotent');
 }
 
 // 4. Moving Target: +1 dodge Reflex; flat-footed loses the dodge bonus with the Dexterity bonus (failure-first: flat-footed was 11 before the fix).

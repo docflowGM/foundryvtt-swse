@@ -39784,7 +39784,8 @@
       "targets",
       "value",
       "bonusType",
-      "requiresContextFlags"
+      "requiresContextFlags",
+      "duration"
      ],
      "fieldsUnreadByContract": []
     }

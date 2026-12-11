@@ -21586,7 +21586,8 @@
             "requiresContextFlags": [
               "fightingDefensively"
             ],
-            "description": "When fighting defensively, gain +2 morale Will Defense."
+            "duration": "untilStartOfNextTurn",
+            "description": "When fighting defensively, gain +2 morale Will Defense (duration: owner ruling ECG-025A-001, the lifecycle of the Fight Defensively action)."
           },
           {
             "type": "CONDITIONAL_DEFENSE_BONUS",

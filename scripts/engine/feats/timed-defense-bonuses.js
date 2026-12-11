@@ -7,8 +7,9 @@
  * lifecycle-stamped EffectIntent (typed defense modifier) through ActorEngine; ModifierEngine/DerivedCalculator/DefenseCalculator then apply typed
  * stacking, and EffectIntentEngine expires it at the owner's next turn start. No defense arithmetic lives here.
  *
- * Only entries that print a duration are applied. An entry without a printed duration (Resolute Stance's +2) is left alone: its duration is an
- * open rules question (DEFERRED_RULES_REVIEW, docs/audits/swse-rules-decisions-pending.md ECG-025A-001).
+ * Only entries that carry a duration are applied. Resolute Stance's +2 has no printed duration; the owner ruling ECG-025A-001 (2026-12-11) gives it the
+ * lifecycle of the Fight Defensively action (until the start of the actor's next turn), recorded on the canonical entry. The +5 (no attacks) shares
+ * the morale type, so only the higher bonus applies, and it is retracted if the actor attacks afterwards (retractTimedDefenseBonuses).
  *
  * Condition source is explicit: 'verified' (derived from a Foundry fact, e.g. the Fight Defensively stance effect), 'player-declared' or
  * 'gm-confirmed'. No canvas, token or combat tracker is required. Out of combat there is no turn boundary, so the effect stays until the GM or
@@ -90,6 +91,26 @@ export async function applyTimedDefenseBonuses(actor, contextFlag, { source = 'p
   return { applied, skipped };
 }
 
+/** Remove the live timed bonuses a circumstance created (e.g. Resolute Stance's +5 once the actor makes an attack). */
+export async function retractTimedDefenseBonuses(actor, contextFlag) {
+  const ids = Array.from(actor?.effects ?? [])
+    .filter((e) => e?.disabled !== true && e?.flags?.[NS]?.timedDefense?.contextFlag === contextFlag)
+    .map((e) => e.id).filter(Boolean);
+  if (ids.length) await ActorEngine.deleteActiveEffects(actor, ids, { source: 'timed-defense-bonus-retract' });
+  return { retracted: ids.length };
+}
+
+/** swse.attack-resolved handler: an attack breaks the "no attacks until your next turn" condition. */
+export async function handleAttackResolved(data) {
+  try {
+    const attacker = data?.attacker;
+    if (attacker?.documentName !== 'Actor' && !attacker?.effects) return;
+    await retractTimedDefenseBonuses(attacker, 'fightingDefensivelyNoAttacks');
+  } catch (err) {
+    console.warn('[TimedDefenseBonuses] attack retraction failed', err);
+  }
+}
+
 /** createActiveEffect handler: the canonical Fight Defensively stance effect is the verified fact for "when you Fight Defensively". */
 export async function handleStanceEffectCreated(effect, _options, userId) {
   try {
@@ -106,6 +127,10 @@ export async function handleStanceEffectCreated(effect, _options, userId) {
 export function registerTimedDefenseBonusHooks(HooksRegistry) {
   HooksRegistry.register('createActiveEffect', handleStanceEffectCreated, {
     id: 'timed-defense-bonus-stance', priority: 5, description: 'Apply Wary Defender style timed defense bonuses when Fight Defensively is taken',
+    category: 'combat', enabled: true
+  });
+  HooksRegistry.register('swse.attack-resolved', handleAttackResolved, {
+    id: 'timed-defense-bonus-attack-retract', priority: 5, description: 'Retract no-attacks timed defense bonuses (Resolute Stance +5) when the actor attacks',
     category: 'combat', enabled: true
   });
 }
