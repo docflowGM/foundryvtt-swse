@@ -45745,7 +45745,7 @@
     "type": "feat",
     "img": "icons/svg/upgrade.svg",
     "system": {
-      "description": "Swap a Trained Skill for an Untrained Skill on the fly.",
+      "description": "Choose a skill you are not trained in (other than Use the Force). As a full-round action you can swap it for one trained skill; you lose the original trained skill's benefit while swapped, and the swapped-in skill remains untrained.",
       "source": "Scavenger's Guide to Droids",
       "slug": "logic-upgrade-skill-swap",
       "featType": "general",
@@ -45753,10 +45753,10 @@
       "prerequisites": "Droid, Basic Processor",
       "prerequisite": "Droid, Basic Processor",
       "prerequisitesText": "Droid, Basic Processor",
-      "benefit": "Swap a Trained Skill for an Untrained Skill on the fly.",
+      "benefit": "Choose a skill you are not trained in (other than Use the Force). As a full-round action you can swap it for one trained skill; you lose the original trained skill's benefit while swapped, and the swapped-in skill remains untrained.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Choose one untrained non-Use the Force skill; the droid treats that skill as trained.",
+      "shortSummary": "Swap a trained skill for an untrained one as a full-round action; the swapped-in skill remains untrained.",
       "sourcebook": "Scavenger's Guide to Droids",
       "page": 22,
       "tags": [
@@ -45785,12 +45785,12 @@
         "staticSheetPolicy": "include_selected_skill_training",
         "requiresRuntimeContext": false,
         "requiresSelectedChoice": true,
-        "conditionSummary": "Choose one untrained non-Use the Force skill during progression. The selected skill is treated as trained for this droid.",
+        "conditionSummary": "Choose one untrained non-Use the Force skill during progression. The swap is a full-round action and the swapped-in skill remains untrained.",
         "predicateRequirements": [],
         "metadataPhase": "phase22-force-regimen-skill-swap",
         "metadataNotes": "Phase 22 implements Logic Upgrade: Skill Swap as a progression choice instead of a runtime-only deferred placeholder.",
         "implementationStatus": "implemented_phase22_progression_choice",
-        "description": "Choose one untrained non-Use the Force skill. The selected skill is treated as trained for this droid.",
+        "description": "Choose one untrained non-Use the Force skill. As a full-round action the droid can swap it for a trained skill; the swapped-in skill remains untrained.",
         "modifiers": [
           {
             "target": "metadata",
@@ -45812,7 +45812,7 @@
             "excludeSkills": [
               "useTheForce"
             ],
-            "description": "Selected untrained droid skill counts as trained."
+            "description": "Selected untrained droid skill for the full-round swap; the swapped-in skill remains untrained (no trained bonus)."
           }
         ]
       },
@@ -53483,11 +53483,11 @@
       "prerequisites": "Kel Dor",
       "prerequisite": "Kel Dor",
       "prerequisitesText": "Kel Dor",
-      "benefit": "Detect hidden enemies within 10 squares of you.",
+      "benefit": "You ignore Concealment and Cover for the purposes of Perception checks against targets within 10 squares of you.",
       "effect": "You ignore\nConcealment\nand\nCover\nfor the purposes of\nPerception\nchecks against targets within 10 squares of you.",
       "normalText": "",
       "special": "",
-      "shortSummary": "Detect hidden enemies within 10 squares of you.",
+      "shortSummary": "Ignore cover and concealment on Perception checks against targets within 10 squares.",
       "sourcebook": "Rebellion Era Campaign Guide",
       "page": 34,
       "tags": [

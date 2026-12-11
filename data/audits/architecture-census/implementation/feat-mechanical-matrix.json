@@ -651,39 +651,39 @@
     "PARTIALLY_CERTIFIED": 58,
     "DATA_MIGRATION_REQUIRED": 4,
     "ENGINE_CONTRACT_GAP": 55,
-    "RULES_DECISION_REQUIRED": 29,
+    "RULES_DECISION_REQUIRED": 30,
     "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 2,
-    "MANUAL_RESOLUTION": 43,
-    "UNREVIEWED": 120
+    "MANUAL_RESOLUTION": 45,
+    "UNREVIEWED": 117
    },
    "byEffectStatus": {
     "CERTIFIED_OFFLINE": 42,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
     "DATA_MIGRATION_REQUIRED": 11,
-    "ENGINE_CONTRACT_GAP": 84,
-    "RULES_DECISION_REQUIRED": 36,
+    "ENGINE_CONTRACT_GAP": 85,
+    "RULES_DECISION_REQUIRED": 37,
     "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 5,
-    "MANUAL_RESOLUTION": 69,
-    "UNREVIEWED": 161
+    "MANUAL_RESOLUTION": 71,
+    "UNREVIEWED": 157
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
     "COMPLETE_HYBRID": 5,
-    "COMPLETE_MANUAL": 36,
+    "COMPLETE_MANUAL": 38,
     "PARTIAL": 66,
-    "BLOCKED": 95,
-    "NOT_ASSESSED": 120
+    "BLOCKED": 96,
+    "NOT_ASSESSED": 117
    },
-   "rulesCoverageComplete": 72,
+   "rulesCoverageComplete": 74,
    "effectResolution": {
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 63,
-    "UNRESOLVED": 201,
-    "NOT_ASSESSED": 161
+    "MANUAL_RESOLUTION": 65,
+    "UNRESOLVED": 203,
+    "NOT_ASSESSED": 157
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -693,8 +693,8 @@
     "Strafe rules:ATTACK_OPTION:strafe: canonicalAccuracy",
     "Strafe hook:AUTOFIRE_SHAPE_MUTATION:strafe: canonicalAccuracy"
    ],
-   "reviewedFeats": 235,
-   "unreviewedFeats": 118,
+   "reviewedFeats": 238,
+   "unreviewedFeats": 115,
    "effects": 474,
    "openGaps": [
     "ECG-001",
@@ -721,7 +721,8 @@
     "ECG-030",
     "ECG-031",
     "ECG-032",
-    "ECG-033"
+    "ECG-033",
+    "ECG-034"
    ],
    "openRulesQuestions": [
     "AUD-RQ-FEA-004",
@@ -732,7 +733,8 @@
     "AUD-RQ-FEA-014",
     "AUD-RQ-FEA-015",
     "AUD-RQ-FEA-016",
-    "AUD-RQ-SKL-005"
+    "AUD-RQ-SKL-005",
+    "AUD-RQ-SKL-007"
    ],
    "resolvedRulesQuestionsReferenced": [
     "AUD-RQ-FEA-003",
@@ -786,7 +788,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 178,
    "featsWithDualPathRisk": 54,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 230
+   "featsWithATestNamingThem": 233
   },
   "paritySplit": {
    "equivalent": 12,
@@ -2908,6 +2910,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "npc-v2-convergence.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -3078,9 +3081,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs",
-     "npc-pr1158-review-corrections.test.mjs"
+     "galactic-profile-end-to-end.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3250,9 +3253,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "galactic-profile-end-to-end.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -15519,10 +15522,10 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "armor-proficiency-grants-carrier.test.mjs",
      "equipment-skill-hook-roll-regression.test.mjs",
      "talent-phase-3b-source-text-corrections.test.mjs",
-     "weapon-phase-5d-a-attack-consumption.test.mjs",
-     "weapon-phase-5d-f-multiattack-convergence.test.mjs"
+     "weapon-phase-5d-a-attack-consumption.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28549,37 +28552,51 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "RULES_DECISION_REQUIRED",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "BLOCKED",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_ERROR_MAJOR_MECHANICS_CONTRADICTION",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "hook:DROID_SKILL_SWAP_ACTION:logicUpgradeSkillSwapAction",
-      "status": "UNREVIEWED",
+      "status": "RULES_DECISION_REQUIRED",
+      "evidence": null,
+      "note": "the certified rule does not say what the swap grants, how long it lasts, or how it ends; swappedInCountsAsTrained false and original-skill suppression flags have no consumer",
       "gaps": [],
-      "rules": [],
+      "rules": [
+       "AUD-RQ-SKL-007"
+      ],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "RULES_DECISION_REQUIRED"
       }
      },
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
-      "gaps": [],
+      "status": "ENGINE_CONTRACT_GAP",
+      "evidence": null,
+      "note": "DerivedCalculator treats the chosen skill as trained permanently (+5), contradicting the printed 'remains untrained'; no swap state exists. Protected file; amendment proposed in ECG-034.",
+      "gaps": [
+       "ECG-034"
+      ],
       "rules": [],
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "UNRESOLVED",
+       "blocker": "ENGINE_CONTRACT_GAP"
       }
      }
     ],
-    "gaps": [],
-    "rulesQuestions": [],
+    "gaps": [
+     "ECG-034"
+    ],
+    "rulesQuestions": [
+     "AUD-RQ-SKL-007"
+    ],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "owner: AUD-RQ-SKL-007 ruling, then ECG-034 protected amendment",
     "problems": []
    },
    "certification": {
@@ -28612,7 +28629,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f05-skill-use-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -38690,28 +38709,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "DESCRIPTION_INCOMPLETE_SUMMARY_ONLY",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Ignoring Concealment and Cover on Perception checks against targets within 10 squares is table-resolved; the Skill Engine applies no cover or concealment numbers.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player or GM treats Concealment and Cover as absent for the character's Perception checks against targets within 10 squares, and applies the ordinary rules beyond that range. Any concealment or cover the table would otherwise impose is simply not applied.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry acceptance of the manual presentation only",
     "problems": []
    },
    "certification": {
@@ -38737,7 +38760,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f05-skill-use-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -40801,28 +40826,32 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "UNREVIEWED",
-    "reviewed": false,
-    "family": null,
-    "rulesCoverage": "NOT_ASSESSED",
+    "status": "MANUAL_RESOLUTION",
+    "reviewed": true,
+    "family": "skill-use",
+    "rulesCoverage": "COMPLETE_MANUAL",
     "featOpenItems": [],
     "sourceStatus": "CANONICAL_TEXT_MATCHES_RULE",
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
       "key": "skillUseRules",
-      "status": "UNREVIEWED",
+      "status": "MANUAL_RESOLUTION",
+      "evidence": null,
+      "note": "Climb fall threshold 10 instead of 5, and a Force Point added to a failed Jump's distance, are table-resolved.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player or GM applies the published rule: a Climb check fails by 10 or more before the character falls (normally 5 or more). After a Jump that would not land on a safe or solid surface, the player may spend a Force Point as a free action and add its roll to the distance jumped, landing in the first available safe square. The Force Point is spent through the normal Force Point flow.",
       "resolution": {
-       "category": "NOT_ASSESSED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "review: verify printed rule, trace consumer, probe with the real V2 engine",
+    "nextAction": "live Foundry acceptance of the manual presentation only",
     "problems": []
    },
    "certification": {
@@ -40847,7 +40876,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "f05-skill-use-manual-resolution.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -53623,9 +53654,9 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "ability-engine-acquisition.test.mjs",
+     "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "double-triple-attack-shipped-records.test.mjs",
-     "equipment-e4c1-wp5-c1-attack-gate-and-firestate.test.mjs"
+     "double-triple-attack-shipped-records.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
