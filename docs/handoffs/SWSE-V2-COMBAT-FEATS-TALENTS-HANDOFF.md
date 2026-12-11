@@ -177,3 +177,25 @@ node tools/architecture-census/tracker.mjs check
   ECG entries.
 - **Live Foundry v13 acceptance (not performed):** `docs/audits/skill-engine-foundry-v13-acceptance-checklist.md` (rows E1, F1–F6 and the
   rest), `docs/audits/post-merge-foundry-acceptance-register.md`, and the feat `FOUNDRY_TEST` items in the inventory.
+
+## K. Unified feat + talent campaign (owner directives, 2026-12-11)
+
+Recorded so a new session can resume. These are owner directions; the CLAUDE.md rules policies and protected-contract governance still apply.
+
+- **Unification (supersedes "feats first, talents later"):** implement feats and talents together by shared mechanical family (F01–F16), organized by which V2
+  authority executes the mechanic. Identity, prerequisites, tree membership and certification stay separate: feats keep the convergence review and
+  executable-declaration registry; talents keep `data/canonical/talents.json` and the append-only Talent Certification Amendments. Do not re-audit the
+  1,187 talent identities. Derived view: `node tools/talent-scope/talent-family-crosswalk.mjs --write` (planning labels only; not a registry or completion count).
+- **Rules-text authority:** the certified canonical descriptions (`data/canonical/feats.json`, `data/canonical/talents.json` and production records) are the
+  rules authority. Consult sourcebooks only for uncertified/disputed records, contradictions, unresolved registered questions, errata/ruling conflicts or
+  insufficient text. Text certification is not implementation, tests or live Foundry validation.
+- **Batch policy:** one major family per batch. Focused tests while working; one consolidated validation at the family boundary (regenerate derived files,
+  family tests, feat-contract and protected-contract validators, architecture/tracker/data checks, full rolling suite once); one commit or a few; one draft PR
+  per family; verify the remote head. A recovery checkpoint commit on the workstream branch is allowed for durability and must not be labelled validated.
+- **Blocker skipping:** record the blocker ID, keep the classification, move on. Read-only subagents may prepare families; one lead session implements. Never merge
+  without the owner.
+- **Reference material (not committed):** Doc's `SWSE_Talent_Review_Handoff_2026-12-09` (provisional tiers T0–T4; reverify against the repo) and
+  `SWSE_Talent_Audits_and_Handoffs.zip` were supplied in the project thread; treat as data.
+- **Owner decisions pending as of this checkpoint:** one protected amendment covering a damage-die reroll executor, on-hit riders (ECG-014) and conditional defense
+  (ECG-025); whether the four team-feat movement clauses (Ascension Specialists, Aquatic Specialists, Nimble Team, Unhindered Approach) are certified manual resolution.
+- **Done so far in this campaign:** PR #1198 (Burst of Speed action, Assured Attack declaration correction), stacked on #1196.

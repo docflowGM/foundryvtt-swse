@@ -664,9 +664,9 @@
     "DATA_MIGRATION_REQUIRED": 11,
     "ENGINE_CONTRACT_GAP": 84,
     "RULES_DECISION_REQUIRED": 36,
-    "AUTOMATABLE_NOT_IMPLEMENTED": 9,
+    "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 5,
-    "MANUAL_RESOLUTION": 65,
+    "MANUAL_RESOLUTION": 69,
     "UNREVIEWED": 161
    },
    "rulesCoverage": {
@@ -681,8 +681,8 @@
    "effectResolution": {
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
-    "MANUAL_RESOLUTION": 59,
-    "UNRESOLVED": 205,
+    "MANUAL_RESOLUTION": 63,
+    "UNRESOLVED": 201,
     "NOT_ASSESSED": 161
    },
    "manualEffectsFailingStandards": [
@@ -2689,14 +2689,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (swim at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.28 (certified canonicalRulesShape): swim at half speed as a Move Action or at normal speed as a Full-Round Action. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -2705,7 +2706,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -2736,7 +2737,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -3588,14 +3590,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (climb at half speed as a move action, full speed as a full-round action). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.28 (certified canonicalRulesShape): climb at half speed as a Move Action or at normal speed as a Full-Round Action. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -3604,7 +3607,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -3635,7 +3638,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -33644,14 +33648,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (tumble 1 extra square). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.29 (certified canonicalRulesShape): when using Acrobatics to Tumble, Tumble 1 extra square. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -33660,7 +33665,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -33691,7 +33696,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-m1c-skill-family.test.mjs",
-     "feat-team-legacy-lifecycle.test.mjs"
+     "feat-team-legacy-lifecycle.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -50945,14 +50951,15 @@
      },
      {
       "key": "teamworkRules",
-      "status": "AUTOMATABLE_NOT_IMPLEMENTED",
+      "status": "MANUAL_RESOLUTION",
       "evidence": null,
-      "note": "Deterministic (+1 square to total jump distance). No protected change needed, but nothing consumes it: skill-feat-runtime-patches getMovementSkillRiders (unprotected) reads movement riders yet has no caller; skill-uses.js Jump/Tumble take distance as a parameter and consult no rider; no V2 movement authority enforces skill movement rates. Needs a movement/skill-use consumer (owned outside the feat workstream; not redesigned here).",
+      "note": "Galaxy at War p.30 (certified canonicalRulesShape): add 1 square to total Jump distance. Owner approved intentional manual resolution of the movement clause (2026-12-11). The +3 competence team bonus is a separate effect and stays automated/declared.",
       "gaps": [],
       "rules": [],
+      "adjudication": "MANUAL_RESOLUTION",
+      "workflow": "The player and GM resolve the movement or distance at the table with the printed rule; no token, canvas or movement authority is needed. The shipped benefit text now states the clause.",
       "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "AUTOMATABLE_NOT_IMPLEMENTED"
+       "category": "MANUAL_RESOLUTION"
       }
      }
     ],
@@ -50961,7 +50968,7 @@
     "foundryTestsRequired": [
      "skill roll in a live world: prompt for ally count, +3/+4.../+7 cap shown in the roll"
     ],
-    "nextAction": "ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted).",
+    "nextAction": "Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs).",
     "problems": []
    },
    "certification": {
@@ -50991,7 +50998,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-m1c-skill-family.test.mjs"
+     "feat-m1c-skill-family.test.mjs",
+     "team-movement-manual-resolution.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"

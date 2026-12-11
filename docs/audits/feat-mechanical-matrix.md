@@ -27,8 +27,8 @@ Complete (rules coverage): **72** of 353.
 | --- | ---: |
 | AUTOMATED | 44 |
 | DECLARED_CONTEXT | 5 |
-| MANUAL_RESOLUTION | 59 |
-| UNRESOLVED | 205 |
+| MANUAL_RESOLUTION | 63 |
+| UNRESOLVED | 201 |
 | NOT_ASSESSED | 161 |
 
 Manual effects held back by a missing standard: 6.
@@ -47,12 +47,12 @@ Manual effects held back by a missing standard: 6.
 | Aiming Accuracy | PARTIAL | DESCRIPTION_ERROR | rules:ATTACK_OPTION:aimingAccuracy=UNRESOLVED(accepted AUTOMATED); hook:AIM_ACTION_VARIANT:aimingAccuracyFullRoundAim=NOT_ASSESSED |
 | Angled Throw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:angledThrow=UNRESOLVED |
 | Anointed Hunter | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:anointedHunterThrownMove=UNRESOLVED(accepted DECLARED_CONTEXT) |
-| Aquatic Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Aquatic Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
 | Armor Proficiency (Heavy) | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED |
 | Armor Proficiency (Light) | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED |
 | Armor Proficiency (Medium) | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | proficiencyGrants=UNRESOLVED; grants=UNRESOLVED |
 | Artillery Shot | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:artilleryShot=MANUAL_RESOLUTION; hook:AREA_ATTACK_TEMPLATE_MUTATION:artilleryShot=MANUAL_RESOLUTION |
-| Ascension Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Ascension Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
 | Assured Attack | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | damageRerolls=UNRESOLVED |
 | Attack Combo (Fire and Strike) | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:attackComboFireAndStrike=AUTOMATED |
 | Attack Combo (Melee) | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:attackComboMelee=AUTOMATED |
@@ -178,7 +178,7 @@ Manual effects held back by a missing standard: 6.
 | Moving Target | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Nature Specialist | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die=AUTOMATED |
 | Nikto Survival | PARTIAL | none | skillRerolls=DECLARED_CONTEXT; conditionNotes=UNRESOLVED |
-| Nimble Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Nimble Team | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
 | Opportunistic Retreat | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |
 | Opportunistic Shooter | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:opportunisticShooter=AUTOMATED |
 | Opportunistic Trickery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:opportunisticTrickery=UNRESOLVED |
@@ -256,7 +256,7 @@ Manual effects held back by a missing standard: 6.
 | Triple Attack | BLOCKED | PREREQUISITE_LINE_ERROR | combatActions=UNRESOLVED |
 | Triple Crit | BLOCKED | PREREQUISITE_AND_SPECIAL_RESTORE | rules:WEAPON_CRITICAL_MULTIPLIER_MIN:triple_crit_critical_x3=UNRESOLVED |
 | Tumble Defense | BLOCKED | SOURCE_INTERNAL_CONFLICT_AND_PREREQUISITE_LINE_ERROR | passiveStateRules=UNRESOLVED |
-| Unhindered Approach | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
+| Unhindered Approach | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
 | Unified Squadron | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=DECLARED_CONTEXT+manual remainder; teamworkRules=MANUAL_RESOLUTION |
 | Unstoppable Combatant | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=AUTOMATED |
 | Unstoppable Force | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
@@ -303,9 +303,9 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | DATA_MIGRATION_REQUIRED | 11 |
 | ENGINE_CONTRACT_GAP | 84 |
 | RULES_DECISION_REQUIRED | 36 |
-| AUTOMATABLE_NOT_IMPLEMENTED | 9 |
+| AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 5 |
-| MANUAL_RESOLUTION | 65 |
+| MANUAL_RESOLUTION | 69 |
 | UNREVIEWED | 161 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
@@ -315,12 +315,12 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Aiming Accuracy | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:aimingAccuracy=CERTIFIED_OFFLINE; hook:AIM_ACTION_VARIANT:aimingAccuracyFullRoundAim=UNREVIEWED | ECG-018 |  | action batch: AIM_ACTION_VARIANT hook (full-round Aim action variant) |
 | Angled Throw | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:angledThrow=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Anointed Hunter | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:anointedHunterThrownMove=PARTIALLY_CERTIFIED | ECG-018 |  | ECG-018 parts A and C. FOUNDRY_TEST after part A. |
-| Aquatic Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Aquatic Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
 | Armor Proficiency (Heavy) | ENGINE_CONTRACT_GAP | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=ENGINE_CONTRACT_GAP | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
 | Armor Proficiency (Light) | ENGINE_CONTRACT_GAP | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=ENGINE_CONTRACT_GAP | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
 | Armor Proficiency (Medium) | ENGINE_CONTRACT_GAP | armor-proficiency | proficiencyGrants=DATA_MIGRATION_REQUIRED; grants=ENGINE_CONTRACT_GAP | ECG-029 |  | WS1-A10: implemented and tested offline (tests/armor-proficiency-feats.test.mjs): no Armor Check Penalty on attacks or skill checks for the matching armor category, armor Fortitude equipment bonus only for a proficient wearer, UNLOCK grant ledger feeds the same resolver. Certification needs a proficiency contract type in the protected feat-contract validator (ECG-029, owner amendment). Live Foundry: equip armor with and without the feat and compare the sheet. |
 | Artillery Shot | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:artilleryShot=MANUAL_RESOLUTION; hook:AREA_ATTACK_TEMPLATE_MUTATION:artilleryShot=MANUAL_RESOLUTION |  |  | Accepted MANUAL_RESOLUTION (hybrid policy, area geometry). PREREQUISITE_ERROR owned by the prerequisite census. |
-| Ascension Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Ascension Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:ascension-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
 | Assured Attack | AUTOMATABLE_NOT_IMPLEMENTED | damage-reroll | damageRerolls=AUTOMATABLE_NOT_IMPLEMENTED |  |  | implement a lowest-die reroll in the damage roll authority. |
 | Attack Combo (Fire and Strike) | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:attackComboFireAndStrike=CERTIFIED_OFFLINE |  |  |  |
 | Attack Combo (Melee) | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:attackComboMelee=CERTIFIED_OFFLINE |  |  |  |
@@ -448,7 +448,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Moving Target | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
 | Nature Specialist | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:nature-specialist-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Nikto Survival | PARTIALLY_CERTIFIED | skill-reroll | skillRerolls=CORRECTED_AND_TESTED; conditionNotes=FOUNDRY_TEST_REQUIRED |  |  | live Foundry check of the declared reroll button and the note rendering. |
-| Nimble Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Nimble Team | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:nimble-team-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
 | Opportunistic Retreat | MANUAL_RESOLUTION | combat-reaction-manual | hook:ATTACK_OF_OPPORTUNITY_REPLACEMENT_RIDER:opportunisticRetreat=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Opportunistic Shooter | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:opportunisticShooter=CERTIFIED_OFFLINE |  |  |  |
 | Opportunistic Trickery | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:opportunisticTrickery=MANUAL_RESOLUTION | ECG-014 | AUD-RQ-FEA-007 | Accepted MANUAL_RESOLUTION (HP-D1); AUD-RQ-FEA-007 manual duration accepted (optional future automation); ECG-014 part F presentation. |
@@ -526,7 +526,7 @@ Reviewed feats: **235** of 353 (unreviewed 118); convergence effects: 474. Open 
 | Triple Attack | ENGINE_CONTRACT_GAP | multi-attack-package | combatActions=ENGINE_CONTRACT_GAP | ECG-031 |  | WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack. |
 | Triple Crit | RULES_DECISION_REQUIRED | critical-multiplier | rules:WEAPON_CRITICAL_MULTIPLIER_MIN:triple_crit_critical_x3=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Tumble Defense | RULES_DECISION_REQUIRED | defense-rider | passiveStateRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
-| Unhindered Approach | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=AUTOMATABLE_NOT_IMPLEMENTED |  |  | ECG-008 landed (2026-12-09). secondary clause AUTOMATABLE_NOT_IMPLEMENTED (movement consumer). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
+| Unhindered Approach | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:unhindered-approach-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
 | Unified Squadron | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:unified-squadron-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Unstoppable Combatant | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:IGNORE_ENCOUNTER_CAP=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
 | Unstoppable Force | FOUNDRY_TEST_REQUIRED | conditional-defense | conditionalDefenseBonuses=FOUNDRY_TEST_REQUIRED |  |  | owner: Layer B contract for conditional Force defense bonuses, then live Foundry test. |

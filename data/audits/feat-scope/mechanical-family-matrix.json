@@ -15,9 +15,9 @@
       "ADVISORY": 36
     },
     "byMode": {
-      "UNRESOLVED": 264,
+      "UNRESOLVED": 260,
       "AUTOMATED": 49,
-      "MANUAL": 65,
+      "MANUAL": 69,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 39
     }
@@ -202,8 +202,8 @@
         "AUTOMATED": 3,
         "AUTOMATED_PARTIAL": 6,
         "DECLARED_CONTEXT": 20,
-        "MANUAL": 2,
-        "UNRESOLVED": 14
+        "MANUAL": 6,
+        "UNRESOLVED": 10
       },
       "openGaps": [
         "ECG-010",
@@ -3733,11 +3733,11 @@
       "family": "F06",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "PARTIAL",
-      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "runtime implementation",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -3971,11 +3971,11 @@
       "family": "F06",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "PARTIAL",
-      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "runtime implementation",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -4182,11 +4182,11 @@
       "family": "F06",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "PARTIAL",
-      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "runtime implementation",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -4240,11 +4240,11 @@
       "family": "F06",
       "familyBasis": "inferred from carrier and rule type",
       "featClassification": "PARTIAL",
-      "effectStatus": "AUTOMATABLE_NOT_IMPLEMENTED",
-      "executionMode": "UNRESOLVED",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "runtime implementation",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
