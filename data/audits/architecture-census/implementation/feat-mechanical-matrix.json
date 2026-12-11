@@ -2963,7 +2963,8 @@
     "testsNamingFeat": [
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
-     "npc-v2-convergence.test.mjs"
+     "npc-v2-convergence.test.mjs",
+     "talent-f14-armor-talents.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -12247,9 +12248,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b3a-weapon-rules.test.mjs",
+     "feat-f14-equipment-weapon-feats.test.mjs",
      "feat-phase1-equipment-compatibility.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs",
-     "talent-feat-phase3-final-adjudication.test.mjs"
+     "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -15599,7 +15600,7 @@
      "armor-proficiency-grants-carrier.test.mjs",
      "equipment-skill-hook-roll-regression.test.mjs",
      "feat-f03-grants-consumer-evidence.test.mjs",
-     "talent-phase-3b-source-text-corrections.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29005,8 +29006,8 @@
     "testsNamingFeat": [
      "_scratch3.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "weapon-phase-5d-h-executable-field-closure.test.mjs",
-     "weapon-phase-5d-i-b-wielding-activation-threat.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs",
+     "weapon-phase-5d-h-executable-field-closure.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -35746,7 +35747,7 @@
      "feat-b2a-attack-options.test.mjs",
      "feat-b2c-attack-option-fields.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -40828,8 +40829,8 @@
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "feat-f14-equipment-weapon-feats.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
