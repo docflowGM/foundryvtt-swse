@@ -63,6 +63,11 @@ asked = []; r = await rerollDamageDice(roll, { declarations: [rule], choose: yes
 assert.equal(r.applied, true); assert.deepEqual(asked[0].dice, [6, 2]);
 assert.deepEqual(roll.terms[1].results.map((x) => x.result), [4], 'the lowest die overall (a non-weapon die) was rerolled');
 assert.equal(roll._total, 6 + 4 + 1);
+// owner ruling AUD-RQ-FEA-017 example: 2d8 weapon damage plus 1d6 bonus damage; the d6 is lowest and the player may reroll the d6 (flat modifier is not a die)
+roll = mkRoll([die(8, [7, 5]), die(6, [2])], 4);
+asked = []; r = await rerollDamageDice(roll, { declarations: [rule], choose: yes, rollDie: roller(3) });
+assert.deepEqual(asked[0].dice, [7, 5, 2]); assert.equal(asked[0].faces, 6); assert.equal(roll._total, 7 + 5 + 3 + 4);
+assert.deepEqual(roll.terms[0].results.map((x) => x.result), [7, 5], 'weapon dice untouched');
 // multiplier and bonuses recompute from the replaced die only
 roll = mkRoll([die(6, [5, 4]), die(6, [1])], 2, 2);
 await rerollDamageDice(roll, { declarations: [rule], choose: yes, rollDie: roller(6) });

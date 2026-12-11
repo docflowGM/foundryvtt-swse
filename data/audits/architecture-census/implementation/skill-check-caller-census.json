@@ -386,20 +386,10 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 185,
+   "line": 186,
    "kind": "canonicalEntry",
    "enclosing": "rollTalentSkill",
    "responsibility": "SKILL_CHECK_CANONICAL",
-   "domainOwner": "talent-actions",
-   "moduleReach": "reachable",
-   "status": "CANDIDATE"
-  },
-  {
-   "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 411,
-   "kind": "independentD20",
-   "enclosing": "promptDarkSideReroll",
-   "responsibility": "SKILL_CHECK_BYPASS",
    "domainOwner": "talent-actions",
    "moduleReach": "reachable",
    "status": "CANDIDATE"
@@ -416,7 +406,17 @@
   },
   {
    "file": "scripts/engine/talent/sith-talent-actions.js",
-   "line": 657,
+   "line": 413,
+   "kind": "independentD20",
+   "enclosing": "promptDarkSideReroll",
+   "responsibility": "SKILL_CHECK_BYPASS",
+   "domainOwner": "talent-actions",
+   "moduleReach": "reachable",
+   "status": "CANDIDATE"
+  },
+  {
+   "file": "scripts/engine/talent/sith-talent-actions.js",
+   "line": 658,
    "kind": "independentD20",
    "enclosing": "promptEmbraceTheDarkSide",
    "responsibility": "SKILL_CHECK_BYPASS",

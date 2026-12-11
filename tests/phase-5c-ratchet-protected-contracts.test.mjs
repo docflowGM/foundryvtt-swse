@@ -81,6 +81,20 @@ assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/monkey.js', 'const o 
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/define.js', "Object.defineProperty(ModifierEngine, 'x', { value: 1 });")), ['NEW_PROTECTED_STATIC_REASSIGNMENT']);
 assert.deepEqual(mutate((t) => t.set('scripts/engine/feats/ok.js', 'if (CombatOptionResolver.x === 1) {}')), [], 'comparisons are not reassignments');
 
+// P5C-RATCHET-AMEND-04 (owner review of PR #1199): the one explicitly authorized NEW protected file stays hash-checked, and nothing else is admitted.
+const APPROVED_ADDED = 'scripts/engine/combat/damage-die-reroll.js';
+const addedEx = manifest.exceptions.find((e) => e.path === APPROVED_ADDED);
+assert.ok(addedEx && addedEx.added === true && addedEx.approvalRef === 'P5C-RATCHET-AMEND-04', 'the executor is the approved added file under AMEND-04');
+assert.deepEqual(manifest.exceptions.filter((e) => e.added === true).map((e) => e.path), [APPROVED_ADDED], 'AMEND-04 authorizes exactly one added protected file');
+assert.ok(!(APPROVED_ADDED in manifest.protectedFiles), 'the approved added file is not part of the fixed baseline');
+assert.ok(tree.has(APPROVED_ADDED), 'the approved added file exists in the tree');
+assert.deepEqual(mutate(() => {}), [], 'the approved added file at its exact hash is admitted');
+assert.deepEqual(mutate((t) => t.set(APPROVED_ADDED, Buffer.concat([t.get(APPROVED_ADDED), Buffer.from('\n// tweak\n')]))), ['PROTECTED_FILE_ADDED'], 'changing the contents of the approved added file fails the ratchet (the exception is exact-content)');
+assert.deepEqual(mutate((t) => t.delete(APPROVED_ADDED)), [], 'removing the added file is not a violation of the baseline (it was never baseline)');
+assert.deepEqual(mutate((t) => t.set('scripts/engine/combat/another-new-protected.js', 'export const y = 2;')), ['PROTECTED_FILE_ADDED'], 'an unapproved additional protected file is still rejected');
+assert.deepEqual(mutate((t) => t.set('scripts/combat/rolls/another-new-roll.js', 'export const z = 3;')), ['PROTECTED_FILE_ADDED'], 'an unapproved addition under any protected glob is still rejected');
+assert.deepEqual(L.compareToManifest({ ...manifest, exceptions: manifest.exceptions.filter((e) => e.path !== APPROVED_ADDED) }, tree).map((v) => v.kind), ['PROTECTED_FILE_ADDED'], 'without its exception the approved file is rejected too');
+
 // Exceptions: only an exact-content, approval-referenced exception excuses a protected change.
 const edited = new Map(tree); edited.set(RES, Buffer.from('changed'));
 const withEx = (ex) => L.compareToManifest({ ...manifest, exceptions: [...manifest.exceptions, ex] }, edited).map((v) => v.kind);

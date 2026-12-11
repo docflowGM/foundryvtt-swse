@@ -241,10 +241,12 @@ export class ConditionTrackComponent {
       const targets = (globalThis.canvas?.tokens?.controlled ?? []).map(t => t.actor).filter(Boolean);
       const result = await ConditionTrackFeatActions.groupConditionRecovery(actor, talentName, targets);
       if (!result?.success) {
+        if (result?.reason === 'no-member-updated') return ui.notifications.error(`${talentName}: no declared member could be updated (${(result.failed ?? []).map(f => `${f.name}: ${f.reason}`).join('; ')}). The action and encounter use were rolled back where possible.`);
         if (result?.reason === 'used-this-encounter') return ui.notifications.warn(`${talentName} has already been used this encounter.`);
         if (result?.reason === 'Insufficient standard action') return ui.notifications.warn(`${actor.name} does not have a Standard Action available for ${talentName}.`);
         return ui.notifications.warn(result?.reason ?? `${actor.name} cannot use ${talentName}.`);
       }
+      if (result.failed?.length) ui.notifications.error(`${talentName}: not updated for ${result.failed.map(f => f.name).join(', ')}; apply those steps manually.`);
       ui.notifications.info(`${talentName}: ${result.moved.length} moved +1 step up the Condition Track${result.skipped.length ? `, ${result.skipped.length} already at the top` : ''}.`);
     } catch (err) {
       console.error('[ConditionTrackComponent] group recovery error:', err);

@@ -7,8 +7,8 @@
     "effects": 475,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 180,
-      "ADAPTER_REQUIRED": 65,
-      "ALIGNED": 189,
+      "ADAPTER_REQUIRED": 64,
+      "ALIGNED": 190,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -838,13 +838,11 @@
       "type": "MOVE_UP_TO_DOUBLE_SPEED",
       "contract": "movementRules carrier (owner = its literal consumers)",
       "consumerFunction": "burstOfSpeedRule",
-      "mechanicalFieldsUnread": [
-        "action"
-      ],
+      "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "ADAPTER_REQUIRED",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "reader exists but does not read declared field(s): action"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "62fdf44c56b24507:rules:ATTACK_OPTION:carefulShot",
