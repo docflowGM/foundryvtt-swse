@@ -760,7 +760,7 @@
   "liveDuplicateRuleCarriers": 4,
   "hookAddsRules": 48,
   "structuralCertified": 9,
-  "withNamedEngineConsumer": 112,
+  "withNamedEngineConsumer": 111,
   "byAutomationStatus": {
    "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED": 231,
    "DUPLICATED": 4,
@@ -779,17 +779,17 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 217,
-   "schemaPassStatic": 129,
+   "schemaFailStatic": 218,
+   "schemaPassStatic": 128,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 476,
-   "effectsWithUnreadFields": 236,
-   "featsWithUnreadFields": 201,
-   "featsWithoutAnyConsumerForSomeEffect": 169,
+   "effectsWithUnreadFields": 238,
+   "featsWithUnreadFields": 202,
+   "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
    "featsWithATestNamingThem": 269
@@ -1149,8 +1149,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "f10-combat-actions-effects.test.mjs",
-     "f10-encounter-action-adapters.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -14031,16 +14030,17 @@
      "id": null,
      "source": "pack",
      "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [
-      "scripts/engine/feats/combat-action-feat-actions.js"
-     ],
-     "consumerFunction": "resolveVehicleSystemAction",
+     "owners": [],
+     "consumerFunction": null,
      "ownerHint": "combat action eligibility / reaction engine",
      "fieldsDeclared": [
       "skillKey",
       "amount"
      ],
-     "fieldsUnreadByContract": []
+     "fieldsUnreadByContract": [
+      "skillKey",
+      "amount"
+     ]
     }
    ],
    "automationStatus": "HOOK_DEPENDENT",
@@ -14095,7 +14095,7 @@
      "combat action eligibility / reaction engine",
      "rule type DROID_SHIELD_RECHARGE_RIDER (owner = its literal consumers)"
     ],
-    "everyEffectHasConsumer": true,
+    "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
       "effectId": "d518e8c1220af930:rules:DROID_SHIELD_RECHARGE_RIDER:droidShieldMasteryFastRecharge",
@@ -14104,12 +14104,18 @@
        "normalSwiftActionsRequired",
        "normalEnduranceDC"
       ]
+     },
+     {
+      "effectId": "d518e8c1220af930:actionRules:AUTO_SUCCEED_RECHARGE_SHIELDS:-",
+      "unread": [
+       "skillKey",
+       "amount"
+      ]
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "f10-combat-actions-effects.test.mjs",
-     "f10-encounter-action-adapters.test.mjs",
      "feat-f13-movement-claims-and-manual.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -14125,7 +14131,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/feats/combat-action-feat-actions.js)"
+    "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "MERGE",
@@ -28191,9 +28197,7 @@
    "duplicateRuleKeys": [],
    "typesWithoutLiteralConsumer": [],
    "carriersWithoutConsumer": [],
-   "namedEngineConsumers": [
-    "scripts/engine/feats/combat-action-feat-actions.js"
-   ],
+   "namedEngineConsumers": [],
    "prerequisites": "Quick Draw.",
    "semanticTags": [
     "standard_action",
@@ -28263,8 +28267,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "f10-combat-actions-effects.test.mjs",
-     "f10-encounter-action-adapters.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -32033,16 +32036,15 @@
      "id": null,
      "source": "pack",
      "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [
-      "scripts/engine/feats/combat-action-feat-actions.js"
-     ],
-     "consumerFunction": "resolveVehicleSystemAction",
+     "owners": [],
+     "consumerFunction": null,
      "ownerHint": "combat action eligibility / reaction engine",
      "fieldsDeclared": [
       "swiftActions",
       "steps"
      ],
      "fieldsUnreadByContract": [
+      "swiftActions",
       "steps"
      ]
     }
@@ -32089,19 +32091,19 @@
     "designatedExecutionAuthority": [
      "combat action eligibility / reaction engine"
     ],
-    "everyEffectHasConsumer": true,
+    "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
      {
       "effectId": "bb16070b5fdfccf4:actionRules:VEHICLE_CONDITION_RECOVERY_ACTION_ECONOMY:-",
       "unread": [
+       "swiftActions",
        "steps"
       ]
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "f10-combat-actions-effects.test.mjs",
-     "f10-encounter-action-adapters.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -32116,7 +32118,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/feats/combat-action-feat-actions.js)"
+    "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -52195,16 +52197,17 @@
      "id": null,
      "source": "pack",
      "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [
-      "scripts/engine/feats/combat-action-feat-actions.js"
-     ],
-     "consumerFunction": "resolveVehicleSystemAction",
+     "owners": [],
+     "consumerFunction": null,
      "ownerHint": "combat action eligibility / reaction engine",
      "fieldsDeclared": [
       "actions",
       "swiftActions"
      ],
-     "fieldsUnreadByContract": []
+     "fieldsUnreadByContract": [
+      "actions",
+      "swiftActions"
+     ]
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -52239,7 +52242,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "PASS_STATIC",
+    "schemaCompliance": "FAIL_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -52249,12 +52252,19 @@
     "designatedExecutionAuthority": [
      "combat action eligibility / reaction engine"
     ],
-    "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [],
+    "everyEffectHasConsumer": false,
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "d7736c072de9b86c:actionRules:VEHICLE_SYSTEM_ACTION_ECONOMY:-",
+      "unread": [
+       "actions",
+       "swiftActions"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "f10-combat-actions-effects.test.mjs",
-     "f10-encounter-action-adapters.test.mjs"
+     "f10-combat-actions-effects.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -52269,7 +52279,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/feats/combat-action-feat-actions.js)"
+    "owner-engine behavior test (owner to be designated)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",

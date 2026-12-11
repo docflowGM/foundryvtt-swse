@@ -5204,9 +5204,7 @@
       "runtimeOwners": [
         "scripts/engine/combat/droid-combat-action-adapter.js",
         "scripts/engine/feats/droid-combat-runtime-patches.js",
-        "getDroidShieldRiders",
-        "scripts/engine/feats/combat-action-feat-actions.js",
-        "resolveVehicleSystemAction"
+        "getDroidShieldRiders"
       ],
       "implementation": {
         "packCarriers": [
@@ -10301,9 +10299,7 @@
         "Once per encounter, draw a holstered weapon and attack with it as a single standard action."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [
-        "scripts/engine/feats/combat-action-feat-actions.js"
-      ],
+      "runtimeOwners": [],
       "implementation": {
         "packCarriers": [
           "actionRules"
@@ -11785,10 +11781,7 @@
         "Normally reroute power takes three swift actions."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [
-        "scripts/engine/feats/combat-action-feat-actions.js",
-        "resolveVehicleSystemAction"
-      ],
+      "runtimeOwners": [],
       "implementation": {
         "packCarriers": [
           "actionRules"
@@ -19281,10 +19274,7 @@
         "Once per encounter, attempt either action as one swift action with a DC 30 Mechanics check."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [
-        "scripts/engine/feats/combat-action-feat-actions.js",
-        "resolveVehicleSystemAction"
-      ],
+      "runtimeOwners": [],
       "implementation": {
         "packCarriers": [
           "actionRules"

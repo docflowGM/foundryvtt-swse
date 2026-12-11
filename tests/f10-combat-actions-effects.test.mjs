@@ -72,7 +72,7 @@ const manualTypes = ['ACROBATICALLY_MOVE_ADJACENT_ALLY', 'MOVE_AFTER_MISSED_MELE
   'AIM_ACTIONS_PERSIST_ACROSS_ROUNDS', 'WITHDRAW_THREATENED_SQUARES_EXTENSION', 'ENDURANCE_CHECK_AVOID_ZERO_HP', 'AUTO_KILL_ZERO_HP_TARGET',
   'COUP_DE_GRACE_AS_STANDARD_ACTION', 'KNOCK_HEADS_AFTER_MULTI_GRAB', 'COVER_BENEFIT_UPGRADE', 'FULL_ATTACK_AFTER_MOVEMENT'
   ];
-// vehicle/shield swift-cost types are read ONLY by the pure cost resolver (combat-action-feat-actions.js); no executor reads them
+// the vehicle/shield swift-cost types are not in this list: their cost resolver is held out of integration (testOnlyRuntimeModules ratchet; see swarm ledger)
 
 const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.js')) files.push(p); } })('scripts');

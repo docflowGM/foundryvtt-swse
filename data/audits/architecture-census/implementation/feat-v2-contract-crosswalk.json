@@ -6,9 +6,9 @@
   "summary": {
     "effects": 476,
     "byClass": {
-      "CONTRACT_EXTENSION_REQUIRED": 172,
-      "ADAPTER_REQUIRED": 65,
-      "ALIGNED": 198,
+      "CONTRACT_EXTENSION_REQUIRED": 175,
+      "ADAPTER_REQUIRED": 64,
+      "ALIGNED": 196,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -1981,12 +1981,15 @@
       "carrier": "actionRules",
       "type": "AUTO_SUCCEED_RECHARGE_SHIELDS",
       "contract": "actionRules carrier (owner = its literal consumers)",
-      "consumerFunction": "resolveVehicleSystemAction",
-      "mechanicalFieldsUnread": [],
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "skillKey",
+        "amount"
+      ],
       "scopeMetadataUnread": [],
-      "class": "ALIGNED",
+      "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
       "effectId": "ae4dece84c32c3ac:skillUseRules:SKILL_USE_TIME_OVERRIDE:-",
@@ -4431,14 +4434,15 @@
       "carrier": "actionRules",
       "type": "VEHICLE_CONDITION_RECOVERY_ACTION_ECONOMY",
       "contract": "actionRules carrier (owner = its literal consumers)",
-      "consumerFunction": "resolveVehicleSystemAction",
+      "consumerFunction": null,
       "mechanicalFieldsUnread": [
+        "swiftActions",
         "steps"
       ],
       "scopeMetadataUnread": [],
-      "class": "ADAPTER_REQUIRED",
+      "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
-      "basis": "reader exists but does not read declared field(s): steps"
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
       "effectId": "af5caa92d8fc0e3a:reactionRules:NEGATE_MOUNT_OR_RIDER_HIT_WITH_RIDE:-",
@@ -7190,12 +7194,15 @@
       "carrier": "actionRules",
       "type": "VEHICLE_SYSTEM_ACTION_ECONOMY",
       "contract": "actionRules carrier (owner = its literal consumers)",
-      "consumerFunction": "resolveVehicleSystemAction",
-      "mechanicalFieldsUnread": [],
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [
+        "actions",
+        "swiftActions"
+      ],
       "scopeMetadataUnread": [],
-      "class": "ALIGNED",
+      "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
+      "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
       "effectId": "1f2f70d34a17667d:rules:REACTION:-",
