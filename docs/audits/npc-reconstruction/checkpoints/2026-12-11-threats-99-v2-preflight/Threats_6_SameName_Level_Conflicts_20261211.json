@@ -1,0 +1,102 @@
+{
+  "status": "BLOCK_AUTO_MATCH",
+  "count": 6,
+  "records": [
+    {
+      "name": "Assassin",
+      "printedPage": 12,
+      "sourceId": "swse-threats-of-the-galaxy-p12-assassin",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium scoundrel 7/soldier 3",
+      "printedLevelTotalCandidate": 10,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 13,
+        "existingLevelTotal": 4,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Bounty Hunter",
+      "printedPage": 16,
+      "sourceId": "swse-threats-of-the-galaxy-p16-bounty-hunter",
+      "evidenceTier": "selected_fields_and_ocr_only_needs_detailed_pdf_review",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium nonheroic 3/scout 4/bounty hunter 5",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 33,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Crime Lord",
+      "printedPage": 25,
+      "sourceId": "swse-threats-of-the-galaxy-p25-crime-lord",
+      "evidenceTier": "historical_dec08_full_transcription",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium noble 7/scoundre! 2/crime lord 3",
+      "printedLevelTotalCandidate": 12,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 88,
+        "existingLevelTotal": 8,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Jedi Battlemaster",
+      "printedPage": 48,
+      "sourceId": "swse-threats-of-the-galaxy-p48-jedi-battlemaster",
+      "evidenceTier": "historical_and_dec11_evidence",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium Jedi 8/Jedi Knight 5/Jedi Master 2",
+      "printedLevelTotalCandidate": 15,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 221,
+        "existingLevelTotal": 12,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Twi'lek Saboteur",
+      "printedPage": 73,
+      "sourceId": "swse-threats-of-the-galaxy-p73-twi-lek-saboteur",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium Twi’lek scoundrel 4/soldier 2",
+      "printedLevelTotalCandidate": 6,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 408,
+        "existingLevelTotal": 0,
+        "levelMatchesPrintedSource": false
+      }
+    },
+    {
+      "name": "Sith Apprentice",
+      "printedPage": 80,
+      "sourceId": "swse-threats-of-the-galaxy-p80-sith-apprentice",
+      "evidenceTier": "dec11_source_pass",
+      "currentTemplatePreflightStatus": "SAME_NAME_BUT_LEVEL_MISMATCH__DO_NOT_AUTO_BIND",
+      "sourceClassLineOCR": "Medium scoundrel 7/Sith apprentice 6",
+      "printedLevelTotalCandidate": 13,
+      "candidate": {
+        "status": "unique_name_only",
+        "source": "data/nonheroic.json",
+        "zeroBasedIndexAtPinnedCommit": 343,
+        "existingLevelTotal": 10,
+        "levelMatchesPrintedSource": false
+      }
+    }
+  ]
+}
