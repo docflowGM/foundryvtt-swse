@@ -12,6 +12,7 @@ import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engin
 import { SecondWindRules } from "/systems/foundryvtt-swse/scripts/engine/combat/SecondWindRules.js";
 import { getEffectiveRechargeShieldsAmount } from "/systems/foundryvtt-swse/scripts/domain/vehicles/vehicle-published-derived.js";
 import { HouseRuleService } from "/systems/foundryvtt-swse/scripts/engine/system/HouseRuleService.js";
+import { buildSecondWindOutcome, runSecondWindRiders } from "/systems/foundryvtt-swse/scripts/engine/second-wind/second-wind-rider-registry.js";
 
 // ForcePointsService is injected by ActorEngine (configureDamageOrchestration) so this module does not join the ActorEngine static import cycle.
 let ForcePointsService = null;
@@ -426,6 +427,14 @@ export async function applySecondWindImpl(engine, actor, options = {}) {
         });
       }
 
+      // EXT-7: the committed outcome (actual HP and Condition Track as written above, never inferred from the house-rule flag).
+      const conditionBefore = Number(actor.system.conditionTrack?.current ?? 0) || 0;
+      const conditionAfter = improvements['system.conditionTrack.current'] ?? conditionBefore;
+      const committedOutcome = buildSecondWindOutcome(actor, {
+        combatId: activeCombatId, hpBefore: currentHP, hpAfter: newHP, maxHP, usesRemaining: Math.max(0, uses - 1),
+        conditionBefore, conditionAfter, options
+      });
+
       const resultLog = {
         healed: actualHealing,
         newHP,
@@ -433,20 +442,26 @@ export async function applySecondWindImpl(engine, actor, options = {}) {
         usesRemaining: Math.max(0, uses - 1)
       };
 
-      if (improvedSecondWind) {
+      if (committedOutcome.conditionImproved) {
         resultLog.conditionImproved = true;
-        resultLog.newCondition = Math.max(0, (actor.system.conditionTrack?.current ?? 0) - 1);
+        resultLog.newCondition = conditionAfter;
       }
 
       SWSELogger.log(`Second wind used by ${actor.name}`, resultLog);
 
+      // Post-success riders run only now; a rider failure never changes this already-committed result.
+      const riderResults = await runSecondWindRiders(engine, actor, committedOutcome);
+
       return {
         success: true,
+        executionId: committedOutcome.executionId,
+        riders: riderResults,
         healed: actualHealing,
         newHP,
         usesRemaining: Math.max(0, uses - 1),
-        conditionImproved: improvedSecondWind ? true : false,
-        newCondition: improvedSecondWind ? Math.max(0, (actor.system.conditionTrack?.current ?? 0) - 1) : undefined,
+        conditionImproved: committedOutcome.conditionImproved,
+        conditionStepsApplied: committedOutcome.conditionStepsApplied,
+        newCondition: committedOutcome.conditionImproved ? conditionAfter : undefined,
         grantedMoveAction: secondWindFeatRules.grantMoveActionOnUse ? true : undefined,
         grantedMovement: (secondWindFeatRules.grantMovementOnUse && (!secondWindFeatRules.halfHealingForMovement || impetuousMoveSelected)) ? true : undefined,
         delayedHealing: secondWindFeatRules.delayedHealing ?? undefined
