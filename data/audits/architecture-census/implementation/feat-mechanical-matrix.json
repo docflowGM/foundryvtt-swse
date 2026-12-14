@@ -792,7 +792,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 289
+   "featsWithATestNamingThem": 297
   },
   "paritySplit": {
    "equivalent": 12,
@@ -1794,7 +1794,7 @@
      "action-authority-136-record-reconciliation.test.mjs",
      "feat-b2a-attack-options.test.mjs",
      "feat-ecg007-spec-is-failure-first.test.mjs",
-     "feat-mechanical-matrix-current.test.mjs"
+     "feat-f16-cross-domain-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -10244,7 +10244,9 @@
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23167,7 +23169,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -24947,7 +24951,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-f03-grants-consumer-evidence.test.mjs"
+     "feat-f03-grants-consumer-evidence.test.mjs",
+     "feat-f16-cross-domain-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -28131,7 +28136,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -31222,7 +31229,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -31799,7 +31808,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -39762,7 +39773,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -40521,6 +40534,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs",
      "skill-use-declarations-printed-rules.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -41502,7 +41516,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "damage-modifier-ssot.test.mjs"
+     "damage-modifier-ssot.test.mjs",
+     "feat-f16-cross-domain-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -50921,7 +50936,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -54748,7 +54765,9 @@
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f16-cross-domain-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
