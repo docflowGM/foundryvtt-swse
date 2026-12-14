@@ -140,7 +140,13 @@ export class TreatInjuryTalentActions {
     const gmIds = globalThis.game?.users?.filter?.((u) => u.isGM)?.map?.((u) => u.id) ?? [];
     const owners = globalThis.game?.users?.filter?.((u) => actor.testUserPermission?.(u, 'OWNER'))?.map?.((u) => u.id) ?? [];
     const whisper = [...new Set([...gmIds, ...owners])];
-    await SWSEChat.postHTML({ actor, whisper: whisper.length ? whisper : null, content: `<section class="swse-chat-card"><header><strong>Triage Scan</strong></header><p>${esc(actor.name)} succeeds on DC 20 Treat Injury (${Number.isFinite(total) ? total : '?'}).</p>${rows.length ? `<ul>${rows.join('')}</ul>` : '<p>No creatures were declared within 6 squares and line of sight.</p>'}</section>`, flags: { 'foundryvtt-swse': { treatInjuryTalent: true, talentName: 'Triage Scan' } } });
+    if (!whisper.length) {
+      // Fail closed: with no resolvable GM or owner recipient a null whisper would broadcast the target data publicly. Post a card with no target
+      // detail and withhold the report; the check succeeded and the action was spent.
+      await SWSEChat.postHTML({ actor, whisper: null, content: `<section class="swse-chat-card"><header><strong>Triage Scan</strong></header><p>${esc(actor.name)} succeeds on DC 20 Treat Injury, but no GM or owner recipient could be resolved, so the report was withheld.</p></section>` });
+      return { success: true, total, report: [], reportWithheld: true, reason: 'no-whisper-recipients' };
+    }
+    await SWSEChat.postHTML({ actor, whisper, content: `<section class="swse-chat-card"><header><strong>Triage Scan</strong></header><p>${esc(actor.name)} succeeds on DC 20 Treat Injury (${Number.isFinite(total) ? total : '?'}).</p>${rows.length ? `<ul>${rows.join('')}</ul>` : '<p>No creatures were declared within 6 squares and line of sight.</p>'}</section>`, flags: { 'foundryvtt-swse': { treatInjuryTalent: true, talentName: 'Triage Scan' } } });
     return { success: true, total, report };
   }
 

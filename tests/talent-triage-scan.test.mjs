@@ -31,6 +31,17 @@ assert.deepEqual(r.report.map((x) => [x.name, x.belowHalfHp, x.conditionStep]), 
 assert.equal(shifted + updated, 0, 'read-only: no actor is modified');
 assert.deepEqual(posts[0].whisper, ['gm'], 'report is whispered, not broadcast');
 
+// Fail closed: no GM and no owner resolves => the success card carries no target data and the report is withheld (never a public broadcast of HP/CT).
+{
+  const savedUsers = globalThis.game.users; globalThis.game.users = [];
+  reset(); r = await T.triageScan(medic(), [mk('a', 1, 20, 3)]);
+  globalThis.game.users = savedUsers;
+  assert.equal(r.success, true); assert.equal(r.reportWithheld, true); assert.deepEqual(r.report, []);
+  assert.equal(posts.length, 1); assert(!posts[0].whisper, 'no whisper field is set');
+  assert(!/Condition Track step|below one half|hit points/.test(posts[0].content), 'the public card reveals no target data');
+  assert.match(posts[0].content, /report was withheld/);
+}
+
 reset(); r = await T.triageScan(medic(), [mk('d', 1, 20, 1, { type: 'droid' }), mk('v', 1, 20, 1, { type: 'vehicle' })]);
 assert.deepEqual(r.report.map((x) => x.organic), [false, false], 'droids and vehicles are not organic');
 
