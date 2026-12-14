@@ -7058,6 +7058,26 @@
               "subsequentUseIncrease": 5,
               "description": "Droid may take extra damage instead of moving down the Condition Track; cost rises each use this encounter."
             }
+          ],
+          "conditionTrack": [
+            {
+              "type": "DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
+              "id": "damage-conversion-extra-damage-instead-of-ct",
+              "label": "Damage Conversion",
+              "source": "Damage Conversion",
+              "trigger": "attackDamageEqualsOrExceedsDamageThreshold",
+              "requiresDroid": true,
+              "excludesAreaAttack": true,
+              "excludesDamageTypes": [
+                "ion",
+                "force"
+              ],
+              "additionalDamageBase": 10,
+              "additionalDamageIncrementPerEncounterUse": 5,
+              "replacesConditionTrackShift": true,
+              "sourceBook": "Scavenger's Guide to Droids",
+              "summary": "When qualifying attack damage equals or exceeds DT, the player declares use and takes extra damage instead of moving down the Condition Track; extra damage starts at +10 and increases by +5 each later use that encounter."
+            }
           ]
         },
         "status": "non_numeric_rule_phase10",

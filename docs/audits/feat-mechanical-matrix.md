@@ -29,7 +29,7 @@ Complete (rules coverage): **74** of 353.
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 65 |
 | UNRESOLVED | 203 |
-| NOT_ASSESSED | 158 |
+| NOT_ASSESSED | 159 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -283,7 +283,7 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 475. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
+Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 476. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007.
 
 | Feat status | Feats |
 | --- | ---: |
@@ -309,7 +309,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 475. Open 
 | AUTOMATABLE_NOT_IMPLEMENTED | 5 |
 | FOUNDRY_TEST_REQUIRED | 5 |
 | MANUAL_RESOLUTION | 71 |
-| UNREVIEWED | 158 |
+| UNREVIEWED | 159 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -561,7 +561,7 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 475. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 476 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 279 are named by any test).
+Engine-contract evidence: 476 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 282 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 

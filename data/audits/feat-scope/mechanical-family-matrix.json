@@ -4,7 +4,7 @@
   "note": "Derived view; the inputs remain the only sources of truth. Family labels are inferred planning groups; completion is never assigned here.",
   "totals": {
     "scopedFeats": 323,
-    "effects": 444,
+    "effects": 445,
     "byClassification": {
       "PENDING_REVIEW": 88,
       "MISSING": 24,
@@ -15,7 +15,7 @@
       "ADVISORY": 38
     },
     "byMode": {
-      "UNRESOLVED": 259,
+      "UNRESOLVED": 260,
       "AUTOMATED": 49,
       "MANUAL": 71,
       "AUTOMATED_PARTIAL": 26,
@@ -443,14 +443,14 @@
     },
     "F11": {
       "label": "Conditions, Condition Track and recovery",
-      "feats": 13,
-      "effects": 13,
+      "feats": 14,
+      "effects": 14,
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 0,
-        "UNRESOLVED": 13
+        "UNRESOLVED": 14
       },
       "openGaps": [
         "ECG-025"
@@ -458,8 +458,8 @@
       "openRulesQuestions": [
         "AUD-RQ-FEA-015"
       ],
-      "unreviewedEffects": 5,
-      "effectsWithConsumer": 12,
+      "unreviewedEffects": 6,
+      "effectsWithConsumer": 13,
       "topCarriers": [
         [
           "conditionalDefenseBonuses",
@@ -467,7 +467,7 @@
         ],
         [
           "resourceRules",
-          4
+          5
         ],
         [
           "conditionNotes",
@@ -11593,6 +11593,38 @@
         "single-application (no duplicate carrier) test",
         "acquisition-path parity test",
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/abilities/passive/passive-contract.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
+      "canonicalId": "1f404db00518aeed",
+      "feat": "Damage Conversion",
+      "book": "Scavenger's Guide to Droids",
+      "page": 22,
+      "effectKey": "resourceRules.conditionTrack:DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
+      "carrier": "resourceRules",
+      "ruleType": "DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/engine/abilities/passive/passive-adapter.js",
+        "scripts/engine/abilities/passive/passive-contract.js",
+        "scripts/engine/combat/damage-resolution-engine.js"
+      ],
+      "consumerPresent": true,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js, scripts/engine/abilities/passive/passive-adapter.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
       "featsSharingCapability": 0

@@ -671,7 +671,7 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 5,
     "MANUAL_RESOLUTION": 71,
-    "UNREVIEWED": 158
+    "UNREVIEWED": 159
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
@@ -687,7 +687,7 @@
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 65,
     "UNRESOLVED": 203,
-    "NOT_ASSESSED": 158
+    "NOT_ASSESSED": 159
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -699,7 +699,7 @@
    ],
    "reviewedFeats": 238,
    "unreviewedFeats": 115,
-   "effects": 475,
+   "effects": 476,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -792,7 +792,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 279
+   "featsWithATestNamingThem": 282
   },
   "paritySplit": {
    "equivalent": 12,
@@ -6500,7 +6500,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -10272,7 +10274,8 @@
      "consumerFunction": "handleModifier",
      "ownerHint": "MetaResourceFeatResolver / resource adapters",
      "fieldsDeclared": [
-      "phase10Special"
+      "phase10Special",
+      "conditionTrack"
      ],
      "fieldsUnreadByContract": [
       "phase10Special"
@@ -10304,6 +10307,15 @@
      },
      {
       "key": "resourceRules.phase10Special:CONVERT_THRESHOLD_CT_STEP_TO_EXTRA_DAMAGE",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
+     {
+      "key": "resourceRules.conditionTrack:DROID_DAMAGE_CONVERSION_THRESHOLD_REPLACEMENT",
       "status": "UNREVIEWED",
       "gaps": [],
       "rules": [],
@@ -10342,6 +10354,7 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "talent-feat-phase3-final-adjudication.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -11938,7 +11951,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -26556,6 +26571,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b4b-damage-ct-rules.test.mjs",
+     "feat-f08-damage-family.test.mjs",
      "talent-feat-phase3-final-adjudication.test.mjs",
      "vehicle-universal-phase4e-p27-ion-damage.test.mjs"
     ],
@@ -29574,7 +29590,7 @@
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "damage-modifier-ssot.test.mjs",
      "feat-f04-prerequisites-eligibility-evidence.test.mjs",
-     "feat-m1c-passive-defense-family.test.mjs"
+     "feat-f08-damage-family.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29754,6 +29770,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "feat-m1c-passive-defense-family.test.mjs",
      "feat-v2-contract-probes.test.mjs"
     ],
@@ -29935,6 +29952,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "feat-m1c-passive-defense-family.test.mjs",
      "feat-v2-contract-probes.test.mjs"
     ],
@@ -44990,9 +45008,9 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
+     "feat-f08-damage-family.test.mjs",
      "weapon-phase-5d-h-executable-field-closure.test.mjs",
-     "weapon-phase-5d-i-a-core-attack-residuals.test.mjs",
-     "weapon-phase-5d-i-d-f-ammo-power-reload.test.mjs"
+     "weapon-phase-5d-i-a-core-attack-residuals.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -45643,6 +45661,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs",
      "table-resolved-combat-feats.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -48025,7 +48044,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f08-damage-family.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
