@@ -826,12 +826,15 @@ function evalWeaponChoice(snapshot, req, opts) {
 
 /**
  * Does one member of a logic group hold? A member is a requirement object, or an array (an AND group of members).
- * Fail closed: an advisory/unresolved member never counts as satisfied.
+ * Fail closed: an advisory/unresolved member, or a malformed one (null, primitive, unrecognized type, empty array), never counts as satisfied.
  */
 function memberHolds(snapshot, member, opts) {
   if (Array.isArray(member)) {
     return member.length > 0 && member.every((m) => memberHolds(snapshot, m, opts));
   }
+  // Self-contained fail-closed contract: evaluatePrerequisite deliberately passes a non-object standalone requirement, so a malformed group member
+  // (null, undefined, primitive, no recognized type) must be rejected here and never reach it.
+  if (!member || typeof member !== 'object' || typeof member.type !== 'string' || !Object.hasOwn(EVALUATORS, member.type)) return false;
   const r = evaluatePrerequisite(snapshot, member, opts);
   return r.passed === true && r.unresolved !== true && r.advisory !== true;
 }
