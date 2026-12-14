@@ -86,4 +86,41 @@ for (const [label, setup, ctStart, expBefore, expAfter, expSteps] of [
   const repeat = await R.runSecondWindRiders(ActorEngine, a, { executionId: r.executionId, actorId: 'a1' });
   assert.equal(repeat[0].repeated, true); assert.equal(runs, 2);
 }
+// 5. Concurrency: simultaneous submissions are serialized per actor (delayed, mutating flag writes make the race deterministic).
+{
+  reset();
+  const realWrite = ActorEngine.updateActorFlags;
+  ActorEngine.updateActorFlags = async (actor, scope, key, value) => { await new Promise((r) => setTimeout(r, 10)); return realWrite(actor, scope, key, value); };
+  const ledgerOf = (a) => a.flags['foundryvtt-swse'].secondWindRiderLedger;
+  let runsA = 0; let runsB = 0;
+  R.registerSecondWindRider({ riderId: 'a', sourceIdentity: 'talent:a', optional: true, getOptions: () => ['x'], execute: async (c) => { runsA++; await new Promise((r) => setTimeout(r, 5)); return { status: 'applied', receipt: { picked: c.selection } }; } });
+  R.registerSecondWindRider({ riderId: 'b', sourceIdentity: 'talent:b', optional: true, getOptions: () => ['y'], execute: async () => { runsB++; return { status: 'applied' }; } });
+  const a = mk(); const r = await ActorEngine.applySecondWind(a);
+  assert.deepEqual(r.riders.map((x) => x.status), ['pending-choice', 'pending-choice']);
+  const outcome = { executionId: r.executionId, actorId: 'a1' };
+  // (a) the same optional rider submitted twice at once executes exactly once
+  const [one, two] = await Promise.all([
+    R.resolveSecondWindRider(ActorEngine, a, outcome, 'a', 'talent:a', 'x'),
+    R.resolveSecondWindRider(ActorEngine, a, outcome, 'a', 'talent:a', 'x')
+  ]);
+  assert.equal(runsA, 1, 'the side effect occurs exactly once');
+  assert.deepEqual([one.status, two.status].sort(), ['applied', 'applied']); assert.equal([one, two].filter((x) => x.repeated).length, 1, 'the loser returns the recorded terminal receipt');
+  const entry = ledgerOf(a).find((e) => e.executionId === r.executionId);
+  assert.equal(entry.receipts['a|talent:a'].status, 'applied', 'one terminal receipt');
+  // (b) two different riders resolved at once both keep their receipts
+  const [rb, rb2] = await Promise.all([
+    R.resolveSecondWindRider(ActorEngine, a, outcome, 'b', 'talent:b', 'y'),
+    R.resolveSecondWindRider(ActorEngine, a, outcome, 'a', 'talent:a', 'x')
+  ]);
+  assert.equal(rb.status, 'applied'); assert.equal(rb2.repeated, true); assert.equal(runsA, 1); assert.equal(runsB, 1);
+  const after = ledgerOf(a).find((e) => e.executionId === r.executionId);
+  assert.equal(after.receipts['a|talent:a'].status, 'applied'); assert.equal(after.receipts['b|talent:b'].status, 'applied', 'neither receipt was clobbered');
+  // (c) the same Second Wind outcome offered to the registry twice at once runs a non-optional rider once
+  reset(); let runsC = 0;
+  R.registerSecondWindRider({ riderId: 'c', sourceIdentity: 'talent:c', execute: async () => { runsC++; return { status: 'applied' }; } });
+  const a2 = mk(); const o2 = { executionId: 'sw-fixed', actorId: 'a1', conditionBefore: 0, conditionAfter: 0 };
+  await Promise.all([R.runSecondWindRiders(ActorEngine, a2, o2), R.runSecondWindRiders(ActorEngine, a2, o2)]);
+  assert.equal(runsC, 1, 'concurrent runs of the same execution apply a rider once');
+  ActorEngine.updateActorFlags = realWrite;
+}
 console.log('ext7b-second-wind-ct-snapshot-and-receipts: ok');
