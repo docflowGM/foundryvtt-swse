@@ -5520,3 +5520,12 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
+
+## AUD-RQ-EEW-007 — Attack reroll "keep the better" with equal totals (registered 2026-12-14, EXT-8c)
+- **Decision ID:** AUD-RQ-EEW-007 · **Rules domain:** feats (attack rerolls) · **Feature:** keep-better attack rerolls (all feats and talents declaring `outcome: keepBetter`) · **Source:** Core Rulebook p.92 (Force Point bonus applies to a single attack roll); the keep-better wording is per feature · **Decision authority:** project owner
+- **Evidence (paraphrased):** the owner ruling of 2026-12-14 (PR #1214) settles that an ordinary reroll excludes the original Force Point die and that keep-better compares the complete original total with the new total. It does not say which roll backs the result when the two totals are equal.
+- **Confirmed behavior:** the higher complete total is kept. Equal totals are not addressed.
+- **Unresolved question:** on equal totals, whether the original or the reroll is the kept attack. It matters only for which natural d20 drives automatic hit/miss and critical threat, since the total is identical.
+- **Options:** none established by the printed text. **Recommended ruling:** none.
+- **Implementation impact:** the handlers keep their existing behavior (the reroll is treated as kept on a tie). No new mechanic was added; the existing tie result is not claimed as certified.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

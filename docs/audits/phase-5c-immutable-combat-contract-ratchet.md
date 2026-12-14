@@ -338,3 +338,14 @@ Evidence: `tests/ext9-bonus-hp-pool.test.mjs` (source guard that the path is gon
 | `scripts/combat/rolls/attacks.js` | modified | `rollAttack` adds the die the Force Point transaction already committed (`fpTx.result`) to the attack roll once. No new roll or spend; commit, rollback and readiness behavior are unchanged. `attackProvenance.forcePoint.includedInTotal` becomes true on this path. The formula rerolls start from stays `1d20 + atkBonus`. The one exception per path now also carries AMEND-07 and AMEND-09. |
 
 Outcome, hit, reaction, damage and battery context and the card total all read `roll.total`, so they use the corrected total. Natural d20 handling is unchanged (the die roll, not the total). **Not changed:** the separate legacy `SWSERoll.rollFullAttack` path (adds one die to every attack) stays an independent investigation. Evidence: `tests/ext8b-single-attack-force-point.test.mjs` (failure-first: before the change the committed die is absent from the total).
+
+## Certification amendment P5C-RATCHET-AMEND-13 — EXT-8c, ordinary attack rerolls and the committed Force Point die (2026-12-14)
+
+**Authority.** Owner ruling and explicit confirmation of 2026-12-14 (PR #1214 comments; recorded as a project interpretation, the Core Rulebook p.92 not settling the interaction): an ordinary reroll does not carry the original attack's committed Force Point die; only a rule that explicitly reuses it does, once. The identifier is a fresh unused id (11 is held by #1213, 12 by #1214). It authorizes only the two protected files below.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | modified | `rollAttack` also returns `rerollFormula`, the formula without the committed die (the value reroll buttons already carry). |
+| `scripts/engine/combat/full-attack-executor.js` | modified | Full-attack entries record `res.rerollFormula` instead of the rolled formula (which now contains the die after AMEND-12), so the stored fallback formula can never re-add the die. |
+
+Runtime consumer `scripts/engine/feats/meta-resource-feat-resolver.js` (not protected): both reroll handlers now compare against the RECORDED original total (single: the message roll; full-attack: the active revision) instead of a button-supplied `data-original-total`. Evidence: `tests/ext8c-ordinary-attack-reroll.test.mjs` (failure-first: a forged button total of 999 previously replaced the recorded 21). **Not decided:** equal-total tie handling (see the rules register).

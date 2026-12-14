@@ -584,7 +584,9 @@ export class MetaResourceFeatResolver {
     }
 
     const formula = button.dataset.formula || '1d20';
-    const originalTotal = gate.legacy ? Number(button.dataset.originalTotal || 0) : gate.originalTotal;
+    // Owner ruling 2026-12-14 (AMEND-13): the comparison uses the recorded complete original total (with any committed Force Point die), never the button's claim.
+    const recordedTotal = Number(message?.rolls?.[0]?.total);
+    const originalTotal = gate.legacy ? (Number.isFinite(recordedTotal) ? recordedTotal : Number(button.dataset.originalTotal || 0)) : gate.originalTotal;
     const outcome = this.normalizeRerollOutcome(gate.legacy ? button.dataset.outcome : (rerollRule.outcome ?? 'keepBetter'));
     const newRoll = await globalThis.SWSE?.RollEngine?.safeRoll?.(formula, actor.getRollData?.() ?? {}, {
       actor,
@@ -906,7 +908,7 @@ export class MetaResourceFeatResolver {
 
     // Reused Force Point die: select between the two results WITHOUT the die, then apply it once to the selected result (scoredTotal).
     const reuseBonus = gate.reuse ? gate.bonus : 0;
-    const originalTotal = gate.legacy ? Number(button.dataset.originalTotal ?? activeRevision?.rollResult?.total ?? 0) : gate.originalTotal - (gate.reuse && gate.includedInTotal ? gate.bonus : 0);
+    const originalTotal = gate.legacy ? Number(activeRevision?.rollResult?.total ?? button.dataset.originalTotal ?? 0) : gate.originalTotal - (gate.reuse && gate.includedInTotal ? gate.bonus : 0);
     const rerollTotal = Number(newRoll.total ?? 0);
     const finalTotal = outcome === 'keepBetter' ? Math.max(originalTotal, rerollTotal) : rerollTotal;
     const usedNew = finalTotal === rerollTotal;
