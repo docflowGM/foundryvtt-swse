@@ -792,7 +792,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 278
+   "featsWithATestNamingThem": 279
   },
   "paritySplit": {
    "equivalent": 12,
@@ -21563,6 +21563,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-f03-grants-talent-evidence.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "feat-f15-vehicle-gunnery-skillchallenge.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -29160,7 +29161,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -29571,8 +29573,8 @@
     "testsNamingFeat": [
      "armor-hydration-hotfix-shadow-authority-removal.test.mjs",
      "damage-modifier-ssot.test.mjs",
-     "feat-m1c-passive-defense-family.test.mjs",
-     "feat-v2-contract-probes.test.mjs"
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
+     "feat-m1c-passive-defense-family.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -39016,6 +39018,7 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "feat-b2c-attack-option-fields.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "phase-5c-ratchet-feat-contracts.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -41120,7 +41123,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "feat-b2c-attack-option-fields.test.mjs"
+     "feat-b2c-attack-option-fields.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -41961,7 +41965,8 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -42436,7 +42441,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "combat-action-eligibility.test.mjs"
+     "combat-action-eligibility.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -45906,6 +45912,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "starship-maneuver-wis-canonical-reader.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -46094,7 +46101,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -52480,6 +52489,7 @@
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
      "feat-f03-grants-talent-evidence.test.mjs",
+     "feat-f04-prerequisites-eligibility-evidence.test.mjs",
      "mentor-survey-prestige.test.mjs"
     ],
     "mechanicallyComplete": false,
