@@ -27844,7 +27844,8 @@
               "slugthrower-rifle"
             ],
             "value": 2,
-            "description": "Slugthrower Rifle damage dice improve from d8 to d12."
+            "description": "Slugthrower Rifle damage dice improve from d8 to d12.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "ATTACK_OPTION",
@@ -27857,7 +27858,8 @@
             ],
             "requiresRangeBand": "point-blank",
             "damageExtraWeaponDice": 1,
-            "summary": "+1 weapon die with Slugthrower Pistols at point-blank range."
+            "summary": "+1 weapon die with Slugthrower Pistols at point-blank range.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "ATTACK_OPTION",
@@ -27870,7 +27872,8 @@
             ],
             "requiresAim": true,
             "attackModifier": 1,
-            "summary": "+1 attack with Sporting Blaster Rifles when aiming."
+            "summary": "+1 attack with Sporting Blaster Rifles when aiming.",
+            "requiresProficientWeapon": true
           },
           {
             "type": "WEAPON_DAMAGE_DICE_REROLL",
@@ -27885,7 +27888,8 @@
             ],
             "untilDifferent": true,
             "appliesTo": "weapon-dice",
-            "description": "Sporting Blaster Pistol: reroll any result of 1 on the weapon damage dice until a result other than 1 is obtained (Galaxy at War p.25; Core Rulebook p.126)."
+            "description": "Sporting Blaster Pistol: reroll any result of 1 on the weapon damage dice until a result other than 1 is obtained (Galaxy at War p.25; Core Rulebook p.126).",
+            "requiresProficientWeapon": true
           }
         ]
       },

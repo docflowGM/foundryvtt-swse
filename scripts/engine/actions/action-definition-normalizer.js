@@ -60,6 +60,7 @@ function buildRequirements(rule) {
   if (rule.requiresAutofire) add('requiresAutofire', { type: 'weaponCapability', value: 'autofire' });
   if (rule.requiresUnarmed) add('requiresUnarmed', { type: 'unarmed', value: true });
   if (rule.requiresWeaponGroups) add('requiresWeaponGroups', { type: 'weaponGroup', value: asArray(rule.requiresWeaponGroups) });
+  if (rule.requiresProficientWeapon) add('requiresProficientWeapon', { type: 'weaponProficiency', value: true });
   if (rule.requiresWeaponText) add('requiresWeaponText', { type: 'weaponTextMatch', value: asArray(rule.requiresWeaponText) });
   if (rule.requiresVehicleWeapon) add('requiresVehicleWeapon', { type: 'vehicleWeapon', value: true });
   if (rule.requiresFeatSelectedChoiceMatch) add('requiresFeatSelectedChoiceMatch', { type: 'featSelectedChoiceMatch', value: asArray(rule.requiresFeatSelectedChoiceMatch) });
@@ -219,6 +220,8 @@ function gateValueReconciles(field, rawValue, node) {
       return arraysReconcile(node.value, rawValue);
     case 'requiresOption':
       return node.value === rawValue;
+    case 'requiresProficientWeapon':
+      return node.value === true;
     case 'requiresManeuver':
       // Math Integrity Freeze, Attack Bonus round 8 correction #4 (Blocker 1)
       return node.value === String(rawValue);

@@ -14,7 +14,7 @@
  * math-integrity, weapons-engine-modifier-source-authority, attack-dialog-
  * context-authority, ...) re-passes unchanged, proving this.
  */
-import { shapeOfWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-consumer.js";
+import { shapeOfWeapon, resolveAttackWeaponRuntime, resolveCanonicalAttackProficiency } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-consumer.js";
 import { canonicalSelectionFromContext } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/attack-shape.js";
 import { canonicalFeatSlug } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/ability-selector.js";
 import { abilityChoiceMatchesWeapon } from "/systems/foundryvtt-swse/scripts/items/weapon-runtime/ability-choice-match.js";
@@ -277,4 +277,19 @@ export function actorHasFeatSelectedChoiceMatchingWeapon(actor, featNames = [], 
     if (weaponMatchesSelectedChoice(item, weapon, context)) return true;
   }
   return false;
+}
+
+// Declarative gate `requiresProficientWeapon: true` (owner authorization 2026-12-14, P5C-RATCHET-AMEND-11; Sport Hunter: "Proficient with weapon used").
+// One pure, idempotent predicate over the EXISTING weapon-runtime proficiency authority (resolveProficiency, via resolveCanonicalAttackProficiency):
+// it stores nothing and maps no weapon groups of its own. A legacy / custom / unresolvable weapon identity never qualifies (no assumed match). The
+// normal attack path is untouched because only the declaring rule or option is suppressed, never the attack. Consumed by
+// CombatOptionResolver (ruleAppliesToWeapon, optionAllowedForWeapon) and ActionAvailabilityEngine (weaponProficiency predicate).
+export function actorProficientWithWeapon(actor, weapon, context = {}) {
+  try {
+    const runtime = resolveAttackWeaponRuntime(weapon, context);
+    if (runtime?.source !== "canonical") return false;
+    return resolveCanonicalAttackProficiency(runtime, actor).proficient === true;
+  } catch (_err) {
+    return false;
+  }
 }

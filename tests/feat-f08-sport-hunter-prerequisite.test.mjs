@@ -4,9 +4,7 @@
 //  2. evaluator: the contextual prerequisite is NOT compiled into an approximation; the evaluator treats it as advisory (manual verification).
 //  3. proficiency authority (existing V2 weapon proficiency path, read through resolveAttackBonus): class/species-granted proficiency counts,
 //     mixed pistol/rifle proficiency is per weapon, an unproficient weapon takes the non-proficient penalty.
-//  4. GAP EVIDENCE (not a pass for the feature): the attack-time benefit gate "no benefit for a weapon you are not proficient with" needs the
-//     protected CombatOptionResolver (ruleAppliesToWeapon has no proficiency predicate). Until an owner-approved protected amendment lands, the
-//     benefits still apply to an unproficient actor; this test pins that fact so the amendment must flip it deliberately.
+//  4. the four shipped Sport Hunter rules declare requiresProficientWeapon (attack-time behavior: tests/feat-f08-sport-hunter.test.mjs).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const P = await import('./helpers/feat-v2-probes.mjs');
@@ -52,8 +50,7 @@ assert.equal(atk(pistolOnly, SP) - atk(none, SP), 5, 'class/species-granted pist
 assert.equal(atk(pistolOnly, SR), atk(none, SR), 'pistol proficiency does nothing for a rifle (per weapon)');
 assert.equal(atk(both, SR) - atk(none, SR), 5, 'later-gained rifle proficiency applies to the rifle');
 
-// 4. gap evidence: benefits are not yet gated by weapon proficiency (protected resolver)
-const dmg = (a, w, c = {}) => P.math.buildDamageFormula(P.math.resolveDamageComposition(a, w, c));
-const sh = (grants) => { const a = actor(grants, [P.packFeat('Sport Hunter')]); return a; };
-assert.notEqual(dmg(sh(['simple weapons']), SR), dmg(none, SR), 'GAP (protected): rifle d8->d12 still applies without rifle proficiency; flip when the amendment lands');
+// 4. attack-time gate (P5C amendment, owner authorization 2026-12-14): Sport Hunter benefits require proficiency with the weapon actually used.
+// Full behavior coverage: tests/feat-f08-sport-hunter.test.mjs. Here: the declaration is on the shipped record.
+assert.ok(pack.system.abilityMeta.rules.every((r) => r.requiresProficientWeapon === true), 'all four Sport Hunter rules declare requiresProficientWeapon');
 console.log('feat-f08-sport-hunter-prerequisite OK');

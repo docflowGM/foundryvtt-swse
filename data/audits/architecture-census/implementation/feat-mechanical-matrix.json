@@ -40720,8 +40720,8 @@
     "testsNamingFeat": [
      "feat-b2a-attack-options.test.mjs",
      "feat-b3a-weapon-rules.test.mjs",
-     "feat-phase1-equipment-compatibility.test.mjs",
-     "phase-5c-ratchet-feat-contracts.test.mjs"
+     "feat-f08-sport-hunter.test.mjs",
+     "feat-phase1-equipment-compatibility.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -44672,7 +44672,8 @@
      "ownerHint": null,
      "fieldsDeclared": [
       "weaponGroups",
-      "value"
+      "value",
+      "requiresProficientWeapon"
      ],
      "fieldsUnreadByContract": []
     },
@@ -44695,7 +44696,8 @@
       "requiresAttackType",
       "requiresWeaponText",
       "requiresRangeBand",
-      "damageExtraWeaponDice"
+      "damageExtraWeaponDice",
+      "requiresProficientWeapon"
      ],
      "fieldsUnreadByContract": []
     },
@@ -44718,7 +44720,8 @@
       "requiresAttackType",
       "requiresWeaponText",
       "requiresAim",
-      "attackModifier"
+      "attackModifier",
+      "requiresProficientWeapon"
      ],
      "fieldsUnreadByContract": []
     },
@@ -44739,7 +44742,8 @@
       "requiresAttackType",
       "rerollValues",
       "untilDifferent",
-      "appliesTo"
+      "appliesTo",
+      "requiresProficientWeapon"
      ],
      "fieldsUnreadByContract": [
       "untilDifferent",
@@ -48275,7 +48279,6 @@
       "damageMutation"
      ],
      "fieldsUnreadByContract": [
-      "requiresProficientWeapon",
       "actionEconomy",
       "areaEffect"
      ]
@@ -48349,7 +48352,6 @@
      {
       "effectId": "9c904590c02fb30a:rules:ATTACK_OPTION:targetedArea",
       "unread": [
-       "requiresProficientWeapon",
        "actionEconomy",
        "areaEffect"
       ]
