@@ -598,7 +598,7 @@ export class MetaResourceFeatResolver {
 
     // Desperate Gambit: the Reflex Defense penalty (-2, or -5 when the missed attack was a natural 1) is a managed EffectIntent effect.
     if (cost === 'reflexDefensePenalty') {
-      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20 });
+      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20, useId: this.deriveRerollPenaltyUseId(button, message) });
     }
 
     button.disabled = true;
@@ -820,7 +820,7 @@ export class MetaResourceFeatResolver {
     }
     if (cost === 'reflexDefensePenalty') {
       const penaltyNatural = Number(button.dataset.originalNaturalD20 ?? activeRevision?.rollResult?.naturalD20);
-      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20: Number.isFinite(penaltyNatural) ? penaltyNatural : null });
+      await this.applyRerollReflexPenalty(actor, { sourceId: button.dataset.sourceId, sourceName, originalNaturalD20: Number.isFinite(penaltyNatural) ? penaltyNatural : null, useId: this.deriveRerollPenaltyUseId(button, message, attackInstanceId) });
     }
 
     const originalTotal = Number(button.dataset.originalTotal ?? activeRevision?.rollResult?.total ?? 0);
@@ -927,7 +927,25 @@ export class MetaResourceFeatResolver {
    */
   static REROLL_REFLEX_PENALTY = Object.freeze({ standard: 2, naturalOne: 5 });
 
-  static buildRerollReflexPenaltyEffect({ sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null } = {}) {
+  /**
+   * Per-use identity (owner stacking ruling: distinct uses with overlapping durations are cumulative; the same use is never applied twice).
+   * Derived from the chat message + attack instance + original roll the reroll button belongs to; when the button context carries none of
+   * those, a one-off id is generated at claim time (such a claim cannot be recognised as a repeat, but the consumed button is disabled).
+   */
+  static deriveRerollPenaltyUseId(button, message = null, attackInstanceId = null) {
+    const ds = button?.dataset ?? {};
+    if (ds.useId) return `use:${ds.useId}`;
+    const instance = attackInstanceId ?? ds.attackInstanceId ?? null;
+    const msgId = message?.id ?? null;
+    if (msgId || instance) {
+      return ['gambit', msgId ?? '', instance ?? '', ds.ruleId ?? '', ds.originalTotal ?? '', ds.originalNaturalD20 ?? ''].join(':');
+    }
+    return `gen:${foundry?.utils?.randomID?.() ?? Math.random().toString(36).slice(2)}:${Date.now()}`;
+  }
+
+  static _rerollPenaltyInFlight = new Set();
+
+  static buildRerollReflexPenaltyEffect({ sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null, useId = null } = {}) {
     const naturalOne = Number(originalNaturalD20) === 1;
     const amount = naturalOne ? this.REROLL_REFLEX_PENALTY.naturalOne : this.REROLL_REFLEX_PENALTY.standard;
     return {
@@ -939,6 +957,7 @@ export class MetaResourceFeatResolver {
       changes: [],
       flags: { 'foundryvtt-swse': {
         rerollReflexPenaltySource: sourceId ?? null,
+        rerollReflexPenaltyUse: useId ?? null,
         effectIntent: { version: 1, mode: 'basic', application: 'always', activeState: 'enabled', scope: 'self', operation: 'decrease',
           category: 'defense', target: 'reflex', amount, bonusType: 'penalty', duration: 'until-end-next-turn', transfer: true,
           filterType: 'all', filterValue: '', conditions: [], note: `${sourceName}: -${amount} to reflex defense.` }
@@ -946,14 +965,24 @@ export class MetaResourceFeatResolver {
     };
   }
 
-  static async applyRerollReflexPenalty(actor, { sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null } = {}) {
+  static async applyRerollReflexPenalty(actor, { sourceId = null, sourceName = 'Reroll penalty', originalNaturalD20 = null, useId = null } = {}) {
     if (!actor) return { success: false, reason: 'No actor.' };
     const { ActorEngine } = await import('/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js');
     const { EffectIntentEngine } = await import('/systems/foundryvtt-swse/scripts/engine/effects/effect-intent-engine.js');
-    // Not replaced on a second use: the printed text is silent on overlap, and a typed penalty stacks by default.
-    const effect = EffectIntentEngine.stampLifecycle(this.buildRerollReflexPenaltyEffect({ sourceId, sourceName, originalNaturalD20 }), { actor });
-    await ActorEngine.createActiveEffects(actor, [effect], { source: 'meta-resource-feat:applyRerollReflexPenalty' });
-    return { success: true, effect };
+    const identity = useId ?? `gen:${foundry?.utils?.randomID?.() ?? Math.random().toString(36).slice(2)}:${Date.now()}`;
+    const flightKey = `${actor.id ?? ''}|${identity}`;
+    // Idempotent per use: the same claim processed twice (including an expired/disabled earlier copy) never adds a second penalty.
+    const already = Array.from(actor?.effects ?? []).some((e) => e?.flags?.['foundryvtt-swse']?.rerollReflexPenaltyUse === identity);
+    if (already || this._rerollPenaltyInFlight.has(flightKey)) return { success: true, duplicate: true, useId: identity };
+    this._rerollPenaltyInFlight.add(flightKey);
+    try {
+      // Distinct uses are separate effects with their own expiry (typed penalties stack: ModifierTypes STACKING_RULES.penalty = 'stack').
+      const effect = EffectIntentEngine.stampLifecycle(this.buildRerollReflexPenaltyEffect({ sourceId, sourceName, originalNaturalD20, useId: identity }), { actor });
+      await ActorEngine.createActiveEffects(actor, [effect], { source: 'meta-resource-feat:applyRerollReflexPenalty' });
+      return { success: true, effect, useId: identity };
+    } finally {
+      this._rerollPenaltyInFlight.delete(flightKey);
+    }
   }
 
   static getTemporaryDefenseRules(actor) {
