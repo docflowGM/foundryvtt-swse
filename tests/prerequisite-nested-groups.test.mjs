@@ -45,6 +45,21 @@ assert.equal(passed(has('A'), { type: 'any', conditions: [unknown, leaf('B')] })
 assert.equal(passed(has('B'), { type: 'any', conditions: [unknown, leaf('B')] }), true);
 assert.equal(passed(has('A'), { type: 'all', conditions: [leaf('A'), unknown] }), false);
 
+// Malformed members fail closed (review 2026-12-14): evaluatePrerequisite itself passes a non-object standalone requirement, so the group must reject them.
+for (const bad of [null, undefined, 0, 'A', true, {}, { type: 'no-such-type' }, { type: 42 }, []]) {
+  assert.equal(passed(has('A'), { type: 'all', conditions: [bad] }), false, `all:[${JSON.stringify(bad)}]`);
+  assert.equal(passed(has('A'), { type: 'any', conditions: [bad] }), false, `any:[${JSON.stringify(bad)}]`);
+  assert.equal(passed(has('A'), { type: 'or', conditions: [bad] }), false, `or:[${JSON.stringify(bad)}]`);
+  assert.equal(passed(has('A'), { type: 'or', groups: [[bad]] }), false, `or groups:[[${JSON.stringify(bad)}]]`);
+  assert.equal(passed(has('A'), { type: 'all', conditions: [leaf('A'), bad] }), false, `valid AND malformed must not pass: ${JSON.stringify(bad)}`);
+  assert.equal(passed(has('A'), { type: 'or', groups: [[leaf('A'), bad]] }), false, `valid AND malformed group must not pass: ${JSON.stringify(bad)}`);
+  assert.equal(passed(has('A'), { type: 'any', conditions: [bad, leaf('A')] }), true, `a valid alternative still satisfies an any group: ${JSON.stringify(bad)}`);
+}
+assert.equal(passed(has('A'), { type: 'all', conditions: [leaf('A'), [leaf('A'), []]] }), false, 'empty nested array group fails closed');
+assert.equal(passed(has('A'), { type: 'all', conditions: [leaf('A'), [leaf('A')]] }), true, 'well-formed nested array group still works');
+// standalone behavior is intentionally unchanged
+assert.equal(evaluatePrerequisite(has('A'), null).passed, true, 'evaluatePrerequisite standalone non-object behavior is unchanged');
+
 // Index grammar: compiled `any`/`all` map to evaluator groups; an unmappable member nulls the whole group (caller fails closed).
 const compiled = { type: 'any', conditions: [{ type: 'all', conditions: [{ type: 'bab', min: 5 }, { type: 'attribute', ability: 'str', min: 13 }] }, { type: 'species', species: ['Droid'] }] };
 const req = compiledLeafToRequirement(compiled);

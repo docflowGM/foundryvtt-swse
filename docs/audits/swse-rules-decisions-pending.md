@@ -5540,3 +5540,23 @@ action-economy implications be checked before this becomes an implementation rul
 - **Direction (project owner):** Shield Surge is `DECLARED_CONTEXT`. Automatically validate the character requirements wherever authoritative data exists (droid or qualifying cyborg under canonical definitions; trained in Mechanics). Scomp/equivalent link equipment is informational where equipment data exists. That a direct connection to the specific vehicle is currently established is declared by the player and adjudicable by the GM; no connection-tracking engine (cables, ports, proximity, stability). With the declaration made, the benefit executes through the appropriate engine.
 - **Boundaries:** no special-case evaluator; the requirement is not weakened to make it compile; Shield Surge stays out of the static prerequisite grammar. Prerequisites for a reusable canonical droid/cyborg classification and a reusable vehicle-link predicate/declaration are noted as shared capabilities. A single reusable contextual-confirmation control (not one dialog per feat) is recorded as a future UI interface need; nothing was implemented here.
 - **Status:** direction recorded; implementation pending those shared capabilities and the existing Shield Surge runtime family. Cyborg-hybrid equivalence stays open under CAE-003.
+
+### AUD-RQ-PRQ-EXT6-001 — clarification (2026-12-14, PR #1206 review; corrects the wording of the entry above, which is kept for history)
+- **Correction:** the "vehicle-link predicate" mentioned above is NOT an automated predicate. The direct connection to the specific vehicle is a **player-declared** contextual fact (`DECLARED_CONTEXT`), adjudicable by the GM. No automated link predicate, connection-tracking system or special-case prerequisite evaluator is authorized.
+- **Actual blockers:** the shared reusable declared-context interface, canonical droid/cyborg classification, and the Shield Surge mechanical execution. CAE-003 (cyborg-hybrid equivalence) stays open separately. Shield Surge becomes an acceptance case of the declared-context interface when it exists.
+
+## AUD-RQ-FEA-019 — Poison Resistance: does "half damage" include Condition Track movement? (registered 2026-12-11, poison-engine authority review)
+- **Decision ID:** AUD-RQ-FEA-019 · **Rules domain:** feats (defense/poison) · **Feature:** Poison Resistance · **Source:** Knights of the Old Republic Campaign Guide p.34 (canonical record, CANONICAL_TEXT_MATCHES_RULE)
+- **Evidence (paraphrased):** +5 bonus to Fortitude Defense when attacked by Poison; if the attack succeeds, the character takes only half damage.
+- **Confirmed behavior:** +5 Fortitude Defense against poison attacks; half damage on a successful poison attack.
+- **Unresolved question:** whether "half damage" covers only hit-point damage, or also poison effects that move the target along the Condition Track or impose other side effects.
+- **Options (source-supported):** none established by the certified text alone.
+- **Recommended ruling:** none.
+- **Implementation impact:** `PoisonEngine._poisonResistance` halves HP damage only (the literal word "damage"); Condition Track movement and side effects are untouched and are NOT claimed as handled. Both clauses are carried by the canonical `passiveStateRules` (DEFENSE_BONUS_AGAINST_POISON, HALF_DAMAGE_FROM_POISON).
+- **Status:** `DEFERRED_RULES_REVIEW` (Condition Track scope only) · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-FEA-019 Poison Resistance — RESOLVED (owner ruling, 2026-12-14, PR #1204 review)
+- **Original question preserved above** (Condition Track scope of "half damage"); status was `DEFERRED_RULES_REVIEW`.
+- **Ruling (project owner, Doc):** Poison Resistance's half-damage benefit applies exclusively to hit-point damage. It does not reduce, halve, cancel or otherwise modify Condition Track movement caused by poison, persistent condition status, skill penalties or other poison side effects, or other separately defined effects of a successful poison attack. The +5 Fortitude Defense against poison attacks stands as published.
+- **Authority note:** recorded as an explicit project interpretation, not as additional printed text (KOTOR Campaign Guide p.34).
+- **Implementation:** `PoisonEngine._poisonResistance` / `_resolvePoisonDamage` already implement this; no Condition Track change required (PR #1204, `tests/poison-resistance-engine.test.mjs`).
