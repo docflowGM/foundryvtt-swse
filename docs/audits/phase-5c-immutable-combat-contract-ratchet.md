@@ -274,6 +274,20 @@ declaration UI and the "provoked by movement" prompt are interface needs for the
 
 **Combined exception.** `scripts/actors/derived/defense-calculator.js` carries parts A and C (one exception per path, `P5C-RATCHET-AMEND-06`, reason covers both); parts C's other files cite `P5C-RATCHET-AMEND-07`.
 
+## Certification amendment P5C-RATCHET-AMEND-10 — EXT-9 narrow correction, damage resolution no longer writes `system.hp.bonus` (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-7..EXT-10 (2026-12-11): `system.hp.temp` is the damage-absorbing bonus-HP pool, `system.hp.bonus` is the maximum-HP accounting contribution, and the unconditional damage-resolution write to `system.hp.bonus` is an independently identified defect authorized for early, narrowly scoped correction. The identifier is the owner's provisional reservation for EXT-9 (AMEND-08 and AMEND-09 are reserved for EXT-7 and EXT-8 and are unused here). It authorizes only the file below.
+
+**What it preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens are unchanged. No registration or static reassignment is added.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | modified | `applyDamageImpl` no longer persists `system.hp.bonus = resolution.bonusHpAfter`. `bonusHpAfter` is initialised to 0 and the write ran on every hit, erasing the max-HP ledger input. The `system.hp.temp` depletion write is unchanged. |
+
+**Not changed.** The `bonusHitPoints` modifier branch in `damage-resolution-engine.js` is left in place; its removal waits for the producer audit in the full EXT-9 amendment.
+
+**Evidence.** `tests/ext9-hp-bonus-write-regression.test.mjs` (failure-first: before the change the damage write contains `system.hp.bonus`). Offline only (OFFLINE_VERIFIED at most; LIVE_TEST_PENDING).
+
 ## Certification amendment P5C-RATCHET-AMEND-14 — droid combat-action card capabilities (2026-12-14)
 
 **Authority.** Owner direction of 2026-12-14 (Wave 5, confirmed in thread and recorded on PR #1201): five droid combat-action cards report an automated executor that does not exist, and a narrow protected draft is authorized to make their capabilities truthful. This is not authorization to add handlers or to mark GM/player-adjudicated rules executable.
@@ -283,3 +297,5 @@ declaration UI and the "provoked by movement" prompt are interface needs for the
 | `scripts/engine/combat/droid-combat-action-adapter.js` | modified | Aiming Accuracy, Turn and Burn, Sensor Link, Distracting Droid and Droid Shield Mastery cards change from `automationBoundary: 'runtime-helper'` (manualResolution false/unset) to `manualResolution: true`, `automationBoundary: 'guided'`. `CombatWorkflowRegistry` then routes them to the manual Use / Note handler instead of a handler for a `resolutionMode` that no code registers. |
 
 Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.
+
+**AMEND-14 review follow-up (2026-12-14).** The owner review of #1216 found that the sheet's manual workflow debits one action of the card's `actionType`. Droid Shield Mastery (printed cost: two swift actions) and Turn and Burn (a move action, or a reaction plus a Force Point) therefore also set `spendAction: false` and state the cost the player must spend manually in the card description. No resource accounting or executor was added. Evidence: `tests/droid-action-card-economy.test.mjs` runs the real sheet methods and fails against the previous adapter; the other three cards keep their ordinary single-action debit.

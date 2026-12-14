@@ -6,7 +6,9 @@ let registered = false;
 // Capability truthfulness (P5C-RATCHET-AMEND-14): no runtime executor exists for the helper named in a card's ruleData (the CombatOptionResolver
 // getters only return descriptors and nothing calls them). Cards whose mechanics have no executor therefore declare manualResolution: true and
 // automationBoundary: 'guided', so CombatWorkflowRegistry routes them to the manual "Use / Note" handler instead of an executor that does not exist.
-// resolutionMode is kept as the card's descriptive identity only. Do not set manualResolution: false / 'runtime-helper' on a card until an
+// Cards whose printed cost is not a single action of their actionType (Droid Shield Mastery: two swift actions; Turn and Burn: a move action OR a
+// reaction plus a Force Point) set spendAction: false and state the cost to spend in the card description, because the manual workflow would
+// otherwise debit exactly one action of actionType. resolutionMode is kept as the card's descriptive identity only. Do not set manualResolution: false / 'runtime-helper' on a card until an
 // executor is reachable from the workflow registry.
 const DROID_COMBAT_ACTIONS = [
   {
@@ -66,6 +68,8 @@ const DROID_COMBAT_ACTIONS = [
       resolutionMode: 'movementRider',
       automationBoundary: 'guided',
       manualResolution: true,
+      spendAction: false,
+      description: 'Spend manually; nothing is deducted automatically. Normal use costs a move action. Alternate use is a reaction that also costs 1 Force Point, taken when an enemy ends movement adjacent to you. Withdraw up to 2 threatened squares without provoking and move your full Speed.',
       contextTags: ['withdraw', 'droid', 'movement', 'reaction', 'forcePoint'],
       ruleData: { helper: 'CombatOptionResolver.getDroidMovementRiders', actionKey: 'turn-and-burn' }
     },
@@ -243,6 +247,8 @@ const DROID_COMBAT_ACTIONS = [
       resolutionMode: 'shieldRecharge',
       automationBoundary: 'guided',
       manualResolution: true,
+      spendAction: false,
+      description: 'Spend manually; nothing is deducted automatically. This costs two swift actions (instead of three). Automatically succeeds on the Endurance check to restore SR by 5, up to normal SR.',
       contextTags: ['shieldRating', 'swift', 'endurance'],
       ruleData: { helper: 'CombatOptionResolver.getDroidShieldRiders', actionKey: 'droid-shield-mastery' }
     },
