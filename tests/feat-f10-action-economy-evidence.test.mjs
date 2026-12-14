@@ -86,7 +86,6 @@ const UNREAD = {
   'Dive for Cover': ['REACTION_JUMP_FOR_COVER'],
   'Bad Feeling': ['SURPRISE_ROUND_MOVE_ACTION'],
   'Duck and Cover': ['DIVE_FOR_COVER_AFTER_AVOIDING_AREA_ATTACK'],
-  'Rapid Assault': ['FULL_ATTACK_AFTER_MOVEMENT'],
   'Whirlwind Attack': ['MULTI_TARGET_ATTACK_ACTION'],
   'Turn and Burn': ['WITHDRAW_THREATENED_SQUARES_EXTENSION'],
   'Impulsive Flight': ['WITHDRAW_MOVEMENT_BONUS'],
@@ -106,7 +105,7 @@ let unreadTypes = 0;
 for (const [name, lits] of Object.entries(UNREAD)) {
   for (const lit of lits) { unreadTypes += 1; assert.deepEqual(readers(lit), [], `${name}: nothing in scripts/ reads ${lit}`); }
 }
-assert.ok(unreadTypes >= 25, `at least 25 unread declaration types pinned (${unreadTypes})`);
+assert.ok(unreadTypes >= 24, `at least 24 unread declaration types pinned (${unreadTypes})`);
 // Declared types that ARE emitted by hooks but whose only "reader" is an exposure getter (no applying consumer):
 //   WITHDRAW_ACTION_RIDER / AIM_ACTION_VARIANT / AIM_ACTION_RIDER / DROID_SHIELD_RECHARGE_RIDER / SENSOR_LINK_ACTION -> droid-combat-runtime-patches getters.
 {
@@ -139,10 +138,11 @@ assert.ok(meta('Whirlwind Attack').combatActions[0].manualResolution);
 
 // ---- 4. DATA DEFECTS pinned (KNOWN_GAP; fix belongs to the pack/catalog owner, outside the writable scope) ----
 {
-  // Rapid Assault: certified text = spend a Force Point, EXACTLY two attacks, as a standard action. The shipped declaration says "full attack after
-  // movement" and the card says "one less attack than normal"; neither is in the certified text.
-  assert.equal(meta('Rapid Assault').actionRules[0].type, 'FULL_ATTACK_AFTER_MOVEMENT');
-  assert.match(meta('Rapid Assault').combatActions[0].notes, /one less attack than normal/);
+  // Rapid Assault (Wave 5 correction): certified text = spend a Force Point, EXACTLY two attacks, as a standard action. The former
+  // FULL_ATTACK_AFTER_MOVEMENT declaration and the "one less attack than normal" card text are removed; the manual card now states the certified rule.
+  assert.deepEqual(meta('Rapid Assault').actionRules, []);
+  assert.match(meta('Rapid Assault').combatActions[0].notes, /exactly two attacks as a standard action/);
+  assert.doesNotMatch(JSON.stringify(meta('Rapid Assault')), /FULL_ATTACK_AFTER_MOVEMENT|one less attack|after moving/i);
   assert.doesNotMatch(shapeOf('Rapid Assault').join(' '), /movement|one less attack/i);
   assert.match(shapeOf('Rapid Assault').join(' '), /exactly two attacks/);
   // Mounted Combat (Unknown Regions p.27): declaration = Ride vs attack roll to negate a hit; shipped description = DC 20 Ride check as a swift

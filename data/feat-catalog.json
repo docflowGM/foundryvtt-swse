@@ -16087,7 +16087,7 @@
             "type": "untyped",
             "enabled": false,
             "priority": 500,
-            "description": "Full attack after moving by spending a Force Point.",
+            "description": "Spend a Force Point to make exactly two attacks as a standard action (official optional rule).",
             "mechanicsMode": "metadata_only",
             "applicationScope": "non_static_context",
             "staticSheetPolicy": "exclude"
@@ -16098,19 +16098,14 @@
         "staticSheetPolicy": "exclude",
         "requiresRuntimeContext": true,
         "requiresSelectedChoice": false,
-        "conditionSummary": "Full attack after moving by spending a Force Point.",
+        "conditionSummary": "Spend a Force Point to make exactly two attacks as a standard action (official optional rule).",
         "predicateRequirements": [],
         "metadataPhase": "phase14-next-feat-implementation-batch",
         "metadataNotes": "Phase 14 continues description-guided feat implementation: Force-skill bonuses, attack rerolls, condition-track rules, weapon-family rules, and safe action/resource metadata.",
         "executionModel": "PASSIVE",
         "subType": "RULE",
         "implementationStatus": "action_metadata_phase14",
-        "actionRules": [
-          {
-            "type": "FULL_ATTACK_AFTER_MOVEMENT",
-            "cost": "forcePoint"
-          }
-        ],
+        "actionRules": [],
         "combatActions": [
           {
             "id": "rapid-assault-standard-full-attack",
@@ -16123,14 +16118,14 @@
             "relatedSkills": [
               {
                 "skill": "Attack Roll",
-                "when": "Resolve reduced Full Attack sequence manually"
+                "when": "Resolve exactly two attacks manually; normal two-weapon or Double Attack penalties apply"
               }
             ],
             "resources": [
               "Force Point"
             ],
-            "notes": "Spend a Force Point to make the attack as a Standard action when wielding two weapons or a Double Attack weapon, making one less attack than normal.",
-            "description": "Spend a Force Point to compress the qualifying multiple-attack action into a Standard action; resolve the exact attack sequence manually."
+            "notes": "While wielding two weapons, or a weapon with which you can use Double Attack, spend a Force Point to make exactly two attacks as a standard action. Normal penalties for two-weapon fighting or Double Attack still apply, and Rapid Assault never grants more than two attacks.",
+            "description": "Spend a Force Point to make exactly two attacks as a standard action; resolve the two attacks manually with the normal multiattack penalties."
           }
         ],
         "combatActionCardSource": "phase-t13-ability-combat-action-cards",

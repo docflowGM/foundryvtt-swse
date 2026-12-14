@@ -17,8 +17,8 @@
     "byClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 42,
-      "NEEDS_CORRECTION": 70,
-      "PARTIAL": 77,
+      "NEEDS_CORRECTION": 69,
+      "PARTIAL": 78,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 38
@@ -26,8 +26,8 @@
     "combatByClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 35,
-      "NEEDS_CORRECTION": 61,
-      "PARTIAL": 53,
+      "NEEDS_CORRECTION": 60,
+      "PARTIAL": 54,
       "BLOCKED": 26,
       "VERIFIED": 24,
       "ADVISORY": 27
@@ -14119,8 +14119,7 @@
       ],
       "domainBasis": [
         "tag:dual_wield",
-        "tag:sustained_damage",
-        "rule:FULL_ATTACK_AFTER_MOVEMENT"
+        "tag:sustained_damage"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -14146,7 +14145,6 @@
       ],
       "implementation": {
         "packCarriers": [
-          "actionRules",
           "combatActions",
           "combatActionCardSource",
           "combatActionCardNotes"
@@ -14155,11 +14153,11 @@
         "automationStatus": "PARTIAL_UNCONSUMED_DECLARATION"
       },
       "testEvidence": [],
-      "classification": "NEEDS_CORRECTION",
+      "classification": "PARTIAL",
       "review": {
         "reviewed": true,
         "family": "wave4",
-        "convergenceStatus": "DATA_MIGRATION_REQUIRED",
+        "convergenceStatus": "FOUNDRY_TEST_REQUIRED",
         "rulesCoverage": "BLOCKED",
         "verification": "UNVERIFIED"
       },
@@ -14170,7 +14168,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "see effect notes"
+      "nextAction": "live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module"
     },
     {
       "canonicalId": "12d064d086102ff0",

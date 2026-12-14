@@ -653,11 +653,11 @@
     "CERTIFIED_OFFLINE": 30,
     "CORRECTED_AND_TESTED": 7,
     "PARTIALLY_CERTIFIED": 58,
-    "DATA_MIGRATION_REQUIRED": 14,
+    "DATA_MIGRATION_REQUIRED": 13,
     "ENGINE_CONTRACT_GAP": 79,
     "RULES_DECISION_REQUIRED": 30,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
-    "FOUNDRY_TEST_REQUIRED": 14,
+    "FOUNDRY_TEST_REQUIRED": 15,
     "MANUAL_RESOLUTION": 45,
     "UNREVIEWED": 70
    },
@@ -665,11 +665,11 @@
     "CERTIFIED_OFFLINE": 42,
     "CORRECTED_AND_TESTED": 9,
     "PARTIALLY_CERTIFIED": 52,
-    "DATA_MIGRATION_REQUIRED": 23,
+    "DATA_MIGRATION_REQUIRED": 21,
     "ENGINE_CONTRACT_GAP": 111,
     "RULES_DECISION_REQUIRED": 37,
     "AUTOMATABLE_NOT_IMPLEMENTED": 6,
-    "FOUNDRY_TEST_REQUIRED": 20,
+    "FOUNDRY_TEST_REQUIRED": 21,
     "MANUAL_RESOLUTION": 71,
     "UNREVIEWED": 109
    },
@@ -686,7 +686,7 @@
     "AUTOMATED": 44,
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 65,
-    "UNRESOLVED": 257,
+    "UNRESOLVED": 256,
     "NOT_ASSESSED": 109
    },
    "manualEffectsFailingStandards": [
@@ -699,7 +699,7 @@
    ],
    "reviewedFeats": 284,
    "unreviewedFeats": 69,
-   "effects": 480,
+   "effects": 479,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -790,9 +790,9 @@
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 479,
-   "effectsWithUnreadFields": 238,
-   "featsWithUnreadFields": 202,
+   "effectsTotal": 478,
+   "effectsWithUnreadFields": 237,
+   "featsWithUnreadFields": 201,
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
@@ -38348,7 +38348,6 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "actionRules",
     "combatActions",
     "combatActionCardSource",
     "combatActionCardNotes"
@@ -38377,23 +38376,6 @@
    ],
    "semanticCertified": true,
    "effects": [
-    {
-     "effectId": "4be60753991eec43:actionRules:FULL_ATTACK_AFTER_MOVEMENT:-",
-     "carrier": "actionRules",
-     "type": "FULL_ATTACK_AFTER_MOVEMENT",
-     "id": null,
-     "source": "pack",
-     "contract": "actionRules carrier (owner = its literal consumers)",
-     "owners": [],
-     "consumerFunction": null,
-     "ownerHint": "combat action eligibility / reaction engine",
-     "fieldsDeclared": [
-      "cost"
-     ],
-     "fieldsUnreadByContract": [
-      "cost"
-     ]
-    },
     {
      "effectId": "4be60753991eec43:combatActions:carrier:rapid-assault-standard-full-attack",
      "carrier": "combatActions",
@@ -38453,7 +38435,7 @@
     "evidence": "no printed-text comparison or execution proof performed for this feat"
    },
    "convergence": {
-    "status": "DATA_MIGRATION_REQUIRED",
+    "status": "FOUNDRY_TEST_REQUIRED",
     "reviewed": true,
     "family": "wave4",
     "rulesCoverage": "BLOCKED",
@@ -38462,34 +38444,22 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
-      "key": "actionRules",
-      "status": "DATA_MIGRATION_REQUIRED",
-      "evidence": null,
-      "note": "FAQ optional rules. Wave 4 (F10): the declaration (FULL_ATTACK_AFTER_MOVEMENT) and card (\"one less attack\") contradict the certified text (spend a Force Point for exactly two attacks as a standard action); pack/catalog correction needed.",
-      "gaps": [],
-      "rules": [],
-      "resolution": {
-       "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
-      }
-     },
-     {
       "key": "combatActions",
-      "status": "DATA_MIGRATION_REQUIRED",
+      "status": "FOUNDRY_TEST_REQUIRED",
       "evidence": null,
-      "note": "Wave 4 (F10): same Rapid Assault declaration/text mismatch; pack/catalog correction needed.",
+      "note": "Wave 5: canonical production record corrected to the certified Saga Edition FAQ (official optional rule) E2 text: the FULL_ATTACK_AFTER_MOVEMENT declaration is removed and the manual Use / Note card now states exactly two attacks as a standard action for one Force Point with normal multiattack penalties. Execution remains manual (no executor; the card makes no automation claim). Remaining: the optional-rule action declaration still lives in the Unknown Regions normalization module (sourcebook-specific ownership, relocation is a later refactor); manual-resolution certification needs recorded owner authority.",
       "gaps": [],
       "rules": [],
       "resolution": {
        "category": "UNRESOLVED",
-       "blocker": "DATA_MIGRATION_REQUIRED"
+       "blocker": "FOUNDRY_TEST_REQUIRED"
       }
      }
     ],
     "gaps": [],
     "rulesQuestions": [],
     "foundryTestsRequired": [],
-    "nextAction": "see effect notes",
+    "nextAction": "live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module",
     "problems": []
    },
    "certification": {
@@ -38502,20 +38472,12 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "combat action eligibility / reaction engine",
      "combatActionCardNotes carrier (owner = its literal consumers)",
      "combatActionCardSource carrier (owner = its literal consumers)",
      "combatActions carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
-    "effectsWithUnreadFields": [
-     {
-      "effectId": "4be60753991eec43:actionRules:FULL_ATTACK_AFTER_MOVEMENT:-",
-      "unread": [
-       "cost"
-      ]
-     }
-    ],
+    "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "f10-combat-actions-effects.test.mjs",

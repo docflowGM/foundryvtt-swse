@@ -7,8 +7,8 @@ Classification is derived from the matrix's convergence review and rules coverag
 
 - Registry 353: 323 mandatory in scope (combat 257, skill 110, both 44); 30 in the deferred backlog (OUTSIDE_DOMAINS 15, OTHER_SYSTEM 8, INCIDENTAL 7).
 - Scope is validated against the printed benefit: `DIRECT` feats modify combat or skill mechanics; `INCIDENTAL` feats only use a combat or skill event as a trigger or procedure for a benefit owned by another system; `OTHER_SYSTEM` feats belong primarily to another system; `OUTSIDE_DOMAINS` feats show no combat or skill evidence. Only `DIRECT` feats are mandatory targets.
-- In scope by classification: VERIFIED 35, ADVISORY 38, PARTIAL 77, NEEDS_CORRECTION 70, MISSING 31, BLOCKED 30, PENDING_REVIEW 42.
-- Combat: VERIFIED 24, ADVISORY 27, PARTIAL 53, NEEDS_CORRECTION 61, MISSING 31, BLOCKED 26, PENDING_REVIEW 35.
+- In scope by classification: VERIFIED 35, ADVISORY 38, PARTIAL 78, NEEDS_CORRECTION 69, MISSING 31, BLOCKED 30, PENDING_REVIEW 42.
+- Combat: VERIFIED 24, ADVISORY 27, PARTIAL 54, NEEDS_CORRECTION 60, MISSING 31, BLOCKED 26, PENDING_REVIEW 35.
 - Skill: VERIFIED 12, ADVISORY 21, PARTIAL 29, NEEDS_CORRECTION 21, MISSING 5, BLOCKED 8, PENDING_REVIEW 14.
 - Complete (VERIFIED + ADVISORY): 73 of 323. Live Foundry validated: 0.
 - Without a certified rule shape (published behavior taken from the pack benefit text, uncertified): 21.
@@ -145,6 +145,7 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Powerful Rage | skill | PARTIAL | skill-rage | scripts/engine/species/rage-engine.js, hasPowerfulRage | feat-m1c-skill-family.test.mjs | - |
 | Prime Shot | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Primitive Warrior | combat | PARTIAL | weapon-rule | scripts/engine/combat/combat-option-resolver.js, scripts/governance/actor-engine/hp-recompute-hooks.js | feat-b3a-weapon-rules.test.mjs | - |
+| Rapid Assault | combat | PARTIAL | wave4 | scripts/apps/combat-action-browser.js, scripts/core/swse-data.js | - | - |
 | Riflemaster | combat | PARTIAL | weapon-rule | scripts/engine/feats/riflemaster-runtime-patches.js, scripts/engine/abilities/passive/rule-types.js | feat-b3a-weapon-rules.test.mjs | ECG-018, ECG-019 |
 | Separatist Military Training | combat | PARTIAL | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | feat-b2a-attack-options.test.mjs | ECG-018 |
 | Skill Challenge: Catastrophic Avoidance | skill | PARTIAL | skill-procedure | scripts/engine/skill-challenges/SkillChallengeConstants.js | - | - |
@@ -217,7 +218,6 @@ Classification is derived from the matrix's convergence review and rules coverag
 | Power Attack | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-001 |
 | Precise Shot | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-018 |
 | Quick Draw | combat | NEEDS_CORRECTION | action-speed | scripts/engine/combat/combined-feat-action-resolver.js | - | ECG-030 |
-| Rapid Assault | combat | NEEDS_CORRECTION | wave4 | scripts/apps/combat-action-browser.js, scripts/core/swse-data.js | - | - |
 | Rapid Shot | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/combat/rolls/attacks.js, scripts/engine/combat/combat-option-resolver.js | - | ECG-004 |
 | Rapid Strike | combat | NEEDS_CORRECTION | attack-option-extra-dice | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/features/combat-feature-classifier.js | - | ECG-004 |
 | Rebel Military Training | combat | NEEDS_CORRECTION | attack-option | scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js | - | ECG-016 |

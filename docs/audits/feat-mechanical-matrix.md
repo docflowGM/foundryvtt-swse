@@ -28,7 +28,7 @@ Complete (rules coverage): **74** of 353.
 | AUTOMATED | 44 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 65 |
-| UNRESOLVED | 257 |
+| UNRESOLVED | 256 |
 | NOT_ASSESSED | 109 |
 
 Manual effects held back by a missing standard: 6.
@@ -237,7 +237,7 @@ Manual effects held back by a missing standard: 6.
 | Quick Comeback | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | riderRules=UNRESOLVED |
 | Quick Draw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | actionRules=UNRESOLVED |
 | Rancor Crush | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | riderRules=UNRESOLVED |
-| Rapid Assault | BLOCKED | CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE | actionRules=UNRESOLVED; combatActions=UNRESOLVED |
+| Rapid Assault | BLOCKED | CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE | combatActions=UNRESOLVED |
 | Rapid Reaction | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | reactionRules=MANUAL_RESOLUTION |
 | Rapid Shot | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidShot=UNRESOLVED |
 | Rapid Strike | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidStrike=UNRESOLVED |
@@ -330,18 +330,18 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **284** of 353 (unreviewed 69); convergence effects: 480. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007, AUD-RQ-FEA-020, AUD-RQ-FEA-021, AUD-RQ-FEA-022, AUD-RQ-FEA-024.
+Reviewed feats: **284** of 353 (unreviewed 69); convergence effects: 479. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007, AUD-RQ-FEA-020, AUD-RQ-FEA-021, AUD-RQ-FEA-022, AUD-RQ-FEA-024.
 
 | Feat status | Feats |
 | --- | ---: |
 | CERTIFIED_OFFLINE | 30 |
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 58 |
-| DATA_MIGRATION_REQUIRED | 14 |
+| DATA_MIGRATION_REQUIRED | 13 |
 | ENGINE_CONTRACT_GAP | 79 |
 | RULES_DECISION_REQUIRED | 30 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
-| FOUNDRY_TEST_REQUIRED | 14 |
+| FOUNDRY_TEST_REQUIRED | 15 |
 | MANUAL_RESOLUTION | 45 |
 | UNREVIEWED | 70 |
 
@@ -350,11 +350,11 @@ Reviewed feats: **284** of 353 (unreviewed 69); convergence effects: 480. Open e
 | CERTIFIED_OFFLINE | 42 |
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
-| DATA_MIGRATION_REQUIRED | 23 |
+| DATA_MIGRATION_REQUIRED | 21 |
 | ENGINE_CONTRACT_GAP | 111 |
 | RULES_DECISION_REQUIRED | 37 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
-| FOUNDRY_TEST_REQUIRED | 20 |
+| FOUNDRY_TEST_REQUIRED | 21 |
 | MANUAL_RESOLUTION | 71 |
 | UNREVIEWED | 109 |
 
@@ -556,7 +556,7 @@ Reviewed feats: **284** of 353 (unreviewed 69); convergence effects: 480. Open e
 | Quick Comeback | RULES_DECISION_REQUIRED | species-feat | riderRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
 | Quick Draw | ENGINE_CONTRACT_GAP | action-speed | actionRules=ENGINE_CONTRACT_GAP | ECG-030 |  | WS1-A11: works offline (tests/quick-draw-shipped-record.test.mjs plus the coordinator tests); certification needs an action-speed contract type in the protected feat-contract validator (ECG-030, owner amendment). Live Foundry: add the feat to an actor, draw and holster in combat, confirm a swift action is spent. |
 | Rancor Crush | ENGINE_CONTRACT_GAP | grapple-rider | riderRules=ENGINE_CONTRACT_GAP | ECG-020 | AUD-RQ-FEA-021 | general workstream: ECG-020 convergence; live Foundry test. |
-| Rapid Assault | DATA_MIGRATION_REQUIRED | wave4 | actionRules=DATA_MIGRATION_REQUIRED; combatActions=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
+| Rapid Assault | FOUNDRY_TEST_REQUIRED | wave4 | combatActions=FOUNDRY_TEST_REQUIRED |  |  | live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module |
 | Rapid Reaction | MANUAL_RESOLUTION | combat-reaction-manual | reactionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Rapid Shot | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidShot=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
@@ -654,7 +654,7 @@ Reviewed feats: **284** of 353 (unreviewed 69); convergence effects: 480. Open e
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 479 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 302 are named by any test).
+Engine-contract evidence: 478 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 302 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
@@ -980,7 +980,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Quick Draw | Core 87 | Base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | actionRules | combat action eligibility / reaction engine | - | AttackOptionsFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Quick Skill | Knights of the Old Republic 34 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | skillUseRules | skillUseRules carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Rancor Crush | Legacy Era 36 | Strength 15, Crush, Pin, base attack bonus +1. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | riderRules | riderRules carrier (owner = its literal consumers) | steps | GrappleFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: riderRules (static scan; generic dispatch unproven) |
-| Rapid Assault | Saga Edition FAQ - Official Optional Rules  | Double Attack or Dual Weapon Mastery I, base attack bonus +6. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | actionRules, combatActions, combatActionCardSource, combatActionCardNotes | combat action eligibility / reaction engine; combatActionCardNotes carrier (owner = its literal consumers); combatActionCardSource carrier (owner = its literal consumers); combatActions carrier (owner = its literal consumers) | cost | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: combatActionCardSource, combatActionCardNotes (static scan; generic dispatch unproven) |
+| Rapid Assault | Saga Edition FAQ - Official Optional Rules  | Double Attack or Dual Weapon Mastery I, base attack bonus +6. | IMPLEMENT | PARTIAL_UNCONSUMED_DECLARATION | UNVERIFIED | combatActions, combatActionCardSource, combatActionCardNotes | combatActionCardNotes carrier (owner = its literal consumers); combatActionCardSource carrier (owner = its literal consumers); combatActions carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: combatActionCardSource, combatActionCardNotes (static scan; generic dispatch unproven) |
 | Rapid Reaction | Rebellion Era 29 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | reactionRules | reaction engine | oncePer | AttackOptionsFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Rapid Shot | Core 88 | Base attack bonus +1, proficient with weapon used. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Rapid Strike | Core 88 | Base attack bonus +1, proficient with weapon used. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |

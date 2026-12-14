@@ -4,18 +4,18 @@
   "note": "Derived view; the inputs remain the only sources of truth. Family labels are inferred planning groups; completion is never assigned here.",
   "totals": {
     "scopedFeats": 323,
-    "effects": 449,
+    "effects": 448,
     "byClassification": {
       "MISSING": 31,
       "PENDING_REVIEW": 42,
-      "NEEDS_CORRECTION": 70,
-      "PARTIAL": 77,
+      "NEEDS_CORRECTION": 69,
+      "PARTIAL": 78,
       "BLOCKED": 30,
       "VERIFIED": 35,
       "ADVISORY": 38
     },
     "byMode": {
-      "UNRESOLVED": 255,
+      "UNRESOLVED": 254,
       "AUTOMATED": 49,
       "MANUAL": 71,
       "AUTOMATED_PARTIAL": 26,
@@ -399,13 +399,13 @@
     "F10": {
       "label": "Combat actions, action economy, multi-attack",
       "feats": 40,
-      "effects": 48,
+      "effects": 47,
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 7,
-        "UNRESOLVED": 41
+        "UNRESOLVED": 40
       },
       "openGaps": [
         "ECG-014",
@@ -420,7 +420,7 @@
       "topCarriers": [
         [
           "actionRules",
-          24
+          23
         ],
         [
           "hook",
@@ -10160,7 +10160,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "1f594024b4757109",
@@ -10188,7 +10188,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "225c535ebc74e54a",
@@ -10216,7 +10216,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "2866d953b4b6245d",
@@ -10244,7 +10244,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "357807a5ceb77203",
@@ -10306,7 +10306,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "4330126d10dccd71",
@@ -10336,7 +10336,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/engine/combat/combat-roll-math.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "44705a692e2f01a6",
@@ -10366,7 +10366,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "44cce39d67c0979d",
@@ -10401,41 +10401,13 @@
       "feat": "Rapid Assault",
       "book": "Saga Edition FAQ - Official Optional Rules",
       "page": null,
-      "effectKey": "actionRules",
-      "carrier": "actionRules",
-      "ruleType": null,
-      "family": "F10",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "canonical data correction",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (scripts/apps/combat-action-browser.js, scripts/core/swse-data.js)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
-    },
-    {
-      "canonicalId": "4be60753991eec43",
-      "feat": "Rapid Assault",
-      "book": "Saga Edition FAQ - Official Optional Rules",
-      "page": null,
       "effectKey": "combatActions",
       "carrier": "combatActions",
       "ruleType": null,
       "family": "F10",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "NEEDS_CORRECTION",
-      "effectStatus": "DATA_MIGRATION_REQUIRED",
+      "featClassification": "PARTIAL",
+      "effectStatus": "FOUNDRY_TEST_REQUIRED",
       "executionMode": "UNRESOLVED",
       "consumers": [
         "scripts/apps/combat-action-browser.js",
@@ -10443,7 +10415,7 @@
         "scripts/engine/abilities/active/active-adapter.js"
       ],
       "consumerPresent": true,
-      "missing": "canonical data correction",
+      "missing": "live Foundry acceptance",
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -10542,7 +10514,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "6342effd242f0b61",
@@ -10598,7 +10570,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "6356fd5ea46b9c6c",
@@ -10716,7 +10688,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "80805c30ea6dd11e",
@@ -10772,7 +10744,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "84d8866a57381620",
@@ -10860,7 +10832,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "acb7efcc70769b9f",
@@ -10888,7 +10860,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "af5caa92d8fc0e3a",
@@ -10944,7 +10916,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "bb16070b5fdfccf4",
@@ -10972,7 +10944,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "c0bd186e6fb23619",
@@ -11000,7 +10972,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "c7c99a77ebee1c0c",
@@ -11116,7 +11088,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "cefb9edb540745d6",
@@ -11172,7 +11144,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "d7736c072de9b86c",
@@ -11200,7 +11172,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "e306ecce877537a9",
@@ -11258,7 +11230,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "e896798c6d194345",
@@ -11286,7 +11258,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "e95252c02d2ae129",
@@ -11314,7 +11286,7 @@
         "owner-engine behavior test (scripts/engine/feats/droid-combat-runtime-patches.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "ea684defcd3222ca",
@@ -11402,7 +11374,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 23
+      "featsSharingCapability": 22
     },
     {
       "canonicalId": "0365722a629eed1f",

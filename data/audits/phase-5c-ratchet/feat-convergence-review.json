@@ -4448,20 +4448,14 @@
       "name": "Rapid Assault",
       "family": "wave4",
       "effects": {
-        "actionRules": {
-          "status": "DATA_MIGRATION_REQUIRED",
-          "gaps": [],
-          "rules": [],
-          "note": "FAQ optional rules. Wave 4 (F10): the declaration (FULL_ATTACK_AFTER_MOVEMENT) and card (\"one less attack\") contradict the certified text (spend a Force Point for exactly two attacks as a standard action); pack/catalog correction needed."
-        },
         "combatActions": {
-          "status": "DATA_MIGRATION_REQUIRED",
+          "status": "FOUNDRY_TEST_REQUIRED",
           "gaps": [],
           "rules": [],
-          "note": "Wave 4 (F10): same Rapid Assault declaration/text mismatch; pack/catalog correction needed."
+          "note": "Wave 5: canonical production record corrected to the certified Saga Edition FAQ (official optional rule) E2 text: the FULL_ATTACK_AFTER_MOVEMENT declaration is removed and the manual Use / Note card now states exactly two attacks as a standard action for one Force Point with normal multiattack penalties. Execution remains manual (no executor; the card makes no automation claim). Remaining: the optional-rule action declaration still lives in the Unknown Regions normalization module (sourcebook-specific ownership, relocation is a later refactor); manual-resolution certification needs recorded owner authority."
         }
       },
-      "nextAction": "see effect notes"
+      "nextAction": "live Foundry test of the manual card; relocate the optional-rule declaration out of the Unknown Regions module"
     },
     "af5caa92d8fc0e3a": {
       "name": "Mounted Combat",
