@@ -20,16 +20,16 @@ Complete (rules coverage): **74** of 353.
 | COMPLETE_HYBRID | 5 |
 | COMPLETE_MANUAL | 38 |
 | PARTIAL | 66 |
-| BLOCKED | 127 |
-| NOT_ASSESSED | 86 |
+| BLOCKED | 143 |
+| NOT_ASSESSED | 70 |
 
 | Effect resolution | Effects |
 | --- | ---: |
 | AUTOMATED | 44 |
 | DECLARED_CONTEXT | 5 |
 | MANUAL_RESOLUTION | 65 |
-| UNRESOLVED | 236 |
-| NOT_ASSESSED | 130 |
+| UNRESOLVED | 257 |
+| NOT_ASSESSED | 109 |
 
 Manual effects held back by a missing standard: 6.
 
@@ -43,10 +43,13 @@ Manual effects held back by a missing standard: 6.
 | Feat | Rules coverage | Source status | Effects (resolution) |
 | --- | --- | --- | --- |
 | A Few Maneuvers | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | vehicleDefenseRules=UNRESOLVED; reactionRules=NOT_ASSESSED |
+| Acrobatic Ally | BLOCKED | none | actionRules=UNRESOLVED |
+| Acrobatic Dodge | BLOCKED | none | reactionRules=UNRESOLVED |
 | Acrobatic Strike | BLOCKED | CANONICAL_ERRATA_MATCHES_RULE | rules:RIDER_EFFECT:-=UNRESOLVED |
 | Advantageous Attack | BLOCKED | SUMMARY_ERROR_RUNTIME_MECHANICS_ERROR | manual:benefit=UNRESOLVED |
 | Advantageous Cover | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover=NOT_ASSESSED; actionRules=UNRESOLVED |
 | Aiming Accuracy | PARTIAL | DESCRIPTION_ERROR | rules:ATTACK_OPTION:aimingAccuracy=UNRESOLVED(accepted AUTOMATED); hook:AIM_ACTION_VARIANT:aimingAccuracyFullRoundAim=NOT_ASSESSED |
+| Ample Foraging | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillUseEffects=UNRESOLVED |
 | Angled Throw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:angledThrow=UNRESOLVED |
 | Anointed Hunter | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:anointedHunterThrownMove=UNRESOLVED(accepted DECLARED_CONTEXT) |
 | Aquatic Specialists | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=MANUAL_RESOLUTION |
@@ -78,9 +81,11 @@ Manual effects held back by a missing standard: 6.
 | Careful Shot | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:carefulShot=AUTOMATED |
 | Channel Rage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.will=UNRESOLVED; rules:RAGE_ALTERNATE_MODE:-=UNRESOLVED |
 | Charging Fire | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:chargingFire=UNRESOLVED |
+| Clawed Subspecies | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:NATURAL_WEAPON_UNLOCK:-=UNRESOLVED |
 | Cleave | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |
 | Collateral Damage | COMPLETE_MANUAL | CANONICAL_ERRATA_APPLIED | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |
 | Combat Reflexes | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |
+| Combat Trickery | BLOCKED | none | skillUseRules=UNRESOLVED |
 | Conditioning | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | skillRerolls=UNRESOLVED(accepted AUTOMATED) |
 | Controlled Rage | BLOCKED | SUMMARY_ERROR | rules:RAGE_ACTION_MODE:-=UNRESOLVED; hook:RAGE_ACTION_MODE:-=UNRESOLVED |
 | Cornered | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:cornered=UNRESOLVED(accepted AUTOMATED); hook:ATTACK_ADVISORY_OPTION:cornered=NOT_ASSESSED |
@@ -107,6 +112,7 @@ Manual effects held back by a missing standard: 6.
 | Double Attack | BLOCKED | PREREQUISITE_LINE_ERROR | combatActions=UNRESOLVED |
 | Dreadful Countenance | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE | skillRerolls=AUTOMATED; skillRerolls=AUTOMATED |
 | Dreadful Rage | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=UNRESOLVED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=UNRESOLVED |
+| Droid Focus | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED; riderRules=UNRESOLVED |
 | Droid Hunter | PARTIAL | PREREQUISITE_ERROR | rules:ATTACK_OPTION:droidHunterDamage=AUTOMATED; rules:ATTACK_OPTION:droidHunterIonDamage=AUTOMATED |
 | Droid Shield Mastery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:DROID_SHIELD_RECHARGE_RIDER:droidShieldMasteryFastRecharge=UNRESOLVED; actionRules=NOT_ASSESSED |
 | Droidcraft | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
@@ -141,7 +147,7 @@ Manual effects held back by a missing standard: 6.
 | Friends in Low Places | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | commerceRules=MANUAL_RESOLUTION |
 | Galactic Alliance Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=UNRESOLVED(accepted AUTOMATED) |
 | Gearhead | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=UNRESOLVED |
-| Grab Back | BLOCKED | none | grappleRules=NOT_ASSESSED; reactionRules=UNRESOLVED |
+| Grab Back | BLOCKED | none | grappleRules=UNRESOLVED; reactionRules=UNRESOLVED |
 | Grapple Resistance | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | grappleRules=UNRESOLVED |
 | Grazing Shot | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION |
 | Great Cleave | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:EXTRA_ATTACK_LIMIT_OVERRIDE:-=UNRESOLVED |
@@ -153,6 +159,7 @@ Manual effects held back by a missing standard: 6.
 | Hijkata Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:hijkataCounterattack=UNRESOLVED(accepted AUTOMATED) |
 | Hobbling Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:hobblingStrike=UNRESOLVED |
 | Hunter's Instincts | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillRerollOutcomeUpgrades=UNRESOLVED(accepted AUTOMATED) |
+| Hyperblazer | BLOCKED | none | skillUseRules=UNRESOLVED |
 | Imperceptible Liar | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die=AUTOMATED |
 | Impersonate | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Impetuous Move | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=UNRESOLVED |
@@ -164,10 +171,13 @@ Manual effects held back by a missing standard: 6.
 | Improved Disarm | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedDisarm=UNRESOLVED(accepted AUTOMATED) |
 | Improved Opportunistic Trickery | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedOpportunisticTrickery=UNRESOLVED |
 | Improved Rapid Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:improvedRapidStrike=UNRESOLVED |
+| Improved Sleight of Hand | BLOCKED | none | skillUseRules=UNRESOLVED |
+| Improvised Weapon Mastery | BLOCKED | none | grants=UNRESOLVED; ruleNotes=NOT_ASSESSED |
 | Increased Resistance | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | conditionalDefenseBonuses=UNRESOLVED; archived_triggeredDefenseRules=NOT_ASSESSED |
 | Indomitable Personality | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED; reactionRules=NOT_ASSESSED |
 | Informer | BLOCKED | SOURCE_INTERNAL_CONFLICT | skillUseSubstitutions=UNRESOLVED; skillUseRules=NOT_ASSESSED |
 | Instinctive Attack | BLOCKED | none | attackRerolls=UNRESOLVED |
+| Intimidator | BLOCKED | none | skillUseRules=UNRESOLVED |
 | Ion Shielding | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT=UNRESOLVED; resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP=AUTOMATED |
 | Justice Seeker | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:justiceSeeker=UNRESOLVED(accepted AUTOMATED) |
 | K'tara Training | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:ATTACK_OPTION:ktaraFlatFootedStrike=UNRESOLVED(accepted DECLARED_CONTEXT); rules:ATTACK_OPTION:ktaraMuteStrike=UNRESOLVED(accepted DECLARED_CONTEXT) |
@@ -194,6 +204,7 @@ Manual effects held back by a missing standard: 6.
 | Mind of Reason | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
 | Mobility | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | modifiers:defense.reflex=UNRESOLVED; hook:MOVEMENT_DEFENSE_ADVISORY:mobility=UNRESOLVED |
 | Momentum Strike | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:momentumStrike=UNRESOLVED |
+| Mounted Combat | BLOCKED | none | reactionRules=UNRESOLVED |
 | Mounted Defense | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | actionRules=MANUAL_RESOLUTION |
 | Mounted Regiment | COMPLETE_HYBRID | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=DECLARED_CONTEXT+manual remainder; teamworkRules=MANUAL_RESOLUTION |
 | Moving Target | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
@@ -218,7 +229,7 @@ Manual effects held back by a missing standard: 6.
 | Power Attack | BLOCKED | DESCRIPTION_PARTIAL_MISSING_SPECIAL | rules:ATTACK_OPTION:powerAttack=UNRESOLVED |
 | Power Blast | BLOCKED | SOURCE_INTERNAL_CONFLICT | rules:ATTACK_OPTION:powerBlast=UNRESOLVED |
 | Powerful Charge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:powerfulCharge=AUTOMATED |
-| Powerful Rage | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:ability.str=NOT_ASSESSED; rules:RAGE_STRENGTH_SKILL_BONUS:-=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
+| Powerful Rage | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | modifiers:ability.str=UNRESOLVED; rules:RAGE_STRENGTH_SKILL_BONUS:-=NOT_ASSESSED; skillCheckBonuses=UNRESOLVED(accepted AUTOMATED) |
 | Precise Shot | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:preciseShot=UNRESOLVED |
 | Predictive Defense | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | defenseAbilityRules=AUTOMATED |
 | Prime Shot | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:primeShot=UNRESOLVED(accepted AUTOMATED) |
@@ -226,6 +237,7 @@ Manual effects held back by a missing standard: 6.
 | Quick Comeback | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | riderRules=UNRESOLVED |
 | Quick Draw | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | actionRules=UNRESOLVED |
 | Rancor Crush | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | riderRules=UNRESOLVED |
+| Rapid Assault | BLOCKED | CANONICAL_TEXT_MATCHES_RULE_SUMMARY_NEEDS_MECHANICAL_REWRITE | actionRules=UNRESOLVED; combatActions=UNRESOLVED |
 | Rapid Reaction | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | reactionRules=MANUAL_RESOLUTION |
 | Rapid Shot | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidShot=UNRESOLVED |
 | Rapid Strike | BLOCKED | PREREQUISITE_LINE_AND_ERRATA_SPECIAL_REQUIRED | rules:ATTACK_OPTION:rapidStrike=UNRESOLVED |
@@ -247,6 +259,7 @@ Manual effects held back by a missing standard: 6.
 | Savage Attack | BLOCKED | PREREQUISITE_ERROR | manual:benefit=UNRESOLVED |
 | Scavenger | COMPLETE_MANUAL | CANONICAL_TEXT_MATCHES_RULE | skillUseRules=MANUAL_RESOLUTION |
 | Scion of Dorin | BLOCKED | SUMMARY_ERROR_AND_DESCRIPTION_INCOMPLETE | modifiers:defense.fortitude=UNRESOLVED |
+| Sensor Link | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | hook:SENSOR_LINK_ACTION:sensorLinkBroadcast=UNRESOLVED; actionRules=NOT_ASSESSED |
 | Separatist Military Training | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:separatistMilitaryTraining=UNRESOLVED(accepted AUTOMATED) |
 | Shake It Off | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=UNRESOLVED |
 | Sharp Senses | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=AUTOMATED |
@@ -284,6 +297,7 @@ Manual effects held back by a missing standard: 6.
 | Tireless Squad | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
 | Tool Frenzy | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:toolFrenzy=UNRESOLVED(accepted DECLARED_CONTEXT); hook:SPECIAL_UNARMED_ATTACK_ACTION:toolFrenzyAppendageAttack=UNRESOLVED |
 | Toughness | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.hitPoints:MAX_BONUS_PER_LEVEL=AUTOMATED |
+| Trample | BLOCKED | none | actionRules=UNRESOLVED |
 | Trench Warrior | PARTIAL | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_OPTION:trenchWarrior=UNRESOLVED(accepted AUTOMATED) |
 | Trip | BLOCKED | CANONICAL_BASE_TEXT_PRESENT_SPECIAL_REQUIRED | rules:GRAPPLE_RIDER:-=UNRESOLVED |
 | Triple Attack | BLOCKED | PREREQUISITE_LINE_ERROR | combatActions=UNRESOLVED |
@@ -295,9 +309,11 @@ Manual effects held back by a missing standard: 6.
 | Unstoppable Force | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Unwavering Focus | COMPLETE_MANUAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | archived_reactionRules=MANUAL_RESOLUTION |
 | Unwavering Resolve | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
+| Vehicular Combat | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:REACTION:-=UNRESOLVED; rules:PROFICIENCY_GRANT:-=UNRESOLVED |
 | Vehicular Surge | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=UNRESOLVED |
 | Veteran Spacer | COMPLETE_AUTO | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | skillCheckBonuses=AUTOMATED |
 | Vitality Surge | COMPLETE_AUTO | CANONICAL_TEXT_MATCHES_RULE | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=AUTOMATED |
+| Warrior Heritage | BLOCKED | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | modifiers:defense.will=UNRESOLVED |
 | Wary Defender | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | conditionalDefenseBonuses=UNRESOLVED |
 | Wary Sentries | PARTIAL | DESCRIPTION_INCOMPLETE_SUMMARY_ONLY | rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus=UNRESOLVED(accepted DECLARED_CONTEXT); teamworkRules=UNRESOLVED |
 | Weapon Finesse | BLOCKED | CANONICAL_TEXT_MATCHES_RULE | rules:ATTACK_ABILITY_SUBSTITUTION:-=UNRESOLVED |
@@ -314,41 +330,44 @@ Manual effects held back by a missing standard: 6.
 
 Derived per effect: certified effects come only from the Layer B registry (`data/audits/phase-5c-ratchet/executable-feat-declarations.json`); blockers, corrections and Foundry requirements from `data/audits/phase-5c-ratchet/feat-convergence-review.json`. A feat status is derived from its effects. Offline certification never implies live Foundry acceptance.
 
-Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007, AUD-RQ-FEA-020, AUD-RQ-FEA-021, AUD-RQ-FEA-022, AUD-RQ-FEA-024.
+Reviewed feats: **284** of 353 (unreviewed 69); convergence effects: 480. Open engine-contract gaps: ECG-001, ECG-002, ECG-003, ECG-004, ECG-005, ECG-006, ECG-007, ECG-010, ECG-011, ECG-014, ECG-015, ECG-016, ECG-017, ECG-018, ECG-019, ECG-020, ECG-021, ECG-022, ECG-025, ECG-026, ECG-029, ECG-030, ECG-031, ECG-032, ECG-033, ECG-034. Open rules questions: AUD-RQ-FEA-004, AUD-RQ-FEA-010, AUD-RQ-FEA-011, AUD-RQ-FEA-012, AUD-RQ-FEA-013, AUD-RQ-FEA-014, AUD-RQ-FEA-015, AUD-RQ-FEA-016, AUD-RQ-SKL-005, AUD-RQ-SKL-007; resolved questions still cited by review entries: AUD-RQ-FEA-003, AUD-RQ-FEA-006, AUD-RQ-FEA-007, AUD-RQ-FEA-020, AUD-RQ-FEA-021, AUD-RQ-FEA-022, AUD-RQ-FEA-024.
 
 | Feat status | Feats |
 | --- | ---: |
 | CERTIFIED_OFFLINE | 30 |
 | CORRECTED_AND_TESTED | 7 |
 | PARTIALLY_CERTIFIED | 58 |
-| DATA_MIGRATION_REQUIRED | 4 |
-| ENGINE_CONTRACT_GAP | 74 |
+| DATA_MIGRATION_REQUIRED | 14 |
+| ENGINE_CONTRACT_GAP | 79 |
 | RULES_DECISION_REQUIRED | 30 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
-| FOUNDRY_TEST_REQUIRED | 13 |
+| FOUNDRY_TEST_REQUIRED | 14 |
 | MANUAL_RESOLUTION | 45 |
-| UNREVIEWED | 86 |
+| UNREVIEWED | 70 |
 
 | Effect status | Effects |
 | --- | ---: |
 | CERTIFIED_OFFLINE | 42 |
 | CORRECTED_AND_TESTED | 9 |
 | PARTIALLY_CERTIFIED | 52 |
-| DATA_MIGRATION_REQUIRED | 11 |
-| ENGINE_CONTRACT_GAP | 105 |
+| DATA_MIGRATION_REQUIRED | 23 |
+| ENGINE_CONTRACT_GAP | 111 |
 | RULES_DECISION_REQUIRED | 37 |
 | AUTOMATABLE_NOT_IMPLEMENTED | 6 |
-| FOUNDRY_TEST_REQUIRED | 17 |
+| FOUNDRY_TEST_REQUIRED | 20 |
 | MANUAL_RESOLUTION | 71 |
-| UNREVIEWED | 130 |
+| UNREVIEWED | 109 |
 
 | Feat | Convergence | Family | Effects (status) | Gaps | Rules | Next action |
 | --- | --- | --- | --- | --- | --- | --- |
 | A Few Maneuvers | ENGINE_CONTRACT_GAP | vehicle-defense | vehicleDefenseRules=ENGINE_CONTRACT_GAP; reactionRules=UNREVIEWED |  |  | pilot-sourced vehicle defense carrier (EXT-2) |
+| Acrobatic Ally | DATA_MIGRATION_REQUIRED | wave4 | actionRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
+| Acrobatic Dodge | DATA_MIGRATION_REQUIRED | wave4 | reactionRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Acrobatic Strike | AUTOMATABLE_NOT_IMPLEMENTED | rider-effect | rules:RIDER_EFFECT:-=AUTOMATABLE_NOT_IMPLEMENTED |  |  | Migrate to a declared attack option once ECG-018 part A lands. |
 | Advantageous Attack | ENGINE_CONTRACT_GAP | attack-option | manual:benefit=ENGINE_CONTRACT_GAP | ECG-007 |  | General workstream: implement approved ECG-007; then feat workstream re-declares Advantageous Attack and moves the spec into the rolling suite. |
 | Advantageous Cover | FOUNDRY_TEST_REQUIRED | conditional-defense | hook:AREA_ATTACK_COVER_DAMAGE_NEGATION:advantageousCover=UNREVIEWED; actionRules=FOUNDRY_TEST_REQUIRED |  |  | live Foundry test: area attack against cover (declared) |
 | Aiming Accuracy | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:aimingAccuracy=CERTIFIED_OFFLINE; hook:AIM_ACTION_VARIANT:aimingAccuracyFullRoundAim=UNREVIEWED | ECG-018 |  | action batch: AIM_ACTION_VARIANT hook (full-round Aim action variant) |
+| Ample Foraging | DATA_MIGRATION_REQUIRED | wave4 | skillUseEffects=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Angled Throw | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:angledThrow=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Anointed Hunter | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:anointedHunterThrownMove=PARTIALLY_CERTIFIED | ECG-018 |  | ECG-018 parts A and C. FOUNDRY_TEST after part A. |
 | Aquatic Specialists | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:aquatic-specialists-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | Movement clause certified MANUAL_RESOLUTION (owner 2026-12-11). Remaining: live Foundry ally-count prompt in a roll; legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). |
@@ -380,9 +399,11 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Careful Shot | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:carefulShot=CERTIFIED_OFFLINE |  |  |  |
 | Channel Rage | ENGINE_CONTRACT_GAP | skill-rage | modifiers:defense.will=ENGINE_CONTRACT_GAP; rules:RAGE_ALTERNATE_MODE:-=DATA_MIGRATION_REQUIRED | ECG-025 |  | WS1-A8: runtime verified offline (tests/channel-rage-will-defense.test.mjs: +5 Will once, feat-gated activation, Rage-use spend, encounter-end expiry). Certification blocked on the ECG-025 conditional-defense validator contract (modifier) and retiring the inert RAGE_ALTERNATE_MODE rule (DATA_MIGRATION_REQUIRED). Foundry: confirm +5 Will Defense on the sheet while channeling. |
 | Charging Fire | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:chargingFire=ENGINE_CONTRACT_GAP | ECG-016 |  | ECG-016 part A (single owner for the Charge Reflex penalty). FOUNDRY_TEST: ranged attack with Charge checked shows no +2. |
+| Clawed Subspecies | ENGINE_CONTRACT_GAP | wave4 | rules:NATURAL_WEAPON_UNLOCK:-=ENGINE_CONTRACT_GAP |  |  | see effect notes |
 | Cleave | MANUAL_RESOLUTION | rider-effect | rules:EXTRA_ATTACK:-=MANUAL_RESOLUTION; synergyNotes=MANUAL_RESOLUTION |  |  | none (manual). |
 | Collateral Damage | MANUAL_RESOLUTION | rider-effect | rules:RIDER_EFFECT:-=MANUAL_RESOLUTION |  |  | none (manual). |
 | Combat Reflexes | MANUAL_RESOLUTION | reaction-rule | hook:ATTACK_OF_OPPORTUNITY_CAPACITY_OVERRIDE:-=MANUAL_RESOLUTION; reactionRules=MANUAL_RESOLUTION |  |  | Accepted MANUAL_RESOLUTION (HP-Q3 confirmed). Cleanup: retire the unread pack carrier in a canonical migration. |
+| Combat Trickery | DATA_MIGRATION_REQUIRED | wave4 | skillUseRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Conditioning | PARTIALLY_CERTIFIED | skill-reroll | skillRerolls=PARTIALLY_CERTIFIED |  |  | second clause (once per encounter, Strength modifier to Fortitude Defense as a Reaction): shared conditional-defense integration, ECG-025 part A (protected defense files; owner amendment). |
 | Controlled Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ACTION_MODE:-=RULES_DECISION_REQUIRED; hook:RAGE_ACTION_MODE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-004 | owner: AUD-RQ-FEA-004 |
 | Cornered | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:cornered=CERTIFIED_OFFLINE; hook:ATTACK_ADVISORY_OPTION:cornered=UNREVIEWED | ECG-018 |  |  |
@@ -409,7 +430,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Double Attack | ENGINE_CONTRACT_GAP | multi-attack-package | combatActions=ENGINE_CONTRACT_GAP | ECG-031 |  | WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack. |
 | Dreadful Countenance | CERTIFIED_OFFLINE | skill | skillRerolls=CERTIFIED_OFFLINE; skillRerolls=CERTIFIED_OFFLINE |  |  |  |
 | Dreadful Rage | RULES_DECISION_REQUIRED | resource-rage | rules:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED; hook:RAGE_ATTACK_DAMAGE_BONUS_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 (hook value 5 source verification); duplicate rule is harmless (engine takes max) |
-| Droid Focus | UNREVIEWED | droid-combat | hook:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree=UNREVIEWED; skillCheckBonuses=UNREVIEWED; riderRules=UNREVIEWED |  |  | droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there |
+| Droid Focus | ENGINE_CONTRACT_GAP | droid-combat | hook:DROID_FOCUS_CONTEXT_BONUS:droidFocusSelectedDegree=UNREVIEWED; skillCheckBonuses=FOUNDRY_TEST_REQUIRED; riderRules=ENGINE_CONTRACT_GAP |  |  | droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there |
 | Droid Hunter | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:droidHunterDamage=CERTIFIED_OFFLINE; rules:ATTACK_OPTION:droidHunterIonDamage=CERTIFIED_OFFLINE |  |  |  |
 | Droid Shield Mastery | ENGINE_CONTRACT_GAP | droid-combat | hook:DROID_SHIELD_RECHARGE_RIDER:droidShieldMasteryFastRecharge=ENGINE_CONTRACT_GAP; actionRules=UNREVIEWED |  |  | swift-action tracking (EXT-4); executor for shieldRecharge |
 | Droidcraft | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (Repair Droid takes 10 minutes instead of 1 hour.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
@@ -444,7 +465,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Friends in Low Places | MANUAL_RESOLUTION | commerce | commerceRules=MANUAL_RESOLUTION |  |  | none (manual). |
 | Galactic Alliance Military Training | PARTIALLY_CERTIFIED | resource-damage | resourceRules.damage:PREVENT_FIRST_THRESHOLD_EXCEEDANCE_PER_ENCOUNTER=PARTIALLY_CERTIFIED | ECG-022 |  | ECG-022 part A (general workstream). |
 | Gearhead | ENGINE_CONTRACT_GAP | skill-use | skillUseRules=ENGINE_CONTRACT_GAP |  |  | Skill Engine reader for ACCELERATE_SKILL_ACTION |
-| Grab Back | ENGINE_CONTRACT_GAP | grapple-rider | grappleRules=UNREVIEWED; reactionRules=ENGINE_CONTRACT_GAP | ECG-020 |  | trigger detection call site; ECG-020 grapple authority |
+| Grab Back | ENGINE_CONTRACT_GAP | grapple-rider | grappleRules=DATA_MIGRATION_REQUIRED; reactionRules=ENGINE_CONTRACT_GAP | ECG-020 |  | trigger detection call site; ECG-020 grapple authority |
 | Grapple Resistance | ENGINE_CONTRACT_GAP | grapple-rider | grappleRules=ENGINE_CONTRACT_GAP | ECG-020 | AUD-RQ-FEA-020 | protected grappling-system amendment (Phase 5C), AUD-RQ-FEA-020 |
 | Grazing Shot | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:grazingShot=MANUAL_RESOLUTION | ECG-014 |  | MANUAL_RESOLUTION (HP-D2). FOUNDRY_TEST: split damage applied through the damage card. |
 | Great Cleave | RULES_DECISION_REQUIRED | extra-attack | rules:EXTRA_ATTACK_LIMIT_OVERRIDE:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
@@ -456,6 +477,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Hijkata Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:hijkataCounterattack=PARTIALLY_CERTIFIED |  |  | once-per-encounter attack-penalty rider is a manual target effect (batch 2b) |
 | Hobbling Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:hobblingStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Hunter's Instincts | PARTIALLY_CERTIFIED | skill-reroll | skillRerollOutcomeUpgrades=PARTIALLY_CERTIFIED |  |  | upgrade rerolls offered by non-feat systems (talents, Force powers, equipment, Initiative path) |
+| Hyperblazer | DATA_MIGRATION_REQUIRED | wave4 | skillUseRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Imperceptible Liar | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:imperceptible-liar-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Impersonate | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A5: the certified canonicalRulesShape (Use Deception to alter your features to a specific person and change your voice to match; impersonating a specific person is always a Moderate Deception.) is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm no 'applied' claim is shown. |
 | Impetuous Move | ENGINE_CONTRACT_GAP | resource-second-wind | resourceRules.secondWind:HALF_HEALING_FOR_MOVEMENT=ENGINE_CONTRACT_GAP | ECG-021 |  | ECG-021 part A (selection input; UI refactor or general workstream). |
@@ -467,11 +489,14 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Improved Disarm | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:improvedDisarm=PARTIALLY_CERTIFIED |  |  | "no free attack on a failed Disarm" (suppresses.failedDisarmCounterattack) has no consumer |
 | Improved Opportunistic Trickery | MANUAL_RESOLUTION | attack-option | rules:ATTACK_OPTION:improvedOpportunisticTrickery=MANUAL_RESOLUTION | ECG-014 |  | Accepted MANUAL_RESOLUTION (HP-D1); ECG-014 part F presentation. |
 | Improved Rapid Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:improvedRapidStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Improved Sleight of Hand | DATA_MIGRATION_REQUIRED | wave4 | skillUseRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
+| Improvised Weapon Mastery | ENGINE_CONTRACT_GAP | wave4 | grants=ENGINE_CONTRACT_GAP; ruleNotes=UNREVIEWED |  |  | see effect notes |
 | Increased Resistance | FOUNDRY_TEST_REQUIRED | conditional-defense | conditionalDefenseBonuses=FOUNDRY_TEST_REQUIRED; archived_triggeredDefenseRules=UNREVIEWED |  |  | declaring UI for the failed-check context; live Foundry test |
 | Indomitable Personality | FOUNDRY_TEST_REQUIRED | conditional-defense | conditionalDefenseBonuses=FOUNDRY_TEST_REQUIRED; reactionRules=UNREVIEWED |  |  | declaring UI; trigger window is not printed; live test |
 | Informer | ENGINE_CONTRACT_GAP | skill-substitution | skillUseSubstitutions=ENGINE_CONTRACT_GAP; skillUseRules=UNREVIEWED |  |  | Skill Engine readers for CONSIDERED_TRAINED-on-substitution, REROLL_SUBSTITUTION and TIME_REDUCTION; owner ruling on prerequisites |
 | Instinctive Attack | ENGINE_CONTRACT_GAP | attack-reroll | attackRerolls=ENGINE_CONTRACT_GAP | ECG-032 |  | owner: protected-contract amendment for ECG-032 (attack-time Force Point reroll). Confirmed by code reading, not yet by a failing spec: the reroll button spends a separate Force Point, applies no Force Point die to the better result, and checks neither weapon proficiency nor droid status. Live Foundry: attack with a Force Point and compare the card with the printed rule. |
 | Instinctive Perception | UNREVIEWED | skill-reroll | resourceRules.forcePoints:TEMPORARY_FORCE_POINT_ON_REROLL_LOWER=UNREVIEWED |  |  | B1 removed the free Perception reroll it wrongly granted; the temporary Force Point rider (resourceRules.forcePoints) has no consumer — review in the resource batch |
+| Intimidator | DATA_MIGRATION_REQUIRED | wave4 | skillUseRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Ion Shielding | PARTIALLY_CERTIFIED | resource-damage | hook:ION_DAMAGE_THRESHOLD_RIDER:ionShieldingReduceIonCT=DATA_MIGRATION_REQUIRED; resourceRules.damage:CAP_ION_DAMAGE_CT_TO_1_STEP=CERTIFIED_OFFLINE |  |  | Owner policy on unread duplicates; cleanup migration. |
 | Justice Seeker | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:justiceSeeker=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | K'tara Training | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:ktaraFlatFootedStrike=PARTIALLY_CERTIFIED; rules:ATTACK_OPTION:ktaraMuteStrike=PARTIALLY_CERTIFIED | ECG-014 |  | Owner source verification (Galaxy at War p.27); ECG-014 for the mute condition. K'tara Expertise is undeclared. |
@@ -498,6 +523,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Mind of Reason | CERTIFIED_OFFLINE | skill | skillCheckBonuses=CERTIFIED_OFFLINE |  |  |  |
 | Mobility | ENGINE_CONTRACT_GAP | conditional-defense | modifiers:defense.reflex=ENGINE_CONTRACT_GAP; hook:MOVEMENT_DEFENSE_ADVISORY:mobility=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part C. |
 | Momentum Strike | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:momentumStrike=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
+| Mounted Combat | DATA_MIGRATION_REQUIRED | wave4 | reactionRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Mounted Defense | MANUAL_RESOLUTION | combat-reaction-manual | actionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Mounted Regiment | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:mounted-regiment-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=MANUAL_RESOLUTION |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (owner hybrid policy). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Moving Target | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
@@ -522,7 +548,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Power Attack | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:powerAttack=ENGINE_CONTRACT_GAP | ECG-001 |  | general workstream: ECG-001 |
 | Power Blast | RULES_DECISION_REQUIRED | attack-option | rules:ATTACK_OPTION:powerBlast=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
 | Powerful Charge | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:powerfulCharge=CERTIFIED_OFFLINE |  |  |  |
-| Powerful Rage | PARTIALLY_CERTIFIED | skill-rage | modifiers:ability.str=UNREVIEWED; rules:RAGE_STRENGTH_SKILL_BONUS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4. |
+| Powerful Rage | PARTIALLY_CERTIFIED | skill-rage | modifiers:ability.str=FOUNDRY_TEST_REQUIRED; rules:RAGE_STRENGTH_SKILL_BONUS:-=UNREVIEWED; skillCheckBonuses=PARTIALLY_CERTIFIED |  |  | WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4. |
 | Precise Shot | ENGINE_CONTRACT_GAP | attack-option | rules:ATTACK_OPTION:preciseShot=ENGINE_CONTRACT_GAP | ECG-018 |  | ECG-018 parts A and B (convergence). |
 | Predictive Defense | CERTIFIED_OFFLINE | defense-best-ability | defenseAbilityRules=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
 | Prime Shot | CORRECTED_AND_TESTED | attack-option | rules:ATTACK_OPTION:primeShot=CORRECTED_AND_TESTED | ECG-018 |  |  |
@@ -530,6 +556,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Quick Comeback | RULES_DECISION_REQUIRED | species-feat | riderRules=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-013 | owner: supply/verify printed Benefit (AUD-RQ-FEA-013). |
 | Quick Draw | ENGINE_CONTRACT_GAP | action-speed | actionRules=ENGINE_CONTRACT_GAP | ECG-030 |  | WS1-A11: works offline (tests/quick-draw-shipped-record.test.mjs plus the coordinator tests); certification needs an action-speed contract type in the protected feat-contract validator (ECG-030, owner amendment). Live Foundry: add the feat to an actor, draw and holster in combat, confirm a swift action is spent. |
 | Rancor Crush | ENGINE_CONTRACT_GAP | grapple-rider | riderRules=ENGINE_CONTRACT_GAP | ECG-020 | AUD-RQ-FEA-021 | general workstream: ECG-020 convergence; live Foundry test. |
+| Rapid Assault | DATA_MIGRATION_REQUIRED | wave4 | actionRules=DATA_MIGRATION_REQUIRED; combatActions=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Rapid Reaction | MANUAL_RESOLUTION | combat-reaction-manual | reactionRules=MANUAL_RESOLUTION |  |  | WS1-A14: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Rapid Shot | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidShot=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
 | Rapid Strike | ENGINE_CONTRACT_GAP | attack-option-extra-dice | rules:ATTACK_OPTION:rapidStrike=ENGINE_CONTRACT_GAP | ECG-004 |  | general workstream: ECG-004 |
@@ -551,6 +578,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Savage Attack | ENGINE_CONTRACT_GAP | attack-rider | manual:benefit=ENGINE_CONTRACT_GAP |  |  | Full Attack context (first hit, same target, chosen weapon) |
 | Scavenger | MANUAL_RESOLUTION | skill-use | skillUseRules=MANUAL_RESOLUTION |  |  | WS1-A4: the published rule (1 hour scavenging: Perception check x 30 credits of raw materials, applied only toward one object being built, one scavenge per object.) is resolved at the table with the printed procedure (Skill Use manual resolution, owner policy 2026-12-05/12-07). Live Foundry: confirm the Skill tab shows the feat with no 'applied' claim. |
 | Scion of Dorin | ENGINE_CONTRACT_GAP | conditional-defense-state | modifiers:defense.fortitude=ENGINE_CONTRACT_GAP | ECG-003 |  | general workstream: ECG-003 |
+| Sensor Link | ENGINE_CONTRACT_GAP | wave4 | hook:SENSOR_LINK_ACTION:sensorLinkBroadcast=ENGINE_CONTRACT_GAP; actionRules=UNREVIEWED |  |  | see effect notes |
 | Separatist Military Training | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:separatistMilitaryTraining=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | Shake It Off | RULES_DECISION_REQUIRED | condition-track-actions | resourceRules.conditionTrack:SWIFT_ACTION_CONDITION_RECOVERY=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-015 | owner: AUD-RQ-FEA-015 (persistent-condition prohibition and two-round spend); the two-swift cost and +1 step are implemented and tested offline (tests/shake-it-off-condition-recovery.test.mjs). Certification would also need a condition-track contract type in the protected feat-contract validator. Live Foundry: confirm two swift actions are spent in combat. |
 | Sharp Senses | CERTIFIED_OFFLINE | skill-force-point-die | rules:SKILL_FORCE_POINT_DIE_UPGRADE:sharp-senses-force-point-die=CERTIFIED_OFFLINE |  |  | AMEND-01 (A1/A2, 2026-12-10): certified through the new validator contract (executable-feat-declarations.json); runtime unchanged and tested offline (tests/skill-force-point-die-upgrade.test.mjs / tests/defense-best-ability-feats.test.mjs). Live Foundry: confirm the Force Point die / defense on the sheet. |
@@ -588,6 +616,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Tireless Squad | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:tireless-squad-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=ENGINE_CONTRACT_GAP | ECG-011 |  | ECG-008 landed (2026-12-09). ECG-011 (secondary clause) is a Skill Engine requirement. MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Tool Frenzy | PARTIALLY_CERTIFIED | attack-option | rules:ATTACK_OPTION:toolFrenzy=PARTIALLY_CERTIFIED; hook:SPECIAL_UNARMED_ATTACK_ACTION:toolFrenzyAppendageAttack=ENGINE_CONTRACT_GAP | ECG-014, ECG-016 |  | ECG-016 part A. |
 | Toughness | CORRECTED_AND_TESTED | resource-hit-points | resourceRules.hitPoints:MAX_BONUS_PER_LEVEL=CORRECTED_AND_TESTED |  |  |  |
+| Trample | DATA_MIGRATION_REQUIRED | wave4 | actionRules=DATA_MIGRATION_REQUIRED |  |  | see effect notes |
 | Trench Warrior | CERTIFIED_OFFLINE | attack-option | rules:ATTACK_OPTION:trenchWarrior=CERTIFIED_OFFLINE | ECG-018 |  |  |
 | Trip | ENGINE_CONTRACT_GAP | grapple-rider | rules:GRAPPLE_RIDER:-=ENGINE_CONTRACT_GAP | ECG-020 |  | ECG-020 part A (protected grapple authority). |
 | Triple Attack | ENGINE_CONTRACT_GAP | multi-attack-package | combatActions=ENGINE_CONTRACT_GAP | ECG-031 |  | WS1-A12: the planner (scripts/combat/multi-attack.js buildFullAttackSequence) runs the shipped record correctly offline (tests/double-triple-attack-shipped-records.test.mjs plus tests/multiattack-single-sequence-authority.test.mjs, owner ruling F-CMB-007). Certification needs a multi-attack contract type in the protected feat-contract validator (ECG-031, owner amendment). The pack card note is stale and the prerequisite line omits proficiency with the chosen weapon (data corrections, not done). Live Foundry: choose a weapon group and run a Double/Triple Full Attack. |
@@ -599,9 +628,11 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Unstoppable Force | FOUNDRY_TEST_REQUIRED | conditional-defense | conditionalDefenseBonuses=FOUNDRY_TEST_REQUIRED |  |  | owner: Layer B contract for conditional Force defense bonuses, then live Foundry test. |
 | Unwavering Focus | MANUAL_RESOLUTION | species-feat-manual | archived_reactionRules=MANUAL_RESOLUTION |  |  | WS1-A13: the published rule is resolved at the table with the printed procedure (owner policy 2026-12-05/12-07). Live Foundry: confirm the feat shows its printed text with no 'applied' claim. |
 | Unwavering Resolve | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part B. |
+| Vehicular Combat | ENGINE_CONTRACT_GAP | wave4 | rules:REACTION:-=ENGINE_CONTRACT_GAP; rules:PROFICIENCY_GRANT:-=ENGINE_CONTRACT_GAP |  |  | see effect notes |
 | Vehicular Surge | ENGINE_CONTRACT_GAP | bonus-hit-points | resourceRules.phase10Special:VEHICLE_BONUS_HP_WHEN_BLOODIED=ENGINE_CONTRACT_GAP | ECG-033 |  | WS1-A15: bonus-HP grant executor and carrier are unresolved (ECG-033). |
 | Veteran Spacer | CORRECTED_AND_TESTED | skill | skillCheckBonuses=CORRECTED_AND_TESTED |  |  |  |
 | Vitality Surge | CERTIFIED_OFFLINE | resource-second-wind | resourceRules.secondWind:ALLOW_ABOVE_HALF_HP=CERTIFIED_OFFLINE |  |  | FOUNDRY_TEST |
+| Warrior Heritage | FOUNDRY_TEST_REQUIRED | wave4 | modifiers:defense.will=FOUNDRY_TEST_REQUIRED |  |  | see effect notes |
 | Wary Defender | ENGINE_CONTRACT_GAP | conditional-defense | conditionalDefenseBonuses=ENGINE_CONTRACT_GAP | ECG-025 |  | general workstream: ECG-025 part A (shared with ECG-016 part A). |
 | Wary Sentries | PARTIALLY_CERTIFIED | skill-team | rules:TEAM_FEAT_SKILL_BONUS:wary-sentries-team-skill-bonus=PARTIALLY_CERTIFIED; teamworkRules=FOUNDRY_TEST_REQUIRED |  |  | ECG-008 landed (2026-12-09). secondary clause MANUAL_RESOLUTION (a declared threatened/rushed input is an optional Skill Engine enhancement, R-6). MIGRATION: legacy embedded copies keep static +3 until refreshed (tests/feat-team-legacy-lifecycle.test.mjs). FOUNDRY_TEST: ally-count prompt in a live roll. Ally count player-declared (DECLARED_CONTEXT, accepted). |
 | Weapon Finesse | RULES_DECISION_REQUIRED | attack-ability-substitution | rules:ATTACK_ABILITY_SUBSTITUTION:-=RULES_DECISION_REQUIRED |  | AUD-RQ-FEA-003 | owner: AUD-RQ-FEA-003 residual decision |
@@ -623,7 +654,7 @@ Reviewed feats: **269** of 353 (unreviewed 84); convergence effects: 480. Open e
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 479 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 297 are named by any test).
+Engine-contract evidence: 479 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 56 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 302 are named by any test).
 
 Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 

@@ -2870,7 +2870,7 @@
    },
    "status": "EXTRACTED_NOT_VERIFIED",
    "featMatrix": [
-    "reactionRules=UNREVIEWED/UNRESOLVED"
+    "reactionRules=DATA_MIGRATION_REQUIRED/UNRESOLVED"
    ]
   },
   {

@@ -1004,7 +1004,15 @@
       "name": "Powerful Rage",
       "family": "skill-rage",
       "nextAction": "WS1-A3 (2026-12-09): plain Strength ability checks now receive the +4 through the shared modifier path (abilityMeta.modifiers target 'ability.str', untyped, ACTOR_FLAG rageActive; subType MODIFIER so PassiveAdapter registers it); Climb/Jump/Swim stay on skillCheckBonuses (different domain, no double application). The dead duplicate RageEngine.getStrengthCheckBonus/applyStrengthCheckBonus is retired and the rage condition note no longer attributes the patience exception to Powerful Rage (it belongs to Focused Rage). rage-engine.js is not in the protected set (protected-contracts check passes). tests/powerful-rage-strength-check.test.mjs. Live Foundry: confirm a sheet Strength roll while raging shows +4.",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "effects": {
+        "modifiers:ability.str": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "FUCG p.34. Wave 4 (F05): +4 Strength only while raging, no double application with the Climb/Jump/Swim skill bonuses; offline tested."
+        }
+      }
     },
     "c2da9691c1bb9742": {
       "name": "Focused Rage",
@@ -1105,7 +1113,22 @@
       "name": "Droid Focus",
       "family": "droid-combat",
       "nextAction": "droid batch: DROID_FOCUS_CONTEXT_BONUS is read by droid-combat-runtime-patches (registered middleware); review there",
-      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)"
+      "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): NOT_APPLICABLE (no armor, weapon, wielding or equipment condition in the printed rule)",
+      "effects": {
+        "riderRules": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.22. Wave 4 (F05): +1 to all defenses against the selected degree has no attacker-degree-keyed defense comparison reader; the DROID_FOCUS_CONTEXT_BONUS hook only attaches result.droidFocus and must stay non-authoritative."
+        },
+        "skillCheckBonuses": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Wave 4 (F05): skill-check bonus with a declared target degree is implemented and offline tested; live Foundry test pending.",
+          "adjudication": "DECLARED_CONTEXT"
+        }
+      }
     },
     "8d1747eda25693b0": {
       "name": "Cunning Attack",
@@ -4194,6 +4217,12 @@
           ],
           "rules": [],
           "note": "UR p.24. The +2 Reflex vs Grab applies once (GRAB_GRAPPLE_RESISTANCE); the counter-grab helper delegates to attemptGrab but nothing detects the trigger or calls it (helper-only, effectively manual)."
+        },
+        "grappleRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
         }
       }
     },
@@ -4342,6 +4371,214 @@
           "note": "GoI p.29. Removes one failure when one exists, once per challenge, GM decides narrative eligibility. Offline-tested."
         }
       }
+    },
+    "a9a59c85cddbda1f": {
+      "name": "Warrior Heritage",
+      "family": "wave4",
+      "effects": {
+        "modifiers:defense.will": {
+          "status": "FOUNDRY_TEST_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "RECG p.36. Wave 4 (F09): +2 morale Will while wielding an Atlatl or Cesta, applied by DefenseCalculator from a declared/readied weapon context; offline tested. The static sheet never shows it. Whether combat UI supplies the weapon context at defense time is untested.",
+          "adjudication": "DECLARED_CONTEXT"
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "1f2f70d34a17667d": {
+      "name": "Vehicular Combat",
+      "family": "wave4",
+      "effects": {
+        "rules:REACTION:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Core p.89. Wave 4 (F03): no reaction consumer for Pilot-check hit negation once per round, and no pilot-operated vehicle-weapon proficiency input."
+        },
+        "rules:PROFICIENCY_GRANT:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Core p.89. Wave 4 (F03): no pilot-operated vehicle-weapon proficiency input in the proficiency resolver."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "b754b5e064c20cc0": {
+      "name": "Improvised Weapon Mastery",
+      "family": "wave4",
+      "effects": {
+        "grants": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "Unknown Regions p.27. Wave 4 (F03/F16): the grants carrier is dead (executionModel PASSIVE, UnlockAdapter rejects it); no weapon-proficiency override or improvised identity exists, and the +1d6 on hit has no extra-damage-dice consumer (a calculation, not manual-eligible)."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "edd8bb64c18d9a8a": {
+      "name": "Clawed Subspecies",
+      "family": "wave4",
+      "effects": {
+        "rules:NATURAL_WEAPON_UNLOCK:-": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "RECG p.31. Wave 4 (F03): no natural-weapon consumer exists; pack text is a one-line summary."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "e95252c02d2ae129": {
+      "name": "Sensor Link",
+      "family": "wave4",
+      "effects": {
+        "hook:SENSOR_LINK_ACTION:sensorLinkBroadcast": {
+          "status": "ENGINE_CONTRACT_GAP",
+          "gaps": [],
+          "rules": [],
+          "note": "SGD p.24. Wave 4 (F10/F16): nothing applies mutualSensorLinkPerceptionBonus to a skill check (Skill Engine read-only); the droid combat-action card lists the action executable with no executor (false-automation risk in a protected adapter). Broadcast/aid-another without line of sight is table-resolved."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "4be60753991eec43": {
+      "name": "Rapid Assault",
+      "family": "wave4",
+      "effects": {
+        "actionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "FAQ optional rules. Wave 4 (F10): the declaration (FULL_ATTACK_AFTER_MOVEMENT) and card (\"one less attack\") contradict the certified text (spend a Force Point for exactly two attacks as a standard action); pack/catalog correction needed."
+        },
+        "combatActions": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Wave 4 (F10): same Rapid Assault declaration/text mismatch; pack/catalog correction needed."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "af5caa92d8fc0e3a": {
+      "name": "Mounted Combat",
+      "family": "wave4",
+      "effects": {
+        "reactionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "723563f70bd7f28f": {
+      "name": "Acrobatic Ally",
+      "family": "wave4",
+      "effects": {
+        "actionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "cda6cb7b58f96a2f": {
+      "name": "Acrobatic Dodge",
+      "family": "wave4",
+      "effects": {
+        "reactionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "e5a77e8e4754fa5b": {
+      "name": "Trample",
+      "family": "wave4",
+      "effects": {
+        "actionRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "223a5c14f2ea4737": {
+      "name": "Ample Foraging",
+      "family": "wave4",
+      "effects": {
+        "skillUseEffects": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "58d3d0aece0f3bdc": {
+      "name": "Improved Sleight of Hand",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "9ad13542c8370aef": {
+      "name": "Combat Trickery",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "cab4954728195119": {
+      "name": "Hyperblazer",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
+    },
+    "f0afba1763ddff90": {
+      "name": "Intimidator",
+      "family": "wave4",
+      "effects": {
+        "skillUseRules": {
+          "status": "DATA_MIGRATION_REQUIRED",
+          "gaps": [],
+          "rules": [],
+          "note": "Source text for this Unknown Regions / summary-only record is not certified in data/canonical/feats.json (Wave 4 F10/F05); the printed rule must be verified before any classification above blocked. Source-evidence dependency, not a rules ruling."
+        }
+      },
+      "nextAction": "see effect notes"
     }
   }
 }
