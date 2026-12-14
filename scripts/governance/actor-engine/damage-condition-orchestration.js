@@ -65,10 +65,9 @@ export async function applyDamageImpl(engine, actor, damagePacket) {
         ...SchemaAdapters.setHPUpdate(resolution.hpAfter)
       };
 
-      // Persist bonus/temp HP depletion from the same authoritative resolution packet.
-      if (resolution.bonusHpAfter !== undefined) {
-        updates['system.hp.bonus'] = Math.max(0, Number(resolution.bonusHpAfter) || 0);
-      }
+      // Persist temp-HP pool depletion from the same authoritative resolution packet. system.hp.temp is the
+      // damage-absorbing pool; system.hp.bonus is the max-HP accounting contribution and is never written by
+      // damage resolution (EXT-9, P5C-RATCHET-AMEND-10).
       if (resolution.mitigation?.tempHP?.after !== undefined) {
         updates['system.hp.temp'] = Math.max(0, Number(resolution.mitigation.tempHP.after) || 0);
       }
