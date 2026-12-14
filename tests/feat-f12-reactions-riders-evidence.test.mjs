@@ -152,9 +152,11 @@ const grep = (re) => productionSources.filter((f) => re.test(fs.readFileSync(pat
   const review = json('data/audits/phase-5c-ratchet/feat-convergence-review.json');
   const byName = Array.isArray(review.feats) ? Object.fromEntries(review.feats.map((f) => [f.name, f])) : Object.fromEntries(Object.entries(review.feats).map(([k, f]) => [f.name ?? k, f]));
   const F12 = ['Pincer', 'Grapple Resistance', 'Wrruushi Training', 'Quick Comeback', 'Opportunistic Retreat', 'Combat Reflexes', 'Deceptive Drop', 'Frightening Cleave', 'Rancor Crush', 'Grab Back', 'Darkness Dweller'];
-  // Grapple Resistance, Grab Back and Frightening Cleave are UNREVIEWED in the matrix: the ledger has no entry for them yet (proposal in the F12 report)
-  const UNREVIEWED = ['Grapple Resistance', 'Grab Back', 'Frightening Cleave'];
+  // after the Wave 1-3 convergence reconciliation every F12 feat has a review entry; none may carry a completion status
+  // Frightening Cleave remains UNREVIEWED (no ledger entry yet)
+  const UNREVIEWED = ['Frightening Cleave'];
   for (const n of F12) assert.equal(Boolean(byName[n]), !UNREVIEWED.includes(n), `${n}: convergence entry presence`);
+  for (const n of F12.filter((x) => byName[x])) for (const [k, e] of Object.entries(byName[n].effects ?? {})) assert.ok(!/^(OFFLINE_VERIFIED|AUTOMATED|COMPLETE)/.test(e.status), `${n}.${k}: review input never carries a completion status`);
   for (const n of ['Quick Comeback', 'Darkness Dweller']) assert.equal(byName[n].effects.riderRules.status, 'RULES_DECISION_REQUIRED', `${n} stays blocked on AUD-RQ-FEA-013`);
 }
 console.log('feat-f12-reactions-riders-evidence: OK');

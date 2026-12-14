@@ -5531,27 +5531,27 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
 
-### AUD-RQ-FEA-020 Grapple Resistance — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
+## Resolution record — AUD-RQ-FEA-020 — Grapple Resistance — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
 - **Source:** Legacy Era Campaign Guide, Grapple Resistance. **Ruling:** the +5 applies to all opposed grapple checks, offensive and defensive; the separate +5 Reflex Defense applies against incoming Grab/Grapple attacks.
 - **Implementation impact:** `collectContextualGrappleModifiers` (protected `scripts/combat/systems/grappling-system.js`) applies it only in resist modes, so attackGrapple, escapeGrapple and resistEscape get +0. Correction requires a separate Phase 5C amendment; NOT made in PR #1201. Needs one authoritative application, tests for offensive and defensive rolls, and no bonus on unrelated checks; update `tests/grab-grapple-resistance-channel-split.test.mjs` and the ledger line that calls it resist-only. `objectReflexBonus` clause has no reader.
 - **Status:** RESOLVED (ruling) · implementation pending (protected amendment).
 
-### AUD-RQ-FEA-021 Rancor Crush — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
+## Resolution record — AUD-RQ-FEA-021 — Rancor Crush — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
 - **Source:** Legacy Era Campaign Guide, Rancor Crush. **Ruling:** the -1 Condition Track step applies once, through ConditionEngine/ActorEngine, only when a successful Pin and Crush are used as part of the same qualifying grapple resolution; not on every Crush by the holder and not on a later independent Crush against an already pinned target; a failed Pin or ordinary Crush does not qualify.
 - **Implementation impact:** current `SWSEGrappling.crushPinnedOpponent` shifts on any Crush by the holder (`requiresConcurrentFeatUse` is declared and read by nothing). Fix belongs to the grapple authority (protected); positive and negative trigger tests required. Not made in PR #1201.
 - **Status:** RESOLVED (ruling) · implementation pending (protected amendment).
 
-### AUD-RQ-FEA-022 Implant Training and the implant -2 Will Defense — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
+## Resolution record — AUD-RQ-FEA-022 — Implant Training and the implant -2 Will Defense — RESOLVED (owner ruling, 2026-12-14, Wave 3 review)
 - **Source:** Knights of the Old Republic Campaign Guide, Implant Training and implant equipment rules. **Ruling:** characters without Implant Training suffer -2 Will Defense with an applicable installed implant; characters with it do not. Implant Training also suppresses the additional Condition Track step. Preserve the existing conditional suppression (`ImplantRules.getWillDefensePenalty`, feat declaration `SUPPRESS_IMPLANT_WILL_PENALTY`); the feat's Benefit text is not rewritten.
 - **Implementation impact:** none beyond tests: active implant with/without the feat, inactive implant, feat removal/disablement (F11/F09 tests pin the Condition Track step and the no-feat case).
 - **Status:** RESOLVED.
 
-### AUD-RQ-FEA-023 Starship Tactics — canonical correction APPROVED and applied (owner, 2026-12-14)
+## Resolution record — AUD-RQ-FEA-023 — Starship Tactics — canonical correction APPROVED and applied (owner, 2026-12-14)
 - **Source:** Starships of the Galaxy p.20. **Ruling:** correct the page (30 to 20); keep 1 + Wisdom modifier (minimum 1) maneuvers on acquisition and on each repeat selection; duplicate maneuver selections allowed; add the permanent Wisdom modifier increase grant (maneuvers equal to the number of Starship Tactics selections); remove the misplaced Gunnery Specialist restriction (it stays under Gunnery Specialist's own identity).
 - **Implementation:** `data/canonical/feats.json` production capture corrected, packs regenerated with `tools/build-feat-production.mjs`. Runtime: `scripts/utils/starship-maneuver-manager.js` already handles Wisdom increases (no second grant engine added). The dormant `starship-vehicle-feat-normalization-hooks.js` Gunnery Specialist substitution/limit declarations are unread and untouched; they belong to Gunnery Specialist's identity.
 - **Status:** RESOLVED.
 
-### AUD-RQ-FEA-024 Desperate Gambit stacking — provisional project ruling (owner, 2026-12-14)
+## Resolution record — AUD-RQ-FEA-024 — Desperate Gambit stacking — provisional project ruling (owner, 2026-12-14)
 - **Source:** Scum and Villainy p.21 (printed text silent on stacking). **Ruling:** distinct uses with overlapping durations are cumulative; each use has its own identity and expiry; never applied twice for the same use. Explicit project ruling, not a printed rule; provisional.
 - **Implementation:** `scripts/engine/feats/meta-resource-feat-resolver.js` (`deriveRerollPenaltyUseId`, idempotent `applyRerollReflexPenalty`), `tests/desperate-gambit-use-identity.test.mjs`. Once-per-turn remains table-tracked.
 - **Status:** RESOLVED (provisional).
