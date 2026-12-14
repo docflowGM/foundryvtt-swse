@@ -11,6 +11,8 @@
  *  - Every successful Second Wind carries a stable `executionId`. Riders receive a deep-frozen outcome of what actually committed.
  *  - A rider is idempotent per (executionId, riderId, sourceIdentity): a terminal receipt ('applied' | 'declined' | 'refused') is returned
  *    again instead of re-executing. 'pending-choice' and 'failed' are retryable.
+ *  - Concurrent calls for one actor are serialized (in-process; see withActorQueue), so the check -> claim -> execute -> receipt sequence is atomic
+ *    within this client. Cross-client exactly-once is NOT guaranteed.
  *  - At-most-once execution: a 'claimed' receipt is persisted BEFORE a rider's execute() runs. If that write fails the rider does not run
  *    (fail closed, status 'failed'). If the process stops, or the final receipt cannot be written, after execute() began, the claim stays and
  *    the rider is NOT run again for that execution (status 'failed', needs GM review). A rider that throws is recorded 'failed' (retryable),
@@ -27,6 +29,27 @@ const TERMINAL = new Set(['applied', 'declined', 'refused']);
 const STATUSES = new Set(['applied', 'declined', 'pending-choice', 'refused', 'failed']);
 
 const riders = new Map(); // key -> definition
+
+// Per-actor serialization (same promise-queue style as ActorEngine's point ledgers). The whole receipt check -> claim -> execute -> final
+// receipt sequence for an actor runs one at a time, so two concurrent submissions of the same rider cannot both observe 'pending-choice' and
+// both execute, and receipts for different riders are written read-modify-write without clobbering each other.
+// Limitation: this is IN-PROCESS only. It does not make two different clients exactly-once; a rider's execute() must not call back into
+// runSecondWindRiders/resolveSecondWindRider for the same actor (it would wait on its own queue).
+const actorQueues = new WeakMap();
+async function withActorQueue(actor, operation) {
+  if (!actor || typeof actor !== 'object') return operation();
+  const prior = actorQueues.get(actor) ?? Promise.resolve();
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const tail = prior.then(() => pending);
+  actorQueues.set(actor, tail);
+  await prior;
+  try { return await operation(); }
+  finally {
+    release();
+    if (actorQueues.get(actor) === tail) actorQueues.delete(actor);
+  }
+}
 
 const riderKey = (riderId, sourceIdentity) => `${riderId}|${sourceIdentity}`;
 
@@ -186,7 +209,7 @@ export async function runSecondWindRiders(engine, actor, outcome) {
   const results = [];
   try {
     for (const def of riders.values()) {
-      const r = await runOne(engine, actor, outcome, def, undefined);
+      const r = await withActorQueue(actor, () => runOne(engine, actor, outcome, def, undefined));
       if (r) results.push(r);
     }
   } catch (err) {
@@ -200,7 +223,9 @@ export async function resolveSecondWindRider(engine, actor, outcome, riderId, so
   const def = riders.get(riderKey(riderId, sourceIdentity));
   if (!def) return { riderId, sourceIdentity, status: 'refused', detail: 'unknown rider' };
   if (selection === undefined) return { riderId, sourceIdentity, status: 'refused', detail: 'selection required' };
-  const prior = priorReceipt(actor, outcome.executionId, riderKey(riderId, sourceIdentity));
-  if (!prior) return { riderId, sourceIdentity, status: 'refused', detail: 'rider was not offered for this Second Wind' };
-  return (await runOne(engine, actor, outcome, def, selection)) ?? { riderId, sourceIdentity, status: 'refused', detail: 'not eligible' };
+  return withActorQueue(actor, async () => {
+    const prior = priorReceipt(actor, outcome.executionId, riderKey(riderId, sourceIdentity));
+    if (!prior) return { riderId, sourceIdentity, status: 'refused', detail: 'rider was not offered for this Second Wind' };
+    return (await runOne(engine, actor, outcome, def, selection)) ?? { riderId, sourceIdentity, status: 'refused', detail: 'not eligible' };
+  });
 }
