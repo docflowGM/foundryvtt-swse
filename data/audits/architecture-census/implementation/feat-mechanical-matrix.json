@@ -792,7 +792,7 @@
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 272
+   "featsWithATestNamingThem": 273
   },
   "paritySplit": {
    "equivalent": 12,
@@ -5091,7 +5091,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -9125,7 +9126,8 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "feat-b2a-attack-options.test.mjs"
+     "feat-b2a-attack-options.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -11321,7 +11323,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f07-attack-modifier-review.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23661,7 +23665,8 @@
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
     "testsNamingFeat": [
-     "canonical-prerequisite-index.test.mjs"
+     "canonical-prerequisite-index.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -25148,6 +25153,7 @@
     ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f07-attack-modifier-review.test.mjs",
      "inborn-resilience-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -53971,7 +53977,8 @@
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
      "canonical-prerequisite-index.test.mjs",
-     "f10-combat-actions-effects.test.mjs"
+     "f10-combat-actions-effects.test.mjs",
+     "feat-f07-attack-modifier-review.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
