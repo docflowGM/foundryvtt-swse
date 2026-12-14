@@ -1276,7 +1276,7 @@
     "8778b4271420f789": {
       "name": "Sport Hunter",
       "family": "attack-option",
-      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). Open: prerequisite is stored as pistol/rifle proficiency choices, the printed prerequisite is 'Proficient with weapon used' (PREREQUISITE_ERROR; registered as F08-PRQ-001 for the canonical prerequisite correction process, no runtime workaround); sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver).",
+      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). F08-PRQ-001 RESOLVED: prerequisite corrected to 'Proficient with weapon used' (manual verification at selection; tests/feat-f08-sport-hunter-prerequisite.test.mjs). Open: attack-time proficiency gate needs a protected CombatOptionResolver amendment (engine contract gap, proposal in the register). sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver).",
       "equipmentCompatibility": "Phase 1 (2026-12-07, frozen at 03a07715e): slugthrower pistol/rifle, sporting blaster pistol/rifle -> INTEGRATED; legacy items -> INTEGRATION_DEFECT (ECG-023)"
     },
     "1dfbddf5f1aa57c3": {

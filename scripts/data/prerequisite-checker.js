@@ -2388,6 +2388,12 @@ export class PrerequisiteChecker {
             return { type: 'weapon_proficiency' };
         }
 
+        // F08-PRQ-001 (owner ruling 2026-12-14): "Proficient with weapon used" (Sport Hunter) is contextual: proficiency is judged against the
+        // weapon actually used at attack time, not at selection. It is never approximated by a group; it is recorded as manual verification.
+        if (/^(?:proficient|proficiency)\s+with\s+(?:the\s+)?weapon\s+(?:used|you\s+(?:are\s+)?us(?:e|ing))$/i.test(part)) {
+            return { type: 'unknown_advisory', label: part, reason: 'contextual-weapon-used' };
+        }
+
         const earlyWeaponProfMatch = part.match(/^(?:proficient|proficiency)\s+with\s+(.+)$/i);
         if (earlyWeaponProfMatch && /weapon|pistol|rifle|lightsaber|melee|simple|advanced|heavy|exotic/i.test(earlyWeaponProfMatch[1])) {
             const weaponGroup = earlyWeaponProfMatch[1].trim();
