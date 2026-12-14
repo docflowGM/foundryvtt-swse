@@ -72,14 +72,16 @@ assert.equal(content('Stava Training').canonicalPrerequisites, 'Martial Arts I, 
   assert.equal(rules('Shield Surge').some((r) => /prereq/i.test(JSON.stringify(r))), false);
 }
 
-// ---- Starship Tactics: certified canonical record carries the permanent-Wisdom clause; the production description omits it ----
+// ---- Starship Tactics: owner-approved correction (2026-12-14, AUD-RQ-FEA-023) applied to the production capture ----
 {
   const c = content('Starship Tactics');
   assert.ok(c.canonicalRulesShape.some((s) => /permanently increases/.test(s) && /number of Starship Tactics feats possessed/.test(s)));
   assert.equal(c.status, 'DESCRIPTION_ERROR');
   assert.equal(c.canonicalPrerequisites, 'Vehicular Combat, trained in the Pilot skill.');
   const cap = id('Starship Tactics').production.legacySystemCapture;
-  assert.doesNotMatch(cap.benefit + cap.special, /permanent/i, 'known omission: production text lacks the clause (edit proposed, not applied: printed wording not in the record)');
+  assert.match(cap.special, /permanently increases/i, 'the permanent-Wisdom clause is restored');
+  assert.doesNotMatch(cap.benefit + cap.special + cap.description, /Gunnery Specialist/, 'the misplaced Gunnery Specialist restriction is removed (it belongs to Gunnery Specialist\'s own identity)');
+  assert.equal(cap.page, 20, 'printed page corrected (Starships of the Galaxy p.20)');
 }
 
 // ---- Gunnery Specialist prerequisite substitution: certified printed rule; satisfies Starship Tactics prerequisites ----
