@@ -77,7 +77,7 @@ const reset = () => { for (const r of R.listSecondWindRiders()) R.unregisterSeco
   reset(); let seen;
   R.registerSecondWindRider({ riderId: 'ct', sourceIdentity: 'talent:ct', execute: (c) => { seen = c.outcome; return { status: 'declined' }; } });
   const a = mk({ ct: 0 });
-  a.items.push({ id: 'f', type: 'feat', name: 'X', system: { abilityMeta: {}, resourceRules: { secondWind: [{ type: 'CONDITION_RECOVERY_ON_USE', steps: 2 }] } } });
+  a.items.push({ id: 'f', type: 'feat', name: 'X', system: { abilityMeta: { resourceRules: { secondWind: [{ type: 'CONDITION_RECOVERY_ON_USE', steps: 2 }] } } } });
   const r = await ActorEngine.applySecondWind(a);
   assert.equal(r.conditionImproved, false); assert.equal(seen.conditionImproved, false, 'at the top of the track nothing improved');
 }
