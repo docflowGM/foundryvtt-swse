@@ -38,6 +38,7 @@ import { RollCore } from "/systems/foundryvtt-swse/scripts/engine/roll/roll-core
 import { registerCommandRoller } from "/systems/foundryvtt-swse/scripts/commands/register-commands.js";
 import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
+import { buildAttackProvenance } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
 // Phase 2 rolling-system alignment: SWSE does not use a critical-confirmation
 // roll. AttackOutcomeResolver (Phase 1) is the single authority for natural-1/
@@ -917,12 +918,15 @@ export class SWSERoll {
 
       // Phase 5D-F consumer-defect fix: this path referenced an `attackRerollOptions` that was never defined, so every Autofire/Burst Fire
       // threw a ReferenceError AFTER consuming ammunition and rolling damage ("Autofire roll failed"). Built here exactly as rollAttack does.
+      const attackProvenance = buildAttackProvenance({ actor, weapon, forcePointTransaction: fpTx?.committed ? fpTx : null, forcePointIncludedInTotal: true });
       const attackRerollOptions = MetaResourceFeatResolver.buildAttackRerollChatOptions(actor, weapon, roll, {
-        ...options, formula, weaponId: weapon.id, isHit: targetResults.length ? targetResults.some((t) => t.isHit) : null, target: context.targets?.[0] ?? null
+        ...options, formula, weaponId: weapon.id, attackProvenance, isHit: targetResults.length ? targetResults.some((t) => t.isHit) : null, target: context.targets?.[0] ?? null
       });
 
       const message = await SWSEChat.postHTML({ actor: actor, content: html, rolls: [roll],
-        flags: { 'foundryvtt-swse': { attackRoll: true, weaponId: weapon.id, attackRerollOptions } } });
+        flags: { 'foundryvtt-swse': { attackRoll: true, weaponId: weapon.id, attackRerollOptions,
+          // EXT-8: autofire adds the committed Force Point die to this roll's formula (totalBonus), so it is already in the total.
+          attackProvenance } } });
 
       const result = {
         success: true,

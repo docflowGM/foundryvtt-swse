@@ -181,7 +181,8 @@ async function _postCombinedCard(actor, sequence, results, target, sequenceId = 
       // is already the same serializable shape combat-context-serializer.js
       // guarantees for single-attack messages.
       damageContext: { workflowContext: res.workflowContext ?? null },
-      attackRerollOptions: res.attackRerollOptions
+      attackRerollOptions: res.attackRerollOptions,
+      attackProvenance: res.attackProvenance ?? null
     });
     // sequenceId/criticalThreshold aren't part of the persisted per-attack
     // schema (sequenceId lives at the message level; criticalThreshold is

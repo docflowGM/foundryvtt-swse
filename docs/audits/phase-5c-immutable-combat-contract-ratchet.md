@@ -301,3 +301,20 @@ declaration UI and the "provoked by movement" prompt are interface needs for the
 **Registry (not protected).** `scripts/engine/second-wind/second-wind-rider-registry.js`: neutral executor registry, idempotent receipts per execution id and canonical source identity, optional riders require a player selection, a rider failure never changes the committed result.
 
 **Evidence.** `tests/ext7-second-wind-riders.test.mjs`. Offline only; no feat or talent is certified by this amendment; Forceful Recovery and Champion's Pride are not migrated here.
+
+## Certification amendment P5C-RATCHET-AMEND-09 — EXT-8, committed attack-result provenance and shared weapon-context resolution (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-8 (2026-12-11, approved with amendments; identifier is the owner's provisional reservation). It authorizes only the four protected files below.
+
+**What it preserves.** Baseline commit, hashes, registrations, static patches and goldens are unchanged. The Force Point transaction (`createForcePointTransaction`: commit/rollback/announce) is not modified and is never serialized: only a versioned projection of its committed state is stored. Attack formulas, outcomes and message rendering are unchanged.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | modified | `rollAttack` builds the provenance (attacker, execution id, weapon identity, the Force Point result THIS call committed), hands it to the reroll-option builder and stores it on the attack message flags and the returned result. Its exception also carries the AMEND-07 change (one exception per path). |
+| `scripts/combat/rolls/enhanced-rolls.js` | modified | The autofire/burst attack message stores the same projection (the die is part of that roll's total there). |
+| `scripts/engine/combat/full-attack-executor.js` | modified | Full-attack entries carry the per-attack provenance from `rollAttack`. |
+| `scripts/engine/combat/full-attack-message-state.js` | modified | The per-attack entry stores provenance; a revision records `forcePointReused` so the original die can be reused at most once per attack. |
+
+**Not protected (consumers).** `scripts/engine/attack-provenance/attack-provenance.js` (builder, verifier, fail-closed weapon resolver for owned, vehicle-mounted and virtual unarmed weapons) and the reroll consumers in `meta-resource-feat-resolver.js` (reroll rules may declare `requires: ['attackUsedForcePoint']` and `reusesForcePoint`; their eligibility, weapon, Force Point result and original total come from verified message data, never the button dataset). Rules without those fields behave exactly as before.
+
+**Evidence.** `tests/ext8-attack-provenance.test.mjs`. Offline only. Instinctive Attack is NOT migrated here (separate feat-side integration).
