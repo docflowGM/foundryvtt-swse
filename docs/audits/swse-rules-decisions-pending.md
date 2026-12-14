@@ -5520,3 +5520,12 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implementation note:** a GM-confirmed declaration is accepted off-turn (hybrid policy, GM authority); the ruling text does not address this, so flag it if you want it stricter.
 - **Implementation:** `scripts/engine/combat/dodge-designation.js` (`planDodgeDesignation`), `tests/ecg025c-designated-dodge-and-aoo.test.mjs`.
 - **Follow-up owner decision (2026-12-11, PR #1200):** an off-turn GM-confirmed Dodge designation is allowed as an explicit GM adjudication/override, not as a player timing opportunity; ordinary player declarations stay own-turn-only. A user-supplied `source: 'gm-confirmed'` string is not authority: the engine requires the acting user to be a GM (`isGM`), for both Dodge designation and timed defense bonuses (tests added).
+
+## F08-PRQ-001 — Sport Hunter: stored prerequisite differs from the printed prerequisite (registered 2026-12-14, F08 review, PR #1209)
+- **Decision ID:** F08-PRQ-001 · **Rules domain:** feats (prerequisites) · **Feature:** Sport Hunter · **Source:** Galaxy at War p.25 (canonical record, status PREREQUISITE_ERROR) · **Decision authority:** project owner
+- **Evidence (canonical record, paraphrased):** the printed prerequisite is "Proficient with weapon used". The repository stores "Weapon Proficiency (Pistols) or Weapon Proficiency (Rifles)".
+- **Confirmed behavior:** the four benefits are weapon-specific and execute once (tests/feat-f08-sport-hunter.test.mjs). The prerequisite is not enforced as printed.
+- **Unresolved question:** how a weapon-dependent prerequisite ("proficient with weapon used") is to be represented and evaluated by PrerequisiteEvaluator; this is a canonical prerequisite correction, not a runtime workaround.
+- **Options:** none beyond the printed text. **Recommended ruling:** none.
+- **Implementation impact:** no runtime change in PR #1209. The correction must go through the canonical prerequisite correction path (canonical feats record, feat-prerequisite-authority, pack rebuild) once authorized.
+- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).

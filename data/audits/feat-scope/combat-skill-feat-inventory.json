@@ -16848,7 +16848,7 @@
         "foundryTestsRequired": 1,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). Open: prerequisite is stored as pistol/rifle proficiency choices, the printed prerequisite is 'Proficient with weapon used' (PREREQUISITE_ERROR, needs a prerequisite correction); sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver)."
+      "nextAction": "F08 (2026-12-14): all four printed benefits execute once in both pack and hook-normalized states (tests/feat-f08-sport-hunter.test.mjs, OFFLINE_VERIFIED). Open: prerequisite is stored as pistol/rifle proficiency choices, the printed prerequisite is 'Proficient with weapon used' (PREREQUISITE_ERROR; registered as F08-PRQ-001 for the canonical prerequisite correction process, no runtime workaround); sport-hunter-runtime-patches.js and sport-hunter-normalization-hooks.js have no importer (retire candidates, SPORT_HUNTER_WEAPON_MUTATOR is unread by the live resolver)."
     },
     {
       "canonicalId": "0066c394e5d636fb",
@@ -17797,7 +17797,7 @@
         "foundryTestsRequired": 0,
         "liveFoundryValidation": "NOT_PERFORMED"
       },
-      "nextAction": "F08 (2026-12-14): certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
+      "nextAction": "F08 (2026-12-14): reclassification only, no new automation (the matrix MANUAL count rises because an unreviewed effect is now a documented manual closure, not because Foundry executes it); certified manual resolution (movement after a damaging AoO). Live Foundry: confirm the feat shows its printed text with no 'applied' claim."
     },
     {
       "canonicalId": "6b6a0dc594ad4e3c",
