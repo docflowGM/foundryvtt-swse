@@ -273,3 +273,13 @@ opponent, fails 15 vs 16). Layer C 34 of 34 unchanged; flat-footed dodge authori
 declaration UI and the "provoked by movement" prompt are interface needs for the UI refactor (the engine reads declared attack options).
 
 **Combined exception.** `scripts/actors/derived/defense-calculator.js` carries parts A and C (one exception per path, `P5C-RATCHET-AMEND-06`, reason covers both); parts C's other files cite `P5C-RATCHET-AMEND-07`.
+
+## Certification amendment P5C-RATCHET-AMEND-14 — droid combat-action card capabilities (2026-12-14)
+
+**Authority.** Owner direction of 2026-12-14 (Wave 5, confirmed in thread and recorded on PR #1201): five droid combat-action cards report an automated executor that does not exist, and a narrow protected draft is authorized to make their capabilities truthful. This is not authorization to add handlers or to mark GM/player-adjudicated rules executable.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/engine/combat/droid-combat-action-adapter.js` | modified | Aiming Accuracy, Turn and Burn, Sensor Link, Distracting Droid and Droid Shield Mastery cards change from `automationBoundary: 'runtime-helper'` (manualResolution false/unset) to `manualResolution: true`, `automationBoundary: 'guided'`. `CombatWorkflowRegistry` then routes them to the manual Use / Note handler instead of a handler for a `resolutionMode` that no code registers. |
+
+Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.

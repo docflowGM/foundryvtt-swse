@@ -3,6 +3,11 @@ import { SWSELogger } from "/systems/foundryvtt-swse/scripts/utils/logger.js";
 
 let registered = false;
 
+// Capability truthfulness (P5C-RATCHET-AMEND-14): no runtime executor exists for the helper named in a card's ruleData (the CombatOptionResolver
+// getters only return descriptors and nothing calls them). Cards whose mechanics have no executor therefore declare manualResolution: true and
+// automationBoundary: 'guided', so CombatWorkflowRegistry routes them to the manual "Use / Note" handler instead of an executor that does not exist.
+// resolutionMode is kept as the card's descriptive identity only. Do not set manualResolution: false / 'runtime-helper' on a card until an
+// executor is reachable from the workflow registry.
 const DROID_COMBAT_ACTIONS = [
   {
     _id: 'droid-aiming-accuracy',
@@ -27,9 +32,9 @@ const DROID_COMBAT_ACTIONS = [
       executable: true,
       trigger: 'manual',
       resolutionMode: 'stateSetup',
-      automationBoundary: 'runtime-helper',
+      automationBoundary: 'guided',
       gmManaged: false,
-      manualResolution: false,
+      manualResolution: true,
       contextTags: ['aim', 'droid', 'fullRound', 'attackBonus', 'proficientWeapon'],
       requiredContext: ['Actor has Aiming Accuracy feat', 'Actor is a Droid', 'Selected target remains in line of sight', 'Selected weapon is proficient'],
       ruleData: { actionKey: 'aiming-accuracy', aimActionVariant: true, actionEconomy: 'full-round', attackBonus: 5, helper: 'CombatOptionResolver.getAimActionRiders' }
@@ -59,7 +64,8 @@ const DROID_COMBAT_ACTIONS = [
       executable: true,
       trigger: 'manualOrReaction',
       resolutionMode: 'movementRider',
-      automationBoundary: 'runtime-helper',
+      automationBoundary: 'guided',
+      manualResolution: true,
       contextTags: ['withdraw', 'droid', 'movement', 'reaction', 'forcePoint'],
       ruleData: { helper: 'CombatOptionResolver.getDroidMovementRiders', actionKey: 'turn-and-burn' }
     },
@@ -117,7 +123,8 @@ const DROID_COMBAT_ACTIONS = [
       executable: true,
       trigger: 'manual',
       resolutionMode: 'sensorBroadcast',
-      automationBoundary: 'runtime-helper',
+      automationBoundary: 'guided',
+      manualResolution: true,
       contextTags: ['sensor', 'perception', 'aidAnother', 'swift'],
       ruleData: { helper: 'CombatOptionResolver.getDroidSensorActions', actionKey: 'sensor-link' }
     },
@@ -146,7 +153,8 @@ const DROID_COMBAT_ACTIONS = [
       executable: true,
       trigger: 'manual',
       resolutionMode: 'areaSkillAttack',
-      automationBoundary: 'runtime-helper',
+      automationBoundary: 'guided',
+      manualResolution: true,
       contextTags: ['persuasion', 'will', 'mindAffecting', 'area'],
       ruleData: { helper: 'CombatOptionResolver.getDistractingDroidActions', actionKey: 'distracting-droid' }
     },
@@ -233,7 +241,8 @@ const DROID_COMBAT_ACTIONS = [
       executable: true,
       trigger: 'manual',
       resolutionMode: 'shieldRecharge',
-      automationBoundary: 'runtime-helper',
+      automationBoundary: 'guided',
+      manualResolution: true,
       contextTags: ['shieldRating', 'swift', 'endurance'],
       ruleData: { helper: 'CombatOptionResolver.getDroidShieldRiders', actionKey: 'droid-shield-mastery' }
     },

@@ -203,6 +203,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-07",
       "approvedBy": "project owner (ECG-025 Part C governance workstream and branch approved 2026-12-11)",
       "reason": "ECG-025 part C: new defender-side Dodge designation record (Familiar Foe pattern; Slippery Maneuver capacity two), persisted through ActorEngine."
+    },
+    {
+      "path": "scripts/engine/combat/droid-combat-action-adapter.js",
+      "sha256": "67fed62ffd8302230224eab5de91128f6ea2d660c8347d13072c60c380427564",
+      "approvalRef": "P5C-RATCHET-AMEND-14",
+      "approvedBy": "project owner (Wave 5 droid action-card capability correction authorized 2026-12-14)",
+      "reason": "Aiming Accuracy, Turn and Burn, Sensor Link, Droid Shield Mastery and Distracting Droid cards advertised automationBoundary runtime-helper with no reachable executor (the CombatOptionResolver getters are never called and no workflow handler is registered for their resolutionModes). The cards now declare manualResolution true and automationBoundary guided so CombatWorkflowRegistry routes them to the manual Use / Note handler. No new handler, no rule change; the four other droid cards are unchanged."
     }
   ],
   "middlewareRegistrations": [
