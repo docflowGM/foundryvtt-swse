@@ -203,6 +203,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-07",
       "approvedBy": "project owner (ECG-025 Part C governance workstream and branch approved 2026-12-11)",
       "reason": "ECG-025 part C: new defender-side Dodge designation record (Familiar Foe pattern; Slippery Maneuver capacity two), persisted through ActorEngine."
+    },
+    {
+      "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
+      "sha256": "c5648b2f2697dd1be135efb6ab26003133cfd7f4e1f9b4f8ad949b001846ad08",
+      "approvalRef": "P5C-RATCHET-AMEND-10",
+      "approvedBy": "project owner (EXT-9 narrow correction authorized 2026-12-11: remove the unconditional damage-resolution write to system.hp.bonus)",
+      "reason": "EXT-9: damage resolution no longer persists system.hp.bonus (max-HP accounting input); system.hp.temp remains the damage-absorbing pool."
     }
   ],
   "middlewareRegistrations": [
