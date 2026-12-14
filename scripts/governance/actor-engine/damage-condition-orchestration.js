@@ -408,6 +408,9 @@ export async function applySecondWindImpl(engine, actor, options = {}) {
         improvements['system.actions.movement'] = (actor.system.actions?.movement ?? 0) + 1;
       }
 
+      // EXT-7: snapshot the Condition Track BEFORE the write (in Foundry updateActor mutates the document, so reading it afterwards returns the new value).
+      const conditionBefore = Number(actor.system.conditionTrack?.current ?? 0) || 0;
+
       // Batch update: HP restoration + use consumption + optional condition improvement + action grants
       await engine.updateActor(actor, improvements);
       if (activeCombatId) {
@@ -428,7 +431,6 @@ export async function applySecondWindImpl(engine, actor, options = {}) {
       }
 
       // EXT-7: the committed outcome (actual HP and Condition Track as written above, never inferred from the house-rule flag).
-      const conditionBefore = Number(actor.system.conditionTrack?.current ?? 0) || 0;
       const conditionAfter = improvements['system.conditionTrack.current'] ?? conditionBefore;
       const committedOutcome = buildSecondWindOutcome(actor, {
         combatId: activeCombatId, hpBefore: currentHP, hpAfter: newHP, maxHP, usesRemaining: Math.max(0, uses - 1),

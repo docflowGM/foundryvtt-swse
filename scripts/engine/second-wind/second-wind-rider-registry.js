@@ -11,6 +11,10 @@
  *  - Every successful Second Wind carries a stable `executionId`. Riders receive a deep-frozen outcome of what actually committed.
  *  - A rider is idempotent per (executionId, riderId, sourceIdentity): a terminal receipt ('applied' | 'declined' | 'refused') is returned
  *    again instead of re-executing. 'pending-choice' and 'failed' are retryable.
+ *  - At-most-once execution: a 'claimed' receipt is persisted BEFORE a rider's execute() runs. If that write fails the rider does not run
+ *    (fail closed, status 'failed'). If the process stops, or the final receipt cannot be written, after execute() began, the claim stays and
+ *    the rider is NOT run again for that execution (status 'failed', needs GM review). A rider that throws is recorded 'failed' (retryable),
+ *    so execute() must not leave partial side effects when it throws.
  *  - An OPTIONAL rider never executes without an explicit player selection; it reports 'pending-choice' with its options and is resumed through
  *    resolveSecondWindRider. Nothing is partially applied before the choice completes.
  *  - A rider failure never changes the committed Second Wind result. Rider writes go through the engine (ActorEngine) passed in the context.
@@ -103,6 +107,7 @@ function readLedger(actor) {
   return Array.isArray(raw) ? raw.filter((e) => e && typeof e.executionId === 'string') : [];
 }
 
+/** Persists one receipt. Returns true only when the write succeeded; never throws. */
 async function writeReceipt(engine, actor, executionId, key, receipt) {
   try {
     const ledger = readLedger(actor).map((e) => ({ executionId: e.executionId, receipts: { ...(e.receipts ?? {}) } }));
@@ -111,8 +116,10 @@ async function writeReceipt(engine, actor, executionId, key, receipt) {
     entry.receipts[key] = receipt;
     const trimmed = ledger.slice(-LEDGER_MAX_EXECUTIONS);
     await engine.updateActorFlags(actor, FLAG_SCOPE, LEDGER_FLAG, trimmed, { recalc: false });
+    return true;
   } catch (err) {
     console.warn('SecondWindRiders: receipt write failed', err);
+    return false;
   }
 }
 
@@ -136,19 +143,38 @@ async function runOne(engine, actor, outcome, def, selection) {
   const key = riderKey(def.riderId, def.sourceIdentity);
   const prior = priorReceipt(actor, outcome.executionId, key);
   if (prior && TERMINAL.has(prior.status)) return { ...prior, repeated: true };
+  if (prior?.status === 'claimed') {
+    return normalizeResult(def, { status: 'failed', detail: 'A previous attempt started this rider and did not record its completion; it is not repeated. A GM should review.' });
+  }
 
   try {
     if (def.isEligible && !(await def.isEligible({ actor, outcome }))) return null;
     if (def.optional && selection === undefined) {
       const options = def.getOptions ? await def.getOptions({ actor, outcome }) : null;
       const result = normalizeResult(def, { status: 'pending-choice', options });
-      await writeReceipt(engine, actor, outcome.executionId, key, { status: result.status, at: Date.now() });
+      // A choice that cannot be recorded cannot be resumed safely.
+      if (!(await writeReceipt(engine, actor, outcome.executionId, key, { status: result.status, at: Date.now() }))) {
+        return normalizeResult(def, { status: 'failed', detail: 'The pending choice could not be recorded.' });
+      }
       return result;
     }
-    const raw = await def.execute({ actor, engine, outcome, executionId: outcome.executionId, selection });
+    // Claim first: without a persisted claim the side-effecting rider does not run, so a retry can never apply it twice.
+    if (!(await writeReceipt(engine, actor, outcome.executionId, key, { status: 'claimed', at: Date.now() }))) {
+      return normalizeResult(def, { status: 'failed', detail: 'The rider could not be recorded as started, so it was not run.' });
+    }
+    let raw;
+    try {
+      raw = await def.execute({ actor, engine, outcome, executionId: outcome.executionId, selection });
+    } catch (err) {
+      console.warn(`SecondWindRiders: rider ${key} failed`, err);
+      const failed = normalizeResult(def, { status: 'failed', detail: String(err?.message ?? err) });
+      await writeReceipt(engine, actor, outcome.executionId, key, { status: 'failed', at: Date.now() }); // if this fails the claim stays: no repeat
+      return failed;
+    }
     const result = normalizeResult(def, raw);
-    await writeReceipt(engine, actor, outcome.executionId, key, { status: result.status, receipt: result.receipt ?? null, at: Date.now() });
-    return result;
+    const stored = await writeReceipt(engine, actor, outcome.executionId, key, { status: result.status, receipt: result.receipt ?? null, at: Date.now() });
+    // When the final receipt is not stored the claim remains, so the rider is not repeated; report that honestly.
+    return stored ? result : { ...result, receiptPersisted: false };
   } catch (err) {
     console.warn(`SecondWindRiders: rider ${key} failed`, err);
     return normalizeResult(def, { status: 'failed', detail: String(err?.message ?? err) });
