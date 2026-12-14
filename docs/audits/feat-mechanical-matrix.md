@@ -561,16 +561,16 @@ Reviewed feats: **238** of 353 (unreviewed 115); convergence effects: 474. Open 
 | Structurally certified in canonical corpus (not PENDING_PHASE_1C) | 9 |
 | Named literally by an engine consumer (outside hooks/patches/UI/progression) | 111 |
 
-Engine-contract evidence: 475 effect entries; 202 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 173 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 238 are named by any test).
+Engine-contract evidence: 475 effect entries; 201 feats declare at least one field the designated consumer never reads (`fieldsUnreadByContract`); 172 feats have an effect with no literal consumer; 55 feats show a name-keyed handler AND a declared-rule consumer (double-application risk); **0 feats are marked mechanically complete** (structure alone never certifies a feat; 239 are named by any test).
 
-Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 127, schema static fail 219 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
+Four-condition certification (rules / schema / execution / lifecycle): **0 feats MECHANICALLY_CERTIFIED**; schema static pass 128, schema static fail 218 (declares a field its engine never reads, or no consumer); rules provisional pass 15; execution fail 9; lifecycle fail 4.
 
 | Automation status | Feats |
 | --- | ---: |
-| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 230 |
+| DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | 231 |
 | DUPLICATED | 4 |
 | HOOK_DEPENDENT | 25 |
-| INACTIVE_NO_READER | 25 |
+| INACTIVE_NO_READER | 24 |
 | MANUAL_ADJUDICATED | 7 |
 | PARTIAL_UNCONSUMED_DECLARATION | 62 |
 
@@ -587,8 +587,8 @@ Acquisition parity: 12 feats equivalent across paths; 341 diverge on the NPC sta
 
 | Proposed disposition | Feats |
 | --- | ---: |
-| IMPLEMENT | 62 |
-| KEEP | 230 |
+| IMPLEMENT | 61 |
+| KEEP | 231 |
 | MANUAL | 7 |
 | MERGE | 33 |
 | MIGRATE | 21 |
@@ -874,7 +874,7 @@ Each module fired alone. "Changes rules, pack as shipped" = feats whose embedded
 | Pistoleer | Galaxy at War 25 | Proficient with weapon used. | MERGE | DUPLICATED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules); rule type WEAPON_PROPERTY_OVERRIDE (owner = its literal consumers) | addProperty / removeProperty / excludesWeaponText | Pistoleer.normalization | DIVERGES_NPC_STATBLOCK | registered hook appends a rule that duplicates a pack rule key (WEAPON_PROPERTY_OVERRIDE::); one authority must carry it |
 | Pitiless Warrior | Rebellion Era 34 | Trandoshan species. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | resourceRules | MetaResourceFeatResolver / resource adapters | - | SpeciesOriginFeatNormalization.normalize | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Point-Blank Shot | Core 87 | None. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | modifiers | ModifierEngine | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
-| Poison Resistance | Knights of the Old Republic 34 | Constitution 13. | IMPLEMENT | INACTIVE_NO_READER | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | target,value | - | DIVERGES_NPC_STATBLOCK | declared but no literal runtime consumer found: passiveStateRules (static scan; generic dispatch unproven) |
+| Poison Resistance | Knights of the Old Republic 34 | Constitution 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | passiveStateRules | passiveStateRules carrier (owner = its literal consumers) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Power Attack | Core 87 | Strength 13. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | DEFECT_CONFIRMED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Power Blast | Knights of the Old Republic 34 | SOURCE CONFLICT: table lists Dexterity 13; detailed feat text has no prerequisite paragraph. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | UNVERIFIED | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
 | Powerful Charge | Core 87 | Medium or larger size, base attack bonus +1. | KEEP | DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED | CONSISTENT_WITH_PRINT | rules | CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules) | - | - | DIVERGES_NPC_STATBLOCK | single pack-carried declaration with literal runtime consumers; no live hook competes |
