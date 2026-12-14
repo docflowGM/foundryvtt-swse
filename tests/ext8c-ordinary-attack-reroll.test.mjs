@@ -94,6 +94,13 @@ async function single({ r = rule(), noRecorded = false, original = 21, fp = { co
   const ks = await single({ r: rule({ outcome: 'keepSecond' }), original: 20, rerollTotal: 20, rerollD20: 1, dataset: { outcome: 'keepSecond', originalNaturalD20: '16', targetDefense: '10' } });
   assert.equal(ks.flags.attackOutcome.hit, false);
 }
+// 6a. Explicit reuse tie: base totals (die removed) equal -> the reroll is selected, its natural d20 is used, and the die is applied once.
+{
+  const reuse = rule({ requires: ['attackUsedForcePoint'], reusesForcePoint: true });
+  const t = await single({ r: reuse, original: 21, rerollTotal: 17, rerollD20: 20, dataset: { originalNaturalD20: '10', targetDefense: '30' } }); // base 17 vs 17
+  assert.equal(t.flags.finalTotal, 21, 'tie on base totals: reroll 17 + die 4, once');
+  assert.equal(t.flags.attackOutcome.hit, true, 'the reroll natural 20 is the selected roll');
+}
 // 6b. No recorded original total: fail closed, nothing rolled or posted, even though the button still carries a claim (999).
 {
   const x = await single({ noRecorded: true, original: 0, rerollTotal: 30 });
