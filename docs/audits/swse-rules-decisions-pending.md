@@ -5530,3 +5530,9 @@ action-economy implications be checked before this becomes an implementation rul
 - **Recommended ruling:** none.
 - **Implementation impact:** `PoisonEngine._poisonResistance` halves HP damage only (the literal word "damage"); Condition Track movement and side effects are untouched and are NOT claimed as handled. Both clauses are carried by the canonical `passiveStateRules` (DEFENSE_BONUS_AGAINST_POISON, HALF_DAMAGE_FROM_POISON).
 - **Status:** `DEFERRED_RULES_REVIEW` (Condition Track scope only) · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-FEA-019 Poison Resistance — RESOLVED (owner ruling, 2026-12-14, PR #1204 review)
+- **Original question preserved above** (Condition Track scope of "half damage"); status was `DEFERRED_RULES_REVIEW`.
+- **Ruling (project owner, Doc):** Poison Resistance's half-damage benefit applies exclusively to hit-point damage. It does not reduce, halve, cancel or otherwise modify Condition Track movement caused by poison, persistent condition status, skill penalties or other poison side effects, or other separately defined effects of a successful poison attack. The +5 Fortitude Defense against poison attacks stands as published.
+- **Authority note:** recorded as an explicit project interpretation, not as additional printed text (KOTOR Campaign Guide p.34).
+- **Implementation:** `PoisonEngine._poisonResistance` / `_resolvePoisonDamage` already implement this; no Condition Track change required (PR #1204, `tests/poison-resistance-engine.test.mjs`).

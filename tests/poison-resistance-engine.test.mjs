@@ -20,7 +20,7 @@ const pack = fs.readFileSync(new URL('../packs/feats.db', import.meta.url), 'utf
 const rec = pack.find((r) => r.name === 'Poison Resistance');
 assert.ok(rec, 'Poison Resistance is in the production pack');
 const rules = rec.system.abilityMeta.passiveStateRules;
-const feat = (over = {}) => ({ type: 'feat', name: 'Zzz Renamed', system: { abilityMeta: { passiveStateRules: rules }, ...over } });
+const feat = (over = {}) => ({ id: 'f1', type: 'feat', name: 'Zzz Renamed', system: { abilityMeta: { passiveStateRules: rules }, ...over } });
 const actor = (items, fort = 15) => ({ items, system: { derived: { defenses: { fortitude: { total: fort } } } } });
 
 // 1. canonical carrier declares both clauses
@@ -46,6 +46,24 @@ assert.equal(PoisonEngine._getDefenseIgnoringPoisonExclusions(actor([dup('a', { 
 const other = { ...feat(), id: 'z', flags: { 'foundryvtt-swse': { canonicalFeat: { canonicalId: 'ffffffffffffffff' } } } };
 assert.equal(PoisonEngine._getDefenseIgnoringPoisonExclusions(actor([dup('a'), other]), 'fortitude', poison), 25, 'distinct sources still stack');
 ok('duplicate canonical carrier counted once; distinct sources stack; disabled ignored');
+
+// 2c. deterministic, fail-closed identity: no canonical id and no document id => carrier skipped (never a random identity), stable across calls
+const anon = { type: 'feat', name: 'No Identity', system: { abilityMeta: { passiveStateRules: rules } } };
+const fortOf = (items) => PoisonEngine._getDefenseIgnoringPoisonExclusions(actor(items), 'fortitude', poison);
+assert.equal(fortOf([anon]), 15, 'identity-less carrier fails closed');
+assert.equal(fortOf([anon, anon]), 15);
+assert.deepEqual([fortOf([anon, feat()]), fortOf([anon, feat()])], [20, 20], 'repeatable result');
+assert.equal(PoisonEngine._poisonResistance(actor([anon])).halfDamage, false, 'identity-less carrier grants no half damage either');
+{ const t = fs.readFileSync(new URL('../scripts/engine/poison/poison-engine.js', import.meta.url), 'utf8'); assert.ok(!/Math\.random/.test(t.slice(t.indexOf('static _poisonResistance'), t.indexOf('static _getDefenseIgnoringPoisonExclusions'))), 'no random identity in _poisonResistance'); }
+// 2d. equivalent declarations inside ONE source count once, regardless of array position; a differently valued rule is a different declaration
+const bonus = rules.find((r) => r.type === 'DEFENSE_BONUS_AGAINST_POISON');
+const half = rules.find((r) => r.type === 'HALF_DAMAGE_FROM_POISON');
+const twice = { id: 'd1', type: 'feat', name: 'X', system: { abilityMeta: { passiveStateRules: [bonus, { ...bonus }, half, { ...half }] } } };
+assert.equal(fortOf([twice]), 20, 'identical bonus declared twice in one feat = +5');
+assert.equal(PoisonEngine._poisonResistance(actor([twice])).halfDamage, true);
+const differ = { ...twice, system: { abilityMeta: { passiveStateRules: [bonus, { ...bonus, value: 2 }] } } };
+assert.equal(fortOf([differ]), 22, 'distinct declarations in one source are separate');
+ok('identity fallback is deterministic and fail-closed; equivalent in-source declarations deduplicated');
 
 // 3. half damage on a successful poison attack (round down); full damage without the feat; miss path unchanged
 globalThis.Roll = class { constructor(f) { this.f = f; } async evaluate() { this.total = 9; return this; } };

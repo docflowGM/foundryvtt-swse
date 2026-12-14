@@ -509,19 +509,20 @@ export class PoisonEngine {
   static _poisonResistance(actor) {
     const out = { fortitudeBonus: 0, halfDamage: false };
     // One source, one application: a non-repeatable feat embedded twice is the same source. Identity is the canonical feat id
-    // (never a name); carriers without one fall back to their own document id, so distinct sources still stack.
+    // (never a name), else the embedded document id. A carrier with no identity at all is skipped (fail closed) rather than given
+    // a random one. Equivalent declarations within one source (same type/target/value) count once, regardless of array position.
     const counted = new Set();
     for (const item of Array.from(actor?.items ?? [])) {
       if (item?.type !== 'feat' || item?.system?.disabled === true) continue;
       const rules = item?.system?.abilityMeta?.passiveStateRules;
       if (!Array.isArray(rules)) continue;
       const swse = item?.flags?.['foundryvtt-swse'];
-      const identity = swse?.canonicalFeat?.canonicalId ?? swse?.canonicalFeat?.identityKey ?? item?.system?.canonicalId ?? item?.id ?? `anon-${counted.size}-${Math.random()}`;
-      for (let i = 0; i < rules.length; i++) {
-        const rule = rules[i];
+      const identity = swse?.canonicalFeat?.canonicalId ?? swse?.canonicalFeat?.identityKey ?? item?.system?.canonicalId ?? item?.id;
+      if (identity === undefined || identity === null || identity === '') continue;
+      for (const rule of rules) {
         const isBonus = rule?.type === 'DEFENSE_BONUS_AGAINST_POISON' && rule.target === 'defense.fortitude';
         if (!isBonus && rule?.type !== 'HALF_DAMAGE_FROM_POISON') continue;
-        const key = `${identity}:${rule.type}:${i}`;
+        const key = `${identity}|${rule.type}|${rule.target ?? ''}|${Number(rule.value) || 0}`;
         if (counted.has(key)) continue;
         counted.add(key);
         if (isBonus) out.fortitudeBonus += Number(rule.value) || 0;
