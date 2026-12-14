@@ -293,3 +293,31 @@ amendments touching this file must be merged and re-hashed in order).
 **First acceptance case.** Sport Hunter: the four benefit declarations carry `requiresProficientWeapon: true` (canonical record -> generated pack).
 Tests: `tests/feat-f08-sport-hunter.test.mjs` (failure-first), `tests/feat-f08-sport-hunter-prerequisite.test.mjs`. Other feats that print a weapon-proficiency
 requirement (Rapid Shot, Rapid Strike, Critical Strike, Aiming Accuracy) may adopt the predicate through their own canonical corrections; none is changed here.
+
+## Certification amendment P5C-RATCHET-AMEND-10 — EXT-9 narrow correction, damage resolution no longer writes `system.hp.bonus` (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-7..EXT-10 (2026-12-11): `system.hp.temp` is the damage-absorbing bonus-HP pool, `system.hp.bonus` is the maximum-HP accounting contribution, and the unconditional damage-resolution write to `system.hp.bonus` is an independently identified defect authorized for early, narrowly scoped correction. The identifier is the owner's provisional reservation for EXT-9 (AMEND-08 and AMEND-09 are reserved for EXT-7 and EXT-8 and are unused here). It authorizes only the file below.
+
+**What it preserves.** Baseline commit, the 227 baseline hashes, the 16 registrations, the 51 static patches and the 34 goldens are unchanged. No registration or static reassignment is added.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | modified | `applyDamageImpl` no longer persists `system.hp.bonus = resolution.bonusHpAfter`. `bonusHpAfter` is initialised to 0 and the write ran on every hit, erasing the max-HP ledger input. The `system.hp.temp` depletion write is unchanged. |
+
+**Not changed.** The `bonusHitPoints` modifier branch in `damage-resolution-engine.js` is left in place; its removal waits for the producer audit in the full EXT-9 amendment.
+
+**Evidence.** `tests/ext9-hp-bonus-write-regression.test.mjs` (failure-first: before the change the damage write contains `system.hp.bonus`). Offline only (OFFLINE_VERIFIED at most; LIVE_TEST_PENDING).
+
+## Certification amendment P5C-RATCHET-AMEND-08 — EXT-7, post-success Second Wind rider interface (2026-12-14)
+
+**Authority.** Owner architectural decision on EXT-7 (2026-12-11, approved with amendments; identifier is the owner's provisional reservation). It authorizes only the change to the file below. Because `damage-condition-orchestration.js` carries one exception per path, its single exception cites `P5C-RATCHET-AMEND-10` (the earlier narrow `hp.bonus` correction, same file) and its reason covers both; this amendment is recorded here and in that reason.
+
+**What it preserves.** Baseline commit, hashes, registrations, static patches and goldens are unchanged. No middleware registration or static reassignment is added; `ActorEngine.applySecondWind` is not wrapped. Healing amount, action cost, eligibility, uses and the half-HP rule stay in the pre-commit declarative authority (`MetaResourceFeatResolver.getSecondWindRules` / `SecondWindRules`).
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/governance/actor-engine/damage-condition-orchestration.js` | modified | After the Second Wind commit, `applySecondWindImpl` builds a deep-frozen outcome from the values actually written (HP, Condition Track), and calls `runSecondWindRiders` once. The result gains `executionId`, `riders`, `conditionStepsApplied`; `conditionImproved` / `newCondition` now report the committed Condition Track change rather than the house-rule flag. |
+
+**Registry (not protected).** `scripts/engine/second-wind/second-wind-rider-registry.js`: neutral executor registry, idempotent receipts per execution id and canonical source identity, optional riders require a player selection, a rider failure never changes the committed result.
+
+**Evidence.** `tests/ext7-second-wind-riders.test.mjs`. Offline only; no feat or talent is certified by this amendment; Forceful Recovery and Champion's Pride are not migrated here.

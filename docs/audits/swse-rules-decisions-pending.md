@@ -5535,3 +5535,19 @@ action-economy implications be checked before this becomes an implementation rul
 - **Implemented (canonical-data follow-up):** canonical record, generated pack/catalog, static prerequisite authority and generated prerequisite index carry "Proficient with weapon used"; the legacy prerequisite parser records "proficient with weapon used / weapon you are using" as `unknown_advisory` (manual verification) instead of mis-compiling it to a weapon group, which would have blocked every actor. Tests: `tests/feat-f08-sport-hunter-prerequisite.test.mjs` (data, evaluator, existing V2 proficiency authority for class-granted / mixed pistol-rifle / unproficient weapon).
 - **Still open (engine contract gap, not implemented):** ruling items 3-4. Selection-time "at least one qualifying weapon" is recorded as manual verification. The attack-time gate (no Sport Hunter benefit for a weapon without proficiency) needs a proficiency predicate in the protected CombatOptionResolver (`ruleAppliesToWeapon`); until an owner-approved protected amendment lands the benefits still apply regardless of proficiency, pinned by a gap-evidence assertion in the test. Proposed amendment: add `requiresProficientWeapon` to `ruleAppliesToWeapon`, evaluated through the existing weapon-runtime proficiency resolver, then declare it on the four Sport Hunter rules.
 - **Implementing commit:** the follow-up PR for branch `claude/f08-sport-hunter-prereq` (stacked on #1209).
+
+## AUD-RQ-FEA-019 — Poison Resistance: does "half damage" include Condition Track movement? (registered 2026-12-11, poison-engine authority review)
+- **Decision ID:** AUD-RQ-FEA-019 · **Rules domain:** feats (defense/poison) · **Feature:** Poison Resistance · **Source:** Knights of the Old Republic Campaign Guide p.34 (canonical record, CANONICAL_TEXT_MATCHES_RULE)
+- **Evidence (paraphrased):** +5 bonus to Fortitude Defense when attacked by Poison; if the attack succeeds, the character takes only half damage.
+- **Confirmed behavior:** +5 Fortitude Defense against poison attacks; half damage on a successful poison attack.
+- **Unresolved question:** whether "half damage" covers only hit-point damage, or also poison effects that move the target along the Condition Track or impose other side effects.
+- **Options (source-supported):** none established by the certified text alone.
+- **Recommended ruling:** none.
+- **Implementation impact:** `PoisonEngine._poisonResistance` halves HP damage only (the literal word "damage"); Condition Track movement and side effects are untouched and are NOT claimed as handled. Both clauses are carried by the canonical `passiveStateRules` (DEFENSE_BONUS_AGAINST_POISON, HALF_DAMAGE_FROM_POISON).
+- **Status:** `DEFERRED_RULES_REVIEW` (Condition Track scope only) · **Decision authority:** project owner · **Resolution:** (blank until approved).
+
+### AUD-RQ-FEA-019 Poison Resistance — RESOLVED (owner ruling, 2026-12-14, PR #1204 review)
+- **Original question preserved above** (Condition Track scope of "half damage"); status was `DEFERRED_RULES_REVIEW`.
+- **Ruling (project owner, Doc):** Poison Resistance's half-damage benefit applies exclusively to hit-point damage. It does not reduce, halve, cancel or otherwise modify Condition Track movement caused by poison, persistent condition status, skill penalties or other poison side effects, or other separately defined effects of a successful poison attack. The +5 Fortitude Defense against poison attacks stands as published.
+- **Authority note:** recorded as an explicit project interpretation, not as additional printed text (KOTOR Campaign Guide p.34).
+- **Implementation:** `PoisonEngine._poisonResistance` / `_resolvePoisonDamage` already implement this; no Condition Track change required (PR #1204, `tests/poison-resistance-engine.test.mjs`).

@@ -217,6 +217,13 @@
       "approvalRef": "P5C-RATCHET-AMEND-11",
       "approvedBy": "project owner (weapon-proficiency gate authorization 2026-12-14, Sport Hunter / F08-PRQ-001)",
       "reason": "Adds the single shared pure predicate actorProficientWithWeapon over the existing weapon-runtime proficiency authority (resolveAttackWeaponRuntime + resolveCanonicalAttackProficiency). Legacy or unresolvable weapons never qualify. Also consumed by ActionAvailabilityEngine."
+    },
+    {
+      "path": "scripts/governance/actor-engine/damage-condition-orchestration.js",
+      "sha256": "fe0288695d9240ccfab10c9e6c1ea33c8ccbd20fb385370e71e23aac9267d0e7",
+      "approvalRef": "P5C-RATCHET-AMEND-10",
+      "approvedBy": "project owner (EXT-9 hp.bonus correction and EXT-7 Second Wind rider interface authorized 2026-12-11)",
+      "reason": "EXT-9: damage resolution no longer persists system.hp.bonus (max-HP accounting input; system.hp.temp stays the pool). EXT-7 (P5C-RATCHET-AMEND-08): applySecondWindImpl builds an accurate committed outcome, issues an execution id and calls the neutral post-success rider registry once; pre-commit declarative rules unchanged."
     }
   ],
   "middlewareRegistrations": [
