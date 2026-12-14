@@ -6,18 +6,18 @@
     "scopedFeats": 323,
     "effects": 443,
     "byClassification": {
-      "PENDING_REVIEW": 88,
+      "PENDING_REVIEW": 86,
       "MISSING": 24,
       "NEEDS_CORRECTION": 42,
-      "PARTIAL": 66,
+      "PARTIAL": 67,
       "BLOCKED": 30,
       "VERIFIED": 35,
-      "ADVISORY": 38
+      "ADVISORY": 39
     },
     "byMode": {
-      "UNRESOLVED": 258,
+      "UNRESOLVED": 256,
       "AUTOMATED": 49,
-      "MANUAL": 71,
+      "MANUAL": 73,
       "AUTOMATED_PARTIAL": 26,
       "DECLARED_CONTEXT": 39
     }
@@ -303,8 +303,8 @@
         "AUTOMATED": 5,
         "AUTOMATED_PARTIAL": 3,
         "DECLARED_CONTEXT": 1,
-        "MANUAL": 8,
-        "UNRESOLVED": 17
+        "MANUAL": 10,
+        "UNRESOLVED": 15
       },
       "openGaps": [
         "ECG-014",
@@ -315,7 +315,7 @@
         "AUD-RQ-FEA-003",
         "AUD-RQ-FEA-011"
       ],
-      "unreviewedEffects": 8,
+      "unreviewedEffects": 6,
       "effectsWithConsumer": 20,
       "topCarriers": [
         [
@@ -7969,12 +7969,12 @@
       "ruleType": "ATTACK_OF_OPPORTUNITY_DAMAGE_RIDER",
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -7997,12 +7997,12 @@
       "ruleType": null,
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
+      "featClassification": "ADVISORY",
+      "effectStatus": "MANUAL_RESOLUTION",
+      "executionMode": "MANUAL",
       "consumers": [],
       "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
+      "missing": null,
       "gaps": [],
       "rulesQuestions": [],
       "requiredTests": [
@@ -8571,7 +8571,7 @@
       "ruleType": null,
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
@@ -8599,7 +8599,7 @@
       "ruleType": null,
       "family": "F08",
       "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
+      "featClassification": "PARTIAL",
       "effectStatus": "UNREVIEWED",
       "executionMode": "UNRESOLVED",
       "consumers": [],
