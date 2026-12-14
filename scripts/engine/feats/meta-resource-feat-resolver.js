@@ -38,6 +38,11 @@ function getActorFeatItems(actor) {
 
 
 
+/** A recorded attack total is trusted only when it is an actual finite number; null, '' and strings are NOT coerced to 0 or a number. */
+function recordedTotalOrNaN(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
+}
+
 function actorForcePoints(actor) {
   return Number(actor?.system?.forcePoints?.value ?? actor?.system?.forcePoints ?? 0) || 0;
 }
@@ -563,14 +568,14 @@ export class MetaResourceFeatResolver {
     const trustedWeapon = provenance ? resolveAttackWeapon(provenance, actor) : null;
     const rerollWeapon = trustedWeapon ?? actor.items?.get?.(button.dataset.weaponId) ?? null;
     const rerollRule = this.findAttackRerollRule(actor, rerollWeapon, button.dataset);
-    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, Number(message?.rolls?.[0]?.total));
+    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, recordedTotalOrNaN(message?.rolls?.[0]?.total));
     if (!gate.ok) {
       ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
       return null;
     }
     // Owner ruling 2026-12-14 (AMEND-13): the comparison uses the recorded complete original total (with any committed Force Point die), never the
     // button's claim. Without a recorded total the reroll fails closed before anything is claimed, rolled or spent.
-    const recordedTotal = Number(message?.rolls?.[0]?.total);
+    const recordedTotal = recordedTotalOrNaN(message?.rolls?.[0]?.total);
     if (!Number.isFinite(recordedTotal)) {
       ui?.notifications?.warn?.(`${sourceName}: the original attack result could not be verified.`);
       return null;
@@ -823,7 +828,7 @@ export class MetaResourceFeatResolver {
     }
     const activeForGate = entryForProvenance ? getActiveRevision(entryForProvenance) : null;
     const rerollRule = this.findAttackRerollRule(actor, rerollWeapon, button.dataset);
-    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, Number(activeForGate?.rollResult?.total));
+    const gate = this.gateAttackRerollProvenance(rerollRule, provenance, trustedWeapon, recordedTotalOrNaN(activeForGate?.rollResult?.total));
     if (!gate.ok) {
       ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
       return null;
@@ -868,7 +873,7 @@ export class MetaResourceFeatResolver {
     }
     const activeRevision = getActiveRevision(entry);
     // The comparison uses the recorded revision total only; a missing total fails closed before anything is claimed, rolled or spent.
-    const recordedRevisionTotal = Number(activeRevision?.rollResult?.total);
+    const recordedRevisionTotal = recordedTotalOrNaN(activeRevision?.rollResult?.total);
     if (!Number.isFinite(recordedRevisionTotal)) {
       ui?.notifications?.warn?.(`${sourceName}: the original attack result could not be verified.`);
       return null;

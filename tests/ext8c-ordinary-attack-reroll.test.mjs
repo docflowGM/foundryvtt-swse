@@ -35,7 +35,7 @@ async function single({ r = rule(), noRecorded = false, original = 21, fp = { co
   const formulas = [];
   globalThis.SWSE = { RollEngine: { safeRoll: async (f) => { formulas.push(f); return rolled(rerollD20, rerollTotal); } } };
   const prov = P.buildAttackProvenance({ actor, weapon, forcePointTransaction: fp.committed ? { committed: true, rollbackAccepted: false, result: fp.bonus } : null, forcePointIncludedInTotal: true });
-  const message = { id: 'MSG', rolls: noRecorded ? [] : [{ total: original }], flags: { 'foundryvtt-swse': { attackProvenance: prov } }, getFlag: () => undefined, update: async () => {} };
+  const message = { id: 'MSG', rolls: noRecorded === 'null' ? [{ total: null }] : noRecorded ? [] : [{ total: original }], flags: { 'foundryvtt-swse': { attackProvenance: prov } }, getFlag: () => undefined, update: async () => {} };
   posted.length = 0;
   await M.resolveAttackRerollButton(btn(actor, dataset), { message });
   return { formulas, flags: posted[0]?.flags?.['foundryvtt-swse'] };
@@ -105,6 +105,8 @@ async function single({ r = rule(), noRecorded = false, original = 21, fp = { co
 {
   const x = await single({ noRecorded: true, original: 0, rerollTotal: 30 });
   assert.equal(x.flags, undefined); assert.equal(x.formulas.length, 0, 'nothing is rolled without a recorded total');
+  const n = await single({ noRecorded: 'null', original: 0, rerollTotal: 30 });
+  assert.equal(n.flags, undefined, 'a null recorded total is not coerced to 0'); assert.equal(n.formulas.length, 0);
 }
 // 7. Source wiring: the full-attack entry stores the formula a reroll starts from, never the rolled formula carrying the die.
 {
@@ -115,8 +117,8 @@ async function single({ r = rule(), noRecorded = false, original = 21, fp = { co
 }
 {
   const src = fs.readFileSync(new URL('../scripts/engine/feats/meta-resource-feat-resolver.js', import.meta.url), 'utf8');
-  assert.match(src, /const recordedTotal = Number\(message\?\.rolls\?\.\[0\]\?\.total\)/, 'single path: recorded original total');
-  assert.match(src, /const recordedRevisionTotal = Number\(activeRevision\?\.rollResult\?\.total\)/, 'full path: recorded revision total only');
+  assert.match(src, /const recordedTotal = recordedTotalOrNaN\(message\?\.rolls\?\.\[0\]\?\.total\)/, 'single path: recorded original total');
+  assert.match(src, /const recordedRevisionTotal = recordedTotalOrNaN\(activeRevision\?\.rollResult\?\.total\)/, 'full path: recorded revision total only');
   assert.doesNotMatch(src, /button\.dataset\.originalTotal/, 'no handler trusts the button-supplied total');
 }
 console.log('ext8c-ordinary-attack-reroll: ok');
