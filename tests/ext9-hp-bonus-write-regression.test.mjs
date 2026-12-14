@@ -27,7 +27,10 @@ function makeActor(extraHp = {}) {
   };
 }
 
-for (const [label, hp] of [['hp.bonus 5, no temp', {}], ['hp.bonus 5 with temp pool', { temp: 4 }]]) {
+for (const [label, hp, expected] of [
+  ['hp.bonus 5, no temp', {}, { value: 27, temp: 0 }],            // 3 damage comes off HP
+  ['hp.bonus 5 with temp pool', { temp: 4 }, { value: 30, temp: 1 }] // 3 damage is absorbed by the temp pool (4 -> 1), HP untouched
+]) {
   const writes = [];
   const engine = {
     updateActor: async (_actor, updates) => { writes.push(updates); },
@@ -38,6 +41,7 @@ for (const [label, hp] of [['hp.bonus 5, no temp', {}], ['hp.bonus 5 with temp p
   assert.equal(writes.length, 1, `${label}: exactly one actor write`);
   assert.equal(Object.prototype.hasOwnProperty.call(writes[0], 'system.hp.bonus'), false,
     `${label}: ordinary damage must not write system.hp.bonus (max-HP ledger input); wrote ${JSON.stringify(writes[0]['system.hp.bonus'])}`);
-  assert.ok('system.hp.value' in writes[0] || Object.keys(writes[0]).some(k => k.includes('hp')), `${label}: HP itself is still persisted`);
+  assert.equal(writes[0]['system.hp.value'], expected.value, `${label}: resulting HP`);
+  assert.equal(writes[0]['system.hp.temp'], expected.temp, `${label}: resulting temp HP pool`);
 }
 console.log('ext9-hp-bonus-write-regression: ok');
