@@ -49,7 +49,7 @@ test('every talent/feat reference in a COMPILED entry resolves to an indexed rec
   }
 });
 test('rejections: duplicate owners, unknown condition types and unsupported groups fail the build', () => {
-  const feats = [{ _id: 'aaaaaaaaaaaaaaaa', name: 'A', system: { prerequisites: 'X', prerequisitesStructured: { type: 'any', conditions: [] } } },
+  const feats = [{ _id: 'aaaaaaaaaaaaaaaa', name: 'A', system: { prerequisites: 'X', prerequisitesStructured: { type: 'xor', conditions: [] } } },
     { _id: 'bbbbbbbbbbbbbbbb', name: 'B', system: { prerequisites: 'X', prerequisitesStructured: { type: 'all', conditions: [{ type: 'mystery' }] } } }];
   const r = buildIndex({ feats, talents: [] });
   assert.ok(r.errors.some((m) => /unsupported group type/.test(m)));
