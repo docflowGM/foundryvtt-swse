@@ -775,16 +775,16 @@
   },
   "certification": {
    "rulesPassProvisional": 15,
-   "schemaFailStatic": 219,
-   "schemaPassStatic": 127,
+   "schemaFailStatic": 220,
+   "schemaPassStatic": 126,
    "executionFail": 9,
    "lifecycleFail": 4,
    "mechanicallyCertified": 0
   },
   "engineContract": {
    "effectsTotal": 475,
-   "effectsWithUnreadFields": 238,
-   "featsWithUnreadFields": 202,
+   "effectsWithUnreadFields": 239,
+   "featsWithUnreadFields": 203,
    "featsWithoutAnyConsumerForSomeEffect": 173,
    "featsWithDualPathRisk": 55,
    "featsMechanicallyComplete": 0,
@@ -35714,7 +35714,9 @@
      "fieldsDeclared": [
       "bonusHitPoints"
      ],
-     "fieldsUnreadByContract": []
+     "fieldsUnreadByContract": [
+      "bonusHitPoints"
+     ]
     }
    ],
    "automationStatus": "DECLARED_WITH_CONSUMER_CORRECTNESS_UNVERIFIED",
@@ -35756,7 +35758,7 @@
    },
    "certification": {
     "rulesCorrectness": "UNVERIFIED",
-    "schemaCompliance": "PASS_STATIC",
+    "schemaCompliance": "FAIL_STATIC",
     "executionCorrectness": "UNVERIFIED",
     "lifecycleCorrectness": "UNVERIFIED",
     "MECHANICALLY_CERTIFIED": false,
@@ -35767,7 +35769,14 @@
      "MetaResourceFeatResolver / resource adapters"
     ],
     "everyEffectHasConsumer": true,
-    "effectsWithUnreadFields": [],
+    "effectsWithUnreadFields": [
+     {
+      "effectId": "08896a9f860ebca9:resourceRules:carrier:-",
+      "unread": [
+       "bonusHitPoints"
+      ]
+     }
+    ],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [],
     "mechanicallyComplete": false,

@@ -374,6 +374,13 @@ async function handleCombatEnd(combat, options, userId) {
             // Expire encounter-duration Basic SWSE Active Effects before resetting other encounter state.
             await EffectIntentEngine.expireManagedEffectsForActor(actor, { combat, timing: 'combat-end' });
 
+            // EXT-9: encounter-scoped bonus HP grants expire with this encounter only (idempotent; unattributed and other-encounter bonus HP stay).
+            if (isResponsibleGmForCombatEnd()) {
+                const { ActorEngine } = await import("/systems/foundryvtt-swse/scripts/governance/actor-engine/actor-engine.js");
+                const { endEncounterBonusHp } = await import("/systems/foundryvtt-swse/scripts/engine/HP/bonus-hp-pool.js");
+                await endEncounterBonusHp(ActorEngine, actor, combat?.id ?? null);
+            }
+
             // Familiar Foe / Targeted Suspect last until the end of the encounter (reads already ignore other combats; this is hygiene)
             if (actor.isOwner) {await pruneObservations(actor, combat.id); await pruneMarks(actor, combat.id); await pruneMasterOfMovement(actor, combat.id);}
 

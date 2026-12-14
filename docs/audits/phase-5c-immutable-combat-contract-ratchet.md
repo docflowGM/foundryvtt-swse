@@ -318,3 +318,13 @@ declaration UI and the "provoked by movement" prompt are interface needs for the
 **Not protected (consumers).** `scripts/engine/attack-provenance/attack-provenance.js` (builder, verifier, fail-closed weapon resolver for owned, vehicle-mounted and virtual unarmed weapons) and the reroll consumers in `meta-resource-feat-resolver.js` (reroll rules may declare `requires: ['attackUsedForcePoint']` and `reusesForcePoint`; their eligibility, weapon, Force Point result and original total come from verified message data, never the button dataset). Rules without those fields behave exactly as before.
 
 **Evidence.** `tests/ext8-attack-provenance.test.mjs`. Offline only. Instinctive Attack is NOT migrated here (separate feat-side integration).
+
+### P5C-RATCHET-AMEND-10, part 2 — EXT-9 dead `bonusHitPoints` modifier path (2026-12-14)
+
+The owner authorized removing the dead modifier path after confirming no legitimate producer (EXT-9 decision, 2026-12-11). Producer audit: no record under `data/`, no pack and no script emits a modifier whose target, domain or key is `bonusHitPoints`, `bonus-hit-points`, `bonusHp`, `hp.bonus`, `hp.temp` or `temporary-hit-points`; the feat declarations named `resourceRules.bonusHitPoints` are resource rules read by feat code, not ModifierEngine modifiers.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/engine/combat/damage-resolution-engine.js` | modified | Removes the `ModifierEngine.collectModifiers(... "bonusHitPoints")` block and the `bonusHpBefore` / `bonusHpAfter` result fields (the only consumer, the `system.hp.bonus` write, was removed under part 1). The alias in `ModifierEngine.js` is left in place (unchanged, no producer). `system.hp.temp` absorption (`temp-hp-resolver`) is untouched. |
+
+Evidence: `tests/ext9-bonus-hp-pool.test.mjs` (source guard that the path is gone) and `tests/ext9-hp-bonus-write-regression.test.mjs`. The pool service itself is outside the protected globs (`scripts/engine/HP/bonus-hp-pool.js`).

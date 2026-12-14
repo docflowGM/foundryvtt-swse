@@ -7,8 +7,8 @@
     "effects": 475,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 175,
-      "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 195,
+      "ADAPTER_REQUIRED": 65,
+      "ALIGNED": 194,
       "MANUAL_OR_ADVISORY": 31,
       "DUPLICATE_OR_REDUNDANT": 10
     },
@@ -4967,11 +4967,13 @@
       "type": null,
       "contract": "resourceRules carrier (owner = its literal consumers)",
       "consumerFunction": "handleModifier",
-      "mechanicalFieldsUnread": [],
+      "mechanicalFieldsUnread": [
+        "bonusHitPoints"
+      ],
       "scopeMetadataUnread": [],
-      "class": "ALIGNED",
+      "class": "ADAPTER_REQUIRED",
       "evidence": "STATIC",
-      "basis": "declared fields read by the designated contract"
+      "basis": "reader exists but does not read declared field(s): bonusHitPoints"
     },
     {
       "effectId": "05459ac4d439f229:modifiers:untyped:-",
