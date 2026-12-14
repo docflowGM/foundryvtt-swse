@@ -5528,4 +5528,5 @@ action-economy implications be checked before this becomes an implementation rul
 - **Unresolved question:** on equal totals, whether the original or the reroll is the kept attack. It matters only for which natural d20 drives automatic hit/miss and critical threat, since the total is identical.
 - **Options:** none established by the printed text. **Recommended ruling:** none.
 - **Implementation impact:** the handlers keep their existing behavior (the reroll is treated as kept on a tie). No new mechanic was added; the existing tie result is not claimed as certified.
-- **Status:** `DEFERRED_RULES_REVIEW` · **Resolution:** (blank until approved).
+- **Status:** ~~`DEFERRED_RULES_REVIEW`~~ RESOLVED 2026-12-14 · **Resolution:** see below.
+- **Resolution (owner ruling, 2026-12-14, PR #1215 comment):** on equal totals the reroll is kept; a reroll under a must-accept rule is always kept; a higher total is kept whichever roll it is. The natural d20 of the kept roll drives automatic hit/miss and critical threat. Recorded as a project interpretation (the printed rules do not specify it). Implemented by the existing handlers (tie keeps the reroll); covered by `tests/ext8c-ordinary-attack-reroll.test.mjs` including natural 1 and natural 20 ties. Implementing commit: the EXT-8c (#1215) head following e60a29465.

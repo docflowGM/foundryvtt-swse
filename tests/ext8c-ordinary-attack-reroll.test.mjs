@@ -29,13 +29,13 @@ const mkActor = (r) => {
 const rolled = (d20, total) => ({ total, formula: '1d20 + 7', dice: [{ results: [{ result: d20 }] }], toJSON() { return { total }; } });
 const btn = (actor, over = {}) => Object.assign(new globalThis.HTMLElement(), { disabled: false, innerHTML: '', dataset: { actorId: actor.id, ruleId: 'r1', sourceId: 'F1', sourceName: 'Reroller', weaponId: 'W1', cost: 'none', outcome: 'keepBetter', formula: '1d20 + 7', originalTotal: '999', originalNaturalD20: '10', targetDefense: '20', ...over } });
 
-async function single({ r = rule(), original = 21, fp = { committed: true, bonus: 4 }, rerollTotal, rerollD20 = 15, dataset }) {
+async function single({ r = rule(), noRecorded = false, original = 21, fp = { committed: true, bonus: 4 }, rerollTotal, rerollD20 = 15, dataset }) {
   const actor = mkActor(r);
   globalThis.game = { actors: { get: () => actor }, settings: { get: () => null }, user: { isGM: false } };
   const formulas = [];
   globalThis.SWSE = { RollEngine: { safeRoll: async (f) => { formulas.push(f); return rolled(rerollD20, rerollTotal); } } };
   const prov = P.buildAttackProvenance({ actor, weapon, forcePointTransaction: fp.committed ? { committed: true, rollbackAccepted: false, result: fp.bonus } : null, forcePointIncludedInTotal: true });
-  const message = { id: 'MSG', rolls: [{ total: original }], flags: { 'foundryvtt-swse': { attackProvenance: prov } }, getFlag: () => undefined, update: async () => {} };
+  const message = { id: 'MSG', rolls: noRecorded ? [] : [{ total: original }], flags: { 'foundryvtt-swse': { attackProvenance: prov } }, getFlag: () => undefined, update: async () => {} };
   posted.length = 0;
   await M.resolveAttackRerollButton(btn(actor, dataset), { message });
   return { formulas, flags: posted[0]?.flags?.['foundryvtt-swse'] };
@@ -76,7 +76,29 @@ async function single({ r = rule(), original = 21, fp = { committed: true, bonus
   const none = await single({ r: reuse, original: 17, fp: { committed: false }, rerollTotal: 25 });
   assert.equal(none.flags, undefined, 'attack that never committed a Force Point cannot reuse one');
 }
-// 6. Ties: not decided by this change (no ruling); the handler keeps its existing behavior and the register carries the question.
+// 6. Equal totals: owner ruling 2026-12-14 (AUD-RQ-EEW-007) - keep the reroll; the natural d20 of the KEPT roll drives auto hit/miss and crits.
+{
+  // original natural 16 + Force Point 4 = 20 ties a new natural 20 (total 20, no die): the reroll wins, so its natural 20 is used.
+  const hi = await single({ original: 20, rerollTotal: 20, rerollD20: 20, dataset: { originalNaturalD20: '16', targetDefense: '30' } });
+  assert.equal(hi.flags.finalTotal, 20);
+  assert.equal(hi.flags.attackOutcome.hit, true, 'the kept natural 20 is an automatic hit even against Reflex 30');
+  assert.equal(hi.flags.attackOutcome.critical, true);
+  // original natural 8 + Force Point 4 = 12 ties a new natural 1: the reroll wins, so the natural 1 is an automatic miss despite 12 >= 10.
+  const lo = await single({ original: 12, rerollTotal: 12, rerollD20: 1, dataset: { originalNaturalD20: '8', targetDefense: '10' } });
+  assert.equal(lo.flags.finalTotal, 12);
+  assert.equal(lo.flags.attackOutcome.hit, false, 'the kept natural 1 is an automatic miss');
+  // strictly higher / lower still follow the totals
+  const orig = await single({ original: 22, rerollTotal: 20, rerollD20: 20, dataset: { originalNaturalD20: '18', targetDefense: '30' } });
+  assert.equal(orig.flags.finalTotal, 22); assert.notEqual(orig.flags.attackOutcome.critical, true, 'original kept: its natural d20 (18) is used');
+  // keepSecond is the reroll regardless of total
+  const ks = await single({ r: rule({ outcome: 'keepSecond' }), original: 20, rerollTotal: 20, rerollD20: 1, dataset: { outcome: 'keepSecond', originalNaturalD20: '16', targetDefense: '10' } });
+  assert.equal(ks.flags.attackOutcome.hit, false);
+}
+// 6b. No recorded original total: fail closed, nothing rolled or posted, even though the button still carries a claim (999).
+{
+  const x = await single({ noRecorded: true, original: 0, rerollTotal: 30 });
+  assert.equal(x.flags, undefined); assert.equal(x.formulas.length, 0, 'nothing is rolled without a recorded total');
+}
 // 7. Source wiring: the full-attack entry stores the formula a reroll starts from, never the rolled formula carrying the die.
 {
   const fx = fs.readFileSync(new URL('../scripts/engine/combat/full-attack-executor.js', import.meta.url), 'utf8');
@@ -87,6 +109,7 @@ async function single({ r = rule(), original = 21, fp = { committed: true, bonus
 {
   const src = fs.readFileSync(new URL('../scripts/engine/feats/meta-resource-feat-resolver.js', import.meta.url), 'utf8');
   assert.match(src, /const recordedTotal = Number\(message\?\.rolls\?\.\[0\]\?\.total\)/, 'single path: recorded original total');
-  assert.match(src, /Number\(activeRevision\?\.rollResult\?\.total \?\? button\.dataset\.originalTotal/, 'full path: recorded revision total first');
+  assert.match(src, /const recordedRevisionTotal = Number\(activeRevision\?\.rollResult\?\.total\)/, 'full path: recorded revision total only');
+  assert.doesNotMatch(src, /button\.dataset\.originalTotal/, 'no handler trusts the button-supplied total');
 }
 console.log('ext8c-ordinary-attack-reroll: ok');

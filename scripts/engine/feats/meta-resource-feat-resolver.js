@@ -568,6 +568,13 @@ export class MetaResourceFeatResolver {
       ui?.notifications?.warn?.(`${sourceName}: ${gate.reason}`);
       return null;
     }
+    // Owner ruling 2026-12-14 (AMEND-13): the comparison uses the recorded complete original total (with any committed Force Point die), never the
+    // button's claim. Without a recorded total the reroll fails closed before anything is claimed, rolled or spent.
+    const recordedTotal = Number(message?.rolls?.[0]?.total);
+    if (!Number.isFinite(recordedTotal)) {
+      ui?.notifications?.warn?.(`${sourceName}: the original attack result could not be verified.`);
+      return null;
+    }
     const cost = gate.reuse ? 'none' : (button.dataset.cost || 'forcePoint');
     if (cost === 'forcePoint' && actorForcePoints(actor) <= 0) {
       ui?.notifications?.warn?.(`${sourceName} requires a Force Point.`);
@@ -584,9 +591,7 @@ export class MetaResourceFeatResolver {
     }
 
     const formula = button.dataset.formula || '1d20';
-    // Owner ruling 2026-12-14 (AMEND-13): the comparison uses the recorded complete original total (with any committed Force Point die), never the button's claim.
-    const recordedTotal = Number(message?.rolls?.[0]?.total);
-    const originalTotal = gate.legacy ? (Number.isFinite(recordedTotal) ? recordedTotal : Number(button.dataset.originalTotal || 0)) : gate.originalTotal;
+    const originalTotal = gate.legacy ? recordedTotal : gate.originalTotal;
     const outcome = this.normalizeRerollOutcome(gate.legacy ? button.dataset.outcome : (rerollRule.outcome ?? 'keepBetter'));
     const newRoll = await globalThis.SWSE?.RollEngine?.safeRoll?.(formula, actor.getRollData?.() ?? {}, {
       actor,
@@ -862,6 +867,12 @@ export class MetaResourceFeatResolver {
       return { ok: false, conflict: 'stale-revision' };
     }
     const activeRevision = getActiveRevision(entry);
+    // The comparison uses the recorded revision total only; a missing total fails closed before anything is claimed, rolled or spent.
+    const recordedRevisionTotal = Number(activeRevision?.rollResult?.total);
+    if (!Number.isFinite(recordedRevisionTotal)) {
+      ui?.notifications?.warn?.(`${sourceName}: the original attack result could not be verified.`);
+      return null;
+    }
     // Damage applications are recorded in entry.damageApplications[] (via
     // full-attack-message-state.js#recordDamageApplication), not as a flag
     // on the revision's own damageContext — checking damageApplications
@@ -908,7 +919,7 @@ export class MetaResourceFeatResolver {
 
     // Reused Force Point die: select between the two results WITHOUT the die, then apply it once to the selected result (scoredTotal).
     const reuseBonus = gate.reuse ? gate.bonus : 0;
-    const originalTotal = gate.legacy ? Number(activeRevision?.rollResult?.total ?? button.dataset.originalTotal ?? 0) : gate.originalTotal - (gate.reuse && gate.includedInTotal ? gate.bonus : 0);
+    const originalTotal = gate.legacy ? recordedRevisionTotal : gate.originalTotal - (gate.reuse && gate.includedInTotal ? gate.bonus : 0);
     const rerollTotal = Number(newRoll.total ?? 0);
     const finalTotal = outcome === 'keepBetter' ? Math.max(originalTotal, rerollTotal) : rerollTotal;
     const usedNew = finalTotal === rerollTotal;
