@@ -2075,7 +2075,9 @@
         "combat"
       ],
       "domainBasis": [
-        "tag:defense"
+        "tag:defense",
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS"
       ],
       "scope": {
         "tier": "DIRECT",
@@ -2091,6 +2093,8 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js",
         "scripts/engine/combat/combat-option-resolver.js",
         "scripts/actors/derived/defense-calculator.js",
         "scripts/actors/derived/derived-calculator.js",
@@ -2098,6 +2102,7 @@
       ],
       "implementation": {
         "packCarriers": [
+          "conditionalDefenseBonuses",
           "modifiers"
         ],
         "liveHookModules": [
@@ -2205,6 +2210,8 @@
       ],
       "domainBasis": [
         "tag:defense",
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
         "rule:TEMP_DEFENSE_BONUS_ABILITY_MOD"
       ],
       "scope": {
@@ -2220,9 +2227,13 @@
         "Once per encounter as a reaction, add your Intelligence bonus to Reflex Defense until the start of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
+          "conditionalDefenseBonuses",
           "reactionRules"
         ],
         "liveHookModules": [],
@@ -9465,6 +9476,8 @@
       ],
       "domainBasis": [
         "tag:defense",
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
         "rule:TEMPORARY_DEFENSE_BONUS_ON_FAILED_ATTACK"
       ],
       "scope": {
@@ -9481,14 +9494,12 @@
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
       "runtimeOwners": [
-        "scripts/combat/utils/combat-actions-mapper.js",
-        "scripts/engine/combat/workflow/combat-action-normalizer.js",
-        "scripts/engine/combat/workflow/combat-context-builder.js",
-        "_normalizeAction"
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
       ],
       "implementation": {
         "packCarriers": [
-          "gmManaged",
+          "conditionalDefenseBonuses",
           "archived_triggeredDefenseRules"
         ],
         "liveHookModules": [
@@ -9528,6 +9539,8 @@
       ],
       "domainBasis": [
         "tag:defense",
+        "carrier:conditionalDefenseBonuses",
+        "rule:CONDITIONAL_DEFENSE_BONUS",
         "rule:TEMP_DEFENSE_BONUS_ABILITY_MOD"
       ],
       "scope": {
@@ -9543,9 +9556,13 @@
         "Once per encounter as a reaction, add Charisma bonus to Will Defense until the end of your next turn."
       ],
       "publishedBehaviorSource": "certified rule shape (matrix)",
-      "runtimeOwners": [],
+      "runtimeOwners": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
       "implementation": {
         "packCarriers": [
+          "conditionalDefenseBonuses",
           "reactionRules"
         ],
         "liveHookModules": [],

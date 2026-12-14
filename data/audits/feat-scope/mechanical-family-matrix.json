@@ -4,7 +4,7 @@
   "note": "Derived view; the inputs remain the only sources of truth. Family labels are inferred planning groups; completion is never assigned here.",
   "totals": {
     "scopedFeats": 323,
-    "effects": 445,
+    "effects": 449,
     "byClassification": {
       "PENDING_REVIEW": 88,
       "MISSING": 24,
@@ -15,7 +15,7 @@
       "ADVISORY": 38
     },
     "byMode": {
-      "UNRESOLVED": 260,
+      "UNRESOLVED": 264,
       "AUTOMATED": 49,
       "MANUAL": 71,
       "AUTOMATED_PARTIAL": 26,
@@ -346,14 +346,14 @@
     },
     "F09": {
       "label": "Defense bonuses and conditional defenses",
-      "feats": 32,
-      "effects": 39,
+      "feats": 28,
+      "effects": 35,
       "byMode": {
         "AUTOMATED": 11,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 2,
         "MANUAL": 0,
-        "UNRESOLVED": 26
+        "UNRESOLVED": 22
       },
       "openGaps": [
         "ECG-003",
@@ -365,12 +365,12 @@
       "openRulesQuestions": [
         "AUD-RQ-FEA-013"
       ],
-      "unreviewedEffects": 15,
-      "effectsWithConsumer": 23,
+      "unreviewedEffects": 11,
+      "effectsWithConsumer": 22,
       "topCarriers": [
         [
           "modifiers",
-          13
+          12
         ],
         [
           "rules",
@@ -385,12 +385,12 @@
           3
         ],
         [
-          "reactionRules",
+          "resourceRules",
           3
         ],
         [
-          "resourceRules",
-          3
+          "actionRules",
+          1
         ]
       ]
     },
@@ -443,14 +443,14 @@
     },
     "F11": {
       "label": "Conditions, Condition Track and recovery",
-      "feats": 14,
-      "effects": 14,
+      "feats": 18,
+      "effects": 22,
       "byMode": {
         "AUTOMATED": 0,
         "AUTOMATED_PARTIAL": 0,
         "DECLARED_CONTEXT": 0,
         "MANUAL": 0,
-        "UNRESOLVED": 14
+        "UNRESOLVED": 22
       },
       "openGaps": [
         "ECG-025"
@@ -458,27 +458,31 @@
       "openRulesQuestions": [
         "AUD-RQ-FEA-015"
       ],
-      "unreviewedEffects": 6,
-      "effectsWithConsumer": 13,
+      "unreviewedEffects": 14,
+      "effectsWithConsumer": 18,
       "topCarriers": [
         [
           "conditionalDefenseBonuses",
-          5
+          9
         ],
         [
           "resourceRules",
           5
         ],
         [
+          "reactionRules",
+          3
+        ],
+        [
           "conditionNotes",
           2
         ],
         [
-          "conditions",
+          "archived_triggeredDefenseRules",
           1
         ],
         [
-          "reactionRules",
+          "conditions",
           1
         ]
       ]
@@ -8924,34 +8928,6 @@
       "featsSharingCapability": 0
     },
     {
-      "canonicalId": "0365722a629eed1f",
-      "feat": "Increased Resistance",
-      "book": "Rebellion Era Campaign Guide",
-      "page": 34,
-      "effectKey": "archived_triggeredDefenseRules",
-      "carrier": "archived_triggeredDefenseRules",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 0
-    },
-    {
       "canonicalId": "08a15012d82f0d16",
       "feat": "Scion of Dorin",
       "book": "Rebellion Era Campaign Guide",
@@ -8983,7 +8959,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "14f0d916e9228368",
@@ -9016,7 +8992,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "191aacaecaa92ce1",
@@ -9264,7 +9240,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "526109c14cc81285",
@@ -9292,7 +9268,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 2
+      "featsSharingCapability": 0
     },
     {
       "canonicalId": "5bedd71f0eead6b9",
@@ -9324,7 +9300,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/rule-types.js, scripts/engine/combat/combat-option-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "6335692284f98ec6",
@@ -9451,7 +9427,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/rule-types.js, scripts/engine/combat/combat-option-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "96666de28ba99b64",
@@ -9515,7 +9491,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/rule-types.js, scripts/engine/combat/combat-option-resolver.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "99e4f98cbcbdd9e1",
@@ -9665,7 +9641,7 @@
         "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "baff0da30d0bc8ee",
@@ -9814,94 +9790,6 @@
       "featsSharingCapability": 0
     },
     {
-      "canonicalId": "d40dea327376ec90",
-      "feat": "Bothan Will",
-      "book": "Rebellion Era Campaign Guide",
-      "page": 31,
-      "effectKey": "modifiers:defense.will",
-      "carrier": "modifiers",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [
-        "scripts/actors/derived/defense-calculator.js",
-        "scripts/actors/derived/derived-calculator.js",
-        "scripts/engine/combat/combat-option-resolver.js"
-      ],
-      "consumerPresent": true,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
-    },
-    {
-      "canonicalId": "d7a139003afc04b8",
-      "feat": "Indomitable Personality",
-      "book": "Galaxy of Intrigue",
-      "page": 28,
-      "effectKey": "reactionRules",
-      "carrier": "reactionRules",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 2
-    },
-    {
-      "canonicalId": "e0cdeb7d44cf44fd",
-      "feat": "Brilliant Defense",
-      "book": "Galaxy of Intrigue",
-      "page": 25,
-      "effectKey": "reactionRules",
-      "carrier": "reactionRules",
-      "ruleType": null,
-      "family": "F09",
-      "familyBasis": "inferred from carrier and rule type",
-      "featClassification": "PENDING_REVIEW",
-      "effectStatus": "UNREVIEWED",
-      "executionMode": "UNRESOLVED",
-      "consumers": [],
-      "consumerPresent": false,
-      "missing": "not yet reviewed against the printed rule",
-      "gaps": [],
-      "rulesQuestions": [],
-      "requiredTests": [
-        "canonical identity/provenance stability",
-        "generator determinism",
-        "single-application (no duplicate carrier) test",
-        "acquisition-path parity test",
-        "owner-engine behavior test (owner to be designated)"
-      ],
-      "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 2
-    },
-    {
       "canonicalId": "e85f36d48d9c6989",
       "feat": "Meat Shield",
       "book": "Galaxy of Intrigue",
@@ -9960,7 +9848,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "f8e2a30390d870e7",
@@ -9991,7 +9879,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "f8e2a30390d870e7",
@@ -10022,7 +9910,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "f8e2a30390d870e7",
@@ -10053,7 +9941,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "ff8eaa4e2f6d1cf1",
@@ -10116,7 +10004,7 @@
         "owner-engine behavior test (scripts/engine/abilities/passive/passive-adapter.js, scripts/engine/effects/modifiers/ModifierEngine.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 10
+      "featsSharingCapability": 9
     },
     {
       "canonicalId": "0214e9586b6c8bb5",
@@ -11505,6 +11393,65 @@
       "featsSharingCapability": 23
     },
     {
+      "canonicalId": "0365722a629eed1f",
+      "feat": "Increased Resistance",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 34,
+      "effectKey": "archived_triggeredDefenseRules",
+      "carrier": "archived_triggeredDefenseRules",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
+      "canonicalId": "0365722a629eed1f",
+      "feat": "Increased Resistance",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 34,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
       "canonicalId": "047f06ec480d841f",
       "feat": "Primitive Warrior",
       "book": "Rebellion Era Campaign Guide",
@@ -11563,7 +11510,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "1a9091174116f6ff",
@@ -11694,7 +11641,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "3a847230d573a623",
@@ -11754,7 +11701,7 @@
         "owner-engine behavior test (owner to be designated)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 0
+      "featsSharingCapability": 2
     },
     {
       "canonicalId": "53f600d68f3afdc3",
@@ -11787,7 +11734,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "63dbb0e9623f7fce",
@@ -11820,7 +11767,7 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
     },
     {
       "canonicalId": "ad2b32e5dfa38a3f",
@@ -11887,6 +11834,69 @@
       "featsSharingCapability": 0
     },
     {
+      "canonicalId": "d40dea327376ec90",
+      "feat": "Bothan Will",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 31,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "d40dea327376ec90",
+      "feat": "Bothan Will",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 31,
+      "effectKey": "modifiers:defense.will",
+      "carrier": "modifiers",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/actors/derived/defense-calculator.js",
+        "scripts/actors/derived/derived-calculator.js",
+        "scripts/engine/combat/combat-option-resolver.js"
+      ],
+      "consumerPresent": true,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 0
+    },
+    {
       "canonicalId": "d6e528de87b25b95",
       "feat": "Wary Defender",
       "book": "Clone Wars Campaign Guide",
@@ -11917,7 +11927,125 @@
         "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
       ],
       "liveFoundryValidation": "NOT_PERFORMED",
-      "featsSharingCapability": 4
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "d7a139003afc04b8",
+      "feat": "Indomitable Personality",
+      "book": "Galaxy of Intrigue",
+      "page": 28,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "d7a139003afc04b8",
+      "feat": "Indomitable Personality",
+      "book": "Galaxy of Intrigue",
+      "page": 28,
+      "effectKey": "reactionRules",
+      "carrier": "reactionRules",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 2
+    },
+    {
+      "canonicalId": "e0cdeb7d44cf44fd",
+      "feat": "Brilliant Defense",
+      "book": "Galaxy of Intrigue",
+      "page": 25,
+      "effectKey": "conditionalDefenseBonuses",
+      "carrier": "conditionalDefenseBonuses",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [
+        "scripts/engine/feats/check-specific-defense.js",
+        "scripts/engine/feats/timed-defense-bonuses.js"
+      ],
+      "consumerPresent": true,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 8
+    },
+    {
+      "canonicalId": "e0cdeb7d44cf44fd",
+      "feat": "Brilliant Defense",
+      "book": "Galaxy of Intrigue",
+      "page": 25,
+      "effectKey": "reactionRules",
+      "carrier": "reactionRules",
+      "ruleType": null,
+      "family": "F11",
+      "familyBasis": "inferred from carrier and rule type",
+      "featClassification": "PENDING_REVIEW",
+      "effectStatus": "UNREVIEWED",
+      "executionMode": "UNRESOLVED",
+      "consumers": [],
+      "consumerPresent": false,
+      "missing": "not yet reviewed against the printed rule",
+      "gaps": [],
+      "rulesQuestions": [],
+      "requiredTests": [
+        "canonical identity/provenance stability",
+        "generator determinism",
+        "single-application (no duplicate carrier) test",
+        "acquisition-path parity test",
+        "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
+      ],
+      "liveFoundryValidation": "NOT_PERFORMED",
+      "featsSharingCapability": 2
     },
     {
       "canonicalId": "e4de79f4993a6690",

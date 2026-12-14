@@ -671,7 +671,7 @@
     "AUTOMATABLE_NOT_IMPLEMENTED": 5,
     "FOUNDRY_TEST_REQUIRED": 5,
     "MANUAL_RESOLUTION": 71,
-    "UNREVIEWED": 159
+    "UNREVIEWED": 163
    },
    "rulesCoverage": {
     "COMPLETE_AUTO": 31,
@@ -687,7 +687,7 @@
     "DECLARED_CONTEXT": 5,
     "MANUAL_RESOLUTION": 65,
     "UNRESOLVED": 203,
-    "NOT_ASSESSED": 159
+    "NOT_ASSESSED": 163
    },
    "manualEffectsFailingStandards": [
     "Cybernetic Surgery manual:benefit: canonicalAccuracy",
@@ -699,7 +699,7 @@
    ],
    "reviewedFeats": 238,
    "unreviewedFeats": 115,
-   "effects": 476,
+   "effects": 480,
    "openGaps": [
     "ECG-001",
     "ECG-002",
@@ -786,13 +786,13 @@
    "mechanicallyCertified": 0
   },
   "engineContract": {
-   "effectsTotal": 476,
+   "effectsTotal": 479,
    "effectsWithUnreadFields": 238,
    "featsWithUnreadFields": 202,
    "featsWithoutAnyConsumerForSomeEffect": 172,
    "featsWithDualPathRisk": 56,
    "featsMechanicallyComplete": 0,
-   "featsWithATestNamingThem": 282
+   "featsWithATestNamingThem": 289
   },
   "paritySplit": {
    "equivalent": 12,
@@ -3308,7 +3308,7 @@
      "armor-proficiency-feats.test.mjs",
      "armor-proficiency-grants-carrier.test.mjs",
      "class-phase-6i-force-prestige-convergence.test.mjs",
-     "galactic-profile-end-to-end.test.mjs"
+     "feat-f09-defense-evidence.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -5978,6 +5978,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": true,
    "packCarriers": [
+    "conditionalDefenseBonuses",
     "modifiers"
    ],
    "packRuleTypes": [],
@@ -6000,6 +6001,28 @@
    ],
    "semanticCertified": true,
    "effects": [
+    {
+     "effectId": "d40dea327376ec90:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
+     "id": null,
+     "source": "pack",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "value",
+      "bonusType",
+      "requiresContextFlags",
+      "duration"
+     ],
+     "fieldsUnreadByContract": []
+    },
     {
      "effectId": "d40dea327376ec90:modifiers:circumstance:-",
      "carrier": "modifiers",
@@ -6052,6 +6075,15 @@
       "resolution": {
        "category": "NOT_ASSESSED"
       }
+     },
+     {
+      "key": "conditionalDefenseBonuses",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
      }
     ],
     "gaps": [],
@@ -6070,13 +6102,15 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ForceExecutor",
      "ModifierEngine"
     ],
     "everyEffectHasConsumer": true,
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
-     "bothan-will-defense.test.mjs"
+     "bothan-will-defense.test.mjs",
+     "feat-f09-declared-timed-defense.test.mjs"
     ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
@@ -6091,7 +6125,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/engine/combat/combat-option-resolver.js, scripts/actors/derived/defense-calculator.js)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -6260,6 +6294,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
+    "conditionalDefenseBonuses",
     "reactionRules"
    ],
    "packRuleTypes": [],
@@ -6282,6 +6317,29 @@
    ],
    "semanticCertified": true,
    "effects": [
+    {
+     "effectId": "e0cdeb7d44cf44fd:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
+     "id": null,
+     "source": "pack",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "valueFromAbility",
+      "bonusType",
+      "requiresContextFlags",
+      "oncePer",
+      "duration"
+     ],
+     "fieldsUnreadByContract": []
+    },
     {
      "effectId": "e0cdeb7d44cf44fd:reactionRules:TEMP_DEFENSE_BONUS_ABILITY_MOD:-",
      "carrier": "reactionRules",
@@ -6325,6 +6383,15 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
+      "key": "conditionalDefenseBonuses",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
+     {
       "key": "reactionRules",
       "status": "UNREVIEWED",
       "gaps": [],
@@ -6350,6 +6417,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ForceExecutor",
      "reaction engine"
     ],
     "everyEffectHasConsumer": false,
@@ -6367,7 +6435,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-declared-timed-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -6381,7 +6451,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -15498,7 +15568,9 @@
      }
     ],
     "dualPathRisk": "LAYERED_HANDLERS_AND_DECLARED_RULE_CONSUMER (verify single application)",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -20868,7 +20940,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -23498,6 +23572,7 @@
     "effectsWithUnreadFields": [],
     "dualPathRisk": "NONE_DETECTED",
     "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs",
      "implant-training-condition-track.test.mjs"
     ],
     "mechanicallyComplete": false,
@@ -25380,7 +25455,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25415,7 +25492,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
-    "gmManaged",
+    "conditionalDefenseBonuses",
     "archived_triggeredDefenseRules"
    ],
    "packRuleTypes": [],
@@ -25441,20 +25518,25 @@
    "semanticCertified": true,
    "effects": [
     {
-     "effectId": "0365722a629eed1f:gmManaged:carrier:-",
-     "carrier": "gmManaged",
-     "type": null,
+     "effectId": "0365722a629eed1f:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
      "id": null,
      "source": "pack",
-     "contract": "gmManaged carrier (owner = its literal consumers)",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
      "owners": [
-      "scripts/combat/utils/combat-actions-mapper.js",
-      "scripts/engine/combat/workflow/combat-action-normalizer.js",
-      "scripts/engine/combat/workflow/combat-context-builder.js"
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
      ],
-     "consumerFunction": "_normalizeAction",
-     "ownerHint": null,
-     "fieldsDeclared": [],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "value",
+      "bonusType",
+      "requiresContextFlags",
+      "duration"
+     ],
      "fieldsUnreadByContract": []
     },
     {
@@ -25498,6 +25580,15 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
+      "key": "conditionalDefenseBonuses",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
+     {
       "key": "archived_triggeredDefenseRules",
       "status": "UNREVIEWED",
       "gaps": [],
@@ -25523,8 +25614,8 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
-     "archived_triggeredDefenseRules carrier (owner = its literal consumers)",
-     "gmManaged carrier (owner = its literal consumers)"
+     "ForceExecutor",
+     "archived_triggeredDefenseRules carrier (owner = its literal consumers)"
     ],
     "everyEffectHasConsumer": false,
     "effectsWithUnreadFields": [
@@ -25540,7 +25631,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-declared-timed-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25554,7 +25647,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (scripts/combat/utils/combat-actions-mapper.js, scripts/engine/combat/workflow/combat-action-normalizer.js)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "IMPLEMENT",
@@ -25575,6 +25668,7 @@
    "structuralStatus": "PENDING_PHASE_1C",
    "certifiedAutomationRecord": false,
    "packCarriers": [
+    "conditionalDefenseBonuses",
     "reactionRules"
    ],
    "packRuleTypes": [],
@@ -25599,6 +25693,29 @@
    ],
    "semanticCertified": true,
    "effects": [
+    {
+     "effectId": "d7a139003afc04b8:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+     "carrier": "conditionalDefenseBonuses",
+     "type": "CONDITIONAL_DEFENSE_BONUS",
+     "id": null,
+     "source": "pack",
+     "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+     "owners": [
+      "scripts/engine/feats/check-specific-defense.js",
+      "scripts/engine/feats/timed-defense-bonuses.js"
+     ],
+     "consumerFunction": null,
+     "ownerHint": "ForceExecutor",
+     "fieldsDeclared": [
+      "targets",
+      "valueFromAbility",
+      "bonusType",
+      "requiresContextFlags",
+      "oncePer",
+      "duration"
+     ],
+     "fieldsUnreadByContract": []
+    },
     {
      "effectId": "d7a139003afc04b8:reactionRules:TEMP_DEFENSE_BONUS_ABILITY_MOD:-",
      "carrier": "reactionRules",
@@ -25642,6 +25759,15 @@
     "liveFoundryValidation": "NOT_PERFORMED",
     "effects": [
      {
+      "key": "conditionalDefenseBonuses",
+      "status": "UNREVIEWED",
+      "gaps": [],
+      "rules": [],
+      "resolution": {
+       "category": "NOT_ASSESSED"
+      }
+     },
+     {
       "key": "reactionRules",
       "status": "UNREVIEWED",
       "gaps": [],
@@ -25667,6 +25793,7 @@
    },
    "engineContract": {
     "designatedExecutionAuthority": [
+     "ForceExecutor",
      "reaction engine"
     ],
     "everyEffectHasConsumer": false,
@@ -25684,7 +25811,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-declared-timed-defense.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },
@@ -25698,7 +25827,7 @@
     "generator determinism",
     "single-application (no duplicate carrier) test",
     "acquisition-path parity test",
-    "owner-engine behavior test (owner to be designated)"
+    "owner-engine behavior test (scripts/engine/feats/check-specific-defense.js, scripts/engine/feats/timed-defense-bonuses.js)"
    ],
    "liveAcceptance": "Foundry v13: acquire via chargen and drag/drop, exercise the effect in a roll/combat/chat, verify applied once and by the correct user permission",
    "disposition": "KEEP",
@@ -30364,7 +30493,9 @@
      }
     ],
     "dualPathRisk": "NONE_DETECTED",
-    "testsNamingFeat": [],
+    "testsNamingFeat": [
+     "feat-f09-defense-evidence.test.mjs"
+    ],
     "mechanicallyComplete": false,
     "completenessNote": "false for every feat until the designated engine consumes the structure AND execution is verified against the printed rule and a test; structured data alone never certifies a feat"
    },

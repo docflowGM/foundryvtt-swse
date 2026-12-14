@@ -4,16 +4,16 @@
   "generatedBy": "tools/architecture-census/feat-v2-contract-crosswalk.mjs",
   "note": "Crosswalk of the matrix effect entries against the V2 contract that reads them. Classes: ALIGNED, ADAPTER_REQUIRED, CONTRACT_EXTENSION_REQUIRED, DUPLICATE_OR_REDUNDANT, MANUAL_OR_ADVISORY. STATIC = source inspection of readers; RUNTIME_PROBED = executed in tests/feat-v2-contract-probes.test.mjs. No certification is implied.",
   "summary": {
-    "effects": 476,
+    "effects": 479,
     "byClass": {
       "CONTRACT_EXTENSION_REQUIRED": 175,
       "ADAPTER_REQUIRED": 64,
-      "ALIGNED": 196,
-      "MANUAL_OR_ADVISORY": 31,
+      "ALIGNED": 200,
+      "MANUAL_OR_ADVISORY": 30,
       "DUPLICATE_OR_REDUNDANT": 10
     },
     "byEvidence": {
-      "STATIC": 471,
+      "STATIC": 474,
       "RUNTIME_PROBED": 5
     },
     "runtimeProbedFeats": [
@@ -767,6 +767,20 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
+      "effectId": "d40dea327376ec90:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+      "feat": "Bothan Will",
+      "canonicalId": "d40dea327376ec90",
+      "carrier": "conditionalDefenseBonuses",
+      "type": "CONDITIONAL_DEFENSE_BONUS",
+      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
+    },
+    {
       "effectId": "d40dea327376ec90:modifiers:circumstance:-",
       "feat": "Bothan Will",
       "canonicalId": "d40dea327376ec90",
@@ -789,6 +803,20 @@
       "type": "ATTACK_OPTION",
       "contract": "CombatOptionResolver attack-option contract (attack/damage bonus -> combat-roll-math; target-specific -> damage-packet-rules)",
       "consumerFunction": "CombatOptionResolver._getAvailableAttackOptionsBase / _collectAttackModifiersBase (option + attack/damage bonus) -> combat-roll-math damage composition -> damage-packet-rules (target-specific, pre-Evasion)",
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
+    },
+    {
+      "effectId": "e0cdeb7d44cf44fd:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+      "feat": "Brilliant Defense",
+      "canonicalId": "e0cdeb7d44cf44fd",
+      "carrier": "conditionalDefenseBonuses",
+      "type": "CONDITIONAL_DEFENSE_BONUS",
+      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+      "consumerFunction": null,
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
       "class": "ALIGNED",
@@ -3475,18 +3503,18 @@
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
     },
     {
-      "effectId": "0365722a629eed1f:gmManaged:carrier:-",
+      "effectId": "0365722a629eed1f:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
       "feat": "Increased Resistance",
       "canonicalId": "0365722a629eed1f",
-      "carrier": "gmManaged",
-      "type": null,
-      "contract": "gmManaged carrier (owner = its literal consumers)",
-      "consumerFunction": "_normalizeAction",
+      "carrier": "conditionalDefenseBonuses",
+      "type": "CONDITIONAL_DEFENSE_BONUS",
+      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+      "consumerFunction": null,
       "mechanicalFieldsUnread": [],
       "scopeMetadataUnread": [],
-      "class": "MANUAL_OR_ADVISORY",
+      "class": "ALIGNED",
       "evidence": "STATIC",
-      "basis": "carrier/type is descriptive or GM-adjudicated by design"
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "0365722a629eed1f:archived_triggeredDefenseRules:TEMPORARY_DEFENSE_BONUS_ON_FAILED_ATTACK:increased_resistance_fortitude",
@@ -3507,6 +3535,20 @@
       "class": "CONTRACT_EXTENSION_REQUIRED",
       "evidence": "STATIC",
       "basis": "no runtime reader found for this carrier/type; whether an existing V2 domain contract can host it (adapter) or a new contract is needed is the M1B domain review"
+    },
+    {
+      "effectId": "d7a139003afc04b8:conditionalDefenseBonuses:CONDITIONAL_DEFENSE_BONUS:-",
+      "feat": "Indomitable Personality",
+      "canonicalId": "d7a139003afc04b8",
+      "carrier": "conditionalDefenseBonuses",
+      "type": "CONDITIONAL_DEFENSE_BONUS",
+      "contract": "conditionalDefenseBonuses carrier (owner = its literal consumers)",
+      "consumerFunction": null,
+      "mechanicalFieldsUnread": [],
+      "scopeMetadataUnread": [],
+      "class": "ALIGNED",
+      "evidence": "STATIC",
+      "basis": "declared fields read by the designated contract"
     },
     {
       "effectId": "d7a139003afc04b8:reactionRules:TEMP_DEFENSE_BONUS_ABILITY_MOD:-",

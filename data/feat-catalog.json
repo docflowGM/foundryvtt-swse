@@ -1280,6 +1280,21 @@
       "costNumeric": 0,
       "executionModel": "PASSIVE",
       "abilityMeta": {
+        "conditionalDefenseBonuses": [
+          {
+            "type": "CONDITIONAL_DEFENSE_BONUS",
+            "targets": [
+              "defense.fortitude"
+            ],
+            "value": 2,
+            "bonusType": "circumstance",
+            "requiresContextFlags": [
+              "attackOrCheckFailedAgainstFortitude"
+            ],
+            "duration": "untilStartOfNextTurn",
+            "description": "After an attack or skill check against your Fortitude Defense fails to equal or exceed it, gain +2 circumstance Fortitude Defense until the start of your next turn. Declared context: the player or GM declares the failed check; the engine applies the timed bonus once."
+          }
+        ],
         "modifiers": [
           {
             "target": "defense.fortitude",
@@ -1302,20 +1317,19 @@
             "conditionSummary": "Triggered Fortitude bonus after an enemy fails to affect your Fortitude Defense; tracked as a temporary defense rider, not a permanent bonus."
           }
         ],
-        "mechanicsMode": "gm_managed",
-        "applicationScope": "table_adjudicated",
+        "mechanicsMode": "conditional",
+        "applicationScope": "defense_context",
         "staticSheetPolicy": "exclude",
         "requiresRuntimeContext": true,
         "requiresSelectedChoice": false,
-        "conditionSummary": "Punted to GM/player handling. If an attack or skill check misses your Fortitude Defense, the GM/player should manually track the +2 circumstance bonus to Fortitude Defense until the start of your next turn.",
+        "conditionSummary": "Declared context: when the player or GM declares that an attack or skill check against Fortitude Defense failed to equal or exceed it, a +2 circumstance Fortitude Defense bonus is applied until the start of your next turn (timed defense applier, ECG-025 part A).",
         "predicateRequirements": [
           "defense.fortitude"
         ],
         "metadataPhase": "phase23-feat-cleanup",
         "metadataNotes": "Phase 12 continues description-guided feat implementation by replacing false scaffold bonuses with explicit roll options, contextual predicates, resource/rider metadata, or supported static rules.",
-        "status": "gm_managed_phase23",
-        "description": "Punted to GM/player handling. If an attack or skill check misses your Fortitude Defense, the GM/player should manually track the +2 circumstance bonus to Fortitude Defense until the start of your next turn.",
-        "gmManaged": true,
+        "status": "declared_context_timed_defense_f09",
+        "description": "Increased Resistance: +2 circumstance Fortitude Defense until the start of your next turn after an attack or skill check against your Fortitude Defense fails to equal or exceed it (declared context).",
         "archived_triggeredDefenseRules": [
           {
             "id": "increased_resistance_fortitude",
@@ -45330,6 +45344,21 @@
       "costNumeric": 0,
       "executionModel": "PASSIVE",
       "abilityMeta": {
+        "conditionalDefenseBonuses": [
+          {
+            "type": "CONDITIONAL_DEFENSE_BONUS",
+            "targets": [
+              "defense.will"
+            ],
+            "value": 2,
+            "bonusType": "circumstance",
+            "requiresContextFlags": [
+              "attackOrCheckFailedAgainstWill"
+            ],
+            "duration": "untilStartOfNextTurn",
+            "description": "After an attack or skill check against your Will Defense fails to equal or exceed it, gain +2 circumstance Will Defense until the start of your next turn. Declared context: the player or GM declares the failed check; the engine applies the timed bonus once."
+          }
+        ],
         "modifiers": [
           {
             "target": "defense.will",
@@ -46448,6 +46477,22 @@
       "costNumeric": 0,
       "executionModel": "PASSIVE",
       "abilityMeta": {
+        "conditionalDefenseBonuses": [
+          {
+            "type": "CONDITIONAL_DEFENSE_BONUS",
+            "targets": [
+              "defense.will"
+            ],
+            "valueFromAbility": "cha",
+            "bonusType": "untyped",
+            "requiresContextFlags": [
+              "reactionIndomitablePersonality"
+            ],
+            "oncePer": "encounter",
+            "duration": "untilEndOfNextTurn",
+            "description": "Once per encounter, as a reaction, add your Charisma modifier to your Will Defense until the end of your next turn. Declared context: the player declares the reaction; the engine applies the modifier once and spends the encounter use. Whether the bonus reaches a check already rolled is table-adjudicated."
+          }
+        ],
         "modifiers": [
           {
             "target": "attack",
@@ -48697,6 +48742,22 @@
       "costNumeric": 0,
       "executionModel": "PASSIVE",
       "abilityMeta": {
+        "conditionalDefenseBonuses": [
+          {
+            "type": "CONDITIONAL_DEFENSE_BONUS",
+            "targets": [
+              "defense.reflex"
+            ],
+            "valueFromAbility": "int",
+            "bonusType": "untyped",
+            "requiresContextFlags": [
+              "reactionBrilliantDefense"
+            ],
+            "oncePer": "encounter",
+            "duration": "untilStartOfNextTurn",
+            "description": "Once per encounter, as a reaction, add your Intelligence modifier to your Reflex Defense until the start of your next turn. Declared context: the player declares the reaction; the engine applies the modifier once and spends the encounter use. Whether the bonus reaches an attack already rolled is table-adjudicated."
+          }
+        ],
         "modifiers": [
           {
             "target": "attack",
