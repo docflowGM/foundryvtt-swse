@@ -35,19 +35,19 @@ const riders = new Map(); // key -> definition
 // both execute, and receipts for different riders are written read-modify-write without clobbering each other.
 // Limitation: this is IN-PROCESS only. It does not make two different clients exactly-once; a rider's execute() must not call back into
 // runSecondWindRiders/resolveSecondWindRider for the same actor (it would wait on its own queue).
-const actorQueues = new WeakMap();
+const riderQueues = new WeakMap();
 async function withActorQueue(actor, operation) {
   if (!actor || typeof actor !== 'object') return operation();
-  const prior = actorQueues.get(actor) ?? Promise.resolve();
+  const prior = riderQueues.get(actor) ?? Promise.resolve();
   let release;
   const pending = new Promise((resolve) => { release = resolve; });
   const tail = prior.then(() => pending);
-  actorQueues.set(actor, tail);
+  riderQueues.set(actor, tail);
   await prior;
   try { return await operation(); }
   finally {
     release();
-    if (actorQueues.get(actor) === tail) actorQueues.delete(actor);
+    if (riderQueues.get(actor) === tail) riderQueues.delete(actor);
   }
 }
 
