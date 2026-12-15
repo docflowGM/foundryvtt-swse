@@ -73,3 +73,6 @@
 5. Do not implement more than one protected amendment at a time, to keep manifest exceptions from colliding.
 
 Status vocabulary for everything here: OFFLINE_VERIFIED / LIVE_TEST_PENDING; no live Foundry testing is claimed.
+
+## 5. Standing invariant applied to the carried designs (owner, 2026-12-15)
+Spatial rules (adjacency, distance, range, line of sight, cover, positioning) are acknowledged in text but never coded; the player or GM adjudicates them and the engine implements only the effects. Any declared-context interface carries declarations, not computed geometry. Checked against the carried material (EXT-1 to EXT-5, EXT-10): none of the designs computes geometry; their inputs are skill state, vehicle crew positions as data (which crew station holds which actor, not map position), Condition Track state, action economy and bonus typing. Any future implementation derived from them must keep to this rule, and a spatial printed requirement appearing in an EXT-10 removal record stays a declared or manual requirement.
