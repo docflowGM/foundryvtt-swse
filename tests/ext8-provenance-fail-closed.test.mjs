@@ -12,7 +12,7 @@ const { MetaResourceFeatResolver: M } = await import('/systems/foundryvtt-swse/s
 const { SWSEChat } = await import('/systems/foundryvtt-swse/scripts/chat/swse-chat.js');
 
 const weapon = { id: 'W1', uuid: 'Actor.A1.Item.W1', name: 'Pistol' };
-const feat = { id: 'F1', type: 'feat', name: 'Reroller', system: { abilityMeta: { attackRerolls: [{ id: 'r1', cost: 'none', outcome: 'keepBetter' }] } } };
+const feat = { id: 'F1', type: 'feat', name: 'Reroller', system: { abilityMeta: { attackRerolls: [{ id: 'r1', cost: 'none', outcome: 'keepBetter' }, { id: 'r2', cost: 'none', outcome: 'keepSecond' }] } } };
 const actor = { id: 'A1', uuid: 'Actor.A1', type: 'character', isOwner: true, system: { forcePoints: { value: 0 } }, items: Object.assign([feat], { get: (id) => (id === 'W1' ? weapon : undefined) }), getRollData: () => ({}) };
 weapon.parent = actor;
 
@@ -48,4 +48,24 @@ for (const [label, run] of [['single', () => M.resolveAttackRerollButton(btn(gon
 rolls.length = 0; posted.length = 0;
 await M.resolveAttackRerollButton(btn({}), { message: single });
 assert.equal(rolls.length, 1, 'a rule that resolves proceeds'); assert.equal(posted.length, 1);
+// 4. Rule identity: a stale/forged ruleId with a VALID sourceId must not resolve to a sibling rule of the same feat (two-rule feat).
+const stale = { ruleId: 'removed-r3', sourceId: 'F1' };
+for (const [label, run] of [['single', () => M.resolveAttackRerollButton(btn(stale), { message: single })], ['full', () => M.resolveFullAttackRerollButton(btn(stale), { message: fullMsg() })]]) {
+  rolls.length = 0; posted.length = 0; warnings.length = 0;
+  assert.equal(await run(), null, `${label}: stale ruleId with a valid sourceId is refused`);
+  assert.equal(rolls.length, 0, `${label}: nothing rolled`); assert.equal(posted.length, 0, `${label}: nothing posted`);
+}
+assert.equal(M.findAttackRerollRule(actor, weapon, { ...stale }), null, 'selector does not fall back to the source id when a ruleId is present');
+assert.equal((await M.claimAttackReroll(actor, weapon, { ruleId: 'removed-r3', sourceId: 'F1', oncePer: 'encounter' })).ok, false, 'claim refuses a stale ruleId');
+// Exact ids still resolve, each to its OWN rule (cost/outcome come from that rule, not a sibling).
+assert.equal(M.findAttackRerollRule(actor, weapon, { ruleId: 'r1', sourceId: 'F1' }).outcome, 'keepBetter');
+assert.equal(M.findAttackRerollRule(actor, weapon, { ruleId: 'r2', sourceId: 'F1' }).outcome, 'keepSecond');
+assert.equal((await M.claimAttackReroll(actor, weapon, { ruleId: 'r2', sourceId: 'F1' })).ok, true);
+// Legacy compatibility (documented): a button with NO ruleId at all still resolves by its source id.
+assert.ok(M.findAttackRerollRule(actor, weapon, { sourceId: 'F1' }), 'legacy button without a ruleId resolves by source');
+assert.equal(M.findAttackRerollRule(actor, weapon, { sourceId: '' }), null, 'neither id: nothing resolves');
+// Positive controls through the real handlers.
+rolls.length = 0; posted.length = 0;
+await M.resolveAttackRerollButton(btn({ ruleId: 'r2' }), { message: single });
+assert.equal(rolls.length, 1, 'exact ruleId r2 proceeds'); assert.equal(posted.length, 1);
 console.log('ext8-provenance-fail-closed: ok');

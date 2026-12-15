@@ -439,7 +439,7 @@ export class MetaResourceFeatResolver {
 
   /** Execution-time check: is this rule still offered, and is its once-per limit unspent? Spends the limit when it is. */
   static async claimAttackReroll(actor, weapon, { ruleId, sourceId, oncePer, naturalD20 } = {}) {
-    const stillEligible = this.getAttackRerollRules(actor, weapon, { naturalD20 }).some((rule) => rule.id === ruleId || (!String(ruleId ?? '').startsWith('mod-') && rule.sourceId === sourceId));
+    const stillEligible = this.getAttackRerollRules(actor, weapon, { naturalD20 }).some((rule) => this.attackRerollRuleIdentityMatches(rule, { ruleId, sourceId }));
     if (!stillEligible) return { ok: false, reason: 'no-longer-available' };
     if (oncePer && (await EncounterUseTracker.checkAndMarkUsed(actor, `reroll-attack-${ruleId}`, { oncePer }))?.allowed !== true) return { ok: false, reason: 'used-this-encounter' };
     return { ok: true };
@@ -450,7 +450,18 @@ export class MetaResourceFeatResolver {
     const ruleId = String(dataset.ruleId ?? '');
     const naturalD20 = Number(dataset.originalNaturalD20);
     return this.getAttackRerollRules(actor, weapon, { naturalD20: Number.isFinite(naturalD20) ? naturalD20 : null })
-      .find((rule) => rule.id === ruleId || (!ruleId.startsWith('mod-') && rule.sourceId === dataset.sourceId)) ?? null;
+      .find((rule) => this.attackRerollRuleIdentityMatches(rule, { ruleId, sourceId: dataset.sourceId })) ?? null;
+  }
+
+  /**
+   * Rule identity for a reroll button. A button that carries a stable ruleId must match that EXACT id in the actor's current rule set:
+   * a stale, removed or edited id never resolves to a sibling rule that happens to share the same source feat. Only a legacy button with
+   * NO ruleId at all falls back to its source id (the pre-EXT-8 compatibility path).
+   */
+  static attackRerollRuleIdentityMatches(rule, { ruleId, sourceId } = {}) {
+    const id = String(ruleId ?? '');
+    if (id) return rule?.id === id;
+    return !!sourceId && rule?.sourceId === sourceId;
   }
 
   /** EXT-8: a reroll rule may require that the attack used a committed Force Point and/or reuse that Force Point's die instead of spending another. */
@@ -818,7 +829,7 @@ export class MetaResourceFeatResolver {
     const rerollWeapon = trustedWeapon ?? actor.items?.get?.(button.dataset.weaponId) ?? null;
     const rerollNatural = Number(button.dataset.originalNaturalD20);
     const currentRules = this.getAttackRerollRules(actor, rerollWeapon, { naturalD20: rerollNatural });
-    const stillEligible = currentRules.some(rule => rule.id === ruleId || (!ruleId.startsWith('mod-') && rule.sourceId === button.dataset.sourceId));
+    const stillEligible = currentRules.some(rule => this.attackRerollRuleIdentityMatches(rule, { ruleId, sourceId: button.dataset.sourceId }));
     if (!stillEligible) {
       ui?.notifications?.warn?.(`${sourceName} is no longer available for this actor.`);
       return null;
