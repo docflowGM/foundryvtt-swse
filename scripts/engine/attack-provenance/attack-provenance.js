@@ -46,7 +46,8 @@ export function describeAttackWeapon(actor, weapon, { isGenuineVirtualUnarmed = 
  * @param {object|null} [p.forcePointTransaction] the transaction THIS attack committed; only its committed state and numeric result are read
  * @param {boolean} [p.forcePointIncludedInTotal] whether the committed Force Point die is already part of this attack's recorded total
  */
-const isDieResult = (v) => typeof v === 'number' && Number.isInteger(v) && v >= 1;
+/** The ONE validity rule for a Force Point die result (provenance and the attack total share it): a positive integer NUMBER, never coerced. */
+export const isDieResult = (v) => typeof v === 'number' && Number.isInteger(v) && v >= 1;
 /** A stored Force Point record: committed true needs a real die result; committed false must carry bonus 0. Nothing is coerced. */
 const isStoredBonus = (fp) => typeof fp.bonus === 'number' && (fp.committed === true ? isDieResult(fp.bonus) : fp.bonus === 0);
 
