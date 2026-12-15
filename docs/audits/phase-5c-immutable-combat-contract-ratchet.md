@@ -371,3 +371,15 @@ Outcome, hit, reaction, damage and battery context and the card total all read `
 | `scripts/engine/combat/full-attack-executor.js` | modified | Full-attack entries record `res.rerollFormula` instead of the rolled formula (which now contains the die after AMEND-12), so the stored fallback formula can never re-add the die. |
 
 Runtime consumer `scripts/engine/feats/meta-resource-feat-resolver.js` (not protected): both reroll handlers now compare against the RECORDED original total (single: the message roll; full-attack: the active revision) instead of a button-supplied `data-original-total`. Evidence: `tests/ext8c-ordinary-attack-reroll.test.mjs` (failure-first: a forged button total of 999 previously replaced the recorded 21). Equal totals keep the reroll (owner ruling AUD-RQ-EEW-007). Both handlers fail closed when no recorded original total exists; no handler reads `data-original-total` any more.
+
+## Certification amendment P5C-RATCHET-AMEND-14 — droid combat-action card capabilities (2026-12-14)
+
+**Authority.** Owner direction of 2026-12-14 (Wave 5, confirmed in thread and recorded on PR #1201): five droid combat-action cards report an automated executor that does not exist, and a narrow protected draft is authorized to make their capabilities truthful. This is not authorization to add handlers or to mark GM/player-adjudicated rules executable.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/engine/combat/droid-combat-action-adapter.js` | modified | Aiming Accuracy, Turn and Burn, Sensor Link, Distracting Droid and Droid Shield Mastery cards change from `automationBoundary: 'runtime-helper'` (manualResolution false/unset) to `manualResolution: true`, `automationBoundary: 'guided'`. `CombatWorkflowRegistry` then routes them to the manual Use / Note handler instead of a handler for a `resolutionMode` that no code registers. |
+
+Evidence: `tests/droid-action-card-capabilities.test.mjs` (failure-first: it fails on the pre-amendment adapter; also pins that no workflow handler is registered for the five descriptive resolution modes). **Not changed:** the other four droid cards (Shield Surge, Logic Upgrade: Skill Swap, Erratic Target, Damage Conversion) carry the same pattern and are listed for a follow-up decision; `resolutionMode` values, ruleData and requirements are untouched; no executor, rule or numeric behavior was added.
+
+**AMEND-14 review follow-up (2026-12-14).** The owner review of #1216 found that the sheet's manual workflow debits one action of the card's `actionType`. Droid Shield Mastery (printed cost: two swift actions) and Turn and Burn (a move action, or a reaction plus a Force Point) therefore also set `spendAction: false` and state the cost the player must spend manually in the card description. No resource accounting or executor was added. Evidence: `tests/droid-action-card-economy.test.mjs` runs the real sheet methods and fails against the previous adapter; the other three cards keep their ordinary single-action debit.
