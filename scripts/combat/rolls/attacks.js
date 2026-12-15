@@ -3,7 +3,7 @@ import { SWSEChat } from "/systems/foundryvtt-swse/scripts/chat/swse-chat.js";
 import { ForceExecutor } from "/systems/foundryvtt-swse/scripts/engine/force/force-executor.js";
 import { CombatOptionResolver } from "/systems/foundryvtt-swse/scripts/engine/combat/combat-option-resolver.js";
 import { MetaResourceFeatResolver } from "/systems/foundryvtt-swse/scripts/engine/feats/meta-resource-feat-resolver.js";
-import { buildAttackProvenance } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
+import { buildAttackProvenance, isDieResult } from "/systems/foundryvtt-swse/scripts/engine/attack-provenance/attack-provenance.js";
 import { ReactionEngine } from "/systems/foundryvtt-swse/scripts/engine/combat/reactions/reaction-engine.js";
 import { mergeCombatWorkflowContextIntoRollOptions, summarizeCombatWorkflowContext } from "/systems/foundryvtt-swse/scripts/engine/combat/workflow/combat-context-serializer.js";
 import { resolveDamagePacketType } from "/systems/foundryvtt-swse/scripts/engine/combat/damage-packet-builder.js";
@@ -1156,8 +1156,13 @@ export async function rollAttack(actor, weapon, options = {}) {
       return null;
     }
   }
+  // EXT-8b: the Force Point die this call COMMITTED (fpTx.result, rolled earlier by beginForcePointUse) is added to the attack total exactly once. No new
+  // roll and no new spend; a refused or rolled-back commit leaves fpCommitted false and adds nothing. `rollFormula` (without the die) is the
+  // formula rerolls start from, so a reroll never re-adds or double-counts it.
+  const committedFpBonus = fpCommitted && isDieResult(fpTx?.result) ? fpTx.result : 0; // same strict rule as the provenance authority: "4", [4], null, 0 and fractions add nothing
   const rollFormula = `1d20 + ${atkBonus}`;
-  const roll = await RollEngine.safeRoll(rollFormula, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.attack', context: { weaponId: weapon?.id ?? null } });
+  const fpTerm = committedFpBonus > 0 ? ` + ${committedFpBonus}` : '';
+  const roll = await RollEngine.safeRoll(rollFormula + fpTerm, actor?.getRollData?.() ?? {}, { actor, domain: 'combat.attack', context: { weaponId: weapon?.id ?? null } });
 
   // Phase 5D-E: the selected canonical form's structured attack-resolution defense (Fortitude/Will) is the defense the roll is
   // compared to, through the existing target-defense authority; Reflex stays the default. An explicit targetContext still wins.
@@ -1198,8 +1203,8 @@ export async function rollAttack(actor, weapon, options = {}) {
   await FireStateStore.commitFired(actor, weapon, rollOptions.weaponRuntime, rollOptions, temporalSpend.paid);
   const reactionContext = await attachAttackEvent(buildReactionContextForAttack(actor, target, weapon, roll.total), { actor, target, weapon, attackTotal: roll.total, naturalD20: d20, hit: isHit, critical: isCritical });
   // EXT-8: a trusted, versioned projection of what this attack committed (actor, execution, weapon identity, Force Point result THIS call spent).
-  // The Force Point die is not part of `1d20 + atkBonus` on this path, so includedInTotal is false and a later reroll applies it exactly once.
-  const attackProvenance = buildAttackProvenance({ actor, weapon, forcePointTransaction: fpCommitted ? fpTx : null, forcePointIncludedInTotal: false });
+  // EXT-8b: the committed Force Point die is part of this attack's total (added above), so includedInTotal is true and a reuse reroll applies it once.
+  const attackProvenance = buildAttackProvenance({ actor, weapon, forcePointTransaction: fpCommitted ? fpTx : null, forcePointIncludedInTotal: true });
   const attackRerollOptions = MetaResourceFeatResolver.buildAttackRerollChatOptions(actor, weapon, roll, {
     ...rollOptions,
     formula: rollFormula,
@@ -1282,7 +1287,7 @@ export async function rollAttack(actor, weapon, options = {}) {
   const attackMessage = rollOptions.suppressChat ? null : await SWSEChat.postRoll({
     roll,
     actor,
-    flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus})`,
+    flavor: `${weapon.name} Attack Roll (Bonus ${atkBonus >= 0 ? '+' : ''}${atkBonus}${committedFpBonus > 0 ? `, Force Point +${committedFpBonus}` : ''})`,
     flags: { 'foundryvtt-swse': {
       attackRoll: true,
       weaponId: weapon.id,

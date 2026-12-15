@@ -493,7 +493,8 @@ export class MetaResourceFeatResolver {
   static buildAttackRerollChatOptions(actor, weapon, roll, context = {}) {
     const rules = this.getAttackRerollRules(actor, weapon, { naturalD20: roll?.dice?.[0]?.results?.[0]?.result ?? null });
     if (!rules.length || !roll) return [];
-    const formula = roll.formula ?? context.formula ?? '1d20';
+    // The caller's formula (without any committed Force Point die) is what a reroll starts from; the rolled formula may include that die.
+    const formula = context.formula ?? roll.formula ?? '1d20';
     const isHit = context.isHit;
 
     return rules

@@ -348,3 +348,15 @@ The owner authorized removing the dead modifier path after confirming no legitim
 | `scripts/engine/combat/damage-resolution-engine.js` | modified | Removes the `ModifierEngine.collectModifiers(... "bonusHitPoints")` block and the `bonusHpBefore` / `bonusHpAfter` result fields (the only consumer, the `system.hp.bonus` write, was removed under part 1). The alias in `ModifierEngine.js` is left in place (unchanged, no producer). `system.hp.temp` absorption (`temp-hp-resolver`) is untouched. |
 
 Evidence: `tests/ext9-bonus-hp-pool.test.mjs` (source guard that the path is gone) and `tests/ext9-hp-bonus-write-regression.test.mjs`. The pool service itself is outside the protected globs (`scripts/engine/HP/bonus-hp-pool.js`).
+
+## Certification amendment P5C-RATCHET-AMEND-12 — EXT-8b, single-attack committed Force Point die (2026-12-14)
+
+**Authority.** Owner direction of 2026-12-14 (decisions relayed in thread and recorded on PR #1210): the single-attack path spends the Force Point but rolls `1d20 + atkBonus` without the committed die; this is a mechanical defect and a narrow protected correction is authorized. The identifier is a fresh unused id (08, 09, 10 are used by EXT-7, EXT-8, EXT-9; 11 stays reserved for EXT-10). It authorizes only the file below.
+
+| Protected file | Change | Why it was necessary |
+|---|---|---|
+| `scripts/combat/rolls/attacks.js` | modified | `rollAttack` adds the die the Force Point transaction already committed (`fpTx.result`) to the attack roll once. No new roll or spend; commit, rollback and readiness behavior are unchanged. `attackProvenance.forcePoint.includedInTotal` becomes true on this path. The formula rerolls start from stays `1d20 + atkBonus`. The one exception per path now also carries AMEND-07 and AMEND-09. |
+
+Outcome, hit, reaction, damage and battery context and the card total all read `roll.total`, so they use the corrected total. Natural d20 handling is unchanged (the die roll, not the total). **Not changed:** the separate legacy `SWSERoll.rollFullAttack` path (adds one die to every attack) stays an independent investigation. Evidence: `tests/ext8b-single-attack-force-point.test.mjs` (failure-first: before the change the committed die is absent from the total).
+
+**Review fix (2026-12-15, same amendment).** The added die must be a positive integer number, the single `isDieResult` rule exported by `attack-provenance.js` and shared with the provenance record. Coercible values (`"4"`, `[4]`, `null`, `''`, fractions) add nothing and are not recorded as used, so the total and the provenance cannot disagree. Test: `tests/ext8b-single-attack-force-point.test.mjs`.

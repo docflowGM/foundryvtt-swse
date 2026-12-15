@@ -191,10 +191,10 @@
     },
     {
       "path": "scripts/combat/rolls/attacks.js",
-      "sha256": "52d9f39f94173bfc02838a1a482f8ec9cf029eb640e56666eb03f73ba617acd4",
-      "approvalRef": "P5C-RATCHET-AMEND-09",
-      "approvedBy": "project owner (EXT-8 committed attack-result provenance and shared weapon-context resolution authorized 2026-12-11)",
-      "reason": "EXT-8: rollAttack builds the committed attack provenance (actor, execution id, weapon identity, Force Point result this call committed), passes it to the reroll-option builder and persists it on the attack message and result. Also carries the ECG-025 part C change (P5C-RATCHET-AMEND-07): resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus."
+      "sha256": "47331ec5e43c097bfbd4019ebd557f819cd0af2f63b8f8fdfa361c9ffc3196a7",
+      "approvalRef": "P5C-RATCHET-AMEND-12",
+      "approvedBy": "project owner (single-attack Force Point correction authorized 2026-12-14; EXT-8 provenance 2026-12-11; ECG-025 part C 2026-12-11)",
+      "reason": "EXT-8: rollAttack builds the committed attack provenance (actor, execution id, weapon identity, Force Point result this call committed), passes it to the reroll-option builder and persists it on the attack message and result. Also carries the ECG-025 part C change (P5C-RATCHET-AMEND-07): resolveTargetContext and getTargetDefense add the defender's contextual Reflex bonus. EXT-8b (P5C-RATCHET-AMEND-12): rollAttack adds the Force Point die it committed (fpTx.result) to the attack total exactly once, records includedInTotal true, and keeps the die out of the formula rerolls start from. Review fix (still P5C-RATCHET-AMEND-12): the committed die is added only when it is a positive integer number, the same isDieResult rule the provenance authority uses (\"4\", [4], null, 0 and fractions add nothing)."
     },
     {
       "path": "scripts/engine/combat/dodge-designation.js",
